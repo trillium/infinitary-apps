@@ -477,6 +477,19 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // The captain's ask for a "card back" command, behind the fork's rule that a feature asked for
+  // has a switch: from Settings too, as Go to a card, and each refusal says what is in the way.
+  it("goes back to a card used before from anywhere, unless none was used or the switch is off", () => {
+    const settings = { ...HOME, view: "settings" as const };
+    const usedOne = { ...CLEAR, cardBack: true };
+    expect(commandRefusal("cards.back", HOME, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", settings, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", HOME, CLEAR)).toBe("No earlier card to go back to");
+    expect(commandRefusal("cards.back", { ...HOME, cardBack: false }, usedOne)).toBe(
+      "Going back to the last card is off in Settings, Appearance",
+    );
+  });
+
   it("holds every shell command while the dictation key is picked, and all but its own while search is open", () => {
     const picking = { ...HOME, pickingDictationKey: true, view: "settings" as const };
     expect(commandRefusal("commands.search", picking, CLEAR)).toBe(
@@ -916,5 +929,18 @@ describe("the line height for hats command", () => {
     expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
     applyHats({ ...DEFAULT_HATS, enabled: true });
     expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
+  });
+});
+
+/** Intent: FORK-1268, the Fast path command says why it cannot run: no open task's record shown, or the Settings switch off. */
+describe("the Fast path command", () => {
+  it("asks for an open task's record, and says when the buttons are off in Settings", () => {
+    expect(commandRefusal("task.fast-path", HOME, CLEAR)).toBe(
+      m.refuseShowAnOpenTasksRecordFirst(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, fastPathPressesOff: true })).toBe(
+      m.refuseFastPathButtonsAreOff(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, taskFastPath: true })).toBeNull();
   });
 });

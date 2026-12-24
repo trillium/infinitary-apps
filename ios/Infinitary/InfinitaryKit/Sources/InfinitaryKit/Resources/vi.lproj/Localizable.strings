@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "giọng nói, nói chuyện, điện thoại, nói, cúp máy";
 "commandCancel" = "Hủy";
 "commandCancelWords" = "escape, esc, đóng, quay lại";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Nhấn lựa chọn được khuyên dùng";
 "commandCardsChoice1Words" = "thẻ, nút, mặc định, đầu tiên";
 "commandCardsChoice2" = "Nhấn lựa chọn thứ hai";
@@ -1562,6 +1564,8 @@
 "commandTaskCloseDoneWords" = "xong, hoàn tất, hoàn thành, đóng, hồ sơ, tác vụ";
 "commandTaskEditTags" = "Sửa nhãn của tác vụ";
 "commandTaskEditTagsWords" = "nhãn, danh mục, loại, hồ sơ, tác vụ";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Chuyển tác vụ sang máy tính khác";
 "commandTaskMoveComputerWords" = "máy tính, mac, di chuyển, thiết bị, hồ sơ";
 "commandTaskSwitchModel" = "Chuyển mô hình của tác vụ";
@@ -3198,12 +3202,15 @@
 "nowPanelBoardAskStartAgain" = "Khởi chạy lại %1$@? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.";
 "nowPanelBoardBroughtCard" = "Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.";
 "nowPanelBoardCancel" = "Hủy";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "Bảng này không thể di chuyển tác vụ tại đây.";
 "nowPanelBoardCannotPin" = "Bảng này không thể ghim tác vụ tại đây.";
 "nowPanelBoardCardGone" = "Thẻ gộp của tác vụ không còn mở nữa.";
 "nowPanelBoardDoneCardShown" = "Đã hiện thẻ của %1$@.";
 "nowPanelBoardDoneContinued" = "Đã báo thủy thủ của %1$@ tiếp tục.";
 "nowPanelBoardDoneDropped" = "Đã bỏ qua %1$@. Hồ sơ của tác vụ vẫn được giữ lại.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "Đã ghim %1$@ lên đầu mục Tác vụ.";
 "nowPanelBoardDoneQueued" = "%1$@ đã vào hàng chờ. Tác vụ có thể bắt đầu ngay.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ đã khởi chạy lại thành tác vụ mới.";
@@ -3224,6 +3231,7 @@
 "nowPanelBoardEmptyQueued" = "Không có gì đang xếp hàng";
 "nowPanelBoardEmptyWaiting" = "Không có gì đang chờ bạn";
 "nowPanelBoardEmptyWorking" = "Không có gì đang làm";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Tìm trên bảng tác vụ";
 "nowPanelBoardFindPlaceholder" = "Tìm một tác vụ";
 "nowPanelBoardHint" = "Phím mũi tên di chuyển · %1$@ mở · %2$@ menu";
@@ -3232,6 +3240,7 @@
 "nowPanelBoardLandedAsks" = "Ô đã thả và sẽ hỏi lại một lần. Hủy để trả về chỗ cũ.";
 "nowPanelBoardLaneDropped" = "đã bỏ qua · 7 ng";
 "nowPanelBoardLaneEarlier" = "kết quả cũ hơn";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Tiếp tục";
 "nowPanelBoardMenuContinueDetail" = "Làm tiếp từ chỗ đã dừng";
 "nowPanelBoardMenuDropDetail" = "Hỏi lại một lần";
@@ -3351,6 +3360,7 @@
 "panelChangeAutomationPauseAll" = "Tạm dừng mọi tự động hóa";
 "panelChangeAutomationState" = "Tạm dừng hoặc tiếp tục một tự động hóa";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -3374,6 +3384,7 @@
 "panelChangeDeviceRename" = "Đổi tên thiết bị";
 "panelChangeDeviceTryAgain" = "Thử lại một máy tính";
 "panelChangeDictation" = "Nhập giọng nói";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Tài khoản của thuyền phó";
 "panelChangeFirstmateModel" = "Mô hình của thuyền phó";
 "panelChangeFont" = "Phông chữ";
@@ -4728,6 +4739,7 @@
 "refuseARecordingIsRunning" = "Đang ghi âm";
 "refuseBrowserTabCannotBeFound" = "Thẻ mục Trình duyệt hiển thị ảnh của một trang, nên không thể tìm từ trong đó";
 "refuseCallsAreNotInThisBuild" = "Cuộc gọi không có trong bản dựng này";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "Thẻ đang được mở lên";
 "refuseCloseTheOpenDialogFirst" = "Hãy đóng hộp thoại đang mở trước";
 "refuseCommandSearchIsOpen" = "Tìm kiếm lệnh đang mở";
@@ -4735,6 +4747,7 @@
 "refuseDevicesOn" = "Thiết bị nằm trên %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Tất cả các thẻ mới đều đã được hiển thị";
 "refuseEveryProjectIsShown" = "Tất cả các dự án đều đang hiển thị";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "Máy tính này không thể điều khiển nó";
 "refuseFirstMateShownNow" = "Thuyền phó này đang được hiện";
 "refuseHatsAreHidden" = "Các mũ đang bị ẩn";
@@ -4745,6 +4758,7 @@
 "refuseNoCardIsShown" = "Không có thẻ nào đang hiển thị";
 "refuseNoCardIsShownOrPutAside" = "Không có thẻ nào đang hiển thị hoặc được gác lại";
 "refuseNoCardThreadIsReadAboveIts" = "Không có chuỗi trao đổi nào của thẻ đang được xem phía trên tin nhắn mới nhất";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "Không có thẻ nào đang mở";
 "refuseNoKeyForCommand" = "Hiện không có phím, nên không có gì để bấm";
 "refuseNoMessageFieldFocused" = "Cần một ô tin nhắn đang có con trỏ";
@@ -4775,6 +4789,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Hãy mở phần Thông tin của một tác vụ đã khởi chạy có thể chuyển mô hình trước";
 "refuseShowAStartedTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ đã khởi chạy trước";
 "refuseShowATaggableTasksRecordFirst" = "Hãy mở hồ sơ của một tác vụ thuộc dự án có nhãn trước";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ nằm trên %1$@";
 "refuseThatTabIsAlreadyShown" = "Thẻ mục đó đang hiển thị rồi";
 "refuseThereIsNoOtherTabToGo" = "Không có thẻ mục nào khác để chuyển tới";
@@ -5085,6 +5100,8 @@
 "settingsAddRepositoryNew" = "Kho lưu trữ mới";
 "settingsAddRepositoryNext" = "Kho lưu trữ được thêm ở đây sẽ thuộc về %2$@, và các tác vụ của nó dùng mã tác vụ %1$@.";
 "settingsAddRepositoryTitle" = "Thêm kho lưu trữ";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Đầy đủ";
 "settingsAppearanceCardMaximized" = "Phóng to hết cỡ";
 "settingsAppearanceCardSize" = "Kích thước thẻ mặc định";
@@ -5111,6 +5128,8 @@
 "settingsAppearanceCrewModelNames" = "Tên mô hình của thủy thủ đoàn";
 "settingsAppearanceCrewModelNamesDescription" = "Hiển thị tên mô hình khi các thủy thủ chỉ dùng một quỹ đạo.";
 "settingsAppearanceCrewNotGrouped" = "Hình động thủy thủ đoàn không nhóm";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Giao diện";
 "settingsAppearanceKeepMaximized" = "Giữ thẻ ở trạng thái phóng to";
 "settingsAppearanceKeepMaximizedDescription" = "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.";
@@ -5369,7 +5388,7 @@
 "settingsClaudeTokensCancel" = "Hủy";
 "settingsClaudeTokensClose" = "Đóng";
 "settingsClaudeTokensCodeLabel" = "Mã từ trang, nếu trang hiển thị";
-"settingsClaudeTokensDescription" = "Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.";
+"settingsClaudeTokensDescription" = "Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac hoặc Linux.";
 "settingsClaudeTokensDigest" = "Dấu vân tay %1$@";
 "settingsClaudeTokensFolder" = "Thư mục: %1$@";
 "settingsClaudeTokensFolderMissing" = "Thư mục chưa tồn tại. Thêm mã sẽ tạo nó.";
@@ -6449,6 +6468,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl hoặc Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ hoặc ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ hoặc ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "Không có phím";
 "settingsKeyboardNoMatch" = "Không có lệnh nào khớp";
 "settingsKeyboardNotTyping" = "Khi không gõ";
@@ -7647,6 +7670,28 @@
 "settingsTakeOverSay" = "Máy tính này có thể chạy thuyền phó của bạn và giữ một bản sao hồ sơ của thuyền phó, từ %2$@. Máy có thể tiếp quản trong khi %1$@ đang ngoài tầm với.";
 "settingsTakeOverSlept" = "%1$@ báo sắp ngủ và đang ngoài tầm với.";
 "settingsTakeOverTaking" = "Đang tiếp quản...";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "Một máy tính khác cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesNamed" = "%1$@ cũng nói rằng nó đang chạy thuyền phó của bạn sau một lần tiếp quản riêng.";
 "settingsTwoHomesStay" = "Máy tính này vẫn đi theo %1$@. Hãy chọn giữ một máy trong Cài đặt → Thiết bị trên một trong hai máy; máy còn lại sẽ ngừng chạy thuyền phó và giữ một bản sao.";
@@ -8395,6 +8440,8 @@
 "taskBrowserStoppedTaskClosed" = "đã dừng khi tác vụ đóng";
 "taskChecksRequiredNotReported" = "bắt buộc, chưa báo cáo";
 "taskChecksWaitingForBatch" = "đang chờ lô gộp";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Nghe";
 "taskFilesNone" = "Chưa có thẻ nào của tác vụ này chứa tệp, ảnh, bản ghi hay đoạn âm thanh.";
 "taskFilesOpenPicture" = "Mở ảnh: %1$@";
@@ -8813,6 +8860,7 @@
 "viewHomeUpdateTryAgain" = "Thử lại";
 "viewHomeUpdateWaitingFor" = "Đang chờ %1$@ hoàn tất phần đang chạy.";
 "viewLineControlOff" = "không điều khiển được từ đây";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi kiểm tra mô hình mới ở đây.";
 "viewOwnListOutOfReach" = "%1$@ đang ngoài tầm với. Hãy thử lại khi máy trở lại.";
 "viewOwnUpdatePastHome" = "Máy tính này theo máy tính của thuyền phó, máy đó đang chạy %1$@. Hãy cập nhật máy tính đó trước.";

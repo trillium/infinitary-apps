@@ -58,6 +58,7 @@ import {
   savedAfterRecording,
   takesSecondKey,
 } from "./keyRecorder";
+import { LineEnderRows } from "./LineEnderRows";
 import { ROW_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
 
 /**
@@ -321,6 +322,7 @@ export function KeyboardTab() {
         <KeyReminderRow />
         <TypingMarkRow />
       </div>
+      <LineEnderRows />
       <CursorlessRows />
       <CardOverlayRow
         recording={overlayRecording}

@@ -147,6 +147,7 @@ import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
+import type { LineEnderSettings } from "./lineEnders";
 import type { CallLive, CallMoved, CallStarted, LiveVoiceSet, LiveVoiceView } from "./liveVoice";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
@@ -439,6 +440,17 @@ export type FirstmateApi = {
       taskId: string,
       pinned: boolean,
       /** The panel whose page the captain pinned it from, by its title. */
+      from?: TaskMoveFrom,
+    ) => Promise<{ ok: true } | { ok: false; text: string }>;
+    /**
+     * The captain's fast path: priority 0 with `on`, the priority it had
+     * before (normal when none) with `on` false; the record's head, the
+     * Tasks rows and the board tiles.
+     */
+    fastPath: (
+      taskId: string,
+      on: boolean,
+      /** The panel whose page the captain pressed it in, by its title. */
       from?: TaskMoveFrom,
     ) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** The record's Edit tags: the task's tags become exactly these of its project's, by id. */
@@ -1145,6 +1157,10 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** Settings → Keyboard → Line enders, pushed whole after every write (docs/composer.md, "Line enders"). */
+    onLineEnders: (listener: (setting: LineEnderSettings) => void) => () => void;
+    getLineEnders: () => Promise<LineEnderSettings>;
+    setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
     /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
     getTypeAtCursor: () => Promise<boolean>;
     setTypeAtCursor: (on: boolean) => Promise<boolean>;
@@ -1203,6 +1219,8 @@ export type FirstmateApi = {
     removeWebSearchService: (service: SearchService) => Promise<WebSearchView>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
+    getToolActivity: () => Promise<boolean>;
+    setToolActivity: (enabled: boolean) => Promise<boolean>;
     getNotifications: () => Promise<boolean>;
     setNotifications: (enabled: boolean) => Promise<boolean>;
     getAppearance: () => Promise<Appearance>;

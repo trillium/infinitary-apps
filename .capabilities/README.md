@@ -86,6 +86,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | partly superseded | `202e491df` |
 | [A task a Use when or Use on limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
 | [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |
+| [Open the newest card with infinitary-axi card open --newest](card-open-newest.md) | kept | none |
 | [Agents gather chosen cards onto one page](agents-gather-cards-one-page.md) | kept | none |
 | [Command search focuses a project by typing its name](project-search-focus.md) | kept | none |
 | [A card body laid out as a pannable canvas in the card frame](card-body-canvas.md) | kept | none |
@@ -93,6 +94,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Screen bot comments with the decision model](bot-comment-screen.md) | kept | none |
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
+| [Tool calls on a display](tool-activity.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
@@ -100,9 +102,11 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
+| [A command goes back to the last card you used](card-back.md) | kept | none |
 | [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
+| [Line enders send a dictated message](line-enders.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
@@ -118,9 +122,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
 | [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
+| [The fork's served text stays under the prompt budgets](served-text-under-budget.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
 | [The app counts its own GitHub calls](github-call-count.md) | kept | none |
 | [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
+| [Generated phone words that change only their words start no iPhone part; generated Android files start no journey](generated-phone-files-skip-phones.md) | kept | none |
+| [A Fast path press puts a task's waiting heavy runs first](fast-path-press.md) | kept | none |
 
 ## How it was checked
 

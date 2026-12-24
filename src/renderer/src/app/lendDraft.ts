@@ -1,4 +1,5 @@
 import { holdsWords, type MainDraft } from "@shared/overlayDraft";
+import { endLineEnderWaits } from "../design/core/useLineEnder";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
 /**
@@ -70,6 +71,7 @@ export function followOverlayLending(get: ShellGet, set: ShellSet): void {
   // The newest lending only: one overlay opens at a time.
   let lending: { ask: number; lent: Lent } | null = null;
   overlay.onLendAsk((ask) => {
+    endLineEnderWaits();
     const draft = mainDraftOf(get());
     lending = { ask, lent: composerOf(draft) };
     void overlay.lend({ ask, draft }).catch(() => {});

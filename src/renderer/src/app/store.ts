@@ -35,11 +35,13 @@ import { recognizerPlace } from "../voice/whisperClient";
 import { followAnswerCards } from "./answerCard";
 import { type AppearanceSlice, appearanceSlice } from "./appearance";
 import { type CardSlice, cardSlice } from "./cardActions";
+import { followUsedCards } from "./cardBack";
 import { startCardDrafts } from "./cardDrafts";
 import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
+import { rereadLineEnders } from "./lineEndersState";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { startScreenReport } from "./screenReport";
@@ -412,6 +414,7 @@ function readOnceAgain(): void {
   rereadHats();
   rereadCheatsheet();
   rereadCursorlessEngine();
+  rereadLineEnders();
 }
 
 function readBoard(): Promise<void> {
@@ -616,6 +619,8 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     keepWordsByFirstMate(get, set, useShellStore.subscribe);
     // A sent message's answer card comes in front of the conversation (./answerCard.ts).
     followAnswerCards(get, set, useShellStore.subscribe);
+    // The cards used here, for Go back to the last card you used (./cardBack.ts).
+    followUsedCards(useShellStore.subscribe);
     // The card overlay's message box borrows the main message and gives it back (./lendDraft.ts).
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or

@@ -118,6 +118,8 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onDictation(listener),
   // Settings → Keyboard's Cursorless rows: the hats follower subscribes directly.
   "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
+  "inf:settings:line-enders": (_channel, listener) =>
+    window.infinitary.settings.onLineEnders(listener),
   "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
     window.infinitary.settings.onCursorlessCheatsheet(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>

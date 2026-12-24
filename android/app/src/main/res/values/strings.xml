@@ -1633,6 +1633,8 @@
     <string name="commandCallToggleWords">voice, talk, phone, speak, hang up</string>
     <string name="commandCancel">Cancel</string>
     <string name="commandCancelWords">escape, esc, close, back</string>
+    <string name="commandCardsBack">Go back to the last card you used</string>
+    <string name="commandCardsBackWords">back, previous, last, history, return, undo</string>
     <string name="commandCardsChoice1">Press the recommended choice</string>
     <string name="commandCardsChoice1Words">card, button, default, first</string>
     <string name="commandCardsChoice2">Press the second choice</string>
@@ -1869,6 +1871,8 @@
     <string name="commandTaskCloseDoneWords">done, finish, finished, complete, close, record, task</string>
     <string name="commandTaskEditTags">Edit the task\'s tags</string>
     <string name="commandTaskEditTagsWords">tags, tag, label, labels, category, kind, record, task</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Move the task to another computer</string>
     <string name="commandTaskMoveComputerWords">computer, mac, machine, move, device, record</string>
     <string name="commandTaskSwitchModel">Switch the task\'s model</string>
@@ -3673,12 +3677,15 @@
     <string name="nowPanelBoardAskStartAgain">Start %1$s again? Its crewmate carries on in the same conversation and spends your plan\'s allowance.</string>
     <string name="nowPanelBoardBroughtCard">Brought its merge card forward. Only the card\'s own button merges.</string>
     <string name="nowPanelBoardCancel">Cancel</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">This board cannot move tasks here.</string>
     <string name="nowPanelBoardCannotPin">This board cannot pin tasks here.</string>
     <string name="nowPanelBoardCardGone">Its merge card is no longer up.</string>
     <string name="nowPanelBoardDoneCardShown">%1$s\'s card is shown.</string>
     <string name="nowPanelBoardDoneContinued">%1$s\'s crewmate was told to carry on.</string>
     <string name="nowPanelBoardDoneDropped">%1$s dropped. Its record stays.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s is pinned to the top of Tasks.</string>
     <string name="nowPanelBoardDoneQueued">%1$s is queued. It may start at once.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s started again as a new task.</string>
@@ -3703,6 +3710,7 @@
     <string name="nowPanelBoardEmptyQueued">Nothing queued</string>
     <string name="nowPanelBoardEmptyWaiting">Nothing waits on you</string>
     <string name="nowPanelBoardEmptyWorking">Nothing working</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Find on task board</string>
     <string name="nowPanelBoardFindPlaceholder">Find a task</string>
     <string name="nowPanelBoardHint">Arrows move · %1$s opens · %2$s menu</string>
@@ -3711,6 +3719,7 @@
     <string name="nowPanelBoardLandedAsks">The tile landed and asks once. Cancel returns it.</string>
     <string name="nowPanelBoardLaneDropped">dropped · 7d</string>
     <string name="nowPanelBoardLaneEarlier">earlier matches</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s task</item>
         <item quantity="other">%2$s, %1$s tasks</item>
@@ -3870,6 +3879,7 @@
     <string name="panelChangeAutomationPauseAll">Pause every automation</string>
     <string name="panelChangeAutomationState">Pause or resume an automation</string>
     <string name="panelChangeBuildContents">What\'s in this build</string>
+    <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Card size</string>
     <string name="panelChangeChoiceLeavesAtOnce">Move to the next card as soon as you choose</string>
     <string name="panelChangeCopyStop">Stop keeping a copy on another computer</string>
@@ -3893,6 +3903,7 @@
     <string name="panelChangeDeviceRename">Rename a device</string>
     <string name="panelChangeDeviceTryAgain">Try a computer again</string>
     <string name="panelChangeDictation">Dictation</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">The first mate\'s account</string>
     <string name="panelChangeFirstmateModel">The first mate\'s model</string>
     <string name="panelChangeFont">Fonts</string>
@@ -5531,6 +5542,7 @@
     <string name="refuseARecordingIsRunning">A recording is running</string>
     <string name="refuseBrowserTabCannotBeFound">The Browser tab shows a picture of a page, so its words cannot be found</string>
     <string name="refuseCallsAreNotInThisBuild">Calls are not in this build</string>
+    <string name="refuseCardBackIsOff">Going back to the last card is off in Settings, Appearance</string>
     <string name="refuseCardIsComingUp">The card is still coming up</string>
     <string name="refuseCloseTheOpenDialogFirst">Close the open dialog first</string>
     <string name="refuseCommandSearchIsOpen">Command search is open</string>
@@ -5538,6 +5550,7 @@
     <string name="refuseDevicesOn">Devices is on %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Each new card was already shown</string>
     <string name="refuseEveryProjectIsShown">Every project is shown</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">This computer cannot control it</string>
     <string name="refuseFirstMateShownNow">It is shown now</string>
     <string name="refuseHatsAreHidden">Hats are hidden</string>
@@ -5548,6 +5561,7 @@
     <string name="refuseNoCardIsShown">No card is shown</string>
     <string name="refuseNoCardIsShownOrPutAside">No card is shown or put aside</string>
     <string name="refuseNoCardThreadIsReadAboveIts">No card thread is read above its latest message</string>
+    <string name="refuseNoCardToGoBackTo">No earlier card to go back to</string>
     <string name="refuseNoCardsAreOpen">No cards are open</string>
     <string name="refuseNoKeyForCommand">Has no key now, so there is nothing to press</string>
     <string name="refuseNoMessageFieldFocused">Needs a message field with the caret in it</string>
@@ -5578,6 +5592,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Show the Info of a started task that can switch its model first</string>
     <string name="refuseShowAStartedTasksRecordFirst">Show a started task\'s record first</string>
     <string name="refuseShowATaggableTasksRecordFirst">Show the record of a task whose project has tags first</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s is on %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">That tab is already shown</string>
     <string name="refuseThereIsNoOtherTabToGo">There is no other tab to go to</string>
@@ -5944,6 +5959,8 @@
     <string name="settingsAddRepositoryNew">New repository</string>
     <string name="settingsAddRepositoryNext">A repository added here joins %2$s, and its tasks take the task key %1$s.</string>
     <string name="settingsAddRepositoryTitle">Add a repository</string>
+    <string name="settingsAppearanceCardBack">Go back to the last card you used</string>
+    <string name="settingsAppearanceCardBackDescription">Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.</string>
     <string name="settingsAppearanceCardFull">Full</string>
     <string name="settingsAppearanceCardMaximized">Maximized</string>
     <string name="settingsAppearanceCardSize">Default card size</string>
@@ -5970,6 +5987,8 @@
     <string name="settingsAppearanceCrewModelNames">Crew model names</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Show model names while crewmates use only one orbit.</string>
     <string name="settingsAppearanceCrewNotGrouped">Crew animation not grouped</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Keep cards maximized</string>
     <string name="settingsAppearanceKeepMaximizedDescription">After you maximize a card, every card stays maximized until you restore one.</string>
@@ -6244,7 +6263,7 @@
     <string name="settingsClaudeTokensCancel">Cancel</string>
     <string name="settingsClaudeTokensClose">Close</string>
     <string name="settingsClaudeTokensCodeLabel">Code from the page, if it shows one</string>
-    <string name="settingsClaudeTokensDescription">Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.</string>
+    <string name="settingsClaudeTokensDescription">Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.</string>
     <string name="settingsClaudeTokensDigest">Fingerprint %1$s</string>
     <string name="settingsClaudeTokensFolder">Folder: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">The folder is not there yet. Adding a token creates it.</string>
@@ -7424,6 +7443,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl or Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ or ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ or ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">No key</string>
     <string name="settingsKeyboardNoMatch">No command matches</string>
     <string name="settingsKeyboardNotTyping">When not typing</string>
@@ -8718,6 +8741,28 @@
     <string name="settingsTakeOverSay">This computer can run your first mate and keeps a copy of its record, from %2$s. It can take over while %1$s is out of reach.</string>
     <string name="settingsTakeOverSlept">%1$s said it was going to sleep, and is out of reach.</string>
     <string name="settingsTakeOverTaking">Taking over...</string>
+    <string name="settingsToolActivityIntro">Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.</string>
+    <string name="settingsToolActivityOff">Off, nothing is kept and the page does not answer.</string>
+    <string name="settingsToolActivityPageConnecting">Connecting</string>
+    <string name="settingsToolActivityPageCrew">crew</string>
+    <string name="settingsToolActivityPageCut">characters not shown</string>
+    <string name="settingsToolActivityPageError">error</string>
+    <string name="settingsToolActivityPageFirstMate">first mate</string>
+    <string name="settingsToolActivityPageLive">Live</string>
+    <string name="settingsToolActivityPageNothing">Nothing came back.</string>
+    <string name="settingsToolActivityPageOffline">Not reached; trying again</string>
+    <string name="settingsToolActivityPageOk">ok</string>
+    <string name="settingsToolActivityPagePictures">pictures</string>
+    <string name="settingsToolActivityPagePolling">Checking every 2 seconds</string>
+    <string name="settingsToolActivityPageRan">Ran</string>
+    <string name="settingsToolActivityPageRecent">Recent calls</string>
+    <string name="settingsToolActivityPageReturned">Returned</string>
+    <string name="settingsToolActivityPageTitle">Tool calls</string>
+    <string name="settingsToolActivityPageWaiting">Waiting for the first call. Each Infinitary tool call and command shows here when it ends.</string>
+    <string name="settingsToolActivityPageYou">you</string>
+    <string name="settingsToolActivityTitle">Tool calls on a display</string>
+    <string name="settingsToolActivityToggle">Show tool calls on a display</string>
+    <string name="settingsToolActivityWhere">The page is /live on port %1$s of the first mate\'s computer.</string>
     <string name="settingsTwoHomes">Another computer also says it runs your first mate, after a takeover of its own.</string>
     <string name="settingsTwoHomesNamed">%1$s also says it runs your first mate, after a takeover of its own.</string>
     <string name="settingsTwoHomesStay">This computer stays with %1$s. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.</string>
@@ -9530,6 +9575,8 @@
     <string name="taskBrowserStoppedTaskClosed">stopped when the task closed</string>
     <string name="taskChecksRequiredNotReported">required, not reported</string>
     <string name="taskChecksWaitingForBatch">waiting for its batch</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Listen</string>
     <string name="taskFilesNone">No card of this task holds a file, picture, recording or sound clip yet.</string>
     <string name="taskFilesOpenPicture">Open picture: %1$s</string>
@@ -10000,6 +10047,7 @@
     <string name="viewHomeUpdateTryAgain">Try again</string>
     <string name="viewHomeUpdateWaitingFor">Waiting for %1$s to finish what is running.</string>
     <string name="viewLineControlOff">cannot be controlled from here</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Update Infinitary on %1$s before checking for new models here.</string>
     <string name="viewOwnListOutOfReach">%1$s is out of reach. Try again once it is back.</string>
     <string name="viewOwnUpdatePastHome">This computer follows the first mate\'s computer, which runs %1$s. Update that computer first.</string>

@@ -13,7 +13,7 @@ import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
-import { adoptedTokenFolder } from "../claude/claudeTokenFolder";
+import { installedTokenFolder } from "../claude/claudeTokenFolder";
 import { clientProbe } from "../claude/claudeTokenLoginClient";
 import type { ClientProbe } from "../claude/claudeTokenLoginRead";
 import { servedLists } from "../computers/signInsReport";
@@ -25,7 +25,6 @@ import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import { PiAuthService } from "../pi/piAuth";
 import { standInProviders } from "../pi/providerAddress";
-import { hostPlatform } from "../platform";
 import { quotaEntryForPiProvider } from "../quota/auth";
 import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
@@ -120,8 +119,8 @@ export type ComputerAccounts = {
   accountList?: (accountId: string) => readonly string[] | undefined;
   /**
    * The folder of setup-token files this computer adopts accounts from, or
-   * undefined where it adopts none (only an installed Mac app does): a token
-   * is made here only when this is set.
+   * undefined where it adopts none (`installedTokenFolder`): a token is made
+   * here only when this is set.
    */
   tokenDir?: string | undefined;
   /** Adopts the token folder now, so a token just made is an account without waiting for the minute's tick. */
@@ -169,8 +168,8 @@ export type ComputerAccountsOptions = {
   log?: (line: string) => void;
   now?: () => number;
   /**
-   * The setup-token folder to adopt. Production uses this Mac's own on
-   * macOS when the app is installed. A test names a scratch folder.
+   * The setup-token folder to adopt; absent, this computer's own
+   * (`installedTokenFolder`). A test names a scratch folder.
    */
   tokenDir?: string;
   /** A test's stand-in for the installed client that reads a token file's login. */
@@ -198,12 +197,7 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
-  // Only an installed app reads the person's own token folder. Only macOS
-  // adopts: the client reads the token from a descriptor the SDK's client
-  // cannot open on Linux, and Windows is not verified.
-  const tokenDir =
-    options.tokenDir ??
-    (options.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined);
+  const tokenDir = options.tokenDir ?? installedTokenFolder(options.packaged ?? false);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,

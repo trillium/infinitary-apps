@@ -237,7 +237,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const sha = "7c1e9a4b2d3f5061728394a5b6c7d8e9f0a1b2c3";
     const shown = (kind: string) =>
       runJobNames("main.yml", {
-        github: { event_name: "push", sha },
+        github: { event_name: "push", repository_owner: "infinitary-labs", sha },
         needs: {
           // No alpha is being cut (alpha-wait.yml).
           find: { outputs: { alphas: "[]", waited: "false" } },
@@ -792,7 +792,7 @@ describe("main's check of a push a batch partly covered", () => {
     // confirms its failed files in its own job as main's full check does, no
     // startup fixtures, and the alpha cut.
     const shown = runJobNames("main.yml", {
-      github: { event_name: "push", sha: batch.main.sha },
+      github: { event_name: "push", repository_owner: "infinitary-labs", sha: batch.main.sha },
       needs: {
         find: { outputs: { alphas: "[]", waited: "false" } },
         sort: { outputs },
@@ -830,7 +830,7 @@ describe("main's check of a push a batch partly covered", () => {
   it("runs only the startup fixtures when they are all the batch left, and nothing of verify.yml when it left none of its lanes", () => {
     const shown = (lanes: string, startup: string) =>
       runJobNames("main.yml", {
-        github: { event_name: "push", sha: batch.main.sha },
+        github: { event_name: "push", repository_owner: "infinitary-labs", sha: batch.main.sha },
         needs: {
           find: { outputs: { alphas: "[]", waited: "false" } },
           sort: { outputs: { kind: "partial", batch: "47594742496", lanes, startup } },

@@ -1326,6 +1326,8 @@
 "commandCallToggleWords" = "voice, talk, phone, speak, hang up";
 "commandCancel" = "Cancel";
 "commandCancelWords" = "escape, esc, close, back";
+"commandCardsBack" = "Go back to the last card you used";
+"commandCardsBackWords" = "back, previous, last, history, return, undo";
 "commandCardsChoice1" = "Press the recommended choice";
 "commandCardsChoice1Words" = "card, button, default, first";
 "commandCardsChoice2" = "Press the second choice";
@@ -1562,6 +1564,8 @@
 "commandTaskCloseDoneWords" = "done, finish, finished, complete, close, record, task";
 "commandTaskEditTags" = "Edit the task's tags";
 "commandTaskEditTagsWords" = "tags, tag, label, labels, category, kind, record, task";
+"commandTaskFastPath" = "Fast path or leave fast path for the task";
+"commandTaskFastPathWords" = "fast path, urgent, priority, first, queue, line, heavy run, task";
 "commandTaskMoveComputer" = "Move the task to another computer";
 "commandTaskMoveComputerWords" = "computer, mac, machine, move, device, record";
 "commandTaskSwitchModel" = "Switch the task's model";
@@ -3198,12 +3202,15 @@
 "nowPanelBoardAskStartAgain" = "Start %1$@ again? Its crewmate carries on in the same conversation and spends your plan's allowance.";
 "nowPanelBoardBroughtCard" = "Brought its merge card forward. Only the card's own button merges.";
 "nowPanelBoardCancel" = "Cancel";
+"nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
 "nowPanelBoardCannotMove" = "This board cannot move tasks here.";
 "nowPanelBoardCannotPin" = "This board cannot pin tasks here.";
 "nowPanelBoardCardGone" = "Its merge card is no longer up.";
 "nowPanelBoardDoneCardShown" = "%1$@'s card is shown.";
 "nowPanelBoardDoneContinued" = "%1$@'s crewmate was told to carry on.";
 "nowPanelBoardDoneDropped" = "%1$@ dropped. Its record stays.";
+"nowPanelBoardDoneFastPath" = "%1$@ is on the fast path.";
+"nowPanelBoardDoneLeftFastPath" = "%1$@ left the fast path.";
 "nowPanelBoardDonePinned" = "%1$@ is pinned to the top of Tasks.";
 "nowPanelBoardDoneQueued" = "%1$@ is queued. It may start at once.";
 "nowPanelBoardDoneStartedAgain" = "%1$@ started again as a new task.";
@@ -3224,6 +3231,7 @@
 "nowPanelBoardEmptyQueued" = "Nothing queued";
 "nowPanelBoardEmptyWaiting" = "Nothing waits on you";
 "nowPanelBoardEmptyWorking" = "Nothing working";
+"nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Find on task board";
 "nowPanelBoardFindPlaceholder" = "Find a task";
 "nowPanelBoardHint" = "Arrows move · %1$@ opens · %2$@ menu";
@@ -3232,6 +3240,7 @@
 "nowPanelBoardLandedAsks" = "The tile landed and asks once. Cancel returns it.";
 "nowPanelBoardLaneDropped" = "dropped · 7d";
 "nowPanelBoardLaneEarlier" = "earlier matches";
+"nowPanelBoardLeaveFastPathDetail" = "Puts its priority back · at once";
 "nowPanelBoardMenuContinue" = "Continue";
 "nowPanelBoardMenuContinueDetail" = "Picks the work up where it stopped";
 "nowPanelBoardMenuDropDetail" = "Asks once";
@@ -3351,6 +3360,7 @@
 "panelChangeAutomationPauseAll" = "Pause every automation";
 "panelChangeAutomationState" = "Pause or resume an automation";
 "panelChangeBuildContents" = "What's in this build";
+"panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Card size";
 "panelChangeChoiceLeavesAtOnce" = "Move to the next card as soon as you choose";
 "panelChangeCopyStop" = "Stop keeping a copy on another computer";
@@ -3374,6 +3384,7 @@
 "panelChangeDeviceRename" = "Rename a device";
 "panelChangeDeviceTryAgain" = "Try a computer again";
 "panelChangeDictation" = "Dictation";
+"panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "The first mate's account";
 "panelChangeFirstmateModel" = "The first mate's model";
 "panelChangeFont" = "Fonts";
@@ -4728,6 +4739,7 @@
 "refuseARecordingIsRunning" = "A recording is running";
 "refuseBrowserTabCannotBeFound" = "The Browser tab shows a picture of a page, so its words cannot be found";
 "refuseCallsAreNotInThisBuild" = "Calls are not in this build";
+"refuseCardBackIsOff" = "Going back to the last card is off in Settings, Appearance";
 "refuseCardIsComingUp" = "The card is still coming up";
 "refuseCloseTheOpenDialogFirst" = "Close the open dialog first";
 "refuseCommandSearchIsOpen" = "Command search is open";
@@ -4735,6 +4747,7 @@
 "refuseDevicesOn" = "Devices is on %1$@";
 "refuseEachNewCardWasAlreadyShown" = "Each new card was already shown";
 "refuseEveryProjectIsShown" = "Every project is shown";
+"refuseFastPathButtonsAreOff" = "Fast path buttons are off in Settings, Appearance";
 "refuseFirstMateCannotControl" = "This computer cannot control it";
 "refuseFirstMateShownNow" = "It is shown now";
 "refuseHatsAreHidden" = "Hats are hidden";
@@ -4745,6 +4758,7 @@
 "refuseNoCardIsShown" = "No card is shown";
 "refuseNoCardIsShownOrPutAside" = "No card is shown or put aside";
 "refuseNoCardThreadIsReadAboveIts" = "No card thread is read above its latest message";
+"refuseNoCardToGoBackTo" = "No earlier card to go back to";
 "refuseNoCardsAreOpen" = "No cards are open";
 "refuseNoKeyForCommand" = "Has no key now, so there is nothing to press";
 "refuseNoMessageFieldFocused" = "Needs a message field with the caret in it";
@@ -4775,6 +4789,7 @@
 "refuseShowAStartedTaskThatCanSwitchModel" = "Show the Info of a started task that can switch its model first";
 "refuseShowAStartedTasksRecordFirst" = "Show a started task's record first";
 "refuseShowATaggableTasksRecordFirst" = "Show the record of a task whose project has tags first";
+"refuseShowAnOpenTasksRecordFirst" = "Show the record of an open or active task first";
 "refuseTabIsOnComputer" = "%2$@ is on %1$@";
 "refuseThatTabIsAlreadyShown" = "That tab is already shown";
 "refuseThereIsNoOtherTabToGo" = "There is no other tab to go to";
@@ -5085,6 +5100,8 @@
 "settingsAddRepositoryNew" = "New repository";
 "settingsAddRepositoryNext" = "A repository added here joins %2$@, and its tasks take the task key %1$@.";
 "settingsAddRepositoryTitle" = "Add a repository";
+"settingsAppearanceCardBack" = "Go back to the last card you used";
+"settingsAppearanceCardBackDescription" = "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.";
 "settingsAppearanceCardFull" = "Full";
 "settingsAppearanceCardMaximized" = "Maximized";
 "settingsAppearanceCardSize" = "Default card size";
@@ -5111,6 +5128,8 @@
 "settingsAppearanceCrewModelNames" = "Crew model names";
 "settingsAppearanceCrewModelNamesDescription" = "Show model names while crewmates use only one orbit.";
 "settingsAppearanceCrewNotGrouped" = "Crew animation not grouped";
+"settingsAppearanceFastPathPresses" = "Fast path buttons";
+"settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
 "settingsAppearanceHeading" = "Appearance";
 "settingsAppearanceKeepMaximized" = "Keep cards maximized";
 "settingsAppearanceKeepMaximizedDescription" = "After you maximize a card, every card stays maximized until you restore one.";
@@ -5369,7 +5388,7 @@
 "settingsClaudeTokensCancel" = "Cancel";
 "settingsClaudeTokensClose" = "Close";
 "settingsClaudeTokensCodeLabel" = "Code from the page, if it shows one";
-"settingsClaudeTokensDescription" = "Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.";
+"settingsClaudeTokensDescription" = "Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.";
 "settingsClaudeTokensDigest" = "Fingerprint %1$@";
 "settingsClaudeTokensFolder" = "Folder: %1$@";
 "settingsClaudeTokensFolderMissing" = "The folder is not there yet. Adding a token creates it.";
@@ -6449,6 +6468,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl or Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ or ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ or ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "No key";
 "settingsKeyboardNoMatch" = "No command matches";
 "settingsKeyboardNotTyping" = "When not typing";
@@ -7647,6 +7670,28 @@
 "settingsTakeOverSay" = "This computer can run your first mate and keeps a copy of its record, from %2$@. It can take over while %1$@ is out of reach.";
 "settingsTakeOverSlept" = "%1$@ said it was going to sleep, and is out of reach.";
 "settingsTakeOverTaking" = "Taking over...";
+"settingsToolActivityIntro" = "Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.";
+"settingsToolActivityOff" = "Off, nothing is kept and the page does not answer.";
+"settingsToolActivityPageConnecting" = "Connecting";
+"settingsToolActivityPageCrew" = "crew";
+"settingsToolActivityPageCut" = "characters not shown";
+"settingsToolActivityPageError" = "error";
+"settingsToolActivityPageFirstMate" = "first mate";
+"settingsToolActivityPageLive" = "Live";
+"settingsToolActivityPageNothing" = "Nothing came back.";
+"settingsToolActivityPageOffline" = "Not reached; trying again";
+"settingsToolActivityPageOk" = "ok";
+"settingsToolActivityPagePictures" = "pictures";
+"settingsToolActivityPagePolling" = "Checking every 2 seconds";
+"settingsToolActivityPageRan" = "Ran";
+"settingsToolActivityPageRecent" = "Recent calls";
+"settingsToolActivityPageReturned" = "Returned";
+"settingsToolActivityPageTitle" = "Tool calls";
+"settingsToolActivityPageWaiting" = "Waiting for the first call. Each Infinitary tool call and command shows here when it ends.";
+"settingsToolActivityPageYou" = "you";
+"settingsToolActivityTitle" = "Tool calls on a display";
+"settingsToolActivityToggle" = "Show tool calls on a display";
+"settingsToolActivityWhere" = "The page is /live on port %1$@ of the first mate's computer.";
 "settingsTwoHomes" = "Another computer also says it runs your first mate, after a takeover of its own.";
 "settingsTwoHomesNamed" = "%1$@ also says it runs your first mate, after a takeover of its own.";
 "settingsTwoHomesStay" = "This computer stays with %1$@. Keep one in Settings → Devices on either of them; the other then stops running your first mate and keeps a copy.";
@@ -8395,6 +8440,8 @@
 "taskBrowserStoppedTaskClosed" = "stopped when the task closed";
 "taskChecksRequiredNotReported" = "required, not reported";
 "taskChecksWaitingForBatch" = "waiting for its batch";
+"taskFastPathOff" = "Leave fast path";
+"taskFastPathOn" = "Fast path";
 "taskFilesListen" = "Listen";
 "taskFilesNone" = "No card of this task holds a file, picture, recording or sound clip yet.";
 "taskFilesOpenPicture" = "Open picture: %1$@";
@@ -8813,6 +8860,7 @@
 "viewHomeUpdateTryAgain" = "Try again";
 "viewHomeUpdateWaitingFor" = "Waiting for %1$@ to finish what is running.";
 "viewLineControlOff" = "cannot be controlled from here";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Update Infinitary on %1$@ before checking for new models here.";
 "viewOwnListOutOfReach" = "%1$@ is out of reach. Try again once it is back.";
 "viewOwnUpdatePastHome" = "This computer follows the first mate's computer, which runs %1$@. Update that computer first.";

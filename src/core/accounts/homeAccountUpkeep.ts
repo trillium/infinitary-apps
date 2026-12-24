@@ -77,7 +77,7 @@ export function startHomeAccountUpkeep({
   step: StepRunner;
   selectors: HomeRouting["selectors"];
   settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd">;
-  /** This Mac's setup-token folder adoption, when the installed app adopts it. */
+  /** The home's setup-token folder adoption; absent where it adopts none (`installedTokenFolder`). */
   adoptTokens?: () => Promise<void>;
 }) {
   const { vault, served, refreshCatalogs, antigravity } = own;

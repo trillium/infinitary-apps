@@ -21,6 +21,7 @@ import type { Inbox } from "../integrations";
 import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import { loopbackCaller } from "../placed/loopbackCaller";
 import type { ShellGroup, ShellGroups } from "../placed/shellGroups";
+import { CREW_CALLER, PERSON_CALLER } from "../toolActivity/toolActivity";
 import { type AxiChannel, CaptainInvalid, type CaptainTool, type TaskTools } from "./channel";
 import type { CommandRelay } from "./commandRelay";
 import { answerHttpCommand } from "./httpCommands";
@@ -414,8 +415,10 @@ export class CommandDoor {
                 : { captain: asker.crew ? this.crewTool : this.tool, inbox: inbox.door };
         // A program's plain JSON (docs/axi-commands.md, "Infinitary over HTTP"):
         // the same asker, switch and tools, answered without a command process.
-        if (isJsonCommand(request)) return answerHttpCommand(request, response, tools);
-        return this.options.channel.person(request, response, tools);
+        // Who the live feed names as its caller (docs/tool-activity.md).
+        const caller = "crew" in asker && asker.crew ? CREW_CALLER : PERSON_CALLER;
+        if (isJsonCommand(request)) return answerHttpCommand(request, response, tools, caller);
+        return this.options.channel.person(request, response, tools, caller);
       });
   };
 

@@ -589,6 +589,7 @@ export function ReplyRow({
             lineCap={REPLY_LINE_CAP}
             canSend={canSend}
             onSend={send}
+            draftKey={cardId}
             onChange={(event) => setReplyDraft(cardId, event.target.value)}
             onPasteText={(text) => attachPaste(cardId, text)}
             onAttach={(items) => attachReplyImages(cardId, items)}

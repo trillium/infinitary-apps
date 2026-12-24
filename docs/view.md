@@ -314,7 +314,7 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 ## The command door on a controlling Mac
 
 A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
-Its `window` verbs for this computer run in this window's main process; every other verb goes to the first mate over the connection as the captain at this computer.
+Its window runs for this computer, `window` verbs' and `card open --newest`'s, run in this window's main process; every other request goes to the first mate over the connection as the captain at this computer.
 
 ## What the window asks
 
@@ -344,6 +344,7 @@ Design every captain control to work from a view without waiting for a prompt or
   The Cursorless hats row (`inf:settings:hats:get` and `:set`, and its push `inf:settings:hats`) is asked there too (`hats-settings`), of a first mate that lists the change; of one without it the window says to update it there and sends nothing (`docs/hats.md`).
   So are the requests of its type-at-cursor switch (`inf:settings:type-at-cursor:get` and `:set`, `hats-type-at-cursor`), with the same answer from a first mate without the change.
   So are Cursorless's word separators (`inf:settings:cursorless-engine:get` and `:set`, and its push), of a first mate that lists `cursorless-engine-settings`, with the same words to update there.
+  So is Settings → Keyboard → Line enders (`inf:settings:line-enders:get` and `:set`, and its push), of a first mate that lists `line-enders-settings`; a window on one without it sends on no line ender (`docs/composer.md`, "Line enders").
   Whatever started the first mate, a view asks every other request (`docs/connection.md`, "Requests").
 
 Only the pushes a view shows reach the window (`VIEW_PUSHES`): the feed's events, the cards and their threads, quota, model names, the task board, a sign-in's steps, the sign-ins where projects live, integrations, Diagnostics, and the first mate's computers and phones with their addresses, nearby computers, sign-ins, presence and resources.

@@ -4,6 +4,7 @@ import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
+import { lineEnderLines } from "./lineEnders";
 import {
   type Appearance,
   type CrewLabels,
@@ -17,11 +18,13 @@ import {
 } from "./preferences";
 import {
   buildContentsValue,
+  cardBackValue,
   choiceLeavesAtOnceValue,
   crewFinishesDeclaredValue,
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,
+  fastPathPressesValue,
   newOpensCardsValue,
   sendOpensConversationValue,
   sideBySideValue,
@@ -47,6 +50,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
  */
 export const appearanceLines = {
   ...hatsLines,
+  ...lineEnderLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",
@@ -157,6 +161,20 @@ export const appearanceLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `choices ${v.on ? "move to the next card at once" : "wait on their card"}`,
   },
+  "card-back": {
+    fields: ["cardBack"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Go back to the last card you used, when asked: on (the default) lets the window command cards.back, its key and the spoken words card back show the last card the captain pressed, replied on or opened in this window, one card earlier each time; off refuses that command. It changes only how this window moves between cards, never any card's answer.",
+    toRequest: (v, current) => [{ ...(current as Appearance), cardBack: v.on }],
+    readValue: cardBackValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `going back to the last card used ${v.on ? "on" : "off"}`,
+  },
   "crew-finishes-declared": {
     fields: ["crewFinishesDeclared"],
     area: "general",
@@ -198,6 +216,20 @@ export const appearanceLines = {
     readValue: sendOpensConversationValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `sending ${v.on ? "opens the conversation" : "leaves the conversation closed"}`,
+  },
+  "fast-path-presses": {
+    fields: ["fastPathPresses"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Fast path presses, when asked: on (the default) draws a Fast path press on a task's record, its Tasks row and its board tile, which puts the task's waiting heavy runs first in each computer's line; off hides those presses and keeps the first mate's priority 0 and every task's priority as they are.",
+    toRequest: (v, current) => [{ ...(current as Appearance), fastPathPresses: v.on }],
+    readValue: fastPathPressesValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

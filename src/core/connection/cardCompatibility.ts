@@ -62,6 +62,8 @@ export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** Going back to the last card used, in the look (`card-back.md`). */
+export const CARD_BACK = contractChange("card-back");
 /** The app finishing what a crewmate declared, in the look (`crew-finishes-declared.md`). */
 export const CREW_FINISHES_DECLARED = contractChange("crew-finishes-declared");
 /** The list of what a build adds, in the look (`build-contents.md`). */
@@ -72,6 +74,8 @@ export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation")
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 /** The card cursor under Cursorless, in the look (`cursorless-card-cursor.md`). */
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
+/** The Fast path presses on a task's record, rows and tiles, in the look (`fast-path-presses.md`). */
+export const FAST_PATH_PRESSES = contractChange("fast-path-presses");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */

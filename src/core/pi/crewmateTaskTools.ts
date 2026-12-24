@@ -422,7 +422,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       ready_for_review: Type.Optional(
         Type.Boolean({
           description:
-            "True when your committed version is ready for its independent review and you name no stop, wait, check_back or open question: the app starts the review as the captain's Review carefully does, and the first mate is not woken for it. Without it the first mate is woken as before.",
+            "True when your committed version is ready for its independent review and you name no stop, wait, check_back or open question: the app starts the review without waking the first mate.",
         }),
       ),
       captain_words_from: Type.Optional(

@@ -145,6 +145,14 @@ Turned off, your first mate and the crewmate are woken as before and ask for the
   A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
   Turned off, your last two messages and the replies show only above the message box.
 
+### Fast path buttons
+
+**Fast path buttons** is on by default.
+It shows **Fast path** beside Pin on a task's record, on its row in Tasks and in its board tile's menu, for work that is open or running.
+Fast path sets the task to Urgent, so its waiting heavy runs start ahead of every other run in each computer's line; a run that is already going is never stopped, and a run still waits for room and for memory pressure to ease.
+**Leave fast path** puts back the priority the task had.
+Turned off, the buttons are hidden and every task's priority stays as it is.
+
 ### Fonts
 
 Infinitary has three fonts you can choose:

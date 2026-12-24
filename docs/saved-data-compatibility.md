@@ -612,6 +612,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Going back to the last card used
+
+Going back to the last card used (`docs/keyboard.md`, "Going back to a card") is the `card-back` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `cardBack` only for a view whose hello lists the `card-back` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+The cards used are never saved.
+
 ## The app finishing what a crewmate declared
 
 The app finishing a crewmate's standing show_merge_card call and starting the review a builder's report declared ready (`docs/delivery-rigor.md`, "A standing merge card call") is the `crew-finishes-declared` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
@@ -629,6 +635,11 @@ A build's name is no saved format: profiles are told apart by their migration an
 A message sent from the main message box opening the conversation (`docs/composer.md`, "The conversation") is the `send-opens-conversation` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and opens nothing.
 The appearance it hands a view carries `sendOpensConversation` only for a view whose hello lists the `send-opens-conversation` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Fast path buttons
+
+The Fast path buttons (`docs/task-graph.md`, "Priority") are the `fast-path-presses` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws no button.
+The appearance it hands a view carries `fastPathPresses` only for a view whose hello lists the `fast-path-presses` change (`unreadLook`).
+A press writes a task's priority and a history line with `data.fastPath`, `from` and `panel`; an older build keeps those fields in the history and ignores them, and reads the priority as it reads any other.
 ## Line height for hats
 
 Spacing the window's lines apart while Cursorless hats show (`docs/hats.md`, "Line height for hats") is the `hats-line-height` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps its own spacing.
@@ -640,6 +651,10 @@ The appearance it hands a view carries `hatsLineHeight` only for a view whose he
 Whether a Cursorless take or pre or post on a card body's words starts the card's visual mode or cursor (`docs/hats.md`, "Cursorless on the card cursor") is the `cursorless-card-cursor` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build never meets it.
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
+
+## Line enders
+
+The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.
 
 ## Task keys
 

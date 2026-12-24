@@ -24,7 +24,7 @@ A command waits for the pages' next read and holds later reads until it ends; a 
 ## Talon's side
 
 `talon/` holds the Talon files for Infinitary, which a person copies into a folder of their Talon user folder, such as `~/.talon/user/infinitary/`; the app puts nothing in Talon.
-They need Talon's community command client and cursorless-talon, as Cursorless in VS Code does, and change nothing in either.
+Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinitary_cursorless.py` also needs Talon's community command client and cursorless-talon, as Cursorless in VS Code does; they change nothing in either.
 
 - `talon/infinitary_app.py` declares the app `infinitary` once, and every Talon file for Infinitary matches `app: infinitary`.
   On a Mac it matches the release id `com.getinfinitary.infinitary` and the dev id `com.getinfinitary.infinitary.dev` that local and fork builds keep; on Windows `Infinitary.exe` and on Linux `infinitary`, the executable names the Windows and Linux packages give.
@@ -32,7 +32,16 @@ They need Talon's community command client and cursorless-talon, as Cursorless i
 - `talon/infinitary_cursorless.py` turns on the tags `user.cursorless` and `user.command_client` while Infinitary's window is in front and names the folder `infinitary-command-server`, as cursorless-talon's and the command client's own files do for VS Code.
   Every Cursorless command Talon knows, such as "take air", "chuck air" and "follow air", then goes to the Infinitary window in front.
 
+- `talon/infinitary_card_back.talon` adds the words "card back" ("Going back to a card" below).
+
 The folder's name is written twice, in that file and as `COMMAND_SERVER_NAME` in `commandServerIo.ts`, and the two change together.
+
+### Going back to a card
+
+Saying "card back" shows the last card the person used, and saying it again shows the one used before it (`docs/keyboard.md`, "Going back to a card").
+The words press the default key of `cards.back`, ⌥⌘B, so they need `talon/infinitary_app.py` and neither Cursorless nor the command server, and a person who changes that key changes it in the file too.
+The file matches a Mac only; on Linux and Windows the same command answers Ctrl+Alt+B.
+`tests/talon-card-back.test.ts` holds that the key in the file, as a Mac reports it, runs the command.
 
 ## What it answers
 

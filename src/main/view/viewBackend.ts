@@ -144,6 +144,8 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
 /** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
 const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
+/** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
+const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -233,6 +235,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:settings:hats",
   "inf:settings:cursorless-cheatsheet",
   "inf:settings:cursorless-engine",
+  "inf:settings:line-enders",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",
@@ -246,6 +249,10 @@ const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
 // Word separators beside the hats row (`cursorless-engine-settings.md`).
 const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
+);
+
+const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
 );
 
 /** A panel being built shows only in a window on the first mate's own computer. */
@@ -1024,6 +1031,11 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
     )
       throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
+    if (
+      LINE_ENDERS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)
+    )
+      throw new Error(m.viewLineEndersUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

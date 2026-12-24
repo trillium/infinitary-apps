@@ -62,6 +62,11 @@ import {
 } from "@shared/keptFiles";
 import { readSavedKeymap, type SavedKeymap, type SavedKeymapRead } from "@shared/keymap";
 import {
+  DEFAULT_LINE_ENDERS,
+  type LineEnderSettings,
+  lineEnderSettingsSchema,
+} from "@shared/lineEnders";
+import {
   DEFAULT_LIVE_VOICE,
   EARLIER_GPT_LIVE_MODEL,
   GPT_LIVE_MODEL,
@@ -812,11 +817,13 @@ export class SettingsStore {
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("card-back") === false ? { cardBack: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
+      ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -855,7 +862,8 @@ export class SettingsStore {
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
    * while off, as "N new" opening cards is `new-opens-cards`, a choice
-   * leaving at once `choice-leaves-at-once`, the list of what a build
+   * leaving at once `choice-leaves-at-once`, going back to the last card
+   * used `card-back`, the list of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
    * `crew-finishes-declared`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
@@ -901,11 +909,13 @@ export class SettingsStore {
       sideBySideViews,
       newOpensCards,
       choiceLeavesAtOnce,
+      cardBack,
       buildContents,
       crewFinishesDeclared,
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
+      fastPathPresses,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -947,6 +957,8 @@ export class SettingsStore {
     else this.remove("new-opens-cards");
     if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
     else this.remove("choice-leaves-at-once");
+    if (cardBack === false) this.set("card-back", false);
+    else this.remove("card-back");
     if (buildContents === false) this.set("build-contents", false);
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);
@@ -957,6 +969,8 @@ export class SettingsStore {
     else this.remove("hats-line-height");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
+    if (fastPathPresses === false) this.set("fast-path-presses", false);
+    else this.remove("fast-path-presses");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");
@@ -1192,6 +1206,16 @@ export class SettingsStore {
 
   setCursorlessEngine(setting: CursorlessEngineSettings): void {
     this.set("cursorlessEngine", setting);
+  }
+
+  /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */
+  getLineEnders(): LineEnderSettings {
+    const parsed = lineEnderSettingsSchema.safeParse(this.get("lineEnders"));
+    return parsed.success ? parsed.data : { ...DEFAULT_LINE_ENDERS };
+  }
+
+  setLineEnders(setting: LineEnderSettings): void {
+    this.set("lineEnders", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {
@@ -1562,6 +1586,15 @@ export class SettingsStore {
 
   setWordsActLikeClicks(enabled: boolean): void {
     this.set("words-act-like-clicks", enabled);
+  }
+
+  /** Whether tool calls and commands show on the live feed (docs/tool-activity.md): default on. */
+  getToolActivity(): boolean {
+    return this.get("tool-activity") !== false;
+  }
+
+  setToolActivity(enabled: boolean): void {
+    this.set("tool-activity", enabled);
   }
 
   /** Notifications when the window is not front (P2): default on. */

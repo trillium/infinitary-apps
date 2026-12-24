@@ -101,6 +101,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.previous`, Show the previous card | window, run by the shell page | ⇧⌘[ (`[` or `{` with Shift) |
 | `cards.next`, Show the next card | window, run by the shell page | ⇧⌘] (`]` or `}` with Shift) |
 | `cards.next-new`, Show the next new card | window, run by the shell page | ⌥⇧⌘] (`]` or `}` with ⌥ and Shift; unread, new and jump find it too) |
+| `cards.back`, Go back to the last card you used | window, run by the shell page | ⌥⌘B (back, previous, last, history, return and undo find it too); "Going back to a card" |
 | `cards.view`, Switch between the card stack and the card list | window, run by the shell page | ⇧⌘U |
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
@@ -137,6 +138,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `task.move-computer`, Move the task to another computer | window, run by the shell page | none: chosen by name (computer, Mac, machine, device and record find it too); presses the shown record's Move to a computer, which opens its picker |
 | `task.switch-model`, Switch the task's model | window, run by the shell page | none: chosen by name (model, switch, Difficulty and level find it too); presses the shown record's Model value, which opens its model menu |
 | `task.close-done`, Close the task as done | window, run by the shell page | none: chosen by name (done, finish, complete, close and record find it too); presses the shown record's Close as done, which opens its one confirm with focus on Cancel |
+| `task.fast-path`, Fast path or leave fast path for the task | window, run by the shell page | `⌘⌥⇧F`; presses the shown record's Fast path, which writes priority 0 as the captain's own, or its Leave fast path, which puts back the priority the task had; refused while the record is closed or Settings, Appearance, Fast path buttons is off |
 | `task.edit-tags`, Edit the task's tags | window, run by the shell page | none: chosen by name (tags, label, category and record find it too); on the shown card or any of a task's tabs, opens its record's Info tab and presses Edit tags there, which opens the menu of its project's tags with focus on the first |
 | `settings.open`, Open Settings | window, run by the shell page | ⌘, |
 | `settings.keyboard`, Open Keyboard settings | window, run by the shell page | none: chosen by name, or Keyboard Settings… in the app menu |
@@ -190,7 +192,7 @@ These keys are not commands and keep their own owners:
 - Tab and Shift+Tab, which move focus the platform's way;
 - the Mac's own editing keys (Cmd+C, Option+Delete, Ctrl+A, ...);
 - the dictation key, a lone right-hand modifier with its own tap-or-hold rules, which leave a shortcut held with right ⌘ or right ⌃ to that shortcut (`dictationKey.ts`; `docs/composer.md`, "Voice"; Settings → General → Dictation);
-- Escape, which closes the one topmost thing that is open (`App.tsx`; a part full screen before the card under it; the find field in the shown card's head before the card, "Finding in the shown card"; on the task board, in its own page, a move that asks before its Find's words, and its Find's words before the board; in the Tasks search, its words before the search; the top bar's open project row before anything else, wherever focus is, and inside the row its menu before the row; a maximized card restores before a record or a panel's card hides, "Cards and frames"; the conversation closes, and a card one of its tiles opened goes back to it, `docs/renderer.md`, "The center views"), and the keys a menu, the picture viewer (a demo's play control and seek slider included), the file viewer (its pages, zoom, play control and seek slider), a slider or a card's own controls use inside themselves; in a card's body, an Escape nothing there used leaves the body for its card ("Cards and frames");
+- Escape, which first ends a line ender's wait and does nothing else (`docs/composer.md`, "Line enders"), and otherwise closes the one topmost thing that is open (`App.tsx`; a part full screen before the card under it; the find field in the shown card's head before the card, "Finding in the shown card"; on the task board, in its own page, a move that asks before its Find's words, and its Find's words before the board; in the Tasks search, its words before the search; the top bar's open project row before anything else, wherever focus is, and inside the row its menu before the row; a maximized card restores before a record or a panel's card hides, "Cards and frames"; the conversation closes, and a card one of its tiles opened goes back to it, `docs/renderer.md`, "The center views"), and the keys a menu, the picture viewer (a demo's play control and seek slider included), the file viewer (its pages, zoom, play control and seek slider), a slider or a card's own controls use inside themselves; in a card's body, an Escape nothing there used leaves the body for its card ("Cards and frames");
 - the arrows, Home and End in a list or Settings' tabs ("Lists and Settings"), which belong to the list that has focus.
 
 ## A panel's commands
@@ -728,6 +730,30 @@ On the iPhone and iPad the footer's count is the same stepper, drawn by the phon
 The Android app draws the same stepper (`CardAnswers.kt`, `docs/android.md` "Home"), with Ctrl+J and Ctrl+Shift+J, or the Meta key in their place, from a hardware keyboard.
 The phone asks through its card page's `question` (`ios/Infinitary/CardRuntime/cardHost.ts`), and the card's one scroller brings the question's box into view, as it does a body's own Enter or Shift+Enter.
 A question's radio and checkbox options are not typing ("Keys used when not typing"), so a digit there would reach a person's own bare digit key; the bridge takes the digit first when it names one of the question's options, and the body's key is then its own, while a digit past the last option still reaches the person's key.
+
+## Going back to a card
+
+`cards.back` shows the last card the person used in this window, and each further press from there shows the card used before it.
+A card is used when they open it (its row in the list, Go to a card, a tile, a link, or their first mate or a connected program showing it), press a choice, Done or its minus, snooze it, pick an answer on it, write in its reply field or queue a note there, or send a reply.
+A card only paged past is never used, and neither is one that Put every card aside took away with the rest of the stack.
+With the views side by side, moving the keyboard to the card's column opens nothing, so it is no use of the card showing there; pressing the card's row in the list's column is one.
+
+- An open card comes up live with the keyboard's focus.
+- A card put aside or snoozed comes back to the stack first, as Go to a card brings it.
+- A closed card opens read-only, and hiding it returns to the open card it came up over.
+  The next step gives its place on the stack to the card it shows.
+- A choice still being sent is waited for, so its card opens with the answer, or live again when the choice was refused; if the window moved to something else meanwhile, it stays there.
+- A card that is neither open nor kept as a closed one is passed over.
+
+It works from Settings, the list and the conversation too, where no card is on screen, so the first step is the last card used.
+Using a card, one gone back to included, makes it the newest again.
+With nothing earlier the command is refused with "No earlier card to go back to".
+Settings, Appearance, "Go back to the last card you used" turns the command off; it is on by default (`cardBack`, `docs/saved-data-compatibility.md`).
+
+`src/renderer/src/app/cardBack.ts` keeps the list: 50 card ids at most, in the window's memory, so a reload starts empty and each window has its own.
+It watches the store (`followUsedCards`) and hears each press from `noteCardPress`, so no door that opens a card reports to it but one: a row in the list's column (`noteRowOpened`), whose press only moves the keyboard to the card already showing beside it.
+The key is a letter because a Mac reports ⌥ held with a bracket as the quote it types, which no chord matches, while a letter falls back to its physical key (`letterOf` in `src/shared/keyboard.ts`).
+Task records, panels, Settings pages and the conversation are not in it, and there is no forward step.
 
 ## Finding in the shown card
 

@@ -1,3 +1,4 @@
+import { noteCardUsed } from "./cardBack";
 import { isHeldEntry, type StackState, stackOf } from "./stack";
 
 // The last-card fidget: when the captain's own press in this window takes the
@@ -16,6 +17,9 @@ const pressedAt = new Map<string, number>();
 export function noteCardPress(cardIds: readonly string[], now = Date.now()): void {
   for (const [id, at] of pressedAt) if (now - at > PRESS_COUNTS_MS) pressedAt.delete(id);
   for (const id of cardIds) pressedAt.set(id, now);
+  // Put every card aside names the whole stack, and is no use of any one card (./cardBack.ts).
+  const [pressed, ...others] = cardIds;
+  if (pressed !== undefined && others.length === 0) noteCardUsed(pressed);
 }
 
 /** This window's presses, for `clearedByPress`. */

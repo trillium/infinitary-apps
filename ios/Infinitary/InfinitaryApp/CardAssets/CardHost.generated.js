@@ -52678,6 +52678,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `escape, esc, close, back`;
   }
+  function commandCardsBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function commandCardsBackWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƀáçķ, þŕéṽîöûš, ļášţ, ĥîšţöŕý, ŕéţûŕñ, ûñðö ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮back, previous, last, history, return, undo‬`;
+    }
+    return `back, previous, last, history, return, undo`;
+  }
   function commandCardsChoice1() {
     switch (currentLanguage()) {
       case "ar":
@@ -60340,6 +60358,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮tags, tag, label, labels, category, kind, record, task‬`;
     }
     return `tags, tag, label, labels, category, kind, record, task`;
+  }
+  function commandTaskFastPath() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ öŕ ļéáṽé ƒášţ þáţĥ ƒöŕ ţĥé ţášķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path or leave fast path for the task‬`;
+    }
+    return `Fast path or leave fast path for the task`;
+  }
+  function commandTaskFastPathWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒášţ þáţĥ, ûŕĝéñţ, þŕîöŕîţý, ƒîŕšţ, ǫûéûé, ļîñé, ĥéáṽý ŕûñ, ţášķ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮fast path, urgent, priority, first, queue, line, heavy run, task‬`;
+    }
+    return `fast path, urgent, priority, first, queue, line, heavy run, task`;
   }
   function commandTaskMoveComputer() {
     switch (currentLanguage()) {
@@ -109267,6 +109303,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What's in this build`;
   }
+  function panelChangeCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -109949,6 +109994,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Dictation‬`;
     }
     return `Dictation`;
+  }
+  function panelChangeFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ ƀûţţöñš öñ ţášķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path buttons on tasks‬`;
+    }
+    return `Show Fast path buttons on tasks`;
   }
   function panelChangeFirstmateAccount() {
     switch (currentLanguage()) {
@@ -132203,6 +132257,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Calls are not in this build`;
   }
+  function refuseCardBackIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝöîñĝ ƀáçķ ţö ţĥé ļášţ çáŕð îš öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Going back to the last card is off in Settings, Appearance‬`;
+    }
+    return `Going back to the last card is off in Settings, Appearance`;
+  }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
       case "ar":
@@ -132432,6 +132495,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Every project is shown‬`;
     }
     return `Every project is shown`;
+  }
+  function refuseFastPathButtonsAreOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš áŕé öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons are off in Settings, Appearance‬`;
+    }
+    return `Fast path buttons are off in Settings, Appearance`;
   }
   function refuseFirstMateCannotControl() {
     switch (currentLanguage()) {
@@ -132756,6 +132828,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No card thread is read above its latest message‬`;
     }
     return `No card thread is read above its latest message`;
+  }
+  function refuseNoCardToGoBackTo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö éáŕļîéŕ çáŕð ţö ĝö ƀáçķ ţö ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No earlier card to go back to‬`;
+    }
+    return `No earlier card to go back to`;
   }
   function refuseNoCardsAreOpen() {
     switch (currentLanguage()) {
@@ -133735,6 +133816,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show the record of a task whose project has tags first‬`;
     }
     return `Show the record of a task whose project has tags first`;
+  }
+  function refuseShowAnOpenTasksRecordFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţĥé ŕéçöŕð öƒ áñ öþéñ öŕ áçţîṽé ţášķ ƒîŕšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show the record of an open or active task first‬`;
+    }
+    return `Show the record of an open or active task first`;
   }
   function refuseTabIsOnComputer(input2) {
     const computer = input2.computer;
@@ -145127,6 +145217,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a repository`;
   }
+  function settingsAppearanceCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function settingsAppearanceCardBackDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îţš ķéý šĥöŵš ţĥé ļášţ çáŕð ýöû þŕéššéð, ŕéþļîéð öñ öŕ öþéñéð îñ ţĥîš ŵîñðöŵ, áñð öñé çáŕð éáŕļîéŕ éáçĥ ţîɱé. Öƒƒ, ţĥé ķéý ðöéš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.‬`;
+    }
+    return `Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.`;
+  }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
       case "ar":
@@ -145929,6 +146037,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Crew animation not grouped‬`;
     }
     return `Crew animation not grouped`;
+  }
+  function settingsAppearanceFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons‬`;
+    }
+    return `Fast path buttons`;
+  }
+  function settingsAppearanceFastPathPressesDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ öñ á ţášķ'š ŕéçöŕð, îţš Ţášķš ŕöŵ áñð îţš ƀöáŕð ţîļé. Îţ šţáŕţš ţĥé ţášķ'š ŵáîţîñĝ ĥéáṽý ŕûñš ƒîŕšţ îñ éáçĥ çöɱþûţéŕ'š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.‬`;
+    }
+    return `Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.`;
   }
   function settingsAppearanceHeading() {
     switch (currentLanguage()) {
@@ -154776,33 +154902,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.`;
+        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac أو Linux.`;
       case "de":
-        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.`;
+        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac- oder Linux-App.`;
       case "es":
-        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.`;
+        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac o Linux.`;
       case "fr":
-        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.`;
+        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac ou Linux.`;
       case "ja":
-        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac または Linux アプリが必要です。`;
       case "ko":
-        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.`;
+        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 또는 Linux 앱이 필요합니다.`;
       case "pt-BR":
-        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac.`;
+        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac ou Linux.`;
       case "ru":
-        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.`;
+        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.`;
       case "vi":
-        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.`;
+        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac hoặc Linux.`;
       case "zh-Hans":
-        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 或 Linux 应用。`;
       case "zh-Hant":
-        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 或 Linux 應用程式。`;
       case "en-XA":
-        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç öŕ Ļîñûẋ áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.‬`;
+        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.‬`;
     }
-    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.`;
+    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;
@@ -193073,6 +193199,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮⌘ or ⌃‬`;
     }
     return `⌘ or ⌃`;
+  }
+  function settingsKeyboardLineEnderWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕ ŵöŕðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Line ender words‬`;
+    }
+    return `Line ender words`;
+  }
+  function settingsKeyboardLineEnderWordsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šîñĝļé ŵöŕðš, šéþáŕáţéð ƀý çöɱɱáš. Öñļý ţĥé ļášţ ŵöŕð öƒ á ɱéššáĝé çöûñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Single words, separated by commas. Only the last word of a message counts.‬`;
+    }
+    return `Single words, separated by commas. Only the last word of a message counts.`;
+  }
+  function settingsKeyboardLineEnders() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Line enders‬`;
+    }
+    return `Line enders`;
+  }
+  function settingsKeyboardLineEndersDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á ɱéššáĝé ƀöẋ éñðš ŵîţĥ öñé öƒ ţĥéšé ŵöŕðš, ţĥé ƀöẋ ţîñţš ƒöŕ á šéçöñð, ţĥé ŵöŕð îš ŕéɱöṽéð áñð ţĥé ŕéšţ îš šéñţ. Ķééþ ţýþîñĝ öŕ þŕéšš Éšçáþé ţö šţöþ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.‬`;
+    }
+    return `When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.`;
   }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
@@ -235711,6 +235873,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Taking over...`;
   }
+  function settingsToolActivityIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ţööļ çáļļ ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð çöññéçţéð þŕöĝŕáɱš ɱáķé, áñð éáçĥ çöɱɱáñð ŕûñ ţĥŕöûĝĥ Îñƒîñîţáŕý, šĥöŵš öñ á ļîṽé þáĝé ŵîţĥ ŵĥáţ ŕáñ áñð ŵĥáţ çáɱé ƀáçķ, ƒöŕ á šîðéçáŕ ðîšþļáý. Ţĥîš çöɱþûţéŕ áñð ýöûŕ öŵñ ðéṽîçéš öñ ýöûŕ ţáîļñéţ çáñ öþéñ îţ, áñð šéçŕéţš îñ îţ áŕé ĥîððéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.‬`;
+    }
+    return `Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.`;
+  }
+  function settingsToolActivityOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒ, ñöţĥîñĝ îš ķéþţ áñð ţĥé þáĝé ðöéš ñöţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off, nothing is kept and the page does not answer.‬`;
+    }
+    return `Off, nothing is kept and the page does not answer.`;
+  }
+  function settingsToolActivityPageConnecting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöññéçţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Connecting‬`;
+    }
+    return `Connecting`;
+  }
+  function settingsToolActivityPageCrew() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çŕéŵ ~~]`;
+      case "ar-XB":
+        return `‮crew‬`;
+    }
+    return `crew`;
+  }
+  function settingsToolActivityPageCut() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥáŕáçţéŕš ñöţ šĥöŵñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮characters not shown‬`;
+    }
+    return `characters not shown`;
+  }
+  function settingsToolActivityPageError() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮error‬`;
+    }
+    return `error`;
+  }
+  function settingsToolActivityPageFirstMate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮first mate‬`;
+    }
+    return `first mate`;
+  }
+  function settingsToolActivityPageLive() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîṽé ~~]`;
+      case "ar-XB":
+        return `‮Live‬`;
+    }
+    return `Live`;
+  }
+  function settingsToolActivityPageNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţĥîñĝ çáɱé ƀáçķ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing came back.‬`;
+    }
+    return `Nothing came back.`;
+  }
+  function settingsToolActivityPageOffline() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ ŕéáçĥéð; ţŕýîñĝ áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not reached; trying again‬`;
+    }
+    return `Not reached; trying again`;
+  }
+  function settingsToolActivityPageOk() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öķ ~]`;
+      case "ar-XB":
+        return `‮ok‬`;
+    }
+    return `ok`;
+  }
+  function settingsToolActivityPagePictures() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þîçţûŕéš ~~~]`;
+      case "ar-XB":
+        return `‮pictures‬`;
+    }
+    return `pictures`;
+  }
+  function settingsToolActivityPagePolling() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥéçķîñĝ éṽéŕý 2 šéçöñðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking every 2 seconds‬`;
+    }
+    return `Checking every 2 seconds`;
+  }
+  function settingsToolActivityPageRan() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáñ ~]`;
+      case "ar-XB":
+        return `‮Ran‬`;
+    }
+    return `Ran`;
+  }
+  function settingsToolActivityPageRecent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéçéñţ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Recent calls‬`;
+    }
+    return `Recent calls`;
+  }
+  function settingsToolActivityPageReturned() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéţûŕñéð ~~~]`;
+      case "ar-XB":
+        return `‮Returned‬`;
+    }
+    return `Returned`;
+  }
+  function settingsToolActivityPageTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls‬`;
+    }
+    return `Tool calls`;
+  }
+  function settingsToolActivityPageWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƒîŕšţ çáļļ. Éáçĥ Îñƒîñîţáŕý ţööļ çáļļ áñð çöɱɱáñð šĥöŵš ĥéŕé ŵĥéñ îţ éñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the first call. Each Infinitary tool call and command shows here when it ends.‬`;
+    }
+    return `Waiting for the first call. Each Infinitary tool call and command shows here when it ends.`;
+  }
+  function settingsToolActivityPageYou() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ~]`;
+      case "ar-XB":
+        return `‮you‬`;
+    }
+    return `you`;
+  }
+  function settingsToolActivityTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls on a display‬`;
+    }
+    return `Tool calls on a display`;
+  }
+  function settingsToolActivityToggle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show tool calls on a display‬`;
+    }
+    return `Show tool calls on a display`;
+  }
+  function settingsToolActivityWhere(input2) {
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé þáĝé îš /ļîṽé öñ þöŕţ ${port} öƒ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page is /live on port ‬${port}‮ of the first mate's computer.‬`;
+    }
+    return `The page is /live on port ${port} of the first mate's computer.`;
+  }
   function settingsTwoHomes() {
     switch (currentLanguage()) {
       case "ar":
@@ -262315,6 +262676,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `waiting for its batch`;
   }
+  function taskFastPathOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéáṽé ƒášţ þáţĥ ~~~~~]`;
+      case "ar-XB":
+        return `‮Leave fast path‬`;
+    }
+    return `Leave fast path`;
+  }
+  function taskFastPathOn() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ~~~]`;
+      case "ar-XB":
+        return `‮Fast path‬`;
+    }
+    return `Fast path`;
+  }
   function taskFilesListen() {
     switch (currentLanguage()) {
       case "ar":
@@ -277824,6 +278203,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `cannot be controlled from here`;
   }
+  function viewLineEndersUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš ļîñé éñðéŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its line enders from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its line enders from here.`;
+  }
   function viewModelCheckUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -282557,6 +282946,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCallToggleWords,
     commandCancel,
     commandCancelWords,
+    commandCardsBack,
+    commandCardsBackWords,
     commandCardsChoice1,
     commandCardsChoice1Words,
     commandCardsChoice2,
@@ -282793,6 +283184,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskCloseDoneWords,
     commandTaskEditTags,
     commandTaskEditTagsWords,
+    commandTaskFastPath,
+    commandTaskFastPathWords,
     commandTaskMoveComputer,
     commandTaskMoveComputerWords,
     commandTaskSwitchModel,
@@ -284224,6 +284617,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeBuildContents,
+    panelChangeCardBack,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
@@ -284247,6 +284641,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
@@ -284806,6 +285201,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
     refuseCallsAreNotInThisBuild,
+    refuseCardBackIsOff,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -284813,6 +285209,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
+    refuseFastPathButtonsAreOff,
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
@@ -284823,6 +285220,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
+    refuseNoCardToGoBackTo,
     refuseNoCardsAreOpen,
     refuseNoKeyForCommand,
     refuseNoMessageFieldFocused,
@@ -284853,6 +285251,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowAStartedTaskThatCanSwitchModel,
     refuseShowAStartedTasksRecordFirst,
     refuseShowATaggableTasksRecordFirst,
+    refuseShowAnOpenTasksRecordFirst,
     refuseTabIsOnComputer,
     refuseThatTabIsAlreadyShown,
     refuseThereIsNoOtherTabToGo,
@@ -285177,6 +285576,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAppearanceCardBack,
+    settingsAppearanceCardBackDescription,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -285203,6 +285604,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewModelNames,
     settingsAppearanceCrewModelNamesDescription,
     settingsAppearanceCrewNotGrouped,
+    settingsAppearanceFastPathPresses,
+    settingsAppearanceFastPathPressesDescription,
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
@@ -286570,6 +286973,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardKeysAnywhereCtrl,
     settingsKeyboardKeysAnywhereMac,
     settingsKeyboardKeysCommandMac,
+    settingsKeyboardLineEnderWords,
+    settingsKeyboardLineEnderWordsDescription,
+    settingsKeyboardLineEnders,
+    settingsKeyboardLineEndersDescription,
     settingsKeyboardNoKey,
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
@@ -287792,6 +288199,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTakeOverSay,
     settingsTakeOverSlept,
     settingsTakeOverTaking,
+    settingsToolActivityIntro,
+    settingsToolActivityOff,
+    settingsToolActivityPageConnecting,
+    settingsToolActivityPageCrew,
+    settingsToolActivityPageCut,
+    settingsToolActivityPageError,
+    settingsToolActivityPageFirstMate,
+    settingsToolActivityPageLive,
+    settingsToolActivityPageNothing,
+    settingsToolActivityPageOffline,
+    settingsToolActivityPageOk,
+    settingsToolActivityPagePictures,
+    settingsToolActivityPagePolling,
+    settingsToolActivityPageRan,
+    settingsToolActivityPageRecent,
+    settingsToolActivityPageReturned,
+    settingsToolActivityPageTitle,
+    settingsToolActivityPageWaiting,
+    settingsToolActivityPageYou,
+    settingsToolActivityTitle,
+    settingsToolActivityToggle,
+    settingsToolActivityWhere,
     settingsTwoHomes,
     settingsTwoHomesNamed,
     settingsTwoHomesStay,
@@ -288556,6 +288985,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedTaskClosed,
     taskChecksRequiredNotReported,
     taskChecksWaitingForBatch,
+    taskFastPathOff,
+    taskFastPathOn,
     taskFilesListen,
     taskFilesNone,
     taskFilesOpenPicture,
@@ -288987,6 +289418,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewHomeUpdateTryAgain,
     viewHomeUpdateWaitingFor,
     viewLineControlOff,
+    viewLineEndersUpdateThere,
     viewModelCheckUpdateThere,
     viewOwnListOutOfReach,
     viewOwnUpdatePastHome,
@@ -290332,6 +290764,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
+    "commandCardsBack": [],
+    "commandCardsBackWords": [],
     "commandCardsChoice1": [],
     "commandCardsChoice1Words": [],
     "commandCardsChoice2": [],
@@ -290568,6 +291002,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskCloseDoneWords": [],
     "commandTaskEditTags": [],
     "commandTaskEditTagsWords": [],
+    "commandTaskFastPath": [],
+    "commandTaskFastPathWords": [],
     "commandTaskMoveComputer": [],
     "commandTaskMoveComputerWords": [],
     "commandTaskSwitchModel": [],
@@ -291999,6 +292435,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeBuildContents": [],
+    "panelChangeCardBack": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
@@ -292022,6 +292459,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
@@ -292581,6 +293019,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
     "refuseCallsAreNotInThisBuild": [],
+    "refuseCardBackIsOff": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -292588,6 +293027,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
+    "refuseFastPathButtonsAreOff": [],
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],
@@ -292598,6 +293038,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
+    "refuseNoCardToGoBackTo": [],
     "refuseNoCardsAreOpen": [],
     "refuseNoKeyForCommand": [],
     "refuseNoMessageFieldFocused": [],
@@ -292628,6 +293069,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowAStartedTaskThatCanSwitchModel": [],
     "refuseShowAStartedTasksRecordFirst": [],
     "refuseShowATaggableTasksRecordFirst": [],
+    "refuseShowAnOpenTasksRecordFirst": [],
     "refuseTabIsOnComputer": ["computer", "tab"],
     "refuseThatTabIsAlreadyShown": [],
     "refuseThereIsNoOtherTabToGo": [],
@@ -292952,6 +293394,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAppearanceCardBack": [],
+    "settingsAppearanceCardBackDescription": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -292978,6 +293422,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewModelNames": [],
     "settingsAppearanceCrewModelNamesDescription": [],
     "settingsAppearanceCrewNotGrouped": [],
+    "settingsAppearanceFastPathPresses": [],
+    "settingsAppearanceFastPathPressesDescription": [],
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
@@ -294345,6 +294791,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardKeysAnywhereCtrl": [],
     "settingsKeyboardKeysAnywhereMac": [],
     "settingsKeyboardKeysCommandMac": [],
+    "settingsKeyboardLineEnderWords": [],
+    "settingsKeyboardLineEnderWordsDescription": [],
+    "settingsKeyboardLineEnders": [],
+    "settingsKeyboardLineEndersDescription": [],
     "settingsKeyboardNoKey": [],
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],
@@ -295567,6 +296017,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTakeOverSay": ["name", "when"],
     "settingsTakeOverSlept": ["name"],
     "settingsTakeOverTaking": [],
+    "settingsToolActivityIntro": [],
+    "settingsToolActivityOff": [],
+    "settingsToolActivityPageConnecting": [],
+    "settingsToolActivityPageCrew": [],
+    "settingsToolActivityPageCut": [],
+    "settingsToolActivityPageError": [],
+    "settingsToolActivityPageFirstMate": [],
+    "settingsToolActivityPageLive": [],
+    "settingsToolActivityPageNothing": [],
+    "settingsToolActivityPageOffline": [],
+    "settingsToolActivityPageOk": [],
+    "settingsToolActivityPagePictures": [],
+    "settingsToolActivityPagePolling": [],
+    "settingsToolActivityPageRan": [],
+    "settingsToolActivityPageRecent": [],
+    "settingsToolActivityPageReturned": [],
+    "settingsToolActivityPageTitle": [],
+    "settingsToolActivityPageWaiting": [],
+    "settingsToolActivityPageYou": [],
+    "settingsToolActivityTitle": [],
+    "settingsToolActivityToggle": [],
+    "settingsToolActivityWhere": ["port"],
     "settingsTwoHomes": [],
     "settingsTwoHomesNamed": ["other"],
     "settingsTwoHomesStay": ["name"],
@@ -296331,6 +296803,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedTaskClosed": [],
     "taskChecksRequiredNotReported": [],
     "taskChecksWaitingForBatch": [],
+    "taskFastPathOff": [],
+    "taskFastPathOn": [],
     "taskFilesListen": [],
     "taskFilesNone": [],
     "taskFilesOpenPicture": ["alt"],
@@ -296762,6 +297236,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewHomeUpdateTryAgain": [],
     "viewHomeUpdateWaitingFor": ["tasks"],
     "viewLineControlOff": [],
+    "viewLineEndersUpdateThere": ["mac"],
     "viewModelCheckUpdateThere": ["mac"],
     "viewOwnListOutOfReach": ["mac"],
     "viewOwnUpdatePastHome": ["version"],
@@ -305784,6 +306259,21 @@ ${FRAME_KEYBOARD_SCRIPT}
         { key: "}", meta: true, alt: true, shift: true }
       ]
     },
+    // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+    // the quote it types, which no chord matches, while a letter falls back to its physical key.
+    "cards.back": {
+      get label() {
+        return commandCardsBack();
+      },
+      get searchWords() {
+        return searchWords(commandCardsBackWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "b", meta: true, alt: true }]
+    },
     // The list view of the main stage (docs/renderer.md, "The list view"),
     // shared by every window; the key is the switch beside the pager's.
     "cards.view": {
@@ -306390,6 +306880,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [],
       get searchWords() {
         return searchWords(commandTaskEditTagsWords());
+      }
+    },
+    // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+    // "Priority"): presses the record's own button, so a task at Urgent goes
+    // back to the priority it had.
+    "task.fast-path": {
+      get label() {
+        return commandTaskFastPath();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "f", meta: true, alt: true, shift: true }],
+      get searchWords() {
+        return searchWords(commandTaskFastPathWords());
       }
     },
     "cards.show-browser": {
@@ -307383,6 +307889,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "hats-line-height": true,
+    "line-enders": [
+      "ruling",
+      "Line enders are the captain's own, in Settings → Keyboard, since they send messages"
+    ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
     "firstmate-model": true,
@@ -307439,6 +307949,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
     ],
+    "tool-activity": [
+      "consent",
+      "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's"
+    ],
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
@@ -307447,9 +307961,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     "side-by-side-views": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
+    "card-back": true,
     "build-contents": true,
     "crew-finishes-declared": true,
     "send-opens-conversation": true,
+    "fast-path-presses": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

@@ -265,8 +265,8 @@ export type ClaudeAuthBackendOptions = {
    */
   setupToken?: () => Promise<string | undefined>;
   /**
-   * The folder of setup-token files already on this computer. Set on macOS
-   * when the app is installed. Absent, a marker is unsigned rather than a
+   * The folder of setup-token files this computer adopts accounts from
+   * (`installedTokenFolder`). Absent, a marker is unsigned rather than a
    * subscription the client would read.
    */
   setupTokenDir?: string;

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fast-path-press",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "Put a task on the fast path",
+      "body": "Fast path, beside Pin on a task's record, on a Tasks row and in a board tile's menu, puts the task's waiting heavy runs ahead of every other run in each computer's line. It sets the task to Urgent, and Leave fast path puts back the priority it had. A run that is already going is never stopped, and a run still waits for room and for memory pressure to ease. Fast path or leave fast path for the task in command search, with ⌘⌥⇧F, presses the shown record's. Fast path buttons, in Settings under Appearance, hides the buttons and leaves the priorities as they are.",
+      "noPicture": "The buttons are small icons beside Pin on rows the reader already knows, and the settings page names them.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

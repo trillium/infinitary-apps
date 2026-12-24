@@ -40,7 +40,12 @@ export { plainWords, questionsOf };
 
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
-import { PROGRAM_USAGE, WINDOW_USAGE, windowProgramCommands } from "./windowProgramCommands";
+import {
+  CARD_OPEN_VERB,
+  PROGRAM_USAGE,
+  WINDOW_USAGE,
+  windowProgramCommands,
+} from "./windowProgramCommands";
 
 export { SKILL_TEXT };
 
@@ -360,8 +365,7 @@ function one(args: AxiArguments, what: string, usage: string): string {
 
 const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
 
-const CARD_USAGE =
-  "card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all] [--limit <n>] [--fields a,b] [--full] [--json]";
+const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
 
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];
@@ -425,9 +429,10 @@ function effectWords(effect: { target?: string } | undefined): Record<string, un
 async function card(args: AxiArguments, connection: CaptainConnection): Promise<string> {
   const verb = verbOf(
     args,
-    ["list", "show", "thread", "act", "reply", "close", "aside", "forward"],
+    ["list", "show", "thread", "act", "reply", "close", "aside", "forward", "open"],
     "card",
   );
+  forkCommands.cardOpenFlags(verb, args);
   const cards = await read<CardRow[]>(connection, "card", "inf:cards:list");
   const keys = keysOf(await boardOf(connection, "card"));
   if (args.flags["--all"] === true && verb !== "forward")
@@ -457,6 +462,7 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
   const placed = await read<CardPlaces>(connection, "card", "inf:cards:places");
   const places = new Map(placed.places.map((entry) => [entry.id, entry.place]));
   const key = (taskId: string) => keys.get(taskId) ?? taskId;
+  if (verb === "open") return forkCommands.cardOpen(args, connection, cards, places);
   if (verb === "list") {
     const asked = args.flags["--place"];
     if (asked !== undefined && !CARD_PLACE_NAMES.includes(asked as CardPlaceName))
@@ -470,14 +476,14 @@ async function card(args: AxiArguments, connection: CaptainConnection): Promise<
         title: one.title,
         from: cardFrom(one, keys),
         place: place ? cardPlaceLabel(place) : "",
-        age: one.createdAt ? new Date(one.createdAt).toISOString() : "",
+        created: one.createdAt ? new Date(one.createdAt).toISOString() : "",
       }));
     return printed(
       args,
       listed(
         "cards",
         rows,
-        ["id", "title", "from", "place"],
+        ["id", "title", "from", "place", "created"],
         args,
         // i18n-exempt: the command answers in English, as its usage line does
         asked === undefined ? "0 open cards; nothing waits on you" : `0 cards ${asked}`,
@@ -1567,7 +1573,7 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
     card: {
       usage: CARD_USAGE,
       description:
-        "Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back). A move on a row moves its automation card. A change is recorded as yours from this command.",
+        "Your open cards, and ended ones your stack still shows: list them with where each is (on your stack, inside an automation card, put aside, waiting or ended; --place picks one), show one as plain words with its place, buttons and questions, or read its thread; press a button with act (the app's own snooze button puts a card aside until --until 1h, tonight, tomorrow or a time; bare is 1 hour), naming the version card show printed with --version and answering its questions with --answer name=value (repeat it to tick several boxes, and give name= to leave a checkbox question unticked), reply in its thread, or close it; put it aside, or bring it forward to the front of your stack (--all brings every put-aside card back); or open the card created last in a screen's window with open --newest, bringing that window to the front (--on names the screen as window run does; the default is this computer's). A move on a row moves its automation card. A change is recorded as yours from this command.",
       flags: {
         ...LIST_FLAGS,
         ...SHOW_FLAGS,
@@ -1576,6 +1582,8 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         "--place": "value",
         "--all": "switch",
         "--until": "value",
+        "--newest": "switch",
+        "--on": "value",
       },
       run: card,
     },

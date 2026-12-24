@@ -22,4 +22,4 @@ The fork's added lines in connectionGuard.ts, taskBrowserOptions.ts and homeTask
 
 ## For the merge
 
-Keep.
+Keep. The relay's `utilityProcess.fork` in src/main/host/loopbackRelayProcess.ts goes straight to upstream's `stopsWithoutWaiting` (09559d22b), as upstream's main-thread waits check requires of every utility fork, so stopping the relay never holds the main thread on a Mac.

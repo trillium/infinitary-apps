@@ -1,0 +1,28 @@
+# Line enders send a dictated message
+
+- Status: kept (upstream has no line enders)
+- Commits: `d8f497f6c`
+- Upstream change: none
+- Present in the tree: `src/shared/lineEnders.ts` `src/shared/lineEnders.test.ts` `src/renderer/src/design/core/useLineEnder.ts` `src/renderer/src/design/core/dictated.ts` `src/renderer/src/app/lineEndersState.ts` `src/renderer/src/settings/LineEnderRows.tsx` `docs/composer.md` `tests/browser/line-ender-message.test.tsx` `tests/browser/line-ender-overlay.test.tsx` `tests/browser/line-ender-reply.test.tsx` `tests/browser/line-ender-crewmate.test.tsx` `tests/browser/line-ender-settings.test.tsx`
+
+## What
+
+A message box whose last word is a line ender (bravely, beverly, gravely, briefly or lap by default) is tinted for a second, then drops the word and sends the rest. It works in the first mate's box, the card layer's box, a card's reply and the Crewmate tab, on Mac and Linux desktop and in the web view. Settings → Keyboard → Line enders switches it and edits the words; it is on by default and saved as `settings.lineEnders`.
+
+## Why
+
+A person who dictates with another app, or by voice control, can send without reaching for the keyboard.
+
+## Where it lives
+
+src/shared/lineEnders.ts (the match and the catalog line), src/renderer/src/design/core/useLineEnder.ts (the wait), a small hook in src/renderer/src/design/core/ComposerField.tsx, src/core/storage/settingsStore.ts and the `inf:settings:line-enders` channels, src/renderer/src/settings/LineEnderRows.tsx, docs/composer.md, and the catalog words, English only (`.capabilities/english-only/messages.txt`).
+
+## Checked against upstream
+
+Upstream has nothing that sends a message on a spoken word.
+
+## For the merge
+
+Keep. Regenerate the phone contract, `docs/contract.json` and the compiled messages after the merge.
+Upstream edits to `ComposerField.tsx` must keep its `useLineEnder` calls: the change handler, composition end, Enter and the long paste.
+The `line-enders` Settings place in `src/shared/settingsPlaces.ts` must stay with its row.

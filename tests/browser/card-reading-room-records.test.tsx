@@ -1,6 +1,5 @@
-import type { Appearance, ShellPreferences } from "@shared/preferences";
 import { expect, test } from "vitest";
-import { page } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { inShown, stageAtRest } from "./stack";
@@ -25,6 +24,13 @@ const lineTop = () => {
 };
 
 /** `head` is the entry's own top row, which leaves with the bars; `actions` its buttons, which stay. */
+/** Maximizes the entry shown, as a person does once it is open. */
+async function maximize(): Promise<void> {
+  await stageAtRest();
+  await userEvent.click(inShown("[data-card-size-toggle]"));
+  await stageAtRest();
+}
+
 async function readsDownAndBack(head: string, actions: string): Promise<void> {
   await expect.poll(() => body().scrollHeight - body().clientHeight).toBeGreaterThan(900);
   await stageAtRest();
@@ -51,11 +57,6 @@ async function readsDownAndBack(head: string, actions: string): Promise<void> {
 test("a maximized past card and a task record give up their bars and take them back", async () => {
   const home = subscribed(await seededHome({ title: TITLE }));
   const bridge = fakeBridge(home);
-  const read = home["inf:settings:appearance:get"] as Appearance;
-  const appearance: Appearance = { ...read, defaultCardSize: "maximized" };
-  const prefs = home["inf:shell:preferences"] as ShellPreferences;
-  bridge.answer("inf:settings:appearance:get", () => appearance);
-  bridge.answer("inf:shell:preferences", () => ({ ...prefs, appearance }));
   bridge.answer("inf:window:control", { maximized: false });
   await page.viewport(1571, 985);
   await openWindow(bridge);
@@ -64,10 +65,12 @@ test("a maximized past card and a task record give up their bars and take them b
   // Section: the past card, whose footer buttons stay.
   useShellStore.getState().openPastCard("card-room-past");
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  await maximize();
   await readsDownAndBack("[data-past-strip]", "[data-past-action]");
 
   // Section: the task record.
   useShellStore.getState().openRecord("room-record");
   await expect.poll(() => inShown("[data-record-chrome]")).toBeTruthy();
+  await maximize();
   await readsDownAndBack("[data-record-chrome]", "[data-record-footer]");
 });

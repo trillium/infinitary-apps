@@ -792,6 +792,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
   // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).
   const onCall = useCallStore((s) => s.state === "connecting" || s.state === "live");
+  const reading = `${cardId}:${card?.recordView ?? ""}`;
+  // Drawn once is enough: a task record maximized after it opened never reports a drawing at its new width.
+  const drawnReading = useRef<string | null>(null);
+  if (shownReady && stage.revealed) drawnReading.current = reading;
   useReadingRoom(shellRef, {
     on:
       cardsRoom &&
@@ -801,8 +805,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       !card.panelCard &&
       !card.browserTaskId &&
       !card.crewmateTaskId,
-    card: `${cardId}:${card?.recordView ?? ""}`,
-    ready: shownReady && stage.revealed,
+    card: reading,
+    ready: drawnReading.current === reading,
     hold: finding || actionError !== undefined || onCall,
     settle: presentation.cancelGeometry,
   });

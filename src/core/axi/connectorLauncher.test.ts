@@ -695,7 +695,7 @@ describe("infinitary-axi mcp --as <name>", () => {
       closeDoor();
       await connection.close();
       core.dispose();
-      await catalogRefreshesSettled();
+      await (await import("../pi/modelRuntime")).catalogRefreshesSettled();
       await boot();
       // Listens failed while the door was closed, each waiting twice as long as
       // the last, up to a minute.

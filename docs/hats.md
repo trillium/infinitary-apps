@@ -152,6 +152,17 @@ and a view without the change `hats-empty-box-answers` is neither sent them nor 
 
 A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 
+## Following a scroll
+
+The overlay is one layer over the whole window, so a hat is drawn at the window point where its letter was measured, and a scan comes only a moment after a scroll.
+Between scans each hat moves with its word instead (`src/renderer/src/hats/hatsFollow.ts`): when a round measures a hat it notes what the word moves with, the element its text is in, a text box together with that box's own scroll, or a card's or panel's frame, and where that was.
+On every scroll anywhere in the window, in the scroll's own frame, the overlay moves each drawn hat by how far that moved since the measure, and hides a hat whose letter's middle left the window or a box that cuts its word, such as the pane it scrolled out of or the text box it scrolled past.
+A header that sticks while the words under it scroll keeps its hats where they are, since its text did not move.
+The hats keep their letters through the move, so hat mode's frozen hats and the hats of a running Talon command move too, and a key still names the word it named.
+The scan that follows gives hats to the words that came into view and draws every kept hat where the move already had it.
+A scroll inside a panel's own page happens in another document, which the window cannot read, so those hats follow the page's `hats-moved` message ("Cards and panels"); a card's page grows to its words, so scrolling a card scrolls the window and its hats move at once.
+A word scrolled under a header that sticks inside the same pane keeps its hat over the header until the next scan, which tests what covers each word.
+
 ## Where hats are left out
 
 Settings is for picking, not reading, so a hat there sits only over what a person can press or pick: a tab, a button, a link, a summary that opens a section, and a label that names a control, such as a theme tile, a hat color's box or a card size.
@@ -676,6 +687,7 @@ a new hat mode starts without the mark,
 Escape leaves at once,
 and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
+`tests/browser/hats-follow-scroll.test.tsx` runs the overlay over a scrolling column with a header that sticks, a stand-in card's frame and a text box, with the rounds held: after a scroll each hat sits over its word as before it, a hat whose word left the column or the box hides, the header keeps its hat, the next scan draws each kept hat where it already was, and in hat mode a moved hat's keys still take its word.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.

@@ -9,7 +9,7 @@ import {
 import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
@@ -23,6 +23,7 @@ import {
   readFrameLines,
   unspaceFramePages,
 } from "./hatFrames";
+import { hatPinner, hatShifts } from "./hatsFollow";
 import { type LineSpacing, spaceLinesForHats } from "./hatsLineHeight";
 import {
   clearHatNotice,
@@ -34,7 +35,7 @@ import {
   setTaking,
   useHats,
 } from "./hatsState";
-import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
+import { elementAt, type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -79,6 +80,37 @@ export function HatsOverlay() {
   const spacing = useRef<LineSpacing | null>(null);
   /** Whether the spacing ended since the last round, which moved the lines as a change of it does. */
   const unspaced = useRef(false);
+  const layer = useRef<HTMLDivElement>(null);
+  /** The hats the layer draws, in the order of its hat elements. */
+  const drawn = useRef<PlacedHat[]>([]);
+
+  // A scroll moves the words at once and the next round only a moment later,
+  // so each drawn hat moves with its word in the scroll's own frame
+  // (hatsFollow.ts). The styles are set here, not rendered: a scroll sends an
+  // event every frame, and a render of every hat each frame would cost more
+  // than the move. Held hats follow too, in hat mode and while a command holds
+  // the rounds, since a move keeps every hat's letter.
+  const follow = useCallback(() => {
+    const elements = layer.current?.querySelectorAll<HTMLElement>(":scope > [data-hat]");
+    if (!elements) return;
+    hatShifts(drawn.current).forEach((shift, at) => {
+      const element = elements[at];
+      if (!element) return;
+      const moved = shift !== null && (shift.x !== 0 || shift.y !== 0);
+      element.style.translate = moved ? `${shift.x}px ${shift.y}px` : "";
+      element.style.visibility = shift?.shown === false ? "hidden" : "";
+    });
+  }, []);
+  // A round's hats were measured before they render, and a scroll may come between.
+  useLayoutEffect(() => {
+    drawn.current = hats;
+    follow();
+  }, [hats, follow]);
+  useEffect(() => {
+    if (!active) return;
+    window.addEventListener("scroll", follow, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", follow, { capture: true });
+  }, [active, follow]);
 
   // The spacing has an effect of its own, declared before the scan's so it is
   // in place for the scan's first round: hat mode and the hat settings re-run
@@ -126,7 +158,14 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
-        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
+        const found = placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at, interim);
+        const pin = hatPinner();
+        for (const hat of found.placed) {
+          const { field } = hat.line;
+          const element = field ?? elementAt(hat.line, hat.from);
+          if (element) pin(hat, element, field ? { field } : {});
+        }
+        return found;
       } finally {
         scan.release();
       }
@@ -353,6 +392,7 @@ export function HatsOverlay() {
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div
+      ref={layer}
       className="hats-overlay"
       data-hats-overlay=""
       data-hats-frozen={taking && frozenShown ? "" : undefined}

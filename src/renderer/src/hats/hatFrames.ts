@@ -2,6 +2,7 @@ import { isCodeLanguage } from "@shared/codeLanguages";
 import type { EmptyBoxMode } from "@shared/hats";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
+import { hatPinner } from "./hatsFollow";
 import { type HatLine, shownBox } from "./hatTargets";
 
 /**
@@ -158,6 +159,7 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
       const rect = frame.getBoundingClientRect();
       // A point from the page is only a claim: a hat is drawn only where the frame shows, whatever the page answers.
       const shown = shownBox(frame);
+      const pin = hatPinner();
       const out: PlacedHat[] = [];
       ask.hats.forEach(({ hat, line }, at) => {
         const point = points?.[at];
@@ -166,7 +168,10 @@ export async function placeFramedHats(framed: FramedHat[]): Promise<PlacedHat[]>
         const y = rect.top + point[1] * line.inFrame.scale;
         if (x < shown.left || x > shown.right || y < shown.top - line.fontPx || y > shown.bottom)
           return;
-        out.push(placedHat(hat, line, x, y, line.fontPx));
+        const placed = placedHat(hat, line, x, y, line.fontPx);
+        // The frame's box as the points were placed against it: the window's scrolls move the frame, and its hats with it.
+        pin(placed, frame, { box: rect });
+        out.push(placed);
       });
       return out;
     }),

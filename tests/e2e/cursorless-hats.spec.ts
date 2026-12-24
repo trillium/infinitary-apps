@@ -166,7 +166,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
       // FORK-909: hat stability starts at Greedy, as the captain likes it; the scroll step below is about
-      // VS Code's Balanced, under which a word keeps its hat, so it is picked here.
+      // VS Code's Balanced, under which a word keeps its hat, so it is picked here and Greedy comes back after it.
       const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
       await expect(stability).toHaveValue("greedy");
       await stability.selectOption("balanced");
@@ -231,6 +231,23 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       expect(kept.length).toBeGreaterThan(2);
       for (const word of kept) expect(after[word], word).toBe(before[word]);
       await promptInput(page).fill("alpha beta gamma");
+    });
+
+    await test.step("pick Greedy hat stability again, the default the rest of this journey runs under", async () => {
+      // Under Balanced a word elsewhere in the window keeps a hat it had, such as "quick" in the
+      // Cursorless panel's "quick fix", so the rarer-letter step below ranks the message's words
+      // from the caret only under Greedy, as Cursorless's hat assignment page describes.
+      await pressWindowKey(app, "k", ["meta"]);
+      const search = commandSearch(page);
+      await search.field.fill("keyboard");
+      await pressWindowKey(app, "Enter");
+      const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
+      await expect(stability).toHaveValue("balanced");
+      await stability.selectOption("greedy");
+      await expect(stability).toHaveValue("greedy");
+      await pressWindowKey(app, "Escape");
+      await expect(promptInput(page)).toBeVisible();
+      await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
     await test.step("a grey hat is named by its character alone", async () => {

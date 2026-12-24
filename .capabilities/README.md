@@ -119,6 +119,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
 | [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
+| [The fork's served text stays under the prompt budgets](served-text-under-budget.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
 | [The app counts its own GitHub calls](github-call-count.md) | kept | none |
 | [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |

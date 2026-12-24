@@ -111,6 +111,8 @@ struct PhoneDailyLockView: View {
         .multilineTextAlignment(.center)
         .padding(PhoneTheme.space5)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // The stage only hands the scene up; without this the cover has no crew drawn on it.
+        .phoneSceneBackdrop()
         .background(PhoneTheme.background)
     }
 }

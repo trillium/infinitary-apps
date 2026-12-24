@@ -44,6 +44,7 @@ import {
   referenceAtTarget,
   runOnTarget,
 } from "./hatActionMap";
+import { hatsView } from "./hatsState";
 import { type HatTarget, hatTarget } from "./hatTarget";
 import {
   edgeIn,

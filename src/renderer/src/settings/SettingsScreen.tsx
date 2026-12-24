@@ -11,6 +11,7 @@ import { sectionWaitsForUpdate, showsSection, updateThereWords } from "../device
 import type { SettingsSectionContribution } from "../plugins/contributions";
 import { FrameMount } from "../plugins/frames/FrameMount";
 import { orderSettingsSections, pluginHost, useContributions } from "../plugins/host";
+import { isWebViewPage } from "../webView/webViewPage";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { SettingsFindField } from "./SettingsFindField";
 import { SharingAsk } from "./SharingSection";
@@ -125,7 +126,12 @@ export function SettingsScreen() {
     useOfferedSections(useContributions(pluginHost.settingsSections)),
     thisMac,
   );
-  const phone = usePhoneWidth();
+  // Only a browser page through the web view takes the phone's layout. The
+  // Mac window is never narrower than SMALLEST_WINDOW, yet while a screenshot
+  // captures past its edge Chromium reads every max-width query as matching
+  // for a moment, and the list would then end the shown section with its
+  // state, such as an open project's page (docs/web-view.md, "A phone's width").
+  const phone = usePhoneWidth() && isWebViewPage();
   const touchOnly = useTouchOnly();
   const pageOpen = useShellStore((s) => s.settingsPage);
   const requestedSection = useShellStore((s) => s.settingsSection);

@@ -227,9 +227,9 @@ describe("check:changed after a rebase", () => {
 /**
  * Some Macs put a git guard before git on the search path that refuses a bare
  * whole-tree add unless GIT_ALLOW_BARE_ADD is set on that command, and
- * check:changed and test:repeats read the working copy's tree through one.
- * The stand-in refuses by that guard's rule, then runs the next git on the
- * search path.
+ * check:changed and test:repeats read the working copy's tree with such an
+ * add on a scratch index. The stand-in refuses by that guard's rule, then
+ * runs the next git on the search path.
  */
 const BARE_ADD_GUARD = `#!/bin/sh
 if [ "$1" = add ] && [ -z "$GIT_ALLOW_BARE_ADD" ]; then

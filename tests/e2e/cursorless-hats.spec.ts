@@ -265,6 +265,11 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       // Written from cursorless.org's "Hat assignment" page: the gray dot over the second letter, then the gray dot over
       // the first, then the first colored dot over the second letter. Which word wears which depends on the cursor.
       await promptInput(page).fill("qj qj qj");
+      // A word keeps the hat it already wore, and the Activity strip's "quiet" can wear the grey q from an earlier step,
+      // so the hats are hidden and shown again to allocate them from none.
+      await runCommand(app, page, ...TOGGLE);
+      await expect(hats(page)).toHaveCount(0);
+      await runCommand(app, page, ...TOGGLE);
       await expect
         .poll(async () =>
           (

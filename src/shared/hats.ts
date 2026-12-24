@@ -249,7 +249,7 @@ export const HAT_ACTION_KEYS: Record<HatAction, string> = {
   change: "g",
 };
 
-/** The actions that write words, and so work only in the message boxes. */
+/** The actions that write words, which `hatWrites` says which boxes they may write. */
 export const HAT_WRITING_ACTIONS: readonly HatAction[] = ["chuck", "change"];
 
 export function hatWrites(action: HatAction): boolean {

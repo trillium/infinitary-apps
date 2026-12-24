@@ -56,6 +56,15 @@ export function asTheVoice<T>(work: () => T): T {
   return asking.run({ kind: "voice" }, work);
 }
 
+/**
+ * Runs `work` as the core's own, asked by no one, even inside a request that
+ * started it: a timer or promise keeps the ask of the work that set it, so a
+ * read a service's press set going would otherwise read as that service.
+ */
+export function asTheCore<T>(work: () => T): T {
+  return asking.exit(work);
+}
+
 /** Whether the captain's command or a connected service asks now; a call's voice is not either. */
 export function askedFromTheCommand(): boolean {
   const now = asking.getStore();

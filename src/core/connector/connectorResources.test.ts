@@ -298,6 +298,24 @@ describe("resources", () => {
     ]);
   });
 
+  // The review of the resource watch: a push during a service's press sets a
+  // round going, and the round's read must not mark the buttons that
+  // service's grants hold back, or an unchanged card is told as changed.
+  it("tells nothing for a push made during a service's press when nothing changed", async () => {
+    const connector = await reader();
+    const listen = (waitMs: number) => connector.listen("reader", { session, waitMs });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://cards" });
+    await ask(connector, "resources/subscribe", { uri: "infinitary://card/card-ship" });
+    // The round the core set going at its start passes first, so the press's
+    // push starts a round of its own rather than joining that one.
+    expect((await listen(1000)).lines).toEqual([]);
+
+    connector.as("reader", () => connector.pushed("inf:cards"));
+    expect((await listen(1000)).lines).toEqual([]);
+    connector.pushed("inf:cards");
+    expect((await listen(1000)).lines).toEqual([]);
+  });
+
   // The review of the resource watch: a service paused in Settings hears
   // nothing, and once resumed it must hear what changed meanwhile, or it keeps
   // what it read before the pause.

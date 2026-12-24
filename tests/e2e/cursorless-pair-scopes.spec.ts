@@ -106,8 +106,12 @@ test("take round, curly, quad and item select what they name in the window, a ca
   try {
     await talon.ready();
     await showCard(page, SIZES);
+    const card = cardBodyElement(page, SIZES);
+    // The card's page answers after its title shows, and its words then join the ranking and can take the title's hats.
+    await hatInside(page, card, "south");
 
     await test.step("on the window's own page", async () => {
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(SIZES), "medium"), ROUND);
       await expect.poll(() => windowSelection(page)).toBe("(small, very medium, large)");
       await talon.hatsDrawnAgain();
@@ -115,7 +119,6 @@ test("take round, curly, quad and item select what they name in the window, a ca
       await expect.poll(() => windowSelection(page)).toBe("very medium");
     });
 
-    const card = cardBodyElement(page, SIZES);
     await test.step("on a card's words", async () => {
       await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "south"), ROUND);
@@ -144,6 +147,7 @@ test("take round, curly, quad and item select what they name in the window, a ca
       await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(SIZES), "small"), ROUND);
       await showCard(page, COLORS);
+      await hatInside(page, cardBodyElement(page, COLORS), "Plain");
       await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(COLORS), "violet"), ROUND);
       await expect.poll(() => windowSelection(page)).toBe("(amber, violet)");

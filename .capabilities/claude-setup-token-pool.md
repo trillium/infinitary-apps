@@ -6,7 +6,7 @@
 
 ## What
 
-A Claude run can sign in with a setup token. Tokens live as files in a folder on a Mac or a Linux computer (`installedTokenFolder`; Windows and a run from source adopt none), a pool of them runs Claude work, each Claude account runs on its own token file, and the pool's allowance is read from one computer's snapshot or an allowance reader. Settings shows and manages the folder and lets a person choose a token beside Sign in on the once-more card; a command line adds, lists, checks, removes and sends tokens; a row keeps a chosen name and shows the login its token signs in as. The client receives every token, whether from an account file, the pool or a run's program, by file descriptor, and a crew shell's environment never holds it.
+A Claude run can sign in with a setup token. Tokens live as files in a folder on a Mac or a Linux computer (`installedTokenFolder`; Windows and a run from source adopt none), a pool of them runs Claude work, each Claude account runs on its own token file, and the pool's allowance is read from one computer's snapshot or an allowance reader. Settings shows and manages the folder and lets a person choose a token beside Sign in on the once-more card; a command line adds, lists, checks, removes and sends tokens; a row keeps a chosen name and shows the login its token signs in as. The app opens before it reads a new token file, and the file's account appears once the read ends. The client receives every token, whether from an account file, the pool or a run's program, by file descriptor, and a crew shell's environment never holds it.
 
 ## Why
 

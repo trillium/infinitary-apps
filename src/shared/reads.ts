@@ -757,6 +757,7 @@ export const readCatalog = {
     args: noArgs,
     toRequest: () => [],
     invalidate: { valueFromPush: "inf:daily-lock:changed" },
+    // i18n-exempt: told to a panel's author and the crew, never shown in the window
     description: "Whether the daily lock covers the screen, and when the next day starts.",
   }),
   "shell.preferences": entry({

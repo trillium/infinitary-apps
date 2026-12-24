@@ -3584,6 +3584,7 @@ panelChangeReleasePage
 panelChangeRunbook		
 panelChangeRunbookCopy		
 panelChangeSendOpensConversation		
+panelChangeShortReload		
 panelChangeShowInDock		
 panelChangeShowWhatsNew		
 panelChangeSideBySideViews		
@@ -7731,6 +7732,8 @@ settingsSharingReportOnlyPhone
 settingsSharingTerms		
 settingsSharingUpdateCheck		
 settingsSharingWhatWouldLeave	place	
+settingsShortReload		
+settingsShortReloadDescription		
 settingsSoundAmbientMusic		
 settingsSoundAmbientMusicDescription		
 settingsSoundHeading		

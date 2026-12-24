@@ -65,6 +65,7 @@ import {
   DELIVERY_COMPLETE,
 } from "./contextDelivery";
 import type { FirstmateAgentOptions } from "./firstmateAgent";
+import { shortReloadPayload } from "./foldIndex";
 import { asksInTurn, IN_TURN } from "./openWork";
 import type { ProjectFilter } from "./projectFilter";
 import {
@@ -297,7 +298,9 @@ export class FirstmateContext {
     const body = contextText({
       delivery: rendered.complete ? DELIVERY_COMPLETE : DELIVERY_CHANGES,
       ...(recovery ? { recovery: seatWords(FOLD_RECOVERY) } : {}),
-      ...rendered.payload,
+      ...(rendered.complete
+        ? shortReloadPayload(this.options, rendered.payload, recovery !== undefined)
+        : rendered.payload),
       ...parts.turn,
     });
     this.delivery.offer(body, rendered.offer, () => {

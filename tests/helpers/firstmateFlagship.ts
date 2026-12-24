@@ -105,6 +105,8 @@ export function setupWithFlagship(options: {
   const paths = appPathsFor(scratchDir("infinitary-agent-"));
   const db: HarnessDatabase = options.db ?? openInMemoryDatabase();
   const settings = new SettingsStore(db);
+  // The tests of a complete context read its full rows; foldIndex.test.ts owns the index.
+  settings.setShortReload({ enabled: false });
   const repos = new RepoRegistry(db, paths.fleetDir);
   const events: FmEvent[] = [];
   let cards: Card[] = [];

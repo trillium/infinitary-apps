@@ -145098,6 +145098,61 @@
         ]
       }
     },
+    "inf:settings:short-reload:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    "inf:settings:short-reload:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
     "inf:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
@@ -165205,6 +165260,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165930,6 +165986,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166875,6 +166932,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200970,6 +201028,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201695,6 +201754,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202500,6 +202560,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "short-reload",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",

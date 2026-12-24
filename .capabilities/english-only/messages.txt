@@ -310,6 +310,7 @@ panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
+panelChangeShortReload
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
 phoneReadAloud
@@ -651,6 +652,8 @@ settingsRunbooksReadFailed
 settingsRunbooksReading
 settingsRunbooksShowInFolder
 settingsSecretsKeptFromDroppedFile
+settingsShortReload
+settingsShortReloadDescription
 settingsSubscriptionsRefusedHoldWhy
 settingsSubscriptionsUseOnCancel
 settingsSubscriptionsUseOnNone

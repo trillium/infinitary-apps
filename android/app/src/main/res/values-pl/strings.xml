@@ -4229,6 +4229,7 @@
     <string name="panelChangeRunbook">Które procedury są włączone</string>
     <string name="panelChangeRunbookCopy">Utwórz własną kopię procedury</string>
     <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Pokazuj w Docku</string>
     <string name="panelChangeShowWhatsNew">Pokaż nowości</string>
     <string name="panelChangeSideBySideViews">Pokazuj widoki obok siebie w szerokich oknach</string>
@@ -9033,6 +9034,8 @@
     <string name="settingsSharingTerms">Warunki</string>
     <string name="settingsSharingUpdateCheck">Niezależnie od ustawienia Diagnostyki sprawdzanie aktualizacji informuje też Infinitary Labs, czy Infinitary na tym komputerze sprawdzało już aktualizacje dzisiaj i w tym miesiącu, aby można było policzyć, na ilu komputerach aplikacja jest używana. Nie zawiera żadnego identyfikatora.</string>
     <string name="settingsSharingWhatWouldLeave">Co opuściłoby %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">Muzyka w tle</string>
     <string name="settingsSoundAmbientMusicDescription">Spokojna muzyka, generowana proceduralnie na twoim komputerze w trakcie odtwarzania, więc nigdy się nie zapętla. Podąża za załogą i odzywa się dzwonkiem, gdy coś na ciebie czeka.</string>
     <string name="settingsSoundHeading">Dźwięk</string>

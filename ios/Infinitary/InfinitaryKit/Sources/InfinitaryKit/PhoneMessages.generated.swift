@@ -3590,6 +3590,7 @@ public enum PhoneMessages {
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
     public static func `panelChangeRunbookCopy`() -> String { PhoneWords.format("panelChangeRunbookCopy", []) }
     public static func `panelChangeSendOpensConversation`() -> String { PhoneWords.format("panelChangeSendOpensConversation", []) }
+    public static func `panelChangeShortReload`() -> String { PhoneWords.format("panelChangeShortReload", []) }
     public static func `panelChangeShowInDock`() -> String { PhoneWords.format("panelChangeShowInDock", []) }
     public static func `panelChangeShowWhatsNew`() -> String { PhoneWords.format("panelChangeShowWhatsNew", []) }
     public static func `panelChangeSideBySideViews`() -> String { PhoneWords.format("panelChangeSideBySideViews", []) }
@@ -7737,6 +7738,8 @@ public enum PhoneMessages {
     public static func `settingsSharingTerms`() -> String { PhoneWords.format("settingsSharingTerms", []) }
     public static func `settingsSharingUpdateCheck`() -> String { PhoneWords.format("settingsSharingUpdateCheck", []) }
     public static func `settingsSharingWhatWouldLeave`(`place`: String) -> String { PhoneWords.format("settingsSharingWhatWouldLeave", [`place`]) }
+    public static func `settingsShortReload`() -> String { PhoneWords.format("settingsShortReload", []) }
+    public static func `settingsShortReloadDescription`() -> String { PhoneWords.format("settingsShortReloadDescription", []) }
     public static func `settingsSoundAmbientMusic`() -> String { PhoneWords.format("settingsSoundAmbientMusic", []) }
     public static func `settingsSoundAmbientMusicDescription`() -> String { PhoneWords.format("settingsSoundAmbientMusicDescription", []) }
     public static func `settingsSoundHeading`() -> String { PhoneWords.format("settingsSoundHeading", []) }
@@ -12885,6 +12888,7 @@ extension PhoneWords {
         "panelChangeRunbook": [],
         "panelChangeRunbookCopy": [],
         "panelChangeSendOpensConversation": [],
+        "panelChangeShortReload": [],
         "panelChangeShowInDock": [],
         "panelChangeShowWhatsNew": [],
         "panelChangeSideBySideViews": [],
@@ -17032,6 +17036,8 @@ extension PhoneWords {
         "settingsSharingTerms": [],
         "settingsSharingUpdateCheck": [],
         "settingsSharingWhatWouldLeave": ["place"],
+        "settingsShortReload": [],
+        "settingsShortReloadDescription": [],
         "settingsSoundAmbientMusic": [],
         "settingsSoundAmbientMusicDescription": [],
         "settingsSoundHeading": [],

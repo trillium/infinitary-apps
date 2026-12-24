@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Bis zu %1$@ eigene Daten";
 "cardConsentMoves" = "Bewegt";
 "cardConsentMovesDetail" = "Deine Aufgaben, jede nur, wenn du darin klickst oder eine Taste drückst. Es kann nie zusammenführen oder verwerfen.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Kann deine Aufgaben auf deinen Klick einreihen, starten und aufgeben";
 "cardConsentMovesValue" = "Deine Aufgaben auf deinen Klick: einreihen, starten und aufgeben";
 "cardConsentNothingOfYours" = "Nichts von dir";

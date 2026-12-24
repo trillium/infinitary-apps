@@ -886,6 +886,7 @@ object PhoneMessages {
     fun `cardConsentKeepsUpTo`(`size`: String): String = PhoneWords.format("cardConsentKeepsUpTo", listOf(`size`))
     fun `cardConsentMoves`(): String = PhoneWords.format("cardConsentMoves", listOf())
     fun `cardConsentMovesDetail`(): String = PhoneWords.format("cardConsentMovesDetail", listOf())
+    fun `cardConsentMovesFastPath`(): String = PhoneWords.format("cardConsentMovesFastPath", listOf())
     fun `cardConsentMovesLine`(): String = PhoneWords.format("cardConsentMovesLine", listOf())
     fun `cardConsentMovesValue`(): String = PhoneWords.format("cardConsentMovesValue", listOf())
     fun `cardConsentNothingOfYours`(): String = PhoneWords.format("cardConsentNothingOfYours", listOf())

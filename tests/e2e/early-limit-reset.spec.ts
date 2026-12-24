@@ -365,17 +365,20 @@ test("a task its computer's weekly limit stopped goes on by itself once the home
   await pressKey(toggle, "Space");
   await expect(toggle).not.toBeChecked();
   await homeReads(app, held.since, 11 * MINUTE, 98);
-  // On again, a reading of a week still spent leaves it too.
+  // On again, a reading of a week still spent leaves it too. One is read before
+  // the switch goes on: from then on a report from the computer, at any moment,
+  // has the home judge its newest reading, and one with room ends the hold.
+  await homeReads(app, held.since, 12 * MINUTE, 0);
   await focusOn(toggle);
   await pressKey(toggle, "Space");
   await expect(toggle).toBeChecked();
-  await homeReads(app, held.since, 12 * MINUTE, 0);
+  await homeReads(app, held.since, 13 * MINUTE, 0);
   expect((await accountThere())?.cutOff).toEqual(held);
   expect(claude.turns).toHaveLength(1);
 
   // Claude answers only from here on, so a hold either reading ended would show as a second refusal.
   spent.until = undefined;
-  await homeReads(app, held.since, 13 * MINUTE, 98);
+  await homeReads(app, held.since, 14 * MINUTE, 98);
   await expect
     .poll(() => claude.turns.map((turn) => turn.refused), { timeout: 60_000 })
     .toEqual([true, false]);

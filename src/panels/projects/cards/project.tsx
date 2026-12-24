@@ -119,7 +119,9 @@ function Pager({
       <button type="button" data-project-stop="" disabled={page === 0} onClick={() => go(page - 1)}>
         {m.projectsPanelPagePrevious()}
       </button>
-      <span>{m.projectsPanelPage({ from, to, total })}</span>
+      <span>
+        {m.projectsPanelPage({ from: String(from), to: String(to), total: String(total) })}
+      </span>
       <button
         type="button"
         data-project-stop=""

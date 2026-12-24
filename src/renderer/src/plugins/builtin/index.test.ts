@@ -273,6 +273,8 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
           onHats: vi.fn(() => () => {}),
           getCursorlessCheatsheet: vi.fn(async () => Promise.reject(new Error("unreadable"))),
           onCursorlessCheatsheet: vi.fn(() => () => {}),
+          getProjectCards: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onProjectCards: vi.fn(() => () => {}),
         },
         events: { on: vi.fn(() => () => {}) },
         automation: {

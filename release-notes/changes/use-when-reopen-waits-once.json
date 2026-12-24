@@ -6,7 +6,7 @@
       "title": "A task waits once when no account may serve it",
       "body": "When a Use when rule held one account and every other account had no allowance left, a task you wrote to opened its conversation again about once a minute and never went on. It now waits, says why once, and carries on by itself once a rule or a reset lets an account serve.",
       "area": "tasks",
-      "noPicture": "No screen changes beside one line on the task's record and in the feed, whose words the note gives.",
+      "noPicture": "No screen changes beside one line on the task's record and in the feed, which says the wait the note describes.",
       "noDocsSite": "The help pages already say that a task with no account allowed waits and goes on by itself; this makes a reopened task do so.",
       "provenance": {
         "origin": "change"

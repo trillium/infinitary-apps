@@ -148,7 +148,7 @@ struct PhoneTaskRecord: View {
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
                 Text(drawn(task.key)).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
-                PhoneRecordPin(task: task, session: session, keys: pinKeys) { refusal in
+                PhoneRecordPin(task: task, shownKey: drawn(task.key), session: session, keys: pinKeys) { refusal in
                     problem = refusal
                     if refusal == nil { sent += 1 }
                     await refresh(crewmate: false)

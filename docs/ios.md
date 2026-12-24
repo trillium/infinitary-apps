@@ -2588,7 +2588,7 @@ A press sends the Mac's own `inf:task:pin`, so the task lists under Pinned on th
 The glyph turns at the tap and keeps what was asked until the record has read itself again after the computer's answer, so it never flips back in between.
 A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
 Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
-VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
+VoiceOver hears Pin or Unpin, the words the long press uses, with the task's key as the record's head writes it, as the Mac's pin says it.
 From a keyboard Tab puts the accent ring around the pin's glyph, scrolling the record back to its top when the pin is out of sight, and Return or Space presses it.
 Tab again, Escape or scrolling the pin away takes the ring off, so no key presses a pin nobody sees, and the Crewmate tab stops following its end while the pin is ringed (`recordPinKeys`).
 Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.

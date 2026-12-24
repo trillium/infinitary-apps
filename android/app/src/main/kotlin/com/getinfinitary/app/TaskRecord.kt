@@ -416,8 +416,9 @@ internal fun Head(task: PhoneTask, now: Double, board: PhoneBoard?, session: Pho
         "danger" -> palette.danger to palette.danger.copy(alpha = 0.14f)
         else -> palette.secondary to palette.raised
     }
+    val shownKey = drawnTaskKey(task.key, board)
     Column(verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
-        RecordPinRow(task, session, canChange, pinAnswered) {
+        RecordPinRow(task, shownKey, session, canChange, pinAnswered) {
             Row(
                 Modifier.background(bg, CircleShape).padding(horizontal = PhoneTheme.space2, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -431,7 +432,7 @@ internal fun Head(task: PhoneTask, now: Double, board: PhoneBoard?, session: Pho
                     modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-reason"))
             }
             PhoneTaskList.priority(task)?.let { TaskPriorityMark(it, named = true, modifier = Modifier.align(Alignment.CenterVertically)) }
-            Text(drawnTaskKey(task.key, board), style = PhoneFonts.mono, color = palette.muted, modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-key"))
+            Text(shownKey, style = PhoneFonts.mono, color = palette.muted, modifier = Modifier.align(Alignment.CenterVertically).testTag("task-record-key"))
         }
         Text(task.title, style = PhoneFonts.title.ownDirectionFromLeading(), color = palette.text, modifier = Modifier.semantics { heading() }.testTag("task-record-title"))
     }

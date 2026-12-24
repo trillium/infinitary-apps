@@ -8,6 +8,8 @@ struct PhoneRecordPin: View {
     static let shownAtFirst = true
 
     let task: PhoneTask
+    /// The key as the record's head writes it, which the pin speaks, as the Mac's pin does (`pinActionLabel`).
+    let shownKey: String
     let session: ReadOnlySession
     let keys: PhoneRecordPinKeys
     /// The computer's answer: nil once it took the change, else why it refused. The pin keeps what was asked until this
@@ -35,7 +37,7 @@ struct PhoneRecordPin: View {
             }
             .onChange(of: keys.presses) { press(pinned: !pinned) }
             .disabled(!session.canChange)
-            .accessibilityLabel("\(pinned ? PhoneRowMoveWords.unpin : PhoneRowMoveWords.pin) \(task.key)")
+            .accessibilityLabel("\(pinned ? PhoneRowMoveWords.unpin : PhoneRowMoveWords.pin) \(shownKey)")
             .accessibilityAddTraits(pinned ? .isSelected : [])
             .accessibilityIdentifier("record-pin")
             // The finger's 44 points reach past the row's own height and the column's edge, so the row stays as tall as

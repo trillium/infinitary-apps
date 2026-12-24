@@ -95,7 +95,7 @@ private val PILL = 24.dp
  */
 @Composable
 internal fun RecordPinRow(
-    task: PhoneTask, session: PhoneSession, canChange: Boolean, answered: suspend (refusal: String?) -> Unit,
+    task: PhoneTask, shownKey: String, session: PhoneSession, canChange: Boolean, answered: suspend (refusal: String?) -> Unit,
     content: @Composable FlowRowScope.() -> Unit,
 ) {
     val shown = RecordPinChoice.shown() && task.key.isNotEmpty()
@@ -105,12 +105,12 @@ internal fun RecordPinRow(
             Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
             content = content,
         )
-        if (shown) RecordPin(task, session, canChange, answered)
+        if (shown) RecordPin(task, shownKey, session, canChange, answered)
     }
 }
 
 @Composable
-private fun RecordPin(task: PhoneTask, session: PhoneSession, canChange: Boolean, answered: suspend (refusal: String?) -> Unit) {
+private fun RecordPin(task: PhoneTask, shownKey: String, session: PhoneSession, canChange: Boolean, answered: suspend (refusal: String?) -> Unit) {
     val palette = LocalPalette.current
     val scope = rememberCoroutineScope()
     var asked by remember(task.id) { mutableStateOf<Boolean?>(null) }
@@ -138,7 +138,7 @@ private fun RecordPin(task: PhoneTask, session: PhoneSession, canChange: Boolean
             val height = PILL.roundToPx()
             layout(button.width - ((TOUCH - GLYPH) / 2).roundToPx(), height) { button.placeRelative(0, (height - button.height) / 2) }
         }.size(TOUCH).testTag("record-pin").semantics {
-            contentDescription = "${if (pinned) PhoneRowMoveWords.unpin else PhoneRowMoveWords.pin} ${task.key}"
+            contentDescription = "${if (pinned) PhoneRowMoveWords.unpin else PhoneRowMoveWords.pin} $shownKey"
             selected = pinned
         },
     ) {

@@ -187,7 +187,9 @@ type PlacedName = { top: number; level: number; name: string; at: number };
 /**
  * The names the map has room for, each at its heading's place or just under
  * the name above: the smallest levels give way first, so a long card keeps
- * its main headings.
+ * its main headings. A name stands while its top is on the drawing, so the
+ * last section's name, whose heading sits at the body's foot, hangs below
+ * the drawing rather than going (the map's height takes it in, `tall`).
  */
 function placeNames(names: BodySketch["names"], k: number, room: number): PlacedName[] {
   for (let deepest = 5; deepest >= 1; deepest--) {
@@ -198,8 +200,8 @@ function placeNames(names: BodySketch["names"], k: number, room: number): Placed
         last = Math.max(last + NAME_STEP, name.top * k);
         return { ...name, at: last };
       });
-    const fits = placed.every((name) => name.at + NAME_STEP <= room);
-    if (fits || deepest === 1) return placed.filter((name) => name.at + NAME_STEP <= room);
+    const fits = placed.every((name) => name.at < room);
+    if (fits || deepest === 1) return placed.filter((name) => name.at < room);
   }
   return [];
 }
@@ -337,8 +339,9 @@ function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
     const start = drag.current;
     const at = metrics();
     if (!start || !at || at.far <= 0) return;
-    // The box moves this far on the map for each pixel the body scrolls, so it stays under the pointer.
-    const travel = (at.height - at.view * k) / at.far;
+    // The box moves this far on the map for each pixel the body scrolls, so it stays under the
+    // pointer: k on the drawing, less what the drawing slides up when the map is shorter than it.
+    const travel = k - Math.max(0, tall - at.height) / at.far;
     if (travel > 0) scrollTo(start.top + (event.clientY - start.y) / at.scale / travel);
   };
   const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {

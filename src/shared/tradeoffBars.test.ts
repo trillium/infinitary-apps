@@ -111,7 +111,7 @@ describe("a tradeoff table drawn as bars", () => {
     });
     // Each option's words are its label's own, and the table as written folds under the chart.
     expect(html).toContain(
-      '<span data-inf-tradeoff-words> Add an install-only token, set up once on each Mac <span class="inf-muted">small to medium</span></span>',
+      '<span data-inf-tradeoff-words>Add an install-only token, set up once on each Mac <span class="inf-muted">small to medium</span></span>',
     );
     expect(html).toContain(
       "<details data-inf-tradeoff-table><summary>The tradeoff as a table</summary><table data-inf-tradeoff",
@@ -161,8 +161,10 @@ describe("a tradeoff table drawn as bars", () => {
   });
 
   // A note the captain makes on a card is counted over the text their window drew, and the core
-  // names its place from that count, so each drawing a window may show must place it.
-  it.each(TRADEOFF_CHARTS)("places a note picked under the %s drawing", (chart) => {
+  // names its place from that count, so each drawing a window may show must place it. The words
+  // are the first option's on the chart, which the radar draws after that option's headings and
+  // the bars before them, so the two drawings count them at different characters.
+  it.each(TRADEOFF_CHARTS)("places a note picked on the chart under the %s drawing", (chart) => {
     const [part] = cardNavigationParts(QUESTION);
     if (!part) throw new Error("the question is no part");
     const drawn = DomUtils.findOne(
@@ -170,20 +172,20 @@ describe("a tradeoff table drawn as bars", () => {
       parseDocument(cardBodyMarkup(QUESTION, [], chart).html).children as never,
     );
     const text = DomUtils.textContent(drawn as never);
-    const excerpt = "install-only token. It keeps install guarded";
-    const start = text.indexOf(`Pick: ${excerpt}`) + "Pick: ".length;
+    const excerpt = "always refused";
+    const start = text.indexOf(excerpt);
     const note: CardNote = {
       start: part.start,
       key: part.key,
       kind: "text",
       excerpt,
       span: { start, end: start + excerpt.length },
-      comment: "why not any device?",
+      comment: "refused even from my own Mac?",
       line: 1,
     };
     expect(noteWhere({ body: QUESTION }, note)).toEqual({
       found: true,
-      line: "Pick: install-only token. It keeps install guarded; it costs a one-time setup per Mac.",
+      line: "Leave it as built: install by voice is always refused no change",
       question: "How should installing a model that passed be guarded?",
     });
   });

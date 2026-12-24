@@ -64,6 +64,7 @@
     "src/renderer/src/plugins/frames/gestureFocusFrames.ts",
     // The card frame's base style, which a client copy page carries (src/main/host/clientCopyStyle.ts).
     "src/renderer/src/plugins/frames/frameStylesheet.ts",
+    "src/renderer/src/plugins/frames/tradeoffBarsStyle.ts",
     "src/renderer/src/cards/threadGeometry.ts",
     // The card size control's words; the maximize e2e finds the control by them.
     "src/renderer/src/design/cards/cardSizeWords.ts",

@@ -27,6 +27,7 @@ import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { CrewMachines } from "../placed/crewMachines";
 import { accountKey } from "../placed/placedAccounts";
 import type { Router } from "../routing/router";
+import type { SessionSpec } from "../session/session";
 import { DecisionStore } from "../storage/decisionStore";
 import type { CrewmateSpec } from "./crewSession";
 
@@ -74,13 +75,27 @@ async function taskOnMini() {
       ),
     },
   });
-  // The account the open conversation there holds. Named none, that computer binds one with
-  // allowance by its own pick, which reads no Use when rule (`bindHere`).
+  // The account of the conversation held there, which stays held when this Mac lets go of it. An
+  // open that only reattaches keeps it on that account, whatever account it names
+  // (`reattach-only-open.md`). Named none, a new one binds an account with allowance by that
+  // computer's own pick, which reads no Use when rule (`bindHere`).
   let bound: string | undefined = "mine";
+  let inTurnThere = false;
   const opened: ReturnType<typeof fakeCrewmate>[] = [];
-  const open = vi.fn(async (spec: { binding: { accountId?: string } }) => {
-    bound = spec.binding.accountId ?? Object.keys(percent).find((id) => (percent[id] ?? 0) > 0);
+  const open = vi.fn(async (spec: SessionSpec) => {
+    if (spec.shape.turns !== "rolling" || !spec.shape.record.reattach)
+      bound = spec.binding.accountId ?? Object.keys(percent).find((id) => (percent[id] ?? 0) > 0);
     const session = fakeCrewmate({ model: sol });
+    if (inTurnThere) {
+      void session.prompt("the turn it was in");
+      // One in a turn there says so to whoever follows it (`PlacedSession.subscribe`).
+      const { subscribe } = session;
+      session.subscribe = (listener) => {
+        const stop = subscribe(listener);
+        listener({ type: "continuation_started" });
+        return stop;
+      };
+    }
     opened.push(session);
     return session;
   });
@@ -89,6 +104,7 @@ async function taskOnMini() {
     folders: () => ({ work: "/work/wt", sessions: "/work/sessions" }),
     factories: () => ({ pi: { backend: "pi" as const, controlProfile: PI_CONTROL_PROFILE, open } }),
     ready: () => true,
+    reattachOnly: () => true,
     nameOf: () => "Mac mini",
     placeOf: () => ({ where: "on Mac mini", name: "Mac mini" }),
     servingAccount: () => bound,
@@ -131,7 +147,23 @@ async function taskOnMini() {
     }
   };
   const { inbox, tasks, db } = h;
-  return { taskId, relaunched, rules, percent, open, opened, notes, passes, inbox, tasks, db };
+  return {
+    taskId,
+    relaunched,
+    rules,
+    percent,
+    open,
+    opened,
+    heldOn: () => bound,
+    startTurnThere: () => {
+      inTurnThere = true;
+    },
+    notes,
+    passes,
+    inbox,
+    tasks,
+    db,
+  };
 }
 
 const waitLine = `"Read the project": ${USE_WHEN_SPENT_WAIT.words}`;
@@ -156,12 +188,34 @@ it("lets an open conversation go for its account's rule and waits once, opening 
     expect.stringContaining("carry on"),
   );
 
-  // The other account's allowance resets: the next pass opens there and the words reach it.
+  // The other account's allowance resets. The conversation held there is still on the skipped
+  // account, so it opens anew on the other one, takes the words, and stays open on it.
   percent.other = 100;
   await passes(1);
-  expect(open).toHaveBeenCalledTimes(2);
-  expect(open.mock.calls.at(-1)?.[0].binding.accountId).toBe("other");
-  expect(opened[1]?.promptCalls.join("\n")).toContain("carry on");
+  expect(world.heldOn()).toBe("other");
+  expect(opened.at(-1)?.promptCalls.join("\n")).toContain("carry on");
+  const opens = open.mock.calls.length;
+  await passes(3);
+  expect(open).toHaveBeenCalledTimes(opens);
+  expect(notes.filter((note) => note.includes("moved to"))).toHaveLength(1);
+  await relaunched.disposeAll();
+});
+
+it("keeps a conversation still in a turn there on the account a rule now skips", async () => {
+  // docs/use-when.md, "A task already running": it moves at its next turn, never in the middle of one.
+  const world = await taskOnMini();
+  const { taskId, relaunched, rules, open, opened, notes } = world;
+  world.startTurnThere();
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  await relaunched.steer.steerCrewmate(taskId, "carry on");
+  await tick();
+  expect(open).toHaveBeenCalledTimes(1);
+  expect(world.heldOn()).toBe("mine");
+  expect(opened[0]?.disposed).toBe(false);
+  expect(world.inbox.allFor(taskId).map((row) => row.text)).toContainEqual(
+    expect.stringContaining("carry on"),
+  );
+  expect(notes.filter((note) => note.includes("moved to"))).toEqual([]);
   await relaunched.disposeAll();
 });
 

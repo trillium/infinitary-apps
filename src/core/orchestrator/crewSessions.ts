@@ -68,6 +68,7 @@ import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./taskMove
 import { conversationRestartWake } from "./turnWakes";
 import {
   accountLeftOut,
+  boundLeftOut,
   boundLeftOutWait,
   openUnderApproval,
   reopenHold,
@@ -1043,6 +1044,9 @@ export class CrewSessions {
       task.session = session;
       this.disposeSession(task);
     };
+    // A computer that runs work holds no Use when rule, so the conversation it kept may be on an
+    // account one skips now. One still in a turn finishes it there: nothing moved yet.
+    const keptLeftOut = reattaching && boundLeftOut(this.core, record.id, undefined);
     let verdict: "committed" | "stale" | "again" | "elsewhere";
     try {
       if (
@@ -1071,6 +1075,10 @@ export class CrewSessions {
         // One opened anew on another model than it asked takes no words.
         this.core.moves.refuseOpened(record.id, machine);
         verdict = "elsewhere";
+      } else if (keptLeftOut && !session.isStreaming()) {
+        // An idle one takes no words, and the task opens anew on the account picked.
+        this.core.moves.refuseOpened(record.id, machine);
+        verdict = "again";
       } else if (creation && !move && !(await this.core.moves.keepsModel(record.id, machine))) {
         // One opened anew on the model it had takes work only while a level
         // where it opened still holds that model, or the task names it: one
@@ -1118,7 +1126,7 @@ export class CrewSessions {
     // binds an account there by its own choice, never because the one it
     // ran on failed, so that account is written and not said (INF-14952,
     // part C: a move is the app's own step).
-    if (attachment.changed) {
+    if (attachment.changed && !keptLeftOut) {
       this.core.options.tasks.atomic(
         () => {
           attachment.record?.();

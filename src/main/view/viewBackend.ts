@@ -144,6 +144,8 @@ const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const SIGNED_SECRET_UPKEEP = contractChange("signed-secret-upkeep");
 const CARD_BUTTON_WORDS_SWITCH = contractChange("card-button-words");
+/** The Project cards switch a window reads and saves (`project-cards-switch.md`). */
+const PROJECT_CARDS_SWITCH = contractChange("project-cards-switch");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_SETTINGS = contractChange("signed-secret-settings");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
@@ -186,6 +188,10 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 
 const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
+);
+// The Project cards switch (`project-cards-switch.md`).
+const PROJECT_CARDS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:project-cards:${verb}`),
 );
 // The switch for saying a card's button (`card-button-words.md`).
 const CARD_BUTTON_WORDS_CHANNELS: ReadonlySet<string> = new Set(
@@ -1036,6 +1042,11 @@ export class ViewBackend {
       !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)
     )
       throw new Error(m.viewLineEndersUpdateThere({ mac: this.homeName() }));
+    if (
+      PROJECT_CARDS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, PROJECT_CARDS_SWITCH)
+    )
+      throw new Error(m.viewProjectCardsUpdateThere({ mac: this.homeName() }));
     if (
       CARD_BUTTON_WORDS_CHANNELS.has(channel) &&
       !listsChange(this.link.state().homeChanges, CARD_BUTTON_WORDS_SWITCH)

@@ -35,6 +35,7 @@ import type { LineEnderSettings } from "./lineEnders";
 import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ModelSlotsView } from "./modelSlots";
 import type { ModelUseWhen } from "./modelUseWhen";
+import type { ProjectCardsSettings } from "./projectCards";
 import type { RecommendationOutcomes, RecommendationToolSetting } from "./recommendationTool";
 import type { RunbookFiles } from "./runbooks";
 import type { ScreenShow, ScreenShown } from "./screens";
@@ -147,6 +148,10 @@ export type ForkWindowApi = {
     onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
     getCardButtonWords: () => Promise<CardButtonWordsSettings>;
     setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
+    /** The Project cards switch, pushed whole after every write (docs/project-cards.md). */
+    onProjectCards: (listener: (setting: ProjectCardsSettings) => void) => () => void;
+    getProjectCards: () => Promise<ProjectCardsSettings>;
+    setProjectCards: (setting: ProjectCardsSettings) => Promise<ProjectCardsSettings>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbookFiles: (id: string) => Promise<RunbookFiles>;
     /** The reporting connection the person adds (docs/usage-report.md). */

@@ -1,0 +1,113 @@
+import { heldProjectFocus, projectFocus } from "../../app/projectFocus";
+import { useShellStore } from "../../app/store";
+import type { SidePanelContribution } from "../contributions";
+import { pluginHost, useContributions } from "../host";
+import { emitPanelCard } from "../panelCards";
+import { boardOnScreen } from "../reads/appExecutor";
+import type { ContributionRegistry } from "../registry";
+
+/**
+ * Pointing at a project from the app's own surfaces (docs/project-cards.md):
+ * command search's Open <project> rows and the project part of a task key
+ * put up the Projects panel's one card for that project, as the panel's own
+ * rows do. The surfaces live only while the panel does, which is registered
+ * only while the Project cards switch is on (`startGatedPanels`), so with
+ * the switch off they open nothing and a task key falls back to its task.
+ */
+
+/** The Projects panel's id and its card view (src/panels/projects/manifest.json). */
+export const PROJECTS_PANEL = "projects";
+const CARD_VIEW = "project";
+const CARD_PREFIX = "project:";
+
+/** A project's card id on the stack; it is one card per project, so a second open brings it forward. */
+export const projectCardKey = (projectId: string): string => `${CARD_PREFIX}${projectId}`;
+
+/** Whether the window has the Projects panel's card to open now. */
+export function projectCardsHere(
+  panels: Pick<ContributionRegistry<SidePanelContribution>, "get"> = pluginHost.sidePanels,
+): boolean {
+  return panels.get(PROJECTS_PANEL)?.cards?.[CARD_VIEW] !== undefined;
+}
+
+export function useProjectCardsHere(): boolean {
+  return useContributions(pluginHost.sidePanels).some(
+    (panel) => panel.id === PROJECTS_PANEL && panel.cards?.[CARD_VIEW] !== undefined,
+  );
+}
+
+/**
+ * Puts a project's card at the front of the stack from the home screen, and
+ * focuses the window on that project while the card is open
+ * (`startProjectCardFocus` lets go on Hide). Answers whether the card was
+ * there to put up: the panel is off, or the board does not list the project.
+ */
+export function openProject(projectId: string): boolean {
+  const declared = pluginHost.sidePanels.get(PROJECTS_PANEL)?.cards?.[CARD_VIEW];
+  const project = boardOnScreen()?.projects.find((candidate) => candidate.id === projectId);
+  const id = projectCardKey(projectId);
+  if (!declared || !project || id.length > 64) return false;
+  const shell = useShellStore.getState();
+  if (shell.view !== "home") shell.setView("home");
+  try {
+    // The card goes up first, so the focus the window had before it is what Hide gives back.
+    emitPanelCard(
+      PROJECTS_PANEL,
+      {
+        id,
+        view: declared.view,
+        title: project.name,
+        width: "wide",
+        height: "fill",
+        data: { project: projectId },
+      },
+      true,
+    );
+  } catch (error) {
+    console.warn("a project card was not put up:", error);
+    return false;
+  }
+  projectFocus.pick(projectId);
+  return true;
+}
+
+type Held = { projectId: string; before: string | null };
+
+/** The open project cards on the stack, by their ids in the panel. */
+function openCards(records: ReturnType<typeof useShellStore.getState>["records"]): Set<string> {
+  const ids = new Set<string>();
+  for (const held of records) {
+    if ("panelCard" in held && held.panelCard.panel === PROJECTS_PANEL) {
+      if (held.panelCard.id.startsWith(CARD_PREFIX)) ids.add(held.panelCard.id);
+    }
+  }
+  return ids;
+}
+
+/**
+ * Lets go of the focus a project card set when the card goes (Hide), unless
+ * the focus changed since: the focus the window had when the card appeared
+ * comes back only while the window is still focused on the card's project.
+ * The card is a stack entry, so paging away from it keeps it, and its
+ * focus, until Hide. Returns the stop function.
+ */
+export function startProjectCardFocus(): () => void {
+  const held = new Map<string, Held>();
+  let known = openCards(useShellStore.getState().records);
+  return useShellStore.subscribe((state) => {
+    const now = openCards(state.records);
+    for (const id of now) {
+      if (!known.has(id))
+        held.set(id, { projectId: id.slice(CARD_PREFIX.length), before: heldProjectFocus() });
+    }
+    for (const id of known) {
+      if (now.has(id)) continue;
+      const card = held.get(id);
+      held.delete(id);
+      if (card && card.before !== card.projectId && heldProjectFocus() === card.projectId) {
+        projectFocus.pick(card.before);
+      }
+    }
+    known = now;
+  });
+}

@@ -52,6 +52,7 @@ import {
   personalPanelsSchema,
   shellPreferencesSchema,
 } from "../preferences";
+import { projectCardsSettingsSchema } from "../projectCards";
 import { projectPanelViewSchema } from "../projectPanels";
 import { runbookFilesSchema, runbookViewSchema } from "../runbooks";
 import { settingsShowSchema } from "../settingsShow";
@@ -389,6 +390,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
+  },
+  // The Project cards switch (docs/project-cards.md): a row of its own.
+  "inf:settings:project-cards:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: projectCardsSettingsSchema,
+  },
+  "inf:settings:project-cards:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([projectCardsSettingsSchema]),
+    response: projectCardsSettingsSchema,
   },
   // Whether Cursorless commands type at the cursor in an input box
   // (docs/talon-door.md): a row of its own, kept only while off.

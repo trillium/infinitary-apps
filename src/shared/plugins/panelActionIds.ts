@@ -21,6 +21,7 @@ export const PANEL_POINT_ACTIONS = [
   "point.showCard",
   "point.aim",
   "point.focusProject",
+  "point.openBoard",
 ] as const;
 
 /**

@@ -65,6 +65,22 @@ export type AppPanelCommandWords = { label: () => string; words?: () => string }
 export const APP_PANEL_COMMAND_WORDS: Readonly<
   Partial<Record<PanelCommandId, AppPanelCommandWords>>
 > = {
+  "panel:projects/open": {
+    label: m.commandPanelProjectsOpen,
+    words: m.commandPanelProjectsOpenWords,
+  },
+  "panel:projects/focus": {
+    label: m.commandPanelProjectsFocus,
+    words: m.commandPanelProjectsFocusWords,
+  },
+  "panel:projects/board": {
+    label: m.commandPanelProjectsBoard,
+    words: m.commandPanelProjectsBoardWords,
+  },
+  "panel:projects/ask": {
+    label: m.commandPanelProjectsAsk,
+    words: m.commandPanelProjectsAskWords,
+  },
   "panel:now/find": { label: m.commandPanelNowFind },
   "panel:now/board": { label: m.commandPanelNowBoard, words: m.commandPanelNowBoardWords },
   "panel:now/board-find": {

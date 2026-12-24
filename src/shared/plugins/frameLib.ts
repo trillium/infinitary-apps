@@ -68,6 +68,7 @@ export const BUILTIN_FRAME_PANELS = [
   "automation",
   "knowledge",
   "now",
+  "projects",
   "batches-panel",
 ] as const;
 export type BuiltinFramePanel = (typeof BUILTIN_FRAME_PANELS)[number];

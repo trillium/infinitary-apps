@@ -129,6 +129,11 @@ import {
   themeSchema,
 } from "@shared/preferences";
 import {
+  DEFAULT_PROJECT_CARDS,
+  type ProjectCardsSettings,
+  projectCardsSettingsSchema,
+} from "@shared/projectCards";
+import {
   type PiModelRefView,
   piModelRefViewSchema,
   type RoutingSettings,
@@ -1424,6 +1429,16 @@ export class SettingsStore {
   setTypeAtCursor(on: boolean): void {
     if (on) this.remove("type-at-cursor");
     else this.set("type-at-cursor", false);
+  }
+
+  /** The Project cards switch (docs/project-cards.md), a row of its own; a row this build cannot read is on. */
+  getProjectCards(): ProjectCardsSettings {
+    const parsed = projectCardsSettingsSchema.safeParse(this.get("projectCards"));
+    return parsed.success ? parsed.data : { ...DEFAULT_PROJECT_CARDS };
+  }
+
+  setProjectCards(setting: ProjectCardsSettings): void {
+    this.set("projectCards", setting);
   }
 
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */

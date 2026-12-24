@@ -20,6 +20,7 @@ import {
   uiSizeSchema,
   washStrengthSchema,
 } from "./preferences";
+import { projectCardsLines } from "./projectCardsActions";
 import {
   buildContentsValue,
   cardBackValue,
@@ -69,6 +70,7 @@ export const appearanceLines = {
   ...viewFollowLines,
   ...magazineLines,
   ...cardMiniMapLines,
+  ...projectCardsLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

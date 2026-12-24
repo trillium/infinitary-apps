@@ -26,9 +26,31 @@ function voiceServiceHandlers({
   };
 }
 
+type ProjectCardsHandlers = {
+  [C in Extract<CoreInvokeChannel, `inf:settings:project-cards:${string}`>]: (
+    ...args: InvokeRequest<C>
+  ) => InvokeResponse<C>;
+};
+
+/** The Project cards switch, pushed whole after every write (docs/project-cards.md). */
+function projectCardsHandlers(
+  { settings }: Pick<CoreServices, "settings">,
+  emit: CoreEventSink,
+): ProjectCardsHandlers {
+  return {
+    "inf:settings:project-cards:get": () => settings.getProjectCards(),
+    "inf:settings:project-cards:set": (setting) => {
+      settings.setProjectCards(setting);
+      emit("inf:settings:project-cards", settings.getProjectCards());
+      return settings.getProjectCards();
+    },
+  };
+}
+
 /** The fork's own request handlers, in one spread of the dispatcher's table so a new one adds no line there. */
 export const forkHandlers = (services: CoreServices, emit: CoreEventSink) => ({
   ...typeAtCursorHandlers(services, emit),
   ...voiceServiceHandlers(services),
   ...accountModelHandlers(services, emit),
+  ...projectCardsHandlers(services, emit),
 });

@@ -26,6 +26,7 @@ export function appPanelGates(from: GateSources): AppPanelGates {
   return {
     knowledge: from.knowledge?.held() ?? false,
     automation: from.scheduler.rules().length > 0 || from.keptJobs.list().length > 0,
+    "project-cards": from.settings?.getProjectCards().enabled ?? false,
     // Read on every feed line and project event (`watchAppPanels`), so from the last walk.
     ...runbookGatesOf(from.runbooks.list({ kept: true })),
   };
@@ -33,6 +34,8 @@ export function appPanelGates(from: GateSources): AppPanelGates {
 
 /** What the gates read: the knowledge kept, the rules saved, the jobs kept running and the runbooks. */
 type GateSources = {
+  /** The switch the Projects panel waits on (docs/project-cards.md). */
+  settings?: { getProjectCards(): { enabled: boolean } };
   knowledge?: { held(): boolean };
   scheduler: { rules(): readonly unknown[] };
   keptJobs: { list(): readonly unknown[] };
@@ -47,9 +50,10 @@ export function appPanelGatesOf(
     keptRunning: { list(): { jobs: readonly unknown[] } };
   },
 ): AppPanelGates {
-  const { knowledge, scheduler, runbooks, keptRunning } = services;
+  const { knowledge, scheduler, runbooks, keptRunning, settings } = services;
   return appPanelGates({
     knowledge,
+    settings,
     scheduler,
     runbooks,
     keptJobs: { list: () => keptRunning.list().jobs },
@@ -170,6 +174,8 @@ export function watchAppPanels(options: {
     options.emit("inf:plugins:app-panels", next);
   };
   const stopEvents = options.subscribe((channel, payload) => {
+    // The Project cards switch opens or shuts the Projects panel's gate.
+    if (channel === "inf:settings:project-cards") return readAgain();
     if (channel !== "inf:event") return;
     const type = (payload as { type?: unknown } | null)?.type;
     if (typeof type === "string" && (GATE_EVENTS.has(type) || type.startsWith("repo_")))

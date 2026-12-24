@@ -19,6 +19,7 @@ import {
   type FramedPanelContent,
   framedCardBody,
 } from "../../personal/FramedPanelBody";
+import { onProjectCardsChange, projectCardsView } from "../../projects/projectCardsState";
 import { AppearanceTab } from "../../settings/AppearanceTab";
 import { AutomationTab } from "../../settings/AutomationTab";
 import { CommunityTab } from "../../settings/CommunityTab";
@@ -37,6 +38,7 @@ import { type PanelSource, type PluginBindings, sidePanelBinding } from "../cont
 import type { PluginHost } from "../host";
 import { panelRail } from "../panelRail";
 import { startProjectMapPointing } from "../point/fork_projectMapPointing";
+import { startProjectCardFocus } from "../point/openProject";
 import { railRefusals, refusalWords } from "../railRefusals";
 import { appReadExecutor } from "../reads/appExecutor";
 import { ReadRound, windowReads } from "../reads/oneTime";
@@ -381,6 +383,18 @@ export function startGatedPanels(host: PluginHost): () => void {
     },
   );
 
+  // The Projects panel while the Project cards switch is on (docs/project-cards.md).
+  // A row not yet read counts as off, so the panel waits for the saved answer.
+  // i18n-exempt: a developer-only name for the gate, as the neighbouring gates carry
+  const projectCardsGate = gateHolder(host, "project-cards", "Project cards");
+  const setProjectCardsGate = () => {
+    if (stopped) return;
+    const view = projectCardsView();
+    projectCardsGate.set(view.read && view.settings.enabled);
+  };
+  const offProjectCards = onProjectCardsChange(setProjectCardsGate);
+  setProjectCardsGate();
+  const stopProjectCardFocus = startProjectCardFocus();
   // A built-in runbook's panels while it is on (docs/runbooks.md, "Panels"):
   // asked at start, after every change to which runbooks are on, on each
   // home-window resync, and each time the window's link comes back. A
@@ -417,10 +431,13 @@ export function startGatedPanels(host: PluginHost): () => void {
     offReach();
     offRules();
     offKept();
+    offProjectCards();
+    stopProjectCardFocus();
     offRunbooks();
     offProjectMap();
     knowledgeGate.stop();
     automationGate.stop();
+    projectCardsGate.stop();
     for (const holder of runbookGates.values()) holder.stop();
   };
 }

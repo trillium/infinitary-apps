@@ -251,9 +251,11 @@ export async function actionRequest(
     const rules = await dispatch("inf:automation:list", []);
     const automation = rules.state === "ready" && rules.rules.length > 0;
     const runbooks = await dispatch("inf:settings:runbooks:get", []);
+    const projectCards = await dispatch("inf:settings:project-cards:get", []);
     const surfaces = listSurfaces(current as Layout, personal, {
       knowledge,
       automation,
+      "project-cards": projectCards.enabled,
       ...runbookGatesOf(runbooks),
     });
     const find = (name: string) => {

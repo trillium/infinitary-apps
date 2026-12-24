@@ -257,6 +257,8 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   "inf:settings:cursorless-cheatsheet-page:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:project-cards:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:project-cards:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-engine:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:card-button-words:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },

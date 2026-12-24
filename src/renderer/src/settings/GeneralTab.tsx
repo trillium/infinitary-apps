@@ -27,6 +27,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { ProjectCardsRow } from "./ProjectCardsRow";
 import { ProjectMapRow } from "./ProjectMapRow";
 import { ResetRow } from "./ResetRow";
 import { SetAsideRow } from "./SetAsideRow";
@@ -801,6 +802,7 @@ export function GeneralTab() {
           <ForkRetiredDirectionWakesRow />
           <ForkGeneralRows />
           <DailyLockRow />
+          <ProjectCardsRow />
           {(!remote || thisMac.projectMap === true) && <ProjectMapRow />}
           <HooksRow />
           {(!remote || thisMac.homeSettings) && <YourPanelsRow />}

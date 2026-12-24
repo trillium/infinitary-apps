@@ -32,6 +32,7 @@ import {
 } from "../plugins/point/settingsPlace";
 import { appReadExecutor, readBoardWithoutClosed } from "../plugins/reads/appExecutor";
 import { ReadRound, windowReads } from "../plugins/reads/oneTime";
+import { rereadProjectCards } from "../projects/projectCardsState";
 import type { AccountArrival } from "../settings/accountArrival";
 import { readSecretsOffer } from "../settings/secretsTabOf";
 import { detectVoiceSupport } from "../voice/voiceInput";
@@ -447,6 +448,7 @@ windowReads.follow(rereadCheatsheetPage);
 windowReads.follow(rereadCursorlessEngine);
 windowReads.follow(rereadLineEnders);
 windowReads.follow(rereadCardButtonWords);
+windowReads.follow(rereadProjectCards);
 windowReads.follow((round, reload) => {
   const { getState, setState } = useShellStore;
   if (reload || getState().cardsReadFailed)

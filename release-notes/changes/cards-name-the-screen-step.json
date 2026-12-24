@@ -4,7 +4,7 @@
       "id": "cards-name-the-screen-step",
       "kind": "feature",
       "title": "Cards that need your hands on a screen say so, and a Screen steps command pages through them",
-      "body": "A card whose next step needs you at a screen, such as a sign-in, a code, a privacy switch or a Keychain command, now shows Screen step and the place it happens in its head, and links straight to the exact page or Settings pane. The new Screen steps command, from the keyboard or by voice, pages the stack through only those cards, with the places you are at first and the cards that unblock the most work next. Escape returns to the full stack. A program you connected can read and filter the same cards. You can turn it off in Settings.",
+      "body": "A card whose next step needs you at a screen, such as a sign-in, a code, a privacy switch or a Keychain command, now shows Screen step and the place it happens in its head, and links straight to the exact page or Settings pane. The new Screen steps command, from the keyboard or by voice, pages the stack through only those cards, with the task browser first, then your first mate's computer, then the other computers, and within each place the cards that unblock the most work first. Escape returns to the full stack. A program you connected can read and filter the same cards. You can turn it off in Settings.",
       "area": "cards",
       "noPicture": "The tag is a small label in the card head; pictures of it come from the branch's browser journey, which this computer cannot run.",
       "docsSite": ["cards-and-decisions", "settings"],

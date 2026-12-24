@@ -404,17 +404,21 @@ export function ResponseCard({
                       gap: "var(--space-2)",
                     }}
                   >
-                    <span
-                      style={{
-                        minWidth: 0,
-                        maxWidth: "100%",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                      }}
+                    <Badge
+                      tone="outline"
+                      style={{ minWidth: 0, maxWidth: "100%", display: "inline-flex" }}
                     >
-                      <Badge tone="outline">{screenStep.tag}</Badge>
-                    </span>
+                      <span
+                        style={{
+                          minWidth: 0,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {screenStep.tag}
+                      </span>
+                    </Badge>
                     {screenStep.position && (
                       <span
                         data-card-screen-step-position=""

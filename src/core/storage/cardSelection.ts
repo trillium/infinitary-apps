@@ -85,6 +85,8 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
       next = { at: row.resolved_at, id: row.id };
       const floor = Math.max(row.created_at, row.resolved_at);
       let changed: number | undefined;
+      let step: { read: ScreenStep | undefined } | undefined;
+      const stepRead = () => (step ??= { read: screenStepOfCard(db, row.id) }).read;
       const updated = () => {
         changed ??= cardUpdatedAt(db, row.id, floor, read.projectId === undefined);
         return changed;
@@ -100,7 +102,7 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
         updated,
         words: () => endedWords(db, row.id),
         projectId: () => projectOf(row.task_id),
-        screenStep: () => screenStepOfCard(db, row.id),
+        screenStep: stepRead,
       };
       if (
         (read.projectId === undefined || facts.projectId() === read.projectId) &&
@@ -114,7 +116,7 @@ function walk(db: AppDatabase, read: EndedCardRead, clock: () => number): EndedC
           ended: row.resolved_at,
           updated: updated(),
           ...writtenOf(db, row.id),
-          ...screenStepRow(db, row.id),
+          ...(stepRead() ? { screenStep: stepRead() } : {}),
         });
       if (cards.length >= read.limit || clock() >= until) return { cards, next };
     }
@@ -128,11 +130,6 @@ function screenStepOfCard(db: AppDatabase, id: string): ScreenStep | undefined {
     | { screen_step_json: string | null }
     | undefined;
   return row ? screenStepOf(row) : undefined;
-}
-
-function screenStepRow(db: AppDatabase, id: string): { screenStep?: ScreenStep } {
-  const step = screenStepOfCard(db, id);
-  return step ? { screenStep: step } : {};
 }
 
 /**

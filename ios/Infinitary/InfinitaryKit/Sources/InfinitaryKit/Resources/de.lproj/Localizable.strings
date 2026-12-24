@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "Dieser Claude-Client ist zu alt, um eine Setup-Token-Datei zu lesen. Claude Code 2.1.337 oder neuer liest sie.";
 "accountsSetupTokenMissing" = "Die Setup-Token-Datei fehlt.";
 "accountsSetupTokenRow" = "Setup-Token";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ hat nicht innerhalb einer Minute geantwortet, daher hat die Anmeldung nie begonnen. Versuch es noch einmal.";
 "accountsTokenLogin" = "Meldet sich an als %1$@";
 "accountsTokenLoginAccount" = "Claude-Konto";
@@ -3962,6 +3963,8 @@
 "phoneRecordParts" = "Teile";
 "phoneRecordPartsClosed" = "%1$@ von %2$@ geschlossen";
 "phoneRecordPartsProgress" = "%1$@ geschlossen, %2$@ noch offen.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ von %2$@";
 "phoneRecordPlanSkipped" = "übersprungen";
 "phoneRecordProgress" = "Fortschritt";
@@ -6182,6 +6185,7 @@
 "settingsGeneralStartAtLogin" = "Bei Anmeldung starten";
 "settingsGeneralStartAtLoginDescription" = "Infinitary öffnen, wenn du dich anmeldest.";
 "settingsGeneralWebView" = "Webansicht";
+"settingsGeneralWebViewBeside" = "Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.";
 "settingsGeneralWebViewCode" = "Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons";
 "settingsGeneralWebViewCopied" = "Kopiert";
 "settingsGeneralWebViewCopy" = "Link kopieren";
@@ -6195,6 +6199,10 @@
 "settingsGeneralWebViewListeningWatch" = "Hört auf %1$@. Eine Seite sieht nur zu.";
 "settingsGeneralWebViewNoTailnet" = "Dieser Computer hat keine Tailscale-Adresse, daher kann nur er sie öffnen.";
 "settingsGeneralWebViewProblem" = "Die Webansicht wurde nicht gestartet: %1$@";
+"settingsGeneralWebViewReach" = "Reichweite der Seite";
+"settingsGeneralWebViewReachDescription" = "Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.";
+"settingsGeneralWebViewReachFull" = "Wie du handeln";
+"settingsGeneralWebViewReachWatch" = "Zusehen";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Deine Panels";

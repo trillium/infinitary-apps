@@ -435,6 +435,7 @@ accountsSavedResetUsedChecking	account
 accountsSetupTokenClient		
 accountsSetupTokenMissing		
 accountsSetupTokenRow		
+accountsSetupTokenWindows		
 accountsSignInNoAnswer	name	
 accountsTokenLogin	login	
 accountsTokenLoginAccount		
@@ -4108,6 +4109,8 @@ phoneRecordParts
 phoneRecordPartsClosed	closed,total	
 phoneRecordPartsDo	count	count
 phoneRecordPartsProgress	closed,open	
+phoneRecordPinSetting		
+phoneRecordPinSettingScope	device	
 phoneRecordPlanCount	done,total	
 phoneRecordPlanSkipped		
 phoneRecordProgress		
@@ -6415,6 +6418,7 @@ settingsGeneralStartAtLogin
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
 settingsGeneralWebView		
+settingsGeneralWebViewBeside		
 settingsGeneralWebViewCode		
 settingsGeneralWebViewCopied		
 settingsGeneralWebViewCopy		
@@ -6428,6 +6432,10 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWebViewReach		
+settingsGeneralWebViewReachDescription		
+settingsGeneralWebViewReachFull		
+settingsGeneralWebViewReachWatch		
 settingsGeneralWordsAct		
 settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		

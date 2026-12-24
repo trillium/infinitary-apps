@@ -455,6 +455,7 @@
     <string name="accountsSetupTokenClient">この Claude クライアントは古く、セットアップトークンのファイルを読めません。Claude Code 2.1.337 以降が読みます。</string>
     <string name="accountsSetupTokenMissing">セットアップトークンのファイルがありません。</string>
     <string name="accountsSetupTokenRow">セットアップトークン</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s が 1 分以内に応答しなかったため、サインインは始まりませんでした。もう一度お試しください。</string>
     <string name="accountsTokenLogin">%1$s としてサインインします</string>
     <string name="accountsTokenLoginAccount">Claude アカウント</string>
@@ -4407,6 +4408,8 @@
         <item quantity="other">%1$s件のパートが作業を行います</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s件が終了、%2$s件がまだ進行中です。</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s/%2$s</string>
     <string name="phoneRecordPlanSkipped">スキップ</string>
     <string name="phoneRecordProgress">進捗</string>
@@ -6889,6 +6892,7 @@
         <item quantity="other">%1$s件のタスクを消去しました。</item>
     </plurals>
     <string name="settingsGeneralWebView">Webビュー</string>
+    <string name="settingsGeneralWebViewBeside">一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。</string>
     <string name="settingsGeneralWebViewCode">Webビューのリンクのコード。スマートフォンのカメラで開けます</string>
     <string name="settingsGeneralWebViewCopied">コピーしました</string>
     <string name="settingsGeneralWebViewCopy">リンクをコピー</string>
@@ -6902,6 +6906,10 @@
     <string name="settingsGeneralWebViewListeningWatch">%1$sで待ち受け中です。ページは見るだけです。</string>
     <string name="settingsGeneralWebViewNoTailnet">このコンピュータにはTailscaleアドレスがないため、このコンピュータでのみ開けます。</string>
     <string name="settingsGeneralWebViewProblem">Webビューを開始できませんでした: %1$s</string>
+    <string name="settingsGeneralWebViewReach">ページの権限</string>
+    <string name="settingsGeneralWebViewReachDescription">「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。</string>
+    <string name="settingsGeneralWebViewReachFull">あなたとして操作</string>
+    <string name="settingsGeneralWebViewReachWatch">見るだけ</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">あなたのパネル</string>

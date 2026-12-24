@@ -335,6 +335,7 @@ export function createApi(
       state: () => invoke("inf:webview:state"),
       set: (on) => invoke("inf:webview:set", on),
       setKeyless: (on) => invoke("inf:webview:keyless:set", on),
+      setReach: (reach) => invoke("inf:webview:reach", reach),
     },
     cardOverlay: {
       settings: () => invoke("inf:overlay:settings"),

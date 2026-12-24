@@ -8,6 +8,7 @@ import type { WebView } from "./webView";
 
 function fakeWeb(
   setting: string,
+  reach: "watch" | "full" = "watch",
 ): WebView & { closed: boolean; setting: string; droppedKeyless?: number } {
   const web = {
     setting,
@@ -17,7 +18,7 @@ function fakeWeb(
     links: ["http://127.0.0.1:47624/#token=a", "http://100.101.102.103:47624/#token=a"],
     phoneLink: "http://100.101.102.103:47624/#token=a",
     token: "a",
-    reach: "watch" as const,
+    reach,
     clientLogs: () => [],
     activePage: () => undefined,
     dropKeyless() {
@@ -38,19 +39,25 @@ const tailnetName = () =>
     now: () => 0,
   });
 
-function make(launchSetting?: string, fail?: string) {
-  const file = join(scratchDir("web-view-control-"), "web-view.json");
+function make(
+  launchWord?: string,
+  fail?: string,
+  more: Partial<Parameters<typeof createWebViewControl>[0]> = {},
+  file = join(scratchDir("web-view-control-"), "web-view.json"),
+) {
   const started: ReturnType<typeof fakeWeb>[] = [];
   const control = createWebViewControl({
     file,
-    launchSetting,
+    launchWord,
     tailnetName: tailnetName(),
-    start: async (setting) => {
+    defaultOn: false,
+    start: async (setting, reach) => {
       if (fail) throw new Error(fail);
-      const web = fakeWeb(setting);
+      const web = fakeWeb(setting, reach);
       started.push(web);
       return web;
     },
+    ...more,
   });
   return { file, started, control };
 }
@@ -97,21 +104,12 @@ describe("the web view's switch", () => {
   });
 
   it("opens at launch when the saved switch is on", async () => {
-    const { control, started, file } = make();
+    const { control, file } = make();
     writeFileSync(file, JSON.stringify({ on: true }));
-    const again = createWebViewControl({
-      file,
-      launchSetting: undefined,
-      tailnetName: tailnetName(),
-      start: async (setting) => {
-        const web = fakeWeb(setting);
-        started.push(web);
-        return web;
-      },
-    });
-    await again.open();
-    expect(started).toHaveLength(1);
-    expect(again.state().on).toBe(true);
+    const again = make(undefined, undefined, {}, file);
+    await again.control.open();
+    expect(again.started).toHaveLength(1);
+    expect(again.control.state().on).toBe(true);
     expect(control.state().on).toBe(false);
   });
 
@@ -158,6 +156,77 @@ describe("the web view's switch", () => {
     writeFileSync(file, "not json");
     expect(control.state().saved).toBe(false);
   });
+
+  describe("on by default where a home's own first mate runs", () => {
+    it("starts at launch with nothing saved, on the tailnet, acting as the person", async () => {
+      const { control, started, file } = make(undefined, undefined, { defaultOn: true });
+      await control.open();
+      expect(started.map((web) => [web.setting, web.reach])).toEqual([["tailnet", "full"]]);
+      expect(control.state()).toMatchObject({
+        on: true,
+        saved: true,
+        reach: "full",
+        savedReach: "full",
+      });
+      expect(existsSync(file)).toBe(false);
+    });
+
+    it("stays off across starts once the person turned it off", async () => {
+      const first = make(undefined, undefined, { defaultOn: true });
+      await first.control.open();
+      await first.control.set(false);
+      expect(JSON.parse(readFileSync(first.file, "utf8"))).toEqual({ on: false, keyless: true });
+      const next = make(undefined, undefined, { defaultOn: true }, first.file);
+      await next.control.open();
+      expect(next.started).toHaveLength(0);
+      expect(next.control.state()).toMatchObject({ on: false, saved: false });
+    });
+
+    it("keeps a saved reach for the next start, and starts again with it while listening", async () => {
+      const first = make(undefined, undefined, { defaultOn: true });
+      await first.control.open();
+      const state = await first.control.setReach("watch");
+      expect(first.started.map((web) => web.reach)).toEqual(["full", "watch"]);
+      expect(first.started[0]?.closed).toBe(true);
+      expect(state).toMatchObject({ on: true, reach: "watch", savedReach: "watch" });
+      const next = make(undefined, undefined, { defaultOn: true }, first.file);
+      await next.control.open();
+      expect(next.started.map((web) => web.reach)).toEqual(["watch"]);
+      expect(next.control.state().savedReach).toBe("watch");
+    });
+
+    it("lets INFINITARY_WEB_VIEW and its reach win at launch", async () => {
+      for (const word of ["0", "false", " OFF ", "no"]) {
+        const off = make(word, undefined, { defaultOn: true });
+        await off.control.open();
+        expect(off.started, word).toHaveLength(0);
+        expect(off.control.state(), word).toMatchObject({
+          on: false,
+          saved: true,
+          fromLaunch: false,
+        });
+      }
+      const blank = make("  ", undefined, { defaultOn: true });
+      await blank.control.open();
+      expect(blank.started.map((web) => web.setting)).toEqual(["tailnet"]);
+      const asked = make("1", undefined, { defaultOn: true, launchReach: "watch" });
+      await asked.control.open();
+      expect(asked.started.map((web) => [web.setting, web.reach])).toEqual([["1", "watch"]]);
+    });
+
+    it("watches where nothing is saved and the home is not served by default", async () => {
+      const { control } = make();
+      expect(control.state()).toMatchObject({ saved: false, savedReach: "watch" });
+    });
+
+    it("reads a file from before the reach pick as its on, with the default reach", async () => {
+      const { file } = make();
+      writeFileSync(file, JSON.stringify({ on: true }));
+      const { control, started } = make(undefined, undefined, { defaultOn: true }, file);
+      await control.open();
+      expect(started.map((web) => web.reach)).toEqual(["full"]);
+    });
+  });
 });
 
 // Source: the captain's ask for a Settings switch on keyless tailnet devices, on by default; off, a keyless device is refused.
@@ -167,9 +236,10 @@ describe("the keyless switch under the web view", () => {
     let keylessNow: (() => boolean) | undefined;
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
-      start: async (setting, keyless) => {
+      start: async (setting, _reach, keyless) => {
         keylessNow = keyless;
         return fakeWeb(setting);
       },
@@ -188,7 +258,8 @@ describe("the keyless switch under the web view", () => {
     const started: ReturnType<typeof fakeWeb>[] = [];
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => {
         const web = fakeWeb(setting);
@@ -209,7 +280,8 @@ describe("the keyless switch under the web view", () => {
     const started: ReturnType<typeof fakeWeb>[] = [];
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => {
         const web = fakeWeb(setting);
@@ -229,7 +301,8 @@ describe("the keyless switch under the web view", () => {
     mkdirSync(file);
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });
@@ -241,7 +314,8 @@ describe("the keyless switch under the web view", () => {
     writeFileSync(file, "{ not json");
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });
@@ -253,7 +327,8 @@ describe("the keyless switch under the web view", () => {
     writeFileSync(file, JSON.stringify({ on: false }));
     const control = createWebViewControl({
       file,
-      launchSetting: undefined,
+      launchWord: undefined,
+      defaultOn: false,
       tailnetName: tailnetName(),
       start: async (setting) => fakeWeb(setting),
     });

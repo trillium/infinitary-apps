@@ -455,6 +455,7 @@
     <string name="accountsSetupTokenClient">此 Claude 客戶端過舊，無法讀取設定權杖檔案。Claude Code 2.1.337 或更新版本可以讀取。</string>
     <string name="accountsSetupTokenMissing">設定權杖檔案缺失。</string>
     <string name="accountsSetupTokenRow">設定權杖</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s 在一分鐘內沒有回應，因此登入沒有開始。請再試一次。</string>
     <string name="accountsTokenLogin">以 %1$s 登入</string>
     <string name="accountsTokenLoginAccount">Claude 帳號</string>
@@ -4407,6 +4408,8 @@
         <item quantity="other">由它的 %1$s 個部分進行工作</item>
     </plurals>
     <string name="phoneRecordPartsProgress">已關閉 %1$s 個，仍有 %2$s 個未關閉。</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s/%2$s</string>
     <string name="phoneRecordPlanSkipped">已略過</string>
     <string name="phoneRecordProgress">進度</string>
@@ -6889,6 +6892,7 @@
         <item quantity="other">已清除 %1$s 項任務。</item>
     </plurals>
     <string name="settingsGeneralWebView">網頁檢視</string>
+    <string name="settingsGeneralWebViewBeside">你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。</string>
     <string name="settingsGeneralWebViewCode">網頁檢視連結的 QR 碼，用手機相機開啟</string>
     <string name="settingsGeneralWebViewCopied">已拷貝</string>
     <string name="settingsGeneralWebViewCopy">拷貝連結</string>
@@ -6902,6 +6906,10 @@
     <string name="settingsGeneralWebViewListeningWatch">正在監聽 %1$s。網頁只能檢視。</string>
     <string name="settingsGeneralWebViewNoTailnet">這台電腦沒有 Tailscale 位址，因此只有這台電腦能開啟。</string>
     <string name="settingsGeneralWebViewProblem">網頁檢視未能啟動：%1$s</string>
+    <string name="settingsGeneralWebViewReach">頁面權限</string>
+    <string name="settingsGeneralWebViewReachDescription">「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。</string>
+    <string name="settingsGeneralWebViewReachFull">以你的身分操作</string>
+    <string name="settingsGeneralWebViewReachWatch">只看</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">你的面板</string>

@@ -434,13 +434,12 @@ export function StackedCard({
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
   // The last choices move down together (design skill ResponseCard footer
-  // rule): the default keeps its left-hand neighbour on its row, and Chat
-  // follows them, dropping to the next row first when the three do not fit.
-  const pairLast = (nodes: React.ReactNode[], count: number): React.ReactNode[] =>
+  // rule): the default keeps its left-hand neighbour on its row while they fit.
+  const pairLast = (nodes: React.ReactNode[]): React.ReactNode[] =>
     nodes.length < 2
       ? nodes
       : [
-          ...nodes.slice(0, -count),
+          ...nodes.slice(0, -2),
           <span
             key="footer-pair"
             data-card-footer-pair=""
@@ -452,20 +451,21 @@ export function StackedCard({
               maxWidth: "100%",
             }}
           >
-            {nodes.slice(-count)}
+            {nodes.slice(-2)}
           </span>,
         ];
   // Under the thread's narrow field the default keeps Chat beside it on the
   // last line (withFooterEnd). On the card's own row, a group that wraps
-  // whole buttons (`useWholeWordGroups`) keeps its last choices together.
+  // whole buttons (`useWholeWordGroups`) binds Chat to the default first, so
+  // when the last three do not fit, the neighbour leaves the row, never Chat.
   const withChat = (
     lastGroup: boolean,
     whole: boolean,
     buttons: React.ReactNode[],
   ): React.ReactNode[] => {
     if (choicesIn) return lastGroup ? withFooterEnd(buttons, chat) : buttons;
-    const withChatButton = lastGroup && chat ? [...buttons, chat] : buttons;
-    return whole ? pairLast(withChatButton, lastGroup && chat ? 3 : 2) : withChatButton;
+    if (!whole) return lastGroup && chat ? [...buttons, chat] : buttons;
+    return pairLast(lastGroup && chat ? withFooterEnd(buttons, chat) : buttons);
   };
   // The footer's queue group: the stepper, or the answers' count.
   const queueNode =
@@ -558,10 +558,11 @@ export function StackedCard({
                 style={{
                   minWidth: choicesIn ? undefined : 0,
                   maxWidth: "100%",
-                  flexShrink: whole ? 0 : 1,
+                  flexShrink: 1,
                   whiteSpace: "normal",
                   // A whole button wraps at spaces and breaks inside a word
-                  // only when one word alone is wider than the card.
+                  // only when one word alone is wider than the card, or, on
+                  // the default, than the room Chat leaves beside it.
                   overflowWrap: choicesIn || whole ? "break-word" : "anywhere",
                   ...(unanswered && action.default
                     ? {

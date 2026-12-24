@@ -1,0 +1,169 @@
+import { expect, type Page, test } from "@playwright/test";
+import { CardStore } from "../../src/core/storage/cardStore";
+import { openDatabase } from "../../src/core/storage/db";
+import { scratchDir } from "../helpers/scratchDirs";
+import { cardBody, cardBodyElement } from "./frames";
+import { launchApp } from "./launch";
+import { promptInput } from "./prompt";
+import { cardThread, showCard, shownCard } from "./stack";
+import { hatInside, talonClient } from "./talonRequest";
+
+/**
+ * Cursorless's pairs ("round", "curly", "quad") and its comma-separated item
+ * in the built app (docs/hats.md, "Code scopes"; FORK-959): each takes the
+ * characters it names on the window's own page, a card's words and a block of
+ * code, and reads the text on screen when it is said, never the text an earlier
+ * command read. Real window keys carry the Talon client's requests.
+ */
+
+const SIZES = "Pick a size (small, very medium, large) today";
+const COLORS = "Then choose colors (amber, violet) instead";
+const PLAIN = "Read the code that names no language";
+const BODY = "{\n  return send(first, second);\n}";
+const PLAIN_BODY = `{\n${"  call(first);\n".repeat(8)}  return first;\n}`;
+
+function seedCards(userDataDir: string): void {
+  const db = openDatabase(userDataDir);
+  try {
+    const cards = new CardStore(db);
+    const base = {
+      author: "firstmate" as const,
+      meta: "firstmate",
+      status: "ready" as const,
+      createdAt: Date.now(),
+      actions: [{ id: "ok", label: "Approve", variant: "primary" as const, default: true }],
+    };
+    cards.upsert({
+      ...base,
+      id: "card-pairs-sizes",
+      title: SIZES,
+      body: `<p>Nothing to pair on this line.</p><p>Sail to (north, far south, east) at dawn.</p><pre><code class="language-ts">function add(first, second) ${BODY}\nnote("two words", third);</code></pre>`,
+      priority: 30,
+    });
+    cards.upsert({
+      ...base,
+      id: "card-pairs-colors",
+      title: COLORS,
+      body: "<p>Plain words.</p>",
+      priority: 10,
+    });
+    cards.upsert({
+      ...base,
+      id: "card-pairs-plain",
+      title: PLAIN,
+      body: `<pre><code>function plain(first) ${PLAIN_BODY}</code></pre>`,
+      priority: 5,
+    });
+    // The thread opens beside the card, and its later lines are drawn as high as the code's.
+    for (const [who, text] of [
+      ["captain", "Does it call eight times?"],
+      ["firstmate", "Yes, once for each part."],
+      ["captain", "Then keep it."],
+      ["firstmate", "Kept, alongside the note."],
+      ["captain", "Thank you."],
+    ] as const)
+      cards.appendMessage({ cardId: "card-pairs-plain", who, text });
+  } finally {
+    db.close();
+  }
+}
+
+const ROUND = { type: "surroundingPair", delimiter: "parentheses" };
+const CURLY = { type: "surroundingPair", delimiter: "curlyBrackets" };
+const QUAD = { type: "surroundingPair", delimiter: "doubleQuotes" };
+const ITEM = { type: "collectionItem" };
+
+const topOfHat = (page: Page, word: string) =>
+  page
+    .locator(`[data-hats-overlay] [data-hat-word="${word}"]`)
+    .evaluate((hat) => hat.getBoundingClientRect().top);
+
+const windowSelection = (page: Page) => page.evaluate(() => String(window.getSelection()));
+
+const cardSelection = (page: Page, title = SIZES) =>
+  cardBody(page, title)
+    .locator("body")
+    .evaluate(() => String(window.getSelection()).replaceAll("\n\n", "\n"));
+
+const promptSelection = (page: Page) =>
+  promptInput(page).evaluate((field: HTMLTextAreaElement) =>
+    field.value.slice(field.selectionStart, field.selectionEnd),
+  );
+
+test("take round, curly, quad and item select what they name in the window, a card and its code, as the text on screen reads now", async () => {
+  test.setTimeout(180_000);
+  const userDataDir = scratchDir("infinitary-pair-scopes-");
+  const temp = scratchDir("infinitary-pair-scopes-tmp-");
+  seedCards(userDataDir);
+  const { app, page, close } = await launchApp({
+    userDataDir,
+    withMockProvider: true,
+    hats: true,
+    env: { TMPDIR: temp },
+  });
+  const talon = talonClient(app, temp);
+  const title = (words: string) => shownCard(page, words).locator("[data-card-title]");
+  try {
+    await talon.ready();
+    await showCard(page, SIZES);
+
+    await test.step("on the window's own page", async () => {
+      await talon.take(await hatInside(page, title(SIZES), "medium"), ROUND);
+      await expect.poll(() => windowSelection(page)).toBe("(small, very medium, large)");
+      await talon.take(await hatInside(page, title(SIZES), "medium"), ITEM);
+      await expect.poll(() => windowSelection(page)).toBe("very medium");
+    });
+
+    const card = cardBodyElement(page, SIZES);
+    await test.step("on a card's words", async () => {
+      await talon.take(await hatInside(page, card, "south"), ROUND);
+      await expect.poll(() => cardSelection(page)).toBe("(north, far south, east)");
+      await talon.take(await hatInside(page, card, "south"), ITEM);
+      await expect.poll(() => cardSelection(page)).toBe("far south");
+    });
+
+    await test.step("on a block of code", async () => {
+      await hatInside(page, card, "}");
+      await talon.take(await hatInside(page, card, "return"), CURLY);
+      await expect.poll(() => cardSelection(page)).toBe(BODY);
+      // The buttons a selection in a card shows cover the line below it, whose words wear no hats until they go.
+      await page.keyboard.press("Escape");
+      await talon.take(await hatInside(page, card, "words"), QUAD);
+      await expect.poll(() => cardSelection(page)).toBe('"two words"');
+      await talon.take(await hatInside(page, card, "third"), ITEM);
+      await expect.poll(() => cardSelection(page)).toBe("third");
+    });
+
+    await test.step("on another card's title, after the one an earlier command read", async () => {
+      await talon.take(await hatInside(page, title(SIZES), "small"), ROUND);
+      await showCard(page, COLORS);
+      await talon.take(await hatInside(page, title(COLORS), "violet"), ROUND);
+      await expect.poll(() => windowSelection(page)).toBe("(amber, violet)");
+    });
+
+    await test.step("over several lines of code that names no language, without the window's words beside it", async () => {
+      await showCard(page, PLAIN);
+      const code = cardBodyElement(page, PLAIN);
+      await hatInside(page, code, "}");
+      await hatInside(page, cardThread(page, "card-pairs-plain"), "alongside");
+      const hat = await hatInside(page, code, "return");
+      expect(await topOfHat(page, "alongside")).toBeGreaterThan(await topOfHat(page, "plain"));
+      expect(await topOfHat(page, "alongside")).toBeLessThan(await topOfHat(page, "return"));
+      const before = await windowSelection(page);
+      await talon.take(hat, CURLY);
+      await expect.poll(() => cardSelection(page, PLAIN)).toBe(PLAIN_BODY);
+      expect(await windowSelection(page)).toBe(before);
+    });
+
+    await test.step("in the message box, typed in between two commands", async () => {
+      await promptInput(page).fill("send (alpha, beta) now");
+      await talon.take(await hatInside(page, promptInput(page), "beta"), ROUND);
+      await expect.poll(() => promptSelection(page)).toBe("(alpha, beta)");
+      await promptInput(page).fill("please send (gamma, delta) later");
+      await talon.take(await hatInside(page, promptInput(page), "delta"), ROUND);
+      await expect.poll(() => promptSelection(page)).toBe("(gamma, delta)");
+    });
+  } finally {
+    await close();
+  }
+});

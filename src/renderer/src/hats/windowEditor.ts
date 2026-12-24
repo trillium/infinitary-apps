@@ -40,6 +40,7 @@ import { type HatTarget, hatTarget } from "./hatTarget";
 import {
   edgeIn,
   elementAt,
+  fieldSight,
   type HatLine,
   lineMoved,
   mirrorOf,
@@ -58,9 +59,6 @@ export const NO_CARET_WORDS = () => m.hatsAnswerNoCaret();
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
-
-/** Each page line's offsets start at a slot of its own, so a hat stays on its word as the view changes (`hatAllocator.ts`). */
-export const SLOT_SPAN = 2 ** 24;
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
@@ -337,13 +335,11 @@ function before(a: Point, b: Point): boolean {
 }
 
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
-function rectsIn(node: Text, from: number, to: number, shiftY: number): DOMRect[] {
+function rectsIn(node: Text, from: number, to: number): DOMRect[] {
   const range = document.createRange();
   range.setStart(node, from);
   range.setEnd(node, to);
-  return [...range.getClientRects()].map(
-    (rect) => new DOMRect(rect.left, rect.top + shiftY, rect.width, rect.height),
-  );
+  return [...range.getClientRects()];
 }
 
 /** What both editors of the window share: the actions a window has no meaning for, and following a link. */
@@ -410,7 +406,8 @@ abstract class WindowEditorBase implements EditableTextEditor {
     if (!first || !last) return null;
     for (let at = start.line; at <= end.line; at++) {
       const frame = this.cardLine(at)?.inFrame;
-      if (!frame || frame.writable !== 0 || frame.frame !== first.inFrame?.frame) return null;
+      // Lines run down the window, so words drawn beside the card can lie between the two ends: they are not its lines.
+      if (frame && frame.frame === first.inFrame?.frame && frame.writable !== 0) return null;
     }
     const marked = await markCardWords("visual", first, start.character, last, end.character);
     if (marked === null) return null;
@@ -598,23 +595,32 @@ abstract class WindowEditorBase implements EditableTextEditor {
   }
 }
 
-/** The read-only text of the page, or of one named block of code in it, as a document with offsets that belong to each line's own slot. */
+/** The read-only text of the page, or of one named block of code in it, as a document whose offsets count through `getText()`, as the engine's searches of the whole text do. */
 export class WindowDocument implements TextDocument {
   readonly uri: URI;
   readonly filename: string;
   readonly eol = "LF" as const;
   /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
   readonly version: number;
+  /** Where each line starts in `getText()`. */
+  private readonly starts: readonly number[];
+  private readonly length: number;
 
   constructor(
     private readonly lines: readonly HatLine[],
-    private readonly starts: readonly number[],
     /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
     readonly languageId = "plaintext",
     id = "window",
   ) {
     this.uri = URI.parse(`infinitary://${id.replace(":", "/")}`);
     this.filename = id;
+    let next = 0;
+    this.starts = lines.map((line) => {
+      const start = next;
+      next += line.text.length + 1;
+      return start;
+    });
+    this.length = Math.max(next - 1, 0);
     let hash = 0;
     if (languageId !== "plaintext")
       for (const line of lines)
@@ -644,14 +650,20 @@ export class WindowDocument implements TextDocument {
     );
   }
 
-  offsetAt(position: Position): number {
-    return (this.starts[position.line] ?? 0) + position.character;
+  offsetAt({ line, character }: Position): number {
+    if (line < 0) return 0;
+    const start = this.starts[line];
+    if (start === undefined) return this.length;
+    return start + Math.min(Math.max(character, 0), this.lines[line]?.text.length ?? 0);
   }
 
   positionAt(offset: number): Position {
-    const found = this.starts.indexOf(Math.floor(offset / SLOT_SPAN) * SLOT_SPAN);
-    const line = found < 0 ? Math.max(this.lines.length - 1, 0) : found;
-    return new Position(line, offset - (this.starts[line] ?? 0));
+    const inText = Math.min(Math.max(offset, 0), this.length);
+    const line = Math.max(
+      this.starts.findLastIndex((start) => start <= inText),
+      0,
+    );
+    return new Position(line, inText - (this.starts[line] ?? 0));
   }
 
   getText(range?: Range): string {
@@ -685,14 +697,15 @@ export class WindowEditor extends WindowEditorBase {
 
   constructor(
     readonly lines: readonly HatLine[],
-    starts: readonly number[],
+    /** The number each line keeps while the view changes, which its hats are known by (`slotFor` in `hatAllocator.ts`). */
+    readonly slots: readonly number[],
     /** The line a cursor sits on when nothing is selected: the one nearest the focused control. */
     private readonly nearest: number,
     readonly id = "window",
     languageId = "plaintext",
   ) {
     super();
-    this.document = new WindowDocument(lines, starts, languageId, id);
+    this.document = new WindowDocument(lines, languageId, id);
     this.visibleRanges = lines.map(
       (line, index) =>
         new Range(
@@ -739,6 +752,10 @@ export class WindowEditor extends WindowEditorBase {
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
+    const whole = this.document.getText(first).trim() === this.document.getText().trim();
+    // A range between two places in cards names the cards' words, so the window's lines drawn between them are not
+    // its words. The whole file is the window's own, whatever lines are its first and last.
+    if (!whole && this.cardLine(start.line) && this.cardLine(end.line)) reachable = false;
     if (!reachable) {
       // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
       const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;
@@ -797,10 +814,15 @@ export class WindowEditor extends WindowEditorBase {
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
     let to: Point | null = null;
+    // Lines run down the window, so another column's lines can lie between the two ends: only those in the
+    // smallest element that holds both ends count, unless the range is the whole file.
+    const holder = whole ? undefined : this.holderOf(start, end);
     for (let at = start.line; at <= end.line; at++) {
       const line = this.lines[at];
       // A line between the two ends whose text changed holds no place to start or end at.
       if (!line || line.inFrame || this.moved(at)) continue;
+      const between = at > start.line && at < end.line;
+      if (between && holder && !holder.contains(this.elementOf(at) ?? null)) continue;
       const wanted = at === start.line ? start.character : 0;
       const last = at === end.line ? end.character : line.text.length;
       const head =
@@ -818,6 +840,14 @@ export class WindowEditor extends WindowEditorBase {
     const selection = window.getSelection();
     selection?.removeAllRanges();
     selection?.addRange(range);
+  }
+
+  /** The smallest element that holds both ends of a range; none when an end is in a card's page. */
+  private holderOf(start: Position, end: Position): Element | undefined {
+    const tail = this.elementOf(end.line, Math.max(end.character - 1, 0));
+    let holder = tail && this.elementOf(start.line, start.character);
+    while (holder && tail && !holder.contains(tail)) holder = holder.parentElement ?? undefined;
+    return holder;
   }
 
   /** Takes the words of a block of code in a card's page that run over several of its lines, which the page selects as one. */
@@ -926,7 +956,7 @@ export class WindowEditor extends WindowEditorBase {
         const a = Math.max(from, piece.at);
         const b = Math.min(to, piece.at + length);
         if (b > a)
-          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at, 0));
+          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at));
       }
     }
     return out;
@@ -1141,7 +1171,15 @@ export class BoxEditor extends WindowEditorBase {
         range.type === "line"
           ? this.document.offsetAt(new Position(last, this.document.lineAt(last).text.length))
           : this.document.offsetAt(range.end);
-      return rectsIn(node, from, to, -this.field.scrollTop);
+      // The words a box has scrolled out of sight lie outside it, over other text.
+      const sight = fieldSight(this.field);
+      return rectsIn(node, from, to).flatMap((rect) => {
+        const left = Math.max(rect.left, sight.left);
+        const top = Math.max(rect.top, sight.top);
+        const width = Math.min(rect.right, sight.right) - left;
+        const height = Math.min(rect.bottom, sight.bottom) - top;
+        return width > 0 && height > 0 ? [new DOMRect(left, top, width, height)] : [];
+      });
     } finally {
       mirror.remove();
     }

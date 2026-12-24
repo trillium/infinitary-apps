@@ -1,7 +1,7 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` none yet (named once it lands on the fork's main)
+- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts`
 
@@ -25,7 +25,7 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind (git 
 
 Keep. Upstream asks every Settings row for a place, and the Cursorless rows, Line height for hats and word separators among them, have theirs in `src/shared/settingsPlaces.ts`, the number rows as the `cursorless-` family, which `tests/settings-place-coverage.test.ts` holds against the rows Settings draws. Regenerate the phone contract and `docs/contract.json` after the merge.
 
-Hats also sit over the words inside a card's frame through the frame bridge's `hats-*` messages, a hat's line is a paragraph, bullet or table row, and chuck and change work in Annotate's note box and in a card's text boxes, never in a secret box; Talon commands act on a card's words the same way through the page's bridge, including caret placement and flash. The rectangles the page answers for a flash or a highlight count the scroll of the text box the word is in, as the place of its hat does (`hatsBoxes` in src/shared/plugins/frameHatsScript.ts).
+Hats also sit over the words inside a card's frame through the frame bridge's `hats-*` messages, a hat's line is a paragraph, bullet or table row, and chuck and change work in Annotate's note box and in a card's text boxes, never in a secret box; Talon commands act on a card's words the same way through the page's bridge, including caret placement and flash. The rectangles the page answers for a flash or a highlight count the scroll of the text box the word is in, as the place of its hat does (`hatsMirror` in src/shared/plugins/frameHatsScript.ts).
 
 Upstream's message box scrolls its caret into view after an edit of its own (src/renderer/src/design/core/composerCaret.ts), so the stand-in field in src/renderer/src/hats/hatActions.test.ts has an `ownerDocument`.
 
@@ -36,3 +36,5 @@ A take, pre or post on the read-only words of the shown card's body starts the c
 Hats rank from the text box that holds focus while it shows text, as Cursorless ranks from the editor with focus, so the words being typed keep their hats when a panel's words get hats a moment later (`tests/browser/hats-focused-box.test.ts`).
 
 Cursorless's actions also run Infinitary's: follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run window commands on the card or task under the hat, comment opens Annotate with the caret in the note box (refused in words where Annotate cannot reach), every action has a command id (`src/shared/uiActions.ts`, checked against the contract by `uiActions.test.ts`), and refusals show in the hat status line (`docs/talon-door.md`, `docs/hats.md`).
+
+In a one-line text box scrolled sideways, the window's or a card's, each hat, flash and highlight sits on the word it names, since the hidden copy that measures a box's words is placed as the box is scrolled (`tests/browser/hats-sideways-box.test.ts`).

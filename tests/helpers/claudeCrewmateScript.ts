@@ -25,7 +25,7 @@ export type CrewmateCase = CrewmateToolDelegate & {
   onServed?: (accountId: string) => void;
   log?: (line: string) => void;
   /** The setup token the session's client signs in with (`claudeSetupToken.ts`). */
-  setupToken?: () => Promise<string | undefined>;
+  setupToken?: () => Promise<{ token: string } | undefined>;
   onContinuationStart?: () => void;
   onContinuationEnd?: (error?: string, cutOff?: CutOff) => void;
 };

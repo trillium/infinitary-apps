@@ -593,6 +593,9 @@ export type FirstmateApi = {
     state: () => Promise<import("./webViewSetting").WebViewState>;
     set: (on: boolean) => Promise<import("./webViewSetting").WebViewState>;
     setKeyless: (on: boolean) => Promise<import("./webViewSetting").WebViewState>;
+    setReach: (
+      reach: import("./webViewSetting").WebViewReachChoice,
+    ) => Promise<import("./webViewSetting").WebViewState>;
   };
   cardOverlay: {
     settings: () => Promise<import("./cardOverlay").CardOverlay>;

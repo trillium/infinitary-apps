@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.";
 "accountsSetupTokenMissing" = "The setup token file is missing.";
 "accountsSetupTokenRow" = "Setup token";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ didn't answer within a minute, so its sign-in never started. Try again.";
 "accountsTokenLogin" = "Signs in as %1$@";
 "accountsTokenLoginAccount" = "Claude account";
@@ -3962,6 +3963,8 @@
 "phoneRecordParts" = "Parts";
 "phoneRecordPartsClosed" = "%1$@ of %2$@ closed";
 "phoneRecordPartsProgress" = "%1$@ closed, %2$@ still open.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ of %2$@";
 "phoneRecordPlanSkipped" = "skipped";
 "phoneRecordProgress" = "Progress";
@@ -6182,6 +6185,7 @@
 "settingsGeneralStartAtLogin" = "Start at login";
 "settingsGeneralStartAtLoginDescription" = "Launch Infinitary when you sign in.";
 "settingsGeneralWebView" = "Web view";
+"settingsGeneralWebViewBeside" = "Your first mate runs in the background on this computer, so this window shows that run's web view and links.";
 "settingsGeneralWebViewCode" = "Code for the web view link, to open it from a phone's camera";
 "settingsGeneralWebViewCopied" = "Copied";
 "settingsGeneralWebViewCopy" = "Copy link";
@@ -6195,6 +6199,10 @@
 "settingsGeneralWebViewListeningWatch" = "Listening at %1$@. A page only watches.";
 "settingsGeneralWebViewNoTailnet" = "This computer has no Tailscale address, so only this computer can open it.";
 "settingsGeneralWebViewProblem" = "The web view did not start: %1$@";
+"settingsGeneralWebViewReach" = "Page reach";
+"settingsGeneralWebViewReachDescription" = "Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.";
+"settingsGeneralWebViewReachFull" = "Act as you";
+"settingsGeneralWebViewReachWatch" = "Watch";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Your panels";

@@ -19,7 +19,6 @@ function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): Hat
     shown: { from: 0, to: text.length },
     top: at * 20,
     left: 0,
-    yShift: 0,
   }));
 }
 
@@ -137,6 +136,23 @@ describe("hats while the text above them is edited", () => {
     expect(hatsOf([gone, text], 1)).toEqual(["0:blue", "1:green", "2:red"]);
     text.data = "aa\n\naa\naa";
     expect(hatsOf([text], 0)).toEqual(["0:blue", "2:green", "3:red"]);
+  });
+
+  /** Intent (FORK-959): offsets count through the page's text, so the next line's word lands where the shorter line's lost word was. */
+  it("holds the next line's hat when the line above it loses the word whose place that hat moves to", () => {
+    forgetHats();
+    const above = { data: "aa aa" };
+    const below = { data: "aa" };
+    const hatsNow = () =>
+      allocateOver([above, below].flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .map(
+          ({ token: { range }, hatStyle }) =>
+            `${range.start.line}:${range.start.character} ${hatStyle}`,
+        )
+        .sort();
+    expect(hatsNow()).toEqual(["0:0 default", "0:3 blue", "1:0 green"]);
+    above.data = "aa";
+    expect(hatsNow()).toEqual(["0:0 default", "1:0 green"]);
   });
 });
 

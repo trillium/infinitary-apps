@@ -14,17 +14,19 @@ import org.junit.runner.RunWith
  * and light relaunch pair; a group with no tasks does not show; a row's long press offers the Mac's moves, a move that
  * cannot run dim with the Mac's reason, and Drop task asks in the record's words before the Mac drops it; a row's Start
  * and the long press's Start each send the Mac's start with no ask, and a refusal says why; a start that could not begin
- * says so in the record's bar; Pin lists a row, an open one or a Done one, under Pinned above every group; the search
- * opens by its button and by Ctrl+Shift+F, keeps the groups, and shows the project's tag row, whose tag narrows the list
- * and lets go when the search closes; the record names the task's tags; Start reads Starting at the tap; Stop interrupts
- * the turn and Continue runs it again; a steer with a library photo shows at the tap and reaches the Mac with its photo;
- * and the notice of a new card opens that card, where a wide window counts the card beside Home's pager instead.
+ * says so in the record's bar; Pin lists a row, an open one or a Done one, under Pinned above every group, from its
+ * long press with the record pin's switch off and from its record with the switch on (`RecordPinJourney`); the search
+ * opens by its button and by Ctrl+Shift+F, keeps the groups, and shows the project's tag row, whose tag narrows the
+ * list and lets go when the search closes; the record names the task's tags; Start reads Starting at the tap; Stop
+ * interrupts the turn and Continue runs it again; a steer with a library photo shows at the tap and reaches the Mac
+ * with its photo; and the notice of a new card opens that card, where a wide window counts the card beside Home's pager
+ * instead.
  *
  * Data: the disposable test home's harbour task and the row moves fixture's tasks. Completion: each move reached the Mac
  * as the home's record of writes shows it, and the crewmate's report came back after the steer.
  */
 @RunWith(AndroidJUnit4::class)
-class TalkTasksJourney : TalkJourney() {
+class TalkTasksJourney : RecordPinJourney() {
     // One test: the join link works once, so every step reads the one home the first step joined.
     @Test fun tasksAndSteer() {
         val fixture = launchWithLastTurn()
@@ -40,8 +42,10 @@ class TalkTasksJourney : TalkJourney() {
         picture("tasks-backlog")
         val seeded = rowMoves()
         failedStartRecord(seeded)
+        turnRecordPinOff("phone-work")
         pinRow("phone-work")
         pinDoneRow(seeded.getString("done"))
+        pinFromRecord("phone-work", seeded.getString("done"))
         search()
         tagRowAndRecord()
         startStopAndSteer(fixture)

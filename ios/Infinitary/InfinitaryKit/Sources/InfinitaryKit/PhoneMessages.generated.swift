@@ -441,6 +441,7 @@ public enum PhoneMessages {
     public static func `accountsSetupTokenClient`() -> String { PhoneWords.format("accountsSetupTokenClient", []) }
     public static func `accountsSetupTokenMissing`() -> String { PhoneWords.format("accountsSetupTokenMissing", []) }
     public static func `accountsSetupTokenRow`() -> String { PhoneWords.format("accountsSetupTokenRow", []) }
+    public static func `accountsSetupTokenWindows`() -> String { PhoneWords.format("accountsSetupTokenWindows", []) }
     public static func `accountsSignInNoAnswer`(`name`: String) -> String { PhoneWords.format("accountsSignInNoAnswer", [`name`]) }
     public static func `accountsTokenLogin`(`login`: String) -> String { PhoneWords.format("accountsTokenLogin", [`login`]) }
     public static func `accountsTokenLoginAccount`() -> String { PhoneWords.format("accountsTokenLoginAccount", []) }
@@ -4114,6 +4115,8 @@ public enum PhoneMessages {
     public static func `phoneRecordPartsClosed`(`closed`: String, `total`: String) -> String { PhoneWords.format("phoneRecordPartsClosed", [`closed`, `total`]) }
     public static func `phoneRecordPartsDo`(`count`: Int) -> String { PhoneWords.format("phoneRecordPartsDo", [`count`]) }
     public static func `phoneRecordPartsProgress`(`closed`: String, `open`: String) -> String { PhoneWords.format("phoneRecordPartsProgress", [`closed`, `open`]) }
+    public static func `phoneRecordPinSetting`() -> String { PhoneWords.format("phoneRecordPinSetting", []) }
+    public static func `phoneRecordPinSettingScope`(`device`: String) -> String { PhoneWords.format("phoneRecordPinSettingScope", [`device`]) }
     public static func `phoneRecordPlanCount`(`done`: String, `total`: String) -> String { PhoneWords.format("phoneRecordPlanCount", [`done`, `total`]) }
     public static func `phoneRecordPlanSkipped`() -> String { PhoneWords.format("phoneRecordPlanSkipped", []) }
     public static func `phoneRecordProgress`() -> String { PhoneWords.format("phoneRecordProgress", []) }
@@ -6421,6 +6424,7 @@ public enum PhoneMessages {
     public static func `settingsGeneralStartAtLoginDescription`() -> String { PhoneWords.format("settingsGeneralStartAtLoginDescription", []) }
     public static func `settingsGeneralTasksPurged`(`count`: Int) -> String { PhoneWords.format("settingsGeneralTasksPurged", [`count`]) }
     public static func `settingsGeneralWebView`() -> String { PhoneWords.format("settingsGeneralWebView", []) }
+    public static func `settingsGeneralWebViewBeside`() -> String { PhoneWords.format("settingsGeneralWebViewBeside", []) }
     public static func `settingsGeneralWebViewCode`() -> String { PhoneWords.format("settingsGeneralWebViewCode", []) }
     public static func `settingsGeneralWebViewCopied`() -> String { PhoneWords.format("settingsGeneralWebViewCopied", []) }
     public static func `settingsGeneralWebViewCopy`() -> String { PhoneWords.format("settingsGeneralWebViewCopy", []) }
@@ -6434,6 +6438,10 @@ public enum PhoneMessages {
     public static func `settingsGeneralWebViewListeningWatch`(`addresses`: String) -> String { PhoneWords.format("settingsGeneralWebViewListeningWatch", [`addresses`]) }
     public static func `settingsGeneralWebViewNoTailnet`() -> String { PhoneWords.format("settingsGeneralWebViewNoTailnet", []) }
     public static func `settingsGeneralWebViewProblem`(`reason`: String) -> String { PhoneWords.format("settingsGeneralWebViewProblem", [`reason`]) }
+    public static func `settingsGeneralWebViewReach`() -> String { PhoneWords.format("settingsGeneralWebViewReach", []) }
+    public static func `settingsGeneralWebViewReachDescription`() -> String { PhoneWords.format("settingsGeneralWebViewReachDescription", []) }
+    public static func `settingsGeneralWebViewReachFull`() -> String { PhoneWords.format("settingsGeneralWebViewReachFull", []) }
+    public static func `settingsGeneralWebViewReachWatch`() -> String { PhoneWords.format("settingsGeneralWebViewReachWatch", []) }
     public static func `settingsGeneralWordsAct`() -> String { PhoneWords.format("settingsGeneralWordsAct", []) }
     public static func `settingsGeneralWordsActDescription`() -> String { PhoneWords.format("settingsGeneralWordsActDescription", []) }
     public static func `settingsGeneralYourPanels`() -> String { PhoneWords.format("settingsGeneralYourPanels", []) }
@@ -9677,6 +9685,7 @@ extension PhoneWords {
         "accountsSetupTokenClient": [],
         "accountsSetupTokenMissing": [],
         "accountsSetupTokenRow": [],
+        "accountsSetupTokenWindows": [],
         "accountsSignInNoAnswer": ["name"],
         "accountsTokenLogin": ["login"],
         "accountsTokenLoginAccount": [],
@@ -13350,6 +13359,8 @@ extension PhoneWords {
         "phoneRecordPartsClosed": ["closed", "total"],
         "phoneRecordPartsDo": ["count"],
         "phoneRecordPartsProgress": ["closed", "open"],
+        "phoneRecordPinSetting": [],
+        "phoneRecordPinSettingScope": ["device"],
         "phoneRecordPlanCount": ["done", "total"],
         "phoneRecordPlanSkipped": [],
         "phoneRecordProgress": [],
@@ -15657,6 +15668,7 @@ extension PhoneWords {
         "settingsGeneralStartAtLoginDescription": [],
         "settingsGeneralTasksPurged": ["count"],
         "settingsGeneralWebView": [],
+        "settingsGeneralWebViewBeside": [],
         "settingsGeneralWebViewCode": [],
         "settingsGeneralWebViewCopied": [],
         "settingsGeneralWebViewCopy": [],
@@ -15670,6 +15682,10 @@ extension PhoneWords {
         "settingsGeneralWebViewListeningWatch": ["addresses"],
         "settingsGeneralWebViewNoTailnet": [],
         "settingsGeneralWebViewProblem": ["reason"],
+        "settingsGeneralWebViewReach": [],
+        "settingsGeneralWebViewReachDescription": [],
+        "settingsGeneralWebViewReachFull": [],
+        "settingsGeneralWebViewReachWatch": [],
         "settingsGeneralWordsAct": [],
         "settingsGeneralWordsActDescription": [],
         "settingsGeneralYourPanels": [],

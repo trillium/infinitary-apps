@@ -1,9 +1,9 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6`
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts`
+- Present in the tree: `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
 
 ## What
 
@@ -37,6 +37,10 @@ The three tests that install from a stand-in npm registry start the pinned pnpm 
 
 The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
 
+The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
+
+The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
+
 ## Why
 
 The fork's CI failed on these without them.
@@ -68,6 +72,10 @@ The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointe
 
 pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
 
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
+
+On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
@@ -97,6 +105,10 @@ scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.
 tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`), docs/testing.md ("pnpm's own download"), release-notes/changes/stand-in-registry-pinned-pnpm.json
 
 tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
+
+.github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
+
+tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
 
 ## Checked against upstream
 
@@ -128,6 +140,8 @@ Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in 
 The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
 
 ## For the merge
+
+Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 

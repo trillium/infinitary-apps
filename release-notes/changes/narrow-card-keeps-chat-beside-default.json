@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "narrow-card-keeps-chat-beside-default",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A narrow card keeps Chat beside its recommended button",
+      "body": "When you made a card with several long choices narrow, Chat dropped to a row of its own under the buttons. Chat now stays at the right of the recommended button, and the choice before it moves up a row when there is no room for all three. A recommended button with a long label takes more lines to make room for Chat.",
+      "picture": {
+        "dark": "narrow-card-keeps-chat-beside-default-dark.webp",
+        "light": "narrow-card-keeps-chat-beside-default-light.webp",
+        "alt": "A narrow approval card with five choices, its recommended button Only this time and Chat side by side on the last row"
+      },
+      "noDocsSite": "No page describes how a card's buttons share rows.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

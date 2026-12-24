@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-ci-and-test-gates-54c0a13cd",
+      "reason": "Names a landed commit in the fork's .capabilities/fork-ci-and-test-gates.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1286,6 +1286,7 @@
     "other": "مُحيت {count} مهمة."
   },
   "settingsGeneralWebView": "عرض الويب",
+  "settingsGeneralWebViewBeside": "نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.",
   "settingsGeneralWebViewCode": "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف",
   "settingsGeneralWebViewCopied": "تم النسخ",
   "settingsGeneralWebViewCopy": "نسخ الرابط",
@@ -1297,6 +1298,10 @@
   "settingsGeneralWebViewListeningWatch": "يستمع على {addresses}. تكتفي الصفحة بالمشاهدة.",
   "settingsGeneralWebViewNoTailnet": "لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.",
   "settingsGeneralWebViewProblem": "لم يبدأ عرض الويب: {reason}",
+  "settingsGeneralWebViewReach": "صلاحية الصفحة",
+  "settingsGeneralWebViewReachDescription": "«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.",
+  "settingsGeneralWebViewReachFull": "التصرف كأنك أنت",
+  "settingsGeneralWebViewReachWatch": "المشاهدة",
   "settingsGeneralYourPanels": "لوحاتك",
   "settingsGeneralYourPanelsOn": "اللوحات التي صنعها لك نائب القبطان والتي أضفتها بنفسك. الإيقاف يزيلها كلها حتى تعيد تشغيلها.",
   "settingsGeneralYourPanelsSafeMode": "أُوقفت بعد أن أُغلق التطبيق مرتين بُعيد بدئه. أعد تشغيلها عندما تكون مستعدًا.",

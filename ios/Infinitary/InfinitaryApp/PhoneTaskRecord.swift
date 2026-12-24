@@ -3,8 +3,8 @@ import SwiftUI
 
 /// INF-2935 (INF-2928 piece 2, the captain's direction A): the task record as the Mac's record card draws it
 /// (src/renderer/src/cards/RecordCard.tsx, RecordPaneChrome.tsx, RecordHead.tsx and CrewmateView.tsx). The status pill,
-/// its reason and the key share the top row over the title; the tabs follow the Mac's (Info, Timeline, Cards and Files
-/// with their counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
+/// its reason, the key and the pin share the top row over the title; the tabs follow the Mac's (Info, Timeline, Cards
+/// and Files with their counts, Activity, Crewmate), and a task with only Info has none. Info, Cards and Activity end with the Mac's record bar; the
 /// Crewmate tab ends with its status line and Stop, then the message box, which a closed task does not have.
 /// What the record says and offers is `PhoneRecord`'s, replayed against the Mac's own readings.
 struct PhoneTaskRecord: View {
@@ -47,6 +47,7 @@ struct PhoneTaskRecord: View {
     /// The Mac's Crewmate tab follows its end while the captain reads there and stays where they scrolled otherwise;
     /// its newest line stays in sight as the keyboard shortens it.
     @State private var following = true
+    @State private var pinKeys = PhoneRecordPinKeys()
     @State private var activityEarlier = false
     @State private var planEarlier = false
     /// INF-2553: the record as the home last read it, with the captain's pending start, finish, interrupt or steer
@@ -89,6 +90,9 @@ struct PhoneTaskRecord: View {
             .onChange(of: crewNewest) { followEnd(shown) }
             // The Crewmate tab opens at its end; the other tabs open at their top.
             .onChange(of: shown) { _, now in following = true; position.scrollTo(edge: now == "crewmate" ? .bottom : .top) }
+            .recordPinKeys($pinKeys, offered: session.canChange && !task.key.isEmpty, boxHoldsKeys: steerFocused || steerLook.ring != nil) {
+                following = false; position.scrollTo(edge: .top)
+            }
             foot(crewmate: shown == "crewmate")
         }.background(PhoneTheme.background).navigationBarTitleDisplayMode(.inline)
             // INF-1208's direction C: each record page asks for the one-row bar, a related task's pushed page included.
@@ -116,7 +120,7 @@ struct PhoneTaskRecord: View {
 
     // MARK: The top (RecordPaneChrome)
 
-    /// The pill with the Tasks list's own mark and word, the reason beside it in its tone, then the key; the title under them.
+    /// The pill with the Tasks list's own mark and word, the reason beside it in its tone, then the key and the pin; the title under them.
     @ViewBuilder private func head(now: Double) -> some View {
         let status = PhoneRecord.status(task, now: now)
         let tone = PhoneRecord.pillTone(task)
@@ -138,6 +142,11 @@ struct PhoneTaskRecord: View {
                 if let priority = PhoneTaskList.priority(task) { PhoneTaskPriorityMark(level: priority) }
                 Text(task.key).font(PhoneFont.mono).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .frame(maxWidth: .infinity, alignment: .leading).accessibilityIdentifier("task-record-key")
+                PhoneRecordPin(task: task, session: session, keys: pinKeys) { refusal in
+                    problem = refusal
+                    if refusal == nil { sent += 1 }
+                    await refresh(crewmate: false)
+                }
             }
             Text(task.title).font(PhoneFont.title).fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader).accessibilityIdentifier("task-record-title")
@@ -558,7 +567,7 @@ struct PhoneTaskRecord: View {
     }
 
     private func followEnd(_ shown: String) {
-        if shown == "crewmate" && following { position.scrollTo(edge: .bottom) }
+        if shown == "crewmate" && following && !pinKeys.ringed { position.scrollTo(edge: .bottom) }
     }
 
     /// The transcript's rows sit straight in the record's lazy stack, so only the lines on screen are laid out.

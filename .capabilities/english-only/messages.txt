@@ -32,6 +32,7 @@ accountsOpenCodeUnconfirmed
 accountsSetupTokenClient
 accountsSetupTokenMissing
 accountsSetupTokenRow
+accountsSetupTokenWindows
 accountsTokenLogin
 accountsTokenLoginAccount
 accountsTokenLoginTurn
@@ -312,6 +313,8 @@ phoneReadSettingHint
 phoneReadSpeed
 phoneReadStop
 phoneReadWord
+phoneRecordPinSetting
+phoneRecordPinSettingScope
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore
@@ -517,6 +520,7 @@ settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
 settingsForgeCommitIdentitySummary
 settingsGeneralWebView
+settingsGeneralWebViewBeside
 settingsGeneralWebViewCode
 settingsGeneralWebViewCopied
 settingsGeneralWebViewCopy
@@ -530,6 +534,10 @@ settingsGeneralWebViewListeningFull
 settingsGeneralWebViewListeningWatch
 settingsGeneralWebViewNoTailnet
 settingsGeneralWebViewProblem
+settingsGeneralWebViewReach
+settingsGeneralWebViewReachDescription
+settingsGeneralWebViewReachFull
+settingsGeneralWebViewReachWatch
 settingsGeneralWordsAct
 settingsGeneralWordsActDescription
 settingsIntegrationsCommandCrew

@@ -479,6 +479,7 @@
     <string name="accountsSetupTokenClient">Этот клиент Claude слишком старый, чтобы читать файл токена настройки. Claude Code 2.1.337 или новее читает его.</string>
     <string name="accountsSetupTokenMissing">Файл токена настройки отсутствует.</string>
     <string name="accountsSetupTokenRow">Токен настройки</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s не ответил за минуту, поэтому вход так и не начался. Попробуйте снова.</string>
     <string name="accountsTokenLogin">Входит как %1$s</string>
     <string name="accountsTokenLoginAccount">Аккаунт Claude</string>
@@ -4845,6 +4846,8 @@
         <item quantity="other">Работу делают её %1$s части</item>
     </plurals>
     <string name="phoneRecordPartsProgress">Закрыто: %1$s, ещё открыто: %2$s.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s из %2$s</string>
     <string name="phoneRecordPlanSkipped">пропущено</string>
     <string name="phoneRecordProgress">Ход работы</string>
@@ -7585,6 +7588,7 @@
         <item quantity="other">%1$s задачи удалены безвозвратно.</item>
     </plurals>
     <string name="settingsGeneralWebView">Веб-вид</string>
+    <string name="settingsGeneralWebViewBeside">Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.</string>
     <string name="settingsGeneralWebViewCode">Код ссылки веб-вида, чтобы открыть её камерой телефона</string>
     <string name="settingsGeneralWebViewCopied">Скопировано</string>
     <string name="settingsGeneralWebViewCopy">Скопировать ссылку</string>
@@ -7598,6 +7602,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Слушает на %1$s. Страница только наблюдает.</string>
     <string name="settingsGeneralWebViewNoTailnet">У этого компьютера нет адреса Tailscale, поэтому открыть его можно только на нём.</string>
     <string name="settingsGeneralWebViewProblem">Веб-вид не включился: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Доступ страницы</string>
+    <string name="settingsGeneralWebViewReachDescription">«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-виде, он запустится заново с новыми ссылками.</string>
+    <string name="settingsGeneralWebViewReachFull">Действовать как вы</string>
+    <string name="settingsGeneralWebViewReachWatch">Наблюдать</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Ваши панели</string>

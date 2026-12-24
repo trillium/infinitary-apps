@@ -86,6 +86,16 @@ if [ "$INFINITARY_FAKE_KEYCHAIN_PASSWORDS" = "1" ]; then
 fi
 if [ "$1" = "find-identity" ]; then
   printf '  1) "Infinitary Local Dev"\n'
+  # INFINITARY_FAKE_TEAM_SHA1 names a team identity with a full chain: `-v`
+  # lists it. A plain listing holds it only once it is imported, which
+  # INFINITARY_FAKE_TEAM_IMPORTED=1 says.
+  if [ -n "$INFINITARY_FAKE_TEAM_SHA1" ]; then
+    valid=0
+    for arg in "$@"; do [ "$arg" = "-v" ] && valid=1; done
+    if [ "$valid" = "1" ] || [ "$INFINITARY_FAKE_TEAM_IMPORTED" = "1" ]; then
+      printf '  2) %s "Apple Development: Test (ABCDE12345)"\n' "$INFINITARY_FAKE_TEAM_SHA1"
+    fi
+  fi
   exit 0
 fi
 [ "$INFINITARY_FAKE_SECURITY_MODE" = "routine" ] && exit 99

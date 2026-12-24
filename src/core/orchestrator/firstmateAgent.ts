@@ -932,6 +932,7 @@ export class FirstmateAgent {
       this.steerTexts.set(steer, input.framed.text);
       this.turn.seq += 1;
     } catch {
+      this.context.delivery.refused(input.framed.text);
       // The row stays pending; the next drain delivers it as a turn, and that
       // turn reads the message, so this one does not judge it.
       if (!askId) return;
@@ -1775,7 +1776,7 @@ export class FirstmateAgent {
     const steer = first && session.steerFirst ? session.steerFirst(text) : session.steer(text);
     steer.then(
       () => this.decisions.noteSteer(input),
-      () => {},
+      () => this.context.delivery.refused(text),
     );
   }
 

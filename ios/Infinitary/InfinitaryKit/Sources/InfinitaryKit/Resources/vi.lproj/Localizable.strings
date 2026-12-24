@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "Máy khách Claude này quá cũ để đọc tệp mã thiết lập. Claude Code 2.1.337 trở lên đọc được.";
 "accountsSetupTokenMissing" = "Thiếu tệp mã thiết lập.";
 "accountsSetupTokenRow" = "Mã thiết lập";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ không phản hồi trong một phút, nên việc đăng nhập chưa bắt đầu. Hãy thử lại.";
 "accountsTokenLogin" = "Đăng nhập là %1$@";
 "accountsTokenLoginAccount" = "Tài khoản Claude";
@@ -3962,6 +3963,8 @@
 "phoneRecordParts" = "Các phần";
 "phoneRecordPartsClosed" = "Đã đóng %1$@ / %2$@";
 "phoneRecordPartsProgress" = "%1$@ đã đóng, %2$@ vẫn đang mở.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ / %2$@";
 "phoneRecordPlanSkipped" = "đã bỏ qua";
 "phoneRecordProgress" = "Tiến độ";
@@ -6182,6 +6185,7 @@
 "settingsGeneralStartAtLogin" = "Khởi chạy khi đăng nhập";
 "settingsGeneralStartAtLoginDescription" = "Mở Infinitary khi bạn đăng nhập vào máy tính.";
 "settingsGeneralWebView" = "Chế độ xem web";
+"settingsGeneralWebViewBeside" = "Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.";
 "settingsGeneralWebViewCode" = "Mã của liên kết chế độ xem web, để mở bằng camera điện thoại";
 "settingsGeneralWebViewCopied" = "Đã sao chép";
 "settingsGeneralWebViewCopy" = "Sao chép liên kết";
@@ -6195,6 +6199,10 @@
 "settingsGeneralWebViewListeningWatch" = "Đang lắng nghe tại %1$@. Một trang chỉ được xem.";
 "settingsGeneralWebViewNoTailnet" = "Máy tính này không có địa chỉ Tailscale, nên chỉ máy này mở được.";
 "settingsGeneralWebViewProblem" = "Chế độ xem web không bật được: %1$@";
+"settingsGeneralWebViewReach" = "Quyền của trang";
+"settingsGeneralWebViewReachDescription" = "Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.";
+"settingsGeneralWebViewReachFull" = "Hành động như bạn";
+"settingsGeneralWebViewReachWatch" = "Quan sát";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Bảng của bạn";

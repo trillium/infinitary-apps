@@ -501,6 +501,8 @@
     "other": "Its {count} parts do the work"
   },
   "phoneRecordPartsProgress": "{closed} closed, {open} still open.",
+  "phoneRecordPinSetting": "Show a pin on each task",
+  "phoneRecordPinSettingScope": "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this {device} only.",
   "phoneRecordPlanCount": "{done} of {total}",
   "phoneRecordPlanSkipped": "skipped",
   "phoneRecordProgress": "Progress",

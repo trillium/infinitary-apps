@@ -479,6 +479,7 @@
     <string name="accountsSetupTokenClient">This Claude client is too old to read a setup-token file. Claude Code 2.1.337 or newer reads it.</string>
     <string name="accountsSetupTokenMissing">The setup token file is missing.</string>
     <string name="accountsSetupTokenRow">Setup token</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">Dostawca %1$s nie odpowiedział w ciągu minuty, więc jego logowanie w ogóle się nie rozpoczęło. Spróbuj ponownie.</string>
     <string name="accountsTokenLogin">Signs in as %1$s</string>
     <string name="accountsTokenLoginAccount">Claude account</string>
@@ -4843,6 +4844,8 @@
         <item quantity="other">Pracę wykonuje jego %1$s części</item>
     </plurals>
     <string name="phoneRecordPartsProgress">Zamknięte: %1$s, nadal otwarte: %2$s.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s z %2$s</string>
     <string name="phoneRecordPlanSkipped">pominięto</string>
     <string name="phoneRecordProgress">Postęp</string>
@@ -7577,6 +7580,7 @@
         <item quantity="other">Usunięto trwale %1$s zadania.</item>
     </plurals>
     <string name="settingsGeneralWebView">Web view</string>
+    <string name="settingsGeneralWebViewBeside">Your first mate runs in the background on this computer, so this window shows that run\'s web view and links.</string>
     <string name="settingsGeneralWebViewCode">Code for the web view link, to open it from a phone\'s camera</string>
     <string name="settingsGeneralWebViewCopied">Copied</string>
     <string name="settingsGeneralWebViewCopy">Copy link</string>
@@ -7590,6 +7594,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Listening at %1$s. A page only watches.</string>
     <string name="settingsGeneralWebViewNoTailnet">This computer has no Tailscale address, so only this computer can open it.</string>
     <string name="settingsGeneralWebViewProblem">The web view did not start: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Page reach</string>
+    <string name="settingsGeneralWebViewReachDescription">Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.</string>
+    <string name="settingsGeneralWebViewReachFull">Act as you</string>
+    <string name="settingsGeneralWebViewReachWatch">Watch</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Twoje panele</string>

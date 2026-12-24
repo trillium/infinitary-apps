@@ -455,6 +455,7 @@
     <string name="accountsSetupTokenClient">이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.</string>
     <string name="accountsSetupTokenMissing">설정 토큰 파일이 없습니다.</string>
     <string name="accountsSetupTokenRow">설정 토큰</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s이(가) 1분 안에 응답하지 않아 로그인이 시작되지 않았어요. 다시 시도해 주세요.</string>
     <string name="accountsTokenLogin">%1$s(으)로 로그인합니다</string>
     <string name="accountsTokenLoginAccount">Claude 계정</string>
@@ -4407,6 +4408,8 @@
         <item quantity="other">부분 %1$s개가 작업을 해요</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s개 닫힘, %2$s개 아직 열림.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%2$s개 중 %1$s개</string>
     <string name="phoneRecordPlanSkipped">건너뜀</string>
     <string name="phoneRecordProgress">진행</string>
@@ -6889,6 +6892,7 @@
         <item quantity="other">작업 %1$s개를 완전히 삭제했어요.</item>
     </plurals>
     <string name="settingsGeneralWebView">웹 보기</string>
+    <string name="settingsGeneralWebViewBeside">일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.</string>
     <string name="settingsGeneralWebViewCode">웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다</string>
     <string name="settingsGeneralWebViewCopied">복사됨</string>
     <string name="settingsGeneralWebViewCopy">링크 복사</string>
@@ -6902,6 +6906,10 @@
     <string name="settingsGeneralWebViewListeningWatch">%1$s에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.</string>
     <string name="settingsGeneralWebViewNoTailnet">이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.</string>
     <string name="settingsGeneralWebViewProblem">웹 보기를 시작하지 못했습니다: %1$s</string>
+    <string name="settingsGeneralWebViewReach">페이지 권한</string>
+    <string name="settingsGeneralWebViewReachDescription">보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.</string>
+    <string name="settingsGeneralWebViewReachFull">나처럼 실행</string>
+    <string name="settingsGeneralWebViewReachWatch">보기만</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">내 패널</string>

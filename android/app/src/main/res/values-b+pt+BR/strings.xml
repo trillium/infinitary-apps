@@ -471,6 +471,7 @@
     <string name="accountsSetupTokenClient">Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.</string>
     <string name="accountsSetupTokenMissing">O arquivo do token de configuração está ausente.</string>
     <string name="accountsSetupTokenRow">Token de configuração</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">%1$s não respondeu em um minuto, então o login nem começou. Tente de novo.</string>
     <string name="accountsTokenLogin">Entra como %1$s</string>
     <string name="accountsTokenLoginAccount">Conta do Claude</string>
@@ -4699,6 +4700,8 @@
         <item quantity="other">As %1$s partes dela fazem o trabalho</item>
     </plurals>
     <string name="phoneRecordPartsProgress">%1$s encerradas, %2$s ainda abertas.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s de %2$s</string>
     <string name="phoneRecordPlanSkipped">pulado</string>
     <string name="phoneRecordProgress">Progresso</string>
@@ -7353,6 +7356,7 @@
         <item quantity="other">%1$s tarefas excluídas.</item>
     </plurals>
     <string name="settingsGeneralWebView">Visualização web</string>
+    <string name="settingsGeneralWebViewBeside">Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.</string>
     <string name="settingsGeneralWebViewCode">Código do link da visualização web, para abrir com a câmera do celular</string>
     <string name="settingsGeneralWebViewCopied">Copiado</string>
     <string name="settingsGeneralWebViewCopy">Copiar link</string>
@@ -7366,6 +7370,10 @@
     <string name="settingsGeneralWebViewListeningWatch">Ouvindo em %1$s. Uma página só observa.</string>
     <string name="settingsGeneralWebViewNoTailnet">Este computador não tem endereço Tailscale, então só ele pode abrir.</string>
     <string name="settingsGeneralWebViewProblem">A visualização web não iniciou: %1$s</string>
+    <string name="settingsGeneralWebViewReach">Alcance da página</string>
+    <string name="settingsGeneralWebViewReachDescription">Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.</string>
+    <string name="settingsGeneralWebViewReachFull">Agir como você</string>
+    <string name="settingsGeneralWebViewReachWatch">Observar</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">Seus painéis</string>

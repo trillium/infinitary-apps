@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "Este cliente Claude é antigo demais para ler um arquivo de token de configuração. O Claude Code 2.1.337 ou mais novo lê.";
 "accountsSetupTokenMissing" = "O arquivo do token de configuração está ausente.";
 "accountsSetupTokenRow" = "Token de configuração";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@ não respondeu em um minuto, então o login nem começou. Tente de novo.";
 "accountsTokenLogin" = "Entra como %1$@";
 "accountsTokenLoginAccount" = "Conta do Claude";
@@ -3962,6 +3963,8 @@
 "phoneRecordParts" = "Partes";
 "phoneRecordPartsClosed" = "%1$@ de %2$@ encerradas";
 "phoneRecordPartsProgress" = "%1$@ encerradas, %2$@ ainda abertas.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%1$@ de %2$@";
 "phoneRecordPlanSkipped" = "pulado";
 "phoneRecordProgress" = "Progresso";
@@ -6182,6 +6185,7 @@
 "settingsGeneralStartAtLogin" = "Abrir ao fazer login";
 "settingsGeneralStartAtLoginDescription" = "Abre o Infinitary quando você faz login.";
 "settingsGeneralWebView" = "Visualização web";
+"settingsGeneralWebViewBeside" = "Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.";
 "settingsGeneralWebViewCode" = "Código do link da visualização web, para abrir com a câmera do celular";
 "settingsGeneralWebViewCopied" = "Copiado";
 "settingsGeneralWebViewCopy" = "Copiar link";
@@ -6195,6 +6199,10 @@
 "settingsGeneralWebViewListeningWatch" = "Ouvindo em %1$@. Uma página só observa.";
 "settingsGeneralWebViewNoTailnet" = "Este computador não tem endereço Tailscale, então só ele pode abrir.";
 "settingsGeneralWebViewProblem" = "A visualização web não iniciou: %1$@";
+"settingsGeneralWebViewReach" = "Alcance da página";
+"settingsGeneralWebViewReachDescription" = "Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.";
+"settingsGeneralWebViewReachFull" = "Agir como você";
+"settingsGeneralWebViewReachWatch" = "Observar";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "Seus painéis";

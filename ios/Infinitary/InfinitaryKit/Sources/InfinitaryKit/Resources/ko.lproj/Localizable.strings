@@ -428,6 +428,7 @@
 "accountsSetupTokenClient" = "이 Claude 클라이언트는 오래되어 설정 토큰 파일을 읽지 못합니다. Claude Code 2.1.337 이상이 읽습니다.";
 "accountsSetupTokenMissing" = "설정 토큰 파일이 없습니다.";
 "accountsSetupTokenRow" = "설정 토큰";
+"accountsSetupTokenWindows" = "A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.";
 "accountsSignInNoAnswer" = "%1$@이(가) 1분 안에 응답하지 않아 로그인이 시작되지 않았어요. 다시 시도해 주세요.";
 "accountsTokenLogin" = "%1$@(으)로 로그인합니다";
 "accountsTokenLoginAccount" = "Claude 계정";
@@ -3962,6 +3963,8 @@
 "phoneRecordParts" = "부분";
 "phoneRecordPartsClosed" = "%2$@개 중 %1$@개 닫힘";
 "phoneRecordPartsProgress" = "%1$@개 닫힘, %2$@개 아직 열림.";
+"phoneRecordPinSetting" = "Show a pin on each task";
+"phoneRecordPinSettingScope" = "The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$@ only.";
 "phoneRecordPlanCount" = "%2$@개 중 %1$@개";
 "phoneRecordPlanSkipped" = "건너뜀";
 "phoneRecordProgress" = "진행";
@@ -6182,6 +6185,7 @@
 "settingsGeneralStartAtLogin" = "로그인 시 시작";
 "settingsGeneralStartAtLoginDescription" = "로그인하면 Infinitary를 실행해요.";
 "settingsGeneralWebView" = "웹 보기";
+"settingsGeneralWebViewBeside" = "일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.";
 "settingsGeneralWebViewCode" = "웹 보기 링크의 코드. 휴대폰 카메라로 열 수 있습니다";
 "settingsGeneralWebViewCopied" = "복사됨";
 "settingsGeneralWebViewCopy" = "링크 복사";
@@ -6195,6 +6199,10 @@
 "settingsGeneralWebViewListeningWatch" = "%1$@에서 대기 중입니다. 페이지는 보기만 할 수 있습니다.";
 "settingsGeneralWebViewNoTailnet" = "이 컴퓨터에는 Tailscale 주소가 없어 이 컴퓨터에서만 열 수 있습니다.";
 "settingsGeneralWebViewProblem" = "웹 보기를 시작하지 못했습니다: %1$@";
+"settingsGeneralWebViewReach" = "페이지 권한";
+"settingsGeneralWebViewReachDescription" = "보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.";
+"settingsGeneralWebViewReachFull" = "나처럼 실행";
+"settingsGeneralWebViewReachWatch" = "보기만";
 "settingsGeneralWordsAct" = "Your words act like your clicks";
 "settingsGeneralWordsActDescription" = "What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.";
 "settingsGeneralYourPanels" = "내 패널";

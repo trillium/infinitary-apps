@@ -38,6 +38,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A client's private answer page](connector-answer-page.md) | kept | none |
 | [A read-only log page for the first mate](first-mate-log-page.md) | kept | none |
 | [Fork versions and builds that take no upstream updates](fork-versions-and-updates-off.md) | kept | none |
+| [Fork builds are signed with the owner's Apple team certificate](fork-signs-with-apple-team.md) | kept | none |
 | [Set up a Mac over ssh with one script](setup-mac-over-ssh.md) | kept | none |
 | [A moved task drops its old repository's publication origin](moved-task-drops-old-publication.md) | kept | none |
 | [The first mate goes on past Claude Code's autocompact thrash stop](first-mate-goes-on-past-thrash.md) | kept | none |
@@ -55,6 +56,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Fork CI and test gate fixes](fork-ci-and-test-gates.md) | kept | none |
 | [The phone app built as the fork's own alpha beside the App Store app](phone-alpha-variant.md) | kept | none |
 | [Tests that a part of a card's picture lands in its place in the phone's viewer](card-picture-place-tests.md) | kept | none |
+| [The iPhone alpha rebuilds and reinstalls itself after a merge](phone-alpha-auto-rebuild.md) | kept | none |
 | [An older desktop window keeps its cards when first mate cards name projects](older-desktop-card-projects.md) | kept | none |
 | [Going back from a run from source deletes the record files first](source-run-way-back.md) | kept | none |
 | [The card list's put-aside line and rows show the keyboard's focus](card-list-put-aside-focus.md) | kept | none |
@@ -107,6 +109,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
 | [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | kept | none |
+| [A task's record on the phone has the Mac record's pin](phone-record-pin.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
 | [A task branch with a pull request runs the branch check once](ci-pull-request-only.md) | kept | none |

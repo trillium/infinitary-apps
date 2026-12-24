@@ -245,8 +245,9 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * captain's command: Join by its address's link, which stays in the main
  * process (docs/view.md, "Joining by its address"), and a reset's undoing
  * and a reset asked by a computer that controls this one, which each only
- * follow the system's own confirmation (docs/reset.md), and setting up an
- * approving device confirmed on such a computer (docs/secrets.md). The desktop adapter
+ * follow the system's own confirmation (docs/reset.md), setting up an
+ * approving device confirmed on such a computer (docs/secrets.md), and the
+ * command's web view, whose links hold its token (docs/web-view.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
  * `infinitary-axi` reaches none (`commandReaches`).
  */
@@ -256,6 +257,10 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:secrets:paired-copy",
   "inf:home-reset:start",
   "inf:secrets:enroll-confirm",
+  "inf:run-web-view:state",
+  "inf:run-web-view:set",
+  "inf:run-web-view:reach",
+  "inf:run-web-view:keyless",
 ]);
 
 /**

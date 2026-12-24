@@ -1223,6 +1223,7 @@
     "other": "{count} tareas eliminadas."
   },
   "settingsGeneralWebView": "Vista web",
+  "settingsGeneralWebViewBeside": "Tu primer oficial se ejecuta en segundo plano en este ordenador, así que esta ventana muestra la vista web de esa ejecución y sus enlaces.",
   "settingsGeneralWebViewCode": "Código del enlace de la vista web, para abrirla con la cámara del teléfono",
   "settingsGeneralWebViewCopied": "Copiado",
   "settingsGeneralWebViewCopy": "Copiar enlace",
@@ -1234,6 +1235,10 @@
   "settingsGeneralWebViewListeningWatch": "Escuchando en {addresses}. Una página solo observa.",
   "settingsGeneralWebViewNoTailnet": "Este ordenador no tiene dirección de Tailscale, así que solo él puede abrirla.",
   "settingsGeneralWebViewProblem": "La vista web no se inició: {reason}",
+  "settingsGeneralWebViewReach": "Alcance de la página",
+  "settingsGeneralWebViewReachDescription": "Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.",
+  "settingsGeneralWebViewReachFull": "Actuar como tú",
+  "settingsGeneralWebViewReachWatch": "Observar",
   "settingsGeneralYourPanels": "Tus paneles",
   "settingsGeneralYourPanelsOn": "Los paneles que tu primer oficial creó para ti y los que agregaste. Desactivado los quita todos hasta que vuelvas a activarlos.",
   "settingsGeneralYourPanelsSafeMode": "Se desactivaron porque la app se cerró dos veces justo después de iniciarse. Vuelve a activarlos cuando quieras.",

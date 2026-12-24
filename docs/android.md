@@ -303,7 +303,7 @@ A row's Start sits on it as on the Mac (`PhoneRowMoves.rowStart`), and a long pr
 Start and Continue show at the tap and go back if the computer refuses them; every other move follows the board, and a refusal says why.
 The record draws `PhoneRecord`'s bar, status, attention, facts and tabs: Info, Timeline, Cards, Files, Activity and Crewmate.
 The open record reads itself again each second while the computer is in reach, and at once each time contact comes back (`PhoneSession.reachCount`), as the iPhone's record does on its contact: the words stay In reach through a quick reconnect, so a line saying the computer is out of reach goes as soon as it is back rather than at the next second.
-Its top row is the Mac's status pill, then the pill's reason, the priority mark of an urgent, high or low open or active task named by its word, and the key.
+Its top row is the Mac's status pill, then the pill's reason, the priority mark of an urgent, high or low open or active task named by its word, the key, and at the row's end the pin ("The pin on a task's record").
 Timeline draws the detail read's `time` (`PhoneTaskTime`) as the iPhone's does: one row per lane on one shared track with its total, and a press on a lane lists its stretches; a home that sends no `time` shows no Timeline tab.
 Info folds the captain's words, why the task was filed and why it has no plan under the goal, shows its tags, and closes the crewmate, branch and policies in a More row.
 Above More, under a rule, Info sets the iPhone's row of facts (`FactStrip`): the model with its level, the reasoning level, the change and its checks with their counts and time, a review's verdict, how the work lands and where it runs, then why that reasoning level was picked; the change opens its page, and the crew summary leaves the reasoning and the counts to this row.
@@ -329,6 +329,14 @@ Its tap, or Enter once Tab reaches it, opens the card on Home, letting a card th
 The first read after joining or a reload learns the cards without announcing them, a card put aside is not news, and a new card's notice stays until its card is read on Home, the pill is tapped or swiped, or the connection stops, and Home and a wide window count a new card beside the pager instead of showing its pill.
 A task's record open over Tasks or Activity shows no pill either, since its back chevron sits where the pill would: the pill shows once the record closes, as the iPhone's record sheet covers its pill until it is put away.
 A card whose author answered a reply typed under it comes back with Reply in the pill instead of New card, and shows on Home too while another card is on the stage, on a wide window at the top of the Home column beside the sidebar as on the iPad; it leaves by itself after five seconds unless TalkBack's touch exploration is on.
+
+#### The pin on a task's record
+
+A task's record ends its top row with the Mac record's pin, as the iPhone's does (`docs/ios.md`, "The pin on a task's record"): outlined on a task that is not pinned, filled on one that is, whatever the task's state (`RecordPinRow`).
+A press sends the Mac's own `inf:task:pin`; the glyph turns at the tap, keeps what was asked until the record has read itself again after the computer's answer, and goes back with the reason on a refusal.
+The pin stays at the row's end while the row's other parts wrap at a large font, and its 48 dp touch target reaches past the row, which gives it that room at the top because the record cuts what is drawn above its first row.
+Show a pin on each task under Settings, Appearance is this phone's own choice (`RecordPinChoice`, `phone-record-pin`), on until a person turns it off; off takes the pin off the record, an open one on a wide window too, and leaves Pin in a Tasks row's long press.
+`RecordPinTest` holds the glyph, a refusal and the switch, and `talk-tasks` drives them on a device.
 
 ### Tablets and foldables
 
@@ -465,6 +473,7 @@ Text size follows the system font scale into cards through `text-scale`, and the
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
 Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide"), and under it Read cards aloud, this device's own switch, on from the start ("Reading a card aloud").
+Under that, Show a pin on each task is this device's own switch too, on from the start ("The pin on a task's record").
 Once the device has seen a stylus, Appearance ends with Move the message box for a stylus, this device's own switch, on from the start and never sent to the computer; off, the message box stays at the foot whatever the stylus does ("The message box and the Conversation").
 
 #### Settings pages in the computer's words

@@ -495,6 +495,7 @@
     <string name="accountsSetupTokenClient">عميل Claude هذا قديم جداً لقراءة ملف رمز الإعداد. يقرأه Claude Code 2.1.337 أو أحدث.</string>
     <string name="accountsSetupTokenMissing">ملف رمز الإعداد مفقود.</string>
     <string name="accountsSetupTokenRow">رمز الإعداد</string>
+    <string name="accountsSetupTokenWindows">A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.</string>
     <string name="accountsSignInNoAnswer">لم يستجب %1$s خلال دقيقة، لذا لم يبدأ تسجيل الدخول. حاول مرة أخرى.</string>
     <string name="accountsTokenLogin">يسجّل الدخول باسم %1$s</string>
     <string name="accountsTokenLoginAccount">حساب Claude</string>
@@ -5137,6 +5138,8 @@
         <item quantity="other">يؤدي العمل %1$s جزء تابع لها</item>
     </plurals>
     <string name="phoneRecordPartsProgress">أُغلق %1$s، ولا يزال %2$s مفتوحًا.</string>
+    <string name="phoneRecordPinSetting">Show a pin on each task</string>
+    <string name="phoneRecordPinSettingScope">The pin at the top of a task keeps it first in Tasks. With this off, hold a row in Tasks to pin it. Set on this %1$s only.</string>
     <string name="phoneRecordPlanCount">%1$s من %2$s</string>
     <string name="phoneRecordPlanSkipped">متخطّى</string>
     <string name="phoneRecordProgress">التقدّم</string>
@@ -8049,6 +8052,7 @@
         <item quantity="other">مُحيت %1$s مهمة.</item>
     </plurals>
     <string name="settingsGeneralWebView">عرض الويب</string>
+    <string name="settingsGeneralWebViewBeside">نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.</string>
     <string name="settingsGeneralWebViewCode">رمز رابط عرض الويب، لفتحه بكاميرا الهاتف</string>
     <string name="settingsGeneralWebViewCopied">تم النسخ</string>
     <string name="settingsGeneralWebViewCopy">نسخ الرابط</string>
@@ -8062,6 +8066,10 @@
     <string name="settingsGeneralWebViewListeningWatch">يستمع على %1$s. تكتفي الصفحة بالمشاهدة.</string>
     <string name="settingsGeneralWebViewNoTailnet">لا يملك هذا الكمبيوتر عنوان Tailscale، لذا لا يستطيع فتحه سواه.</string>
     <string name="settingsGeneralWebViewProblem">لم يبدأ عرض الويب: %1$s</string>
+    <string name="settingsGeneralWebViewReach">صلاحية الصفحة</string>
+    <string name="settingsGeneralWebViewReachDescription">«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.</string>
+    <string name="settingsGeneralWebViewReachFull">التصرف كأنك أنت</string>
+    <string name="settingsGeneralWebViewReachWatch">المشاهدة</string>
     <string name="settingsGeneralWordsAct">Your words act like your clicks</string>
     <string name="settingsGeneralWordsActDescription">What you type or dictate to your first mate can change the settings and devices your click would, and Activity shows each change with your words. Words that came through a connected program only do what you ticked for it.</string>
     <string name="settingsGeneralYourPanels">لوحاتك</string>

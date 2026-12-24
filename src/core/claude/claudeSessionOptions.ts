@@ -167,14 +167,10 @@ export const CLAUDE_FIVE_MINUTE_CACHE_ENV = {
 } as const;
 
 /**
- * The one place a setup token enters a client's environment. `claudeEnvFor`
- * has already removed any ambient one, so what is here is the token this
- * session was given and nothing else.
+ * The one place a setup token reaches a client: descriptor 3, never its
+ * environment, where every program a crew shell starts would inherit it.
+ * `claudeEnvFor` has already removed any ambient one.
  */
-function setupTokenEnv(token: string | undefined): NodeJS.ProcessEnv {
-  return token ? { CLAUDE_CODE_OAUTH_TOKEN: token } : {};
-}
-
 function handedToken(input: ClaudeSessionOptionsInput): {
   env: NodeJS.ProcessEnv;
   token?: string;
@@ -183,14 +179,11 @@ function handedToken(input: ClaudeSessionOptionsInput): {
   const token = input.setupToken;
   if (!token) return { env: {}, stderr: input.stderr };
   // Callers already redact the token from stderr before it reaches here.
-  if (input.setupTokenHandoff === "descriptor") {
-    return {
-      env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
-      token,
-      stderr: input.stderr,
-    };
-  }
-  return { env: setupTokenEnv(token), stderr: input.stderr };
+  return {
+    env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
+    token,
+    stderr: input.stderr,
+  };
 }
 
 /** The client's own words a rolling session turns on: the idle signal the settle rule reads. */
@@ -243,8 +236,7 @@ type ClaudeSessionOptionsInput = {
   access?: ClaudeAccessSettings;
   /**
    * The Claude setup token this client signs in with (`claudeSetupToken.ts`),
-   * handed over as the client's own `CLAUDE_CODE_OAUTH_TOKEN` and to this
-   * one client only. The caller keeps it out of the lines it logs
+   * written to the client's descriptor 3 and to this one client only. The caller keeps it out of the lines it logs
    * (`redactSetupToken`).
    */
   setupToken?: string;
@@ -254,12 +246,6 @@ type ClaudeSessionOptionsInput = {
    */
   mode?: ClaudeRequestedMode;
 
-  /**
-   * `env` is a run's program or pool, which stays on `CLAUDE_CODE_OAUTH_TOKEN`.
-   * `descriptor` is this account's token file, written to descriptor 3 and
-   * never put in the environment. Absent means `env`.
-   */
-  setupTokenHandoff?: "env" | "descriptor";
   /**
    * The administrator's review rules for the client's own auto-mode
    * reviewer (docs/managed-policy.md, "Approval modes"), passed as the flag

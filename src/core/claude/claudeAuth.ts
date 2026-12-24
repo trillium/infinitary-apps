@@ -62,6 +62,7 @@ import {
   readAccountSetupToken,
   readSetupTokenMarker,
   SetupTokenMissing,
+  setupTokenRefusalText,
 } from "./setupTokens";
 
 /**
@@ -1002,9 +1003,16 @@ export class ClaudeAuthBackend implements AccountBackend {
     // and the access's digest is the login a refusal is recorded under. An
     // address alone leaves the subscription serving, through that address.
     const fromFile = access ? undefined : this.setupTokenHealth(account, version);
+    // A program or pool token is refused below the descriptor floor at open
+    // (`accountSessionToken`), so the row says so rather than reading healthy.
+    const tokenClientTooOld =
+      access?.source === "setup-token" && !clientReadsTokenDescriptor(version);
     const health: CredentialHealth = access
       ? {
-          state: "healthy",
+          state: tokenClientTooOld ? "degraded" : "healthy",
+          ...(tokenClientTooOld
+            ? { reason: "client_outdated" as const, detail: setupTokenRefusalText() }
+            : {}),
           authType: "api_key",
           access: access.source,
           stamp: { login: `access:${access.digest}`, ...(version ? { client: version } : {}) },
@@ -1050,7 +1058,7 @@ export class ClaudeAuthBackend implements AccountBackend {
         reason: "client_outdated",
         authType: "api_key",
         access: "setup-token",
-        detail: m.accountsSetupTokenClient(),
+        detail: setupTokenRefusalText(),
         stamp,
       };
     }

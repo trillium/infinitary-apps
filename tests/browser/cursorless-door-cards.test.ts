@@ -61,7 +61,7 @@ async function withCardPage(
   } as unknown as HatLine;
   try {
     const next = { ...cardLine, inFrame: { ...cardLine.inFrame, index: 4 } } as HatLine;
-    await run(new WindowEditor([windowLine, cardLine, next], [0, 2 ** 24, 2 * 2 ** 24], 0), asked);
+    await run(new WindowEditor([windowLine, cardLine, next], [0, 1, 2], 0), asked);
   } finally {
     stop();
     frame.remove();

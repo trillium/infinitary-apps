@@ -236,6 +236,8 @@ A disconnected account, a row with no key saved, is seeded in the vault's own la
 The `browser` project draws in Chromium alone.
 A card's drawing that must hold in WebKit too, such as the tall step diagram, is an integration file that launches both engines from Playwright's library over the real frame document and frame stylesheet (`tests/tall-diagram-frames.test.ts`); the `browser-chromium` action installs WebKit beside Chromium for it when a job passes `webkit: "true"`, which the jobs that run integration files do.
 What Enter does on a client's answer page, which its holder opens in any browser, is held in both engines the same way (`tests/client-answer-enter.test.ts`).
+On a computer whose Playwright cache lacks either engine, the tall step diagram's file installs it there before any launch, with the project's own Playwright and without the install's cleanup of other copies' browsers (`installEngines`, `tests/helpers/playwrightEngines.ts`); where both are installed, as in CI, that step downloads nothing and takes about a second.
+The client answer page's file needs them installed by hand: `pnpm exec playwright install --only-shell chromium webkit`.
 
 ## The required typecheck
 
@@ -1283,8 +1285,9 @@ The phone queue and the small phone queue are served from every phone place the 
 Desktop journey jobs from different pull requests remain parallel.
 Desktop journeys and native phone gates run directly, without a command lease, so real and virtual Macs can check concurrently.
 The phone workflow keeps its configured concurrency groups; they do not exclude desktop checks or a local phone command.
-A dealt job is stopped at 34 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
-The first job of a check dealt into several jobs is stopped at 46 minutes instead, its build step's 12 more, since it builds and uploads the app before its gate.
+A dealt job is stopped at 94 minutes and its gate step at 30, so a gate past its limit fails the job, whose results, cleanup and evidence upload still run.
+The 94 is 34 for its own run plus 60 for a wait behind another project's make check, its step's limit.
+The first job of a check dealt into several jobs is stopped at 106 minutes instead, its build step's 12 more for its own run of 46, since it builds and uploads the app before its gate.
 The recorded part times come from a full gate that ran two simulators at once.
 A phone Mac with one simulator runs a job's parts one after another at up to 1.08 of their recorded minutes, and its gate step also builds the app for up to 3.1 minutes and starts the first part about a minute late.
 It also starts no part until the simulator's wallpaper prewarm has finished, which on the phone Macs came up to 2.0 minutes after the build ended (`docs/ios.md`, "Disposable verification").

@@ -1,7 +1,7 @@
 # Tool calls on a display
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `ca48c2d76`
 - Upstream change: none
 
 ## What

@@ -165923,7 +165923,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -166647,7 +166648,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -167464,7 +167466,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -201782,7 +201785,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -202506,7 +202510,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -203183,7 +203188,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },

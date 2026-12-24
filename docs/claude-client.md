@@ -144,7 +144,7 @@ With a switch queued, the host retries the failed turn on the new account; a suc
 The first mate hears one `claude-disconnected` wake naming the tasks moving and those that could not move, such as a project with no eligible replacement.
 
 The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; only when no client file remains does a crewmate use the app's saved transcript from the session record directory, which can trail the last client lines.
-With neither source, the session starts fresh.
+With neither source, a conversation that took turns starts fresh, and one that never took a turn keeps its id.
 
 Never let a test or probe start a real Claude sign-in.
 The sign-in leg of `claudeLoginProbe.test.ts` is opt-in with `INFINITARY_CLAUDE_LOGIN_PROBE=1` and stubs the platform opener even then; no test asks a person to authorize a sign-in.
@@ -312,7 +312,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Known-path copies start at once; attachment, explicit refresh and retirement wait for discovery and their pass, so a new task never walks all Claude project folders on the main thread.
     A crew task read looks the same way (`src/core/observe/transcriptSource.ts`): it checks the folders the client names after the worktree, its real path's included, and walks the project folders for a session under any other name once per session and account folder, after the read, so a task whose file is gone never walks them again.
     Beside it, `<id>.served.jsonl` stamps the contract (version, prompt, instructions, tools shas) and each prompt's acknowledged uuids (`docs/provenance-capture.md`).
-    A resume reads the client's own transcript; an id it has none for (a crash before the first turn, or the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    A resume reads the client's own transcript; an id it has none for (the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    One that never took a turn, with no app copy and no served prompt, starts under its own id, with no note and no restart message.
     A crewmate's session that opens under another id than the one it was asked to resume, with no renewal to say why, is carried as one that could not be reopened (`CrewSessions.openCrewmate`).
     The Settings purge removes that copy with the rest of the first mate's transcripts (`docs/task-retention.md`); the client's own file is not the app's to delete.
   - **Not the SDK's session store.**
@@ -379,6 +380,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So does one whose task gained or lost a tool, since the client would serve the tool list it recorded, offering the lost tool and never the new one (`claudeCrewContract.integration.test.ts`).
   The supervisor notes the move on the task's timeline and records the new conversation at once.
   Why, the task's key, where the earlier transcript is saved and the brief its first turn served are a once-named wake on the task's lane (`conversation-restart`, rendered by `renderWake` from `crewmateRestartText`).
+  Several waiting on one lane become one (`foldRestarts.ts`), so a turn reads one copy of the brief, with the transcript of the newest earlier conversation that took a turn and whatever an older one alone said: a repair's rules, what a move left behind, a crash's warning.
   Why comes first and names what moved, from the typed comparison its record made (`SessionRenewal.parts`): "the app was updated" only when the app builds stamped at its start and now (`ContractStamp.build`) are both known and differ, "without an app update" only when both are known to be the same, and otherwise the tools or the instructions that changed with no cause claimed; a computer that runs work sends the same parts in its held conversation's `renewal` (`renewal-parts.md`).
   The captain's computers are not part of what it starts under: the paragraph naming them rides its turns (`docs/helper.md`, "What each side is told"), so a computer joining or leaving never starts it over.
   Nor is the captain's time zone: its line rides its turns too (`docs/card-authoring.md`, "Copy rules"), so a daylight saving shift never starts it over.
@@ -389,7 +391,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So is a repair of an approved change whose builder rested (`repair`, `docs/forge.md` "A repair of an approved change"): its wake also names the approved version, that the saved story stands, and the `conflictRepair` rules that keep or end the approval.
   A conversation on a computer that runs work is carried the same way whether the home opens it there or reopens it after that computer restarted (`docs/helper.md`, "That computer restarts").
   `claudeProjectResources.integration.test.ts` holds this on the SDK's own client, boxed, with a working copy under the box's HOME.
-  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for the old one, and bare tool names.
+  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for an old one that took turns, and bare tool names.
   Its record is the app's copy too, in its task's `crewmates/<taskId>/sessions/` beside a Pi crewmate's file, with a sidecar of served stamps and the crewmate's contract (the session contract's step 6): the prompt exactly as served, the tool surface and each tool's own sha (`crewmateContractStamp`).
   Its client stays attached between prompts, so the tail the client writes after a turn's `idle` is copied on the host's next tick rather than at an exit, until it has waited long enough to let go (below).
 - **A waiting client lets go.**

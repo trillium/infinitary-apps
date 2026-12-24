@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
@@ -133,5 +133,222 @@ describe("one Activity line for each change of an ability or a consent", () => {
     connector.tick("duet", { project: "repo-1" });
     expect(lines).toHaveLength(1);
     expect(lines[0]).toMatch(/^Took from duet: .*Merge/);
+  });
+});
+
+/**
+ * The task's goal: "every grant that an edit of connector.json gives or takes
+ * shows as one Activity line naming the program and the permission", one made
+ * while the app was closed included (docs/connector.md, "Writing a grant into
+ * the file").
+ */
+describe("an edit of the file", () => {
+  const file = () => join(dir, "connector", "connector.json");
+  type Row = {
+    name: string;
+    state: string;
+    abilities?: string[];
+    grants?: string[];
+    everything?: boolean;
+    project?: string;
+  };
+  const edit = (change: (services: Row[]) => void) => {
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    change(kept.services);
+    writeFileSync(file(), JSON.stringify(kept, null, 2));
+  };
+  const duet = (services: Row[]) => services.find((one) => one.name === "duet") as Row;
+  const restart = () =>
+    new Connector({
+      dataDir: dir,
+      host: { note: () => ({}), holds: () => new Map() },
+      raiseCard: () => {},
+      withdrawCard: () => {},
+      activity: (line) => lines.push(englishOf(line)),
+    });
+
+  const cases: [string, (row: Row) => void, string[]][] = [
+    ["a consent given", (row) => row.grants?.push("discard"), ["Gave duet: Discard a task"]],
+    ["a consent taken", (row) => Object.assign(row, { grants: [] }), ["Took from duet: Merge"]],
+    [
+      "one given and one taken",
+      (row) => Object.assign(row, { grants: ["discard"] }),
+      ["Gave duet: Discard a task. Took from it: Merge"],
+    ],
+    [
+      "Allow everything",
+      (row) => Object.assign(row, { everything: true }),
+      ["Allowed duet to do everything, kinds added later included"],
+    ],
+    [
+      "a disconnection",
+      (row) => Object.assign(row, { state: "refused" }),
+      [
+        "Took from duet: Read your cards, tasks and conversation, Talk to your first mate and your crew and Merge",
+      ],
+    ],
+    [
+      "a project limit",
+      (row) => Object.assign(row, { project: "repo-1", clientAbilities: ["read"] }),
+      ["Took from duet: Talk to your first mate and your crew and Merge"],
+    ],
+  ];
+
+  it.each(cases)("writes one line for %s, however often it is read", (_name, change, said) => {
+    const connector = open();
+    edit((services) => change(duet(services)));
+
+    connector.store.views();
+    connector.store.views();
+    connector.store.used("duet");
+
+    expect(lines).toEqual(said);
+  });
+
+  it.each(cases)("writes that line at the next start for %s", (_name, change, said) => {
+    open();
+    edit((services) => change(duet(services)));
+
+    restart();
+    restart();
+
+    expect(lines).toEqual(said);
+  });
+
+  it("says Allow everything ended, when the file no longer has it on", () => {
+    open().tick("duet", { everything: true });
+    lines.length = 0;
+    edit((services) => delete duet(services).everything);
+
+    restart();
+
+    expect(lines).toEqual(["Ended Allow everything for duet; its own ticks count again"]);
+  });
+
+  const every =
+    "Took from duet: Read your cards, tasks and conversation, Drop notes in the inbox, Talk to your first mate and your crew";
+
+  it.each([
+    ["disconnects it", (rows: Row[]) => Object.assign(duet(rows), { state: "refused" })],
+    ["removes it", (rows: Row[]) => rows.splice(0)],
+  ])("names everything lost when an edit %s with Allow everything on", (_name, change) => {
+    open().tick("duet", { everything: true });
+    lines.length = 0;
+    edit(change);
+
+    restart();
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain(every);
+    expect(lines[0]).toContain("Merge");
+    expect(lines[0]).toContain("Discard a task");
+  });
+
+  it("names everything lost when a running app reads a disconnection with Allow everything on", () => {
+    const connector = open();
+    connector.tick("duet", { everything: true });
+    lines.length = 0;
+    edit((services) => Object.assign(duet(services), { state: "refused" }));
+
+    connector.store.views();
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toContain("Discard a task");
+  });
+
+  it("names nothing taken for a kept tick dropped while Allow everything stays on", () => {
+    const connector = open();
+    connector.tick("duet", { everything: true });
+    lines.length = 0;
+    edit((services) => Object.assign(duet(services), { grants: [] }));
+
+    connector.store.views();
+
+    expect(lines).toEqual([]);
+  });
+
+  it("names what a program is given back when an edit reconnects it", () => {
+    const connector = open();
+    connector.store.refuse("duet");
+    edit((services) => Object.assign(duet(services), { state: "connected" }));
+
+    connector.store.views();
+
+    expect(lines).toEqual([
+      "Gave duet: Read your cards, tasks and conversation, Talk to your first mate and your crew and Merge",
+    ]);
+  });
+
+  it("tells only what a mend of an unreadable file changed", () => {
+    open();
+    const whole = readFileSync(file(), "utf8");
+    writeFileSync(file(), whole.slice(0, whole.length / 2));
+    const connector = restart();
+    writeFileSync(file(), whole);
+    edit((services) => duet(services).grants?.push("discard"));
+
+    connector.store.views();
+
+    expect(lines).toEqual(["Gave duet: Discard a task"]);
+  });
+
+  it("starts and answers although the record cannot be written", () => {
+    open();
+    edit((services) => Object.assign(duet(services), { grants: [] }));
+    // A folder where the store writes its temporary file makes every write fail.
+    mkdirSync(`${file()}.${process.pid}.tmp`);
+
+    const connector = restart();
+    edit((services) => Object.assign(duet(services), { grants: ["discard"] }));
+
+    expect(connector.store.views()[0]?.grants).toEqual(["discard"]);
+    expect(lines).toEqual(["Took from duet: Merge", "Gave duet: Discard a task"]);
+  });
+
+  it("names what a program new to the app was let in with", () => {
+    const connector = open();
+    edit((services) =>
+      services.push({ name: "scribe", state: "connected", abilities: ["read"], grants: ["merge"] }),
+    );
+
+    connector.store.views();
+
+    expect(lines).toEqual(["Gave scribe: Read your cards, tasks and conversation and Merge"]);
+  });
+
+  it("names what a program held when it is removed while the app is closed", () => {
+    open();
+    edit((services) => services.splice(0));
+
+    restart();
+
+    expect(lines).toEqual([
+      "Took from duet: Read your cards, tasks and conversation, Talk to your first mate and your crew and Merge",
+    ]);
+  });
+
+  it("writes no line at a start that follows only the app's own changes", () => {
+    const connector = open();
+    connector.tick("duet", { grant: "discard", on: true });
+    connector.store.allow("duet", ["read"], []);
+    lines.length = 0;
+
+    restart();
+
+    expect(lines).toEqual([]);
+  });
+
+  it("takes a file from an earlier build as it stands, and tells edits from then on", () => {
+    open();
+    const kept = JSON.parse(readFileSync(file(), "utf8"));
+    delete kept.recorded;
+    writeFileSync(file(), JSON.stringify(kept));
+
+    restart();
+    expect(lines).toEqual([]);
+    edit((services) => Object.assign(duet(services), { grants: [] }));
+    restart();
+
+    expect(lines).toEqual(["Took from duet: Merge"]);
   });
 });

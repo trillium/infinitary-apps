@@ -11,6 +11,8 @@ import { codingSpec } from "./codingSession";
 import { type SDKUserMessage, scriptedClaudeFactory } from "./scriptedClaudeQuery";
 
 export type CrewmateCase = CrewmateToolDelegate & {
+  /** The session's record folder, shared by a case that opens one conversation twice. */
+  recordDir?: string;
   taskId: string;
   cwd: string;
   configDir: string;
@@ -50,6 +52,7 @@ export async function createClaudeSession(spec: CrewmateCase, query: ClaudeQuery
       binding: { backend: "claude", accountId: "acct_claude" },
       cwd: spec.cwd,
       owner: spec.taskId,
+      ...(spec.recordDir ? { recordDir: spec.recordDir } : {}),
       instructions: spec.systemPrompt,
       ...(spec.model ? { model: { provider: CLAUDE_MODEL_PROVIDER, id: spec.model } } : {}),
       ...(spec.thinking ? { thinking: spec.thinking } : {}),

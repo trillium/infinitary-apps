@@ -1389,6 +1389,13 @@ An earlier build serves no `read_cards` or `done_many`, so the field changes not
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
+## A connected program's recorded ticks
+
+`connector/connector.json` may carry `recorded` beside `services`, what each connected program held at the app's last write, so an edit made while the app was closed gets its Activity line at the next start (`docs/connector.md`, "Writing a grant into the file").
+An earlier build ignores it and its next write drops it.
+This build reads a file without it as having nothing to compare, writes it at that start, and tells edits from then on, so an earlier build's own changes are never told as edits.
+The format revision therefore stays at 1.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").
@@ -1555,3 +1562,10 @@ A migration adds `forge_account` to `repos`, null on every existing project, whi
 The project view reads it as an optional `forgeAccount`, so an older build reads past it; undoing the migration drops the column.
 A further account's sign-in sits in its own folder, `forges/<host>+<id>/`, which an older build never lists, so it still reads the host's first account from `forges/<host>/` as before.
 The format revision stays at 1.
+
+## Restart messages folded into one
+
+A crewmate lane row of kind `conversation-restart` may carry an optional `also`: the earlier restarts folded into it whose words nothing else repeats, a repair's rules, what a move left behind and a crash's warning (`src/core/orchestrator/foldRestarts.ts`).
+It lives in the row's existing `payload` JSON, so no migration adds it, and a row saved before it carries none and reads as before.
+An older build reads past the key, since it reads a row's facts by the fields it knows, and serves the row without those words; the rows folded into it are gone, so it does not get them back.
+The format revision therefore stays at 1.

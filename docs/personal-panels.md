@@ -109,6 +109,7 @@ It names a reachable shown ready decision on a live task, or null (including hid
 The generated workspace declarations carry both; update them only with `pnpm generate:personal-env`.
 These are read-time projections, not stored readiness or permission to start held work.
 
+`cursorless.cheatsheet` delivers the Cursorless cheatsheet's data in the person's own Talon words, read on the computer whose window shows the panel, or `{ words: "default", reason }` when that computer has no readable `~/.cursorless/state.json` (`PanelCursorlessCheatsheet`; `docs/hats.md`, "The cheatsheet").
 `settings.current` reads the app settings a panel may show, by their action catalog names, `reads.subscribe("settings.current", { names }, listener)`: the music's state (on, paused, style and volume), the look and a few switches (`PanelSettingValues`).
 Each catalog line has a panel value or a ground from a closed set for having none (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`), and a name without a value is refused before anything is read.
 It re-reads when the preferences are pushed or a catalog change leaves its `personalized` line.

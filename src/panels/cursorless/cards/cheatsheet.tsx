@@ -1,9 +1,9 @@
 import type { PanelProps } from "@infinitary/contracts";
 import { useEffect, useMemo, useState } from "react";
 import type { CheatsheetItem, CheatsheetSection } from "../data";
-import { CHEATSHEET_DATA } from "../data.generated";
 import * as m from "../messages.generated";
 import styles from "../panel.css";
+import { useWords, type WordsView } from "../useWords";
 import { filterSections, itemMatches, matchingKeys, onlyOn, spokenParts } from "../words";
 
 /**
@@ -76,7 +76,19 @@ function Block({
   );
 }
 
-const data = CHEATSHEET_DATA;
+/** Whose words the page shows, in a sentence under its title. */
+function subtitle(source: WordsView["source"]): string {
+  switch (source) {
+    case "own":
+      return m.cursorlessPanelCardSubtitleOwn();
+    case "missing":
+      return m.cursorlessPanelCardSubtitleMissing();
+    case "unreadable":
+      return m.cursorlessPanelCardSubtitleUnreadable();
+    default:
+      return m.cursorlessPanelCardSubtitle();
+  }
+}
 
 export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
   const born =
@@ -85,6 +97,7 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
       : undefined;
   const [query, setQuery] = useState(typeof born === "string" ? born : "");
   const [hats, setHats] = useState<HatsRead | null>(null);
+  const { data, source } = useWords(reads);
   useEffect(
     () =>
       reads.subscribe("settings.current", { names: ["hats"] }, (value) => {
@@ -93,17 +106,20 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
     [reads],
   );
 
-  const sections = useMemo(() => filterSections(data.sections, query), [query]);
-  const box = useMemo(() => data.boxActions.filter((item) => itemMatches(item, query)), [query]);
+  const sections = useMemo(() => filterSections(data.sections, query), [data, query]);
+  const box = useMemo(
+    () => data.boxActions.filter((item) => itemMatches(item, query)),
+    [data, query],
+  );
   const colors = useMemo(
     () => onlyOn(data.colors, hats?.colors ?? null).filter((item) => itemMatches(item, query)),
-    [hats, query],
+    [data, hats, query],
   );
   const shapes = useMemo(
     () => onlyOn(data.shapes, hats?.shapes ?? null).filter((item) => itemMatches(item, query)),
-    [hats, query],
+    [data, hats, query],
   );
-  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [query]);
+  const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [data, query]);
   const nothing =
     sections.length === 0 &&
     box.length === 0 &&
@@ -122,7 +138,7 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
       <style>{styles}</style>
       <header className="fm-cheatsheet-head">
         <h1 className="fm-cheatsheet-title">{m.cursorlessPanelCardTitle()}</h1>
-        <p className="fm-cheatsheet-subtitle">{m.cursorlessPanelCardSubtitle()}</p>
+        <p className="fm-cheatsheet-subtitle">{subtitle(source)}</p>
         <input
           type="search"
           className="fm-cursorless-panel-find fm-cheatsheet-find"
@@ -185,7 +201,7 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
             <li>{m.cursorlessPanelCardNote2()}</li>
             <li>{m.cursorlessPanelCardNote3()}</li>
             <li>{m.cursorlessPanelCardNote4()}</li>
-            <li>{m.cursorlessPanelCardNote5()}</li>
+            {source === "own" ? null : <li>{m.cursorlessPanelCardNote5()}</li>}
           </ul>
         </Block>
       </div>

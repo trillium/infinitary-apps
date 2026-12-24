@@ -129,6 +129,8 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 | [Generated phone words that change only their words start no iPhone part; generated Android files start no journey](generated-phone-files-skip-phones.md) | kept | none |
 | [A Fast path press puts a task's waiting heavy runs first](fast-path-press.md) | kept | none |
+| [A conversation that never took a turn reopens under its own id](reopen-unused-conversation.md) | kept | none |
+| [What's new lists each upstream release's own changes, and each fork build only the fork's](upstream-releases-credit-their-own-notes.md) | kept | none |
 
 ## How it was checked
 
@@ -142,7 +144,7 @@ Run `.capabilities/verify.sh` (optionally with a later fork tip as its first arg
 
 When the fork changes a feature, add or edit its entry in the same change. A new entry's Commits line reads `none yet (named once it lands on the fork's main)`. A change that edits one existing entry leaves that line alone; one that edits several writes the same words after the names in the one entry it belongs to. When an upstream merge replaces an entry, set its status and name the upstream commit; when it is dropped, delete its file and its row.
 
-Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `node .capabilities/name-landed.mjs --check origin/main` says the same before a push.
+Nobody names a landed commit by hand. `.github/workflows/fork-ledger.yml` does it on each push to main: it writes the commit's nine characters over the words above, or after the names in the only entry the commit edited, adds the release-notes exclusion and pushes both to main. On a pull request the same workflow fails a change whose entry it could not use, and says what to write; `pnpm check:changed` runs the same check before each push, once the branch has a commit, and `node .capabilities/name-landed.mjs --check origin/main` runs it alone.
 
 When the run on main fails, it names the commit it could not place. Run `git fetch origin main`, then `node .capabilities/name-commit.mjs <commit> <entry>` on a branch (`--main <ref>` if the fork's main is not `origin/main`), and land the two files it writes under a `docs(fork): name the landed ... in .capabilities` subject. It refuses, saying why, when the naming is wrong or the line carries wording it does not know.
 

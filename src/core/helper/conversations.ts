@@ -34,7 +34,7 @@ import type { AccountVault } from "../pi/accountVault";
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import { createPiSessionFactory } from "../pi/sessionFactory";
 import { diskPausesAt } from "../placed/diskPauses";
-import { keptShellGroups, SHELL_GROUPS_FILE } from "../placed/shellGroups";
+import { keptShellGroups, SHELL_GROUPS_FILE, toEachShellGroups } from "../placed/shellGroups";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
@@ -372,11 +372,14 @@ export async function startConversations(options: {
   let host: SessionHost | undefined;
   // The crewmates' shell groups, kept where a window app here reads them
   // to refuse a program a shell left running (docs/axi-commands.md, "The crew's programs").
-  const shellGroups = keptShellGroups(
+  const forWindow = keptShellGroups(
     (task) => !tasks.state(task).closed,
     join(options.dataDir, SHELL_GROUPS_FILE),
   );
-  tasks.onClosed = (task) => shellGroups.forgetClosed([task]);
+  tasks.onClosed = (task) => forWindow.forgetClosed([task]);
+  const shellGroups = options.shellGroups
+    ? toEachShellGroups(forWindow, options.shellGroups)
+    : forWindow;
   const jobs = new JobManager({
     shellGroups,
     // Each job's row in its task's folder, so the next start can tell the
@@ -385,7 +388,6 @@ export async function startConversations(options: {
     onChange: () => host?.jobsChanged(),
     onExit: (exit) => host?.jobExit(exit),
     now: ticker.now,
-    ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
     // Below the UI on the home's own Mac, where its window draws the
     // character; on a separate Mac, at the run's own priority.
     belowUi: options.belowUi,
@@ -416,7 +418,6 @@ export async function startConversations(options: {
           // A command that reached this computer keeps its shell waiting for its answer.
           answering: (shell) => jobs.answering(shell),
           shellGroups,
-          ...(options.shellGroups ? { shellGroups: options.shellGroups } : {}),
           tell,
           ask: options.ask,
           log: (line) => log(`browser: ${line}`),

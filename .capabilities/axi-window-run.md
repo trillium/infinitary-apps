@@ -1,7 +1,7 @@
 # infinitary-axi window run and the spare command process
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; every command, targets and screens with upstream main 9d6fd513b and release v0.8.18 3941e74d6)
-- Commits: `92a86ab12` `3a70dcbb0` `51cf7f4a3` `22148dd54` `96f7c88fd` `b7c95c17f` `f24ec0359` `38b0eeb37` `9a9358ab8` `7d514344e` `edd50ac75` `772596a7a` `b527f9c17` `73df44cb6` `08d252b4a` `bc7a3241c` `f3b496b95` `a26fd6d15` `29deb083b` `119f74b74` `61fcc195c` `947cf2d1c` `c85028c8d` `61d2c9d07` `27105e976`
+- Commits: `92a86ab12` `3a70dcbb0` `51cf7f4a3` `22148dd54` `96f7c88fd` `b7c95c17f` `f24ec0359` `38b0eeb37` `9a9358ab8` `7d514344e` `edd50ac75` `772596a7a` `b527f9c17` `73df44cb6` `08d252b4a` `bc7a3241c` `f3b496b95` `a26fd6d15` `29deb083b` `119f74b74` `61fcc195c` `947cf2d1c` `c85028c8d` `61d2c9d07` `27105e976` `cd7fa1d39`
 - Upstream change: none
 
 ## What
@@ -47,5 +47,7 @@ f0b45730f clashes twice in src/core/connection/cardCompatibility.ts: keep the fo
 202e491df clashes in none of window run's own lines. Apart from generated files, its clashes are in the update and devices code, with their tests, docs and words; phone-presses-update-it.md says how to resolve the ones that meet that change. It also leaves src/core/core.settingsParity.test.ts asking `window run` for `updates.now`, which is then no command: ask for another command that changes state, such as `updates.later`.
 
 Upstream's home-only ledger, scripts/home-only-ledger.ts (in v0.8.20), counts each core request only the first mate's own window may ask. `inf:window:run` and `inf:window:commands` are the fork's and sit there as `tool`: the command door and a connected program ask them, never a captain control in Settings. Keep both rows when upstream edits the ledger, and remove them only if the window commands open to every controlling window.
+
+src/core/helper/conversations.ts keeps two lists of a work run's shell groups: the fork's own, which writes `shell-groups.json` for the window's door, and the one upstream's yes door reads (`options.shellGroups`, from f7c00bda0). Every shell goes to both through the one `shellGroups` there (`toEachShellGroups`). Drop upstream's `...(options.shellGroups ? { shellGroups: options.shellGroups } : {})` where a merge brings it back to the job manager or the task browsers: beside the fork's line it replaces the fork's list, and the file stays empty, as it did after the v0.8.20 merge.
 
 The `window` command's code lives in src/core/axi/windowProgramCommands.ts with the connector's `program` command (axi-connector.md); captainCommands.ts keeps the command's entry, which runs it.

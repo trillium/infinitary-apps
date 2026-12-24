@@ -88,7 +88,8 @@ export type PanelReadName =
   | "knowledge.entry"
   | "knowledge.directions"
   | "knowledge.direction"
-  | "settings.current";
+  | "settings.current"
+  | "cursorless.cheatsheet";
 
 /**
  * Physical-system observations, not task limits or available scheduling capacity.
@@ -765,6 +766,42 @@ export type PanelSettings<N extends PanelSettingName = PanelSettingName> = {
   [K in N]: PanelSettingValues[K];
 };
 
+/** One spoken form of the Cursorless cheatsheet and what it does. */
+export type PanelCheatsheetVariation = { spokenForm: string; description: string };
+export type PanelCheatsheetItem = {
+  id: string;
+  type?: string;
+  variations: PanelCheatsheetVariation[];
+};
+export type PanelCheatsheetSection = { id: string; name: string; items: PanelCheatsheetItem[] };
+
+/** One hat mode key and what it does, by the name of its action. */
+export type PanelCheatsheetHatKey = { keys: string; action: string };
+
+/** The Cursorless cheatsheet's data, in the words of the person's Talon file or Cursorless's own. */
+export type PanelCheatsheetData = {
+  /** Cursorless's sections, kept to what the window answers, in Cursorless's order. */
+  sections: PanelCheatsheetSection[];
+  /** Actions that need a message box, listed after the ones that work on any word. */
+  boxActions: PanelCheatsheetItem[];
+  /** The count of actions that work, anywhere and in a message box. */
+  working: { any: number; box: number; refused: number };
+  /** Hat colors and shapes by Cursorless's own id, with the spoken form each has. */
+  colors: PanelCheatsheetItem[];
+  shapes: PanelCheatsheetItem[];
+  hatModeKeys: PanelCheatsheetHatKey[];
+};
+
+/**
+ * `cursorless.cheatsheet`: the person's own Talon words as the cheatsheet's data,
+ * read on the computer whose window shows the panel; or, when that computer has
+ * no readable `~/.cursorless/state.json`, that it has none, and the panel keeps
+ * Cursorless's own words.
+ */
+export type PanelCursorlessCheatsheet =
+  | { words: "own"; data: PanelCheatsheetData }
+  | { words: "default"; reason: "missing" | "unreadable" };
+
 /** The value each read delivers. */
 export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
   ? PanelComputerResources
@@ -800,7 +837,9 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
                                 ? PanelKnowledgeDirectionRead
                                 : N extends "settings.current"
                                   ? PanelSettings
-                                  : PanelFeedLine[];
+                                  : N extends "cursorless.cheatsheet"
+                                    ? PanelCursorlessCheatsheet
+                                    : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 

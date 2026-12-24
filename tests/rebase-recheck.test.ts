@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { delimiter, dirname, join } from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { recheckSteps } from "../scripts/check-changed.ts";
 import { rebaseRecheck, recordProof, workingTree } from "../scripts/rebase-recheck.ts";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -18,6 +18,10 @@ function repository() {
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
+      // The fixture's commits stage this whole scratch repository, which a
+      // bare-add guard on the machine's search path refuses without the
+      // variable.
+      env: { ...process.env, GIT_ALLOW_BARE_ADD: "1" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     }).trim();
@@ -218,5 +222,38 @@ describe("check:changed after a rebase", () => {
     workingTree(repo.dir);
     expect(repo.git("diff", "--cached")).toContain("Staged words.");
     expect(repo.git("diff", "--cached", "--name-only")).toBe(before);
+  });
+});
+
+/**
+ * Some Macs put a git guard before git on the search path that refuses a bare
+ * whole-tree add unless GIT_ALLOW_BARE_ADD is set on that command, and
+ * check:changed and test:repeats read the working copy's tree with such an
+ * add on a scratch index. The stand-in refuses by that guard's rule, then
+ * runs the next git on the search path.
+ */
+const BARE_ADD_GUARD = `#!/bin/sh
+if [ "$1" = add ] && [ -z "$GIT_ALLOW_BARE_ADD" ]; then
+  for arg in "$@"; do
+    case "$arg" in
+      -A|--all|.|:|:/) echo "refused: bare 'git add $arg'" >&2; exit 1 ;;
+    esac
+  done
+fi
+PATH=\${PATH#*:} exec git "$@"
+`;
+
+describe("the working copy's tree behind a guard that refuses a bare git add", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("still holds the untracked files", () => {
+    const repo = repository();
+    repo.write("docs/guarded.md", "# Guarded\n");
+    const guard = scratchDir("infinitary-bare-add-guard-");
+    writeFileSync(join(guard, "git"), BARE_ADD_GUARD, { mode: 0o755 });
+    vi.stubEnv("GIT_ALLOW_BARE_ADD", undefined);
+    vi.stubEnv("PATH", `${guard}${delimiter}${process.env.PATH}`);
+    const tree = workingTree(repo.dir);
+    expect(repo.git("ls-tree", "-r", "--name-only", tree).split("\n")).toContain("docs/guarded.md");
   });
 });

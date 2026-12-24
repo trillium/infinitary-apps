@@ -1,7 +1,7 @@
 # infinitary-axi served as an MCP connector
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f`
+- Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f` `41091423b`
 - Upstream change: none
 
 ## What
@@ -20,7 +20,7 @@ A read says what a press would: `card` marks each button the program cannot pres
 
 A program the captain ticked `connector` for is an admin: `programs` lists every program with what it holds, and `allow_program` lets one in with no connect card, gives or takes its abilities and consents in one write, and can make it an admin too. The two tools are served on that consent instead of an ability. A program answered Not now, or limited to one project, is refused to an admin and stays as the captain left it. The captain, or an agent they run in a shell of their own, reads them with `infinitary-axi program` and changes them with `program allow` and `program clear`, which a shell the app started for its crew is refused.
 
-The grants live in `connector/connector.json` in the data folder, and an edit written there while the app runs is adopted before the next read or write, so it holds on the program's next call and the app's own later save keeps it. A file that does not read whole changes nothing until it does, and the app copies such a file beside itself, at start or while it runs, before its own write replaces it; an unknown name is skipped, and a one-project program gains nothing from an edit. A pick kept for one of the newer consents is saved apart, so an earlier build still opens the file.
+The grants live in `connector/connector.json` in the data folder, and an edit written there while the app runs is adopted before the next read or write, so it holds on the program's next call and the app's own later save keeps it. A file that does not read whole changes nothing until it does, and the app copies such a file beside itself, at start or while it runs, before its own write replaces it; an unknown name is skipped, and a one-project program gains nothing from an edit. A pick kept for one of the newer consents is saved apart, so an earlier build still opens the file. An edit that changes what a connected program holds writes the same Activity line as a change made in the app; one made while the app was closed is told at the next start, against `recorded`, which `store.ts` keeps in the file.
 
 A program finds any task by its key, open, closed at any age or dropped: `tasks` with `search` puts the task with exactly that key first from the key index, then the newest matches of its words, the board's and then the closed work the board leaves out. Every tool that names a task by key reads it from the key index, and `cards` with a task's key lists every card that task showed, open and past, which `card` reads by id. A client of one project reads a past card of its project at any age, and is refused another project's task in the same words as an unknown key.
 

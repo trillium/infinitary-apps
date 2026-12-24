@@ -1,7 +1,7 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5`
+- Commits: `b3cbaa7e5` `eb24a7dca`
 - Upstream change: none
 - Present in the tree: `.github/workflows/fork-ledger.yml` `.capabilities/name-landed.mjs` `.capabilities/ledger.mjs` `tests/fork-ledger-workflow.test.ts`
 
@@ -9,7 +9,7 @@
 
 On each push to the fork's main, `fork-ledger.yml` names every landed commit this ledger lacks, in the entry that commit edited, and pushes the naming commits straight to main. When main moves before the push, it names again on the newest commit. A commit it cannot place fails the run, which names the commit and the command to run.
 
-On a pull request, it fails a change that edits no entry the naming could use and says what to write.
+On a pull request, it fails a change that edits no entry the naming could use and says what to write. `pnpm check:changed` runs the same check before each push, whenever it runs its release-notes check, in a checkout that has this folder.
 
 When main moves while a main check waits for an alpha cut, that check cancels itself only if a newer main run waits.
 
@@ -17,11 +17,15 @@ When main moves while a main check waits for an alpha cut, that check cancels it
 
 A squash gives a change its hash only when it lands, so each landed change needed a second pull request of its own to write that hash here.
 
+A crewmate who opened the pull request first learned of the missing entry from a failed check: 24 runs on 24 branches in the week to 2026-12-24.
+
 GitHub starts no workflow for a push made with a job's own token. A naming push therefore moves main with no newer run behind it, and a main check that cancelled itself for it would have left the change unchecked.
 
 ## Where it lives
 
 .github/workflows/fork-ledger.yml, .capabilities/name-landed.mjs, .capabilities/name-commit.mjs, .capabilities/ledger.mjs, .capabilities/test, tests/fork-ledger-workflow.test.ts
+
+scripts/check-changed.ts (the `forkLedger` step), tests/fork-ledger-check-changed.test.ts, docs/testing.md ("Where the heavy checks run")
 
 .github/workflows/alpha-wait.yml (the `ended` job), tests/release-workflows-alpha-cut.test.ts, docs/testing.md ("Main's desktop release check")
 
@@ -31,4 +35,4 @@ Upstream has no ledger. Its alpha-wait.yml cancels a main check whenever main mo
 
 ## For the merge
 
-Keep fork-ledger.yml and its lines in tests/ci-job-names.test.ts and tests/release-workflows-runners.test.ts. In alpha-wait.yml keep the listing of newer main runs before the cancellation.
+Keep fork-ledger.yml and its lines in tests/ci-job-names.test.ts and tests/release-workflows-runners.test.ts. In scripts/check-changed.ts keep `forkLedger` beside `releaseNotes` in both places that push it. Keep the line for tests/fork-ledger-check-changed.test.ts in biome.json and docs/test-cohorts.md. In alpha-wait.yml keep the listing of newer main runs before the cancellation.

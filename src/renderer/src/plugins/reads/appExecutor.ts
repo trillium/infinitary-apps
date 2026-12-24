@@ -1,3 +1,4 @@
+import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
 import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
 import { currentLanguage } from "@shared/i18n/current";
@@ -17,6 +18,7 @@ import {
 } from "@shared/tasks";
 import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting";
 import { useShellStore } from "../../app/store";
+import { presentCheatsheet } from "../../hats/cheatsheetWords";
 import { type ReadApi, ReadExecutor } from "./executor";
 import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
@@ -289,6 +291,7 @@ export function firstmateReadApi(): ReadApi {
         else presentedFeed = lines;
         return lines;
       }
+      if (name === "cursorless.cheatsheet") return presentCheatsheet(value as SpokenFormsAnswer);
       if (name === "tasks.detail")
         return presentTask(wordedCardEndings(wordedActivity(value as TaskDetail)), cards);
       if (name === "tasks.search") rememberFound(value as TaskView[]);

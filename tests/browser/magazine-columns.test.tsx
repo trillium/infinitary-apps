@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { MAXIMIZE_LABEL } from "../../src/renderer/src/design/cards/cardSizeWords";
+import { PHONE_LAYOUT_BELOW_PX } from "../../src/shared/smallestWindow";
 import { fakeBridge } from "./bridge";
 import { seededHome } from "./freshHome";
 import { bodyDrawn, inCardBody, showCard, stageAtRest } from "./stack";
@@ -162,10 +163,10 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     expect(Math.round(gap)).toBe(48);
     expect(on.panelPieces).toBe(1);
     // An open folded section flows on; a closed one stays whole.
-    expect(on.openBreak).toBe("auto");
+    expect.soft(on.openBreak).toBe("auto");
     expect(on.closedBreak).toBe("avoid");
     // A cut never leaves a heading at a piece's foot.
-    expect(on.afterHeading).toBe(0);
+    expect.soft(on.afterHeading).toBe(0);
     // The table keeps today's breakout width but spans both columns: it starts over the first
     // column, ends over the second, and sits centred on the pair.
     const first = on.lefts[0] as number;
@@ -188,22 +189,26 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
 
   // A body too narrow for two columns (a thread open beside the card, or Size 150% in the
   // smallest window) draws one column and drops no hairline into it.
+  // The walk stops at the phone layout, whose one column would hold for another reason.
   let narrow = 1_100;
-  for (; narrow > 600; narrow -= 60) {
+  let broke = false;
+  for (; narrow >= PHONE_LAYOUT_BELOW_PX; narrow -= 20) {
     await setup(narrow, true);
     await new Promise((done) => setTimeout(done, 300));
     const read = await inCardBody(READING, readBody);
-    if (read.innerWidth < 2 * read.columnPx + 48) break;
+    if (read.innerWidth < 2 * read.columnPx + 48) {
+      broke = true;
+      break;
+    }
   }
-  await expect
-    .poll(
-      async () => {
-        const read = await inCardBody(READING, readBody);
-        return { columns: read.lefts.length, markers: read.markers };
-      },
-      { message: `one column at ${narrow}px` },
-    )
-    .toEqual({ columns: 1, markers: 0 });
+  expect(broke, "the body narrowed below two columns above the phone layout").toBe(true);
+  await new Promise((done) => setTimeout(done, 300));
+  const one = await inCardBody(READING, readBody);
+  // Still the maximized two-column path, with room for one column only.
+  expect(one.columns).toBe("");
+  expect(one.marked).toBe("reading");
+  expect(one.lefts).toHaveLength(1);
+  expect.soft(one.markers, `markers in one column at ${narrow}px`).toBe(0);
 
   // The chrome's box over the body is a band across both columns only where it reaches the
   // body; a change bar's part stays whole.

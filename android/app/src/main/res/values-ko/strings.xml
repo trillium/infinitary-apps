@@ -3836,6 +3836,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">카드 크기</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">선택하면 바로 다음 카드로 이동</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">다른 컴퓨터의 사본 보관 중지</string>
@@ -5864,6 +5865,8 @@
     <string name="settingsAppearanceCardSizeDescription">카드가 열릴 때의 크기를 골라요. 카드마다 크기를 따로 바꿀 수도 있어요.</string>
     <string name="settingsAppearanceCardUsual">보통</string>
     <string name="settingsAppearanceCardWide">넓게</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">선택하면 바로 다음 카드로 이동</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">카드에서 선택지를 누르면 보내는 동안 다음 카드가 나타나요. 실패한 선택은 이유와 함께 돌아와요.</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

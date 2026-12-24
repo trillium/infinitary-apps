@@ -257,6 +257,14 @@ export const appearanceSchema = z.strictObject({
    */
   newOpensCards: z.boolean().optional(),
   /**
+   * Whether a maximized card that takes replies opens its thread column
+   * before any message while it keeps 800 px beside it (docs/renderer.md,
+   * "Maximized cards"). Missing means on, on a fresh install and an older
+   * one. The core keeps it in a row of its own, written only while off, so
+   * an older build never meets it.
+   */
+  chatBesideWideCards: z.boolean().optional(),
+  /**
    * Whether a choice pressed on a card leaves at once, the next card coming
    * up while it is sent and a refused one coming back (docs/card-threads.md,
    * "A choice leaves at once"). Missing means on, on a fresh install and an

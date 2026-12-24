@@ -84,6 +84,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["new count opens new cards"]);
   });
 
+  // FORK-1519's approved plan, part chat-beside: the first mate reads and turns Chat beside wide cards.
+  it("reads Chat beside wide cards on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "chat-beside",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("chat-beside", { on: false });
+    expect(await appearance()).toEqual({ ...was, chatBesideWideCards: false });
+    expect(off.lines).toEqual(["chat stays under the card"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("chat-beside", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["chat opens beside wide cards"]);
+  });
+
   // The captain's FORK-593 ask behind the fork's rule that a feature asked for ships behind a
   // setting on by default: the first mate reads and turns the switch for a choice leaving at once.
   it("reads a choice leaving its card at once on, and turns it off and on as its Settings switch does", async () => {

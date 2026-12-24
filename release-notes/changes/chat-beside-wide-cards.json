@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "chat-beside-wide-cards",
+      "kind": "improvement",
+      "title": "A maximized card opens its chat beside it",
+      "body": "When a card takes replies and you maximize it in a window wide enough to keep 800 pixels beside the chat, the chat column now opens on its own before any message, with the reply box and the card's buttons in it, so the card body gets the full height. Collapse thread puts the reply box back under the card; restoring the card or narrowing the window does the same while the chat is empty. Chat beside wide cards, in Settings under Appearance, starts on; turn it off to keep the reply box under the card.",
+      "area": "cards",
+      "noPicture": "The change shows only on a maximized card in a wide window, which the change's review pictures before and after; no hero pair stands for the entry.",
+      "noDocsSite": "The docs site's settings page names only a few Appearance switches, and the cards page does not describe a maximized card's reply box.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

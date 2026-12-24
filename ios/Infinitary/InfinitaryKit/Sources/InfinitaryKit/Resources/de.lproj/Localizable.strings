@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kartengröße";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "Wähle, wie Karten sich öffnen. Du kannst die Größe jeder Karte trotzdem ändern.";
 "settingsAppearanceCardUsual" = "Normal";
 "settingsAppearanceCardWide" = "Breit";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

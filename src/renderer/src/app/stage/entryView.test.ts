@@ -107,3 +107,46 @@ describe("what the shown entry gives up for a panel asked into sight", () => {
     expect(givenUp(ended, tasksDocked(1200), true)).toBeNull();
   });
 });
+
+// FORK-1519's approved plan, part chat-beside: a maximized card that takes
+// replies opens its thread column before any message while it keeps 800 px
+// beside the thread, until the captain collapses it.
+describe("a maximized card's thread before any message", () => {
+  const layout = (windowWidth: number): ShellLayout => ({
+    windowWidth,
+    left: 0,
+    right: 0,
+    railsWidth: 0,
+  });
+  const facts = (windowWidth: number, extra: Partial<ViewFacts> = {}): ViewFacts => ({
+    ...factsAt(layout(windowWidth), false),
+    chatBesideWideCards: true,
+    ...extra,
+  });
+  const view = (windowWidth: number, extra: Partial<ViewFacts> = {}, card = crewCard("wide")) =>
+    entryView(card, undefined, facts(windowWidth, extra), true);
+
+  it("opens beside the card at 1,192 px and not at 1,191 px", () => {
+    const wide = view(1192);
+    expect(wide).toMatchObject({ threadOpen: true, home: "beside", card: 800, thread: 360 });
+    expect(wide.sideThread).toBe(true);
+    expect(view(1191)).toMatchObject({ threadOpen: false, home: "none" });
+  });
+
+  it("keeps the foot field once the captain collapsed it, and still offers to open it", () => {
+    const collapsed = view(1400, { closedThreadIds: ["card-costs"] });
+    expect(collapsed).toMatchObject({ threadOpen: false, collapsed: false, sideThread: true });
+  });
+
+  it("leaves a card with messages as it was and the switch off as it was", () => {
+    expect(view(1400, { threads: { "card-costs": [REPLY] }, closedThreadIds: ["card-costs"] }))
+      .toMatchObject({ threadOpen: false, collapsed: true });
+    expect(view(1400, { chatBesideWideCards: false })).toMatchObject({ threadOpen: false });
+  });
+
+  it("leaves a card that is not maximized and a card that takes no replies alone", () => {
+    expect(entryView(crewCard("wide"), undefined, facts(1400), false).threadOpen).toBe(false);
+    const asks = crewCard("wide", { author: "firstmate", taskId: undefined, replies: false });
+    expect(view(1400, {}, asks).threadOpen).toBe(false);
+  });
+});

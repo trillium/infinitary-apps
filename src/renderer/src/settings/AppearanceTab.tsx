@@ -172,6 +172,8 @@ export function AppearanceTab() {
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
+  const chatBesideWideCards = useShellStore((s) => s.chatBesideWideCards);
+  const setChatBesideWideCards = useShellStore((s) => s.setChatBesideWideCards);
   const crewLabels = useShellStore((s) => s.crewLabels);
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
@@ -401,6 +403,19 @@ export function AppearanceTab() {
               checked={newOpensCards}
               aria-label={m.settingsAppearanceNewOpensCards()}
               onChange={setNewOpensCards}
+            />
+          }
+        />
+        <SettingRow
+          id="chat-beside"
+          error={errorFor("chatBesideWideCards")}
+          title={m.settingsAppearanceChatBeside()}
+          description={m.settingsAppearanceChatBesideDescription()}
+          control={
+            <Switch
+              checked={chatBesideWideCards}
+              aria-label={m.settingsAppearanceChatBeside()}
+              onChange={setChatBesideWideCards}
             />
           }
         />

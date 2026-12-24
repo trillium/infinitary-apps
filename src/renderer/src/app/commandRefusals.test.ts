@@ -749,6 +749,12 @@ describe("why a window command cannot run now", () => {
     expect(commandRefusal("cards.thread", browser, CLEAR)).toBe(m.refuseThisCardTakesNoReply());
   });
 
+  // FORK-1519's chat-beside part: Collapse thread works on a maximized card's empty side thread.
+  it("folds or opens the empty thread column beside a maximized card", () => {
+    expect(commandRefusal("cards.thread", HOME, { ...CLEAR, sideThread: true })).toBeNull();
+    expect(commandRefusal("cards.thread", HOME, CLEAR)).toBe("This card has no thread yet");
+  });
+
   // INF-3124: the thread's jump down is a command, there only while the captain reads above the foot.
   it("goes to the thread's new messages only while the shown thread shows its jump down", () => {
     const said: CardMessage = { id: 1, cardId: "a", who: "firstmate", text: "here", at: 1 };

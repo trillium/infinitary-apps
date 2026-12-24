@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "حجم البطاقات";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "إيقاف الاحتفاظ بنسخة على حاسوب آخر";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.";
 "settingsAppearanceCardUsual" = "عادي";
 "settingsAppearanceCardWide" = "عريض";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "الانتقال إلى البطاقة التالية فور الاختيار";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

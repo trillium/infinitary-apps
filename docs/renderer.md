@@ -471,6 +471,11 @@ A maximized view still covers the side-by-side columns, and the Esc that restore
 The entry, its frame, its answers and its reply stay mounted: only the layer's style and the entry's widths change, the presentation shell's safety key counts the change so its height lands without easing, and the stage's lift transition is off for the drawing a change of size lands in.
 `holdReadingAnchor` keeps the body's reading place while its frame reflows at the new width.
 
+While Appearance's "Chat beside wide cards" is on (`chatBesideWideCards`, on unless its own `chat-beside` row keeps it off: `docs/saved-data-compatibility.md`, "Chat beside wide cards"), a maximized card that takes replies opens its thread column before any message when `maximizedPlacement` keeps at least 800px for the card beside the thread (`sideThreadFits`, `stage/sideThread.ts`: a 1,192px window at Size 100%, docked panels counted).
+A past card, a task browser's request, a crew column and a card with masked fields keep their own columns.
+`entryView` counts such a card's thread as there until the captain collapses it (`closedThreadIds`), so the column draws as a card's thread beside it does: the THREAD head, an empty list, the field, then the card's choices with Chat, and the card's foot row goes away.
+Collapse thread (`cards.thread`) puts the field back at the foot, and `EntryView.sideThread` lets the same key open the column again; a restored card or a narrower window draws the foot field while the thread has no message, and a card with messages behaves as before.
+
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
 `entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-inf-maximized` while its card is maximized and never otherwise.

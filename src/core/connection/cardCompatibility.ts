@@ -60,6 +60,8 @@ export const CARD_VIEW = contractChange("card-view");
 export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 /** "N new" beside the count of cards opening the new cards, in the look (`new-opens-cards.md`). */
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
+/** A maximized card opening its thread beside it, in the look (`chat-beside.md`). */
+export const CHAT_BESIDE = contractChange("chat-beside");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
 /** Going back to the last card used, in the look (`card-back.md`). */

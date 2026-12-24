@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "選擇卡片開啟時的大小。你仍然可以調整每張卡片的大小。";
 "settingsAppearanceCardUsual" = "一般";
 "settingsAppearanceCardWide" = "寬";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

@@ -361,6 +361,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
   { section: "appearance", item: "tradeoff-chart", title: m.settingsAppearanceTradeoffChart },
   { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
+  { section: "appearance", item: "chat-beside", title: m.settingsAppearanceChatBeside },
   {
     section: "appearance",
     item: "choice-leaves-at-once",

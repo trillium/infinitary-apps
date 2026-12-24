@@ -3836,6 +3836,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
@@ -5864,6 +5865,8 @@
     <string name="settingsAppearanceCardSizeDescription">Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.</string>
     <string name="settingsAppearanceCardUsual">Thường</string>
     <string name="settingsAppearanceCardWide">Rộng</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

@@ -253,6 +253,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "crew-grouping": { unreadable: "later" },
   "side-by-side-views": { unreadable: "later" },
   "new-opens-cards": { unreadable: "later" },
+  "chat-beside": { unreadable: "later" },
   "choice-leaves-at-once": { unreadable: "later" },
   "card-back": { unreadable: "later" },
   "read-cards-aloud": { unreadable: "later" },

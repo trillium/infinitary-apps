@@ -326,6 +326,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const goingAsideCardIds = useShellStore((s) => s.goingAsideCardIds);
   const newPass = useShellStore((s) => s.newPass);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
+  const chatBesideWideCards = useShellStore((s) => s.chatBesideWideCards);
   const noteNewDrawn = useShellStore((s) => s.noteNewDrawn);
   // How the pager's last move went, for the page number's slide; it counts
   // only for the entry that move brought up.
@@ -408,6 +409,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     defaultCardSize,
     cards,
     requestColumns,
+    chatBesideWideCards,
   };
   const view = card ? entryView(card, pastRead, facts, maximized) : undefined;
   const folded = !listing && (view?.folded ?? false);
@@ -1298,7 +1300,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       : focused instanceof HTMLTextAreaElement &&
         focused.closest(`[data-card-reply="${CSS.escape(cardId)}"]`) !== null;
     // A Chat-first card's thread opens to take a reply: its field takes the caret instead.
-    const replying = open && view?.chatFirst === true;
+    const replying = open && (view?.chatFirst === true || view?.sideThread === true);
     threadFocus.current =
       typing || replying ? null : { cardId, to: open ? "collapse" : "cue", byKey };
     if (browserColumn) setRequestColumn(request?.cardId ?? cardId, open ? "open" : "folded");
@@ -1310,7 +1312,10 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
     view?.request !== undefined ||
     view?.crewColumn === true ||
     (view?.replyable === true &&
-      (view.collapsed || view.home === "beside" || view.chatFirst === true));
+      (view.collapsed ||
+        view.home === "beside" ||
+        view.chatFirst === true ||
+        view.sideThread === true));
   const scrollBody = (id: string, dir: 1 | -1) => {
     const entry = shellRef.current?.querySelector<HTMLElement>(
       `:scope > [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(id)}"]`,
@@ -1342,7 +1347,11 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
           ...(foldsThread && !listing
             ? {
                 thread: () =>
-                  showThread(view.collapsed || (view.chatFirst === true && !view.threadOpen), true),
+                  showThread(
+                    view.collapsed ||
+                      ((view.chatFirst === true || view.sideThread === true) && !view.threadOpen),
+                    true,
+                  ),
               }
             : {}),
         }

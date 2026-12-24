@@ -3836,6 +3836,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">卡片大小</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">选择后立即转到下一张卡片</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">停止在另一台电脑上保留副本</string>
@@ -5864,6 +5865,8 @@
     <string name="settingsAppearanceCardSizeDescription">选择卡片打开时的大小。你仍可以单独调整每张卡片的大小。</string>
     <string name="settingsAppearanceCardUsual">常规</string>
     <string name="settingsAppearanceCardWide">宽</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">选择后立即转到下一张卡片</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

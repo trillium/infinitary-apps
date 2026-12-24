@@ -3836,6 +3836,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
@@ -5864,6 +5865,8 @@
     <string name="settingsAppearanceCardSizeDescription">カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。</string>
     <string name="settingsAppearanceCardUsual">通常</string>
     <string name="settingsAppearanceCardWide">ワイド</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

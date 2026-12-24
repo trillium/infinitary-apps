@@ -136,6 +136,8 @@ export type WindowFacts = {
   cardFinding?: boolean;
   /** The shown entry draws a body whose words can be selected by keys ("Selecting words by keys"). */
   cardBodyShown?: boolean;
+  /** The shown card is maximized with room for its thread column before any message. */
+  sideThread?: boolean;
   /** The shown card's thread shows its jump down: the captain reads above its foot. */
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
@@ -621,6 +623,7 @@ const REFUSALS: Readonly<
     if (entry?.browserTaskId !== undefined && facts.browserReply) return null;
     if (!entry || isHeldEntry(entry) || !cardTakesReplies(entry))
       return m.refuseThisCardTakesNoReply();
+    if (facts.sideThread) return null;
     return (s.threads[entry.id]?.length ?? 0) + (s.replyNotes?.[entry.id]?.length ?? 0) > 0
       ? null
       : m.refuseThisCardHasNoThreadYet();

@@ -4476,6 +4476,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">حجم البطاقات</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">إيقاف الاحتفاظ بنسخة على حاسوب آخر</string>
@@ -6929,6 +6930,8 @@
     <string name="settingsAppearanceCardSizeDescription">اختر كيف تُفتح البطاقات. يظل بإمكانك تغيير حجم كل بطاقة.</string>
     <string name="settingsAppearanceCardUsual">عادي</string>
     <string name="settingsAppearanceCardWide">عريض</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">الانتقال إلى البطاقة التالية فور الاختيار</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">بعد الضغط على اختيار في بطاقة، تظهر البطاقة التالية أثناء إرساله. والاختيار الذي يفشل يعود مع السبب.</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

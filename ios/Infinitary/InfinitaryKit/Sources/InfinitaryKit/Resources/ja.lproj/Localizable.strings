@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "カードのサイズ";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "別のコンピュータでのコピー保持をやめる";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "カードを開くときの大きさを選びます。各カードのサイズはあとから変更できます。";
 "settingsAppearanceCardUsual" = "通常";
 "settingsAppearanceCardWide" = "ワイド";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "選んだらすぐ次のカードへ進む";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

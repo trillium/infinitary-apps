@@ -26,6 +26,7 @@ import {
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,
+  chatBesideValue,
   fastPathPressesValue,
   newOpensCardsValue,
   readCardsAloudValue,
@@ -143,6 +144,20 @@ export const appearanceLines = {
     toRequest: (v, current) => [{ ...(current as Appearance), sideBySideViews: v.on }],
     readValue: sideBySideValue,
     done: (v) => `side-by-side views ${v.on ? "on" : "off"}`,
+  },
+  "chat-beside": {
+    fields: ["chatBesideWideCards"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Chat beside wide cards, when asked: on (the default) opens a maximized card's thread column beside it before any message, with the reply field and the card's choices in it, while the card keeps at least 800 px beside the thread; off keeps the reply field under the card until the thread has a message or the captain opens it. It changes only where the field sits in this window, never any card.",
+    toRequest: (v, current) => [{ ...(current as Appearance), chatBesideWideCards: v.on }],
+    readValue: chatBesideValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `chat ${v.on ? "opens beside wide cards" : "stays under the card"}`,
   },
   "new-opens-cards": {
     fields: ["newOpensCards"],

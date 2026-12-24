@@ -339,6 +339,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack
+panelChangeChatBeside
 panelChangeChoiceLeavesAtOnce
 panelChangeComputerLinks
 panelChangeCrewFinishesDeclared
@@ -457,6 +458,8 @@ secretsAskUnreadableTitle
 secretsDroppedKept
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
+settingsAppearanceChatBeside
+settingsAppearanceChatBesideDescription
 settingsAppearanceChoiceLeavesAtOnce
 settingsAppearanceChoiceLeavesAtOnceDescription
 settingsAppearanceComputerLinks

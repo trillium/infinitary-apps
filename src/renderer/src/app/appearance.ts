@@ -77,6 +77,8 @@ export type AppearanceSlice = {
    * "The center views").
    */
   newOpensCards: boolean;
+  /** Whether a maximized card opens its thread column beside it before any message (Chat beside wide cards). */
+  chatBesideWideCards: boolean;
   /**
    * Whether a choice pressed on a card leaves at once, the next card coming
    * up while it is sent (docs/card-threads.md, "A choice leaves at once").
@@ -189,6 +191,7 @@ export type AppearanceSlice = {
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
+  setChatBesideWideCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
@@ -239,6 +242,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
+    chatBesideWideCards: appearance.chatBesideWideCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     cardBack: appearance.cardBack ?? true,
     readCardsAloud: appearance.readCardsAloud ?? true,
@@ -354,6 +358,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
+        chatBesideWideCards: s.chatBesideWideCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         cardBack: s.cardBack,
         readCardsAloud: s.readCardsAloud,
@@ -403,6 +408,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     cardView: "stack",
     sideBySideViews: true,
     newOpensCards: true,
+    chatBesideWideCards: true,
     choiceLeavesAtOnce: true,
     cardBack: true,
     readCardsAloud: true,
@@ -520,6 +526,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
+    },
+    setChatBesideWideCards: (chatBesideWideCards) => {
+      set({ chatBesideWideCards });
+      saveAppearance("chatBesideWideCards", { chatBesideWideCards });
     },
     setNewOpensCards: (newOpensCards) => {
       set({ newOpensCards });

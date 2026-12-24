@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kích thước thẻ";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "Chọn cách thẻ mở ra. Bạn vẫn có thể đổi kích thước từng thẻ.";
 "settingsAppearanceCardUsual" = "Thường";
 "settingsAppearanceCardWide" = "Rộng";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

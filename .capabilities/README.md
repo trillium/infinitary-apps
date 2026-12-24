@@ -159,6 +159,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |
+| [A maximized card opens its thread beside it](chat-beside-wide-cards.md) | kept | none |
 
 ## How it was checked
 

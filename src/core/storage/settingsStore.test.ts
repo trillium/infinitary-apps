@@ -221,6 +221,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
   });
 
+  // FORK-1519's approved plan, part chat-beside: Chat beside wide cards is on unless turned off,
+  // and the off is kept in its own `chat-beside` row an older build never meets.
+  it("keeps Chat beside wide cards off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().chatBesideWideCards).toBeUndefined();
+    settings.setAppearance({ theme: "dark", chatBesideWideCards: false });
+    expect(readRow("chat-beside")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "chatBesideWideCards",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().chatBesideWideCards).toBe(false);
+    settings.setAppearance({ theme: "light", chatBesideWideCards: true });
+    expect(readRow("chat-beside")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().chatBesideWideCards).toBeUndefined();
+  });
+
   // The captain's FORK-593 ask under the fork's rule that a feature asked for ships on in every
   // instance: a choice leaves its card at once unless turned off, and the off is kept in its own
   // row an older build never meets.

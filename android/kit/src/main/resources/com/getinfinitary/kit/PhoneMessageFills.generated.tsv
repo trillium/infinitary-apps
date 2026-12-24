@@ -3567,6 +3567,7 @@ panelChangeAutomationState
 panelChangeBuildContents		
 panelChangeCardBack		
 panelChangeCardSize		
+panelChangeChatBeside		
 panelChangeChoiceLeavesAtOnce		
 panelChangeComputerLinks		
 panelChangeCopyStop		
@@ -5422,6 +5423,8 @@ settingsAppearanceCardSize
 settingsAppearanceCardSizeDescription		
 settingsAppearanceCardUsual		
 settingsAppearanceCardWide		
+settingsAppearanceChatBeside		
+settingsAppearanceChatBesideDescription		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
 settingsAppearanceComputerLinks		

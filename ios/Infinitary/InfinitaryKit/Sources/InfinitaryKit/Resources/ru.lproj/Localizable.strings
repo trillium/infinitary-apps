@@ -3437,6 +3437,7 @@
 "panelChangeBuildContents" = "What's in this build";
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Размер карточек";
+"panelChangeChatBeside" = "Chat beside wide cards";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
@@ -5206,6 +5207,8 @@
 "settingsAppearanceCardSizeDescription" = "Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.";
 "settingsAppearanceCardUsual" = "Обычный";
 "settingsAppearanceCardWide" = "Широкий";
+"settingsAppearanceChatBeside" = "Chat beside wide cards";
+"settingsAppearanceChatBesideDescription" = "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.";
 "settingsAppearanceChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.";
 "settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";

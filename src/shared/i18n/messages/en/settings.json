@@ -58,6 +58,8 @@
   "settingsAppearanceCardSizeDescription": "Choose how cards open. You can still resize each card.",
   "settingsAppearanceCardUsual": "Usual",
   "settingsAppearanceCardWide": "Wide",
+  "settingsAppearanceChatBeside": "Chat beside wide cards",
+  "settingsAppearanceChatBesideDescription": "A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.",
   "settingsAppearanceChoiceLeavesAtOnce": "Move to the next card as soon as you choose",
   "settingsAppearanceChoiceLeavesAtOnceDescription": "After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.",
   "settingsAppearanceComputerLinks": "Link your computers' addresses in cards",

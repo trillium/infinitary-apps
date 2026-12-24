@@ -3573,6 +3573,7 @@ public enum PhoneMessages {
     public static func `panelChangeBuildContents`() -> String { PhoneWords.format("panelChangeBuildContents", []) }
     public static func `panelChangeCardBack`() -> String { PhoneWords.format("panelChangeCardBack", []) }
     public static func `panelChangeCardSize`() -> String { PhoneWords.format("panelChangeCardSize", []) }
+    public static func `panelChangeChatBeside`() -> String { PhoneWords.format("panelChangeChatBeside", []) }
     public static func `panelChangeChoiceLeavesAtOnce`() -> String { PhoneWords.format("panelChangeChoiceLeavesAtOnce", []) }
     public static func `panelChangeComputerLinks`() -> String { PhoneWords.format("panelChangeComputerLinks", []) }
     public static func `panelChangeCopyStop`() -> String { PhoneWords.format("panelChangeCopyStop", []) }
@@ -5428,6 +5429,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceCardSizeDescription`() -> String { PhoneWords.format("settingsAppearanceCardSizeDescription", []) }
     public static func `settingsAppearanceCardUsual`() -> String { PhoneWords.format("settingsAppearanceCardUsual", []) }
     public static func `settingsAppearanceCardWide`() -> String { PhoneWords.format("settingsAppearanceCardWide", []) }
+    public static func `settingsAppearanceChatBeside`() -> String { PhoneWords.format("settingsAppearanceChatBeside", []) }
+    public static func `settingsAppearanceChatBesideDescription`() -> String { PhoneWords.format("settingsAppearanceChatBesideDescription", []) }
     public static func `settingsAppearanceChoiceLeavesAtOnce`() -> String { PhoneWords.format("settingsAppearanceChoiceLeavesAtOnce", []) }
     public static func `settingsAppearanceChoiceLeavesAtOnceDescription`() -> String { PhoneWords.format("settingsAppearanceChoiceLeavesAtOnceDescription", []) }
     public static func `settingsAppearanceComputerLinks`() -> String { PhoneWords.format("settingsAppearanceComputerLinks", []) }
@@ -12988,6 +12991,7 @@ extension PhoneWords {
         "panelChangeBuildContents": [],
         "panelChangeCardBack": [],
         "panelChangeCardSize": [],
+        "panelChangeChatBeside": [],
         "panelChangeChoiceLeavesAtOnce": [],
         "panelChangeComputerLinks": [],
         "panelChangeCopyStop": [],
@@ -14843,6 +14847,8 @@ extension PhoneWords {
         "settingsAppearanceCardSizeDescription": [],
         "settingsAppearanceCardUsual": [],
         "settingsAppearanceCardWide": [],
+        "settingsAppearanceChatBeside": [],
+        "settingsAppearanceChatBesideDescription": [],
         "settingsAppearanceChoiceLeavesAtOnce": [],
         "settingsAppearanceChoiceLeavesAtOnceDescription": [],
         "settingsAppearanceComputerLinks": [],

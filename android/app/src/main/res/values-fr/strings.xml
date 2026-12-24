@@ -4092,6 +4092,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
@@ -6290,6 +6291,8 @@
     <string name="settingsAppearanceCardSizeDescription">Choisissez comment les cartes s’ouvrent. Vous pouvez toujours redimensionner chaque carte.</string>
     <string name="settingsAppearanceCardUsual">Habituelle</string>
     <string name="settingsAppearanceCardWide">Large</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

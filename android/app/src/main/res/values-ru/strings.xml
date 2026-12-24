@@ -4220,6 +4220,7 @@
     <string name="panelChangeBuildContents">What\'s in this build</string>
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Размер карточек</string>
+    <string name="panelChangeChatBeside">Chat beside wide cards</string>
     <string name="panelChangeChoiceLeavesAtOnce">Сразу переходить к следующей карточке после выбора</string>
     <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Перестать хранить копию на другом компьютере</string>
@@ -6503,6 +6504,8 @@
     <string name="settingsAppearanceCardSizeDescription">Выберите, каким размером открываются карточки. Размер каждой карточки можно изменить и потом.</string>
     <string name="settingsAppearanceCardUsual">Обычный</string>
     <string name="settingsAppearanceCardWide">Широкий</string>
+    <string name="settingsAppearanceChatBeside">Chat beside wide cards</string>
+    <string name="settingsAppearanceChatBesideDescription">A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Сразу переходить к следующей карточке после выбора</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.</string>
     <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>

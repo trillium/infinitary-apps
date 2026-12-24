@@ -613,6 +613,11 @@ No card, event or other record changes, so the running build still opens the dat
 Opening new cards from "N new" beside the count of cards (`docs/renderer.md`, "The center views") is the `new-opens-cards` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and draws a plain count there.
 The appearance it hands a view carries `newOpensCards` only for a view whose hello lists the `new-opens-cards` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## Chat beside wide cards
+
+A maximized card opening its thread column beside it before any message (`docs/renderer.md`, "Maximized cards") is the `chat-beside` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps the reply field under the card.
+The appearance it hands a view carries `chatBesideWideCards` only for a view whose hello lists the `chat-beside` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## A choice leaving at once
 
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.

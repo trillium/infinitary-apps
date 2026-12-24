@@ -619,9 +619,87 @@ test("a maximized card whose body overflows by a few pixels stays inside the win
       const approve = await shownEntry(page)
         .getByRole("button", { name: "Approve" })
         .evaluate((e) => e.getBoundingClientRect().toJSON());
-      expect(within(approve, shown)).toEqual([]);
+      // At 1,280 px the thread column opens beside the card (FORK-1519, chat-beside) and holds
+      // the buttons, so they lie inside the card's surface, the pair, not its body column.
+      const surface = await shownEntry(page)
+        .locator("[data-card-surface]")
+        .evaluate((e) => e.getBoundingClientRect().toJSON());
+      expect(within(approve, surface)).toEqual([]);
     });
   } finally {
     await launched.close();
+  }
+});
+
+// FORK-1519's approved plan, part chat-beside: a maximized card that takes replies opens its
+// thread column before any message while it keeps 800 px beside the thread.
+test("a maximized card opens its thread column before any message, and Collapse thread and a narrow window put the field back at its foot", async () => {
+  test.setTimeout(150_000);
+  const userDataDir = scratchDir("infinitary-card-chat-beside-");
+  const db = openDatabase(userDataDir);
+  try {
+    new CardStore(db).upsert(card("card-read", READ, 30));
+  } finally {
+    db.close();
+  }
+  const launched = await launchApp({ userDataDir, withMockProvider: true });
+  try {
+    const { app, page } = launched;
+    await resizeWindow(app, page, { width: 1400, height: 900 });
+    await showCard(page, READ);
+    const entry = shownEntry(page);
+    const slot = entry.locator("[data-card-reply-slot]");
+    const footField = entry.locator("section [data-card-reply]");
+    const field = cardReply(page).field;
+
+    await test.step("an ordinary card keeps its field at its foot", async () => {
+      await expect(slot).toHaveCount(0);
+      await expect(footField).toHaveCount(1);
+    });
+
+    await test.step("maximized, the thread column opens empty with the field and the choices in it", async () => {
+      await sizeControl(page, MAXIMIZE_LABEL).click();
+      await expect(slot).toBeVisible();
+      await expect(entry.locator("[data-card-thread]")).toBeVisible();
+      await expect(footField).toHaveCount(0);
+      await expect(slot.locator("[data-card-reply]")).toHaveCount(1);
+      await expect(
+        slot.locator("[data-card-actions]").getByRole("button", { name: "Approve" }),
+      ).toBeVisible();
+      await expect(entry.locator("section [data-card-actions]")).toHaveCount(0);
+    });
+
+    await test.step("Go to the card's reply lands in the side field", async () => {
+      await pressWindowKey(app, "l", ["meta", "shift"]);
+      await expect(field).toBeFocused();
+      await expect(slot.locator("[data-card-reply] textarea")).toBeFocused();
+    });
+
+    await test.step("Collapse thread puts the field at the card's foot, and the same key opens it again", async () => {
+      await field.fill("a draft that waits");
+      await pressWindowKey(app, "\\", ["meta"]);
+      await expect(slot).toHaveCount(0);
+      await expect(footField).toHaveCount(1);
+      await expect(field).toHaveValue("a draft that waits");
+      await pressWindowKey(app, "\\", ["meta"]);
+      await expect(slot).toBeVisible();
+      await expect(field).toHaveValue("a draft that waits");
+    });
+
+    await test.step("a window under 1,192 px keeps the field at the foot", async () => {
+      await resizeWindow(app, page, { width: 1100, height: 900 });
+      await expect(slot).toHaveCount(0);
+      await expect(footField).toHaveCount(1);
+      await resizeWindow(app, page, { width: 1400, height: 900 });
+      await expect(slot).toBeVisible();
+    });
+
+    await test.step("Restore gives the ordinary card back", async () => {
+      await sizeControl(page, RESTORE_LABEL).click();
+      await expect(slot).toHaveCount(0);
+      await expect(footField).toHaveCount(1);
+    });
+  } finally {
+    await launched.app.close();
   }
 });

@@ -60,16 +60,19 @@ const PAIR_SURFACE: CSSProperties = {
 function CardSurface({
   beside,
   thread,
+  sideThread,
   children,
 }: {
   beside: boolean;
   thread: number;
+  sideThread: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div
       data-card-surface=""
       data-card-pair={beside ? "" : undefined}
+      data-card-side-thread={sideThread ? "" : undefined}
       style={{
         ...PAIR_SURFACE,
         display: "grid",
@@ -334,7 +337,7 @@ export function EntrySurface({
       active={active}
       onOpen={() => onThread?.(true, true)}
     >
-      <CardSurface beside={beside} thread={view.thread}>
+      <CardSurface beside={beside} thread={view.thread} sideThread={view.sideThread === true}>
         <StackedCard
           card={entry}
           chrome={kind.chrome}

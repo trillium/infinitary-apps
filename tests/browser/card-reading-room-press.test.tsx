@@ -14,7 +14,9 @@ const away = () => document.documentElement.hasAttribute("data-card-bars-away");
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
 test("the bars leave right after Maximize is pressed, and the reading place stays", async () => {
-  const home = subscribed(await seededHome({ titles: [TITLE, "Pick the release window"], parts: 60 }));
+  const home = subscribed(
+    await seededHome({ titles: [TITLE, "Pick the release window"], parts: 60 }),
+  );
   const bridge = fakeBridge(home);
   answerStack(bridge, home);
   bridge.answer("inf:window:control", { maximized: false });

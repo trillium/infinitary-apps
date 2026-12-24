@@ -518,7 +518,9 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
       await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeGreaterThan(top);
       await pressWindowKey(app, "g");
       await pressWindowKey(app, "g");
-      await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeLessThanOrEqual(top);
+      await expect
+        .poll(() => cardScroller(page).evaluate((e) => e.scrollTop))
+        .toBeLessThanOrEqual(top);
       await pressWindowKey(app, "Escape");
       await expect(frame.locator("[data-inf-cursor]")).toHaveCount(0);
       await expect(shownEntry(page)).toBeFocused();

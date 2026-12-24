@@ -19,7 +19,7 @@ The person-word integration test starts its stand-in copies with Node's default 
 
 The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
-`workingTree` in scripts/rebase-recheck.ts, which `pnpm check:changed` and `pnpm test:repeats` read the working copy's tree through, sets `GIT_ALLOW_BARE_ADD=1` on its one `git add --all`, the add that stages a scratch copy of the index, so such a guard lets that add through and still refuses a bare add on a repository's own index.
+`workingTree` in scripts/rebase-recheck.ts, which `pnpm check:changed` and `pnpm test:repeats` read the working copy's tree through, sets `GIT_ALLOW_BARE_ADD=1` on its one `git add --all`, the add that stages a scratch copy of the index, so such a guard lets that add through and still refuses a bare add on a repository's own index. The rebase-recheck test's fixture sets the same variable on its own git commands, whose commits stage its whole scratch repository.
 
 The fresh-home and phone-scene tests run the git their homes' boots chain at the test run's own priority (`tests/helpers/unclampedQos.ts`), and the fresh-home file waits for a boot that outlived its test before it takes its environment stubs off, so the next test starts with the HOME and Claude client it found.
 
@@ -105,7 +105,7 @@ src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImp
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
-scripts/rebase-recheck.ts (`workingTree`'s `git add --all`), tests/rebase-recheck.test.ts (the bare-add guard case), release-notes/changes/working-tree-bare-add-guard.json
+scripts/rebase-recheck.ts (`workingTree`'s `git add --all`), tests/rebase-recheck.test.ts (the bare-add guard case and `repository`'s git environment), release-notes/changes/working-tree-bare-add-guard.json
 
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
@@ -167,7 +167,7 @@ Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWor
 
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
 
-Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard.
+Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard. Keep it in the rebase-recheck fixture's git environment through a conflict in tests/rebase-recheck.test.ts: without it, every case there fails behind that guard.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

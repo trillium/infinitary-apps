@@ -1,7 +1,7 @@
 # A panel reads each computer's line of waiting runs
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `eab63356b`
 - Upstream change: none
 - Present in the tree: `src/shared/panelLoad.ts` `src/shared/panelLoad.test.ts` `src/shared/contract-changes/panel-computer-load.md`
 

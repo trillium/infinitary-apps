@@ -14,11 +14,11 @@ import {
 } from "./tailnetOwner";
 
 /** The shape `tailscale status --json` answers, trimmed to what the check reads. */
-const status = { Self: { UserID: 1001, HostName: "host-a" } };
+const status = { Self: { ID: "nSELF1CNTRL", UserID: 1001, HostName: "host-a" } };
 
 /** The shape `tailscale whois --json <address>` answers for a device of the captain's, with no tags. */
 const ownDevice = {
-  Node: { ID: 2002, User: 1001, Name: "laptop.example-tailnet.ts.net." },
+  Node: { ID: 2002, StableID: "nOTHER2CNTRL", User: 1001, Name: "laptop.example-tailnet.ts.net." },
   UserProfile: { ID: 1001, LoginName: "person@example.com" },
 };
 
@@ -37,6 +37,16 @@ describe("who a tailnet device is", () => {
 
   it("refuses another user's device", () => {
     expect(ownedAsYou(status, { Node: { ...ownDevice.Node, User: 4242 } })).toBe(false);
+  });
+
+  it("refuses this Mac's own address, whose whois names the same device as status", () => {
+    expect(ownedAsYou(status, { Node: { ...ownDevice.Node, StableID: "nSELF1CNTRL" } })).toBe(false);
+  });
+
+  it("refuses when either answer leaves out the device id it compares", () => {
+    expect(ownedAsYou({ Self: { UserID: 1001 } }, ownDevice)).toBe(false);
+    expect(ownedAsYou(status, { Node: { User: 1001 } })).toBe(false);
+    expect(ownedAsYou({ Self: { ID: "", UserID: 1001 } }, ownDevice)).toBe(false);
   });
 
   it("refuses when either answer does not name the users it compares", () => {
@@ -119,7 +129,7 @@ describe("the owner check", () => {
     });
     const tagged = ownerCheck({
       cli: () => "/x/tailscale",
-      run: fakeRun({ status, whois: { Node: { User: 1001, Tags: ["tag:x"] } } }),
+      run: fakeRun({ status, whois: { Node: { StableID: "nOTHER2CNTRL", User: 1001, Tags: ["tag:x"] } } }),
     });
     expect(await other("100.64.0.9")).toBe(false);
     expect(await tagged("100.64.0.9")).toBe(false);

@@ -902,10 +902,10 @@ describe("a page with no key", () => {
   });
 
   // The real socket from this Mac's own Tailscale address, with the real `tailscale` answers.
-  // A device on the tailnet, as the captain's own, is admitted with no key; the check's refusal closes it.
+  // A program on this Mac reaches its own tailnet address, so the owner check refuses it; another device of the captain's is covered in tailnetOwner.test.ts.
   const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
   it.skipIf(tailnet === undefined)(
-    "lets this Mac's own tailnet device in with no key when the owner check admits it",
+    "closes a keyless hello from this Mac's own tailnet address even though it is the captain's user",
     async () => {
       const { web } = await serve(
         {},
@@ -916,9 +916,9 @@ describe("a page with no key", () => {
         headers: { origin: `http://${address}` },
       });
       await opened(ws);
+      const code = closedWith(ws);
       ws.send(JSON.stringify({ kind: "hello" }));
-      expect(await next(ws)).toEqual({ kind: "welcome" });
-      ws.close();
+      expect(await code).toBe(4401);
     },
   );
 

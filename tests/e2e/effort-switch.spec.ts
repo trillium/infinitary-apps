@@ -20,6 +20,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedAccountAuth, seedAccountRegistry, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -190,6 +191,8 @@ test("a change of effort asked mid-turn waits on the record's footer, ends with 
   await ask(app, "Give the header fix less reasoning.", [
     { name: "update_task", args: { task: task.key, reasoning: to } },
   ]);
+  // The fork opens the conversation on send, so it closes before the Now row is pressed.
+  await leaveConversation(page);
   await expandDock(page, "now");
   await pressKey(nowRow(page, task.key), "Enter");
   await expect(recordCard(page)).toBeVisible();

@@ -7,6 +7,7 @@ import { ACCOUNT_A, policyAnswerFile } from "../../tests/helpers/policyAnswer";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { configureClaudeTokenFolder } from "./claude/claudeTokenFolder";
 import type { ClientProbe } from "./claude/claudeTokenLoginRead";
+import { setupTokenAccountId } from "./claude/setupTokens";
 import { POLICY_ANSWER_FILE } from "./claude/tokenLogin";
 import { type Core, startCore } from "./index";
 import { catalogRefreshesSettled } from "./pi/modelRuntime";
@@ -45,7 +46,8 @@ afterEach(async () => {
   rmSync(userDataDir, { recursive: true, force: true });
 });
 
-it("opens while a new token file's login is still being read, and adds its account when the read ends", async () => {
+/** A scratch home with a token folder, and the client's answer to each file: at once, or never while a test holds it. */
+function tokenHome() {
   userDataDir = scratchDir("infinitary-core-token-files-");
   // The token account's own client folder is made beside the home folder's .claude.
   vi.stubEnv("HOME", userDataDir);
@@ -54,27 +56,60 @@ it("opens while a new token file's login is still being read, and adds its accou
   vi.stubEnv("PI_OFFLINE", "1");
   const tokens = join(userDataDir, "claude-tokens");
   mkdirSync(tokens, { mode: 0o700 });
-  writeFileSync(join(tokens, "work-a.token"), "sk-ant-oat01-boot-test\n", { mode: 0o600 });
   configureClaudeTokenFolder(tokens);
-  let answer!: () => void;
-  const answered = new Promise<void>((resolve) => {
-    answer = resolve;
-  });
   const started = vi.fn();
+  let held = Promise.resolve();
   client.probe = async ({ configDir }) => {
     started();
-    await answered;
+    await held;
     writeFileSync(join(configDir, POLICY_ANSWER_FILE), policyAnswerFile(ACCOUNT_A, Date.now()));
     return {};
   };
+  return {
+    started,
+    /** Keeps every client start unanswered until the returned call. */
+    hold: () => {
+      let answer!: () => void;
+      held = new Promise<void>((resolve) => {
+        answer = resolve;
+      });
+      return answer;
+    },
+    file: (name: string, token: string) =>
+      writeFileSync(join(tokens, `${name}.token`), `${token}\n`, { mode: 0o600 }),
+    start: async () => {
+      core = await startCore(fakeHost(userDataDir, true).host);
+      return core.services.vault;
+    },
+  };
+}
 
-  core = await startCore(fakeHost(userDataDir, true).host);
-  const { vault } = core.services;
-  await vi.waitFor(() => expect(started).toHaveBeenCalledOnce());
+it("opens while a new token file's login is still being read, and adds its account when the read ends", async () => {
+  const home = tokenHome();
+  home.file("work-a", "sk-ant-oat01-boot-test-a");
+  const answer = home.hold();
+
+  const vault = await home.start();
+  await vi.waitFor(() => expect(home.started).toHaveBeenCalledOnce());
   expect(vault.list(CLAUDE_PROVIDER_ID)).toEqual([]);
 
   answer();
   await vi.waitFor(() => expect(vault.list(CLAUDE_PROVIDER_ID)).toHaveLength(1));
   expect(vault.list(CLAUDE_PROVIDER_ID)[0]).toMatchObject({ label: "work-a", enabled: false });
   expect(vault.setupTokens.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
+}, 60_000);
+
+it("opens with the login and the token of a file already read, while a new one is still being read", async () => {
+  const home = tokenHome();
+  home.file("work-a", "sk-ant-oat01-boot-test-a");
+  const earlier = await home.start();
+  await vi.waitFor(() => expect(earlier.list(CLAUDE_PROVIDER_ID)).toHaveLength(1));
+  await core?.dispose();
+  home.file("work-b", "sk-ant-oat01-boot-test-b");
+  home.hold();
+
+  const vault = await home.start();
+  expect(vault.setupTokens.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
+  expect(vault.setupTokens.token(setupTokenAccountId("work-a"))).toBe("sk-ant-oat01-boot-test-a");
+  expect(vault.list(CLAUDE_PROVIDER_ID).map((account) => account.label)).toEqual(["work-a"]);
 }, 60_000);

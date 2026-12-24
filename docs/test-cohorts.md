@@ -510,7 +510,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.capture.test.ts` | the whole core, real git, the e2e mock provider's Firstmate and crewmate sessions | 120 s on its boot and on each captain turn |
 | `src/core/core.boot.test.ts` | the whole core, booted once per case, real git | 60 s default per boot |
 | `src/core/core.boot.projectFiles.test.ts` | the whole core booted twice on one home, real git in a scratch project, at the run's own priority | 60 s for both boots (Mac 3.6 s) |
-| `src/core/core.boot.tokenFiles.test.ts` | the whole core booted once as an installed Mac app over a token folder, with a stand-in Claude client | 60 s on its boot |
+| `src/core/core.boot.tokenFiles.test.ts` | the whole core booted once or twice as an installed Mac app over a token folder, with a stand-in Claude client | 60 s on a case's boots |
 | `src/core/core.connection.test.ts` | the whole core and its connection on loopback, the e2e mock provider | 60 to 120 s on its boots |
 | `src/core/core.connection.phonePush.test.ts` | the whole core and its connection on loopback, a stand-in relay and a stand-in usage endpoint | 60 to 120 s on its boots |
 | `src/core/core.computersReadingsName.test.ts` | the whole core booted once under a stand-in computer name | 60 s on its boot (Mac 1.7 s) |

@@ -470,6 +470,7 @@ describe("an adoption that starts no client", () => {
 
     await next.adopt(w.tokens, w.terminal, { start: false });
     expect(w.accounts).toEqual([row]);
+    expect(next.fileState("work-a.token")?.accountId).toBe(row.id);
     expect(next.token(row.id)).toBe("tok-a");
 
     await next.adopt(w.tokens, w.terminal);

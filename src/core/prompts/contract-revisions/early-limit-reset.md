@@ -8,4 +8,4 @@ What the first mate is now told:
 - `app_change` has one more line, `early-reset`, the switch in Settings → Intelligence, on by default, which it turns on or off when asked.
 
 Homes: the line is the action catalog's (`src/shared/earlyResetActions.ts`).
-The first mate's fixed context grows by nothing: the catalog is read through `app_actions`.
+The first mate's fixed context grows by nothing: the catalog is read through `app_state`.

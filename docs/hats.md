@@ -688,7 +688,7 @@ a new hat mode starts without the mark,
 Escape leaves at once,
 and Talon's recompute answers only once the read it started has landed.
 `tests/browser/hat-frames-places.test.ts` holds that a point a page answers outside the part of the frame that shows draws no hat.
-`tests/browser/hats-follow-scroll.test.tsx` runs the overlay over a scrolling column with a header that sticks, a stand-in card's frame and a text box, with the rounds held: after a scroll each hat sits over its word as before it, a hat whose word left the column or the box hides, the header keeps its hat, the next scan draws each kept hat where it already was, and in hat mode a moved hat's keys still take its word.
+`tests/browser/hats-follow-scroll.test.tsx` runs the overlay over a scrolling column with a header that sticks, a stand-in card's frame, a text box and a fold that scrolls its own text, with the rounds held: after a scroll each hat sits over its word as before it, a hat whose word left the column, the box or the fold hides, the header keeps its hat, the next scan draws each kept hat where it already was, and in hat mode a moved hat's keys still take its word and the hat of a row a long list stopped drawing hides.
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.

@@ -47,13 +47,10 @@ import { commandMatches, commandOffered } from "../app/commandRows";
 import { setKeyReminders, useKeyReminders } from "../app/keyReminderState";
 import { useShellStore } from "../app/store";
 import { markWindowKeys } from "../app/windowKeysMark";
+import { saveCardButtonWords, useCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { Badge, Button, GroupedPills, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
-import {
-  saveCardButtonWords,
-  useCardButtonWords,
-} from "../commandServer/cardButtonWordsState";
 import { CursorlessRows } from "./CursorlessRows";
 import {
   keysAfterPress,

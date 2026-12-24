@@ -402,7 +402,7 @@ import SwiftUI
         scroll.showsHorizontalScrollIndicator = false; scroll.showsVerticalScrollIndicator = false
         canvasWatch = [
             scroll.observe(\.contentOffset) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
-            scroll.observe(\.zoomScale) { [weak self] _, _ in MainActor.assumeIsolated { self?.sendCanvasView() } },
+            scroll.observe(\.zoomScale) { [weak self] _, _ in MainActor.assumeIsolated { NSLog("DIAG zoom=%f min=%f page=%@", scroll.zoomScale, scroll.minimumZoomScale, "\(String(describing: self?.canvasPage))"); self?.sendCanvasView() } },
             scroll.observe(\.contentSize) { [weak self] _, _ in MainActor.assumeIsolated { self?.applyCanvasScroll(); self?.holdCanvasFloor(); self?.sendCanvasView() } },
             scroll.observe(\.minimumZoomScale) { [weak self] _, _ in MainActor.assumeIsolated { self?.holdCanvasFloor() } },
         ]
@@ -415,9 +415,11 @@ import SwiftUI
     /// out to its whole width, so the app sets the floor again each time WebKit moves it. The web process still clamps the zoom
     /// it is told to its own floor, so below that the scroll view's scale and the page's differ.
     private func holdCanvasFloor() {
+        NSLog("DIAG holdEnter part=%d page=%@", part == .canvas ? 1 : 0, "\(String(describing: canvasPage))")
         guard part == .canvas, let view, let page = canvasPage, page.width > 0, view.bounds.width > 0 else { return }
         let scroll = view.scrollView
         let whole = min(1, view.bounds.width.rounded() / page.width)
+        NSLog("DIAG hold page=%f whole=%f min=%f zoom=%f", page.width, whole, scroll.minimumZoomScale, scroll.zoomScale)
         if abs(scroll.minimumZoomScale - whole) > 0.001 { scroll.minimumZoomScale = whole }
     }
 

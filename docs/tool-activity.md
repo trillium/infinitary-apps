@@ -51,7 +51,7 @@ A window-only computer never starts the core, so it keeps nothing and listens no
 A crewmate placed on another computer runs its tools and commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`); each sends what it ran to this first mate's feed.
 A computer whose app keeps no feed hands each call, redacted and cut there as here, to a sender (`sendToolActivity`) that `src/core/toolActivity/sendHome.ts` installs:
 
-- A computer that runs work wraps a placed crewmate's tools where its `SessionHost` builds them, and its task channel's `AxiChannel.handle` records the crewmate's commands, both under the task; `startConversations` sends them with the work request `inf:work:tool-activity`.
+- A computer that runs work wraps a placed crewmate's tools where its `SessionHost` builds them, the command tool it holds with no task channel among them, and its task channel's `AxiChannel.handle` records the crewmate's commands, all under the task; `startConversations` sends them with the work request `inf:work:tool-activity`.
 - A window that controls this first mate sends what its door ran for the person, with `inf:tool-activity:ran` over the view's link (`ViewBackend.sendToolActivity`), from the door `Shell.syncDoor` opens until it closes, which is before every switch away from that view; the door refuses the crew's programs before they run, so it sends none of theirs.
   Only that window's own program asks `inf:tool-activity:ran`: neither door's command nor a page reaches it (`PROGRAM_ONLY_CHANNELS`, `src/shared/ipc.ts`).
 

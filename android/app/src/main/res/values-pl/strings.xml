@@ -1377,6 +1377,17 @@
     <string name="cardPlanCritiqueStarting">Krytyka: uruchamianie.</string>
     <string name="cardPlanCritiqueStopped">Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.</string>
     <string name="cardQuickAnswer">Szybka odpowiedź</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">Zezwolić na zapisy w serwisie %1$s i na strony internetowe?</string>
     <string name="cardReaderCallChanges">Zmienia coś poza twoim projektem.</string>
     <string name="cardReaderCallReads">Odczytuje i niczego nie zmienia.</string>
@@ -1828,6 +1839,8 @@
     <string name="commandCardsPreviousTab">Poprzednia zakładka</string>
     <string name="commandCardsPreviousTabWords">zadanie, zakładka</string>
     <string name="commandCardsQuestionWords">decyzja, wybór, opcja, odpowiedź, skocz</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Zaznacz słowa w karcie</string>
     <string name="commandCardsSelectWordsWords">visual, vim, zaznacz, podświetl, kopiuj, adnotacja</string>
     <string name="commandCardsShare">Udostępnij kartę jako link</string>
@@ -4221,6 +4234,7 @@
     <string name="panelChangeProjectRunsOn">Który komputer wykonuje zadania projektu</string>
     <string name="panelChangeProjectSettings">Ustawienia projektu</string>
     <string name="panelChangeProjectsFolder">Folder projektów</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Odśwież użycie</string>
     <string name="panelChangeReleasePage">Otwórz stronę wydania wersji</string>
     <string name="panelChangeRunbook">Które procedury są włączone</string>
@@ -5997,6 +6011,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Only an open card can be snoozed</string>
     <string name="refuseOnlyOneFirstMate">Tutaj jest tylko jeden pierwszy oficer</string>
     <string name="refuseProjectFocusedNow">It is focused now</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Twój folder procedur jest na komputerze %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">W tym wydaniu aplikacji nie ma Sekretów</string>
     <string name="refuseSecretsTab">Sekrety</string>
@@ -6022,6 +6037,7 @@
     <string name="refuseTheseAreTheLastProjects">To są ostatnie projekty</string>
     <string name="refuseThisCardAsksNoQuestions">Ta karta nie zadaje żadnych pytań</string>
     <string name="refuseThisCardCannotBeFound">Słów można szukać na karcie, na wcześniejszej karcie albo w dzienniku zadania</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Tej karty nie można udostępnić</string>
     <string name="refuseThisCardHasNoBodyToSelect">Ta karta nie ma treści, w której można zaznaczyć słowa</string>
     <string name="refuseThisCardHasNoButtons">Ta karta nie ma przycisków</string>
@@ -6442,6 +6458,8 @@
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Ustawione tylko dla jednego komputera: %2$s. Komputer %1$s zachowuje własny wygląd.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Open the conversation when you send a message</string>
     <string name="settingsAppearanceSendOpensConversationDescription">A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.</string>
     <string name="settingsAppearanceSideBySide">Pokazuj widoki obok siebie w szerokich oknach</string>

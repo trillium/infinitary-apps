@@ -1294,7 +1294,7 @@ function WorkingRow({ entrance, doing }: { entrance: boolean; doing?: string | u
  * pictures or files shows their own words, its pictures and files drawn
  * apart, never the line naming them or a file's preview.
  */
-function shownText(message: CardMessage): string {
+export function shownText(message: CardMessage): string {
   return message.who === "captain" && message.words !== undefined ? message.words : message.text;
 }
 

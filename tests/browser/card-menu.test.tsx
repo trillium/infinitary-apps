@@ -19,6 +19,8 @@ import { openSize, openWindow } from "./window";
  * (INF-15064, the captain's pick on the corner's layout: "Find and Share. Point at stays in view:
  * four buttons, and you still see when pointing is on."). The menu's rows carry their keys, ⌘F
  * and Share's own, and Find picked from it opens the field and gives focus back to the menu.
+ * Read cards aloud, on as it starts, adds Read aloud after the menu and before Maximize, where the
+ * phone's head draws its speaker (the captain's pick for the fork: Read aloud stays in the head).
  */
 
 const TITLE = "Pick the release window";
@@ -36,7 +38,7 @@ const menuRows = () =>
 
 const kebab = () => page.getByRole("button", { name: CARD_MENU_LABEL, exact: true });
 
-test("a card's corner holds Point at, its ⋯ menu, Maximize and Put aside, with Find and Share in the menu", async () => {
+test("a card's corner holds Point at, its ⋯ menu, Read aloud, Maximize and Put aside, with Find and Share in the menu", async () => {
   const bridge = fakeBridge(subscribed(await seededHome({ title: TITLE })));
   // The first mate's computer says the card can be shared while the share service takes links.
   bridge.answer("inf:card-links:card", { shareable: true, closed: false });
@@ -47,8 +49,14 @@ test("a card's corner holds Point at, its ⋯ menu, Maximize and Put aside, with
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   await stageAtRest();
 
-  // Section: four buttons, Point at first; Find has no button of its own.
-  expect(cornerLabels()).toEqual([POINT_AT, CARD_MENU_LABEL, MAXIMIZE_LABEL, PUT_ASIDE_LABEL]);
+  // Section: five buttons with Read cards aloud on, Point at first; Find has no button of its own.
+  expect(cornerLabels()).toEqual([
+    POINT_AT,
+    CARD_MENU_LABEL,
+    m.cardReadAloud(),
+    MAXIMIZE_LABEL,
+    PUT_ASIDE_LABEL,
+  ]);
 
   // Section: the menu opens from the keyboard on Find in this card, then Share, each with its key.
   (kebab().element() as HTMLElement).focus();

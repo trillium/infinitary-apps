@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "Krytyka: uruchamianie.";
 "cardPlanCritiqueStopped" = "Krytyka: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.";
 "cardQuickAnswer" = "Szybka odpowiedź";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Zezwolić na zapisy w serwisie %1$@ i na strony internetowe?";
 "cardReaderCallChanges" = "Zmienia coś poza twoim projektem.";
 "cardReaderCallReads" = "Odczytuje i niczego nie zmienia.";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "Poprzednia zakładka";
 "commandCardsPreviousTabWords" = "zadanie, zakładka";
 "commandCardsQuestionWords" = "decyzja, wybór, opcja, odpowiedź, skocz";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Zaznacz słowa w karcie";
 "commandCardsSelectWordsWords" = "visual, vim, zaznacz, podświetl, kopiuj, adnotacja";
 "commandCardsShare" = "Udostępnij kartę jako link";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "Który komputer wykonuje zadania projektu";
 "panelChangeProjectSettings" = "Ustawienia projektu";
 "panelChangeProjectsFolder" = "Folder projektów";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Odśwież użycie";
 "panelChangeReleasePage" = "Otwórz stronę wydania wersji";
 "panelChangeRunbook" = "Które procedury są włączone";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Only an open card can be snoozed";
 "refuseOnlyOneFirstMate" = "Tutaj jest tylko jeden pierwszy oficer";
 "refuseProjectFocusedNow" = "It is focused now";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Twój folder procedur jest na komputerze %1$@";
 "refuseSecretsIsNotInThisBuild" = "W tym wydaniu aplikacji nie ma Sekretów";
 "refuseSecretsTab" = "Sekrety";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "To są ostatnie projekty";
 "refuseThisCardAsksNoQuestions" = "Ta karta nie zadaje żadnych pytań";
 "refuseThisCardCannotBeFound" = "Słów można szukać na karcie, na wcześniejszej karcie albo w dzienniku zadania";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Tej karty nie można udostępnić";
 "refuseThisCardHasNoBodyToSelect" = "Ta karta nie ma treści, w której można zaznaczyć słowa";
 "refuseThisCardHasNoButtons" = "Ta karta nie ma przycisków";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Open the conversation when you send a message";
 "settingsAppearanceSendOpensConversationDescription" = "A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.";
 "settingsAppearanceSideBySide" = "Pokazuj widoki obok siebie w szerokich oknach";

@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "Phản biện: đang bắt đầu.";
 "cardPlanCritiqueStopped" = "Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.";
 "cardQuickAnswer" = "Trả lời nhanh";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Cho phép ghi lên %1$@ và mở trang web?";
 "cardReaderCallChanges" = "Thay đổi nội dung bên ngoài dự án của bạn.";
 "cardReaderCallReads" = "Chỉ đọc và không thay đổi gì.";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "Thẻ mục trước";
 "commandCardsPreviousTabWords" = "tác vụ, tab, thẻ mục";
 "commandCardsQuestionWords" = "quyết định, chọn, tùy chọn, trả lời, nhảy tới";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Chọn từ trong thẻ";
 "commandCardsSelectWordsWords" = "visual, vim, chọn, tô sáng, sao chép, chú thích";
 "commandCardsShare" = "Chia sẻ thẻ dưới dạng liên kết";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "Máy tính chạy các tác vụ của một dự án";
 "panelChangeProjectSettings" = "Cài đặt của một dự án";
 "panelChangeProjectsFolder" = "Thư mục dự án";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Làm mới mức sử dụng";
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
 "panelChangeRunbook" = "Những quy trình đang bật";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
 "refuseProjectFocusedNow" = "Dự án này đang được tập trung";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
 "refuseSecretsTab" = "Bí mật";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "Đây là các dự án cuối cùng";
 "refuseThisCardAsksNoQuestions" = "Thẻ này không hỏi câu nào";
 "refuseThisCardCannotBeFound" = "Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Không thể chia sẻ thẻ này";
 "refuseThisCardHasNoBodyToSelect" = "Thẻ này không có nội dung để chọn từ";
 "refuseThisCardHasNoButtons" = "Thẻ này không có nút nào";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
 "settingsAppearanceNewOpensCardsDescription" = "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.";
 "settingsAppearanceOwnLook" = "Chỉ đặt trên %2$@. %1$@ giữ cài đặt riêng.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
 "settingsAppearanceSendOpensConversationDescription" = "Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.";
 "settingsAppearanceSideBySide" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";

@@ -1,8 +1,10 @@
 /**
- * The lines a card's drawn body reads aloud, in drawn order (docs/ios.md, "Reading a card aloud"). The phone runs
- * this in a content world of its own in the body's frame, so the body's scripts never see it, and returns plain
- * facts: the words of each line and whether its option is recommended. The phone words
- * "recommended" and adds the title and the choices itself, so no language is written here.
+ * The lines a card's drawn body reads aloud, in drawn order, and the line a tap names (docs/ios.md, docs/android.md and
+ * docs/card-authoring.md, "Reading a card aloud"). Every app reads a body's lines with `readBody` in the body's frame:
+ * the iPhone in a content world of its own (`CardRead.generated.js`), Android beside the body's scripts
+ * (`readAloudFrame.ts`), the Mac inside the frame bridge's closure (`frameRead.generated.ts`); the iPhone and the Mac
+ * name a tap's line with `lineAt`. It returns plain facts: the words of each line and whether its option is recommended.
+ * Each app words "recommended" and adds the title and the choices itself, so no language is written here.
  */
 export type ReadLine = { text: string; recommended?: true };
 
@@ -267,4 +269,17 @@ export function readBody(root: Element): ReadMap {
 
   run(root);
   return { lines, owners };
+}
+
+/** What a tap leaves to itself: a control does what it does, and only a tap on a line's own words names that line. */
+const CONTROLS = "a, button, input, select, textarea, label, [role=button]";
+
+/** The line of `map` a tap on `target` names, or -1: the nearest owner around it, unless it landed in a control. */
+export function lineAt(map: ReadMap, target: Element): number {
+  if (target.closest(CONTROLS)) return -1;
+  for (let at: Element | null = target; at; at = at.parentElement) {
+    const index = map.owners.indexOf(at);
+    if (index >= 0) return index;
+  }
+  return -1;
 }

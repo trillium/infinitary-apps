@@ -192,6 +192,12 @@ Press it to turn the music on or off; the **Ambient music** switch turns with it
 Rest the pointer on it and it names the music that is playing; rest on the name, or press it, to pick another style from the list below it.
 Command search has **Play or stop ambient music** and **Choose ambient music** too.
 
+### Read cards aloud
+
+**Read cards aloud** puts a speaker button on each card, which reads the card in your computer's own voice ([Reading a card aloud](/cards-and-decisions/#reading-a-card-aloud)).
+It is on until you turn it off, and turning it off stops a card being read.
+Your iPhone and iPad keep a switch of their own.
+
 ## Runbooks
 
 A runbook is written guidance your first mate and crew follow for a kind of work.

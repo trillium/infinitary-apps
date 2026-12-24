@@ -139,6 +139,25 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["the app finishes what a crewmate declared"]);
   });
 
+  // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", behind
+  // the fork's rule that a feature asked for ships behind a setting on by default: the first mate reads
+  // and turns Read cards aloud.
+  it("reads Read cards aloud on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "read-cards-aloud",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("read-cards-aloud", { on: false });
+    expect(await appearance()).toEqual({ ...was, readCardsAloud: false });
+    expect(off.lines).toEqual(["cards are not read aloud"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("read-cards-aloud", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["cards offer Read aloud"]);
+  });
+
   // The ask for a plain-words list of what landed in each build, behind the fork's rule that a
   // feature asked for ships behind a setting on by default: the first mate reads and turns the
   // list's switch.

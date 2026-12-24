@@ -616,6 +616,12 @@ The app finishing a crewmate's standing show_merge_card call and starting the re
 The appearance it hands a view carries `crewFinishesDeclared` only for a view whose hello lists the `crew-finishes-declared` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 A standing call is the `standingMerge` field of the task's delivery record, which an older build ignores.
 
+## Read cards aloud
+
+Offering Read aloud on each card in the window (`docs/card-authoring.md`, "Reading a card aloud") is the `read-cards-aloud` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which reads no card aloud, ignores the row.
+The appearance it hands a view carries `readCardsAloud` only for a view whose hello lists the `read-cards-aloud` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+Each phone's own switch is its own, kept on that phone (`docs/ios.md` and `docs/android.md`, "Reading a card aloud").
+
 ## What's in this build
 
 Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.

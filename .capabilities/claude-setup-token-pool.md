@@ -6,7 +6,7 @@
 
 ## What
 
-A Claude run can sign in with a setup token. Tokens live as files in a folder on a Mac, a pool of them runs Claude work, each Claude account runs on its own token file, and the pool's allowance is read from one computer's snapshot or an allowance reader. Settings shows and manages the folder and lets a person choose a token beside Sign in on the once-more card; a command line adds, lists, checks, removes and sends tokens; a row keeps a chosen name and shows the login its token signs in as. The client receives every token, whether from an account file, the pool or a run's program, by file descriptor, and a crew shell's environment never holds it.
+A Claude run can sign in with a setup token. Tokens live as files in a folder on a Mac or a Linux computer (`installedTokenFolder`; Windows and a run from source adopt none), a pool of them runs Claude work, each Claude account runs on its own token file, and the pool's allowance is read from one computer's snapshot or an allowance reader. Settings shows and manages the folder and lets a person choose a token beside Sign in on the once-more card; a command line adds, lists, checks, removes and sends tokens; a row keeps a chosen name and shows the login its token signs in as. The client receives every token, whether from an account file, the pool or a run's program, by file descriptor, and a crew shell's environment never holds it.
 
 ## Why
 
@@ -14,7 +14,7 @@ The captain runs Claude work across several computers on subscription logins and
 
 ## Where it lives
 
-src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupTokens), src/shared/claudeTokenFolder.ts, src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/renderer/src/settings/ClaudeTokenFolderSection.tsx, the setup-token scripts in scripts/, scripts/claude-token.ts, docs/agent-authentication.md
+src/core/claude (claudeSetupToken, claudeTokenFolder, claudeTokenPool, setupTokens), src/shared/claudeTokenFolder.ts, src/core/quota (claudeQuotaSource, quotaSource), src/core/pi/setupTokenAccounts.ts, src/core/accounts/readsTokenFiles.ts, src/renderer/src/settings/ClaudeTokenFolderSection.tsx, the setup-token scripts in scripts/, scripts/claude-token.ts, docs/agent-authentication.md
 
 ## Checked against upstream
 

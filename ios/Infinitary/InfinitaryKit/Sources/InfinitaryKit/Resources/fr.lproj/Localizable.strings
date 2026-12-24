@@ -5368,7 +5368,7 @@
 "settingsClaudeTokensCancel" = "Annuler";
 "settingsClaudeTokensClose" = "Fermer";
 "settingsClaudeTokensCodeLabel" = "Code de la page, s’il y en a un";
-"settingsClaudeTokensDescription" = "Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.";
+"settingsClaudeTokensDescription" = "Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac ou Linux.";
 "settingsClaudeTokensDigest" = "Empreinte %1$@";
 "settingsClaudeTokensFolder" = "Dossier : %1$@";
 "settingsClaudeTokensFolderMissing" = "Le dossier n’existe pas encore. Ajouter un jeton le crée.";

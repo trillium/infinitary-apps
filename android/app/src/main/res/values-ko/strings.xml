@@ -6027,7 +6027,7 @@
     <string name="settingsClaudeTokensCancel">취소</string>
     <string name="settingsClaudeTokensClose">닫기</string>
     <string name="settingsClaudeTokensCodeLabel">페이지에 코드가 표시되면 그 코드</string>
-    <string name="settingsClaudeTokensDescription">이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.</string>
+    <string name="settingsClaudeTokensDescription">이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 또는 Linux 앱이 필요합니다.</string>
     <string name="settingsClaudeTokensDigest">지문 %1$s</string>
     <string name="settingsClaudeTokensFolder">폴더: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">폴더가 아직 없습니다. 토큰을 추가하면 만들어집니다.</string>

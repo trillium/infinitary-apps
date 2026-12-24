@@ -6675,7 +6675,7 @@
     <string name="settingsClaudeTokensCancel">Отменить</string>
     <string name="settingsClaudeTokensClose">Закрыть</string>
     <string name="settingsClaudeTokensCodeLabel">Код со страницы, если она его показывает</string>
-    <string name="settingsClaudeTokensDescription">Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.</string>
+    <string name="settingsClaudeTokensDescription">Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.</string>
     <string name="settingsClaudeTokensDigest">Отпечаток %1$s</string>
     <string name="settingsClaudeTokensFolder">Папка: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Папки ещё нет. Она появится, когда вы добавите токен.</string>

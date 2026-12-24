@@ -6027,7 +6027,7 @@
     <string name="settingsClaudeTokensCancel">キャンセル</string>
     <string name="settingsClaudeTokensClose">閉じる</string>
     <string name="settingsClaudeTokensCodeLabel">ページにコードが表示された場合はそのコード</string>
-    <string name="settingsClaudeTokensDescription">このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。</string>
+    <string name="settingsClaudeTokensDescription">このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac または Linux アプリが必要です。</string>
     <string name="settingsClaudeTokensDigest">フィンガープリント %1$s</string>
     <string name="settingsClaudeTokensFolder">フォルダ: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">フォルダがまだありません。トークンを追加すると作成されます。</string>

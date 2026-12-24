@@ -79,7 +79,6 @@ export function startHomeAccountCards({
     ticker,
     broadcastEvent,
     offerAnswers,
-    // Only a Mac app adopts token files: the home as one, a computer that runs work when it is a Mac.
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
     // The home mints where it adopts files; a computer, once it says it can (`setup-token-mint-on-work`).
     mintsSetupTokens: (computer: string | null) =>

@@ -7,6 +7,7 @@ import {
   adoptedTokenFolder,
   configureClaudeTokenFolder,
   defaultTokenFolder,
+  installedTokenFolder,
   scanTokenFolder,
 } from "./claudeTokenFolder";
 import { configureClaudeTokenPool } from "./claudeTokenPool";
@@ -36,6 +37,24 @@ afterEach(() => {
   registerSetupTokenPool(undefined);
   configureClaudeSetupToken(undefined);
   configureClaudeTokenPool(undefined);
+});
+
+describe("installedTokenFolder", () => {
+  // The captain's words on FORK-1599: the setup tokens are on all the systems.
+  it("names the folder for an installed app on macOS and Linux", () => {
+    configureClaudeTokenFolder("/people/tokens");
+    expect(installedTokenFolder(true, "darwin")).toBe("/people/tokens");
+    expect(installedTokenFolder(true, "linux")).toBe("/people/tokens");
+  });
+
+  // docs/claude-client.md, "A folder of setup tokens": Claude Code on Windows
+  // never receives the token, and a run from source leaves the person's alone.
+  it("names none on Windows or for a run from source", () => {
+    configureClaudeTokenFolder("/people/tokens");
+    expect(installedTokenFolder(true, "win32")).toBeUndefined();
+    expect(installedTokenFolder(false, "linux")).toBeUndefined();
+    expect(installedTokenFolder(false, "darwin")).toBeUndefined();
+  });
 });
 
 describe("scanTokenFolder", () => {

@@ -9,6 +9,7 @@ import { runAntigravityMultiAccount, runComingSoonProviders } from "@shared/prov
 import type { ComputerSignIns } from "@shared/signIns";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
+import { readsTokenFiles } from "./accounts/readsTokenFiles";
 import { initAttachmentsDir } from "./attachments";
 import { CommandRelay } from "./axi/commandRelay";
 import { afterDueTimers, recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
@@ -1496,9 +1497,12 @@ export async function createServices(
     offerAnswers,
     homeWho: homeName,
     adoptsSetupTokens: (computer) =>
-      computer === null
-        ? tokenDir !== undefined
-        : devices.list().some((device) => device.id === computer && device.system === "macos"),
+      readsTokenFiles(computer, {
+        home: tokenDir !== undefined,
+        says: (id) => deviceSignIns.canMintToken(id),
+        isMac: (id) =>
+          devices.list().some((device) => device.id === id && device.system === "macos"),
+      }),
     vault,
     homeQuota,
     firstmate,

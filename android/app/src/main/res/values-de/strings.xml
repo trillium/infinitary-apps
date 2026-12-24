@@ -6243,7 +6243,7 @@
     <string name="settingsClaudeTokensCancel">Abbrechen</string>
     <string name="settingsClaudeTokensClose">Schließen</string>
     <string name="settingsClaudeTokensCodeLabel">Code von der Seite, falls sie einen anzeigt</string>
-    <string name="settingsClaudeTokensDescription">Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.</string>
+    <string name="settingsClaudeTokensDescription">Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac- oder Linux-App.</string>
     <string name="settingsClaudeTokensDigest">Fingerabdruck %1$s</string>
     <string name="settingsClaudeTokensFolder">Ordner: %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Der Ordner existiert noch nicht. Beim Hinzufügen eines Tokens wird er angelegt.</string>

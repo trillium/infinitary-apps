@@ -61,14 +61,12 @@ test("the card layer's message box sends a line ender's sentence, and leaving mi
   await expect.poll(() => field().value).toBe("try the deploy");
   await clear();
 
-  // Section: the layer leaving mid-wait ends it and hands the words back whole.
+  // Section: the layer leaving mid-wait ends it, so nothing sends from the hidden page.
   await type("still writing this bravely");
   expect(waiting()).toBe(true);
   bridge.push("inf:overlay:leave", {});
-  await expect.poll(() => bridge.requests("inf:overlay:hand-back").length).toBe(1);
   expect(waiting()).toBe(false);
-  expect(JSON.stringify(bridge.requests("inf:overlay:hand-back"))).toContain(
-    "still writing this bravely",
-  );
+  await expect.poll(() => bridge.requests("inf:overlay:hide").length).toBe(1);
+  expect(field().value).toBe("still writing this bravely");
   expect(sent()).toHaveLength(3);
 });

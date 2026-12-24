@@ -384,9 +384,13 @@ import SwiftUI
     }
     /// FORK-468: where a canvas rested when it closed, so the card's own scroller goes to the same block of the body.
     func showBlock(_ block: Int) async {
+        NSLog("DIAG showBlock block=%d drawn=%d failure=%d part=%@", block, drawn ? 1 : 0, failure == nil ? 0 : 1, "\(part)")
+        let diagFound = try? await view?.callAsyncJavaScript("return await window.phoneCard.canvasBlock(block)", arguments: ["block": block], in: nil, contentWorld: .page)
+        NSLog("DIAG found=%@", "\(String(describing: diagFound))")
         guard drawn, failure == nil, part == .body, let view,
               let found = try? await view.callAsyncJavaScript("return await window.phoneCard.canvasBlock(block)", arguments: ["block": block], in: nil, contentWorld: .page),
               let place = try? PhoneJSON.read(found), let top = place["top"].numeric, let height = place["height"].numeric else { return }
+        NSLog("DIAG place top=%f height=%f", top, height)
         (self.view as? CardBodyView)?.reveal(CGRect(x: 0, y: top, width: 1, height: max(1, height)), animated: false)
     }
 

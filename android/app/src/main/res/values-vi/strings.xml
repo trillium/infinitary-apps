@@ -3755,6 +3755,7 @@
     <string name="panelChangeCrewSlotsReset">Đặt lại các mô hình của thủy thủ đoàn</string>
     <string name="panelChangeCrewSpeed">Tốc độ của thủy thủ đoàn</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">Tệp kết nối</string>
     <string name="panelChangeDecisionModel">Mô hình quyết định</string>
     <string name="panelChangeDecisionUseOff">Tắt một công dụng của mô hình quyết định</string>
@@ -7124,6 +7125,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Hình dạng mũ</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hiện mũ khi bắt đầu</string>
@@ -9656,6 +9659,7 @@
     <string name="viewBrowserHttpUpdateThere">Cập nhật Infinitary trên %1$s trước khi mở trang qua http ở đây.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$s.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Cập nhật Infinitary trên %1$s trước khi chọn những gì một máy tính làm được khi bạn thêm nó.</string>
     <string name="viewFromHomeOnly">Mục này chỉ có trong Cài đặt trên %1$s. Hãy chọn trên thẻ này ở máy đó.</string>
     <string name="viewFromHomeOnlyThere">Mục này chỉ có trong Cài đặt trên máy tính của thuyền phó. Hãy chọn trên thẻ này ở máy đó.</string>

@@ -1,7 +1,8 @@
+import { type CursorlessEngineSettings, DEFAULT_CURSORLESS_ENGINE } from "@shared/cursorlessEngine";
 import { DEFAULT_HATS } from "@shared/hats";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, editorsOver, forgetHats } from "./hatAllocator";
+import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -212,5 +213,37 @@ describe("hats written down from Cursorless's documented rules", () => {
     }
     const editors = editorsOver(lines, { x: 0, y: 20 });
     expect(editors.nearest).toBe(editors.page);
+  });
+});
+
+/**
+ * Intent: word separators are a setting, so hats can match VS Code (the captain's answer on the Cursorless hats card,
+ * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
+ * keeps an identifier one word.
+ */
+describe("Settings' word separators", () => {
+  afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
+
+  function engine(change: Partial<CursorlessEngineSettings>): void {
+    configureEngine({ ...DEFAULT_CURSORLESS_ENGINE, ...change });
+  }
+
+  /** The words that wear a hat over `text`. */
+  function hatWords(text: string): string[] {
+    return allocate([text])
+      .map((hat) => hat.slice(0, hat.indexOf(": ")))
+      .sort();
+  }
+
+  it("splits a hyphenated identifier at VS Code's default, and keeps it one word under one hat once - is a separator", () => {
+    expect(hatWords("alpha-beta")).toEqual(["-", "alpha", "beta"]);
+    engine({ wordSeparators: ["_", "-"] });
+    expect(hatWords("alpha-beta")).toEqual(["alpha-beta"]);
+  });
+
+  it("splits a snake_case identifier once _ is no longer a separator", () => {
+    expect(hatWords("gamma_delta")).toEqual(["gamma_delta"]);
+    engine({ wordSeparators: ["-"] });
+    expect(hatWords("gamma_delta")).toEqual(["_", "delta", "gamma"]);
   });
 });

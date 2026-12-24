@@ -3492,6 +3492,7 @@ panelChangeCrewSlots
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
 panelChangeCursorlessCardCursor		
+panelChangeCursorlessEngine		
 panelChangeCustomConnectionFile		
 panelChangeDecisionModel		
 panelChangeDecisionUseOff		
@@ -6632,6 +6633,8 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessSeparators		
+settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
@@ -9058,6 +9061,7 @@ viewBrowserAddressUpdateThere	mac
 viewBrowserHttpUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
+viewCursorlessEngineUpdateThere	mac	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		

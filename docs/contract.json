@@ -144816,6 +144816,72 @@
         ]
       }
     },
+    "inf:settings:cursorless-engine:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "wordSeparators": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S$"
+                }
+              }
+            },
+            "required": [
+              "wordSeparators"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
     "inf:settings:runbooks:get": {
       "effect": "read",
       "reach": "views",
@@ -164518,6 +164584,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165239,6 +165306,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166179,6 +166247,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200271,6 +200340,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200992,6 +201062,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201792,6 +201863,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202179,6 +202251,23 @@
         },
         "required": [
           "enabled"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
         ]
       }
     },

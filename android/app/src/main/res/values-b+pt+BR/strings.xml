@@ -4011,6 +4011,7 @@
     <string name="panelChangeCrewSlotsReset">Redefinir os modelos da tripulação</string>
     <string name="panelChangeCrewSpeed">A velocidade da tripulação</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">O arquivo de conexões</string>
     <string name="panelChangeDecisionModel">O modelo de decisões</string>
     <string name="panelChangeDecisionUseOff">Desativar um uso do modelo de decisões</string>
@@ -7606,6 +7607,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Formas dos chapéus</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Mostrar chapéus ao iniciar</string>
@@ -10244,6 +10247,7 @@
     <string name="viewBrowserHttpUpdateThere">Atualize o Infinitary em %1$s antes de abrir um site por http aqui.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Este computador pode controlar seu imediato em %1$s de novo.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Atualize o Infinitary em %1$s antes de escolher o que um computador pode fazer ao adicioná-lo.</string>
     <string name="viewFromHomeOnly">Isso só está nos Ajustes de %1$s. Escolha lá, neste cartão.</string>
     <string name="viewFromHomeOnlyThere">Isso só está nos Ajustes do computador do seu imediato. Escolha lá, neste cartão.</string>

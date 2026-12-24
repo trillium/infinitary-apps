@@ -3498,6 +3498,7 @@ public enum PhoneMessages {
     public static func `panelChangeCrewSlotsReset`() -> String { PhoneWords.format("panelChangeCrewSlotsReset", []) }
     public static func `panelChangeCrewSpeed`() -> String { PhoneWords.format("panelChangeCrewSpeed", []) }
     public static func `panelChangeCursorlessCardCursor`() -> String { PhoneWords.format("panelChangeCursorlessCardCursor", []) }
+    public static func `panelChangeCursorlessEngine`() -> String { PhoneWords.format("panelChangeCursorlessEngine", []) }
     public static func `panelChangeCustomConnectionFile`() -> String { PhoneWords.format("panelChangeCustomConnectionFile", []) }
     public static func `panelChangeDecisionModel`() -> String { PhoneWords.format("panelChangeDecisionModel", []) }
     public static func `panelChangeDecisionUseOff`() -> String { PhoneWords.format("panelChangeDecisionUseOff", []) }
@@ -6638,6 +6639,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
     public static func `settingsKeyboardCursorlessLineHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeight", []) }
     public static func `settingsKeyboardCursorlessLineHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessSeparators`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparators", []) }
+    public static func `settingsKeyboardCursorlessSeparatorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparatorsDescription", []) }
     public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
     public static func `settingsKeyboardCursorlessShapesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapesDescription", []) }
     public static func `settingsKeyboardCursorlessShowOnStart`() -> String { PhoneWords.format("settingsKeyboardCursorlessShowOnStart", []) }
@@ -9064,6 +9067,7 @@ public enum PhoneMessages {
     public static func `viewBrowserHttpUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewBrowserHttpUpdateThere", [`mac`]) }
     public static func `viewCheatsheetUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewCheatsheetUpdateThere", [`mac`]) }
     public static func `viewControlOnAgain`(`name`: String) -> String { PhoneWords.format("viewControlOnAgain", [`name`]) }
+    public static func `viewCursorlessEngineUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewCursorlessEngineUpdateThere", [`mac`]) }
     public static func `viewDevicesAddAbilitiesUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewDevicesAddAbilitiesUpdateThere", [`mac`]) }
     public static func `viewFromHomeOnly`(`mac`: String) -> String { PhoneWords.format("viewFromHomeOnly", [`mac`]) }
     public static func `viewFromHomeOnlyThere`() -> String { PhoneWords.format("viewFromHomeOnlyThere", []) }
@@ -12698,6 +12702,7 @@ extension PhoneWords {
         "panelChangeCrewSlotsReset": [],
         "panelChangeCrewSpeed": [],
         "panelChangeCursorlessCardCursor": [],
+        "panelChangeCursorlessEngine": [],
         "panelChangeCustomConnectionFile": [],
         "panelChangeDecisionModel": [],
         "panelChangeDecisionUseOff": [],
@@ -15838,6 +15843,8 @@ extension PhoneWords {
         "settingsKeyboardCursorlessHeightDescription": [],
         "settingsKeyboardCursorlessLineHeight": [],
         "settingsKeyboardCursorlessLineHeightDescription": [],
+        "settingsKeyboardCursorlessSeparators": [],
+        "settingsKeyboardCursorlessSeparatorsDescription": [],
         "settingsKeyboardCursorlessShapes": [],
         "settingsKeyboardCursorlessShapesDescription": [],
         "settingsKeyboardCursorlessShowOnStart": [],
@@ -18264,6 +18271,7 @@ extension PhoneWords {
         "viewBrowserHttpUpdateThere": ["mac"],
         "viewCheatsheetUpdateThere": ["mac"],
         "viewControlOnAgain": ["name"],
+        "viewCursorlessEngineUpdateThere": ["mac"],
         "viewDevicesAddAbilitiesUpdateThere": ["mac"],
         "viewFromHomeOnly": ["mac"],
         "viewFromHomeOnlyThere": [],

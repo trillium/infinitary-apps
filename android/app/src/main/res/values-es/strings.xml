@@ -4011,6 +4011,7 @@
     <string name="panelChangeCrewSlotsReset">Restablecer los modelos de la tripulación</string>
     <string name="panelChangeCrewSpeed">La velocidad de la tripulación</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">El archivo de conexiones</string>
     <string name="panelChangeDecisionModel">El modelo de decisiones</string>
     <string name="panelChangeDecisionUseOff">Desactivar un uso del modelo de decisiones</string>
@@ -7606,6 +7607,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Formas de sombrero</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Cada forma añade otro sombrero por color. La forma simple siempre está activa.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Mostrar sombreros al inicio</string>
@@ -10244,6 +10247,7 @@
     <string name="viewBrowserHttpUpdateThere">Actualiza Infinitary en %1$s antes de abrir un sitio por http aquí.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Esta computadora puede volver a controlar a tu primer oficial en %1$s.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Actualiza Infinitary en %1$s antes de elegir qué puede hacer una computadora al agregarla.</string>
     <string name="viewFromHomeOnly">Esto solo está en Configuración en %1$s. Elígelo allí en esta tarjeta.</string>
     <string name="viewFromHomeOnlyThere">Esto solo está en Configuración en la computadora de tu primer oficial. Elígelo allí en esta tarjeta.</string>

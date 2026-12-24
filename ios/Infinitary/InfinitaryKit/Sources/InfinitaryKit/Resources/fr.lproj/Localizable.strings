@@ -3364,6 +3364,7 @@
 "panelChangeCrewSlotsReset" = "Réinitialiser les modèles de l’équipage";
 "panelChangeCrewSpeed" = "La vitesse de l’équipage";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "Le fichier de connexions";
 "panelChangeDecisionModel" = "Le modèle de décision";
 "panelChangeDecisionUseOff" = "Désactiver un usage du modèle de décision";
@@ -6390,6 +6391,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessSeparators" = "Word separators";
+"settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "Formes des chapeaux";
 "settingsKeyboardCursorlessShapesDescription" = "Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.";
 "settingsKeyboardCursorlessShowOnStart" = "Afficher les chapeaux au démarrage";
@@ -8763,6 +8766,7 @@
 "viewBrowserHttpUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant d’ouvrir un site en http ici.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Cet ordinateur peut de nouveau contrôler votre second sur %1$@.";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant de choisir ce qu’un ordinateur peut faire quand vous l’ajoutez.";
 "viewFromHomeOnly" = "Ceci ne se trouve que dans les Réglages de %1$@. Choisissez-le là-bas sur cette carte.";
 "viewFromHomeOnlyThere" = "Ceci ne se trouve que dans les Réglages de l’ordinateur de votre second. Choisissez-le là-bas sur cette carte.";

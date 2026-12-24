@@ -3883,6 +3883,7 @@
     <string name="panelChangeCrewSlotsReset">Reset the crew\'s models</string>
     <string name="panelChangeCrewSpeed">The crew\'s speed</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">The connection file</string>
     <string name="panelChangeDecisionModel">The decision model</string>
     <string name="panelChangeDecisionUseOff">Turn off one use of the decision model</string>
@@ -7365,6 +7366,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">How far the hats rise above their letters, in percent of the text size.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Hat shapes</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Each shape adds another hat per color. The plain shape is always on.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Show hats at start</string>
@@ -9950,6 +9953,7 @@
     <string name="viewBrowserHttpUpdateThere">Update Infinitary on %1$s before opening a site over http here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">This computer can control your first mate on %1$s again.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Update Infinitary on %1$s before choosing what a computer can do as you add it.</string>
     <string name="viewFromHomeOnly">This is in Settings on %1$s only. Choose it on this card there.</string>
     <string name="viewFromHomeOnlyThere">This is in Settings on your first mate\'s computer only. Choose it on this card there.</string>

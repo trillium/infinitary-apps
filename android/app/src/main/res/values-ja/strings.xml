@@ -3755,6 +3755,7 @@
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
     <string name="panelChangeCrewSpeed">クルーの速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">接続ファイル</string>
     <string name="panelChangeDecisionModel">判断モデル</string>
     <string name="panelChangeDecisionUseOff">判断モデルの用途を一つオフにする</string>
@@ -7124,6 +7125,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子の形</string>
     <string name="settingsKeyboardCursorlessShapesDescription">形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">起動時に帽子を表示</string>
@@ -9656,6 +9659,7 @@
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">コンピューターを追加するときにできることを選ぶには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewFromHomeOnlyThere">これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。</string>

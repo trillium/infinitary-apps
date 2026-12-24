@@ -3364,6 +3364,7 @@
 "panelChangeCrewSlotsReset" = "Zresetowanie modeli załogi";
 "panelChangeCrewSpeed" = "Szybkość załogi";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "Plik połączeń";
 "panelChangeDecisionModel" = "Model decyzji";
 "panelChangeDecisionUseOff" = "Wyłączenie jednego zastosowania modelu decyzji";
@@ -6390,6 +6391,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "How far the hats rise above their letters, in percent of the text size.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessSeparators" = "Word separators";
+"settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "Hat shapes";
 "settingsKeyboardCursorlessShapesDescription" = "Each shape adds another hat per color. The plain shape is always on.";
 "settingsKeyboardCursorlessShowOnStart" = "Show hats at start";
@@ -8763,6 +8766,7 @@
 "viewBrowserHttpUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim otworzysz tutaj stronę przez http.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Ten komputer znów może sterować twoim pierwszym oficerem na komputerze %1$@.";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "Zaktualizuj Infinitary na komputerze %1$@, zanim wybierzesz, co komputer może robić, gdy go dodajesz.";
 "viewFromHomeOnly" = "To jest tylko w Ustawieniach na komputerze %1$@. Wybierz to tam, na tej karcie.";
 "viewFromHomeOnlyThere" = "To jest tylko w Ustawieniach na komputerze twojego pierwszego oficera. Wybierz to tam, na tej karcie.";

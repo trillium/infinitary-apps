@@ -3755,6 +3755,7 @@
     <string name="panelChangeCrewSlotsReset">重設船員的模型</string>
     <string name="panelChangeCrewSpeed">船員的速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">連線檔案</string>
     <string name="panelChangeDecisionModel">決策模型</string>
     <string name="panelChangeDecisionUseOff">關閉決策模型的一項用途</string>
@@ -7124,6 +7125,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">帽子高出字母多少，以文字大小的百分比計。</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子形狀</string>
     <string name="settingsKeyboardCursorlessShapesDescription">每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">啟動時顯示帽子</string>
@@ -9656,6 +9659,7 @@
     <string name="viewBrowserHttpUpdateThere">請先更新 %1$s 上的 Infinitary，才能在這裡透過 http 開啟網站。</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">這部電腦又可以控制 %1$s 上的大副了。</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">請先更新 %1$s 上的 Infinitary，才能在加入電腦時選擇它能做什麼。</string>
     <string name="viewFromHomeOnly">這只在 %1$s 的設定裡。請在那裡的這張卡片上選擇。</string>
     <string name="viewFromHomeOnlyThere">這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。</string>

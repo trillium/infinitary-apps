@@ -24,8 +24,17 @@ A row an older or newer build wrote that this build cannot read is the defaults,
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
 | Cursorless uses the card cursor | none: Infinitary's own, this Mac's look | on |
+| Word separators | `cursorless.wordSeparators` | `_` |
 
-VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, word separators, theme colors and keyboard mode.
+VS Code's other Cursorless settings stay at their defaults: penalties, stability, redraw delay, theme colors and keyboard mode.
+
+Word separators are a saved row of their own, `settings.cursorlessEngine` (`src/shared/cursorlessEngine.ts`), read and written through `inf:settings:cursorless-engine:get` and `:set` and pushed whole on `inf:settings:cursorless-engine`, never keys of the strict `settings.hats`, for the same reason as the Cheatsheet panel switch ("The cheatsheet").
+That row is not strict, so a key a later build adds is dropped instead of resetting the row, and a row that cannot be read is VS Code's default.
+A separator is one character that is not a space; the Word separators field reads each character typed, with or without spaces between them, when it loses focus or takes Enter, and shows them with a space between.
+A separator joins words into one identifier, so with `-` among them `alpha-beta` is one word under one hat, as in VS Code.
+The window hands them to its copy of the engine as the engine's own configuration whenever the row changes, whether or not hats show (`configureEngine` in `hatAllocator.ts`), so the hats and a spoken command's words split identifiers the same way, and a command spoken while hats are hidden splits them as saved too; until the row is read the window places hats with VS Code's defaults and places them again once it is.
+The first mate reaches them through the `cursorless-engine` line of the action catalog, with the value `{ wordSeparators }`; a panel granted that line may change them on the captain's own click, as it may the hats row, and cannot read them (`src/shared/panelChanges.ts`, `src/shared/panelSettings.ts`).
+A window that views another Mac's first mate asks the first mate for them, and says to update there when the first mate does not list `cursorless-engine-settings`.
 
 ## Show or hide hats
 
@@ -195,9 +204,10 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
-`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, and which letters stay bare.
+`src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls, which letters stay bare, and the word separators splitting or joining an identifier.
 `src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
+`src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.
 `src/renderer/src/hats/hatActions.test.ts` holds which fields chuck, change and bring may write, and copy's write and its notice.
 `tests/browser/hats-line-height.test.tsx` draws the real window with a card whose title wraps: each hat over its second line sits below the letters of the first while the setting is on, a four-line draft written while it is off shows every line once it turns on, with a hat on each, grows again with a bigger hat and keeps a hat on each line as it turns off, and the command, hidden hats, Cursorless off and the Settings switch by keys each give the title its own spacing back.
@@ -213,6 +223,7 @@ Vertical ranges, a compound target that needs a cursor on each of several target
 `src/renderer/src/hats/hatActions.frame.test.ts` holds a card's words acted on through the frame (focus first, edit, bring into a card's box).
 `src/renderer/src/plugins/frames/frameHatsAsk.test.ts` holds the window's questions to a page: numbering, a late or silent answer, and a frame that goes.
 `tests/browser/card-hats-note-box.test.tsx` chucks a word in Annotate's note box.
+`tests/browser/cursorless-engine-settings.test.tsx` draws the real window: the Word separators row starts at VS Code's default and saves what is typed, and a saved `-` joins a hyphenated word in the message box under one hat; with hats hidden, a separator saved there changes the word "take token" selects.
 `tests/e2e/cursorless-frame-hats.spec.ts` takes and chucks words by their hats inside a card, brings a word of the card and of the window into the card's text box, finds none over a password box, and, in a fill panel, shows hats over the first rows, moves them with a scroll inside the panel and takes a word there.
 `tests/e2e/hats-view.spec.ts` joins a second app to a first mate as its window: one run reads and saves the first mate's Cursorless row, the other withholds `hats-settings` and expects the update-there words and no hats.
 `tests/browser/cursorless-card-cursor.test.tsx` draws the real window and plays SetSelection's calls over the page's real read: a take on "queue" then `e` selects "queue sent", a take with the cursor showing leaves one mark, pre and post put the cursor on the word's first character, the one after it and, at a block's end or before a line break, the last one, and a take over two lines is one selection.

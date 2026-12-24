@@ -6503,6 +6503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "hats-line-height": true,
     "cursorless-card-cursor": true,
+    "cursorless-engine": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -110132,6 +110133,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless uses the card cursor`;
   }
+  function panelChangeCursorlessEngine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless word separators‬`;
+    }
+    return `Cursorless word separators`;
+  }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
       case "ar":
@@ -191862,6 +191872,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
+  function settingsKeyboardCursorlessSeparators() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵöŕð šéþáŕáţöŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Word separators‬`;
+    }
+    return `Word separators`;
+  }
+  function settingsKeyboardCursorlessSeparatorsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáŕáçţéŕš ţĥáţ ĵöîñ ŵöŕðš îñţö öñé îðéñţîƒîéŕ, áš _ ðöéš îñ ĥéļļö_ŵöŕļð, šö ţĥé ŵĥöļé îðéñţîƒîéŕ ŵéáŕš öñé ĥáţ. Ţýþé éáçĥ çĥáŕáçţéŕ, ŵîţĥ öŕ ŵîţĥöûţ šþáçéš ƀéţŵééñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.‬`;
+    }
+    return `Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.`;
   }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
@@ -276931,6 +276959,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer can control your first mate on ${name} again.`;
   }
+  function viewCursorlessEngineUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators from here.`;
+  }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -284455,6 +284493,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
     panelChangeCursorlessCardCursor,
+    panelChangeCursorlessEngine,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -286731,6 +286770,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessSeparators,
+    settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
@@ -289157,6 +289198,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewBrowserHttpUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
+    viewCursorlessEngineUpdateThere,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
@@ -292215,6 +292257,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
     "panelChangeCursorlessCardCursor": [],
+    "panelChangeCursorlessEngine": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -294491,6 +294534,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessSeparators": [],
+    "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
@@ -296917,6 +296962,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewBrowserHttpUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewCursorlessEngineUpdateThere": ["mac"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],

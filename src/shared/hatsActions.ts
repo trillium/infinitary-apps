@@ -1,11 +1,12 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
 import type { HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats and Cursorless using the card cursor (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -74,5 +75,20 @@ export const hatsLines = {
     readValue: cursorlessCardCursorValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless uses the card cursor ${v.on ? "on" : "off"}`,
+  },
+  "cursorless-engine": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:cursorless-engine:set",
+    current: "inf:settings:cursorless-engine:get",
+    value: z.strictObject({ wordSeparators: cursorlessEngineSchema.shape.wordSeparators }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Set Cursorless's word separators (Settings, Keyboard, Cursorless): single characters such as _ and -, which join words into one identifier under one hat, as VS Code's cursorless.wordSeparators.",
+    toRequest: (v, c) => [
+      { ...(c as CursorlessEngineSettings), wordSeparators: v.wordSeparators as string[] },
+    ],
+    readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
   },
 } as const satisfies Record<string, ActionLine>;

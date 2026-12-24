@@ -4139,6 +4139,7 @@
     <string name="panelChangeCrewSlotsReset">Сбросить модели экипажа</string>
     <string name="panelChangeCrewSpeed">Скорость экипажа</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">Файл подключений</string>
     <string name="panelChangeDecisionModel">Модель решений</string>
     <string name="panelChangeDecisionUseOff">Выключить одно из применений модели решений</string>
@@ -7847,6 +7848,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Насколько шляпы приподняты над буквами, в процентах от размера текста.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Формы шляп</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Показывать шляпы при запуске</string>
@@ -10538,6 +10541,7 @@
     <string name="viewBrowserHttpUpdateThere">Обновите Infinitary на компьютере %1$s, чтобы открывать здесь сайты по http.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Этот компьютер снова может управлять вашим старпомом на компьютере %1$s.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Обновите Infinitary на компьютере %1$s, прежде чем выбирать, что может добавляемый компьютер.</string>
     <string name="viewFromHomeOnly">Этот параметр есть в Настройках только на компьютере %1$s. Выберите его там, в этой же карточке.</string>
     <string name="viewFromHomeOnlyThere">Этот параметр есть в Настройках только на компьютере вашего старпома. Выберите его там, в этой же карточке.</string>

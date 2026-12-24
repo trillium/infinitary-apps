@@ -3364,6 +3364,7 @@
 "panelChangeCrewSlotsReset" = "重設船員的模型";
 "panelChangeCrewSpeed" = "船員的速度";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "連線檔案";
 "panelChangeDecisionModel" = "決策模型";
 "panelChangeDecisionUseOff" = "關閉決策模型的一項用途";
@@ -6390,6 +6391,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比計。";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessSeparators" = "Word separators";
+"settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "帽子形狀";
 "settingsKeyboardCursorlessShapesDescription" = "每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。";
 "settingsKeyboardCursorlessShowOnStart" = "啟動時顯示帽子";
@@ -8763,6 +8766,7 @@
 "viewBrowserHttpUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在這裡透過 http 開啟網站。";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "這部電腦又可以控制 %1$@ 上的大副了。";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在加入電腦時選擇它能做什麼。";
 "viewFromHomeOnly" = "這只在 %1$@ 的設定裡。請在那裡的這張卡片上選擇。";
 "viewFromHomeOnlyThere" = "這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。";

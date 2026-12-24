@@ -42,7 +42,9 @@ export type WindowEditors = {
  * read-only text and each text box are editors, as the last placement saw
  * them. The members the engine reads and a window has no answer to refuse in
  * words; the rest is the engine's own stand-in IDE (`FakeIDE`), which reads
- * defaults, since the window's scan decides when hats are placed.
+ * defaults, since the window's scan decides when hats are placed. Its
+ * configuration holds Settings' word separators (`configureEngine` in
+ * `hatAllocator.ts`) and VS Code's defaults otherwise.
  */
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";

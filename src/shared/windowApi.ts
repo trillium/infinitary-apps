@@ -74,6 +74,7 @@ import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type {
   CustomApiAddress,
   CustomApiConnectInput,
@@ -1144,6 +1145,10 @@ export type FirstmateApi = {
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
+    /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
+    onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
+    getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
+    setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;

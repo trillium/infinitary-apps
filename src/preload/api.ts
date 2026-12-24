@@ -668,6 +668,15 @@ export function createApi(
         readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
           invoke("inf:settings:cursorless-cheatsheet:set", setting),
         ),
+      onCursorlessEngine: (listener) => subscribe("inf:settings:cursorless-engine", listener),
+      getCursorlessEngine: () =>
+        readableRequest("inf:settings:cursorless-engine:get", () =>
+          invoke("inf:settings:cursorless-engine:get"),
+        ),
+      setCursorlessEngine: (setting) =>
+        readableRequest("inf:settings:cursorless-engine:set", () =>
+          invoke("inf:settings:cursorless-engine:set", setting),
+        ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

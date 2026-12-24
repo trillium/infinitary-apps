@@ -123380,7 +123380,6 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
-          "keepPromisedSteps": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -136268,7 +136267,6 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
-              "keepPromisedSteps": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -138294,7 +138292,6 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
-          "keepPromisedSteps": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -140977,7 +140974,6 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
-              "keepPromisedSteps": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -144941,6 +144937,52 @@
         },
         "required": [
           "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:keep-promised-steps:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:settings:keep-promised-steps:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
         ]
       }
     },
@@ -203035,7 +203077,6 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
-              "keepPromisedSteps": {
                 "type": "boolean"
               },
               "taskKeyNames": {

@@ -482,5 +482,21 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const shown = await asked("hats", { showOnStart: true });
     expect(await hats()).toEqual({ ...was, stability: "greedy" });
     expect(shown.lines).toEqual(["Cursorless hats on, shown at start, hat stability greedy"]);
+  // The captain's "I would like every card to have a mini-map similar to the way that VS Code does
+  // it", under the same standing rule: the first mate reads the card mini-map on and turns it off and on.
+  it("reads the card mini-map on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "card-mini-map",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("card-mini-map", { on: false });
+    expect(await appearance()).toEqual({ ...was, cardMiniMap: false });
+    expect(off.lines).toEqual(["card mini-map off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("card-mini-map", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["card mini-map on"]);
   });
 });

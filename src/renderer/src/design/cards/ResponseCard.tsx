@@ -7,6 +7,7 @@ import { ModelChip } from "../core/ModelChip";
 import { useRestLabel } from "../core/restLabel";
 import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
+import { useCardMiniMap } from "./cardMiniMapSlot";
 import { useFindFieldRoom } from "./findFieldRoom";
 
 /**
@@ -352,6 +353,7 @@ export function ResponseCard({
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
   const middleRef = useRef<HTMLDivElement>(null);
   useScrolledUnder(middleRef);
+  const miniMap = useCardMiniMap(bodyRef, bare);
   return (
     <section
       data-response-card=""
@@ -711,7 +713,7 @@ export function ResponseCard({
           </div>
         )}
         <div
-          ref={bodyRef}
+          ref={miniMap.ref}
           data-card-body=""
           // Its top edge fades while it is scrolled (design/styles.css).
           onScroll={(event) =>
@@ -739,11 +741,13 @@ export function ResponseCard({
             color: "var(--fg-2)",
             lineHeight: "var(--leading-body)",
             ...bodyStyle,
+            ...miniMap.bodyStyle,
           }}
         >
           {children}
         </div>
       </div>
+      {miniMap.node}
       {!bare && attachment && (
         <div
           data-card-attachment-row=""

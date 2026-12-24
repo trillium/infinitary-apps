@@ -465,6 +465,7 @@
   "cardMemoryStopTitle": "Infinitary was stopped because memory ran short",
   "cardMergeDiscard": "Discard",
   "cardMergeDiscardConfirm": "This ends the task without merging, but keeps your work saved.",
+  "cardMiniMapSections": "Sections of this card",
   "cardModelAndEffort": "{model} · Reasoning: {level}",
   "cardModelCreditsMove": "Move your first mate to {model} until then?",
   "cardModelCreditsOthers": "Its other models still have allowance, and your messages are kept.",

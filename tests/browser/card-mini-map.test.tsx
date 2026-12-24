@@ -1,0 +1,268 @@
+import type { Appearance } from "@shared/preferences";
+import { expect, test } from "vitest";
+import { page, userEvent } from "vitest/browser";
+import { MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/CardMiniMap";
+import { fakeBridge } from "./bridge";
+import { seededHome, subscribed } from "./freshHome";
+import {
+  answerStack,
+  bodyDrawn,
+  cardBodyFrame,
+  inCardBody,
+  inShown,
+  SHOWN_ENTRY,
+  showCard,
+  stageAtRest,
+} from "./stack";
+import { openSize, openWindow } from "./window";
+
+/**
+ * Intent: the captain's "I would like every card to have a mini-map similar to
+ * the way that VS Code does it, where it's a mini map on the right side"
+ * (docs/renderer.md, "The card mini-map"). A wide card's body gets a small
+ * drawing of itself pinned at its right, with a box over the part in view;
+ * its section names scroll the body to their heading, a press and a drag on
+ * the map scroll it as VS Code's does, the wheel over it scrolls the body,
+ * and the names are one Tab stop the arrows move through. A regular-width
+ * card keeps its whole width, and Settings, Appearance turns the map off and
+ * on. Data: a crewmate's note on trimming a quarterly export, long enough to
+ * scroll, with a table, a drawing and a folded section.
+ */
+
+const WIDE_TITLE = "Trim the quarterly export to the files the team reads";
+const NARROW_TITLE = "The export's raw rows can go";
+const SECTIONS = ["Why", "What changed", "Before", "After", "How it was checked"] as const;
+const FOLDED_HEADING = "Commands";
+const SWITCH = "Show a mini-map on wide cards";
+
+const PARAGRAPHS = [
+  "The quarterly export holds three files: the report as a spreadsheet, the same figures as a printable page, and the raw rows the reviewers asked for last spring. Only the first two are opened now, and the raw rows take most of the space.",
+  "Each export is sent to the finance team on the first Monday of the quarter. They open the spreadsheet to check the totals, print the page for the meeting, and have not opened the raw rows since the spring review ended.",
+  "The raw rows are still built every time, which takes eleven minutes of the forty the export runs, and they make the archive four times larger than the two files people read.",
+];
+const p = (text: string) => `<p>${text}</p>`;
+const TABLE =
+  "<table><tr><th>File</th><th>Size</th><th>Last opened</th></tr>" +
+  "<tr><td>Report spreadsheet</td><td>4 MB</td><td>Monday</td></tr>" +
+  "<tr><td>Printable page</td><td>2 MB</td><td>Monday</td></tr>" +
+  "<tr><td>Raw rows</td><td>9 MB</td><td>April 14</td></tr></table>";
+const FIGURE =
+  '<figure aria-label="Archive size"><svg viewBox="0 0 750 90" width="100%" role="img" aria-label="Archive size">' +
+  '<rect x="1" y="10" width="560" height="30" rx="4" style="fill:var(--accent-dim);stroke:var(--accent)"/>' +
+  '<text x="12" y="30">With raw rows: 15 MB</text>' +
+  '<rect x="1" y="50" width="150" height="30" rx="4" style="fill:var(--ok-dim);stroke:var(--ok)"/>' +
+  '<text x="12" y="70">Without: 6 MB</text></svg><figcaption>The archive before and after</figcaption></figure>';
+const WIDE_BODY = [
+  `<h2>${SECTIONS[0]}</h2>`,
+  p(PARAGRAPHS[0]),
+  p(PARAGRAPHS[1]),
+  `<h2>${SECTIONS[1]}</h2>`,
+  p(PARAGRAPHS[2]),
+  TABLE,
+  p(PARAGRAPHS[1]),
+  `<h2>${SECTIONS[2]}</h2>`,
+  p(PARAGRAPHS[0]),
+  FIGURE,
+  p(PARAGRAPHS[2]),
+  `<h2>${SECTIONS[3]}</h2>`,
+  p(PARAGRAPHS[1]),
+  p(PARAGRAPHS[0]),
+  p(PARAGRAPHS[2]),
+  `<details><summary>${SECTIONS[4]}</summary>${p(PARAGRAPHS[2])}<h3>${FOLDED_HEADING}</h3><pre><code>export --skip raw-rows</code></pre>${p(PARAGRAPHS[0])}${p(PARAGRAPHS[1])}</details>`,
+].join("");
+const NARROW_BODY = PARAGRAPHS.map(p).join("");
+
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+const box = (element: Element) => element.getBoundingClientRect();
+const map = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-card-mini-map]`);
+const body = () => inShown("[data-card-body]");
+const names = () =>
+  [...(map()?.querySelectorAll<HTMLButtonElement>("[data-card-mini-map-names] button") ?? [])].map(
+    (button) => button.textContent,
+  );
+const nameButton = (name: string) =>
+  page
+    .getByRole("toolbar", { name: "Sections of this card" })
+    .getByRole("button", { name, exact: true });
+/** The map's drawing scale: the map's width over the body's content width. */
+function scale(): number {
+  const style = getComputedStyle(body());
+  const content =
+    body().clientWidth -
+    Number.parseFloat(style.paddingLeft) -
+    Number.parseFloat(style.paddingRight);
+  return MAP_WIDTH / content;
+}
+/** The box over the part in view, from the map's top. */
+function viewOnMap(): { top: number; middle: number; height: number } {
+  const view = map()?.querySelector("[data-card-mini-map-view]");
+  const on = map();
+  if (!view || !on) throw new Error("The map draws no box");
+  const rect = box(view);
+  return {
+    top: rect.top - box(on).top,
+    middle: rect.top + rect.height / 2 - box(on).top,
+    height: rect.height,
+  };
+}
+/** How far a heading of the card's body sits under the top edge of the body's scroller. */
+async function headingBelowTop(name: string): Promise<number> {
+  const top = await inCardBody(
+    WIDE_TITLE,
+    (heading) =>
+      [...document.querySelectorAll("h2, h3, summary")]
+        .find((each) => each.textContent === heading)
+        ?.getBoundingClientRect().top ?? Number.NaN,
+    name,
+  );
+  const frame = cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement;
+  return box(frame).top + top - box(body()).top;
+}
+/** Ink the map's drawing holds: its pixels with any color. */
+function inkedPixels(): number {
+  const canvas = map()?.querySelector("canvas");
+  const paint = canvas?.getContext("2d");
+  if (!canvas || !paint) return 0;
+  const data = paint.getImageData(0, 0, canvas.width, canvas.height).data;
+  let inked = 0;
+  for (let at = 3; at < data.length; at += 4) if ((data[at] ?? 0) > 0) inked++;
+  return inked;
+}
+async function scrollBodyTo(top: number): Promise<void> {
+  body().scrollTop = top;
+  await nextFrame();
+  await nextFrame();
+}
+
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole and goes with its switch", async () => {
+  const home = subscribed(
+    await seededHome({
+      notes: [
+        { title: WIDE_TITLE, body: WIDE_BODY, width: "full" },
+        { title: NARROW_TITLE, body: NARROW_BODY },
+      ],
+    }),
+  );
+  const read = home["inf:settings:appearance:get"];
+  if (!read || typeof read === "function") throw new Error("The home reads no appearance");
+  let saved: Appearance = read;
+  const bridge = fakeBridge(home);
+  answerStack(bridge, home);
+  bridge.answer("inf:settings:appearance:get", () => saved);
+  bridge.answer("inf:settings:appearance:set", (appearance) => {
+    saved = appearance;
+    return saved;
+  });
+  await openSize();
+  await openWindow(bridge);
+  await showCard(WIDE_TITLE);
+  await bodyDrawn(WIDE_TITLE);
+  await stageAtRest();
+
+  // Section: the map stands in the body's right padding, drawn, with the body's sections as its names.
+  await expect.poll(() => names()).toEqual([...SECTIONS]);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  const placed = box(map() as HTMLElement);
+  expect(placed.width).toBe(MAP_WIDTH);
+  expect(placed.right).toBeLessThanOrEqual(
+    box(body()).left + body().clientLeft + body().clientWidth,
+  );
+  expect(placed.left).toBeGreaterThan(box(cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).right);
+  await expect.poll(inkedPixels).toBeGreaterThan(500);
+  expect(body().scrollHeight).toBeGreaterThan(body().clientHeight * 1.5);
+
+  // Section: scrolling the body leaves the map where it is, and its box follows the scroll.
+  await scrollBodyTo(300);
+  expect(box(map() as HTMLElement).top).toBeCloseTo(placed.top, 0);
+  expect(box(map() as HTMLElement).left).toBeCloseTo(placed.left, 0);
+  expect(viewOnMap().top).toBeCloseTo(300 * scale(), 0);
+  expect(viewOnMap().height).toBeCloseTo(body().clientHeight * scale(), 0);
+
+  // Section: pressing a section's name brings its heading to the body's top.
+  await userEvent.click(nameButton("After"));
+  await expect.poll(() => headingBelowTop("After")).toBeCloseTo(8, 0);
+
+  // Section: a press on the map puts the box's middle under the pointer, and a drag carries it along.
+  await scrollBodyTo(0);
+  const mapBox = () => box(map() as HTMLElement);
+  await userEvent.dragAndDrop(map() as HTMLElement, map() as HTMLElement, {
+    sourcePosition: { x: 8, y: 70 },
+    targetPosition: { x: 8, y: 70 },
+  });
+  await expect.poll(() => viewOnMap().middle).toBeCloseTo(70, 0);
+  const pressed = body().scrollTop;
+  expect(pressed).toBeGreaterThan(0);
+  await userEvent.dragAndDrop(map() as HTMLElement, map() as HTMLElement, {
+    sourcePosition: { x: 8, y: 70 },
+    targetPosition: { x: 8, y: 110 },
+    steps: 8,
+  });
+  await expect.poll(() => viewOnMap().middle).toBeCloseTo(110, 0);
+  expect(body().scrollTop).toBeGreaterThan(pressed);
+  expect(mapBox().top).toBeCloseTo(placed.top, 0);
+
+  // Section: the wheel over the map scrolls the body.
+  const before = body().scrollTop;
+  (map() as HTMLElement).dispatchEvent(
+    new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }),
+  );
+  await expect.poll(() => body().scrollTop).toBeCloseTo(before + 120, 0);
+
+  // Section: the names are one Tab stop; the arrows move among them with the ring and Enter goes to the section.
+  await scrollBodyTo(0);
+  const buttons = () => [
+    ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
+      "[data-card-mini-map-names] button",
+    ),
+  ];
+  expect(
+    buttons()
+      .filter((button) => button.tabIndex === 0)
+      .map((button) => button.textContent),
+  ).toEqual([SECTIONS[0]]);
+  buttons()[0]?.focus();
+  await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+  expect(document.activeElement?.textContent).toBe(SECTIONS[2]);
+  expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
+
+  // Section: opening the folded section draws the map taller and names its heading.
+  const drawnHeight =
+    (map() as HTMLElement).querySelector("canvas")?.getBoundingClientRect().height ?? 0;
+  await inCardBody(WIDE_TITLE, () => {
+    const folded = document.querySelector("details");
+    if (folded) folded.open = true;
+  });
+  await expect
+    .poll(() => (map() as HTMLElement).querySelector("canvas")?.getBoundingClientRect().height ?? 0)
+    .toBeGreaterThan(drawnHeight);
+  await expect.poll(() => names()).toContain(FOLDED_HEADING);
+
+  // Section: a regular-width card shows no map and keeps its usual padding.
+  await showCard(NARROW_TITLE);
+  await bodyDrawn(NARROW_TITLE);
+  expect(map()).toBeNull();
+  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+
+  // Section: the switch in Settings, Appearance is on in a fresh home, takes the map away and brings it back.
+  expect(saved.cardMiniMap).toBeUndefined();
+  const flip = async (on: boolean) => {
+    await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
+    await userEvent.click(page.getByRole("tab", { name: "Appearance", exact: true }));
+    const toggle = page.getByRole("switch", { name: SWITCH, exact: true });
+    await expect.element(toggle).toHaveAttribute("aria-checked", String(!on));
+    await userEvent.click(toggle);
+    await expect.poll(() => saved.cardMiniMap).toBe(on);
+    await userEvent.click(page.getByRole("button", { name: "Back", exact: true }));
+    await showCard(WIDE_TITLE);
+    await stageAtRest();
+  };
+  await flip(false);
+  expect(map()).toBeNull();
+  expect(getComputedStyle(body()).paddingRight).toBe("20px");
+  await flip(true);
+  await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  expect([...new Set(bridge.unanswered)]).toEqual([]);
+});

@@ -92,6 +92,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [Try a saved Claude setup token before the sign-in card](try-saved-setup-token.md) | kept | none |
 | [Set up accounts from the command line and from a connected program](account-commands.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
+| [A VS Code style mini-map on every wide card](card-mini-map.md) | kept | none |
 | [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |
 | [Secrets says which state its storage is in and what repairs it](secrets-storage-states.md) | kept | none |

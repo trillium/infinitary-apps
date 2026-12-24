@@ -19,6 +19,7 @@
   "panelChangeAutomationState": "Pause or resume an automation",
   "panelChangeBuildContents": "What's in this build",
   "panelChangeCardBack": "Go back to the last card you used",
+  "panelChangeCardMiniMap": "Show a mini-map on wide cards",
   "panelChangeCardSize": "Card size",
   "panelChangeCardView": "Show waiting cards as a stack or a list",
   "panelChangeChatBeside": "Chat beside wide cards",

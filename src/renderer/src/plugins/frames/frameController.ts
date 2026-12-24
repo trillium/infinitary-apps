@@ -45,6 +45,7 @@ import type { FrameControllerDeps, WatchdogTimers } from "./frameControllerDeps"
 import { FrameFind, type FrameSection } from "./frameFind";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
+import { FrameMapAsk } from "./frameMapAsk";
 import { questionsOf } from "./frameQuestions";
 import { FrameReadAloud } from "./frameReadAloud";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
@@ -491,6 +492,12 @@ export class FrameController {
   };
   private readonly find: FrameFind;
   private readonly hats = new FrameHatsAsk();
+  /** The card mini-map's reads of this frame's page (docs/renderer.md, "The card mini-map"). */
+  readonly map = new FrameMapAsk((message) => {
+    if (this.disposed || !this.ready || !this.documentId) return false;
+    this.port.post({ fm: V, document: this.documentId, ...message });
+    return true;
+  });
   private readonly reading = new FrameReadAloud(
     {
       post: (message) => this.port.post(message),
@@ -742,6 +749,7 @@ export class FrameController {
         this.spec.onReady?.();
         // A page born after the window last read has no hats until the window reads again.
         notifyHatsMoved();
+        this.map.moved();
         this.port.post(this.themeMessage());
         if (this.spec.state !== undefined) {
           this.port.post({ fm: V, type: "state", state: this.spec.state });
@@ -885,6 +893,14 @@ export class FrameController {
       case "read-jump":
         this.reading.answer(message, this.spec.onReadJump);
         return;
+      case "map-sketch": {
+        if (message.document === this.documentId) this.map.answer(message.seq, message.sketch);
+        return;
+      }
+      case "map-moved": {
+        if (message.document === this.documentId) this.map.moved();
+        return;
+      }
       case "found":
         this.find.heardMark(message);
         return;
@@ -1387,6 +1403,7 @@ export class FrameController {
     for (const resolve of this.collecting.values()) resolve(undefined);
     this.collecting.clear();
     this.hats.clear();
+    this.map.clear();
     for (const heard of this.hearing.values()) heard();
     this.disarmWatchdog();
     this.dropSubscriptions();

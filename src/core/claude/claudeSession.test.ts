@@ -324,16 +324,48 @@ describe("the Claude crewmate's coding session", () => {
     session.dispose();
   });
 
-  it("starts fresh when the client has no record of the session it was asked to resume", async () => {
+  // FORK-1634: a conversation that never took a turn reopens under the same id.
+  it("keeps the id of a conversation that never took a turn, however often it reopens", async () => {
+    const unused = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
+    const recordDir = scratchDir("infinitary-claude-coding-record-");
+    const logs: string[] = [];
+    const { factory, harness } = scriptedQuery({
+      onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
+    });
+    const open = () =>
+      createClaudeSession(
+        { ...baseSpec, recordDir, resumeToken: unused, log: (line) => logs.push(line) },
+        factory,
+      );
+    for (let reopen = 0; reopen < 3; reopen++) {
+      const session = await open();
+      expect(session.sessionId).toBe(unused);
+      session.dispose();
+      await session.closed();
+    }
+    const session = await open();
+    await session.prompt("carry on");
+    expect(harness().options.sessionId).toBe(unused);
+    expect(harness().options.resume).toBeUndefined();
+    expect(logs.join("\n")).not.toContain("starting fresh");
+    session.dispose();
+  });
+
+  it("starts fresh when a conversation that took a turn has no transcript left", async () => {
     const lost = "0b7e3a52-5f1c-4c7e-9d3a-2f6b8e1c4a90";
+    const recordDir = scratchDir("infinitary-claude-coding-record-");
     const logs: string[] = [];
     const { factory, harness } = scriptedQuery({
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
     // The client sweeps its transcripts after 30 days: a dead id would fail
     // every attach, so the crewmate starts a new conversation instead.
+    const first = await createClaudeSession({ ...baseSpec, recordDir, resumeToken: lost }, factory);
+    await first.prompt("go");
+    first.dispose();
+    await first.closed();
     const session = await createClaudeSession(
-      { ...baseSpec, resumeToken: lost, log: (line) => logs.push(line) },
+      { ...baseSpec, recordDir, resumeToken: lost, log: (line) => logs.push(line) },
       factory,
     );
     expect(session.resume()?.backend).toBe("claude");

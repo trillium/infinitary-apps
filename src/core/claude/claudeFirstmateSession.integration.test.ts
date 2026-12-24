@@ -417,6 +417,30 @@ describe("the Claude seat on the real client", () => {
     await session.closed();
   });
 
+  // FORK-1634: a conversation that never took a turn reopens under the same id.
+  it("reopens a conversation that never took a turn under its own id, and runs it there", async () => {
+    const b = claudeSeatBox(api);
+    api.answer((request, res) => answerText(request, res, "Noted."));
+    const first = await b.factory(seatSpec(b));
+    const unused = first.sessionId;
+    first.dispose();
+    await first.closed();
+    const resume = { backend: "claude", sessionId: unused } as const;
+    for (let reopen = 0; reopen < 2; reopen++) {
+      const again = await b.factory(seatSpec(b, { resume }));
+      expect(again.sessionId).toBe(unused);
+      again.dispose();
+      await again.closed();
+    }
+    const session = await b.factory(seatSpec(b, { resume }));
+    expect(session.sessionId).toBe(unused);
+    await session.prompt("remember the word cobalt");
+    session.dispose();
+    await session.closed();
+    expect(JSON.stringify(b.store.entries(unused))).toContain("remember the word cobalt");
+    expect(b.logs.join("\n")).not.toContain("starting fresh");
+  });
+
   it("starts fresh when the client's own transcript is gone, keeping the app's copy", async () => {
     const b = claudeSeatBox(api);
     api.answer((request, res) => answerText(request, res, "Noted."));

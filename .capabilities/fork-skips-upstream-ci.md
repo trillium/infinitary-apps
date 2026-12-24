@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 89478f18fb)
 - Commits: `7f3c2aae6`
 - Upstream change: none
-- Present in the tree: `.github/workflows/android.yml` `.github/workflows/ci.yml` (the `windows-tests` job) `tests/fork-skipped-ci.test.ts` `docs/testing.md` `.capabilities/upstream-sync.md` `release-notes/changes/fork-skips-upstream-ci.json`
+- Present in the tree: `.github/workflows/android.yml` `.github/workflows/ci.yml` (the windows-tests job) `tests/fork-skipped-ci.test.ts` `docs/testing.md` `.capabilities/upstream-sync.md` `release-notes/changes/fork-skips-upstream-ci.json`
 
 ## What
 
@@ -11,7 +11,7 @@ On the fork, `trillium/infinitary-apps`, no job of `android.yml` starts: a task'
 
 Two upstream workflows are disabled in the fork's Actions settings: `android-cache.yml` (workflow 447654884), which fills the Android check's caches from main, and `check-images.yml` (workflow 466176907), which fills the Linux package checks' and Android emulator journeys' images. `check-images.yml` is not in the fork yet: its path was registered from a scratch branch, since deleted, and disabled, so the upstream merge that brings it starts no run of it.
 
-`ci.yml`'s `windows-tests` job, which upstream added after the commit the fork carries (c6e78e76da), also skips on the fork: its `if:` line carries the same clause, and a later merge keeps it.
+`ci.yml`'s `windows-tests` job, which upstream added (c6e78e76da), also skips on the fork: its `if:` line carries the same clause, and a later merge keeps it.
 
 The nine upstream-only workflows disabled earlier (failed-checks, contributor-stop, unplaced-jobs, batch-pull-request, contributors, app-store-watch, test-times, waiting-on-author and triage-mark) stay disabled. The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
 

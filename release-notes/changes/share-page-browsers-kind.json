@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "share-page-browsers-kind",
+      "reason": "Internal: a repository variable can send the shared card page's browser tests to a Linux place with root instead of hosted Ubuntu; nothing a person sees in the app changes."
+    }
+  ]
+}

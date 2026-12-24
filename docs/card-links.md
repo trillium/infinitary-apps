@@ -243,7 +243,8 @@ The release workflow builds both at the release's version, and its upload job pu
 ## Testing the page
 
 `pnpm exec playwright test --config playwright.share-page.config.ts` runs the page in Chromium, Firefox and WebKit at 390 and 1280 px.
-`share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request that touches the page, its sealing, its frame or its words; Firefox starts only there.
+`share-page.yml` runs them on Linux for each pushed task branch and pull request that touches the page, its sealing, its frame or its words: GitHub's hosted Ubuntu, unless the repository variable `LINUX_QUEUES` names its `browsers` kind (`docs/testing.md`, "Each Linux job's kind").
+Firefox starts only there.
 With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
 Its setup serves the page, the frame and a collector at three local addresses on ports the system picks for each run, so two working copies can run the tests at once (`tests/share-page/server.ts`), builds the page for those addresses, and makes each card in `tests/share-page/cards/`, left out of the linter, into an envelope as the app does: `decision.html` is kept as the app saved it, and `plan.html` and `plan-without-preview.html` are written for the tests in a plan card's shape, with and without a playable preview.
 It hands the ports to the test processes in `SHARE_TEST_PORTS`; `--list` loads the tests without the setup, so a test reads its addresses only while it runs.

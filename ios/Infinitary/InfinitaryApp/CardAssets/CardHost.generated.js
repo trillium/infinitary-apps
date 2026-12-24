@@ -91441,6 +91441,228 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Take`;
   }
+  function hatsAnswerActionNotRun(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} çáññöţ ŕûñ ƒŕöɱ á šþöķéñ çöɱɱáñð: îţ ñééðš ŵöŕðš, á çĥöîçé öŕ á ƒîļé, öŕ îţ îš ñöţ á çöɱɱáñð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ cannot run from a spoken command: it needs words, a choice or a file, or it is not a command‬`;
+    }
+    return `${id2} cannot run from a spoken command: it needs words, a choice or a file, or it is not a command`;
+  }
+  function hatsAnswerAnnotateNoBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åññöţáţé ðîð ñöţ öþéñ á ñöţé ƀöẋ ƒöŕ ţĥöšé ŵöŕðš îñ ţîɱé; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Annotate did not open a note box for those words in time; say it again‬`;
+    }
+    return `Annotate did not open a note box for those words in time; say it again`;
+  }
+  function hatsAnswerAnnotateUnreachable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åññöţáţé ŕéáçĥéš ţĥé ŵöŕðš îñ á çáŕð'š ƀöðý, áñð ţĥáţ ţéẋţ îš ñöţ îñ öñé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Annotate reaches the words in a card's body, and that text is not in one‬`;
+    }
+    return `Annotate reaches the words in a card's body, and that text is not in one`;
+  }
+  function hatsAnswerCardPage() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ šéļéçţîöñ ŕûñš öṽéŕ ɱöŕé ţĥáñ öñé ļîñé öƒ á çáŕð'š öŵñ þáĝé, ŵĥîçĥ á Ţáļöñ çöɱɱáñð çáññöţ šéļéçţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That selection runs over more than one line of a card's own page, which a Talon command cannot select‬`;
+    }
+    return `That selection runs over more than one line of a card's own page, which a Talon command cannot select`;
+  }
+  function hatsAnswerCheatsheetOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé Çûŕšöŕļéšš çĥéáţšĥééţ îš öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Cursorless cheatsheet is off in Settings, Keyboard‬`;
+    }
+    return `The Cursorless cheatsheet is off in Settings, Keyboard`;
+  }
+  function hatsAnswerControl(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} îš á çöñţŕöļ öñ ţĥé þáĝé; ţáķé îţš ĥáţ ţö þŕéšš îţ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ is a control on the page; take its hat to press it‬`;
+    }
+    return `${id2} is a control on the page; take its hat to press it`;
+  }
+  function hatsAnswerFindEmpty() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé Ţášķš þáñéļ'š ƒîñð öþéñéð éɱþţý, šîñçé îţš ƀöẋ ðîð ñöţ ţáķé ţĥé ŵöŕðš ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Tasks panel's find opened empty, since its box did not take the words‬`;
+    }
+    return `The Tasks panel's find opened empty, since its box did not take the words`;
+  }
+  function hatsAnswerMoved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ţéẋţ ɱöṽéð ƀéƒöŕé ţĥé çöɱɱáñð ŕáñ; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That text moved before the command ran; say it again‬`;
+    }
+    return `That text moved before the command ran; say it again`;
+  }
+  function hatsAnswerNeedsInput(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} ñééðš ŵöŕðš, á çĥöîçé öŕ á ƒîļé ţĥáţ á šþöķéñ çöɱɱáñð ðöéš ñöţ çáŕŕý ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ needs words, a choice or a file that a spoken command does not carry‬`;
+    }
+    return `${id2} needs words, a choice or a file that a spoken command does not carry`;
+  }
+  function hatsAnswerNoCard() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö çáŕð ûñðéŕ ţĥáţ ĥáţ ţö ƀŕîñĝ ƒöŕŵáŕð ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no card under that hat to bring forward‬`;
+    }
+    return `There is no card under that hat to bring forward`;
+  }
+  function hatsAnswerNoCaret() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çáŕð'š ŕéáð-öñļý ŵöŕðš ĥáṽé ñö çáŕéţ ţö þûţ ţĥéŕé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card's read-only words have no caret to put there‬`;
+    }
+    return `A card's read-only words have no caret to put there`;
+  }
+  function hatsAnswerNoHats() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥáð ðŕáŵñ ñö ĥáţš ŵĥéñ ýöû ƀéĝáñ šþéáķîñĝ; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary had drawn no hats when you began speaking; say it again‬`;
+    }
+    return `Infinitary had drawn no hats when you began speaking; say it again`;
+  }
+  function hatsAnswerNoLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ŵöŕð ĥáš ñö ļáƀéļ ţö šĥöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That word has no label to show‬`;
+    }
+    return `That word has no label to show`;
+  }
+  function hatsAnswerNoSection() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö šéçţîöñ ûñðéŕ ţĥáţ ĥáţ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no section under that hat‬`;
+    }
+    return `There is no section under that hat`;
+  }
+  function hatsAnswerNoTask() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ţášķ ûñðéŕ ţĥáţ ĥáţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no task under that hat‬`;
+    }
+    return `There is no task under that hat`;
+  }
+  function hatsAnswerNoWindow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö ŵîñðöŵ ţö ŕûñ îţ îñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No window to run it in‬`;
+    }
+    return `No window to run it in`;
+  }
+  function hatsAnswerNotAvailable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƀûţţöñ çáññöţ ƀé þŕéššéð ŕîĝĥţ ñöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That button cannot be pressed right now‬`;
+    }
+    return `That button cannot be pressed right now`;
+  }
+  function hatsAnswerNotInWindow(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${what} ĥáš ñö ɱéáñîñĝ öñ Îñƒîñîţáŕý'š ŵîñðöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${what}‮ has no meaning on Infinitary's window‬`;
+    }
+    return `${what} has no meaning on Infinitary's window`;
+  }
+  function hatsAnswerNothingToFollow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ļîñķ öŕ ƀûţţöñ ţĥéŕé ţö ƒöļļöŵ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no link or button there to follow‬`;
+    }
+    return `There is no link or button there to follow`;
+  }
+  function hatsAnswerOneSelection() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ŵîñðöŵ ĥáš öñé šéļéçţîöñ, šö á çöɱɱáñð çáññöţ áðð áñöţĥéŕ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The window has one selection, so a command cannot add another‬`;
+    }
+    return `The window has one selection, so a command cannot add another`;
+  }
+  function hatsAnswerReadOnly() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ţéẋţ îš ŕéáð-öñļý; öñļý ţĥé ɱéššáĝé ƀöẋéš áñð ţĥé ţéẋţ ƀöẋéš öƒ çáŕðš çáñ ƀé éðîţéð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That text is read-only; only the message boxes and the text boxes of cards can be edited‬`;
+    }
+    return `That text is read-only; only the message boxes and the text boxes of cards can be edited`;
+  }
+  function hatsAnswerUnknown(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥáš ñö çöɱɱáñð ${id2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary has no command ‬${id2}`;
+    }
+    return `Infinitary has no command ${id2}`;
+  }
+  function hatsAnswerUnknownCommand(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðöéš ñöţ áñšŵéŕ ${id2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary does not answer ‬${id2}`;
+    }
+    return `Infinitary does not answer ${id2}`;
+  }
+  function hatsAnswerWebView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ðöéš ñöţ ŕûñ îñ á ƀŕöŵšéŕ'š þáĝé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless does not run in a browser's page‬`;
+    }
+    return `Cursorless does not run in a browser's page`;
+  }
   function hatsColorBlue() {
     switch (currentLanguage()) {
       case "ar":
@@ -92217,6 +92439,60 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮wing‬`;
     }
     return `wing`;
+  }
+  function hatsWhatCopy() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöþýîñĝ ţĥŕöûĝĥ ţĥé éðîţöŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Copying through the editor‬`;
+    }
+    return `Copying through the editor`;
+  }
+  function hatsWhatCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñáɱîñĝ ţĥé çûŕšöŕ ţĥáţ ŵáý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Naming the cursor that way‬`;
+    }
+    return `Naming the cursor that way`;
+  }
+  function hatsWhatEditor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ éðîţöŕ ~~~~]`;
+      case "ar-XB":
+        return `‮That editor‬`;
+    }
+    return `That editor`;
+  }
+  function hatsWhatInsertLine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñšéŕţ ļîñé ~~~~]`;
+      case "ar-XB":
+        return `‮Insert line‬`;
+    }
+    return `Insert line`;
+  }
+  function hatsWhatNotebook() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţéƀööķ çéļļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Notebook cells‬`;
+    }
+    return `Notebook cells`;
+  }
+  function hatsWhatPaste() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þášţîñĝ ţĥŕöûĝĥ ţĥé éðîţöŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pasting through the editor‬`;
+    }
+    return `Pasting through the editor`;
   }
   function hatsWordMoved() {
     switch (currentLanguage()) {
@@ -284036,6 +284312,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsActionFollow,
     hatsActionPoint,
     hatsActionTake,
+    hatsAnswerActionNotRun,
+    hatsAnswerAnnotateNoBox,
+    hatsAnswerAnnotateUnreachable,
+    hatsAnswerCardPage,
+    hatsAnswerCheatsheetOff,
+    hatsAnswerControl,
+    hatsAnswerFindEmpty,
+    hatsAnswerMoved,
+    hatsAnswerNeedsInput,
+    hatsAnswerNoCard,
+    hatsAnswerNoCaret,
+    hatsAnswerNoHats,
+    hatsAnswerNoLabel,
+    hatsAnswerNoSection,
+    hatsAnswerNoTask,
+    hatsAnswerNoWindow,
+    hatsAnswerNotAvailable,
+    hatsAnswerNotInWindow,
+    hatsAnswerNothingToFollow,
+    hatsAnswerOneSelection,
+    hatsAnswerReadOnly,
+    hatsAnswerUnknown,
+    hatsAnswerUnknownCommand,
+    hatsAnswerWebView,
     hatsColorBlue,
     hatsColorGreen,
     hatsColorPink,
@@ -284061,6 +284361,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsShapeHole,
     hatsShapePlay,
     hatsShapeWing,
+    hatsWhatCopy,
+    hatsWhatCursor,
+    hatsWhatEditor,
+    hatsWhatInsertLine,
+    hatsWhatNotebook,
+    hatsWhatPaste,
     hatsWordMoved,
     integrationsAheadAllow,
     integrationsAheadExact,
@@ -291851,6 +292157,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsActionFollow": [],
     "hatsActionPoint": [],
     "hatsActionTake": [],
+    "hatsAnswerActionNotRun": ["id"],
+    "hatsAnswerAnnotateNoBox": [],
+    "hatsAnswerAnnotateUnreachable": [],
+    "hatsAnswerCardPage": [],
+    "hatsAnswerCheatsheetOff": [],
+    "hatsAnswerControl": ["id"],
+    "hatsAnswerFindEmpty": [],
+    "hatsAnswerMoved": [],
+    "hatsAnswerNeedsInput": ["id"],
+    "hatsAnswerNoCard": [],
+    "hatsAnswerNoCaret": [],
+    "hatsAnswerNoHats": [],
+    "hatsAnswerNoLabel": [],
+    "hatsAnswerNoSection": [],
+    "hatsAnswerNoTask": [],
+    "hatsAnswerNoWindow": [],
+    "hatsAnswerNotAvailable": [],
+    "hatsAnswerNotInWindow": ["what"],
+    "hatsAnswerNothingToFollow": [],
+    "hatsAnswerOneSelection": [],
+    "hatsAnswerReadOnly": [],
+    "hatsAnswerUnknown": ["id"],
+    "hatsAnswerUnknownCommand": ["id"],
+    "hatsAnswerWebView": [],
     "hatsColorBlue": [],
     "hatsColorGreen": [],
     "hatsColorPink": [],
@@ -291876,6 +292206,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsShapeHole": [],
     "hatsShapePlay": [],
     "hatsShapeWing": [],
+    "hatsWhatCopy": [],
+    "hatsWhatCursor": [],
+    "hatsWhatEditor": [],
+    "hatsWhatInsertLine": [],
+    "hatsWhatNotebook": [],
+    "hatsWhatPaste": [],
     "hatsWordMoved": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
@@ -302455,12 +302791,12 @@ ${FRAME_TAG_SCRIPT}
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    // A take may run on to a later line, both in one block of code or both in none; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined && data.act === "take") {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
-      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+      if (!tail || tail.field || line.field || !line.code !== !tail.code || (line.code && tail.code[0] !== line.code[0]) || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
@@ -302495,6 +302831,13 @@ ${FRAME_TAG_SCRIPT}
       if (!target) { reply("moved"); return; }
       var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
       target.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
+    if (data.act === "fold") {
+      var section = first && first.element.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
       reply("done");
       return;
     }
@@ -304836,8 +305179,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId) return;
       cursorStepQuestion(data.step === -1 ? -1 : 1, data.fromButtons === true, data.top);
     } else if (data.type === "annotate-selection") {
-      // The phone's own Annotate in the selection's menu: the words selected now open the popover with its comment ready.
-      if (data.document === documentId) selectedAnnotation(true);
+      // The phone's own Annotate in the selection's menu, and Cursorless's comment: the words selected now open the popover with its comment ready. Visual mode or the cursor ends with the words kept, or the box taking focus would end it and clear them.
+      if (data.document === documentId && selectedAnnotation(true)) visualEnd(true, true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
@@ -305271,7 +305614,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-7mLxIV+ezIZ79px6zKGSnpssMR9K0k1qHU84aRg5rcc=";
+  const FRAME_BRIDGE_SHA256 = "sha256-L7HbYna1Bf/tWyrlb8EsEt98xnNYeIZbYwZP7I4NRgY=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

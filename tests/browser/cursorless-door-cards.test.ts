@@ -128,21 +128,23 @@ test("a card page's word is selected, followed, scrolled to and edited through i
 test("a card page's refusals are in true words: moved, nothing to follow, read-only", async () => {
   await withCardPage(
     async (editor) => {
-      await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(MOVED_WORDS);
+      await expect(editor.setSelections([new Selection(1, 0, 1, 4)])).rejects.toThrow(
+        MOVED_WORDS(),
+      );
     },
     1,
     "moved",
   );
   await withCardPage(
     async (editor) => {
-      await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(NOTHING_TO_FOLLOW);
+      await expect(editor.openLink(new Range(1, 0, 1, 4))).rejects.toThrow(NOTHING_TO_FOLLOW());
     },
     1,
     "none",
   );
   await withCardPage(async (editor) => {
     await expect(editor.edit([{ range: new Range(1, 0, 1, 4), text: "" }])).rejects.toThrow(
-      READ_ONLY_WORDS,
+      READ_ONLY_WORDS(),
     );
   }, 0);
 });
@@ -219,7 +221,7 @@ test("change at two words of a card's text box is refused before the page receiv
           { range: new Range(1, 0, 1, 4), text: "" },
           { range: new Range(1, 5, 1, 10), text: "" },
         ]),
-      ).rejects.toThrow(ONE_SELECTION_WORDS);
+      ).rejects.toThrow(ONE_SELECTION_WORDS());
       expect(asked).toEqual([]);
     } finally {
       endCommand();
@@ -275,7 +277,7 @@ test("change on a card word gives the card's box focus back, and a caret in read
     editor.goLive();
     await expect(
       editor.setSelections([new Selection(1, 5, 1, 5)], { focusEditor: true }),
-    ).rejects.toThrow(NO_CARET_WORDS);
+    ).rejects.toThrow(NO_CARET_WORDS());
   }, 0);
 });
 

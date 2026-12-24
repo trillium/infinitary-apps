@@ -62,7 +62,12 @@ export function buildCheatsheetData(): CheatsheetData {
   };
   const actions = section("actions").items;
   const worksAt = (where: "any" | "box") =>
-    actions.filter((item) => rows[item.id]?.where === where).map(meant);
+    actions
+      .filter(
+        (item) =>
+          rows[item.id]?.where === where || (where === "any" && rows[item.id]?.where === "card"),
+      )
+      .map(meant);
 
   // A kept id Cursorless no longer has fails the build, so the list cannot silently shrink.
   for (const [id, kept] of Object.entries(KEPT_SECTIONS)) {
@@ -100,7 +105,10 @@ export function buildCheatsheetData(): CheatsheetData {
 
   // The counts are of Cursorless's listed actions, the ones a person can say.
   const sayable = (where: string) =>
-    actions.filter((item) => rows[item.id]?.where === where).length;
+    actions.filter(
+      (item) =>
+        rows[item.id]?.where === where || (where === "any" && rows[item.id]?.where === "card"),
+    ).length;
   return {
     sections,
     boxActions: worksAt("box"),

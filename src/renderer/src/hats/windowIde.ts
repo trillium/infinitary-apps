@@ -1,8 +1,10 @@
+import * as m from "@shared/i18n/messages.generated";
 import { openCardFind, setCardFindWords } from "../cards/cardFind";
 import { copyText } from "../clipboard";
 import {
   type EditableTextEditor,
   type Event,
+  FakeCapabilities,
   FakeIDE,
   type FlashDescriptor,
   type GeneralizedRange,
@@ -12,18 +14,19 @@ import {
 } from "../cursorless/lib-common/index";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type CardBoxes, cardRectsNow } from "./frameActs";
+import { actionRunner, runOnTarget, scoutAll, setActionRunner } from "./hatActionMap";
+import { focusedPlace, hatTarget } from "./hatTarget";
+import type { RunWindowCommand } from "./uiActionRun";
 import {
   BoxEditor,
   focusIsOther,
   NOT_IN_WINDOW,
   noteBoxOpened,
   returnCursorToStart,
+  targetedEditor,
   WindowEditor,
 } from "./windowEditor";
 import { clearHighlight, flash, highlight } from "./windowFlash";
-
-/** Runs a window command by its id; the shell supplies it (`commandServer/runRequest.ts`). */
-export type CommandRunner = (id: string) => Promise<{ ran: boolean; message: string }>;
 
 /** The editors of the window as the last placement made them (`hatAllocator.ts`). */
 export type WindowEditors = {
@@ -38,6 +41,33 @@ export type WindowEditors = {
 };
 
 /**
+ * The actions the window answers, each with the card or text under the hat
+ * and no location, since the window holds one selection: the engine selects
+ * the target first. Comment takes its target's range, for the card's page to
+ * select. The rest of the engine's actions refuse in words, by name.
+ */
+class WindowCapabilities extends FakeCapabilities {
+  override commands = {
+    ...new FakeCapabilities().commands,
+    toggleLineComment: { acceptsLocation: true },
+    fold: { acceptsLocation: true },
+    unfold: { acceptsLocation: true },
+    showReferences: { acceptsLocation: true },
+    quickFix: { acceptsLocation: true },
+    revealDefinition: { acceptsLocation: true },
+    revealTypeDefinition: { acceptsLocation: true },
+    showHover: { acceptsLocation: true },
+    showDebugHover: { acceptsLocation: true },
+    rename: { acceptsLocation: true },
+    extractVariable: { acceptsLocation: true },
+    gitAccept: { acceptsLocation: true },
+    gitRevert: { acceptsLocation: true },
+    gitStage: { acceptsLocation: true },
+    gitUnstage: { acceptsLocation: true },
+  };
+}
+
+/**
  * Cursorless's IDE for Infinitary's window (docs/talon-door.md): the page's
  * read-only text and each text box are editors, as the last placement saw
  * them. The members the engine reads and a window has no answer to refuse in
@@ -48,8 +78,8 @@ export type WindowEditors = {
  */
 export class WindowIde extends FakeIDE {
   runMode: RunMode = "production";
+  override capabilities = new WindowCapabilities();
   private editors: WindowEditors | undefined;
-  private runner: CommandRunner | undefined;
   private clipboardText = "";
   private readonly listeners = new Set<(event: TextDocumentChangeEvent) => void>();
 
@@ -104,8 +134,8 @@ export class WindowIde extends FakeIDE {
     this.editors = editors;
   }
 
-  setCommandRunner(runner: CommandRunner): void {
-    this.runner = runner;
+  setCommandRunner(runner: RunWindowCommand): void {
+    setActionRunner(runner);
   }
 
   /** What the clipboard held when the request began, for a paste. */
@@ -117,7 +147,7 @@ export class WindowIde extends FakeIDE {
     // Any editor the window made: an older one refuses text that moved, in words, by itself.
     if (editor instanceof WindowEditor || editor instanceof BoxEditor)
       return editor as EditableTextEditor;
-    throw new Error(NOT_IN_WINDOW("That editor"));
+    throw new Error(NOT_IN_WINDOW(m.hatsWhatEditor()));
   }
 
   async flashRanges(descriptors: FlashDescriptor[]): Promise<void> {
@@ -156,7 +186,7 @@ export class WindowIde extends FakeIDE {
    * card to show with the words in it.
    */
   async findInDocument(query: string): Promise<void> {
-    const answer = await this.runner?.("cards.find");
+    const answer = await actionRunner()?.("cards.find");
     if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW("scout"));
     setCardFindWords(query);
     // Find's field drew and selected its old words before the runner answered;
@@ -164,15 +194,27 @@ export class WindowIde extends FakeIDE {
     openCardFind(false);
   }
 
-  findInWorkspace(): Promise<void> {
-    return Promise.reject(new Error(NOT_IN_WINDOW("scout all")));
+  /** Scout all finds the words across the tasks panel's tasks. */
+  findInWorkspace(query: string): Promise<void> {
+    return scoutAll(query, this.targetNow());
   }
 
-  /** Cursorless's custom actions: the id is a window command's, which runs as command search runs it. */
+  /**
+   * The target the engine just selected: the editor it selected on, which a
+   * card's page or panel is even when the engine gave that frame focus and no
+   * editor is active; else the active editor's own selection.
+   */
+  private targetNow() {
+    const editor = targetedEditor() ?? this.activeTextEditor;
+    return editor instanceof WindowEditor || editor instanceof BoxEditor
+      ? editor.hatTarget()
+      : hatTarget(focusedPlace());
+  }
+
+  /** A custom word's id (docs/talon-door.md, "Command ids"): run on the card or task under the hat, as command search runs it. */
   async executeCommand<T>(command: string): Promise<T | undefined> {
     const before = document.activeElement;
-    const answer = await this.runner?.(command);
-    if (!answer?.ran) throw new Error(answer?.message || NOT_IN_WINDOW(command));
+    await runOnTarget(command, this.targetNow());
     // A command that opens a box focuses it after the page draws; Cursorless
     // restores the old selection once this returns, so wait for that draw.
     await new Promise<void>((settled) => requestAnimationFrame(() => setTimeout(settled, 0)));

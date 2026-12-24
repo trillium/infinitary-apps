@@ -479,12 +479,12 @@ export const FRAME_HATS_SCRIPT = `
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    // A take may run on to a later line, both in one block of code or both in none; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined && data.act === "take") {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
-      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+      if (!tail || tail.field || line.field || !line.code !== !tail.code || (line.code && tail.code[0] !== line.code[0]) || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
@@ -519,6 +519,13 @@ export const FRAME_HATS_SCRIPT = `
       if (!target) { reply("moved"); return; }
       var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
       target.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
+    if (data.act === "fold") {
+      var section = first && first.element.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
       reply("done");
       return;
     }

@@ -1,6 +1,6 @@
+# A change that adds a message only this fork has adds its id here.
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
-# A change that adds a message only this fork has adds its id here.
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
@@ -179,6 +179,30 @@ hatsActionCopy
 hatsActionFollow
 hatsActionPoint
 hatsActionTake
+hatsAnswerActionNotRun
+hatsAnswerAnnotateNoBox
+hatsAnswerAnnotateUnreachable
+hatsAnswerCardPage
+hatsAnswerCheatsheetOff
+hatsAnswerControl
+hatsAnswerFindEmpty
+hatsAnswerMoved
+hatsAnswerNeedsInput
+hatsAnswerNoCard
+hatsAnswerNoCaret
+hatsAnswerNoHats
+hatsAnswerNoLabel
+hatsAnswerNoSection
+hatsAnswerNoTask
+hatsAnswerNoWindow
+hatsAnswerNotAvailable
+hatsAnswerNotInWindow
+hatsAnswerNothingToFollow
+hatsAnswerOneSelection
+hatsAnswerReadOnly
+hatsAnswerUnknown
+hatsAnswerUnknownCommand
+hatsAnswerWebView
 hatsColorBlue
 hatsColorGreen
 hatsColorPink
@@ -204,6 +228,12 @@ hatsShapeFrame
 hatsShapeHole
 hatsShapePlay
 hatsShapeWing
+hatsWhatCopy
+hatsWhatCursor
+hatsWhatEditor
+hatsWhatInsertLine
+hatsWhatNotebook
+hatsWhatPaste
 hatsWordMoved
 integrationsMcpOwnAppOtherSite
 keptCap

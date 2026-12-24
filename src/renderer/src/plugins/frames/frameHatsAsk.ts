@@ -7,7 +7,7 @@ type HatsKind = "hats-lines" | "hats-placed" | "hats-acted";
 
 type HatsOut = Extract<
   HostMessage,
-  { type: "hats-read" | "hats-place" | "hats-act" | "hats-space" }
+  { type: "hats-read" | "hats-place" | "hats-act" | "hats-space" | "annotate-selection" }
 >;
 /** Posts one hat message to the frame's page, which adds the frame's marker and document. */
 export type HatsSend = (

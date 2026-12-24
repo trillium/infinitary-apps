@@ -167,7 +167,7 @@ test("take curly over several lines of unnamed code outside the shown card's bod
   await withCardLines(ROWS, beside, async (hat, asked) => {
     expect(await answerTo(pair("curlyBrackets"), hat("return"))).toEqual({
       ran: false,
-      message: CARD_PAGE_WORDS,
+      message: CARD_PAGE_WORDS(),
     });
     expect(selected()).toBe("");
     expect(asked).toEqual([]);

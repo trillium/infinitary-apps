@@ -4118,6 +4118,7 @@
     <string name="panelChangeIntegrationSettings">Los ajustes de una integración</string>
     <string name="panelChangeKeptJobCheck">Comprobar un trabajo conservado</string>
     <string name="panelChangeLanguage">Idioma</string>
+    <string name="panelChangeMagazineColumns">Two columns on wide cards</string>
     <string name="panelChangeModelPins">Qué modelo usa cada tipo de tarea</string>
     <string name="panelChangeModelUseWhen">Cuándo se puede usar un modelo</string>
     <string name="panelChangeModelsCheck">Buscar modelos nuevos</string>
@@ -6301,6 +6302,8 @@
     <string name="settingsAppearanceHeading">Apariencia</string>
     <string name="settingsAppearanceKeepMaximized">Mantener las tarjetas maximizadas</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Después de maximizar una tarjeta, todas siguen maximizadas hasta que restaures una.</string>
+    <string name="settingsAppearanceMagazineColumns">Two columns on wide cards</string>
+    <string name="settingsAppearanceMagazineColumnsDescription">A card you open to full size reads in two columns, with figures, tables and pictures crossing both.</string>
     <string name="settingsAppearanceNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>

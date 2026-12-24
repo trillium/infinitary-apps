@@ -163,6 +163,8 @@ export function AppearanceTab() {
   const washStrength = useShellStore((s) => s.washStrength);
   const setWashStrength = useShellStore((s) => s.setWashStrength);
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
+  const magazineColumns = useShellStore((s) => s.magazineColumns);
+  const setMagazineColumns = useShellStore((s) => s.setMagazineColumns);
   const taskKeyNames = useShellStore((s) => s.taskKeyNames);
   const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
   const tradeoffChart = useShellStore((s) => s.tradeoffChart);
@@ -342,6 +344,19 @@ export function AppearanceTab() {
               checked={sideBySideViews}
               aria-label={m.settingsAppearanceSideBySide()}
               onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
+          id="magazine-columns"
+          error={errorFor("magazineColumns")}
+          title={m.settingsAppearanceMagazineColumns()}
+          description={m.settingsAppearanceMagazineColumnsDescription()}
+          control={
+            <Switch
+              checked={magazineColumns}
+              aria-label={m.settingsAppearanceMagazineColumns()}
+              onChange={setMagazineColumns}
             />
           }
         />

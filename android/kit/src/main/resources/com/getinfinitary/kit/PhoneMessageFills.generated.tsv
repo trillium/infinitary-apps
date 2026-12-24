@@ -3596,6 +3596,7 @@ panelChangeIntegrationCheck
 panelChangeIntegrationSettings		
 panelChangeKeptJobCheck		
 panelChangeLanguage		
+panelChangeMagazineColumns		
 panelChangeModelPins		
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
@@ -5436,6 +5437,8 @@ settingsAppearanceFastPathPressesDescription
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
+settingsAppearanceMagazineColumns		
+settingsAppearanceMagazineColumnsDescription		
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	

@@ -24,6 +24,7 @@ import { FRAME_HATS_SCRIPT } from "./frameHatsScript";
 import { FRAME_HOLD_SCRIPT } from "./frameHoldScript";
 import { FRAME_KEYBOARD_SCRIPT } from "./frameKeyboardScript";
 import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
+import { FRAME_MAGAZINE_SCRIPT } from "./frameMagazineScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_READ_SCRIPT } from "./frameReadScript";
@@ -315,6 +316,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
     });
   }).observe(document.documentElement, { subtree: true, childList: true, attributes: true });
 ${FRAME_HOLD_SCRIPT}
+${FRAME_MAGAZINE_SCRIPT}
   function capFigures() {
     if (!sized) return;
     var figures = document.querySelectorAll('svg[width="100%"]');
@@ -707,6 +709,7 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       } else {
         document.documentElement.removeAttribute("data-inf-maximized");
       }
+      magazineWidth(data);
       capFigures();
     } else if (data.type === "inset") {
       // The box the card's chrome holds over this document's top right: the

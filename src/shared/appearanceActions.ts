@@ -5,6 +5,7 @@ import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
 import { lineEnderLines } from "./lineEnders";
+import { magazineLines } from "./magazineActions";
 import {
   type Appearance,
   type CrewLabels,
@@ -59,6 +60,7 @@ export const appearanceLines = {
   ...hatsLines,
   ...lineEnderLines,
   ...viewFollowLines,
+  ...magazineLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

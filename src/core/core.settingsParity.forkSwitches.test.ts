@@ -288,6 +288,22 @@ describe("the fork's on-by-default switches, turned by the first mate through th
       words,
     });
     expect(on.lines).toEqual(["line enders on"]);
+  // FORK-1519's plan, part 1, under the same standing rule: the first mate reads Two columns on
+  // wide cards on and turns it off and on.
+  it("reads Two columns on wide cards on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "magazine-columns",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("magazine-columns", { on: false });
+    expect(await appearance()).toEqual({ ...was, magazineColumns: false });
+    expect(off.lines).toEqual(["two columns on wide cards off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("magazine-columns", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["two columns on wide cards on"]);
   });
 
   // FORK-1812: the crew and account use read is a Settings, Integrations switch on by default;

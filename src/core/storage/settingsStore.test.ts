@@ -160,6 +160,26 @@ describe("SettingsStore preferences", () => {
     expect(readRow("crew-grouping")).toBeUndefined();
   });
 
+  // FORK-1519's plan, part 1: Two columns on wide cards is on by default, so only its off is
+  // saved, in a row of its own that the stricter look of an older build never meets.
+  it("keeps two columns on wide cards turned off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().magazineColumns).toBeUndefined();
+    settings.setAppearance({ theme: "dark", magazineColumns: false });
+    expect(readRow("magazine-columns")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "magazineColumns",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().magazineColumns).toBe(false);
+    settings.setAppearance({ theme: "light", magazineColumns: true });
+    expect(readRow("magazine-columns")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().magazineColumns).toBeUndefined();
+  });
+
   // INF-10197's approved plan: "Show views side by side on wide windows" is
   // on by default and its off is kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.

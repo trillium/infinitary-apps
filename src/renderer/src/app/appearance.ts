@@ -131,6 +131,8 @@ export type AppearanceSlice = {
    * in, since a page never moves the computer's own window.
    */
   zen: boolean;
+  /** Whether a maximized card that reads as prose lays out in two columns (docs/renderer.md, "Two columns on maximized cards"). */
+  magazineColumns: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
@@ -198,6 +200,7 @@ export type AppearanceSlice = {
   setComputerLinks: (on: boolean) => void;
   setZenOffered: (on: boolean) => void;
   setZen: (on: boolean) => void;
+  setMagazineColumns: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
@@ -249,6 +252,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     zen: isWebViewPage()
       ? (appearance.zenOffered ?? true) && s.zen
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
+    magazineColumns: appearance.magazineColumns ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
@@ -359,6 +363,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         computerLinks: s.computerLinks,
         zenOffered: s.zenOffered,
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
+        magazineColumns: s.magazineColumns,
         taskKeyNames: s.taskKeyNames,
         tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
@@ -406,6 +411,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     computerLinks: true,
     zenOffered: true,
     zen: false,
+    magazineColumns: true,
     taskKeyNames: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
@@ -574,6 +580,9 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       // The page asks its own full screen here, inside the press or key that came, which a browser requires.
       if (isWebViewPage()) setPageFullScreen(now);
       else saveAppearance("zen", { zen: now });
+    setMagazineColumns: (magazineColumns) => {
+      set({ magazineColumns });
+      saveAppearance("magazineColumns", { magazineColumns });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

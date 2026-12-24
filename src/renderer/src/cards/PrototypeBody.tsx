@@ -52,6 +52,7 @@ import { windowGesture } from "../plugins/frames/frameActivation";
 import type {
   FrameController,
   FrameInset,
+  FrameMagazine,
   FrameMountSpec,
 } from "../plugins/frames/frameController";
 import { whenFrameHeld } from "../plugins/frames/frameFocus";
@@ -74,6 +75,8 @@ import {
   knowledgeReferenceGesture,
   useKnowledgeLinks,
 } from "./knowledgeLinks";
+import { MAGAZINE_COLUMNS_STYLE } from "./magazineColumns";
+import { useMagazineColumns } from "./magazineColumnsHost";
 import {
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
@@ -347,6 +350,8 @@ function useChromeInset(
 type SrcdocProps = Omit<BodyProps, "inset"> & {
   /** The chrome's box over the document's top right, for its spacer (`FrameMountSpec.inset`). */
   frameInset?: FrameInset;
+  /** Two columns and the reading area's height, told to the frame with its width (`useMagazineColumns`). */
+  magazine?: FrameMagazine;
   frameTitle?: string;
   floor?: number;
   links?: TaskLinks;
@@ -481,6 +486,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   // saying its drawings are off (INF-3887); nothing to retry.
   const props = vehicle === "words" ? chromed(leadBody(given, drawingsOffLine())) : whole;
   const marksKey = props.marks?.join(",") ?? "";
+  const magazine = useMagazineColumns(wrapperRef, props.maximized);
   // A body with change bars borrows a gutter from the card's padding for
   // them, and its frame moves its text right by as much: on screen the text
   // stays where it was. Either vehicle draws them: a body whose scripts only
@@ -506,9 +512,15 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
       }
     >
       {vehicle === "mount" ? (
-        <ScriptedCardBody {...props} links={links} knowledge={knowledge} />
+        <ScriptedCardBody {...props} magazine={magazine} links={links} knowledge={knowledge} />
       ) : (
-        <SrcdocCardBody key={sharing} {...props} links={links} knowledge={knowledge} />
+        <SrcdocCardBody
+          key={sharing}
+          {...props}
+          magazine={magazine}
+          links={links}
+          knowledge={knowledge}
+        />
       )}
     </div>
   );
@@ -640,6 +652,7 @@ function cardFrameSpec(
       ? { maximized: isPreviewBody(props.body) ? ("preview" as const) : ("reading" as const) }
       : {}),
     ...(props.frameInset ? { inset: props.frameInset } : {}),
+    ...(props.magazine ? { magazine: props.magazine } : {}),
     // The action's own outcome goes back to the frame; a body the captain
     // cannot act on is refused, never silently taken.
     onAction: (actionId, value) =>
@@ -1072,7 +1085,7 @@ function SrcdocCardBody(props: SrcdocProps) {
         body,
         theme,
         props.marks,
-        `${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+        `${fontFrameStyle()}\n${MAGAZINE_COLUMNS_STYLE}\n${themeFrameStyle(theme)}`,
         shared,
         chart,
       ),
@@ -1229,7 +1242,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         // A longer title is shortened to what the mount takes (INF-3887).
         title: frameTitle(title),
         theme,
-        style: `${cardStylesheet()}\n${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
+        style: `${cardStylesheet()}\n${fontFrameStyle()}\n${MAGAZINE_COLUMNS_STYLE}\n${themeFrameStyle(theme)}`,
         // The markup the agent wrote, unchanged. The host finds its inline
         // scripts and pins each one's hash into that mount's own CSP.
         template,

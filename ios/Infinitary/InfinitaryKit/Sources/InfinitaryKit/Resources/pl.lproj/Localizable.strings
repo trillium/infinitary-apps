@@ -3467,6 +3467,7 @@
 "panelChangeIntegrationSettings" = "Ustawienia integracji";
 "panelChangeKeptJobCheck" = "Sprawdzenie zachowanego procesu";
 "panelChangeLanguage" = "Język";
+"panelChangeMagazineColumns" = "Two columns on wide cards";
 "panelChangeModelPins" = "Którego modelu używa każdy rodzaj zadania";
 "panelChangeModelUseWhen" = "When a model may be used";
 "panelChangeModelsCheck" = "Sprawdzenie nowych modeli";
@@ -5221,6 +5222,8 @@
 "settingsAppearanceHeading" = "Wygląd";
 "settingsAppearanceKeepMaximized" = "Utrzymuj karty zmaksymalizowane";
 "settingsAppearanceKeepMaximizedDescription" = "Po zmaksymalizowaniu karty każda karta pozostaje zmaksymalizowana, dopóki którejś nie przywrócisz.";
+"settingsAppearanceMagazineColumns" = "Two columns on wide cards";
+"settingsAppearanceMagazineColumnsDescription" = "A card you open to full size reads in two columns, with figures, tables and pictures crossing both.";
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";

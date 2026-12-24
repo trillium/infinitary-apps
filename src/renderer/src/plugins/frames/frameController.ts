@@ -277,6 +277,8 @@ export type FrameMountSpec = {
    * with the width as the document's `data-inf-maximized`.
    */
   maximized?: Maximized;
+  /** Two columns on a maximized prose body, and the reading area's height (`magazineColumnsHost.ts`). */
+  magazine?: FrameMagazine;
   /**
    * The box the card's chrome holds over the top right of the document, in
    * CSS pixels from its top and right edges (a merge card's risk chart,
@@ -430,8 +432,21 @@ const V = FRAME_BRIDGE_VERSION;
 /** How a maximized card's body lays out: a centered reading column, or a preview's own measure. */
 export type Maximized = "reading" | "preview";
 
-function widthMessage(width: CardWidth, maximized: Maximized | undefined): HostMessage {
-  return { fm: V, type: "width", width, ...(maximized ? { maximized } : {}) };
+/** What the width message adds for two columns: the switch, and the reading area's height in CSS pixels. */
+export type FrameMagazine = { columns: boolean; page: number };
+
+function widthMessage(
+  width: CardWidth,
+  maximized: Maximized | undefined,
+  magazine?: FrameMagazine,
+): HostMessage {
+  return {
+    fm: V,
+    type: "width",
+    width,
+    ...(maximized ? { maximized } : {}),
+    ...(maximized && magazine?.columns ? { columns: true, page: magazine.page } : {}),
+  };
 }
 
 const hostUpdates = new Set<(controller: FrameController) => void>();
@@ -631,9 +646,9 @@ export class FrameController {
   }
 
   /** Pushes a card's shown size; a document not yet born gets it on its `ready`. */
-  setWidth(width: CardWidth | undefined, maximized?: Maximized): void {
-    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized };
-    if (this.ready && width) this.port.post(widthMessage(width, maximized));
+  setWidth(width: CardWidth | undefined, maximized?: Maximized, magazine?: FrameMagazine): void {
+    this.spec = { ...this.spec, ...(width ? { width } : {}), maximized, magazine };
+    if (this.ready && width) this.port.post(widthMessage(width, maximized, magazine));
   }
 
   /** Pushes the chrome's box over the document; a document not yet born gets it on its `ready`. */
@@ -770,7 +785,8 @@ export class FrameController {
             ...(this.spec.form.readOnly ? { readOnly: true as const } : {}),
           });
         }
-        if (this.spec.width) this.port.post(widthMessage(this.spec.width, this.spec.maximized));
+        if (this.spec.width)
+          this.port.post(widthMessage(this.spec.width, this.spec.maximized, this.spec.magazine));
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });

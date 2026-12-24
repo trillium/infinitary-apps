@@ -362,6 +362,13 @@ export const appearanceSchema = z.strictObject({
    */
   zen: z.boolean().optional(),
   /**
+   * Whether a maximized card whose body reads as prose lays it out in two
+   * balanced columns (docs/renderer.md, "Two columns on maximized cards").
+   * Missing means on. The core keeps it in a row of its own, written only
+   * while off, so an older build never meets it.
+   */
+  magazineColumns: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

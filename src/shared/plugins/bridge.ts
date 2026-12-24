@@ -1042,6 +1042,9 @@ export type HostMessage =
       type: "width";
       width: CardWidth;
       maximized?: "reading" | "preview";
+      /** Two columns are on, and the height in CSS pixels of the area the card's body is read in (`FRAME_MAGAZINE_SCRIPT`). */
+      columns?: boolean;
+      page?: number;
     }
   /** The box the card's chrome holds over the document's top right, in CSS pixels. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "inset"; width: number; height: number }

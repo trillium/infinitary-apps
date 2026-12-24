@@ -87,6 +87,9 @@ export const NEXT_TAB_FOLLOWS_VIEW = contractChange("next-tab-follows-view");
 export const COMPUTER_LINKS = contractChange("computer-links");
 /** Zen mode's switch and a window's state in the look (`zen-mode.md`). */
 export const ZEN_MODE = contractChange("zen-mode");
+
+/** Two columns on wide maximized cards, in the look (`magazine-columns.md`). */
+export const MAGAZINE_COLUMNS = contractChange("magazine-columns");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** How tradeoff tables are drawn, in the look (`tradeoff-chart.md`). */

@@ -208,6 +208,7 @@ export function Button({
             {children}
           </span>
           <span
+            data-button-pending=""
             aria-hidden={!pending || undefined}
             style={{ gridArea: "1 / 1", visibility: pending ? "inherit" : "hidden" }}
           >

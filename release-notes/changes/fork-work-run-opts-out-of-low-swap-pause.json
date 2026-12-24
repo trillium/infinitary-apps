@@ -4,11 +4,13 @@
       "id": "fork-work-run-opts-out-of-low-swap-pause",
       "kind": "fix",
       "area": "devices",
-      "title": "A Mac's work service and first mate's run stay running when macOS runs out of swap",
-      "body": "When a Mac runs out of swap, macOS no longer pauses the work service or the first mate's run, so computers stay in reach instead of stopping until someone relaunches the app by hand.",
-      "noPicture": "No screen changes: the service keeps running instead of being paused.",
+      "title": "A Mac stays in reach when it runs out of memory",
+      "body": "When a Mac runs low on memory, macOS no longer pauses Infinitary's background work there, so that computer stays available instead of stopping until someone reopens the app.",
+      "noPicture": "No screen changes: the background work keeps running instead of being paused.",
       "noDocsSite": "No docs site page describes how macOS treats the app's background programs; the fix restores the behavior people already expect.",
-      "provenance": { "origin": "change" }
+      "provenance": {
+        "origin": "change"
+      }
     }
   ],
   "exclusions": []

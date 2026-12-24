@@ -1,8 +1,9 @@
-import type { Card, CardMessage } from "@shared/cards";
+import type { Card, CardMessage, PastCard } from "@shared/cards";
 import { endedLineOf } from "@shared/endedCard";
 import { SMALLEST_WINDOW } from "@shared/smallestWindow";
 import { describe, expect, it } from "vitest";
 import { centeredRailsWidth } from "../../cards/cardGeometry";
+import type { PastRead } from "../../cards/PastCard";
 import type { ShellLayout } from "../shellLayout";
 import { entryView, type PanelsBack, panelsBack, type ViewFacts } from "./entryView";
 
@@ -148,5 +149,31 @@ describe("a maximized card's thread before any message", () => {
     expect(entryView(crewCard("wide"), undefined, facts(1400), false).threadOpen).toBe(false);
     const asks = crewCard("wide", { author: "firstmate", taskId: undefined, replies: false });
     expect(view(1400, {}, asks).threadOpen).toBe(false);
+  });
+
+  it("leaves a past card, a task browser's request and a crew column to their own placement", () => {
+    const past: PastRead = {
+      state: "ready",
+      card: {
+        id: "card-costs",
+        author: "crewmate",
+        title: "What each model costs per turn", // i18n-exempt: not shown, test data
+        meta: "crewmate",
+        body: "<p>Large 0.61</p>",
+        actions: [],
+        messages: [],
+      } as unknown as PastCard,
+    };
+    const pastView = entryView(crewCard("wide"), past, facts(1400), true);
+    expect(pastView.sideThread).toBeUndefined();
+    expect(pastView.threadOpen).toBe(false);
+    const crew = entryView(
+      { ...crewCard("wide"), browserTaskId: "web-2" },
+      undefined,
+      facts(1400),
+      true,
+    );
+    expect(crew.sideThread).toBeUndefined();
+    expect(crew.crewColumn).toBe(true);
   });
 });

@@ -625,6 +625,7 @@ test("a maximized card whose body overflows by a few pixels stays inside the win
         .locator("[data-card-surface]")
         .evaluate((e) => e.getBoundingClientRect().toJSON());
       expect(within(approve, surface)).toEqual([]);
+      expect(within(approve, await windowBox(page))).toEqual([]);
     });
   } finally {
     await launched.close();
@@ -686,6 +687,15 @@ test("a maximized card opens its thread column before any message, and Collapse 
       await expect(field).toHaveValue("a draft that waits");
     });
 
+    await test.step("Collapse thread from its head, with no field focus, puts the caret in the foot field", async () => {
+      await entry.locator("[data-thread-collapse]").click();
+      await expect(footField).toHaveCount(1);
+      await expect(field).toBeFocused();
+      await pressWindowKey(app, "\\", ["meta"]);
+      await expect(slot).toBeVisible();
+      await expect(slot.locator("[data-card-reply] textarea")).toBeFocused();
+    });
+
     await test.step("a window under 1,192 px keeps the field at the foot", async () => {
       await resizeWindow(app, page, { width: 1100, height: 900 });
       await expect(slot).toHaveCount(0);
@@ -700,6 +710,6 @@ test("a maximized card opens its thread column before any message, and Collapse 
       await expect(footField).toHaveCount(1);
     });
   } finally {
-    await launched.app.close();
+    await launched.close();
   }
 });

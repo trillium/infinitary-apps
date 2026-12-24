@@ -1,4 +1,5 @@
 import { maximizedPlacement } from "../../cards/cardGeometry";
+import type { ShellLayout } from "../shellLayout";
 
 /**
  * The room a maximized card must keep beside its thread column for the
@@ -19,15 +20,21 @@ export function sideThreadFits(windowWidth: number, railsWidth: number): boolean
   return at.home === "beside" && at.card >= SIDE_THREAD_CARD_MIN;
 }
 
-/** What `sideThreadOpens` reads; the caller has ruled out a past card, a task browser's request and a crew column. */
+/**
+ * What `sideThreadOpens` reads. A task browser's request and a crew column
+ * never read its answer: `entryView` returns their placement first.
+ */
 export type SideThreadFacts = {
   /** Chat beside wide cards, in the look. */
   on: boolean;
   maximized: boolean;
   /** The card takes replies. */
   replyable: boolean;
-  windowWidth: number;
-  railsWidth: number;
+  /** A Chat-first card opens its own thread. */
+  chatFirst: boolean;
+  /** A past card's thread is read-only and always beside it. */
+  past: boolean;
+  layout: Pick<ShellLayout, "windowWidth" | "railsWidth">;
 };
 
 /**
@@ -40,6 +47,8 @@ export function sideThreadOpens(facts: SideThreadFacts): boolean {
     facts.on &&
     facts.maximized &&
     facts.replyable &&
-    sideThreadFits(facts.windowWidth, facts.railsWidth)
+    !facts.chatFirst &&
+    !facts.past &&
+    sideThreadFits(facts.layout.windowWidth, facts.layout.railsWidth)
   );
 }

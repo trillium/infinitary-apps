@@ -121,20 +121,14 @@ export function entryView(
     (facts.replyNotes?.[entry.id]?.length ?? 0) +
     (ended ? 1 : 0);
   const chatFirst = replyable && !pastCard && secretKeepFields(entry) !== undefined;
-  const { windowWidth, railsWidth } = facts.layout;
-  const request = facts.cards ? dockedCardOf(facts.cards, entry)?.card : undefined;
-  const sideThread =
-    !chatFirst &&
-    !pastCard &&
-    !request &&
-    !entry.browserTaskId &&
-    sideThreadOpens({
-      on: facts.chatBesideWideCards === true,
-      maximized,
-      replyable,
-      windowWidth,
-      railsWidth,
-    });
+  const sideThread = sideThreadOpens({
+    on: facts.chatBesideWideCards === true,
+    maximized,
+    replyable,
+    chatFirst,
+    past: pastCard !== undefined,
+    layout: facts.layout,
+  });
   // A thread is there once it has a message, on a Chat-first card once the
   // captain opened it, and on a maximized card with room beside it until he
   // collapses it.
@@ -151,6 +145,8 @@ export function entryView(
     width: openingCardWidth(pastCard?.width ?? entry.width, facts.defaultCardSize),
     dragged: facts.cardDrags[entry.id] ?? (entry.conversation ? CONVERSATION_WIDTH : undefined),
   };
+  const { windowWidth, railsWidth } = facts.layout;
+  const request = facts.cards ? dockedCardOf(facts.cards, entry)?.card : undefined;
   if (request || entry.browserTaskId) {
     const at = requestPlacement(
       windowWidth,

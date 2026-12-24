@@ -522,7 +522,7 @@ A card marked as taking no reply - the welcome - has no field and no Chat at all
 A card whose own field is masked - a secret's field - draws no reply field under it, so a reply is never typed beside a secret: Chat (or its key) opens the thread beside the card at once, even with no message yet, and the thread's field takes the caret (`EntryView.chatFirst`, the captain's choice on INF-6265).
 On the phone, such a card's face draws no reply field either: Chat at the leading edge of its choices turns the card to its thread, even with no message yet, with the caret in the thread's field, and the thread's foot leaves Save secret off, so it stays with its fields on the face.
 
-The first sent message opens the thread beside the card in ONE container (tweak 1): one surface, border, radius and shadow, a single `--line-2` hairline between the columns, the pair centred as one object.
+The first sent message opens the thread beside the card (a wide maximized card opens it before any message: `docs/renderer.md`, "Maximized cards") in ONE container (tweak 1): one surface, border, radius and shadow, a single `--line-2` hairline between the columns, the pair centred as one object.
 For card and thread sizing, stage width is the window minus twice the larger expanded rail, so one-sided panels never shift the pair.
 Thread `clamp(0.4 × stage, 288, 360)`, card `min(W, stage − 32 − thread)`, where W is the card's own width - 560 for a regular card, more for a wide or full one or one the captain dragged (`docs/card-authoring.md` "Card width").
 
@@ -545,7 +545,7 @@ A request card for the captain's help in a task's browser has a second place: be
 ### Collapsing the thread
 
 The captain folds an open thread back into its card (FI3-1130): the thread head's Collapse thread, ⌘\ or command search's "Show or hide the card's thread" (`cards.thread`, `docs/keyboard.md`).
-The shell's `closedThreadIds` holds the cards collapsed in this window, and `entryView` (`src/renderer/src/app/stage/entryView.ts`) draws such a card lone, its field above its buttons with the thread's latest line above it (`ThreadCue` in `CardThread.tsx`); a click or Enter on that line, or ⌘\ again, opens the thread (`openThread`).
+The shell's `closedThreadIds` holds the cards collapsed in this window, and `entryView` (`src/renderer/src/app/stage/entryView.ts`) draws such a card lone, its field above its buttons with the thread's latest line above it (`ThreadCue` in `CardThread.tsx`; an empty side thread draws no cue and its field takes the focus, `docs/renderer.md`, "Maximized cards"); a click or Enter on that line, or ⌘\ again, opens the thread (`openThread`).
 The draft, pictures and chips belong to the card's id in the shell, so they survive both moves, and so does the body's state.
 A focused field keeps the focus in its new place (`ReplyRow` carries it across the move); otherwise the card layer focuses what undoes the move, the latest line or the collapse, ringed when a key moved it.
 Collapsing gives up what folded the docks, so in a narrow window they come back, and the folded docks' edge tabs collapse the thread the same way.

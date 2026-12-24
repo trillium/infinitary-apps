@@ -21,10 +21,30 @@ describe("a maximized card's thread column before any message", () => {
   });
 
   it("needs the switch, a maximized card and a card that takes replies", () => {
-    const on = { on: true, maximized: true, replyable: true, windowWidth: 1400, railsWidth: 0 };
+    const on = {
+      on: true,
+      maximized: true,
+      replyable: true,
+      chatFirst: false,
+      past: false,
+      layout: { windowWidth: 1400, railsWidth: 0 },
+    };
     expect(sideThreadOpens(on)).toBe(true);
     expect(sideThreadOpens({ ...on, on: false })).toBe(false);
     expect(sideThreadOpens({ ...on, maximized: false })).toBe(false);
     expect(sideThreadOpens({ ...on, replyable: false })).toBe(false);
+  });
+
+  it("leaves a Chat-first card and a past card to their own threads", () => {
+    const on = {
+      on: true,
+      maximized: true,
+      replyable: true,
+      chatFirst: false,
+      past: false,
+      layout: { windowWidth: 1400, railsWidth: 0 },
+    };
+    expect(sideThreadOpens({ ...on, chatFirst: true })).toBe(false);
+    expect(sideThreadOpens({ ...on, past: true })).toBe(false);
   });
 });

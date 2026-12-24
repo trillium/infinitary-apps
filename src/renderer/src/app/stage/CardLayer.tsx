@@ -1032,16 +1032,22 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // Where focus goes once the thread has collapsed or opened (FI3-1130): the
   // control that undoes it, ringed when a key did it. Taken in the commit
   // that draws the control, and only once.
-  const threadFocus = useRef<{ cardId: string; to: "cue" | "collapse"; byKey: boolean } | null>(
-    null,
-  );
+  const threadFocus = useRef<{
+    cardId: string;
+    to: "cue" | "collapse" | "field";
+    byKey: boolean;
+  } | null>(null);
   useLayoutEffect(() => {
     const pending = threadFocus.current;
     if (!pending) return;
     threadFocus.current = null;
     const control = shellRef.current?.querySelector<HTMLElement>(
       `:scope > [data-stage-entry="shown"][data-stage-entry-id="${CSS.escape(pending.cardId)}"] ${
-        pending.to === "cue" ? "[data-thread-cue]" : "[data-thread-collapse]"
+        pending.to === "cue"
+          ? "[data-thread-cue]"
+          : pending.to === "field"
+            ? `[data-card-reply="${CSS.escape(pending.cardId)}"] textarea`
+            : "[data-thread-collapse]"
       }`,
     );
     if (!control) return;
@@ -1300,9 +1306,15 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       : focused instanceof HTMLTextAreaElement &&
         focused.closest(`[data-card-reply="${CSS.escape(cardId)}"]`) !== null;
     // A Chat-first card's thread opens to take a reply: its field takes the caret instead.
-    const replying = open && (view?.chatFirst === true || view?.sideThread === true);
-    threadFocus.current =
-      typing || replying ? null : { cardId, to: open ? "collapse" : "cue", byKey };
+    const replying = open && view?.chatFirst === true;
+    // An empty side thread draws no cue to fall back on, so its field takes focus in both moves.
+    threadFocus.current = typing
+      ? null
+      : view?.sideThread === true
+        ? { cardId, to: "field", byKey }
+        : replying
+          ? null
+          : { cardId, to: open ? "collapse" : "cue", byKey };
     if (browserColumn) setRequestColumn(request?.cardId ?? cardId, open ? "open" : "folded");
     else if (open) openThread(cardId);
     else closeThread(cardId);

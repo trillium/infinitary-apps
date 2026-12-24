@@ -16,7 +16,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
 import { CAPTAIN_COMMAND, CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
-import { asTheConnector, connectorNow } from "../askedFromTheCommand";
+import { asTheConnector, asTheCore, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
   type ConnectorHost,
@@ -181,9 +181,14 @@ export class Connector {
     });
   }
 
-  /** The core's own read of a resource, as the watch compares it: a refusal, such as a card that is gone, is what it reads now. */
+  /**
+   * The core's own read of a resource, as the watch compares it: a refusal,
+   * such as a card that is gone, is what it reads now. It reads as no one,
+   * since a watch round set going by a push during a service's press would
+   * otherwise mark the buttons that service's grants hold back.
+   */
   private readNow(uri: string): Promise<unknown> {
-    return this.tools.readResource(uri).catch((error: unknown) => {
+    return asTheCore(() => this.tools.readResource(uri)).catch((error: unknown) => {
       if (error instanceof ToolRefused) return { refused: error.message };
       throw error;
     });

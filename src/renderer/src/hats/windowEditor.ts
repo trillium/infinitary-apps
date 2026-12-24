@@ -29,7 +29,6 @@ import { pressControlAround } from "./doorPress";
 import { editAnyBox } from "./editBox";
 import { isEntryBox, isSecretBox } from "./emptyBoxes";
 import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } from "./frameActs";
-import { hatsView } from "./hatsState";
 import {
   annotateFrame,
   foldAtTarget,
@@ -38,6 +37,7 @@ import {
   referenceAtTarget,
   runOnTarget,
 } from "./hatActionMap";
+import { hatsView } from "./hatsState";
 import { type HatTarget, hatTarget } from "./hatTarget";
 import {
   edgeIn,

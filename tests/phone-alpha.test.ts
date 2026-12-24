@@ -1,8 +1,11 @@
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import {
   chmodSync,
+  closeSync,
+  constants,
   existsSync,
   mkdirSync,
+  openSync,
   readdirSync,
   readFileSync,
   realpathSync,
@@ -19,15 +22,24 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // app-facing builds nothing; only one build runs at a time; a phone out of reach gets its build later. Their second
 // ask, the same month: the name under the icon says the month, day, hour and minute of the build.
 // And from the owner's plan for the fork's releases, the same month: a record says which alpha is on the phone.
-// It runs here on a real scratch repository, with stand-ins for Xcode and for a phone that keeps what it is given.
+// And from the bug of Dec 23, 2026: a desktop build killed while signing left its keychain where Xcode looks, and Xcode
+// signed the alpha with that keychain's certificate, which the phone's profiles do not name.
+// It runs here on a real scratch repository, with stand-ins for Xcode, for the Mac's keychain search list and for a phone
+// that keeps what it is given.
 
 vi.setConfig({ testTimeout: 60_000 });
 
 const script = resolve("scripts/phone-alpha.ts");
 const MINUTE = 60_000;
 const LIBTAILSCALE = "scripts/build-phone-tailscale.sh";
+/** BSD open(2)'s shared lock, which the desktop's signing lease is taken with and node does not name. */
+const O_SHLOCK = 0x10;
+const LOGIN_KEYCHAIN = "/Users/test/Library/Keychains/login.keychain-db";
 
-/** xcodebuild notes the commit it built and makes an app that carries the build number and the name it was asked for. */
+/**
+ * xcodebuild notes the commit it built and makes an app that carries the build number and the name it was asked for. With
+ * the desktop's signing keychain on the search list it fails in the words Xcode 27.2 used.
+ */
 const XCODEBUILD = `
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -40,6 +52,10 @@ done
 git rev-parse HEAD >> "$WORLD/built"
 while [ -e "$WORLD/slow" ]; do sleep 0.05; done
 [ -e "$WORLD/broken" ] && { echo "Chat.swift:12:3: error: cannot find 'x' in scope"; exit 65; }
+grep -q infinitary-local "$INFINITARY_FAKE_SEARCH_LIST" && {
+  echo "error: Provisioning profile \\"iOS Team Provisioning Profile: *\\" doesn't include signing certificate \\"Apple Development: Created via API (ABCDE12345)\\"."
+  exit 65
+}
 app="$derived/Build/Products/Release-iphoneos/Infinitary.app"
 mkdir -p "$app"
 printf 'CFBundleIdentifier com.trillium.infinitary\\nCFBundleShortVersionString 0.8.20\\nCFBundleVersion %s\\nCFBundleDisplayName %s\\n' "$build" "$name" > "$app/Info.plist"`;
@@ -105,9 +121,17 @@ function world() {
   const appFolder = "home/Library/Application Support/infinitary/work/app";
   mkdirSync(at(appFolder), { recursive: true });
 
+  const signingKeychain = at("signing/infinitary-local.keychain-db");
+  mkdirSync(at("signing"));
+  write(at("search-list"), `${LOGIN_KEYCHAIN}\n`);
+
   const command = ["--root", at("job")];
   const env = {
     ...process.env,
+    INFINITARY_LOCAL_CODESIGN_DIR: at("signing"),
+    INFINITARY_SECURITY_BIN: resolve("tests/fixtures/local-codesign/security.sh"),
+    INFINITARY_FAKE_SECURITY_LOG: at("security.log"),
+    INFINITARY_FAKE_SEARCH_LIST: at("search-list"),
     WORLD: root,
     HOME: at("home"),
     PATH: `${at("bin")}:${process.env.PATH}`,
@@ -133,6 +157,14 @@ function world() {
     /** The name under the icon on the phone. */
     name: () => lines("name")[0],
     kept: () => readdirSync(at("job/builds")).sort(),
+    /** The keychains Xcode looks in. */
+    searchList: () => lines("search-list"),
+    /** A desktop build starts signing: its keychain joins the list, and it holds the signing lease until it is killed. */
+    desktopSigns: () => {
+      write(at("search-list"), `${LOGIN_KEYCHAIN}\n${signingKeychain}\n`);
+      const lease = openSync(at("signing/signing.lease"), constants.O_RDONLY | constants.O_CREAT | O_SHLOCK, 0o600);
+      return { killed: () => closeSync(lease) };
+    },
     /** The record of the alpha on the phone. */
     installRecord: () => {
       const file = at(`${appFolder}/.switch/phone-install.json`);
@@ -263,6 +295,27 @@ describe("the alpha's rebuild after a merge", () => {
     expect(await ended).toBe(0);
     expect(built()).toHaveLength(1);
   });
+
+  it.runIf(process.platform === "darwin")(
+    "builds nothing while a desktop build is signing, and takes off the keychain a killed one left",
+    () => {
+      const { run, built, phone, kept, searchList, desktopSigns } = world();
+      const desktop = desktopSigns();
+      const during = searchList();
+      expect(run("tick")).toMatchObject({
+        status: 0,
+        said: expect.stringContaining("A desktop build is signing"),
+      });
+      expect(built()).toEqual([]);
+      expect(searchList()).toEqual(during);
+
+      desktop.killed();
+      expect(run("tick").status).toBe(0);
+      expect(searchList()).toEqual([LOGIN_KEYCHAIN]);
+      expect(phone()).toBe(kept()[0]);
+      expect(built()).toHaveLength(1);
+    },
+  );
 
   it("tries a main that does not build three times, then waits for a change to the app or this script", () => {
     const { merge, run, built, phone, set, anHourPasses } = world();

@@ -22,6 +22,7 @@ import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { dropLocalKeychainFromSearchList, localCodesignPaths, parseKeychainSearchList, securityBin } from "./local-codesign.mjs";
 
 const MINUTE = 60_000;
 /** The fork owner's bound: at most one build an hour, counted from start to start, failed builds included. */
@@ -133,6 +134,20 @@ function run(program: string, args: readonly string[], { cwd, log, limit = 5 * M
   throw new Error(`${program} ${args[0]} failed (${how}). ${(errors.length ? errors : words.trim().split("\n")).slice(-4).join(" | ").slice(0, 1200)}`);
 }
 
+/**
+ * Whether a desktop build is signing right now. While one is, its keychain is on this Mac's keychain search list
+ * (docs/local-code-signing.md), and Xcode may sign with the certificate it holds, which the phone's profiles do not
+ * name. Xcode refuses a certificate named for it while it manages the profiles, so only the list decides.
+ * A desktop build killed while signing leaves its keychain on the list; that leftover is taken off here.
+ */
+function desktopIsSigning(): boolean {
+  const { keychain } = localCodesignPaths();
+  const listed = () => parseKeychainSearchList(run(securityBin(), ["list-keychains", "-d", "user"])).includes(keychain);
+  if (!listed()) return false;
+  dropLocalKeychainFromSearchList({ log: say, once: false });
+  return listed();
+}
+
 class Rebuild {
   private readonly root: string;
   private readonly source: string;
@@ -191,7 +206,8 @@ class Rebuild {
       ? { build: true, why: "Asked to build now." }
       : decide({ merges, lastStart: lastStart ? Date.parse(lastStart) : undefined, failed, now: Date.now() });
     say(choice.why);
-    if (choice.build) this.build(head, merges[0]?.commit ?? head);
+    if (choice.build && desktopIsSigning()) say("A desktop build is signing, and Xcode could take its certificate, so this look builds nothing.");
+    else if (choice.build) this.build(head, merges[0]?.commit ?? head);
     this.install();
   }
 

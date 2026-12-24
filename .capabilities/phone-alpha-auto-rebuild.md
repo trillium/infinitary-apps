@@ -7,7 +7,7 @@
 
 ## What
 
-`scripts/phone-alpha.ts` runs as a launchd job in the login session of a Mac the owner's iPhone is paired with. Every five minutes it brings its own checkout to the fork's main and, when a merge changed the phone app, builds the alpha (phone-alpha-variant.md), signs it with that Mac's Apple development identity and installs it over the alpha on the phone. Merges share a build, at most one an hour; one build runs at a time; a phone out of reach gets its build when it answers; the newest three builds are kept for going back; the name under the alpha's icon carries the build's month, day, hour and minute; `.switch/phone-install.json` in the Mac's Infinitary app folder records which alpha is on the phone. `docs/ios.md` ("The alpha rebuilds itself after a merge") holds the rules and the commands that start, stop and ask it.
+`scripts/phone-alpha.ts` runs as a launchd job in the login session of a Mac the owner's iPhone is paired with. Every five minutes it brings its own checkout to the fork's main and, when a merge changed the phone app, builds the alpha (phone-alpha-variant.md), signs it with that Mac's Apple development identity and installs it over the alpha on the phone. Merges share a build, at most one an hour; one build runs at a time; a phone out of reach gets its build when it answers; the newest three builds are kept for going back; the name under the alpha's icon carries the build's month, day, hour and minute; `.switch/phone-install.json` in the Mac's Infinitary app folder records which alpha is on the phone. It builds nothing while a desktop build is signing, and takes the desktop's signing keychain off the keychain search list when a killed desktop build left it there, because Xcode could sign with that keychain's certificate, which the phone's profiles do not name. `docs/ios.md` ("The alpha rebuilds itself after a merge") holds the rules and the commands that start, stop and ask it.
 
 ## Why
 
@@ -15,7 +15,7 @@ The fork's owner wants each merge that changes the phone app on their phone with
 
 ## Where it lives
 
-scripts/phone-alpha.ts, tests/phone-alpha.test.ts, docs/ios.md ("The alpha rebuilds itself after a merge"), docs/test-cohorts.md (one row).
+scripts/phone-alpha.ts, scripts/local-codesign.d.mts, tests/phone-alpha.test.ts, scripts/mac-unit-tests.ts (one row), docs/ios.md ("The alpha rebuilds itself after a merge"), docs/test-cohorts.md (one row).
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream main c24fdfca9 and v0.8.20 have no script that installs the phone app o
 
 ## For the merge
 
-Keep. Upstream has no equivalent. The build settings follow `scripts/release-phone.sh` and `scripts/build-phone-tailscale.sh`: an upstream change to how either links the Tailscale library changes the same settings here.
+Keep. Upstream has no equivalent. The build settings follow `scripts/release-phone.sh` and `scripts/build-phone-tailscale.sh`: an upstream change to how either links the Tailscale library changes the same settings here. The job also uses upstream's `scripts/local-codesign.mjs` as it stands (`dropLocalKeychainFromSearchList`, `localCodesignPaths`, `parseKeychainSearchList` and `securityBin`): an upstream rename of one is followed in scripts/phone-alpha.ts and scripts/local-codesign.d.mts.

@@ -13,7 +13,7 @@ During a call the call's row leaves with the message box, so `callCovered` count
 
 Swipe to decide's deck no longer shows the next two cards' edges above the shown card: they wait at 97% and 94% scale behind it, from its top, so the shown card stands where the row's card does.
 
-Both sit behind More room for cards (`PhoneCardsRoom`), a device switch under Settings → Appearance's layout switches and above Read cards aloud, on unless the person turns it off, as the fork ships every feature the captain asks for behind a setting turned on. Off, the bars stay and the deck's edges peek `peekPt` (8 pt) apart again.
+Both sit behind More room for cards (`PhoneCardsRoom`), a device switch under Settings → Appearance's layout switches and above Read cards aloud and Show a pin on each task, on unless the person turns it off, as the fork ships every feature the captain asks for behind a setting turned on. Off, the bars stay and the deck's edges peek `peekPt` (8 pt) apart again.
 
 ## Why
 
@@ -29,4 +29,4 @@ Upstream main c61f81d4b still declares `PhoneSwipeToDecide.peekPt` and offsets t
 
 ## For the merge
 
-Keep. Where upstream edits the composer's or pager's placement in PhoneWorkspace.swift or PhoneCards.swift, keep `phoneStandsBack(away)` on them and the `phone-composer-receded` identifier, which the journeys read, and keep `messageContext.barsAway` in `callCovered`, so a call's chip stands in while the message box is away. Where upstream edits the deck's offsets, keep them behind `peeks`, so the shown card stands at the row's top while More room for cards is on. Where upstream adds a switch to Settings → Appearance, keep More room for cards directly under the arrow-linked layout switches (Swipe to decide, Split at the fold, Move the message box for Apple Pencil) and above any switch that takes no arrow stops, such as Read cards aloud, so the down arrows the journeys press keep their stops.
+Keep. Where upstream edits the composer's or pager's placement in PhoneWorkspace.swift or PhoneCards.swift, keep `phoneStandsBack(away)` on them and the `phone-composer-receded` identifier, which the journeys read, and keep `messageContext.barsAway` in `callCovered`, so a call's chip stands in while the message box is away. Where upstream edits the deck's offsets, keep them behind `peeks`, so the shown card stands at the row's top while More room for cards is on. Where upstream adds a switch to Settings → Appearance, keep More room for cards directly under the arrow-linked layout switches (Swipe to decide, Split at the fold, Move the message box for Apple Pencil) and keep it as the `from` row of `arrowsReachRecordPin`, so the page's walk on to Read cards aloud and Show a pin on each task starts from it and the down arrows the journeys press keep their stops (the record pin journey presses one more for it).

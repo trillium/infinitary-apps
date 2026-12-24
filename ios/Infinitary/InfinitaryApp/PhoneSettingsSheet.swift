@@ -583,8 +583,7 @@ struct PhoneSettingsSheet: View {
             PhoneRecordPinRow(device: label, focused: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
-        .arrowsReachRecordPin(from: appearance.pencilSeen ? $pencilFocused : appearance.foldSeen ? $foldFocused : $swipeFocused,
-                              read: $readFocused, pin: $recordPinFocused)
+        .arrowsReachRecordPin(from: $roomFocused, read: $readFocused, pin: $recordPinFocused)
     }
 
     /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer
@@ -721,9 +720,9 @@ struct PhoneSettingsSheet: View {
 
     /// FORK-734: More room for cards is this device's own switch (`PhoneCardsRoom`), on by default under the fork's rule
     /// that a feature the captain asks for ships switched on, saved beside Theme and never sent to the computer. It sits
-    /// under Appearance's layout switches and above Read cards aloud, which takes no arrow stops, so the down arrows the
-    /// switches above it already take keep their stops. Tab, or the down arrow from the row above, reaches it; Return or
-    /// Space flips it, and the up arrow goes back to that row.
+    /// under Appearance's layout switches and ends their arrow walk, so the page's walk on to Read cards aloud and the
+    /// record pin starts from it. Tab, or the down arrow from the row above, reaches it; Return or Space flips it, and
+    /// the up arrow goes back to that row.
     private func cardsRoom(_ appearance: PhoneAppearance) -> some View {
         @Bindable var appearance = appearance
         return VStack(alignment: .leading, spacing: PhoneTheme.space2) {

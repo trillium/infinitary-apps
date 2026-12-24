@@ -645,7 +645,7 @@ Tab or the down arrow from the row above reaches it, Return or Space turns it, a
 The talk-compose part's iPad steps launch a simulator with `INFINITARY_PENCIL_SEEN`, read only by a simulator build beside `INFINITARY_ISOLATED_PHONE_TEST`, which saves that a Pencil was seen and answers that Pencil input is expected.
 Under those layout switches and above Read cards aloud, More room for cards (`PhoneCardsRoom`, FORK-734) is saved beside Theme and never sent to the computer.
 It starts on, as the fork ships a feature the captain asked for behind a setting turned on; off, Home's bars stay while a card scrolls ("Native shell and component ownership") and Swipe to decide's deck shows its card edges again ("Cards on the phone").
-Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row.
+Tab or the down arrow from the row above reaches it, Return or Space flips it, and the up arrow goes back to that row; the down arrow from it goes on to Read cards aloud and Show a pin on each task (`arrowsReachRecordPin`).
 The cards-swipe part drives it by keys and reads the deck's edges with it off, and the cards-top-bar part reads the bars staying with it off.
 The launch screen, which iOS draws before the app runs, keeps the device's own appearance.
 While Appearance is open the control holds focus and the left and right arrow keys move the choice, with no command of its own; an unseen shortcut under the sheet never hears an unmodified arrow.

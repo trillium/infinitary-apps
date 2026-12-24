@@ -302,7 +302,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Known-path copies start at once; attachment, explicit refresh and retirement wait for discovery and their pass, so a new task never walks all Claude project folders on the main thread.
     A crew task read looks the same way (`src/core/observe/transcriptSource.ts`): it checks the folders the client names after the worktree, its real path's included, and walks the project folders for a session under any other name once per session and account folder, after the read, so a task whose file is gone never walks them again.
     Beside it, `<id>.served.jsonl` stamps the contract (version, prompt, instructions, tools shas) and each prompt's acknowledged uuids (`docs/provenance-capture.md`).
-    A resume reads the client's own transcript; an id it has none for (the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays. One that never took a turn, with no app copy and no served prompt, starts under its own id, with no note and no restart message.
+    A resume reads the client's own transcript; an id it has none for (the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    One that never took a turn, with no app copy and no served prompt, starts under its own id, with no note and no restart message.
     A crewmate's session that opens under another id than the one it was asked to resume, with no renewal to say why, is carried as one that could not be reopened (`CrewSessions.openCrewmate`).
     The Settings purge removes that copy with the rest of the first mate's transcripts (`docs/task-retention.md`); the client's own file is not the app's to delete.
   - **Not the SDK's session store.**

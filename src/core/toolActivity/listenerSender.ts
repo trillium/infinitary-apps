@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { homedir, hostname } from "node:os";
 import { join } from "node:path";
+import { postOtlpHttp } from "../claude/claudeReporting";
 import { toolCallBodies } from "./listenerFormat";
 import { onToolActivity, onToolActivitySwitch, type ToolActivityEvent } from "./toolActivity";
 
@@ -26,12 +27,17 @@ const REQUEST_MS = 5_000;
 const RETRY_MS = [30_000, 60_000, 120_000, 240_000, 300_000];
 
 export type ListenerSenderOptions = {
+  /**
+   * Whether this run is a packaged home. A development run, a test and a
+   * journey start the core too, and none of them may post to the fleet's real
+   * listener with its real token, so only a packaged app sends.
+   */
+  packaged: boolean;
   /** Whether this computer may send over the network (the organization's policy). */
   allowed(): boolean;
   url?: string;
   tokenFile?: string;
   computer?: string;
-  fetch?: typeof fetch;
   /** Replaces the timers' waits; tests only. */
   batchMs?: number;
   retryMs?: readonly number[];
@@ -54,63 +60,77 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
   const url = options.url ?? settings.url;
   const tokenFile = options.tokenFile ?? settings.tokenFile;
   const computer = options.computer ?? hostname();
-  const send = options.fetch ?? fetch;
   const batchMs = options.batchMs ?? BATCH_MS;
   const retry = options.retryMs ?? RETRY_MS;
+
   let queue: ToolActivityEvent[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let failures = 0;
   let sending = false;
   let stopped = false;
+  // Counts the switch's turns off: a batch that began before one is dropped, not sent.
+  let generation = 0;
 
-  const arm = (wait: number) => {
-    if (timer || stopped) return;
+  const wait = () =>
+    failures === 0 ? batchMs : (retry[Math.min(failures, retry.length) - 1] ?? batchMs);
+
+  const arm = () => {
+    if (timer || stopped || sending) return;
     timer = setTimeout(() => {
       timer = undefined;
       void flush();
-    }, wait);
+    }, wait());
     timer.unref?.();
   };
+
+  async function deliver(batch: ToolActivityEvent[]): Promise<boolean> {
+    // Read for each request: the installer may put the file down after the app started.
+    const token = (await readFile(tokenFile, "utf8").catch(() => "")).trim();
+    // With no token the listener would refuse every request, so nothing waits for one.
+    if (!token || !options.allowed()) return true;
+    const answer = await postOtlpHttp(
+      url,
+      undefined,
+      Buffer.from(JSON.stringify(toolCallBodies(batch, computer).logs)),
+      "application/json",
+      { authorization: `Bearer ${token}` },
+      REQUEST_MS,
+    );
+    return answer.status >= 200 && answer.status < 300;
+  }
 
   async function flush(): Promise<void> {
     if (sending || stopped || queue.length === 0) return;
     sending = true;
+    const began = generation;
     const batch = queue.splice(0, BATCH_MAX);
+    let delivered = false;
     try {
-      // Read for each request: the installer may put the file down after the app started.
-      const token = (await readFile(tokenFile, "utf8").catch(() => "")).trim();
-      // With no token the listener would refuse every request, so nothing waits for one.
-      if (!token || !options.allowed()) {
-        queue = [];
-        return;
-      }
-      const response = await send(url, {
-        method: "POST",
-        headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-        body: JSON.stringify(toolCallBodies(batch, computer).logs),
-        signal: AbortSignal.timeout(REQUEST_MS),
-      });
-      if (!response.ok) throw new Error(`listener answered ${response.status}`);
-      failures = 0;
+      delivered = await deliver(batch);
     } catch {
-      // The listener being away is the feed's own business: keep the newest and try later.
+      // Whatever went wrong is the feed's own business, never a call's.
+    }
+    sending = false;
+    if (delivered) failures = 0;
+    else if (began === generation && !stopped) {
+      // The listener is away: keep the newest and try again later.
       queue = [...batch, ...queue].slice(-QUEUE_MAX);
       failures += 1;
-    } finally {
-      sending = false;
-      if (!stopped && queue.length > 0)
-        arm(failures === 0 ? batchMs : (retry[Math.min(failures, retry.length) - 1] ?? batchMs));
     }
+    if (queue.length > 0) arm();
   }
 
   const stopHearing = onToolActivity((event) => {
     queue.push(event);
     if (queue.length > QUEUE_MAX) queue = queue.slice(-QUEUE_MAX);
-    if (failures === 0) arm(batchMs);
+    arm();
   });
   // Off forgets what the feed kept, so what waited to leave goes too.
   const stopSwitch = onToolActivitySwitch((on) => {
-    if (!on) queue = [];
+    if (on) return;
+    generation += 1;
+    queue = [];
+    failures = 0;
   });
   return () => {
     stopped = true;

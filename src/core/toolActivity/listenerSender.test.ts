@@ -3,8 +3,9 @@ import { createServer, type IncomingMessage, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { BoundTool } from "../session/tools";
 import { startListenerSender } from "./listenerSender";
-import { recordToolActivity, setToolActivity } from "./toolActivity";
+import { recordToolActivity, setToolActivity, watchTools } from "./toolActivity";
 
 // SIDE-3's fork-tool-calls-to-listener part: each recorded call reaches the
 // listener as an infinitary.tool.call OTLP log record, keys hidden.
@@ -53,6 +54,7 @@ afterEach(async () => {
 function start(overrides: Partial<Parameters<typeof startListenerSender>[0]> = {}) {
   stop = startListenerSender({
     allowed: () => true,
+    packaged: true,
     url,
     tokenFile,
     computer: "mini1",
@@ -143,15 +145,50 @@ describe("the listener sender", () => {
     expect(sent).not.toContain(TOKEN);
   });
 
-  it("keeps the call's answer and tries again when the listener refuses", async () => {
+  it("answers the call as before and asks again when the listener refuses", async () => {
     status = 401;
     start();
-    call();
+    const [tool] = watchTools(
+      [
+        {
+          name: "report",
+          label: "report",
+          description: "",
+          parameters: {},
+          run: async () => ({ text: "3 tasks" }),
+        } as unknown as BoundTool,
+      ],
+      "firstmate",
+    );
+    const output = await tool.run({}, undefined);
+    expect(output.text).toBe("3 tasks");
     await until(() => hits.length >= 1);
     status = 200;
     await until(() => hits.length >= 2);
     expect(hits.length).toBeGreaterThanOrEqual(2);
     expect(hits.at(-1)?.auth).toBe(`Bearer ${TOKEN}`);
+    expect(attributesOf(hits.at(-1) as Hit)).toMatchObject({ tool_name: "report" });
+  });
+
+  it("keeps sending later calls after a failed send and a missing token", async () => {
+    status = 503;
+    start();
+    call({ returned: "first" });
+    await until(() => hits.length >= 1);
+    status = 200;
+    rmSync(tokenFile);
+    await new Promise((r) => setTimeout(r, 80));
+    writeFileSync(tokenFile, TOKEN, { mode: 0o600 });
+    call({ returned: "later" });
+    await until(() => JSON.stringify(hits).includes("later"));
+    expect(JSON.stringify(hits.at(-1)?.body)).toContain("later");
+  });
+
+  it("sends nothing in a run that is not a packaged home", async () => {
+    start({ packaged: false });
+    call();
+    await new Promise((r) => setTimeout(r, 150));
+    expect(hits).toHaveLength(0);
   });
 
   it("holds no more than the newest 200 calls for a listener that is away", async () => {
@@ -177,6 +214,16 @@ describe("the listener sender", () => {
     start({ allowed: () => false });
     call();
     await new Promise((r) => setTimeout(r, 150));
+    expect(hits).toHaveLength(0);
+  });
+
+  it("drops a batch whose token read began before the setting went off", async () => {
+    start({ batchMs: 5 });
+    call();
+    // The timer fires and the batch is taken; the switch goes off before the request goes.
+    await new Promise((r) => setTimeout(r, 5));
+    setToolActivity(false);
+    await new Promise((r) => setTimeout(r, 250));
     expect(hits).toHaveLength(0);
   });
 

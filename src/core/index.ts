@@ -337,6 +337,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // Each tool call and command shows on the live feed while its setting is on (docs/tool-activity.md).
   const stopToolActivity = startToolActivity(services);
   const stopToolListener = startListenerSender({
+    packaged: host.app.packaged,
     allowed: () => someRemoteAllowed(services.policy.current().effective, NETWORK_KINDS),
   });
   const answer = createCoreDispatcher({

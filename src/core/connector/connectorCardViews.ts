@@ -30,8 +30,10 @@ export function versionOf(card: Card): string {
   return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
 }
 
+// i18n-exempt: served to a connected program, which stays English
 export function readVersion(raw: string): { offerId?: string; lifecycleId?: string } {
   const at = raw.indexOf("/");
+  // i18n-exempt: served to a connected program, which stays English
   if (at < 0 || raw.indexOf("/", at + 1) >= 0)
     throw new ToolRefused(`version is the one card or cards printed, not ${raw}`);
   const offerId = raw.slice(0, at);
@@ -136,10 +138,12 @@ export function numbered(question: QuestionReading): string {
 }
 
 /** What a chat shows for one card: its title, buttons by number and its questions. */
+// i18n-exempt: served to a connected program, which stays English
 export function cardLine(tag: string, card: Card): string {
   const buttons = (card.actions ?? []).map((one, index) => `${index + 1} ${one.label}`).join(" · ");
   const questions = askedOf(card.body)
     .map((one) => `${one.name}${one.options.length > 0 ? `: ${numbered(one)}` : ""}`)
     .join("; ");
+  // i18n-exempt: served to a connected program, which stays English
   return `${tag} ${card.title}\n${cutText(plainWords(card.body), 600)}${buttons ? `\nButtons: ${buttons}` : ""}${questions ? `\nQuestions: ${questions}` : ""}`;
 }

@@ -2,6 +2,7 @@ import { CONSENT_KINDS, type ConsentKind } from "@shared/connector";
 import type { Allowed } from "./connectorTools";
 
 /** Each consent kind in a few words, for the program reading choose's description. */
+// i18n-exempt: served to a connected program, which stays English
 export const CONSENT_GLOSS: Record<ConsentKind, string> = {
   merge: "merge (a Merge)",
   discard: "discard (dropping a change unmerged)",
@@ -25,26 +26,32 @@ export const CONSENT_GLOSS: Record<ConsentKind, string> = {
 };
 
 /** Who lets a program do more, said where a refusal or a description names what it lacks. */
+// i18n-exempt: served to a connected program, which stays English
 export const WHO_ALLOWS = "only the captain, or a program the captain made an admin, can allow it";
 
 /** Why a program not allowed to answer has no choose, said where it reads a card. */
+// i18n-exempt: served to a connected program, which stays English
 export const NOT_ANSWERING = `This program may not press a card's buttons or answer its questions: the captain did not allow it to answer cards, so choose, done and close_card are not served, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** Why a program not allowed to answer sends a reply's words without answers, said on reply. */
+// i18n-exempt: served to a connected program, which stays English
 export const NOT_ANSWERING_IN_REPLY = `This program may not send answers with a reply: giving a card's questions answers is answering cards, which the captain did not allow it, and ${WHO_ALLOWS}, in Infinitary's Settings, Integrations.`;
 
 /** The buttons a program cannot press and why, from the grants the captain gave it. */
 export function heldBack(allowed: Allowed): string {
   const held = CONSENT_KINDS.filter((kind) => allowed.grants.includes(kind));
   const lacked = CONSENT_KINDS.filter((kind) => !allowed.grants.includes(kind));
+  // i18n-exempt: served to a connected program, which stays English
   const unless = allowed.grants.includes("connector")
     ? ", unless this program, as an admin, gives itself that consent with allow_program first"
     : "";
+  // i18n-exempt: served to a connected program, which stays English
   const refused = allowed.limited
     ? "is refused and nothing runs: a program limited to one project holds no consent until the captain lifts the limit in Settings, Integrations"
     : allowed.asks === false
       ? `is refused, nothing runs, and the pick waits in Settings, Integrations, where the captain clicks it or ticks that consent for this program${unless}`
       : `is refused and nothing runs, but pressing it asks the captain on a card (once for each button) and keeps the pick in Settings, Integrations; press again once they allow it${unless}`;
+  // i18n-exempt: served to a connected program, which stays English
   return [
     `A button that needs a consent is pressed only on its grant, and card and cards mark it needs_grant with each grant this program lacks for it. This program holds ${held.length > 0 ? held.join(", ") : "none"}${
       lacked.length > 0

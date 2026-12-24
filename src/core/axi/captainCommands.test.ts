@@ -1039,6 +1039,12 @@ describe("infinitary-axi", () => {
         `printf '%s\\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | ${INFINITARY_COMMAND} mcp --as crew-probe`,
       );
       expect(line.stdout).toContain(crewChangeRefused("A connected service's line"));
+      // The listen reads a connected service's resources with its grants, so it is refused as the line is.
+      const listen = await inTheCrewsShell(
+        `${INFINITARY_COMMAND} mcp-listen crew-probe --session 0123456789abcdef0123456789abcdef`,
+      );
+      expect(listen.exitCode).toBe(1);
+      expect(listen.stdout).toContain(crewChangeRefused("A connected service's listen"));
 
       // What the command never reaches stays out of the crew's reach and list too.
       const never = [

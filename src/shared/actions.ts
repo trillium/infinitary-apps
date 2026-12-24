@@ -245,7 +245,6 @@ const actionLines = {
   ...modelPinLines,
   ...wordsActLines,
   ...toolActivityLines,
-  ...earlyResetLines,
   ...cardPressLines,
   "project-setup": {
     area: "projects",
@@ -1384,6 +1383,7 @@ const actionLines = {
     done: (v) => `new projects now go in ${v.path}`,
   },
   ...batchLines,
+  ...earlyResetLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",

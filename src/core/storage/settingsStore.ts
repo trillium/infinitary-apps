@@ -1538,6 +1538,15 @@ export class SettingsStore {
     this.set("task-cost-limit", costLimitSchema.parse(limit));
   }
 
+  /** Whether a limit a newer reading shows has reset restarts the work it stopped (`earlyResets`): default on. */
+  getEarlyReset(): boolean {
+    return this.get("early-reset") !== false;
+  }
+
+  setEarlyReset(enabled: boolean): void {
+    this.set("early-reset", enabled);
+  }
+
   /**
    * The check of existing tasks under way (docs/task-tags.md, "Checking
    * existing tasks"), kept so a restart resumes it; null once it ends or
@@ -1584,15 +1593,6 @@ export class SettingsStore {
 
   setToolActivity(enabled: boolean): void {
     this.set("tool-activity", enabled);
-  }
-
-  /** Whether a limit a newer reading shows has reset restarts the work it stopped (`earlyResets`): default on. */
-  getEarlyReset(): boolean {
-    return this.get("early-reset") !== false;
-  }
-
-  setEarlyReset(enabled: boolean): void {
-    this.set("early-reset", enabled);
   }
 
   /** Notifications when the window is not front (P2): default on. */

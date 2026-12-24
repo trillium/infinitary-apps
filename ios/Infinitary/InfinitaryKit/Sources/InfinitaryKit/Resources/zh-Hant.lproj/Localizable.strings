@@ -4122,6 +4122,8 @@
 "phoneSceneWaitingBatchCheck" = "正在等待批次檢查";
 "phoneSceneWaitingChecks" = "正在等待檢查";
 "phoneSceneWorking" = "工作中";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "每個都會直接存入機密，之後不再顯示。大副和船員只拿到名稱，拿不到值，每次使用仍會詢問你。";
 "phoneSecretsAskNoteOne" = "它會直接存入機密，之後不再顯示。大副和船員只拿到它的名稱，拿不到值，每次使用仍會詢問你。";
 "phoneSecretsAskPlace" = "位置：%1$@";

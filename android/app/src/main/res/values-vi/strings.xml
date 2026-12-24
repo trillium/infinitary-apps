@@ -4579,6 +4579,8 @@
     <string name="phoneSceneWaitingBatchCheck">Đang chờ kiểm tra lô</string>
     <string name="phoneSceneWaitingChecks">Đang chờ các kiểm tra</string>
     <string name="phoneSceneWorking">Đang làm</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Mỗi giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.</string>
     <string name="phoneSecretsAskNoteOne">Giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.</string>
     <string name="phoneSecretsAskPlace">Nơi lưu: %1$s</string>

@@ -127,6 +127,11 @@ struct PhoneCards<Content: View>: View {
         .onChange(of: deck.menuOpen) { old, open in
             if old && !open && deck.menuCardID != nil { dismissDeckMenu(glideBack: true) }
         }
+        // Typed secrets last only while their card is the one shown.
+        .onChange(of: card?.id) { _, shown in
+            guard let shown else { return }
+            for id in Array(sides.keys) where id != shown { sides[id]?.secrets = [:] }
+        }
         .onChange(of: card.map { $0.isPast ? PhoneMessageContext.Card.past($0.id) : .current($0.id) }, initial: true) { _, shown in
             // A panel's card is this phone's own: the computer hears no card it does not hold.
             messageContext.card = card?.panelEntryID == nil ? shown : nil
@@ -176,7 +181,7 @@ struct PhoneCards<Content: View>: View {
             heldIDs = Set(session.openStack.map(\.id)).subtracting(ids)
             if !moving && swipedFrom == nil { bodies.keep(only: ids.isEmpty ? [] : keptCards); bodies.setAside(except: card) }
             sides = sides.filter { ids.contains($0.key) || $0.key == past?.id }; fieldPhotos = fieldPhotos.filter { ids.contains($0.key) || !$0.value.isEmpty }
-            if let past, ids.contains(past.id) { self.past = nil }
+            if let past, ids.contains(past.id) { self.past = nil } else if let past { sides[past.id]?.secrets = [:] }
             reconcileDeckStack()
         }
         // A card that arrives while the focus holds it stirs nothing here, and is kept among the held ones.
@@ -798,6 +803,12 @@ struct PhoneCardSide: Equatable {
     var readCount: Int?
     var faceOffer: String?
     var refused: String?
+    /// What became of a chosen file's original, kept here so it outlasts the card raised again with the file's values.
+    var fileNote: String?
+    /// What is typed into an ask's masked fields, by `Field.held`, in memory only. Held here because the pane and its
+    /// fields are drawn again when the card is raised again or relays out; gone once saved, once the ask no longer takes
+    /// it, when another card is shown or the card goes.
+    var secrets: [String: String] = [:]
 }
 
 struct PhoneCardPane: View {
@@ -823,9 +834,13 @@ struct PhoneCardPane: View {
     let onTask: (String) -> Void
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
-    /// INF-4239 piece 4: what is typed into an ask's masked fields, by field; emptied once kept or the card goes.
-    @State var secretValues: [String: String] = [:]
+    var secretValues: [String: String] {
+        get { side.secrets }
+        nonmutating set { side.secrets = newValue }
+    }
     @FocusState var secretFocus: String?
+    /// The system document picker for an ask's Choose file.
+    @State var choosingSecretFile = false
     /// A bring card's ticks, by its Bring button's pass, and the row under the keyboard's ring (`PhoneCardBring.swift`).
     @State var bringTicked: [String: Set<String>] = [:]
     @State var bringRing: String?

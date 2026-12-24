@@ -4122,6 +4122,8 @@
 "phoneSceneWaitingBatchCheck" = "في انتظار فحص الدفعة";
 "phoneSceneWaitingChecks" = "في انتظار الفحوصات";
 "phoneSceneWorking" = "يعمل";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "يذهب كلٌّ منها مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على أسمائها، لا على قيمها أبدًا، وكل استخدام يسألك كما من قبل.";
 "phoneSecretsAskNoteOne" = "يذهب مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على اسمه، لا على قيمته أبدًا، وكل استخدام يسألك كما من قبل.";
 "phoneSecretsAskPlace" = "المكان: %1$@";

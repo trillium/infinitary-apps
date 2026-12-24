@@ -5027,6 +5027,8 @@
     <string name="phoneSceneWaitingBatchCheck">Czeka na kontrolę pakietu</string>
     <string name="phoneSceneWaitingChecks">Czeka na kontrole</string>
     <string name="phoneSceneWorking">Pracuje</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Każdy trafia prosto do Sekretów i nigdy więcej nie jest pokazywany. Twój pierwszy oficer i załoga dostają ich nazwy, nigdy wartości, a każde użycie i tak wymaga twojej zgody.</string>
     <string name="phoneSecretsAskNoteOne">Trafia prosto do Sekretów i nigdy więcej nie jest pokazywany. Twój pierwszy oficer i załoga dostają jego nazwę, nigdy wartość, a każde użycie i tak wymaga twojej zgody.</string>
     <string name="phoneSecretsAskPlace">Miejsce: %1$s</string>

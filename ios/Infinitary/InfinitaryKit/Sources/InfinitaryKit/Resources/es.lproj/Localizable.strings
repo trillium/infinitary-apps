@@ -4122,6 +4122,8 @@
 "phoneSceneWaitingBatchCheck" = "Esperando la comprobación del lote";
 "phoneSceneWaitingChecks" = "Esperando las comprobaciones";
 "phoneSceneWorking" = "Trabajando";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Cada uno va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben sus nombres, nunca los valores, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskNoteOne" = "Va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben su nombre, nunca el valor, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskPlace" = "Lugar: %1$@";

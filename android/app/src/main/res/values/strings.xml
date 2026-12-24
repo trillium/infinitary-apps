@@ -4729,6 +4729,8 @@
     <string name="phoneSceneWaitingBatchCheck">Waiting for the batch check</string>
     <string name="phoneSceneWaitingChecks">Waiting for checks</string>
     <string name="phoneSceneWorking">Working</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Each goes straight into Secrets and is never shown again. Your first mate and crew get their names, never the values, and each use still asks you.</string>
     <string name="phoneSecretsAskNoteOne">It goes straight into Secrets and is never shown again. Your first mate and crew get its name, never the value, and each use still asks you.</string>
     <string name="phoneSecretsAskPlace">Place: %1$s</string>

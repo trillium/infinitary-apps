@@ -4122,6 +4122,8 @@
 "phoneSceneWaitingBatchCheck" = "En attente de la vérification groupée";
 "phoneSceneWaitingChecks" = "En attente des vérifications";
 "phoneSceneWorking" = "Au travail";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Chacun va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent leurs noms, jamais leurs valeurs, et chaque utilisation vous est encore demandée.";
 "phoneSecretsAskNoteOne" = "Il va directement dans Secrets et n’est plus jamais affiché. Votre second et votre équipage reçoivent son nom, jamais sa valeur, et chaque utilisation vous est encore demandée.";
 "phoneSecretsAskPlace" = "Emplacement : %1$@";

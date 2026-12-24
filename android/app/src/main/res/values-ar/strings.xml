@@ -5329,6 +5329,8 @@
     <string name="phoneSceneWaitingBatchCheck">في انتظار فحص الدفعة</string>
     <string name="phoneSceneWaitingChecks">في انتظار الفحوصات</string>
     <string name="phoneSceneWorking">يعمل</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">يذهب كلٌّ منها مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على أسمائها، لا على قيمها أبدًا، وكل استخدام يسألك كما من قبل.</string>
     <string name="phoneSecretsAskNoteOne">يذهب مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على اسمه، لا على قيمته أبدًا، وكل استخدام يسألك كما من قبل.</string>
     <string name="phoneSecretsAskPlace">المكان: %1$s</string>

@@ -362,6 +362,54 @@ test("crown, center and bottom put a word of a long paragraph at the top, middle
 });
 
 /**
+ * Intent (FORK-909, the same words, and docs/talon-door.md: crown, center and bottom put the word at the top,
+ * middle or bottom of the page's own list): a word low in a tall text box goes there itself, not the box.
+ * The box's rows are 20px of 16px type, so a row's edge sits at most 2px from its word's.
+ */
+test("crown, center and bottom put a word low in a tall text box, not the box, at the top, middle and bottom of the page's list", async () => {
+  const rows = Array.from({ length: 20 }, (_, n) => (n === 12 ? "jury" : `row${n}`));
+  const host = await mounted(
+    `<div id="list" style="height:300px;overflow:auto;--space-6:32px"><div style="height:400px">space</div><textarea id="box" style="display:block;border:0;padding:0;font:16px/20px monospace;height:400px;width:200px;resize:none">${rows.join("\n")}</textarea><div style="height:900px">more</div></div>`,
+    "",
+  );
+  // The box's top at the list's top, so its row 12 shows at 240px down the list.
+  await inFrame(() => {
+    (document.getElementById("list") as HTMLElement).scrollTop = 400;
+  }, null);
+  const lines = await read(host, 1);
+  const at = lines.findIndex((line) => line.field !== 0 && line.text === "jury");
+  expect(at).toBeGreaterThanOrEqual(0);
+  /** Row 12's top, middle and bottom, and the list's top, in the page's pixels. */
+  const measure = () =>
+    inFrame(() => {
+      const box = document.getElementById("box") as HTMLTextAreaElement;
+      const list = document.getElementById("list") as HTMLElement;
+      const top = box.getBoundingClientRect().top + 12 * 20 - box.scrollTop;
+      return {
+        top,
+        middle: top + 10,
+        bottom: top + 20,
+        list: list.getBoundingClientRect().top + list.clientTop,
+        page: window.scrollY,
+      };
+    }, null);
+  const before = await measure();
+  expect(before.top - before.list).toBe(240);
+  for (const [block, edge, place, near] of [
+    ["start", "top", 32, 2],
+    ["center", "middle", 150, 1],
+    ["end", "bottom", 300 - 32, 2],
+  ] as const) {
+    expect(
+      await act(host, 1, { act: "scroll", line: at, from: 0, to: 4, word: "jury", block }),
+    ).toBe("done");
+    const after = await measure();
+    expect(Math.abs(after[edge] - (after.list + place))).toBeLessThanOrEqual(near);
+    expect(after.page).toBe(0);
+  }
+});
+
+/**
  * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position"): a read says
  * where the page's cursor is, as a line and a place in it: the caret of its focused text box, or the end
  * its selection was made toward; none while a secret box holds focus.

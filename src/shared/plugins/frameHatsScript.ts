@@ -585,7 +585,8 @@ export const FRAME_HATS_SCRIPT = `
       var target = line.field || (first && first.element);
       if (!target) { reply("moved"); return; }
       var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : null;
-      var rects = line.field ? [] : hatsBoxes(line, from, to, new Map(), document.createRange());
+      var mirrors = new Map(), rects = hatsBoxes(line, from, to, mirrors, document.createRange());
+      mirrors.forEach(function (mirror) { mirror.remove(); });
       var box = target.getBoundingClientRect(), top = box.top, bottom = box.bottom;
       if (rects.length) {
         top = Math.min.apply(null, rects.map(function (rect) { return rect[1]; }));

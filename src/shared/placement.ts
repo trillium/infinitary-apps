@@ -370,6 +370,12 @@ export function placementUseWhenWait(
   return { kind: "model", words: englishOf(fact), said: fact };
 }
 /**
+ * A task some of whose accounts their Use when rules skip while every other
+ * has its allowance spent (docs/use-when.md, "When nothing is allowed"): it
+ * names no moment, since either a rule or a reset can end it.
+ */
+export const USE_WHEN_SPENT_WAIT = waitSaid("model", saidPart("placeUseWhenWaitSpent"));
+/**
  * A task that only a sign-in a cut-off withholds on this computer would
  * serve (docs/helper.md, "Runs on"): it waits, as a task for another
  * computer waits for that computer's own sign-in, and starts by itself once

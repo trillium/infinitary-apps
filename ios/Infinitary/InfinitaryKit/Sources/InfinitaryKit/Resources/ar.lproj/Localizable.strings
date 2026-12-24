@@ -4435,6 +4435,7 @@
 "placeUseWhenWaitModelsLater" = "في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.";
 "placeUseWhenWaitModelsOpen" = "في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.";
 "placeUseWhenWaitOpen" = "في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "وصول %1$@";
 "planNeedPartApproved" = "الموافقة على دمج الجزء %1$@";
 "planNeedPartDone" = "اكتمال الجزء %1$@";

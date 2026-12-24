@@ -4598,6 +4598,7 @@ placeUseWhenWaitModelsDays	count,time	count
 placeUseWhenWaitModelsLater		
 placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
+placeUseWhenWaitSpent		
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	

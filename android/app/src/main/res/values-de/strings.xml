@@ -5094,6 +5094,7 @@
     <string name="placeUseWhenWaitModelsLater">Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.</string>
     <string name="placeUseWhenWaitModelsOpen">Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
     <string name="placeUseWhenWaitOpen">Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$s da ist</string>
     <string name="planNeedPartApproved">Teil %1$s zum Zusammenführen freigegeben ist</string>
     <string name="planNeedPartDone">Teil %1$s fertig ist</string>

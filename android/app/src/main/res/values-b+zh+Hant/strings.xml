@@ -4931,6 +4931,7 @@
     <string name="placeUseWhenWaitModelsLater">等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。</string>
     <string name="placeUseWhenWaitModelsOpen">等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。</string>
     <string name="placeUseWhenWaitOpen">等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$s到來</string>
     <string name="planNeedPartApproved">第 %1$s 部分獲准合併</string>
     <string name="planNeedPartDone">第 %1$s 部分完成</string>

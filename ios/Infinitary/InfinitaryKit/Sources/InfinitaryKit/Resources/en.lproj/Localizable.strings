@@ -4435,6 +4435,7 @@
 "placeUseWhenWaitModelsLater" = "Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
 "placeUseWhenWaitModelsOpen" = "Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitOpen" = "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@ arrives";
 "planNeedPartApproved" = "part %1$@ is approved to merge";
 "planNeedPartDone" = "part %1$@ is done";

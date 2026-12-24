@@ -1,0 +1,183 @@
+/**
+ * A reopen on a computer that runs work while one account there is skipped by
+ * its Use when rule and every other is spent (docs/use-when.md, "When nothing
+ * is allowed"; FORK-1722): the real CrewSupervisor over the real account
+ * selectors and Router, with that computer's opens and turns stood in.
+ */
+import type { AccountUseWhen } from "@shared/accountUseWhen";
+import { USE_WHEN_SPENT_WAIT } from "@shared/placement";
+import type { ComputerSignIns } from "@shared/signIns";
+import { expect, it, vi } from "vitest";
+import { computerSelectors, homeAttachment } from "../../../tests/helpers/accountSelectors";
+import {
+  fakeCrewmate,
+  fakeCrewTimersEachTest,
+  reboot,
+  setup,
+  tick,
+} from "../../../tests/helpers/crewHarness";
+import { realRouting, servedThere, sol, startedOnSol } from "../../../tests/helpers/leftModelWorld";
+import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
+import type { CrewMachines } from "../placed/crewMachines";
+import { accountKey } from "../placed/placedAccounts";
+import type { Router } from "../routing/router";
+import { DecisionStore } from "../storage/decisionStore";
+import type { CrewmateSpec } from "./crewSession";
+
+fakeCrewTimersEachTest();
+
+const MINI = "mini";
+const ONLY_WHEN_SAID: AccountUseWhen = { use: "say", when: [] };
+
+/** The task on the Mac mini's account "mine", and what that computer and its accounts say now. */
+async function taskOnMini() {
+  const crewmate = fakeCrewmate({ model: sol });
+  const h = setup(crewmate, { realRouter: realRouting([sol]).make });
+  const taskId = await startedOnSol(h, crewmate);
+  h.tasks.placement.setDevice(taskId, MINI);
+  const rules: Record<string, AccountUseWhen> = {};
+  const percent: Record<string, number> = { mine: 60, other: 80 };
+  const signIns = (): ComputerSignIns => ({
+    providers: [],
+    accounts: ["mine", "other"].map((id) => ({
+      id,
+      providerId: sol.provider,
+      kind: "subscription_oauth" as const,
+      label: id,
+      enabled: true,
+      connected: true,
+      pinned: false,
+      createdAt: 1,
+    })),
+    quota: {
+      generatedAt: new Date().toISOString(),
+      fetchedAt: Date.now(),
+      providers: Object.entries(percent).map(([accountId, percentRemaining]) => ({
+        provider: "codex",
+        label: "Codex",
+        accountId,
+        accountLabel: accountId,
+        status: "ok" as const,
+        stale: false,
+        windows: [{ id: "weekly", label: "weekly", percentRemaining, windowSeconds: 604_800 }],
+      })),
+    },
+  });
+  // The account the open conversation there holds. Named none, that computer binds one with
+  // allowance by its own pick, which reads no Use when rule (`bindHere`).
+  let bound: string | undefined = "mine";
+  const opened: ReturnType<typeof fakeCrewmate>[] = [];
+  const open = vi.fn(async (spec: { binding: { accountId?: string } }) => {
+    bound = spec.binding.accountId ?? Object.keys(percent).find((id) => (percent[id] ?? 0) > 0);
+    const session = fakeCrewmate({ model: sol });
+    opened.push(session);
+    return session;
+  });
+  const machines = {
+    computers: () => [MINI],
+    folders: () => ({ work: "/work/wt", sessions: "/work/sessions" }),
+    factories: () => ({ pi: { backend: "pi" as const, controlProfile: PI_CONTROL_PROFILE, open } }),
+    ready: () => true,
+    nameOf: () => "Mac mini",
+    placeOf: () => ({ where: "on Mac mini", name: "Mac mini" }),
+    servingAccount: () => bound,
+    accountOf: () => (bound ? accountKey(MINI, bound) : undefined),
+    signInsOf: async () => signIns(),
+    cutOffOf: () => undefined,
+    knows: () => false,
+    // No pick there takes an account, so the pool names none for the model (`crewAccount`).
+    served: async () => servedThere({ available: [sol], accounts: new Map() }),
+  } as unknown as CrewMachines;
+  const accounts = homeAttachment(
+    computerSelectors(() => signIns(), {
+      decisions: new DecisionStore(h.db),
+      useWhen: {
+        rule: (key) => rules[key],
+        preferEnd: () => undefined,
+        baseline: () => undefined,
+        keepBaseline: () => {},
+        agentsOn: () => 0,
+        hereNow: () => false,
+        lastHereAt: () => undefined,
+      },
+    }),
+  );
+  const notes: string[] = [];
+  const relaunched = reboot(h, vi.fn(), {
+    router: h.router as unknown as Router,
+    machines,
+    accounts,
+    specs: [] as CrewmateSpec[],
+    broadcastEvent: (event) => {
+      if (event.type === "firstmate_note" && event.taskId === taskId) notes.push(event.text);
+    },
+  });
+  const passes = async (count: number) => {
+    for (let pass = 0; pass < count; pass += 1) {
+      vi.setSystemTime(Date.now() + 60_000);
+      await relaunched.watch.sweepTaskLane(taskId, Date.now());
+      await tick();
+    }
+  };
+  const { inbox, tasks } = h;
+  return { taskId, relaunched, rules, percent, open, opened, notes, passes, inbox, tasks };
+}
+
+const waitLine = `"Read the project": ${USE_WHEN_SPENT_WAIT.words}`;
+
+it("lets an open conversation go for its account's rule and waits once, opening nothing while the other accounts are spent, then carries on by itself", async () => {
+  const world = await taskOnMini();
+  const { taskId, relaunched, rules, percent, open, opened, notes, passes } = world;
+  await relaunched.steer.steerCrewmate(taskId, "open it");
+  await tick();
+  expect(open).toHaveBeenCalledTimes(1);
+  opened[0]?.finishPrompt();
+  await tick();
+
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  await relaunched.steer.steerCrewmate(taskId, "carry on");
+  await tick();
+  await passes(4);
+  expect(open).toHaveBeenCalledTimes(1);
+  expect(notes).toEqual([waitLine]);
+  expect(world.inbox.allFor(taskId).map((row) => row.text)).toContainEqual(
+    expect.stringContaining("carry on"),
+  );
+
+  // The other account's allowance resets: the next pass opens there and the words reach it.
+  percent.other = 100;
+  await passes(1);
+  expect(open).toHaveBeenCalledTimes(2);
+  expect(open.mock.calls.at(-1)?.[0].binding.accountId).toBe("other");
+  expect(opened[1]?.promptCalls.join("\n")).toContain("carry on");
+  await relaunched.disposeAll();
+});
+
+it("says why once when a task with no open conversation reopens to the same wait", async () => {
+  const { taskId, relaunched, rules, percent, open, notes, passes } = await taskOnMini();
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  await relaunched.steer.steerCrewmate(taskId, "carry on").catch(() => undefined);
+  await tick();
+  await passes(4);
+  expect(open).not.toHaveBeenCalled();
+  expect(notes).toEqual([waitLine]);
+  await relaunched.disposeAll();
+});
+
+it("gives the reason once, on the restart's own line, when the app just reopened over the same wait", async () => {
+  const world = await taskOnMini();
+  const { taskId, relaunched, rules, percent, open, notes, passes, inbox, tasks } = world;
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  inbox.enqueue(taskId, { facts: { kind: "turn-resumed", stopped: "quit" } });
+  relaunched.watch.announceCarryOn();
+  await passes(4);
+  expect(open).not.toHaveBeenCalled();
+  expect(notes).toEqual([]);
+  const said = tasks.timeline(taskId).filter((event) => event.text.includes("Use when rule"));
+  expect(said).toHaveLength(1);
+  expect(said[0]?.text).toContain("after the app reopened");
+  await relaunched.disposeAll();
+});

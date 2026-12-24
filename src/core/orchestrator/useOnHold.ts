@@ -6,6 +6,7 @@ import {
   type PlacementWait,
   placementUseOnWait,
   placementUseWhenWait,
+  USE_WHEN_SPENT_WAIT,
 } from "@shared/placement";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RouteResult } from "../routing/router";
@@ -153,17 +154,19 @@ export function accountLeftOut(
   );
 }
 
+/** What the Use when rules hold of the task on the computer it runs on (`AccountSelector.ruleHold`). */
+function ruleHeld(core: Pick<CrewCore, "options" | "facts">, taskId: string) {
+  const machine = core.facts.machineOf(taskId);
+  return core.options.accounts?.ruleHold?.(taskId, machine === LOCAL_MACHINE_ID ? null : machine);
+}
+
 /** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
   core: Pick<CrewCore, "options" | "facts" | "now">,
   record: Pick<TaskRecord, "id" | "repoId" | "projectId">,
 ): PlacementWait {
-  const machine = core.facts.machineOf(record.id);
-  const held = core.options.accounts?.ruleHold?.(
-    record.id,
-    machine === LOCAL_MACHINE_ID ? null : machine,
-  );
-  if (held) return placementUseWhenWait(held.until, core.now());
+  const held = ruleHeld(core, record.id);
+  if (held) return held.spent ? USE_WHEN_SPENT_WAIT : placementUseWhenWait(held.until, core.now());
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : MODEL_WAIT;
 }
@@ -182,12 +185,18 @@ export function boundLeftOutNote(
   };
 }
 
-/** Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed account. */
+/**
+ * Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed
+ * account. A wait the Use when rules hold is said the same way with no conversation let go, as after
+ * a rest, unless the app just reopened: its restart line then gives the reason (`recordRestartOutcome`).
+ */
 export function sayLeftOutOnce(
-  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts" | "now">,
+  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts" | "restarts" | "now">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
 ): void {
-  if (core.sessions.leftOutUnsaid.delete(record.id) && core.moves.firstUseOnWait(record.id))
+  const letGo = core.sessions.leftOutUnsaid.delete(record.id);
+  if (!letGo && (core.restarts.observing(record.id) || !ruleHeld(core, record.id))) return;
+  if (core.moves.firstUseOnWait(record.id))
     core.options.broadcastEvent(boundLeftOutNote(core, record));
 }
 

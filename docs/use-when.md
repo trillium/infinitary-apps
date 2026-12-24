@@ -79,6 +79,12 @@ The task waits and says until when (`placementUseWhenWait`: a time of day today,
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
 When Use on also keeps models out, the Use on wait is the one said.
 
+A reopen waits too when a rule skips one account that would serve its model and every other has its allowance spent (`AccountSelector.reselectForResume`, `ruleSkips`).
+A computer that runs work keeps no rules, so a conversation opened there with no account named would bind the skipped account, and the task's next turn would let it go before sending a word, again on every lane pass.
+The wait names both causes and no moment, since a rule or a reset can end it (`ruleHold`'s `spent`, `USE_WHEN_SPENT_WAIT`).
+Accounts that are all spent with no rule skipping one hold no reopen here: the task keeps its account and meets that account's own limit.
+A reopen the rules hold says its wait once, until the task opens a conversation or moves, whether a conversation was let go for it or none was open (`sayLeftOutOnce`); after a restart of the app the task's restart line gives the reason instead.
+
 ## A task already running
 
 A running task whose account stops being allowed follows the captain's moving answer: it moves at its next turn, as it does when Use on stops allowing it.

@@ -4435,6 +4435,7 @@
 "placeUseWhenWaitModelsLater" = "Wartet: Bis zu einem späteren Tag darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Danach startet sie von selbst.";
 "placeUseWhenWaitModelsOpen" = "Wartet: Derzeit darf kein Modell, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
 "placeUseWhenWaitOpen" = "Wartet: Derzeit darf kein Konto, das sie nutzen könnte, dies nach seinen „Verwenden wenn“-Regeln ausführen. Sie startet von selbst, sobald eines es darf.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@ da ist";
 "planNeedPartApproved" = "Teil %1$@ zum Zusammenführen freigegeben ist";
 "planNeedPartDone" = "Teil %1$@ fertig ist";

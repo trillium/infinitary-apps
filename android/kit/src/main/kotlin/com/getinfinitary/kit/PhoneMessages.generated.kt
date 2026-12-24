@@ -4604,6 +4604,7 @@ object PhoneMessages {
     fun `placeUseWhenWaitModelsLater`(): String = PhoneWords.format("placeUseWhenWaitModelsLater", listOf())
     fun `placeUseWhenWaitModelsOpen`(): String = PhoneWords.format("placeUseWhenWaitModelsOpen", listOf())
     fun `placeUseWhenWaitOpen`(): String = PhoneWords.format("placeUseWhenWaitOpen", listOf())
+    fun `placeUseWhenWaitSpent`(): String = PhoneWords.format("placeUseWhenWaitSpent", listOf())
     fun `planNeedEvent`(`event`: String): String = PhoneWords.format("planNeedEvent", listOf(`event`))
     fun `planNeedPartApproved`(`part`: String): String = PhoneWords.format("planNeedPartApproved", listOf(`part`))
     fun `planNeedPartDone`(`part`: String): String = PhoneWords.format("planNeedPartDone", listOf(`part`))

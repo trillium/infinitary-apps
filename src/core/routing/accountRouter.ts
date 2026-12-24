@@ -487,7 +487,7 @@ export class AccountSelector {
    * those the task's newest routing named; a task with none reads every
    * provider's.
    */
-  private ruleOpen(taskId: string | undefined): { id: string }[] {
+  private ruleOpen(taskId: string | undefined): { id: string; providerId: string }[] {
     const project = this.projectOf(taskId);
     const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
     const provider = latest?.provider ?? undefined;
@@ -500,17 +500,35 @@ export class AccountSelector {
   }
 
   /**
-   * Whether the rules alone hold the task: some account that is on, serves
-   * and that Use on allows exists, and every such account is skipped by its
-   * rule. Names when the rules next allow it, as `ruleWaitUntil`.
+   * Whether the rules hold the task: some account that is on, serves and
+   * that Use on allows is skipped by its rule, and no other has allowance
+   * left. Names when the rules next allow it, as `ruleWaitUntil`, or `spent`
+   * when a spent allowance holds the others, whose reset ends the wait too.
    */
-  ruleHold(taskId: string | undefined): { until?: number } | undefined {
+  ruleHold(taskId: string | undefined): { until?: number; spent?: true } | undefined {
     const who = this.whoFor(taskId, true);
     const open = this.ruleOpen(taskId);
-    if (open.length === 0 || open.some((account) => this.ruleVerdict(account.id, who).ok))
-      return undefined;
+    const allowed = open.filter((account) => this.ruleVerdict(account.id, who).ok);
+    if (allowed.length === open.length) return undefined;
+    if (allowed.length > 0)
+      return allowed.every((account) => this.spentFor(account, taskId))
+        ? { spent: true }
+        : undefined;
     const until = this.ruleWaitUntil(taskId);
     return until === undefined ? {} : { until };
+  }
+
+  /** Whether the account has no allowance left for the task's newest routed model. */
+  private spentFor(account: { id: string; providerId: string }, taskId: string | undefined) {
+    const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
+    const model = latest?.provider === account.providerId ? latest.model : undefined;
+    return this.candidatesFor(
+      account.providerId,
+      model ?? undefined,
+      undefined,
+      this.projectOf(taskId),
+      this.whoFor(taskId, true),
+    ).some((row) => row.accountId === account.id && isExhausted(row));
   }
 
   /** Whether the account's rule lets it serve the task's work now (`ruleVerdict`). */
@@ -678,11 +696,29 @@ export class AccountSelector {
     return {
       ...(pick.accountId
         ? { accountId: pick.accountId }
-        : leftOut(routed.provider, routed.model ?? undefined)),
+        : this.readFacts(() => this.ruleSkips(routed.provider, taskId, routed.model ?? undefined))
+          ? { leftOut: true as const }
+          : leftOut(routed.provider, routed.model ?? undefined)),
       changed: pick.accountId !== (accountId ?? undefined),
       record: pick.record,
       selected: pick.selected,
     };
+  }
+
+  /**
+   * Whether a rule skips an account that would serve the model. Read once a
+   * pick found none: a computer that opens with no account named binds one of
+   * its own and reads no rule, so it would take the skipped account, which
+   * the task's next turn lets go, and every lane pass would open it again.
+   */
+  private ruleSkips(piProviderId: string, taskId: string, model: string | undefined): boolean {
+    return this.candidatesFor(
+      piProviderId,
+      model,
+      undefined,
+      this.projectOf(taskId),
+      this.whoFor(taskId, true),
+    ).some((row) => row.useWhen && this.servingButSpent(row.accountId));
   }
 
   /**

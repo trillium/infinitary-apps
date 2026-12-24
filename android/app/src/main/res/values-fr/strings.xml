@@ -5257,6 +5257,7 @@
     <string name="placeUseWhenWaitModelsLater">En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
     <string name="placeUseWhenWaitModelsOpen">En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.</string>
     <string name="placeUseWhenWaitOpen">En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$s arrive</string>
     <string name="planNeedPartApproved">la partie %1$s est approuvée pour la fusion</string>
     <string name="planNeedPartDone">la partie %1$s est terminée</string>

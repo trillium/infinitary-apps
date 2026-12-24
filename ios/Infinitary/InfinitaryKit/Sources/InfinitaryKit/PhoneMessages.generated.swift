@@ -4604,6 +4604,7 @@ public enum PhoneMessages {
     public static func `placeUseWhenWaitModelsLater`() -> String { PhoneWords.format("placeUseWhenWaitModelsLater", []) }
     public static func `placeUseWhenWaitModelsOpen`() -> String { PhoneWords.format("placeUseWhenWaitModelsOpen", []) }
     public static func `placeUseWhenWaitOpen`() -> String { PhoneWords.format("placeUseWhenWaitOpen", []) }
+    public static func `placeUseWhenWaitSpent`() -> String { PhoneWords.format("placeUseWhenWaitSpent", []) }
     public static func `planNeedEvent`(`event`: String) -> String { PhoneWords.format("planNeedEvent", [`event`]) }
     public static func `planNeedPartApproved`(`part`: String) -> String { PhoneWords.format("planNeedPartApproved", [`part`]) }
     public static func `planNeedPartDone`(`part`: String) -> String { PhoneWords.format("planNeedPartDone", [`part`]) }
@@ -13896,6 +13897,7 @@ extension PhoneWords {
         "placeUseWhenWaitModelsLater": [],
         "placeUseWhenWaitModelsOpen": [],
         "placeUseWhenWaitOpen": [],
+        "placeUseWhenWaitSpent": [],
         "planNeedEvent": ["event"],
         "planNeedPartApproved": ["part"],
         "planNeedPartDone": ["part"],

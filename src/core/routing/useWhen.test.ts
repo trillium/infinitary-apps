@@ -37,6 +37,19 @@ function reading(rows: Record<string, number | undefined>): QuotaSnapshotView {
   };
 }
 
+/** The routing row of task t1, whose newest names the provider and model a reopen picks for. */
+function routedOnCodex(db: ReturnType<typeof openInMemoryDatabase>) {
+  new DecisionStore(db).recordRouting({
+    taskId: "t1",
+    provider: PROVIDER,
+    model: "gpt-6",
+    bucket: "standard",
+    rule: "R1",
+    served: "standard",
+    reasons: [],
+  });
+}
+
 function setup(options: {
   accounts: string[];
   rules?: Record<string, AccountUseWhen>;
@@ -498,15 +511,7 @@ describe("Use when in the account pick", () => {
       rules: { "codex-a": closed },
       now: () => at(14),
     });
-    new DecisionStore(db).recordRouting({
-      taskId: "t1",
-      provider: PROVIDER,
-      model: "gpt-6",
-      bucket: "standard",
-      rule: "R1",
-      served: "standard",
-      reasons: [],
-    });
+    routedOnCodex(db);
     // The other provider's account is allowed, but it is not the task's provider.
     expect(selector.ruleHold("t1")).toEqual({ until: at(23, 0) });
     expect(selector.ruleHold(undefined)).toBeUndefined();
@@ -524,6 +529,47 @@ describe("Use when in the account pick", () => {
     });
     expect(resumed.leftOut).toBe(true);
     expect(resumed.accountId).toBeUndefined();
+  });
+
+  // FORK-1722: tasks reopened each minute while one account was Only when I say and the rest were spent.
+  it("makes a reopen wait when a rule skips one account and every other is spent, and names both", async () => {
+    const percent: Record<string, number> = { mine: 60, "spent-a": 0, "spent-b": 0 };
+    const { selector, db } = setup({
+      accounts: ["mine", "spent-a", "spent-b"],
+      rules: { mine: { use: "say", when: [] } },
+      percent,
+      now: () => at(14),
+    });
+    routedOnCodex(db);
+    const model = { provider: PROVIDER, id: "gpt-6" };
+    const held = await selector.reselectForResume("t1", "mine", model);
+    expect(held.accountId).toBeUndefined();
+    expect(held.leftOut).toBe(true);
+    expect(selector.ruleHold("t1")).toEqual({ spent: true });
+    // Its own account is gone: the ruled-out one still never serves it.
+    expect((await selector.reselectForResume("t1", "removed", model)).leftOut).toBe(true);
+    // One allowance resets: the reopen goes there and no rule holds the task.
+    percent["spent-b"] = 100;
+    const moved = await selector.reselectForResume("t1", "mine", model);
+    expect(moved.accountId).toBe("spent-b");
+    expect(moved.leftOut).toBeUndefined();
+    expect(selector.ruleHold("t1")).toBeUndefined();
+  });
+
+  it("makes no reopen wait for a rule when every account is spent and no rule skips one", async () => {
+    const { selector, db } = setup({
+      accounts: ["spent-a", "spent-b"],
+      percent: { "spent-a": 0, "spent-b": 0 },
+      now: () => at(14),
+    });
+    routedOnCodex(db);
+    const model = { provider: PROVIDER, id: "gpt-6" };
+    expect((await selector.reselectForResume("t1", "removed", model)).leftOut).toBeUndefined();
+    expect(await selector.reselectForResume("t1", "spent-a", model)).toEqual({
+      accountId: "spent-a",
+      changed: false,
+    });
+    expect(selector.ruleHold("t1")).toBeUndefined();
   });
 
   it("runs from the start hour for 24 hours when the hours start and end alike", () => {

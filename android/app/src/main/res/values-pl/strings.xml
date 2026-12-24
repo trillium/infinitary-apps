@@ -5412,6 +5412,7 @@
     <string name="placeUseWhenWaitModelsLater">Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
     <string name="placeUseWhenWaitModelsOpen">Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="placeUseWhenWaitOpen">Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">nastąpi %1$s</string>
     <string name="planNeedPartApproved">część %1$s zostanie zatwierdzona do scalenia</string>
     <string name="planNeedPartDone">część %1$s będzie gotowa</string>

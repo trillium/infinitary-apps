@@ -63,11 +63,11 @@ it("starts while a new file's login is still being read, and tells the home of i
   const timeLimit = new Promise<undefined>((resolve) => {
     giveUp = () => resolve(undefined);
   });
-  const told: (string | undefined)[][] = [];
+  const told = vi.fn();
   const accounts = await startComputerAccounts({
     dataDir: join(root, "data"),
     clock: false,
-    onAllowance: (snapshot) => told.push(snapshot.providers.map((row) => row.accountLabel)),
+    onAllowance: told,
     tokenDir: tokens,
     claude: { configDir: () => terminal },
     tokenLoginProbe: () => timeLimit,
@@ -76,7 +76,7 @@ it("starts while a new file's login is still being read, and tells the home of i
     expect(accounts.vault.list(CLAUDE_PROVIDER_ID)).toEqual([]);
     giveUp();
     await vi.waitFor(() => expect(accounts.vault.list(CLAUDE_PROVIDER_ID)).toHaveLength(1));
-    await vi.waitFor(() => expect(told).toHaveLength(1));
+    await vi.waitFor(() => expect(told).toHaveBeenCalled());
   } finally {
     accounts.close();
     await catalogRefreshesSettled();

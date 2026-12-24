@@ -41,12 +41,17 @@ afterEach(async () => {
   core = undefined;
   configureClaudeTokenFolder(undefined);
   await catalogRefreshesSettled();
+  vi.unstubAllEnvs();
   rmSync(userDataDir, { recursive: true, force: true });
 });
 
 it("opens while a new token file's login is still being read, and adds its account when the read ends", async () => {
-  process.env.PI_OFFLINE = "1";
   userDataDir = scratchDir("infinitary-core-token-files-");
+  // The token account's own client folder is made beside the home folder's .claude.
+  vi.stubEnv("HOME", userDataDir);
+  vi.stubEnv("CFFIXED_USER_HOME", userDataDir);
+  vi.stubEnv("INFINITARY_CLAUDE_CLI", "/nonexistent-test-claude");
+  vi.stubEnv("PI_OFFLINE", "1");
   const tokens = join(userDataDir, "claude-tokens");
   mkdirSync(tokens, { mode: 0o700 });
   writeFileSync(join(tokens, "work-a.token"), "sk-ant-oat01-boot-test\n", { mode: 0o600 });

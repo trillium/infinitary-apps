@@ -240,6 +240,7 @@ Activity's lines read the feed and the board in a view of their own, so a push d
 While the computer's daily lock is on and the day unconfirmed (`docs/daily-lock.md`), the app shows a cover with the crew, the same words as the window and one button (`PhoneDailyLockView.swift`).
 The cover is a window of its own above the app's, so it covers an open sheet too, and what is under it keeps its place.
 A computer whose welcome lists `daily-lock` is asked for the lock among the reads In reach waits for, so its cards never show first.
+Return on a hardware keyboard presses the button: it is the cover's own key command, and the scene behind takes no keys.
 A press opens the app at once; if the computer refuses, or is out of reach, the cover comes back with its words.
 The push `inf:daily-lock:changed` follows a confirmation made anywhere else, and the phone reads again as the next day starts.
 

@@ -70,7 +70,7 @@ function shownCardButtons(): { card: string; version: string; buttons: FooterBut
     const label = shownLabel(element);
     if (id === null || label === "") continue;
     const enabled = !element.disabled && element.getAttribute("aria-disabled") !== "true";
-    // A card the list view hides is still drawn; a button that is off stays, to be refused as off.
+    // A button out of sight or reach is left out; one that is off stays, to be refused as off.
     if (enabled && !available(element)) continue;
     buttons.push({ id, label, enabled, element });
   }

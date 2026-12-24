@@ -61,6 +61,7 @@ export function useDailyLock(): DailyLockState | null {
       return () => listeners.delete(listener);
     },
     () => reading,
+    () => reading,
   );
 }
 

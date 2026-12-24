@@ -10,7 +10,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
-import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
+import { keylessPeerFor, ownerCheck, runTailscale, tailscaleCli } from "./tailnetOwner";
 import {
   hostIsOurs,
   keylessAdmitted,
@@ -906,7 +906,15 @@ describe("a page with no key", () => {
   const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
   it.skipIf(tailnet === undefined)(
     "closes a keyless hello from this Mac's own tailnet address even though it is the captain's user",
-    async () => {
+    async (ctx) => {
+      // Read the real answers first, so a refusal from a broken or missing
+      // Tailscale command cannot pass for the refusal of this Mac itself.
+      const cli = tailscaleCli();
+      if (!cli) return ctx.skip();
+      const status = JSON.parse(await runTailscale(cli, ["status", "--json"]));
+      const whois = JSON.parse(await runTailscale(cli, ["whois", "--json", tailnet as string]));
+      expect(whois.Node.User).toBe(status.Self.UserID);
+      expect(whois.Node.StableID).toBe(status.Self.ID);
       const { web } = await serve(
         {},
         { reach: "full", setting: tailnet, keylessPeer: ownerCheck() },

@@ -7,7 +7,8 @@ import { findOnPath, isExecutable } from "@core/userBin";
 /**
  * Whether a tailnet device is one the captain signs in to Tailscale as: the
  * same Tailscale user as this Mac, and no tags (docs/web-view.md, "Who gets
- * in"). The web view lets such a device open its page with no key.
+ * in"). The web view lets such a device open its page with no key, except
+ * this Mac itself, whose own tailnet addresses any program on it can reach.
  *
  * It asks Tailscale's own command line, through a child process with
  * `hostEnv()`. Every doubt refuses: no command, a command that fails or runs

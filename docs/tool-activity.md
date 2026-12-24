@@ -35,7 +35,7 @@ The rule holds under any verb of a command line and with flags before it, since 
 `credentialRequests.test.ts` reads every core request's contract and fails for one whose name or fields say it takes a key until it is on that list or named there as carrying none.
 A key that is a bare argument under a name that says nothing of it passes that test, so whoever adds such a request adds it to the list.
 Arguments keep at most 2,000 characters, and so does the line that ran, which for a command typed in a shell is where its arguments are, inline JSON included; what came back keeps at most 4,000, and the event says how many more there were.
-A tool's pictures are counted, never kept.
+A tool's pictures are counted, never kept, and of a recording or a file `card_media` answers the page keeps only its type and the line that gives its size (`ToolContent.withoutBytes`, `src/core/connector/mediaContent.ts`).
 Recording never throws: a fault in the feed leaves the call's answer as it was.
 
 ## The setting

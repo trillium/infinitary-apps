@@ -45,13 +45,16 @@ const line = (words: string) => `<p style="margin: 0">${words}</p>`;
 const ASKED = "Alpha asks whether the notes went out.";
 const ANSWERED = "Bravo answers that they did, at noon.";
 const CARD_BESIDE = `<div data-card style="width: 320px">${line("Ship the release notes today")}${line("The notes are ready.")}${line("Every page is checked.")}</div>`;
+/** A thread of three lines drawn beside a card's words, as the stage draws a card and its thread side by side. */
+const THREAD_BESIDE_CARD =
+  `<div style="display: flex; line-height: 20px">${CARD_BESIDE}` +
+  `<div data-thread>${line(ASKED)}${line(ANSWERED)}${line("Charlie wants the list of pages.")}</div>` +
+  `</div>`;
+/** A fenced block of TypeScript between two lines of prose, as a message draws one. */
+const PROSE_AROUND_BLOCK = `${line("Before the block, read this.")}<pre class="language-ts" style="margin: 0"><code>function add(first) {\n  return first;\n}</code></pre>${line("After the block, stop.")}`;
 
 test("a copy over several lines of a thread copies and flashes none of the window's words drawn beside it", async () => {
-  const root = mount(
-    `<div style="display: flex; line-height: 20px">${CARD_BESIDE}` +
-      `<div data-thread>${line(ASKED)}${line(ANSWERED)}${line("Charlie wants the list of pages.")}</div>` +
-      `</div>`,
-  );
+  const root = mount(THREAD_BESIDE_CARD);
   const { copied, flashed } = await copyAndFlash(rangeOf(hatOn("Alpha"), hatOn("Charlie")));
   expect(copied).toEqual([`${ASKED}\n${ANSWERED}\nCharlie`]);
   const card = root.querySelector("[data-card]") as Element;
@@ -80,11 +83,7 @@ test("a copy over several thread lines copies and flashes none of their times", 
 
 /** Intent (the review of FORK-1667): a held highlight stays on the take's words while a line it names changes. */
 test("a highlight over several lines of a thread keeps off the window's words beside it after its last line changes", async () => {
-  const root = mount(
-    `<div style="display: flex; line-height: 20px">${CARD_BESIDE}` +
-      `<div data-thread>${line(ASKED)}${line(ANSWERED)}${line("Charlie wants the list of pages.")}</div>` +
-      `</div>`,
-  );
+  const root = mount(THREAD_BESIDE_CARD);
   const highlighted = () => [
     ...document.querySelectorAll<HTMLElement>('[data-cursorless-range="highlight"]'),
   ];
@@ -121,9 +120,7 @@ test("a copy over the window's lines copies and flashes none of a card page's wo
 });
 
 test("a copy from prose above a fenced block to prose below it copies and flashes every line of the block", async () => {
-  const root = mount(
-    `${line("Before the block, read this.")}<pre class="language-ts" style="margin: 0"><code>function add(first) {\n  return first;\n}</code></pre>${line("After the block, stop.")}`,
-  );
+  const root = mount(PROSE_AROUND_BLOCK);
   const { copied, flashed } = await copyAndFlash(rangeOf(hatOn("Before"), hatOn("stop")));
   expect(copied).toEqual([
     "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
@@ -190,4 +187,54 @@ test("a copy across a crewmate's Edit diff copies and flashes its removed, added
     true,
     true,
   ]);
+});
+
+/**
+ * Intent (FORK-1685's goal): a bring of a range over several lines of the
+ * window's own text writes exactly the words a take of it selects, as copy
+ * does.
+ */
+
+const BOX = `<textarea data-composer-field style="width: 300px"></textarea>`;
+
+/** Says a bring of `source` into the message box, which holds focus, and returns what the box then holds. */
+async function bringInto(
+  box: HTMLTextAreaElement,
+  source: Record<string, unknown>,
+): Promise<string> {
+  box.focus();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "replaceWithTarget", source, destination: { type: "implicit" } })],
+    noCommands,
+  );
+  expect(answer).toMatchObject({ ran: true, message: "Done" });
+  return box.value;
+}
+
+test("a bring over several lines of a thread writes none of the window's words drawn beside it", async () => {
+  const root = mount(`${THREAD_BESIDE_CARD}${BOX}`);
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  expect(await bringInto(box, rangeOf(hatOn("Alpha"), hatOn("Charlie")))).toBe(
+    `${ASKED}\n${ANSWERED}\nCharlie`,
+  );
+});
+
+test("a bring from prose above a fenced block to prose below it writes every line of the block", async () => {
+  const root = mount(`${PROSE_AROUND_BLOCK}${BOX}`);
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  expect(await bringInto(box, rangeOf(hatOn("Before"), hatOn("stop")))).toBe(
+    "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
+  );
+});
+
+test("a bring of a range over several thread lines and another word writes the range's take, then the word", async () => {
+  const root = mount(`${THREAD_BESIDE_CARD}${BOX}`);
+  const box = root.querySelector("textarea") as HTMLTextAreaElement;
+  const both = {
+    type: "list",
+    elements: [rangeOf(hatOn("Alpha"), hatOn("Bravo")), hatOn("pages")],
+  };
+  // Cursorless joins two sources brought to the cursor with the second one's delimiter, a space after a word.
+  expect(await bringInto(box, both)).toBe(`${ASKED}\nBravo pages`);
 });

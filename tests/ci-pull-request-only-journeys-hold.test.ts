@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { STATUS } from "../scripts/journey-status.ts";
-import { githubScript, loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows";
+import {
+  githubScript,
+  loadYamlFile,
+  workflowString,
+  workflowValue,
+} from "./helpers/releaseWorkflows";
 
 // FORK-1625: with the fork's CI_PULL_REQUEST_ONLY on, a pull request's check
 // reading keeps none of its branch push's jobs, so a push whose journeys

@@ -218,8 +218,9 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(stops()).toEqual([SECTIONS[2]]);
 
   // Section: Tab from the body's last control lands on the name of the section in view, the names'
-  // one Tab stop, when the keys come back to the body with no scroll and after a scroll. The arrows
-  // move among the names with the ring, and Enter goes to the section.
+  // one Tab stop, before the card's field: when the keys come back to the body with no scroll, when
+  // they leave the names for the field and after a scroll. The arrows move among the names with the
+  // ring, and Enter goes to the section.
   const toBodyEnd = async () => {
     (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
     await inCardBody(WIDE_TITLE, () =>
@@ -237,10 +238,15 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(document.activeElement?.textContent).toBe(SECTIONS[1]);
   expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);
   expect(stops()).toEqual([SECTIONS[1]]);
-  await toBodyEnd();
+  // Checked at once, before a later read of the body could move the stop on its own.
+  await userEvent.keyboard("{Tab}");
+  expect(map()?.contains(document.activeElement)).toBe(false);
+  expect(document.activeElement).not.toBe(cardBodyFrame(WIDE_TITLE));
   expect(body().scrollTop).toBe(scrolled);
-  await expect.poll(stops).toEqual([SECTIONS[2]]);
-  await userEvent.keyboard("{Tab}{ArrowUp}");
+  expect(stops()).toEqual([SECTIONS[2]]);
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  expect(document.activeElement?.textContent).toBe(SECTIONS[2]);
+  await userEvent.keyboard("{ArrowUp}");
   expect(document.activeElement?.textContent).toBe(SECTIONS[1]);
   await userEvent.keyboard("{Enter}");
   await expect.poll(() => headingBelowTop(SECTIONS[1])).toBeCloseTo(8, 0);

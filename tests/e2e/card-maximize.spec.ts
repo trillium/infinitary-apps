@@ -512,9 +512,13 @@ test("under Vim keys, Escape on a maximized card goes to the card and stops ther
       await expect(frame.locator("[data-inf-cursor]")).toBeVisible();
       await expect(page.locator('[data-visual-keys="cursor"]')).toBeVisible();
       const top = await cardScroller(page).evaluate((e) => e.scrollTop);
-      // G jumps the cursor to the end of the long body so the view follows it down.
+      // G jumps the cursor to the end of the long body so the view follows it down. gg returns to the top, which
+      // brings back the card's top row and its size button (More room for cards).
       await pressWindowKey(app, "G", ["shift"]);
       await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeGreaterThan(top);
+      await pressWindowKey(app, "g");
+      await pressWindowKey(app, "g");
+      await expect.poll(() => cardScroller(page).evaluate((e) => e.scrollTop)).toBeLessThanOrEqual(top);
       await pressWindowKey(app, "Escape");
       await expect(frame.locator("[data-inf-cursor]")).toHaveCount(0);
       await expect(shownEntry(page)).toBeFocused();

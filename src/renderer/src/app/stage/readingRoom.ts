@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
+import { releaseReadingAnchor } from "../../cards/cardMaximize";
 import "./readingRoom.css";
 
 /**
@@ -122,6 +123,9 @@ function takeAway(controller: Controller): boolean {
     // Maximizing leaves focus on the size button in the top row; reading on from there hands it to the card.
     entry.focus({ preventScroll: true });
   }
+  // A scroll inside the card's page is one the held place from Maximize never hears (cardMaximize.ts), and it would
+  // take the body back there as the card grows.
+  releaseReadingAnchor();
   const surface = surfaceOf(entry);
   const from = surface?.getBoundingClientRect();
   const top = body.getBoundingClientRect().top;

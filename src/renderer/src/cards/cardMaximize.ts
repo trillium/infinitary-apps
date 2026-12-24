@@ -70,6 +70,13 @@ export function wordsBox(
   return { top: Math.max(0, top - lead), height, scrollHeight: scrollHeight - lead };
 }
 
+/** Lets the held reading place go: the person has read on from it. */
+export function releaseReadingAnchor(): void {
+  releaseHeld?.();
+}
+
+let releaseHeld: (() => void) | null = null;
+
 /**
  * Keeps `scroller` at `anchor` while what it holds reflows at its new width:
  * a body's frame draws again and reports its new height a few frames later.
@@ -103,5 +110,6 @@ export function holdReadingAnchor(scroller: HTMLElement, anchor: ReadingAnchor):
     window.clearTimeout(timer);
     for (const event of events) window.removeEventListener(event, release, true);
   }
+  releaseHeld = release;
   return release;
 }

@@ -10,11 +10,8 @@ import {
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
-<<<<<<< HEAD
 import { cursorlessEngineSchema } from "../cursorlessEngine";
-=======
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
->>>>>>> befbd83580 (feat(hats): show the person's own Talon words on the Cursorless panel and cheatsheet card)
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";

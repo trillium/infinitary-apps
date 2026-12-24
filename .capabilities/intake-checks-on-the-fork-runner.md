@@ -24,13 +24,15 @@ An own pull request's run writes no record entry, only a success status on the n
 
 ## The fork's home settings
 
-The self-hosted Linux runner carries the label `fork-linux-light`, and `LINUX_QUEUES` reads `{"light_gate":"fork-linux-light","intake":"fork-linux-light"}`.
+The self-hosted Linux runner carries the label `fork-linux-light`, and `LINUX_QUEUES` reads `{"light_gate":"fork-linux-light","intake":"fork-linux-light","gate":"fork-linux-light"}`.
 `light_gate` is upstream's kind for jobs that only echo or make a few API calls, so it needs nothing installed either.
-Upstream's `gate` kind stays hosted: `journeys.yml`'s `choose-journeys` runs a full `pnpm install` with native builds, and it goes on the runner only once one such run passes there.
+`gate` is upstream's kind for `journeys.yml`'s `choose-journeys` and `phone.yml`'s `request`: both run a chooser that the runner passed in a proof run on 2026-12-23: `choose-journeys` in about 3 minutes, with a full `pnpm install` and native builds, and `request` in about 2 minutes, writing its placement file.
+The `light` kind stays hosted: in the same proof run the docs-site job took about 6 minutes, and its `check` timed out loading `/ru/install/` (the share images took 10 to 20 seconds each), while its build, test and browser start passed. Its other light jobs check out in full, which comes out thin on the runner, as described below.
 Setting `LINUX_QUEUES` back to `{}` returns every one of these jobs to hosted Ubuntu.
 A job sent to that label waits while the runner is offline, since nothing else carries it.
 The runner reuses one working copy for every job, and `actions/checkout` leaves an earlier job's non-cone sparse patterns on for a later full checkout, which then lacks most of the tree.
-So every job that label takes checks out named paths without cone mode, or nothing: the fork ledger's entry checks out only `.capabilities/`, and `tests/fork-intake-runners.test.ts` fails when a job this value sends there checks out in full or in cone mode.
+So every job that label takes checks out named paths without cone mode, or, as `choose-journeys` and the phone request do, empties its folder and fetches the whole tree with its own `git init`, which a leftover sparse pattern cannot thin. The fork ledger's entry checks out only `.capabilities/`, and `tests/fork-intake-runners.test.ts` fails when an `actions/checkout` step in a job this value sends there checks out in full or in cone mode. The one exemption is `phone.yml`'s release-only full checkout, whose exact condition holds only for a release's call, which moves that request job to hosted Ubuntu.
+The proof run also read a full checkout after a sparse one in the same working copy as thin (24,368 of 24,496 files missing), so this rule is needed.
 
 ## For the merge
 

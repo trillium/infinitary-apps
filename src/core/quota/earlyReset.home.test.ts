@@ -27,6 +27,7 @@ import { startComputerAccounts } from "../helper/accounts";
 import { SignInHost } from "../helper/signIns";
 import { absentKeychain } from "../host";
 import { servedStartersFile } from "../models/servedStarters";
+import type { AccountServeability } from "../orchestrator/idleLadder";
 import type { AccountVault } from "../pi/accountVault";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import { catalogRefreshesSettled } from "../pi/modelRuntime";
@@ -235,10 +236,13 @@ it("leaves a hold that began after the one the reading answered", async () => {
   expect(at.vault.cutOff(at.token)?.since).toBe(STOPPED + 30 * MINUTE);
 });
 
+/** What the crew reads of the holds on accounts, from a computer's own store or its report. */
+type HeldAccounts = Pick<AccountServeability, "cutOff"> & Pick<AccountVault, "onCutOffChange">;
+
 /** A crewmate whose turns the token account serves, idle after its first. */
 async function crewmateOn(at: {
   token: string;
-  vault: Pick<AccountVault, "cutOff" | "onCutOffChange">;
+  vault: HeldAccounts;
   noteCutOff: AccountVault["noteCutOff"];
 }) {
   const crewmate: FakeCrewmate = {
@@ -371,7 +375,7 @@ async function workComputer() {
         heard = () => listener(token);
         return () => {};
       },
-    } satisfies Pick<AccountVault, "cutOff" | "onCutOffChange">,
+    } satisfies HeldAccounts,
     /** A turn there refused for the week: its session's words, then its typed cut-off. */
     refuse: async () => {
       run.accounts.recordTokenReading(token, {

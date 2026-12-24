@@ -1559,8 +1559,14 @@ export async function startApp(
         .open()
         .catch((caught) => console.warn("[infinitary] web view did not start:", caught));
       app.once("will-quit", () => void webView.close());
-      // Each tool call and command, for a sidecar display (docs/tool-activity.md): it listens while its setting is on where the core runs.
-      const toolActivityFeed = startToolActivityFeed(toolActivityFeedPlace(process.env));
+      // Each tool call and command, for a sidecar display (docs/tool-activity.md): it listens while
+      // its setting is on where the core runs, and on loopback alone where the organization leaves
+      // no network kind open, as the rest of the home does (docs/managed-policy.md).
+      const feedPlace = toolActivityFeedPlace(process.env);
+      const toolActivityFeed = startToolActivityFeed({
+        ...feedPlace,
+        tailnet: feedPlace.tailnet && networkOpen,
+      });
       app.once("will-quit", () => void toolActivityFeed.stop());
       handleVoiceModelProtocol(voiceModel);
       handleFrameProtocol({

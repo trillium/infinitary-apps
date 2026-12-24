@@ -37,6 +37,7 @@ A window-only computer never starts the core, so it records nothing and listens 
 ## The page
 
 `src/main/toolActivity/feedServer.ts` listens in the app's main process on port 47625 (`TOOL_ACTIVITY_PORT`, `src/shared/toolActivity.ts`), on loopback and on each Tailscale address of this computer, looking again every minute for one that came up later.
+Where the organization's managed policy allows no network kind, it listens on loopback alone, as the rest of the home does (`docs/managed-policy.md`, `networkOpen` in `src/main/app.ts`).
 It answers GET and HEAD only:
 
 - `/live`: the page (`livePage.ts`), self-contained in the app's look, with its words from the catalog; the newest call large, and the 40 most recent as a list where a press shows that call large instead.

@@ -333,6 +333,7 @@
         "!src/core/pi/customApiToken.integration.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.keys.test.ts",
+        "!tests/fork-phone-scope.integration.test.ts",
         "!src/core/integrations/providers/mcp/mcpIntegration.signIn.test.ts",
         "!src/core/integrations/providers/mcp/windowsRuns.integration.test.ts",
         "!src/core/integrations/sameWorkYes.test.ts",

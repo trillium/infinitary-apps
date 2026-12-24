@@ -124,6 +124,13 @@ describe("going back to the last card used", () => {
     page("budget");
     await back();
     expect(shown()).toBe("launch");
+
+    // The step stood on this card, yet opening it after using another is a use of its own.
+    state().focusCard("signin");
+    state().focusCard("launch");
+    page("budget");
+    await back();
+    expect(shown()).toBe("launch");
   });
 
   it("counts an answer picked on the shown card, and not the form read again as the card is drawn", async () => {

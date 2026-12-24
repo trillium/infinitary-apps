@@ -237,7 +237,9 @@ test("cached Tasks positions follow dependency inspection, folding and filtering
     const overflow = pairs.find((pair) => !drawn.includes(pair.task));
     if (!overflow) throw new Error("Fixture must include a dependency outside the ordinary lanes");
     const row = frame.locator(`[data-now-row="${overflow.task}"]`);
-    await restOnTaskKey(page, row);
+    // On the row's key, not its middle: Start, Fast path and the pin show over the row's end while the
+    // pointer is on it, and beside the dependency lines' gutter they reach past the middle.
+    await restOnTaskKey(page, row.locator("[data-now-title-key]"));
     await expect(rowSummary(page)).toHaveAttribute(POINT_SUMMARY, overflow.task);
     const inspected = frame.locator(
       `[data-now-edge-from="${overflow.task}"][data-now-edge-to="${overflow.blocker}"]`,

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "now-hover-rests-on-row-key",
+      "reason": "The Tasks dependency inspection journey rests the pointer on a row's key, because the row's Start, Fast path and pin reach past its middle beside the dependency lines; test only, nothing a person notices."
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // ask, the same month: the name under the icon says the month, day, hour and minute of the build.
 // And from the owner's plan for the fork's releases, the same month: a record says which alpha is on the phone.
 // And from the bug of Dec 23, 2026: a desktop build killed while signing left its keychain where Xcode looks, and Xcode
-// signed the alpha with that keychain's certificate, which the phone's profiles do not name.
+// picked that keychain's certificate, which the phone's profiles do not name, so the alpha did not build.
 // It runs here on a real scratch repository, with stand-ins for Xcode, for the Mac's keychain search list and for a phone
 // that keeps what it is given.
 

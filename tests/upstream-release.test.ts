@@ -80,7 +80,7 @@ describe("the upstream release tags the docs site's check fetches", () => {
   ];
   const held = ["v0.8.13", "v0.8.14-alpha.93", "v0.8.20+20261221.2350", "v0.8.20+20261223.0906"];
 
-  it("are the stable ones up to the release the fork carries, oldest first, but none the checkout holds", () => {
+  it("are the stable ones up to the release the fork carries, but none the checkout holds", () => {
     expect(releaseTagsToFetch("0.8.20", upstream, held)).toEqual(["v0.8.14", "v0.8.19", "v0.8.20"]);
   });
 });

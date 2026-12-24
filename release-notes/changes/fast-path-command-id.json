@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fast-path-command-id",
+      "reason": "Completes two features before their first release: the Fast path press joins the table of command ids, so the check that every action has one passes, and a spoken word tied to it is refused outside a card like the other task commands."
+    }
+  ]
+}

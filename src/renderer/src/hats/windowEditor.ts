@@ -47,6 +47,7 @@ import {
   offsetIn,
   pointIn,
 } from "./hatTargets";
+import { before, type Point, type TakenPart, takenParts } from "./windowTake";
 
 export { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 export const CURSOR_NAMED_ANOTHER_WAY = () => NOT_IN_WINDOW(m.hatsWhatCursor());
@@ -325,21 +326,21 @@ function restoreElsewhere(opts: SetSelectionsOpts | undefined, owner: Field | nu
   return owner === null ? isTextBox(commandStart) : owner !== commandStart;
 }
 
-/** A place between two characters of a text node, where a selection starts or ends. */
-type Point = { node: Text; offset: number };
-
-/** Whether `a` comes before `b` in the page's own order of nodes, which may differ from reading order. */
-function before(a: Point, b: Point): boolean {
-  if (a.node === b.node) return a.offset < b.offset;
-  return (a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-}
-
 /** The rectangles of a range of characters laid out in a text node, as the page draws them. */
 function rectsIn(node: Text, from: number, to: number): DOMRect[] {
   const range = document.createRange();
   range.setStart(node, from);
   range.setEnd(node, to);
   return [...range.getClientRects()];
+}
+
+/** The rectangles of characters `from` to `to` of a line of the window's own text, as the page draws them. */
+function lineRects(line: HatLine, from: number, to: number): DOMRect[] {
+  return line.segments.flatMap((piece) => {
+    const a = Math.max(from, piece.at);
+    const b = Math.min(to, piece.at + piece.to - piece.from);
+    return b > a ? rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at) : [];
+  });
 }
 
 /** What both editors of the window share: the actions a window has no meaning for, and following a link. */
@@ -703,6 +704,12 @@ export class WindowEditor extends WindowEditorBase {
     private readonly nearest: number,
     readonly id = "window",
     languageId = "plaintext",
+    /**
+     * The window's own read-only lines in reading order, its blocks of code
+     * included, among which a take of a range over several of this editor's
+     * lines selects: another editor's lines can lie between its two ends.
+     */
+    private readonly around: readonly HatLine[] = lines,
   ) {
     super();
     this.document = new WindowDocument(lines, languageId, id);
@@ -752,7 +759,7 @@ export class WindowEditor extends WindowEditorBase {
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
-    const whole = this.document.getText(first).trim() === this.document.getText().trim();
+    const whole = this.wholeFile(first);
     // A range between two places in cards names the cards' words, so the window's lines drawn between them are not
     // its words. The whole file is the window's own, whatever lines are its first and last.
     if (!whole && this.cardLine(start.line) && this.cardLine(end.line)) reachable = false;
@@ -810,6 +817,26 @@ export class WindowEditor extends WindowEditorBase {
     }
     const ends = [start.line, end.line].filter((at) => !this.lines[at]?.inFrame);
     if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS());
+    const span = this.takenSpan(start, end, whole);
+    if (!span) return;
+    const range = document.createRange();
+    range.setStart(span.from.node, span.from.offset);
+    range.setEnd(span.to.node, span.to.offset);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
+
+  /**
+   * The two places the page's one selection runs between for a take of the
+   * window's own lines from `start` to `end`, the one owner of what such a
+   * take selects; null when none of those lines holds a place.
+   */
+  private takenSpan(
+    start: Position,
+    end: Position,
+    whole: boolean,
+  ): { from: Point; to: Point } | null {
     // The lines run in reading order and the page's one selection in the order of its nodes,
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
@@ -833,13 +860,54 @@ export class WindowEditor extends WindowEditorBase {
       if (!from || before(head, from)) from = head;
       if (!to || before(to, tail)) to = tail;
     }
-    if (!from || !to) return;
-    const range = document.createRange();
-    range.setStart(from.node, from.offset);
-    range.setEnd(to.node, to.offset);
-    const selection = window.getSelection();
-    selection?.removeAllRanges();
-    selection?.addRange(range);
+    return from && to ? { from, to } : null;
+  }
+
+  /**
+   * The words a take of a range over several of the window's own lines
+   * selects, line by line: a block of code between its ends is another
+   * editor's lines and still among them, and another column's lines drawn
+   * between them are not. Null for a range on one line, or with an end in a
+   * card's page or on a line whose text changed: the document's own lines
+   * between its ends stand for those.
+   */
+  private takenWords(range: GeneralizedRange): TakenPart[] | null {
+    const start = range.type === "line" ? new Position(range.start, 0) : range.start;
+    const end =
+      range.type === "line"
+        ? new Position(range.end, this.lines[range.end]?.text.length ?? 0)
+        : range.end;
+    if (start.line >= end.line) return null;
+    const head = this.lines[start.line];
+    const tail = this.lines[end.line];
+    if (!head || !tail || head.inFrame || tail.inFrame) return null;
+    if (this.moved(start.line) || this.moved(end.line)) return null;
+    const span = this.takenSpan(start, end, this.wholeFile(new Range(start, end)));
+    return span ? takenParts(this.around, span.from, span.to) : null;
+  }
+
+  takenText(range: Range): string | undefined {
+    return this.takenWords({ type: "character", start: range.start, end: range.end })
+      ?.map(({ line, spans }) => spans.map(([from, to]) => line.text.slice(from, to)).join(""))
+      .join("\n");
+  }
+
+  /**
+   * Each range's words as its first measure took them. A held highlight is
+   * measured again on every scan and scroll, and once an end line changes a
+   * new take of it could no longer be read, so its lines would fall back to
+   * the document's, another column's included.
+   */
+  private readonly measured = new WeakMap<GeneralizedRange, TakenPart[] | null>();
+
+  private measuredWords(range: GeneralizedRange): TakenPart[] | null {
+    if (!this.measured.has(range)) this.measured.set(range, this.takenWords(range));
+    return this.measured.get(range) ?? null;
+  }
+
+  /** Whether a range holds the whole file's words, whatever lines are its first and last. */
+  private wholeFile(range: Range): boolean {
+    return this.document.getText(range).trim() === this.document.getText().trim();
   }
 
   /** The smallest element that holds both ends of a range; none when an end is in a card's page. */
@@ -942,28 +1010,29 @@ export class WindowEditor extends WindowEditorBase {
   }
 
   rectsOf(range: GeneralizedRange): DOMRect[] {
+    // A line whose text changed since the range named it draws nothing; the other lines still do.
+    const taken = this.measuredWords(range);
+    if (taken)
+      return taken.flatMap(({ line, spans }) =>
+        lineMoved(line) ? [] : spans.flatMap(([from, to]) => lineRects(line, from, to)),
+      );
     const first = range.type === "line" ? range.start : range.start.line;
     const last = range.type === "line" ? range.end : range.end.line;
     const out: DOMRect[] = [];
     for (let at = first; at <= last; at++) {
       const line = this.lines[at];
-      // A line whose text changed since the range named it draws nothing; the other lines still do.
       if (!line || this.moved(at)) continue;
       const from = range.type === "character" && at === first ? range.start.character : 0;
       const to = range.type === "character" && at === last ? range.end.character : line.text.length;
-      for (const piece of line.segments) {
-        const length = piece.to - piece.from;
-        const a = Math.max(from, piece.at);
-        const b = Math.min(to, piece.at + length);
-        if (b > a)
-          out.push(...rectsIn(piece.node, piece.from + a - piece.at, piece.from + b - piece.at));
-      }
+      out.push(...lineRects(line, from, to));
     }
     return out;
   }
 
   /** Where the words of a range that sit in a card are drawn, as each card's page measured them. */
   async cardBoxesOf(range: GeneralizedRange): Promise<CardBoxes[]> {
+    // A take of the window's own lines selects none of a card's words drawn between its two ends.
+    if (this.measuredWords(range)) return [];
     const first = range.type === "line" ? range.start : range.start.line;
     const last = range.type === "line" ? range.end : range.end.line;
     const out: CardBoxes[] = [];

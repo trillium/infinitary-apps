@@ -2,7 +2,7 @@
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
 - Commits: `a80307f93` `b48d541c4` `d5fe97407` `bcf640bd9` `3d776394a` `5c40db02c` `c8823ea9c` `7a1ae7dba` `4df69205f` `0098df562` `2f87af932` `df58ef9b0` `9b2540fd0` none yet (named once it lands on the fork's main)
-- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be`
+- Upstream change: `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111`
 - Absent from the tree: `servePlacedSessions` `src/core/tasks/taskCardOp.ts` `src/core/pi/roomCutTurn.ts` `src/core/storage/pluginKindMigration.ts`
 - Present in the tree: `src/core/placed/homePlacedCrew.ts` `src/core/tasks/taskCardClicks.ts`
 - Nightly merge at upstream c6b49504a5: it resolved the hand conflicts in 41 files, among them the renames of readRunbook to readRunbookFiles and of Runbooks.files to folderFiles, kept the fork's features as the survival check reports them and removed the 18 catalog keys upstream deleted; the squash commit is named once it lands on the fork's main.
@@ -18,6 +18,8 @@ It took upstream's 7062dd69e ahead of that merge too: in Google Chrome 159, a ta
 
 It took upstream's 0819078be ahead of that merge as well: the journey that signs a computer in to its subscriptions asks the app again when a busy main process loses the answer to its link recorder to a garbage collection. All three now come from upstream's own code.
 
+It takes upstream's 42fea9674 ahead of the merge that brings it, the first to reach upstream main a66274774; the pending merge from upstream c6b49504a5 stops short of it. The shipped Claude list names Opus 5.6 and Sonnet 5.6, and Opus 5.5 and Sonnet 5.5 stay the high and medium starters, held back with upstream's reason in `HELD_BACK`.
+
 The v0.8.20 take-in added Polish phone string files for upstream's new Polish language, generated before the fork dropped six Cursorless panel words, so they still held those words and the message check refused them; regenerating the two files deletes the six words.
 
 ## Why
@@ -26,6 +28,7 @@ Each was needed to bring upstream into the fork and keep its checks green.
 GitHub's answer to that journey's made-up Enterprise sign-in changed from 401 to 422, so its row never offered Sign in, and the failure stopped the journeys after it.
 Chrome 158 refused that frame's second ask by itself; Chrome 159 shows a new question that takes the page's input, and the engine's own test of it failed on the fork's main.
 The lost answer failed the sign-in journey, and with it the checks of changes that never touched it.
+Claude Code serves Opus 5.6 and Sonnet 5.6 as the newest Opus and Sonnet, so the live Claude model probe failed on the fork's main on a computer signed in to Claude, and the upstream merge then waiting was at an upstream commit from before the fix.
 
 ## Where it lives
 
@@ -39,10 +42,14 @@ tests/e2e/device-sign-ins.spec.ts (`recordOpens`, `opened`, the `showOpenDialog`
 
 android/app/src/main/res/values-pl/strings.xml, ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/Resources/pl.lproj/Localizable.strings, release-notes/changes/polish-phone-strings-regenerated.json
 
+src/core/claude/claudeModels.ts, src/shared/modelSlots.ts (`HELD_BACK`), src/core/claude/claudeModelCatalog.test.ts, tests/e2e/model-lists.spec.ts, docs/claude-model-probe.md, docs/model-lists.md, release-notes/changes/claude-opus-sonnet-5-6-listed.json
+
 ## Checked against upstream
 
 Upstream's 5722a7047 split services.ts along its owners. Its replacement for the placed-session answers is src/core/placed/homePlacedCrew.ts (startHomePlacedCrew); the fork already has that file identical to upstream's, and no servePlacedSessions remains in src. (src/core/placed/homePlacedSessions.ts predates the sync point and is a different file.) The Claude backend start has no upstream counterpart. The task card button reader moved into upstream's taskCardClicks.ts (9c0f2a891, in both refs).
 9194a0b66, 7062dd69e and 0819078be are in upstream main a5f3b9c006, which the fork carries, so their files read as upstream's. Upstream's c19ac7460, carried too, patches Playwright so no main-process answer is lost, which the fork's own retry around a file-picker stand-in answered before.
+42fea9674 is in upstream main a66274774, after the upstream commit the fork carries, so until a merge reaches a66274774 its lines are the fork's copy of upstream's; the fork's modelSlots.ts and docs/model-lists.md hold them beside fork-only lines.
+The i18n-exempt line above `HELD_BACK` in modelSlots.ts is upstream's from b63a2f111, also after the carried commit, which 42fea9674's reasons need to pass the raw-words check; c6b49504a5 holds it. The fork takes that one line and not b63a2f111's Copilot holds.
 
 ## For the merge
 
@@ -54,7 +61,9 @@ The merge of upstream 7fdd090c2 took a5f147b70 as its base, because a80307f93 is
 
 c8823ea9c also keeps four merged files under the 1,800-line warning line. It changes `connectorCardGate` in src/core/connector/cardGate.ts to take the task and its deliveries and read its own facts, and reflows upstream's comments in accountVault.ts, dispatcher.ts, cardActions.ts and migrations.ts. Behavior is unchanged. At the next upstream merge, take upstream's version of those comment lines. Upstream split session.ts itself: `cutShortTurn` and `ROOM_CUT_TEXT` are in its failedTurns.ts, so the fork's roomCutTurn.ts is gone.
 
-Take upstream's version of the lines 9194a0b66, 7062dd69e and 0819078be change.
+Take upstream's version of the lines 9194a0b66, 7062dd69e, 0819078be, 42fea9674 and b63a2f111 change.
+
+A merge that reaches upstream's 96f990a75 conflicts in src/core/claude/claudeModelCatalog.test.ts on its vitest import line, beside the two imports 42fea9674 added. The fork has no lines of its own in that file, so take upstream's file whole.
 
 Before restoring something a merge drops, look for the upstream commit that removed it: a rule upstream wrote and then deleted is not a fork feature. The merge of a5f3b9c006 had first kept one and then took it out: upstream's own old rule that only Claude runs a crewmate outside Full access.
 

@@ -1,17 +1,15 @@
-import { DEFAULT_HATS } from "@shared/hats";
 import { expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { allocateOver } from "../../src/renderer/src/hats/hatAllocator";
-import { type HatLine, scanHatLines } from "../../src/renderer/src/hats/hatTargets";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { CARD_PAGE_WORDS } from "../../src/renderer/src/hats/windowEditor";
-import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 import {
   command,
   hatOn,
   installDoorPage,
   mount,
   noCommands,
-  takeHatTarget,
+  type takeHatTarget,
+  withCardLines,
 } from "./cursorlessDoorKit";
 
 /**
@@ -86,56 +84,6 @@ test("take item and take quad on a later line of a code block select that line's
   await take(pair("doubleQuotes"), hatOn("words"));
   expect(selected()).toBe('"two words"');
 });
-
-/**
- * Runs `run` over the window's own lines with a stand-in card page's lines put
- * among them by `order`, as the overlay sorts both down the window. `hat` names
- * a word's hat, and `asked` holds what the card's page was asked to do.
- */
-async function withCardLines(
-  html: string,
-  order: (own: HatLine[], card: (text: string) => HatLine) => HatLine[],
-  run: (
-    hat: (word: string) => ReturnType<typeof takeHatTarget>,
-    asked: Record<string, unknown>[],
-  ) => Promise<void>,
-) {
-  mount(html);
-  const scan = scanHatLines();
-  const frame = document.createElement("iframe");
-  document.body.append(frame);
-  const asked: Record<string, unknown>[] = [];
-  const stop = trackFrame({ current: frame }, {
-    hatsAct: async (ask: Record<string, unknown>) => {
-      asked.push(ask);
-      return "done";
-    },
-    hatsReadSeq: () => 7,
-    returnFocus: () => {},
-  } as never);
-  let index = 3;
-  const card = (text: string) =>
-    ({
-      ...(scan.lines[0] as HatLine),
-      text,
-      owner: {},
-      ownerText: text,
-      segments: [],
-      shown: { from: 0, to: text.length },
-      inFrame: { frame, seq: 7, index: index++, scale: 1, writable: 0 },
-    }) as unknown as HatLine;
-  try {
-    const hats = allocateOver(order(scan.lines, card), DEFAULT_HATS, { x: 0, y: 0 });
-    await run((word) => {
-      const hat = hats.find((one) => one.token.text === word);
-      return takeHatTarget(hat && { style: hat.hatStyle, grapheme: hat.grapheme });
-    }, asked);
-  } finally {
-    stop();
-    frame.remove();
-    scan.release();
-  }
-}
 
 test("a card's words take their pair and their item through the card's own page", async () => {
   await withCardLines(

@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
 - Commits: `8acaf0b1a` `e5511fc5d` `d122c9377` `46ae37fb6` `912caaec7` `cff2f2da3` `6fcd9e279` `e20bd9fa1`
 - Upstream change: none
-- Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `src/renderer/src/hats/windowScopes.ts` `docs/talon-door.md` `talon/infinitary_app.py` `src/renderer/src/commandServer/webTreeSitter.ts` `src/renderer/src/commandServer/windowTreeSitter.ts` `src/renderer/src/cursorless/queries/` `src/shared/codeLanguages.ts` `talon/infinitary_cursorless.py` `tests/browser/cursorless-door.test.ts` `tests/browser/cursorless-scout-find.test.tsx` `tests/e2e/talon-door.spec.ts` `tests/browser/cursorless-door-pairs.test.ts` `tests/e2e/cursorless-pair-scopes.spec.ts`
+- Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `src/renderer/src/hats/windowScopes.ts` `docs/talon-door.md` `talon/infinitary_app.py` `src/renderer/src/commandServer/webTreeSitter.ts` `src/renderer/src/commandServer/windowTreeSitter.ts` `src/renderer/src/cursorless/queries/` `src/shared/codeLanguages.ts` `talon/infinitary_cursorless.py` `tests/browser/cursorless-door.test.ts` `tests/browser/cursorless-scout-find.test.tsx` `tests/e2e/talon-door.spec.ts` `tests/browser/cursorless-door-pairs.test.ts` `tests/e2e/cursorless-pair-scopes.spec.ts` `src/renderer/src/hats/windowTake.ts` `tests/browser/cursorless-door-copy.test.ts`
 
 ## What
 
@@ -26,5 +26,7 @@ Upstream main 260ee2de9 and v0.8.18 have no Cursorless support of any kind.
 ## For the merge
 
 Keep. Upstream v0.8.18's window ask schema has no `command-server` kind; add it to `windowRunAskSchema` with the result's `value` and `warnings`. The new packages in package.json (lodash-es, itertools, vscode-uri, immer, immutability-helper, uuid, tinycolor2, nearley, moo, web-tree-sitter, @cursorless/tree-sitter-wasms and @cursorless/talon-tools) come with the vendored engine.
+
+A copy over several lines of the window's own text copies the words a take of the range selects, a block of code between its ends included and another column's lines left out: the vendored `CopyToClipboard.ts` reads `takenText` from the target's editor, an optional member the fork adds to `TextEditor` in `lib-common/types/TextEditor.ts`, in place of `contentText` (`src/renderer/src/cursorless/README.md`). Keep both at an engine update, and keep `WindowDocument.getText` unfiltered, since the engine's searches count offsets through it.
 
 The app leaves the command server folder in its temp folder when it quits, so any journey that starts the app with an environment of its own gives it its own TMPDIR, as tests/e2e/user-data-folder.spec.ts does; otherwise the run ends with "left 1 temp entry behind".

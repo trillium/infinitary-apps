@@ -548,6 +548,7 @@ test("a card command on a hat outside every card is refused, and a task view ope
     "task.move-computer",
     "task.close-done",
     "task.edit-tags",
+    "task.fast-path",
     "cards.show-cards",
     "cards.next-question",
     "cards.previous-question",

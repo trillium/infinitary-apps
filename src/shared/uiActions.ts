@@ -55,6 +55,7 @@ const ROWS: readonly (readonly [string, readonly string[], UiActionRun])[] = [
   ["cards.view", ["inf:settings:appearance:set"], "window"],
   ["task.close-done", ["inf:task:close-done"], "window"],
   ["task.edit-tags", ["inf:task:tags"], "window"],
+  ["task.fast-path", ["inf:task:fast-path"], "window"],
   ["task.move-computer", ["inf:task:move"], "window"],
   ["browser.control", ["inf:browser:take", "inf:browser:return"], "window"],
   ["project-focus.open", ["inf:settings:layout:set"], "window"],

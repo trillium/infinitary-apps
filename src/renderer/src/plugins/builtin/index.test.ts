@@ -248,7 +248,11 @@ describe("startGatedPanels reconnect re-asks (INF-9434)", () => {
     vi.stubGlobal("window", {
       infinitary: {
         knowledge: { enabled: knowledgeEnabled },
-        settings: { getRunbooks },
+        settings: {
+          getRunbooks,
+          getProjectCards: vi.fn(async () => Promise.reject(new Error("unreadable"))),
+          onProjectCards: vi.fn(() => () => {}),
+        },
         events: { on: vi.fn(() => () => {}) },
         automation: {
           list: vi.fn(async () => ({ state: "ready", rules: [] })),

@@ -5,10 +5,9 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { scratchDir } from "../helpers/scratchDirs";
 import { panelBody, panelElement } from "./frames";
 import { launchApp } from "./launch";
+import { resizeWindow } from "./layout";
 import { shownPanelCardBody } from "./panelCards";
 import { taskKeyLinks, taskKeyPart } from "./rails";
-import { expandDock } from "./rails";
-import { resizeWindow } from "./layout";
 import { shownEntry } from "./stack";
 
 /**
@@ -65,7 +64,10 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
   try {
     const { page } = app;
     await resizeWindow(app.app, page, { width: 1280, height: 900 });
-    await expandDock(page, PANEL);
+    const dock = page.locator(`[data-side-panel="${PANEL}"]`);
+    await dock.waitFor({ state: "attached", timeout: 30_000 });
+    if ((await dock.getAttribute("data-side-panel-collapsed")) !== null)
+      await dock.getByRole("button", { name: "Expand Projects" }).click();
     const row = panelBody(page, PANEL).locator("[data-project-stop]").first();
     await expect(row).toBeVisible({ timeout: 30_000 });
     await row.click();
@@ -73,7 +75,13 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     await expect(entry).toBeVisible({ timeout: 30_000 });
     const id = (await entry.getAttribute("data-panel-card"))?.split("/")[1] ?? "";
     const body = shownPanelCardBody(page, PANEL, id);
-    for (const section of ["Waiting on you", "Working", "Holds work back", "Next", "Done in 7 days"]) {
+    for (const section of [
+      "Waiting on you",
+      "Working",
+      "Holds work back",
+      "Next",
+      "Done in 7 days",
+    ]) {
       await expect(body.getByRole("heading", { name: new RegExp(`^${section}`) })).toBeVisible();
     }
     await expect(body.locator('[data-project-section="working"]')).toContainText(running.key);

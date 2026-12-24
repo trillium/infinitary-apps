@@ -1246,6 +1246,7 @@ export type PanelChangeSetting =
   | "model-use-when"
   | "crew-speed"
   | "cursorless-engine"
+  | "project-cards"
   | "custom-connection-file"
   | "decision-model"
   | "decision-use-off"

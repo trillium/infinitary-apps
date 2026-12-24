@@ -237,13 +237,8 @@ describe("the built-in plugin", () => {
     if (!panel) throw new Error("the open gate registered no Cursorless panel");
     railStore.reset();
     panelRail.forget("cursorless");
-    // Its own body needs the window's bridge; the rail's drawing of its place is what counts.
     const markup = renderToStaticMarkup(
-      createElement(Rail, {
-        side: "right",
-        panels: [{ ...panel, Body: () => null }],
-        theme: "dark",
-      }),
+      createElement(Rail, { side: "right", panels: [panel], theme: "dark" }),
     );
     expect(markup).toContain('data-side-panel="cursorless"');
     expect(markup).not.toContain('<section hidden="" data-side-panel="cursorless"');

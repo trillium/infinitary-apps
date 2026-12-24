@@ -320159,10 +320159,6 @@ ${FRAME_KEYBOARD_SCRIPT}
       invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
       description: "What one task's work declared it used: each revision it relied on beside the current one."
     }),
-    // The captain's preferences (talk-to-personalize Step 1): the theme and
-    // the rail layout the host applies to the window. Written by the window's
-    // own controls and by the Firstmate's `personalize` tool alike; every
-    // write pushes the whole value, so the read takes the push as its own.
     // Whether the daily lock covers the screen (docs/daily-lock.md). Every
     // confirmation, switch change and new day pushes the whole state.
     "daily-lock.state": entry({
@@ -320173,6 +320169,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       // i18n-exempt: told to a panel's author and the crew, never shown in the window
       description: "Whether the daily lock covers the screen, and when the next day starts."
     }),
+    // The captain's preferences (talk-to-personalize Step 1): the theme and
+    // the rail layout the host applies to the window. Written by the window's
+    // own controls and by the Firstmate's `personalize` tool alike; every
+    // write pushes the whole value, so the read takes the push as its own.
     "shell.preferences": entry({
       channel: "inf:shell:preferences",
       args: noArgs,

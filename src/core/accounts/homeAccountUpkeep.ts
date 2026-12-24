@@ -161,7 +161,7 @@ export function startHomeAccountUpkeep({
         void reconcileActivation();
       };
       void reconcileActivation();
-      // The token files the start left unread, started and never awaited.
+      // The token files the start left: new ones, and those with an unread login. Never awaited.
       void adoptTokenFiles();
       // A settled read moved what an account serves: the catalog routing walks
       // is rebuilt over the last snapshot (no fetch), then the lists and news.

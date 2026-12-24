@@ -268,7 +268,7 @@ describe("the login a token row shows", () => {
     expect(w.adopted.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_B.account);
   });
 
-  it("is read for every new file at once, so start waits for one read", async () => {
+  it("is read for every new file at once, so an adoption waits for one read", async () => {
     const w = world({});
     for (const name of ["a", "b", "c"]) file(w, name, `tok-${name}`);
     await w.adopted.adopt(w.tokens, w.terminal);
@@ -410,6 +410,49 @@ describe("an adoption that starts no client", () => {
     await next.adopt(w.tokens, w.terminal);
     expect(w.accounts.map((account) => account.label)).toEqual(["work-b", "work-a"]);
     expect(next.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
+  });
+
+  it("adds no row for an unused file while the file serving its login is unread", async () => {
+    const same = { login: LOGIN(ACCOUNT_A), turn: false };
+    const w = world({ "tok-1": same, "tok-2": same, "tok-3": same });
+    file(w, "first", "tok-1");
+    file(w, "second", "tok-2");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    // Replaced while the app is closed, by another token of the same account.
+    file(w, "first", "tok-3");
+    const next = w.restarted();
+
+    await next.adopt(w.tokens, w.terminal, { start: false });
+    await next.adopt(w.tokens, w.terminal);
+    expect(w.accounts.map((account) => account.label)).toEqual(["first"]);
+    expect(next.fileState("second.token")?.unused).toBe(true);
+  });
+
+  it("adds no row for a file whose account now signs in as another login, until every file is read", async () => {
+    const same = { login: LOGIN(ACCOUNT_A), turn: false };
+    const w = world({ "tok-1": same, "tok-2": same });
+    signedIn(w, "acct_grace", "grace@example.com");
+    file(w, "work", "tok-1");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    expect(w.adopted.has("acct_grace")).toBe(true);
+    writeFileSync(
+      join(w.root, `${OWN_FOLDER_PREFIX}acct_grace`, ".claude.json"),
+      JSON.stringify({
+        oauthAccount: {
+          emailAddress: "ada@example.com",
+          accountUuid: ACCOUNT_B.account,
+          organizationUuid: ACCOUNT_B.organization,
+        },
+      }),
+    );
+    file(w, "another", "tok-2");
+    const next = w.restarted();
+
+    await next.adopt(w.tokens, w.terminal, { start: false });
+    expect(next.has("acct_grace")).toBe(false);
+    await next.adopt(w.tokens, w.terminal);
+    expect(w.accounts.map((account) => account.label)).toEqual(["grace@example.com", "another"]);
+    expect(next.fileState("work.token")?.unused).toBe(true);
   });
 
   it("keeps the row of a file whose login Claude never answered, and checks it at the next adoption", async () => {

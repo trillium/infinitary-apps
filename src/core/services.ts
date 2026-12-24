@@ -244,7 +244,7 @@ export async function createServices(
   const { vault, served, checkAccount, readStale, antigravity, opencode } = own;
   const adoptTokenAccounts = setupTokenAdopter(vault.setupTokens, tokenDir);
   // Offline, a client start on an unread file runs to its time limits, so the
-  // upkeep reads those once this start's wiring stands (`startSweeps`).
+  // upkeep adopts those once this start's wiring stands (`startSweeps`).
   await adoptTokenAccounts({ start: false });
   startTimings.mark("pi-accounts");
   await vault.warm();

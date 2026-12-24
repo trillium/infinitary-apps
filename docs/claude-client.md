@@ -651,8 +651,8 @@ A person who already keeps setup tokens on this computer needs no step in the ap
 - **When.**
   An installed app on macOS or Linux (`installedTokenFolder`) adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
   Windows adopts none, since Claude Code there never receives the descriptor a token file is handed on, and a run from source adopts none, so it never takes the person's own tokens.
-  The start waits for no client ("Which login a token file is"): it adopts the files whose login is kept, and the rest are read right after it, so with no network the app opens at its usual speed.
-  A file with no row yet becomes an account once its read ends: in seconds when Claude answers, and after the client's two time limits, 30 and 60 seconds, when nothing does.
+  The start waits for no client ("Which login a token file is"): it keeps the accounts files already have and adds none, and an adoption right after it reads the unread files, so with no network the app opens at its usual speed.
+  A file with no row yet becomes an account once that adoption's reads end: in seconds when Claude answers, and after the client's two time limits, 30 and 60 seconds, when nothing does.
   An unread file that already has a row keeps it from the open, with no login shown until its read ends.
   A tick adopts nothing while an adoption is running or waiting, and until the new reads land the rows keep the names and logins they showed.
   A file added or made private in Settings becomes an account then.

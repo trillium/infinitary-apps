@@ -123,9 +123,9 @@ export class SetupTokenAccounts {
    * from: each token account runs in an empty folder beside it, so that login
    * does not win over the file.
    *
-   * `start: false` starts no client, so it never waits on the network: a file
-   * whose login only a client start can read keeps the row it already has, and
-   * one with no row gets none until an adoption that may start the client.
+   * `start: false` starts no client, so it never waits on the network, and it
+   * adds no row: while one file's login is unread, another file for the same
+   * login cannot be told from a new one, and would keep a row of its own.
    */
   async adopt(
     tokenDir: string,
@@ -205,20 +205,19 @@ export class SetupTokenAccounts {
     const states = new Map<string, TokenFileState>();
     // Every unread file is read at once, so adopting waits for one read at most.
     const read = await Promise.all(
-      files.map(async (file) => {
+      files.map((file) => {
         const token = tokenOf(tokenDir, file.file);
-        if (!token) return {};
-        const login = await this.loginOf(
-          token,
-          tokenConfigDir(terminalFolder, setupTokenAccountId(file.email)),
-          { file: join(tokenDir, file.file), start },
-        );
-        return { login, waits: !start && !login && this.needsClient(token) };
+        return token
+          ? this.loginOf(token, tokenConfigDir(terminalFolder, setupTokenAccountId(file.email)), {
+              file: join(tokenDir, file.file),
+              start,
+            })
+          : undefined;
       }),
     );
     for (const [index, file] of files.entries()) {
       const hashId = setupTokenAccountId(file.email);
-      const { login, waits } = read[index] ?? {};
+      const login = read[index];
       const duplicate = served.find(
         (entry) =>
           sameTokenEmail(entry.name, file.email) ||
@@ -236,7 +235,6 @@ export class SetupTokenAccounts {
         .filter((account) => account.providerId === CLAUDE_PROVIDER_ID);
       const created = rows.find((account) => account.id === hashId);
       let marked = rows.find((account) => this.markerMatches(account, file.email));
-      if (waits && !marked && !created) continue;
       // A file joined to a signed-in account (by its name, or while its login
       // was unread) is its own row once its login is another account's.
       if (marked && marked.id !== hashId && login) {
@@ -248,6 +246,7 @@ export class SetupTokenAccounts {
           marked = undefined;
         }
       }
+      if (!start && !marked && !created) continue;
       const identified = marked ?? (await this.byLogin(rows, file.email, login, terminalFolder));
       // The file serves the account that is that login. A row added earlier
       // for the same file name is not a second account beside that one.
@@ -356,12 +355,6 @@ export class SetupTokenAccounts {
       }
     }
     return login;
-  }
-
-  /** Whether only a client start can say this token's login: none is kept, and Claude never answered a check of it. */
-  private needsClient(token: string): boolean {
-    const book = this.logins?.book;
-    return book !== undefined && !book.get(token) && !book.checkedWithoutLogin(token);
   }
 
   /** Who each signed-in account and each token account already read is. */

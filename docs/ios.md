@@ -1389,6 +1389,7 @@ Every five minutes the job brings its own checkout to main, which also updates t
 | The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
 | Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
 | Another run holds the job's folder | Ends at once, so one build runs at a time |
+| A desktop build is signing on this Mac | Builds nothing and looks again in five minutes, counting neither a try nor an hour |
 | The phone cannot be read, or refuses while it is locked | Keeps the build, logs `devicectl`'s reason and tries again every five minutes, with no new build |
 | The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
 
@@ -1400,6 +1401,9 @@ After each install, a kept build put back included, the job writes `.switch/phon
 The record is meant to be quoted in public release notes, so it holds no time of day beyond the build number's; a Mac with no Infinitary app folder gets no record.
 The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
 The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.
+Xcode picks the certificate itself from the team's in the Mac's keychains, and refuses one named for it while it manages the profiles.
+The desktop's signing keychain holds one these profiles do not name, and that keychain is on the keychain search list while a desktop build signs (`docs/local-code-signing.md`), so the job never builds then; it takes that keychain off the list when a killed desktop build left it there.
+A desktop build that starts signing in the seconds before Xcode picks its certificate still fails that build, which is tried again an hour later.
 The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
 
 Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).

@@ -11,7 +11,7 @@ import { askFirstmate } from "./lastTurn";
 import { launchApp } from "./launch";
 import { readSavedData } from "./savedData";
 import { CARD_WORDS_PROMPT, cardButtonWords } from "./scenarios/cardButtonWords";
-import { cardReply, clickInBody } from "./stack";
+import { cardReply, clickInBody, SHOWN_ENTRY } from "./stack";
 import { commandSearch, focusOn, pressWindowKey } from "./windowKeys";
 
 /**
@@ -128,13 +128,14 @@ test("saying a button's label presses it on the card in front, and nothing else"
     });
 
     await test.step("the caret in a field reads as typing", async () => {
-      // The caret is still in the card's frame: move it to the reply box, then out of every field.
-      await focusOn(cardReply(page).field);
-      await cardReply(page).field.blur();
+      // The caret is still in the card's frame. A field that only loses focus hands the caret back to the
+      // message box (docs/keyboard.md, "Where focus lands"), so leaving every field takes another control.
+      const button = page.locator(`${SHOWN_ENTRY} button[data-card-action-id="no"]`);
+      await focusOn(button);
       await expect.poll(() => state()?.typing).toBe(false);
       await focusOn(cardReply(page).field);
       await expect.poll(() => state()?.typing).toBe(true);
-      await cardReply(page).field.blur();
+      await focusOn(button);
       await expect.poll(() => state()?.typing).toBe(false);
     });
 

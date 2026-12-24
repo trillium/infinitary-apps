@@ -186,11 +186,11 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
     clock: SessionClock,
     env: NodeJS.ProcessEnv,
   ): Promise<ModelSession> => {
-    // The client resumes what it has recorded. A conversation that took turns
-    // and has no transcript now (the client's own sweep) cannot resume, so the
-    // session starts fresh under a new id rather than failing every attach on a
-    // stale one; the app's copy of the old one stays. One that never took a
-    // turn starts under its own id (`neverTurned`).
+    // The client resumes what it has recorded. A coding session whose client
+    // has no transcript falls back to the app's own copy (`store.transcriptPath`),
+    // so it starts fresh only when neither holds one. A conversation that took
+    // turns starts fresh under a new id, leaving the app's copy of the old one in
+    // place; one that never took a turn keeps its id (`neverTurned`).
     const requested = record.resume?.backend === "claude" ? record.resume.sessionId : undefined;
     const transcripts = new ClaudeTranscriptLookup(configDirFor(deps, accountId), spec.cwd);
     const store = records(record.dir);
@@ -203,8 +203,7 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
         requested,
         spec.builtins === "coding" ? store.transcriptPath(requested) : undefined,
       ));
-    const unused =
-      requested !== undefined && !recorded && neverTurned(records(record.dir), requested);
+    const unused = requested !== undefined && !recorded && neverTurned(store, requested);
     if (requested !== undefined && !recorded && !unused) {
       noteTo(deps)(`the client has no transcript for session ${requested}; starting fresh`);
     }

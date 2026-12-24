@@ -116,6 +116,9 @@ async function ask(launched: LaunchedApp, words: string, calls: ScriptedCall[]):
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
+  // A sent message opens the conversation over whatever is on the stage, the record card included,
+  // so every ask closes it again before the test reads the stage.
+  await leaveConversation(launched.page);
 }
 
 const view = (page: Page, id: string): Promise<TaskView | undefined> =>
@@ -191,8 +194,6 @@ test("a change of effort asked mid-turn waits on the record's footer, ends with 
   await ask(app, "Give the header fix less reasoning.", [
     { name: "update_task", args: { task: task.key, reasoning: to } },
   ]);
-  // The fork opens the conversation on send, so it closes before the Now row is pressed.
-  await leaveConversation(page);
   await expandDock(page, "now");
   await pressKey(nowRow(page, task.key), "Enter");
   await expect(recordCard(page)).toBeVisible();

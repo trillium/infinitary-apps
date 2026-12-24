@@ -1,7 +1,7 @@
 # A connected program reads many cards, or presses Done on many, in one call
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `24de60744`
 - Upstream change: none
 - Present in the tree: `src/core/connector/connectorBatch.test.ts` `src/core/connector/batchTools.ts` `src/renderer/src/settings/ConnectorBatchRow.tsx` `src/renderer/src/settings/ConnectorSwitchRow.tsx` `src/shared/connectorBatch.ts` `docs/connector.md`
 

@@ -1,7 +1,7 @@
 # What's new lists each upstream release's own changes, and each fork build only the fork's
 
 - Status: kept (compared with upstream main a66274774 and release v0.8.20 205dcebba)
-- Commits: `fbcb951f4`
+- Commits: `fbcb951f4` `987068a3c`
 - Upstream change: none
 
 ## What

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -37,7 +37,9 @@ const append = (line: string) => (text: string) => `${text}${line}\n`;
  * named file is rewritten by its transform in a second commit. `edits` maps a project-relative path to its transform.
  */
 function scratchRepo(edits: Readonly<Record<string, (text: string) => string>>): { dir: string; base: string } {
-  const dir = scratchDir("fork-phone-scope-");
+  // A chooser runs only when its argument names its real file path, and a temp folder can be a symlink (macOS), so the
+  // scratch folder is named by its real path.
+  const dir = realpathSync(scratchDir("fork-phone-scope-"));
   for (const part of ["scripts", "tests/helpers", ".github/actions/change-base"]) {
     cpSync(join(ROOT, part), join(dir, part), { recursive: true });
   }

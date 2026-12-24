@@ -215,8 +215,8 @@ if [[ -z "$DEST" ]]; then
   WORK_DIR="$DATA_DIR/work/fork-home-install"
   mkdir -p "$WORK_DIR"
   WORK_DIR="$(cd "$WORK_DIR" && pwd -P)"
-  # A run ended by a signal never reaches its EXIT trap and leaves its whole build behind (4.5 GB once), so a folder
-  # here named for a process id that is gone is a dead run's leftover.
+  # A run killed outright (SIGKILL) skips its EXIT trap and leaves its whole build behind, so a folder here named
+  # for a process id that is gone is a dead run's leftover.
   for old in "$WORK_DIR"/*-[0-9]*; do
     [[ -d "$old" ]] || continue
     pid="${old##*-}"

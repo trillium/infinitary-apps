@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-alpha-auto-rebuild-899aa5aa4",
+      "reason": "Names a landed commit in the fork's .capabilities/phone-alpha-auto-rebuild.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -34,6 +34,9 @@ import { askOf } from "./windowRuns";
 
 type OwnScreenChannels = ReturnType<typeof windowRunChannels>;
 
+// i18n-exempt: a terminal command's answer, never shown in the window
+const LISTEN_NOT_RELAYED = `A connected program hears its resources' updates only through ${INFINITARY_COMMAND} on the first mate's own computer; from this one it reads a resource again to see a change.`;
+
 /** What a crew program is told here: this door never admits it, whatever the first mate's switches say. */
 export const WINDOW_CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a program Infinitary started asked on a computer that only controls a first mate, which never lets the crew run it, so nothing was sent.`; // i18n-exempt: a terminal command's answer, never shown in the window
 
@@ -289,5 +292,9 @@ export class WindowDoor {
     "captain.channels": async (input) => channelsAnswer(input, RELAYED_CHANNELS),
     "captain.watch": (input) => this.relayed("captain.watch", input),
     "captain.connector": (input) => this.relayed("captain.connector", input),
+    // The relay carries no listen, so a program here reads its resources again to see a change.
+    "captain.connector-listen": async () => {
+      throw new Error(LISTEN_NOT_RELAYED);
+    },
   };
 }

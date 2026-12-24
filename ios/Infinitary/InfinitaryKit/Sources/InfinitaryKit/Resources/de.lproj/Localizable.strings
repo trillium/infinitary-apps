@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Wann lange Unterhaltungen zusammengefasst werden";
 "panelChangeTaskKeyNames" = "Aufgabenschlüssel mit dem Namen des Projekts schreiben";
 "panelChangeTheme" = "Design";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Welche Updates du bekommst";
 "panelChangeUpdateCheck" = "Nach Updates suchen";
 "panelChangeUsageUnit" = "Wie die Nutzung gezählt wird";

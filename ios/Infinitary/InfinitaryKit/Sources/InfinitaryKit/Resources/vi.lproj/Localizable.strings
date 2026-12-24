@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Thời điểm tóm tắt các cuộc trò chuyện dài";
 "panelChangeTaskKeyNames" = "Viết khóa tác vụ bằng tên dự án";
 "panelChangeTheme" = "Chủ đề";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Loại bản cập nhật bạn nhận";
 "panelChangeUpdateCheck" = "Kiểm tra bản cập nhật";
 "panelChangeUsageUnit" = "Cách tính mức sử dụng";

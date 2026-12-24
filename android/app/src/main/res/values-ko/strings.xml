@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">긴 대화를 요약하는 시점</string>
     <string name="panelChangeTaskKeyNames">작업 키를 프로젝트 이름으로 표시</string>
     <string name="panelChangeTheme">테마</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">받을 업데이트</string>
     <string name="panelChangeUpdateCheck">업데이트 확인</string>
     <string name="panelChangeUsageUnit">사용량 단위</string>

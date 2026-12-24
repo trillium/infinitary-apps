@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Kiedy długie rozmowy są streszczane";
 "panelChangeTaskKeyNames" = "Write task keys with the project's name";
 "panelChangeTheme" = "Motyw";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Które aktualizacje otrzymujesz";
 "panelChangeUpdateCheck" = "Sprawdź aktualizacje";
 "panelChangeUsageUnit" = "Jak liczone jest użycie";

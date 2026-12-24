@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "긴 대화를 요약하는 시점";
 "panelChangeTaskKeyNames" = "작업 키를 프로젝트 이름으로 표시";
 "panelChangeTheme" = "테마";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "받을 업데이트";
 "panelChangeUpdateCheck" = "업데이트 확인";
 "panelChangeUsageUnit" = "사용량 단위";

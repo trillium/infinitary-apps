@@ -3597,6 +3597,7 @@ object PhoneMessages {
     fun `panelChangeSummaryPoint`(): String = PhoneWords.format("panelChangeSummaryPoint", listOf())
     fun `panelChangeTaskKeyNames`(): String = PhoneWords.format("panelChangeTaskKeyNames", listOf())
     fun `panelChangeTheme`(): String = PhoneWords.format("panelChangeTheme", listOf())
+    fun `panelChangeTradeoffChart`(): String = PhoneWords.format("panelChangeTradeoffChart", listOf())
     fun `panelChangeUpdateChannel`(): String = PhoneWords.format("panelChangeUpdateChannel", listOf())
     fun `panelChangeUpdateCheck`(): String = PhoneWords.format("panelChangeUpdateCheck", listOf())
     fun `panelChangeUsageUnit`(): String = PhoneWords.format("panelChangeUsageUnit", listOf())

@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Когда длинные разговоры сжимаются в сводку";
 "panelChangeTaskKeyNames" = "Писать ключи задач с названием проекта";
 "panelChangeTheme" = "Тема";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Какие обновления вы получаете";
 "panelChangeUpdateCheck" = "Проверить наличие обновлений";
 "panelChangeUsageUnit" = "Как считается использование";

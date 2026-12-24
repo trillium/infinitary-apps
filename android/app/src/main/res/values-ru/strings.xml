@@ -4238,6 +4238,7 @@
     <string name="panelChangeSummaryPoint">Когда длинные разговоры сжимаются в сводку</string>
     <string name="panelChangeTaskKeyNames">Писать ключи задач с названием проекта</string>
     <string name="panelChangeTheme">Тема</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Какие обновления вы получаете</string>
     <string name="panelChangeUpdateCheck">Проверить наличие обновлений</string>
     <string name="panelChangeUsageUnit">Как считается использование</string>

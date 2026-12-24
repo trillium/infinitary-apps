@@ -3982,6 +3982,7 @@
     <string name="panelChangeSummaryPoint">Wann lange Unterhaltungen zusammengefasst werden</string>
     <string name="panelChangeTaskKeyNames">Aufgabenschlüssel mit dem Namen des Projekts schreiben</string>
     <string name="panelChangeTheme">Design</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Welche Updates du bekommst</string>
     <string name="panelChangeUpdateCheck">Nach Updates suchen</string>
     <string name="panelChangeUsageUnit">Wie die Nutzung gezählt wird</string>

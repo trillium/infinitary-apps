@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "متى تُلخَّص المحادثات الطويلة";
 "panelChangeTaskKeyNames" = "كتابة مفاتيح المهام باسم المشروع";
 "panelChangeTheme" = "السمة";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "التحديثات التي تصلك";
 "panelChangeUpdateCheck" = "التحقق من التحديثات";
 "panelChangeUsageUnit" = "طريقة احتساب الاستخدام";

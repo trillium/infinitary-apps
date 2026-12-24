@@ -3254,6 +3254,7 @@
   {"said":{"m":"panelChangeSummaryPoint"},"words":"When long conversations are summarized"},
   {"said":{"m":"panelChangeTaskKeyNames"},"words":"Write task keys with the project's name"},
   {"said":{"m":"panelChangeTheme"},"words":"Theme"},
+  {"said":{"m":"panelChangeTradeoffChart"},"words":"How tradeoff charts are drawn"},
   {"said":{"m":"panelChangeUpdateChannel"},"words":"Which updates you get"},
   {"said":{"m":"panelChangeUpdateCheck"},"words":"Check for updates"},
   {"said":{"m":"panelChangeUsageUnit"},"words":"How usage is counted"},

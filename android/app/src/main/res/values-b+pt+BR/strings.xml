@@ -4110,6 +4110,7 @@
     <string name="panelChangeSummaryPoint">Quando conversas longas são resumidas</string>
     <string name="panelChangeTaskKeyNames">Escrever as chaves de tarefa com o nome do projeto</string>
     <string name="panelChangeTheme">Tema</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Quais atualizações você recebe</string>
     <string name="panelChangeUpdateCheck">Verificar atualizações</string>
     <string name="panelChangeUsageUnit">Como o uso é contado</string>

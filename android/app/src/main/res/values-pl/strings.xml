@@ -4236,6 +4236,7 @@
     <string name="panelChangeSummaryPoint">Kiedy długie rozmowy są streszczane</string>
     <string name="panelChangeTaskKeyNames">Write task keys with the project\'s name</string>
     <string name="panelChangeTheme">Motyw</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Które aktualizacje otrzymujesz</string>
     <string name="panelChangeUpdateCheck">Sprawdź aktualizacje</string>
     <string name="panelChangeUsageUnit">Jak liczone jest użycie</string>

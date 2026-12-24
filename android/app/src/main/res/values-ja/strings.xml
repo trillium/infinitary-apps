@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">長い会話を要約するタイミング</string>
     <string name="panelChangeTaskKeyNames">タスクキーをプロジェクト名で表示</string>
     <string name="panelChangeTheme">テーマ</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">受け取るアップデート</string>
     <string name="panelChangeUpdateCheck">アップデートを確認</string>
     <string name="panelChangeUsageUnit">使用量の単位</string>

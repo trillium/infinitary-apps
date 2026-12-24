@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "长对话何时总结";
 "panelChangeTaskKeyNames" = "用项目名称书写任务键";
 "panelChangeTheme" = "主题";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "接收哪些更新";
 "panelChangeUpdateCheck" = "检查更新";
 "panelChangeUsageUnit" = "用量的计量方式";

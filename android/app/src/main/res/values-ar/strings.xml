@@ -4494,6 +4494,7 @@
     <string name="panelChangeSummaryPoint">متى تُلخَّص المحادثات الطويلة</string>
     <string name="panelChangeTaskKeyNames">كتابة مفاتيح المهام باسم المشروع</string>
     <string name="panelChangeTheme">السمة</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">التحديثات التي تصلك</string>
     <string name="panelChangeUpdateCheck">التحقق من التحديثات</string>
     <string name="panelChangeUsageUnit">طريقة احتساب الاستخدام</string>

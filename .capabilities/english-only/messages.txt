@@ -311,6 +311,7 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
+panelChangeTradeoffChart
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices

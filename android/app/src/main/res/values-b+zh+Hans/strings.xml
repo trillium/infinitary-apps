@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">长对话何时总结</string>
     <string name="panelChangeTaskKeyNames">用项目名称书写任务键</string>
     <string name="panelChangeTheme">主题</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">接收哪些更新</string>
     <string name="panelChangeUpdateCheck">检查更新</string>
     <string name="panelChangeUsageUnit">用量的计量方式</string>

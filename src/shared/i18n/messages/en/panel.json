@@ -88,6 +88,7 @@
   "panelChangeSummaryPoint": "When long conversations are summarized",
   "panelChangeTaskKeyNames": "Write task keys with the project's name",
   "panelChangeTheme": "Theme",
+  "panelChangeTradeoffChart": "How tradeoff charts are drawn",
   "panelChangeUpdateChannel": "Which updates you get",
   "panelChangeUpdateCheck": "Check for updates",
   "panelChangeUsageUnit": "How usage is counted",

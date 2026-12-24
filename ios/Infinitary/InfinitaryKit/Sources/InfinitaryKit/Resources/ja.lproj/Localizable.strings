@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "長い会話を要約するタイミング";
 "panelChangeTaskKeyNames" = "タスクキーをプロジェクト名で表示";
 "panelChangeTheme" = "テーマ";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "受け取るアップデート";
 "panelChangeUpdateCheck" = "アップデートを確認";
 "panelChangeUsageUnit" = "使用量の単位";

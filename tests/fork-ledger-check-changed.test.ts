@@ -16,7 +16,7 @@ const HOLD = "135eb6fe-44c5-4911-9423-4e5d417f9968";
 function project({ ledger }: { ledger: boolean }) {
   const dir = scratchDir("infinitary-fork-ledger-check-");
   const git = (...args: string[]) =>
-    execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args], {
+    execFileSync("git", args, {
       cwd: dir,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
@@ -42,6 +42,10 @@ function project({ ledger }: { ledger: boolean }) {
     for (const file of [".capabilities/name-landed.mjs", ".capabilities/ledger.mjs", ENTRY])
       cpSync(join(root, file), join(dir, file));
   git("init", "-q", "-b", "main");
+  // check:changed keeps a pass as a commit, so the repository itself holds the name git needs:
+  // Linux runners have none, where a Mac makes one up.
+  git("config", "user.name", "Test");
+  git("config", "user.email", "test@example.com");
   commit("chore: start");
   git("checkout", "-q", "-b", "work");
   // An edit that keeps the file's length, made in the second git last wrote its index, is missing from

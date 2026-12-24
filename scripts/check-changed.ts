@@ -331,15 +331,15 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     if (scope !== "none") writeCompiledMessages();
     const steps: Step[] = [];
+    // It reads the branch's commits, as the release-notes check does, so it runs whenever that runs.
+    const forkLedger: Step[] = existsSync(FORK_LEDGER)
+      ? [{ label: "fork ledger", command: "node", args: [FORK_LEDGER, "--check", base] }]
+      : [];
     const releaseNotes: Step = {
       label: "release notes",
       command: "node",
       args: ["scripts/release-notes.ts", "change", "--base", base],
     };
-    // It reads the branch's commits, as the release-notes check does, so it runs whenever that runs.
-    const forkLedger: Step[] = existsSync(FORK_LEDGER)
-      ? [{ label: "fork ledger", command: "node", args: [FORK_LEDGER, "--check", base] }]
-      : [];
     // It takes about two seconds and 200 MB, so it needs no place of its own.
     if (notes) steps.push(releaseNotes, ...forkLedger);
     if (scope === "typecheck") steps.push(TYPECHECK);

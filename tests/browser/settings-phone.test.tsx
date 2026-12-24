@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { markWebViewPage } from "../../src/renderer/src/webView/webViewPage";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
 import { openWindow } from "./window";
@@ -11,6 +12,8 @@ import { openWindow } from "./window";
 test("at a phone's width Settings is a list, then a page at the full width, with Back", async () => {
   await page.viewport(402, 874);
   const bridge = fakeBridge(freshHome());
+  // A phone's browser through the web view, whose bridge marks the page before the window's code runs (webBridge.ts).
+  markWebViewPage();
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
 

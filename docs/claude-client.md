@@ -89,7 +89,8 @@ A session the sign-in finds open, the first mate's or a crewmate's, keeps its co
 A carry that fails leaves the session reading the old folder, and its turn fails; the next attach tries again.
 Retry on the first mate's "Your first mate hit a problem" card lets go of an idle seat's session (`FirstmateSeat.reopenForRetry`), so the retried words run on the same conversation opened again from its saved id, whose open carries the transcript as a restart's does, and nothing an open session still holds can repeat the failure.
 A sign-in that leaves the account on the Terminal's login, refused, cancelled or timed out, raises the card again, since the click answered it and nothing else offers that sign-in (`ClaudeAccountCards.signInEnded`).
-On a Mac app that adopts setup-token files (this fork, "A folder of setup tokens"), including a Mac that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
+On a computer that adopts setup-token files (this fork, "A folder of setup tokens"), the home or one that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
+The home knows whether it adopts them by its own start, another computer says so with its sign-ins (`canAddToken`), and a Mac counts without saying it (`readsTokenFiles`).
 The choice is the host operation `use-setup-token` (`setup-token-choice`; a view that does not list that change gets Sign in alone): `CardActions` closes the card and wakes the first mate with a `card-choice` wake whose title names the account and the computer and whose words (`SETUP_TOKEN_WORDS`, `captainWakes.ts`) say what to do in general terms.
 The click depends on whether another computer already holds a token for the account's login (`tokenElsewhere`, `startClaudeAccountCards`): an enabled token row whose login email equals the account's login email (its label when none is known), and whose organization matches when both rows name one, the home's own rows included.
 When one does, the button's label names that computer (`cardClaudeOwnFolderUseTokenFrom`) and the click is `use-setup-token` as above.
@@ -638,7 +639,7 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
 
 ## A folder of setup tokens
 
-A person who already keeps setup tokens on this Mac needs no step in the app for them to be used: `claude setup-token` output saved as `<account>.token` in one folder is read by the app on its own (`src/core/claude/claudeTokenFolder.ts`).
+A person who already keeps setup tokens on this computer needs no step in the app for them to be used: `claude setup-token` output saved as `<account>.token` in one folder is read by the app on its own (`src/core/claude/claudeTokenFolder.ts`).
 
 - **Where.**
   `~/.config/claude-tokens/`, or the folder a run's settings file names with `claudeTokenFolder` (`docs/run.md`, "A settings file").
@@ -648,7 +649,8 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
   A file that fails these is passed over and named in Settings, never read.
 - **When.**
-  An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
+  An installed app on macOS or Linux (`installedTokenFolder`) adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
+  Windows adopts none, since Claude Code there never receives the descriptor a token file is handed on, and a run from source adopts none, so it never takes the person's own tokens.
   A tick adopts nothing while an adoption is running or waiting, and until the new reads land the rows keep the names and logins they showed.
   A file added or made private in Settings becomes an account then.
   A file placed in the folder another way is an account within a minute, with no restart.
@@ -719,7 +721,7 @@ Each file is its own account row, and the row says which Claude login its token 
 
 ### A token made on any computer
 
-A computer that runs work and adopts token files (an installed Mac app) makes a setup token itself, from a code pasted at the home: the same guided mint as above (`TokenMints`), driven as a sign-in so the home draws it with `SignInStep` (`src/core/helper/signIns.ts`, `SignInHost.mint`; contract change `setup-token-mint-on-work`).
+A computer that runs work and adopts token files (an installed app on macOS or Linux) makes a setup token itself, from a code pasted at the home: the same guided mint as above (`TokenMints`), driven as a sign-in so the home draws it with `SignInStep` (`src/core/helper/signIns.ts`, `SignInHost.mint`; contract change `setup-token-mint-on-work`).
 
 - **The order.**
   `inf:sign-ins:start` carries `setupToken` (`{ name }`) in place of a provider's sign-in.
@@ -752,7 +754,7 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
 - **What it says.**
   When a run's token program or pool comes first, it says the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
-  It says that token-file accounts need the Mac app: a home run from source or on Linux adopts no file.
+  It says that token-file accounts need the Mac or Linux app: a home run from source or on Windows adopts no file.
   The folder section picks no file and pins none.
   Prefer for crew work, already on the account row, is how you choose.
 - **The guided add.**

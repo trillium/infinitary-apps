@@ -155236,33 +155236,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.`;
+        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac أو Linux.`;
       case "de":
-        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.`;
+        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac- oder Linux-App.`;
       case "es":
-        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.`;
+        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac o Linux.`;
       case "fr":
-        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.`;
+        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac ou Linux.`;
       case "ja":
-        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac または Linux アプリが必要です。`;
       case "ko":
-        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.`;
+        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 또는 Linux 앱이 필요합니다.`;
       case "pt-BR":
-        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac.`;
+        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac ou Linux.`;
       case "ru":
-        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.`;
+        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.`;
       case "vi":
-        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.`;
+        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac hoặc Linux.`;
       case "zh-Hans":
-        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 或 Linux 应用。`;
       case "zh-Hant":
-        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 或 Linux 應用程式。`;
       case "en-XA":
-        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç öŕ Ļîñûẋ áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.‬`;
+        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.‬`;
     }
-    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.`;
+    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;

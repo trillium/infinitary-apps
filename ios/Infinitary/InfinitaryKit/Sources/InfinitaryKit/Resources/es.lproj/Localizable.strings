@@ -5368,7 +5368,7 @@
 "settingsClaudeTokensCancel" = "Cancelar";
 "settingsClaudeTokensClose" = "Cerrar";
 "settingsClaudeTokensCodeLabel" = "Código de la página, si muestra uno";
-"settingsClaudeTokensDescription" = "Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.";
+"settingsClaudeTokensDescription" = "Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac o Linux.";
 "settingsClaudeTokensDigest" = "Huella %1$@";
 "settingsClaudeTokensFolder" = "Carpeta: %1$@";
 "settingsClaudeTokensFolderMissing" = "La carpeta aún no existe. Al añadir un token se crea.";

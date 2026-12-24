@@ -6459,7 +6459,7 @@
     <string name="settingsClaudeTokensCancel">Annuler</string>
     <string name="settingsClaudeTokensClose">Fermer</string>
     <string name="settingsClaudeTokensCodeLabel">Code de la page, s’il y en a un</string>
-    <string name="settingsClaudeTokensDescription">Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.</string>
+    <string name="settingsClaudeTokensDescription">Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac ou Linux.</string>
     <string name="settingsClaudeTokensDigest">Empreinte %1$s</string>
     <string name="settingsClaudeTokensFolder">Dossier : %1$s</string>
     <string name="settingsClaudeTokensFolderMissing">Le dossier n’existe pas encore. Ajouter un jeton le crée.</string>

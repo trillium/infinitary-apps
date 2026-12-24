@@ -359,6 +359,7 @@ Resources are in the read ability; a service without it, or a client of one proj
 A service subscribes to a resource with `resources/subscribe` and stops with `resources/unsubscribe`, under its session, at most 32 resources a session.
 `ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
 Each of its reads, and a subscribe's first, is the core's own (`asTheCore`), even for a push during a service's press, so the buttons one service's grants hold back are no change.
+A task's `time` reads the clock at each read, its open spans ending then, so the watch leaves it out when it compares a task's reads (`comparedOf` in `resources.ts`); where an open task's time went shows at its next change.
 A changed resource waits for its session's next listen.
 A service that does not hear, such as one paused, one whose read tick is cleared or a client, is told nothing; once it hears again, each of its sessions hears every subscribed resource that changed meanwhile, once.
 A listen already waiting when the service is resumed in Settings, allowed again, has read ticked again or its project limit lifted answers then, not when its wait ends.

@@ -71,6 +71,18 @@ export function resourceTool(uri: string): [name: string, input: Record<string, 
   );
 }
 
+/**
+ * What of a resource's read the watch compares: a task's `time` is read from
+ * the clock at each read, its open spans ending then, so it differs on every
+ * read of an open task and is left out (docs/connector.md, "Resources").
+ */
+export function comparedOf(uri: string, value: unknown): unknown {
+  if (!TASK_URI.test(uri) || typeof value !== "object" || value === null || !("time" in value))
+    return value;
+  const { time: _clock, ...rest } = value as Record<string, unknown>;
+  return rest;
+}
+
 /** Whether a URI names one of the connector's resources; existence is the read's to say. */
 export function isResourceUri(uri: string): boolean {
   return (

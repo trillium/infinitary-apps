@@ -2427,6 +2427,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">يتوقف Infinitary المفتوح هناك عن عرض نائب القبطان. ويواصل أخذ العمل.</string>
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>
     <string name="devicesAbilityCardControlOn">يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.</string>
@@ -4815,6 +4823,13 @@
     <string name="phoneComputerShowHint">يعرض هذا الحاسوب</string>
     <string name="phoneComputerTitle">حاسوبك</string>
     <string name="phoneCrewSummaryOpenTask">فتح المهمة</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s بانتظارك · %3$s قيد العمل · %1$s خامل</string>
     <string name="phoneFilterProject">المشروع</string>
     <string name="phoneFilterTitle">تصفية</string>
@@ -7309,6 +7324,8 @@
     <string name="settingsCrewActionsDescription">مقدار ما يفعله طاقمك دون موافقتك. «وصول كامل» يشغّل كل أمر وكل تعديل. وفي «مراجعة تلقائية» يتحقق مراجِع أولًا من كل واحد منها وفق قواعد مؤسستك. و«السؤال أولًا» لا يشغّل أمرًا أو تعديلًا خارج نسخة العمل إلا بعد موافقتك على بطاقة.</string>
     <string name="settingsCrewActionsFull">وصول كامل</string>
     <string name="settingsCrewActionsRunsAs">يعمل طاقمك وفق «%1$s»، وهو أقرب وضع تسمح به مؤسستك.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">مراجعة إجراءات الطاقم</string>
     <string name="settingsDecisionUseActionReviewReads">في المراجعة التلقائية، يُفحص كل أمر أو طلب ويب أو تعديل خارج نسخة العمل يوشك فرد الطاقم على تنفيذه قبل أن يعمل، ويُوقَف الخطِر منها. ويقرأ لذلك الإجراء وهدف المهمة وكلماتك وعمل فرد الطاقم الأخير وقواعد المراجعة في مؤسستك.</string>
     <string name="settingsDecisionUseAwakeName">إبقاء الحاسوب مستيقظًا أثناء عمله</string>

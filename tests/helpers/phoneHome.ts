@@ -44,6 +44,7 @@ import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
 import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/crewScripts";
+import { seedDailyLockOff } from "../e2e/hatsOff";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -207,6 +208,8 @@ export async function startPhoneHome(
   );
   if (options.settings) seedPhoneSettings(root, userData);
   seedCheatsheetOff(userData);
+  // The daily lock ships on and would cover the phone app.
+  seedDailyLockOff(userData);
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */

@@ -27,7 +27,7 @@ type Ask = (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
 
 /** Talon deletes a response after it reads one; a second request waits this long for that. */
 export const RESPONSE_FREE_WAIT_MS = 2_000;
-/** How often a window asks again for the Cursorless switch while the app is still starting, and for how long. */
+/** How often a window asks again whether the door serves while the app is still starting, and for how long. */
 const SWITCH_RETRY_MS = 500;
 const SWITCH_RETRIES = 120;
 const RESPONSE_FREE_STEP_MS = 50;
@@ -121,7 +121,7 @@ export async function serveCommandServerRequest(
   await io.closeResponse();
 }
 
-/** What the door reads of the Cursorless switch: its state now, and a way to hear it change. */
+/** Whether the door serves (`commandServerSwitch.ts`): the state now, and a way to hear it change. */
 export type CommandServerSwitch = {
   enabled: () => Promise<boolean>;
   onChange: (listener: (enabled: boolean) => void) => () => void;
@@ -130,15 +130,15 @@ export type CommandServerSwitch = {
 /**
  * Serves the command key in one main window: a press of it, from Talon or a
  * hand, reads the request file and answers it through the window's page.
- * The folder exists while the Cursorless switch is on, since Talon's client
- * stops when it is missing, before it writes a request or presses the key;
- * with the switch off no folder is made and the key is left to the page, so
- * no engine loads and nothing answers.
+ * The folder exists while the door serves, for Cursorless or the daily lock,
+ * since Talon's client stops when it is missing, before it writes a request or
+ * presses the key; with both switches off no folder is made and the key is
+ * left to the page, so nothing answers.
  */
 export function followCommandServerKey(
   contents: WebContents,
   ask: Ask,
-  cursorless: CommandServerSwitch,
+  served: CommandServerSwitch,
   readClipboard: () => string = () => "",
   dir: string = communicationDir(),
   retryMs: number = SWITCH_RETRY_MS,
@@ -155,12 +155,12 @@ export function followCommandServerKey(
   // A window opens before the app has finished starting, when the switch cannot be read yet.
   let retry: ReturnType<typeof setTimeout> | undefined;
   const learn = (triesLeft: number) => {
-    cursorless.enabled().then(follow, () => {
+    served.enabled().then(follow, () => {
       if (triesLeft > 0) retry = setTimeout(() => learn(triesLeft - 1), retryMs);
     });
   };
   learn(SWITCH_RETRIES);
-  const stopHearing = cursorless.onChange(follow);
+  const stopHearing = served.onChange(follow);
   contents.once("destroyed", () => {
     stopHearing();
     clearTimeout(retry);

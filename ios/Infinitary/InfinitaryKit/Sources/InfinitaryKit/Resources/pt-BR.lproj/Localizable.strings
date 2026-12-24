@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.";
 "devicesAbilityCardControlOffTitle" = "Impedir que %1$@ controle seu imediato?";
 "devicesAbilityCardControlOn" = "O Infinitary aberto lá volta a mostrar seu imediato e os cartões dele, sem um novo link.";
@@ -3736,6 +3740,9 @@
 "phoneComputerShowHint" = "Mostra este computador";
 "phoneComputerTitle" = "Seu computador";
 "phoneCrewSummaryOpenTask" = "Abrir tarefa";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ esperando por você · %3$@ trabalhando · %1$@ ociosas";
 "phoneFilterProject" = "Projeto";
 "phoneFilterTitle" = "Filtro";
@@ -5570,6 +5577,8 @@
 "settingsCrewActionsDescription" = "Quanto a sua tripulação faz sem o seu sim. “Acesso total” executa todo comando e toda edição. Em “Revisão automática”, um revisor confere antes cada um com as regras da sua organização. “Perguntar antes” executa um comando, ou uma edição fora da cópia de trabalho, só depois do seu sim em um cartão.";
 "settingsCrewActionsFull" = "Acesso total";
 "settingsCrewActionsRunsAs" = "Sua tripulação trabalha em “%1$@”, o modo mais próximo que a sua organização permite.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Revisar ações da tripulação";
 "settingsDecisionUseActionReviewReads" = "Na Revisão automática, cada comando, requisição web ou edição fora da cópia de trabalho que um tripulante vai fazer é verificado antes de rodar, e um arriscado é interrompido. Lê a ação, o objetivo da tarefa, suas palavras, o trabalho recente do tripulante e as regras de revisão da sua organização.";
 "settingsDecisionUseAwakeName" = "Manter um computador acordado enquanto trabalha";

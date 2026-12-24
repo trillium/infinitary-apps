@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary otwarte na tym urządzeniu przestanie pokazywać twojego pierwszego oficera. Nadal będzie przyjmować pracę.";
 "devicesAbilityCardControlOffTitle" = "Odebrać urządzeniu %1$@ sterowanie twoim pierwszym oficerem?";
 "devicesAbilityCardControlOn" = "Infinitary otwarte na tym urządzeniu znów pokaże twojego pierwszego oficera i jego karty, bez nowego linku.";
@@ -3736,6 +3740,9 @@
 "phoneComputerShowHint" = "Pokazuje ten komputer";
 "phoneComputerTitle" = "Twój komputer";
 "phoneCrewSummaryOpenTask" = "Otwórz zadanie";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "Czeka na ciebie: %2$@ · W toku: %3$@ · Bezczynne: %1$@";
 "phoneFilterProject" = "Projekt";
 "phoneFilterTitle" = "Filtr";
@@ -5570,6 +5577,8 @@
 "settingsCrewActionsDescription" = "Ile twoja załoga robi bez twojej zgody. Pełny dostęp wykonuje każde polecenie i każdą edycję. Przy automatycznej recenzji recenzent najpierw sprawdza każde z nich pod kątem reguł twojej organizacji. Najpierw pytaj wykonuje polecenie lub edycję poza kopią roboczą dopiero po twojej zgodzie na karcie.";
 "settingsCrewActionsFull" = "Pełny dostęp";
 "settingsCrewActionsRunsAs" = "Twoja załoga działa w trybie %1$@, najbliższym, na jaki pozwala twoja organizacja.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Recenzja działań załogi";
 "settingsDecisionUseActionReviewReads" = "W trybie „Automatyczna recenzja” każde polecenie, żądanie sieciowe lub edycja poza kopią roboczą, które członek załogi zamierza wykonać, są sprawdzane przed wykonaniem, a ryzykowne działanie jest zatrzymywane. Odczytuje działanie, cel zadania, twoje słowa, ostatnią pracę członka załogi i reguły recenzji twojej organizacji.";
 "settingsDecisionUseAwakeName" = "Nie usypiaj komputera, gdy pracuje";

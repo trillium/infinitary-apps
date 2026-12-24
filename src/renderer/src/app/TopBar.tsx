@@ -134,7 +134,7 @@ function useRoomBeforePill(
  * window at the top bar's right, over everything the window shows, as a
  * Mac's own buttons are at its left.
  */
-function WindowControls() {
+export function WindowControls() {
   const [state, setState] = useState<WindowState>({ maximized: false });
   useEffect(() => {
     let live = true;

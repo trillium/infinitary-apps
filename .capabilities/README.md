@@ -95,6 +95,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [Tool calls on a display](tool-activity.md) | kept | none |
+| [A daily lock until the money visualization is confirmed](daily-lock.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |

@@ -122,6 +122,7 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
   "inf:settings:line-enders": (_channel, listener) =>
     window.infinitary.settings.onLineEnders(listener),
+  "inf:daily-lock:changed": (_channel, listener) => window.infinitary.dailyLock.onChange(listener),
   "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
     window.infinitary.settings.onCursorlessCheatsheet(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>

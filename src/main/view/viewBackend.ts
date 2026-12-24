@@ -234,6 +234,8 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:secrets:changed",
   // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
   "inf:settings:hats",
+  // One confirmation on the first mate's computer opens this window too.
+  "inf:daily-lock:changed",
   "inf:settings:cursorless-cheatsheet",
   "inf:settings:cursorless-engine",
   "inf:settings:line-enders",

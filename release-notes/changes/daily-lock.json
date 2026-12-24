@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "daily-lock",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Lock Infinitary each day until your money visualization",
+      "body": "Every Infinitary window, the web view and the iPhone and iPad app now wait behind a cover each day until you confirm your 3-minute money visualization: press I did it or Return, or say “visualized” with Talon. A new day starts at 4:00 AM, and your crew keeps working meanwhile. Settings → General has a switch, Lock until today's money visualization, on by default.",
+      "picture": {
+        "dark": "daily-lock-dark.webp",
+        "light": "daily-lock-light.webp",
+        "alt": "The Infinitary window covered: the first mate's animation above the heading Money visualization first, the line Take your 3 minutes, then confirm to open today, and a button reading I did it."
+      },
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

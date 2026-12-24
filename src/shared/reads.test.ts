@@ -21,6 +21,7 @@ describe("the read catalog", () => {
       "computers.resources",
       "crew.counts",
       "cursorless.cheatsheet",
+      "daily-lock.state",
       "feed.recent",
       "forge.changes",
       "knowledge.collections",

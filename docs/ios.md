@@ -235,6 +235,15 @@ It works them out again when the board, the cards or the saved focus change, and
 Activity's lines read the feed and the board in a view of their own, so a push draws those lines again and not the screen around them.
 `PhoneHomeStillTests` adds tasks to the test home's board under a crewmate's card about a task and checks that none of Home's readings changes, then that the note's Done, which answers the task and takes its card off Home, changes them.
 
+## The daily lock
+
+While the computer's daily lock is on and the day unconfirmed (`docs/daily-lock.md`), the app shows a cover with the crew, the same words as the window and one button (`PhoneDailyLockView.swift`).
+The cover is a window of its own above the app's, so it covers an open sheet too, and what is under it keeps its place.
+A computer whose welcome lists `daily-lock` is asked for the lock among the reads In reach waits for, so its cards never show first.
+Return on a hardware keyboard presses the button: it is the cover's own key command, and the scene behind takes no keys.
+A press opens the app at once; if the computer refuses, or is out of reach, the cover comes back with its words.
+The push `inf:daily-lock:changed` follows a confirmation made anywhere else, and the phone reads again as the next day starts.
+
 ## Cards on the phone
 
 `PhoneCards(session:)` is the card-stage integration point: it fills its available column without adding navigation, a toolbar or the app's message box.

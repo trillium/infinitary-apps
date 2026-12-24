@@ -250,4 +250,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // FORK-1661, the captain's "I want to be locked out of infintary until i confrin i ahve done my
+  // 3 minute money visualization every day", behind the fork's on-by-default switch.
+  it("reads the daily lock on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "daily-lock",
+      ).current;
+    const locked = async () => (await core.dispatch("inf:daily-lock:get", [])).locked;
+    expect(await line()).toEqual({ on: true });
+    expect(await locked()).toBe(true);
+    const off = await asked("daily-lock", { on: false });
+    expect(await locked()).toBe(false);
+    expect(off.lines).toEqual(["daily lock off"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("daily-lock", { on: true });
+    expect(await locked()).toBe(true);
+    expect(on.lines).toEqual(["daily lock on"]);
+  });
 });

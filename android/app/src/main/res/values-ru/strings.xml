@@ -2265,6 +2265,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.</string>
     <string name="devicesAbilityCardControlOffTitle">Запретить компьютеру %1$s управлять вашим старпомом?</string>
     <string name="devicesAbilityCardControlOn">Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.</string>
@@ -4547,6 +4555,13 @@
     <string name="phoneComputerShowHint">Показывает этот компьютер</string>
     <string name="phoneComputerTitle">Ваш компьютер</string>
     <string name="phoneCrewSummaryOpenTask">Открыть задачу</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">ждут вас: %2$s · в работе: %3$s · простаивают: %1$s</string>
     <string name="phoneFilterProject">Проект</string>
     <string name="phoneFilterTitle">Фильтр</string>
@@ -6877,6 +6892,8 @@
     <string name="settingsCrewActionsDescription">Сколько ваш экипаж делает без вашего согласия. «Полный доступ» выполняет каждую команду и каждую правку. В режиме «Автоматическое ревью» ревьюер сначала проверяет каждую из них по правилам вашей организации. «Сначала спрашивать» выполняет команду или правку вне рабочей копии только после вашего согласия на карточке.</string>
     <string name="settingsCrewActionsFull">Полный доступ</string>
     <string name="settingsCrewActionsRunsAs">Ваш экипаж работает в режиме «%1$s» — ближайшем, который разрешает ваша организация.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Проверять действия экипажа</string>
     <string name="settingsDecisionUseActionReviewReads">При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.</string>
     <string name="settingsDecisionUseAwakeName">Не давать компьютеру уснуть, пока он работает</string>

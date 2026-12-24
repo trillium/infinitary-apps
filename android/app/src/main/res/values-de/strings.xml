@@ -2103,6 +2103,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.</string>
     <string name="devicesAbilityCardControlOffTitle">Soll %1$s deinen ersten Offizier nicht mehr steuern?</string>
     <string name="devicesAbilityCardControlOn">Dort geöffnetes Infinitary zeigt deinen ersten Offizier und seine Karten wieder, ohne neuen Link.</string>
@@ -4279,6 +4287,13 @@
     <string name="phoneComputerShowHint">Zeigt diesen Computer</string>
     <string name="phoneComputerTitle">Dein Computer</string>
     <string name="phoneCrewSummaryOpenTask">Aufgabe öffnen</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s warten auf dich · %3$s in Arbeit · %1$s im Leerlauf</string>
     <string name="phoneFilterProject">Projekt</string>
     <string name="phoneFilterTitle">Filter</string>
@@ -6445,6 +6460,8 @@
     <string name="settingsCrewActionsDescription">Wie viel deine Crew ohne dein Ja tut. „Voller Zugriff“ führt jeden Befehl und jede Bearbeitung aus. Bei „Automatisches Review“ prüft vorher ein Reviewer jeden Schritt anhand der Regeln deiner Organisation. „Vorher fragen“ führt einen Befehl oder eine Bearbeitung außerhalb der Arbeitskopie erst nach deinem Ja auf einer Karte aus.</string>
     <string name="settingsCrewActionsFull">Voller Zugriff</string>
     <string name="settingsCrewActionsRunsAs">Deine Crew arbeitet unter „%1$s“, dem nächstgelegenen Modus, den deine Organisation erlaubt.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Crew-Aktionen prüfen</string>
     <string name="settingsDecisionUseActionReviewReads">Beim Automatischen Review wird jeder Befehl, jede Webanfrage und jede Änderung außerhalb der Arbeitskopie eines Crewmitglieds geprüft, bevor sie läuft, und eine riskante wird gestoppt. Gelesen werden die Aktion, das Ziel der Aufgabe, deine Worte, die letzte Arbeit des Crewmitglieds und die Review-Regeln deiner Organisation.</string>
     <string name="settingsDecisionUseAwakeName">Einen Computer wach halten, während er arbeitet</string>

@@ -53,7 +53,7 @@ export function mountKindOf(source: PluginSource): PanelMountKind {
  * panel's own state says (docs/personal-panels.md, "Placed on the rail"):
  *
  * - `folded`: the rails are folded away, at no width, for a card that needs
- *   their room, a maximized card or the main message; their panels keep
+ *   their room, a maximized card, the main message or the daily lock; their panels keep
  *   their size and run, and a docked panel can still be photographed;
  * - `settings`: Settings is open, which folds the rails away the same way
  *   while it keeps its own composition; their panels run on, and a docked

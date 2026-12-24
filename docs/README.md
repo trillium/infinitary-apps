@@ -13,6 +13,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
+- `daily-lock.md`: the cover every screen shows until the day's money visualization is confirmed, its switch, its day and how it is confirmed.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.

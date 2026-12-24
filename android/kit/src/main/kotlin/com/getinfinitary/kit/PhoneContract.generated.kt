@@ -167,6 +167,8 @@ enum class PhoneRequest(val raw: String) {
     `steer`("inf:task:steer"),
     `interrupt`("inf:task:interrupt"),
     `notifications`("inf:settings:notifications:get"),
+    `dailyLock`("inf:daily-lock:get"),
+    `dailyLockConfirm`("inf:daily-lock:confirm"),
     `conversationState`("inf:conversation:state"),
     `computers`("inf:computers:presence"),
     `secretApprovals`("inf:secrets:approvals"),
@@ -239,7 +241,7 @@ enum class PhoneRequest(val raw: String) {
 
     val changes: Boolean
         get() = when (this) {
-            `converse`, `run`, `pin`, `steer`, `interrupt`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
+            `converse`, `run`, `pin`, `steer`, `interrupt`, `dailyLockConfirm`, `secretEnroll`, `secretDecide`, `secretKeep`, `secretBring`, `signIn`, `signInReturn`, `signInCancel`, `integrationRemove`, `keepClient`, `integrationCheck`, `otherAccount`, `automationApply`, `automationState`, `automationPauseAll`, `automationSave`, `projectConfigure`, `runbookSet`, `runbookApply`, `homeUpdateInstall`, `homeUpdateLater`, `homeUpdateCheck`, `devicesPush`, `takeBack`, `callStart`, `callAudio`, `callCard`, `callEnd`, `callMoved`, `viewAnswer`, `devicesAddedAddressAdd`, `report`, `cardLinkCreate`, `cardLinkUpdate`, `cardLinkEnd`, `cardLinkDecision`, `cardLinkRemove` -> true
             else -> false
         }
 
@@ -727,6 +729,7 @@ enum class PhonePanelRequest(val raw: String) {
     `cardsList`("inf:cards:list"),
     `computersResources`("inf:computers:resources"),
     `crewCounts`("inf:crew:counts"),
+    `dailyLockGet`("inf:daily-lock:get"),
     `feedRecent`("inf:feed:recent"),
     `forgesChanges`("inf:forges:changes"),
     `knowledgeCollections`("inf:knowledge:collections"),
@@ -783,7 +786,7 @@ enum class PhonePanelRequest(val raw: String) {
 
     companion object {
         /** The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own. */
-        val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:daily-lock:changed", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }

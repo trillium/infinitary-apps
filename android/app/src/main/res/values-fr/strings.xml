@@ -2184,6 +2184,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">Infinitary ouvert là-bas n\'affiche plus votre second. Il continue à prendre du travail.</string>
     <string name="devicesAbilityCardControlOffTitle">Empêcher %1$s de contrôler votre second ?</string>
     <string name="devicesAbilityCardControlOn">Infinitary ouvert là-bas affiche de nouveau votre second et ses cartes, sans nouveau lien.</string>
@@ -4413,6 +4421,13 @@
     <string name="phoneComputerShowHint">Affiche cet ordinateur</string>
     <string name="phoneComputerTitle">Votre ordinateur</string>
     <string name="phoneCrewSummaryOpenTask">Ouvrir la tâche</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s en attente de vous · %3$s en cours · %1$s au repos</string>
     <string name="phoneFilterProject">Projet</string>
     <string name="phoneFilterTitle">Filtre</string>
@@ -6661,6 +6676,8 @@
     <string name="settingsCrewActionsDescription">Ce que votre équipage fait sans votre accord. « Accès complet » exécute chaque commande et chaque modification. Avec « Revue automatique », un relecteur vérifie d’abord chacune selon les règles de votre organisation. « Demander d’abord » n’exécute une commande, ou une modification hors de la copie de travail, qu’après votre oui sur une carte.</string>
     <string name="settingsCrewActionsFull">Accès complet</string>
     <string name="settingsCrewActionsRunsAs">Votre équipage travaille en « %1$s », le mode le plus proche que votre organisation autorise.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Vérifier les actions de l’équipage</string>
     <string name="settingsDecisionUseActionReviewReads">En Revue automatique, chaque commande, requête web ou modification hors de la copie de travail qu’un équipier s’apprête à faire est vérifiée avant de s’exécuter, et une action risquée est arrêtée. Elle lit l’action, l’objectif de la tâche, vos mots, le travail récent de l’équipier et les règles de revue de votre organisation.</string>
     <string name="settingsDecisionUseAwakeName">Garder un ordinateur éveillé pendant qu’il travaille</string>

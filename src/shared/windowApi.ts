@@ -87,6 +87,7 @@ import type {
   CustomListedModel,
 } from "./customApi";
 import type { CustomApiFileView } from "./customApiFile";
+import type { DailyLockState } from "./dailyLock";
 import type { DecisionModelId, DecisionsSettings, DecisionsView } from "./decisions";
 import type { DecisionUseRequest } from "./decisionUses";
 import type { AbilityAnswer, DeviceAbility } from "./deviceAbilities";
@@ -1326,6 +1327,13 @@ export type FirstmateApi = {
       /** Sets the first mate's computer's update channel, which every computer follows. */
       setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
+  };
+  /** The daily lock (docs/daily-lock.md): the first mate's computer's, on every screen. */
+  dailyLock: {
+    get: () => Promise<DailyLockState>;
+    confirm: () => Promise<DailyLockState>;
+    set: (on: boolean) => Promise<DailyLockState>;
+    onChange: (listener: (state: DailyLockState) => void) => () => void;
   };
   /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
   releaseNotes: {

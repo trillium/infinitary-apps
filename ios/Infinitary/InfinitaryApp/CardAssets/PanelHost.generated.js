@@ -6562,6 +6562,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
     ],
+    "daily-lock": [
+      "consent",
+      "Whether the captain's screens lock until their daily confirmation is their own choice, never a panel's"
+    ],
+    "daily-lock-confirm": [
+      "consent",
+      "Only the captain says they did the day's money visualization, never a panel"
+    ],
     "tool-activity": [
       "consent",
       "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's"
@@ -67437,6 +67445,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Working…‬`;
     }
     return `Working…`;
+  }
+  function dailyLockBody() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţáķé ýöûŕ 3 ɱîñûţéš, ţĥéñ çöñƒîŕɱ ţö öþéñ ţöðáý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take your 3 minutes, then confirm to open today.‬`;
+    }
+    return `Take your 3 minutes, then confirm to open today.`;
+  }
+  function dailyLockConfirm() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Î ðîð îţ ~~~]`;
+      case "ar-XB":
+        return `‮I did it‬`;
+    }
+    return `I did it`;
+  }
+  function dailyLockCrew(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ: ${count} ţášķ ŕûññîñĝ ~~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ: ${count} ţášķš ŕûññîñĝ ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Your crew keeps working: ‬${count}‮ task running‬`;
+          default:
+            return `‮Your crew keeps working: ‬${count}‮ tasks running‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Your crew keeps working: ${count} task running`;
+      default:
+        return `Your crew keeps working: ${count} tasks running`;
+    }
+  }
+  function dailyLockHint() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý “ṽîšûáļîžéð” öŕ þŕéšš Ŕéţûŕñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say “visualized” or press Return‬`;
+    }
+    return `Say “visualized” or press Return`;
+  }
+  function dailyLockTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ṁöñéý ṽîšûáļîžáţîöñ ƒîŕšţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Money visualization first‬`;
+    }
+    return `Money visualization first`;
   }
   function devicesAbilityCardControlOff() {
     switch (currentLanguage()) {
@@ -160345,6 +160414,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your crew runs under ‬${mode}‮, the nearest mode your organization allows.‬`;
     }
     return `Your crew runs under ${mode}, the nearest mode your organization allows.`;
+  }
+  function settingsDailyLockDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ðáý ƒŕöɱ 4:00 ÅṀ, éṽéŕý Îñƒîñîţáŕý ŵîñðöŵ, ţĥé ŵéƀ ṽîéŵ áñð ýöûŕ îÞĥöñé šţáý ļöçķéð ûñţîļ ýöû çöñƒîŕɱ ýöûŕ 3-ɱîñûţé ɱöñéý ṽîšûáļîžáţîöñ. Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.‬`;
+    }
+    return `Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.`;
+  }
+  function settingsDailyLockTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļöçķ ûñţîļ ţöðáý'š ɱöñéý ṽîšûáļîžáţîöñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Lock until today's money visualization‬`;
+    }
+    return `Lock until today's money visualization`;
   }
   function settingsDecisionUseActionReviewName() {
     switch (currentLanguage()) {
@@ -284099,6 +284186,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateWaitsForUpdate,
     crewmateWaitsForUpdateByRule,
     crewmateWorking,
+    dailyLockBody,
+    dailyLockConfirm,
+    dailyLockCrew,
+    dailyLockHint,
+    dailyLockTitle,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
     devicesAbilityCardControlOn,
@@ -286775,6 +286867,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCrewActionsDescription,
     settingsCrewActionsFull,
     settingsCrewActionsRunsAs,
+    settingsDailyLockDescription,
+    settingsDailyLockTitle,
     settingsDecisionUseActionReviewName,
     settingsDecisionUseActionReviewReads,
     settingsDecisionUseAwakeName,
@@ -291944,6 +292038,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateWaitsForUpdate": ["computer", "left"],
     "crewmateWaitsForUpdateByRule": ["computer", "left"],
     "crewmateWorking": [],
+    "dailyLockBody": [],
+    "dailyLockConfirm": [],
+    "dailyLockCrew": ["count"],
+    "dailyLockHint": [],
+    "dailyLockTitle": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],
     "devicesAbilityCardControlOn": [],
@@ -294620,6 +294719,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCrewActionsDescription": [],
     "settingsCrewActionsFull": [],
     "settingsCrewActionsRunsAs": ["mode"],
+    "settingsDailyLockDescription": [],
+    "settingsDailyLockTitle": [],
     "settingsDecisionUseActionReviewName": [],
     "settingsDecisionUseActionReviewReads": [],
     "settingsDecisionUseAwakeName": [],
@@ -320057,6 +320158,16 @@ ${FRAME_KEYBOARD_SCRIPT}
       toRequest: (args) => [args],
       invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
       description: "What one task's work declared it used: each revision it relied on beside the current one."
+    }),
+    // Whether the daily lock covers the screen (docs/daily-lock.md). Every
+    // confirmation, switch change and new day pushes the whole state.
+    "daily-lock.state": entry({
+      channel: "inf:daily-lock:get",
+      args: noArgs,
+      toRequest: () => [],
+      invalidate: { valueFromPush: "inf:daily-lock:changed" },
+      // i18n-exempt: told to a panel's author and the crew, never shown in the window
+      description: "Whether the daily lock covers the screen, and when the next day starts."
     }),
     // The captain's preferences (talk-to-personalize Step 1): the theme and
     // the rail layout the host applies to the window. Written by the window's

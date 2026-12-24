@@ -11,6 +11,7 @@ integrations.md#tool-calls-on-a-display
 iphone-and-ipad.md#pin-a-task-from-its-record
 iphone-and-ipad.md#read-a-card-aloud
 secrets.md#answer-a-crewmates-ask-with-a-file
+settings.md#daily-lock
 settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared
 settings.md#whats-in-this-build

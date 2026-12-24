@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { followAmbientMusic } from "./ambient/ambient";
 import { followCaretBlink } from "./app/caretBlink";
 import { followColorTheme } from "./app/colorTheme";
+import { followDailyLockKeys } from "./app/dailyLockKeys";
+import { followDailyLock } from "./app/dailyLockState";
 import { followFonts } from "./app/fonts";
 import { followInteractions } from "./app/interactionTrail";
 import { LanguageRoot } from "./app/LanguageRoot";
@@ -24,6 +26,8 @@ import "./design/styles.css";
 const container = document.getElementById("root");
 if (!container) throw new Error("Renderer root element missing");
 
+// First of all listeners: under the daily lock no other one hears a key (app/dailyLockKeys.ts).
+followDailyLockKeys();
 // The captain's presses are counted before anything else listens, so a
 // card pointed at knows whether a press began since (app/presses.ts).
 countPresses();
@@ -64,57 +68,59 @@ function startWindow(): void {
 // its preload marked on the document, read before anything is worded and
 // followed after (docs/i18n.md, "The language choice"); only that language's
 // words load (docs/i18n.md, "The catalog").
-void Promise.all([hydratePreferences(), documentLanguage()]).then(async ([, computer]) => {
-  // A language other than English loads its words before the first render.
-  await followLanguage(
-    computer,
-    () => useShellStore.getState().language,
-    (listener) =>
-      useShellStore.subscribe((state, previous) => {
-        if (state.language !== previous.language) void listener();
-      }),
-  );
-  // The chosen fonts, set on the document before the first paint and
-  // followed after (docs/fonts.md).
-  followFonts(
-    () => useShellStore.getState().fonts,
-    (listener) =>
-      useShellStore.subscribe((state, previous) => {
-        if (state.fonts !== previous.fonts) listener();
-      }),
-  );
-  // The chosen color theme over the base, laid on before the first paint
-  // and followed after (docs/themes.md).
-  followColorTheme(
-    () => {
-      const { theme, colorTheme, ownColorThemes } = useShellStore.getState();
-      return { theme, colorTheme, own: ownColorThemes };
-    },
-    (listener) =>
-      useShellStore.subscribe((state, previous) => {
-        if (
-          state.theme !== previous.theme ||
-          state.colorTheme !== previous.colorTheme ||
-          state.ownColorThemes !== previous.ownColorThemes
-        )
-          listener();
-      }),
-  );
-  if (overlay) {
+void Promise.all([hydratePreferences(), documentLanguage(), followDailyLock()]).then(
+  async ([, computer]) => {
+    // A language other than English loads its words before the first render.
+    await followLanguage(
+      computer,
+      () => useShellStore.getState().language,
+      (listener) =>
+        useShellStore.subscribe((state, previous) => {
+          if (state.language !== previous.language) void listener();
+        }),
+    );
+    // The chosen fonts, set on the document before the first paint and
+    // followed after (docs/fonts.md).
+    followFonts(
+      () => useShellStore.getState().fonts,
+      (listener) =>
+        useShellStore.subscribe((state, previous) => {
+          if (state.fonts !== previous.fonts) listener();
+        }),
+    );
+    // The chosen color theme over the base, laid on before the first paint
+    // and followed after (docs/themes.md).
+    followColorTheme(
+      () => {
+        const { theme, colorTheme, ownColorThemes } = useShellStore.getState();
+        return { theme, colorTheme, own: ownColorThemes };
+      },
+      (listener) =>
+        useShellStore.subscribe((state, previous) => {
+          if (
+            state.theme !== previous.theme ||
+            state.colorTheme !== previous.colorTheme ||
+            state.ownColorThemes !== previous.ownColorThemes
+          )
+            listener();
+        }),
+    );
+    if (overlay) {
+      createRoot(container).render(
+        <React.StrictMode>
+          <OverlayRoot />
+        </React.StrictMode>,
+      );
+      return;
+    }
+    // The ambient music, while its switch is on (docs/ambient-music.md).
+    followAmbientMusic();
+    // Words not yet sent hold an app's restart onto its home's version (docs/view.md).
+    followUnsentWords();
     createRoot(container).render(
       <React.StrictMode>
-        <OverlayRoot />
+        <LanguageRoot />
       </React.StrictMode>,
     );
-    return;
-  }
-  // The ambient music, while its switch is on (docs/ambient-music.md).
-  followAmbientMusic();
-  // Words not yet sent hold an app's restart onto its home's version (docs/view.md).
-  followUnsentWords();
-  createRoot(container).render(
-    <React.StrictMode>
-      <LanguageRoot />
-    </React.StrictMode>,
-  );
-});
+  },
+);

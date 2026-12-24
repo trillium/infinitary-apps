@@ -2184,6 +2184,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">O Infinitary aberto lá deixa de mostrar seu imediato. Ele continua aceitando trabalho.</string>
     <string name="devicesAbilityCardControlOffTitle">Impedir que %1$s controle seu imediato?</string>
     <string name="devicesAbilityCardControlOn">O Infinitary aberto lá volta a mostrar seu imediato e os cartões dele, sem um novo link.</string>
@@ -4413,6 +4421,13 @@
     <string name="phoneComputerShowHint">Mostra este computador</string>
     <string name="phoneComputerTitle">Seu computador</string>
     <string name="phoneCrewSummaryOpenTask">Abrir tarefa</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s esperando por você · %3$s trabalhando · %1$s ociosas</string>
     <string name="phoneFilterProject">Projeto</string>
     <string name="phoneFilterTitle">Filtro</string>
@@ -6661,6 +6676,8 @@
     <string name="settingsCrewActionsDescription">Quanto a sua tripulação faz sem o seu sim. “Acesso total” executa todo comando e toda edição. Em “Revisão automática”, um revisor confere antes cada um com as regras da sua organização. “Perguntar antes” executa um comando, ou uma edição fora da cópia de trabalho, só depois do seu sim em um cartão.</string>
     <string name="settingsCrewActionsFull">Acesso total</string>
     <string name="settingsCrewActionsRunsAs">Sua tripulação trabalha em “%1$s”, o modo mais próximo que a sua organização permite.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Revisar ações da tripulação</string>
     <string name="settingsDecisionUseActionReviewReads">Na Revisão automática, cada comando, requisição web ou edição fora da cópia de trabalho que um tripulante vai fazer é verificado antes de rodar, e um arriscado é interrompido. Lê a ação, o objetivo da tarefa, suas palavras, o trabalho recente do tripulante e as regras de revisão da sua organização.</string>
     <string name="settingsDecisionUseAwakeName">Manter um computador acordado enquanto trabalha</string>

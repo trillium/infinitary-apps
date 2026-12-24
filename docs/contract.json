@@ -149509,6 +149509,120 @@
         "type": "boolean"
       }
     },
+    "inf:daily-lock:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
+    "inf:daily-lock:confirm": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
+    "inf:daily-lock:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
     "inf:secrets:approvals": {
       "effect": "read",
       "reach": "views",
@@ -202897,6 +203011,35 @@
         "required": [
           "enabled",
           "words"
+        ]
+      }
+    },
+    "inf:daily-lock:changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
         ]
       }
     },

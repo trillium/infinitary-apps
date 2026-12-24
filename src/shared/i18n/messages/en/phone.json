@@ -200,6 +200,14 @@
   "phoneComputerShowHint": "Shows this computer",
   "phoneComputerTitle": "Your computer",
   "phoneCrewSummaryOpenTask": "Open task",
+  "phoneDailyLockBody": "Take your 3 minutes, then confirm to open today.",
+  "phoneDailyLockConfirm": "I did it",
+  "phoneDailyLockCrew": {
+    "plural": "count",
+    "one": "Your crew keeps working: {count} task running",
+    "other": "Your crew keeps working: {count} tasks running"
+  },
+  "phoneDailyLockTitle": "Money visualization first",
   "phoneFilterCounts": "{waiting} waiting on you · {working} working · {idle} idle",
   "phoneFilterProject": "Project",
   "phoneFilterTitle": "Filter",

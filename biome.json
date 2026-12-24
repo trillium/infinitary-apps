@@ -448,6 +448,7 @@
         "!src/core/core.settingsParity.forkSwitches.test.ts",
         "!src/core/core.wordsAuthority.test.ts",
         "!src/core/core.cardPress.test.ts",
+        "!src/core/core.dailyLock.test.ts",
         "!src/core/core.wiring.test.ts",
         "!tests/e2e-provider-addresses.bounded.test.ts",
         "!src/core/core.feedback.test.ts",

@@ -1,3 +1,4 @@
+import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
 import * as m from "@shared/i18n/messages.generated";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
@@ -45,13 +46,15 @@ export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 /**
  * The commands of Talon's command client that Infinitary answers
  * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
- * run unchanged.
+ * run unchanged, and the daily lock's own (docs/daily-lock.md).
  */
 export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
   "cursorless.showCheatsheet",
+  // Answered before the Cursorless engine loads (app/shellCommands.ts).
+  CONFIRM_DAILY_LOCK_COMMAND,
 ] as const;
 
 /** What the running request brings from outside the page. */

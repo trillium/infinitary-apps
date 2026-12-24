@@ -40,6 +40,7 @@ import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
 import { contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
+import { createDailyLock } from "./dailyLock/dailyLock";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
@@ -77,6 +78,7 @@ import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
+import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import type { OwnWindow } from "./ownWindow";
 import {
   appPanelChangeGrant,
@@ -240,6 +242,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
+  const dailyLock = createDailyLock({
+    settings: services.settings,
+    now: () => services.ticker?.now() ?? Date.now(),
+    changed: (state) => emit("inf:daily-lock:changed", state),
+  });
+  services.ticker?.register("daily-lock", TICK_PERIOD_MS, () => dailyLock.tick());
   /** The panel library as this run read it, which its build fixed (`inf:plugins:library`). */
   let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
   /**
@@ -1218,6 +1226,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.settings.setWordsActLikeClicks(enabled);
       return services.settings.getWordsActLikeClicks();
     },
+    "inf:daily-lock:get": () => dailyLock.get(),
+    "inf:daily-lock:confirm": () => dailyLock.confirm(),
+    "inf:daily-lock:set": (on) => dailyLock.setOn(on),
     "inf:settings:tool-activity:get": () => services.settings.getToolActivity(),
     "inf:settings:tool-activity:set": (enabled) => {
       services.settings.setToolActivity(enabled);

@@ -155,6 +155,11 @@ cursorlessPanelCardSubtitleUnreadable
 cursorlessPanelCardTitle
 cursorlessPanelCount
 cursorlessPanelOpenRow
+dailyLockBody
+dailyLockConfirm
+dailyLockCrew
+dailyLockHint
+dailyLockTitle
 devicesFirstMatesLineOwn
 devicesRemoteLineControlling
 devicesRemoteLineLive
@@ -311,6 +316,10 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
+phoneDailyLockBody
+phoneDailyLockConfirm
+phoneDailyLockCrew
+phoneDailyLockTitle
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices
@@ -526,6 +535,8 @@ settingsConnectorTitle
 settingsConnectorWaiting
 settingsConnectorZoom
 settingsConnectorZoomNote
+settingsDailyLockDescription
+settingsDailyLockTitle
 settingsDecisionUseBotCommentsName
 settingsDecisionUseBotCommentsReads
 settingsDecisionsAnswerBotNothing

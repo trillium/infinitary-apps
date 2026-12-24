@@ -321,6 +321,12 @@ it("sends the hats row's requests to a first mate there that lists hats-settings
   expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
 });
 
+// FORK-1661, the plan's one press opens every screen together (docs/daily-lock.md): a window on another computer
+// hears the first mate's computer's push of the lock.
+it("passes the first mate's daily lock push on to a window here", () => {
+  expect(VIEW_PUSHES.has("inf:daily-lock:changed")).toBe(true);
+});
+
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
 // window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.

@@ -51,7 +51,7 @@ async function framed(html: string): Promise<Document> {
 /**
  * Each option's bars as drawn: per heading, how many of its steps draw wider
  * than nothing in its first step's color (the first step always shows a
- * level), and whether that color differs from an empty step's.
+ * level).
  */
 function bars(body: Document) {
   const view = body.defaultView as Window;

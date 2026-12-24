@@ -30,7 +30,6 @@ export function versionOf(card: Card): string {
   return `${card.offerId ?? ""}/${card.lifecycleId ?? ""}`;
 }
 
-// i18n-exempt: served to a connected program, which stays English
 export function readVersion(raw: string): { offerId?: string; lifecycleId?: string } {
   const at = raw.indexOf("/");
   // i18n-exempt: served to a connected program, which stays English
@@ -138,7 +137,6 @@ export function numbered(question: QuestionReading): string {
 }
 
 /** What a chat shows for one card: its title, buttons by number and its questions. */
-// i18n-exempt: served to a connected program, which stays English
 export function cardLine(tag: string, card: Card): string {
   const buttons = (card.actions ?? []).map((one, index) => `${index + 1} ${one.label}`).join(" · ");
   const questions = askedOf(card.body)

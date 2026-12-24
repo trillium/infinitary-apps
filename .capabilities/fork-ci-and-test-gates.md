@@ -19,6 +19,8 @@ The person-word integration test starts its stand-in copies with Node's default 
 
 The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
+`workingTree` in scripts/rebase-recheck.ts, which `pnpm check:changed` and `pnpm test:repeats` read the working copy's tree through, sets `GIT_ALLOW_BARE_ADD=1` on its one `git add --all`, the add that stages a scratch copy of the index, so such a guard lets that add through and still refuses a bare add on a repository's own index. The rebase-recheck test's fixture sets the same variable on its own git commands, whose commits stage its whole scratch repository.
+
 The fresh-home and phone-scene tests run the git their homes' boots chain at the test run's own priority (`tests/helpers/unclampedQos.ts`), and the fresh-home file waits for a boot that outlived its test before it takes its environment stubs off, so the next test starts with the HOME and Claude client it found.
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
@@ -63,6 +65,8 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
+From a shell whose search path puts that guard before the app's git launcher, `pnpm check:changed` and `pnpm test:repeats` both stopped before checking anything: the guard refused `workingTree`'s `git add --all`, though it stages only a scratch copy of the index and leaves the person's staging alone. The variable goes on that one command, as the guard asks, and the guard itself is unchanged.
+
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
 `src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the heaviest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
@@ -101,6 +105,8 @@ src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImp
 
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
 
+scripts/rebase-recheck.ts (`workingTree`'s `git add --all`), tests/rebase-recheck.test.ts (the bare-add guard case and `repository`'s git environment), release-notes/changes/working-tree-bare-add-guard.json
+
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
 scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts`, the summary's `ownPartLines` and the `--config` of `reachArgs`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), docs/test-cohorts.md, release-notes/changes/launcher-test-own-part.json
@@ -131,6 +137,8 @@ Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--ex
 
 Upstream main 012f7b43ac runs the release-notes fixture's git with the same stripped environment and no `GIT_ALLOW_BARE_ADD` (tests/release-notes.test.ts, `Fixture.git`), so it fails the same way under such a guard; the fix can be offered upstream.
 
+Upstream main a66274774b runs the same `git add --all` in `workingTree` with no `GIT_ALLOW_BARE_ADD` (scripts/rebase-recheck.ts), so its `check:changed` and `test:repeats` stop the same way behind such a guard; the fix can be offered upstream.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
@@ -158,6 +166,8 @@ Keep `execArgv: certificateRequest` in vitest.config.ts and tests/helpers/certif
 Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWord.integration.test.ts through a conflict there: with it, that file fails again under Node 26.
 
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
+
+Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard. Keep it in the rebase-recheck fixture's git environment through a conflict in tests/rebase-recheck.test.ts: without it, every case there fails behind that guard.
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 

@@ -42,7 +42,10 @@ export function workingTree(cwd?: string): string {
     if (existsSync(own)) copyFileSync(own, index);
     const env = { GIT_INDEX_FILE: index };
     if (!existsSync(own)) git(["read-tree", "HEAD"], cwd, env);
-    git(["add", "--all"], cwd, env);
+    // Some machines put a git guard on PATH that refuses a bare `git add --all`
+    // unless GIT_ALLOW_BARE_ADD is set on that one command. This add stages
+    // only the scratch copy, never the person's index.
+    git(["add", "--all"], cwd, { ...env, GIT_ALLOW_BARE_ADD: "1" });
     return git(["write-tree"], cwd, env);
   } finally {
     rmSync(scratch, { recursive: true, force: true });

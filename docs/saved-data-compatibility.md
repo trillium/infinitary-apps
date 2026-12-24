@@ -620,7 +620,7 @@ A standing call is the `standingMerge` field of the task's delivery record, whic
 
 Offering Read aloud on each card in the window (`docs/card-authoring.md`, "Reading a card aloud") is the `read-cards-aloud` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which reads no card aloud, ignores the row.
 The appearance it hands a view carries `readCardsAloud` only for a view whose hello lists the `read-cards-aloud` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
-The phone's own switch is the phone's, kept on the phone (`docs/ios.md`, "Reading a card aloud").
+Each phone's own switch is its own, kept on that phone (`docs/ios.md` and `docs/android.md`, "Reading a card aloud").
 
 ## What's in this build
 

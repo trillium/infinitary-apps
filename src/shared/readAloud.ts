@@ -1,8 +1,9 @@
 /**
- * The lines a card's drawn body reads aloud, in drawn order, and the line a tap names (docs/ios.md and
- * docs/card-authoring.md, "Reading a card aloud"). Both apps run this one rule in the body's frame: the phone in a
- * content world of its own (`CardRead.generated.js`), the Mac inside the frame bridge's closure
- * (`frameRead.generated.ts`). It returns plain facts: the words of each line and whether its option is recommended.
+ * The lines a card's drawn body reads aloud, in drawn order, and the line a tap names (docs/ios.md, docs/android.md and
+ * docs/card-authoring.md, "Reading a card aloud"). Every app reads a body's lines with `readBody` in the body's frame:
+ * the iPhone in a content world of its own (`CardRead.generated.js`), Android beside the body's scripts
+ * (`readAloudFrame.ts`), the Mac inside the frame bridge's closure (`frameRead.generated.ts`); the iPhone and the Mac
+ * name a tap's line with `lineAt`. It returns plain facts: the words of each line and whether its option is recommended.
  * Each app words "recommended" and adds the title and the choices itself, so no language is written here.
  */
 export type ReadLine = { text: string; recommended?: true };

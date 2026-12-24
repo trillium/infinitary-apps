@@ -6579,6 +6579,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crew-finishes-declared": true,
     "send-opens-conversation": true,
     "fast-path-presses": true,
+    "zen-mode": true,
+    "zen-mode-offered": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
@@ -61706,8 +61708,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `release, notes, changes, version`;
   }
-<<<<<<< HEAD
-=======
   function commandWindowZen() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -61726,7 +61726,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels`;
   }
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function composerContinueWriting() {
     switch (currentLanguage()) {
       case "ar":
@@ -104654,8 +104653,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What’s New in Infinitary`;
   }
-<<<<<<< HEAD
-=======
   function menuZenEnter() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -104674,7 +104671,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Leave Zen Mode`;
   }
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function mergeButtonAfterFixing() {
     switch (currentLanguage()) {
       case "ar":
@@ -112452,6 +112448,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Window wash‬`;
     }
     return `Window wash`;
+  }
+  function panelChangeZenMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ öŕ ļéáṽé Žéñ ɱöðé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter or leave Zen mode‬`;
+    }
+    return `Enter or leave Zen mode`;
+  }
+  function panelChangeZenModeOffered() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒéŕ Žéñ ɱöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Offer Zen mode‬`;
+    }
+    return `Offer Zen mode`;
   }
   function panelCollapse(input2) {
     const title = input2.title;
@@ -135536,6 +135550,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Updates are off in this build`;
   }
+  function refuseZenModeIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé îš ţûŕñéð öƒƒ îñ Šéţţîñĝš → Åþþéáŕáñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Zen mode is turned off in Settings → Appearance‬`;
+    }
+    return `Zen mode is turned off in Settings → Appearance`;
+  }
   function resetCommandDone() {
     switch (currentLanguage()) {
       case "ar":
@@ -147795,6 +147818,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${percent}‮% opacity‬`;
     }
     return `${percent}% opacity`;
+  }
+  function settingsAppearanceZenMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Zen mode‬`;
+    }
+    return `Zen mode`;
+  }
+  function settingsAppearanceZenModeDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒéŕš Žéñ ɱöðé: ţĥé ŵĥöļé šçŕééñ, ŵîţĥ ţĥé ţöþ ƀáŕ áñð šîðé þáñéļš öûţ öƒ ţĥé ŵáý. Ţûŕñîñĝ ţĥîš öƒƒ ŕéɱöṽéš îţš ƀûţţöñ, ķéý áñð ŵöŕðš, áñð ļéáṽéš Žéñ ɱöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.‬`;
+    }
+    return `Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.`;
   }
   function settingsAutomationAddTime() {
     switch (currentLanguage()) {
@@ -261518,8 +261559,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wrapped ${year}`;
   }
-<<<<<<< HEAD
-=======
   function shellTopBarZen() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -261529,7 +261568,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Zen mode`;
   }
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
   function shellTranscribeFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -283994,6 +284032,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandViewsRightWords,
     commandWhatsNewShow,
     commandWhatsNewShowWords,
+    commandWindowZen,
+    commandWindowZenWords,
     composerContinueWriting,
     composerFileOver1gb,
     composerFilePickerWebView,
@@ -285269,11 +285309,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     menuSendFeedback,
     menuSettings,
     menuWhatsNew,
-<<<<<<< HEAD
-=======
     menuZenEnter,
     menuZenLeave,
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     mergeButtonAfterFixing,
     mergeButtonBatch,
     mergeButtonBranch,
@@ -285510,6 +285547,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeVoiceModel,
     panelChangeWindowSize,
     panelChangeWindowWash,
+    panelChangeZenMode,
+    panelChangeZenModeOffered,
     panelCollapse,
     panelCommandGone,
     panelCommandHidden,
@@ -286096,6 +286135,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseThisIsTheOnlyCard,
     refuseTonightIsOfferedUntil8,
     refuseUpdatesAreOffInThisBuild,
+    refuseZenModeIsOff,
     resetCommandDone,
     resetCommandHelp,
     resetCommandKept,
@@ -286451,6 +286491,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceWash,
     settingsAppearanceWashDescription,
     settingsAppearanceWashValue,
+    settingsAppearanceZenMode,
+    settingsAppearanceZenModeDescription,
     settingsAutomationAddTime,
     settingsAutomationBack,
     settingsAutomationBroughtNote,
@@ -289741,10 +289783,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellTopBarRestore,
     shellTopBarSettings,
     shellTopBarWrapped,
-<<<<<<< HEAD
-=======
     shellTopBarZen,
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     shellTranscribeFailed,
     shellUpdateAlpha,
     shellUpdateAvailable,
@@ -291848,6 +291887,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandViewsRightWords": [],
     "commandWhatsNewShow": [],
     "commandWhatsNewShowWords": [],
+    "commandWindowZen": [],
+    "commandWindowZenWords": [],
     "composerContinueWriting": [],
     "composerFileOver1gb": [],
     "composerFilePickerWebView": [],
@@ -293123,11 +293164,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "menuSendFeedback": [],
     "menuSettings": [],
     "menuWhatsNew": [],
-<<<<<<< HEAD
-=======
     "menuZenEnter": [],
     "menuZenLeave": [],
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     "mergeButtonAfterFixing": [],
     "mergeButtonBatch": [],
     "mergeButtonBranch": [],
@@ -293364,6 +293402,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeVoiceModel": [],
     "panelChangeWindowSize": [],
     "panelChangeWindowWash": [],
+    "panelChangeZenMode": [],
+    "panelChangeZenModeOffered": [],
     "panelCollapse": ["title"],
     "panelCommandGone": [],
     "panelCommandHidden": ["title"],
@@ -293950,6 +293990,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseThisIsTheOnlyCard": [],
     "refuseTonightIsOfferedUntil8": [],
     "refuseUpdatesAreOffInThisBuild": [],
+    "refuseZenModeIsOff": [],
     "resetCommandDone": [],
     "resetCommandHelp": [],
     "resetCommandKept": [],
@@ -294305,6 +294346,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceWash": [],
     "settingsAppearanceWashDescription": [],
     "settingsAppearanceWashValue": ["percent"],
+    "settingsAppearanceZenMode": [],
+    "settingsAppearanceZenModeDescription": [],
     "settingsAutomationAddTime": [],
     "settingsAutomationBack": [],
     "settingsAutomationBroughtNote": [],
@@ -297595,10 +297638,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellTopBarRestore": [],
     "shellTopBarSettings": [],
     "shellTopBarWrapped": ["year"],
-<<<<<<< HEAD
-=======
     "shellTopBarZen": [],
->>>>>>> a1f731c1bb (fix(zen): settle review findings on Zen's offer, menu, button, page and first paint)
     "shellTranscribeFailed": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],
@@ -299714,6 +299754,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       keys: [],
       get searchWords() {
         return searchWords(commandAmbientStyleWords());
+      }
+    },
+    // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes
+    // the whole screen, hides the top bar and folds the side panels, or goes back.
+    // Offered only while Settings → Appearance's Zen mode switch is on.
+    "window.zen": {
+      get label() {
+        return commandWindowZen();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "z", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandWindowZenWords());
       }
     },
     // Settings → Appearance's Group crew animation, one command for each of its

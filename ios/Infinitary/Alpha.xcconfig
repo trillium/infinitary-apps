@@ -6,7 +6,7 @@ INF_BASE_ID = com.trillium.infinitary
 INF_TEAM = 85PWBA3B59
 // The upstream release the fork carries is this build's version and ends its Home Screen name, so each rebuild names
 // itself with no edit (docs/ios.md, "The release a fork phone build names"). The name leaves out "Infinitary" because
-// a Home Screen label that long is cut short. scripts/phone-alpha.ts puts its build's date and time in its place.
+// a Home Screen label that long is cut short.
 MARKETING_VERSION = $(INF_UPSTREAM_RELEASE)
 INF_DISPLAY_NAME = α $(INF_UPSTREAM_RELEASE)
 INF_ICON = AppIcon-Alpha

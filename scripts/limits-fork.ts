@@ -17,6 +17,12 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "a longer list is refused naming 50, and nothing is read or pressed; the program sends the rest in another call",
     ),
   },
+  // Inside the minute a command process is given, as watch's ceiling.
+  "src/core/connector/resourceWatch.ts": {
+    LISTEN_WAIT_CEILING_MS: physical(
+      "a listen answers the app's run and what changed so far; the launcher's next listen waits on",
+    ),
+  },
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(

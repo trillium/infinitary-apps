@@ -127,6 +127,7 @@ import {
 import { homeTakesReviewModels } from "../reviewModelPicks";
 import { withoutKey } from "../stack";
 import { useShellStore } from "../store";
+import { useCardPicks } from "./connectorPicks";
 import { drawnBody, factStripOf } from "./entryView";
 
 /**
@@ -564,8 +565,29 @@ export function StackedCard({
   // The picks this card started with, on the choices they would go with (never a past or bare card).
   const broughtOver = useShellStore((s) => s.broughtOver[card.id]?.length ?? 0);
   const broughtLine = !bare && !confirming && card.actions.length > 0 && broughtOver > 0;
+  // A button a connected service wanted to press without the grant for it
+  // waits for the captain's own click: named on the line and on the button.
+  const picks = useCardPicks(card.id);
+  const pickWords = (actionId?: string) => {
+    const named = picks.filter(
+      (pick) =>
+        (actionId === undefined || pick.action === actionId) &&
+        card.actions.some((action) => action.id === pick.action),
+    );
+    return named.length > 0
+      ? named
+          .map((pick) =>
+            m.shellCardConnectorPick({
+              service: pick.service,
+              label: wordedCardText(pick.label, card.body),
+            }),
+          )
+          .join(" · ")
+      : null;
+  };
+  const pickLine = bare ? null : pickWords();
   // The line at the left, before the choices: the hold's or what goes with them.
-  const footLine = filesFirst || carriedLine !== null || broughtLine;
+  const footLine = filesFirst || carriedLine !== null || broughtLine || pickLine !== null;
   /** Which menu an action's button carries, if any. */
   const menuOf = (action: CardAction): "review-model" | "build" | "allow" | undefined =>
     hasModelMenu(action) && homeTakesReviewModels(thisMac)
@@ -578,6 +600,11 @@ export function StackedCard({
   // What the approval's menu holds now, named above the buttons while anything is picked.
   const builds = card.actions.find((action) => menuOf(action) === "build");
   const buildPicks = builds && picked?.actionId === builds.id ? buildPickWords(picked) : undefined;
+  /** What a choice says at rest: what its merge closes, and which connected service wanted to press it. */
+  const restWords = (action: CardAction): string | undefined =>
+    [mergeEffectOf(action) ? closesWords : undefined, bare ? null : pickWords(action.id)]
+      .filter(Boolean)
+      .join(" · ") || undefined;
   // Chat ends the choices wherever the card's field is drawn: under the card's
   // own field, or in the thread's slot under its field (INF-924, INF-9039).
   const chat =
@@ -756,7 +783,7 @@ export function StackedCard({
                     : (actionOff ??
                       (lit ? m.uiCallArmed() : undefined) ??
                       (filesFirst ? pendingReplyWords : thereWords(action)) ??
-                      (mergeEffectOf(action) ? closesWords : undefined) ??
+                      restWords(action) ??
                       // Where in Settings it opens, named before the press.
                       settingsPlaceWords(action) ??
                       followsWords(action))
@@ -1128,6 +1155,19 @@ export function StackedCard({
             }}
           >
             {unsentLine}
+          </span>
+        )}
+        {pickLine !== null && (
+          <span
+            data-card-connector-pick=""
+            style={{
+              alignSelf: "center",
+              marginInlineEnd: carriedLine === null ? "auto" : undefined,
+              fontSize: "var(--text-xs)",
+              color: "var(--fg-3)",
+            }}
+          >
+            {pickLine}
           </span>
         )}
         {carriedLine !== null && (

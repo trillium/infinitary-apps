@@ -367,7 +367,7 @@ export type CommandDoorOptions = {
    */
   appPid?: number;
   /** The connected services' MCP server (docs/connector.md); none leaves `mcp` refused. */
-  connector?: Pick<Connector, "handle" | "heard">;
+  connector?: Pick<Connector, "handle" | "heard" | "pushed" | "listen" | "close">;
   /** The crewmate shell that started a process group, while its task is open (`ShellGroups`). */
   crewShell?: (group: number) => ShellGroup | undefined;
   now?: () => number;
@@ -394,6 +394,7 @@ export class CommandDoor {
       // Off, a push is numbered and nothing is kept, so a cursor from before reloads.
       const { on } = this;
       if (channel === "inf:event") options.connector?.heard(payload);
+      options.connector?.pushed(channel);
       this.journal.record(
         () => (on ? JSON.stringify({ at: this.now(), payload } satisfies Kept) : ""),
         channel,
@@ -521,10 +522,11 @@ export class CommandDoor {
     }
   }
 
-  /** The app quits: nothing more is kept, and a waiting watch answers now. */
+  /** The app quits: nothing more is kept, and a waiting watch or listen answers now. */
   close(): void {
     this.detach();
     for (const wake of [...this.waiting]) wake();
+    this.options.connector?.close();
   }
 
   private readonly tool: CaptainTool = {
@@ -532,6 +534,7 @@ export class CommandDoor {
     "captain.channels": async (input) => this.channels(input, false),
     "captain.watch": (input) => this.watch(input),
     "captain.connector": async (input) => this.connect(input),
+    "captain.connector-listen": async (input) => this.listen(input),
   };
 
   /**
@@ -578,7 +581,26 @@ export class CommandDoor {
   ): Promise<Record<string, unknown>> {
     const { connector } = this.options;
     if (!connector) throw new Error("Services cannot connect to this Infinitary.");
-    return { line: await connector.handle(input.service, input.line) };
+    return {
+      line: await connector.handle(input.service, input.line, {
+        ...(typeof input.session === "string" ? { session: input.session } : {}),
+        ...(typeof input.abilities === "string" ? { abilities: input.abilities } : {}),
+        ...(typeof input.grants === "string" ? { grants: input.grants } : {}),
+      }),
+    };
+  }
+
+  private async listen(
+    input: CaptainOpInput["captain.connector-listen"],
+  ): Promise<Record<string, unknown>> {
+    const { connector } = this.options;
+    if (!connector) throw new Error("Services cannot connect to this Infinitary.");
+    return connector.listen(String(input.service ?? ""), {
+      session: String(input.session ?? ""),
+      ...(typeof input.since === "string" ? { since: input.since } : {}),
+      waitMs: Number(input.waitMs) || 0,
+      ...(input.end === true ? { end: true } : {}),
+    });
   }
 
   private channels(

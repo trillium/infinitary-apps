@@ -131,8 +131,12 @@ export function useWholeWordGroups(card: RefObject<HTMLElement | null>, enabled:
   return wrapping;
 }
 
-/** Less than the 1/64 px step layout places boxes on, so a word short of one step of room counts. */
-const LAYOUT_ROUNDING = 0.01;
+/**
+ * In CSS px: less than the least step layout places a box on, 1/64 of a
+ * screen pixel (0.005 on a 3x screen), so a word one step short of room
+ * counts, and more than the noise in a box's reading.
+ */
+const LAYOUT_ROUNDING = 0.001;
 
 /**
  * Whether a group's buttons, on one row and shrunk to fit, hold a word with
@@ -142,9 +146,10 @@ const LAYOUT_ROUNDING = 0.01;
  * compared with its min-content width, the least that keeps its longest
  * word whole.
  *
- * The pending word every button holds unseen is left out of that width: it
- * is longer than a short label such as Not now, and would take a card off
- * its one row where every label fits. It counts only once it overflows the
+ * The pending word every button holds, unseen until its press, is left out
+ * of that width: it is longer than a short label such as Not now, and would
+ * take a card off its one row where every label fits. Pressed, it may run on
+ * into the padding (`Button`), so it counts only once it overflows the
  * button itself. It is there in both states, so a press moves no button.
  */
 function breaksAWord(group: HTMLElement): boolean {

@@ -3,9 +3,12 @@ import { DEFAULT_SAVED_KEYMAP, keymapSnapshot } from "@shared/keymap";
 import { PLATFORM_ATTRIBUTE } from "@shared/platform";
 import { expect, test } from "vitest";
 import { page } from "vitest/browser";
+import { useShellStore } from "../../src/renderer/src/app/store";
+import { PENDING_LABEL } from "../../src/renderer/src/design/core/Button";
 import { fakeBridge } from "./bridge";
 import { brokenWords } from "./brokenWords";
 import { seededHome, subscribed } from "./freshHome";
+import { within } from "./layout";
 import { answerStack, bodyDrawn, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
@@ -17,7 +20,7 @@ import { openWindow } from "./window";
  * stand whole beside Chat wraps at its spaces, since the default keeps Chat
  * beside it (design skill ResponseCard footer rule; FORK-1440). At every
  * card width a button breaks inside a word only when that word cannot fit,
- * and a broken word is read the way it is drawn (FORK-1520).
+ * pressed or at rest, and a broken word is read the way it is drawn (FORK-1520).
  */
 
 const TITLE = "Where should the footer change go?";
@@ -40,14 +43,27 @@ const LONG_DEFAULT: CardAction[] = [
 /** The window widths read, from the card's usual footer row down to a narrow one. */
 const WIDTHS = Array.from({ length: 22 }, (_, step) => 900 - step * 20);
 
+const choiceButtons = () =>
+  [...document.querySelectorAll<HTMLElement>("[data-card-actions] button")].filter(
+    (b) => b.closest("[data-card-footer-group='choices']") && b.hasAttribute("data-card-choice"),
+  );
+
+/** Each choice button's place on the card's row of buttons and its size, to a tenth of a pixel. */
+function places() {
+  const row = document.querySelector<HTMLElement>("[data-card-actions]") as HTMLElement;
+  const from = row.getBoundingClientRect();
+  return choiceButtons().map((button) => {
+    const { left, top, width, height } = button.getBoundingClientRect();
+    return [left - from.left, top - from.top, width, height].map((px) => Math.round(px * 10) / 10);
+  });
+}
+
 /**
  * The rows the choice buttons stand on, the words drawn broken in them, and
  * whether the default shares its row with the choice before it.
  */
 function footer() {
-  const buttons = [...document.querySelectorAll<HTMLElement>("[data-card-actions] button")].filter(
-    (b) => b.closest("[data-card-footer-group='choices']") && b.hasAttribute("data-card-choice"),
-  );
+  const buttons = choiceButtons();
   const top = (b: HTMLElement) => Math.round(b.getBoundingClientRect().top);
   const at = buttons.findIndex((b) => b.hasAttribute("data-card-action-default"));
   return {
@@ -87,6 +103,7 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
 
   // At every width no word breaks and the default never stands apart from the choice before it.
   const rows = new Set<number>();
+  const atRest = new Map<number, number[][]>();
   for (const width of WIDTHS) {
     await page.viewport(width, 800);
     await stageAtRest();
@@ -94,6 +111,7 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
     expect(at.broken, `${width} wide`).toEqual([]);
     expect(at.neighbourShares, `${width} wide`).toBe(true);
     rows.add(at.rows);
+    atRest.set(width, places());
   }
   expect(Math.max(...rows)).toBeGreaterThan(1);
 
@@ -114,8 +132,8 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
   }
 
   // Linux and Windows draw longer keys, Ctrl+1 for ⌘1, which leave a word less room.
-  document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "linux");
   const shipped = { saved: DEFAULT_SAVED_KEYMAP, unreadable: false };
+  document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "linux");
   bridge.push("inf:keyboard:keymap", keymapSnapshot(shipped, 100, [], "ctrl"));
   await offer(FOUR);
   await expect.element(page.getByText("Ctrl+1", { exact: true })).toBeVisible();
@@ -123,5 +141,31 @@ test("labels wrapping at spaces keep one row; a word that would break moves whol
     await page.viewport(width, 800);
     await stageAtRest();
     expect(footer().broken, `with Linux's keys, ${width} wide`).toEqual([]);
+  }
+
+  // A pressed choice that waits on its card reads Working..., longer than Not now: the word stays
+  // whole inside its button, and the press moves no button and changes no button's size.
+  document.documentElement.setAttribute(PLATFORM_ATTRIBUTE, "darwin");
+  bridge.push("inf:keyboard:keymap", keymapSnapshot(shipped, 101, [], "mac"));
+  useShellStore.setState({ choiceLeavesAtOnce: false });
+  bridge.answer("inf:cards:act", () => new Promise(() => {}));
+  await expect.element(page.getByText("⌘1", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Not now", exact: true }).click();
+  const pressed = page.getByRole("button", { name: PENDING_LABEL, exact: true });
+  await expect.element(pressed).toBeDisabled();
+  for (const width of WIDTHS) {
+    await page.viewport(width, 800);
+    await stageAtRest();
+    const word = page.getByText(PENDING_LABEL, { exact: true }).elements();
+    const shown = word.find((each) => each.checkVisibility({ visibilityProperty: true }));
+    const text = document.createRange();
+    text.selectNodeContents(shown as Element);
+    const button = pressed.element();
+    expect(footer().broken, `pressed, ${width} wide`).toEqual([]);
+    expect(
+      within(text.getBoundingClientRect(), button.getBoundingClientRect()),
+      `the pressed word in its button, ${width} wide`,
+    ).toEqual([]);
+    expect(places(), `the pressed row, ${width} wide`).toEqual(atRest.get(width));
   }
 });

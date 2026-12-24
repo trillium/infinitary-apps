@@ -1412,6 +1412,8 @@ import Observation
             if catchUp == "replay", caughtUp, !lost {
                 catchingUp = named && seq > sequence ? "replay" : nil
                 let again = owed.union(sceneObservations ? [PhoneRequest.conversationState.rawValue, PhoneRequest.computers.rawValue] : [])
+                    // A day can turn with nothing pushed while the phone was away.
+                    .union(homeLocksDaily ? [PhoneRequest.dailyLock.rawValue] : [])
                 ready.formUnion(initialReads); markReady(PhoneContract.cards)
                 for channel in again.sorted() {
                     guard self.socket === socket, !Task.isCancelled else { return }

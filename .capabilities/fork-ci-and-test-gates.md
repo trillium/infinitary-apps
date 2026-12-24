@@ -128,7 +128,7 @@ The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, wh
 - `main.yml`, a manual request, which runs the full check's lanes and no alpha cut (the alpha job is infinitary-labs only).
 - `share-page.yml`, which `workflow_dispatch` now also starts; it runs the shared card page's browsers job in its own run, not inside `main.yml`.
 
-A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again. GitHub reads the schedule because the fork's scheduled workflows run (the fork's `App Store watch` and `waiting-on-author` runs are scheduled).
+A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
 
 The night's red result is a failed `main.yml` or `share-page.yml` run; recording it on a task is FORK-1628, not this workflow.
 

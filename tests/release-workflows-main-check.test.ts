@@ -863,15 +863,16 @@ describe("the fork's nightly main check", () => {
       needs: { find: { outputs: findOutputs }, sort: { result: "skipped", outputs: sortOutputs } },
     });
     expect(fork).toEqual([]);
-    expect(
-      runJobNames("main.yml", {
-        github: { event_name: "push", repository_owner: "infinitary-labs", sha },
-        needs: {
-          find: { outputs: findOutputs },
-          sort: { result: "success", outputs: sortOutputs },
-        },
-      }),
-    ).toContain("Main push · Compare with checked batches");
+    const labs = runJobNames("main.yml", {
+      github: { event_name: "push", repository_owner: "infinitary-labs", sha },
+      needs: {
+        find: { outputs: findOutputs },
+        sort: { result: "success", outputs: sortOutputs },
+      },
+    });
+    expect(labs.some((name) => name === "Main push · Compare with checked batches")).toBe(true);
+    expect(labs.some((name) => name.startsWith("Main push · Desktop checks / "))).toBe(true);
+    expect(labs.some((name) => name.startsWith("Main push · Linux startup / "))).toBe(true);
   });
 
   it("runs a fork's dispatched main check as the full check's lanes, with no alpha cut", () => {
@@ -879,10 +880,18 @@ describe("the fork's nightly main check", () => {
       github: { event_name: "workflow_dispatch", repository_owner: "trillium", sha },
       needs: { find: { outputs: findOutputs }, sort: { result: "success", outputs: sortOutputs } },
     });
-    expect(dispatched.some((name) => name.startsWith("Manual request · Desktop checks"))).toBe(
+    // The sort is not handed in as given: its own condition must hold for the
+    // dispatch, so a guard that lost its event clause drops Compare here.
+    expect(dispatched).toContain("Manual request · Compare with checked batches");
+    expect(dispatched.some((name) => name.startsWith("Manual request · Alpha cut wait"))).toBe(
       true,
     );
-    expect(dispatched.some((name) => name.startsWith("Manual request · Linux startup"))).toBe(true);
+    expect(dispatched.some((name) => name.startsWith("Manual request · Desktop checks / "))).toBe(
+      true,
+    );
+    expect(dispatched.some((name) => name.startsWith("Manual request · Linux startup / "))).toBe(
+      true,
+    );
     expect(dispatched.some((name) => name.includes("Start the alpha cut"))).toBe(false);
   });
 

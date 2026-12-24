@@ -71,14 +71,15 @@ export default function ProjectsPanel({ reads, cards, point, rail, asks }: Panel
     () =>
       asks.subscribe((button) => {
         void (async () => {
-          if (button === "open") {
+          const toList = () => {
             const row = listRef.current?.querySelector<HTMLElement>('[tabindex="0"]');
             if (row) focusWithRing(row);
-            return;
-          }
+          };
+          if (button === "open") return toList();
           const project = await shownCard();
           const name = board?.projects.find((item) => item.id === project)?.name;
-          if (project === null || name === undefined) return;
+          // With no card up, a card command lands on the list to pick one.
+          if (project === null || name === undefined) return toList();
           if (button === "focus") await point.focusProject(project);
           else if (button === "board") await point.openBoard(project);
           else if (button === "ask") await point.draft(m.projectsPanelCardAskWords({ name }));

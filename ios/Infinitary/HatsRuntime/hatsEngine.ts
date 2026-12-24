@@ -30,7 +30,7 @@ import {
   UNKNOWN,
 } from "../../../src/renderer/src/cursorless/lib-engine/tokenGraphemeSplitter/tokenGraphemeSplitter";
 import { allocateHats } from "../../../src/renderer/src/cursorless/lib-engine/util/allocateHats";
-import { SLOT_SPAN, WindowDocument } from "../../../src/renderer/src/hats/windowDocument";
+import { WindowDocument } from "../../../src/renderer/src/hats/windowDocument";
 
 /**
  * Cursorless hats on the phone (docs/hats.md, "On the iPhone"): the script the
@@ -63,9 +63,9 @@ type PhoneHat = {
 };
 
 /**
- * The phone reads no node, so a line's slot belongs to its text:
- * the same words read again after a scroll keep their slot, and so their
- * hats. Lines that say the same thing take the next slot of that text in
+ * The phone reads no node, so a line's slot, a number apart from its offsets,
+ * belongs to its text: the same words read again after a scroll keep their
+ * slot, and so their hats (`carried`). Lines that say the same thing take the next slot of that text in
  * reading order. The slots are forgotten past `KEPT_SLOTS`, so a long session
  * starts one allocation afresh rather than keep every line it ever read.
  */
@@ -73,16 +73,16 @@ const KEPT_SLOTS = 20_000;
 let slots = new Map<string, number>();
 let nextSlot = 0;
 let previous: readonly TokenHat[] = [];
-/** The lines the last allocation read and their slots' offsets, by the line numbers its hats name. */
+/** The lines the last allocation read and their slots, by the line numbers its hats name. */
 let previousLines: readonly PhoneLine[] = [];
-let previousStarts: readonly number[] = [];
+let previousSlots: readonly number[] = [];
 
 function forgetAll(): void {
   slots = new Map();
   nextSlot = 0;
   previous = [];
   previousLines = [];
-  previousStarts = [];
+  previousSlots = [];
 }
 
 function slotsOf(lines: readonly PhoneLine[]): number[] {
@@ -116,7 +116,7 @@ export function settings(raw: string): string {
 const ide = new FakeIDE();
 const splitter = new TokenGraphemeSplitter(ide, new DisabledTalonSpokenForms());
 
-/** The words in frame as the one editor Cursorless ranks tokens in, each line at its own slot. */
+/** The words in frame as the one editor Cursorless ranks tokens in, each line with its slot. */
 class PhoneEditor implements TextEditor {
   readonly id = "phone";
   readonly isActive = true;
@@ -124,14 +124,14 @@ class PhoneEditor implements TextEditor {
   readonly document: WindowDocument;
   readonly visibleRanges: Range[];
   readonly lines: readonly PhoneLine[];
-  readonly starts: readonly number[];
+  readonly slots: readonly number[];
   /** Hats are ranked from a cursor on the line nearest the focused control, as in the window. */
   readonly selections: Selection[];
 
-  constructor(lines: readonly PhoneLine[], starts: readonly number[], nearest: number) {
+  constructor(lines: readonly PhoneLine[], slots: readonly number[], nearest: number) {
     this.lines = lines;
-    this.starts = starts;
-    this.document = new WindowDocument(lines, starts);
+    this.slots = slots;
+    this.document = new WindowDocument(lines);
     this.visibleRanges = lines.map(
       (line, index) => new Range(new Position(index, 0), new Position(index, line.text.length)),
     );
@@ -146,33 +146,35 @@ class PhoneEditor implements TextEditor {
 const wordsOf = (text: string) => text.split(/\s+/).filter((word) => word !== "");
 
 /**
- * The last allocation's hats, each on its word in this reading. A line read
- * again word for word keeps its slot, so its hats stand as they are. A line
+ * The last allocation's hats, each on its word in this reading. Cursorless
+ * keys an old hat by its token's offsets, which count through the text in
+ * frame, so a line that moves, as in a scroll, would hand its words other
+ * hats unless they move with it. A line read again word for word keeps its
+ * slot, and its hats move to the same characters on its line now. A line
  * read a little differently, as at the frame's edge where a bar's blur hides
- * a word, or where a mark reads as a letter, takes a new slot, and Cursorless
- * keys an old hat by its token's offsets, so its words would take other hats.
- * Each such old line pairs with the new line in this reading that shares more
- * than half the words of the longer of the two, the one sharing most first,
- * and each of its hats moves to the same occurrence of its word there. Only a
- * line no hat stands on takes them, so no word holds two old hats.
+ * a word, or where a mark reads as a letter, takes a new slot. Each such old
+ * line pairs with the new line in this reading that shares more than half the
+ * words of the longer of the two, the one sharing most first, and each of its
+ * hats moves to the same occurrence of its word there. Only a line no hat
+ * stands on takes them, so no word holds two old hats.
  */
 function carried(
   hats: readonly TokenHat[],
   before: readonly PhoneLine[],
-  starts: readonly number[],
+  slots: readonly number[],
   editor: PhoneEditor,
 ): TokenHat[] {
   const lines = editor.lines;
-  const now = new Set(editor.starts);
-  const then = new Set(starts);
+  const lineOf = new Map(editor.slots.map((slot, line) => [slot, line]));
+  const then = new Set(slots);
   const pairs = new Map<number, number>();
   const taken = new Set<number>();
   const candidates: { from: number; to: number; shared: number }[] = [];
   for (const [from, was] of before.entries()) {
-    if (now.has(starts[from] ?? -1)) continue;
+    if (lineOf.has(slots[from] ?? -1)) continue;
     const oldWords = wordsOf(was.text);
     for (const [to, line] of lines.entries()) {
-      if (then.has(editor.starts[to] ?? -1)) continue;
+      if (then.has(editor.slots[to] ?? -1)) continue;
       const words = new Set(wordsOf(line.text));
       const shared = oldWords.filter((word) => words.has(word)).length;
       if (shared * 2 > Math.max(oldWords.length, words.size)) candidates.push({ from, to, shared });
@@ -187,16 +189,13 @@ function carried(
   const kept: TokenHat[] = [];
   for (const hat of hats) {
     const from = hat.token.range.start.line;
-    if (now.has(starts[from] ?? -1)) {
-      kept.push(hat);
-      continue;
-    }
-    const to = pairs.get(from);
-    const was = before[from];
-    if (to === undefined || !was) continue;
-    const nth = occurrences(was.text, hat.token.text).indexOf(hat.token.range.start.character);
-    const character = occurrences(lines[to]?.text ?? "", hat.token.text)[nth];
-    if (nth < 0 || character === undefined) continue;
+    const moved = movedTo(hat, before[from], {
+      same: lineOf.get(slots[from] ?? -1),
+      paired: pairs.get(from),
+      lines,
+    });
+    if (!moved) continue;
+    const { to, character } = moved;
     const start = new Position(to, character);
     const end = new Position(to, character + hat.token.text.length);
     const at = character + hat.hatRange.start.character - hat.token.range.start.character;
@@ -212,6 +211,21 @@ function carried(
     });
   }
   return kept;
+}
+
+/** Where an old hat's word sits in this reading: the same characters on its own line, or the same occurrence of the word on the line it paired with. */
+function movedTo(
+  hat: TokenHat,
+  was: PhoneLine | undefined,
+  now: { same: number | undefined; paired: number | undefined; lines: readonly PhoneLine[] },
+): { to: number; character: number } | null {
+  const from = hat.token.range.start.character;
+  if (now.same !== undefined) return { to: now.same, character: from };
+  if (now.paired === undefined || !was) return null;
+  const nth = occurrences(was.text, hat.token.text).indexOf(from);
+  const character = occurrences(now.lines[now.paired]?.text ?? "", hat.token.text)[nth];
+  if (nth < 0 || character === undefined) return null;
+  return { to: now.paired, character };
 }
 
 /** Where `token` starts in `text`, each time it appears. */
@@ -231,7 +245,7 @@ export function allocate(input: string): string {
   if (lines.length === 0) {
     previous = [];
     previousLines = [];
-    previousStarts = [];
+    previousSlots = [];
     return "[]";
   }
   const distanceTo = (line: PhoneLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
@@ -239,14 +253,10 @@ export function allocate(input: string): string {
     (best, line, index) => (distanceTo(line) < distanceTo(lines[best] ?? line) ? index : best),
     0,
   );
-  const editor = new PhoneEditor(
-    lines,
-    slotsOf(lines).map((slot) => slot * SLOT_SPAN),
-    nearest,
-  );
-  const kept = carried(previous, previousLines, previousStarts, editor);
+  const editor = new PhoneEditor(lines, slotsOf(lines), nearest);
+  const kept = carried(previous, previousLines, previousSlots, editor);
   previousLines = lines;
-  previousStarts = editor.starts;
+  previousSlots = editor.slots;
   previous = allocateHats({
     ide,
     tokenGraphemeSplitter: splitter,

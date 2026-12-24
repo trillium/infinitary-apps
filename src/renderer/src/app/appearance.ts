@@ -89,6 +89,7 @@ export type AppearanceSlice = {
    * (docs/composer.md, "The conversation").
    */
   sendOpensConversation: boolean;
+  fastPathPresses: boolean;
   /**
    * Whether the window spaces its lines apart while Cursorless hats show
    * (docs/hats.md, "Line height for hats").
@@ -155,6 +156,7 @@ export type AppearanceSlice = {
   setCrewFinishesDeclared: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
+  setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
@@ -195,6 +197,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
+    fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
@@ -297,6 +300,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
+        fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
         taskKeyNames: s.taskKeyNames,
@@ -336,6 +340,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     buildContents: true,
     crewFinishesDeclared: true,
     sendOpensConversation: true,
+    fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
     taskKeyNames: false,
@@ -454,6 +459,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setBuildContents: (buildContents) => {
       set({ buildContents });
       saveAppearance("buildContents", { buildContents });
+    },
+    setFastPathPresses: (fastPathPresses) => {
+      set({ fastPathPresses });
+      saveAppearance("fastPathPresses", { fastPathPresses });
     },
     setSendOpensConversation: (sendOpensConversation) => {
       set({ sendOpensConversation });

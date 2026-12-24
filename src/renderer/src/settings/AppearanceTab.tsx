@@ -175,7 +175,9 @@ export function AppearanceTab() {
   const cardBack = useShellStore((s) => s.cardBack);
   const setCardBack = useShellStore((s) => s.setCardBack);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
+  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
+  const setFastPathPresses = useShellStore((s) => s.setFastPathPresses);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -397,6 +399,19 @@ export function AppearanceTab() {
               checked={sendOpensConversation}
               aria-label={m.settingsAppearanceSendOpensConversation()}
               onChange={setSendOpensConversation}
+            />
+          }
+        />
+        <SettingRow
+          id="fast-path-presses"
+          error={errorFor("fastPathPresses")}
+          title={m.settingsAppearanceFastPathPresses()}
+          description={m.settingsAppearanceFastPathPressesDescription()}
+          control={
+            <Switch
+              checked={fastPathPresses}
+              aria-label={m.settingsAppearanceFastPathPresses()}
+              onChange={setFastPathPresses}
             />
           }
         />

@@ -2175,6 +2175,8 @@
     <string name="commandTaskCloseDoneWords">تم, إنهاء, منتهية, مكتملة, إغلاق, سجل, مهمة</string>
     <string name="commandTaskEditTags">تعديل وسوم المهمة</string>
     <string name="commandTaskEditTagsWords">وسوم, وسم, تصنيف, فئة, نوع, سجل, مهمة</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">نقل المهمة إلى حاسوب آخر</string>
     <string name="commandTaskMoveComputerWords">حاسوب, جهاز, نقل, سجل</string>
     <string name="commandTaskSwitchModel">تبديل نموذج المهمة</string>
@@ -4143,12 +4145,15 @@
     <string name="nowPanelBoardAskStartAgain">بدء %1$s من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.</string>
     <string name="nowPanelBoardBroughtCard">أُظهرت بطاقة الدمج الخاصة بها. وحده زر البطاقة نفسها يدمج.</string>
     <string name="nowPanelBoardCancel">إلغاء</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">لا يمكن لهذا اللوح نقل المهام إلى هنا.</string>
     <string name="nowPanelBoardCannotPin">لا يمكن لهذا اللوح تثبيت المهام هنا.</string>
     <string name="nowPanelBoardCardGone">لم تعد بطاقة الدمج الخاصة بها معروضة.</string>
     <string name="nowPanelBoardDoneCardShown">عُرضت بطاقة %1$s.</string>
     <string name="nowPanelBoardDoneContinued">طُلب من فرد الطاقم في %1$s أن يواصل.</string>
     <string name="nowPanelBoardDoneDropped">أُسقطت %1$s. يبقى سجلها.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">ثُبّتت %1$s في أعلى المهام.</string>
     <string name="nowPanelBoardDoneQueued">أُضيفت %1$s إلى قائمة الانتظار. قد تبدأ فورًا.</string>
     <string name="nowPanelBoardDoneStartedAgain">بدأت %1$s من جديد كمهمة جديدة.</string>
@@ -4177,6 +4182,7 @@
     <string name="nowPanelBoardEmptyQueued">لا شيء في قائمة الانتظار</string>
     <string name="nowPanelBoardEmptyWaiting">لا شيء بانتظارك</string>
     <string name="nowPanelBoardEmptyWorking">لا شيء قيد العمل</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">البحث في لوح المهام</string>
     <string name="nowPanelBoardFindPlaceholder">البحث عن مهمة</string>
     <string name="nowPanelBoardHint">الأسهم للتنقل · %1$s للفتح · %2$s للقائمة</string>
@@ -4185,6 +4191,7 @@
     <string name="nowPanelBoardLandedAsks">أُفلتت البطاقة وتسأل مرة واحدة. الإلغاء يعيدها.</string>
     <string name="nowPanelBoardLaneDropped">أُسقطت · 7 أيام</string>
     <string name="nowPanelBoardLaneEarlier">نتائج بحث أقدم</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="zero">%2$s، %1$s مهمة</item>
         <item quantity="one">%2$s، %1$s مهمة</item>
@@ -4408,6 +4415,7 @@
     <string name="panelChangeDeviceRename">إعادة تسمية جهاز</string>
     <string name="panelChangeDeviceTryAgain">إعادة محاولة حاسوب</string>
     <string name="panelChangeDictation">الإملاء</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">حساب نائب القبطان</string>
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>
     <string name="panelChangeFont">الخطوط</string>
@@ -6337,6 +6345,7 @@
     <string name="refuseDevicesOn">الأجهزة على %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">سبق عرض كل بطاقة جديدة</string>
     <string name="refuseEveryProjectIsShown">كل المشاريع معروضة</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">لا يمكن لهذا الكمبيوتر التحكم فيه</string>
     <string name="refuseFirstMateShownNow">إنه معروض الآن</string>
     <string name="refuseHatsAreHidden">القبعات مخفية</string>
@@ -6378,6 +6387,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها</string>
     <string name="refuseShowAStartedTasksRecordFirst">اعرض أولًا سجل مهمة بدأت</string>
     <string name="refuseShowATaggableTasksRecordFirst">اعرض أولًا سجل مهمة لمشروعها وسوم</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s على %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">علامة التبويب هذه معروضة بالفعل</string>
     <string name="refuseThereIsNoOtherTabToGo">لا توجد علامة تبويب أخرى للانتقال إليها</string>
@@ -6828,6 +6838,8 @@
     <string name="settingsAppearanceCrewModelNames">أسماء نماذج الطاقم</string>
     <string name="settingsAppearanceCrewModelNamesDescription">إظهار أسماء النماذج ما دام أفراد الطاقم يشغلون مدارًا واحدًا فقط.</string>
     <string name="settingsAppearanceCrewNotGrouped">رسوم الطاقم المتحركة بلا تجميع</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
@@ -10684,6 +10696,8 @@
     <string name="taskBrowserStoppedTaskClosed">أُوقف عند إغلاق المهمة</string>
     <string name="taskChecksRequiredNotReported">مطلوب، لم يُبلَّغ عنه</string>
     <string name="taskChecksWaitingForBatch">بانتظار دفعتها</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">استمع</string>
     <string name="taskFilesNone">لا تحمل أي بطاقة لهذه المهمة ملفًا أو صورة أو تسجيلًا أو مقطعًا صوتيًا بعد.</string>
     <string name="taskFilesOpenPicture">فتح الصورة: %1$s</string>

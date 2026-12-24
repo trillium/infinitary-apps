@@ -1795,6 +1795,8 @@
     <string name="commandTaskCloseDoneWords">완료, 마치기, 끝남, 종료, 닫기, 기록, 작업</string>
     <string name="commandTaskEditTags">작업의 태그 편집</string>
     <string name="commandTaskEditTagsWords">태그, 라벨, 분류, 종류, 기록, 작업</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">작업을 다른 컴퓨터로 옮기기</string>
     <string name="commandTaskMoveComputerWords">컴퓨터, 맥, 옮기기, 기기, 기록</string>
     <string name="commandTaskSwitchModel">작업의 모델 전환</string>
@@ -3558,12 +3560,15 @@
     <string name="nowPanelBoardAskStartAgain">%1$s을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.</string>
     <string name="nowPanelBoardBroughtCard">병합 카드를 앞으로 가져왔어요. 병합은 카드의 버튼으로만 해요.</string>
     <string name="nowPanelBoardCancel">취소</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">이 보드에서는 작업을 여기로 옮길 수 없어요.</string>
     <string name="nowPanelBoardCannotPin">이 보드에서는 작업을 여기에 고정할 수 없어요.</string>
     <string name="nowPanelBoardCardGone">병합 카드가 더 이상 올라와 있지 않아요.</string>
     <string name="nowPanelBoardDoneCardShown">%1$s의 카드를 표시했어요.</string>
     <string name="nowPanelBoardDoneContinued">%1$s의 선원에게 이어서 하라고 전했어요.</string>
     <string name="nowPanelBoardDoneDropped">%1$s을(를) 중단했어요. 작업 기록은 남아요.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s을(를) 작업 맨 위에 고정했어요.</string>
     <string name="nowPanelBoardDoneQueued">%1$s을(를) 대기열에 넣었어요. 바로 시작될 수 있어요.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s을(를) 새 작업으로 다시 시작했어요.</string>
@@ -3587,6 +3592,7 @@
     <string name="nowPanelBoardEmptyQueued">대기열이 비어 있어요</string>
     <string name="nowPanelBoardEmptyWaiting">선장님을 기다리는 것이 없어요</string>
     <string name="nowPanelBoardEmptyWorking">작업 중인 것이 없어요</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">작업 보드에서 찾기</string>
     <string name="nowPanelBoardFindPlaceholder">작업 찾기</string>
     <string name="nowPanelBoardHint">화살표로 이동 · %1$s 열기 · %2$s 메뉴</string>
@@ -3595,6 +3601,7 @@
     <string name="nowPanelBoardLandedAsks">타일을 놓았고 한 번 물어봐요. 취소하면 제자리로 돌아가요.</string>
     <string name="nowPanelBoardLaneDropped">중단됨 · 7일</string>
     <string name="nowPanelBoardLaneEarlier">이전 검색 결과</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s, 작업 %1$s개</item>
     </plurals>
@@ -3768,6 +3775,7 @@
     <string name="panelChangeDeviceRename">기기 이름 바꾸기</string>
     <string name="panelChangeDeviceTryAgain">컴퓨터 다시 시도</string>
     <string name="panelChangeDictation">받아쓰기</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">일등항해사의 계정</string>
     <string name="panelChangeFirstmateModel">일등항해사의 모델</string>
     <string name="panelChangeFont">글꼴</string>
@@ -5342,6 +5350,7 @@
     <string name="refuseDevicesOn">기기는 %1$s에 있어요</string>
     <string name="refuseEachNewCardWasAlreadyShown">새 카드를 모두 이미 보여 드렸어요</string>
     <string name="refuseEveryProjectIsShown">모든 프로젝트가 표시되어 있어요</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">이 컴퓨터에서는 제어할 수 없어요</string>
     <string name="refuseFirstMateShownNow">지금 표시 중이에요</string>
     <string name="refuseHatsAreHidden">모자가 숨겨져 있습니다</string>
@@ -5383,6 +5392,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">모델을 전환할 수 있는 시작된 작업의 정보를 먼저 표시하세요</string>
     <string name="refuseShowAStartedTasksRecordFirst">시작된 작업의 기록을 먼저 표시하세요</string>
     <string name="refuseShowATaggableTasksRecordFirst">태그가 있는 프로젝트의 작업 기록을 먼저 표시하세요</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s은(는) %1$s에 있어요</string>
     <string name="refuseThatTabIsAlreadyShown">그 탭은 이미 표시되어 있어요</string>
     <string name="refuseThereIsNoOtherTabToGo">이동할 다른 탭이 없어요</string>
@@ -5763,6 +5773,8 @@
     <string name="settingsAppearanceCrewModelNames">선원 모델 이름</string>
     <string name="settingsAppearanceCrewModelNamesDescription">선원들이 궤도 하나만 쓸 때 모델 이름을 보여 줘요.</string>
     <string name="settingsAppearanceCrewNotGrouped">선원 애니메이션을 묶지 않았어요</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">모양</string>
     <string name="settingsAppearanceKeepMaximized">카드 최대화 유지</string>
     <string name="settingsAppearanceKeepMaximizedDescription">카드를 최대화하면, 카드 하나를 원래 크기로 되돌릴 때까지 모든 카드가 최대화된 채로 있어요.</string>
@@ -9279,6 +9291,8 @@
     <string name="taskBrowserStoppedTaskClosed">작업이 닫히면서 중지됨</string>
     <string name="taskChecksRequiredNotReported">필수, 보고되지 않음</string>
     <string name="taskChecksWaitingForBatch">일괄 끌어오기 요청 대기 중</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">듣기</string>
     <string name="taskFilesNone">이 작업의 카드에는 아직 파일, 사진, 녹화 또는 소리 클립이 없습니다.</string>
     <string name="taskFilesOpenPicture">사진 열기: %1$s</string>

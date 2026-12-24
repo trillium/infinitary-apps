@@ -1947,6 +1947,8 @@
     <string name="commandTaskCloseDoneWords">terminé, finir, fini, achevé, clore, fermer, fiche, tâche</string>
     <string name="commandTaskEditTags">Modifier les étiquettes de la tâche</string>
     <string name="commandTaskEditTagsWords">étiquettes, étiquette, tag, catégorie, genre, fiche, tâche</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">Déplacer la tâche vers un autre ordinateur</string>
     <string name="commandTaskMoveComputerWords">ordinateur, déplacer, appareil, fiche</string>
     <string name="commandTaskSwitchModel">Changer le modèle de la tâche</string>
@@ -3792,12 +3794,15 @@
     <string name="nowPanelBoardAskStartAgain">Redémarrer %1$s ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.</string>
     <string name="nowPanelBoardBroughtCard">Sa carte de fusion est passée au premier plan. Seul le bouton de la carte fusionne.</string>
     <string name="nowPanelBoardCancel">Annuler</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">Ce tableau ne peut pas déplacer de tâches ici.</string>
     <string name="nowPanelBoardCannotPin">Ce tableau ne peut pas épingler de tâches ici.</string>
     <string name="nowPanelBoardCardGone">Sa carte de fusion n’est plus affichée.</string>
     <string name="nowPanelBoardDoneCardShown">La carte de %1$s est affichée.</string>
     <string name="nowPanelBoardDoneContinued">L’équipier de %1$s a reçu l’ordre de poursuivre.</string>
     <string name="nowPanelBoardDoneDropped">%1$s écartée. Sa fiche reste.</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s est épinglée en haut de Tâches.</string>
     <string name="nowPanelBoardDoneQueued">%1$s est en file. Elle peut démarrer immédiatement.</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s a redémarré comme nouvelle tâche.</string>
@@ -3823,6 +3828,7 @@
     <string name="nowPanelBoardEmptyQueued">Rien en attente</string>
     <string name="nowPanelBoardEmptyWaiting">Rien ne vous attend</string>
     <string name="nowPanelBoardEmptyWorking">Rien en cours</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Rechercher dans le tableau des tâches</string>
     <string name="nowPanelBoardFindPlaceholder">Rechercher une tâche</string>
     <string name="nowPanelBoardHint">Flèches : déplacer · %1$s : ouvrir · %2$s : menu</string>
@@ -3831,6 +3837,7 @@
     <string name="nowPanelBoardLandedAsks">La vignette a été déposée et demande une fois. Annuler la remet en place.</string>
     <string name="nowPanelBoardLaneDropped">écartées · 7 j</string>
     <string name="nowPanelBoardLaneEarlier">résultats plus anciens</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="one">%2$s, %1$s tâche</item>
         <item quantity="many">%2$s, %1$s tâches</item>
@@ -4024,6 +4031,7 @@
     <string name="panelChangeDeviceRename">Renommer un appareil</string>
     <string name="panelChangeDeviceTryAgain">Réessayer un ordinateur</string>
     <string name="panelChangeDictation">Dictée</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Le compte du second</string>
     <string name="panelChangeFirstmateModel">Le modèle du second</string>
     <string name="panelChangeFont">Polices</string>
@@ -5740,6 +5748,7 @@
     <string name="refuseDevicesOn">Appareils est sur %1$s</string>
     <string name="refuseEachNewCardWasAlreadyShown">Chaque nouvelle carte a déjà été affichée</string>
     <string name="refuseEveryProjectIsShown">Tous les projets sont affichés</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">Cet ordinateur ne peut pas le contrôler</string>
     <string name="refuseFirstMateShownNow">Il est déjà affiché</string>
     <string name="refuseHatsAreHidden">Les chapeaux sont masqués</string>
@@ -5781,6 +5790,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">Affichez d’abord l’onglet Infos d’une tâche démarrée qui peut changer de modèle</string>
     <string name="refuseShowAStartedTasksRecordFirst">Affichez d’abord la fiche d’une tâche démarrée</string>
     <string name="refuseShowATaggableTasksRecordFirst">Affichez d’abord la fiche d’une tâche dont le projet a des étiquettes</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s est sur %1$s</string>
     <string name="refuseThatTabIsAlreadyShown">Cet onglet est déjà affiché</string>
     <string name="refuseThereIsNoOtherTabToGo">Il n’y a pas d’autre onglet où aller</string>
@@ -6189,6 +6199,8 @@
     <string name="settingsAppearanceCrewModelNames">Noms des modèles de l’équipage</string>
     <string name="settingsAppearanceCrewModelNamesDescription">Afficher les noms des modèles tant que les équipiers n’occupent qu’une seule orbite.</string>
     <string name="settingsAppearanceCrewNotGrouped">Animation de l’équipage sans groupes</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">Apparence</string>
     <string name="settingsAppearanceKeepMaximized">Garder les cartes agrandies</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.</string>
@@ -9841,6 +9853,8 @@
     <string name="taskBrowserStoppedTaskClosed">arrêté à la clôture de la tâche</string>
     <string name="taskChecksRequiredNotReported">obligatoire, non signalée</string>
     <string name="taskChecksWaitingForBatch">en attente de son lot</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">Écouter</string>
     <string name="taskFilesNone">Aucune carte de cette tâche ne contient encore de fichier, d\'image, d\'enregistrement ou d\'extrait sonore.</string>
     <string name="taskFilesOpenPicture">Ouvrir l\'image : %1$s</string>

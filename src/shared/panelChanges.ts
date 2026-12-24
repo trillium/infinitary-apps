@@ -192,6 +192,7 @@ export const PANEL_CHANGES = {
   "build-contents": true,
   "crew-finishes-declared": true,
   "send-opens-conversation": true,
+  "fast-path-presses": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

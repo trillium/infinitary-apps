@@ -1795,6 +1795,8 @@
     <string name="commandTaskCloseDoneWords">完了, 終了, 済み, 閉じる, 記録, タスク</string>
     <string name="commandTaskEditTags">タスクのタグを編集</string>
     <string name="commandTaskEditTagsWords">タグ, ラベル, 分類, 種類, 記録, タスク</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">タスクを別のコンピューターへ移す</string>
     <string name="commandTaskMoveComputerWords">コンピューター, マック, マシン, 移動, デバイス, 記録</string>
     <string name="commandTaskSwitchModel">タスクのモデルを切り替える</string>
@@ -3558,12 +3560,15 @@
     <string name="nowPanelBoardAskStartAgain">%1$s を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。</string>
     <string name="nowPanelBoardBroughtCard">マージカードを前面に表示しました。マージするのはカード自身のボタンだけです。</string>
     <string name="nowPanelBoardCancel">キャンセル</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">このボードでは、ここにタスクを移動できません。</string>
     <string name="nowPanelBoardCannotPin">このボードでは、ここでタスクを固定できません。</string>
     <string name="nowPanelBoardCardGone">マージカードはもう表示されていません。</string>
     <string name="nowPanelBoardDoneCardShown">%1$s のカードを表示しました。</string>
     <string name="nowPanelBoardDoneContinued">%1$s の担当の乗組員に続けるよう伝えました。</string>
     <string name="nowPanelBoardDoneDropped">%1$s を取りやめました。記録は残ります。</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s をタスクの先頭に固定しました。</string>
     <string name="nowPanelBoardDoneQueued">%1$s を待機中にしました。すぐに開始する場合があります。</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s を新しいタスクとして再び開始しました。</string>
@@ -3587,6 +3592,7 @@
     <string name="nowPanelBoardEmptyQueued">待機中のものはありません</string>
     <string name="nowPanelBoardEmptyWaiting">あなたを待っているものはありません</string>
     <string name="nowPanelBoardEmptyWorking">作業中のものはありません</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">タスクボードで検索</string>
     <string name="nowPanelBoardFindPlaceholder">タスクを検索</string>
     <string name="nowPanelBoardHint">矢印キーで移動 · %1$s で開く · %2$s でメニュー</string>
@@ -3595,6 +3601,7 @@
     <string name="nowPanelBoardLandedAsks">タイルをドロップしました。一度だけ確認します。キャンセルすると元に戻ります。</string>
     <string name="nowPanelBoardLaneDropped">取りやめ · 7日</string>
     <string name="nowPanelBoardLaneEarlier">以前の該当タスク</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s、%1$s件のタスク</item>
     </plurals>
@@ -3768,6 +3775,7 @@
     <string name="panelChangeDeviceRename">デバイスの名前を変更</string>
     <string name="panelChangeDeviceTryAgain">コンピュータを再試行</string>
     <string name="panelChangeDictation">音声入力</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">一等航海士のアカウント</string>
     <string name="panelChangeFirstmateModel">一等航海士のモデル</string>
     <string name="panelChangeFont">フォント</string>
@@ -5342,6 +5350,7 @@
     <string name="refuseDevicesOn">デバイスは %1$s にあります</string>
     <string name="refuseEachNewCardWasAlreadyShown">新着カードはすべて表示済みです</string>
     <string name="refuseEveryProjectIsShown">すべてのプロジェクトが表示されています</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">このコンピュータからは操作できません</string>
     <string name="refuseFirstMateShownNow">すでに表示中です</string>
     <string name="refuseHatsAreHidden">帽子は非表示です</string>
@@ -5383,6 +5392,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">先に、モデルを切り替えられる開始済みタスクの情報を表示してください</string>
     <string name="refuseShowAStartedTasksRecordFirst">先に開始済みのタスクの記録を表示してください</string>
     <string name="refuseShowATaggableTasksRecordFirst">先にタグのあるプロジェクトのタスクの記録を表示してください</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s は %1$s にあります</string>
     <string name="refuseThatTabIsAlreadyShown">そのタブはすでに表示されています</string>
     <string name="refuseThereIsNoOtherTabToGo">移動できる他のタブがありません</string>
@@ -5763,6 +5773,8 @@
     <string name="settingsAppearanceCrewModelNames">乗組員のモデル名</string>
     <string name="settingsAppearanceCrewModelNamesDescription">乗組員が1つの軌道だけを使うとき、モデル名を表示します。</string>
     <string name="settingsAppearanceCrewNotGrouped">乗組員のアニメーションをまとめないようにしました</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">外観</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
@@ -9279,6 +9291,8 @@
     <string name="taskBrowserStoppedTaskClosed">タスクの終了とともに停止しました</string>
     <string name="taskChecksRequiredNotReported">必須、未報告</string>
     <string name="taskChecksWaitingForBatch">一括プルリクエスト待ち</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">聴く</string>
     <string name="taskFilesNone">このタスクのカードには、まだファイル、画像、録画、サウンドクリップがありません。</string>
     <string name="taskFilesOpenPicture">画像を開く: %1$s</string>

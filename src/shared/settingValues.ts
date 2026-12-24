@@ -69,6 +69,7 @@ export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?
 export const sendOpensConversationValue = (c: unknown) => ({
   on: look(c).sendOpensConversation ?? true,
 });
+export const fastPathPressesValue = (c: unknown) => ({ on: look(c).fastPathPresses ?? true });
 export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight ?? true });
 export const cursorlessCardCursorValue = (c: unknown) => ({
   on: look(c).cursorlessCardCursor ?? true,

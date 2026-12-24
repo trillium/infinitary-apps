@@ -1795,6 +1795,8 @@
     <string name="commandTaskCloseDoneWords">完成, 结束, 已完成, 做完, 关闭, 记录, 任务</string>
     <string name="commandTaskEditTags">编辑任务的标签</string>
     <string name="commandTaskEditTagsWords">标签, 标记, 分类, 类别, 记录, 任务</string>
+    <string name="commandTaskFastPath">Fast path or leave fast path for the task</string>
+    <string name="commandTaskFastPathWords">fast path, urgent, priority, first, queue, line, heavy run, task</string>
     <string name="commandTaskMoveComputer">将任务移到另一台电脑</string>
     <string name="commandTaskMoveComputerWords">电脑, 计算机, 设备, 移动, 迁移, 记录</string>
     <string name="commandTaskSwitchModel">切换任务的模型</string>
@@ -3558,12 +3560,15 @@
     <string name="nowPanelBoardAskStartAgain">再次开始 %1$s 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。</string>
     <string name="nowPanelBoardBroughtCard">已把它的合并卡片调到前面。只有卡片自己的按钮能合并。</string>
     <string name="nowPanelBoardCancel">取消</string>
+    <string name="nowPanelBoardCannotFastPath">This board cannot change the fast path here.</string>
     <string name="nowPanelBoardCannotMove">这个看板不能把任务移到这里。</string>
     <string name="nowPanelBoardCannotPin">这个看板不能在这里固定任务。</string>
     <string name="nowPanelBoardCardGone">它的合并卡片已不再显示。</string>
     <string name="nowPanelBoardDoneCardShown">已显示 %1$s 的卡片。</string>
     <string name="nowPanelBoardDoneContinued">已告诉 %1$s 的船员继续。</string>
     <string name="nowPanelBoardDoneDropped">%1$s 已放弃。它的记录会保留。</string>
+    <string name="nowPanelBoardDoneFastPath">%1$s is on the fast path.</string>
+    <string name="nowPanelBoardDoneLeftFastPath">%1$s left the fast path.</string>
     <string name="nowPanelBoardDonePinned">%1$s 已固定在任务顶部。</string>
     <string name="nowPanelBoardDoneQueued">%1$s 已排队。它可能会立即开始。</string>
     <string name="nowPanelBoardDoneStartedAgain">%1$s 已作为新任务重新开始。</string>
@@ -3587,6 +3592,7 @@
     <string name="nowPanelBoardEmptyQueued">没有排队的任务</string>
     <string name="nowPanelBoardEmptyWaiting">没有等你处理的事</string>
     <string name="nowPanelBoardEmptyWorking">没有进行中的任务</string>
+    <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">在任务看板中查找</string>
     <string name="nowPanelBoardFindPlaceholder">查找任务</string>
     <string name="nowPanelBoardHint">方向键移动 · %1$s 打开 · %2$s 菜单</string>
@@ -3595,6 +3601,7 @@
     <string name="nowPanelBoardLandedAsks">任务已放下，会询问一次。取消会把它放回原处。</string>
     <string name="nowPanelBoardLaneDropped">已放弃 · 7 天</string>
     <string name="nowPanelBoardLaneEarlier">更早的匹配</string>
+    <string name="nowPanelBoardLeaveFastPathDetail">Puts its priority back · at once</string>
     <plurals name="nowPanelBoardListLabel">
         <item quantity="other">%2$s，%1$s 个任务</item>
     </plurals>
@@ -3768,6 +3775,7 @@
     <string name="panelChangeDeviceRename">重命名设备</string>
     <string name="panelChangeDeviceTryAgain">重试电脑</string>
     <string name="panelChangeDictation">听写</string>
+    <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">大副的账号</string>
     <string name="panelChangeFirstmateModel">大副的模型</string>
     <string name="panelChangeFont">字体</string>
@@ -5342,6 +5350,7 @@
     <string name="refuseDevicesOn">设备在 %1$s 上</string>
     <string name="refuseEachNewCardWasAlreadyShown">每张新卡片都已显示过</string>
     <string name="refuseEveryProjectIsShown">所有项目都已显示</string>
+    <string name="refuseFastPathButtonsAreOff">Fast path buttons are off in Settings, Appearance</string>
     <string name="refuseFirstMateCannotControl">这台电脑无法控制它</string>
     <string name="refuseFirstMateShownNow">已在显示</string>
     <string name="refuseHatsAreHidden">帽子已隐藏</string>
@@ -5383,6 +5392,7 @@
     <string name="refuseShowAStartedTaskThatCanSwitchModel">请先显示一个已开始且可以切换模型的任务的信息</string>
     <string name="refuseShowAStartedTasksRecordFirst">请先显示一个已开始任务的记录</string>
     <string name="refuseShowATaggableTasksRecordFirst">请先显示一个所在项目有标签的任务的记录</string>
+    <string name="refuseShowAnOpenTasksRecordFirst">Show the record of an open or active task first</string>
     <string name="refuseTabIsOnComputer">%2$s 在 %1$s 上</string>
     <string name="refuseThatTabIsAlreadyShown">该标签页已在显示</string>
     <string name="refuseThereIsNoOtherTabToGo">没有其他标签页可前往</string>
@@ -5763,6 +5773,8 @@
     <string name="settingsAppearanceCrewModelNames">船员模型名称</string>
     <string name="settingsAppearanceCrewModelNamesDescription">船员只使用一个轨道时显示模型名称。</string>
     <string name="settingsAppearanceCrewNotGrouped">船员动画未分组</string>
+    <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
+    <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
     <string name="settingsAppearanceHeading">外观</string>
     <string name="settingsAppearanceKeepMaximized">保持卡片最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。</string>
@@ -9279,6 +9291,8 @@
     <string name="taskBrowserStoppedTaskClosed">任务关闭时已停止</string>
     <string name="taskChecksRequiredNotReported">必需，未报告</string>
     <string name="taskChecksWaitingForBatch">等待这批改动</string>
+    <string name="taskFastPathOff">Leave fast path</string>
+    <string name="taskFastPathOn">Fast path</string>
     <string name="taskFilesListen">收听</string>
     <string name="taskFilesNone">这个任务的卡片还没有文件、图片、录屏或声音片段。</string>
     <string name="taskFilesOpenPicture">打开图片：%1$s</string>

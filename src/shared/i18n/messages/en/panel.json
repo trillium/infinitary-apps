@@ -42,6 +42,7 @@
   "panelChangeDeviceRename": "Rename a device",
   "panelChangeDeviceTryAgain": "Try a computer again",
   "panelChangeDictation": "Dictation",
+  "panelChangeFastPathPresses": "Show Fast path buttons on tasks",
   "panelChangeFirstmateAccount": "The first mate's account",
   "panelChangeFirstmateModel": "The first mate's model",
   "panelChangeFont": "Fonts",

@@ -247,6 +247,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "build-contents": { unreadable: "later" },
   "crew-finishes-declared": { unreadable: "later" },
   "send-opens-conversation": { unreadable: "later" },
+  "fast-path-presses": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },
   language: { unreadable: "later" },

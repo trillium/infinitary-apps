@@ -100,6 +100,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
   "cursorless-engine": "shared",
+  "fast-path-presses": "window",
 };
 
 export function panelChangePlace(action: string): PanelChangePlace {

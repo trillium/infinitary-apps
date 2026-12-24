@@ -78,6 +78,8 @@
   "settingsAppearanceCrewModelNames": "Crew model names",
   "settingsAppearanceCrewModelNamesDescription": "Show model names while crewmates use only one orbit.",
   "settingsAppearanceCrewNotGrouped": "Crew animation not grouped",
+  "settingsAppearanceFastPathPresses": "Fast path buttons",
+  "settingsAppearanceFastPathPressesDescription": "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.",
   "settingsAppearanceHeading": "Appearance",
   "settingsAppearanceKeepMaximized": "Keep cards maximized",
   "settingsAppearanceKeepMaximizedDescription": "After you maximize a card, every card stays maximized until you restore one.",

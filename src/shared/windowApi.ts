@@ -442,6 +442,17 @@ export type FirstmateApi = {
       /** The panel whose page the captain pinned it from, by its title. */
       from?: TaskMoveFrom,
     ) => Promise<{ ok: true } | { ok: false; text: string }>;
+    /**
+     * The captain's fast path: priority 0 with `on`, the priority it had
+     * before (normal when none) with `on` false; the record's head, the
+     * Tasks rows and the board tiles.
+     */
+    fastPath: (
+      taskId: string,
+      on: boolean,
+      /** The panel whose page the captain pressed it in, by its title. */
+      from?: TaskMoveFrom,
+    ) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** The record's Edit tags: the task's tags become exactly these of its project's, by id. */
     tags: (taskId: string, tagIds: string[]) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** Where a started task could move: Move to a computer's choices. */

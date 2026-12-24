@@ -232,6 +232,10 @@ export function createApi(
         from
           ? invoke("inf:task:pin", taskId, pinned, from)
           : invoke("inf:task:pin", taskId, pinned),
+      fastPath: (taskId, on, from) =>
+        from
+          ? invoke("inf:task:fast-path", taskId, on, from)
+          : invoke("inf:task:fast-path", taskId, on),
       tags: (taskId, tagIds) => invoke("inf:task:tags", taskId, tagIds),
       moveOptions: (taskId) => invoke("inf:task:move-options", taskId),
       move: (taskId, to, options) =>

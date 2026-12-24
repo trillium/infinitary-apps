@@ -1639,6 +1639,8 @@ commandTaskCloseDone
 commandTaskCloseDoneWords		
 commandTaskEditTags		
 commandTaskEditTagsWords		
+commandTaskFastPath		
+commandTaskFastPathWords		
 commandTaskMoveComputer		
 commandTaskMoveComputerWords		
 commandTaskSwitchModel		
@@ -3317,12 +3319,15 @@ nowPanelBoardAskStart	key
 nowPanelBoardAskStartAgain	key	
 nowPanelBoardBroughtCard		
 nowPanelBoardCancel		
+nowPanelBoardCannotFastPath		
 nowPanelBoardCannotMove		
 nowPanelBoardCannotPin		
 nowPanelBoardCardGone		
 nowPanelBoardDoneCardShown	key	
 nowPanelBoardDoneContinued	key	
 nowPanelBoardDoneDropped	key	
+nowPanelBoardDoneFastPath	key	
+nowPanelBoardDoneLeftFastPath	key	
 nowPanelBoardDonePinned	key	
 nowPanelBoardDoneQueued	key	
 nowPanelBoardDoneStartedAgain	key	
@@ -3344,6 +3349,7 @@ nowPanelBoardEmptyLanded
 nowPanelBoardEmptyQueued		
 nowPanelBoardEmptyWaiting		
 nowPanelBoardEmptyWorking		
+nowPanelBoardFastPathDetail		
 nowPanelBoardFindLabel		
 nowPanelBoardFindPlaceholder		
 nowPanelBoardHint	enter,space	
@@ -3352,6 +3358,7 @@ nowPanelBoardLabel
 nowPanelBoardLandedAsks		
 nowPanelBoardLaneDropped		
 nowPanelBoardLaneEarlier		
+nowPanelBoardLeaveFastPathDetail		
 nowPanelBoardListLabel	count,lane	count
 nowPanelBoardMenuContinue		
 nowPanelBoardMenuContinueDetail		
@@ -3505,6 +3512,7 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
@@ -4937,6 +4945,7 @@ refuseCursorlessIsOff
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
+refuseFastPathButtonsAreOff		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHatsAreHidden		
@@ -4978,6 +4987,7 @@ refuseShowAStartedTaskThatCanMove
 refuseShowAStartedTaskThatCanSwitchModel		
 refuseShowAStartedTasksRecordFirst		
 refuseShowATaggableTasksRecordFirst		
+refuseShowAnOpenTasksRecordFirst		
 refuseTabIsOnComputer	computer,tab	
 refuseThatTabIsAlreadyShown		
 refuseThereIsNoOtherTabToGo		
@@ -5330,6 +5340,8 @@ settingsAppearanceCrewLabelsShort
 settingsAppearanceCrewModelNames		
 settingsAppearanceCrewModelNamesDescription		
 settingsAppearanceCrewNotGrouped		
+settingsAppearanceFastPathPresses		
+settingsAppearanceFastPathPressesDescription		
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
@@ -8707,6 +8719,8 @@ taskBrowserStoppedQuit
 taskBrowserStoppedTaskClosed		
 taskChecksRequiredNotReported		
 taskChecksWaitingForBatch		
+taskFastPathOff		
+taskFastPathOn		
 taskFilesListen		
 taskFilesNone		
 taskFilesOpenPicture	alt	

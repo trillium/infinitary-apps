@@ -1,0 +1,26 @@
+# A Fast path press puts a task's waiting heavy runs first
+
+- Status: kept (compared with upstream release v0.8.20 205dcebba)
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+- Present in the tree: `src/core/tasks/taskFastPath.ts` `src/shared/taskFastPath.ts` `src/core/placed/fastPath.test.ts` `src/core/prompts/contract-revisions/fast-path-priority-words.md` `src/shared/contract-changes/fast-path-presses.md`
+
+## What
+
+The load line already starts a waiting heavy run by its task's priority, 0 urgent first, and sends each work computer that order. Nothing in the window set a priority. A Fast path press, beside Pin on a task's record, as a bolt on a Tasks row and as an entry in a board tile's menu, writes priority 0 as the captain through `inf:task:fast-path` (`TaskService.setFastPath`), keeping the priority the task had in the history entry it writes; Leave fast path restores that priority, or normal when there is none. It is offered for open or active work only. The window command `task.fast-path` (⌘⌥⇧F) presses the shown record's own. Settings, Appearance, Fast path buttons, on by default, hides the presses only. The first mate's priority words say 0 is the captain's fast path. A running run is never stopped, and room and memory pressure are still checked. Phones keep the Urgent mark and have no press.
+
+## Why
+
+The captain asked for a fast path label after a contacts build, 23 runs back in a computer's line and held for memory pressure, could not be moved up (the plan "Plan a fast-path label that moves work up the load line").
+
+## Where it lives
+
+src/core/tasks (taskFastPath.ts, taskRowChannels.ts, taskService.ts), src/shared (taskFastPath.ts, channels/talk.ts, actionCoverage.ts, appearanceActions.ts, preferences.ts, keyboardCommands.ts, personal/contracts.ts, windowApi.ts), src/core/storage/settingsStore.ts, src/core/connection (cardCompatibility.ts, viewHello.ts), src/preload/api.ts, src/renderer/src (cards/RecordCard.tsx, cards/RecordPaneChrome.tsx, design/core/FastPathGlyph.tsx, plugins/panelTasks.ts, plugins/panelActions.ts, plugins/panelPoint.ts, frameRealm/panelProps.ts, app/shellCommands.ts, app/commandRefusals.ts, settings/AppearanceTab.tsx), src/panels/now (row.tsx, group.tsx, panel.tsx, rows.ts, boardMoves.ts, cards/board.tsx, panel.css), src/core/pi/taskTools.ts, the English task, settings, command, refuse, now and panel catalogs (their ids are in `english-only/messages.txt`), docs/task-graph.md ("The captain's fast path"), docs/heavy-runs.md, docs/keyboard.md, and the tests src/core/placed/fastPath.test.ts and src/core/tasks/taskFastPath.test.ts
+
+## Checked against upstream
+
+Upstream release v0.8.20 has no `inf:task:fast-path`, `setFastPath` or Fast path words; its `create_task` priority words stop at "0 urgent, 1 high, 2 normal (default), 3 low".
+
+## For the merge
+
+Keep. The press rides `PanelProps.tasks.fastPath` and `PanelView.fastPath`, both optional, and the `task.fast-path` key; keep the `fast-path-presses` look field and row exactly as homes saved them. After merging, regenerate the catalogs, contract.json and the phone files with their scripts rather than merging them.

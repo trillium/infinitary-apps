@@ -308,6 +308,13 @@ export const appearanceSchema = z.strictObject({
    */
   cursorlessCardCursor: z.boolean().optional(),
   /**
+   * Whether the window draws the Fast path presses on a task's record, the
+   * Tasks rows and the board tiles (docs/task-graph.md, "Priority"). Missing
+   * means on. The core keeps it in a row of its own, written only while off,
+   * so an older build never meets it.
+   */
+  fastPathPresses: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of

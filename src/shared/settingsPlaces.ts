@@ -347,6 +347,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "send-opens-conversation",
     title: m.settingsAppearanceSendOpensConversation,
   },
+  {
+    section: "appearance",
+    item: "fast-path-presses",
+    title: m.settingsAppearanceFastPathPresses,
+  },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },

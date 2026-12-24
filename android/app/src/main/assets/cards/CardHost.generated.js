@@ -60359,6 +60359,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `tags, tag, label, labels, category, kind, record, task`;
   }
+  function commandTaskFastPath() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ öŕ ļéáṽé ƒášţ þáţĥ ƒöŕ ţĥé ţášķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path or leave fast path for the task‬`;
+    }
+    return `Fast path or leave fast path for the task`;
+  }
+  function commandTaskFastPathWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒášţ þáţĥ, ûŕĝéñţ, þŕîöŕîţý, ƒîŕšţ, ǫûéûé, ļîñé, ĥéáṽý ŕûñ, ţášķ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮fast path, urgent, priority, first, queue, line, heavy run, task‬`;
+    }
+    return `fast path, urgent, priority, first, queue, line, heavy run, task`;
+  }
   function commandTaskMoveComputer() {
     switch (currentLanguage()) {
       case "ar":
@@ -109977,6 +109995,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ ƀûţţöñš öñ ţášķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path buttons on tasks‬`;
+    }
+    return `Show Fast path buttons on tasks`;
+  }
   function panelChangeFirstmateAccount() {
     switch (currentLanguage()) {
       case "ar":
@@ -132460,6 +132487,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Every project is shown`;
   }
+  function refuseFastPathButtonsAreOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš áŕé öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons are off in Settings, Appearance‬`;
+    }
+    return `Fast path buttons are off in Settings, Appearance`;
+  }
   function refuseFirstMateCannotControl() {
     switch (currentLanguage()) {
       case "ar":
@@ -133771,6 +133807,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Show the record of a task whose project has tags first‬`;
     }
     return `Show the record of a task whose project has tags first`;
+  }
+  function refuseShowAnOpenTasksRecordFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţĥé ŕéçöŕð öƒ áñ öþéñ öŕ áçţîṽé ţášķ ƒîŕšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show the record of an open or active task first‬`;
+    }
+    return `Show the record of an open or active task first`;
   }
   function refuseTabIsOnComputer(input2) {
     const computer = input2.computer;
@@ -145983,6 +146028,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Crew animation not grouped‬`;
     }
     return `Crew animation not grouped`;
+  }
+  function settingsAppearanceFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons‬`;
+    }
+    return `Fast path buttons`;
+  }
+  function settingsAppearanceFastPathPressesDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ öñ á ţášķ'š ŕéçöŕð, îţš Ţášķš ŕöŵ áñð îţš ƀöáŕð ţîļé. Îţ šţáŕţš ţĥé ţášķ'š ŵáîţîñĝ ĥéáṽý ŕûñš ƒîŕšţ îñ éáçĥ çöɱþûţéŕ'š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.‬`;
+    }
+    return `Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.`;
   }
   function settingsAppearanceHeading() {
     switch (currentLanguage()) {
@@ -262586,6 +262649,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `waiting for its batch`;
   }
+  function taskFastPathOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéáṽé ƒášţ þáţĥ ~~~~~]`;
+      case "ar-XB":
+        return `‮Leave fast path‬`;
+    }
+    return `Leave fast path`;
+  }
+  function taskFastPathOn() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ~~~]`;
+      case "ar-XB":
+        return `‮Fast path‬`;
+    }
+    return `Fast path`;
+  }
   function taskFilesListen() {
     switch (currentLanguage()) {
       case "ar":
@@ -283076,6 +283157,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskCloseDoneWords,
     commandTaskEditTags,
     commandTaskEditTagsWords,
+    commandTaskFastPath,
+    commandTaskFastPathWords,
     commandTaskMoveComputer,
     commandTaskMoveComputerWords,
     commandTaskSwitchModel,
@@ -284531,6 +284614,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
@@ -285097,6 +285181,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
+    refuseFastPathButtonsAreOff,
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
@@ -285138,6 +285223,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowAStartedTaskThatCanSwitchModel,
     refuseShowAStartedTasksRecordFirst,
     refuseShowATaggableTasksRecordFirst,
+    refuseShowAnOpenTasksRecordFirst,
     refuseTabIsOnComputer,
     refuseThatTabIsAlreadyShown,
     refuseThereIsNoOtherTabToGo,
@@ -285490,6 +285576,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewModelNames,
     settingsAppearanceCrewModelNamesDescription,
     settingsAppearanceCrewNotGrouped,
+    settingsAppearanceFastPathPresses,
+    settingsAppearanceFastPathPressesDescription,
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
@@ -288867,6 +288955,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedTaskClosed,
     taskChecksRequiredNotReported,
     taskChecksWaitingForBatch,
+    taskFastPathOff,
+    taskFastPathOn,
     taskFilesListen,
     taskFilesNone,
     taskFilesOpenPicture,
@@ -290882,6 +290972,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskCloseDoneWords": [],
     "commandTaskEditTags": [],
     "commandTaskEditTagsWords": [],
+    "commandTaskFastPath": [],
+    "commandTaskFastPathWords": [],
     "commandTaskMoveComputer": [],
     "commandTaskMoveComputerWords": [],
     "commandTaskSwitchModel": [],
@@ -292337,6 +292429,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
@@ -292903,6 +292996,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
+    "refuseFastPathButtonsAreOff": [],
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],
@@ -292944,6 +293038,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowAStartedTaskThatCanSwitchModel": [],
     "refuseShowAStartedTasksRecordFirst": [],
     "refuseShowATaggableTasksRecordFirst": [],
+    "refuseShowAnOpenTasksRecordFirst": [],
     "refuseTabIsOnComputer": ["computer", "tab"],
     "refuseThatTabIsAlreadyShown": [],
     "refuseThereIsNoOtherTabToGo": [],
@@ -293296,6 +293391,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewModelNames": [],
     "settingsAppearanceCrewModelNamesDescription": [],
     "settingsAppearanceCrewNotGrouped": [],
+    "settingsAppearanceFastPathPresses": [],
+    "settingsAppearanceFastPathPressesDescription": [],
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
@@ -296673,6 +296770,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedTaskClosed": [],
     "taskChecksRequiredNotReported": [],
     "taskChecksWaitingForBatch": [],
+    "taskFastPathOff": [],
+    "taskFastPathOn": [],
     "taskFilesListen": [],
     "taskFilesNone": [],
     "taskFilesOpenPicture": ["alt"],
@@ -306750,6 +306849,22 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandTaskEditTagsWords());
       }
     },
+    // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+    // "Priority"): presses the record's own button, so a task at Urgent goes
+    // back to the priority it had.
+    "task.fast-path": {
+      get label() {
+        return commandTaskFastPath();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "f", meta: true, alt: true, shift: true }],
+      get searchWords() {
+        return searchWords(commandTaskFastPathWords());
+      }
+    },
     "cards.show-browser": {
       get label() {
         return commandCardsShowBrowser();
@@ -307816,6 +307931,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "build-contents": true,
     "crew-finishes-declared": true,
     "send-opens-conversation": true,
+    "fast-path-presses": true,
     "task-key-names": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

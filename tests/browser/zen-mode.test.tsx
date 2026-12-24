@@ -1,5 +1,5 @@
 import type { Appearance } from "@shared/preferences";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { cdp, page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome } from "./freshHome";
@@ -58,14 +58,30 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
   expect(root.hasAttribute("data-zen-bar")).toBe(false);
   expect(shown()).toBe(false);
 
+  // Section: the bar is still away 299 ms into a rest and back at 300 ms. Timers are faked for this
+  // rest alone, so a busy runner cannot move the 300 ms against the read.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  try {
+    const move = (clientY: number) =>
+      document.dispatchEvent(new PointerEvent("pointermove", { clientY, pointerType: "mouse" }));
+    move(1);
+    vi.advanceTimersByTime(299);
+    expect(root.hasAttribute("data-zen-bar")).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(root.hasAttribute("data-zen-bar")).toBe(true);
+    move(400);
+    expect(root.hasAttribute("data-zen-bar")).toBe(false);
+  } finally {
+    vi.useRealTimers();
+  }
+
   // Section: a pointer that rests on it brings the bar back over the window, and leaving it sends it away.
   // The 300 ms is counted from the page receiving the move, which a busy runner can deliver late, so
   // every rest waits for its move to reach the page first, and a bar that stays away fails with the
   // events the page saw. The runner scales the page, so a move to y 1 arrives as about 1.1.
-  const seen: { type: string; y: number; zen: boolean; at: number }[] = [];
+  const seen: { type: string; y: number; zen: boolean }[] = [];
   const watch = (event: Event) => {
     seen.push({
-      at: performance.now(),
       type: event.type,
       y: (event as PointerEvent).clientY,
       zen: root.hasAttribute("data-zen"),
@@ -87,11 +103,6 @@ test("the button enters Zen, the top bar returns after a 300 ms rest on the top 
       .poll(() => root.hasAttribute("data-zen-bar") === comes || JSON.stringify(seen))
       .toBe(true);
   await restAtTopEdge();
-  await new Promise((resolve) => setTimeout(resolve, 150));
-  // A busy runner can run this timer after the 300 ms has passed; only a read made inside the rest
-  // says the bar is not yet back, so a late read asserts nothing.
-  const restStart = seen.find((e) => e.type === "pointermove" && e.y <= 4)?.at ?? 0;
-  if (performance.now() - restStart < 250) expect(root.hasAttribute("data-zen-bar")).toBe(false);
   await barComes(true);
   await expect.poll(shown).toBe(true);
   expect(zenButton()?.getAttribute("aria-label")).toBe("Zen mode");

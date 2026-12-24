@@ -4726,7 +4726,6 @@ public enum PhoneMessages {
     public static func `projectsPanelCardMissing`() -> String { PhoneWords.format("projectsPanelCardMissing", []) }
     public static func `projectsPanelCardNoRepository`() -> String { PhoneWords.format("projectsPanelCardNoRepository", []) }
     public static func `projectsPanelCardRepositories`() -> String { PhoneWords.format("projectsPanelCardRepositories", []) }
-    public static func `projectsPanelCardTitle`() -> String { PhoneWords.format("projectsPanelCardTitle", []) }
     public static func `projectsPanelChecks`() -> String { PhoneWords.format("projectsPanelChecks", []) }
     public static func `projectsPanelCountDone`() -> String { PhoneWords.format("projectsPanelCountDone", []) }
     public static func `projectsPanelCountOpen`() -> String { PhoneWords.format("projectsPanelCountOpen", []) }
@@ -4746,7 +4745,6 @@ public enum PhoneMessages {
     public static func `projectsPanelNone`() -> String { PhoneWords.format("projectsPanelNone", []) }
     public static func `projectsPanelOnRequest`() -> String { PhoneWords.format("projectsPanelOnRequest", []) }
     public static func `projectsPanelOpenCard`() -> String { PhoneWords.format("projectsPanelOpenCard", []) }
-    public static func `projectsPanelOpenTask`() -> String { PhoneWords.format("projectsPanelOpenTask", []) }
     public static func `projectsPanelPage`(`from`: String, `to`: String, `total`: String) -> String { PhoneWords.format("projectsPanelPage", [`from`, `to`, `total`]) }
     public static func `projectsPanelPageNext`() -> String { PhoneWords.format("projectsPanelPageNext", []) }
     public static func `projectsPanelPagePrevious`() -> String { PhoneWords.format("projectsPanelPagePrevious", []) }
@@ -13998,7 +13996,6 @@ extension PhoneWords {
         "projectsPanelCardMissing": [],
         "projectsPanelCardNoRepository": [],
         "projectsPanelCardRepositories": [],
-        "projectsPanelCardTitle": [],
         "projectsPanelChecks": [],
         "projectsPanelCountDone": [],
         "projectsPanelCountOpen": [],
@@ -14018,7 +14015,6 @@ extension PhoneWords {
         "projectsPanelNone": [],
         "projectsPanelOnRequest": [],
         "projectsPanelOpenCard": [],
-        "projectsPanelOpenTask": [],
         "projectsPanelPage": ["from", "to", "total"],
         "projectsPanelPageNext": [],
         "projectsPanelPagePrevious": [],

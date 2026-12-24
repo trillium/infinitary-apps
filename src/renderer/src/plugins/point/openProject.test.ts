@@ -30,6 +30,16 @@ vi.mock("../host", () => ({
   },
   useContributions: () => [],
 }));
+const rail = vi.hoisted(() => ({ hydrated: true, listeners: new Set<() => void>() }));
+vi.mock("../railStore", () => ({
+  railStore: {
+    hydrated: () => rail.hydrated,
+    subscribe: (listener: () => void) => {
+      rail.listeners.add(listener);
+      return () => rail.listeners.delete(listener);
+    },
+  },
+}));
 vi.mock("../../app/projectFocus", () => ({
   heldProjectFocus: () => world.focus,
   projectFocus: {
@@ -65,6 +75,8 @@ vi.stubGlobal("localStorage", {
 let stop = () => {};
 beforeEach(() => {
   storage.clear();
+  rail.hydrated = true;
+  rail.listeners.clear();
   world.panel = true;
   world.board = board;
   world.focus = null;
@@ -147,6 +159,23 @@ describe("a focus that outlives its cards", () => {
     useShellStore.setState({ records: [] });
     expect(world.focus).toBe("p-bar");
     stop = startProjectCardFocus();
+    expect(picked).toHaveBeenLastCalledWith(null);
+    expect(storage.size).toBe(0);
+  });
+
+  it("waits for the saved layout before it lets go, since the focus reads null until then", () => {
+    openProject("p-bar");
+    stop();
+    useShellStore.setState({ records: [] });
+    rail.hydrated = false;
+    world.focus = null;
+    picked.mockClear();
+    stop = startProjectCardFocus();
+    expect(picked).not.toHaveBeenCalled();
+    expect(storage.size).toBe(1);
+    world.focus = "p-bar";
+    rail.hydrated = true;
+    for (const listener of rail.listeners) listener();
     expect(picked).toHaveBeenLastCalledWith(null);
     expect(storage.size).toBe(0);
   });

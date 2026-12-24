@@ -135,14 +135,31 @@ export type RailProject = { project: PanelProject; counts: ProjectCounts };
 /**
  * The projects with open work for the rail list, the one with the most
  * waiting on you first, then by name. A project with nothing open is not
- * listed; its card still opens from command search.
+ * listed; its card still opens from command search. The board is grouped
+ * once and each task counted in its own project, never a whole card a project.
  */
 export function railProjectsOf(board: PanelTaskBoard): RailProject[] {
+  const groups = groupsOf(board);
+  const counted = new Map<string, ProjectCounts>();
+  for (const task of board.tasks) {
+    const counts = counted.get(task.projectId) ?? {
+      waiting: 0,
+      workingNow: 0,
+      open: 0,
+      doneWeek: 0,
+    };
+    const group = groups.get(task.id);
+    if (group === "waiting") counts.waiting += 1;
+    if (group === "working" && workingLightOf(task) === "now") counts.workingNow += 1;
+    if (group === "landed") counts.doneWeek += 1;
+    if (isLive(task)) counts.open += 1;
+    counted.set(task.projectId, counts);
+  }
   return board.projects
     .filter((project) => !project.archived)
     .flatMap((project) => {
-      const card = projectCardOf(board, project.id);
-      return card && card.counts.open > 0 ? [{ project, counts: card.counts }] : [];
+      const counts = counted.get(project.id);
+      return counts && counts.open > 0 ? [{ project, counts }] : [];
     })
     .sort(
       (a, b) => b.counts.waiting - a.counts.waiting || a.project.name.localeCompare(b.project.name),

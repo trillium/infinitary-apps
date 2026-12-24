@@ -138,6 +138,10 @@ export const railStore = {
     layout = copyLayout(next);
     notify();
   },
+  /** Whether the core's record has been adopted yet, so a saved focus can be read. */
+  hydrated(): boolean {
+    return layout !== null;
+  },
   /** The record as applied now; the same identity until the next change. */
   layout(): Layout {
     return current();

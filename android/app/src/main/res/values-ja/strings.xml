@@ -5079,7 +5079,6 @@
     <string name="projectsPanelCardMissing">The board does not list this project now.</string>
     <string name="projectsPanelCardNoRepository">No repository</string>
     <string name="projectsPanelCardRepositories">Repositories</string>
-    <string name="projectsPanelCardTitle">Project</string>
     <string name="projectsPanelChecks">waiting on checks</string>
     <string name="projectsPanelCountDone">Done in 7 days</string>
     <string name="projectsPanelCountOpen">Open</string>
@@ -5105,7 +5104,6 @@
     <string name="projectsPanelNone">No project has open work.</string>
     <string name="projectsPanelOnRequest">waits for your word</string>
     <string name="projectsPanelOpenCard">Open card</string>
-    <string name="projectsPanelOpenTask">Open</string>
     <string name="projectsPanelPage">%1$s–%2$s of %3$s</string>
     <string name="projectsPanelPageNext">Next page</string>
     <string name="projectsPanelPagePrevious">Previous page</string>

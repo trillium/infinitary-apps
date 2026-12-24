@@ -132,7 +132,9 @@ function SplitKeyLink({
  * its number or focusing it opens the task's summary beside its card, as a
  * card body's key does, and resting on its project part opens the
  * project's; a click or Enter on either - only the captain's own - opens
- * the task's record, leaving Settings first when the key is there.
+ * the task's record, leaving Settings first when the key is there; the
+ * project part opens its project's card while Project cards is on
+ * (docs/project-cards.md).
  */
 export function TaskKeyLink({
   task,
@@ -160,8 +162,9 @@ export function TaskKeyLink({
  * opens its summary as any key's does; a click or Enter on either - only
  * the captain's own - opens the record in front of the card, never the
  * task's waiting decision, which is this card, and Hide or Esc on the
- * record returns to the card (`openRecord` with `from`). The task's priority
- * mark leads it while the task is open or active.
+ * record returns to the card (`openRecord` with `from`); the project part
+ * opens its project's card while Project cards is on (docs/project-cards.md).
+ * The task's priority mark leads it while the task is open or active.
  */
 export function CardTaskKey({
   task,
@@ -263,6 +266,8 @@ export function CardProjectParts({
  * links as any key's does - resting opens the project's summary. A click
  * or Enter, which on every key opens the task's record, leaves this one as
  * it is: it is already in front, and opening it again would reset its tab.
+ * Its project part opens the project's card while Project cards is on
+ * (docs/project-cards.md).
  */
 export function RecordTaskKey({ task }: { task: Pick<TaskView, "id" | "key" | "projectId"> }) {
   return <SplitKeyLink task={task} look="quiet" numberText open={() => {}} />;

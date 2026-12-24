@@ -4720,7 +4720,6 @@ projectsPanelCardFocused
 projectsPanelCardMissing		
 projectsPanelCardNoRepository		
 projectsPanelCardRepositories		
-projectsPanelCardTitle		
 projectsPanelChecks		
 projectsPanelCountDone		
 projectsPanelCountOpen		
@@ -4740,7 +4739,6 @@ projectsPanelNoWait
 projectsPanelNone		
 projectsPanelOnRequest		
 projectsPanelOpenCard		
-projectsPanelOpenTask		
 projectsPanelPage	from,to,total	
 projectsPanelPageNext		
 projectsPanelPagePrevious		

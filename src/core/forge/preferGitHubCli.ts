@@ -254,6 +254,7 @@ export class PreferGitHubCli {
 
   private log(line: string): void {
     this.options.log?.(`[github-cli] ${line}`);
+    // i18n-exempt: a line of the health log, never shown to a person
     this.options.health?.(GITHUB_COM, `GitHub CLI: ${line}`);
   }
 

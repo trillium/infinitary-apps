@@ -233,7 +233,9 @@ async function branch(base: string): Promise<void> {
   // until the run's last job posts it the pull request would read green on
   // its own checks while these journeys still run (FORK-1625). Pending, since
   // the request is not due yet; journeys.yml's mark job or hold-for-journeys,
-  // which also holds after failed journeys there, replaces it at the run's end.
+  // which also holds after failed journeys there, replaces it at the run's end;
+  // a run cancelled whole skips both and leaves it pending until a rerun or a
+  // new push, which keeps the merge held.
   if (holdPending)
     await github.post(
       head,

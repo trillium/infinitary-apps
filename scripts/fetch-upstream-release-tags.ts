@@ -38,3 +38,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(`Fetched upstream's ${tags.join(", ")}.`);
   }
 }
+
+// Scratch probe of the docs site check's path filter; never merged.

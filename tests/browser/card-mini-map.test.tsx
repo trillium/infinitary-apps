@@ -23,12 +23,13 @@ import { openSize, openWindow } from "./window";
  * drawing of itself pinned at its right, with a box over the part in view;
  * its section names scroll the body to their heading, a press and a drag on
  * the map scroll it as VS Code's does, the wheel over it scrolls the body,
- * and the names are one Tab stop the arrows move through. A regular-width
- * card keeps its whole width, Settings, Appearance turns the map off and on,
- * and the map going while its card stays shown leaves the body's usual 20px
- * right padding (a bug found in review, where the padding went to nothing).
- * Data: a crewmate's note on trimming a quarterly export, long enough to
- * scroll, with a table, a drawing and a folded section.
+ * and the names are one Tab stop, after the body's last control, that the
+ * arrows move through. A regular-width card keeps its whole width, Settings,
+ * Appearance turns the map off and on, and the map going while its card
+ * stays shown leaves the body's usual 20px right padding (a bug found in
+ * review, where the padding went to nothing). Data: a crewmate's note on
+ * trimming a quarterly export, long enough to scroll, with a table, a
+ * drawing and a folded section.
  */
 
 const WIDE_TITLE = "Trim the quarterly export to the files the team reads";
@@ -210,7 +211,8 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   );
   await expect.poll(() => body().scrollTop).toBeCloseTo(before + 120, 0);
 
-  // Section: the names are one Tab stop; the arrows move among them with the ring and Enter goes to the section.
+  // Section: Tab from the body's last control lands on the name of the section in view, the names'
+  // one Tab stop; the arrows move among them with the ring and Enter goes to the section.
   await scrollBodyTo(0);
   const buttons = () => [
     ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
@@ -222,7 +224,13 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
       .filter((button) => button.tabIndex === 0)
       .map((button) => button.textContent),
   ).toEqual([SECTIONS[0]]);
-  buttons()[0]?.focus();
+  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus();
+  await inCardBody(WIDE_TITLE, () =>
+    document.querySelector("summary")?.focus({ preventScroll: true }),
+  );
+  await userEvent.keyboard("{Tab}");
+  expect(document.activeElement).toBe(buttons()[0]);
+  expect(document.activeElement?.getAttribute("aria-current")).toBe("location");
   await userEvent.keyboard("{ArrowDown}{ArrowDown}");
   expect(document.activeElement?.textContent).toBe(SECTIONS[2]);
   expect((document.activeElement as HTMLElement).matches(":focus-visible")).toBe(true);

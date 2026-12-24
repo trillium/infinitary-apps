@@ -113,13 +113,15 @@ On Linux, [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecre
 It refuses libsecret's file backend.
 With no store on the session bus it keeps nothing, so the Ubuntu and Fedora packages recommend one, GNOME Keyring first, and the Arch recipe lists them as optional ([Linux packages](linux-packages.md), "A secret store").
 Reads search for unlocked and locked paths separately: a locked match returns `locked`, without calling Unlock or Prompt.
+Its schema is made with `SECRET_SCHEMA_DONT_MATCH_NAME`, so searches match the store and slot alone: GNOME Keyring loads a keyring that is locked at its start, as after an automatic login, without each item's plain `xdg:schema`, and a search naming the schema would find nothing there and read a locked root as absent, then `lost`.
+Writes still set `xdg:schema` on each item.
 Writes check the collection before creating an item, never run a returned creation prompt, and replace existing items through SetSecret, which cannot request an unlock.
 Only two explicit capabilities may unlock: `LinuxSecretCustody.unlock()` invokes the service's unlock flow and its prompt, and `keyringPassword.open` sends a password typed in a window to GNOME Keyring's own password methods ("Opening GNOME Keyring with its password"); each checks the resulting lock state rather than treating a dismissed prompt or a sent password as success.
 The same gesture makes the default keyring when the store has none ("When the store needs setting up").
 Potentially blocking service calls run in Koffi's native worker pool; local memory allocation, decoding and release do not make service calls.
 Each operation owns a fresh service proxy, rather than keeping a process-wide encrypted session whose daemon may have restarted.
 The fake-store tests cover locked reads and writes, racing locks, explicit and refused unlocks, native-item replacement and buffer lifetime; a separate native-thread test checks worker identity without opening a credential store.
-The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a private session bus: a locked login keyring opened by its password and left locked by a wrong one, and a login keyring made with a typed password where the store had none, with no prompt process started.
+The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a private session bus: a login keyring that restarted with no password reading `locked`, never absent, and its value once another process unlocks it, a locked login keyring opened by its password and left locked by a wrong one, and a login keyring made with a typed password where the store had none, with no prompt process started.
 Live locked-store verification requires the prepared disposable Linux desktop, a private session bus and a scratch keyring; it never uses the person's store.
 The [Secret Service specification](https://specifications.freedesktop.org/secret-service/latest/ch10.html) does not require per-program access control; implementations may add it, and its [unlocking contract](https://specifications.freedesktop.org/secret-service/latest/unlocking.html) allows either per-client or shared unlocking.
 The GNOME Keyring backend used by the Linux proof trusts the user's session: while the collection is unlocked, another same-user program can read these items, an agent's ordinary shell included.
@@ -426,6 +428,7 @@ The crew is told to give a scope, mark a file and never read the drop folder (`a
 ### Bringing secrets from another tool
 
 A captain who keeps secrets in another tool, such as Automic Vault, a `.env` file or the macOS Keychain, brings them into Secrets without any agent holding a value (INF-4718's plan): the reverse of `inject`.
+A value the crew can make itself, such as a random token, is kept the same way from a generator such as `openssl rand -hex 32`, never asked of the captain; the `ask` and `bring` help both say so.
 A crewmate runs `infinitary-secrets-axi bring --from '<JSON>' --reason '<why>' --id <bring>`, where `--from` names the tool in its own word, the source, how its output holds secrets and the names it wants (`SecretBringRequest`, `bring.ts`).
 The source is a program to run, `{"run": [argv], "folder"?}`, or a file to read, `{"file": "<absolute path>"}`.
 `reads` says how the output holds them: `value` is one secret (exactly one named), `lines` is `NAME=value` lines as a `.env` file writes them, and `env0` is entries ended by a zero byte, as `/usr/bin/env -0` prints; `trim: "newline"` drops one line end from a `value`.
@@ -1095,7 +1098,7 @@ Public certificates, host pins, fingerprints, token counts and non-secret metada
 | Temporary capabilities | `src/core/axi/channel.ts`; `src/core/devices/pairing.ts`; `src/core/browser/connectionGuard.ts`; OAuth state/proof keys | Explicit ephemeral lifetime and recipient, not generic durable vault entries or protected task identity. |
 | One-use passwords | `src/core/devices/sshPassword.ts`; remote login and system installer authentication | No persistence; exact recipient or delegated system authentication, not reusable captured passwords. |
 | Shell and remote work | `src/core/hostEnv.ts`; `src/core/jobs/jobManager.ts`; `src/core/claude/claudeSessionOptions.ts`; `src/core/helper/` | Audit inherited credentials, separate recipient environments and reference-only task/session specifications. |
-| Development evaluations | `scripts/evals/runner.ts`; `scripts/check-account-models.ts`; `scripts/bench/attempt.ts` | Same service/account adapters and live-check consent, no parallel credential reader or renewer. |
+| Development evaluations | `scripts/evals/runner.ts`; `scripts/check-account-models.ts`; `scripts/bench/attempt.ts`; `scripts/live-voice/signIns.ts` | Same service/account adapters and live-check consent, no parallel credential reader or renewer. |
 | Build, signing and release | `.github/workflows/`; `scripts/phone-{certificates,release}.ts`; local signing/release scripts | Explicit delegated CI/platform custody and short-lived recipients; no copying signing material or organization credentials into a desktop vault. |
 
 ## Recovery boundary
@@ -1163,7 +1166,15 @@ The same archive also travels with the first mate's copy on another computer, bu
 A move's sealed file may also hold the approving devices, sealed apart from the archive under a key derived from its key and naming the move's lock (`carriedApprovers.ts`); `adoptStandby` stages the fresh generation with them only when the lock that opened the archive is that one, so a copy's takeover and a restore stay empty.
 Where Secrets on that computer hold no value of their own it asks no confirmation of its own, since that computer's lock already holds the captain's confirmation.
 The Settings controller replaces values a computer already keeps only when the captain chose the copy's on that computer's card, and then `adoptStandby` asks a fresh confirmation there first, as a restore does; a refusal keeps both sets as they are.
-A move seals the same archive to the computer it moves to (`docs/devices.md`, "Secrets in a move"): `ProtectedSecrets.confirmMove` asks this computer's fresh confirmation, naming that computer, and a yes keeps one pass in the owner's memory, bound to the move and that computer's lock; `sealForMove` spends it, only for its own move, and hands the lock to the callback with the archive and the devices that approve now, so no file or other caller can name a lock to seal to.
+A move seals the same archive to the computer it moves to (`docs/devices.md`, "Secrets in a move"): `ProtectedSecrets.confirmMove` requires fresh confirmation where Move now was pressed, naming the destination, and a yes keeps one pass in the owner's memory, bound to the move and that computer's lock; `sealForMove` spends it, only for its own move, and hands the lock to the callback with the archive and the devices that approve now, so no file or other caller can name a lock to seal to.
+
+For a move from a controlling window, only that enrolled approving Mac or Windows PC can sign (`move-from-a-view`).
+The first mate takes the requesting computer from the paired connection, checks that it still controls and approves, and sends a challenge to its window only, expiring with the window request.
+The window accepts a single challenge for the destination of its pending Move now, asks Touch ID or the Mac password or Windows Hello, and signs with its existing enrollment key.
+The decision names the home, device and generation, a move-specific request, a fresh nonce and expiry, and a digest binding the paired computer, destination id and name, the complete public lock and the authority revision (`moveApproval.ts`).
+The owner checks the signature and continued enrollment before issuing the pass and refuses to spend it after the authority changes.
+A decline or missing signature leaves the first mate in place, without a prompt on the old home.
+A window that cannot approve sees before moving that the Secrets stay behind; an existing sealed copy at the destination still needs no move confirmation.
 
 ### Starting over
 
@@ -1171,6 +1182,7 @@ A data folder removed while its flavor's custody items remain opens as `tampered
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
 `ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over only where storage reads `lost` or `tampered`, and an available, uninitialized, locked or unavailable store is left as it is without asking anything.
 An owner that opened without its records keeps that opening's reading, so the Settings controller opens the store again before asking, as Unlock does: a data folder or root item that came back while the app ran is used, never replaced.
+Each Settings read lets such an owner go once read, as `crewOff` does, so the next read opens the store again; Settings → Secrets reads again when its window comes back to the front while storage reads locked, lost or unavailable, so a store unlocked in another program, such as GNOME Keyring after an automatic login, shows its secrets without reopening the window.
 It asks for fresh native confirmation with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
 The values the old root sealed stay where they were, unreadable for good; nothing is imported and no history row is marked recovered.
 Refused confirmation, running uses or uncollected results change nothing, and a changed or unknown activation is never repeated.

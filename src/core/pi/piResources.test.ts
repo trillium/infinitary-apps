@@ -845,9 +845,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-11791's approved plan (enforce: guidance) shows each option in the open, keeping <select> for a long list of like names.
   // INF-11793's approved plan (part block-copy) puts text the captain takes out whole in one block marked data-inf-copy.
   // FORK-1015 adds the sentence asking a card's code block to name its language.
+  // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "93fc3a4759a1b42d52365a4d8007f77d0482d2a2fc000a11f11356242b81a9cd",
+    "5a0ff9fdd1cc8fb1c5a2fbe6b6737b68a471e70cfc40dfeb7806f85ba47bc46e",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.

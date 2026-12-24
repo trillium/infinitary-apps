@@ -465,11 +465,12 @@ export class CrewTurns {
         task.lastTurnError ??= message;
         task.lastTurnTooLong = caught;
         this.turnComplete(task);
-      } else if (isSignInFailure(task.session?.controlProfile, message)) {
-        // A sign-in the provider refused as the turn started (Pi's "No API
-        // key found") is the captain's to fix, like one a turn reports: the
-        // task stays open and idle with its working copy and the card up,
-        // never closed failed (INF-849).
+      } else if (
+        task.turn.disconnecting ||
+        isSignInFailure(task.session?.controlProfile, message)
+      ) {
+        // A refused sign-in or a disconnect during attach has the same recovery
+        // as one reported mid-turn. Neither closes the task or its working copy.
         task.lastTurnError ??= message;
         this.turnComplete(task);
       } else {
@@ -869,7 +870,10 @@ export class CrewTurns {
     if (!cut && !cutByUpdate) this.core.options.inbox.answered(task.id);
     let crashHeld = false;
     const providerError = paused || cut ? undefined : task.lastTurnError;
-    let cutOff = paused ? undefined : task.lastTurnCutOff;
+    // Disconnect is a host decision, not a loss of credentials. Keep the
+    // failed turn and its rows for the switch, but never hold the old login.
+    const disconnecting = task.turn.disconnecting;
+    let cutOff = paused || disconnecting ? undefined : task.lastTurnCutOff;
     // A turn the model's context limit failed is no outage: the same
     // conversation fails the same way however long the retry waits, and
     // every retry appends its rows to it again. The first one continues in
@@ -886,7 +890,7 @@ export class CrewTurns {
     const bypassWithheld = providerError !== undefined ? task.lastTurnBypassWithheld : undefined;
     const serverReason = providerError !== undefined ? task.lastTurnServerReason : undefined;
     const refusal =
-      providerError === undefined
+      providerError === undefined || disconnecting
         ? undefined
         : turnRefusalWords(providerError, { refused: modelRefused, bypassWithheld, serverReason });
     task.lastTurnError = undefined;
@@ -972,6 +976,7 @@ export class CrewTurns {
     // captain's to fix, so it spends the ladder as any refusal does. Every
     // other cut-off class keeps the provider-failure path for now.
     const signInFailure =
+      !disconnecting &&
       providerError !== undefined &&
       isSignInFailure(task.session?.controlProfile, providerError, cutOff);
     const outage = this.core.options.inbox.outage(task.id);
@@ -1091,6 +1096,7 @@ export class CrewTurns {
     if (account && !providerError && !paused && !cut) this.accountRefusals.answered(account);
     const accountRefusal =
       account &&
+      !disconnecting &&
       providerError !== undefined &&
       !signInFailure &&
       !cutOff &&
@@ -1231,7 +1237,9 @@ export class CrewTurns {
       this.core.facts.isPersonalTask(task.id)
         ? this.commitLiveTurn(task, report, personal)
         : undefined;
-    if (turnError) {
+    if (turnError && disconnecting) {
+      // The account-wide disconnect wake covers every task on this login.
+    } else if (turnError) {
       // A provider-failed turn: the session lives and stays steerable, but
       // the failure is never reported as an empty report. The feed line
       // already rode the turn_failed broadcast. Auth is captain territory
@@ -1381,6 +1389,11 @@ export class CrewTurns {
       // Delivery waits for the look's answer, so a look that awaits
       // anything before it claims the pause never loses that race.
       void this.core.moves.runComputerMove(task.id, deliver);
+    } else if (this.core.options.tasks.get(task.id)?.shape?.effort_switch) {
+      // A change of effort asked mid-turn reopens the same conversation at
+      // the new effort here, after any reopen above that would carry it,
+      // and delivers what waits once reopened (docs/task-record.md).
+      void this.core.moves.efforts.run(task.id, deliver);
     } else {
       deliver();
     }

@@ -66,6 +66,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | claim (recorded claim) | утверждение | "Записанное утверждение" |
 | clipboard | буфер обмена | Where Copy value puts a secret's value. |
 | clone | клонировать | "Клонирован", never "скопирован". |
+| code host (where a project's repositories live, such as GitHub) | хостинг кода | Masculine; matches "хостинг проекта". |
 | code owners | владельцы кода | The project's own reviewers for a path, as GitHub names them. |
 | collection | коллекция | |
 | collector (an organization's OpenTelemetry collector) | коллектор | "коллектор OpenTelemetry"; the product keeps its name, OpenTelemetry Collector. |
@@ -104,6 +105,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | Dynamic routing | Динамическое распределение | |
 | early run (a held batch's checks run with its fix before the fix is approved) | ранний прогон | |
 | End access (on a secret's row) | Закрыть доступ | Ends what Allow for this task allowed. |
+| end-to-end encrypted (a phone's card notifications) | защищены сквозным шифрованием | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimated (Usage) | оценка | "≈ оценка" |
 | evidence | свидетельства | "Противоречивые свидетельства" |
 | exclusive full screen (a game's display mode) | эксклюзивный полноэкранный режим | As games name it in their display settings. |

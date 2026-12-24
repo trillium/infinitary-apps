@@ -51,6 +51,17 @@ export type ForgeLocation = {
   dir: string;
   /** A verified fork that supplies task branches while requests target this location. */
   source?: { id: number; fullName: string };
+  /**
+   * The project's account where it lives, by the host's permanent number
+   * for it (`RepoView.forgeAccount`); absent while its host held one.
+   */
+  account?: string;
+  /**
+   * The sign-in every request goes through, by its key, for work with no
+   * project (an integration row's calls); absent, the project's account
+   * decides (`ForgeSignIns.keyServing`).
+   */
+  signIn?: string;
 };
 
 export type ForgeChange = {
@@ -390,15 +401,21 @@ export class ForgeWriteError extends ForgeError {
 }
 
 /**
- * The host refused because the sign-in's hourly allowance is spent (a 403
- * or 429 with no calls left), with the time the host said it resets: a wait
- * on a fact the host gave, not a verdict on what was asked. Its failure
- * stays `permission`, so a write is never retried as if nothing happened;
- * a timed read waits until `resetAt` and reads again (INF-2149).
+ * The host refused a call for its rate limit: the sign-in's hourly
+ * allowance is spent (a 403 or 429 with no calls left), or GitHub's
+ * secondary limit holds it (a 403 or 429 with calls left), with the time
+ * the host said to call again: a wait on a fact the host gave, not a
+ * verdict on what was asked. The host did nothing with the call. Its
+ * failure stays `permission`, so a write is never retried as if nothing
+ * happened; a timed read sends nothing before `resetAt` (INF-2149), and
+ * one refused again waits longer each time (`hostWaitAfter`).
  */
 export class ForgeAllowanceSpent extends ForgeError {
   constructor(
-    /** When the host said the allowance comes back, in epoch milliseconds. */
+    /**
+     * When the host said to call again, in epoch milliseconds: its reset or
+     * retry-after, or a minute on when it named no time, GitHub's floor.
+     */
     readonly resetAt: number,
     message: string,
   ) {
@@ -441,6 +458,29 @@ export class ForgeMergeUnconfirmed extends ForgeError {
 
 export function allowanceResetOf(caught: unknown): number | undefined {
   return caught instanceof ForgeAllowanceSpent ? caught.resetAt : undefined;
+}
+
+/**
+ * GitHub's rate-limit page: with no time named, "wait for at least one
+ * minute before retrying", and while the limit holds, "wait for an
+ * exponentially increasing amount of time between retries".
+ */
+export const HOST_WAIT_FLOOR_MS = 60_000;
+/**
+ * The longest wait a repeated refusal grows to: the hourly allowance's own
+ * window, so a host that answers again is read within the hour.
+ */
+const HOST_WAIT_CAP_MS = 60 * 60_000;
+
+/**
+ * How long a timed read waits after the host refused it for its rate
+ * limit: a minute the first time, then double the last wait while the
+ * host keeps refusing, up to an hour. The read waits until this long from
+ * now or the host's own time (`ForgeAllowanceSpent.resetAt`), whichever is
+ * later.
+ */
+export function hostWaitAfter(lastWait: number | undefined): number {
+  return lastWait === undefined ? HOST_WAIT_FLOOR_MS : Math.min(lastWait * 2, HOST_WAIT_CAP_MS);
 }
 
 /** A change's own title, without the marker a host such as GitLab keeps in a draft's title (`Draft: `). */
@@ -540,6 +580,12 @@ export interface Forge {
    * for one in place of the general refusal.
    */
   readonly noRunsWords?: string;
+  /**
+   * The sign-in its requests go through now, by its key
+   * (`@shared/forgeAccounts`), or none: the project's account alone. A
+   * kept write finds its connection by it (`IntegrationConnection.forgeSignIn`).
+   */
+  signInKey?: () => string | undefined;
   /** Native evidence attachments, offered only on hosts qualified for publication. */
   readonly attachments?: ForgeAttachments;
   readonly contributions?: ForgeContributions;

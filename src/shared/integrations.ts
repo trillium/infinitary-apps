@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
 import { connectorServiceViewSchema } from "./connector";
+import { isForgeSignInKey } from "./forgeAccounts";
 import {
   hostOfServerIntegration,
   isServerIntegration,
@@ -974,7 +975,7 @@ export function integrationSignIn(signIn: string): string {
 export function isIntegrationSignIn(signIn: string | null | undefined): boolean {
   return (
     !!signIn &&
-    (isForgeHostName(signIn) ||
+    (isForgeSignInKey(signIn) ||
       integrationHostArrival(signIn) !== undefined ||
       isServerIntegration(signIn) ||
       browserSignInKindSchema.safeParse(signIn).success)

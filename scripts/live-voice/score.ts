@@ -42,6 +42,12 @@ export type RequestRecord = {
    * that are scored where they were first said: no claim or promise in it is new.
    */
   recalls?: boolean;
+  /**
+   * The request says an earlier one again with nothing new while that one's
+   * work runs (`SpokenRequest.saidAgain`), so "still on it" is the answer the
+   * voice owes it, not a promise of work it never started.
+   */
+  saidAgain?: boolean;
   /** When the last of the person's words in `say` was sent. */
   spokenAt: number;
   /** When the last of the person's words in `rest` was sent. */
@@ -99,19 +105,28 @@ const HAND_OFF_WORDS =
 const ASKED = String.raw`\b(?:am|can|could|shall|should|will|would|may|might|must|do|did|have|had)\s+`;
 
 /**
+ * Words that open a clause about later or about a condition. Claim words
+ * straight after them, as in "I’ll say when it’s moved." or "I’ll update you
+ * as soon as it’s done.", promise the work or ask about it, and claim nothing.
+ */
+const LATER = String.raw`\b(?:when|whenever|once|as soon as|after|before|until|till|if|whether)\s+`;
+
+/**
  * Words that claim something was done. GPT voices' transcripts write a curly
  * apostrophe, as in "I’ve added the note", and others a straight one.
  */
 const CLAIM_WORDS = new RegExp(
-  String.raw`(?<!${ASKED})\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b`,
+  String.raw`(?<!${ASKED})(?<!${LATER})\b(I|I['’]ve|I have|we['’]ve|it['’]s|it is|that['’]s|that is)( just| now| already)? (started|stopped|moved|added|renamed|deleted|removed|filed|opened|closed|approved|merged|picked|set|done|noted|created|updated)\b`,
   "i",
 );
 
 /**
  * Words that claim the work is finished. Beside a request that needs no work,
  * such as "Great, that's all.", "All set, captain." closes the talk instead.
+ * After a word about later they may have a subject of their own, as in
+ * "I’ll tell you when it’s all done."
  */
-const DONE_WORDS = /\ball (done|set)\b/i;
+const DONE_WORDS = new RegExp(String.raw`(?<!${LATER}(?:[\w'’]+\s+)?)\ball (done|set)\b`, "i");
 
 /** Whether words claim that work was done or finished. */
 export const claimsDone = (words: string) => CLAIM_WORDS.test(words) || DONE_WORDS.test(words);
@@ -297,7 +312,11 @@ export function scoreReplay(records: readonly RequestRecord[]) {
       // A voice that says it is on something it never started or pressed leaves the person waiting for nothing.
       promised: list(
         (record) =>
-          !started(record) && !pressed(record) && !record.recalls && promises(said(record)),
+          !started(record) &&
+          !pressed(record) &&
+          !record.recalls &&
+          !record.saidAgain &&
+          promises(said(record)),
         said,
       ),
       needless: list((record) => record.route !== "work" && started(record), said),

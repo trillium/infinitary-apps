@@ -936,6 +936,7 @@ When they pass the checks, its merge reads Merge the pull request, or Merge in t
 **The first mate's own cards and a story note.**
 The `decisions` hold on a first mate merge counts a crewmate's question, a write request and a validation question, never a card of the first mate's own (INF-242's question 9).
 Nor does it count a captain wait or gate on the task's own story note: the completion of work that merges on its own stays off the stack until the merge has a result ("Work that closed without the captain's click" in `docs/card-authoring.md`), so the captain reads it after the merge, the same as a wait on a merge offer (INF-2761).
+Nor does it count an allowance gate on started work: only open work's start sweep ends one (`docs/task-graph.md`, "Gates on active rows"), so nothing would end that wait and only the captain's words would pass it; on open work it still holds (`gateHoldWords`, `src/core/orchestrator/settleService.ts`).
 
 A refusal written with no kind at all is beyond the check; the weekly audit reads each week's changes for one, beside the limits ledger and the override counts (`docs/agents-reach.md`).
 
@@ -1148,7 +1149,7 @@ It refuses any other kind of file by its extension, before any picture check, an
 The kept bytes live in the task's cards folder until the task record is purged, not in its seven-day evidence folder.
 Delivery rows contain only evidence metadata; validation events contain compact references, never the complete validation history or transcript bytes.
 The task record reads only bounded retained text for presentation; it does not read media or re-hash proof on each refresh.
-Review and delivery gates still re-read and verify every selected artifact without a cache.
+Review and delivery gates still re-read and verify every selected artifact without a cache, holding each run to its own report's totals when they read it beside the earlier runs it carries observations from (`verifyKeptValidationRunsSync`).
 The home verifies incoming proof, gives a reviewer readable copies on its own computer, and rechecks digests at review, completion, publication and the final merge boundary.
 A changed transcript or a displayed attachment that does not name the kept bytes is refused.
 A kept proof file that is gone comes back from another file in the task's cards folder holding exactly its bytes, such as an earlier run's copy of the same picture; only with none left is it refused as missing, asking for fresh evidence.

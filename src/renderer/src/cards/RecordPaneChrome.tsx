@@ -23,7 +23,12 @@ import { ICON_BUTTON_SIZE } from "../design/core/IconButton";
 import { useCutWords } from "../design/core/overflowTitle";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { retryFailedReads } from "../plugins/reads/resync";
-import { ModelSwitchLine, type RecordModelSwitch } from "./RecordModelSwitch";
+import {
+  EffortSwitchLine,
+  ModelSwitchLine,
+  type RecordEffortSwitch,
+  type RecordModelSwitch,
+} from "./RecordModelSwitch";
 import type { RecordPillTone } from "./recordFooter";
 import { KeyedText } from "./TaskKey";
 
@@ -354,6 +359,7 @@ export function RecordPaneFooter({
   move,
   closeDone,
   modelSwitch,
+  effortSwitch,
 }: {
   bar: RecordBar | null;
   effects: DropEffects | null;
@@ -370,6 +376,8 @@ export function RecordPaneFooter({
   closeDone?: RecordCloseDone;
   /** A switch to another model that waits for the turn to end, or runs. */
   modelSwitch?: RecordModelSwitch;
+  /** A change of effort that waits for the turn to end, or reopens the conversation now. */
+  effortSwitch?: RecordEffortSwitch;
 }) {
   const drawnKey = useDrawnTaskKey(taskKey);
   const [confirming, setConfirming] = useState<"drop" | "close-done" | null>(null);
@@ -828,10 +836,14 @@ export function RecordPaneFooter({
           <KeyedText text={error} own={taskId} />
         </p>
       )}
-      {/* A switch to another model has its own line under the slots, beside
-          whatever a move to another computer says between them. */}
+      {/* A switch to another model, and a change of effort, each have their
+          own line under the slots, beside whatever a move to another computer
+          says between them. */}
       {modelSwitch && !asking && !askingDone && !choosing && (
         <ModelSwitchLine change={modelSwitch} />
+      )}
+      {effortSwitch && !asking && !askingDone && !choosing && (
+        <EffortSwitchLine change={effortSwitch} />
       )}
     </div>
   );

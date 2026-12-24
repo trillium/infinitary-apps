@@ -285,9 +285,7 @@ export class SecretsSettings {
       readyWithin: (initialize) => this.readyWithin(initialize),
       now: () => this.now(),
       owner: () => this.owner,
-      letGo: () => {
-        this.owner = undefined;
-      },
+      letGo: (owner) => this.letGoUnopened(owner),
     });
     this.appServices = new SecretAppServices({
       options: this.options,
@@ -345,9 +343,7 @@ export class SecretsSettings {
       options: this.options,
       ready: (initialize) => this.ready(initialize),
       owner: () => this.owner,
-      letGo: () => {
-        this.owner = undefined;
-      },
+      letGo: (owner) => this.letGoUnopened(owner),
       say,
       homeReplaced: () => this.homeReplaced(),
     });
@@ -550,7 +546,18 @@ export class SecretsSettings {
    */
   async resumeUses(): Promise<void> {
     const owner = await this.ready().catch(() => undefined);
-    if (owner && owner.protected.availability !== "available" && this.owner === owner)
+    if (owner) this.letGoUnopened(owner);
+  }
+
+  /**
+   * An owner that opened without its store keeps that opening's reading
+   * (`ProtectedSecrets.status`), so it is let go after each read, Unlock,
+   * Start over or ask that used it: the next read opens the store again and
+   * sees a keyring unlocked elsewhere meanwhile. Every let-go goes through
+   * here, so one never drops an owner that replaced it.
+   */
+  private letGoUnopened(owner: { protected: ProtectedSecrets }): void {
+    if (owner.protected.availability !== "available" && this.owner === owner)
       this.owner = undefined;
   }
 
@@ -593,8 +600,7 @@ export class SecretsSettings {
     if (!owner) return false;
     const availability = await owner.protected.status().catch(() => "unavailable" as const);
     const off = secretsCrewOff({ availability, allows: await secretAllowsWhere(owner.protected) });
-    if (owner.protected.availability !== "available" && this.owner === owner)
-      this.owner = undefined;
+    this.letGoUnopened(owner);
     return off;
   }
 
@@ -718,7 +724,9 @@ export class SecretsSettings {
     };
     // Recovery can replace the owner; other changes can invalidate its snapshot
     // while native status or metadata is being read.
-    return this.owner === owner && this.viewEpoch === epoch ? snapshot : this.view();
+    if (this.owner !== owner || this.viewEpoch !== epoch) return this.view();
+    this.letGoUnopened(owner);
+    return snapshot;
   }
 
   /**
@@ -958,7 +966,7 @@ export class SecretsSettings {
             there,
           );
           // The next read opens the owner again on what the store holds now, as Unlock does.
-          if (owner.protected.availability !== "available") this.owner = undefined;
+          this.letGoUnopened(owner);
           break;
         }
         // Unlock also makes a missing keyring, through the store's own prompt;
@@ -973,7 +981,7 @@ export class SecretsSettings {
         }
         const unlocked =
           lacking === "no-store" ? false : this.options.unlock ? await this.options.unlock() : true;
-        if (owner.protected.availability !== "available") this.owner = undefined;
+        this.letGoUnopened(owner);
         const setup = unlocked ? undefined : await owner.protected.setup();
         this.message = unlocked
           ? null

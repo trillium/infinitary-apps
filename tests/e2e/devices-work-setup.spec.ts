@@ -11,7 +11,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { signInPlace } from "../../src/shared/signIns";
 import { workSetupWords } from "../../src/shared/workSetupWords";
 import { scratchDir } from "../helpers/scratchDirs";
-import { openDevices, selectDevice } from "./deviceFixtures";
+import { openDevices, selectDevice, showComputerAccounts } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -166,6 +166,7 @@ test("setup names the work wait, and sign-in choices return after Fix it in Inte
   await expect(forge.getByRole("button")).toHaveCount(0);
 
   await page.getByRole("tab", { name: m.panelSettingsIntelligence(), exact: true }).click();
+  await showComputerAccounts(page, deviceId);
   const wait = page.locator(`[data-device-sign-in-wait="${deviceId}"]`);
   await expect(wait).toContainText(reason);
   await pressKey(wait.getByRole("button"), "Enter");

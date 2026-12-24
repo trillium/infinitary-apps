@@ -10,7 +10,7 @@ import {
 import { dirname, join } from "node:path";
 import { data, Evaluator, Lexer, Parser } from "@actions/expressions";
 import { describe, expect, it, vi } from "vitest";
-import { PROJECT_MAC_GROUP } from "../scripts/check-lanes.mjs";
+import { PROJECT_MAC_GROUP, TEST_GROUPS } from "../scripts/check-lanes.mjs";
 import { laneOf } from "../scripts/journey-budget.ts";
 import { STATUS } from "../scripts/journey-status.ts";
 import { REACH_PARTS_AT_ONCE } from "../scripts/unit-repeats.ts";
@@ -185,6 +185,15 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(pullRequestCheckout?.uses).toMatch(/^actions\/checkout@/);
     expect(pullRequestCheckout?.with).toEqual({ "fetch-depth": 2 });
     expect(branchCheckout?.name).toBe(BRANCH_CHECKOUT);
+    // INF-16338's checkout-trim: the history fetch leaves out file contents so
+    // its time does not grow with main, and the checkout that downloads the
+    // pushed commit's files runs while the token is still set.
+    const fetchScript = branchCheckout?.run ?? "";
+    expect(fetchScript).toContain("--filter=blob:none");
+    expect(fetchScript.indexOf("git checkout")).toBeGreaterThan(-1);
+    expect(fetchScript.indexOf("git checkout")).toBeLessThan(
+      fetchScript.indexOf("unset GIT_CONFIG"),
+    );
     for (const [event, branchCheck, pulled] of [
       ["pull_request", false, true],
       ["workflow_dispatch", false, true],
@@ -241,6 +250,15 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // waiting for the rest of code-checks.
     const journeyStatus = gate.find((step) => step.name === "Journeys the change requests");
     expect(ci.jobs["journeys-list"]?.steps).toContain(journeyStatus);
+    // INF-16338: each reading part hides origin/main, as the swept batch's checkout holds none.
+    const hides = gate.filter((step) => step.name === "Hide main's ref from the tests");
+    expect(hides.map((step) => step.run)).toEqual(
+      Array(3).fill("git update-ref -d refs/remotes/origin/main"),
+    );
+    for (const [i, reader] of [reach, later, wideLater].entries()) {
+      expect(hides[i]?.if).toBe(reader?.if);
+      expect(gate.indexOf(hides[i] ?? {})).toBe(gate.indexOf(reader ?? {}) - 1);
+    }
     const testTools = gate.filter((step) => step.uses === "./.github/actions/linux-test-tools");
     expect(testTools).toHaveLength(3);
     for (const [tools, reader] of [
@@ -298,6 +316,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       later,
       wideLater,
       ...testTools,
+      ...hides,
       ...chromium,
       browser,
       adherence,
@@ -313,6 +332,15 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     const place = ci.jobs["journeys-list"]?.steps.find((step) => step.id === "place");
     expect(place?.uses).toBe("./.github/actions/choose-journeys");
     gated.push(place);
+    // INF-16142's fix 3: journeys-list also names the Windows-only tests the change
+    // reaches, which windows-tests runs (tests/unit-repeats-workflow.test.ts).
+    const windowsTests = ci.jobs["journeys-list"]?.steps.find(
+      (step) => step.id === "windows-tests",
+    );
+    expect(windowsTests?.run).toBe(
+      'node scripts/unit-repeats.ts --reach --base "$CHANGE_BASE" --windows',
+    );
+    gated.push(windowsTests);
     const tailscaleTest = gate.find((step) => step.name === "Test built-in Tailscale helper");
     expect(tailscaleTest).toBeDefined();
     const setup = gate.filter(
@@ -400,9 +428,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       ).toBe(true);
     }
     // INF-2915's plan: the critical path is a step of the build check, so
-    // ci.yml calls one other workflow: journeys.yml, for the journeys the
-    // change's chooser lists, beside the branch check.
-    expect(Object.keys(ci.calls)).toEqual(["journeys"]);
+    // ci.yml calls only journeys.yml, for the journeys the change's chooser
+    // lists, and windows.yml, for the Windows-only tests it reaches
+    // (INF-16142's fix 3), beside the branch check.
+    expect(Object.keys(ci.calls)).toEqual(["journeys", "windows-tests"]);
     // Every machine installs from the lockfile before it runs anything but a
     // change's base, notes, size headroom and paths steps, git and plain Node that need no
     // install and read the commits its checkout fetched: a pull request's
@@ -454,11 +483,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
           ? [
               count?.run,
               `bash scripts/languages-on-main.sh ${from}`,
-              // A pushed task branch posts the status its journeys pass; a pull request has no request route.
-              ...(eventName === "push" ? [journeyStatus?.run] : []),
+              // A pushed task branch posts the status its journeys pass and lists its Windows-only tests; a pull request has neither.
+              ...(eventName === "push" ? [journeyStatus?.run, windowsTests?.run] : []),
               // Each part that starts at once counts the parts, and a change
               // of one part runs nothing more there.
               ...AT_ONCE.map((part) => partCount?.run?.replace('"$PART"', String(part))),
+              // Only reached-tests runs here; the parts' hides wait on the part count.
+              hides[0]?.run,
               reach?.run,
               criticalPath?.run,
               skips?.run,
@@ -471,7 +502,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     // The browser project runs once: in a change's three browser test groups,
     // which cover it (INF-9365's velocity review, the captain's pick "Split
     // the browser tests into three jobs beside the others"), and in a
-    // requested sweep's unit-tests, whose gate runs none.
+    // requested sweep's browser group of unit-tests, whose gate runs none.
     const browserRuns = machines.flatMap(({ id, runs }) =>
       runs.filter((run) => /^pnpm test .*--project browser\b/.test(run)).map((run) => [id, run]),
     );
@@ -481,12 +512,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
             "browser-tests",
             `pnpm test --project browser --shard=${group}/3`,
           ])
-        : [
-            [
-              "unit-tests",
-              "pnpm test --project pure --project unit --project unit-isolated --project browser",
-            ],
-          ],
+        : [["unit-tests", "pnpm test --project browser --shard=1/1"]],
     );
     // Each job says what started it and what it checks (scripts/ci-job-names.mjs).
     const trigger = { pull_request: "Pull request", push: "Branch push" }[eventName];
@@ -530,7 +556,13 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       trigger
         ? AT_ONCE.map((part) =>
             part <= 3
-              ? [...fetched, install, counting(part), later?.run?.replace('"$PART"', String(part))]
+              ? [
+                  ...fetched,
+                  install,
+                  counting(part),
+                  hides[1]?.run,
+                  later?.run?.replace('"$PART"', String(part)),
+                ]
               : [...fetched, install, counting(part)],
           )
         : [],
@@ -547,7 +579,12 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
       trigger
         ? [most - 1, most].map((part) => [
             `${trigger} · Tests a change reaches (Linux; part ${part}/${most})`,
-            [...fetched, install, wideLater?.run?.replace('"$PART"', `${part}/${most}`)],
+            [
+              ...fetched,
+              install,
+              hides[2]?.run,
+              wideLater?.run?.replace('"$PART"', `${part}/${most}`),
+            ],
           ])
         : [],
     );
@@ -936,6 +973,22 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect([...shardsOf.keys()].toSorted()).toEqual(projects.toSorted());
     expect(shardsOf.get("probe")).toEqual(["whole"]);
     for (const [project, shards] of shardsOf) expect(coversOnce(shards), project).toBe(true);
+  });
+
+  // INF-11196: one hosted Ubuntu machine ran past the step's limit over every
+  // in-memory and browser file, and so did one of two integration groups, on
+  // untouched main, while the swept batch's smaller groups passed on the same
+  // machines. So a requested sweep runs those projects in the batch's own
+  // groups, never in larger ones; its probes stay whole (above).
+  it("runs a requested sweep's unit, browser and integration tests in the swept batch's own groups", () => {
+    const sweep = ciJobs("workflow_dispatch").flatMap(({ runs }) =>
+      runs.filter((run) => run.startsWith("pnpm test ") && !run.includes("--project probe")),
+    );
+    expect(sweep.toSorted()).toEqual(
+      TEST_GROUPS.filter(({ tests }) => tests !== "Environment checks")
+        .map(({ projects, shard, shards }) => `pnpm test ${projects} --shard=${shard}/${shards}`)
+        .toSorted(),
+    );
   });
 
   /**
@@ -1699,6 +1752,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
       "browser-tests",
       "build",
       "journeys",
+      "windows-tests",
     ];
     expect([...(hold?.needs ?? [])].sort()).toEqual([...branchCheck].sort());
     expect(hold?.steps?.[0]?.with?.script).toContain(`context: status`);
@@ -1712,7 +1766,11 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
             branchCheck.map((id) => [
               id,
               {
-                result: results[id] ?? (id === "reached-tests-wide-parts" ? "skipped" : "success"),
+                result:
+                  results[id] ??
+                  (id === "reached-tests-wide-parts" || id === "windows-tests"
+                    ? "skipped"
+                    : "success"),
                 outputs: id === "journeys-list" ? { journeys } : {},
               },
             ]),
@@ -1729,6 +1787,8 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(holds("3", { "reached-tests": "cancelled" })).toBe(false);
     expect(holds("3", { "code-checks": "failure" })).toBe(false);
     expect(holds("3", { "journeys-list": "failure" })).toBe(false);
+    expect(holds("3", { "windows-tests": "success" })).toBe(true);
+    expect(holds("3", { "windows-tests": "failure" })).toBe(false);
   });
 
   it("marks the change proved only after a covering request's journey jobs all passed", () => {

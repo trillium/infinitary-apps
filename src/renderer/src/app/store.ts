@@ -182,6 +182,12 @@ type ShellCore = {
    */
   pendingUseSavedResets: string | null;
   /**
+   * The computer whose accounts Settings -> Intelligence shows on its tab
+   * strip (`HOME_GROUP` or a computer's id), kept while Settings stays open;
+   * null shows the first mate's computer.
+   */
+  subscriptionsComputer: string | null;
+  /**
    * A sign-in where projects live to start on arrival (git integration PR
    * 1.2): Projects starts the host's sign-in, so the code is on screen.
    */
@@ -311,6 +317,7 @@ type ShellCore = {
   clearPendingUseSavedReset: () => void;
   clearPendingMintToken: () => void;
   clearPendingUseSavedResets: () => void;
+  setSubscriptionsComputer: (id: string | null) => void;
   clearPendingForgeSignIn: () => void;
   clearPendingDeviceArrival: () => void;
   clearPendingDeviceForgeSignIn: () => void;
@@ -478,6 +485,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   pendingUseSavedReset: null,
   pendingMintToken: null,
   pendingUseSavedResets: null,
+  subscriptionsComputer: null,
   pendingForgeSignIn: null,
   pendingDeviceArrival: null,
   pendingPrivateSite: null,
@@ -778,6 +786,7 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   clearPendingUseSavedReset: () => set({ pendingUseSavedReset: null }),
   clearPendingMintToken: () => set({ pendingMintToken: null }),
   clearPendingUseSavedResets: () => set({ pendingUseSavedResets: null }),
+  setSubscriptionsComputer: (id) => set({ subscriptionsComputer: id }),
   clearPendingForgeSignIn: () => set({ pendingForgeSignIn: null }),
   clearPendingDeviceArrival: () => set({ pendingDeviceArrival: null }),
   clearPendingDeviceForgeSignIn: () => set({ pendingDeviceForgeSignIn: null }),
@@ -930,4 +939,10 @@ useShellStore.subscribe((state, previous) => {
   if (previous.view !== "settings" || state.view === "settings") return;
   if (state.accountArrival) useShellStore.setState({ accountArrival: null });
   if (state.pendingMintToken) useShellStore.setState({ pendingMintToken: null });
+});
+
+// Settings opens on the first mate's computer's accounts; the pick lasts while it stays open.
+useShellStore.subscribe((state, previous) => {
+  if (previous.view === "settings" && state.view !== "settings" && state.subscriptionsComputer)
+    useShellStore.setState({ subscriptionsComputer: null });
 });

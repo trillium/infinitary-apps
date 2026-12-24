@@ -60,6 +60,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | claim (recorded claim) | Aussage | "Festgehaltene Aussage" |
 | clipboard | Zwischenablage | Where Copy value puts a secret's value. |
 | clone | klonen | "geklont", never "kopiert". |
+| code host (where a project's repositories live, such as GitHub) | Code-Host | Masculine ("der Code-Host"), short beside "der Host des Projekts". |
 | collection | Sammlung | |
 | collector (an organization's OpenTelemetry collector) | Collector | Masculine ("dein Collector"), as OpenTelemetry's own German docs keep it; "OpenTelemetry-Collector" in full. |
 | command search | Befehlssuche | |
@@ -98,6 +99,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | early run (a held batch's checks run with its fix before the fix is approved) | früher Lauf | |
 | End access (on a secret's row) | Zugriff beenden | Ends what Allow for this task allowed. |
 | End call / Mute / Unmute (a call's buttons) | Anruf beenden / Stummschalten / Stummschaltung aufheben | The app's own words; "auflegen" for hanging up in prose. |
+| end-to-end encrypted (a phone's card notifications) | Ende-zu-Ende-verschlüsselt | The ask after joining says only that phone can read them; say what it means, never "sealed". |
 | estimated (Usage) | geschätzt | |
 | evidence | Belege | "Widersprüchliche Belege" |
 | exclusive full screen (a game's display mode) | exklusives Vollbild | As games name it in their display settings. |

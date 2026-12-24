@@ -3,8 +3,6 @@ import type { Reason } from "./second-copies.ts";
 export const PARTS = [
   "lasting-yeses",
   "secrets-upkeep",
-  "move-from-any-window",
-  "home-settings-everywhere",
   "dictation-everywhere",
   "prompts-reach-you",
   "admin-steps",
@@ -29,11 +27,16 @@ const policy: Entry[] = [
     why: "The organization's policy requires the person on the computer running the command.",
   },
 ];
-const settings: Entry[] = [{ count: 1, kind: "opens", part: "home-settings-everywhere" }];
 const dictation: Entry[] = [{ count: 1, kind: "opens", part: "dictation-everywhere" }];
 const secrets: Entry[] = [{ count: 1, kind: "opens", part: "secrets-upkeep" }];
 const lastingYeses: Entry[] = [{ count: 1, kind: "opens", part: "lasting-yeses" }];
-const move: Entry[] = [{ count: 1, kind: "opens", part: "move-from-any-window" }];
+const olderHandover: Entry[] = [
+  {
+    count: 1,
+    kind: "older",
+    why: "A pairing without move-from-a-view still needs the original window for moves, copies and choosing one first mate.",
+  },
+];
 
 export const LEDGER: Ledger = {
   "inf:observe:enabled": observe,
@@ -50,18 +53,16 @@ export const LEDGER: Ledger = {
   "inf:voice:primed": windowOnly,
   "inf:settings:keys:get": windowOnly,
   "inf:settings:keys:set": windowOnly,
-  "inf:runbooks:folder": settings,
+  "inf:runbooks:folder": windowOnly,
   "inf:update:hold": windowOnly,
   "inf:local-yes:get": policy,
   "inf:local-yes:answer": policy,
   "inf:local-yes:end": policy,
-  "inf:plugins:off-panels": settings,
   "inf:secrets:rehearse": tool,
   "inf:settings:show": tool,
   "inf:settings:own-list:set": windowOnly,
   "inf:settings:appearance:set": windowOnly,
   "inf:settings:layout:set": windowOnly,
-  "inf:settings:panels:set": settings,
   "inf:settings:dictation:get": dictation,
   "inf:settings:dictation:set": dictation,
   "inf:voice:status": dictation,
@@ -105,14 +106,14 @@ export const LEDGER: Ledger = {
   "secret:cancel-phone": secrets,
   "secret:always-on": lastingYeses,
 
-  "arrival:home-move": move,
-  "arrival:standby-keep": move,
-  "arrival:keep-home": move,
+  "arrival:home-move": olderHandover,
+  "arrival:standby-keep": olderHandover,
+  "arrival:keep-home": olderHandover,
   "arrival:secrets-page": secrets,
 
   "settings/DevicesTabView.tsx": [
-    { count: 4, kind: "opens", part: "move-from-any-window" },
-    { count: 5, kind: "window" },
+    ...olderHandover,
+    { count: 6, kind: "window" },
   ],
   "settings/ownComputerNames.ts": [{ count: 2, kind: "window" }],
 };

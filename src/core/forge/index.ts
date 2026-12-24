@@ -90,6 +90,7 @@ export {
   ForgeMergeUnconfirmed,
   ForgeMovedError,
   ForgeWriteError,
+  hostWaitAfter,
   isFullCommitId,
   isRedCheckState,
   isSignInForgeFailure,
@@ -132,6 +133,7 @@ export {
 export type { RemoteHost } from "./projects";
 export { remoteProjectsText } from "./projects";
 export { conditionalGets } from "./providers/github/conditionalGets";
+export { githubLimitOf } from "./providers/github/failures";
 export { githubApiBaseUrl } from "./providers/github/githubForge";
 export { gitlabReleaseFileCalls } from "./providers/gitlab/api";
 export { GITLAB_PRIVATE_MEDIA_REFUSAL } from "./providers/gitlab/attachments";
@@ -242,7 +244,7 @@ export type ForgeBindings = Partial<Record<ForgeKind, (location: ForgeLocation) 
 /** The repository fields the seam reads; a repo-less task has none. */
 export type ForgeRepo = Pick<
   RepoView,
-  "path" | "origin" | "host" | "contribution" | "workingBranch"
+  "path" | "origin" | "host" | "contribution" | "workingBranch" | "forgeAccount"
 >;
 
 /** A saved numbered request belongs to a forge repository, not a managed project id. */
@@ -290,6 +292,7 @@ export function forgeLocationOf(repo: ForgeRepo): ForgeLocation {
     ...(parsed.owner ? { owner: parsed.owner } : {}),
     ...(parsed.name ? { name: parsed.name } : {}),
     dir: repo.path,
+    ...(repo.forgeAccount ? { account: repo.forgeAccount } : {}),
     ...(contributesUpstream(repo.contribution) && repo.contribution?.fork
       ? { source: { id: repo.contribution.fork.id, fullName: repo.contribution.fork.fullName } }
       : {}),

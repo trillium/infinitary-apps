@@ -70,6 +70,11 @@ import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import { webViewHandlers } from "./dispatcher/webViewHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
+import {
+  configureWithAccount,
+  setupWithAccount,
+  withMovedAccount,
+} from "./forge/projectAccountChoice";
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
@@ -241,14 +246,14 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
   /** The panel library as this run read it, which its build fixed (`inf:plugins:library`). */
   let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
-  /**
-   * Start at login is the system's own setting for the program a person
-   * opens, so a first mate a command started reads and changes it through
-   * this computer's window (docs/run.md, "The window opened beside it").
-   * With no window open it answers what the folder last remembered, and
-   * refuses a change in plain words.
-   */
+  // A command's own entry wins even when a window is beside it. Only a
+  // run without a service manager needs that window's native login item.
   const startAtLogin = async (set?: boolean): Promise<boolean> => {
+    const entry = host.presence.commandLogin;
+    if (entry) {
+      if (set !== undefined && set !== entry.get()) await entry.set(set);
+      return entry.get();
+    }
     if (!ownWindow) {
       if (set !== undefined) host.presence.setStartAtLogin(set);
       return host.presence.getStartAtLogin();
@@ -421,6 +426,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:task:move-options": (taskId) => services.supervisor.moves.moveOptions(taskId),
     "inf:task:switch-model": (taskId, to) => services.supervisor.moves.switchModel(taskId, to),
     "inf:task:switch-options": (taskId) => services.supervisor.moves.switchOptions(taskId),
+    "inf:task:switch-effort": async (taskId, to) =>
+      services.supervisor.moves.switchEffort(taskId, to),
     "inf:task:move": async (taskId, to, options) => {
       const done =
         to === null
@@ -440,7 +447,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
 
     "inf:repos:setup": async (spec, accounts) => {
       try {
-        const result = await services.repos.setup(spec);
+        const result = await setupWithAccount(services, spec);
         if (result.repo.kind === "personal")
           throw new Error("Your personal workspace is already managed and cannot be added here.");
         if (result.created) {
@@ -530,6 +537,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
           "Finish or drop the project’s planned and working tasks before changing its folder.",
         );
       try {
+        const before = services.repos.get(repoId);
+        changes = await withMovedAccount(services, before, changes);
         await services.repos.checkDetails(repoId, changes);
         const current = services.repos.get(repoId);
         if (
@@ -546,7 +555,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
         const batched = changes.delivery === "queue-pr" && current?.delivery !== "queue-pr";
         if (batched && changes.origin === undefined)
           await services.batches.refuseSquashOnly(repoId);
-        return services.repos.configure(repoId, changes);
+        return configureWithAccount(services, before, repoId, changes);
       } catch (caught) {
         const text = caught instanceof Error ? caught.message : String(caught);
         services.broadcastEvent({
@@ -911,6 +920,15 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       await host.voice.ensureModel((progress) => emit("inf:voice:progress", progress));
       return { ok: true as const };
     },
+    "inf:home-login:get": async () => ({
+      startAtLogin: await startAtLogin(),
+      platform: host.app.platform,
+    }),
+    "inf:home-login:set": async (enabled) => {
+      const actual = await startAtLogin(enabled);
+      recordStartAtLogin(services.paths.userData, actual);
+      return { startAtLogin: actual, platform: host.app.platform };
+    },
     "inf:presence:get": async () => ({
       startAtLogin: await startAtLogin(),
       showInDock: services.settings.getShowInDock(),
@@ -956,7 +974,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.preferences.setKeymap(keymap);
       return { ok: true as const };
     },
-    // A built-in's copy goes in the host's own temporary folder, as the window's program kept it.
+    "inf:runbooks:files": (request) =>
+      services.runbooks.folderFiles(request.kind === "builtin" ? request.id : undefined),
+    "inf:runbooks:read": (request, file, offset) =>
+      services.runbooks.readFile(request.kind === "builtin" ? request.id : undefined, file, offset),
+    // Only the local window gets a path, with a private copy for built-ins.
     "inf:runbooks:folder": (request) =>
       request.kind === "personal"
         ? services.runbooks.personalFolder()

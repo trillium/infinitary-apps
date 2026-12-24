@@ -65,6 +65,7 @@ import {
   webSearchViewSchema,
 } from "../webSearch";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { runbookFolderRequestSchema } from "./ownWindow";
 
 /** Projects and the window's settings: look, layout, panels, sharing, dictation, runbooks and notifications. */
 export const settingsChannels = {
@@ -259,7 +260,7 @@ export const settingsChannels = {
   "inf:settings:panels:set": {
     effect: "change",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([z.boolean()]),
     response: personalPanelsSchema,
   },
@@ -415,6 +416,24 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: runbookFilesSchema,
+  },
+  "inf:runbooks:files": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([runbookFolderRequestSchema]),
+    response: z.array(z.string()),
+  },
+  "inf:runbooks:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      runbookFolderRequestSchema,
+      z.string().min(1),
+      z.number().int().nonnegative(),
+    ]),
+    response: z.strictObject({ data: z.string(), size: z.number().int().nonnegative() }),
   },
   "inf:settings:runbooks:copy": {
     effect: "change",

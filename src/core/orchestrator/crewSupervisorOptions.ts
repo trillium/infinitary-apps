@@ -543,6 +543,13 @@ export type CrewSupervisorOptions = {
   commitName?: (cwd: string, taskId: string) => Promise<CommitName>;
   workspace: WorkspaceService;
   repos: RepoRegistry;
+  /**
+   * The account a project records on its host, as a wait for its sign-in
+   * names it (docs/forge.md, "Several accounts on one host"): its sign-in's
+   * key and login where this computer holds it. Absent, as in tests with no
+   * code host, a wait names the host alone.
+   */
+  forgeAccountOf?: (host: string, user: string) => { key?: string; login?: string };
   /** Resolve a project's contribution destination before starting code work, on either computer. */
   prepareContribution?: (taskId: string) => Promise<string | undefined>;
   /** The one task writer (task-system P0): every record change goes through it. */
@@ -673,6 +680,8 @@ export type CrewSupervisorOptions = {
   quotaGateRefValid?: (ref: string) => boolean;
   /** A task's running background jobs count as liveness (R2 + P4). */
   hasRunningJobs?: (taskId: string) => boolean;
+  /** The free disk space at a folder, in bytes; the disk's own reading unless a test names one. */
+  freeBytes?: (dir: string) => number;
   /**
    * The app's job ends, over its saved job rows (`JobStore`), so a Claude
    * client's background tasks outlive a crash. Absent, the crew keeps its

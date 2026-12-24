@@ -247,6 +247,7 @@ export function createApi(
       interrupt: (taskId) => invoke("inf:task:interrupt", taskId),
       switchModel: (taskId, to) => invoke("inf:task:switch-model", taskId, to),
       switchOptions: (taskId) => invoke("inf:task:switch-options", taskId),
+      switchEffort: (taskId, to) => invoke("inf:task:switch-effort", taskId, to),
     },
     automation: {
       list: () => invoke("inf:automation:list"),
@@ -354,6 +355,7 @@ export function createApi(
       onHandBack: (listener) => subscribe("inf:composer:hand-back", listener),
       onKept: (listener) => subscribe("inf:composer:kept", () => listener()),
       takeKept: () => invoke("inf:composer:take-kept"),
+      keep: (draft) => invoke("inf:composer:keep", draft),
     },
     devices: {
       shown: () => invoke("inf:devices:shown"),
@@ -679,7 +681,19 @@ export function createApi(
           invoke("inf:settings:cursorless-engine:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
-      readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
+      readRunbookFiles: (id) => invoke("inf:settings:runbooks:files", id),
+      runbookFiles: (id) =>
+        invoke(
+          "inf:runbooks:files",
+          id === undefined ? { kind: "personal" } : { kind: "builtin", id },
+        ),
+      readRunbook: (id, file, offset) =>
+        invoke(
+          "inf:runbooks:read",
+          id === undefined ? { kind: "personal" } : { kind: "builtin", id },
+          file,
+          offset,
+        ),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
       viewRunbook: (id) => invoke("inf:app:open-runbook-folder", { kind: "builtin", id }),
       setRunbook: (id, enabled) =>
@@ -888,6 +902,8 @@ export function createApi(
     },
     presence: {
       get: () => invoke("inf:presence:get"),
+      homeLogin: () => invoke("inf:home-login:get"),
+      setHomeLogin: (enabled) => invoke("inf:home-login:set", enabled),
       set: (settings) =>
         readableRequest("inf:presence:set", () => invoke("inf:presence:set", settings)),
     },

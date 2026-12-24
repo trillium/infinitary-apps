@@ -1,6 +1,6 @@
 # The code files upstream has, which the size check leaves alone; it holds every other code file to its limit (scripts/upstream-files.ts).
 # Rewritten from upstream's tree at each merge by node scripts/refresh-upstream-files.ts <upstream commit>; never edited by hand.
-# Upstream commit: 205dcebba1581a0c8c33ae25cede2ed8986b27fc
+# Upstream commit: c6b49504a50b759fda21970a426da6ebb859a51a
 .claude/skills/infinitary-design/components/cards/CardStack.d.ts
 .claude/skills/infinitary-design/components/cards/CardStack.jsx
 .claude/skills/infinitary-design/components/cards/ResponseCard.d.ts
@@ -175,6 +175,7 @@ android/app/src/main/kotlin/com/getinfinitary/app/CardShare.kt
 android/app/src/main/kotlin/com/getinfinitary/app/CardShortcuts.kt
 android/app/src/main/kotlin/com/getinfinitary/app/CardSound.kt
 android/app/src/main/kotlin/com/getinfinitary/app/CardTyping.kt
+android/app/src/main/kotlin/com/getinfinitary/app/ComputerPanel.kt
 android/app/src/main/kotlin/com/getinfinitary/app/ConversationSheet.kt
 android/app/src/main/kotlin/com/getinfinitary/app/CrewSummary.kt
 android/app/src/main/kotlin/com/getinfinitary/app/GoogleSection.kt
@@ -291,6 +292,7 @@ android/app/src/test/kotlin/com/getinfinitary/app/AppIconTest.kt
 android/app/src/test/kotlin/com/getinfinitary/app/ArrowPixels.kt
 android/app/src/test/kotlin/com/getinfinitary/app/BlurOnWindows.kt
 android/app/src/test/kotlin/com/getinfinitary/app/CallScreensTest.kt
+android/app/src/test/kotlin/com/getinfinitary/app/CardAlertAskTest.kt
 android/app/src/test/kotlin/com/getinfinitary/app/CardBackTest.kt
 android/app/src/test/kotlin/com/getinfinitary/app/CardBodyTouchesTest.kt
 android/app/src/test/kotlin/com/getinfinitary/app/CardBrowserLineTest.kt
@@ -1117,6 +1119,12 @@ scripts/evals/blockCopyMark.ts
 scripts/evals/careful-live.ts
 scripts/evals/carefulLiveHarness.ts
 scripts/evals/caseChannel.ts
+scripts/evals/claude-code-compare-score.ts
+scripts/evals/claudeCodeCompare.ts
+scripts/evals/claudeCodeCompareClient.ts
+scripts/evals/claudeCodeCompareRecords.ts
+scripts/evals/claudeCodeCompareRuntime.ts
+scripts/evals/claudeCodeCompareScore.ts
 scripts/evals/commandCalls.ts
 scripts/evals/commandShell.ts
 scripts/evals/conditionalHandoff.ts
@@ -1134,6 +1142,8 @@ scripts/evals/heartbeat-handoff-score.ts
 scripts/evals/heartbeat.ts
 scripts/evals/heartbeatCuts.ts
 scripts/evals/heartbeatHandoffs.ts
+scripts/evals/heartbeatRecovery.ts
+scripts/evals/heartbeatRecoveryCuts.ts
 scripts/evals/heartbeatScore.ts
 scripts/evals/host.ts
 scripts/evals/input-ledger.ts
@@ -1189,6 +1199,7 @@ scripts/evals/premiseMismatch.ts
 scripts/evals/progress-cadence.ts
 scripts/evals/progressCadence.ts
 scripts/evals/radarCare.ts
+scripts/evals/readOnlyVault.ts
 scripts/evals/reader-offer-score.ts
 scripts/evals/readerOffer.ts
 scripts/evals/refusal-replay.ts
@@ -1298,6 +1309,7 @@ scripts/live-voice-replay.ts
 scripts/live-voice/audio.ts
 scripts/live-voice/calls.ts
 scripts/live-voice/score.ts
+scripts/live-voice/signIns.ts
 scripts/live-voice/words.ts
 scripts/load-supervisor.c
 scripts/local-codesign.mjs
@@ -1475,6 +1487,7 @@ src/core/accounts/claudeAccountCards.ts
 src/core/accounts/claudeAccountCardsHost.ts
 src/core/accounts/claudeAccountCardsThere.test.ts
 src/core/accounts/claudeAccounts.test.ts
+src/core/accounts/claudeDisconnect.bounded.test.ts
 src/core/accounts/claudeRunoutMoves.test.ts
 src/core/accounts/claudeRunoutMoves.ts
 src/core/accounts/claudeRunoutMovesThere.test.ts
@@ -1815,8 +1828,10 @@ src/core/claude/claudeCrewAgents.integration.test.ts
 src/core/claude/claudeCrewCard.integration.test.ts
 src/core/claude/claudeCrewContract.integration.test.ts
 src/core/claude/claudeCrewScratch.integration.test.ts
+src/core/claude/claudeCrewShell.integration.test.ts
 src/core/claude/claudeCrewShell.test.ts
 src/core/claude/claudeCrewShell.ts
+src/core/claude/claudeDisconnect.test.ts
 src/core/claude/claudeEntrypoint.integration.test.ts
 src/core/claude/claudeEvents.test.ts
 src/core/claude/claudeEvents.ts
@@ -1954,6 +1969,7 @@ src/core/connection/decisionModelKeysCompatibility.test.ts
 src/core/connection/decisionsCompatibility.test.ts
 src/core/connection/deviceListener.ts
 src/core/connection/deviceRequest.ts
+src/core/connection/forgeAccountsCompatibility.test.ts
 src/core/connection/frameParts.test.ts
 src/core/connection/frameParts.ts
 src/core/connection/googleAccountsLook.test.ts
@@ -2024,9 +2040,11 @@ src/core/core.connection.phonePush.test.ts
 src/core/core.connection.test.ts
 src/core/core.contract.test.ts
 src/core/core.feedback.test.ts
+src/core/core.homeSettings.test.ts
 src/core/core.intelligence.test.ts
 src/core/core.lineWait.test.ts
 src/core/core.projectAccountChoices.integration.test.ts
+src/core/core.projectAccountOnAdd.integration.test.ts
 src/core/core.projects.test.ts
 src/core/core.repeatReads.test.ts
 src/core/core.savedWork.test.ts
@@ -2070,6 +2088,7 @@ src/core/decisions/jev/jevClient.test.ts
 src/core/decisions/jev/jevClient.ts
 src/core/decisions/jev/jevKeyStore.test.ts
 src/core/decisions/jev/jevKeyStore.ts
+src/core/decisions/mergeQuestion.care.test.ts
 src/core/decisions/mergeQuestion.radar.test.ts
 src/core/decisions/mergeQuestion.ts
 src/core/decisions/mergeReadings.test.ts
@@ -2329,10 +2348,14 @@ src/core/forge/apiWriteGuard.test.ts
 src/core/forge/apiWriteGuard.ts
 src/core/forge/attachments.ts
 src/core/forge/changeLookup.bounded.test.ts
+src/core/forge/commitAs.test.ts
+src/core/forge/commitAs.ts
 src/core/forge/contributions.ts
 src/core/forge/forge.ts
+src/core/forge/forgeHostsOnFile.ts
 src/core/forge/forkStory.test.ts
 src/core/forge/forkStory.ts
+src/core/forge/gitEndpoint/accountServing.test.ts
 src/core/forge/gitEndpoint/appOperation.ts
 src/core/forge/gitEndpoint/gitEndpoint.integration.test.ts
 src/core/forge/gitEndpoint/gitEndpoint.ts
@@ -2360,6 +2383,8 @@ src/core/forge/presentationText.ts
 src/core/forge/presentationTiers.ts
 src/core/forge/presentationValidation.test.ts
 src/core/forge/presentationValidation.ts
+src/core/forge/projectAccountChoice.test.ts
+src/core/forge/projectAccountChoice.ts
 src/core/forge/projects.test.ts
 src/core/forge/projects.ts
 src/core/forge/providers/bitbucket/api.ts
@@ -2424,6 +2449,8 @@ src/core/forge/providers/github/oauth.test.ts
 src/core/forge/providers/github/oauth.ts
 src/core/forge/providers/github/oneCard.bounded.test.ts
 src/core/forge/providers/github/openRefusal.ts
+src/core/forge/providers/github/rateLimitWaits.bounded.test.ts
+src/core/forge/providers/github/rateLimits.test.ts
 src/core/forge/providers/github/recordChecks.ts
 src/core/forge/providers/github/releaseEvents.test.ts
 src/core/forge/providers/github/releaseUploads.ts
@@ -2461,6 +2488,8 @@ src/core/forge/recordSections.ts
 src/core/forge/releaseFile.test.ts
 src/core/forge/releaseFile.ts
 src/core/forge/requestLimits.test.ts
+src/core/forge/signInAccounts.ts
+src/core/forge/signInReadings.ts
 src/core/forge/signInRefusal.ts
 src/core/forge/signInResume.test.ts
 src/core/forge/signInStore.ts
@@ -2485,6 +2514,7 @@ src/core/freeze/freezeRecorder.ts
 src/core/freeze/freezeTally.test.ts
 src/core/freeze/freezeTally.ts
 src/core/freeze/homeRecorder.ts
+src/core/freeze/memoryRecorder.stop.test.ts
 src/core/freeze/memoryRecorder.test.ts
 src/core/freeze/memoryRecorder.ts
 src/core/freeze/passSteps.test.ts
@@ -2535,6 +2565,7 @@ src/core/helper/integrationsThere.ts
 src/core/helper/jobEndForHome.ts
 src/core/helper/join.ts
 src/core/helper/joinRemoteKinds.test.ts
+src/core/helper/landingRehearsal.bounded.test.ts
 src/core/helper/launcher.test.ts
 src/core/helper/launcher.ts
 src/core/helper/linuxStartup.test.ts
@@ -2878,7 +2909,6 @@ src/core/knowledge/directions.test.ts
 src/core/knowledge/directions.ts
 src/core/knowledge/entries.ts
 src/core/knowledge/gitFacts.ts
-src/core/knowledge/homeKnowledge.test.ts
 src/core/knowledge/homeKnowledge.ts
 src/core/knowledge/knowledgeBoundary.test.ts
 src/core/knowledge/knowledgeBrowse.test.ts
@@ -3026,6 +3056,7 @@ src/core/orchestrator/cardPlace.ts
 src/core/orchestrator/cardProjects.test.ts
 src/core/orchestrator/cardProjects.ts
 src/core/orchestrator/cardRelease.ts
+src/core/orchestrator/cardReplies.ts
 src/core/orchestrator/cardRequiredActions.ts
 src/core/orchestrator/cardResolutions.bounded.test.ts
 src/core/orchestrator/cardResolutions.ts
@@ -3108,6 +3139,7 @@ src/core/orchestrator/checkedOutHead.ts
 src/core/orchestrator/chosenAnswer.test.ts
 src/core/orchestrator/ciFact.test.ts
 src/core/orchestrator/ciFact.ts
+src/core/orchestrator/claudeDisconnect.test.ts
 src/core/orchestrator/closedStoryPull.ts
 src/core/orchestrator/computerFacts.test.ts
 src/core/orchestrator/computerFacts.ts
@@ -3239,6 +3271,7 @@ src/core/orchestrator/draftHandoff.permissions.test.ts
 src/core/orchestrator/draftHandoff.test.ts
 src/core/orchestrator/draftHandoff.ts
 src/core/orchestrator/draftReadiness.ts
+src/core/orchestrator/effortSwitches.ts
 src/core/orchestrator/emoteMarks.test.ts
 src/core/orchestrator/emoteMarks.ts
 src/core/orchestrator/endedCardAnswers.test.ts
@@ -3324,11 +3357,14 @@ src/core/orchestrator/forgeSignInWaits.ts
 src/core/orchestrator/gateOwner.bounded.test.ts
 src/core/orchestrator/gateOwner.ts
 src/core/orchestrator/gatewayAnswer.ts
+src/core/orchestrator/githubAskAccount.ts
 src/core/orchestrator/githubGateway.ts
 src/core/orchestrator/handedPictures.ts
 src/core/orchestrator/handedResult.test.ts
 src/core/orchestrator/heartbeat.test.ts
 src/core/orchestrator/heartbeat.ts
+src/core/orchestrator/heartbeatHandoffs.test.ts
+src/core/orchestrator/heartbeatHandoffs.ts
 src/core/orchestrator/heldMergeWake.test.ts
 src/core/orchestrator/heldMergeWake.ts
 src/core/orchestrator/heldWords.bounded.test.ts
@@ -3356,7 +3392,6 @@ src/core/orchestrator/idleDependencySteers.ts
 src/core/orchestrator/idleLadder.answers.test.ts
 src/core/orchestrator/idleLadder.mergeLine.test.ts
 src/core/orchestrator/idleLadder.proof.test.ts
-src/core/orchestrator/idleLadder.reads.test.ts
 src/core/orchestrator/idleLadder.reminders.test.ts
 src/core/orchestrator/idleLadder.served.test.ts
 src/core/orchestrator/idleLadder.test.ts
@@ -3406,6 +3441,7 @@ src/core/orchestrator/localLandReceipt.test.ts
 src/core/orchestrator/localLandReceipt.ts
 src/core/orchestrator/localOrchestrator.test.ts
 src/core/orchestrator/localOrchestrator.ts
+src/core/orchestrator/lookHolds.ts
 src/core/orchestrator/lostStarts.ts
 src/core/orchestrator/mainCheckWake.test.ts
 src/core/orchestrator/mainCheckWake.ts
@@ -3649,6 +3685,7 @@ src/core/orchestrator/settleRefusals.ts
 src/core/orchestrator/settleReports.ts
 src/core/orchestrator/settleService.boundary.test.ts
 src/core/orchestrator/settleService.closes.test.ts
+src/core/orchestrator/settleService.gateHold.bounded.test.ts
 src/core/orchestrator/settleService.keptMerge.test.ts
 src/core/orchestrator/settleService.localLand.git.test.ts
 src/core/orchestrator/settleService.test.ts
@@ -3669,6 +3706,7 @@ src/core/orchestrator/spentStarts.ts
 src/core/orchestrator/stackApproval.test.ts
 src/core/orchestrator/stackApproval.ts
 src/core/orchestrator/stackRanks.ts
+src/core/orchestrator/standingWork.fixture.ts
 src/core/orchestrator/standingWork.test.ts
 src/core/orchestrator/standingWork.ts
 src/core/orchestrator/startAttempts.test.ts
@@ -3728,6 +3766,7 @@ src/core/orchestrator/taskMoves.computerUnavailable.test.ts
 src/core/orchestrator/taskMoves.hours.test.ts
 src/core/orchestrator/taskMoves.interleavings.bounded.test.ts
 src/core/orchestrator/taskMoves.quiet.test.ts
+src/core/orchestrator/taskMoves.rehearsal.test.ts
 src/core/orchestrator/taskMoves.restartYeses.test.ts
 src/core/orchestrator/taskMoves.test.ts
 src/core/orchestrator/taskMoves.ts
@@ -3904,6 +3943,7 @@ src/core/pi/cardImages.ts
 src/core/pi/cardLint.test.ts
 src/core/pi/cardLint.ts
 src/core/pi/cardTool.test.ts
+src/core/pi/cardTool.title.bounded.test.ts
 src/core/pi/cardTool.ts
 src/core/pi/cardWidth.test.ts
 src/core/pi/cardWidth.ts
@@ -4057,6 +4097,8 @@ src/core/pi/scheduleTools.ts
 src/core/pi/seatCompaction.integration.test.ts
 src/core/pi/secretTools.test.ts
 src/core/pi/secretTools.ts
+src/core/pi/servedPrefix.test.ts
+src/core/pi/servedPrefix.ts
 src/core/pi/session.ts
 src/core/pi/sessionFactory.test.ts
 src/core/pi/sessionFactory.ts
@@ -4159,6 +4201,7 @@ src/core/placed/homePlacedCrew.ts
 src/core/placed/homePlacedSessions.ts
 src/core/placed/hoursEnd.bounded.test.ts
 src/core/placed/hoursEnd.night.test.ts
+src/core/placed/hoursEnd.rehearsal.test.ts
 src/core/placed/hoursEnd.return.test.ts
 src/core/placed/hoursEnd.test.ts
 src/core/placed/hoursEnd.ts
@@ -4173,6 +4216,7 @@ src/core/placed/linuxProcesses.ts
 src/core/placed/loadCancel.integration.test.ts
 src/core/placed/loadCancel.test.ts
 src/core/placed/loadCancel.windows.integration.test.ts
+src/core/placed/loadClaims.ts
 src/core/placed/loadEnded.test.ts
 src/core/placed/loadEnded.ts
 src/core/placed/loadGroup.ts
@@ -4217,6 +4261,7 @@ src/core/placed/placedAccounts.test.ts
 src/core/placed/placedAccounts.ts
 src/core/placed/placedAccounts.useOn.test.ts
 src/core/placed/placedActionReview.integration.test.ts
+src/core/placed/placedArtifactWrites.ts
 src/core/placed/placedBrowsers.test.ts
 src/core/placed/placedBrowsers.ts
 src/core/placed/placedCallbacks.test.ts
@@ -4226,6 +4271,7 @@ src/core/placed/placedCallbacks.words.test.ts
 src/core/placed/placedClaude.contract.test.ts
 src/core/placed/placedClaudeCost.integration.test.ts
 src/core/placed/placedCloses.ts
+src/core/placed/placedClosesKeeps.test.ts
 src/core/placed/placedComputers.test.ts
 src/core/placed/placedCopies.test.ts
 src/core/placed/placedCopies.ts
@@ -4237,9 +4283,12 @@ src/core/placed/placedLedger.test.ts
 src/core/placed/placedLedger.ts
 src/core/placed/placedLostStarts.test.ts
 src/core/placed/placedModelLabel.test.ts
+src/core/placed/placedMoveKeeps.test.ts
 src/core/placed/placedMoveLeftoverBranch.test.ts
 src/core/placed/placedMoveLetGo.test.ts
+src/core/placed/placedMoveRehearsal.test.ts
 src/core/placed/placedMoveSoak.test.ts
+src/core/placed/placedMoves.ts
 src/core/placed/placedOpens.test.ts
 src/core/placed/placedOpens.ts
 src/core/placed/placedOutside.test.ts
@@ -4251,6 +4300,7 @@ src/core/placed/placedPolicy.test.ts
 src/core/placed/placedReach.approval.test.ts
 src/core/placed/placedReach.test.ts
 src/core/placed/placedRebuild.test.ts
+src/core/placed/placedRehearsal.ts
 src/core/placed/placedRequests.ts
 src/core/placed/placedRestartRecovery.test.ts
 src/core/placed/placedRoster.test.ts
@@ -4268,6 +4318,7 @@ src/core/placed/placedState.ts
 src/core/placed/placedStuckStop.test.ts
 src/core/placed/placedUpdateSave.test.ts
 src/core/placed/placedWork.ts
+src/core/placed/placedWorkingCopies.moves.test.ts
 src/core/placed/placedWorkingCopies.test.ts
 src/core/placed/placementFacts.integration.test.ts
 src/core/placed/placementFacts.test.ts
@@ -4282,6 +4333,7 @@ src/core/placed/processRoots.ts
 src/core/placed/quietRun.test.ts
 src/core/placed/quietRun.ts
 src/core/placed/quietStretch.ts
+src/core/placed/recordCopy.test.ts
 src/core/placed/recordCopy.ts
 src/core/placed/resourceCapacity.ts
 src/core/placed/resourcePressure.test.ts
@@ -4311,6 +4363,8 @@ src/core/placed/workDevices.copyLane.test.ts
 src/core/placed/workDevices.test.ts
 src/core/placed/workDevices.ts
 src/core/placed/workingBranchPrepare.test.ts
+src/core/placed/workingCopyAccount.test.ts
+src/core/placed/workingCopyAccount.ts
 src/core/placed/workingFolders.test.ts
 src/core/placed/workingFolders.ts
 src/core/placed/wslMemoryRules.test.ts
@@ -4567,6 +4621,7 @@ src/core/routing/useOn.bounded.test.ts
 src/core/routing/workComputerModels.integration.test.ts
 src/core/runNote.test.ts
 src/core/runNote.ts
+src/core/runbooks/browse.ts
 src/core/runbooks/cardSections.formalVerification.test.ts
 src/core/runbooks/cardSections.test.ts
 src/core/runbooks/cardSections.ts
@@ -4659,6 +4714,7 @@ src/core/secrets/journalDeletion.test.ts
 src/core/secrets/keyringFromAWindow.ts
 src/core/secrets/lastUse.test.ts
 src/core/secrets/legacyLinks.test.ts
+src/core/secrets/moveApproval.ts
 src/core/secrets/pairedCopy.test.ts
 src/core/secrets/programBroker.test.ts
 src/core/secrets/programBroker.ts
@@ -4883,6 +4939,7 @@ src/core/storage/inboxMigrations.test.ts
 src/core/storage/inboxMigrations.ts
 src/core/storage/inboxStore.crashOrders.test.ts
 src/core/storage/inboxStore.crashes.test.ts
+src/core/storage/inboxStore.ofKind.test.ts
 src/core/storage/inboxStore.test.ts
 src/core/storage/inboxStore.ts
 src/core/storage/indexReadiness.ts
@@ -4909,6 +4966,8 @@ src/core/storage/ownerOnly.ts
 src/core/storage/planChainTicks.test.ts
 src/core/storage/planChainTicks.ts
 src/core/storage/planOfferReads.test.ts
+src/core/storage/presentationReads.test.ts
+src/core/storage/presentationReads.ts
 src/core/storage/privateCopy.test.ts
 src/core/storage/privateCopy.ts
 src/core/storage/projectFileMigration.test.ts
@@ -4927,6 +4986,7 @@ src/core/storage/quotaSnapshotStore.ts
 src/core/storage/readerOffersMigration.ts
 src/core/storage/releaseWaitMigration.test.ts
 src/core/storage/releaseWaitMigration.ts
+src/core/storage/retentionHolds.ts
 src/core/storage/retireKeepOpen.test.ts
 src/core/storage/retireKeepOpen.ts
 src/core/storage/retireReviewEdges.test.ts
@@ -5124,6 +5184,7 @@ src/core/tasks/recordActivity.test.ts
 src/core/tasks/recordActivity.ts
 src/core/tasks/recordCloses.ts
 src/core/tasks/recordConcerns.test.ts
+src/core/tasks/recordSavedLines.test.ts
 src/core/tasks/reportEntry.test.ts
 src/core/tasks/reportEntry.ts
 src/core/tasks/repositoryMove.test.ts
@@ -5229,6 +5290,7 @@ src/core/terminalStep/terminalSteps.test.ts
 src/core/terminalStep/terminalSteps.ts
 src/core/terminalStep/wrapper.integration.test.ts
 src/core/terminalStep/wrapper.ts
+src/core/threadsEndIdle.integration.test.ts
 src/core/trustedRoots.integration.test.ts
 src/core/trustedRoots.ts
 src/core/update/activeMark.test.ts
@@ -5357,6 +5419,7 @@ src/core/workspace/gitStarts.test.ts
 src/core/workspace/gitStarts.ts
 src/core/workspace/gitWorktreeCommands.test.ts
 src/core/workspace/installText.ts
+src/core/workspace/landingRehearsal.ts
 src/core/workspace/lineCount.ts
 src/core/workspace/localLand.ts
 src/core/workspace/managedCheckout.ts
@@ -5364,6 +5427,7 @@ src/core/workspace/managedCheckoutRefresh.test.ts
 src/core/workspace/movingTaskBranch.test.ts
 src/core/workspace/naming.test.ts
 src/core/workspace/objectFormat.ts
+src/core/workspace/operationUnderWay.ts
 src/core/workspace/pnpmCommand.test.ts
 src/core/workspace/pnpmCommand.ts
 src/core/workspace/projectChanges.test.ts
@@ -5383,11 +5447,14 @@ src/core/workspace/projectSetups.ts
 src/core/workspace/projectTags.bounded.test.ts
 src/core/workspace/projectTags.integration.test.ts
 src/core/workspace/projectTags.ts
+src/core/workspace/repoAccounts.ts
 src/core/workspace/repoFileSettings.ts
+src/core/workspace/repoHosts.ts
 src/core/workspace/repoProjection.test.ts
 src/core/workspace/repoRegistry.addBack.test.ts
 src/core/workspace/repoRegistry.test.ts
 src/core/workspace/repoRegistry.ts
+src/core/workspace/repoRows.ts
 src/core/workspace/repositoryMove.test.ts
 src/core/workspace/repositoryMove.ts
 src/core/workspace/reviewRevision.ts
@@ -5401,12 +5468,14 @@ src/core/workspace/tagReader.ts
 src/core/workspace/takeBackCopy.bounded.test.ts
 src/core/workspace/taskBranches.test.ts
 src/core/workspace/taskBranches.ts
+src/core/workspace/trackedIntegrationRefs.ts
 src/core/workspace/unmarkedBranch.bounded.test.ts
 src/core/workspace/unmergedWork.ts
 src/core/workspace/workMove.test.ts
 src/core/workspace/workMove.ts
 src/core/workspace/workingBranchDispatch.test.ts
 src/core/workspace/workingBranchSetting.test.ts
+src/core/workspace/workspaceRefs.ts
 src/core/workspace/workspaceService.test.ts
 src/core/workspace/workspaceService.ts
 src/core/workspace/worktreePool.test.ts
@@ -5733,6 +5802,7 @@ src/main/view/localWindow.test.ts
 src/main/view/localWindow.ts
 src/main/view/macApprover.test.ts
 src/main/view/macApprover.ts
+src/main/view/moveApproval.bounded.test.ts
 src/main/view/namedHere.test.ts
 src/main/view/namedHere.ts
 src/main/view/ownApp.ts
@@ -5988,6 +6058,7 @@ src/renderer/src/app/lastTurn.css
 src/renderer/src/app/lastTurnFade.test.ts
 src/renderer/src/app/lastTurnFade.ts
 src/renderer/src/app/lastTurnWords.ts
+src/renderer/src/app/lendDraft.interleavings.bounded.test.ts
 src/renderer/src/app/lendDraft.ts
 src/renderer/src/app/notTypingKeys.ts
 src/renderer/src/app/preferences.ts
@@ -6375,6 +6446,7 @@ src/renderer/src/design/core/RowMenu.tsx
 src/renderer/src/design/core/SecretField.tsx
 src/renderer/src/design/core/StatusDot.tsx
 src/renderer/src/design/core/Switch.tsx
+src/renderer/src/design/core/TabStrip.tsx
 src/renderer/src/design/core/TaskFacts.test.tsx
 src/renderer/src/design/core/TaskFacts.tsx
 src/renderer/src/design/core/TaskPriorityMark.test.tsx
@@ -6401,6 +6473,7 @@ src/renderer/src/design/core/installedKeys.ts
 src/renderer/src/design/core/modalKeys.ts
 src/renderer/src/design/core/overflowTitle.ts
 src/renderer/src/design/core/restLabel.ts
+src/renderer/src/design/core/tabStrip.css
 src/renderer/src/design/core/taskFacts.css
 src/renderer/src/design/core/useMinute.ts
 src/renderer/src/design/core/wholeWords.ts
@@ -6577,7 +6650,9 @@ src/renderer/src/plugins/reads/sharedPush.ts
 src/renderer/src/plugins/registry.test.ts
 src/renderer/src/plugins/registry.ts
 src/renderer/src/plugins/typedAhead.ts
+src/renderer/src/settings/AccountChoice.tsx
 src/renderer/src/settings/AccountGroup.tsx
+src/renderer/src/settings/AccountRemoval.tsx
 src/renderer/src/settings/AccountRow.tsx
 src/renderer/src/settings/AddProject.tsx
 src/renderer/src/settings/AddedAddresses.tsx
@@ -6687,6 +6762,7 @@ src/renderer/src/settings/ReadyAddress.tsx
 src/renderer/src/settings/ReasoningControl.tsx
 src/renderer/src/settings/RemoveProject.tsx
 src/renderer/src/settings/ResetRow.tsx
+src/renderer/src/settings/RunbookFiles.tsx
 src/renderer/src/settings/RunbooksTab.tsx
 src/renderer/src/settings/RunsOn.test.tsx
 src/renderer/src/settings/RunsOn.tsx
@@ -6934,6 +7010,7 @@ src/shared/cardPlace.ts
 src/shared/cardQuestions.ts
 src/shared/cardReads.ts
 src/shared/cardSections.ts
+src/shared/cardShellClicks.bounded.test.ts
 src/shared/cardShellClicks.ts
 src/shared/cardSize.test.ts
 src/shared/cardSize.ts
@@ -7070,6 +7147,7 @@ src/shared/fonts.test.ts
 src/shared/fonts.ts
 src/shared/forge.test.ts
 src/shared/forge.ts
+src/shared/forgeAccounts.ts
 src/shared/forgeKinds.ts
 src/shared/forges.ts
 src/shared/handoverActions.test.ts
@@ -7561,6 +7639,7 @@ tests/browser/architecture-map.test.ts
 tests/browser/automation-panel-unreadable-words.test.tsx
 tests/browser/batches-details-fix-run.test.tsx
 tests/browser/batches-details-focus.test.tsx
+tests/browser/batches-details-waiting-table.test.tsx
 tests/browser/batches-panel-focus-handoff.test.tsx
 tests/browser/bridge.ts
 tests/browser/budget-sheet.test.tsx
@@ -7783,19 +7862,32 @@ tests/browser/oneActiveHome.ts
 tests/browser/overlayMessage.ts
 tests/browser/page-guard-copy.test.ts
 tests/browser/page-guard-hold.test.ts
+tests/browser/page-guard-read.test.ts
 tests/browser/page-isolation.test.ts
 tests/browser/panel-capture-colors.test.ts
 tests/browser/panel-file-control-off.test.tsx
 tests/browser/panel-mount-failed-retry.test.tsx
 tests/browser/panel-refused-link-back.test.tsx
 tests/browser/panel-refused-words.test.tsx
-tests/browser/panel-remove-inputs.test.tsx
-tests/browser/panel-remove-row-inputs.test.tsx
+tests/browser/panel-remove-inputs-backspace-enter.test.tsx
+tests/browser/panel-remove-inputs-press-zone.test.tsx
+tests/browser/panel-remove-inputs-rail-elsewhere.test.tsx
+tests/browser/panel-remove-inputs-remove-blur.test.tsx
+tests/browser/panel-remove-inputs-tab-cancel.test.tsx
+tests/browser/panel-remove-inputs-up-escape.test.tsx
+tests/browser/panel-remove-row-inputs-arrowdown-cancel.test.tsx
+tests/browser/panel-remove-row-inputs-delete-escape.test.tsx
+tests/browser/panel-remove-row-inputs-enter-tab.test.tsx
+tests/browser/panel-remove-row-inputs-remove-blur.test.tsx
+tests/browser/panel-remove-row-inputs-trash-backspace.test.tsx
 tests/browser/panel-row-peek-clamped-scroll.test.tsx
 tests/browser/panel-settings-keeps-pages.test.tsx
 tests/browser/panel-status-mark-keys.test.tsx
 tests/browser/panel-typed-ahead.test.ts
 tests/browser/panel-watchdog-folded-rails.test.ts
+tests/browser/panelRemoveRow.ts
+tests/browser/panelRemoveSequences.ts
+tests/browser/panelRemoveWindow.ts
 tests/browser/past-card-draft-starter.test.tsx
 tests/browser/past-card-frame.test.ts
 tests/browser/phase1-shell.test.tsx
@@ -7852,6 +7944,7 @@ tests/browser/stage-reveals-card-after-next.test.tsx
 tests/browser/stage-reveals-plain-next.test.tsx
 tests/browser/stage-reveals-reply-focus.test.tsx
 tests/browser/story-layout.test.tsx
+tests/browser/subscriptions-computer-tabs.test.tsx
 tests/browser/task-preview-footer.test.tsx
 tests/browser/thread-copy.test.tsx
 tests/browser/thread-first-reply.test.tsx
@@ -7898,6 +7991,7 @@ tests/checkout-patience.test.ts
 tests/checks-mode.test.ts
 tests/ci-job-names.test.ts
 tests/classifier-clock.test.ts
+tests/claude-code-compare.test.ts
 tests/conditional-handoff.integration.test.ts
 tests/contract-client.test.ts
 tests/contributor-agreement.test.ts
@@ -8140,6 +8234,7 @@ tests/e2e/devices.spec.ts
 tests/e2e/dictation.ts
 tests/e2e/done-close.spec.ts
 tests/e2e/dragRegions.ts
+tests/e2e/effort-switch.spec.ts
 tests/e2e/event-screen-offer.spec.ts
 tests/e2e/external-merge.spec.ts
 tests/e2e/external-release.spec.ts
@@ -8168,6 +8263,7 @@ tests/e2e/forge-sign-in-secrets.spec.ts
 tests/e2e/forge-signin-health.spec.ts
 tests/e2e/forge-signin-reads.spec.ts
 tests/e2e/forge-signin.spec.ts
+tests/e2e/forge-two-accounts.spec.ts
 tests/e2e/forgeSigninFixtures.ts
 tests/e2e/fork-contribution.spec.ts
 tests/e2e/formal-verification-story.spec.ts
@@ -8260,6 +8356,7 @@ tests/e2e/latency.check.spec.ts
 tests/e2e/launch.ts
 tests/e2e/launchDiagnostics.ts
 tests/e2e/layout.ts
+tests/e2e/leave-beside-run.spec.ts
 tests/e2e/lesson-loop.spec.ts
 tests/e2e/lessonFixtures.ts
 tests/e2e/link-command.spec.ts
@@ -8891,6 +8988,7 @@ tests/gitlabFastForwardApproval.git.test.ts
 tests/gitlabMergeReview.test.ts
 tests/gitlabStub.test.ts
 tests/heartbeat-handoffs.integration.test.ts
+tests/heartbeat-recovery.integration.test.ts
 tests/heavy-run-place-phone.test.ts
 tests/heavy-run-place.test.ts
 tests/helpers/accountEvalRun.ts
@@ -9147,13 +9245,16 @@ tests/helpers/folderMoveProcess.ts
 tests/helpers/fontFixture.ts
 tests/helpers/framedLink.ts
 tests/helpers/freezeRecord.ts
+tests/helpers/freezeThreads.ts
 tests/helpers/generatedCalls.ts
 tests/helpers/gifFixture.ts
 tests/helpers/gitHttpHost.ts
+tests/helpers/gitStops.ts
 tests/helpers/gitUpstream.ts
 tests/helpers/githubForgeStub.test.ts
 tests/helpers/githubForgeStub.ts
 tests/helpers/githubGatewayHarness.ts
+tests/helpers/githubRateLimitAnswers.ts
 tests/helpers/googleMcpStandIn.ts
 tests/helpers/googleStandIn.ts
 tests/helpers/googleWorld.ts
@@ -9209,6 +9310,7 @@ tests/helpers/ownPython.ts
 tests/helpers/packagedFiles.ts
 tests/helpers/pageGuardCopies.ts
 tests/helpers/pageGuardHolds.ts
+tests/helpers/pageGuardReads.ts
 tests/helpers/pairingFixtures.ts
 tests/helpers/pausedDevice.ts
 tests/helpers/personalExtensionsHarness.ts
@@ -9299,8 +9401,10 @@ tests/helpers/releaseStoragePreload.mjs
 tests/helpers/releaseWorkflows.ts
 tests/helpers/remoteLoginHome.ts
 tests/helpers/replyReading.ts
+tests/helpers/repositoryTrip.ts
 tests/helpers/requestsHost.ts
 tests/helpers/rowWrites.ts
+tests/helpers/runAlone.ts
 tests/helpers/runScratchFolders.ts
 tests/helpers/runTempRoot.ts
 tests/helpers/runnerGitSettings.ts
@@ -9308,6 +9412,9 @@ tests/helpers/runnerSession.ts
 tests/helpers/runningAppStandIn.ts
 tests/helpers/runningBeat.ts
 tests/helpers/savedStory.ts
+tests/helpers/scaleOutside.ts
+tests/helpers/scaleProjects.ts
+tests/helpers/scaleWork.ts
 tests/helpers/scratchDirCleanup.ts
 tests/helpers/scratchDirs.ts
 tests/helpers/scratchHome.ts
@@ -9338,9 +9445,11 @@ tests/helpers/standInFirstmate.ts
 tests/helpers/standInGh.ts
 tests/helpers/statementCheck.ts
 tests/helpers/statementPlans.ts
+tests/helpers/statementRuns.ts
 tests/helpers/statementWalks.ts
 tests/helpers/steppedOutbox.ts
 tests/helpers/stopChildTree.ts
+tests/helpers/stopPoints.ts
 tests/helpers/strictClaudeMessages.ts
 tests/helpers/tableRowsRead.ts
 tests/helpers/tagShop.ts
@@ -9424,6 +9533,7 @@ tests/linux-package-sums.test.ts
 tests/linux-packages-fetch-retry.test.ts
 tests/linux-policy-packaging.test.ts
 tests/live-voice-score.test.ts
+tests/live-voice-sign-ins.test.ts
 tests/live-voice-words.test.ts
 tests/load-clock.test.ts
 tests/local-codesign.test.ts
@@ -9435,6 +9545,7 @@ tests/mac-check-lock.test.ts
 tests/mac-placement-probe.test.ts
 tests/mac-unit-gates.test.ts
 tests/main-alpha-proof.test.ts
+tests/main-thread-waits-base.test.ts
 tests/main-thread-waits.test.ts
 tests/measure-session-footprint.test.ts
 tests/mergeCardWay.test.ts

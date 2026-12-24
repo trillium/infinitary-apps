@@ -1,7 +1,7 @@
 # Line enders send a dictated message
 
 - Status: kept (upstream has no line enders)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `d8f497f6c`
 - Upstream change: none
 - Present in the tree: `src/shared/lineEnders.ts` `src/shared/lineEnders.test.ts` `src/renderer/src/design/core/useLineEnder.ts` `src/renderer/src/design/core/dictated.ts` `src/renderer/src/app/lineEndersState.ts` `src/renderer/src/settings/LineEnderRows.tsx` `docs/composer.md` `tests/browser/line-ender-message.test.tsx` `tests/browser/line-ender-overlay.test.tsx` `tests/browser/line-ender-reply.test.tsx` `tests/browser/line-ender-crewmate.test.tsx` `tests/browser/line-ender-settings.test.tsx`
 

@@ -5,6 +5,7 @@ import { ToolRefused } from "./toolRefusals";
  * "Resources"): two fixed ones and two by template, each the same data its
  * tool answers.
  */
+// i18n-exempt: read by the connected program, never shown to a person
 export const CONNECTOR_RESOURCES = [
   {
     uri: "infinitary://cards",
@@ -22,6 +23,7 @@ export const CONNECTOR_RESOURCES = [
   },
 ] as const;
 
+// i18n-exempt: read by the connected program, never shown to a person
 export const CONNECTOR_RESOURCE_TEMPLATES = [
   {
     uriTemplate: "infinitary://card/{id}",
@@ -63,6 +65,7 @@ export function resourceTool(uri: string): [name: string, input: Record<string, 
   if (card !== undefined) return ["card", { card, full: true, thread: true }];
   const task = segmentOf(TASK_URI, uri, 64);
   if (task !== undefined) return ["task", { key: task }];
+  // i18n-exempt: read by the connected program, never shown to a person
   throw new ToolRefused(
     `${uri} is not a resource of this server; resources/list and resources/templates/list name them`,
   );

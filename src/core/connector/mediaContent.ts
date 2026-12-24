@@ -84,6 +84,7 @@ export async function cardMediaContent(
     });
   }
   if (!input.name)
+    // i18n-exempt: read by the connected program, never shown to a person
     throw new ToolRefused("A file is read by its card id as id and its name as name");
   const piece = (await dispatch("inf:cards:file", [input.id, input.name, input.offset ?? 0])) as {
     name: string;

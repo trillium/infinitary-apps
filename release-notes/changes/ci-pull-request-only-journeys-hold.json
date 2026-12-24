@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ci-pull-request-only-journeys-hold",
+      "reason": "Internal: with the repository variable CI_PULL_REQUEST_ONLY set, a pushed task branch's journeys status reads pending while its journeys run and failed when they or their list fail, so its pull request waits for them; nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -27,9 +27,10 @@ type Posted = { sha: string; state: string; description: string; target_url?: st
 
 /**
  * A GitHub that holds one passing journeys.yml request at `proved`, whose
- * status reads success, or no request when there is no proved version.
+ * status reads success, or no request when there is no proved version, and
+ * the statuses `held` names on other versions.
  */
-function github(proved?: string) {
+function github(proved?: string, held: Record<string, object[]> = {}) {
   const posted: Posted[] = [];
   const server: Server = createServer((request, response) => {
     let body = "";
@@ -60,7 +61,13 @@ function github(proved?: string) {
             { context: STATUS, state: "success", target_url: "https://github.test/runs/7" },
           ],
         };
-      else answer = { statuses: [] };
+      else
+        answer = {
+          statuses:
+            Object.entries(held).find(([sha]) =>
+              url.startsWith(`/repos/meter/app/commits/${sha}/status`),
+            )?.[1] ?? [],
+        };
       response.setHeader("content-type", "application/json");
       response.end(JSON.stringify(answer));
     });
@@ -122,10 +129,16 @@ function project() {
 /**
  * Run `scripts/journey-status.ts` with `args` at the project's checked-out
  * version, as a workflow step does, against a GitHub that holds a passing
- * request at `proved`, if any.
+ * request at `proved`, if any, and the statuses `held` names, with the
+ * step's own `env` (ci.yml's `HOLD_PENDING`, unset otherwise).
  */
-async function step(at: ReturnType<typeof project>, args: string[], proved?: string) {
-  const { server, posted } = github(proved);
+async function step(
+  at: ReturnType<typeof project>,
+  args: string[],
+  proved?: string,
+  { held = {}, env = {} }: { held?: Record<string, object[]>; env?: Record<string, string> } = {},
+) {
+  const { server, posted } = github(proved, held);
   open = server;
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
   const port = (server.address() as AddressInfo).port;
@@ -142,6 +155,8 @@ async function step(at: ReturnType<typeof project>, args: string[], proved?: str
         GITHUB_API_URL: `http://127.0.0.1:${port}`,
         GITHUB_REF_NAME: at.git("rev-parse", "--abbrev-ref", "HEAD"),
         GITHUB_OUTPUT: outputs,
+        HOLD_PENDING: "",
+        ...env,
       },
     });
     child.on("exit", done);
@@ -247,5 +262,87 @@ describe("a branch built on a practice version (scripts/journey-status.ts)", () 
     ]);
     expect(covers.code).toBe(0);
     expect(covers.outputs).toBe("proves=true\njourneys=1\n");
+  });
+});
+
+// FORK-1625: with the fork's CI_PULL_REQUEST_ONLY on, a pull request's check
+// reading keeps none of its branch push's jobs, so ci.yml's journeys-list
+// step, told by HOLD_PENDING, posts the status pending while the push run's
+// journeys run, and lifts a hold an earlier attempt at the same version left
+// when a rerun lists none (.capabilities/ci-pull-request-only.md).
+describe("the hold on the fork's pull-request-only pushes (scripts/journey-status.ts)", () => {
+  // The push run's page as GitHub names it in a workflow step.
+  const RUN = {
+    GITHUB_SERVER_URL: "https://github.com",
+    GITHUB_REPOSITORY: "meter/app",
+    GITHUB_RUN_ID: "51513330473",
+  };
+  const PAGE = "https://github.com/meter/app/actions/runs/51513330473";
+
+  it("holds a push it names journeys for pending, naming its run, and names the request as before", async () => {
+    const at = project();
+    at.git("update-ref", "refs/remotes/origin/main", "main");
+    at.git("checkout", "-q", "inf/meter");
+    const base = at.git("merge-base", "origin/main", "HEAD");
+    const held = await step(at, ["branch", "--base", base], undefined, {
+      env: { ...RUN, HOLD_PENDING: "true" },
+    });
+    expect(held.code).toBe(0);
+    expect(held.posted).toEqual([
+      {
+        sha: at.proved,
+        state: "pending",
+        context: STATUS,
+        description:
+          "The branch push runs the 1 journeys the change requests; the change waits until they pass",
+        target_url: PAGE,
+      },
+    ]);
+    expect(held.outputs).toBe(
+      `hold=1\nhead=${at.proved}\nfiles=${JOURNEY}\nplatforms=both\nmac-once=true\nbase=${base}\n`,
+    );
+    // Without the switch, as upstream's layout runs it, the step posts nothing.
+    const plain = await step(at, ["branch", "--base", base], undefined, { env: RUN });
+    expect(plain.posted).toEqual([]);
+    expect(plain.outputs).toBe(held.outputs);
+  });
+
+  it("lifts an earlier attempt's hold when it lists none at that version, and posts nothing otherwise", async () => {
+    const at = project();
+    at.git("update-ref", "refs/remotes/origin/main", "main");
+    at.git("checkout", "-q", "-b", "inf/meter-docs");
+    const head = at.write({ "docs/meter.md": "# Meter\n\nHow to read it.\n" });
+    const base = at.git("merge-base", "origin/main", "HEAD");
+    // hold-for-journeys's words after the first attempt's list failed.
+    const failed = {
+      context: STATUS,
+      state: "failure",
+      description: "The journeys list did not finish in run 51513330473; rerun its failed jobs",
+      target_url: PAGE,
+    };
+    const lifted = await step(at, ["branch", "--base", base], undefined, {
+      held: { [head]: [failed] },
+      env: { ...RUN, HOLD_PENDING: "true" },
+    });
+    expect(lifted.code).toBe(0);
+    expect(lifted.outputs).toBe("");
+    expect(lifted.posted).toEqual([
+      {
+        sha: head,
+        state: "success",
+        context: STATUS,
+        description: "The change's chooser lists no journeys at this version",
+        target_url: PAGE,
+      },
+    ]);
+    const none = await step(at, ["branch", "--base", base], undefined, {
+      env: { ...RUN, HOLD_PENDING: "true" },
+    });
+    expect(none.posted).toEqual([]);
+    const plain = await step(at, ["branch", "--base", base], undefined, {
+      held: { [head]: [failed] },
+      env: RUN,
+    });
+    expect(plain.posted).toEqual([]);
   });
 });

@@ -737,6 +737,9 @@ jobs:
         if: ${{ steps.base.outputs.batch == '' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # The fork's pull request reads no job of this push run, so the step
+          # holds it pending while the journeys run (.capabilities/ci-pull-request-only.md).
+          HOLD_PENDING: ${{ github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true' }}
         run: node scripts/journey-status.ts branch --base "$CHANGE_BASE"
       # journeys.yml's own chooser's steps, on the list above, with the inputs
       # the `journeys` job's call passes it.
@@ -802,9 +805,14 @@ jobs:
   # and "Turn it red from a last job once checks pass"). A failed job already
   # holds the change, and the crewmate's repair pushes a new version. It reads
   # the status again first, so a covering request's success stays.
+  # On a push where the fork's CI_PULL_REQUEST_ONLY is true it also posts it
+  # failed when the journeys list or the journeys call failed or was
+  # cancelled: the pull request reads none of this run's jobs, so no failed
+  # job holds it there, and the pending status journeys-list posted ends here
+  # (.capabilities/ci-pull-request-only.md).
   hold-for-journeys:
     needs: [code-checks, journeys-list, reached-tests, reached-tests-parts, reached-tests-wide-parts, browser-tests, build, journeys]
-    if: ${{ !cancelled() && needs.journeys-list.outputs.journeys != '' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    if: ${{ !cancelled() && (needs.journeys-list.outputs.journeys != '' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') || github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true' && (needs.journeys-list.outputs.journeys != '' || needs.journeys-list.result == 'failure' || needs.journeys-list.result == 'cancelled')) }}
     name: ${{ github.event_name == 'push' && 'Branch push · Hold for the journeys the change requests' || 'Manual request · Hold for the journeys the change requests' }}
     # Two API calls with no checkout, as journeys.yml's mark job.
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').light_gate || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -815,25 +823,39 @@ jobs:
         env:
           JOURNEYS: ${{ needs.journeys-list.outputs.journeys }}
           HEAD: ${{ needs.journeys-list.outputs.journeys-head }}
+          LIST: ${{ needs.journeys-list.result }}
+          CALL: ${{ needs.journeys.result }}
         with:
           retries: 3
           script: |
             const status = 'Journeys the change requests';
+            // A list that failed before naming its version leaves the pushed commit.
+            const head = process.env.HEAD || context.sha;
             const { data } = await github.rest.repos.getCombinedStatusForRef({
               ...context.repo,
-              ref: process.env.HEAD,
+              ref: head,
               per_page: 100,
             });
             if (data.statuses.find((found) => found.context === status)?.state === 'success') {
-              core.info(`"${status}" already reads success on ${process.env.HEAD}.`);
+              core.info(`"${status}" already reads success on ${head}.`);
               return;
             }
+            const run = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const unfinished =
+              process.env.LIST !== 'success'
+                ? `The journeys list did not finish in run ${context.runId}; rerun its failed jobs`
+                : process.env.CALL !== 'success'
+                  ? `The ${process.env.JOURNEYS} journeys the change requests did not pass in run ${context.runId}; rerun its failed jobs or push a fix`
+                  : '';
             await github.rest.repos.createCommitStatus({
               ...context.repo,
-              sha: process.env.HEAD,
+              sha: head,
               state: 'failure',
               context: status,
-              description: `Request journeys.yml for the ${process.env.JOURNEYS} journeys affected-journeys.ts --request lists at this version`,
+              description:
+                unfinished ||
+                `Request journeys.yml for the ${process.env.JOURNEYS} journeys affected-journeys.ts --request lists at this version`,
+              ...(unfinished ? { target_url: run } : {}),
             });
 
   # The in-memory cohorts and the browser layer (docs/test-cohorts.md).

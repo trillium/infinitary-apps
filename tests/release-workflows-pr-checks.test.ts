@@ -1704,10 +1704,13 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(hold?.steps?.[0]?.with?.script).toContain(`context: status`);
     expect(hold?.steps?.[0]?.with?.script).toContain(`const status = '${STATUS}'`);
     expect(hold?.steps?.[0]?.with?.script).toContain("state: 'failure'");
+    // A push of upstream's layout: the fork's CI_PULL_REQUEST_ONLY is unset
+    // (tests/ci-pull-request-only-journeys-hold.test.ts holds it on).
     const holds = (journeys: string, results: Record<string, string> = {}) =>
       workflowValue(
         hold?.if ?? "",
         {
+          github: { event_name: "push" },
           needs: Object.fromEntries(
             branchCheck.map((id) => [
               id,

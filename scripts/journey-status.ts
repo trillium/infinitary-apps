@@ -23,6 +23,10 @@ import { affected, named, requested } from "./affected-journeys.ts";
  * `base` of the journeys request ci.yml's `journeys` job makes beside the
  * branch check; post success when an earlier proof holds, and nothing when it
  * lists none.
+ * With `HOLD_PENDING=true`, which ci.yml sets on a push where the fork's
+ * `CI_PULL_REQUEST_ONLY` is true, it also posts the status pending, naming
+ * this run, when it writes `hold`, and success when it lists none at a
+ * version an earlier attempt left held (.capabilities/ci-pull-request-only.md).
  *
  *   node scripts/journey-status.ts covers --files "<named>" --platforms <p> --base <ref>
  *
@@ -102,7 +106,7 @@ function api() {
       const read = (await call("GET", `/commits/${sha}/status?per_page=100`)) as { statuses?: Status[] };
       return read.statuses?.find((status) => status.context === STATUS);
     },
-    post: (sha: string, state: "success", description: string, target?: string) =>
+    post: (sha: string, state: "success" | "pending", description: string, target?: string) =>
       call("POST", `/statuses/${sha}`, {
         state,
         context: STATUS,
@@ -168,11 +172,28 @@ function have(version: string, token: string): boolean {
   }
 }
 
+/** This workflow run's page, when the step runs in one. */
+function runLink(): string | undefined {
+  const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: run } = process.env;
+  return server && repo && run ? `${server}/${repo}/actions/runs/${run}` : undefined;
+}
+
 async function branch(base: string): Promise<void> {
   const head = git(["rev-parse", "HEAD"]).trim();
   const listed = requestList(base, head);
+  const holdPending = process.env.HOLD_PENDING === "true";
   if (listed.length === 0) {
     console.log("The change's chooser lists no journey to request, so no status holds it.");
+    // ci.yml's hold-for-journeys holds a push whose journeys list failed, and
+    // only this step posts over it when a rerun lists none.
+    if (holdPending) {
+      const github = api();
+      const earlier = await github.status(head);
+      if (earlier && earlier.state !== "success") {
+        console.log(`"${STATUS}" read ${earlier.state} on ${head} from an earlier attempt, which this one lifts.`);
+        await github.post(head, "success", "The change's chooser lists no journeys at this version", runLink());
+      }
+    }
     return;
   }
   console.log(`The change's chooser lists ${listed.length} journeys to request:\n${listed.join("\n")}`);
@@ -207,6 +228,19 @@ async function branch(base: string): Promise<void> {
   // review, the captain's picks "Show the status red until the journeys
   // pass" and "Turn it red from a last job once checks pass").
   console.log(`No proof holds at ${head}: the branch check's last job holds it for ${listed.length} journeys once its other jobs pass.`);
+  // A pull request's check reading keeps only pull request runs, so with
+  // CI_PULL_REQUEST_ONLY this status is the push run's one part in it, and
+  // until the run's last job posts it the pull request would read green on
+  // its own checks while these journeys still run (FORK-1625). Pending, since
+  // the request is not due yet; journeys.yml's mark job or hold-for-journeys,
+  // which also holds after failed journeys there, replaces it at the run's end.
+  if (holdPending)
+    await github.post(
+      head,
+      "pending",
+      `The branch push runs the ${listed.length} journeys the change requests; the change waits until they pass`,
+      runLink(),
+    );
   if (process.env.GITHUB_OUTPUT) {
     // The request ci.yml's `journeys` job makes beside the branch check: an
     // edited journey also runs on the Mac, every test once (docs/testing.md,

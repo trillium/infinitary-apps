@@ -9,6 +9,8 @@ extension PhoneJourney {
     /// the project's sections.
     func testProjectCards() async throws {
         try await launchJoined()
+        // Every part seeds the switch off, so a home that serves no other panel has no Panels tab until it is turned on.
+        XCTAssertFalse(app.buttons["tab-panels"].exists, "With Project cards off, the bar has no Panels tab")
         _ = try await home("project-cards-on")
         try await pressPhoneKey("4", modifiers: .command, in: app)
         let header = app.buttons["panel-header-projects"]

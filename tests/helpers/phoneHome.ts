@@ -1159,12 +1159,12 @@ export async function startPhoneHome(
           await readPhoneAllowanceAgain(core, root);
           result = { session: PHONE_SETTINGS_SESSION_LATER };
           break;
-        // INF-3830 piece 2's phone part: the fixture panel on the computer, its data, its stop and its library.
         // FORK-1282: the one part that leaves Project cards on; the test home's open task gives its panel a row.
         case "POST project-cards-on":
           await core.dispatch("inf:settings:project-cards:set", [{ enabled: true }]);
           result = { ok: true };
           break;
+        // INF-3830 piece 2's phone part: the fixture panel on the computer, its data, its stop and its library.
         case "POST panel-seed":
           result = await panels.seed();
           break;

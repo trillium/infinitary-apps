@@ -280,6 +280,8 @@ export function mirrorOf(
   field: HTMLTextAreaElement | HTMLInputElement,
   /** The words to lay out, which a secret box's value never is. */
   text?: string,
+  /** False for a hint, which the box draws unscrolled even when a secret box's hidden value is scrolled. */
+  scrolled = true,
 ): HTMLDivElement {
   const style = getComputedStyle(field);
   const rect = field.getBoundingClientRect();
@@ -307,8 +309,8 @@ export function mirrorOf(
   ] as const)
     mirror.style[property] = style[property];
   mirror.style.position = "fixed";
-  mirror.style.left = `${rect.left - field.scrollLeft}px`;
-  mirror.style.top = `${rect.top - field.scrollTop}px`;
+  mirror.style.left = `${rect.left - (scrolled ? field.scrollLeft : 0)}px`;
+  mirror.style.top = `${rect.top - (scrolled ? field.scrollTop : 0)}px`;
   // The box's text area: a scrollbar takes width from it, and the mirror has none.
   const borders =
     Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
@@ -526,7 +528,7 @@ function emptyBoxLine(
 ): { line: HatLine; mirror: HTMLElement } | null {
   const label = emptyBoxLabel(field, noHint);
   if (!label) return null;
-  const mirror = mirrorOf(field, label.text);
+  const mirror = mirrorOf(field, label.text, false);
   document.body.append(mirror);
   const rect = field.getBoundingClientRect();
   const piece: HatSegment = {

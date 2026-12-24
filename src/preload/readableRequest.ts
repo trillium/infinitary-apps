@@ -263,6 +263,11 @@ export const REQUEST_COPY = {
     fallback: "Could not save your words setting. Please try again.",
     prefix: "Could not save your words setting: ",
   },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:tool-activity:set": {
+    fallback: "Could not save the tool calls setting. Please try again.",
+    prefix: "Could not save the tool calls setting: ",
+  },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",
     prefix: "Could not save notifications: ",

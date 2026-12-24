@@ -7910,6 +7910,28 @@ settingsTakeOverQuit	name
 settingsTakeOverSay	name,when	
 settingsTakeOverSlept	name	
 settingsTakeOverTaking		
+settingsToolActivityIntro		
+settingsToolActivityOff		
+settingsToolActivityPageConnecting		
+settingsToolActivityPageCrew		
+settingsToolActivityPageCut		
+settingsToolActivityPageError		
+settingsToolActivityPageFirstMate		
+settingsToolActivityPageLive		
+settingsToolActivityPageNothing		
+settingsToolActivityPageOffline		
+settingsToolActivityPageOk		
+settingsToolActivityPagePictures		
+settingsToolActivityPagePolling		
+settingsToolActivityPageRan		
+settingsToolActivityPageRecent		
+settingsToolActivityPageReturned		
+settingsToolActivityPageTitle		
+settingsToolActivityPageWaiting		
+settingsToolActivityPageYou		
+settingsToolActivityTitle		
+settingsToolActivityToggle		
+settingsToolActivityWhere	port	
 settingsTwoHomes		
 settingsTwoHomesNamed	other	
 settingsTwoHomesStay	name	

@@ -1553,6 +1553,15 @@ export class SettingsStore {
     this.set("words-act-like-clicks", enabled);
   }
 
+  /** Whether tool calls and commands show on the live feed (docs/tool-activity.md): default on. */
+  getToolActivity(): boolean {
+    return this.get("tool-activity") !== false;
+  }
+
+  setToolActivity(enabled: boolean): void {
+    this.set("tool-activity", enabled);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

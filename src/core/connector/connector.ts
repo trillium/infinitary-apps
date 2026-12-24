@@ -17,6 +17,7 @@ import { type Said, said, saidList } from "@shared/i18n/said";
 import { CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
+import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
   type ConnectorHost,
   ConnectorTools,
@@ -537,7 +538,10 @@ export class Connector {
           const unavailable = this.unavailable(service);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           try {
-            const value = await this.tools.call(service, name, params.arguments);
+            // Each call shows on the live feed under the program's name (docs/tool-activity.md).
+            const value = await watchConnectorCall(service, name, params.arguments, () =>
+              this.tools.call(service, name, params.arguments),
+            );
             if (value instanceof PicturedAnswer)
               return reply(id, {
                 result: {

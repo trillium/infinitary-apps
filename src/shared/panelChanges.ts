@@ -172,6 +172,10 @@ export const PANEL_CHANGES = {
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
   ],
+  "tool-activity": [
+    "consent",
+    "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's",
+  ],
   "window-wash": true,
   "window-size": true,
   "crew-model-names": true,

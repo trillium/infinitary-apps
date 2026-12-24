@@ -7916,6 +7916,28 @@ public enum PhoneMessages {
     public static func `settingsTakeOverSay`(`name`: String, `when`: String) -> String { PhoneWords.format("settingsTakeOverSay", [`name`, `when`]) }
     public static func `settingsTakeOverSlept`(`name`: String) -> String { PhoneWords.format("settingsTakeOverSlept", [`name`]) }
     public static func `settingsTakeOverTaking`() -> String { PhoneWords.format("settingsTakeOverTaking", []) }
+    public static func `settingsToolActivityIntro`() -> String { PhoneWords.format("settingsToolActivityIntro", []) }
+    public static func `settingsToolActivityOff`() -> String { PhoneWords.format("settingsToolActivityOff", []) }
+    public static func `settingsToolActivityPageConnecting`() -> String { PhoneWords.format("settingsToolActivityPageConnecting", []) }
+    public static func `settingsToolActivityPageCrew`() -> String { PhoneWords.format("settingsToolActivityPageCrew", []) }
+    public static func `settingsToolActivityPageCut`() -> String { PhoneWords.format("settingsToolActivityPageCut", []) }
+    public static func `settingsToolActivityPageError`() -> String { PhoneWords.format("settingsToolActivityPageError", []) }
+    public static func `settingsToolActivityPageFirstMate`() -> String { PhoneWords.format("settingsToolActivityPageFirstMate", []) }
+    public static func `settingsToolActivityPageLive`() -> String { PhoneWords.format("settingsToolActivityPageLive", []) }
+    public static func `settingsToolActivityPageNothing`() -> String { PhoneWords.format("settingsToolActivityPageNothing", []) }
+    public static func `settingsToolActivityPageOffline`() -> String { PhoneWords.format("settingsToolActivityPageOffline", []) }
+    public static func `settingsToolActivityPageOk`() -> String { PhoneWords.format("settingsToolActivityPageOk", []) }
+    public static func `settingsToolActivityPagePictures`() -> String { PhoneWords.format("settingsToolActivityPagePictures", []) }
+    public static func `settingsToolActivityPagePolling`() -> String { PhoneWords.format("settingsToolActivityPagePolling", []) }
+    public static func `settingsToolActivityPageRan`() -> String { PhoneWords.format("settingsToolActivityPageRan", []) }
+    public static func `settingsToolActivityPageRecent`() -> String { PhoneWords.format("settingsToolActivityPageRecent", []) }
+    public static func `settingsToolActivityPageReturned`() -> String { PhoneWords.format("settingsToolActivityPageReturned", []) }
+    public static func `settingsToolActivityPageTitle`() -> String { PhoneWords.format("settingsToolActivityPageTitle", []) }
+    public static func `settingsToolActivityPageWaiting`() -> String { PhoneWords.format("settingsToolActivityPageWaiting", []) }
+    public static func `settingsToolActivityPageYou`() -> String { PhoneWords.format("settingsToolActivityPageYou", []) }
+    public static func `settingsToolActivityTitle`() -> String { PhoneWords.format("settingsToolActivityTitle", []) }
+    public static func `settingsToolActivityToggle`() -> String { PhoneWords.format("settingsToolActivityToggle", []) }
+    public static func `settingsToolActivityWhere`(`port`: String) -> String { PhoneWords.format("settingsToolActivityWhere", [`port`]) }
     public static func `settingsTwoHomes`() -> String { PhoneWords.format("settingsTwoHomes", []) }
     public static func `settingsTwoHomesNamed`(`other`: String) -> String { PhoneWords.format("settingsTwoHomesNamed", [`other`]) }
     public static func `settingsTwoHomesStay`(`name`: String) -> String { PhoneWords.format("settingsTwoHomesStay", [`name`]) }
@@ -17130,6 +17152,28 @@ extension PhoneWords {
         "settingsTakeOverSay": ["name", "when"],
         "settingsTakeOverSlept": ["name"],
         "settingsTakeOverTaking": [],
+        "settingsToolActivityIntro": [],
+        "settingsToolActivityOff": [],
+        "settingsToolActivityPageConnecting": [],
+        "settingsToolActivityPageCrew": [],
+        "settingsToolActivityPageCut": [],
+        "settingsToolActivityPageError": [],
+        "settingsToolActivityPageFirstMate": [],
+        "settingsToolActivityPageLive": [],
+        "settingsToolActivityPageNothing": [],
+        "settingsToolActivityPageOffline": [],
+        "settingsToolActivityPageOk": [],
+        "settingsToolActivityPagePictures": [],
+        "settingsToolActivityPagePolling": [],
+        "settingsToolActivityPageRan": [],
+        "settingsToolActivityPageRecent": [],
+        "settingsToolActivityPageReturned": [],
+        "settingsToolActivityPageTitle": [],
+        "settingsToolActivityPageWaiting": [],
+        "settingsToolActivityPageYou": [],
+        "settingsToolActivityTitle": [],
+        "settingsToolActivityToggle": [],
+        "settingsToolActivityWhere": ["port"],
         "settingsTwoHomes": [],
         "settingsTwoHomesNamed": ["other"],
         "settingsTwoHomesStay": ["name"],

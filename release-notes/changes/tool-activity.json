@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "tool-activity",
+      "kind": "feature",
+      "area": "devices",
+      "title": "Watch every tool call and Infinitary command live on a display",
+      "body": "Each tool call your first mate, your crew and connected programs make, and each Infinitary command, now shows on a live page with what ran and what came back, newest first. Open it on this computer or one of your own devices on your tailnet, or show it on a Sidecar display panel. Keys, tokens and passwords in a call are hidden. Settings → Integrations has a switch, Tool calls on a display, on by default.",
+      "picture": {
+        "dark": "tool-activity-dark.webp",
+        "light": "tool-activity-light.webp",
+        "alt": "The tool call page with its newest call large: the report tool, the task key that called it, ok, the line that ran with its arguments, and what came back"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

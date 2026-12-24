@@ -235684,6 +235684,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Taking over...`;
   }
+  function settingsToolActivityIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ţööļ çáļļ ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð çöññéçţéð þŕöĝŕáɱš ɱáķé, áñð éáçĥ çöɱɱáñð ŕûñ ţĥŕöûĝĥ Îñƒîñîţáŕý, šĥöŵš öñ á ļîṽé þáĝé ŵîţĥ ŵĥáţ ŕáñ áñð ŵĥáţ çáɱé ƀáçķ, ƒöŕ á šîðéçáŕ ðîšþļáý. Ţĥîš çöɱþûţéŕ áñð ýöûŕ öŵñ ðéṽîçéš öñ ýöûŕ ţáîļñéţ çáñ öþéñ îţ, áñð šéçŕéţš îñ îţ áŕé ĥîððéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.‬`;
+    }
+    return `Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.`;
+  }
+  function settingsToolActivityOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒ, ñöţĥîñĝ îš ķéþţ áñð ţĥé þáĝé ðöéš ñöţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off, nothing is kept and the page does not answer.‬`;
+    }
+    return `Off, nothing is kept and the page does not answer.`;
+  }
+  function settingsToolActivityPageConnecting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöññéçţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Connecting‬`;
+    }
+    return `Connecting`;
+  }
+  function settingsToolActivityPageCrew() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çŕéŵ ~~]`;
+      case "ar-XB":
+        return `‮crew‬`;
+    }
+    return `crew`;
+  }
+  function settingsToolActivityPageCut() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥáŕáçţéŕš ñöţ šĥöŵñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮characters not shown‬`;
+    }
+    return `characters not shown`;
+  }
+  function settingsToolActivityPageError() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮error‬`;
+    }
+    return `error`;
+  }
+  function settingsToolActivityPageFirstMate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮first mate‬`;
+    }
+    return `first mate`;
+  }
+  function settingsToolActivityPageLive() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîṽé ~~]`;
+      case "ar-XB":
+        return `‮Live‬`;
+    }
+    return `Live`;
+  }
+  function settingsToolActivityPageNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţĥîñĝ çáɱé ƀáçķ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing came back.‬`;
+    }
+    return `Nothing came back.`;
+  }
+  function settingsToolActivityPageOffline() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ ŕéáçĥéð; ţŕýîñĝ áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not reached; trying again‬`;
+    }
+    return `Not reached; trying again`;
+  }
+  function settingsToolActivityPageOk() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öķ ~]`;
+      case "ar-XB":
+        return `‮ok‬`;
+    }
+    return `ok`;
+  }
+  function settingsToolActivityPagePictures() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þîçţûŕéš ~~~]`;
+      case "ar-XB":
+        return `‮pictures‬`;
+    }
+    return `pictures`;
+  }
+  function settingsToolActivityPagePolling() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥéçķîñĝ éṽéŕý 2 šéçöñðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking every 2 seconds‬`;
+    }
+    return `Checking every 2 seconds`;
+  }
+  function settingsToolActivityPageRan() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáñ ~]`;
+      case "ar-XB":
+        return `‮Ran‬`;
+    }
+    return `Ran`;
+  }
+  function settingsToolActivityPageRecent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéçéñţ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Recent calls‬`;
+    }
+    return `Recent calls`;
+  }
+  function settingsToolActivityPageReturned() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéţûŕñéð ~~~]`;
+      case "ar-XB":
+        return `‮Returned‬`;
+    }
+    return `Returned`;
+  }
+  function settingsToolActivityPageTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls‬`;
+    }
+    return `Tool calls`;
+  }
+  function settingsToolActivityPageWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƒîŕšţ çáļļ. Éáçĥ Îñƒîñîţáŕý ţööļ çáļļ áñð çöɱɱáñð šĥöŵš ĥéŕé ŵĥéñ îţ éñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the first call. Each Infinitary tool call and command shows here when it ends.‬`;
+    }
+    return `Waiting for the first call. Each Infinitary tool call and command shows here when it ends.`;
+  }
+  function settingsToolActivityPageYou() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ~]`;
+      case "ar-XB":
+        return `‮you‬`;
+    }
+    return `you`;
+  }
+  function settingsToolActivityTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls on a display‬`;
+    }
+    return `Tool calls on a display`;
+  }
+  function settingsToolActivityToggle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show tool calls on a display‬`;
+    }
+    return `Show tool calls on a display`;
+  }
+  function settingsToolActivityWhere(input2) {
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé þáĝé îš /ļîṽé öñ þöŕţ ${port} öƒ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page is /live on port ‬${port}‮ of the first mate's computer.‬`;
+    }
+    return `The page is /live on port ${port} of the first mate's computer.`;
+  }
   function settingsTwoHomes() {
     switch (currentLanguage()) {
       case "ar":
@@ -287762,6 +287961,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTakeOverSay,
     settingsTakeOverSlept,
     settingsTakeOverTaking,
+    settingsToolActivityIntro,
+    settingsToolActivityOff,
+    settingsToolActivityPageConnecting,
+    settingsToolActivityPageCrew,
+    settingsToolActivityPageCut,
+    settingsToolActivityPageError,
+    settingsToolActivityPageFirstMate,
+    settingsToolActivityPageLive,
+    settingsToolActivityPageNothing,
+    settingsToolActivityPageOffline,
+    settingsToolActivityPageOk,
+    settingsToolActivityPagePictures,
+    settingsToolActivityPagePolling,
+    settingsToolActivityPageRan,
+    settingsToolActivityPageRecent,
+    settingsToolActivityPageReturned,
+    settingsToolActivityPageTitle,
+    settingsToolActivityPageWaiting,
+    settingsToolActivityPageYou,
+    settingsToolActivityTitle,
+    settingsToolActivityToggle,
+    settingsToolActivityWhere,
     settingsTwoHomes,
     settingsTwoHomesNamed,
     settingsTwoHomesStay,
@@ -295534,6 +295755,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTakeOverSay": ["name", "when"],
     "settingsTakeOverSlept": ["name"],
     "settingsTakeOverTaking": [],
+    "settingsToolActivityIntro": [],
+    "settingsToolActivityOff": [],
+    "settingsToolActivityPageConnecting": [],
+    "settingsToolActivityPageCrew": [],
+    "settingsToolActivityPageCut": [],
+    "settingsToolActivityPageError": [],
+    "settingsToolActivityPageFirstMate": [],
+    "settingsToolActivityPageLive": [],
+    "settingsToolActivityPageNothing": [],
+    "settingsToolActivityPageOffline": [],
+    "settingsToolActivityPageOk": [],
+    "settingsToolActivityPagePictures": [],
+    "settingsToolActivityPagePolling": [],
+    "settingsToolActivityPageRan": [],
+    "settingsToolActivityPageRecent": [],
+    "settingsToolActivityPageReturned": [],
+    "settingsToolActivityPageTitle": [],
+    "settingsToolActivityPageWaiting": [],
+    "settingsToolActivityPageYou": [],
+    "settingsToolActivityTitle": [],
+    "settingsToolActivityToggle": [],
+    "settingsToolActivityWhere": ["port"],
     "settingsTwoHomes": [],
     "settingsTwoHomesNamed": ["other"],
     "settingsTwoHomesStay": ["name"],
@@ -307404,6 +307647,10 @@ ${FRAME_KEYBOARD_SCRIPT}
     "words-act-like-clicks": [
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
+    ],
+    "tool-activity": [
+      "consent",
+      "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's"
     ],
     "window-wash": true,
     "window-size": true,

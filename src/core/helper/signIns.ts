@@ -415,6 +415,14 @@ export class SignInHost {
         void this.report();
         return { ok: true };
       }
+      case "inf:sign-ins:limit-reset": {
+        const [reset] = request as SignInOrderRequest<"inf:sign-ins:limit-reset">;
+        this.ownAccount(reset.accountId);
+        await this.options.accounts.endSpentHold?.(reset.accountId, reset.since);
+        // Before the answer: the home reads these rows once its order returns, and asks for none.
+        await this.report();
+        return { ok: true };
+      }
       case "inf:sign-ins:pin": {
         const [pin] = request as SignInOrderRequest<"inf:sign-ins:pin">;
         if (pin.accountId !== null) this.ownAccount(pin.accountId);

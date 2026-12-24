@@ -697,6 +697,21 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether a limit that reset early restarts the work it stopped (docs/quota.md, "A limit that resets early").
+  "inf:settings:early-reset:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:early-reset:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
   "inf:settings:words-act:get": {
     effect: "read",

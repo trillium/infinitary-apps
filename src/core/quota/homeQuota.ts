@@ -84,6 +84,12 @@ export type HomeQuota = {
   /** Each account refused for its limit while this run lasts (`OwnAllowance.refusedForLimit`). */
   refusedForLimit: () => LimitRefusal[];
   /**
+   * The login was read with room again on another account (`earlyResets`):
+   * the spent allowance held since `since` ends, with the readings its
+   * refused turn left, which say 0% until the reset that did not wait.
+   */
+  endSpentHold: (accountId: string, since: number) => void;
+  /**
    * Settings' Save or Remove of an allowance reader on one of this
    * computer's own accounts (docs/quota.md, "An allowance reader"): saved
    * on its registry row, and the allowance read with it at once.
@@ -470,7 +476,7 @@ export function startHomeQuota(options: {
   // and the meter never read two answers. Every other way a hold ends keeps
   // its own way with the readings: a reset ends them at their own reset, a
   // reading with more left ends them, credits serve past them, and another
-  // login forgets them.
+  // login or an early reset (`endSpentHold`) forgets them.
   const spentHeld = new Set(
     vault
       .list()
@@ -515,6 +521,11 @@ export function startHomeQuota(options: {
       });
     },
     refusedForLimit: () => allowance.refusedForLimit(),
+    endSpentHold: (accountId, since) => {
+      if (!vault.endSpentHold(accountId, since)) return;
+      pushedQuota.forget(accountId);
+      void quota.refresh("pushed");
+    },
     setAllowanceReader: async (accountId, command) => {
       vault.setAllowanceReader(accountId, command ?? undefined);
       allowance.forget(accountId);

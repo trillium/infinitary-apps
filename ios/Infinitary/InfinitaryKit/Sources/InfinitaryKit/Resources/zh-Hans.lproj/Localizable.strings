@@ -3417,6 +3417,7 @@
 "panelChangeDeviceRename" = "重命名设备";
 "panelChangeDeviceTryAgain" = "重试电脑";
 "panelChangeDictation" = "听写";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "大副的账号";
 "panelChangeFirstmateModel" = "大副的模型";
@@ -6084,6 +6085,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "它的工作暂时无法开始：%1$@ 上之前的一次移除还没有完成。";
 "settingsDevicesWorkStarting" = "%1$@ 上的工作正在启动。";
 "settingsDevicesWorksOnce" = "仅可使用一次 · 剩余 %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "你的大副";
 "settingsFirstMatesListedAsWork" = "%1$@ 将这台电脑列为运行工作的电脑，但这里没有运行任何工作";
 "settingsFirstMatesRunsWork" = "这台电脑为它接工作";

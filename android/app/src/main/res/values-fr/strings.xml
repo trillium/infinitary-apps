@@ -4064,6 +4064,7 @@
     <string name="panelChangeDeviceRename">Renommer un appareil</string>
     <string name="panelChangeDeviceTryAgain">Réessayer un ordinateur</string>
     <string name="panelChangeDictation">Dictée</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Le compte du second</string>
     <string name="panelChangeFirstmateModel">Le modèle du second</string>
@@ -7225,6 +7226,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Son travail ne peut pas encore démarrer : un retrait précédent sur %1$s n’est pas terminé.</string>
     <string name="settingsDevicesWorkStarting">Son travail sur %1$s démarre.</string>
     <string name="settingsDevicesWorksOnce">fonctionne une fois · reste %1$s</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">Vos seconds</string>
     <string name="settingsFirstMatesListedAsWork">%1$s indique que cet ordinateur exécute du travail ; aucun ne tourne ici</string>
     <string name="settingsFirstMatesRunsWork">Cet ordinateur prend du travail pour lui</string>

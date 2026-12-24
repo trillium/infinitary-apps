@@ -3417,6 +3417,7 @@
 "panelChangeDeviceRename" = "Rename a device";
 "panelChangeDeviceTryAgain" = "Try a computer again";
 "panelChangeDictation" = "Dictation";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "The first mate's account";
 "panelChangeFirstmateModel" = "The first mate's model";
@@ -6084,6 +6085,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "Its work cannot start yet: an earlier removal on %1$@ has not finished.";
 "settingsDevicesWorkStarting" = "Its work on %1$@ is starting.";
 "settingsDevicesWorksOnce" = "works once · %1$@ left";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Your first mates";
 "settingsFirstMatesListedAsWork" = "%1$@ lists this computer as one that runs work; none runs here";
 "settingsFirstMatesRunsWork" = "This computer takes work for it";

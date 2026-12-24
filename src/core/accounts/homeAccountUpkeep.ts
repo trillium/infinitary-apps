@@ -10,6 +10,7 @@ import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { Flagship } from "../orchestrator/flagship";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import { accountKey, accountOnKey } from "../placed/placedAccounts";
+import { earlyResets } from "../quota/earlyReset";
 import type { startHomeCredits } from "../quota/homeCredits";
 import type { QuotaService } from "../quota/quotaService";
 import type { HomeRouting } from "../routing/homeRouting";
@@ -76,7 +77,7 @@ export function startHomeAccountUpkeep({
   reconcileFirstRun: () => void;
   step: StepRunner;
   selectors: HomeRouting["selectors"];
-  settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd">;
+  settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd" | "getEarlyReset">;
   /** The home's setup-token folder adoption; absent where it adopts none (`installedTokenFolder`). */
   adoptTokens?: () => Promise<void>;
 }) {
@@ -114,6 +115,14 @@ export function startHomeAccountUpkeep({
       providerName: (providerId) => flagship.providerNameOf(providerId),
       note: (text) => broadcastEvent({ type: "firstmate_note", text }),
     });
+  // A limit a newer reading shows has reset ends its hold, on whichever
+  // computer holds it (docs/quota.md, "A limit that resets early").
+  const early = earlyResets({
+    computers: { ids: () => deviceSignIns.deviceIds(), at: (id) => computerPort.at(id) },
+    on: () => settings.getEarlyReset(),
+    now: ticker.now,
+    log: (line) => console.warn(`[quota] ${line}`),
+  });
   homeDevices.attachSignIns(
     computerReported({
       lastSaid: (deviceId) => deviceSignIns.lastSaid(deviceId),
@@ -127,6 +136,7 @@ export function startHomeAccountUpkeep({
       syncCards: () => {
         syncClaudeCards();
         syncSignInAgain();
+        void early.read();
       },
       sweepGates: (now) => supervisor.watch.sweepGates(now),
       modelNews: reconcileActivation,
@@ -159,6 +169,7 @@ export function startHomeAccountUpkeep({
         // A refresh may clear a quota-reset gate (R1).
         void supervisor.watch.sweepGates(ticker.now());
         void reconcileActivation();
+        void early.read();
       };
       void reconcileActivation();
       // The token files the start left: new ones, and those with an unread login. Never awaited.

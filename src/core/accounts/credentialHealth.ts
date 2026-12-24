@@ -1,3 +1,4 @@
+import type { AccountView } from "@shared/accounts";
 import type { ClaudeAccessSource, ClaudeGatewaySource } from "@shared/claudeAccess";
 import { isClientIssueReason } from "@shared/claudeClient";
 
@@ -62,7 +63,12 @@ export type CredentialHealth = {
   /** Access-token expiry in ms, when the backend can observe it. */
   expiresAt?: number;
   authType?: "oauth" | "api_key";
-  identity?: { label?: string; plan?: string; organization?: string };
+  identity?: {
+    label?: string;
+    plan?: string;
+    organization?: string;
+    loginIds?: AccountView["loginIds"];
+  };
   /**
    * Where a Claude account's access comes from when it is not a
    * subscription sign-in: a token command an organization or the person set

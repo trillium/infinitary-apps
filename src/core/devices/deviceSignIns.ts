@@ -1084,6 +1084,24 @@ export class DeviceSignIns {
     return { ok: true };
   }
 
+  /**
+   * Ends a spent allowance held on one of that computer's own accounts
+   * since `since`, which another reading of its login shows has reset
+   * (`early-limit-reset.md`); the caller asks first whether it takes this.
+   * That computer reports its rows before it answers. Asking for them again
+   * here would race the work this starts there: an answer written before
+   * that work is refused anew, heard after the report of the refusal, reads
+   * as that hold's end.
+   */
+  async endSpentHold(deviceId: string, accountId: string, since: number): Promise<void> {
+    const who = this.who(deviceId);
+    try {
+      await this.options.work.ask(deviceId, "inf:sign-ins:limit-reset", [{ accountId, since }]);
+    } catch (error) {
+      throw reachable(error, who);
+    }
+  }
+
   /** Whether that computer takes `inf:sign-ins:use-on` (`account-use-on.md`). */
   takesUseOn(deviceId: string): boolean {
     return listsChange(this.options.work.version(deviceId)?.changes, ACCOUNT_USE_ON);

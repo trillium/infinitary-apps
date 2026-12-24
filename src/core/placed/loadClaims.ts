@@ -63,7 +63,7 @@ export type LoadClaim = {
  * wrapper answers by asking again (INF-3192). It grants nothing.
  */
 export type LoadClaimAnswer =
-  | (LoadRun & { large?: LoadLarge })
+  | (LoadRun & { large?: LoadLarge; switching?: boolean })
   | { id?: undefined; state: "waiting"; ahead: number; reason: "unavailable" };
 /**
  * A waiting run whose ask is more than half of what this computer gives one
@@ -112,6 +112,8 @@ export type LoadClaimHost = {
   empty: () => LoadDemand | undefined;
   /** Whether this computer's System resource scheduler is on (`LoadLine` option `scheduler`). */
   scheduled: () => boolean;
+  /** Whether an app switch keeps every waiting run from starting (`SwitchHold`). */
+  switching: () => boolean;
   jobs: () => LoadJobs | undefined;
   keptPlace: (
     taskId: string,
@@ -475,6 +477,8 @@ export class LoadClaims {
 
   /** A waiting run's answer, with the empty computer's room when its ask is over half of it. */
   private told(answer: LoadClaimAnswer): LoadClaimAnswer {
+    if (answer.id && answer.state === "waiting" && this.host.switching())
+      return { ...answer, switching: true };
     const empty = this.host.scheduled() ? this.host.empty() : undefined;
     if (!answer.id || answer.state !== "waiting" || !empty) return answer;
     const large: LoadLarge = {

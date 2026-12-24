@@ -82,6 +82,7 @@ import { processRoots } from "./processRoots";
 import { emptyCapacity, pressureBlocksAdmission, resourceCapacity } from "./resourceCapacity";
 import type { CpuWindow, ProcessWindow } from "./resourceSampler";
 import { heldGroups, RunStretches } from "./runStretches";
+import { SWITCH_WHY, SwitchHold } from "./fork_switchHold";
 import { windowsJobs } from "./windowsProcesses";
 
 export { PASSING_WINDOW_MS } from "./loadFront";
@@ -326,6 +327,7 @@ export class LoadLine {
   private readonly places: LoadPlaces;
   private readonly runCalls: LoadRunCalls;
   private readonly claims: LoadClaims;
+  private readonly appSwitch: SwitchHold;
 
   constructor(
     private readonly options: {
@@ -412,6 +414,7 @@ export class LoadLine {
   ) {
     const folder = dirname(options.stateFile);
     this.journalLog = new LoadJournal(options.journalFile ?? join(folder, JOURNAL_FILE));
+    this.appSwitch = new SwitchHold(folder, () => this.wallNow());
     try {
       this.held = savedHolds(options.stateFile);
     } catch (error) {
@@ -479,6 +482,7 @@ export class LoadLine {
       most: () => this.most(),
       empty: () => this.empty(),
       scheduled: () => this.scheduled(),
+      switching: () => this.appSwitch.on(),
       jobs: () => this.jobs(),
       keptPlace: (taskId, demand) => this.keptPlace(taskId, demand),
       levelOf: (taskId) => this.levelOf(taskId),
@@ -1056,6 +1060,7 @@ export class LoadLine {
     const overridden = oncePerTask((taskId) => this.options.overridden?.(taskId) === true);
     // Off, the line compares nothing: no capacity, pressure, disk or too-big check.
     const off = !this.scheduled();
+    const switching = this.appSwitch.on();
     const most = off ? undefined : this.most();
     if (most !== undefined) {
       // Saved before refusals existed, or claimed without a fresh reading: it can never start.
@@ -1149,6 +1154,13 @@ export class LoadLine {
     // Lowest rank first, then least held, then in the order they joined; a running run is never in this order.
     for (const held of order) {
       const level = levels.get(held.taskId) ?? NORMAL_LEVEL;
+      if (switching && !overridden(held.taskId)) {
+        const { taskId, id: hold, demand } = held;
+        if (blocked === undefined && this.blocked !== `${hold}:switch`)
+          entries.push({ event: "blocked", taskId, hold, demand, running, why: SWITCH_WHY });
+        blocked ??= `${hold}:switch`;
+        continue;
+      }
       // No disk pass ran because the scheduler is off: each waiting run starts in this order.
       if (!disk) {
         entries.push({
@@ -1262,6 +1274,7 @@ export class LoadLine {
     this.diskHeld = diskHeld;
     this.room = room;
     for (const entry of entries) this.journal(entry);
+    this.appSwitch.answer(this.held);
   }
 
   /**

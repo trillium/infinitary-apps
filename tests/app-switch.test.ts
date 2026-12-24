@@ -6,7 +6,6 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
-  realpathSync,
   renameSync,
   rmSync,
   statSync,
@@ -15,10 +14,36 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { BackgroundContext } from "../src/core/helper/background.ts";
 import { retireStrays, writeInstalled } from "../src/core/helper/background.ts";
-import { scratchDir } from "./helpers/scratchDirs.ts";
+import {
+  addAnswers,
+  appSwitchScript,
+  appSwitchStandIns,
+  bundlesIn,
+  factsFile,
+  killFrom,
+  launchctl,
+  makeBundle,
+  marker,
+  onMac,
+  options,
+  psFrom,
+  RUN,
+  readResult,
+  ready,
+  recordRun,
+  run,
+  sh,
+  startV1,
+  stub,
+  tools,
+  treeDigest,
+  until,
+  type World,
+  world,
+} from "./helpers/fork_appSwitchWorld.ts";
 
 // Intent (FORK-168, direction d:fork-always-sign-and-install revision 4): scripts/app-switch.sh
 // installs v2 whole beside the running v1 (in a side folder, because the app's own start-up
@@ -29,352 +54,7 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // and open, and a scratch HOME: never the real agents, bundles or data folder.
 
 vi.setConfig({ testTimeout: 60_000 });
-
-const script = resolve("scripts/app-switch.sh");
-const onMac = process.platform === "darwin";
-
-const STUB_C = `
-#include <stdio.h>
-#include <stdlib.h>
-#include <signal.h>
-#include <unistd.h>
-int main(int c, char **v) {
-  char p[4096];
-  snprintf(p, sizeof p, "%s.log", v[0]);
-  FILE *f = fopen(p, "a");
-  if (f) { fprintf(f, "start pid=%d args=", getpid()); for (int i = 1; i < c; i++) fprintf(f, "%s ", v[i]); fprintf(f, "\\n"); fclose(f); }
-  snprintf(p, sizeof p, "%s.ignore-term", v[0]);
-  if (access(p, F_OK) == 0) signal(SIGTERM, SIG_IGN);
-  const char *child = getenv("STUB_CHILD");
-  if (child) system(child);
-  for (;;) pause();
-}
-`;
-
-// Intent (FORK-874): the cases pass on a Mac whose tests run under a launchd daemon. The stand-in
-// launchctl's jobs and the stand-in open's window start as plain background processes, never
-// through nohup: in a daemon's session launchd can refuse nohup's detach ("Session adoption is only
-// allowed in user domains"), and nohup then says "can't detach from console" and exits 127 without
-// starting its program, so the switch cases that wait for v1's agents time out at ready().
-const FAKE_LAUNCHCTL = `#!/bin/bash
-# A launchctl for rehearsal: jobs are plain background processes recorded under ./state.
-S="$(dirname "$0")/state"
-mkdir -p "$S"
-# macOS 15 writes plutil's missing-key error to standard output, which would never end the loop below.
-get() { local v; if v="$(plutil -extract "$2" raw -o - "$1" 2>/dev/null)"; then printf '%s\\n' "$v"; fi; }
-case "$1" in
-  print)
-    label="\${2##*/}"
-    [[ -f "$S/$label.plist" ]] || exit 113
-    plist="$(cat "$S/$label.plist")"
-    printf 'gui/501/%s = {\\n\\tpath = %s\\n\\tprogram = %s\\n\\tstate = running\\n}\\n' "$label" "$plist" "$(get "$plist" ProgramArguments.0)"
-    ;;
-  bootout)
-    label="\${2##*/}"
-    [[ -f "$S/$label.plist" ]] || exit 113
-    pid="$(cat "$S/$label.pid" 2>/dev/null || true)"
-    [[ -z "$pid" ]] || kill -TERM "$pid" 2>/dev/null || true
-    rm -f "$S/$label.plist" "$S/$label.pid"
-    ;;
-  bootstrap)
-    plist="$3"
-    label="$(get "$plist" Label)"
-    [[ ! -f "$S/$label.plist" ]] || exit 5
-    args=()
-    i=0
-    while v="$(get "$plist" "ProgramArguments.$i")"; [[ -n "$v" ]]; do args+=("$v"); i=$((i + 1)); done
-    out="$(get "$plist" StandardOutPath)"
-    [[ -n "$out" ]] || out=/dev/null
-    envs=()
-    for k in PATH HOME STUB_CHILD; do e="$(get "$plist" "EnvironmentVariables.$k")"; [[ -z "$e" ]] || envs+=("$k=$e"); done
-    echo "$plist" >"$S/$label.plist"
-    env "\${envs[@]}" "\${args[@]}" >>"$out" 2>&1 </dev/null &
-    echo $! >"$S/$label.pid"
-    ;;
-  *) exit 1 ;;
-esac
-`;
-
-const FAKE_OPEN = `#!/bin/bash
-"$1/Contents/MacOS/Infinitary" >/dev/null 2>&1 </dev/null &
-`;
-
-const FAKE_CODESIGN = `#!/bin/bash
-b="\${@: -1}"
-[[ ! -e "$b/Contents/FAIL_CODESIGN" ]]
-`;
-
-const FAKE_IDENTITY = `#!/bin/bash
-[[ ! -e "$1/Contents/FAIL_IDENTITY" ]]
-`;
-
-let tools = "";
-let stub = "";
-
-beforeAll(() => {
-  if (!onMac) return;
-  tools = scratchDir("app-switch-tools-");
-  const c = join(tools, "stub.c");
-  writeFileSync(c, STUB_C);
-  stub = join(tools, "stub");
-  execFileSync("cc", ["-o", stub, c]);
-  for (const [name, body] of [
-    ["launchctl", FAKE_LAUNCHCTL],
-    ["open", FAKE_OPEN],
-    ["codesign", FAKE_CODESIGN],
-    ["identity", FAKE_IDENTITY],
-  ] as const) {
-    writeFileSync(join(tools, name), body);
-    chmodSync(join(tools, name), 0o755);
-  }
-});
-
-type World = { root: string; apps: string; side: string; data: string; home: string };
-const worlds: World[] = [];
-
-function plistXml(entries: Record<string, string>) {
-  const body = Object.entries(entries)
-    .map(([k, v]) => `<key>${k}</key><string>${v}</string>`)
-    .join("");
-  return `<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict>${body}</dict></plist>`;
-}
-
-type BundleOptions = {
-  build?: string;
-  helperBuild?: string;
-  frameworks?: boolean;
-  helpers?: number;
-  commit?: string;
-};
-
-/** A complete stand-in bundle: Info.plist, main executable, Electron Framework, four helpers. */
-function makeBundle(path: string, version: string, options: BundleOptions = {}) {
-  const build = options.build ?? "0.8.17";
-  mkdirSync(join(path, "Contents/MacOS"), { recursive: true });
-  mkdirSync(join(path, "Contents/Resources"), { recursive: true });
-  writeFileSync(
-    join(path, "Contents/Info.plist"),
-    plistXml({
-      CFBundleExecutable: "Infinitary",
-      CFBundleShortVersionString: build,
-      CFBundleVersion: build,
-    }),
-  );
-  copyFileSync(stub, join(path, "Contents/MacOS/Infinitary"));
-  chmodSync(join(path, "Contents/MacOS/Infinitary"), 0o755);
-  writeFileSync(
-    join(path, "Contents/Resources/self-map.json"),
-    JSON.stringify({ version, commit: options.commit ?? "a".repeat(40) }),
-  );
-  writeFileSync(join(path, "Contents/Resources/marker"), version);
-  if (options.frameworks !== false) {
-    const fw = join(path, "Contents/Frameworks/Electron Framework.framework");
-    mkdirSync(join(fw, "Resources"), { recursive: true });
-    writeFileSync(join(fw, "Electron Framework"), "binary");
-    chmodSync(join(fw, "Electron Framework"), 0o755);
-    writeFileSync(join(fw, "Resources/Info.plist"), plistXml({ CFBundleVersion: "43.8.13" }));
-  }
-  const names = [
-    "Infinitary Helper",
-    "Infinitary Helper (GPU)",
-    "Infinitary Helper (Plugin)",
-    "Infinitary Helper (Renderer)",
-  ];
-  for (const name of names.slice(0, options.helpers ?? 4)) {
-    const helper = join(path, "Contents/Frameworks", `${name}.app`);
-    mkdirSync(join(helper, "Contents/MacOS"), { recursive: true });
-    writeFileSync(
-      join(helper, "Contents/Info.plist"),
-      plistXml({ CFBundleExecutable: name, CFBundleVersion: options.helperBuild ?? build }),
-    );
-    writeFileSync(join(helper, "Contents/MacOS", name), "helper");
-    chmodSync(join(helper, "Contents/MacOS", name), 0o755);
-  }
-}
-
-function world(v1Version = "0.8.16-fork.3"): World {
-  const root = realpathSync(scratchDir("app-switch-world-"));
-  const w = {
-    root,
-    apps: join(root, "work/app"),
-    side: join(root, "work/app-side"),
-    data: join(root, "data"),
-    home: join(root, "home"),
-  };
-  mkdirSync(w.apps, { recursive: true });
-  mkdirSync(w.side, { recursive: true });
-  mkdirSync(w.data, { recursive: true });
-  mkdirSync(w.home, { recursive: true });
-  makeBundle(join(w.apps, "Infinitary.app"), v1Version, { build: "0.8.16" });
-  // Each world keeps its own jobs: the stand-in launchctl records them beside itself.
-  mkdirSync(join(root, "bin"));
-  copyFileSync(join(tools, "launchctl"), join(root, "bin/launchctl"));
-  chmodSync(join(root, "bin/launchctl"), 0o755);
-  worlds.push(w);
-  return w;
-}
-
-const RUN = "test.infinitary.appswitch.run";
-const WORK = "test.infinitary.appswitch.work";
-
-function plistFor(w: World, label: string, args: string[]) {
-  const file = join(w.root, `${label}.plist`);
-  const program = join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary");
-  writeFileSync(
-    file,
-    `<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>Label</key><string>${label}</string><key>RunAtLoad</key><true/><key>ProgramArguments</key><array><string>${program}</string>${args.map((a) => `<string>${a}</string>`).join("")}</array></dict></plist>`,
-  );
-  return file;
-}
-
-const launchctl = (w: World) => join(w.root, "bin/launchctl");
-
-/**
- * Vitest's own limit cannot interrupt a synchronous child: without one here, a stuck script holds
- * this worker, and every file queued behind it, until the whole job's limit.
- */
-function run(command: string, args: string[], env?: NodeJS.ProcessEnv) {
-  const r = spawnSync(command, args, {
-    encoding: "utf8",
-    env,
-    timeout: 45_000,
-    killSignal: "SIGKILL",
-  });
-  if (r.error) throw r.error;
-  return r;
-}
-
-/** v1 running as it does on the home: the run and work agents loaded, the window open. */
-function startV1(w: World, options: { window?: boolean } = {}) {
-  for (const [label, args] of [
-    [RUN, ["run"]],
-    [WORK, ["work", "run"]],
-  ] as const) {
-    const r = run(launchctl(w), ["bootstrap", "gui/501", plistFor(w, label, [...args])]);
-    expect(r.status, r.stderr).toBe(0);
-  }
-  if (options.window !== false)
-    spawn(join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary"), [], {
-      detached: true,
-      stdio: "ignore",
-    }).unref();
-}
-
-function psFrom(dir: string): string[] {
-  const out = spawnSync("ps", ["-axo", "pid=,command="], { encoding: "utf8" }).stdout.split("\n");
-  return out.map((l) => l.trim()).filter((l) => l.includes(`${dir}/`) && !l.includes("ps -axo"));
-}
-
-/** Waits until v1's stand-ins have each written their start line, so a later digest is steady. */
-async function ready(w: World, starts: number) {
-  const log = join(w.apps, "Infinitary.app/Contents/MacOS/Infinitary.log");
-  await until(
-    () => existsSync(log) && readFileSync(log, "utf8").split("\n").filter(Boolean).length >= starts,
-  );
-}
-
-async function until(check: () => boolean, ms = 20_000) {
-  const limit = Date.now() + ms;
-  while (!check()) {
-    if (Date.now() > limit) throw new Error("timed out waiting");
-    await new Promise((r) => setTimeout(r, 100));
-  }
-}
-
-function killFrom(dir: string) {
-  for (const line of psFrom(dir)) {
-    const pid = Number(line.split(/\s+/)[0]);
-    try {
-      process.kill(pid, "SIGKILL");
-    } catch {}
-  }
-}
-
-afterEach(() => {
-  for (const w of worlds.splice(0)) killFrom(w.root);
-});
-
-function options(w: World, extra: string[] = []) {
-  return [
-    "--app-dir",
-    w.apps,
-    "--side-dir",
-    w.side,
-    "--data-dir",
-    w.data,
-    "--run-label",
-    RUN,
-    "--work-label",
-    WORK,
-    "--launchctl",
-    launchctl(w),
-    "--open",
-    join(tools, "open"),
-    "--codesign",
-    join(tools, "codesign"),
-    "--verify-codesign",
-    join(tools, "identity"),
-    "--answer-timeout",
-    "6",
-    "--probe-interval",
-    "0.2",
-    "--quit-timeout",
-    "3",
-    "--stop-timeout",
-    "10",
-    "--min-gap",
-    "0",
-    ...extra,
-  ];
-}
-
-const factsFile = (verdict: string, sentence: string) => {
-  const path = join(tools, `facts-${verdict}.sh`);
-  writeFileSync(
-    path,
-    `#!/bin/bash\nprintf '%s\\n' '{"verdict":"${verdict}","sentence":"${sentence}","target":{}}'\n`,
-  );
-  chmodSync(path, 0o755);
-  return path;
-};
-
-function sh(w: World, args: string[], env: NodeJS.ProcessEnv = {}) {
-  return run("bash", [script, ...args], { ...process.env, HOME: w.home, ...env });
-}
-
-/** Content hash of a tree, so "never written into" is read, not assumed. */
-function treeDigest(dir: string): string {
-  const out = execFileSync(
-    "bash",
-    ["-c", `cd "$1" && find . -type f -print0 | sort -z | xargs -0 shasum | shasum`, "_", dir],
-    { encoding: "utf8" },
-  );
-  return out.trim();
-}
-
-const marker = (bundle: string) => readFileSync(join(bundle, "Contents/Resources/marker"), "utf8");
-const bundlesIn = (apps: string) =>
-  readdirSync(apps)
-    .filter((n) => !n.startsWith(".") || n === ".switch")
-    .sort();
-
-function addAnswers(bundle: string) {
-  writeFileSync(join(bundle, "Contents/Resources/answers"), "");
-}
-
-/** A finished run's record in the layout the script writes, one field a line. */
-function recordRun(w: World, name: string, fields: Record<string, string>) {
-  const dir = join(w.apps, ".switch", name);
-  mkdirSync(dir, { recursive: true });
-  const record = { ...fields, log: join(dir, "switch.log") };
-  writeFileSync(join(dir, "result.json"), `${JSON.stringify(record, null, 2)}\n`);
-  return dir;
-}
-
-function readResult(dir: string) {
-  const last = join(dir, ".switch/last/result.json");
-  return JSON.parse(readFileSync(last, "utf8")) as Record<string, string | boolean>;
-}
+appSwitchStandIns();
 
 describe.skipIf(!onMac)("scripts/app-switch.sh install and verify", () => {
   it("installs v2 whole beside v1 under its own name and never writes into Infinitary.app", () => {
@@ -569,7 +249,7 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
     const v1 = join(w.apps, "Infinitary.app");
     await ready(w, 2);
     const out = join(w.root, "tree.out");
-    const args = [script, "switch", v2, ...options(w, [...probe, ...facts()])]
+    const args = [appSwitchScript, "switch", v2, ...options(w, [...probe, ...facts()])]
       .map((a) => `'${a}'`)
       .join(" ");
     // A shell started by the app's own run agent: its ancestor is the bundle's executable.
@@ -1036,11 +716,15 @@ describe.skipIf(!onMac)("scripts/app-switch.sh switch", () => {
       const rehearsal = options(w, [...probe, ...facts()]);
 
       // fork.3 never answers, so the switch is still waiting for it, past its rename, when it is killed.
-      spawn("bash", [script, "switch", fork3, ...how, ...rehearsal, "--answer-timeout", "50"], {
-        detached: true,
-        stdio: "ignore",
-        env: { ...process.env, HOME: w.home },
-      }).unref();
+      spawn(
+        "bash",
+        [appSwitchScript, "switch", fork3, ...how, ...rehearsal, "--answer-timeout", "50"],
+        {
+          detached: true,
+          stdio: "ignore",
+          env: { ...process.env, HOME: w.home },
+        },
+      ).unref();
       await until(() => psFrom(live).length === 2 && marker(live) === "0.8.18-fork.3");
       const lock = join(w.apps, ".switch/lock/pid");
       const pid = Number(readFileSync(lock, "utf8"));

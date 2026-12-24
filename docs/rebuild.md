@@ -78,8 +78,8 @@ The kept bundles live in a side folder, `app-side` beside the app folder, never 
 scripts/app-switch.sh install <bundle.app>
 scripts/app-switch.sh verify <bundle.app>
 scripts/app-switch.sh facts <bundle.app>
-scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--min-gap <duration>] [--force] [--wait-hold]
-scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--wait-hold]
+scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <seconds>] [--hold-runs <duration>] [--min-gap <duration>] [--force] [--wait-hold]
+scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--hold-runs <duration>] [--wait-hold]
 scripts/app-switch.sh status
 scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
@@ -135,10 +135,11 @@ The verdict is one of:
    A load run outlives the agents' stop, so a switch during one would only time out at the next step.
    It stops nothing and ends `refused`, exit status 2, with a reason that names their pids and `--wait-idle`.
    With `--wait-idle <seconds>` it first waits up to that long for them to end, and is refused the same way if one still runs.
+   Meanwhile it asks the load line to start no new run ("Holding new load runs back" below), and a run that only waits in line no longer counts.
 4. It quits the window (`SIGTERM`, which the app turns into its normal quit), `launchctl bootout`s the run and work agents, remembering each one's plist, and waits until no process has a command line starting inside the running bundle.
    A window that will not quit within the quit timeout, or a process that outlives the stop timeout, stops the switch before any rename and puts back what it stopped in the order below: the agents first, then, once v1 answers, the window if it had quit.
 5. When the verdict is `changes`, it first copies `firstmate.db` with its write-ahead log, the `knowledge` folder and `saved-data-format.json` into `data-backup` in the switch's run folder, with everything stopped and before any rename, as a clone where the volume allows; a copy that fails stops the switch before any rename and puts back what it stopped the same way.
-   `result.json` names the copy in `dataBackup`; restoring it is the person's step, and the script never writes to the data folder.
+   `result.json` names the copy in `dataBackup`; restoring it is the person's step, and in the data folder the script writes only its ask to the load line ("Holding new load runs back" below).
    It renames `Infinitary.app` to `Infinitary-<its version>.app` in the side folder and the new bundle to `Infinitary.app`, undoing the first rename if the second fails.
 6. It starts the agents again (`launchctl bootstrap` of the same plists, which name `Infinitary.app`, so they now run v2) and waits for v2 to answer: `Infinitary.app/Contents/MacOS/Infinitary status --json` reporting `"running":true` twice in a row, within `--answer-timeout` (120 seconds).
 7. Only once v2 answers does it reopen the window, and only if the window was open: a window opened while the run agent still starts takes over the home and leaves the run agent unloaded.
@@ -157,6 +158,19 @@ A run whose folder has a `switch.log` and no `result.json` was cut off, perhaps 
 When such a run is newer than the one `rollback` would undo, or no run is recorded, `rollback` refuses with exit status 1, names the run's folder, quotes the last rename in its log and says how to go back by name.
 A switch still under way has no `result.json` either: `rollback` then refuses with exit status 2 and says to wait for it.
 An older run that was cut off changes nothing, so `rollback` works again after the next switch that leaves its new bundle live.
+
+### Holding new load runs back
+
+Crew load runs overlap, so on a busy Mac a moment with none may not come within hours.
+While a switch or rollback waits under `--wait-idle`, it writes `app-switch-ask.json` beside each load line's saved holds (`load/` in the data folder, and `work/load/` for the agent that works for another home), and the running build's line then starts no new run and answers with the runs that only wait (`docs/heavy-runs.md`, "An app switch").
+The running runs end by themselves, and the wait lasts as long as the longest of them still has to go: nothing here stops a run.
+A waiting run that a line's answer names does not count as busy: it cannot start while the ask stands, and the switch ends its wrapper as any quit of the app does, keeping its place in line.
+The ask stands for `--hold-runs` at a time, 60 minutes unless it names another duration in `--min-gap`'s form, and between two asks new runs start for as long again, so a run that outlasts an ask never stops the crew for a whole long wait; `--hold-runs 0` never asks.
+It is withdrawn where the hold begins, since no switch starts there, and made again after it.
+Once nothing runs, it stands until the switch has its result, the automatic switch back included, so no run starts between the last look at the load runs and the agents' stop, or from a new bundle that is about to be switched back.
+Its file names the switch's process and an end time, so an ask whose switch was killed holds nothing back.
+A running build from before this answers no ask: its new runs start as before, and its waiting runs count as busy, since it may start one the moment the running ones end.
+A load run that outlasts `--wait-idle` still refuses the switch.
 
 ### The gap between switches
 
@@ -182,7 +196,7 @@ Leave the run and work agents loaded: launchd restarts an agent whose process is
 A `switch` or a `rollback` started by hand is refused with exit status 2 from 5 minutes before the hold's start until its end, naming the hours and how long is left.
 `--wait-hold` waits for the end instead and starts then: after the shell's own checks pass, the one-shot job does the waiting, so it survives the shell that asked and a crewmate's shell inside the home.
 `--force` never skips the hold: it skips only the gap between switches.
-The one-shot job reads the hold first, then waits for load runs (`--wait-idle`), then reads the hold again before it stops anything: inside it, it ends `refused` with nothing stopped, or with `--wait-hold` waits for the end and goes round again, so a load run that starts or ends during the wait is seen; the automatic switch back inside a running switch never reads it, so a switch that started outside the hold always returns to v1 when v2 does not answer.
+The one-shot job reads the hold first, then waits for load runs (`--wait-idle`), a wait that ends early where the hold begins, then reads the hold again before it stops anything: inside it, it ends `refused` with nothing stopped, or with `--wait-hold` waits for the end and goes round again with the whole `--wait-idle` before it, so a load run that starts or ends during the wait is seen; the automatic switch back inside a running switch never reads it, so a switch that started outside the hold always returns to v1 when v2 does not answer.
 Hours that leave less than 5 minutes of the day free are refused, since the hold would wrap onto itself.
 A hold file that cannot be read refuses the switch rather than letting it by.
 `--now <epoch>` sets the clock the hold reads, advancing in real time from there, and is handed on to the job, for a rehearsal.

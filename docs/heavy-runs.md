@@ -904,6 +904,19 @@ On Linux with a user systemd that delegates memory, every program the app starts
 On Windows every crew shell command, declared or not, runs in the crew job under the same ceiling, and a run's job nests inside its shell's ([windows.md](windows.md), "Task programs under one memory ceiling").
 On Linux, when memory and swap run out, the kernel's out-of-memory killer stops a task's program before the app, since every program the app starts for a task starts with a higher score, and the app's user services keep running after it ([helper.md](helper.md), "Which programs the system stops first").
 
+## An app switch
+
+`scripts/app-switch.sh` replaces the running build only while no heavy run goes ([Rebuilding the local app](rebuild.md), "Holding new load runs back"), and crew runs may overlap for hours.
+So while it waits it leaves an ask beside the saved holds, `load/app-switch-ask.json`: its process number and the second the ask ends (`SwitchHold`, `src/core/placed/fork_switchHold.ts`).
+While the ask stands, the line starts no new run whatever the room, a lone first run included; a running run goes on, a new claim joins the line and waits, and every waiting run keeps its place.
+A recorded `load-line` override still passes, as it passes the line.
+After each pass the line answers in `load/app-switch-answer`: the ask's own line, then the group leader of each waiting run, one a line.
+Admissions are saved before the answer, so a run it names has not started and cannot while the ask stands, and the switch leaves those out of what it waits for.
+The line reads the ask on every pass and every claim, so runs start again within a pass of the ask's end: when its file goes, its time passes or its process has ended, however that process ended.
+A file that is no ask, or an answer that cannot be written, never stops the line.
+The waiting wrapper prints `switch`, which tells the crewmate that the run keeps its place and to run the same command again if the switch ends it.
+The journal's `blocked` entry for the run first in line says the same in `why`.
+
 ## Cancelling a run
 
 `infinitary-load-axi cancel <id>` stops one of the task's own runs, waiting or running, by the id the bare command lists.

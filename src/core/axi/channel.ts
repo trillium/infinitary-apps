@@ -40,6 +40,7 @@ import { windowsBash } from "../pi/windowsBash";
 import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
 import { loadDiskWords, loadLargeWords, loadWaitWords } from "../placed/loadWords";
 import { claimShellGroup, type ShellGroups } from "../placed/shellGroups";
+import { loadSwitchWords } from "../placed/fork_switchHold";
 import { hostPlatform } from "../platform";
 import type { SecretAskInput } from "../secrets/asks";
 import type { SecretBringRequest } from "../secrets/bring";
@@ -1145,6 +1146,7 @@ export class AxiChannel {
               }
             : {}),
           ...(run.reason ? { reason: run.reason, note: loadWaitWords() } : {}),
+          ...("switching" in run && run.switching ? { switch: loadSwitchWords() } : {}),
           // Held for disk space: the free space in GiB to one place, which the wrapper
           // leaves out of what decides whether it prints the answer again.
           ...("diskFreeBytes" in run && run.diskFreeBytes !== undefined

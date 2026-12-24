@@ -125,12 +125,12 @@ describe("going back to the last card used", () => {
     await back();
     expect(shown()).toBe("launch");
 
-    // The step stood on this card, yet opening it after using another is a use of its own.
-    state().focusCard("signin");
-    state().focusCard("launch");
-    page("budget");
+    // The step stood on this card, yet once another is used, paging to it is no step.
+    page("signin");
+    state().setReplyDraft("signin", "Try it again");
+    page("launch");
     await back();
-    expect(shown()).toBe("launch");
+    expect(shown()).toBe("signin");
   });
 
   // docs/keyboard.md, "Going back to a card": using a card, one gone back to included, makes it the newest.

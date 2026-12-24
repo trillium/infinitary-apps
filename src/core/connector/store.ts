@@ -164,9 +164,72 @@ const pressKey = (card: string, action: string) => `${card}\u0000${action}`;
 
 type KeptService = Service & { clientAbilities?: ConnectorAbility[]; everyButtonPicks?: Pick[] };
 
+/** What a connected service's saved ticks give it; a service that is not connected holds nothing. */
+export type Held = {
+  connected: boolean;
+  abilities: ConnectorAbility[];
+  grants: ConsentKind[];
+  everything: boolean;
+  limited: boolean;
+};
+
+const NOTHING: Held = {
+  connected: false,
+  abilities: [],
+  grants: [],
+  everything: false,
+  limited: false,
+};
+
+function heldOf(service: Service | undefined): Held {
+  if (service?.state !== "connected") return NOTHING;
+  const limited = service.project !== undefined;
+  return {
+    connected: true,
+    abilities: service.abilities,
+    grants: service.grants,
+    everything: service.everything === true && !limited,
+    limited,
+  };
+}
+
+type Recorded = Record<string, Held>;
+
+const recordOf = (services: readonly Service[]): Recorded =>
+  Object.fromEntries(
+    services
+      .filter((one) => one.state === "connected")
+      .map((one) => [one.name, heldOf(one)] as const),
+  );
+
+function recordedOf(value: unknown): Recorded | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  return Object.fromEntries(
+    Object.entries(value as Record<string, Partial<Held> | null>)
+      .filter(([name]) => CONNECTOR_NAME.test(name))
+      .map(([name, one]) => [
+        name,
+        {
+          connected: true,
+          abilities: listOf(one?.abilities, CONNECTOR_ABILITIES),
+          grants: listOf(one?.grants, CONSENT_KINDS),
+          everything: one?.everything === true,
+          limited: one?.limited === true,
+        },
+      ]),
+  );
+}
+
 type Kept = {
   version: 1;
   services: KeptService[];
+  /**
+   * What each connected service held at the app's last write, so an edit made
+   * while the app was closed can be told from it at the next start. It is in
+   * this file so that a build which does not know it drops it on its next
+   * write: a copy kept elsewhere would go stale there and repeat lines.
+   */
+  recorded?: Recorded;
   /** Written only when the person turned it off, so a file from before the switch reads as on. */
   zoomOff?: boolean;
   /** Written only while the batch tools are off, as `zoomOff` is. */
@@ -283,6 +346,11 @@ export type ConnectorStoreOptions = {
   onAnswered?: (name: string) => void;
   /** A service whose press card asks for nothing any more: the consents are held, or the program cannot be given them. */
   onPressSettled?: (name: string) => void;
+  /**
+   * An edit of the file changed what a service holds. It may be called while
+   * the store is still being constructed.
+   */
+  onEdited?: (name: string, before: Held, after: Held) => void;
 };
 
 /** One version of the file as the system tells it, so a read costs one look while nothing changed it. */
@@ -319,11 +387,40 @@ export class ConnectorStore {
     this.seen = versionOfFile(this.file);
     // With no earlier list to fall back on, nothing is connected until the file reads again.
     const kept = this.readFile();
+    this.unread = kept === undefined;
     this.services = kept?.services ?? [];
     this.zoomOff = kept?.zoomOff === true;
     this.batchOff = kept?.batchOff === true;
     this.settleCards();
     this.settlePress();
+    if (!kept) return;
+    // With no record, as after an earlier build wrote the file, there is nothing to compare.
+    const told = kept.recorded !== undefined && this.tellEdits(kept.recorded);
+    if (told || kept.recorded === undefined) this.saveRecord();
+  }
+
+  /** The write that follows a read: one that fails must not stop the app's start or a program's call, and the next save records it. */
+  private saveRecord(): void {
+    try {
+      this.save();
+    } catch (error) {
+      console.warn("[connector] could not record what programs hold", error);
+      this.changed();
+    }
+  }
+
+  /** Reports each service an edit left holding something else, and says whether there was one. */
+  private tellEdits(before: Recorded): boolean {
+    const after = recordOf(this.services);
+    let changed = false;
+    for (const name of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      const was = before[name] ?? NOTHING;
+      const now = after[name] ?? NOTHING;
+      if (JSON.stringify(was) === JSON.stringify(now)) continue;
+      changed = true;
+      this.options.onEdited?.(name, was, now);
+    }
+    return changed;
   }
 
   /** Whether a refused press of this service raises a card for the captain; on until they turn it off (docs/connector.md, "Asking when a press is refused"). */
@@ -371,7 +468,9 @@ export class ConnectorStore {
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
-  private readFile(): { services: Service[]; zoomOff: boolean; batchOff: boolean } | undefined {
+  private readFile():
+    | { services: Service[]; zoomOff: boolean; batchOff: boolean; recorded: Recorded | undefined }
+    | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
       if (Array.isArray(kept.services))
@@ -379,6 +478,7 @@ export class ConnectorStore {
           services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
           zoomOff: kept.zoomOff === true,
           batchOff: kept.batchOff === true,
+          recorded: recordedOf(kept.recorded),
         };
     } catch {
       // Not JSON, which is kept like a file that holds no list of services.
@@ -390,6 +490,9 @@ export class ConnectorStore {
     }
     return undefined;
   }
+
+  /** The file did not read at start, so the list holds nothing to compare a mended one with. */
+  private unread = false;
 
   /** The version of the file this store last read or wrote. */
   private seen: string | undefined;
@@ -410,6 +513,10 @@ export class ConnectorStore {
     const file = this.readFile();
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
     this.batchOff = file?.batchOff ?? this.batchOff;
+    // A file mended after an unreadable start is compared with its own record, as `load` does.
+    const mended = this.unread && file !== undefined;
+    const before = mended ? file.recorded : recordOf(this.services);
+    if (mended) this.unread = false;
     for (const edited of file?.services ?? []) {
       const held = this.services.find((one) => one.name === edited.name);
       if (held?.project) continue;
@@ -427,7 +534,10 @@ export class ConnectorStore {
     }
     this.settleCards();
     this.settlePress();
-    this.changed();
+    const told = before !== undefined && this.tellEdits(before);
+    // Written at once when something is reported, so a quit before the next write does not report it again.
+    if (told || before === undefined) this.saveRecord();
+    else this.changed();
   }
 
   /** Ends each press ask that has nothing left to give, and takes its card down. */
@@ -485,6 +595,7 @@ export class ConnectorStore {
         services: this.services.map(keptOf),
         ...(this.zoomOff ? { zoomOff: true } : {}),
         ...(this.batchOff ? { batchOff: true } : {}),
+        recorded: recordOf(this.services),
       } satisfies Kept)}\n`,
       {
         mode: 0o600,
@@ -494,6 +605,8 @@ export class ConnectorStore {
     // Read before the rename, which keeps it: an edit landing right after would otherwise pass for this write.
     this.seen = versionOfFile(temp);
     renameSync(temp, this.file);
+    // The app's own list is in the file now, so a later edit is told against it.
+    this.unread = false;
     this.changed();
   }
 

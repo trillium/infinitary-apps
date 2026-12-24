@@ -24,7 +24,8 @@ const lineTop = () => {
   return first.getBoundingClientRect().top;
 };
 
-async function readsDownAndBack(actions: string): Promise<void> {
+/** `head` is the entry's own top row, which leaves with the bars; `actions` its buttons, which stay. */
+async function readsDownAndBack(head: string, actions: string): Promise<void> {
   await expect.poll(() => body().scrollHeight - body().clientHeight).toBeGreaterThan(900);
   await stageAtRest();
   await nextFrame();
@@ -41,7 +42,8 @@ async function readsDownAndBack(actions: string): Promise<void> {
     }
     expect(away()).toBe(distance > 0);
     expect(seen("[data-topbar] button")).toBe(distance < 0);
-    if (actions) expect(seen(`[data-stage-entry="shown"] ${actions}`)).toBe(true);
+    expect(seen(`[data-stage-entry="shown"] ${head}`)).toBe(distance < 0);
+    expect(seen(`[data-stage-entry="shown"] ${actions}`)).toBe(true);
   }
   expect(body().clientHeight).toBe(rest);
 }
@@ -62,10 +64,10 @@ test("a maximized past card and a task record give up their bars and take them b
   // Section: the past card, whose footer buttons stay.
   useShellStore.getState().openPastCard("card-room-past");
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
-  await readsDownAndBack("[data-past-action]");
+  await readsDownAndBack("[data-past-strip]", "[data-past-action]");
 
   // Section: the task record.
   useShellStore.getState().openRecord("room-record");
   await expect.poll(() => inShown("[data-record-chrome]")).toBeTruthy();
-  await readsDownAndBack("");
+  await readsDownAndBack("[data-record-chrome]", "[data-record-footer]");
 });

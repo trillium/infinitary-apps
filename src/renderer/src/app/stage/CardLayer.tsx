@@ -792,11 +792,9 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
   // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).
   const onCall = useCallStore((s) => s.state === "connecting" || s.state === "live");
-  const home = useShellStore((s) => s.view === "home");
   useReadingRoom(shellRef, {
     on:
       cardsRoom &&
-      home &&
       maximized &&
       card !== undefined &&
       !card.conversation &&

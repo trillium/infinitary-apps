@@ -837,6 +837,8 @@ A spare window's height of room is held under the words while the card grows, so
 A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.
 Page up steps by the body's height with the bars back (`pagedHeight`), so the returning bars cover no unread line.
 Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
+A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
+The card overlay leaves More room for cards out (`appearance.ts`).
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
 `tests/browser/card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/readingRoom.test.ts` its readings.
 

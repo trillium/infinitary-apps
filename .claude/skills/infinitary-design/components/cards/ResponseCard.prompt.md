@@ -404,6 +404,7 @@ Once the reader has scrolled 24 px down and past the rows above the words, the t
 The card's buttons and the side panels never leave.
 24 px back up, the top of the card, another card, a 300 ms rest on the window's top edge, Show or hide the bars around the card, Find, Point at, the card menu's commands, going to the reply or the buttons, and a refused press bring them back.
 The line being read never moves: the body takes its own rise back above its words in the same paint.
+A call that is connecting or live, an open Find and a shown error keep the bars in sight.
 The card's edge opens with `clip-path` over `--dur-fast` and the bars fade back; reduced motion makes both cuts.
 
 With Keep cards maximized off, a manual maximize or restore belongs to the shown card alone and is never saved: a revision keeps it, a lone card's reply keeps it and opens its thread as usual, and an arrival waits on the pager as ever.

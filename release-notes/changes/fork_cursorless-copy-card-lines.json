@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-copy-card-lines",
+      "kind": "fix",
+      "area": "settings",
+      "title": "Copying several lines of a card by voice copies only the card's words",
+      "body": "With Talon, copying a range such as \"copy air past bat\" over several lines of a card, or the brackets around a function in a block of code that names no language, also copied the words of the conversation drawn beside it, and its flash lit them too. Now the clipboard gets only the card's or the block's own words, and the flash lights only them. A range from the window's words into a card's, or from the words around such a block into it, is now refused in words, as one into a block that names its language already was.",
+      "noPicture": "The flash shows only for a moment after speaking, and the clipboard has no view; the words and hats look as they did.",
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, which this change leaves as they were; no hand-written page covers what a spoken command copies.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

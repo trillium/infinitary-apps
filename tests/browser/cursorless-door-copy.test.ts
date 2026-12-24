@@ -50,8 +50,11 @@ const THREAD_BESIDE_CARD =
   `<div style="display: flex; line-height: 20px">${CARD_BESIDE}` +
   `<div data-thread>${line(ASKED)}${line(ANSWERED)}${line("Charlie wants the list of pages.")}</div>` +
   `</div>`;
-/** A fenced block of TypeScript between two lines of prose, as a message draws one. */
-const PROSE_AROUND_BLOCK = `${line("Before the block, read this.")}<pre class="language-ts" style="margin: 0"><code>function add(first) {\n  return first;\n}</code></pre>${line("After the block, stop.")}`;
+/** A fenced block that `open` begins between two lines of prose, as a message draws one. */
+const blockAmidProse = (open: string) =>
+  `${line("Before the block, read this.")}${open}<code>function add(first) {\n  return first;\n}</code></pre>${line("After the block, stop.")}`;
+/** A fenced block of TypeScript between two lines of prose. */
+const PROSE_AROUND_BLOCK = blockAmidProse('<pre class="language-ts" style="margin: 0">');
 
 test("a copy over several lines of a thread copies and flashes none of the window's words drawn beside it", async () => {
   const root = mount(THREAD_BESIDE_CARD);
@@ -119,8 +122,12 @@ test("a copy over the window's lines copies and flashes none of a card page's wo
   );
 });
 
-test("a copy from prose above a fenced block to prose below it copies and flashes every line of the block", async () => {
-  const root = mount(PROSE_AROUND_BLOCK);
+/** Intent (FORK-1411's review, the captain's answer on copying across a block): a block that names no language is an editor of its own too, and a copy across it holds its lines. */
+test.each([
+  ["names its language", '<pre class="language-ts" style="margin: 0">'],
+  ["names no language", '<pre style="margin: 0">'],
+])("a copy from prose above a fenced block that %s to prose below it copies and flashes every line of the block", async (_, open) => {
+  const root = mount(blockAmidProse(open));
   const { copied, flashed } = await copyAndFlash(rangeOf(hatOn("Before"), hatOn("stop")));
   expect(copied).toEqual([
     "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",

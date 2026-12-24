@@ -47,6 +47,25 @@ export async function hatInside(page: Page, within: Locator, word: string): Prom
   return { style: found.slice(0, split), char: found.slice(split + 1) };
 }
 
+/** A hat's word as Cursorless names it in a target. */
+export function markOf(hat: SpokenHat): Record<string, unknown> {
+  return {
+    type: "primitive",
+    mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+  };
+}
+
+/** The words from one hat's word to another's, both included: "air past bat". */
+export function pastOf(anchor: SpokenHat, active: SpokenHat): Record<string, unknown> {
+  return {
+    type: "range",
+    anchor: markOf(anchor),
+    active: markOf(active),
+    excludeAnchor: false,
+    excludeActive: false,
+  };
+}
+
 /**
  * Talon's command client as the app meets it (docs/talon-door.md): a phrase
  * begins with a touch of the signal file, the request is a file in the app's
@@ -78,22 +97,10 @@ export function talonClient(app: ElectronApplication, temp: string) {
     expect(answer.uuid).toBe(uuid);
     return answer.error;
   }
-  /** Says "take" with a scope around a hat's word, as one phrase, and returns the error of the answer, or null. */
-  function answerTo(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<string | null> {
+  /** Says one Cursorless action as one phrase, and returns the error of the answer, or null. */
+  function answerTo(action: Record<string, unknown>): Promise<string | null> {
     return errorOf("cursorless.command", [
-      {
-        version: 7,
-        spokenForm: "",
-        usePrePhraseSnapshot: true,
-        action: {
-          name: "setSelection",
-          target: {
-            type: "primitive",
-            mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
-            modifiers: [{ type: "containingScope", scopeType }],
-          },
-        },
-      },
+      { version: 7, spokenForm: "", usePrePhraseSnapshot: true, action },
     ]);
   }
   return {
@@ -109,9 +116,18 @@ export function talonClient(app: ElectronApplication, temp: string) {
     async hatsDrawnAgain(): Promise<void> {
       expect(await errorOf("cursorless.recomputeDecorations", [])).toBeNull();
     },
-    /** Says the take and holds that the app answered it with no error. */
+    /** Says "take" with a scope around a hat's word and holds that the app answered it with no error. */
     async take(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<void> {
-      expect(await answerTo(hat, scopeType)).toBeNull();
+      expect(
+        await answerTo({
+          name: "setSelection",
+          target: { ...markOf(hat), modifiers: [{ type: "containingScope", scopeType }] },
+        }),
+      ).toBeNull();
+    },
+    /** Says "copy" on a target and holds that the app answered it with no error. */
+    async copy(target: Record<string, unknown>): Promise<void> {
+      expect(await answerTo({ name: "copyToClipboard", target })).toBeNull();
     },
   };
 }

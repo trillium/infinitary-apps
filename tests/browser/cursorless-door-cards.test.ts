@@ -361,17 +361,20 @@ test("the reference cursor stays off a card page's line even when it is the near
   mount(`<p>Window words here.</p>`);
   const scan = scanHatLines();
   const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
   const cardLine = {
     ...windowLine,
     text: "Card words",
     segments: [],
-    inFrame: {},
+    inFrame: { frame, seq: 7, index: 0, scale: 1, writable: 0 },
     left: windowLine.left + 400,
     top: windowLine.top + 400,
   } as unknown as HatLine;
   window.getSelection()?.removeAllRanges();
-  const { page } = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
-  expect(page?.selections[0]?.active.line).toBe(1);
+  const editors = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
+  expect(editors.nearest).toBe(editors.page);
+  const at = editors.page?.selections[0]?.active.line ?? -1;
+  expect(editors.page?.lines[at]).toBe(windowLine);
   scan.release();
 });
 

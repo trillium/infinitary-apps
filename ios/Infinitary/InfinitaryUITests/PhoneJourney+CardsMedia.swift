@@ -127,7 +127,7 @@ extension PhoneJourney {
         let readingWidth = canvas.images["Blue harbour survey"].firstMatch.frame.width
         // Pinching out to the page's whole width and resting keeps that zoom: the body is laid out at the card's Mac width, about
         // twice the screen, so its whole width is narrower than reading size, and the canvas never snaps back to the width it
-        // opened at; a second canvas, opened by the held press, since the first was swiped to a later block for the hand-back. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
+        // opened at. The limit sits between the width the held floor reaches (about 0.56 of the opened width) and the about 0.74 WebKit's own floor allows for this body's height, so a view WebKit has put back on its floor fails; a second canvas, opened by the held press, since the first was swiped to a later block for the hand-back. The frame reports a rest after a 250 ms settle, so the width is read for 1.5 s, past it.
         let canvasPicture = canvas.images["Blue harbour survey"].firstMatch
         XCTAssertTrue(canvasPicture.exists, "The canvas keeps the picture it opened at in its tree\n\(app.debugDescription)")
         canvas.pinch(withScale: 0.4, velocity: -1)
@@ -135,7 +135,7 @@ extension PhoneJourney {
         let settleEnds = Date().addingTimeInterval(1.5)
         while Date() < settleEnds {
             let width = canvasPicture.frame.width
-            XCTAssertLessThan(width, readingWidth * 0.8,
+            XCTAssertLessThan(width, readingWidth * 0.65,
                               "The canvas could not rest zoomed out past reading size (the picture's width: opened \(readingWidth), now \(width))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }

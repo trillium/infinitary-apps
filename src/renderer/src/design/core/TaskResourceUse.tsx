@@ -9,7 +9,6 @@ import {
   taskResourceWords,
 } from "@shared/resources";
 import { useEffect, useState } from "react";
-import { useShellStore } from "../../app/store";
 import { useHereAs } from "../../devices/useFirstMatePlace";
 import { resourcePushes } from "../../plugins/reads/appExecutor";
 import { Button } from "./Button";
@@ -20,7 +19,14 @@ import { RecordCell } from "./TaskFacts";
  * line, as cells of the task record's row of facts. Live facts, not a claim
  * that a quiet model session has stopped its work.
  */
-export function TaskResourceUse({ taskId }: { taskId: string }) {
+export function TaskResourceUse({
+  taskId,
+  onFastPath,
+}: {
+  taskId: string;
+  /** The record's own press, given only while the task is open or active, off the fast path and the Settings switch is on. */
+  onFastPath?: (() => void) | undefined;
+}) {
   const [view, setView] = useState<ComputerResourcesView>();
   // The first mate's own computer, named from one that controls it.
   const here = useHereAs();
@@ -67,15 +73,14 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
         return [m.uiTaskResourceRunUnavailable({ computer: label })];
       return own.map((run) => loadRunWords(run, label));
     }) ?? [];
-  // A press for a run waiting behind others, not already first in line or on
-  // the fast path; it puts the whole task on the fast path (docs/heavy-runs.md).
-  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
+  // A press for a run waiting behind others in a fresh reading of its line.
   const behind =
-    view?.computers.some((computer) =>
-      computer.load?.runs.some(
-        (run) =>
-          run.taskId === taskId && run.state === "waiting" && run.ahead > 0 && run.priority !== 0,
-      ),
+    view?.computers.some(
+      (computer) =>
+        computer.load?.status === "fresh" &&
+        computer.load.runs.some(
+          (run) => run.taskId === taskId && run.state === "waiting" && run.ahead > 0,
+        ),
     ) ?? false;
   const sampled = view?.computers.some(
     (computer) =>
@@ -94,12 +99,12 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
       {runs.length > 0 && (
         <RecordCell label={m.uiTaskResourceRun()} dim data-task-load="">
           {runs.join("; ")}
-          {fastPathPresses && behind && (
+          {onFastPath && behind && (
             <Button
               variant="ghost"
               size="sm"
               data-task-load-fast-path=""
-              onClick={() => void window.infinitary.task.fastPath(taskId, true).catch(() => {})}
+              onClick={onFastPath}
             >
               {m.taskFastPathOn()}
             </Button>

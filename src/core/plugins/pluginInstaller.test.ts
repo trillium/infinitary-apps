@@ -841,6 +841,7 @@ describe('a panel that asks to move tasks (docs/ui-plugins.md, "A panel\'s cards
       const card = h.cards().find((entry) => entry.id === consentCardId("task-desk"));
       expect(card?.body).toContain(m.cardConsentMovesValue());
       expect(card?.body).toContain(m.cardConsentMovesDetail());
+      expect(card?.body).toContain(m.cardConsentMovesFastPath());
       expect(h.installed()).toEqual([]);
       h.supervisor.cardActions.act(consentCardId("task-desk"), "add");
       await h.settled();

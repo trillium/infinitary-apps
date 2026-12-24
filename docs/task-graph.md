@@ -78,8 +78,8 @@ Fast path is the captain's press for priority 0, so the task's waiting heavy run
 The press writes one quiet note on the timeline, with no feed line, holding `fastPath: "on"` and the priority the task had (`from`); the line's own follow of the record sends the new order to every computer, as it does for any priority write.
 Leave fast path restores the latest priority other than 0 the task's history holds, read newest first: a priority edit after the press, such as the first mate's, wins over the priority the press kept, and normal (2) stands when the history holds none, as for a priority 0 the first mate set at the start.
 Pressing it where it already is, or leaving it where it is not, changes nothing; closed work and a missing task refuse and write nothing.
-The record's head draws it before Pin, a Tasks row draws a bolt beside the pin, and a board tile's menu lists it, each only for open or active work and `PanelProps.tasks.fastPath`, a desktop window's move under the `moves` grant gated like `tasks.pin`; the window command `task.fast-path` (`docs/keyboard.md`) presses the record's own.
-Settings, Appearance, Fast path buttons (`fast-path-presses`, on by default in every home) hides the presses only: the channel, every task's priority and the first mate's priority 0 stay as they are.
+The record's head draws it before Pin, a Tasks row draws a bolt beside the pin, and a board tile's menu lists it, each only for open or active work, with the Run row's button (a run waiting behind others, `docs/heavy-runs.md`), `PanelProps.tasks.fastPath`, a desktop window's move under the `moves` grant gated like `tasks.pin`; the window command `task.fast-path` (`docs/keyboard.md`) presses the record's own.
+Settings, Appearance, Fast path buttons (`fast-path-presses`, on by default in every home) hides the presses only, and the connector's `task_button` `fast_path` and `leave_fast_path` refuse while it is off: the channel, every task's priority and the first mate's priority 0 stay as they are.
 A phone keeps the Urgent mark and has no press.
 
 ## A queued task's go

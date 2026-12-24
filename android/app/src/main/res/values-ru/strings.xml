@@ -2051,6 +2051,8 @@
     <string name="commandViewsRightWords">список, стопка, разговор, вид, справа</string>
     <string name="commandWhatsNewShow">Показать, что нового</string>
     <string name="commandWhatsNewShowWords">выпуск, заметки, изменения, версия</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Продолжить писать</string>
     <string name="composerFileOver1gb">Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.</string>
     <string name="composerFilePickerWebView">Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.</string>
@@ -3790,6 +3792,8 @@
     <string name="menuSendFeedback">Отправить отзыв…</string>
     <string name="menuSettings">Настройки…</string>
     <string name="menuWhatsNew">Что нового в Infinitary</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Слить после исправления ошибок</string>
     <string name="mergeButtonBatch">Слить в следующем пакете</string>
     <string name="mergeButtonBranch">Слить ветку</string>
@@ -4244,6 +4248,8 @@
     <string name="panelChangeVoiceModel">Голосовая модель</string>
     <string name="panelChangeWindowSize">Размер текста</string>
     <string name="panelChangeWindowWash">Тонировка окна</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">Свернуть панель %1$s</string>
     <string name="panelCommandGone">Панели этой команды сейчас нет</string>
     <string name="panelCommandHidden">Панель %1$s скрыта</string>
@@ -6051,6 +6057,7 @@
     <string name="refuseThisIsTheOnlyCard">Это единственная карточка</string>
     <string name="refuseTonightIsOfferedUntil8">«Сегодня вечером» доступно с 4:00 до 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">В этой сборке обновления выключены</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.</string>
     <string name="resetCommandHelp">Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.</string>
     <string name="resetCommandKept">Вы не подтвердили, поэтому ничего не сброшено.</string>
@@ -6476,6 +6483,8 @@
     <string name="settingsAppearanceWash">Тонировка окна</string>
     <string name="settingsAppearanceWashDescription">Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.</string>
     <string name="settingsAppearanceWashValue">Непрозрачность %1$s %%</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">Добавить время</string>
     <string name="settingsAutomationBack">Назад</string>
     <string name="settingsAutomationBroughtNote">Появилась вместе с руководством Heartbeat. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → Руководства.</string>
@@ -10109,6 +10118,7 @@
     <string name="shellTopBarRestore">Восстановить</string>
     <string name="shellTopBarSettings">Настройки</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Не удалось распознать речь. Вы по-прежнему можете печатать.</string>
     <string name="shellUpdateAlpha">Альфа-обновления</string>
     <string name="shellUpdateAvailable">Доступно обновление: %1$s</string>

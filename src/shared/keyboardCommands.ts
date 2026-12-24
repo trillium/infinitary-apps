@@ -1501,6 +1501,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandAmbientStyleWords());
     },
   },
+  // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes
+  // the whole screen, hides the top bar and folds the side panels, or goes back.
+  // Offered only while Settings → Appearance's Zen mode switch is on.
+  "window.zen": {
+    get label() {
+      return m.commandWindowZen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "z", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandWindowZenWords());
+    },
+  },
   // Settings → Appearance's Group crew animation, one command for each of its
   // three choices (docs/crew-orbits.md, "Grouping the crew"). No default keys.
   "crew-grouping.computer": {

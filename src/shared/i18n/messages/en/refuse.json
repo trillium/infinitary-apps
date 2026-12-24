@@ -82,5 +82,6 @@
   "refuseThisCardWasNeverShared": "This card was never shared as a link",
   "refuseThisIsTheOnlyCard": "This is the only card",
   "refuseTonightIsOfferedUntil8": "Tonight is offered from 4:00 AM until 8:00 PM",
-  "refuseUpdatesAreOffInThisBuild": "Updates are off in this build"
+  "refuseUpdatesAreOffInThisBuild": "Updates are off in this build",
+  "refuseZenModeIsOff": "Zen mode is turned off in Settings → Appearance"
 }

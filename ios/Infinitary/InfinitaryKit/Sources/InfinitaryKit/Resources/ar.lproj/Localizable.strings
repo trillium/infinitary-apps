@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "قائمة, كومة, محادثة, عرض, يمين";
 "commandWhatsNewShow" = "عرض ما الجديد";
 "commandWhatsNewShowWords" = "إصدار, ملاحظات, تغييرات, نسخة";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "متابعة الكتابة";
 "composerFileOver1gb" = "يتجاوز هذا الملف 1 جيجابايت، وهو الحد الأقصى لما يمكن لعضو الطاقم نسخه.";
 "composerFilePickerWebView" = "منتقي الملفات غير متاح في عرض الويب. استخدم Infinitary على الحاسوب الذي يقدّمه.";
@@ -3087,6 +3089,8 @@
 "menuSendFeedback" = "إرسال ملاحظات…";
 "menuSettings" = "الإعدادات…";
 "menuWhatsNew" = "ما الجديد في Infinitary";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "الدمج بعد إصلاح الأخطاء";
 "mergeButtonBatch" = "الدمج في الدفعة التالية";
 "mergeButtonBranch" = "دمج الفرع";
@@ -3469,6 +3473,8 @@
 "panelChangeVoiceModel" = "نموذج الصوت";
 "panelChangeWindowSize" = "حجم النص";
 "panelChangeWindowWash" = "تلوين النافذة";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "طي %1$@";
 "panelCommandGone" = "لوحتها غير موجودة الآن";
 "panelCommandHidden" = "لوحة %1$@ مخفية";
@@ -4850,6 +4856,7 @@
 "refuseThisIsTheOnlyCard" = "هذه البطاقة الوحيدة";
 "refuseTonightIsOfferedUntil8" = "خيار الليلة متاح من 4:00 صباحًا حتى 8:00 مساءً";
 "refuseUpdatesAreOffInThisBuild" = "التحديثات متوقفة في هذا الإصدار";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "أُعيد تعيين Infinitary. سيفتح على شاشة الترحيب في المرة القادمة.";
 "resetCommandHelp" = "يحذف كل ما يحتفظ به Infinitary هنا، بعد أن تؤكد أنك أنت.";
 "resetCommandKept" = "لم تؤكد، لذا لم يُعَد تعيين أي شيء.";
@@ -5191,6 +5198,8 @@
 "settingsAppearanceWash" = "تلوين النافذة";
 "settingsAppearanceWashDescription" = "مقدار ما يغطيه لون السمة من الخلفية المموّهة. القيمة الافتراضية 40%%.";
 "settingsAppearanceWashValue" = "عتامة %1$@%%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "إضافة وقت";
 "settingsAutomationBack" = "رجوع";
 "settingsAutomationBroughtNote" = "يأتي مع دليل التشغيل Heartbeat. لتغييره أو إزالته، أوقف دليل التشغيل من الإعدادات، أدلة التشغيل.";
@@ -8412,6 +8421,7 @@
 "shellTopBarRestore" = "استعادة";
 "shellTopBarSettings" = "الإعدادات";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "تعذّر تحويل ذلك إلى نص. لا يزال بإمكانك الكتابة.";
 "shellUpdateAlpha" = "تحديثات ألفا";
 "shellUpdateAvailable" = "يتوفر تحديث: %1$@";

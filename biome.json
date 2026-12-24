@@ -446,6 +446,7 @@
         "!src/core/core.settingsParity.test.ts",
         "!src/core/core.settingsParity.windows.test.ts",
         "!src/core/core.settingsParity.forkSwitches.test.ts",
+        "!src/core/core.settingsParity.zen.test.ts",
         "!src/core/core.wordsAuthority.test.ts",
         "!src/core/core.cardPress.test.ts",
         "!src/core/core.wiring.test.ts",

@@ -824,6 +824,8 @@ export class SettingsStore {
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
       ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
+      ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
+      ...(this.get("zen-mode") === true ? { zen: true } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
@@ -916,6 +918,8 @@ export class SettingsStore {
       hatsLineHeight,
       cursorlessCardCursor,
       fastPathPresses,
+      zenOffered,
+      zen,
       taskKeyNames,
       usageWrapped,
       usageWrappedOpened,
@@ -971,6 +975,11 @@ export class SettingsStore {
     else this.remove("cursorless-card-cursor");
     if (fastPathPresses === false) this.set("fast-path-presses", false);
     else this.remove("fast-path-presses");
+    if (zenOffered === false) this.set("zen-mode-offered", false);
+    else this.remove("zen-mode-offered");
+    // Off means no Zen however it was left, so a window never opens in a mode it cannot leave.
+    if (zen === true && zenOffered !== false) this.set("zen-mode", true);
+    else this.remove("zen-mode");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
     if (colorTheme === undefined) this.remove("color-theme");

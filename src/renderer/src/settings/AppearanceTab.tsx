@@ -178,6 +178,8 @@ export function AppearanceTab() {
   const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
   const setFastPathPresses = useShellStore((s) => s.setFastPathPresses);
+  const zenOffered = useShellStore((s) => s.zenOffered);
+  const setZenOffered = useShellStore((s) => s.setZenOffered);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -412,6 +414,19 @@ export function AppearanceTab() {
               checked={fastPathPresses}
               aria-label={m.settingsAppearanceFastPathPresses()}
               onChange={setFastPathPresses}
+            />
+          }
+        />
+        <SettingRow
+          id="zen-mode-offered"
+          error={errorFor("zenOffered")}
+          title={m.settingsAppearanceZenMode()}
+          description={m.settingsAppearanceZenModeDescription()}
+          control={
+            <Switch
+              checked={zenOffered}
+              aria-label={m.settingsAppearanceZenMode()}
+              onChange={setZenOffered}
             />
           }
         />

@@ -1365,7 +1365,9 @@ export type PanelChangeSetting =
   | "usage-unit"
   | "voice-model"
   | "window-size"
-  | "window-wash";
+  | "window-wash"
+  | "zen-mode"
+  | "zen-mode-offered";
 
 /**
  * The settings a panel that names them (`manifest.json` `"actions"`) changes,

@@ -341,6 +341,41 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
   });
 
+  // FORK-905's approved plan: the Zen mode switch is on by default and kept in its own row only
+  // while off; a window's Zen state is its own row only while on, and never outlives the switch.
+  it("keeps the Zen switch only while off and a window's Zen only while on, each in its own row", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().zenOffered).toBeUndefined();
+    expect(settings.getAppearance().zen).toBeUndefined();
+    settings.setAppearance({ theme: "dark", zen: true });
+    expect(readRow("zen-mode")).toBeDefined();
+    expect(readRow("zen-mode-offered")).toBeUndefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("zen");
+    settings.setAppearance({ theme: "light", washStrength: 30, zen: true });
+    expect(new SettingsStore(db).getAppearance().zen).toBe(true);
+    settings.setAppearance({ theme: "light", zen: false });
+    expect(readRow("zen-mode")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().zen).toBeUndefined();
+    settings.setAppearance({ theme: "light", zenOffered: false });
+    expect(readRow("zen-mode-offered")).toBeDefined();
+    expect(new SettingsStore(db).getAppearance().zenOffered).toBe(false);
+    settings.setAppearance({ theme: "light", zenOffered: true });
+    expect(readRow("zen-mode-offered")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().zenOffered).toBeUndefined();
+  });
+
+  it("drops a window's Zen state while the switch is off, so it never reopens in a mode it cannot leave", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ theme: "light", zen: true, zenOffered: false });
+    expect(db.prepare("SELECT value FROM settings WHERE key = ?").get("zen-mode")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance()).toMatchObject({ zenOffered: false });
+    expect(new SettingsStore(db).getAppearance().zen).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

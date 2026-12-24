@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "список, стопка, разговор, вид, справа";
 "commandWhatsNewShow" = "Показать, что нового";
 "commandWhatsNewShowWords" = "выпуск, заметки, изменения, версия";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Продолжить писать";
 "composerFileOver1gb" = "Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.";
 "composerFilePickerWebView" = "Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.";
@@ -3087,6 +3089,8 @@
 "menuSendFeedback" = "Отправить отзыв…";
 "menuSettings" = "Настройки…";
 "menuWhatsNew" = "Что нового в Infinitary";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Слить после исправления ошибок";
 "mergeButtonBatch" = "Слить в следующем пакете";
 "mergeButtonBranch" = "Слить ветку";
@@ -3469,6 +3473,8 @@
 "panelChangeVoiceModel" = "Голосовая модель";
 "panelChangeWindowSize" = "Размер текста";
 "panelChangeWindowWash" = "Тонировка окна";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Свернуть панель %1$@";
 "panelCommandGone" = "Панели этой команды сейчас нет";
 "panelCommandHidden" = "Панель %1$@ скрыта";
@@ -4850,6 +4856,7 @@
 "refuseThisIsTheOnlyCard" = "Это единственная карточка";
 "refuseTonightIsOfferedUntil8" = "«Сегодня вечером» доступно с 4:00 до 20:00";
 "refuseUpdatesAreOffInThisBuild" = "В этой сборке обновления выключены";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.";
 "resetCommandHelp" = "Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.";
 "resetCommandKept" = "Вы не подтвердили, поэтому ничего не сброшено.";
@@ -5191,6 +5198,8 @@
 "settingsAppearanceWash" = "Тонировка окна";
 "settingsAppearanceWashDescription" = "Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.";
 "settingsAppearanceWashValue" = "Непрозрачность %1$@ %%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Добавить время";
 "settingsAutomationBack" = "Назад";
 "settingsAutomationBroughtNote" = "Появилась вместе с руководством Heartbeat. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → Руководства.";
@@ -8412,6 +8421,7 @@
 "shellTopBarRestore" = "Восстановить";
 "shellTopBarSettings" = "Настройки";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Не удалось распознать речь. Вы по-прежнему можете печатать.";
 "shellUpdateAlpha" = "Альфа-обновления";
 "shellUpdateAvailable" = "Доступно обновление: %1$@";

@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "リスト, スタック, 会話, 表示, 右";
 "commandWhatsNewShow" = "新機能を表示";
 "commandWhatsNewShowWords" = "リリース, ノート, 変更, バージョン";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "入力を続ける";
 "composerFileOver1gb" = "このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。";
 "composerFilePickerWebView" = "ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。";
@@ -3087,6 +3089,8 @@
 "menuSendFeedback" = "フィードバックを送信…";
 "menuSettings" = "設定…";
 "menuWhatsNew" = "Infinitary の新機能";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "エラーを修正してからマージ";
 "mergeButtonBatch" = "次の一括プルリクエストでマージ";
 "mergeButtonBranch" = "ブランチをマージ";
@@ -3469,6 +3473,8 @@
 "panelChangeVoiceModel" = "音声モデル";
 "panelChangeWindowSize" = "文字サイズ";
 "panelChangeWindowWash" = "ウインドウの色合い";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "%1$@ を折りたたむ";
 "panelCommandGone" = "そのパネルは今ここにありません";
 "panelCommandHidden" = "%1$@ パネルは非表示です";
@@ -4850,6 +4856,7 @@
 "refuseThisIsTheOnlyCard" = "カードはこれだけです";
 "refuseTonightIsOfferedUntil8" = "「今夜」は午前4:00から午後8:00まで選べます";
 "refuseUpdatesAreOffInThisBuild" = "このビルドではアップデートが無効です";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary をリセットしました。次に開くとようこそ画面が表示されます。";
 "resetCommandHelp" = "本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。";
 "resetCommandKept" = "確認されなかったため、何もリセットしていません。";
@@ -5191,6 +5198,8 @@
 "settingsAppearanceWash" = "ウインドウの色合い";
 "settingsAppearanceWashDescription" = "ぼかした背景をテーマの色がどれだけ覆うかを設定します。標準は40%%です。";
 "settingsAppearanceWashValue" = "不透明度%1$@%%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "時刻を追加";
 "settingsAutomationBack" = "戻る";
 "settingsAutomationBroughtNote" = "ランブック「Heartbeat」に付属しています。変更や削除をするには、設定のランブックでこのランブックをオフにしてください。";
@@ -8412,6 +8421,7 @@
 "shellTopBarRestore" = "元に戻す";
 "shellTopBarSettings" = "設定";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "文字に起こせませんでした。入力はできます。";
 "shellUpdateAlpha" = "アルファ版のアップデート";
 "shellUpdateAvailable" = "アップデートがあります：%1$@";

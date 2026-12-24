@@ -193,6 +193,8 @@ export const PANEL_CHANGES = {
   "crew-finishes-declared": true,
   "send-opens-conversation": true,
   "fast-path-presses": true,
+  "zen-mode": true,
+  "zen-mode-offered": true,
   "task-key-names": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.

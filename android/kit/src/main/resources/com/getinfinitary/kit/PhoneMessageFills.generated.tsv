@@ -1667,6 +1667,8 @@ commandViewsRight
 commandViewsRightWords		
 commandWhatsNewShow		
 commandWhatsNewShowWords		
+commandWindowZen		
+commandWindowZenWords		
 composerContinueWriting		
 composerFileOver1gb		
 composerFilePickerWebView		
@@ -3203,6 +3205,8 @@ menuResetAllKeys
 menuSendFeedback		
 menuSettings		
 menuWhatsNew		
+menuZenEnter		
+menuZenLeave		
 mergeButtonAfterFixing		
 mergeButtonBatch		
 mergeButtonBranch		
@@ -3597,6 +3601,8 @@ panelChangeUsageUnit
 panelChangeVoiceModel		
 panelChangeWindowSize		
 panelChangeWindowWash		
+panelChangeZenMode		
+panelChangeZenModeOffered		
 panelCollapse	title	
 panelCommandGone		
 panelCommandHidden	title	
@@ -5049,6 +5055,7 @@ refuseThisCardWasNeverShared
 refuseThisIsTheOnlyCard		
 refuseTonightIsOfferedUntil8		
 refuseUpdatesAreOffInThisBuild		
+refuseZenModeIsOff		
 resetCommandDone		
 resetCommandHelp		
 resetCommandKept		
@@ -5404,6 +5411,8 @@ settingsAppearanceThemeYoursNote
 settingsAppearanceWash		
 settingsAppearanceWashDescription		
 settingsAppearanceWashValue	percent	
+settingsAppearanceZenMode		
+settingsAppearanceZenModeDescription		
 settingsAutomationAddTime		
 settingsAutomationBack		
 settingsAutomationBroughtNote		
@@ -8694,6 +8703,7 @@ shellTopBarMinimize
 shellTopBarRestore		
 shellTopBarSettings		
 shellTopBarWrapped	year	
+shellTopBarZen		
 shellTranscribeFailed		
 shellUpdateAlpha		
 shellUpdateAvailable	version	

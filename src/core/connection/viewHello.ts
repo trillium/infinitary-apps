@@ -72,6 +72,7 @@ import {
   WORK_JOINS_HOME,
   WORK_UPDATE_SAVING,
   X_INTEGRATION,
+  ZEN_MODE,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
@@ -162,6 +163,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, HATS_LINE_HEIGHT) ? [] : ["hatsLineHeight"]),
     ...(listsChange(hello.changes, CURSORLESS_CARD_CURSOR) ? [] : ["cursorlessCardCursor"]),
     ...(listsChange(hello.changes, FAST_PATH_PRESSES) ? [] : ["fastPathPresses"]),
+    ...(listsChange(hello.changes, ZEN_MODE) ? [] : ["zenOffered", "zen"]),
     ...(listsChange(hello.changes, TASK_KEY_NAMES) ? [] : ["taskKeyNames"]),
     ...(listsChange(hello.changes, SMALLER_SIZES) ? [] : [SIZES_BELOW_100]),
     ...(listsChange(hello.changes, COLOR_THEME) ? [] : ["colorTheme"]),

@@ -54,6 +54,7 @@ import { cameFrom, focusedColumn } from "./stage/columnFocus";
 import { columnEscape } from "./stage/viewColumns";
 import { useShellStore } from "./store";
 import { TopBar } from "./TopBar";
+import { useZenMode } from "./zenMode";
 
 // The hat engine loads only once Cursorless is switched on (docs/hats.md).
 const HatsOverlay = lazy(() =>
@@ -75,6 +76,7 @@ export function App() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useZenMode();
   const theme = useShellStore((s) => s.theme);
   const view = useShellStore((s) => s.view);
   const hatsOn = useHats().settings.enabled;

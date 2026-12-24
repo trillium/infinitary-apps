@@ -13,7 +13,7 @@ import { CoveredCall } from "./CoveredCall";
 import { useCommandKeys } from "./keyHints";
 import { type BarRoom, ProjectFocusControl } from "./ProjectFocusControl";
 import { ReducedMotionIndicator } from "./ReducedMotionIndicator";
-import type { ShellView } from "./store";
+import { type ShellView, useShellStore } from "./store";
 import { UpdateIndicator } from "./UpdateIndicator";
 import { WorkSetupLine } from "./WorkSetupNotice";
 import { WrappedDoor } from "./WrappedDoor";
@@ -31,6 +31,23 @@ const Ico = {
     <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
       <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
       <circle cx="12" cy="12" r="3" />
+    </svg>
+  ),
+  // Lucide maximize and minimize: Zen mode's way in and its way out.
+  zenEnter: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+      <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+      <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+      <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+    </svg>
+  ),
+  zenLeave: (
+    <svg width="16" height="16" viewBox="0 0 24 24" {...icoS} aria-hidden="true">
+      <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+      <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+      <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+      <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
     </svg>
   ),
   back: (
@@ -200,11 +217,15 @@ function WindowControls() {
 export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps) {
   const noDrag = { WebkitAppRegion: "no-drag" } as React.CSSProperties;
   const settingsKeys = useCommandKeys("settings.open");
+  const zenKeys = useCommandKeys("window.zen");
+  const zenOffered = useShellStore((st) => st.zenOffered);
+  const zen = useShellStore((st) => st.zen);
   // A Mac's own buttons sit inset at the left; where the app draws them,
   // they take the right (design skill readme, "Linux desktop conventions").
   const appControls = thisDesktop().windowControls === "app";
   // A browser draws no traffic lights to clear, and a phone has no width to spare for their room.
-  const startInset = usePhoneWidth() ? 16 : MAC_WINDOW_BUTTONS_CLEARANCE;
+  const phoneWidth = usePhoneWidth();
+  const startInset = phoneWidth ? 16 : MAC_WINDOW_BUTTONS_CLEARANCE;
   const barRef = useRef<HTMLDivElement>(null);
   const startRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -303,6 +324,21 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
         {/* The call, while this view covers its row in the message box (docs/live-voice.md, "The look"). */}
         <CoveredCall style={noDrag} covered={view === "settings"} />
         {view !== "settings" && <AmbientSoundControl />}
+        {/* Zen mode's button, before Settings (docs/renderer.md, "Zen mode"); gone while the switch is off,
+            and at a phone's width, where the bar has no room for another button beside the project row. */}
+        {view !== "settings" && zenOffered && !phoneWidth && (
+          <IconButton
+            label={m.shellTopBarZen()}
+            tone={zen ? "accent" : "neutral"}
+            onClick={() => useShellStore.getState().setZen(!zen)}
+            style={noDrag}
+            data-zen-button=""
+            aria-pressed={zen}
+            {...zenKeys}
+          >
+            {zen ? Ico.zenLeave : Ico.zenEnter}
+          </IconButton>
+        )}
         {view !== "settings" && (
           <IconButton
             label={m.shellTopBarSettings()}

@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "목록, 스택, 대화, 보기, 오른쪽";
 "commandWhatsNewShow" = "새로운 기능 보기";
 "commandWhatsNewShowWords" = "릴리스, 노트, 변경, 버전";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "계속 쓰기";
 "composerFileOver1gb" = "이 파일은 1 GB를 초과합니다. 크루메이트가 복사할 수 있는 최대 크기입니다.";
 "composerFilePickerWebView" = "웹 보기에서는 파일 선택 창을 쓸 수 없어요. 웹 보기를 제공하는 컴퓨터에서 Infinitary를 사용하세요.";
@@ -3087,6 +3089,8 @@
 "menuSendFeedback" = "피드백 보내기…";
 "menuSettings" = "설정…";
 "menuWhatsNew" = "Infinitary의 새로운 기능";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "오류를 고친 뒤 병합";
 "mergeButtonBatch" = "다음 일괄 끌어오기 요청으로 병합";
 "mergeButtonBranch" = "분기 병합";
@@ -3469,6 +3473,8 @@
 "panelChangeVoiceModel" = "음성 모델";
 "panelChangeWindowSize" = "글자 크기";
 "panelChangeWindowWash" = "창 색조";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "%1$@ 접기";
 "panelCommandGone" = "해당 패널이 지금 여기에 없어요";
 "panelCommandHidden" = "%1$@ 패널이 숨겨져 있어요";
@@ -4850,6 +4856,7 @@
 "refuseThisIsTheOnlyCard" = "카드가 이것뿐이에요";
 "refuseTonightIsOfferedUntil8" = "오늘 밤은 오전 4:00부터 오후 8:00까지 고를 수 있어요";
 "refuseUpdatesAreOffInThisBuild" = "이 빌드에서는 업데이트가 꺼져 있어요";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary를 재설정했어요. 다음에 열면 환영 화면이 나와요.";
 "resetCommandHelp" = "본인임을 확인하면 Infinitary가 여기에 보관한 모든 것을 지워요.";
 "resetCommandKept" = "확인하지 않아서 아무것도 재설정하지 않았어요.";
@@ -5191,6 +5198,8 @@
 "settingsAppearanceWash" = "창 색조";
 "settingsAppearanceWashDescription" = "흐린 배경 위에 테마 색을 얼마나 덮을지 정해요. 기본값은 40%%예요.";
 "settingsAppearanceWashValue" = "불투명도 %1$@%%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "시간 추가";
 "settingsAutomationBack" = "뒤로";
 "settingsAutomationBroughtNote" = "Heartbeat 런북과 함께 제공됩니다. 바꾸거나 없애려면 설정의 런북에서 이 런북을 끄세요.";
@@ -8414,6 +8423,7 @@
 "shellTopBarRestore" = "복원";
 "shellTopBarSettings" = "설정";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "받아쓰지 못했어요. 그래도 입력할 수 있어요.";
 "shellUpdateAlpha" = "알파 버전 업데이트";
 "shellUpdateAvailable" = "업데이트 가능: %1$@";

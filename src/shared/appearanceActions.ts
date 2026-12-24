@@ -31,6 +31,8 @@ import {
   sizeValue,
   taskKeyNamesValue,
   washValue,
+  zenOfferedValue,
+  zenValue,
 } from "./settingValues";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
 
@@ -230,6 +232,48 @@ export const appearanceLines = {
     readValue: fastPathPressesValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
+  },
+  "zen-mode-offered": {
+    fields: ["zenOffered", "zen"],
+    sets: (v) => (v.on ? ["zenOffered"] : ["zenOffered", "zen"]),
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Offer Zen mode, when asked: on (the default) offers Zen mode's top bar button, its key, its View menu item and its words in command search; off removes the button, key and words, greys out the View menu item, and leaves Zen mode if this computer's window was in it. It changes only what this computer's window offers, never any card.",
+    toRequest: (v, current) => [
+      {
+        ...(current as Appearance),
+        zenOffered: v.on,
+        // A window left in Zen when the switch goes off would have no way back, so it leaves.
+        ...(v.on ? {} : { zen: false }),
+      },
+    ],
+    readValue: zenOfferedValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Zen mode ${v.on ? "offered" : "not offered"}`,
+  },
+  "zen-mode": {
+    fields: ["zen"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Zen mode, when asked, \"zen mode\": on takes this computer's window to the whole screen, hides the top bar until the pointer rests on the top edge and folds the side panels; off brings the usual window back. It works only while Zen mode is offered (the zen-mode-offered line). Its key, the View menu and command search turn it too. It changes only how this computer's window looks, never any card.",
+    toRequest: (v, current) => {
+      if (v.on && (current as Appearance).zenOffered === false)
+        throw new Error(
+          "Zen mode is not offered, so this window cannot enter it. Turn the zen-mode-offered line on first, if the captain asked for that.",
+        );
+      return [{ ...(current as Appearance), zen: v.on }];
+    },
+    readValue: zenValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Zen mode ${v.on ? "on" : "off"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

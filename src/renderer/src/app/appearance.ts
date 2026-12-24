@@ -21,7 +21,9 @@ import { DEFAULT_USAGE_UNIT, type UsageUnit } from "@shared/usage";
 import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
+import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
+import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -100,6 +102,14 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
+  /** Whether Zen mode is offered at all (docs/renderer.md, "Zen mode"). */
+  zenOffered: boolean;
+  /**
+   * Whether this window is in Zen mode: what the core keeps for this
+   * computer's window, or, in a browser's page, only what the page itself is
+   * in, since a page never moves the computer's own window.
+   */
+  zen: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /**
@@ -159,6 +169,8 @@ export type AppearanceSlice = {
   setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
+  setZenOffered: (on: boolean) => void;
+  setZen: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -200,6 +212,11 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    zenOffered: appearance.zenOffered ?? true,
+    // A browser's page is in Zen only by its own press, never by the computer's window being in it.
+    zen: isWebViewPage()
+      ? (appearance.zenOffered ?? true) && s.zen
+      : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     taskKeyNames: appearance.taskKeyNames ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -303,6 +320,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
+        zenOffered: s.zenOffered,
+        ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         taskKeyNames: s.taskKeyNames,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -343,6 +362,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
+    zenOffered: true,
+    zen: false,
     taskKeyNames: false,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -475,6 +496,20 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    // Off leaves Zen in the same save, so the window never keeps a mode it has no way out of.
+    setZenOffered: (zenOffered) => {
+      set(zenOffered ? { zenOffered } : { zenOffered, zen: false });
+      saveAppearance("zenOffered", zenOffered ? { zenOffered } : { zenOffered, zen: false });
+    },
+    setZen: (zen) => {
+      const s = get();
+      const now = zen && s.zenOffered;
+      if (now === s.zen) return;
+      set({ zen: now });
+      // The page asks its own full screen here, inside the press or key that came, which a browser requires.
+      if (isWebViewPage()) setPageFullScreen(now);
+      else saveAppearance("zen", { zen: now });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

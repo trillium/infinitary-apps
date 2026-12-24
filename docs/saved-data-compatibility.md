@@ -648,6 +648,11 @@ The appearance it hands a view carries `cursorlessCardCursor` only for a view wh
 
 The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.
 
+## Zen mode
+
+Offering Zen mode (`docs/renderer.md`, "Zen mode") is the `zen-mode-offered` settings row, written only while it is off, and whether this computer's window is in Zen is the `zen-mode` row, written only while it is on and dropped while the switch is off, so a profile with nothing chosen needs no migration and an older build ignores both rows and shows the usual window.
+The appearance it hands a view carries `zenOffered` and `zen` only for a view whose hello lists the `zen-mode` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

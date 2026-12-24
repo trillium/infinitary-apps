@@ -248,6 +248,8 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "crew-finishes-declared": { unreadable: "later" },
   "send-opens-conversation": { unreadable: "later" },
   "fast-path-presses": { unreadable: "later" },
+  "zen-mode": { unreadable: "later" },
+  "zen-mode-offered": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },
   language: { unreadable: "later" },

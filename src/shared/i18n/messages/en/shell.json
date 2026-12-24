@@ -160,6 +160,7 @@
   "shellTopBarRestore": "Restore",
   "shellTopBarSettings": "Settings",
   "shellTopBarWrapped": "Wrapped {year}",
+  "shellTopBarZen": "Zen mode",
   "shellTranscribeFailed": "Could not transcribe that. You can still type.",
   "shellUpdateAlpha": "Alpha updates",
   "shellUpdateAvailable": "Update available: {version}",

@@ -1592,6 +1592,8 @@
 "commandViewsRightWords" = "列表, 卡片堆, 对话, 视图, 右";
 "commandWhatsNewShow" = "显示新功能";
 "commandWhatsNewShowWords" = "发布, 说明, 更新内容, 版本";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "继续输入";
 "composerFileOver1gb" = "该文件超过 1 GB，已超出船员可复制的上限。";
 "composerFilePickerWebView" = "网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。";
@@ -3087,6 +3089,8 @@
 "menuSendFeedback" = "发送反馈…";
 "menuSettings" = "设置…";
 "menuWhatsNew" = "Infinitary 新功能";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "修复错误后合并";
 "mergeButtonBatch" = "随下一批改动合并";
 "mergeButtonBranch" = "合并分支";
@@ -3469,6 +3473,8 @@
 "panelChangeVoiceModel" = "语音模型";
 "panelChangeWindowSize" = "文字大小";
 "panelChangeWindowWash" = "窗口底色";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "收起 %1$@";
 "panelCommandGone" = "它的面板现在不在这里";
 "panelCommandHidden" = "%1$@ 面板已隐藏";
@@ -4850,6 +4856,7 @@
 "refuseThisIsTheOnlyCard" = "这是唯一一张卡片";
 "refuseTonightIsOfferedUntil8" = "「今晚」可在凌晨 4:00 到晚上 8:00 之间选择";
 "refuseUpdatesAreOffInThisBuild" = "此版本已关闭更新";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary 已重置。下次打开时会显示欢迎界面。";
 "resetCommandHelp" = "确认是你本人后，删除 Infinitary 在这里保存的一切。";
 "resetCommandKept" = "你没有确认，所以没有重置任何内容。";
@@ -5191,6 +5198,8 @@
 "settingsAppearanceWash" = "窗口底色";
 "settingsAppearanceWashDescription" = "主题颜色覆盖模糊背景的程度。默认为 40%%。";
 "settingsAppearanceWashValue" = "%1$@%% 不透明度";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "添加时间";
 "settingsAutomationBack" = "返回";
 "settingsAutomationBroughtNote" = "随 Heartbeat 操作手册提供。要更改或移除它，请在设置的操作手册中关闭该手册。";
@@ -8412,6 +8421,7 @@
 "shellTopBarRestore" = "还原";
 "shellTopBarSettings" = "设置";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "无法转写这段话。你仍然可以打字。";
 "shellUpdateAlpha" = "Alpha 版更新";
 "shellUpdateAvailable" = "有可用更新：%1$@";

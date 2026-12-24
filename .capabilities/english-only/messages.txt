@@ -115,6 +115,8 @@ commandTasksGoTo
 commandTasksGoToWords
 commandTrailExport
 commandTrailExportWords
+commandWindowZen
+commandWindowZenWords
 composerFilePickerWebView
 composerMaybeSent
 contributionAskEachChange
@@ -290,6 +292,8 @@ listenWordsSummary
 listenWordsUp
 listenWordsYes
 menuExportTrail
+menuZenEnter
+menuZenLeave
 nowPanelBoardCannotFastPath
 nowPanelBoardDoneFastPath
 nowPanelBoardDoneLeftFastPath
@@ -311,6 +315,8 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
+panelChangeZenMode
+panelChangeZenModeOffered
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices
@@ -363,6 +369,7 @@ refuseProjectFocusedNow
 refuseShowAnOpenTasksRecordFirst
 refuseTonightIsOfferedUntil8
 refuseUpdatesAreOffInThisBuild
+refuseZenModeIsOff
 secretsAskDropChanged
 secretsAskDropChoose
 secretsAskDropExtra
@@ -408,6 +415,8 @@ settingsAppearanceSendOpensConversation
 settingsAppearanceSendOpensConversationDescription
 settingsAppearanceTaskKeyNames
 settingsAppearanceTaskKeyNamesDescription
+settingsAppearanceZenMode
+settingsAppearanceZenModeDescription
 settingsAutomationFilterReleaseRepository
 settingsBuildContentsDescription
 settingsBuildContentsFeature
@@ -782,6 +791,7 @@ shellPanelSearchGroup
 shellPanelSearchLabel
 shellTaskSearchGroup
 shellTaskSearchLabel
+shellTopBarZen
 taskFastPathOff
 taskFastPathOn
 uiCardListNoProject

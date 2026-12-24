@@ -228,6 +228,7 @@ export const ANDROID_LANE_FILES = [
   ".github/workflows/android-release-launch.yml",
   "scripts/android-test-plan.ts",
   "scripts/affected-android.ts",
+  "scripts/fork-phone-scope.ts",
   "scripts/android-part-times.json",
   "scripts/android-journeys.ts",
   "scripts/android-emulator-stop.ts",

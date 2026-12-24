@@ -354,6 +354,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "crew-finishes-declared",
     title: m.settingsAppearanceCrewFinishesDeclared,
   },
+  {
+    section: "general",
+    item: "screen-steps",
+    title: m.settingsAppearanceScreenSteps,
+  },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {
     section: "general",

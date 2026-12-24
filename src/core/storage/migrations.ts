@@ -9,6 +9,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardScreenStep,
   addCardSnooze,
   addCardWriterColumns,
   clearInterimAnswers,
@@ -1740,4 +1741,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // `UsageStore` is the only writer; no published view reads it. Dropping
   // the column reverses it.
   (db) => addColumn(db, "usage_events", "question", "TEXT"),
+  // What a card needs from the captain's screen; its own comment says what and how to undo it.
+  addCardScreenStep,
 ];

@@ -64,6 +64,7 @@ export const choiceLeavesAtOnceValue = (c: unknown) => ({
 export const crewFinishesDeclaredValue = (c: unknown) => ({
   on: look(c).crewFinishesDeclared ?? true,
 });
+export const screenStepsValue = (c: unknown) => ({ on: look(c).screenSteps ?? true });
 export const buildContentsValue = (c: unknown) => ({ on: look(c).buildContents ?? true });
 export const sendOpensConversationValue = (c: unknown) => ({
   on: look(c).sendOpensConversation ?? true,

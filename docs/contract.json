@@ -35732,6 +35732,45 @@
                 }
               ]
             },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
+              ]
+            },
             "reads": {
               "maxItems": 64,
               "type": "array",
@@ -37881,6 +37920,45 @@
                       "path"
                     ]
                   }
+                ]
+              },
+              "screenStep": {
+                "type": "object",
+                "properties": {
+                  "where": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "sign-in",
+                      "code",
+                      "password",
+                      "privacy-switch",
+                      "secrets",
+                      "terminal",
+                      "by-hand",
+                      "look"
+                    ]
+                  },
+                  "open": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  },
+                  "whyOnlyYou": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160,
+                    "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                  }
+                },
+                "required": [
+                  "where",
+                  "kind",
+                  "whyOnlyYou"
                 ]
               },
               "reads": {
@@ -44215,6 +44293,45 @@
                     }
                   ]
                 },
+                "screenStep": {
+                  "type": "object",
+                  "properties": {
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "sign-in",
+                        "code",
+                        "password",
+                        "privacy-switch",
+                        "secrets",
+                        "terminal",
+                        "by-hand",
+                        "look"
+                      ]
+                    },
+                    "open": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "whyOnlyYou": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    }
+                  },
+                  "required": [
+                    "where",
+                    "kind",
+                    "whyOnlyYou"
+                  ]
+                },
                 "reads": {
                   "maxItems": 64,
                   "type": "array",
@@ -46773,6 +46890,45 @@
                 },
                 "lifecycleId": {
                   "type": "string"
+                },
+                "screenStep": {
+                  "type": "object",
+                  "properties": {
+                    "where": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "sign-in",
+                        "code",
+                        "password",
+                        "privacy-switch",
+                        "secrets",
+                        "terminal",
+                        "by-hand",
+                        "look"
+                      ]
+                    },
+                    "open": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2048
+                    },
+                    "whyOnlyYou": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160,
+                      "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                    }
+                  },
+                  "required": [
+                    "where",
+                    "kind",
+                    "whyOnlyYou"
+                  ]
                 }
               },
               "required": [
@@ -123324,6 +123480,9 @@
           "crewFinishesDeclared": {
             "type": "boolean"
           },
+          "screenSteps": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
@@ -136208,6 +136367,9 @@
               "crewFinishesDeclared": {
                 "type": "boolean"
               },
+              "screenSteps": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
@@ -138228,6 +138390,9 @@
             "type": "boolean"
           },
           "crewFinishesDeclared": {
+            "type": "boolean"
+          },
+          "screenSteps": {
             "type": "boolean"
           },
           "sendOpensConversation": {
@@ -140907,6 +141072,9 @@
                 "type": "boolean"
               },
               "crewFinishesDeclared": {
+                "type": "boolean"
+              },
+              "screenSteps": {
                 "type": "boolean"
               },
               "sendOpensConversation": {
@@ -164554,6 +164722,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -165275,6 +165444,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -166215,6 +166385,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -170493,6 +170664,46 @@
                     "type": "integer",
                     "minimum": -9007199254740991,
                     "maximum": 9007199254740991
+                  },
+                  "screenStep": {
+                    "type": "object",
+                    "properties": {
+                      "where": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 64
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "sign-in",
+                          "code",
+                          "password",
+                          "privacy-switch",
+                          "secrets",
+                          "terminal",
+                          "by-hand",
+                          "look"
+                        ]
+                      },
+                      "open": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2048
+                      },
+                      "whyOnlyYou": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160,
+                        "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                      }
+                    },
+                    "required": [
+                      "where",
+                      "kind",
+                      "whyOnlyYou"
+                    ],
+                    "additionalProperties": false
                   },
                   "browserButton": {
                     "type": "string"
@@ -193052,6 +193263,45 @@
                 }
               ]
             },
+            "screenStep": {
+              "type": "object",
+              "properties": {
+                "where": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "sign-in",
+                    "code",
+                    "password",
+                    "privacy-switch",
+                    "secrets",
+                    "terminal",
+                    "by-hand",
+                    "look"
+                  ]
+                },
+                "open": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "whyOnlyYou": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 160,
+                  "pattern": "^[^\\r\\n\\u2028\\u2029]+$"
+                }
+              },
+              "required": [
+                "where",
+                "kind",
+                "whyOnlyYou"
+              ]
+            },
             "reads": {
               "maxItems": 64,
               "type": "array",
@@ -200307,6 +200557,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -201028,6 +201279,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -201828,6 +202080,7 @@
                       "choice-leaves-at-once",
                       "build-contents",
                       "crew-finishes-declared",
+                      "screen-steps",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -202356,6 +202609,9 @@
                 "type": "boolean"
               },
               "crewFinishesDeclared": {
+                "type": "boolean"
+              },
+              "screenSteps": {
                 "type": "boolean"
               },
               "sendOpensConversation": {

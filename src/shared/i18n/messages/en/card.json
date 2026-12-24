@@ -647,6 +647,9 @@
     "other": "{account} has {count} saved resets you can use now to refill its allowance."
   },
   "cardSavedResetsOpenPage": "Open the usage page on {site}",
+  "cardScreenStep": "Screen step · {where}",
+  "cardScreenStepOpenPane": "Open in System Settings",
+  "cardScreenStepsBanner": "Screen steps · {position} of {count}. Escape shows every card.",
   "cardShareAllowance": "{inUse} of {links} free links in use.",
   "cardShareChanged": "The card changed since you shared it, and Update link sends this version.",
   "cardShareClose": "Close",

@@ -1398,6 +1398,9 @@
         <item quantity="other">%1$s has %2$s saved resets you can use now to refill its allowance.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Open the usage page on %1$s</string>
+    <string name="cardScreenStep">Screen step · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">%1$s of %2$s free links in use.</string>
     <string name="cardShareChanged">The card changed since you shared it, and Update link sends this version.</string>
     <string name="cardShareClose">Close</string>
@@ -1843,6 +1846,8 @@
     <string name="commandRegionsUpWords">pane, panel, up</string>
     <string name="commandRunbooksOpenFolder">Open your runbooks folder</string>
     <string name="commandRunbooksOpenFolderWords">directory, guidance, customize</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">Move secrets from another tool</string>
     <string name="commandSecretsMoveWords">import, bring, migrate, Automic Vault, .env, Keychain</string>
     <string name="commandSettingsAutomation">Open Automation</string>
@@ -3928,6 +3933,7 @@
     <string name="panelChangeReleasePage">Open a version\'s release page</string>
     <string name="panelChangeRunbook">Which runbooks are on</string>
     <string name="panelChangeRunbookCopy">Make your own copy of a runbook</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
     <string name="panelChangeShowInDock">Show in the Dock</string>
     <string name="panelChangeShowWhatsNew">Show what\'s new</string>
@@ -5552,6 +5558,7 @@
     <string name="refuseNoPanelsToGoTo">No panels to go to</string>
     <string name="refuseNoPictureIsOpen">Open a picture or a file in a card first</string>
     <string name="refuseNoReleaseNotesYet">No release notes yet</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
     <string name="refuseNoUpdateIsAvailable">No update is available</string>
     <string name="refuseNoUpdateIsSavingWorkNow">No update is saving work now</string>
@@ -5560,6 +5567,7 @@
     <string name="refuseOnlyOneFirstMate">Only one first mate is kept here</string>
     <string name="refuseProjectFocusedNow">It is focused now</string>
     <string name="refuseRunbooksFolderOn">Your runbooks folder is on %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets is not in this build</string>
     <string name="refuseSecretsTab">Secrets</string>
     <string name="refuseSettingsIsAlreadyOpen">Settings is already open</string>
@@ -5971,6 +5979,8 @@
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Set on %2$s only. %1$s keeps its own.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">Open the conversation when you send a message</string>
     <string name="settingsAppearanceSendOpensConversationDescription">A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.</string>
     <string name="settingsAppearanceSideBySide">Show views side by side on wide windows</string>

@@ -29,6 +29,7 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
+import { isSystemSettingsPaneAddress } from "@shared/screenStep";
 import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -422,7 +423,9 @@ export function registerIpc(options: IpcOptions): void {
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
+    // A System Settings pane is a Mac's alone: a card's screen step links one (`isSystemSettingsPaneAddress`).
+    const pane = hostPlatform() === "darwin" && isSystemSettingsPaneAddress(url);
+    if (!isAllowedOpenExternalUrl(url) && !pane) {
       // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
       console.warn(
         `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,

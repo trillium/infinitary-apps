@@ -21,6 +21,7 @@ import {
   connectorNameSchema,
 } from "@shared/connector";
 import type { InvokeResponse } from "@shared/ipc";
+import { type ScreenStep, screenStepWire } from "@shared/screenStep";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
@@ -121,6 +122,7 @@ export type Card = {
   lifecycleId?: string;
   status?: string;
   ended?: unknown;
+  screenStep?: ScreenStep;
   files?: { id: string; name: string; bytes: number }[];
   actions?: {
     id: string;
@@ -265,6 +267,7 @@ function cardSummary(card: Card, client = false): Record<string, unknown> {
     ...(card.taskId && !client ? { task: card.taskId } : {}),
     version: versionOf(card),
     buttons: (card.actions ?? []).map((one) => one.id),
+    ...(card.screenStep ? { screen_step: screenStepWire(card.screenStep) } : {}),
   };
 }
 

@@ -53,6 +53,8 @@ cardPageNoteTitle
 cardPageOpen
 cardPageOpenRefused
 cardRecordUnreadable
+cardScreenStepOpenPane
+cardScreenStepsBanner
 cardThreadRemoveNamed
 cardThreadRemovePicture
 cardThreadWaitModelFreeLimit
@@ -106,6 +108,8 @@ commandPanelsGoToWords
 commandProjectFocusGroup
 commandProjectFocusOn
 commandProjectFocusOnWords
+commandScreenSteps
+commandScreenStepsWords
 commandTasksGoTo
 commandTasksGoToWords
 commandTrailExport
@@ -263,6 +267,7 @@ panelChangeHats
 panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeNewOpensCards
+panelChangeScreenSteps
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
@@ -306,9 +311,11 @@ refuseNoCardIsNew
 refuseNoKeyForCommand
 refuseNoMessageFieldFocused
 refuseNoPanelsToGoTo
+refuseNoScreenSteps
 refuseNoTrailInABrowser
 refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
+refuseScreenStepsOff
 refuseTonightIsOfferedUntil8
 refuseUpdatesAreOffInThisBuild
 secretsAskDropChanged
@@ -348,6 +355,8 @@ settingsAppearanceCrewModelNames
 settingsAppearanceCrewModelNamesDescription
 settingsAppearanceNewOpensCards
 settingsAppearanceNewOpensCardsDescription
+settingsAppearanceScreenSteps
+settingsAppearanceScreenStepsDescription
 settingsAppearanceSendOpensConversation
 settingsAppearanceSendOpensConversationDescription
 settingsAppearanceTaskKeyNames

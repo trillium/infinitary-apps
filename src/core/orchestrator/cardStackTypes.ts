@@ -8,6 +8,7 @@ import type {
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { FmEvent } from "@shared/events";
+import type { ScreenStepComputers } from "@shared/screenStep";
 import type { StepRunner } from "../freeze/passSteps";
 import type { CardStore } from "../storage/cardStore";
 import type { TaskService } from "../tasks/taskService";
@@ -132,6 +133,8 @@ export type CardServiceHost = {
   recommendAgain?: (card: Card) => void;
   /** The app build every observation is stamped with (docs/card-evidence.md). */
   build?: string;
+  /** Computer names for the screen step the host marks a card with (`withScreenStep`). */
+  screenStepComputers?: ScreenStepComputers;
   /**
    * A card answer carries a correlated response (INF-2222's one writer):
    * check it names a live request, this card's lifecycle and the captain

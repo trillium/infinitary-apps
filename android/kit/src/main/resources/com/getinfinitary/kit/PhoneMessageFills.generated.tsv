@@ -1190,6 +1190,9 @@ cardSavedResetCrewWaits
 cardSavedResetCrewWaitsThere	where	
 cardSavedResetsNow	account,count	count
 cardSavedResetsOpenPage	site	
+cardScreenStep	where	
+cardScreenStepOpenPane		
+cardScreenStepsBanner	count,position	
 cardShareAllowance	inUse,links	
 cardShareChanged		
 cardShareClose		
@@ -1611,6 +1614,8 @@ commandRegionsUp
 commandRegionsUpWords		
 commandRunbooksOpenFolder		
 commandRunbooksOpenFolderWords		
+commandScreenSteps		
+commandScreenStepsWords		
 commandSecretsMove		
 commandSecretsMoveWords		
 commandSettingsAutomation		
@@ -3537,6 +3542,7 @@ panelChangeRefreshUsage
 panelChangeReleasePage		
 panelChangeRunbook		
 panelChangeRunbookCopy		
+panelChangeScreenSteps		
 panelChangeSendOpensConversation		
 panelChangeShowInDock		
 panelChangeShowWhatsNew		
@@ -4948,6 +4954,7 @@ refuseNoPageToPointAt
 refuseNoPanelsToGoTo		
 refuseNoPictureIsOpen		
 refuseNoReleaseNotesYet		
+refuseNoScreenSteps		
 refuseNoTrailInABrowser		
 refuseNoUpdateIsAvailable		
 refuseNoUpdateIsSavingWorkNow		
@@ -4956,6 +4963,7 @@ refuseOnlyAnOpenCardCanBeSnoozed
 refuseOnlyOneFirstMate		
 refuseProjectFocusedNow		
 refuseRunbooksFolderOn	computer	
+refuseScreenStepsOff		
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
 refuseSettingsIsAlreadyOpen		
@@ -5325,6 +5333,8 @@ settingsAppearanceKeepMaximizedDescription
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
+settingsAppearanceScreenSteps		
+settingsAppearanceScreenStepsDescription		
 settingsAppearanceSendOpensConversation		
 settingsAppearanceSendOpensConversationDescription		
 settingsAppearanceSideBySide		

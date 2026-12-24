@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { cardAuthorSchema } from "./cards";
+import { screenStepSchema } from "./screenStep";
 
 /**
  * One search over open and ended cards (docs/connector.md, "Searching
@@ -19,6 +20,7 @@ export const CARD_SEARCH_FIELDS = [
   "created",
   "updated",
   "closed",
+  "screen_step",
 ] as const;
 export const CARD_SEARCH_GROUPS = ["and", "or", "not"] as const;
 export const CARD_SEARCH_STATUSES = ["open", "closed", "all"] as const;
@@ -60,6 +62,8 @@ export const cardSearchRowSchema = z.strictObject({
   updated: z.number(),
   offerId: z.string().optional(),
   lifecycleId: z.string().optional(),
+  /** What the card needs from the captain's screen, when it is marked. */
+  screenStep: screenStepSchema.optional(),
 });
 export type CardSearchRow = z.infer<typeof cardSearchRowSchema>;
 

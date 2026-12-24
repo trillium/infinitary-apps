@@ -647,6 +647,7 @@
     "other": "{account} hat {count} gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst."
   },
   "cardSavedResetsOpenPage": "Nutzungsseite auf {site} öffnen",
+  "cardScreenStep": "Schritt am Bildschirm · {where}",
   "cardShareAllowance": "{inUse} von {links} kostenlosen Links in Gebrauch.",
   "cardShareChanged": "Die Karte hat sich geändert, seit du sie geteilt hast, und „Link aktualisieren“ sendet diese Version.",
   "cardShareClose": "Schließen",

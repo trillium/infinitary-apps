@@ -22,6 +22,7 @@ import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { forgetConversationVisit } from "./conversationVisit";
+import { screenStepsMode } from "./screenSteps";
 import { LIST_LEAST, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -82,6 +83,8 @@ export type AppearanceSlice = {
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
   crewFinishesDeclared: boolean;
+  /** Whether the window shows the screen step tag and offers the Screen steps command (docs/keyboard.md). */
+  screenSteps: boolean;
   /**
    * Whether a message sent from the main message box opens the conversation
    * (docs/composer.md, "The conversation").
@@ -150,6 +153,7 @@ export type AppearanceSlice = {
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
+  setScreenSteps: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
@@ -190,6 +194,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
+    screenSteps: appearance.screenSteps ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
@@ -291,6 +296,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
+        screenSteps: s.screenSteps,
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
@@ -329,6 +335,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     choiceLeavesAtOnce: true,
     buildContents: true,
     crewFinishesDeclared: true,
+    screenSteps: true,
     sendOpensConversation: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
@@ -440,6 +447,11 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
+    },
+    setScreenSteps: (screenSteps) => {
+      set({ screenSteps });
+      saveAppearance("screenSteps", { screenSteps });
+      if (!screenSteps) screenStepsMode.leave();
     },
     setBuildContents: (buildContents) => {
       set({ buildContents });

@@ -611,6 +611,7 @@
     "other": "{account} 有 {count} 次已儲存的重設可以立即使用，用來恢復額度。"
   },
   "cardSavedResetsOpenPage": "在 {site} 開啟用量頁面",
+  "cardScreenStep": "螢幕操作 · {where}",
   "cardShareAllowance": "已使用 {inUse} 個免費連結，共 {links} 個。",
   "cardShareChanged": "你分享之後卡片有了變化，按下「更新連結」會送出這個版本。",
   "cardShareClose": "關閉",

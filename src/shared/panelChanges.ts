@@ -181,6 +181,7 @@ export const PANEL_CHANGES = {
   "choice-leaves-at-once": true,
   "build-contents": true,
   "crew-finishes-declared": true,
+  "screen-steps": true,
   "send-opens-conversation": true,
   "task-key-names": true,
   "ambient-music": true,

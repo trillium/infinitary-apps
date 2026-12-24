@@ -1,6 +1,7 @@
 # Docs site pages, and sections as page#heading-id, only this fork has: a shipped language may leave one out.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
 # A change that adds a page or section only this fork has adds it here.
+cards-and-decisions.md#screen-steps
 cards-and-decisions.md#snoozing-a-card
 get-help.md#show-what-a-press-did
 integrations.md#ask-for-the-log
@@ -9,6 +10,7 @@ integrations.md#log-links
 iphone-and-ipad.md#read-a-card-aloud
 secrets.md#answer-a-crewmates-ask-with-a-file
 settings.md#let-the-app-finish-what-a-crewmate-declared
+settings.md#show-screen-steps
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
 subscriptions-and-quota.md#keeping-a-model-to-simple-work

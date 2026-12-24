@@ -1532,6 +1532,9 @@
         <item quantity="other">Konto %1$s ma %2$s zapisanego resetu, którego możesz teraz użyć, aby odnowić jego limit.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Otwórz stronę użycia w serwisie %1$s</string>
+    <string name="cardScreenStep">Krok na ekranie · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">Używane darmowe linki: %1$s z %2$s.</string>
     <string name="cardShareChanged">Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.</string>
     <string name="cardShareClose">Zamknij</string>
@@ -1993,6 +1996,8 @@
     <string name="commandRegionsUpWords">okienko, panel, w górę</string>
     <string name="commandRunbooksOpenFolder">Otwórz swój folder procedur</string>
     <string name="commandRunbooksOpenFolderWords">katalog, folder, wskazówki, dostosuj</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">Przenieś sekrety z innego narzędzia</string>
     <string name="commandSecretsMoveWords">import, przenieś, migracja, Automic Vault, .env, Keychain, pęk kluczy</string>
     <string name="commandSettingsAutomation">Otwórz Automatyzację</string>
@@ -4182,6 +4187,7 @@
     <string name="panelChangeReleasePage">Otwórz stronę wydania wersji</string>
     <string name="panelChangeRunbook">Które procedury są włączone</string>
     <string name="panelChangeRunbookCopy">Utwórz własną kopię procedury</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
     <string name="panelChangeShowInDock">Pokazuj w Docku</string>
     <string name="panelChangeShowWhatsNew">Pokaż nowości</string>
@@ -5942,6 +5948,7 @@
     <string name="refuseNoPanelsToGoTo">No panels to go to</string>
     <string name="refuseNoPictureIsOpen">Najpierw otwórz obraz lub plik na karcie</string>
     <string name="refuseNoReleaseNotesYet">Nie ma jeszcze informacji o wydaniu</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">Only Infinitary\'s window keeps an interaction trail</string>
     <string name="refuseNoUpdateIsAvailable">Nie ma dostępnej aktualizacji</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Żadna aktualizacja nie zapisuje teraz pracy</string>
@@ -5950,6 +5957,7 @@
     <string name="refuseOnlyOneFirstMate">Tutaj jest tylko jeden pierwszy oficer</string>
     <string name="refuseProjectFocusedNow">It is focused now</string>
     <string name="refuseRunbooksFolderOn">Twój folder procedur jest na komputerze %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">W tym wydaniu aplikacji nie ma Sekretów</string>
     <string name="refuseSecretsTab">Sekrety</string>
     <string name="refuseSettingsIsAlreadyOpen">Ustawienia są już otwarte</string>
@@ -6389,6 +6397,8 @@
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.</string>
     <string name="settingsAppearanceOwnLook">Ustawione tylko dla jednego komputera: %2$s. Komputer %1$s zachowuje własny wygląd.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">Open the conversation when you send a message</string>
     <string name="settingsAppearanceSendOpensConversationDescription">A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.</string>
     <string name="settingsAppearanceSideBySide">Pokazuj widoki obok siebie w szerokich oknach</string>

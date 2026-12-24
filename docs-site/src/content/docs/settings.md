@@ -114,6 +114,12 @@ It is on by default, and your words can turn it off.
 When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
 Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
 
+### Show screen steps
+
+**Show screen steps** is on by default.
+A card that needs your hands on a screen, such as a sign-in, a code or a privacy switch, shows a **Screen step** tag in its head, and the **Screen steps** command pages through only those cards, one at a time.
+Turned off, cards look as before.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.

@@ -37,6 +37,7 @@ import { isWebViewPage } from "../webView/webViewPage";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { markedCards, screenStepsMode } from "./screenSteps";
 import {
   cardFindable,
   centerView,
@@ -96,6 +97,7 @@ export type RefusalState = Pick<
       | "listOpen"
       | "viewBand"
       | "newOpensCards"
+      | "screenSteps"
     >
   >;
 
@@ -453,6 +455,14 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
+  "cards.screen-steps": (s) =>
+    s.view !== "home"
+      ? m.refuseSettingsIsOpen()
+      : s.screenSteps === false
+        ? m.refuseScreenStepsOff()
+        : !screenStepsMode.on() && markedCards(s.cards).length === 0
+          ? m.refuseNoScreenSteps()
+          : null,
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,
   "views.left": () => null,

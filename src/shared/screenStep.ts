@@ -1,0 +1,266 @@
+import { z } from "zod";
+
+/**
+ * A card's screen step (docs/card-authoring.md, "A card for the captain's
+ * screen"): the next thing a card needs from the captain is their hands on a
+ * screen, such as a sign-in, a code, a privacy switch or a Secrets tick.
+ * The card names where it happens, what kind of step it is, what to open
+ * there and why only the captain can do it. The window shows it as a tag in
+ * the card's head and pages through the marked cards one at a time (`Screen
+ * steps`, docs/keyboard.md); the connector filters on it (docs/connector.md).
+ *
+ * The host sets it itself from typed facts (`hostScreenStep`); an author
+ * declares it only on a card the host cannot read it from.
+ */
+
+/** What a screen step asks of the captain, in the order a refusal lists them. */
+export const SCREEN_STEP_KINDS = [
+  "sign-in",
+  "code",
+  "password",
+  "privacy-switch",
+  "secrets",
+  "terminal",
+  "by-hand",
+  "look",
+] as const;
+export type ScreenStepKind = (typeof SCREEN_STEP_KINDS)[number];
+
+/** Where a step happens besides a computer's own name. */
+export const SCREEN_STEP_TASK_BROWSER = "task browser";
+export const SCREEN_STEP_PHONE = "phone";
+
+export const SCREEN_STEP_WHERE_MAX = 64;
+export const SCREEN_STEP_OPEN_MAX = 2_048;
+export const SCREEN_STEP_WHY_MAX = 160;
+
+/** The pane address of a Mac's System Settings, which only a Mac's window opens. */
+const PANE_ADDRESS =
+  /^x-apple\.systempreferences:com\.apple\.[A-Za-z0-9.-]+(?:\?[A-Za-z0-9_=&.-]*)?$/;
+
+/**
+ * Whether `value` is one System Settings pane's own address, such as
+ * `x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone`.
+ * The window opens it only on a Mac (`inf:app:open-external`), and no other
+ * address of that scheme.
+ */
+export function isSystemSettingsPaneAddress(value: string): boolean {
+  return PANE_ADDRESS.test(value);
+}
+
+/** What a step's `open` is: a page the window opens, a System Settings pane, or a command to run. */
+export type ScreenStepOpen = "page" | "pane" | "command";
+
+export function screenStepOpenKind(open: string): ScreenStepOpen {
+  if (isSystemSettingsPaneAddress(open)) return "pane";
+  try {
+    const url = new URL(open);
+    if (url.protocol === "https:" && !/\s/.test(open)) return "page";
+  } catch {
+    // Not an address: a command.
+  }
+  return "command";
+}
+
+export const screenStepSchema = z.strictObject({
+  where: z.string().trim().min(1).max(SCREEN_STEP_WHERE_MAX),
+  kind: z.enum(SCREEN_STEP_KINDS),
+  open: z.string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
+  whyOnlyYou: z
+    .string()
+    .trim()
+    .min(1)
+    .max(SCREEN_STEP_WHY_MAX)
+    .regex(/^[^\r\n\u2028\u2029]+$/),
+});
+export type ScreenStep = z.infer<typeof screenStepSchema>;
+
+/** A step as an author writes it and the connector reads it: snake_case, as every tool field is. */
+export type ScreenStepWire = {
+  where: string;
+  kind: ScreenStepKind;
+  open?: string;
+  why_only_you: string;
+};
+
+export function screenStepWire(step: ScreenStep): ScreenStepWire {
+  return {
+    where: step.where,
+    kind: step.kind,
+    ...(step.open ? { open: step.open } : {}),
+    why_only_you: step.whyOnlyYou,
+  };
+}
+
+const named = (values: readonly string[]) => values.join(", ");
+
+/**
+ * An author's `screen_step`, read as the card keeps it, or the refusal that
+ * names what passes. Refuses a kind the list lacks, a blank part and a part
+ * too long, each by its field.
+ */
+export function readScreenStep(
+  raw: unknown,
+): { ok: true; step: ScreenStep } | { ok: false; refusal: string } {
+  const own = (field: string) => `screen_step.${field}`;
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+    return {
+      ok: false,
+      // i18n-exempt: a refusal served to the model stays English
+      refusal: `screen_step takes an object with where, kind, why_only_you and optionally open, such as {"where": "task browser", "kind": "sign-in", "why_only_you": "Only you hold the password"}.`,
+    };
+  const fields = raw as Record<string, unknown>;
+  const unknown = Object.keys(fields).filter(
+    (field) => !["where", "kind", "open", "why_only_you"].includes(field),
+  );
+  if (unknown.length > 0)
+    return {
+      ok: false,
+      // i18n-exempt: a refusal served to the model stays English
+      refusal: `${own(unknown[0] ?? "")} is not a field; the fields are where, kind, open and why_only_you.`,
+    };
+  if (
+    typeof fields.kind !== "string" ||
+    !(SCREEN_STEP_KINDS as readonly string[]).includes(fields.kind)
+  )
+    return {
+      ok: false,
+      // i18n-exempt: a refusal served to the model stays English
+      refusal: `${own("kind")} is ${JSON.stringify(fields.kind ?? null)}, which is no kind of screen step; the kinds are ${named(SCREEN_STEP_KINDS)}.`,
+    };
+  const parsed = screenStepSchema.safeParse({
+    where: fields.where,
+    kind: fields.kind,
+    ...(fields.open === undefined ? {} : { open: fields.open }),
+    whyOnlyYou: fields.why_only_you,
+  });
+  if (parsed.success) return { ok: true, step: parsed.data };
+  const issue = parsed.error.issues[0];
+  const field =
+    issue?.path[0] === "whyOnlyYou" ? "why_only_you" : String(issue?.path[0] ?? "where");
+  const limits: Record<string, string> = {
+    where: `a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}, at most ${SCREEN_STEP_WHERE_MAX} characters`,
+    open: `a page address, a System Settings pane address or a command, at most ${SCREEN_STEP_OPEN_MAX} characters`,
+    why_only_you: `one line saying why only the captain can do it, at most ${SCREEN_STEP_WHY_MAX} characters`,
+  };
+  return {
+    ok: false,
+    // i18n-exempt: a refusal served to the model stays English
+    refusal: `${own(field)} needs ${limits[field] ?? "a value"}.`,
+  };
+}
+
+/** The facts a card holds that mark it as a screen step on their own. */
+export type ScreenStepFacts = {
+  id: string;
+  /** The card's live attachment, when it asks the captain to take the task's browser over. */
+  browserHandoff?: { site?: string; signIn?: boolean; reason?: string } | undefined;
+  requiredActions?:
+    | readonly {
+        whyOnlyYou?: string | undefined;
+        site?: string | undefined;
+        terminal?: { command: string; on: readonly string[] } | undefined;
+      }[]
+    | undefined;
+};
+
+/** The id prefixes of the app's own Secrets cards: a secret to keep, and secrets to bring in. */
+export const SECRET_CARD_PREFIXES = ["card-secrets-ask-", "card-secrets-bring-"] as const;
+
+/** What a computer's name is, for a host-set step: the first mate's own computer and a terminal step's computers. */
+export type ScreenStepComputers = {
+  home: () => string;
+  /** A terminal step's computer by the id it names; absent or unknown reads as the id. */
+  named?: (id: string) => string | undefined;
+};
+
+const cut = (text: string, max: number) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
+
+/**
+ * The step of a card that asks the captain to take over the task's browser:
+ * a sign-in when the author said the captain signs in, else a step by hand,
+ * with the site as the page to open when the author named a host.
+ */
+export function handoffScreenStep(handoff: {
+  site?: string | undefined;
+  signIn?: boolean | undefined;
+  reason?: string | undefined;
+}): ScreenStep {
+  const site = handoff.site?.trim();
+  const open =
+    site && /^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/i.test(site) ? `https://${site}` : undefined;
+  return screenStepSchema.parse({
+    where: SCREEN_STEP_TASK_BROWSER,
+    kind: handoff.signIn ? "sign-in" : "by-hand",
+    ...(open ? { open } : {}),
+    // i18n-exempt: a stored fact the app words, shown as the author's line
+    whyOnlyYou: cut(
+      handoff.reason?.replace(/\s+/g, " ").trim() || "This page needs you in the browser",
+      SCREEN_STEP_WHY_MAX,
+    ),
+  });
+}
+
+/**
+ * The step the host marks a card with from facts it holds, or undefined for
+ * a card none of them reaches (docs/card-authoring.md): a browser hand-off
+ * (where: the task browser), a Secrets keep or bring card (the first mate's
+ * computer), and a required step with a terminal command or a site.
+ * The first fact in that order decides; nothing is read from the card's words.
+ */
+export function hostScreenStep(
+  facts: ScreenStepFacts,
+  computers: ScreenStepComputers,
+): ScreenStep | undefined {
+  if (facts.browserHandoff) return handoffScreenStep(facts.browserHandoff);
+  if (SECRET_CARD_PREFIXES.some((prefix) => facts.id.startsWith(prefix)))
+    return screenStepSchema.parse({
+      where: computers.home(),
+      kind: "secrets",
+      // i18n-exempt: a stored fact the app words, shown as the author's line
+      whyOnlyYou: "Secrets are kept and moved only by you, on this computer",
+    });
+  for (const step of facts.requiredActions ?? []) {
+    const why = cut(step.whyOnlyYou?.trim() || "Only you can do this step", SCREEN_STEP_WHY_MAX);
+    if (step.terminal) {
+      const on = step.terminal.on[0] ?? "";
+      return screenStepSchema.parse({
+        where: computers.named?.(on) ?? on,
+        kind: "terminal",
+        open: cut(step.terminal.command.trim(), SCREEN_STEP_OPEN_MAX),
+        whyOnlyYou: why,
+      });
+    }
+    if (step.site)
+      return screenStepSchema.parse({
+        where: SCREEN_STEP_TASK_BROWSER,
+        kind: "by-hand",
+        open: `https://${step.site}`,
+        whyOnlyYou: why,
+      });
+  }
+  return undefined;
+}
+
+/**
+ * The queue's order (`Screen steps`): by where, with the computers first by
+ * name, then the task browser, and the phone last, so the captain moves from
+ * screen to screen once; within a place the card whose task unblocks more
+ * tasks first; then the older.
+ */
+export function screenStepQueue<
+  Item extends { id: string; createdAt: number; screenStep: ScreenStep; taskId?: string },
+>(items: readonly Item[], unblocks: (taskId: string) => number): Item[] {
+  const rank = (where: string) =>
+    where === SCREEN_STEP_TASK_BROWSER ? 1 : where === SCREEN_STEP_PHONE ? 2 : 0;
+  const counted = (item: Item) => (item.taskId ? unblocks(item.taskId) : 0);
+  return [...items].sort(
+    (a, b) =>
+      rank(a.screenStep.where) - rank(b.screenStep.where) ||
+      a.screenStep.where.localeCompare(b.screenStep.where) ||
+      counted(b) - counted(a) ||
+      a.createdAt - b.createdAt ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+  );
+}

@@ -611,6 +611,7 @@
     "other": "{account} có {count} lượt đặt lại đã lưu mà bạn có thể dùng ngay để nạp lại hạn mức."
   },
   "cardSavedResetsOpenPage": "Mở trang sử dụng trên {site}",
+  "cardScreenStep": "Bước trên màn hình · {where}",
   "cardShareAllowance": "Đang dùng {inUse}/{links} liên kết miễn phí.",
   "cardShareChanged": "Thẻ đã thay đổi kể từ khi bạn chia sẻ, và “Cập nhật liên kết” sẽ gửi phiên bản này.",
   "cardShareClose": "Đóng",

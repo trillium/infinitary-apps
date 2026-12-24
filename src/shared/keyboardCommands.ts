@@ -458,6 +458,21 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // The queue of cards that need the captain's hands on a screen
+  // (docs/keyboard.md, "Screen steps"); run again it shows the next one.
+  "cards.screen-steps": {
+    get label() {
+      return m.commandScreenSteps();
+    },
+    get searchWords() {
+      return searchWords(m.commandScreenStepsWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "s", meta: true, alt: true, shift: true }],
+  },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.
   "cards.view": {

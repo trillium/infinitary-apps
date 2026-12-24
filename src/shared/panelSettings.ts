@@ -241,6 +241,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "choice-leaves-at-once": { unreadable: "later" },
   "build-contents": { unreadable: "later" },
   "crew-finishes-declared": { unreadable: "later" },
+  "screen-steps": { unreadable: "later" },
   "send-opens-conversation": { unreadable: "later" },
   "card-size": { unreadable: "later" },
   "crew-actions": { unreadable: "later" },

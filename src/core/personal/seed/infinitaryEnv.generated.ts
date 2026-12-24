@@ -1594,6 +1594,7 @@ declare module "@infinitary/contracts" {
     | "release-page"
     | "runbook"
     | "runbook-copy"
+    | "screen-steps"
     | "send-opens-conversation"
     | "show-in-dock"
     | "show-whats-new"

@@ -683,6 +683,7 @@
     "other": "{account} a {count} réinitialisations enregistrées que vous pouvez utiliser maintenant pour renouveler son allocation."
   },
   "cardSavedResetsOpenPage": "Ouvrir la page d’utilisation sur {site}",
+  "cardScreenStep": "Étape à l'écran · {where}",
   "cardShareAllowance": "{inUse} liens gratuits utilisés sur {links}.",
   "cardShareChanged": "La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.",
   "cardShareClose": "Fermer",

@@ -7,6 +7,7 @@ import {
   oneMergeEffect,
 } from "@shared/cards";
 import { type RiskAssessment, riskAssessmentSchema } from "@shared/risk";
+import { type ScreenStep, screenStepSchema } from "@shared/screenStep";
 import { z } from "zod";
 
 /** A card row's JSON columns that read leniently: one that no longer parses leaves its part off the card. */
@@ -15,6 +16,7 @@ type CardRowJson = {
   files_json: string | null;
   live_reads_json: string | null;
   risk_json: string | null;
+  screen_step_json?: string | null;
 };
 
 /**
@@ -25,6 +27,17 @@ export function attachmentOf(row: CardRowJson): LiveAttachment | undefined {
   if (!row.attachment_json) return undefined;
   try {
     const parsed = liveAttachmentSchema.safeParse(JSON.parse(row.attachment_json));
+    return parsed.success ? parsed.data : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** A row's screen step, read on its own: one that no longer reads is left off its card. */
+export function screenStepOf(row: Pick<CardRowJson, "screen_step_json">): ScreenStep | undefined {
+  if (!row.screen_step_json) return undefined;
+  try {
+    const parsed = screenStepSchema.safeParse(JSON.parse(row.screen_step_json));
     return parsed.success ? parsed.data : undefined;
   } catch {
     return undefined;

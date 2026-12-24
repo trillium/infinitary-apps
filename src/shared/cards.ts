@@ -31,6 +31,7 @@ import { putOffUntilSchema } from "./putOff.ts";
 import { reasoningSchema, reasoningWord } from "./reasoning.ts";
 import { requiredActionsSchema } from "./requiredActions.ts";
 import { rigorSchema } from "./rigor.ts";
+import { screenStepSchema } from "./screenStep.ts";
 import { SETTLE_FACTS_OPEN } from "./settleFacts.ts";
 
 export { CARD_WIDTHS, type CardWidth, cardWidthSchema, widerCardWidth } from "./cardWidth.ts";
@@ -702,6 +703,8 @@ export const cardSchema = z.strictObject({
    * labeled door to its task's browser. Absent on every other card.
    */
   attachment: liveAttachmentSchema.optional(),
+  /** What the card needs from the captain's hands on a screen (`cards.screen_step_json`; screenStep.ts). */
+  screenStep: screenStepSchema.optional(),
   /** The live reads its crewmate declared (`cards.live_reads_json`; cardReads.ts). */
   ...cardLiveReadsShape,
   /**

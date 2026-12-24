@@ -1123,6 +1123,9 @@
 "cardSavedResetCrewWaits" = "Praca załogi przechodzi na słabszy model albo czeka na odnowienie limitu, chyba że użyjesz zapisanego resetu.";
 "cardSavedResetCrewWaitsThere" = "Praca załogi %1$@ przechodzi na słabszy model albo czeka na odnowienie limitu, chyba że użyjesz zapisanego resetu.";
 "cardSavedResetsOpenPage" = "Otwórz stronę użycia w serwisie %1$@";
+"cardScreenStep" = "Krok na ekranie · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "Używane darmowe linki: %1$@ z %2$@.";
 "cardShareChanged" = "Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.";
 "cardShareClose" = "Zamknij";
@@ -1536,6 +1539,8 @@
 "commandRegionsUpWords" = "okienko, panel, w górę";
 "commandRunbooksOpenFolder" = "Otwórz swój folder procedur";
 "commandRunbooksOpenFolderWords" = "katalog, folder, wskazówki, dostosuj";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Przenieś sekrety z innego narzędzia";
 "commandSecretsMoveWords" = "import, przenieś, migracja, Automic Vault, .env, Keychain, pęk kluczy";
 "commandSettingsAutomation" = "Otwórz Automatyzację";
@@ -3409,6 +3414,7 @@
 "panelChangeReleasePage" = "Otwórz stronę wydania wersji";
 "panelChangeRunbook" = "Które procedury są włączone";
 "panelChangeRunbookCopy" = "Utwórz własną kopię procedury";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Open the conversation when you send a message";
 "panelChangeShowInDock" = "Pokazuj w Docku";
 "panelChangeShowWhatsNew" = "Pokaż nowości";
@@ -4749,6 +4755,7 @@
 "refuseNoPanelsToGoTo" = "No panels to go to";
 "refuseNoPictureIsOpen" = "Najpierw otwórz obraz lub plik na karcie";
 "refuseNoReleaseNotesYet" = "Nie ma jeszcze informacji o wydaniu";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Only Infinitary's window keeps an interaction trail";
 "refuseNoUpdateIsAvailable" = "Nie ma dostępnej aktualizacji";
 "refuseNoUpdateIsSavingWorkNow" = "Żadna aktualizacja nie zapisuje teraz pracy";
@@ -4757,6 +4764,7 @@
 "refuseOnlyOneFirstMate" = "Tutaj jest tylko jeden pierwszy oficer";
 "refuseProjectFocusedNow" = "It is focused now";
 "refuseRunbooksFolderOn" = "Twój folder procedur jest na komputerze %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "W tym wydaniu aplikacji nie ma Sekretów";
 "refuseSecretsTab" = "Sekrety";
 "refuseSettingsIsAlreadyOpen" = "Ustawienia są już otwarte";
@@ -5112,6 +5120,8 @@
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
 "settingsAppearanceNewOpensCardsDescription" = "Under the conversation and the card list, a press on “3 new” beside “66 cards” opens the first new card, then the next.";
 "settingsAppearanceOwnLook" = "Ustawione tylko dla jednego komputera: %2$@. Komputer %1$@ zachowuje własny wygląd.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Open the conversation when you send a message";
 "settingsAppearanceSendOpensConversationDescription" = "A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.";
 "settingsAppearanceSideBySide" = "Pokazuj widoki obok siebie w szerokich oknach";

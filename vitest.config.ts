@@ -235,6 +235,7 @@ const isolatedUnit = [
   "src/main/work.test.ts",
   "src/renderer/src/app/appearance.test.ts",
   "src/renderer/src/app/cardActions.test.ts",
+  "src/renderer/src/app/screenSteps.test.ts",
   // Its draftFill mock must reach cardDrafts.ts, which any file loading the
   // window store has already loaded unmocked.
   "src/renderer/src/app/cardDrafts.test.ts",

@@ -809,6 +809,7 @@ export class SettingsStore {
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
+      ...(this.get("screen-steps") === false ? { screenSteps: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
@@ -852,7 +853,7 @@ export class SettingsStore {
    * while off, as "N new" opening cards is `new-opens-cards`, a choice
    * leaving at once `choice-leaves-at-once`, the list of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
-   * `crew-finishes-declared`, a sent message opening the conversation
+   * `crew-finishes-declared`, the screen steps tag and command `screen-steps`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, and task keys as project names are
@@ -898,6 +899,7 @@ export class SettingsStore {
       choiceLeavesAtOnce,
       buildContents,
       crewFinishesDeclared,
+      screenSteps,
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
@@ -946,6 +948,8 @@ export class SettingsStore {
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);
     else this.remove("crew-finishes-declared");
+    if (screenSteps === false) this.set("screen-steps", false);
+    else this.remove("screen-steps");
     if (sendOpensConversation === false) this.set("send-opens-conversation", false);
     else this.remove("send-opens-conversation");
     if (hatsLineHeight === false) this.set("hats-line-height", false);

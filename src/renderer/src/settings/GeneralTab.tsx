@@ -31,6 +31,7 @@ import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
 import { ResetRow } from "./ResetRow";
+import { ScreenStepsRow } from "./ScreenStepsRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SectionLabel, SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
@@ -694,6 +695,7 @@ export function GeneralTab() {
         )}
         <CrewActionsRow />
         <CrewFinishesDeclaredRow />
+        <ScreenStepsRow />
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

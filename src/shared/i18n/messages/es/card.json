@@ -683,6 +683,7 @@
     "other": "{account} tiene {count} restablecimientos guardados que puedes usar ahora para renovar su asignación."
   },
   "cardSavedResetsOpenPage": "Abrir la página de uso en {site}",
+  "cardScreenStep": "Paso en pantalla · {where}",
   "cardShareAllowance": "{inUse} de {links} enlaces gratuitos en uso.",
   "cardShareChanged": "La tarjeta cambió desde que la compartiste, y «Actualizar enlace» envía esta versión.",
   "cardShareClose": "Cerrar",

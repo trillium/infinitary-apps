@@ -25,6 +25,7 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
+import { handoffScreenStep } from "@shared/screenStep";
 import { mergeQuestionDecides, startSetDirection } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,
@@ -919,9 +920,11 @@ export class CrewmateCards {
       : browserPage !== undefined
         ? this.browser.pageAttachment(task.id, browserButton, browserPage, handoff !== undefined)
         : this.browser.browserAttachment(task.id, browserButton, handoff !== undefined);
+    // The hand-off's own facts mark the card for the captain's screen; they win over a declared step.
     const finished = this.withCompletionActions(task.id, {
       ...declared,
       ...(attachment ? { attachment } : {}),
+      ...(handoff ? { screenStep: handoffScreenStep(handoff) } : {}),
     });
     // The shape lint runs at the crewmate boundary too (WI-11), whichever
     // backend's tool emitted the card; a refusal is the tool's error text.

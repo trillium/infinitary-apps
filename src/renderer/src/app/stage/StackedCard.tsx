@@ -66,6 +66,7 @@ import { QuestionStepper } from "../../cards/QuestionStepper";
 import { QUESTION_EVENT } from "../../cards/questionEvent";
 import { noteAsking, sendFromQuestion } from "../../cards/questionSend";
 import { revisedLine } from "../../cards/revisedLine";
+import { ScreenStepStrip, useScreenStepHead } from "../../cards/ScreenStepMark";
 import { SecretAskFields } from "../../cards/SecretAskFields";
 import { SecretBringPicks } from "../../cards/SecretBringPicks";
 import { useBodyEntrance } from "../../cards/SurfaceReveal";
@@ -407,6 +408,8 @@ export function StackedCard({
   // words is a link on every card, its own task's included.
   const firstmate = firstmateOwnCard(card);
   const meta = cardMetaWords(card.meta);
+  const screenStepHead = useScreenStepHead(card);
+  const screenStepsOn = useShellStore((s) => s.screenSteps);
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
@@ -764,6 +767,7 @@ export function StackedCard({
         meta={firstmate && card.model ? { author: meta } : meta}
         reviewFinding={Boolean(card.reviewTaskId)}
         quick={card.quick}
+        screenStep={screenStepHead}
         place={card.place}
         model={cardModelWords(card)}
         revised={card.changes ? revisedLine(card.changes) : undefined}
@@ -820,6 +824,7 @@ export function StackedCard({
             refusedLink !== null ||
             (card.answerDone && !card.noteDone) ||
             card.attachment ||
+            (screenStepsOn && card.screenStep) ||
             card.files?.length ||
             sound ||
             secretAsk ||
@@ -868,6 +873,7 @@ export function StackedCard({
                 />
               ) : null}
               {card.attachment && <CardAttachment cardId={card.id} attachment={card.attachment} />}
+              {card.screenStep && <ScreenStepStrip card={card} />}
             </>
           ) : undefined
         }

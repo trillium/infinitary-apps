@@ -13,6 +13,7 @@ import type { PutOffUntil } from "@shared/putOff";
 import type { RequiredAction, RequiredActionRevisionInput } from "@shared/requiredActions";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment, RiskDeclaration } from "@shared/risk";
+import type { ScreenStep } from "@shared/screenStep";
 import type {
   SearchService,
   ServiceSearchOutcome,
@@ -114,6 +115,8 @@ export type EmittedCardInput = {
    */
   sinceSeen?: string;
   requiredActions?: RequiredAction[];
+  /** What the card needs from the captain's hands on a screen (`screen_step`, docs/card-authoring.md). */
+  screenStep?: ScreenStep;
   /**
    * The ids of a crewmate's steps marked `now` on a card without a merge,
    * filed at once with cards of their own instead of waiting for an approval

@@ -1123,6 +1123,9 @@
 "cardSavedResetCrewWaits" = "O trabalho da tripulação passa para um modelo mais fraco ou espera até a franquia renovar, a menos que você use uma redefinição salva.";
 "cardSavedResetCrewWaitsThere" = "O trabalho da tripulação %1$@ passa para um modelo mais fraco ou espera até a franquia renovar, a menos que você use uma redefinição salva.";
 "cardSavedResetsOpenPage" = "Abrir a página de uso em %1$@";
+"cardScreenStep" = "Etapa na tela · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ de %2$@ links gratuitos em uso.";
 "cardShareChanged" = "O cartão mudou desde que você o compartilhou, e “Atualizar link” envia esta versão.";
 "cardShareClose" = "Fechar";
@@ -1536,6 +1539,8 @@
 "commandRegionsUpWords" = "área, painel, acima";
 "commandRunbooksOpenFolder" = "Abrir a sua pasta de manuais";
 "commandRunbooksOpenFolderWords" = "diretório, pasta, orientações, personalizar";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "Trazer segredos de outra ferramenta";
 "commandSecretsMoveWords" = "importar, trazer, migrar, Automic Vault, .env, Chaves";
 "commandSettingsAutomation" = "Abrir Automação";
@@ -3409,6 +3414,7 @@
 "panelChangeReleasePage" = "Abrir a página de uma versão";
 "panelChangeRunbook" = "Quais manuais estão ativos";
 "panelChangeRunbookCopy" = "Fazer sua própria cópia de um manual";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "Abrir a conversa ao enviar uma mensagem";
 "panelChangeShowInDock" = "Mostrar no Dock";
 "panelChangeShowWhatsNew" = "Mostrar as novidades";
@@ -4749,6 +4755,7 @@
 "refuseNoPanelsToGoTo" = "Nenhum painel para ir";
 "refuseNoPictureIsOpen" = "Abra primeiro uma imagem ou um arquivo de um cartão";
 "refuseNoReleaseNotesYet" = "Ainda não há notas de versão";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "Só a janela do Infinitary guarda um histórico de interações";
 "refuseNoUpdateIsAvailable" = "Nenhuma atualização disponível";
 "refuseNoUpdateIsSavingWorkNow" = "Nenhuma atualização está salvando trabalho agora";
@@ -4757,6 +4764,7 @@
 "refuseOnlyOneFirstMate" = "Só há um imediato aqui";
 "refuseProjectFocusedNow" = "Ele já está em foco";
 "refuseRunbooksFolderOn" = "Sua pasta de manuais está em %1$@";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "Segredos não está nesta versão";
 "refuseSecretsTab" = "Segredos";
 "refuseSettingsIsAlreadyOpen" = "Ajustes já está aberto";
@@ -5112,6 +5120,8 @@
 "settingsAppearanceNewOpensCards" = "Abrir os cartões novos pelo número de novos";
 "settingsAppearanceNewOpensCardsDescription" = "Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.";
 "settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "Abrir a conversa ao enviar uma mensagem";
 "settingsAppearanceSendOpensConversationDescription" = "Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.";
 "settingsAppearanceSideBySide" = "Mostrar as visualizações lado a lado em janelas largas";

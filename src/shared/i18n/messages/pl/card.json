@@ -709,6 +709,7 @@
     "other": "Konto {account} ma {count} zapisanego resetu, którego możesz teraz użyć, aby odnowić jego limit."
   },
   "cardSavedResetsOpenPage": "Otwórz stronę użycia w serwisie {site}",
+  "cardScreenStep": "Krok na ekranie · {where}",
   "cardShareAllowance": "Używane darmowe linki: {inUse} z {links}.",
   "cardShareChanged": "Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.",
   "cardShareClose": "Zamknij",

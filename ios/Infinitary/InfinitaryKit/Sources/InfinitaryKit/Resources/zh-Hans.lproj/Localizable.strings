@@ -1123,6 +1123,9 @@
 "cardSavedResetCrewWaits" = "除非你使用一次已保存的重置，否则船员的工作会改用较弱的模型，或等到额度重置。";
 "cardSavedResetCrewWaitsThere" = "除非你使用一次已保存的重置，否则船员%1$@进行的工作会改用较弱的模型，或等到额度重置。";
 "cardSavedResetsOpenPage" = "在 %1$@ 打开用量页面";
+"cardScreenStep" = "屏幕操作 · %1$@";
+"cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "已使用 %1$@ 个免费链接，共 %2$@ 个。";
 "cardShareChanged" = "你分享之后卡片有了变化，点按“更新链接”会发送这个版本。";
 "cardShareClose" = "关闭";
@@ -1536,6 +1539,8 @@
 "commandRegionsUpWords" = "窗格, 面板, 上";
 "commandRunbooksOpenFolder" = "打开你的操作手册文件夹";
 "commandRunbooksOpenFolderWords" = "目录, 指南, 自定义";
+"commandScreenSteps" = "Screen steps";
+"commandScreenStepsWords" = "screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one";
 "commandSecretsMove" = "从其他工具迁入机密";
 "commandSecretsMoveWords" = "导入, 迁移, 迁入, Automic Vault, .env, 钥匙串";
 "commandSettingsAutomation" = "打开自动化";
@@ -3409,6 +3414,7 @@
 "panelChangeReleasePage" = "打开版本的发布页面";
 "panelChangeRunbook" = "启用的操作手册";
 "panelChangeRunbookCopy" = "复制一份自己的操作手册";
+"panelChangeScreenSteps" = "Show screen steps";
 "panelChangeSendOpensConversation" = "发送消息时打开对话";
 "panelChangeShowInDock" = "在程序坞中显示";
 "panelChangeShowWhatsNew" = "显示新功能";
@@ -4749,6 +4755,7 @@
 "refuseNoPanelsToGoTo" = "没有可前往的面板";
 "refuseNoPictureIsOpen" = "请先打开卡片中的图片或文件";
 "refuseNoReleaseNotesYet" = "还没有发布说明";
+"refuseNoScreenSteps" = "No card needs your screen now";
 "refuseNoTrailInABrowser" = "只有 Infinitary 的窗口会保留操作轨迹";
 "refuseNoUpdateIsAvailable" = "没有可用的更新";
 "refuseNoUpdateIsSavingWorkNow" = "目前没有更新在保存工作";
@@ -4757,6 +4764,7 @@
 "refuseOnlyOneFirstMate" = "这里只有一位大副";
 "refuseProjectFocusedNow" = "已在聚焦";
 "refuseRunbooksFolderOn" = "你的操作手册文件夹在 %1$@ 上";
+"refuseScreenStepsOff" = "Screen steps is off in Settings, General";
 "refuseSecretsIsNotInThisBuild" = "此版本不包含机密功能";
 "refuseSecretsTab" = "机密";
 "refuseSettingsIsAlreadyOpen" = "设置已经打开";
@@ -5112,6 +5120,8 @@
 "settingsAppearanceNewOpensCards" = "从新卡片数打开新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。";
 "settingsAppearanceOwnLook" = "仅在 %2$@ 上设置。%1$@ 保留自己的设置。";
+"settingsAppearanceScreenSteps" = "Show screen steps";
+"settingsAppearanceScreenStepsDescription" = "A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.";
 "settingsAppearanceSendOpensConversation" = "发送消息时打开对话";
 "settingsAppearanceSendOpensConversationDescription" = "从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。";
 "settingsAppearanceSideBySide" = "在宽窗口中并排显示视图";

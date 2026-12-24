@@ -79,6 +79,7 @@ import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
 import { enterCard, moveToRegion, moveToRegionToward } from "./regions";
+import { screenStepsMode } from "./screenSteps";
 import {
   centerView,
   isHeldEntry,
@@ -514,6 +515,16 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
   "cards.next-new": () => onShownCard((stage) => stage.showNew(), true),
+  "cards.screen-steps": () => {
+    const s = useShellStore.getState();
+    if (screenStepsMode.on()) {
+      s.nextCard();
+      return;
+    }
+    screenStepsMode.enter();
+    const [first] = stackOf(useShellStore.getState());
+    if (first && !isHeldEntry(first)) useShellStore.getState().focusCard(first.id);
+  },
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,

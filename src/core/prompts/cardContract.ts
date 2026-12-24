@@ -1,5 +1,6 @@
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { RISK_DIMENSIONS, RISK_WHY_MAX, RISK_WORDS } from "@shared/risk";
+import { SCREEN_STEP_KINDS, SCREEN_STEP_PHONE, SCREEN_STEP_TASK_BROWSER } from "@shared/screenStep";
 import { SQL_VIEWS } from "@shared/sql";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
 
@@ -143,6 +144,7 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   crewOnly(
     "Ask only for the captain's part: what they want, a consent, a sign-in. What the crew decided or already does is a fact with its owner, never a button; a recommended next move on work they did not ask for goes in your report, not on a card.",
   ),
+  "A card whose next step needs the captain's hands on a screen marks it with screen_step, and keeps the captain's part to what only they can do - passwords, codes, privacy switches, Secrets ticks, physical steps - leaving the rest to the guide that walks them through the queue of marked cards.",
   "Every body is a semantic HTML fragment rendered in a sandboxed frame with the app stylesheet; no network.",
   // The Firstmate's own cards are static (its prompt's opening), and its fixed
   // context has no room for scripts it does not write (INF-2715).
@@ -568,6 +570,9 @@ export function crewCardActionsDescription(mode?: AppToolWordsMode): string {
   return `${actionsEffects(mode)} or kind request_write with ask naming the id a ${appTool("github_write", mode)} answer said it kept;${ACTIONS_OPEN_READER}${ACTIONS_UNTIL}`;
 }
 
+/** The one parameter that marks a card for the captain's screen (docs/card-authoring.md, "A card for the captain's screen"). */
+const SCREEN_STEP_PARAM = `Optional: where (a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}), kind (${SCREEN_STEP_KINDS.join(", ")}), open (a page address, a System Settings pane address or a command), why_only_you (one line). The app sets it on browser hand-offs, Secrets cards and steps with a terminal command or a site.`;
+
 export const CARD_PARAMS = {
   title: "Short sentence-case title",
   body: "Raw HTML fragment",
@@ -597,6 +602,7 @@ export const CARD_PARAMS = {
   id: "Stable kebab-case id",
   asks_again:
     "Only after a refusal for a question the captain already answered: card names the card it cited, why says what changed.",
+  screen_step: SCREEN_STEP_PARAM,
   holds_place:
     "Leave unset unless the card needs continuous attention: true brings it forward on arrival. Choices close at once.",
   reply: "Your short answer in this card's thread, saying what changed where.",

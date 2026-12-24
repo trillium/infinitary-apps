@@ -165,6 +165,13 @@ Each mark gets a number, and its note waits in the thread with a small copy of t
 When you send, the author gets the picture with every mark drawn on it.
 A reply carries pictures up to 25 MB together.
 
+## Screen steps
+
+A card that needs your hands on a screen, such as a sign-in, a code or a privacy switch, shows **Screen step** and where it happens in its head, and says why only you can do it.
+Where the step has a page, a System Settings pane on a Mac, or a command, the card offers to open it or copy it.
+Run **Screen steps** from command search, or press ⌥⇧⌘S, to see only those cards, one at a time, in the order of where they happen, then how much waits on them, then how long they have waited.
+Press Escape to return to every card.
+
 ## Putting a card aside
 
 Each card has a minus in its corner, **Put aside**.

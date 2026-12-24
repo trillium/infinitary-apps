@@ -205,3 +205,46 @@ describe("what the card search reads of a card", () => {
     );
   });
 });
+
+/**
+ * Intent (the approved screen-steps plan, FORK-1511): a card search with
+ * `screen_step` returns only the cards marked for the captain's screen, open
+ * and ended, by place, and each row carries its step.
+ */
+describe("searching by screen step", () => {
+  const signIn = {
+    where: "task browser",
+    kind: "sign-in" as const,
+    open: "https://github.com",
+    whyOnlyYou: "Only you hold the password",
+  };
+  const secrets = {
+    where: "MacBook",
+    kind: "secrets" as const,
+    whyOnlyYou: "Only you tick what moves into Secrets",
+  };
+
+  it("finds only the marked cards, open and ended, and carries each one's step on its row", async () => {
+    raise("plain-open", 1);
+    raise("sign-in-open", 2, undefined, { screenStep: signIn });
+    raise("secrets-ended", 3, 10, { screenStep: secrets });
+    raise("plain-ended", 4, 11);
+    const answer = await search().search({ filter: { status: "all", screen_step: true } });
+    expect(answer.cards.map((one) => [one.id, one.screenStep])).toEqual([
+      ["secrets-ended", secrets],
+      ["sign-in-open", signIn],
+    ]);
+  });
+
+  it("narrows to a place, in any case, for open and ended cards alike", async () => {
+    raise("sign-in-open", 2, undefined, { screenStep: signIn });
+    raise("secrets-ended", 3, 10, { screenStep: secrets });
+    const at = async (where: string) =>
+      (await search().search({ filter: { status: "all", screen_step: { where } } })).cards.map(
+        (one) => one.id,
+      );
+    expect(await at("macbook")).toEqual(["secrets-ended"]);
+    expect(await at("Task Browser")).toEqual(["sign-in-open"]);
+    expect(await at("ultra")).toEqual([]);
+  });
+});

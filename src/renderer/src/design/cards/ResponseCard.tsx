@@ -54,6 +54,13 @@ export type ResponseCardProps = {
    * answer"). Never cut short and never a control.
    */
   quick?: boolean;
+  /**
+   * The Screen step mark (docs/card-authoring.md, "A card for the captain's
+   * screen"): an outline chip after the quick chip with the host's words
+   * ("Screen step · MacBook"), and, while the Screen steps queue pages the
+   * stack, where the card stands in it beside the chip. Never a control.
+   */
+  screenStep?: { tag: string; position?: string };
   /** A short author label keeps its place like a task key; a task title may truncate. */
   meta?: string | { author: string };
   /**
@@ -265,6 +272,7 @@ export function ResponseCard({
   taskKey,
   reviewFinding,
   quick,
+  screenStep,
   meta: metadata,
   place,
   model,
@@ -383,6 +391,27 @@ export function ResponseCard({
                 {quick && (
                   <span data-card-quick="" style={{ display: "inline-flex", flexShrink: 0 }}>
                     <Badge tone="outline">{m.cardQuickAnswer()}</Badge>
+                  </span>
+                )}
+                {screenStep && (
+                  <span
+                    data-card-screen-step=""
+                    style={{ display: "inline-flex", flexShrink: 0, gap: "var(--space-2)" }}
+                  >
+                    <Badge tone="outline">{screenStep.tag}</Badge>
+                    {screenStep.position && (
+                      <span
+                        data-card-screen-step-position=""
+                        style={{
+                          alignSelf: "center",
+                          fontFamily: "var(--font-mono)",
+                          fontSize: "var(--text-xs)",
+                          color: "var(--fg-3)",
+                        }}
+                      >
+                        {screenStep.position}
+                      </span>
+                    )}
                   </span>
                 )}
                 {headExtra}

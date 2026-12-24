@@ -1398,6 +1398,9 @@
         <item quantity="other">%1$s hat %2$s gespeicherte Resets, mit denen du sein Kontingent jetzt wieder auffüllen kannst.</item>
     </plurals>
     <string name="cardSavedResetsOpenPage">Nutzungsseite auf %1$s öffnen</string>
+    <string name="cardScreenStep">Schritt am Bildschirm · %1$s</string>
+    <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">%1$s von %2$s kostenlosen Links in Gebrauch.</string>
     <string name="cardShareChanged">Die Karte hat sich geändert, seit du sie geteilt hast, und „Link aktualisieren“ sendet diese Version.</string>
     <string name="cardShareClose">Schließen</string>
@@ -1843,6 +1846,8 @@
     <string name="commandRegionsUpWords">Bereich, Panel, oben, hoch</string>
     <string name="commandRunbooksOpenFolder">Deinen Leitfäden-Ordner öffnen</string>
     <string name="commandRunbooksOpenFolderWords">Ordner, Verzeichnis, Anleitungen, anpassen</string>
+    <string name="commandScreenSteps">Screen steps</string>
+    <string name="commandScreenStepsWords">screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one</string>
     <string name="commandSecretsMove">Geheimnisse aus einem anderen Werkzeug übernehmen</string>
     <string name="commandSecretsMoveWords">importieren, übernehmen, umziehen, Automic Vault, .env, Schlüsselbund</string>
     <string name="commandSettingsAutomation">Automatisierung öffnen</string>
@@ -3928,6 +3933,7 @@
     <string name="panelChangeReleasePage">Release-Seite einer Version öffnen</string>
     <string name="panelChangeRunbook">Welche Leitfäden aktiv sind</string>
     <string name="panelChangeRunbookCopy">Eigene Kopie eines Leitfadens anlegen</string>
+    <string name="panelChangeScreenSteps">Show screen steps</string>
     <string name="panelChangeSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="panelChangeShowInDock">Im Dock anzeigen</string>
     <string name="panelChangeShowWhatsNew">Neuigkeiten anzeigen</string>
@@ -5552,6 +5558,7 @@
     <string name="refuseNoPanelsToGoTo">Keine Bereiche zum Wechseln</string>
     <string name="refuseNoPictureIsOpen">Öffne zuerst ein Bild oder eine Datei in einer Karte</string>
     <string name="refuseNoReleaseNotesYet">Noch keine Versionshinweise</string>
+    <string name="refuseNoScreenSteps">No card needs your screen now</string>
     <string name="refuseNoTrailInABrowser">Nur das Fenster von Infinitary führt einen Interaktionsverlauf</string>
     <string name="refuseNoUpdateIsAvailable">Kein Update verfügbar</string>
     <string name="refuseNoUpdateIsSavingWorkNow">Gerade sichert kein Update Arbeit</string>
@@ -5560,6 +5567,7 @@
     <string name="refuseOnlyOneFirstMate">Hier gibt es nur einen ersten Offizier</string>
     <string name="refuseProjectFocusedNow">Darauf liegt gerade der Fokus</string>
     <string name="refuseRunbooksFolderOn">Dein Leitfäden-Ordner ist auf %1$s</string>
+    <string name="refuseScreenStepsOff">Screen steps is off in Settings, General</string>
     <string name="refuseSecretsIsNotInThisBuild">Geheimnisse ist in diesem Build nicht enthalten</string>
     <string name="refuseSecretsTab">Geheimnisse</string>
     <string name="refuseSettingsIsAlreadyOpen">Die Einstellungen sind schon offen</string>
@@ -5971,6 +5979,8 @@
     <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>
+    <string name="settingsAppearanceScreenSteps">Show screen steps</string>
+    <string name="settingsAppearanceScreenStepsDescription">A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.</string>
     <string name="settingsAppearanceSendOpensConversation">Unterhaltung öffnen, wenn du eine Nachricht sendest</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.</string>
     <string name="settingsAppearanceSideBySide">Ansichten in breiten Fenstern nebeneinander zeigen</string>

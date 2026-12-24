@@ -101,6 +101,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.previous`, Show the previous card | window, run by the shell page | ⇧⌘[ (`[` or `{` with Shift) |
 | `cards.next`, Show the next card | window, run by the shell page | ⇧⌘] (`]` or `}` with Shift) |
 | `cards.next-new`, Show the next new card | window, run by the shell page | ⌥⇧⌘] (`]` or `}` with ⌥ and Shift; unread, new and jump find it too) |
+| `cards.screen-steps`, Screen steps | window, run by the shell page | ⌥⇧⌘S (Talon's "screen steps" presses it; "Screen steps") |
 | `cards.view`, Switch between the card stack and the card list | window, run by the shell page | ⇧⌘U |
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
@@ -686,6 +687,17 @@ That holds right after the captain's own click or key in the frame too: as focus
 A click focuses its frame and posts its message at once, and the two reach the shell separately, so the shell waits a few frames for the focus before it counts the gesture as not the captain's.
 A message from a document the card has replaced, or from a card the stage prepares or keeps drawn while it leaves, is refused as before.
 The window's own keys (F6, ⌘L, ⌘K) are the main process's, so a script that keeps every key it hears cannot keep the captain in its card.
+
+## Screen steps
+
+A card whose next step needs the captain's hands on a screen carries a screen step (`docs/card-authoring.md`, "A card for the captain's screen"): where, what kind, what to open and why only they can.
+The card's head shows the tag "Screen step · <where>" in every catalog language, and its strip shows why only they can, with an Open button for a page and, on a Mac's window, a System Settings pane, or the command to copy (`src/renderer/src/cards/ScreenStepMark.tsx`).
+The Screen steps command (`cards.screen-steps`) pages the stack through only the marked cards, in the queue's order: by where (computers by name, then the task browser, then the phone), then the card whose task unblocks the most tasks, then the oldest.
+Run again it shows the next one, and the pager's own keys step through the same cards; the head says "Screen steps · 2 of 9. Escape shows every card."
+Escape, when nothing in the card used it, returns to the full stack, and so does the last marked card leaving it.
+Nothing is saved: the queue is this window's own view, as a project focus is for another window, and a restart opens the full stack.
+The command is refused in words while Settings, General's "Show screen steps" is off or when no card carries a step.
+From Talon, "screen steps" presses the command's default key (`talon/infinitary_screen_steps.talon`).
 
 ## Moving between a card's questions
 

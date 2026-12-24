@@ -39,6 +39,7 @@ import {
 } from "./notTypingKeys";
 import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
+import { screenStepsMode } from "./screenSteps";
 import { followShellCommands } from "./shellCommands";
 import { foldRails } from "./shellLayout";
 import {
@@ -129,6 +130,19 @@ export function App() {
           !store.recording
         ) {
           closeCardFind();
+          return;
+        }
+        // An Escape nothing else used leaves the Screen steps queue for the
+        // full stack (docs/keyboard.md, "Screen steps").
+        if (
+          store.view === "home" &&
+          screenStepsMode.on() &&
+          !event.defaultPrevented &&
+          !event.isComposing &&
+          !store.recording &&
+          !event.composedPath().some(typingTarget)
+        ) {
+          screenStepsMode.leave();
           return;
         }
         // An Escape nothing in the card used restores a maximized card

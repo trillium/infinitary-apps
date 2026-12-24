@@ -1,0 +1,96 @@
+import type { Card } from "@shared/cards";
+import type { ScreenStep } from "@shared/screenStep";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { followScreenSteps, markedCards, screenStepsMode } from "./screenSteps";
+import { shownEntry, stackOf } from "./stack";
+import { useShellStore } from "./store";
+import { card, resetShell } from "./storeTestKit";
+
+vi.mock("../plugins/reads/appExecutor", () =>
+  import("./projectFocusTestKit").then((kit) => kit.appExecutorStandIn()),
+);
+
+/**
+ * Intent (the approved screen-steps plan, FORK-1511): the Screen steps queue
+ * pages the stack through only the marked cards, in queue order (where, then
+ * tasks unblocked, then age), and leaving it returns the full stack; nothing
+ * is saved.
+ */
+
+const state = () => useShellStore.getState();
+const step = (where: string): ScreenStep => ({ where, kind: "look", whyOnlyYou: "Look at it" });
+const ready = (id: string, createdAt: number, extra: Partial<Card> = {}) =>
+  card({ id, status: "ready", body: id, createdAt, ...extra });
+
+let stop: () => void = () => {};
+beforeEach(() => {
+  resetShell();
+  stop = followScreenSteps(() => state());
+});
+afterEach(() => {
+  screenStepsMode.leave();
+  stop();
+  resetShell();
+});
+
+describe("the Screen steps queue", () => {
+  const cards = () => [
+    ready("plain-new", 90),
+    ready("browser", 10, { screenStep: step("task browser") }),
+    ready("ultra", 20, { screenStep: step("ultra") }),
+    ready("plain-old", 5),
+    ready("macbook-late", 40, { screenStep: step("MacBook") }),
+    ready("macbook-early", 30, { screenStep: step("MacBook") }),
+  ];
+  const paged = () => stackOf(state()).map((entry) => entry.id);
+
+  it("pages through only the marked cards, by where and then age, and Escape's leave returns the full stack", () => {
+    state().applyCards(cards());
+    expect(paged()).toHaveLength(6);
+
+    screenStepsMode.enter();
+    expect(paged()).toEqual(["macbook-early", "macbook-late", "ultra", "browser"]);
+    state().focusCard("macbook-early");
+    expect(shownEntry(state())?.id).toBe("macbook-early");
+    state().nextCard();
+    expect(shownEntry(state())?.id).toBe("macbook-late");
+    state().nextCard();
+    state().nextCard();
+    expect(shownEntry(state())?.id).toBe("browser");
+
+    screenStepsMode.leave();
+    expect(paged()).toHaveLength(6);
+    expect(shownEntry(state())?.id).toBe("browser");
+  });
+
+  it("holds an arriving unmarked card back, and shows a marked one in its place in the queue", () => {
+    state().applyCards(cards());
+    screenStepsMode.enter();
+    state().applyCards([
+      ...cards(),
+      ready("plain-arrival", 95),
+      ready("macbook-first", 1, { screenStep: step("MacBook") }),
+    ]);
+    expect(paged()).toEqual(["macbook-first", "macbook-early", "macbook-late", "ultra", "browser"]);
+  });
+
+  it("ends by itself when the last marked card goes", () => {
+    state().applyCards(cards());
+    screenStepsMode.enter();
+    state().applyCards(cards().filter((one) => !one.screenStep));
+    expect(screenStepsMode.on()).toBe(false);
+    expect(paged()).toEqual(["plain-new", "plain-old"]);
+  });
+
+  it("counts only marked cards a person can page to", () => {
+    expect(markedCards(cards()).map((one) => one.id)).toEqual([
+      "browser",
+      "ultra",
+      "macbook-late",
+      "macbook-early",
+    ]);
+    expect(markedCards([ready("away", 1, { screenStep: step("ultra"), minimized: true })])).toEqual(
+      [],
+    );
+  });
+});

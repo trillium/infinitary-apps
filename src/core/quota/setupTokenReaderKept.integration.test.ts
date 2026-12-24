@@ -186,8 +186,12 @@ describe("an allowance reader on a setup-token account on a computer that runs w
       },
     });
     try {
-      const account = accounts.vault.list("anthropic-claude")[0];
-      if (!account) throw new Error("the token file was not adopted");
+      // The start does not wait for the file's read, so its row follows it.
+      const account = await vi.waitFor(() => {
+        const [row] = accounts.vault.list("anthropic-claude");
+        if (!row) throw new Error("the token file was not adopted");
+        return row;
+      });
       // A new file's row starts paused until resumed, and a paused row is not read.
       accounts.vault.setEnabled(account.id, true);
       const resetsAt = Date.now() + 24 * 3600_000;

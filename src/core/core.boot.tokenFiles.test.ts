@@ -54,9 +54,9 @@ function tokenHome() {
   vi.stubEnv("CFFIXED_USER_HOME", userDataDir);
   vi.stubEnv("INFINITARY_CLAUDE_CLI", "/nonexistent-test-claude");
   vi.stubEnv("PI_OFFLINE", "1");
+  // The folder a packaged `fakeHost` adopts from.
   const tokens = join(userDataDir, "claude-tokens");
   mkdirSync(tokens, { mode: 0o700 });
-  configureClaudeTokenFolder(tokens);
   const started = vi.fn();
   let held = Promise.resolve();
   client.probe = async ({ configDir }) => {

@@ -27,6 +27,7 @@ export const SCREEN_STEP_KINDS = [
 export type ScreenStepKind = (typeof SCREEN_STEP_KINDS)[number];
 
 /** Where a step happens besides a computer's own name. */
+// i18n-exempt: the stored value of a place, matched in code; the window words it from the catalog
 export const SCREEN_STEP_TASK_BROWSER = "task browser";
 export const SCREEN_STEP_PHONE = "phone";
 
@@ -139,8 +140,11 @@ export function readScreenStep(
   const field =
     issue?.path[0] === "whyOnlyYou" ? "why_only_you" : String(issue?.path[0] ?? "where");
   const limits: Record<string, string> = {
+    // i18n-exempt: a refusal served to the model stays English
     where: `a computer's name, ${SCREEN_STEP_PHONE} or ${SCREEN_STEP_TASK_BROWSER}, at most ${SCREEN_STEP_WHERE_MAX} characters`,
+    // i18n-exempt: a refusal served to the model stays English
     open: `a page address, a System Settings pane address or a command, at most ${SCREEN_STEP_OPEN_MAX} characters`,
+    // i18n-exempt: a refusal served to the model stays English
     why_only_you: `one line saying why only the captain can do it, at most ${SCREEN_STEP_WHY_MAX} characters`,
   };
   return {
@@ -194,8 +198,8 @@ export function handoffScreenStep(handoff: {
     where: SCREEN_STEP_TASK_BROWSER,
     kind: handoff.signIn ? "sign-in" : "by-hand",
     ...(open ? { open } : {}),
-    // i18n-exempt: a stored fact the app words, shown as the author's line
     whyOnlyYou: cut(
+      // i18n-exempt: the line an author would write on the card, which is English card text like the rest of a card's words
       handoff.reason?.replace(/\s+/g, " ").trim() || "This page needs you in the browser",
       SCREEN_STEP_WHY_MAX,
     ),
@@ -222,6 +226,7 @@ export function hostScreenStep(
       whyOnlyYou: "Secrets are kept and moved only by you, on this computer",
     });
   for (const step of facts.requiredActions ?? []) {
+    // i18n-exempt: the line an author would write on the card, which is English card text like the rest of a card's words
     const why = cut(step.whyOnlyYou?.trim() || "Only you can do this step", SCREEN_STEP_WHY_MAX);
     if (step.terminal) {
       const on = step.terminal.on[0] ?? "";

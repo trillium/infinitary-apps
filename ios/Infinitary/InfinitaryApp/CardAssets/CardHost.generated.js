@@ -45025,6 +45025,60 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the usage page on ${site}`;
   }
+  function cardScreenStep(input2) {
+    const where = input2.where;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خطوة على الشاشة · ${where}`;
+      case "de":
+        return `Schritt am Bildschirm · ${where}`;
+      case "es":
+        return `Paso en pantalla · ${where}`;
+      case "fr":
+        return `Étape à l'écran · ${where}`;
+      case "ja":
+        return `画面での操作 · ${where}`;
+      case "ko":
+        return `화면 작업 · ${where}`;
+      case "pl":
+        return `Krok na ekranie · ${where}`;
+      case "pt-BR":
+        return `Etapa na tela · ${where}`;
+      case "ru":
+        return `Шаг на экране · ${where}`;
+      case "vi":
+        return `Bước trên màn hình · ${where}`;
+      case "zh-Hans":
+        return `屏幕操作 · ${where}`;
+      case "zh-Hant":
+        return `螢幕操作 · ${where}`;
+      case "en-XA":
+        return `[Šçŕééñ šţéþ · ${where} ~~~~~]`;
+      case "ar-XB":
+        return `‮Screen step · ‬${where}`;
+    }
+    return `Screen step · ${where}`;
+  }
+  function cardScreenStepOpenPane() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ îñ Šýšţéɱ Šéţţîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open in System Settings‬`;
+    }
+    return `Open in System Settings`;
+  }
+  function cardScreenStepsBanner(input2) {
+    const count = input2.count;
+    const position = input2.position;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šçŕééñ šţéþš · ${position} öƒ ${count}. Éšçáþé šĥöŵš éṽéŕý çáŕð. ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Screen steps · ‬${position}‮ of ‬${count}‮. Escape shows every card.‬`;
+    }
+    return `Screen steps · ${position} of ${count}. Escape shows every card.`;
+  }
   function cardShareAllowance(input2) {
     const inUse = input2.inUse;
     const links = input2.links;
@@ -59506,6 +59560,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮directory, guidance, customize‬`;
     }
     return `directory, guidance, customize`;
+  }
+  function commandScreenSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šçŕééñ šţéþš ~~~~]`;
+      case "ar-XB":
+        return `‮Screen steps‬`;
+    }
+    return `Screen steps`;
+  }
+  function commandScreenStepsWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šçŕééñ šţéþ, ǫûéûé, ĥáñðš, šîĝñ îñ, þáššŵöŕð, çöðé, þŕîṽáçý, šéçŕéţš, ţéŕɱîñáļ, öñé ƀý öñé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one‬`;
+    }
+    return `screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one`;
   }
   function commandSecretsMove() {
     switch (currentLanguage()) {
@@ -111126,6 +111198,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Make your own copy of a runbook`;
   }
+  function panelChangeScreenSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ šçŕééñ šţéþš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show screen steps‬`;
+    }
+    return `Show screen steps`;
+  }
   function panelChangeSendOpensConversation() {
     switch (currentLanguage()) {
       case "ar":
@@ -133021,6 +133102,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No release notes yet`;
   }
+  function refuseNoScreenSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö çáŕð ñééðš ýöûŕ šçŕééñ ñöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No card needs your screen now‬`;
+    }
+    return `No card needs your screen now`;
+  }
   function refuseNoTrailInABrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -133279,6 +133369,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your runbooks folder is on ‬${computer}`;
     }
     return `Your runbooks folder is on ${computer}`;
+  }
+  function refuseScreenStepsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šçŕééñ šţéþš îš öƒƒ îñ Šéţţîñĝš, Ĝéñéŕáļ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Screen steps is off in Settings, General‬`;
+    }
+    return `Screen steps is off in Settings, General`;
   }
   function refuseSecretsIsNotInThisBuild() {
     switch (currentLanguage()) {
@@ -146098,6 +146197,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Set on ‬${place}‮ only. ‬${computer}‮ keeps its own.‬`;
     }
     return `Set on ${place} only. ${computer} keeps its own.`;
+  }
+  function settingsAppearanceScreenSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ šçŕééñ šţéþš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show screen steps‬`;
+    }
+    return `Show screen steps`;
+  }
+  function settingsAppearanceScreenStepsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çáŕð ţĥáţ ñééðš ýöûŕ ĥáñðš öñ á šçŕééñ šĥöŵš á Šçŕééñ šţéþ ţáĝ îñ îţš ĥéáð, áñð ţĥé Šçŕééñ šţéþš çöɱɱáñð þáĝéš ţĥŕöûĝĥ öñļý ţĥöšé çáŕðš, öñé áţ á ţîɱé. Ţûŕñéð öƒƒ, çáŕðš ļööķ áš ƀéƒöŕé; ţĥé çöññéçţöŕ šţîļļ ŕéáðš ţĥé ɱáŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.‬`;
+    }
+    return `A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.`;
   }
   function settingsAppearanceSendOpensConversation() {
     switch (currentLanguage()) {
@@ -282100,6 +282217,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSavedResetCrewWaitsThere,
     cardSavedResetsNow,
     cardSavedResetsOpenPage,
+    cardScreenStep,
+    cardScreenStepOpenPane,
+    cardScreenStepsBanner,
     cardShareAllowance,
     cardShareChanged,
     cardShareClose,
@@ -282521,6 +282641,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandRegionsUpWords,
     commandRunbooksOpenFolder,
     commandRunbooksOpenFolderWords,
+    commandScreenSteps,
+    commandScreenStepsWords,
     commandSecretsMove,
     commandSecretsMoveWords,
     commandSettingsAutomation,
@@ -284036,6 +284158,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
+    panelChangeScreenSteps,
     panelChangeSendOpensConversation,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
@@ -284583,6 +284706,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoPanelsToGoTo,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
+    refuseNoScreenSteps,
     refuseNoTrailInABrowser,
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
@@ -284591,6 +284715,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseOnlyOneFirstMate,
     refuseProjectFocusedNow,
     refuseRunbooksFolderOn,
+    refuseScreenStepsOff,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
     refuseSettingsIsAlreadyOpen,
@@ -284960,6 +285085,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
+    settingsAppearanceScreenSteps,
+    settingsAppearanceScreenStepsDescription,
     settingsAppearanceSendOpensConversation,
     settingsAppearanceSendOpensConversationDescription,
     settingsAppearanceSideBySide,
@@ -289860,6 +289987,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSavedResetCrewWaitsThere": ["where"],
     "cardSavedResetsNow": ["account", "count"],
     "cardSavedResetsOpenPage": ["site"],
+    "cardScreenStep": ["where"],
+    "cardScreenStepOpenPane": [],
+    "cardScreenStepsBanner": ["count", "position"],
     "cardShareAllowance": ["inUse", "links"],
     "cardShareChanged": [],
     "cardShareClose": [],
@@ -290281,6 +290411,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandRegionsUpWords": [],
     "commandRunbooksOpenFolder": [],
     "commandRunbooksOpenFolderWords": [],
+    "commandScreenSteps": [],
+    "commandScreenStepsWords": [],
     "commandSecretsMove": [],
     "commandSecretsMoveWords": [],
     "commandSettingsAutomation": [],
@@ -291796,6 +291928,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
+    "panelChangeScreenSteps": [],
     "panelChangeSendOpensConversation": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
@@ -292343,6 +292476,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoPanelsToGoTo": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
+    "refuseNoScreenSteps": [],
     "refuseNoTrailInABrowser": [],
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
@@ -292351,6 +292485,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseOnlyOneFirstMate": [],
     "refuseProjectFocusedNow": [],
     "refuseRunbooksFolderOn": ["computer"],
+    "refuseScreenStepsOff": [],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
     "refuseSettingsIsAlreadyOpen": [],
@@ -292720,6 +292855,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
+    "settingsAppearanceScreenSteps": [],
+    "settingsAppearanceScreenStepsDescription": [],
     "settingsAppearanceSendOpensConversation": [],
     "settingsAppearanceSendOpensConversationDescription": [],
     "settingsAppearanceSideBySide": [],
@@ -297734,6 +297871,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     text: string().trim().min(1).max(4e3),
     action: findingActionSchema
   });
+  const SCREEN_STEP_KINDS = [
+    "sign-in",
+    "code",
+    "password",
+    "privacy-switch",
+    "secrets",
+    "terminal",
+    "by-hand",
+    "look"
+  ];
+  const SCREEN_STEP_WHERE_MAX = 64;
+  const SCREEN_STEP_OPEN_MAX = 2048;
+  const SCREEN_STEP_WHY_MAX = 160;
+  const screenStepSchema = strictObject({
+    where: string().trim().min(1).max(SCREEN_STEP_WHERE_MAX),
+    kind: _enum(SCREEN_STEP_KINDS),
+    open: string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
+    whyOnlyYou: string().trim().min(1).max(SCREEN_STEP_WHY_MAX).regex(/^[^\r\n\u2028\u2029]+$/)
+  });
   const SPELLINGS = ["fm", "inf"];
   const OWN_SPELLING = "inf";
   function hookAttributes(name) {
@@ -298007,6 +298163,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * labeled door to its task's browser. Absent on every other card.
      */
     attachment: liveAttachmentSchema.optional(),
+    /** What the card needs from the captain's hands on a screen (`cards.screen_step_json`; screenStep.ts). */
+    screenStep: screenStepSchema.optional(),
     /** The live reads its crewmate declared (`cards.live_reads_json`; cardReads.ts). */
     ...cardLiveReadsShape,
     /**
@@ -305489,6 +305647,21 @@ ${FRAME_KEYBOARD_SCRIPT}
         { key: "}", meta: true, alt: true, shift: true }
       ]
     },
+    // The queue of cards that need the captain's hands on a screen
+    // (docs/keyboard.md, "Screen steps"); run again it shows the next one.
+    "cards.screen-steps": {
+      get label() {
+        return commandScreenSteps();
+      },
+      get searchWords() {
+        return searchWords(commandScreenStepsWords());
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "navigate",
+      keys: [{ key: "s", meta: true, alt: true, shift: true }]
+    },
     // The list view of the main stage (docs/renderer.md, "The list view"),
     // shared by every window; the key is the switch beside the pager's.
     "cards.view": {
@@ -307152,6 +307325,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "choice-leaves-at-once": true,
     "build-contents": true,
     "crew-finishes-declared": true,
+    "screen-steps": true,
     "send-opens-conversation": true,
     "task-key-names": true,
     "ambient-music": true,

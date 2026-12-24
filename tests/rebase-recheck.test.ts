@@ -18,8 +18,9 @@ function repository() {
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
-      // The fixture's commits stage this whole scratch repository, which the
-      // bare-add guard below refuses without the variable.
+      // The fixture's commits stage this whole scratch repository, which a
+      // bare-add guard on the machine's search path refuses without the
+      // variable.
       env: { ...process.env, GIT_ALLOW_BARE_ADD: "1" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],

@@ -1,7 +1,7 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5`
+- Commits: `b3cbaa7e5` `eb24a7dca`
 - Upstream change: none
 - Present in the tree: `.github/workflows/fork-ledger.yml` `.capabilities/name-landed.mjs` `.capabilities/ledger.mjs` `tests/fork-ledger-workflow.test.ts`
 

@@ -69,7 +69,8 @@ A one-word label that is a word for a key, such as "look", "plus" or "delete", i
 `talon/infinitary_buttons.talon` matches `^{user.infinitary_card_button}$` in Infinitary's window while the list has a word, so a label wins over a one-word Infinitary command such as "chat" while its card is in front.
 
 A said label sends the request `infinitary.pressCardButton` with `{card, version, button}`, and the window presses it as the choice keys do.
-It refuses, in words Talon shows as a notification, when another card is in front, the card's version changed, the button is gone or off, two buttons on the card share the label, no card can be pressed, or the switch is off. With Cursorless off too, the door is closed and nothing answers.
+It refuses, in words Talon shows as a notification, when another card is in front, the card's version changed, the button is gone or off, two buttons on the card share the label, no card can be pressed, or the switch is off.
+With Cursorless off too, the door is closed and nothing answers.
 Three guards hold as for every request: only the door's key starts one, the folder is the user's alone, and a press needs the version Talon was told.
 
 ## What it answers

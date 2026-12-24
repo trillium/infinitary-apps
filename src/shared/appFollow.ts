@@ -17,6 +17,9 @@ export const APP_FOLLOWS_HOME = "app-follows-home";
 /** The contract change that adds the `home-first` reason (`app-follow-home-first.md`). */
 export const APP_FOLLOW_HOME_FIRST = "app-follow-home-first";
 
+/** The contract change that lets a view ask its home for the home's own copy (`app-fetch-as-view.md`). */
+export const APP_FETCH_AS_VIEW = "app-fetch-as-view";
+
 /**
  * Where the app stands in catching up with the home:
  * - `getting`: it downloads the home's version; `percent` says how far.
@@ -79,7 +82,8 @@ export type AppFollowReport = z.infer<typeof appFollowReportSchema>;
 export type AppFollowResult =
   | { ok: true }
   | { ok: false; reason: AppFollowReason; problem?: string }
-  | { ok: false; failed: string };
+  /** `final`: trying again cannot change it, as a copy signed by another identity, so the home hears it at once. */
+  | { ok: false; failed: string; final?: true };
 
 /**
  * The live frame a home sends the app open on one computer for its row's

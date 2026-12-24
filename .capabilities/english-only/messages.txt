@@ -788,6 +788,14 @@ uiSnoozeMenuLabel
 uiSnoozeTomorrow
 uiSnoozeTonight
 uiTaskFactsModelSkipped
+updateHomeCopyNoIdentity
+updateHomeCopyNoStart
+updateHomeCopyNotSwapped
+updateHomeCopyNotWhole
+updateHomeCopyNotWritable
+updateHomeCopyOlderHome
+updateHomeCopyOtherIdentity
+updateHomeCopyOtherVersion
 updateOffByBuild
 viewCheatsheetUpdateThere
 viewCursorlessEngineUpdateThere

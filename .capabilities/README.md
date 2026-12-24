@@ -63,6 +63,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
+| [A fork build open as a view follows its fork home's own copy](view-follows-fork-home.md) | kept | none |
 | [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
 | [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |

@@ -275538,6 +275538,84 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not reach the download. Check your connection and try again.`;
   }
+  function updateHomeCopyNoIdentity() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš áþþ öŕ ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ ĥáš ñö šîĝñîñĝ îðéñţîţý ţö çöɱþáŕé, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This app or the copy from the other computer has no signing identity to compare, so nothing was installed.‬`;
+    }
+    return `This app or the copy from the other computer has no signing identity to compare, so nothing was installed.`;
+  }
+  function updateHomeCopyNoStart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ šţáŕţ ŕéþļáçîñĝ ţĥîš áþþ, šö ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not start replacing this app, so nothing changed.‬`;
+    }
+    return `Infinitary could not start replacing this app, so nothing changed.`;
+  }
+  function updateHomeCopyNotSwapped(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţéð ŕéþļáçîñĝ ţĥîš áþþ ŵîţĥ ṽéŕšîöñ ${version2}, ƀûţ ţĥîš áþþ îš šţîļļ ţĥé öļðéŕ öñé, šö îţ šţöþþéð ţŕýîñĝ. Îñšţáļļ ţĥáţ ṽéŕšîöñ ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary started replacing this app with version ‬${version2}‮, but this app is still the older one, so it stopped trying. Install that version by hand.‬`;
+    }
+    return `Infinitary started replacing this app with version ${version2}, but this app is still the older one, so it stopped trying. Install that version by hand.`;
+  }
+  function updateHomeCopyNotWhole() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ ðîð ñöţ áŕŕîṽé ŵĥöļé, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer did not arrive whole, so nothing was installed.‬`;
+    }
+    return `The copy from the other computer did not arrive whole, so nothing was installed.`;
+  }
+  function updateHomeCopyNotWritable(input2) {
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ŕéþļáçé ţĥîš áþþ îñ ${folder}. Ṁöṽé îţ ţö á ƒöļðéŕ ýöû öŵñ, öŕ îñšţáļļ ţĥé öţĥéŕ çöɱþûţéŕ'š ƀûîļð ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot replace this app in ‬${folder}‮. Move it to a folder you own, or install the other computer's build by hand.‬`;
+    }
+    return `Infinitary cannot replace this app in ${folder}. Move it to a folder you own, or install the other computer's build by hand.`;
+  }
+  function updateHomeCopyOlderHome() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé öţĥéŕ çöɱþûţéŕ'š Îñƒîñîţáŕý îš ţöö öļð ţö šéñð îţš çöþý ţö ţĥîš áþþ, šö ûþðáţé îţ ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The other computer's Infinitary is too old to send its copy to this app, so update it there first.‬`;
+    }
+    return `The other computer's Infinitary is too old to send its copy to this app, so update it there first.`;
+  }
+  function updateHomeCopyOtherIdentity(input2) {
+    const mine = input2.mine;
+    const theirs = input2.theirs;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš šîĝñéð ŵîţĥ á ðîƒƒéŕéñţ çéŕţîƒîçáţé ţĥáñ ţĥîš áþþ (${theirs} áĝáîñšţ ${mine}), šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer is signed with a different certificate than this app (‬${theirs}‮ against ‬${mine}‮), so nothing was installed.‬`;
+    }
+    return `The copy from the other computer is signed with a different certificate than this app (${theirs} against ${mine}), so nothing was installed.`;
+  }
+  function updateHomeCopyOtherVersion(input2) {
+    const found = input2.found;
+    const wanted = input2.wanted;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš ṽéŕšîöñ ${found}, ñöţ ${wanted}, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer is version ‬${found}‮, not ‬${wanted}‮, so nothing was installed.‬`;
+    }
+    return `The copy from the other computer is version ${found}, not ${wanted}, so nothing was installed.`;
+  }
   function updateInstallerNoStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -289611,6 +289689,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateDownloadRefused,
     updateDownloadStopped,
     updateDownloadUnreachable,
+    updateHomeCopyNoIdentity,
+    updateHomeCopyNoStart,
+    updateHomeCopyNotSwapped,
+    updateHomeCopyNotWhole,
+    updateHomeCopyNotWritable,
+    updateHomeCopyOlderHome,
+    updateHomeCopyOtherIdentity,
+    updateHomeCopyOtherVersion,
     updateInstallerNoStart,
     updateLinuxInstallerNeeds,
     updateMacNotStaged,
@@ -297456,6 +297542,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateDownloadRefused": ["status"],
     "updateDownloadStopped": [],
     "updateDownloadUnreachable": [],
+    "updateHomeCopyNoIdentity": [],
+    "updateHomeCopyNoStart": [],
+    "updateHomeCopyNotSwapped": ["version"],
+    "updateHomeCopyNotWhole": [],
+    "updateHomeCopyNotWritable": ["folder"],
+    "updateHomeCopyOlderHome": [],
+    "updateHomeCopyOtherIdentity": ["mine", "theirs"],
+    "updateHomeCopyOtherVersion": ["found", "wanted"],
     "updateInstallerNoStart": [],
     "updateLinuxInstallerNeeds": ["needs"],
     "updateMacNotStaged": [],
@@ -322196,6 +322290,14 @@ ${startersHtml()}`;
      * home's own command asks it, so no older home is ever asked it.
      */
     package: literal("deb").optional(),
+    /**
+     * The asking app is open on this home as a view, not a computer that runs
+     * its work: a listed key of a computer that controls this home gets the
+     * home's own bundle, so a fork build can follow the home's version
+     * (docs/view.md, "A fork build follows the home's own copy"). A home from
+     * before refuses the field, and that app cannot follow.
+     */
+    view: literal(true).optional(),
     /**
      * Asks only whether the code is still open, and sends nothing (from
      * protocol 8.15): the home answers 204, or the same refusal. A command

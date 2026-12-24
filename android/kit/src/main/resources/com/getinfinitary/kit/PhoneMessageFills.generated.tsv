@@ -9099,6 +9099,14 @@ updateDownloadNoWrite	folder
 updateDownloadRefused	status	
 updateDownloadStopped		
 updateDownloadUnreachable		
+updateHomeCopyNoIdentity		
+updateHomeCopyNoStart		
+updateHomeCopyNotSwapped	version	
+updateHomeCopyNotWhole		
+updateHomeCopyNotWritable	folder	
+updateHomeCopyOlderHome		
+updateHomeCopyOtherIdentity	mine,theirs	
+updateHomeCopyOtherVersion	found,wanted	
 updateInstallerNoStart		
 updateLinuxInstallerNeeds	needs	
 updateMacNotStaged		

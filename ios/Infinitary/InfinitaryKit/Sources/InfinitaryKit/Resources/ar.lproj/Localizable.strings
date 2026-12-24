@@ -8806,6 +8806,14 @@
 "updateDownloadRefused" = "لم يبدأ التنزيل (أجاب الخادم بـ %1$@). حاول مرة أخرى لاحقًا.";
 "updateDownloadStopped" = "توقّف التنزيل قبل أن يكتمل. حاول مرة أخرى.";
 "updateDownloadUnreachable" = "تعذّر على Infinitary الوصول إلى التنزيل. تحقّق من اتصالك وحاول مرة أخرى.";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotSwapped" = "Infinitary started replacing this app with version %1$@, but this app is still the older one, so it stopped trying. Install that version by hand.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed with a different certificate than this app (%2$@ against %1$@), so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "تعذّر بدء المثبّت، لذا لم يُثبَّت شيء.";
 "updateLinuxInstallerNeeds" = "توقف مثبّت النظام، فلم يتغير شيء. لم يتمكن من تثبيت ما يحتاجه هذا الإصدار: %1$@.";
 "updateMacNotStaged" = "نُزّل التحديث، لكن تعذّر تجهيزه ليحلّ محلّ هذه النسخة، لذا لم يتغير شيء. حاول مرة أخرى، أو نزّل صورة القرص من صفحة الإصدارات.";

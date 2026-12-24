@@ -1154,6 +1154,7 @@ export class Shell {
         if (primary) this.options.relaunch();
       },
       updates: this.options.updates,
+      ...(this.options.homeCopy ? { homeCopy: this.options.homeCopy } : {}),
       ...(this.options.openPage ? { openPage: this.options.openPage } : {}),
       ...(this.options.returnHost ? { returnHost: this.options.returnHost } : {}),
       ...(this.options.approver ? { approver: this.options.approver } : {}),

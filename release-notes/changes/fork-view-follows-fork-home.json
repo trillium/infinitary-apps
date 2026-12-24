@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fork-view-follows-fork-home",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "A fork build open on another computer follows its home's own copy",
+      "body": "A fork build of Infinitary open on a second Mac now gets the other computer's own copy and starts again on it once nobody uses it, where it stayed on an older version before. It first checks the copy is signed by the same identity as the app it replaces, and says on the other computer's row that it failed when it is not.",
+      "noPicture": "The Devices row shows the same getting, waiting and restarting lines an app already shows; only where the copy comes from changes.",
+      "noDocsSite": "No docs site page covers fork builds, which take no updates from the release feed.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -773,6 +773,18 @@ export async function fetchFirstmate(
 }
 
 /**
+ * The home's own bundle as an app open on it as a view asks it
+ * (`FetchAppRequest.view`): a gzipped tar into `sink`, as `fetchFirstmate`.
+ */
+export async function fetchFirstmateAsView(
+  grant: DeviceGrant,
+  sink: Writable,
+  options: DialOptions = {},
+): Promise<void> {
+  await fetchFromHome(grant, sink, options, { path: FETCH_APP_PATH, body: { view: true } });
+}
+
+/**
  * Asks the home for something it sends a computer on its list, by the key
  * that computer shows, as `fetchFirstmate` asks for its app: `ask` names the
  * path and the body. The home's source (`FETCH_SOURCE_PATH`) is asked this way.

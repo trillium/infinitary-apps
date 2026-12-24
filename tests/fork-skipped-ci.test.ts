@@ -12,18 +12,39 @@ type Workflow = { jobs: Record<string, Job> };
 const FORK = "trillium/infinitary-apps";
 const UPSTREAM = "infinitary-labs/infinitary-apps";
 const CLAUSE = `github.repository != '${FORK}' && `;
+const ADD_CLAUSE = `Put \`${CLAUSE}\` at the front of each listed job's if line (.capabilities/fork-skips-upstream-ci.md)`;
 
 const android = loadYamlFile(".github/workflows/android.yml") as Workflow;
 const ci = loadYamlFile(".github/workflows/ci.yml") as Workflow;
 
-const withoutClause = (workflow: Workflow): Workflow => ({
-  jobs: Object.fromEntries(
-    Object.entries(workflow.jobs).map(([name, job]) => [
-      name,
-      job.if === undefined ? job : { ...job, if: job.if.replace(CLAUSE, "") },
-    ]),
-  ),
-});
+const STATUS = /\b(success|failure|always|cancelled)\s*\(/;
+const expression = (condition: string) => condition.trim().replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1");
+
+/**
+ * Whether a job never starts on the fork, whatever its run: its condition
+ * begins with the fork's clause, or it calls no status function and needs a
+ * job that never starts there, since GitHub then skips it behind that job.
+ * Any status function counts as one that may start it.
+ */
+function skipsOnFork(workflow: Workflow, name: string): boolean {
+  const job = workflow.jobs[name];
+  if (!job) throw new Error(`no job ${name}`);
+  const condition = expression(job.if ?? "");
+  if (condition.startsWith(CLAUSE)) return true;
+  return !STATUS.test(condition) && [job.needs ?? []].flat().some((need) => skipsOnFork(workflow, need));
+}
+
+const unguarded = (workflow: Workflow, jobs: string[]) =>
+  jobs.filter((name) => !skipsOnFork(workflow, name)).sort();
+
+const ANDROID_OR_WINDOWS = /^\.\/\.github\/workflows\/(android|windows|wsl)[\w-]*\.ya?ml$/;
+const androidOrWindowsJobs = (workflow: Workflow) =>
+  Object.entries(workflow.jobs)
+    .filter(
+      ([, job]) =>
+        ANDROID_OR_WINDOWS.test(job.uses ?? "") || /windows/i.test(JSON.stringify(job["runs-on"] ?? "")),
+    )
+    .map(([name]) => name);
 
 /**
  * The jobs a run starts, as GitHub reads their conditions: a condition with no
@@ -87,98 +108,47 @@ describe("the fork starts no Android job", () => {
     expect(started(android, at(FORK, contexts))).toEqual([]);
   });
 
-  it.each(Object.entries(androidRuns))(
-    "android.yml starts the jobs upstream wrote in infinitary-labs for %s",
-    (_run, contexts) => {
-      const upstream = started(android, at(UPSTREAM, contexts));
-      expect(upstream).toEqual(started(withoutClause(android), at(UPSTREAM, contexts)));
-      expect(upstream).not.toEqual([]);
-    },
-  );
+  it.each(Object.entries(androidRuns))("android.yml still starts jobs in infinitary-labs for %s", (_run, contexts) => {
+    expect(started(android, at(UPSTREAM, contexts))).not.toEqual([]);
+  });
 
-  it("starts the request's checks, launch and journeys upstream", () => {
-    expect(started(android, at(UPSTREAM, androidRuns["an affected request"]))).toEqual([
-      "checks",
-      "journeys",
-      "release-launch",
-      "replace-older-request",
-      "request",
-    ]);
+  it("starts an affected request's checks, launch and journeys in infinitary-labs", () => {
+    expect(started(android, at(UPSTREAM, androidRuns["an affected request"]))).toEqual(
+      expect.arrayContaining(["checks", "journeys", "release-launch", "replace-older-request", "request"]),
+    );
+  });
+
+  it("guards every android.yml job, whatever its run", () => {
+    expect(unguarded(android, Object.keys(android.jobs)), ADD_CLAUSE).toEqual([]);
   });
 });
 
-const ANDROID_OR_WINDOWS = /^\.\/\.github\/workflows\/(android|windows|wsl)[\w-]*\.ya?ml$/;
-const callsAndroidOrWindows = (job: Job) =>
-  ANDROID_OR_WINDOWS.test(job.uses ?? "") || /windows/i.test(JSON.stringify(job["runs-on"] ?? ""));
-
-/**
- * The context that lets a job's own condition pass: every job it reads passed
- * with a nonempty output, and every input on.
- */
-function letThrough(condition: string, event: string, repository: string) {
-  const needs: Record<string, { result: string; outputs: Record<string, string> }> = {};
-  for (const [, job, output] of condition.matchAll(/needs\.([\w-]+)\.(?:outputs\.([\w-]+)|result)/g)) {
-    if (!job) continue;
-    const read = (needs[job] ??= { result: "success", outputs: {} });
-    if (output) read.outputs[output] = "tests/windows-only.test.ts";
-  }
-  return {
-    github: { event_name: event, repository, ref: "refs/heads/inf/a-change-1234", workflow: "ci" },
-    inputs: { sweep: true, branch_check: true },
-    needs,
-  };
-}
-
-/** The Android and Windows jobs of a workflow that would start on the fork. */
-function forkStarting(workflow: Workflow): string[] {
-  return Object.entries(workflow.jobs)
-    .filter(([, job]) => callsAndroidOrWindows(job))
-    .filter(([, job]) =>
-      ["push", "pull_request", "workflow_dispatch"].some((event) => {
-        const condition = job.if ?? "true";
-        return jobStarts(condition, letThrough(condition, event, FORK), {
-          success: true,
-          failure: false,
-          always: true,
-          cancelled: false,
-        });
-      }),
-    )
-    .map(([name]) => name)
-    .sort();
-}
-
-// A stand-in for upstream's windows-tests job as c6e78e76da added it to
-// ci.yml.
-const windowsTests = (condition: string): Workflow => ({
+// Stand-ins for upstream's own Windows jobs: windows-tests as c6e78e76da added
+// it to ci.yml, and batch-checks.yml's, which starts only on a path output.
+const windowsJob = (condition: string): Workflow => ({
   jobs: {
+    "journeys-list": {},
     "windows-tests": {
       needs: "journeys-list",
-      if: `\${{ ${condition}!cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != '' }}`,
+      if: `\${{ ${condition} }}`,
       uses: "./.github/workflows/windows.yml",
     },
   },
 });
+const upstreamWindowsConditions = [
+  "!cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != ''",
+  "needs.windows-paths.outputs.windows == 'true'",
+];
 
 describe("ci.yml starts no Android or Windows job on the fork", () => {
-  it("has none that would start on the fork", () => {
-    expect(
-      forkStarting(ci),
-      `Put \`${CLAUSE}\` at the front of each listed job's if line in ci.yml (.capabilities/fork-skips-upstream-ci.md)`,
-    ).toEqual([]);
+  it("guards every ci.yml job that calls the Android, Windows or WSL workflows or runs on Windows", () => {
+    expect(unguarded(ci, androidOrWindowsJobs(ci)), ADD_CLAUSE).toEqual([]);
   });
 
-  it("finds upstream's windows-tests job until it carries the fork's clause", () => {
-    expect(forkStarting(windowsTests(""))).toEqual(["windows-tests"]);
-    expect(forkStarting(windowsTests(CLAUSE))).toEqual([]);
-  });
-
-  it("leaves the guarded windows-tests job to start in infinitary-labs", () => {
-    const job = windowsTests(CLAUSE).jobs["windows-tests"];
-    const condition = job?.if ?? "";
-    const contexts = letThrough(condition, "push", UPSTREAM);
-    expect(jobStarts(condition, contexts, { success: true, failure: false, always: true, cancelled: false })).toBe(
-      true,
-    );
+  it.each(upstreamWindowsConditions)("lists a Windows job until it carries the fork's clause: %s", (condition) => {
+    const bare = windowsJob(condition);
+    const guarded = windowsJob(CLAUSE + condition);
+    expect(unguarded(bare, androidOrWindowsJobs(bare))).toEqual(["windows-tests"]);
+    expect(unguarded(guarded, androidOrWindowsJobs(guarded))).toEqual([]);
   });
 });

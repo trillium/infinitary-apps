@@ -23,11 +23,11 @@ Before this, `android-cache.yml` ran on each main push that touched Gradle and o
 
 ## For the merge
 
-The edit is one clause, `github.repository != 'trillium/infinitary-apps' && `, at the front of five upstream `if:` lines in `android.yml`: `replace-older-request`, `play-pictures`, `checks`, `release-launch` and `request`. `journeys` needs `request` and skips behind it. A merge that rewrites those lines keeps the clause, and a new `android.yml` job gets it too: `tests/fork-skipped-ci.test.ts` fails when any `android.yml` job would start on the fork.
+The edit is one clause, `github.repository != 'trillium/infinitary-apps' && `, at the front of five upstream `if:` lines in `android.yml`: `replace-older-request`, `play-pictures`, `checks`, `release-launch` and `request`. `journeys` needs `request` and skips behind it. A merge that rewrites those lines keeps the clause, and a new `android.yml` job gets it too: `tests/fork-skipped-ci.test.ts` fails when an `android.yml` job neither begins with the clause nor needs a job that does, and when a request or call it evaluates starts any job on the fork.
 
 The merge that brings `ci.yml`'s `windows-tests` job puts the same clause at the front of its `if:` line. `tests/fork-skipped-ci.test.ts` fails until it does, and for any other `ci.yml` job that calls `android.yml`, `windows.yml` or `wsl.yml` or runs on Windows.
 
-After the merge that brings `check-images.yml` lands, read the workflow's state (`GET repos/trillium/infinitary-apps/actions/workflows/check-images.yml`); it reads `disabled_manually`. If it reads `active`, disable it (`PUT .../disable`) the same day, before its daily fill.
+Before merging upstream, read the state of each workflow above (upstream-sync.md, step 7); each reads `disabled_manually`. `check-images.yml`'s push trigger lists its own file, so the merge's push starts a run of it at once unless its path is still disabled: one that reads anything else is disabled before the merge lands, or, if the merge landed first, as soon as the file is on main, and the run that push started is cancelled.
 
 `docs/testing.md`, "The Android check on request", has one fork line beginning "In the fork"; a merge that takes upstream's version of that section puts it back.
 
@@ -39,4 +39,4 @@ Enable a workflow with `PUT repos/trillium/infinitary-apps/actions/workflows/<id
 
 ## Where it lives
 
-.github/workflows/android.yml (the five `if:` lines), tests/fork-skipped-ci.test.ts, docs/testing.md ("The Android check on request"), .capabilities/upstream-sync.md (the merge step that reads the disabled workflows), release-notes/changes/fork-skips-upstream-ci.json; the workflows' state lives in the fork's Actions settings.
+.github/workflows/android.yml (the five `if:` lines), tests/fork-skipped-ci.test.ts, docs/testing.md ("The Android check on request"), .capabilities/upstream-sync.md (step 7, which reads the disabled workflows before a merge), release-notes/changes/fork-skips-upstream-ci.json; the workflows' state lives in the fork's Actions settings.

@@ -197,6 +197,9 @@ export const PHONE_PARTS = [
   { name: "panels", test: "testPanelsTab", photos: false, devices: ["ipad"], why: "turned, Panels is the wide layout sidebar's third choice beside the stage" },
   // INF-19387: a collapsed panel's header says its page's short parts, never an old state, at the largest text and in Arabic.
   { name: "panels-folded", test: "testFoldedPanels", photos: false, devices: ["ipad"], why: "an iPad's wider row has room for parts an iPhone's leaves out" },
+  // FORK-1282 part 1: the Projects panel on the Panels tab and a row putting a project's card up on Home, on a test
+  // home that leaves Project cards on (every other part seeds it off).
+  { name: "project-cards", test: "testProjectCards", photos: false },
   // INF-4241 piece 8: the layout in the Duo's flat poses, the hinge moved inside the part, and a device
   // that never folds showing no Split at the fold.
   { name: "fold", test: "testLayoutFollowsTheFold", photos: false, devices: ["duo"], hinge: "closed", why: "the open Duo gives the card room in both poses, shows panels by key and remembers the choice, keeps both split frames stable through turns, preserves the closed and unsplit layouts, and opens a record in the Tasks panel's place, whose way back points right in Arabic" },

@@ -79,7 +79,7 @@ export default function ProjectsPanel({ reads, cards, point, rail, asks }: Panel
           const project = await shownCard();
           const name = board?.projects.find((item) => item.id === project)?.name;
           // With no card up, a card command lands on the list to pick one.
-          if (project === null || name === undefined) return toList();
+          if (project === null || name === undefined) return;
           if (button === "focus") await point.focusProject(project);
           else if (button === "board") await point.openBoard(project);
           else if (button === "ask") await point.draft(m.projectsPanelCardAskWords({ name }));

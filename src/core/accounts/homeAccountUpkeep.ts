@@ -95,13 +95,12 @@ export function startHomeAccountUpkeep({
   });
   // A token file placed in the folder is adopted within a tick, so the sign-in
   // card's Use a setup token needs no restart.
-  if (adoptTokens) {
-    ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
-      if (vault.setupTokens.busy()) return;
-      await adoptTokens();
-      syncClaudeCards();
-    });
-  }
+  const adoptTokenFiles = async () => {
+    if (!adoptTokens || vault.setupTokens.busy()) return;
+    await adoptTokens();
+    syncClaudeCards();
+  };
+  if (adoptTokens) ticker.register("setup-token-adopt", TICK_PERIOD_MS, adoptTokenFiles);
   // Models a read brought in or took away, seeded and said once each
   // (modelNews.ts), over every computer's read lists.
   const reconcileActivation = async () =>
@@ -162,6 +161,8 @@ export function startHomeAccountUpkeep({
         void reconcileActivation();
       };
       void reconcileActivation();
+      // The token files the start left unread, started and never awaited.
+      void adoptTokenFiles();
       // A settled read moved what an account serves: the catalog routing walks
       // is rebuilt over the last snapshot (no fetch), then the lists and news.
       const onCatalogSettled = () => {

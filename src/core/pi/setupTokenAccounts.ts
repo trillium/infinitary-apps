@@ -122,8 +122,16 @@ export class SetupTokenAccounts {
    * `terminalFolder` is the Claude Code folder a login would otherwise be read
    * from: each token account runs in an empty folder beside it, so that login
    * does not win over the file.
+   *
+   * `start: false` starts no client, so it never waits on the network: a file
+   * whose login only a client start can read keeps the row it already has, and
+   * one with no row gets none until an adoption that may start the client.
    */
-  async adopt(tokenDir: string, terminalFolder: string): Promise<string[]> {
+  async adopt(
+    tokenDir: string,
+    terminalFolder: string,
+    { start = true }: { start?: boolean } = {},
+  ): Promise<string[]> {
     const scan = await scanTokenFolder(tokenDir);
     // Adopting on every tick must not turn one failed read into the removal of every file-made account.
     if (scan.unreadable) return [];
@@ -134,6 +142,7 @@ export class SetupTokenAccounts {
         email: entry.account,
         file: basename(entry.file),
       })),
+      start,
     );
   }
 
@@ -145,9 +154,10 @@ export class SetupTokenAccounts {
     tokenDir: string,
     terminalFolder: string,
     files: { email: string; file: string }[],
+    start = true,
   ): Promise<string[]> {
     this.queued += 1;
-    const run = this.adopting.then(() => this.adoptNow(tokenDir, terminalFolder, files));
+    const run = this.adopting.then(() => this.adoptNow(tokenDir, terminalFolder, files, start));
     this.adopting = run
       .catch(() => undefined)
       .finally(() => {
@@ -168,6 +178,7 @@ export class SetupTokenAccounts {
     tokenDir: string,
     terminalFolder: string,
     files: { email: string; file: string }[],
+    start: boolean,
   ): Promise<string[]> {
     this.tokenDir = tokenDir;
     this.terminalFolder = terminalFolder;
@@ -194,18 +205,20 @@ export class SetupTokenAccounts {
     const states = new Map<string, TokenFileState>();
     // Every unread file is read at once, so adopting waits for one read at most.
     const read = await Promise.all(
-      files.map((file) => {
+      files.map(async (file) => {
         const token = tokenOf(tokenDir, file.file);
-        return token
-          ? this.loginOf(token, tokenConfigDir(terminalFolder, setupTokenAccountId(file.email)), {
-              file: join(tokenDir, file.file),
-            })
-          : undefined;
+        if (!token) return {};
+        const login = await this.loginOf(
+          token,
+          tokenConfigDir(terminalFolder, setupTokenAccountId(file.email)),
+          { file: join(tokenDir, file.file), start },
+        );
+        return { login, waits: !start && !login && this.needsClient(token) };
       }),
     );
     for (const [index, file] of files.entries()) {
       const hashId = setupTokenAccountId(file.email);
-      const login = read[index];
+      const { login, waits } = read[index] ?? {};
       const duplicate = served.find(
         (entry) =>
           sameTokenEmail(entry.name, file.email) ||
@@ -223,6 +236,7 @@ export class SetupTokenAccounts {
         .filter((account) => account.providerId === CLAUDE_PROVIDER_ID);
       const created = rows.find((account) => account.id === hashId);
       let marked = rows.find((account) => this.markerMatches(account, file.email));
+      if (waits && !marked && !created) continue;
       // A file joined to a signed-in account (by its name, or while its login
       // was unread) is its own row once its login is another account's.
       if (marked && marked.id !== hashId && login) {
@@ -306,7 +320,7 @@ export class SetupTokenAccounts {
   private async loginOf(
     token: string,
     configDir: string,
-    source: { file: string },
+    source: { file: string; start: boolean },
   ): Promise<TokenLogin | undefined> {
     const logins = this.logins;
     if (!logins) return undefined;
@@ -319,16 +333,17 @@ export class SetupTokenAccounts {
     const digest = setupTokenDigest(token);
     const missed = this.misses.get(digest);
     const waiting = missed !== undefined && this.host.now() - missed.at < missRetryMs(missed.count);
+    const start = source.start && !checked && !waiting;
     let read: LoginRead;
     try {
       read = await logins.read(token, configDir, {
         fileChangedAt: statSync(source.file).mtimeMs,
-        start: !checked && !waiting,
+        start,
       });
     } catch {
       return undefined;
     }
-    if (!checked && !waiting) {
+    if (start) {
       if (read.login || read.ran) this.misses.delete(digest);
       else this.misses.set(digest, { at: this.host.now(), count: (missed?.count ?? 0) + 1 });
     }
@@ -341,6 +356,12 @@ export class SetupTokenAccounts {
       }
     }
     return login;
+  }
+
+  /** Whether only a client start can say this token's login: none is kept, and Claude never answered a check of it. */
+  private needsClient(token: string): boolean {
+    const book = this.logins?.book;
+    return book !== undefined && !book.get(token) && !book.checkedWithoutLogin(token);
   }
 
   /** Who each signed-in account and each token account already read is. */

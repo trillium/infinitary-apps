@@ -32,6 +32,8 @@ type World = {
   terminal: string;
   accounts: AccountRecord[];
   adopted: SetupTokenAccounts;
+  /** The adopter of the app's next run, over the same rows and files. */
+  restarted: () => SetupTokenAccounts;
   reads: string[];
   /** Whether each read was allowed to start the client, in order. */
   starts: boolean[];
@@ -62,41 +64,46 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
   let widest = 0;
   const hold: { until?: Promise<void> } = {};
   const clock = { at: 1_700_000_000_000 };
-  const adopted = new SetupTokenAccounts({
-    accounts: () => accounts,
-    live: () => accounts,
-    storeDir: (_providerId, id) => join(root, "stores", id),
-    forget: (account) => {
-      accounts.splice(accounts.indexOf(account), 1);
-    },
-    save: () => {},
-    unread: () => false,
-    now: () => clock.at,
-  });
-  adopted.configure({
-    pauseNew: true,
-    loginsFile: join(root, "logins.json"),
-    read: async (token, configDir, options) => {
-      // The client cannot start in a folder that is not there.
-      if (!existsSync(configDir)) throw new Error("the client's folder is missing");
-      reads.push(token);
-      starts.push(options.start);
-      changed.push(options.fileChangedAt);
-      open += 1;
-      widest = Math.max(widest, open);
-      await new Promise((resolve) => setTimeout(resolve, 5));
-      await hold.until;
-      open -= 1;
-      const answer = logins[token] ?? { turn: false };
-      return { ...answer, ran: answer.ran ?? true };
-    },
-  });
+  const restarted = () => {
+    const adopted = new SetupTokenAccounts({
+      accounts: () => accounts,
+      live: () => accounts,
+      storeDir: (_providerId, id) => join(root, "stores", id),
+      forget: (account) => {
+        accounts.splice(accounts.indexOf(account), 1);
+      },
+      save: () => {},
+      unread: () => false,
+      now: () => clock.at,
+    });
+    adopted.configure({
+      pauseNew: true,
+      loginsFile: join(root, "logins.json"),
+      read: async (token, configDir, options) => {
+        // The client cannot start in a folder that is not there.
+        if (!existsSync(configDir)) throw new Error("the client's folder is missing");
+        reads.push(token);
+        starts.push(options.start);
+        changed.push(options.fileChangedAt);
+        open += 1;
+        widest = Math.max(widest, open);
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        await hold.until;
+        open -= 1;
+        if (!options.start) return { turn: false, ran: false };
+        const answer = logins[token] ?? { turn: false };
+        return { ...answer, ran: answer.ran ?? true };
+      },
+    });
+    return adopted;
+  };
   return {
     root,
     tokens,
     terminal,
     accounts,
-    adopted,
+    adopted: restarted(),
+    restarted,
     reads,
     starts,
     changed,
@@ -379,6 +386,47 @@ describe("first use", () => {
     file(w, "work-a", "tok-a");
     await w.adopted.adopt(w.tokens, w.terminal);
     expect(row.enabled).toBe(true);
+  });
+});
+
+// FORK-1611: the app opens before a new file's login is read, and the account appears once it is.
+describe("an adoption that starts no client", () => {
+  it("shows a file already read with its login and adds no row for a new one", async () => {
+    const w = world({
+      "tok-a": { login: LOGIN(ACCOUNT_A), turn: false },
+      "tok-b": { login: LOGIN(ACCOUNT_B), turn: false },
+    });
+    file(w, "work-b", "tok-b");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    file(w, "work-a", "tok-a");
+    const next = w.restarted();
+
+    await next.adopt(w.tokens, w.terminal, { start: false });
+    expect(w.starts).toEqual([true, false]);
+    expect(w.accounts.map((account) => account.label)).toEqual(["work-b"]);
+    expect(next.fileState("work-b.token")?.login?.account).toBe(ACCOUNT_B.account);
+    expect(next.fileState("work-a.token")).toBeUndefined();
+
+    await next.adopt(w.tokens, w.terminal);
+    expect(w.accounts.map((account) => account.label)).toEqual(["work-b", "work-a"]);
+    expect(next.fileState("work-a.token")?.login?.account).toBe(ACCOUNT_A.account);
+  });
+
+  it("keeps the row of a file whose login Claude never answered, and checks it at the next adoption", async () => {
+    const w = world({ "tok-a": { turn: false, ran: false } });
+    file(w, "work-a", "tok-a");
+    await w.adopted.adopt(w.tokens, w.terminal);
+    const row = w.accounts[0];
+    if (!row) throw new Error("not adopted");
+    row.enabled = true;
+    const next = w.restarted();
+
+    await next.adopt(w.tokens, w.terminal, { start: false });
+    expect(w.accounts).toEqual([row]);
+    expect(next.token(row.id)).toBe("tok-a");
+
+    await next.adopt(w.tokens, w.terminal);
+    expect(w.starts).toEqual([true, false, true]);
   });
 });
 

@@ -401,7 +401,7 @@ export async function startComputerAccounts(
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // A token file placed in the folder is an account within a minute, with no restart.
       setInterval(() => {
-        if (!vault.setupTokens.busy()) void adoptTokenFiles(true);
+        if (!vault.setupTokens.busy()) void adoptTokenFiles();
       }, 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
@@ -410,7 +410,7 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
-  const adoptTokenFiles = async (reportChange: boolean): Promise<void> => {
+  const adoptTokenFiles = async (start = true): Promise<void> => {
     if (!tokenDir) return;
     const served = () =>
       vault
@@ -420,9 +420,9 @@ export async function startComputerAccounts(
         .join();
     const before = served();
     try {
-      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
+      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir(), { start });
       // The home learns of a changed account now, not at the next allowance report.
-      if (reportChange && served() !== before) void readAllowance("account-changed");
+      if (start && served() !== before) void readAllowance("account-changed");
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         options.log?.(
@@ -435,6 +435,9 @@ export async function startComputerAccounts(
       options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
     }
   };
+  // A file no client has read yet waits for its read behind the start: offline
+  // that read runs to the client's time limits, and every other account here
+  // would wait with it.
   await adoptTokenFiles(false);
   const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
     if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
@@ -487,6 +490,7 @@ export async function startComputerAccounts(
   };
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
+  void adoptTokenFiles();
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
@@ -517,7 +521,7 @@ export async function startComputerAccounts(
     readAllowance: readAntigravity,
     recordTokenReading,
     tokenDir,
-    adoptTokens: () => adoptTokenFiles(true),
+    adoptTokens: () => adoptTokenFiles(),
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

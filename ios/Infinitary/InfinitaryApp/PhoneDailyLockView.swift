@@ -23,28 +23,32 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
     /// A window made by hand hears no scene phase, and the crew moves only while it is active.
     let phase: ScenePhase
 
-    final class Coordinator {
+    @MainActor final class Coordinator: NSObject {
         var session: ReadOnlySession?
         var appearance: PhoneAppearance?
         var phase = ScenePhase.active
         private var window: UIWindow?
         private var host: Host?
-        private var keyed: (any NSObjectProtocol)?
 
         /// The app under the cover takes the keyboard back as its cards draw, and a hardware key would then act
         /// beneath the lock: while the cover shows, its window is the key one.
-        @MainActor private func holdKeys() {
+        private func holdKeys() {
             guard let window else { return }
             window.makeKey()
             host?.becomeFirstResponder()
         }
 
-        @MainActor func follow(_ anchor: UIView) {
+        @objc private func keyed(_ note: Notification) {
+            guard let other = note.object as? UIWindow, other !== window else { return }
+            // Asked again after the other window's own change has landed.
+            Task { @MainActor in self.holdKeys() }
+        }
+
+        func follow(_ anchor: UIView) {
             guard let under = anchor.window else { return }
             guard let session, let appearance, let scene = under.windowScene else {
                 guard let window else { return }
-                if let keyed { NotificationCenter.default.removeObserver(keyed) }
-                keyed = nil
+                NotificationCenter.default.removeObserver(self, name: UIWindow.didBecomeKeyNotification, object: nil)
                 window.isHidden = true
                 self.window = nil
                 host = nil
@@ -66,12 +70,8 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
                 cover.accessibilityViewIsModal = true
                 window = cover
                 cover.makeKeyAndVisible()
-                keyed = NotificationCenter.default.addObserver(forName: UIWindow.didBecomeKeyNotification, object: nil,
-                                                               queue: .main) { [weak self] note in
-                    let other = note.object as? UIWindow
-                    // Asked again after the other window's own change has landed.
-                    Task { @MainActor in if let self, other !== self.window { self.holdKeys() } }
-                }
+                NotificationCenter.default.addObserver(self, selector: #selector(keyed(_:)),
+                                                       name: UIWindow.didBecomeKeyNotification, object: nil)
                 holdKeys()
             }
             window?.overrideUserInterfaceStyle = under.overrideUserInterfaceStyle

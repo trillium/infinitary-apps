@@ -823,6 +823,8 @@ export function ResponseCard({
           // with them, and stays here alone while the buttons stand under an
           // open thread's field.
           data-card-actions={actions ? "" : undefined}
+          // The strip alone: its row, air and all, leaves with the bars (readingRoom.css).
+          data-card-facts-row={actions ? undefined : ""}
           style={{
             display: "flex",
             flexShrink: 0,

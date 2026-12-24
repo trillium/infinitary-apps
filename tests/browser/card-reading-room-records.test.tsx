@@ -23,7 +23,6 @@ const lineTop = () => {
   return first.getBoundingClientRect().top;
 };
 
-/** `head` is the entry's own top row, which leaves with the bars; `actions` its buttons, which stay. */
 /** Maximizes the entry shown, as a person does once it is open. */
 async function maximize(): Promise<void> {
   await stageAtRest();
@@ -31,6 +30,7 @@ async function maximize(): Promise<void> {
   await stageAtRest();
 }
 
+/** `head` is the entry's own top row, which leaves with the bars; `actions` its buttons, which stay. */
 async function readsDownAndBack(head: string, actions: string): Promise<void> {
   await expect.poll(() => body().scrollHeight - body().clientHeight).toBeGreaterThan(900);
   await stageAtRest();

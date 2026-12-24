@@ -14,7 +14,7 @@
 /* The rows the card itself gives up. Its buttons never go. */
 :root[data-card-bars-away]
   [data-stage-entry="shown"]
-  :is([data-card-head], [data-card-bars], [data-card-facts]) {
+  :is([data-card-head], [data-card-bars], [data-card-facts], [data-card-facts-row]) {
   display: none !important;
 }
 

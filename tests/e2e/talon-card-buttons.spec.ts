@@ -150,13 +150,15 @@ test("saying a button's label presses it on the card in front, and nothing else"
       await expect.poll(labels, { timeout: 30_000 }).toContain("Got it");
       const gotIt = spoken(state() as TalonState)["got it"] as Press;
       await askFirstmate(page, `${CARD_WORDS_PROMPT}twins`);
-      // The note stays in front; the second card makes a list to rest in.
-      const view = (to: "list" | "stack") =>
-        page.locator(`[data-card-view-switch] [data-card-view="${to}"] button`);
-      await view("list").click();
+      // A second card makes a list to rest in.
+      await askFirstmate(page, `${CARD_WORDS_PROMPT}twins`);
+      const list = page.locator("[data-card-list-resting]");
+      await page.locator('[data-card-view-switch] [data-card-view="list"] button').click();
+      await expect(list.getByRole("option")).toHaveCount(2);
       await expect.poll(() => state()?.card).toBeNull();
       expect(await press(gotIt)).toBe(PRESS_CARD_BUTTON_REFUSALS.away);
-      await view("stack").click();
+      // The note's row opens it in front of the list, so which card is in front is no guess.
+      await list.getByRole("option").filter({ hasText: "The export is ready" }).click();
       await expect.poll(() => state()?.card).toBe(gotIt.card);
       await pressWindowKey(app, "k", ["meta"]);
       await expect.poll(() => state()?.card).toBeNull();

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
+import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
 import {
   claudeTokenChangedSchema,
@@ -9,7 +10,6 @@ import {
   claudeTokenMintRequestSchema,
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
-import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "../cursorlessEngine";
 import { spokenFormsAnswerSchema } from "../cursorlessWords";
@@ -412,7 +412,7 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
-    },
+  },
   // Saying a card's button (docs/talon-door.md): a row of its own.
   "inf:settings:card-button-words:get": {
     effect: "read",

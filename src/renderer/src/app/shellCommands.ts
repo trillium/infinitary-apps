@@ -50,11 +50,11 @@ import {
   tabTaskOf,
 } from "../cards/taskTabs";
 import { crewOrbit } from "../character/crew/crewSignal";
+import { followTalonState, pressSaidButton } from "../commandServer/talonState";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
-import { followTalonState, pressSaidButton } from "../commandServer/talonState";
 import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";

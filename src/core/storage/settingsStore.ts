@@ -15,13 +15,13 @@ import {
 } from "@shared/allowanceReader";
 import { ownStylesSchema } from "@shared/ambientOwn";
 import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
-import { colorThemeSchema } from "@shared/colorThemes";
-import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
   type CardButtonWordsSettings,
   cardButtonWordsSettingsSchema,
   DEFAULT_CARD_BUTTON_WORDS,
 } from "@shared/cardButtonWords";
+import { colorThemeSchema } from "@shared/colorThemes";
+import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
   type CheatsheetSettings,
   cheatsheetSettingsSchema,

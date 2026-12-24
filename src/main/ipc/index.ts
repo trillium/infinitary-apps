@@ -39,11 +39,11 @@ import {
   shell as systemShell,
   type WebContents,
 } from "electron";
-import { reportTalonState } from "../commandServer/talonState";
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { reportTalonState } from "../commandServer/talonState";
 import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";

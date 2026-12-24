@@ -1,6 +1,6 @@
-import { talonStateSchema } from "../cardButtonWords";
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { talonStateSchema } from "../cardButtonWords";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,

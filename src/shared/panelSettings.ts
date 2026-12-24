@@ -130,6 +130,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "tool-activity": { unreadable: "home" },
   "daily-lock": { unreadable: "home" },
   "daily-lock-confirm": { unreadable: "act" },
+  "use-github-cli": { unreadable: "home" },
   "update-install": { unreadable: "act" },
   "update-later": { unreadable: "act" },
   "home-update-install": { unreadable: "act" },

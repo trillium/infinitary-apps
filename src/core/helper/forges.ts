@@ -10,6 +10,7 @@ import {
   type ForgeSignInFlow,
   forgeStartProblemText,
 } from "@shared/forges";
+import type { GitHubCliProofRequest, GitHubCliProofResult } from "@shared/githubCliPreference";
 import type { ComputerForges, SignInStep } from "@shared/signIns";
 import { computerForgesOf } from "../computers/signInsReport";
 import {
@@ -24,10 +25,12 @@ import {
   forgeSignInProviders,
   forgeSignInServers,
   type GitHubCli,
+  githubApiBaseUrl,
   githubCliFor,
 } from "../forge";
 import type { GitSignInSource } from "../forge/gitEndpoint/openGitRoute";
 import { ProjectBlocks } from "../forge/projectBlocks";
+import { switchToGitHubCli } from "../forge/preferGitHubCli";
 import type { ForgeSignInValues } from "../forge/signInValues";
 
 /**
@@ -96,6 +99,11 @@ export type HeldForges = {
    * carries none (docs/forge.md, "GitHub CLI's sign-in").
    */
   signInWithCli: (host: string) => Promise<ForgeCliSignInResult>;
+  /**
+   * Proves this computer's GitHub CLI and only then replaces its sign-in with
+   * it and deletes the app's saved token (`switchToGitHubCli`).
+   */
+  preferCli: (request: GitHubCliProofRequest) => Promise<GitHubCliProofResult>;
   /** Stops the flow running here, if any; its end goes to its `step` as cancelled. */
   cancel: () => void;
   setCommitIdentity: (host: string, identity: CommitIdentity | null, revision: string) => void;
@@ -195,6 +203,7 @@ export function startComputerForges(options: ComputerForgesOptions): HeldForges 
   const log = options.log ?? (() => {});
   const providers = options.providers ?? forgeSignInProviders({ packaged: options.packaged });
   const servers = options.servers ?? forgeSignInServers({ packaged: options.packaged });
+  const cli = options.cli ?? githubCliFor({ packaged: options.packaged });
   let told = "";
   const view = (): ComputerForges => {
     const whole = computerForgesOf(signIns.view());
@@ -211,7 +220,7 @@ export function startComputerForges(options: ComputerForgesOptions): HeldForges 
     store: new ForgeSignInStore(computerForgesDir(options.dataDir)),
     providers,
     servers,
-    cli: options.cli ?? githubCliFor({ packaged: options.packaged }),
+    cli,
     // No project lives here: the home keeps the record of them.
     projectsOn: () => 0,
     // A code on screen is a step of its own; the home hears the rows, and
@@ -293,6 +302,16 @@ export function startComputerForges(options: ComputerForgesOptions): HeldForges 
     // A GitHub Enterprise host it is not signed in to yet is named by its
     // address; the service refuses one that is not GitHub's.
     signInWithCli: (host) => signIns.signInWithCli(`https://${host}`),
+    preferCli: (request) =>
+      switchToGitHubCli(
+        {
+          forges: signIns,
+          cli,
+          apiBaseUrl: githubApiBaseUrl({ packaged: options.packaged }),
+          log,
+        },
+        request,
+      ),
     cancel: () => signIns.cancel(),
     setCommitIdentity: (host, identity, revision) =>
       signIns.setCommitIdentity(host, identity, revision),

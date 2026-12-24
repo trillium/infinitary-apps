@@ -322,6 +322,10 @@ export const REQUEST_COPY = {
     fallback: "Could not save the condense hold setting. Please try again.",
     prefix: "Could not save the condense hold setting: ",
   },
+  "inf:settings:github-cli:set": {
+    fallback: "Could not save the GitHub CLI setting. Please try again.",
+    prefix: "Could not save the GitHub CLI setting: ",
+  },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",
     prefix: "Could not save notifications: ",

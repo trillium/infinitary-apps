@@ -18,6 +18,7 @@ iphone-and-ipad.md#card-ids-are-links
 iphone-and-ipad.md#cursorless-hats
 iphone-and-ipad.md#keep-a-call-going-in-the-background
 iphone-and-ipad.md#pin-a-task-from-its-record
+integrations.md#use-github-cli-for-github
 iphone-and-ipad.md#read-a-card-aloud
 knowledge.md#when-directions-disagree-about-a-merge
 projects.md#the-project-map

@@ -33,6 +33,7 @@ import { ForgeBrowserAside } from "./ForgeBrowserAside";
 import { forgeChipRank, forgeRowView, HostChip, KeyAside, type KeyForm } from "./ForgeSection";
 import { landOnForge } from "./forgeLanding";
 import { GitHubCliLine } from "./GitHubCliLine";
+import { GitHubCliProofLine, useGitHubCliPreference } from "./GitHubCliPreference";
 import { onDevice, useDeviceSignInsSave } from "./useDeviceSignIns";
 
 /**
@@ -662,6 +663,7 @@ function DeviceForgeRowLine({
   signInOff?: string;
 }) {
   const view = computerForgeRowView(row);
+  const cliPreference = useGitHubCliPreference();
   const notSignedIn = !row.signIn;
   // Signed in through GitHub CLI there, it signs in again there: the row checks again (Check now).
   const cli = row.signIn?.way === "cli";
@@ -762,6 +764,7 @@ function DeviceForgeRowLine({
           )}
         </span>
       </div>
+import { GitHubCliProofLine, useGitHubCliPreference } from "./GitHubCliPreference";
       {(problem || notMade) && <NotMade deviceId={row.deviceId} words={problem || notMade} />}
     </>
   );

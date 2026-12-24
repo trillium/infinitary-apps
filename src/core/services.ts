@@ -49,6 +49,7 @@ import { startHomeFiles } from "./files/homeFiles";
 import { startFirstLaunch } from "./firstLaunch";
 import { startHomeForges } from "./forge/homeForges";
 import { startHomeSignIns } from "./forge/signInValues";
+import { startHomePreferGitHubCli } from "./forge/startPreferGitHubCli";
 import { startHomeAccounts } from "./homeAccountStartup";
 import { sweepHomeContainers } from "./homeMove/joinedContainers";
 import { clearHomeSignIns } from "./homeMove/ownSignIns";
@@ -1275,6 +1276,16 @@ async function buildServices(
   });
   sweepAtBoot({ supervisor, workspace, now: ticker.now, version: host.app.version });
   void sweepHomeContainers({ environments, tasks, homeData: paths.userData });
+  const preferGitHubCli = startHomePreferGitHubCli({
+    packaged: host.app.packaged,
+    settings,
+    forges: forgeSignIns,
+    signIns: deviceSignIns,
+    work: workDevices,
+    devices: homeDevices,
+    repos,
+    hostCards: supervisor.cards.hostCards,
+  });
   // What a closed task left on disk goes on its owners' clocks (docs/task-retention.md).
   const keptFiles = startHomeTaskFiles(homeDevices, homeName, supervisor, jobs, {
     paths,
@@ -1788,6 +1799,7 @@ async function buildServices(
       // The daily read of each phone's box of letters (docs/phone-push.md, "Letters"), and every card notice
       // still held or due a later try, which would read the record this quit closes.
       notifier.stop();
+      preferGitHubCli.stop();
       // Each shared card's owner connection to the share service.
       cardLinkInput.stop();
       const usageStopped = usageRoutes.stop(() =>
@@ -1859,6 +1871,7 @@ async function buildServices(
     ...ownBatches,
     workspace,
     forges: forgeSignIns,
+    preferGitHubCli,
     integrations,
     integrationInbox,
     connector,

@@ -936,6 +936,20 @@ export class ForgeSignIns {
     return this.options.store.readable(host)?.way;
   }
 
+  /** Who a host says a token is, without keeping it: GitHub CLI's proof before a sign-in is replaced (`preferGitHubCli.ts`). */
+  whoIs(host: string, token: string): Promise<ForgeWhoAmI> | undefined {
+    const provider = this.provider(host);
+    return provider ? whoAmI(provider, token) : undefined;
+  }
+
+  savedTokenOf(host: string): string | undefined {
+    return this.custody.savedTokenOf(host);
+  }
+
+  savedTokenGone(host: string, saved?: string): Promise<boolean> {
+    return this.custody.savedTokenGone(host, saved);
+  }
+
   /** The person's Cancel: the code stops being asked about. */
   cancel(): void {
     this.starting?.abort.abort();

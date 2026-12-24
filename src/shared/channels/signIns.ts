@@ -46,6 +46,7 @@ import {
 } from "../forges";
 import { connectorMovesSchema } from "../fork_screenMoves";
 import { integrationActionNameSchema } from "../integrationActionName";
+import { githubCliPreferenceViewSchema } from "../githubCliPreference";
 import {
   commandCrewSchema,
   integrationAddHowSchema,
@@ -534,6 +535,14 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([z.string().min(1).max(2000), DEVICE]),
     response: forgeCliSignInResultSchema,
+  },
+  // The setting and each computer's last try at GitHub CLI, for its GitHub row (`github-cli-preferred.md`).
+  "inf:forges:cli-preference": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: githubCliPreferenceViewSchema,
   },
   "inf:forges:cancel": {
     effect: "change",

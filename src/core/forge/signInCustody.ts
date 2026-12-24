@@ -85,6 +85,7 @@ export class SignInCustody {
   private readonly reading = new Map<string, Promise<KeptAnswer<string>>>();
   private readonly moving = new Map<string, Promise<void>>();
   private forgettingLeft: Promise<void> | undefined;
+  private readonly forgetsInFlight = new Set<Promise<void>>();
   /** Kept sign-ins whose renewal found the host or the store unable to answer, until the next tick. */
   private readonly renewPaused = new Set<string>();
   private values: ForgeSignInValues | undefined;
@@ -568,12 +569,44 @@ export class SignInCustody {
     if (named) return;
     const values = this.values;
     const forgotten = values ? values.forget(kept).catch(() => false) : Promise.resolve(false);
-    void forgotten.then((gone) => {
+    const settled = forgotten.then((gone) => {
       if (gone) return;
       const left = this.reach.options.store.forgetting();
       if (!left.some((entry) => "secret" in entry && entry.secret === kept.secret))
         this.writeForgetting([...left, kept]);
     });
+    // `savedTokenGone` waits on these: a forget still in flight is neither gone nor noted as left.
+    this.forgetsInFlight.add(settled);
+    void settled.finally(() => this.forgetsInFlight.delete(settled));
+  }
+
+  /**
+   * What the app itself saved of a host's sign-in: its Secrets entry or seal
+   * by name, `file` for a token in its own file, nothing for one asked of
+   * GitHub CLI each time.
+   */
+  savedTokenOf(host: string): string | undefined {
+    const record = this.reach.usable(host);
+    if (!record || record.way === "cli") return undefined;
+    const kept = keptOf(record);
+    return kept ? keptName(kept) : "file";
+  }
+
+  /**
+   * Whether a saved token `savedTokenOf` named is gone: the sign-in on file
+   * no longer holds it and no entry waits to be forgotten. Waits for a
+   * forget that is pending, so the answer follows a replacement's own. With
+   * no name, only that no entry waits to be forgotten.
+   */
+  async savedTokenGone(host: string, saved?: string): Promise<boolean> {
+    await Promise.allSettled([...this.forgetsInFlight]);
+    await this.forgetLeft().catch(() => undefined);
+    const record = this.reach.usable(host);
+    if (record && (record.token || record.refreshToken || record.secret || record.sealed))
+      return false;
+    return !this.reach.options.store
+      .forgetting()
+      .some((entry) => saved === undefined || keptName(entry) === saved);
   }
 
   /**

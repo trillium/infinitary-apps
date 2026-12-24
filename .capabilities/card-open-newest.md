@@ -1,7 +1,7 @@
 # Open the newest card with infinitary-axi card open --newest
 
 - Status: kept (compared with upstream main efe71e5cf)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `c780ed8bf`
 - Upstream change: none
 - Present in the tree: `src/core/axi/windowProgramCommands.ts` `src/core/axi/windowCommand.test.ts` `tests/e2e/window-run-from-outside.spec.ts`
 

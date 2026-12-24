@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { answerStack, bodyDrawn, inShown, showCard, stageAtRest } from "./stack";
+import { answerStack, bodyDrawn, inCardBody, inShown, showCard, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 // FORK-1560, the captain: "The card title and stuff don't need to remain at the top once we scroll down". They press
@@ -38,4 +38,24 @@ test("the bars leave right after Maximize is pressed, and the reading place stay
   }
   expect(away()).toBe(true);
   expect(body().scrollTop).toBe(300);
+
+  // Section: restoring the size with the bars away keeps the first line in sight.
+  body().scrollTop = 900;
+  await nextFrame();
+  await nextFrame();
+  const firstPart = () =>
+    inCardBody(
+      TITLE,
+      (at: number) =>
+        [...document.querySelectorAll<HTMLElement>("[data-part]")].find(
+          (part) => part.getBoundingClientRect().bottom > at,
+        )?.dataset.part,
+      body().getBoundingClientRect().top -
+        inShown("[data-card-body] iframe").getBoundingClientRect().top,
+    );
+  const seenFirst = await firstPart();
+  bridge.push("inf:keyboard:command", { command: "cards.maximize" });
+  await expect.poll(away).toBe(false);
+  await stageAtRest();
+  await expect.poll(firstPart).toBe(seenFirst);
 });

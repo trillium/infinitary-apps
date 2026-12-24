@@ -71,6 +71,8 @@ The first mate turns it with the `hats-line-height` line of the action catalog, 
 
 `src/renderer/src/hats/hatTargets.ts` reads the window's own document as lines of text, and a line is the unit Annotate lights: a paragraph, a bullet or a table row, across bold words and links, never one text node.
 The nearest ancestor that is not inline groups the text, a table row joins its cells with a space, a preformatted run and a text box's value are cut at each newline, and a button, a flex item or an inline-block stands alone.
+The lines run in reading order (`inReadingOrder`): down the window a row at a time, and along each row left to right, or right to left in a right-to-left language.
+Lines whose first words' middles are less than half the smaller font size apart share a row, so a card thread's speaker mark, set a pixel lower in a smaller font beside its message, comes before that message in a take, a copy or a highlight.
 A text box's value is laid out by a hidden mirror as the box does, placed as far up and to the side as the box is scrolled, so a word is measured where the box draws it.
 A one-line box cuts its words off inside its padding, so only the words between its paddings wear hats (`fieldSight`).
 A line that is partly scrolled out of view keeps only its visible span.

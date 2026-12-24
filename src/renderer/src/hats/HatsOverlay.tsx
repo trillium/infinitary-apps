@@ -42,7 +42,7 @@ import {
   setTaking,
   useHats,
 } from "./hatsState";
-import { type HatLine, scanHatLines } from "./hatTargets";
+import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -175,13 +175,7 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
       try {
-        return placeAllHats(
-          [...scan.lines, ...framed].sort(
-            (left, right) => left.top - right.top || left.left - right.left,
-          ),
-          view.settings,
-          at,
-        );
+        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
       } finally {
         scan.release();
       }

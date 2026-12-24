@@ -782,6 +782,29 @@ describe("FirstmateAgent reply line", () => {
     expect(f.tasks.capture.lastTurn()?.reply).toEqual({ text: line, problem: true });
   });
 
+  // FORK-1208: the session types the model's context limit whatever words
+  // the provider used; the line beside the message must say the app tries
+  // again, never ask the captain to.
+  it("says the app tries again when the session typed the failure as the context limit in words no rule names", async () => {
+    const f = setup({ silent: true });
+    await f.agent.converse("merge the open pull request");
+    const words =
+      "The input token count (1196265) exceeds the maximum number of tokens allowed (1048575)";
+    f.session.emit({
+      type: "turn_failed",
+      taskId: "firstmate",
+      error: words,
+      contextOverflow: true,
+    });
+    f.session.emit({ type: "turn_end", taskId: "firstmate" });
+    f.session.resolveNextPrompt();
+    await tick();
+    const line = plainProblem(words, { contextOverflow: true });
+    expect(line).not.toBe(plainProblem(words));
+    expect(heard(f).slice(0, 3)).toEqual(["busy:true", `reply:${line}:problem`, "busy:false"]);
+    expect(f.tasks.capture.lastTurn()?.reply).toEqual({ text: line, problem: true });
+  });
+
   it("leaves the line alone for an operational wake, which answers nobody", async () => {
     const f = setup({ silent: true });
     await f.agent.converse("how is the alpha coming along?");

@@ -7,15 +7,15 @@
 
 ## What
 
-On a Mac, `work run` and `run` call `proc_setpcontrol(0)` once at the start of the main module, through koffi. It clears the mark (kernel flag 0x400) that Electron's main process arrives with. A failure is logged and the start goes on. The window's process is left as it is.
+On a Mac, every `work ...` start, `work child` helpers included, and `run` call `proc_setpcontrol(0)` once at the start of the main module, through koffi. It clears the mark (kernel flag 0x400) that Electron's main process arrives with. A failure is logged and the start goes on. The window's process is left as it is.
 
 ## Why
 
-When swap ran out, macOS suspended the work service first ("suspending ... due to swap exhaustion" in the kernel log) and the window seconds later. A suspended first mate run stops itself. Programs the service starts are not marked, so macOS has nothing of theirs to suspend.
+When swap ran out, macOS suspended the work service first ("suspending ... due to swap exhaustion" in the kernel log) and the window seconds later. A suspended first mate run stops itself. The services stayed paused until relaunched by hand. The `work child` helpers start as the app's own program and arrive marked like any Electron main, so the guard is every `work` start, not `work run` alone; programs the helpers run for crew sessions are not Electron and are not marked.
 
 ## Where it lives
 
-src/main/host/lowSwapPause.ts, the one call after the command words are read in src/main/index.ts, and the Mac test in src/main/host/lowSwapPause.integration.test.ts with its stand-in app tests/helpers/lowSwapPauseApp.ts
+src/main/host/lowSwapPause.ts, the one call after the command words are read in src/main/index.ts, and the Mac flag read in the run-work journey (tests/e2e/run-work.spec.ts, with tests/helpers/kernelProcessFlags.ts)
 
 ## Checked against upstream
 

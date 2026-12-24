@@ -77,7 +77,7 @@ const reset =
     : resetCommand(process.argv, Boolean(process.defaultApp));
 
 // The service and the first mate's run stay running when macOS runs out of swap (./host/lowSwapPause.ts).
-if (work || run) (await import("./host/lowSwapPause")).optOutOfLowSwapPause();
+if (work || run) await (await import("./host/lowSwapPause")).optOutOfLowSwapPause();
 
 /**
  * The data folder `run` opens in this account, chosen as it chooses it but

@@ -7,6 +7,8 @@ import { ComposerField } from "../../src/renderer/src/design/core/ComposerField"
 import { HatsOverlay } from "../../src/renderer/src/hats/HatsOverlay";
 import { hasFramePages } from "../../src/renderer/src/hats/hatFrames";
 import { applyHats, rescanHats, resetHats } from "../../src/renderer/src/hats/hatsState";
+import { fakeBridge } from "./bridge";
+import { freshHome } from "./freshHome";
 import { DRAFT, DRAFT_LINES, draftLinesWithHats } from "./hatsDraft";
 import { openSize } from "./window";
 import "../../src/renderer/src/design/styles.css";
@@ -89,17 +91,11 @@ async function hatsOnTheDraft(step: string): Promise<void> {
 }
 
 test("with no page to answer, the round that changes the spacing draws a draft's hats where its lines end up, as it turns on, grows with a bigger hat and turns off", async () => {
-  Object.assign(window, {
-    infinitary: {
-      keyboard: { record: async () => {}, onRecorded: () => () => {} },
-      settings: {
-        onHats: () => () => {},
-        getHats: () => new Promise(() => {}),
-        onCursorlessEngine: () => () => {},
-        getCursorlessEngine: () => new Promise(() => {}),
-      },
-    },
-  });
+  // The window's own bridge over a fresh home: a bridge typed by hand lacks
+  // each read the message box gains, such as the line enders', and a read
+  // that throws while the box first draws is an unhandled error.
+  const bridge = fakeBridge(freshHome());
+  Object.assign(window, { infinitary: bridge.api });
   await openSize();
   // The faces the spacing measures (hatsLineHeight.ts) are loaded first, as a
   // window that has drawn its words has them, so a face that arrives late
@@ -144,4 +140,5 @@ test("with no page to answer, the round that changes the spacing draws a draft's
   expect(spaced()).toBe(false);
   expect(height()).toBe(tight);
   await hatsOnTheDraft("turned off");
+  expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

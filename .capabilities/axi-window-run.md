@@ -48,4 +48,6 @@ f0b45730f clashes twice in src/core/connection/cardCompatibility.ts: keep the fo
 
 Upstream's home-only ledger, scripts/home-only-ledger.ts (in v0.8.20), counts each core request only the first mate's own window may ask. `inf:window:run` and `inf:window:commands` are the fork's and sit there as `tool`: the command door and a connected program ask them, never a captain control in Settings. Keep both rows when upstream edits the ledger, and remove them only if the window commands open to every controlling window.
 
+src/core/helper/conversations.ts keeps two lists of a work run's shell groups: the fork's own, which writes `shell-groups.json` for the window's door, and the one upstream's yes door reads (`options.shellGroups`, from f7c00bda0). Every shell goes to both through the one `shellGroups` there (`toEachShellGroups`). Drop upstream's `...(options.shellGroups ? { shellGroups: options.shellGroups } : {})` where a merge brings it back to the job manager or the task browsers: beside the fork's line it replaces the fork's list, and the file stays empty, as it did after the v0.8.20 merge.
+
 The `window` command's code lives in src/core/axi/windowProgramCommands.ts with the connector's `program` command (axi-connector.md); captainCommands.ts keeps the command's entry, which runs it.

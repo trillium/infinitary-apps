@@ -108,6 +108,10 @@ export const barsAway = () => root().hasAttribute(AWAY);
 /** A part out of sight only because the bars took it: a command still acts on it, bringing them back first. */
 export const hiddenByBars = (part: Element) => barsAway() && part.closest(HIDDEN_PARTS) !== null;
 
+/** How much of the body a spacer takes besides its words while the bars are away; none with them in sight. */
+export const spacerPx = (body: HTMLElement, spacer: "filler" | "foot") =>
+  Number.parseFloat(body.style.getPropertyValue(`--bars-${spacer}`)) || 0;
+
 /**
  * The height a reading key pages by. A page up brings the bars back over the body's foot, so its step is the body's
  * height with them in sight, and no line is skipped.

@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
-import { answerStack, bodyDrawn, inShown, showCard, stageAtRest } from "./stack";
+import { answerStack, bodyDrawn, inCardBody, inShown, showCard, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 // FORK-1560, the captain: "The card title and stuff don't need to remain at the top once we scroll down and the bottom
@@ -149,6 +149,26 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   await expect
     .poll(() => linesTop() + target - body().getBoundingClientRect().top)
     .toBeGreaterThanOrEqual(0);
+
+  // Section: restoring the size with the bars away keeps the first line in sight.
+  await scrollBy(600);
+  expect(away()).toBe(true);
+  const firstPart = () =>
+    inCardBody(
+      TITLES[0],
+      (at: number) =>
+        [...document.querySelectorAll<HTMLElement>("[data-part]")].find(
+          (part) => part.getBoundingClientRect().bottom > at,
+        )?.dataset.part,
+      body().getBoundingClientRect().top - linesTop(),
+    );
+  const seenFirst = await firstPart();
+  bridge.push("inf:keyboard:command", { command: "cards.maximize" });
+  await expect.poll(away).toBe(false);
+  await stageAtRest();
+  await expect.poll(firstPart).toBe(seenFirst);
+  bridge.push("inf:keyboard:command", { command: "cards.maximize" });
+  await stageAtRest();
 
   // Section: another card starts with every bar.
   await scrollBy(200);

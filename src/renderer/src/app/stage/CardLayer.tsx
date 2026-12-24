@@ -133,7 +133,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
-import { bringBarsBack, useReadingRoom } from "./readingRoom";
+import { bringBarsBack, spacerPx, useReadingRoom } from "./readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -1111,20 +1111,25 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const sizeAnchor = useRef<{ body: HTMLElement; anchor: ReadingAnchor } | null>(null);
   const toggleSize = (byKey = false) => {
     if (!cardId) return;
-    // The place is read from the body as it is with its bars, which holds no filler.
-    bringBarsBack();
     const body = shellRef.current?.querySelector<HTMLElement>(
       ':scope > [data-stage-entry="shown"] [data-card-body]',
     );
     sizeAnchor.current = body
       ? {
           body,
+          // Read before the bars return over the top lines, without the spacers that hold their room.
           anchor: readingAnchor(
-            wordsBox(body.scrollTop, body.clientHeight, body.scrollHeight, scrollLead(body)),
+            wordsBox(
+              body.scrollTop,
+              body.clientHeight,
+              body.scrollHeight - spacerPx(body, "foot"),
+              scrollLead(body) + spacerPx(body, "filler"),
+            ),
             columnsIn(body),
           ),
         }
       : null;
+    bringBarsBack();
     sizeFocus.current = byKey;
     setSizeChoice({
       ...sizeChoice,

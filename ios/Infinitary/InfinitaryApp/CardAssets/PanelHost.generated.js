@@ -6508,6 +6508,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
+    "short-reload": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,

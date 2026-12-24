@@ -308226,6 +308226,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
+    "short-reload": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,

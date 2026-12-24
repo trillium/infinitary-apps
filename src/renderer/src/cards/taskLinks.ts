@@ -5,6 +5,7 @@ import { TASK_KEYS_PER_READ } from "@shared/tasks";
 import { useCallback, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import { useTaskKeyNames } from "../app/taskKeyNames";
 import { useLitTaskId } from "../plugins/point/litTask";
+import { openProject } from "../plugins/point/openProject";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -251,7 +252,8 @@ const CARD_SURFACE = "[data-card-presentation]";
  * beside the panel, and a rest on its project part opens the summary of
  * the project the window read for that task (#311) - the frame names only
  * the key and the part, never a project; a leave lets it go; an open on
- * either part lets it go and opens the task’s record in front of the card.
+ * either part lets it go and opens the task’s record in front of the card, except
+ * the project part while Project cards is on (docs/project-cards.md).
  * A body the captain cannot act on now (`admitted` false) opens nothing.
  */
 export function taskKeyGesture(
@@ -263,6 +265,8 @@ export function taskKeyGesture(
   const task = links.task(key);
   if (!frame || !task || !admitted) return;
   if (gesture === "open") {
+    // The project part opens its project's card while the Projects panel is on (docs/project-cards.md).
+    if (part === "project" && openProject(task.projectId)) return;
     void openTaskFromKey(task).catch(() => {});
     return;
   }

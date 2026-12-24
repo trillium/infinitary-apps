@@ -18,7 +18,7 @@ The app sets it from the task's recorded kind, never the author and never the ca
 On the phone the same words sit right after the kind label, in the model chip's outline capsule.
 A card about a task leads its meta line with that task's key as a quiet key link, then a middle dot, then the meta words (`../core/TaskKey`, "The card's own key"): the key keeps its whole width and is two Tab stops between the kind chip and Maximize, its project part at full strength and its number dim, so the card's project reads at a glance when several projects send cards (`../core/TaskKey`, "Two parts").
 The meta words beside it give way.
-Resting on the project part opens the project's summary and on the number part the task's, and a click or Enter on either opens the task's record in front of the card, which Hide returns to.
+Resting on the project part opens the project's summary and on the number part the task's, and a click or Enter on either opens the task's record in front of the card, which Hide returns to. While Project cards is on, a click or Enter on the project part opens the project's card instead (`docs/project-cards.md`).
 Every card about a task has it the same way, and a card about no task draws none; the key rides as its own field too, never inside the meta text.
 A card from a task that runs on another computer names where it runs right after the meta line, in the meta line's voice, "Fix the footer · on Mac mini" (`../devices/RunsOn.prompt.md`).
 The place rides as its own field too: the meta line gives way first, and the place keeps its whole words, cut only when they are longer than all the room there is.

@@ -1,9 +1,13 @@
 import type { PanelProps, PanelTaskBoard, PanelTaskRow } from "@infinitary/contracts";
 import {
+  displayTaskKey,
   focusWithRing,
+  KeyLabelsContext,
   nowGroupOf,
   TaskStatusMark,
   taskStatusOf,
+  useDrawnKey,
+  usePanelKeyLabels,
   workingLightOf,
 } from "@infinitary/ui";
 import {
@@ -55,9 +59,10 @@ function workingLine(task: PanelTaskRow): string {
 }
 
 /** What a Next row says under its title: its wait, in the home's own words when it has them. */
-function nextLine(task: PanelTaskRow): string {
+function nextLine(task: PanelTaskRow, drawn: (key: string) => string): string {
   if (task.queueWait?.line) return task.queueWait.line;
-  if (task.blockedBy.length > 0) return m.projectsPanelWaitsOn({ keys: task.blockedBy.join(", ") });
+  if (task.blockedBy.length > 0)
+    return m.projectsPanelWaitsOn({ keys: task.blockedBy.map(drawn).join(", ") });
   return task.startPolicy === "on-request" ? m.projectsPanelOnRequest() : m.projectsPanelNoWait();
 }
 
@@ -70,6 +75,7 @@ type RowProps = {
 };
 
 function TaskLine({ task, line, trailing, onOpen, action }: RowProps) {
+  const drawnKey = useDrawnKey(task.key);
   return (
     <li className="fm-project-item">
       <button type="button" className="fm-project-row" data-project-stop="" onClick={onOpen}>
@@ -78,7 +84,7 @@ function TaskLine({ task, line, trailing, onOpen, action }: RowProps) {
         </span>
         <span className="fm-project-text">
           <span className="fm-project-title">
-            <span className="fm-project-key">{task.key}</span> {task.title}
+            <span className="fm-project-key">{drawnKey}</span> {task.title}
           </span>
           <span className="fm-project-line">{line}</span>
         </span>
@@ -190,6 +196,8 @@ export default function ProjectCardView({ reads, point, card, view }: PanelProps
   // Done work the board lists only once its closed rows are read too.
   useEffect(() => reads.subscribe("tasks.board", {}, setBoard), [reads]);
 
+  const keyLabels = usePanelKeyLabels(reads);
+  const drawn = (key: string) => displayTaskKey(key, keyLabels);
   const found: ProjectCard | null = board && projectId ? projectCardOf(board, projectId) : null;
   const focused = found !== null && view.focusedProjectId === found.project.id;
 
@@ -236,182 +244,189 @@ export default function ProjectCardView({ reads, point, card, view }: PanelProps
   );
   const open = (task: PanelTaskRow) => () => void point.openTask(task.id).catch(() => {});
   return (
-    // biome-ignore lint/a11y/noStaticElementInteractions: the arrows move between this card's own controls
-    <div className="fm-project-card" ref={rootRef} onKeyDown={onKey} data-project-card={project.id}>
-      <style>{styles}</style>
-      <header className="fm-project-head">
-        <div className="fm-project-name">
-          <h2>{project.name}</h2>
-          <span className="fm-project-key">{project.key}</span>
-        </div>
-        <p className="fm-project-repos">
-          {repositories.length > 0
-            ? `${m.projectsPanelCardRepositories()}: ${repositories.join(", ")}`
-            : m.projectsPanelCardNoRepository()}
-        </p>
-        <dl className="fm-project-counts">
-          <div data-project-count="waiting">
-            <dd>{counts.waiting}</dd>
-            <dt>{m.projectsPanelCountWaiting()}</dt>
+    <KeyLabelsContext.Provider value={keyLabels}>
+      <section
+        aria-label={project.name}
+        className="fm-project-card"
+        ref={rootRef}
+        onKeyDown={onKey}
+        data-project-card={project.id}
+      >
+        <style>{styles}</style>
+        <header className="fm-project-head">
+          <div className="fm-project-name">
+            <h2>{project.name}</h2>
+            <span className="fm-project-key">{project.key}</span>
           </div>
-          <div data-project-count="working">
-            <dd>{counts.workingNow}</dd>
-            <dt>{m.projectsPanelCountWorking()}</dt>
-          </div>
-          <div data-project-count="open">
-            <dd>{counts.open}</dd>
-            <dt>{m.projectsPanelCountOpen()}</dt>
-          </div>
-          <div data-project-count="done">
-            <dd>{counts.doneWeek}</dd>
-            <dt>{m.projectsPanelCountDone()}</dt>
-          </div>
-        </dl>
-        <div className="fm-project-buttons">
-          <button
-            type="button"
-            data-project-stop=""
-            data-project-focus=""
-            aria-pressed={focused}
-            onClick={() => void point.focusProject(project.id).catch(() => false)}
-          >
-            {focused ? m.projectsPanelCardFocused() : m.projectsPanelCardFocus()}
-          </button>
-          <button
-            type="button"
-            data-project-stop=""
-            data-project-board=""
-            onClick={() => void point.openBoard(project.id).catch(() => false)}
-          >
-            {m.projectsPanelCardBoard()}
-          </button>
-          <button
-            type="button"
-            data-project-stop=""
-            data-project-ask=""
-            onClick={() =>
-              void point
-                .draft(m.projectsPanelCardAskWords({ name: project.name }))
-                .catch(() => false)
-            }
-          >
-            {m.projectsPanelCardAsk()}
-          </button>
-        </div>
-      </header>
-
-      <Section
-        id="waiting"
-        title={m.projectsPanelSectionWaiting()}
-        count={waiting.length}
-        empty={m.projectsPanelEmptyWaiting()}
-      >
-        <Paged
-          rows={waiting}
-          draw={(task) => (
-            <TaskLine
-              key={task.id}
-              task={task}
-              line={latestLine(task)}
-              onOpen={open(task)}
-              {...(task.waitingCardId
-                ? {
-                    action: {
-                      label: m.projectsPanelOpenCard(),
-                      run: () =>
-                        void point.showCard(task.waitingCardId as string).catch(() => false),
-                    },
-                  }
-                : {})}
-            />
-          )}
-        />
-      </Section>
-
-      <Section
-        id="working"
-        title={m.projectsPanelSectionWorking()}
-        count={working.length}
-        empty={m.projectsPanelEmptyWorking()}
-      >
-        <Paged
-          rows={working}
-          draw={(task) => (
-            <TaskLine
-              key={task.id}
-              task={task}
-              line={workingLine(task)}
-              trailing={
-                workingLightOf(task) === "now"
-                  ? m.projectsPanelWorkingNow()
-                  : m.projectsPanelWorkingIdle()
-              }
-              onOpen={open(task)}
-            />
-          )}
-        />
-      </Section>
-
-      <Section
-        id="holds"
-        title={m.projectsPanelSectionHolds()}
-        count={holds.length}
-        empty={m.projectsPanelEmptyHolds()}
-      >
-        <ul className="fm-project-list">
-          {holds.map(({ task, frees }) => (
-            <TaskLine
-              key={task.id}
-              task={task}
-              line={latestLine(task)}
-              trailing={m.projectsPanelFrees({ count: frees })}
-              onOpen={open(task)}
-            />
-          ))}
-        </ul>
-      </Section>
-
-      <Section
-        id="next"
-        title={m.projectsPanelSectionNext()}
-        count={next.length}
-        empty={m.projectsPanelEmptyNext()}
-      >
-        <Paged
-          rows={next}
-          draw={(task) => (
-            <TaskLine
-              key={task.id}
-              task={task}
-              line={nextLine(task)}
-              trailing={
-                nowGroupOf(task) === "queued"
-                  ? m.projectsPanelNextQueued()
-                  : m.projectsPanelNextBacklog()
-              }
-              onOpen={open(task)}
-            />
-          )}
-        />
-      </Section>
-
-      <Section
-        id="done"
-        title={m.projectsPanelSectionDone()}
-        count={counts.doneWeek}
-        empty={m.projectsPanelEmptyDone()}
-      >
-        <ul className="fm-project-list">
-          {done.map((task) => (
-            <TaskLine key={task.id} task={task} line={latestLine(task)} onOpen={open(task)} />
-          ))}
-        </ul>
-        {counts.doneWeek > DONE_SHOWN ? (
-          <p className="fm-project-empty">
-            {m.projectsPanelDoneMore({ count: counts.doneWeek - DONE_SHOWN })}
+          <p className="fm-project-repos">
+            {repositories.length > 0
+              ? `${m.projectsPanelCardRepositories()}: ${repositories.join(", ")}`
+              : m.projectsPanelCardNoRepository()}
           </p>
-        ) : null}
-      </Section>
-    </div>
+          <dl className="fm-project-counts">
+            <div data-project-count="waiting">
+              <dd>{counts.waiting}</dd>
+              <dt>{m.projectsPanelCountWaiting()}</dt>
+            </div>
+            <div data-project-count="working">
+              <dd>{counts.workingNow}</dd>
+              <dt>{m.projectsPanelCountWorking()}</dt>
+            </div>
+            <div data-project-count="open">
+              <dd>{counts.open}</dd>
+              <dt>{m.projectsPanelCountOpen()}</dt>
+            </div>
+            <div data-project-count="done">
+              <dd>{counts.doneWeek}</dd>
+              <dt>{m.projectsPanelCountDone()}</dt>
+            </div>
+          </dl>
+          <div className="fm-project-buttons">
+            <button
+              type="button"
+              data-project-stop=""
+              data-project-focus=""
+              aria-pressed={focused}
+              onClick={() => void point.focusProject(project.id).catch(() => false)}
+            >
+              {focused ? m.projectsPanelCardFocused() : m.projectsPanelCardFocus()}
+            </button>
+            <button
+              type="button"
+              data-project-stop=""
+              data-project-board=""
+              onClick={() => void point.openBoard(project.id).catch(() => false)}
+            >
+              {m.projectsPanelCardBoard()}
+            </button>
+            <button
+              type="button"
+              data-project-stop=""
+              data-project-ask=""
+              onClick={() =>
+                void point
+                  .draft(m.projectsPanelCardAskWords({ name: project.name }))
+                  .catch(() => false)
+              }
+            >
+              {m.projectsPanelCardAsk()}
+            </button>
+          </div>
+        </header>
+
+        <Section
+          id="waiting"
+          title={m.projectsPanelSectionWaiting()}
+          count={waiting.length}
+          empty={m.projectsPanelEmptyWaiting()}
+        >
+          <Paged
+            rows={waiting}
+            draw={(task) => (
+              <TaskLine
+                key={task.id}
+                task={task}
+                line={latestLine(task)}
+                onOpen={open(task)}
+                {...(task.waitingCardId
+                  ? {
+                      action: {
+                        label: m.projectsPanelOpenCard(),
+                        run: () =>
+                          void point.showCard(task.waitingCardId as string).catch(() => false),
+                      },
+                    }
+                  : {})}
+              />
+            )}
+          />
+        </Section>
+
+        <Section
+          id="working"
+          title={m.projectsPanelSectionWorking()}
+          count={working.length}
+          empty={m.projectsPanelEmptyWorking()}
+        >
+          <Paged
+            rows={working}
+            draw={(task) => (
+              <TaskLine
+                key={task.id}
+                task={task}
+                line={workingLine(task)}
+                trailing={
+                  workingLightOf(task) === "now"
+                    ? m.projectsPanelWorkingNow()
+                    : m.projectsPanelWorkingIdle()
+                }
+                onOpen={open(task)}
+              />
+            )}
+          />
+        </Section>
+
+        <Section
+          id="holds"
+          title={m.projectsPanelSectionHolds()}
+          count={holds.length}
+          empty={m.projectsPanelEmptyHolds()}
+        >
+          <ul className="fm-project-list">
+            {holds.map(({ task, frees, freed }) => (
+              <TaskLine
+                key={task.id}
+                task={task}
+                line={freed.map(drawn).join(", ")}
+                trailing={m.projectsPanelFrees({ count: frees })}
+                onOpen={open(task)}
+              />
+            ))}
+          </ul>
+        </Section>
+
+        <Section
+          id="next"
+          title={m.projectsPanelSectionNext()}
+          count={next.length}
+          empty={m.projectsPanelEmptyNext()}
+        >
+          <Paged
+            rows={next}
+            draw={(task) => (
+              <TaskLine
+                key={task.id}
+                task={task}
+                line={nextLine(task, drawn)}
+                trailing={
+                  nowGroupOf(task) === "queued"
+                    ? m.projectsPanelNextQueued()
+                    : m.projectsPanelNextBacklog()
+                }
+                onOpen={open(task)}
+              />
+            )}
+          />
+        </Section>
+
+        <Section
+          id="done"
+          title={m.projectsPanelSectionDone()}
+          count={counts.doneWeek}
+          empty={m.projectsPanelEmptyDone()}
+        >
+          <ul className="fm-project-list">
+            {done.map((task) => (
+              <TaskLine key={task.id} task={task} line={latestLine(task)} onOpen={open(task)} />
+            ))}
+          </ul>
+          {counts.doneWeek > DONE_SHOWN ? (
+            <p className="fm-project-empty">
+              {m.projectsPanelDoneMore({ count: counts.doneWeek - DONE_SHOWN })}
+            </p>
+          ) : null}
+        </Section>
+      </section>
+    </KeyLabelsContext.Provider>
   );
 }

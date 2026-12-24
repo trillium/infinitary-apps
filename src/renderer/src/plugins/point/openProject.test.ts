@@ -55,8 +55,16 @@ const board = {
 const cardsOf = () =>
   useShellStore.getState().records.flatMap((held) => ("panelCard" in held ? [held.panelCard] : []));
 
+const storage = new Map<string, string>();
+vi.stubGlobal("localStorage", {
+  getItem: (key: string) => storage.get(key) ?? null,
+  setItem: (key: string, value: string) => void storage.set(key, value),
+  removeItem: (key: string) => void storage.delete(key),
+});
+
 let stop = () => {};
 beforeEach(() => {
+  storage.clear();
   world.panel = true;
   world.board = board;
   world.focus = null;
@@ -117,5 +125,29 @@ describe("letting go of the focus a card set", () => {
     picked.mockClear();
     hide(projectCardKey("p-bar"));
     expect(picked).not.toHaveBeenCalled();
+  });
+});
+
+describe("a focus that outlives its cards", () => {
+  const hide = (id: string) => useShellStore.getState().closePanelCard("projects", id);
+
+  it("hands the earlier focus on when a card opened over another is hidden after it", () => {
+    world.focus = "p-fork";
+    openProject("p-bar");
+    openProject("p-fork");
+    hide(projectCardKey("p-bar"));
+    hide(projectCardKey("p-fork"));
+    expect(world.focus).toBe("p-fork");
+    expect(picked).not.toHaveBeenCalledWith("p-bar");
+  });
+
+  it("lets go at the next start of a focus a card set before the window closed", () => {
+    openProject("p-bar");
+    stop();
+    useShellStore.setState({ records: [] });
+    expect(world.focus).toBe("p-bar");
+    stop = startProjectCardFocus();
+    expect(picked).toHaveBeenLastCalledWith(null);
+    expect(storage.size).toBe(0);
   });
 });

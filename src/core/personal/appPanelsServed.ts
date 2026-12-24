@@ -40,7 +40,7 @@ export function cheatsheetShows(settings: GateSources["settings"]): boolean {
 
 /** What the gates read: the knowledge kept, the rules saved, the jobs kept running and the runbooks. */
 type GateSources = {
-  /** The two switches the Cursorless cheatsheet waits on (docs/hats.md, "The cheatsheet"). */
+  /** The switches the Cursorless cheatsheet (docs/hats.md) and the Projects panel (docs/project-cards.md) wait on. */
   settings?: {
     getHats(): { enabled: boolean };
     getCursorlessCheatsheet(): { enabled: boolean };

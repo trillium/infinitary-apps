@@ -86,7 +86,8 @@ function useProjectLit(projectId: string): boolean {
  * One task key the window draws, in its two parts (#311): the project part
  * rests open the project's summary, the number part the task's; a click or
  * Enter on either - only the captain's own - runs `open`, the captain's
- * answer that both parts open what the whole key opened.
+ * answer that both parts open what the whole key opened; the project part
+ * opens its project's card instead while Project cards is on (docs/project-cards.md).
  */
 function SplitKeyLink({
   task,

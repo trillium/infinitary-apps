@@ -9,7 +9,7 @@ import { cardReadyForCommands } from "../app/cardStage";
 import { available, modalOpen } from "../app/focusRecovery";
 import { typingTarget } from "../app/notTypingKeys";
 import { pressForCommand } from "../app/pressInput";
-import { shownEntry } from "../app/stack";
+import { listRests, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { CARD_BUTTONS } from "../cards/footerLift";
 import { changesOff, isView } from "../devices/viewWords";
@@ -55,6 +55,8 @@ function shownCardButtons(): { card: string; version: string; buttons: FooterBut
   const s = useShellStore.getState();
   // Nothing is told or pressed where the choice keys press nothing (`choiceRefusal`).
   if (s.view !== "home" || s.recording || s.commandSearchOpen || modalOpen()) return null;
+  // The card behind a resting list stays ready, so it is left out by name.
+  if (listRests(s)) return null;
   if (changesOff(s.thisMac) && isView(s.thisMac)) return null;
   const entry = shownEntry(s);
   if (!entry || !cardReadyForCommands(s, entry.id) || s.pendingCardActions[entry.id]) return null;

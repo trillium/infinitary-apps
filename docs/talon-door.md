@@ -56,7 +56,7 @@ The window writes `talon-state.json` in the folder, for this user alone (mode 06
 | Key | What it holds |
 | --- | --- |
 | `card`, `version` | The card the choice keys press and its version as `infinitary-axi card show` prints it; both null while no card can be pressed. |
-| `buttons` | Each footer button a press would act on now, a note's Done or Got it and Chat included, as `id` and the `label` it shows,. A button that is off is left out. |
+| `buttons` | Each footer button a press would act on now, a note's Done or Got it and Chat included, as `id` and the `label` it shows. A button that is off is left out. |
 | `typing` | Whether the caret is in a text field, a frame or a browser page. |
 | `cardButtonWords` | The Say card buttons switch; off, `buttons` is empty. |
 
@@ -75,7 +75,8 @@ Three guards hold as for every request: only the door's key starts one, the fold
 ## What it answers
 
 The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change.
-The fifth, `infinitary.pressCardButton` above, is answered by `commandServer/talonState.ts`:
+(The fifth id, `infinitary.pressCardButton` above, is answered by `commandServer/talonState.ts`.)
+The four are:
 
 - `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
   A command's value comes back as `returnValue` when the request asks for it.

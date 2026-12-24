@@ -64,6 +64,22 @@ export type ProjectCard = {
   done: PanelTaskRow[];
 };
 
+/** A project's counts from its tasks, by the one rule the card and the rail share. */
+function countsOf(
+  tasks: readonly PanelTaskRow[],
+  groups: ReadonlyMap<string, NowGroup | null>,
+): ProjectCounts {
+  const counts = { waiting: 0, workingNow: 0, open: 0, doneWeek: 0 };
+  for (const task of tasks) {
+    const group = groups.get(task.id);
+    if (group === "waiting") counts.waiting += 1;
+    if (group === "working" && workingLightOf(task) === "now") counts.workingNow += 1;
+    if (group === "landed") counts.doneWeek += 1;
+    if (isLive(task)) counts.open += 1;
+  }
+  return counts;
+}
+
 const newestFirst = (a: PanelTaskRow, b: PanelTaskRow): number =>
   b.updatedAt - a.updatedAt || a.createdAt - b.createdAt;
 
@@ -116,12 +132,7 @@ export function projectCardOf(board: PanelTaskBoard, projectId: string): Project
   const done = inGroup("landed").sort((a, b) => (b.closedAt ?? 0) - (a.closedAt ?? 0));
   return {
     project,
-    counts: {
-      waiting: waiting.length,
-      workingNow: working.filter((task) => workingLightOf(task) === "now").length,
-      open: mine.filter(isLive).length,
-      doneWeek: done.length,
-    },
+    counts: countsOf(mine, groups),
     waiting,
     working,
     holds: heldBackOf(mine, board),
@@ -140,26 +151,15 @@ export type RailProject = { project: PanelProject; counts: ProjectCounts };
  */
 export function railProjectsOf(board: PanelTaskBoard): RailProject[] {
   const groups = groupsOf(board);
-  const counted = new Map<string, ProjectCounts>();
+  const byProject = new Map<string, PanelTaskRow[]>();
   for (const task of board.tasks) {
-    const counts = counted.get(task.projectId) ?? {
-      waiting: 0,
-      workingNow: 0,
-      open: 0,
-      doneWeek: 0,
-    };
-    const group = groups.get(task.id);
-    if (group === "waiting") counts.waiting += 1;
-    if (group === "working" && workingLightOf(task) === "now") counts.workingNow += 1;
-    if (group === "landed") counts.doneWeek += 1;
-    if (isLive(task)) counts.open += 1;
-    counted.set(task.projectId, counts);
+    byProject.set(task.projectId, [...(byProject.get(task.projectId) ?? []), task]);
   }
   return board.projects
     .filter((project) => !project.archived)
     .flatMap((project) => {
-      const counts = counted.get(project.id);
-      return counts && counts.open > 0 ? [{ project, counts }] : [];
+      const counts = countsOf(byProject.get(project.id) ?? [], groups);
+      return counts.open > 0 ? [{ project, counts }] : [];
     })
     .sort(
       (a, b) => b.counts.waiting - a.counts.waiting || a.project.name.localeCompare(b.project.name),

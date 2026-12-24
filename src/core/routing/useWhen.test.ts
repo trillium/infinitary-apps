@@ -528,6 +528,7 @@ describe("Use when in the account pick", () => {
       id: "gpt-6",
     });
     expect(resumed.leftOut).toBe(true);
+    expect(resumed.held).toEqual({ until: at(23, 0) });
     expect(resumed.accountId).toBeUndefined();
   });
 
@@ -545,6 +546,7 @@ describe("Use when in the account pick", () => {
     const held = await selector.reselectForResume("t1", "mine", model);
     expect(held.accountId).toBeUndefined();
     expect(held.leftOut).toBe(true);
+    expect(held.held).toEqual({ spent: true });
     expect(selector.ruleHold("t1")).toEqual({ spent: true });
     // Its own account is gone: the ruled-out one still never serves it.
     expect((await selector.reselectForResume("t1", "removed", model)).leftOut).toBe(true);
@@ -553,6 +555,32 @@ describe("Use when in the account pick", () => {
     const moved = await selector.reselectForResume("t1", "mine", model);
     expect(moved.accountId).toBe("spent-b");
     expect(moved.leftOut).toBeUndefined();
+    expect(selector.ruleHold("t1")).toBeUndefined();
+  });
+
+  // A conversation a rested builder kept reopens on its own level's model, never on the later row's.
+  it("reads a waiting reopen's hold for the model it reopens on, not the newest routed one", async () => {
+    const { selector, db } = setup({
+      accounts: ["mine", "spent", "elsewhere"],
+      providers: { elsewhere: "anthropic" },
+      rules: { mine: { use: "say", when: [] } },
+      percent: { mine: 60, spent: 0, elsewhere: 90 },
+      now: () => at(14),
+    });
+    routedOnCodex(db);
+    new DecisionStore(db).recordRouting({
+      taskId: "t1",
+      provider: "anthropic",
+      model: "claude-later",
+      bucket: "standard",
+      rule: "R6",
+      served: "standard",
+      reasons: [],
+    });
+    const model = { provider: PROVIDER, id: "gpt-6" };
+    const resumed = await selector.reselectForResume("t1", "mine", model);
+    expect(resumed).toMatchObject({ leftOut: true, held: { spent: true } });
+    expect(selector.ruleHold("t1", model)).toEqual({ spent: true });
     expect(selector.ruleHold("t1")).toBeUndefined();
   });
 

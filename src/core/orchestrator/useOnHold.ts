@@ -9,11 +9,13 @@ import {
   USE_WHEN_SPENT_WAIT,
 } from "@shared/placement";
 import { parseAccountKey } from "../placed/placedAccounts";
+import type { RuleHold } from "../routing/accountRouter";
 import type { RouteResult } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
 import type { TaskRecord } from "../storage/taskRecords";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
+import type { ResumeAccount } from "./crewSupervisorOptions";
 
 /**
  * The wait a task says when Use on (docs/subscriptions-tab.md, "Use on")
@@ -154,18 +156,31 @@ export function accountLeftOut(
   );
 }
 
-/** What the Use when rules hold of the task on the computer it runs on (`AccountSelector.ruleHold`). */
-function ruleHeld(core: Pick<CrewCore, "options" | "facts">, taskId: string) {
+/**
+ * The Use when hold a waiting reopen says: the one its account pick read for the model it reopens
+ * on, or, for an account it kept with no pick, one read now for that same model.
+ */
+export function reopenHold(
+  core: Pick<CrewCore, "options" | "facts">,
+  taskId: string,
+  attachment: Pick<ResumeAccount, "leftOut" | "held">,
+  model: { provider: string; id: string } | undefined,
+): RuleHold | undefined {
+  if (attachment.leftOut) return attachment.held;
   const machine = core.facts.machineOf(taskId);
-  return core.options.accounts?.ruleHold?.(taskId, machine === LOCAL_MACHINE_ID ? null : machine);
+  return core.options.accounts?.ruleHold?.(
+    taskId,
+    machine === LOCAL_MACHINE_ID ? null : machine,
+    model,
+  );
 }
 
-/** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */
+/** The wait a reopen says when `boundLeftOut`: its rules' (`held`), the Use on wait naming its project, or the model wait. */
 export function boundLeftOutWait(
-  core: Pick<CrewCore, "options" | "facts" | "now">,
-  record: Pick<TaskRecord, "id" | "repoId" | "projectId">,
+  core: Pick<CrewCore, "options" | "now">,
+  record: Pick<TaskRecord, "repoId" | "projectId">,
+  held: RuleHold | undefined,
 ): PlacementWait {
-  const held = ruleHeld(core, record.id);
   if (held) return held.spent ? USE_WHEN_SPENT_WAIT : placementUseWhenWait(held.until, core.now());
   const project = projectName(core, record);
   return project ? placementUseOnWait(project) : MODEL_WAIT;
@@ -173,10 +188,11 @@ export function boundLeftOutWait(
 
 /** The feed line a conversation that lets go for `boundLeftOut` says once, naming its wait. */
 export function boundLeftOutNote(
-  core: Pick<CrewCore, "options" | "facts" | "now">,
+  core: Pick<CrewCore, "options" | "now">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
+  held: RuleHold | undefined,
 ): FmEvent {
-  const wait = boundLeftOutWait(core, record);
+  const wait = boundLeftOutWait(core, record, held);
   return {
     type: "firstmate_note",
     taskId: record.id,
@@ -187,17 +203,20 @@ export function boundLeftOutNote(
 
 /**
  * Says a let-go task's Use on wait (`releaseLeftOut`) once, when its reopen finds no allowed
- * account. A wait the Use when rules hold is said the same way with no conversation let go, as after
- * a rest, unless the app just reopened: its restart line then gives the reason (`recordRestartOutcome`).
+ * account. A wait the Use when rules hold (`held`) is said the same way with no conversation let go,
+ * as after a rest, unless a restart cut the task: its restart line then gives the reason
+ * (`recordRestartOutcome`). What was said is in memory, so one still waiting at the app's next
+ * start says it once more.
  */
 export function sayLeftOutOnce(
-  core: Pick<CrewCore, "options" | "sessions" | "moves" | "facts" | "restarts" | "now">,
+  core: Pick<CrewCore, "options" | "sessions" | "moves" | "restarts" | "now">,
   record: Pick<TaskRecord, "id" | "title" | "repoId" | "projectId">,
+  held?: RuleHold,
 ): void {
   const letGo = core.sessions.leftOutUnsaid.delete(record.id);
-  if (!letGo && (core.restarts.observing(record.id) || !ruleHeld(core, record.id))) return;
+  if (!letGo && (!held || core.restarts.observing(record.id))) return;
   if (core.moves.firstUseOnWait(record.id))
-    core.options.broadcastEvent(boundLeftOutNote(core, record));
+    core.options.broadcastEvent(boundLeftOutNote(core, record, held));
 }
 
 /**

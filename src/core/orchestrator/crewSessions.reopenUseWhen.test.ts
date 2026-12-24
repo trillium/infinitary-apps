@@ -16,7 +16,13 @@ import {
   setup,
   tick,
 } from "../../../tests/helpers/crewHarness";
-import { realRouting, servedThere, sol, startedOnSol } from "../../../tests/helpers/leftModelWorld";
+import {
+  opus,
+  realRouting,
+  servedThere,
+  sol,
+  startedOnSol,
+} from "../../../tests/helpers/leftModelWorld";
 import { PI_CONTROL_PROFILE } from "../pi/controlProfile";
 import type { CrewMachines } from "../placed/crewMachines";
 import { accountKey } from "../placed/placedAccounts";
@@ -29,7 +35,10 @@ fakeCrewTimersEachTest();
 const MINI = "mini";
 const ONLY_WHEN_SAID: AccountUseWhen = { use: "say", when: [] };
 
-/** The task on the Mac mini's account "mine", and what that computer and its accounts say now. */
+/**
+ * The task on the Mac mini's account "mine", and what that computer and its accounts say now: two
+ * Codex accounts, whose allowance left is `percent`, and a Claude one with room.
+ */
 async function taskOnMini() {
   const crewmate = fakeCrewmate({ model: sol });
   const h = setup(crewmate, { realRouter: realRouting([sol]).make });
@@ -39,9 +48,9 @@ async function taskOnMini() {
   const percent: Record<string, number> = { mine: 60, other: 80 };
   const signIns = (): ComputerSignIns => ({
     providers: [],
-    accounts: ["mine", "other"].map((id) => ({
+    accounts: ["mine", "other", "claude"].map((id) => ({
       id,
-      providerId: sol.provider,
+      providerId: id === "claude" ? opus.provider : sol.provider,
       kind: "subscription_oauth" as const,
       label: id,
       enabled: true,
@@ -52,15 +61,17 @@ async function taskOnMini() {
     quota: {
       generatedAt: new Date().toISOString(),
       fetchedAt: Date.now(),
-      providers: Object.entries(percent).map(([accountId, percentRemaining]) => ({
-        provider: "codex",
-        label: "Codex",
-        accountId,
-        accountLabel: accountId,
-        status: "ok" as const,
-        stale: false,
-        windows: [{ id: "weekly", label: "weekly", percentRemaining, windowSeconds: 604_800 }],
-      })),
+      providers: Object.entries({ ...percent, claude: 90 }).map(
+        ([accountId, percentRemaining]) => ({
+          provider: accountId === "claude" ? "claude" : "codex",
+          label: accountId === "claude" ? "Claude" : "Codex",
+          accountId,
+          accountLabel: accountId,
+          status: "ok" as const,
+          stale: false,
+          windows: [{ id: "weekly", label: "weekly", percentRemaining, windowSeconds: 604_800 }],
+        }),
+      ),
     },
   });
   // The account the open conversation there holds. Named none, that computer binds one with
@@ -119,8 +130,8 @@ async function taskOnMini() {
       await tick();
     }
   };
-  const { inbox, tasks } = h;
-  return { taskId, relaunched, rules, percent, open, opened, notes, passes, inbox, tasks };
+  const { inbox, tasks, db } = h;
+  return { taskId, relaunched, rules, percent, open, opened, notes, passes, inbox, tasks, db };
 }
 
 const waitLine = `"Read the project": ${USE_WHEN_SPENT_WAIT.words}`;
@@ -166,7 +177,37 @@ it("says why once when a task with no open conversation reopens to the same wait
   await relaunched.disposeAll();
 });
 
-it("gives the reason once, on the restart's own line, when the app just reopened over the same wait", async () => {
+it("says the reason of the model a kept conversation reopens on, not of a later repair's model", async () => {
+  const world = await taskOnMini();
+  const { taskId, relaunched, rules, percent, open, notes, passes, tasks, db } = world;
+  // The approved builder rested on Sol, and a later repair routed to Opus, whose account has room.
+  const token = tasks.get(taskId)?.sessionFile ?? "";
+  expect(token).not.toBe("");
+  tasks.turns.setConversations(taskId, {
+    builder: { token, level: { model: sol, thinkingLevel: "high" } },
+    rested: token,
+    lastWorked: "builder",
+  });
+  new DecisionStore(db).recordRouting({
+    taskId,
+    provider: opus.provider,
+    model: opus.id,
+    bucket: "standard",
+    rule: "R6",
+    served: "standard",
+    reasons: [],
+  });
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  await relaunched.steer.steerCrewmate(taskId, "carry on").catch(() => undefined);
+  await tick();
+  await passes(2);
+  expect(open).not.toHaveBeenCalled();
+  expect(notes).toEqual([waitLine]);
+  await relaunched.disposeAll();
+});
+
+it("gives the reason once, on the restart's own line, when a restart cut the task before the same wait", async () => {
   const world = await taskOnMini();
   const { taskId, relaunched, rules, percent, open, notes, passes, inbox, tasks } = world;
   rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;

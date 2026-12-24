@@ -79,11 +79,13 @@ The task waits and says until when (`placementUseWhenWait`: a time of day today,
 The wait ends when what a pick reads changes, which includes each account's verdict (`AccountSelector.servingState`), so it starts then with no first mate turn.
 When Use on also keeps models out, the Use on wait is the one said.
 
-A reopen waits too when a rule skips one account that would serve its model and every other has its allowance spent (`AccountSelector.reselectForResume`, `ruleSkips`).
+A reopen waits too when a rule skips one account that would serve its model and every other has its allowance spent (`AccountSelector.reselectForResume`, `holdOver`).
 A computer that runs work keeps no rules, so a conversation opened there with no account named would bind the skipped account, and the task's next turn would let it go before sending a word, again on every lane pass.
-The wait names both causes and no moment, since a rule or a reset can end it (`ruleHold`'s `spent`, `USE_WHEN_SPENT_WAIT`).
+The wait names both causes and no moment, since a rule or a reset can end it (`RuleHold`'s `spent`, `USE_WHEN_SPENT_WAIT`).
+The reopen reads that hold once, for the model it reopens on, and its words come from the same reading (`reopenHold`), never from a later repair's routing row.
 Accounts that are all spent with no rule skipping one hold no reopen here: the task keeps its account and meets that account's own limit.
-A reopen the rules hold says its wait once, until the task opens a conversation or moves, whether a conversation was let go for it or none was open (`sayLeftOutOnce`); after a restart of the app the task's restart line gives the reason instead.
+A reopen the rules hold says its wait once, whether a conversation was let go for it or none was open, until the task opens a conversation or moves (`sayLeftOutOnce`).
+What was said is kept in memory, so a task still waiting when the app starts again says it once more; a task that restart cut gives the reason on its restart line instead (`RestartWatch.observing`).
 
 ## A task already running
 

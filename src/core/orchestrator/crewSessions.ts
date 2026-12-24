@@ -66,7 +66,13 @@ import { restBuilder } from "./restingBuilder";
 import { describeStatus } from "./settleService";
 import { ModelWaitError, NotAcceptedError, OpenedNothingError } from "./taskMoves";
 import { conversationRestartWake } from "./turnWakes";
-import { accountLeftOut, boundLeftOutWait, openUnderApproval, sayLeftOutOnce } from "./useOnHold";
+import {
+  accountLeftOut,
+  boundLeftOutWait,
+  openUnderApproval,
+  reopenHold,
+  sayLeftOutOnce,
+} from "./useOnHold";
 
 /** A story's card sections (`story-sections.md`). */
 const STORY_SECTIONS = contractChange("story-sections");
@@ -893,8 +899,10 @@ export class CrewSessions {
     const leftOut =
       attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId);
     if (!target && leftOut) {
-      const wait = boundLeftOutWait(this.core, record);
-      sayLeftOutOnce(this.core, record);
+      const on = resumedOn ? parseOfferingKey(resumedOn) : undefined;
+      const held = reopenHold(this.core, record.id, attachment, on);
+      const wait = boundLeftOutWait(this.core, record, held);
+      sayLeftOutOnce(this.core, record, held);
       throw new ModelWaitError(wait.words, wait.said);
     }
     // On a computer that runs work, its working copy is there; this Mac holds none.

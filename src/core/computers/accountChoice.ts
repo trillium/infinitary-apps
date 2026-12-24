@@ -316,7 +316,7 @@ export function selectorsAttachment(
         .at(there?.deviceId ?? null)
         .ruleAllows(there?.accountId ?? accountKey, taskId);
     },
-    ruleHold: (taskId, deviceId) => selectors.at(deviceId ?? null).ruleHold(taskId),
+    ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
   };
 }

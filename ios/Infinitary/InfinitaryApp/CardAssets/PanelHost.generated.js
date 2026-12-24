@@ -6501,6 +6501,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "ruling",
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
+    "card-button-words": [
+      "ruling",
+      "The switch for saying a card's button is the captain's own, in Settings → Keyboard"
+    ],
     "hats-line-height": true,
     "line-enders": [
       "ruling",
@@ -191410,6 +191414,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cancel`;
   }
+  function settingsKeyboardCardButtonWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý çáŕð ƀûţţöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Say card buttons‬`;
+    }
+    return `Say card buttons`;
+  }
+  function settingsKeyboardCardButtonWordsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîţĥ Ţáļöñ, šáýîñĝ á ƀûţţöñ'š ŵöŕðš éẋáçţļý, šûçĥ áš ñöţ ñöŵ, þŕéššéš îţ öñ ţĥé çáŕð îñ ƒŕöñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮With Talon, saying a button's words exactly, such as not now, presses it on the card in front.‬`;
+    }
+    return `With Talon, saying a button's words exactly, such as not now, presses it on the card in front.`;
+  }
   function settingsKeyboardCardOverlay() {
     switch (currentLanguage()) {
       case "ar":
@@ -277766,6 +277788,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} before opening a site over http here.`;
   }
+  function viewCardButtonWordsUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö šáý á çáŕð'š ƀûţţöñš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to say a card's buttons from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to say a card's buttons from here.`;
+  }
   function viewCheatsheetUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -287647,6 +287679,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardAddBeside,
     settingsKeyboardAnywhere,
     settingsKeyboardCancel,
+    settingsKeyboardCardButtonWords,
+    settingsKeyboardCardButtonWordsDescription,
     settingsKeyboardCardOverlay,
     settingsKeyboardCardOverlayArm,
     settingsKeyboardCardOverlayChange,
@@ -290137,6 +290171,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateWindowsShutdownTimeout,
     viewBrowserAddressUpdateThere,
     viewBrowserHttpUpdateThere,
+    viewCardButtonWordsUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
     viewCursorlessEngineUpdateThere,
@@ -295492,6 +295527,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardAddBeside": [],
     "settingsKeyboardAnywhere": [],
     "settingsKeyboardCancel": [],
+    "settingsKeyboardCardButtonWords": [],
+    "settingsKeyboardCardButtonWordsDescription": [],
     "settingsKeyboardCardOverlay": [],
     "settingsKeyboardCardOverlayArm": [],
     "settingsKeyboardCardOverlayChange": [],
@@ -297982,6 +298019,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateWindowsShutdownTimeout": [],
     "viewBrowserAddressUpdateThere": ["mac"],
     "viewBrowserHttpUpdateThere": ["mac"],
+    "viewCardButtonWordsUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
     "viewCursorlessEngineUpdateThere": ["mac"],

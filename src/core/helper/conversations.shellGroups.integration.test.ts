@@ -95,7 +95,9 @@ describe("the shell groups a work run keeps", () => {
   it("keeps the group of a shell a Claude crewmate's client started, and drops it when its task closes", async () => {
     const run = await workRun();
     const shell = run.parts.browsers?.grant("task-2", { browser: false }).shell;
-    const env = withCrewShell(withTaskShell({ PATH: process.env.PATH ?? "" }, shell), shell);
+    // zsh given no HOME takes the account's own and runs its ~/.zshenv.
+    const own = { PATH: process.env.PATH ?? "", HOME: run.dataDir };
+    const env = withCrewShell(withTaskShell(own, shell), shell);
     const { CLAUDE_CODE_SHELL: clientShell, CLAUDE_CODE_SHELL_PREFIX: prefix } = env;
     if (!clientShell || !prefix) throw new Error("the grant gave its client no crew shell");
     // As the client runs a command: a shell leading a group of its own runs the prefix.

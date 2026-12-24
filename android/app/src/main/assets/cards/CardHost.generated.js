@@ -221281,6 +221281,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     var fields = ["left", "top", "width", "height", "scale"];
     for (var i = 0; i < fields.length; i++) if (typeof data[fields[i]] !== "number" || !isFinite(data[fields[i]])) return;
     if (data.width <= 0 || data.height <= 0 || data.scale <= 0) return;
+    // A host repeats the view it already told while the finger is up; each repeat restarts the settle timer, so the rest would never be reported.
+    var held = canvasShown;
+    if (held && held.left === data.left && held.top === data.top && held.width === data.width && held.height === data.height && held.scale === data.scale) return;
     canvasShown = { left: data.left, top: data.top, width: data.width, height: data.height, scale: data.scale };
     canvasOnShown();
   };
@@ -225295,7 +225298,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-UoZAzxcMUy/lHkmV4axaBoMpR8CvtCTDXWBoE3RTXnM=";
+  const FRAME_BRIDGE_SHA256 = "sha256-75nB6uvDqnfNMv2O9vVDvgInbIbxAYWk3Wq6acCwDds=";
   const APP_FRAME_SCHEME = "app-frame";
   const CARD_PICTURE_HOST = "images";
   const CARD_MEDIA_HOST = "media";

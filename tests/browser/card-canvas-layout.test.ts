@@ -498,3 +498,32 @@ test("a hosted canvas follows what its host says is in view and asks the host to
   );
   expect(place.top as number).toBeCloseTo(last, 0);
 });
+
+// FORK-468: the iPhone told the frame the same view every frame while the canvas rested, and each repeat restarted the
+// settle timer, so Done handed the card back to the block the canvas opened at.
+test("a host that repeats the view it rests on still gets the block it rests on", async () => {
+  const heard = await mounted({ ...STAMP, hosted: true, at: { picture: 1 } });
+  const resting = {
+    left: 0,
+    top: await inFrame(
+      () =>
+        (document.getElementById("last") as Element).getBoundingClientRect().top +
+        window.scrollY -
+        40,
+      null,
+    ),
+    width: 340,
+    height: 300,
+    scale: 2,
+  };
+  // The view rests at the top first, so the block told next can only be a new one.
+  host.show({ ...resting, top: 0 });
+  await expect.poll(() => settledViews(heard).at(-1)?.block, { timeout: 3000 }).toBeDefined();
+  const first = settledViews(heard).at(-1)?.block as number;
+  const repeat = setInterval(() => host.show(resting), 50);
+  try {
+    await expect.poll(() => settledViews(heard).at(-1)?.block, { timeout: 3000 }).toBeGreaterThan(first);
+  } finally {
+    clearInterval(repeat);
+  }
+});

@@ -28,6 +28,9 @@ export const FRAME_CANVAS_SCRIPT = `  // The canvas copy of a body: off unless t
     var fields = ["left", "top", "width", "height", "scale"];
     for (var i = 0; i < fields.length; i++) if (typeof data[fields[i]] !== "number" || !isFinite(data[fields[i]])) return;
     if (data.width <= 0 || data.height <= 0 || data.scale <= 0) return;
+    // A host repeats the view it already told while the finger is up; each repeat restarts the settle timer, so the rest would never be reported.
+    var held = canvasShown;
+    if (held && held.left === data.left && held.top === data.top && held.width === data.width && held.height === data.height && held.scale === data.scale) return;
     canvasShown = { left: data.left, top: data.top, width: data.width, height: data.height, scale: data.scale };
     canvasOnShown();
   };

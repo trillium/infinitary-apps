@@ -63,7 +63,10 @@ describe("a self-hosted runner's kept journey history", () => {
     const job = (sha: string) => {
       const contexts = { github: { sha, token: "local-fixture" }, inputs: {} };
       const stepEnv = Object.fromEntries(
-        Object.entries(step.env ?? {}).map(([key, value]) => [key, workflowString(value, contexts)]),
+        Object.entries(step.env ?? {}).map(([key, value]) => [
+          key,
+          workflowString(value, contexts),
+        ]),
       );
       const checkout = join(workspace, stepEnv.CHECKOUT_PATH ?? "");
       mkdirSync(checkout, { recursive: true });
@@ -131,7 +134,8 @@ describe("a self-hosted runner's kept journey history", () => {
     expect(git(checkout, "for-each-ref", "--format=%(refname)")).not.toMatch(
       /infinitary-batch\/1311|refs\/infinitary\/checkout/,
     );
-    for (const [file, inode] of firstFetch) expect(statSync(join(kept, file)).ino, file).toBe(inode);
+    for (const [file, inode] of firstFetch)
+      expect(statSync(join(kept, file)).ino, file).toBe(inode);
     expect(holdsItself(checkout, newMain)).toBe(false);
     expect(holdsItself(checkout, newSource)).toBe(true);
     for (const config of [join(checkout, ".git/config"), join(kept, "config")])

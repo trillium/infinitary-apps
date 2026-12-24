@@ -122,7 +122,7 @@ jobs:
   # only reached-tests-wide-parts waits, for the code checks' count of the
   # parts past the ones that start at once.
   code-checks:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Code checks (Linux)' || github.event_name == 'push' && 'Branch push · Code checks (Linux)' || 'Manual request · Code checks (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -307,7 +307,7 @@ jobs:
   # The tests a change reaches. A request runs none unless it names
   # branch_check: its sweep, when it asks for one, is the jobs further down.
   reached-tests:
-    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Tests a change reaches (Linux)' || github.event_name == 'push' && 'Branch push · Tests a change reaches (Linux)' || 'Manual request · Tests a change reaches (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -389,7 +389,7 @@ jobs:
       # Every group runs, so one push shows each failing browser file.
       fail-fast: false
       matrix:
-        group: [1, 2, 3]
+        group: [1]
     steps:
       # The code checks' two checkout steps, which say why.
       - *pull-request-checkout
@@ -431,7 +431,7 @@ jobs:
         if: ${{ steps.paths.outputs.browser == 'true' }}
       - name: Browser tests
         if: ${{ steps.paths.outputs.browser == 'true' }}
-        run: pnpm test --project browser --shard="$GROUP/$GROUPS"
+        run: pnpm test --project browser --shard="1/3"
         env:
           GROUP: ${{ matrix.group }}
           GROUPS: ${{ strategy.job-total }}
@@ -452,7 +452,7 @@ jobs:
   # reached-tests, and on a branch built on a batch's version stops after
   # its base step.
   reached-tests-parts:
-    if: ${{ (github.event_name != 'workflow_dispatch' || inputs.branch_check) && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
+    if: false
     name: ${{ format('{0} · Tests a change reaches (Linux; part {1})', github.event_name == 'pull_request' && 'Pull request' || github.event_name == 'push' && 'Branch push' || 'Manual request', matrix.part) }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -520,7 +520,7 @@ jobs:
   # parts above hold, which is nearly all.
   reached-tests-wide-parts:
     needs: code-checks
-    if: ${{ !cancelled() && needs.code-checks.outputs.reach-parts != '' }}
+    if: false
     name: ${{ format('{0} · Tests a change reaches (Linux; part {1}/{2})', github.event_name == 'pull_request' && 'Pull request' || github.event_name == 'push' && 'Branch push' || 'Manual request', matrix.part, matrix.parts) }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -573,7 +573,7 @@ jobs:
   # The build and the critical path. A request builds; a change, and a
   # request that names branch_check, builds only when the paths step says so.
   build:
-    if: ${{ !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
+    if: false
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Build and critical path (Linux)' || github.event_name == 'push' && 'Branch push · Build and critical path (Linux)' || inputs.branch_check && 'Manual request · Build and critical path (Linux)' || 'Manual request · Build (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -682,7 +682,7 @@ jobs:
   # A branch the base step leaves to the batch's run, a held batch's fix or a
   # told rebuild, skips after its base step and requests none.
   journeys-list:
-    if: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' && inputs.branch_check }}
+    if: false
     name: ${{ github.event_name == 'push' && 'Branch push · Journeys list (Linux)' || 'Manual request · Journeys list (Linux)' }}
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     # The workflow's reads, and the success the journeys step posts for a proof that still holds.
@@ -765,7 +765,7 @@ jobs:
     # Entered with cancel-in-progress by cancel-journeys when code-checks fails.
     concurrency: ci-${{ github.run_id }}-${{ github.run_attempt }}-journeys
     needs: journeys-list
-    if: ${{ !cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.journeys != '' }}
+    if: false
     name: Branch push · Journeys the change requests
     permissions:
       contents: read
@@ -785,7 +785,7 @@ jobs:
   # a failed contributor run's calls).
   cancel-journeys:
     needs: [code-checks, journeys-list]
-    if: ${{ !cancelled() && needs.code-checks.result == 'failure' && needs.journeys-list.outputs.journeys != '' }}
+    if: false
     name: ${{ github.event_name == 'push' && 'Branch push · Cancel journeys after failed code checks' || 'Manual request · Cancel journeys after failed code checks' }}
     concurrency:
       group: ci-${{ github.run_id }}-${{ github.run_attempt }}-journeys
@@ -804,7 +804,7 @@ jobs:
   # the status again first, so a covering request's success stays.
   hold-for-journeys:
     needs: [code-checks, journeys-list, reached-tests, reached-tests-parts, reached-tests-wide-parts, browser-tests, build, journeys]
-    if: ${{ !cancelled() && needs.journeys-list.outputs.journeys != '' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    if: false
     name: ${{ github.event_name == 'push' && 'Branch push · Hold for the journeys the change requests' || 'Manual request · Hold for the journeys the change requests' }}
     # Two API calls with no checkout, as journeys.yml's mark job.
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').light_gate || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -838,7 +838,7 @@ jobs:
 
   # The in-memory cohorts and the browser layer (docs/test-cohorts.md).
   unit-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: Manual request · Unit tests (Linux)
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:
@@ -863,7 +863,7 @@ jobs:
   # file's path), on machines of their own so nothing else loads the host
   # its budgets measure. Each shard reports even when the other fails.
   integration-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: ${{ format('Manual request · Integration tests (Linux; group {0}/{1})', matrix.shard, strategy.job-total) }}
     strategy:
       fail-fast: false
@@ -897,7 +897,7 @@ jobs:
   # Probes can fail with no code change (docs/test-cohorts.md, "Probes").
   # Run every probe on request, never a changed-path selection.
   probe-tests:
-    if: github.event_name != 'pull_request' && inputs.sweep
+    if: false
     name: Manual request · Environment checks (Linux)
     runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').ci || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
     steps:

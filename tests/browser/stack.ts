@@ -103,6 +103,46 @@ export async function stageAtRest(): Promise<void> {
   while (moving()) await nextFrame();
   await nextFrame();
   await nextFrame();
+  footerSnap();
+}
+
+// Throwaway Linux diagnosis, never merged: the footer row of card-footer-whole-words at 900 wide.
+function footerSnap(): void {
+  if (!(expect.getState().testPath ?? "").endsWith("card-footer-whole-words.test.tsx")) return;
+  if (innerWidth !== 900) return;
+  const snaps = ((globalThis as unknown as { __footerSnaps?: unknown[] }).__footerSnaps ??= []);
+  if (snaps.length >= 12) return;
+  const row = document.querySelector<HTMLElement>("[data-card-actions]");
+  if (!row) return;
+  const from = row.getBoundingClientRect();
+  const r = (n: number) => Math.round(n * 10) / 10;
+  const buttons = [...row.querySelectorAll<HTMLElement>("button")].filter(
+    (b) => b.closest("[data-card-footer-group='choices']") && b.hasAttribute("data-card-choice"),
+  );
+  const chat = row.querySelector<HTMLElement>("[data-card-chat]")?.getBoundingClientRect();
+  const first = buttons[0] ? getComputedStyle(buttons[0]) : null;
+  snaps.push({
+    t: Math.round(performance.now()),
+    dpr: devicePixelRatio,
+    fonts: document.fonts.status,
+    sg: document.fonts.check('16px "Space Grotesk"'),
+    faces: `${[...document.fonts].filter((f) => f.status === "loaded").length}/${document.fonts.size}`,
+    loading: [...document.fonts].filter((f) => f.status === "loading").map((f) => f.family),
+    row: r(from.width),
+    places: buttons.map((b) => {
+      const x = b.getBoundingClientRect();
+      return [r(x.left - from.left), r(x.width), r(x.height)];
+    }),
+    labels: buttons.map((b) => {
+      const g = [...b.children].find((c) => getComputedStyle(c).display === "grid");
+      return g ? r(g.getBoundingClientRect().width) : null;
+    }),
+    chat: chat ? [r(chat.left - from.left), r(chat.width)] : null,
+    text: buttons.map((b) => b.textContent),
+    font: first ? `${first.fontFamily}|${first.fontWeight}|${first.fontSize}|${first.letterSpacing}` : null,
+    platform: document.documentElement.getAttribute("data-platform"),
+    html: document.documentElement.getAttribute("style"),
+  });
 }
 
 /**

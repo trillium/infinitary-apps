@@ -347,6 +347,7 @@ placeUseWhenWaitModelsDays
 placeUseWhenWaitModelsLater
 placeUseWhenWaitModelsOpen
 placeUseWhenWaitOpen
+placeUseWhenWaitSpent
 refuseCardBackIsOff
 refuseCursorlessIsOff
 refuseFastPathButtonsAreOff

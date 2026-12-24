@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { AccountView } from "@shared/accounts";
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import {
   deviceForgeGateRef,
   deviceForgeWaitLine,
@@ -8,10 +9,12 @@ import {
   noSignInsWaitLine,
 } from "@shared/deviceSetup";
 import { forgeSignInCardId, GITHUB_ENTERPRISE, GITLAB } from "@shared/forges";
+import { USE_WHEN_SPENT_WAIT } from "@shared/placement";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { ComputerForges } from "@shared/signIns";
 import { workOrders } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
+import { accountRules } from "../../../tests/helpers/accountSelectors";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import type { PlacedHome } from "../../../tests/helpers/placedHome";
 import {
@@ -33,11 +36,13 @@ import {
 } from "../../../tests/helpers/placedWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { CLAUDE_MODELS } from "../claude/claudeModels";
+import { PlacedTasks } from "../helper/placedTasks";
 import { Router } from "../routing/router";
 import { SCRATCH_PROJECT_ID } from "../storage/projectStore";
 import { SettingsStore } from "../storage/settingsStore";
 import { couldNotStartOf, seedTask } from "../tasks/seedTask";
 import { git } from "../workspace/git";
+import { accountKey } from "./placedAccounts";
 
 /** Keep the adopted address, but let real Git clone the disposable project. */
 function routeFixtureClone(address: string, localOrigin: string): void {
@@ -403,6 +408,108 @@ describe("a task that runs on a computer that runs work", () => {
       "acct_codex_other",
     ]);
   });
+
+  it.each(["while this Mac was closed", "once this Mac was back"])(
+    "hears a turn that ended %s with one account ruled out and the other spent, waits once, and goes on after the reset",
+    async (ended) => {
+      // docs/use-when.md, "A task already running": what that computer still has to say is taken
+      // whatever the task waits for. Its answer is read once, at the contact after the restart, so
+      // it names a turn that ends later as running still.
+      const [mine, other] = ["acct_codex_mine", "acct_codex_other"];
+      const spentFor = 6 * 3_600_000;
+      const rules: Record<string, AccountUseWhen> = {};
+      const at = await world(undefined, {
+        routing: THIS_MAC_ON_CODEX,
+        signedInTo: [
+          computerAccount(mine, "openai-codex"),
+          computerAccount(other, "openai-codex", {
+            cutOff: { class: "no_headroom", since: now(), resetsAt: now() + spentFor },
+          }),
+        ],
+        served: [mine, other].map((accountId) => ({
+          accountId,
+          models: [{ provider: "openai-codex", id: "gpt-6-sol", name: "GPT-6 Sol" }],
+        })),
+        // Both readings show room: the refusal alone holds the other account until its reset.
+        allowance: () => ({
+          generatedAt: new Date(now()).toISOString(),
+          fetchedAt: now(),
+          providers: [mine, other].map((accountId) => ({
+            provider: "codex",
+            label: "Codex",
+            accountId,
+            accountLabel: accountId,
+            status: "ok" as const,
+            stale: false,
+            windows: [
+              { id: "weekly", label: "weekly", percentRemaining: 60, windowSeconds: 604_800 },
+            ],
+          })),
+        }),
+        runtime: await piStubRuntime(api.url, { provider: "openai-codex", id: "gpt-6-sol" }),
+        useWhen: accountRules(rules),
+      });
+      const slow = gate();
+      model([
+        { held: slow.held, text: "The footer is fixed." },
+        { text: "The header is fixed too." },
+      ]);
+      await at.start("t-held");
+      await expect.poll(() => api.openRequests()).toBe(1);
+      expect(at.bound.map((binding) => binding.accountId)).toEqual([mine]);
+      rules[accountKey(at.deviceId, mine)] = { use: "say", when: [] };
+      const turnThere = () => new PlacedTasks(at.dataDir).state("t-held").running;
+      expect(turnThere()).toBeDefined();
+      const endThere = async () => {
+        slow.open();
+        await expect.poll(turnThere).toBeUndefined();
+      };
+      const closed = ended === "while this Mac was closed";
+      await at.restartHome(closed ? endThere : undefined);
+
+      const home = at.home();
+      const outcome = () => home.tasks.get("t-held")?.outcome;
+      if (!closed) {
+        // Caught up with the turn still running there, so that computer's answer names it.
+        await expect.poll(() => home.placed.ready(at.deviceId, "t-held")).toBe(true);
+        expect(turnThere()).toBeDefined();
+        await endThere();
+      }
+      const waits = () =>
+        home.events.filter(
+          (event) =>
+            event.type === "firstmate_note" && event.text.includes(USE_WHEN_SPENT_WAIT.words),
+        );
+      const lanePass = async () => {
+        ahead += 60_000;
+        await home.supervisor.watch.sweepTaskLane("t-held", now());
+      };
+      await expect.poll(outcome).toBe("The footer is fixed.");
+      expect(waits()).toEqual([]);
+
+      await home.supervisor.steer.steerCrewmate("t-held", "Fix the header too.").catch(() => {});
+      await expect
+        .poll(async () => {
+          await lanePass();
+          return waits().length;
+        })
+        .toBe(1);
+      for (let pass = 0; pass < 3; pass += 1) await lanePass();
+      expect(waits()).toHaveLength(1);
+      expect(outcome()).toBe("The footer is fixed.");
+      // Taking what it had to say moved nothing: no account may serve the task yet.
+      expect(at.bound.map((binding) => binding.accountId)).toEqual([mine]);
+
+      ahead += spentFor;
+      await expect
+        .poll(async () => {
+          await lanePass();
+          return outcome();
+        })
+        .toBe("The header is fixed too.");
+      expect(at.bound.map((binding) => binding.accountId)).toEqual([mine, other]);
+    },
+  );
 
   it("takes this Mac's Claude catalog for a Claude account there that lists no models, as a computer on protocol 2.6.0 through 8.1.0 says (INF-146)", async () => {
     const at = await world(undefined, {

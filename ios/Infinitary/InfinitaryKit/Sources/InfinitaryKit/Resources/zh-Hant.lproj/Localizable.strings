@@ -4438,6 +4438,7 @@
 "placeUseWhenWaitModelsLater" = "等待中：在之後的某一天之前，可用的模型依「使用時機」規則都不允許執行此任務。屆時會自動開始。";
 "placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型依「使用時機」規則都不允許執行此任務。一旦有模型允許，會自動開始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的帳號依「使用時機」規則都不允許執行此任務。一旦有帳號允許，會自動開始。";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@到來";
 "planNeedPartApproved" = "第 %1$@ 部分獲准合併";
 "planNeedPartDone" = "第 %1$@ 部分完成";

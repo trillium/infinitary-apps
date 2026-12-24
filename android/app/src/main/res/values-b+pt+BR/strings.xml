@@ -5260,6 +5260,7 @@
     <string name="placeUseWhenWaitModelsLater">Aguardando: até outro dia, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha nesse dia.</string>
     <string name="placeUseWhenWaitModelsOpen">Aguardando: neste momento, nenhum modelo que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que algum puder.</string>
     <string name="placeUseWhenWaitOpen">Aguardando: neste momento, nenhuma conta que ela poderia usar pode rodar isto pelas regras de “Usar quando”. Ela começa sozinha assim que alguma puder.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$s chegar</string>
     <string name="planNeedPartApproved">a parte %1$s for aprovada para mesclagem</string>
     <string name="planNeedPartDone">a parte %1$s estiver concluída</string>

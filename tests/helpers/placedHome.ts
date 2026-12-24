@@ -81,7 +81,7 @@ import {
   parseInvokeRequest,
 } from "../../src/shared/ipc";
 import type { CatalogModelView } from "../../src/shared/quota";
-import { computerSelectors } from "./accountSelectors";
+import { computerSelectors, homeAttachment } from "./accountSelectors";
 import { STAND_IN_CLIENT_ID, STAND_IN_CLIENT_SECRET } from "./googleStandIn";
 import { integrationKeys } from "./integrationKeys";
 
@@ -242,6 +242,11 @@ export function startPlacedHome(options: {
     catalog: CatalogModelView[];
     catalogModels: QuotaCatalogModel[];
   };
+  /**
+   * The Use when rules every computer's accounts read (docs/use-when.md). Given, the crew picks and
+   * keeps accounts by them, as `createServices` attaches it; absent, no account is chosen here.
+   */
+  useWhen?: import("../../src/core/computers/accountChoice").AccountSelectorsOptions["useWhen"];
   /** Whether Firstmate on a computer runs work for another Firstmate now, as this Mac's own SSH connection found. */
   runsForAnotherFirstmate?: (deviceId: string) => boolean;
   /** The one reach value. Absent, out of reach. */
@@ -346,6 +351,7 @@ export function startPlacedHome(options: {
   const accountSelectors = computerSelectors((deviceId) => signIns.lastSaid(deviceId), {
     now,
     decisions,
+    ...(options.useWhen ? { useWhen: options.useWhen } : {}),
   });
   const placed = new PlacedSessions({
     selectors: () => accountSelectors,
@@ -600,6 +606,7 @@ export function startPlacedHome(options: {
       : {}),
     bind: async () => options.binding,
     ...(router ? { router } : {}),
+    ...(options.useWhen ? { accounts: homeAttachment(accountSelectors) } : {}),
     workspace,
     repos,
     ...(delivery

@@ -4438,6 +4438,7 @@
 "placeUseWhenWaitModelsLater" = "En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.";
 "placeUseWhenWaitModelsOpen" = "En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.";
 "placeUseWhenWaitOpen" = "En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@ arrive";
 "planNeedPartApproved" = "la partie %1$@ est approuvée pour la fusion";
 "planNeedPartDone" = "la partie %1$@ est terminée";

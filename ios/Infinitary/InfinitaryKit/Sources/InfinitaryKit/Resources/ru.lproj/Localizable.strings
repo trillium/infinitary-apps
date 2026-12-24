@@ -4438,6 +4438,7 @@
 "placeUseWhenWaitModelsLater" = "Ожидание: до другого дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.";
 "placeUseWhenWaitModelsOpen" = "Ожидание: сейчас ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такая модель появится.";
 "placeUseWhenWaitOpen" = "Ожидание: сейчас ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Задача начнётся сама, как только такой аккаунт появится.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "придёт %1$@";
 "planNeedPartApproved" = "часть %1$@ одобрена к слиянию";
 "planNeedPartDone" = "часть %1$@ готова";

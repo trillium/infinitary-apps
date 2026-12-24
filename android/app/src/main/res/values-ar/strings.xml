@@ -5749,6 +5749,7 @@
     <string name="placeUseWhenWaitModelsLater">في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
     <string name="placeUseWhenWaitModelsOpen">في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <string name="placeUseWhenWaitOpen">في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">وصول %1$s</string>
     <string name="planNeedPartApproved">الموافقة على دمج الجزء %1$s</string>
     <string name="planNeedPartDone">اكتمال الجزء %1$s</string>

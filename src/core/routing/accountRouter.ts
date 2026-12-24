@@ -99,6 +99,13 @@ export type UseWhenSource = {
 /** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
 type Who = { taskId?: string; kind: WorkKind };
 
+/**
+ * What the Use when rules hold a task by (`AccountSelector.ruleHold`): the
+ * moment they next allow it, when a clock alone decides that, or `spent` when
+ * its other accounts have no allowance left, whose reset ends the wait too.
+ */
+export type RuleHold = { until?: number; spent?: true };
+
 export type AccountSelectorOptions = {
   pool: AccountPool;
   /** Use when, read right after Use on; absent, every account serves whenever it is allowed. */
@@ -500,17 +507,43 @@ export class AccountSelector {
   }
 
   /**
-   * Whether the rules alone hold the task: some account that is on, serves
-   * and that Use on allows exists, and every such account is skipped by its
-   * rule. Names when the rules next allow it, as `ruleWaitUntil`.
+   * What the rules hold of the task on `model`, or on its newest routed one
+   * (`holdOver`); a task with neither reads every provider's accounts.
    */
-  ruleHold(taskId: string | undefined): { until?: number } | undefined {
-    const who = this.whoFor(taskId, true);
-    const open = this.ruleOpen(taskId);
-    if (open.length === 0 || open.some((account) => this.ruleVerdict(account.id, who).ok))
-      return undefined;
-    const until = this.ruleWaitUntil(taskId);
-    return until === undefined ? {} : { until };
+  ruleHold(
+    taskId: string | undefined,
+    model?: { provider: string; id?: string | undefined },
+  ): RuleHold | undefined {
+    return this.readFacts(() => {
+      const latest = taskId && !model ? this.options.decisions.latestRouting(taskId) : undefined;
+      const on =
+        model ?? (latest?.provider ? { provider: latest.provider, id: latest.model } : undefined);
+      const providers = on
+        ? [on.provider]
+        : [...new Set(this.options.pool.list().map((account) => account.providerId))];
+      const project = this.projectOf(taskId);
+      const who = this.whoFor(taskId, true);
+      return this.holdOver(
+        providers.flatMap((provider) =>
+          this.candidatesFor(provider, on?.id ?? undefined, undefined, project, who),
+        ),
+      );
+    });
+  }
+
+  /**
+   * What the rules hold when no account of `rows` may serve: a rule skips
+   * one that is on and serving, and every other has no allowance left.
+   * Undefined when no rule skips one, or another has room.
+   */
+  private holdOver(rows: readonly AccountCandidate[]): RuleHold | undefined {
+    const serving = rows.filter((row) => this.servingButSpent(row.accountId));
+    const skipped = serving.flatMap((row) => row.useWhen ?? []);
+    if (skipped.length === 0) return undefined;
+    if (skipped.length < serving.length)
+      return serving.every((row) => row.useWhen || isExhausted(row)) ? { spent: true } : undefined;
+    const untils = skipped.flatMap((rule) => rule.until ?? []);
+    return untils.length < skipped.length ? {} : { until: Math.min(...untils) };
   }
 
   /** Whether the account's rule lets it serve the task's work now (`ruleVerdict`). */
@@ -648,20 +681,23 @@ export class AccountSelector {
     accountId?: string;
     changed: boolean;
     leftOut?: true;
+    held?: RuleHold;
     record?(): void;
     selected?(): void;
   }> {
     const ran = this.readFacts(() => this.resumeKeeps(taskId, accountId, model));
     if (accountId && ran.keeps) return { accountId, changed: false };
-    // With no account left to bind, Use on is the cause only when an account
-    // that is on would serve the model but leaves the project out.
+    // With no account left to bind, a rule's hold waits: a computer that opens
+    // with no account named binds one of its own and reads no rule, so it would
+    // take the skipped account, which the task's next turn lets go, and every
+    // lane pass would open it again. Else Use on is the cause only when an
+    // account that is on would serve the model but leaves the project out.
     const leftOut = (provider: string, model?: string) =>
-      this.readFacts(
-        () =>
-          this.servesProject(provider, taskId, model) && this.servesRules(provider, taskId, model),
-      )
-        ? {}
-        : { leftOut: true as const };
+      this.readFacts(() => {
+        const held = this.ruleHold(taskId, { provider, id: model });
+        if (held) return { leftOut: true as const, held };
+        return this.servesProject(provider, taskId, model) ? {} : { leftOut: true as const };
+      });
     const latest = this.options.decisions.latestRouting(taskId);
     if (!latest?.provider)
       return { changed: Boolean(accountId), ...(ran.providerId ? leftOut(ran.providerId) : {}) };
@@ -1168,7 +1204,14 @@ export class AccountSelector {
       const verdict = this.ruleVerdict(account.id, who, placed, readTool);
       return {
         ...(useOn ? { useOn } : {}),
-        ...(verdict.ok ? {} : { useWhen: { skipped: verdict.why } }),
+        ...(verdict.ok
+          ? {}
+          : {
+              useWhen: {
+                skipped: verdict.why,
+                ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+              },
+            }),
         accountId: account.id,
         label: account.label,
         enabled: account.enabled,

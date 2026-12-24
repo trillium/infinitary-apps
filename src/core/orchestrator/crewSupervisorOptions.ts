@@ -42,6 +42,7 @@ import type {
 import type { MediaProbe, TypefaceProbe } from "../pi/cardImages";
 import type { AutomaticPlacement } from "../placed/automaticPlacement";
 import type { CrewMachines } from "../placed/crewMachines";
+import type { RuleHold } from "../routing/accountRouter";
 import type { KindClassifier } from "../routing/kindClassifier";
 import type { Router } from "../routing/router";
 import type { Runbooks } from "../runbooks/runbooks";
@@ -81,11 +82,13 @@ export type ResumeAccount = {
   changed: boolean;
   /**
    * No account binds because Use on leaves the task's project out of every
-   * account that serves its model (`AccountSelector.servesProject`), so the
-   * reopen waits; unset for a provider no account serves, which opens on
-   * its own runtime.
+   * account that serves its model (`AccountSelector.servesProject`), or a Use
+   * when rule skips one and no other can take it, so the reopen waits; unset
+   * for a provider no account serves, which opens on its own runtime.
    */
   leftOut?: true;
+  /** Beside `leftOut`, what the Use when rules hold for the model it reopens on; unset, Use on is why. */
+  held?: RuleHold;
   record?(): void;
   selected?(): void;
 };
@@ -321,12 +324,15 @@ export type AccountAttachment = {
    */
   rulesAllowTask?(accountId: string, taskId: string): boolean;
   /**
-   * When every account Use on allows the task serves it but for its rules,
-   * and when a clock alone lets one serve again (`AccountSelector.ruleWaitUntil`),
-   * on the computer the task runs on (absent or null, this Mac); undefined
-   * when the rules are not what holds it.
+   * What the Use when rules hold of the task on `model`, or on its newest
+   * routed one, on the computer the task runs on (absent or null, this Mac);
+   * undefined when they are not what holds it.
    */
-  ruleHold?(taskId: string, deviceId?: string | null): { until?: number } | undefined;
+  ruleHold?(
+    taskId: string,
+    deviceId?: string | null,
+    model?: { provider: string; id: string },
+  ): RuleHold | undefined;
   /**
    * If `toAccountKey` (or `account@deviceId`) belongs to a one-active provider,
    * set it as the provider's active account (pin), rebind the seat at its next

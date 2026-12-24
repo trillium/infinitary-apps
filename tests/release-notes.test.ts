@@ -974,6 +974,8 @@ describe("What's new on a fork that takes upstream in as squashed commits", () =
     });
     f.tag("1.2.0+20261223.0906");
     f.git("branch", "-q", "-D", "upstream");
+    // What's new reads the backfilled history folder beside the notes, which this young ledger has no file in.
+    mkdirSync(join(f.dir, "release-notes", "history"));
 
     const entries = ledgerEntries(f.dir);
     const listed = Object.fromEntries(

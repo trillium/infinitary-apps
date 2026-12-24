@@ -145019,11 +145019,7 @@
         ]
       }
     },
-<<<<<<< HEAD
     "inf:settings:line-enders:get": {
-=======
-    "inf:settings:short-reload:get": {
->>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
       "effect": "read",
       "reach": "views",
       "request": {
@@ -145036,7 +145032,6 @@
         "properties": {
           "enabled": {
             "type": "boolean"
-<<<<<<< HEAD
           },
           "words": {
             "type": "array",
@@ -145053,16 +145048,6 @@
       }
     },
     "inf:settings:line-enders:set": {
-=======
-          }
-        },
-        "required": [
-          "enabled"
-        ]
-      }
-    },
-    "inf:settings:short-reload:set": {
->>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
       "effect": "change",
       "reach": "views",
       "request": {
@@ -145073,7 +145058,6 @@
             "properties": {
               "enabled": {
                 "type": "boolean"
-<<<<<<< HEAD
               },
               "words": {
                 "type": "array",
@@ -145086,12 +145070,6 @@
             "required": [
               "enabled",
               "words"
-=======
-              }
-            },
-            "required": [
-              "enabled"
->>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
             ],
             "additionalProperties": false
           }
@@ -145105,7 +145083,6 @@
         "properties": {
           "enabled": {
             "type": "boolean"
-<<<<<<< HEAD
           },
           "words": {
             "type": "array",
@@ -145118,12 +145095,61 @@
         "required": [
           "enabled",
           "words"
-=======
+        ]
+      }
+    },
+    "inf:settings:short-reload:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
           }
         },
         "required": [
           "enabled"
->>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
+        ]
+      }
+    },
+    "inf:settings:short-reload:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },

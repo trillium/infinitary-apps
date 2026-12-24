@@ -1206,18 +1206,16 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:cursorless-engine", services.settings.getCursorlessEngine());
       return services.settings.getCursorlessEngine();
     },
-<<<<<<< HEAD
     "inf:settings:line-enders:get": () => services.settings.getLineEnders(),
     "inf:settings:line-enders:set": (setting) => {
       services.settings.setLineEnders(setting);
       emit("inf:settings:line-enders", services.settings.getLineEnders());
       return services.settings.getLineEnders();
-=======
+    },
     "inf:settings:short-reload:get": () => services.settings.getShortReload(),
     "inf:settings:short-reload:set": (setting) => {
       services.settings.setShortReload(setting);
       return services.settings.getShortReload();
->>>>>>> 5340c46d2d (feat(firstmate): reload a short index after a condense)
     },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),

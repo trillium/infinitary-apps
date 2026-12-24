@@ -5,6 +5,7 @@ import {
   ciRunFor,
   INTERVAL_MS,
   LIMIT_MS,
+  type ListedRun,
   waitForCiRun,
 } from "../scripts/fork-ci-listed.mjs";
 import { githubScript, loadYamlFile, root, workflowValue } from "./helpers/releaseWorkflows";
@@ -33,7 +34,7 @@ const head = "c939a67a090964d58a80cc852e6c7bcb950af6b8";
 const branch = "inf/send-a-message-when-dictation-ends-with-a-line-dc41";
 const pull = { number: 394, head: { sha: head, ref: branch, repo: { full_name: FORK } } };
 
-const ciRun = (fields: Record<string, unknown> = {}) => ({
+const ciRun = (fields: Partial<ListedRun> = {}): ListedRun => ({
   id: 51577830218,
   status: "queued",
   event: "pull_request",
@@ -44,7 +45,7 @@ const ciRun = (fields: Record<string, unknown> = {}) => ({
 });
 
 /** A GitHub whose ci run lists answer in turn, each an answer or a thrown error. */
-function standIn(answers: (unknown[] | Error)[]) {
+function standIn(answers: (ListedRun[] | Error)[]) {
   const asked: Record<string, unknown>[] = [];
   const github = {
     rest: {
@@ -91,7 +92,7 @@ function clock() {
   };
 }
 
-async function wait(answers: (unknown[] | Error)[], fields: Record<string, unknown> = {}) {
+async function wait(answers: (ListedRun[] | Error)[], fields: Record<string, unknown> = {}) {
   const { github, asked } = standIn(answers);
   const { core, lines } = actionsCore();
   const time = clock();

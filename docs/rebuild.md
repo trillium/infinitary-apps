@@ -340,6 +340,7 @@ The build is heavy: run it under `infinitary-load-axi run`.
 The first mate sets the recurring job on the home, after the nightly upstream merge.
 It follows the captain's window answer on FORK-159's card, run at 2:00 AM when the hold covers that time, and the captain's answer on the hotfix lane's card (6:30 AM, when the hold ends), so the build starts at 2:00 AM and the switch, which `--wait-hold` leaves to the one-shot job, starts at 6:30 AM, outside the hold.
 
+Run the script from a working copy at fork main's newest commit: it builds main but checks and installs the result with its own checkout's scripts, so an older checkout can refuse a good build after the full build.
 The script itself stays quiet when the home already runs fork main, so the job needs no check of its own first.
 Each run starts by printing how the last switch ended when it was not `switched`, which the job reports: the switch outlives the script, and a rolled-back build of main's commit would otherwise be tried again every night unseen.
 Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change or cannot be read, 10 (`--check`) main is newer.

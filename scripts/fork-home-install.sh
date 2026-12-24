@@ -214,7 +214,18 @@ if [[ -z "$DEST" ]]; then
   say "the build will be $NEW_VERSION"
   WORK_DIR="$DATA_DIR/work/fork-home-install"
   mkdir -p "$WORK_DIR"
-  WT="$(cd "$WORK_DIR" && pwd -P)/$(date +%Y%m%d-%H%M%S)-$$"
+  WORK_DIR="$(cd "$WORK_DIR" && pwd -P)"
+  # A run ended by a signal never reaches its EXIT trap and leaves its whole build behind (4.5 GB once), so a folder
+  # here named for a process id that is gone is a dead run's leftover.
+  for old in "$WORK_DIR"/*-[0-9]*; do
+    [[ -d "$old" ]] || continue
+    pid="${old##*-}"
+    [[ "$pid" =~ ^[0-9]+$ ]] && ! kill -0 "$pid" 2>/dev/null || continue
+    say "removing $old, left by a run that ended without cleaning up"
+    git_repo worktree remove --force "$old" >/dev/null 2>&1 || rm -rf "$old"
+  done
+  git_repo worktree prune >/dev/null 2>&1 || true
+  WT="$WORK_DIR/$(date +%Y%m%d-%H%M%S)-$$"
   STAND=""
   cleanup() {
     [[ -z "$STAND" ]] || rm -rf "$STAND"
@@ -226,7 +237,7 @@ if [[ -z "$DEST" ]]; then
   git_repo worktree add --detach "$WT" "$TARGET" >/dev/null 2>&1 || fail "could not make a worktree at $TARGET in $WT" 1
 
   # saved-data-facts.mjs reads only Resources/self-map.json of a bundle, so a folder holding that file answers before any build.
-  STAND="$(mktemp -d "${TMPDIR:-/tmp}/fork-home-install-facts.XXXXXX")"
+  STAND="$WORK_DIR/facts-$(date +%Y%m%d-%H%M%S)-$$"
   mkdir -p "$STAND/Contents/Resources"
   printf '{"version":"%s","commit":"%s"}\n' "$NEW_VERSION" "$TARGET" >"$STAND/Contents/Resources/self-map.json"
   gate_saved_data "$STAND" "$BRANCH"

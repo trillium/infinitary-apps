@@ -12,6 +12,7 @@ import {
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import { waitCap } from "./helpers/loadClock.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent (FORK-159, part nightly-home-install): scripts/fork-home-install.sh compares the running
@@ -21,7 +22,8 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
 // It runs here on a scratch repository, a stand-in build and switch and the real app-switch.sh
 // install, under a scratch home.
 
-vi.setConfig({ testTimeout: 60_000 });
+const BUDGET_MS = 60_000;
+vi.setConfig({ testTimeout: BUDGET_MS });
 
 const script = resolve("scripts/fork-home-install.sh");
 const realSwitch = resolve("scripts/app-switch.sh");
@@ -186,7 +188,7 @@ function install(w: ReturnType<typeof world>, extra: string[] = []) {
     {
       encoding: "utf8",
       env: { ...GIT_ENV, HOME: w.root, PATH: `${join(w.root, "clock")}:${process.env.PATH}` },
-      timeout: 45_000,
+      timeout: waitCap(BUDGET_MS),
       killSignal: "SIGKILL",
     },
   );
@@ -246,6 +248,20 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(r.stdout).toContain("environment keys: ALPHA_KEY ZETA_KEY");
     expect(r.stdout + r.stderr).not.toContain("secret-value");
     expect(readdirSync(join(w.data, "work/fork-home-install"))).toEqual([]);
+  });
+
+  it("removes the build folder a killed run left behind and keeps the one a live run owns", () => {
+    const w = world();
+    w.advance("app.txt", "two\n");
+    const work = join(w.data, "work/fork-home-install");
+    const dead = join(work, "20261221-225440-2147483000");
+    const live = join(work, `20261221-225440-${process.pid}`);
+    mkdirSync(join(dead, "dist"), { recursive: true });
+    mkdirSync(join(live, "dist"), { recursive: true });
+    const r = install(w);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(dead)).toBe(false);
+    expect(existsSync(live)).toBe(true);
   });
 
   it("starts the switch for a copy of main already installed without building again", () => {

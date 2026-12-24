@@ -21,7 +21,7 @@ export function setPlainHolder(next: PaneGroup): void {
 }
 
 /** The element a line's words are drawn in: its card page's frame, its text box or its first piece of text. */
-function elementOf(line: HatLine): Element | null {
+export function elementOf(line: HatLine): Element | null {
   return line.inFrame?.frame ?? line.field ?? line.segments[0]?.element ?? null;
 }
 

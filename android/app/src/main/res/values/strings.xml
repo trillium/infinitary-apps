@@ -3898,6 +3898,7 @@
     <string name="panelChangeFont">Fonts</string>
     <string name="panelChangeHats">Cursorless hats settings</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsPaneShapes">Hat shapes for panes</string>
     <string name="panelChangeHomeMoveCancel">Cancel a move of the record</string>
     <string name="panelChangeHomeOnly">%1$s stays with the computer your first mate runs on. Change it in Infinitary\'s window there. Nothing was changed.</string>
     <string name="panelChangeInboxLink">Link an inbox</string>

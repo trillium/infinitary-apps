@@ -4152,6 +4152,7 @@
     <string name="panelChangeFont">Czcionki</string>
     <string name="panelChangeHats">Cursorless hats settings</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsPaneShapes">Hat shapes for panes</string>
     <string name="panelChangeHomeMoveCancel">Anulowanie przeniesienia dziennika</string>
     <string name="panelChangeHomeOnly">Ustawienie „%1$s” pozostaje przy komputerze, na którym działa twój pierwszy oficer. Zmień je tam, w oknie Infinitary. Niczego nie zmieniono.</string>
     <string name="panelChangeInboxLink">Połączenie skrzynki odbiorczej</string>

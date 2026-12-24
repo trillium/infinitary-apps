@@ -3513,6 +3513,7 @@ object PhoneMessages {
     fun `panelChangeFont`(): String = PhoneWords.format("panelChangeFont", listOf())
     fun `panelChangeHats`(): String = PhoneWords.format("panelChangeHats", listOf())
     fun `panelChangeHatsLineHeight`(): String = PhoneWords.format("panelChangeHatsLineHeight", listOf())
+    fun `panelChangeHatsPaneShapes`(): String = PhoneWords.format("panelChangeHatsPaneShapes", listOf())
     fun `panelChangeHomeMoveCancel`(): String = PhoneWords.format("panelChangeHomeMoveCancel", listOf())
     fun `panelChangeHomeOnly`(`setting`: String): String = PhoneWords.format("panelChangeHomeOnly", listOf(`setting`))
     fun `panelChangeInboxLink`(): String = PhoneWords.format("panelChangeInboxLink", listOf())

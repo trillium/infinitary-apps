@@ -1,9 +1,24 @@
 import { HAT_DEFAULT_SHAPE, type HatsSettings, hatBox, parseHatStyle } from "@shared/hats";
 import type { PlacedHat } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
+import { elementOf } from "./paneSwap";
 
 /** A rectangle in the window's pixels. */
 export type Box = { left: number; top: number; right: number; bottom: number };
+
+/** A line's text box, and the floating layer the line is drawn in (null for the page's own flow). */
+export type TextBox = { line: HatLine | null; box: Box; layer: Element | null };
+
+/**
+ * The closest fixed-position ancestor of a line: a popover or a card floats over
+ * the lines beneath it, so a hat over a floating layer's text is not over the line
+ * above in its own flow, and a hat in one layer is checked against that layer's text only.
+ */
+function layerOf(line: HatLine): Element | null {
+  for (let at = elementOf(line); at; at = at.parentElement)
+    if (getComputedStyle(at).position === "fixed") return at;
+  return null;
+}
 
 /** The room around a hat, its one-pixel ring and the antialiasing past it, that another hat or a line of text must stay clear of. */
 const RING = 1;
@@ -31,14 +46,16 @@ export function drawnBox(hat: PlacedHat, settings: HatsSettings): Box {
  * line's text as measured, one box for each visual line of a paragraph that
  * wraps, and a page's line as estimated.
  */
-export function lineBoxes(lines: readonly HatLine[]): { line: HatLine | null; box: Box }[] {
+export function lineBoxes(lines: readonly HatLine[]): TextBox[] {
   const range = document.createRange();
-  const boxes: { line: HatLine | null; box: Box }[] = [];
+  const boxes: TextBox[] = [];
   for (const line of lines) {
+    const layer = layerOf(line);
     if (line.inFrame || line.segments.length === 0) {
       const chars = line.shown ? line.shown.to - line.shown.from : line.text.length;
       boxes.push({
         line,
+        layer,
         box: {
           left: line.left,
           top: line.top,
@@ -56,6 +73,7 @@ export function lineBoxes(lines: readonly HatLine[]): { line: HatLine | null; bo
         // A window line's own text sits below its hat, so a hat is checked against all of it: the visual line above it in the same paragraph included.
         boxes.push({
           line: null,
+          layer,
           box: {
             left: rect.left,
             top: rect.top + line.yShift,
@@ -88,12 +106,9 @@ function grown(box: Box): Box {
  * anchor. Tight lines make the boxes of two visual lines overlap, so the one
  * that starts lowest is the word's own and the line above stays other text.
  */
-function ownText(
-  hat: PlacedHat,
-  text: readonly { line: HatLine | null; box: Box }[],
-): { line: HatLine | null; box: Box } | undefined {
+function ownText(hat: PlacedHat, text: readonly TextBox[]): TextBox | undefined {
   const y = hat.y + 1;
-  let own: { line: HatLine | null; box: Box } | undefined;
+  let own: TextBox | undefined;
   for (const entry of text) {
     if (entry.line !== null && entry.line === hat.line) return entry;
     const { box } = entry;
@@ -113,7 +128,7 @@ export function fitHats(
   hats: readonly PlacedHat[],
   settings: HatsSettings,
   view: { width: number; height: number },
-  text: readonly { line: HatLine | null; box: Box }[],
+  text: readonly TextBox[],
 ): { kept: PlacedHat[]; bare: Set<string> } {
   const kept: PlacedHat[] = [];
   const bare = new Set<string>();
@@ -123,9 +138,10 @@ export function fitHats(
     const outside =
       box.left < 0 || box.top < 0 || box.right > view.width || box.bottom > view.height;
     const own = ownText(hat, text);
+    const layer = hat.line ? layerOf(hat.line) : (own?.layer ?? null);
     const covers =
       taken.some((other) => overlap(box, other)) ||
-      text.some((entry) => entry !== own && overlap(box, entry.box));
+      text.some((entry) => entry !== own && entry.layer === layer && overlap(box, entry.box));
     if (outside || covers) {
       bare.add(hat.id);
       continue;

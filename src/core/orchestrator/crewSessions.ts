@@ -503,7 +503,7 @@ export class CrewSessions {
   /**
    * The fold line `foldToTell` gives once the task's conversation opens, for
    * a task with none open: the open resumes the conversation its record
-   * names, which has had turns and owes the fold no input told it
+   * names, which may owe a fold no input told it
    * (`openResumed`), unless a waiting restart opens it fresh. A weighing of
    * the order that would carry a line counts it, as that order holds it.
    */
@@ -1091,8 +1091,8 @@ export class CrewSessions {
     task.session = session;
     this.leftOutUnsaid.delete(record.id);
     this.core.moves.forgetUseOnWait(record.id);
-    // A reopened conversation, not a renewed one, has had turns, and still
-    // owes the fold the record says no input told it.
+    // A reopened conversation, not a renewed one, may have had turns, or none
+    // yet, and still owes any fold the record says no input told it.
     if (
       !fresh &&
       record.sessionFile &&

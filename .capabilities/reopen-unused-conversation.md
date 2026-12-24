@@ -7,7 +7,7 @@
 
 ## What
 
-A Claude conversation with no transcript, no app copy and no served prompt reopens under the same id, with no note and no restart message. Restart messages waiting on one task become one before a turn reads them: one copy of the brief, the oldest one's earlier transcript, and a repair's rules when one of them held them.
+A Claude conversation with no transcript, no app copy and no served prompt reopens under the same id, with no note and no restart message. Restart messages waiting on one task become one before a turn reads them: one copy of the brief, the transcript of the newest earlier conversation that took a turn, and a repair's rules, a move's left-behind work or a crash's warning when one of them held them.
 
 ## Why
 

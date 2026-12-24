@@ -10,7 +10,7 @@ import {
   hatsPaneShapesValue,
 } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, the line height for hats, Cursorless using the card cursor, the word separators and Hat shapes for panes (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -94,6 +94,7 @@ export const hatsLines = {
     readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
+  },
   "hats-pane-shapes": {
     fields: ["hatsPaneShapes"],
     area: "appearance",

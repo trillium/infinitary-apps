@@ -27,7 +27,7 @@ import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
 import { type HatLine, type HatScan, pointIn } from "./hatTargets";
 import { paneOfLine, paneShapesOn, paneShown, plainHolder, setPlainHolder } from "./paneSwap";
-import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { BoxEditor, type EditLogEntry, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
 
@@ -511,7 +511,7 @@ let history: { at: number; placement: Placement }[] = [];
  */
 export function dropHats(ids: ReadonlySet<string>): void {
   if (ids.size === 0) return;
-  const keep = (hat: TokenHat) => !ids.has(tokenKey(hat.token));
+  const keep = (hat: TokenHat) => !ids.has(hatId(hat));
   previous = previous.filter(keep);
   if (latest) latest.hats = latest.hats.filter(keep);
 }
@@ -654,6 +654,16 @@ export function placeHats(
   return placeAllHats(scan.lines, settings, at).placed;
 }
 
+/** A hat's `PlacedHat` id: a page word's offsets move as lines above it come into view; its line's slot does not. */
+function hatId(hat: TokenHat): string {
+  const { editor, offsets, range } = hat.token;
+  const place =
+    editor instanceof WindowEditor
+      ? `${editor.slots[range.start.line]}:${range.start.character}:${range.end.character}`
+      : `${offsets.start}:${offsets.end}`;
+  return `${editor.id}:${place}`;
+}
+
 export function placedHat(
   hat: TokenHat,
   line: HatLine,
@@ -662,14 +672,8 @@ export function placedHat(
   fontPx: number,
 ): PlacedHat {
   const from = hat.token.range.start.character;
-  const { editor, offsets, range } = hat.token;
-  // A page word's offsets move as lines above it come into view; its line's slot does not.
-  const place =
-    editor instanceof WindowEditor
-      ? `${editor.slots[range.start.line]}:${from}:${range.end.character}`
-      : `${offsets.start}:${offsets.end}`;
   return {
-    id: `${editor.id}:${place}`,
+    id: hatId(hat),
     style: hat.hatStyle,
     grapheme: hat.grapheme,
     x,

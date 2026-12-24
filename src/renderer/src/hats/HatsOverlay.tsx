@@ -332,8 +332,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-import { configureEngine, dropHats, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
-import { fitHats, lineBoxes } from "./hatFit";
+  }, [active, view.settings, engine, isTaking, setHats, spaced, paneShapes]);
 
   useEffect(() => {
     if (!isTaking) return;

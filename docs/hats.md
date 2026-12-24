@@ -111,7 +111,7 @@ The same swap is the door request `infinitary.swapPaneHats` with the shape's id 
 
 Every shape is drawn whole (`src/renderer/src/hats/hatShapes.tsx`): an SVG outline on a stretched 100 by 100 box with a ring of about one pixel in the window's background colour painted outside the outline, never a clip path, and at least 12 pixels wide.
 While any hat can wear a shape, the line height reserves room for a shaped hat, so a swap changes no hat's place (`hatBox`); with the switch off and no shape chosen in Hat shapes, lines keep their former spacing and the fit pass leaves every hat drawn.
-After placing, `src/renderer/src/hats/hatFit.ts` sends a hat bare when its box with one pixel round it would cover another hat, a line of text other than its own word's, or the window's edge; a hat that goes bare is taken out of the allocation, so no spoken hat names one that is not drawn.
+After placing, `src/renderer/src/hats/hatFit.ts` sends a hat bare when its box with one pixel round it would cover another hat, a line of text in its own layer other than its own word's, or the window's edge, where the layer is its closest fixed-position ancestor, so text in a floating box does not send a hat bare; a hat that goes bare is taken out of the allocation, so no spoken hat names one that is not drawn.
 A hat that goes bare keeps its word's other letters; the allocator does not try another letter for it.
 A pane that holds the plain hats and then folds gives them back to the card area, renamed as a swap renames them.
 

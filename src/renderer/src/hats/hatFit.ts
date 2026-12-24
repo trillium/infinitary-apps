@@ -119,8 +119,9 @@ function ownText(hat: PlacedHat, text: readonly TextBox[]): TextBox | undefined 
 }
 
 /**
- * The hats that are drawn whole: a hat covering another hat, a line of text
- * other than its own word's line, or reaching past the window's edge goes bare
+ * The hats that are drawn whole: a hat covering another hat, a line of text in
+ * its own layer (its closest fixed-position ancestor) other than its own word's
+ * line, or reaching past the window's edge goes bare
  * (docs/hats.md, "Pane shapes"). Earlier hats keep their place over later ones.
  * The ids of the hats that go bare come back with the hats that stay.
  */

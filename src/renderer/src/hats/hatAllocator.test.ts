@@ -3,7 +3,15 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { afterEach, describe, expect, it } from "vitest";
 import { useShellStore } from "../app/store";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
+import {
+  allocateOver,
+  configureEngine,
+  dropHats,
+  editorsOver,
+  forgetHats,
+  latestPlacement,
+  placedHat,
+} from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -251,6 +259,19 @@ describe("hats written down from Cursorless's documented rules", () => {
  * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
  * keeps an identifier one word.
  */
+/** Intent: no spoken hat names one that is not drawn (docs/hats.md, "Pane shapes"; FORK-1397 F24): a window hat the fit pass sends bare, by the id its drawn hat has, leaves the allocation. */
+describe("hats the fit pass sends bare", () => {
+  it("leave the latest placement by the id of the placed hat", () => {
+    const lines = linesOf(["bat bar"]);
+    forgetHats();
+    allocateOver(lines, DEFAULT_HATS, { x: 0, y: 0 });
+    const [first, second] = latestPlacement()?.hats ?? [];
+    const bareId = placedHat(first, lines[0], 0, 0, 16).id;
+    dropHats(new Set([bareId]));
+    expect(latestPlacement()?.hats.map((hat) => hat.token.text)).toEqual([second.token.text]);
+  });
+});
+
 describe("Settings' word separators", () => {
   afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
 

@@ -48,6 +48,18 @@ async function replyUnderDecision(card: Record<string, unknown>) {
   return { ...f, cardId, asked, owed };
 }
 
+function tiedToMessage(f: Awaited<ReturnType<typeof replyUnderDecision>>) {
+  const [row] = f.owed();
+  const replyAsk = f.tasks.capture.listAsks().at(-1)?.id;
+  expect(replyAsk).toBeTruthy();
+  expect(row?.delivery?.owedStep?.ask).toBe(replyAsk);
+  expect(
+    f.tasks
+      .timeline(row?.id ?? "")
+      .some((event) => event.kind === "ask" && event.data?.askId === replyAsk),
+  ).toBe(true);
+}
+
 describe("steps promised in a reply that ends a card", () => {
   it("files a step promised in a sign-off, ties it to the message and names it in the result", async () => {
     const f = await replyUnderDecision(decision);
@@ -63,6 +75,7 @@ describe("steps promised in a reply that ends a card", () => {
     const [row] = f.owed();
     expect(f.owed()).toHaveLength(1);
     expect(row?.goal).toBe(STEP.goal);
+    tiedToMessage(f);
     expect(signed?.content[0]?.text).toContain(`Filed 1 step as your tasks: ${row?.key}.`);
   });
 
@@ -79,6 +92,7 @@ describe("steps promised in a reply that ends a card", () => {
       });
     const [row] = f.owed();
     expect(f.owed()).toHaveLength(1);
+    tiedToMessage(f);
     expect(settled?.content[0]?.text).toContain(`Filed 1 step as your tasks: ${row?.key}.`);
   });
 });

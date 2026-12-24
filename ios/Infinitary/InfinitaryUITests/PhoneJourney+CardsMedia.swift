@@ -136,7 +136,7 @@ extension PhoneJourney {
         while Date() < settleEnds {
             let width = canvasPicture.frame.width
             XCTAssertLessThan(width, readingWidth * 0.65,
-                              "The canvas could not rest zoomed out past reading size (the picture's width: opened \(readingWidth), now \(width))\n\(app.debugDescription)")
+                              "The canvas could not rest near the page's whole width: the picture must stay under 0.65 of its opened width (the picture's width: opened \(readingWidth), limit \(readingWidth * 0.65), now \(width))\n\(app.debugDescription)")
             try await Task.sleep(nanoseconds: 100_000_000)
         }
         // The canvas is the card's own body, panned: its other words and pictures are in it, not only the one pressed.

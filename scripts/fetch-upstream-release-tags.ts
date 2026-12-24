@@ -6,9 +6,10 @@
  * The docs site's check runs it after its checkout (.github/workflows/docs-site.yml).
  *
  * It names each tag it fetches, and no refspec forces, so it never moves a tag the checkout holds. It
- * fetches commits and trees without the files' contents, about 8 MB for upstream 0.8.14 to 0.8.20
- * against some 330 MB with them: What's new reads which commit added each note, never the note's text
- * at that commit, and git fetches any file a later step reads from upstream then.
+ * fetches the files' contents too, some 340 MB for upstream 0.8.14 to 0.8.20 where the checkout holds
+ * none of their history. A fetch without them makes upstream the checkout's source for every object
+ * it lacks, and What's new looks up the commits of the 234 releases archived from earlier
+ * repositories, which upstream does not hold, so each lookup would be a failed fetch of 4 to 12 seconds.
  *
  *   node scripts/fetch-upstream-release-tags.ts [<upstream repository>]   upstream's public repository when none is named
  */
@@ -33,7 +34,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (tags.length === 0) console.log(`This checkout holds upstream's release tags up to ${carried}.`);
   else {
     const refspecs = tags.map((tag) => `refs/tags/${tag}:refs/tags/${tag}`);
-    git(["fetch", "--quiet", "--no-tags", "--filter=blob:none", upstream, ...refspecs]);
+    git(["fetch", "--quiet", "--no-tags", upstream, ...refspecs]);
     console.log(`Fetched upstream's ${tags.join(", ")}.`);
   }
 }

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "connector-file-edit-activity",
+      "kind": "fix",
+      "area": "integrations",
+      "title": "Activity shows permissions changed by editing the connector file",
+      "body": "When connector.json is edited to give a connected program a permission or take one away, Activity now names the program and the permission. An edit made while Infinitary was closed shows at the next start.",
+      "noPicture": "The lines are the ones Activity already shows for a permission change, now also written for a change made in the file.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

@@ -1389,6 +1389,13 @@ An earlier build serves no `read_cards` or `done_many`, so the field changes not
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
+## A connected program's recorded ticks
+
+`connector/connector.json` may carry `recorded` beside `services`, what each connected program held at the app's last write, so an edit made while the app was closed gets its Activity line at the next start (`docs/connector.md`, "Writing a grant into the file").
+An earlier build ignores it and its next write drops it.
+This build reads a file without it as having nothing to compare, writes it at that start, and tells edits from then on, so an earlier build's own changes are never told as edits.
+The format revision therefore stays at 1.
+
 ## A grant written into the connector's file
 
 This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").

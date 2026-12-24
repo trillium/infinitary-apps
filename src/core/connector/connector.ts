@@ -28,7 +28,7 @@ import {
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
 import { PicturedAnswer } from "./screenshotTool";
-import { ConnectorStore, type ConnectorStoreOptions } from "./store";
+import { ConnectorStore, type ConnectorStoreOptions, type Held } from "./store";
 
 /**
  * The MCP server a connected service talks to (docs/connector.md): one
@@ -108,6 +108,7 @@ export class Connector {
       // i18n-exempt: the reason is kept on the record for the crew, in English
       onPressSettled: (name) =>
         options.withdrawCard(`${PRESS_CARD_PREFIX}${name}`, "nothing it asks for is missing"),
+      onEdited: (name, before, after) => this.saidEdit(name, before, after),
     });
     this.tools = new ConnectorTools(this.store, {
       ...options.host,
@@ -355,14 +356,21 @@ export class Connector {
     // compared with what the program held, which with Allow everything on is every ability and consent.
     const limit = "project" in tick;
     const held = limit ? this.store.get(service) : this.store.ticked(service);
-    const before = held && { abilities: [...held.abilities], grants: [...held.grants] };
-    const wasEverything = !limit && this.store.get(service)?.everything === true;
+    const before = held && {
+      abilities: [...held.abilities],
+      grants: [...held.grants],
+      everything: !limit && this.store.get(service)?.everything === true,
+    };
     let done = true;
     // A refused grant throws before it changes anything, so it writes no line.
     if ("add" in tick) this.grant(service, tick);
     else if ("everything" in tick) done = this.setEverything(service, tick.everything);
     else done = this.store.tick(service, tick);
-    if (done) this.saidChange(service, before, wasEverything);
+    if (done) {
+      const after = this.store.ticked(service);
+      const everything = this.store.get(service)?.everything === true;
+      this.saidChange(service, before, after && { ...after, everything });
+    }
     return done;
   }
 
@@ -375,14 +383,24 @@ export class Connector {
     return this.store.get(service)?.state === "connected" && this.store.allowEverything(service);
   }
 
+  /** The Activity lines for an edit of the file; runs inside the store's constructor, so it reads nothing from the store. */
+  private saidEdit(service: string, before: Held, after: Held): void {
+    // As with the project tick: a limit replaces everything the program held, not the ticks kept beside it.
+    const all = before.everything && after.limited && !before.limited;
+    const from = all
+      ? { abilities: [...CONNECTOR_ABILITIES], grants: [...CONSENT_KINDS], everything: false }
+      : before;
+    this.saidChange(service, from, after);
+  }
+
   /** Up to two Activity lines for what a change did to a service's abilities, consents and Allow everything. */
   private saidChange(
     service: string,
-    before: { abilities: ConnectorAbility[]; grants: ConsentKind[] } | undefined,
-    wasEverything: boolean,
+    before: Omit<Held, "limited"> | undefined,
+    after: Omit<Held, "limited"> | undefined,
   ): void {
-    const after = this.store.ticked(service);
-    const nowEverything = this.store.get(service)?.everything === true;
+    const wasEverything = before?.everything === true;
+    const nowEverything = after?.everything === true;
     const names = (was: readonly string[], now: readonly string[]) => [
       ...CONNECTOR_ABILITIES.filter((one) => now.includes(one) && !was.includes(one)).map(
         (one) => ABILITY_MESSAGE[one],

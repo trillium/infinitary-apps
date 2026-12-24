@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">长对话何时总结</string>
     <string name="panelChangeTaskKeyNames">用项目名称书写任务键</string>
     <string name="panelChangeTheme">主题</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">接收哪些更新</string>
     <string name="panelChangeUpdateCheck">检查更新</string>
     <string name="panelChangeUsageUnit">用量的计量方式</string>
@@ -5834,6 +5835,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">移除 %1$s</string>
     <string name="settingsAppearanceThemeYours">你的</string>
     <string name="settingsAppearanceThemeYoursNote">你自己的主题在每台电脑上都有。移除一个会从所有电脑上移除它，正在使用它的电脑会回到深色或浅色。</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">窗口底色</string>
     <string name="settingsAppearanceWashDescription">主题颜色覆盖模糊背景的程度。默认为 40%%。</string>
     <string name="settingsAppearanceWashValue">%1$s%% 不透明度</string>

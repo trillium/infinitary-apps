@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "긴 대화를 요약하는 시점";
 "panelChangeTaskKeyNames" = "작업 키를 프로젝트 이름으로 표시";
 "panelChangeTheme" = "테마";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "받을 업데이트";
 "panelChangeUpdateCheck" = "업데이트 확인";
 "panelChangeUsageUnit" = "사용량 단위";
@@ -5188,6 +5189,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "%1$@ 삭제";
 "settingsAppearanceThemeYours" = "내 테마";
 "settingsAppearanceThemeYoursNote" = "내 테마는 모든 컴퓨터에 있습니다. 하나를 삭제하면 모든 컴퓨터에서 사라지고, 그 테마를 쓰던 컴퓨터는 다크 또는 라이트로 돌아갑니다.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "창 색조";
 "settingsAppearanceWashDescription" = "흐린 배경 위에 테마 색을 얼마나 덮을지 정해요. 기본값은 40%%예요.";
 "settingsAppearanceWashValue" = "불투명도 %1$@%%";

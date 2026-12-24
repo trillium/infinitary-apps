@@ -3982,6 +3982,7 @@
     <string name="panelChangeSummaryPoint">When long conversations are summarized</string>
     <string name="panelChangeTaskKeyNames">Write task keys with the project\'s name</string>
     <string name="panelChangeTheme">Theme</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Which updates you get</string>
     <string name="panelChangeUpdateCheck">Check for updates</string>
     <string name="panelChangeUsageUnit">How usage is counted</string>
@@ -6047,6 +6048,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Remove %1$s</string>
     <string name="settingsAppearanceThemeYours">Yours</string>
     <string name="settingsAppearanceThemeYoursNote">Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Window wash</string>
     <string name="settingsAppearanceWashDescription">How much of the theme color covers the blurred background. 40%% is the default.</string>
     <string name="settingsAppearanceWashValue">%1$s%% opacity</string>

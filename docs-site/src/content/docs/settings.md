@@ -153,6 +153,15 @@ Fast path sets the task to Urgent, so its waiting heavy runs start ahead of ever
 **Leave fast path** puts back the priority the task had.
 Turned off, the buttons are hidden and every task's priority stays as it is.
 
+### Tradeoff charts
+
+When a card asks you to choose between options that differ in more than one way, such as reliability and how fast they ship, it draws a chart that compares them.
+**Tradeoff charts** chooses how that chart looks.
+**Bars**, the default, lists each option once, its words beside one bar for each quality, filled one, two or three steps from low to high, with the recommended option's bars in the accent color.
+**Radar** draws two qualities as one plane with each option placed on it, and three or more as a small radar shape on each option.
+Either way you pick an option by pressing its words, and the table the chart comes from stays folded under it.
+It is set on this computer only; phones and shared pages draw bars.
+
 ### Fonts
 
 Infinitary has three fonts you can choose:

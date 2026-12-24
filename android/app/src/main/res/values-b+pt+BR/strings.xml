@@ -4110,6 +4110,7 @@
     <string name="panelChangeSummaryPoint">Quando conversas longas são resumidas</string>
     <string name="panelChangeTaskKeyNames">Escrever as chaves de tarefa com o nome do projeto</string>
     <string name="panelChangeTheme">Tema</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Quais atualizações você recebe</string>
     <string name="panelChangeUpdateCheck">Verificar atualizações</string>
     <string name="panelChangeUsageUnit">Como o uso é contado</string>
@@ -6260,6 +6261,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Remover %1$s</string>
     <string name="settingsAppearanceThemeYours">Seus</string>
     <string name="settingsAppearanceThemeYoursNote">Seus temas próprios estão em todos os computadores. Remover um tira ele de todos, e um computador que o esteja usando volta para Escuro ou Claro.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Véu da janela</string>
     <string name="settingsAppearanceWashDescription">Quanto da cor do tema cobre o fundo desfocado. 40%% é o padrão.</string>
     <string name="settingsAppearanceWashValue">%1$s%% de opacidade</string>

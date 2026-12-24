@@ -165,6 +165,8 @@ export function AppearanceTab() {
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
   const taskKeyNames = useShellStore((s) => s.taskKeyNames);
   const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
+  const tradeoffChart = useShellStore((s) => s.tradeoffChart);
+  const setTradeoffChart = useShellStore((s) => s.setTradeoffChart);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
@@ -347,6 +349,24 @@ export function AppearanceTab() {
               checked={taskKeyNames}
               aria-label={m.settingsAppearanceTaskKeyNames()}
               onChange={setTaskKeyNames}
+            />
+          }
+        />
+        <SettingRow
+          id="tradeoff-chart"
+          error={errorFor("tradeoffChart")}
+          title={m.settingsAppearanceTradeoffChart()}
+          description={m.settingsAppearanceTradeoffChartDescription()}
+          control={
+            <GroupedPills
+              name={m.settingsAppearanceTradeoffChart()}
+              htmlName="tradeoff-chart"
+              value={tradeoffChart}
+              options={[
+                { value: "bars", label: m.settingsAppearanceTradeoffChartBars() },
+                { value: "radar", label: m.settingsAppearanceTradeoffChartRadar() },
+              ]}
+              onChange={setTradeoffChart}
             />
           }
         />

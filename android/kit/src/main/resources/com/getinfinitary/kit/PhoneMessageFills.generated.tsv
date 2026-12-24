@@ -3591,6 +3591,7 @@ panelChangeStartAtLogin
 panelChangeSummaryPoint		
 panelChangeTaskKeyNames		
 panelChangeTheme		
+panelChangeTradeoffChart		
 panelChangeUpdateChannel		
 panelChangeUpdateCheck		
 panelChangeUsageUnit		
@@ -5401,6 +5402,10 @@ settingsAppearanceThemeOwnRemove
 settingsAppearanceThemeOwnRemoveNamed	name	
 settingsAppearanceThemeYours		
 settingsAppearanceThemeYoursNote		
+settingsAppearanceTradeoffChart		
+settingsAppearanceTradeoffChartBars		
+settingsAppearanceTradeoffChartDescription		
+settingsAppearanceTradeoffChartRadar		
 settingsAppearanceWash		
 settingsAppearanceWashDescription		
 settingsAppearanceWashValue	percent	

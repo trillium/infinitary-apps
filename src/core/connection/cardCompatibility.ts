@@ -78,6 +78,8 @@ export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
 export const FAST_PATH_PRESSES = contractChange("fast-path-presses");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
+/** How tradeoff tables are drawn, in the look (`tradeoff-chart.md`). */
+export const TRADEOFF_CHART = contractChange("tradeoff-chart");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
 export const SMALLER_SIZES = contractChange("smaller-sizes");
 /**

@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">長い会話を要約するタイミング</string>
     <string name="panelChangeTaskKeyNames">タスクキーをプロジェクト名で表示</string>
     <string name="panelChangeTheme">テーマ</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">受け取るアップデート</string>
     <string name="panelChangeUpdateCheck">アップデートを確認</string>
     <string name="panelChangeUsageUnit">使用量の単位</string>
@@ -5834,6 +5835,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">%1$s を削除</string>
     <string name="settingsAppearanceThemeYours">あなたのテーマ</string>
     <string name="settingsAppearanceThemeYoursNote">自分のテーマはすべてのコンピュータにあります。削除するとすべてから消え、そのテーマを使っているコンピュータはダークまたはライトに戻ります。</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">ウインドウの色合い</string>
     <string name="settingsAppearanceWashDescription">ぼかした背景をテーマの色がどれだけ覆うかを設定します。標準は40%%です。</string>
     <string name="settingsAppearanceWashValue">不透明度%1$s%%</string>

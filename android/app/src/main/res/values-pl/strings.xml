@@ -4236,6 +4236,7 @@
     <string name="panelChangeSummaryPoint">Kiedy długie rozmowy są streszczane</string>
     <string name="panelChangeTaskKeyNames">Write task keys with the project\'s name</string>
     <string name="panelChangeTheme">Motyw</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Które aktualizacje otrzymujesz</string>
     <string name="panelChangeUpdateCheck">Sprawdź aktualizacje</string>
     <string name="panelChangeUsageUnit">Jak liczone jest użycie</string>
@@ -6465,6 +6466,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Usuń motyw %1$s</string>
     <string name="settingsAppearanceThemeYours">Twoje</string>
     <string name="settingsAppearanceThemeYoursNote">Twoje własne motywy są dostępne na każdym komputerze. Usunięcie motywu zdejmuje go ze wszystkich komputerów, a komputer, który go używał, wraca do motywu Ciemny lub Jasny.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Zabarwienie okna</string>
     <string name="settingsAppearanceWashDescription">Jak mocno kolor motywu pokrywa rozmyte tło. Domyślnie 40%%.</string>
     <string name="settingsAppearanceWashValue">Krycie %1$s%%</string>

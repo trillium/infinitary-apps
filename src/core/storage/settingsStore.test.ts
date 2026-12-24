@@ -361,6 +361,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().taskKeyNames).toBeUndefined();
   });
 
+  // FORK-1286: tradeoff charts draw as bars unless the captain chooses Radar in
+  // Appearance, and Radar is kept in its own row, which an older build's
+  // stricter look never meets.
+  it("keeps tradeoff charts drawn as the radar only in their own row, and reads bars without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().tradeoffChart).toBeUndefined();
+    settings.setAppearance({ theme: "dark", tradeoffChart: "radar" });
+    expect(readRow("tradeoff-chart")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "tradeoffChart",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().tradeoffChart).toBe("radar");
+    settings.setAppearance({ theme: "light", tradeoffChart: "bars" });
+    expect(readRow("tradeoff-chart")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().tradeoffChart).toBeUndefined();
+  });
+
   // #430's approved plan: Size gains 90% and 80%, kept in a row of their own
   // while the appearance row keeps 100, because an older build reads that row
   // strictly and would reset the whole look on a size it does not know.

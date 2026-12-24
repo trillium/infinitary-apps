@@ -123455,6 +123455,13 @@
           "taskKeyNames": {
             "type": "boolean"
           },
+          "tradeoffChart": {
+            "type": "string",
+            "enum": [
+              "bars",
+              "radar"
+            ]
+          },
           "ambientMusic": {
             "type": "boolean"
           },
@@ -136345,6 +136352,13 @@
               "taskKeyNames": {
                 "type": "boolean"
               },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
+              },
               "ambientMusic": {
                 "type": "boolean"
               },
@@ -138372,6 +138386,13 @@
           },
           "taskKeyNames": {
             "type": "boolean"
+          },
+          "tradeoffChart": {
+            "type": "string",
+            "enum": [
+              "bars",
+              "radar"
+            ]
           },
           "ambientMusic": {
             "type": "boolean"
@@ -141057,6 +141078,13 @@
               },
               "taskKeyNames": {
                 "type": "boolean"
+              },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
               },
               "ambientMusic": {
                 "type": "boolean"
@@ -165245,6 +165273,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -165970,6 +165999,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -166915,6 +166945,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -201010,6 +201041,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -201735,6 +201767,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -202540,6 +202573,7 @@
                       "send-opens-conversation",
                       "fast-path-presses",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -203123,6 +203157,13 @@
               },
               "taskKeyNames": {
                 "type": "boolean"
+              },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
               },
               "ambientMusic": {
                 "type": "boolean"

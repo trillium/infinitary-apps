@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "长对话何时总结";
 "panelChangeTaskKeyNames" = "用项目名称书写任务键";
 "panelChangeTheme" = "主题";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "接收哪些更新";
 "panelChangeUpdateCheck" = "检查更新";
 "panelChangeUsageUnit" = "用量的计量方式";
@@ -5188,6 +5189,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "移除 %1$@";
 "settingsAppearanceThemeYours" = "你的";
 "settingsAppearanceThemeYoursNote" = "你自己的主题在每台电脑上都有。移除一个会从所有电脑上移除它，正在使用它的电脑会回到深色或浅色。";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "窗口底色";
 "settingsAppearanceWashDescription" = "主题颜色覆盖模糊背景的程度。默认为 40%%。";
 "settingsAppearanceWashValue" = "%1$@%% 不透明度";

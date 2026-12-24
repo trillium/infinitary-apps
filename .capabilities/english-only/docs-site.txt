@@ -13,6 +13,7 @@ iphone-and-ipad.md#read-a-card-aloud
 secrets.md#answer-a-crewmates-ask-with-a-file
 settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared
+settings.md#tradeoff-charts
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
 subscriptions-and-quota.md#keeping-a-model-to-simple-work

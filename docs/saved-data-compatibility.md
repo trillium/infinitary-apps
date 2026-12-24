@@ -654,6 +654,12 @@ Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-ke
 The appearance it hands a view carries `taskKeyNames` only for a view whose hello lists the `task-key-names` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 No stored key, event or reference changes.
 
+## Tradeoff charts
+
+Drawing a card's tradeoff tables as the plane and radar rather than bars (`docs/card-authoring.md`, "The tradeoff chart") is the `tradeoff-chart` settings row, written only while Radar is chosen, so a profile with nothing chosen needs no migration and an older build ignores the row and draws the plane and radar it always drew.
+The appearance it hands a view carries `tradeoffChart` only for a view whose hello lists the `tradeoff-chart` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+No card body or table changes: each reader draws the table it reads.
+
 ## Sizes below 100%
 
 Size's 80% and 90% (`docs/renderer.md`, "Whole-window size") live in the `smaller-size` settings row, written only while the size is below 100%, while the `appearance` row keeps 100%.

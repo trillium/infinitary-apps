@@ -138,6 +138,23 @@ describe("a look sent to a view that may not know the line height for hats", () 
   });
 });
 
+// FORK-1286's Tradeoff charts choice joins the look; an older Mac's view reads the look strictly,
+// so a view whose hello does not list `tradeoff-chart` is sent the look without it
+// (docs/saved-data-compatibility.md, "Tradeoff charts").
+describe("a look sent to a view that may not know how tradeoff charts are drawn", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["task-key-names"] };
+  const newer = { ...older, changes: ["task-key-names", "tradeoff-chart"] };
+  const look = { theme: "dark", size: 100, tradeoffChart: "radar" };
+
+  it("leaves the field out for an older view and keeps it for a view that lists the change", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
 it("answers and pushes an android phone as ios to a connected view that does not list android-system", async () => {
   const pixel: DeviceView = {
     id: "pixel",

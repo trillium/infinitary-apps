@@ -825,6 +825,7 @@ export class SettingsStore {
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
       ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
+      ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
         : {}),
@@ -869,7 +870,9 @@ export class SettingsStore {
    * `send-opens-conversation` and the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, and task keys as project names are
-   * `task-key-names`, kept only while on. A look saved paused, by this
+   * `task-key-names`, kept only while on, and drawing tradeoff tables as
+   * the plane and radar is `tradeoff-chart`, kept only while chosen, a row
+   * an older build never reads. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
    * styles and color themes are never saved here: they are the one list every
@@ -917,6 +920,7 @@ export class SettingsStore {
       cursorlessCardCursor,
       fastPathPresses,
       taskKeyNames,
+      tradeoffChart,
       usageWrapped,
       usageWrappedOpened,
       size: chosenSize,
@@ -973,6 +977,8 @@ export class SettingsStore {
     else this.remove("fast-path-presses");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
+    if (tradeoffChart === "radar") this.set("tradeoff-chart", "radar");
+    else this.remove("tradeoff-chart");
     if (colorTheme === undefined) this.remove("color-theme");
     else this.set("color-theme", { theme: colorTheme, base: look.theme });
     if (language === undefined) this.remove("language");

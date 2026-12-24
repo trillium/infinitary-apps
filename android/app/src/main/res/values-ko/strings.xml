@@ -3854,6 +3854,7 @@
     <string name="panelChangeSummaryPoint">긴 대화를 요약하는 시점</string>
     <string name="panelChangeTaskKeyNames">작업 키를 프로젝트 이름으로 표시</string>
     <string name="panelChangeTheme">테마</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">받을 업데이트</string>
     <string name="panelChangeUpdateCheck">업데이트 확인</string>
     <string name="panelChangeUsageUnit">사용량 단위</string>
@@ -5834,6 +5835,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">%1$s 삭제</string>
     <string name="settingsAppearanceThemeYours">내 테마</string>
     <string name="settingsAppearanceThemeYoursNote">내 테마는 모든 컴퓨터에 있습니다. 하나를 삭제하면 모든 컴퓨터에서 사라지고, 그 테마를 쓰던 컴퓨터는 다크 또는 라이트로 돌아갑니다.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">창 색조</string>
     <string name="settingsAppearanceWashDescription">흐린 배경 위에 테마 색을 얼마나 덮을지 정해요. 기본값은 40%%예요.</string>
     <string name="settingsAppearanceWashValue">불투명도 %1$s%%</string>

@@ -33,13 +33,20 @@ function elements(html: string, ...names: string[]) {
 }
 
 describe("figuresOf", () => {
-  it("draws a tradeoff table as the window's chart, captioned with its question, and no control", () => {
+  // FORK-1286: Listen draws the tradeoff chart as bars, as every reader without a window's look does.
+  it("draws a tradeoff table as bars at each option's levels, captioned with its question, and no control", () => {
     const figures = figuresOf(TRADEOFF, new Map());
     expect(figures.count).toBe(1);
-    const [chart] = elements(figures.html, "div").filter(
+    const charts = elements(figures.html, "div").filter(
       (one) => one.attribs["data-inf-tradeoff-chart"] !== undefined,
     );
-    expect(chart && elements(DomUtils.getOuterHTML(chart), "svg").length).toBeGreaterThan(0);
+    expect(charts.map((one) => one.attribs["data-inf-tradeoff-chart"])).toEqual(["bars"]);
+    const levels = elements(figures.html, "span").flatMap((one) =>
+      one.attribs["data-inf-tradeoff-bar"] === undefined
+        ? []
+        : [one.attribs["data-inf-tradeoff-bar"]],
+    );
+    expect(levels).toEqual(["low", "high", "high", "high", "high", "medium"]);
     expect(elements(figures.html, "figcaption").map((one) => DomUtils.textContent(one))).toEqual([
       QUESTION,
     ]);

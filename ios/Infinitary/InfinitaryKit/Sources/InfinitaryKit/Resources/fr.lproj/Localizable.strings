@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Quand les longues conversations sont résumées";
 "panelChangeTaskKeyNames" = "Écrire les clés de tâche avec le nom du projet";
 "panelChangeTheme" = "Thème";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Les mises à jour que vous recevez";
 "panelChangeUpdateCheck" = "Rechercher des mises à jour";
 "panelChangeUsageUnit" = "L’unité d’utilisation";
@@ -5188,6 +5189,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "Supprimer %1$@";
 "settingsAppearanceThemeYours" = "Les vôtres";
 "settingsAppearanceThemeYoursNote" = "Vos thèmes à vous sont sur tous vos ordinateurs. En supprimer un le supprime de tous, et un ordinateur qui le porte revient à Sombre ou Clair.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Voile de la fenêtre";
 "settingsAppearanceWashDescription" = "La part de la couleur du thème qui couvre l’arrière-plan flou. 40 %% est la valeur par défaut.";
 "settingsAppearanceWashValue" = "%1$@ %% d’opacité";

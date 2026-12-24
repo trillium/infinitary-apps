@@ -30,8 +30,10 @@ import {
   sideBySideValue,
   sizeValue,
   taskKeyNamesValue,
+  tradeoffChartValue,
   washValue,
 } from "./settingValues";
+import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
 
 /** What a crew labels change's Activity line says each choice shows. */
@@ -244,6 +246,20 @@ export const appearanceLines = {
     readValue: taskKeyNamesValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `task keys ${v.on ? "as project names" : "as short codes"}`,
+  },
+  "tradeoff-chart": {
+    fields: ["tradeoffChart"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ chart: tradeoffChartSchema }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "How this window draws a card's tradeoff tables, when asked: bars (the default) draws each option once, with a bar of three steps for each heading; radar draws two headings as a plane and three or more as a small radar for each option. It changes only how this window draws the chart: write tradeoff tables as before, and a phone or a shared page draws bars.",
+    toRequest: (v, current) => [{ ...(current as Appearance), tradeoffChart: v.chart }],
+    readValue: tradeoffChartValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `tradeoff charts drawn as ${v.chart === "radar" ? "the radar" : "bars"}`,
   },
   "crew-grouping": {
     fields: ["crewGrouping"],

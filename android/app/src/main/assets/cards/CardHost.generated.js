@@ -111734,6 +111734,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Theme`;
   }
+  function panelChangeTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ţŕáðéöƒƒ çĥáŕţš áŕé ðŕáŵñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How tradeoff charts are drawn‬`;
+    }
+    return `How tradeoff charts are drawn`;
+  }
   function panelChangeUpdateChannel() {
     switch (currentLanguage()) {
       case "ar":
@@ -147174,6 +147183,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.‬`;
     }
     return `Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.`;
+  }
+  function settingsAppearanceTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŕáðéöƒƒ çĥáŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Tradeoff charts‬`;
+    }
+    return `Tradeoff charts`;
+  }
+  function settingsAppearanceTradeoffChartBars() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓáŕš ~~]`;
+      case "ar-XB":
+        return `‮Bars‬`;
+    }
+    return `Bars`;
+  }
+  function settingsAppearanceTradeoffChartDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ á çáŕð ðŕáŵš ţĥé çĥáŕţ ţĥáţ çöɱþáŕéš á ǫûéšţîöñ'š öþţîöñš: á ƀáŕ ƒöŕ éáçĥ ǫûáļîţý, öŕ á þļáñé öŕ ŕáðáŕ šĥáþé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.‬`;
+    }
+    return `How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.`;
+  }
+  function settingsAppearanceTradeoffChartRadar() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáðáŕ ~~]`;
+      case "ar-XB":
+        return `‮Radar‬`;
+    }
+    return `Radar`;
   }
   function settingsAppearanceWash() {
     switch (currentLanguage()) {
@@ -284966,6 +285011,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeSummaryPoint,
     panelChangeTaskKeyNames,
     panelChangeTheme,
+    panelChangeTradeoffChart,
     panelChangeUpdateChannel,
     panelChangeUpdateCheck,
     panelChangeUsageUnit,
@@ -285910,6 +285956,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceThemeOwnRemoveNamed,
     settingsAppearanceThemeYours,
     settingsAppearanceThemeYoursNote,
+    settingsAppearanceTradeoffChart,
+    settingsAppearanceTradeoffChartBars,
+    settingsAppearanceTradeoffChartDescription,
+    settingsAppearanceTradeoffChartRadar,
     settingsAppearanceWash,
     settingsAppearanceWashDescription,
     settingsAppearanceWashValue,
@@ -292811,6 +292861,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeSummaryPoint": [],
     "panelChangeTaskKeyNames": [],
     "panelChangeTheme": [],
+    "panelChangeTradeoffChart": [],
     "panelChangeUpdateChannel": [],
     "panelChangeUpdateCheck": [],
     "panelChangeUsageUnit": [],
@@ -293755,6 +293806,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceThemeOwnRemoveNamed": ["name"],
     "settingsAppearanceThemeYours": [],
     "settingsAppearanceThemeYoursNote": [],
+    "settingsAppearanceTradeoffChart": [],
+    "settingsAppearanceTradeoffChartBars": [],
+    "settingsAppearanceTradeoffChartDescription": [],
+    "settingsAppearanceTradeoffChartRadar": [],
     "settingsAppearanceWash": [],
     "settingsAppearanceWashDescription": [],
     "settingsAppearanceWashValue": ["percent"],
@@ -308276,6 +308331,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "send-opens-conversation": true,
     "fast-path-presses": true,
     "task-key-names": true,
+    "tradeoff-chart": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
     "ambient-own-style": true,
@@ -312126,13 +312182,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
   }
   const CHARTED = " data-inf-tradeoff-charted";
-  function withTradeoffCharts(html) {
+  function withTradeoffCharts(html, draw) {
     const tables = tradeoffTables(html);
     if (tables.length === 0) return html;
     const edits = [];
     for (const table of tables) {
       const own2 = table.rows.every((row) => row.placed);
-      const chart = table.headings.length === 2 ? scatterChart(table, own2) : radarChart(table, own2);
+      const chart = draw ? draw(table, own2) : table.headings.length === 2 ? scatterChart(table, own2) : radarChart(table, own2);
       const written = html.slice(table.start, table.end);
       const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(cardTradeoffTable())}</summary>${written}</details>`;
       if (!own2) {
@@ -312162,6 +312218,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     for (const edit of edits) out = `${out.slice(0, edit.at)}${edit.put}${out.slice(edit.end)}`;
     return out;
   }
+  const barsChart = (table, own2) => {
+    const options = table.rows.map((row) => {
+      const bars = table.headings.map(
+        (heading, i) => `<div data-inf-tradeoff-bar-name>${escapeHtml(heading)}</div><span data-inf-tradeoff-bar="${row.levels[i] ?? "low"}"><i></i><i></i><i></i></span>`
+      );
+      return `<div${pickAttributes(row)}><p>${optionWords(row, own2)}</p><div data-inf-tradeoff-bars>${bars.join("")}</div></div>`;
+    });
+    return `<div data-inf-tradeoff-chart="bars" aria-hidden="true"><div data-inf-tradeoff-rows>${options.join("")}</div></div>`;
+  };
+  function withChosenTradeoffCharts(html, chart) {
+    return withTradeoffCharts(html, chart === "bars" ? barsChart : void 0);
+  }
+  const TRADEOFF_CHARTS = ["bars", "radar"];
+  _enum(TRADEOFF_CHARTS);
+  const DEFAULT_TRADEOFF_CHART = "bars";
   const WORDING_MARKS_MAX_PIECES = 600;
   const WORDING_MARKS_MIN_SHARED = 0.25;
   const SEGMENTER = new Intl.Segmenter("en", { granularity: "word" });
@@ -312336,7 +312407,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).join("");
     return linked2.split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replaceAll("\n", "<br>")}</p>`).join("");
   }
-  function cardBodyMarkup(body, marks = []) {
+  function cardBodyMarkup(body, marks = [], chart = DEFAULT_TRADEOFF_CHART) {
     const html = cardBodyHtml(body);
     if (html !== body) return { html, marked: false };
     const parts = cardNavigationParts(body);
@@ -312353,16 +312424,16 @@ ${FRAME_KEYBOARD_SCRIPT}
       marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
       if (changed) bars.push(n);
     }
-    if (bars.length === 0) return { html: drawnParts(marked), marked: false };
+    if (bars.length === 0) return { html: drawnParts(marked, chart), marked: false };
     const anchors = bars.map((n) => `[data-inf-changed="${n}"]{anchor-name:--fm-new-${n}}`).join("");
     const drawn = bars.map((n) => `<i data-inf-bar="" style="position-anchor:--fm-new-${n}"></i>`).join("");
     return {
-      html: `${drawnParts(marked)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
+      html: `${drawnParts(marked, chart)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
       marked: true
     };
   }
-  function drawnParts(html) {
-    return withWordings(withTradeoffCharts(withAppParts(html)));
+  function drawnParts(html, chart) {
+    return withWordings(withChosenTradeoffCharts(withAppParts(html), chart));
   }
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
 [data-in-place-reveal="drift"] {
@@ -312629,6 +312700,38 @@ a:hover {
 :root:lang(ar) body * {
   letter-spacing: 0;
 }
+`;
+  const TRADEOFF_BARS_STYLE = `
+  [data-inf-tradeoff-chart="bars"] { container-type: inline-size; }
+  [data-inf-tradeoff-rows] {
+    display: grid; row-gap: var(--space-2);
+    grid-template-columns: minmax(0, 5fr) max-content minmax(0, 4fr);
+  }
+  [data-inf-tradeoff-rows] > [data-inf-tradeoff-pick] {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+    column-gap: var(--space-3); row-gap: var(--space-1); align-items: center;
+    padding: var(--space-2) var(--space-3);
+  }
+  [data-inf-tradeoff-rows] p { grid-column: 1; margin: 0; }
+  [data-inf-tradeoff-bars] {
+    grid-column: 2 / -1; display: grid; grid-template-columns: subgrid;
+    column-gap: var(--space-3); row-gap: var(--space-1); align-items: center;
+  }
+  [data-inf-tradeoff-bar-name] {
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--fg-3);
+    white-space: nowrap;
+  }
+  [data-inf-tradeoff-bar] { display: flex; gap: 2px; height: 8px; }
+  [data-inf-tradeoff-bar] > i { flex: 1; border-radius: 2px; background: var(--line-1); }
+  [data-inf-tradeoff-bar] > i:first-child, [data-inf-tradeoff-bar="medium"] > i:nth-child(2),
+  [data-inf-tradeoff-bar="high"] > i { background: var(--fg-2); }
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar] > i:first-child,
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="medium"] > i:nth-child(2),
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="high"] > i { background: var(--accent); }
+  @container (max-width: 600px) {
+    [data-inf-tradeoff-rows] { grid-template-columns: max-content minmax(0, 1fr); }
+    [data-inf-tradeoff-rows] p, [data-inf-tradeoff-bars] { grid-column: 1 / -1; }
+  }
 `;
   const FONT_URL = /url\(\s*['"]?\.\.\/assets\/fonts\/([A-Za-z0-9._-]+)['"]?\s*\)/g;
   function frameFontFaces(css = fontsCss) {
@@ -313149,11 +313252,12 @@ a:hover {
   [data-inf-as-built] { margin-top: var(--space-1); margin-inline-end: var(--space-1); }
   /* The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"),
      drawn from the author's table marked data-inf-tradeoff: each option one
-     mark that a press picks, the question's own option picked with it. Two
-     headings are one plane, the first up and the second across; three or
-     more are a small radar on each option. Outward, up and right are always
-     more of a heading. The recommended option's mark takes the accent, and
-     the picked one its ring filled and an accent border. */
+     mark that a press picks, the question's own option picked with it. Bars
+     are the default (TRADEOFF_BARS_STYLE); under Radar two headings are one
+     plane, the first up and the second across, and three or more a small
+     radar on each option. Outward, up and right are always more of a
+     heading. The recommended option's mark takes the accent, and the picked
+     one its ring filled and an accent border. */
   [data-inf-tradeoff-chart] { margin: var(--space-2) 0; }
   /* A charted option shows once, on the chart: its label and control leave
      view but stay in the form, so the keyboard still reaches and picks it,
@@ -313307,7 +313411,8 @@ a:hover {
       effectsCss,
       revealsCss,
       frameFontFaces(),
-      FRAME_BASE_STYLE
+      FRAME_BASE_STYLE,
+      TRADEOFF_BARS_STYLE
     ].join("\n");
     return cached;
   }

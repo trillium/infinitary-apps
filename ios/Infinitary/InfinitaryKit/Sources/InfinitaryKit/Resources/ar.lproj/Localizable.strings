@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "متى تُلخَّص المحادثات الطويلة";
 "panelChangeTaskKeyNames" = "كتابة مفاتيح المهام باسم المشروع";
 "panelChangeTheme" = "السمة";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "التحديثات التي تصلك";
 "panelChangeUpdateCheck" = "التحقق من التحديثات";
 "panelChangeUsageUnit" = "طريقة احتساب الاستخدام";
@@ -5188,6 +5189,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "إزالة %1$@";
 "settingsAppearanceThemeYours" = "سماتك";
 "settingsAppearanceThemeYoursNote" = "سماتك الخاصة موجودة على كل حاسوب. إزالة إحداها تزيلها من جميعها، والحاسوب الذي يستخدمها يعود إلى داكنة أو فاتحة.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "تلوين النافذة";
 "settingsAppearanceWashDescription" = "مقدار ما يغطيه لون السمة من الخلفية المموّهة. القيمة الافتراضية 40%%.";
 "settingsAppearanceWashValue" = "عتامة %1$@%%";

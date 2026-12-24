@@ -15,6 +15,7 @@ import {
   FRAME_VOTE_AUTHOR_SCRIPT,
   FRAME_VOTE_AUTHOR_SHA256,
 } from "@shared/plugins/frameVoteScript";
+import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "@shared/tradeoffChartStyle";
 import { frameStylesheet } from "../plugins/frames/frameStylesheet";
 import { CARD_SIZES } from "./cardGeometry";
 
@@ -63,14 +64,18 @@ export function cardBodyMounts(body: string): boolean {
  * (`FRAME_TEMPLATE_MAX_BYTES`). That body rides srcdoc instead, which has no
  * limit and whose policy runs none of its scripts: its words, tables,
  * pictures and still drawings open, under one line saying its drawings are
- * off. `marks` are the change bars the served markup carries.
+ * off. `marks` are the change bars the served markup carries, and `chart`
+ * how its tradeoff tables are drawn.
  */
 export function cardBodyVehicle(
   body: string,
   marks: readonly number[] = [],
+  chart: TradeoffChart = DEFAULT_TRADEOFF_CHART,
 ): "srcdoc" | "mount" | "words" {
   if (!cardBodyMounts(body)) return "srcdoc";
-  return cardBodyMarkup(body, marks).html.length > FRAME_TEMPLATE_MAX_BYTES ? "words" : "mount";
+  return cardBodyMarkup(body, marks, chart).html.length > FRAME_TEMPLATE_MAX_BYTES
+    ? "words"
+    : "mount";
 }
 
 /**
@@ -87,6 +92,7 @@ export function buildPrototypeSrcdoc(
   marks: readonly number[] = [],
   fontStyle = "",
   votes = false,
+  chart: TradeoffChart = DEFAULT_TRADEOFF_CHART,
 ): string {
   return buildFrameDocument({
     // A shared card also runs the author's vote drawing, the app's own pinned script (docs/card-links.md).
@@ -95,7 +101,7 @@ export function buildPrototypeSrcdoc(
     theme,
     // The window's chosen fonts and color theme, after the tokens they set (docs/fonts.md, docs/themes.md).
     style: fontStyle ? `${cardStylesheet()}\n${fontStyle}` : cardStylesheet(),
-    html: cardBodyMarkup(body, marks).html,
+    html: cardBodyMarkup(body, marks, chart).html,
     // Its animations wait until the card is shown, as a scripted page's do.
     held: true,
   });

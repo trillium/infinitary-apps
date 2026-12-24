@@ -4238,6 +4238,7 @@
     <string name="panelChangeSummaryPoint">Когда длинные разговоры сжимаются в сводку</string>
     <string name="panelChangeTaskKeyNames">Писать ключи задач с названием проекта</string>
     <string name="panelChangeTheme">Тема</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Какие обновления вы получаете</string>
     <string name="panelChangeUpdateCheck">Проверить наличие обновлений</string>
     <string name="panelChangeUsageUnit">Как считается использование</string>
@@ -6473,6 +6474,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Удалить тему %1$s</string>
     <string name="settingsAppearanceThemeYours">Ваши</string>
     <string name="settingsAppearanceThemeYoursNote">Ваши собственные темы есть на каждом компьютере. Удалённая тема исчезает со всех, а компьютер, где она выбрана, возвращается к тёмной или светлой.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Тонировка окна</string>
     <string name="settingsAppearanceWashDescription">Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.</string>
     <string name="settingsAppearanceWashValue">Непрозрачность %1$s %%</string>

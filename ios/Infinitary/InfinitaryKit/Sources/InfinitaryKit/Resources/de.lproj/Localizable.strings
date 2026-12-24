@@ -3463,6 +3463,7 @@
 "panelChangeSummaryPoint" = "Wann lange Unterhaltungen zusammengefasst werden";
 "panelChangeTaskKeyNames" = "Aufgabenschlüssel mit dem Namen des Projekts schreiben";
 "panelChangeTheme" = "Design";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Welche Updates du bekommst";
 "panelChangeUpdateCheck" = "Nach Updates suchen";
 "panelChangeUsageUnit" = "Wie die Nutzung gezählt wird";
@@ -5188,6 +5189,10 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "%1$@ entfernen";
 "settingsAppearanceThemeYours" = "Deine";
 "settingsAppearanceThemeYoursNote" = "Deine eigenen Designs gibt es auf jedem Computer. Wenn du eines entfernst, verschwindet es von allen, und ein Computer, der es trägt, kehrt zu Dunkel oder Hell zurück.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Fenstertönung";
 "settingsAppearanceWashDescription" = "Wie stark die Designfarbe den unscharfen Hintergrund überdeckt. 40 %% ist der Standard.";
 "settingsAppearanceWashValue" = "%1$@ %% Deckkraft";

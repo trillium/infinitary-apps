@@ -4494,6 +4494,7 @@
     <string name="panelChangeSummaryPoint">متى تُلخَّص المحادثات الطويلة</string>
     <string name="panelChangeTaskKeyNames">كتابة مفاتيح المهام باسم المشروع</string>
     <string name="panelChangeTheme">السمة</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">التحديثات التي تصلك</string>
     <string name="panelChangeUpdateCheck">التحقق من التحديثات</string>
     <string name="panelChangeUsageUnit">طريقة احتساب الاستخدام</string>
@@ -6899,6 +6900,10 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">إزالة %1$s</string>
     <string name="settingsAppearanceThemeYours">سماتك</string>
     <string name="settingsAppearanceThemeYoursNote">سماتك الخاصة موجودة على كل حاسوب. إزالة إحداها تزيلها من جميعها، والحاسوب الذي يستخدمها يعود إلى داكنة أو فاتحة.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">تلوين النافذة</string>
     <string name="settingsAppearanceWashDescription">مقدار ما يغطيه لون السمة من الخلفية المموّهة. القيمة الافتراضية 40%%.</string>
     <string name="settingsAppearanceWashValue">عتامة %1$s%%</string>

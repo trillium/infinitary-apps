@@ -250,4 +250,23 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // FORK-1286, the captain's "swap the visualization of this type of thing and have like
+  // different ones ... as like appearance options": the first mate reads a fresh home's tradeoff
+  // charts as bars and switches them to the radar and back as Settings' choice does.
+  it("reads tradeoff charts drawn as bars, and switches them to the radar and back as its Settings choice does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "tradeoff-chart",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ chart: "bars" });
+    const radar = await asked("tradeoff-chart", { chart: "radar" });
+    expect(await appearance()).toEqual({ ...was, tradeoffChart: "radar" });
+    expect(radar.lines).toEqual(["tradeoff charts drawn as the radar"]);
+    expect(await line()).toEqual({ chart: "radar" });
+    const bars = await asked("tradeoff-chart", { chart: "bars" });
+    expect(await appearance()).toEqual(was);
+    expect(bars.lines).toEqual(["tradeoff charts drawn as bars"]);
+  });
 });

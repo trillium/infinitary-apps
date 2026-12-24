@@ -1,6 +1,6 @@
 import { customHomeDefinition } from "@shared/customApiFile";
 import { said, saidLine } from "@shared/i18n/said";
-import { remoteAllowed } from "@shared/remoteAccess";
+import { NETWORK_KINDS, remoteAllowed, someRemoteAllowed } from "@shared/remoteAccess";
 import type { UnaskedStop } from "@shared/unaskedStop";
 import { askedFromAView, askingViewHas } from "./askedFromAView";
 import { startConnectorBindings } from "./connector/fork_startBindings";
@@ -41,6 +41,7 @@ import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { scheduleTaskEventSets } from "./storage/taskEventSets";
 import { scheduleTaskSearchIndex } from "./storage/taskSearchIndex";
+import { startListenerSender } from "./toolActivity/listenerSender";
 import { startToolActivity } from "./toolActivity/toolActivity";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
@@ -335,6 +336,9 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   });
   // Each tool call and command shows on the live feed while its setting is on (docs/tool-activity.md).
   const stopToolActivity = startToolActivity(services);
+  const stopToolListener = startListenerSender({
+    allowed: () => someRemoteAllowed(services.policy.current().effective, NETWORK_KINDS),
+  });
   const answer = createCoreDispatcher({
     services,
     host,
@@ -514,6 +518,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       standbys?.dispose();
       stopAppPanels();
       stopToolActivity();
+      stopToolListener();
       services.jobs.disposeAll();
       services.ticker.stop();
       services.corrections?.stop();

@@ -1,0 +1,191 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { createServer, type IncomingMessage, type Server } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { startListenerSender } from "./listenerSender";
+import { recordToolActivity, setToolActivity } from "./toolActivity";
+
+// SIDE-3's fork-tool-calls-to-listener part: each recorded call reaches the
+// listener as an infinitary.tool.call OTLP log record, keys hidden.
+
+const TOKEN = "listener-test-token-0123456789abcdef";
+type Hit = { auth: string | undefined; url: string | undefined; body: unknown };
+
+let server: Server;
+let url: string;
+let hits: Hit[];
+let status: number;
+let dir: string;
+let tokenFile: string;
+let stop: () => void;
+
+beforeEach(async () => {
+  hits = [];
+  status = 200;
+  dir = mkdtempSync(join(tmpdir(), "listener-"));
+  tokenFile = join(dir, "sender.token");
+  writeFileSync(tokenFile, `${TOKEN}\n`, { mode: 0o600 });
+  server = createServer((req: IncomingMessage, res) => {
+    let raw = "";
+    req.on("data", (chunk) => {
+      raw += chunk;
+    });
+    req.on("end", () => {
+      hits.push({ auth: req.headers.authorization, url: req.url, body: JSON.parse(raw) });
+      res.statusCode = status;
+      res.end("{}");
+    });
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const address = server.address();
+  url = `http://127.0.0.1:${typeof address === "object" && address ? address.port : 0}/v1/logs`;
+  setToolActivity(true);
+});
+
+afterEach(async () => {
+  stop?.();
+  setToolActivity(false);
+  await new Promise((done) => server.close(done));
+  rmSync(dir, { recursive: true, force: true });
+});
+
+function start(overrides: Partial<Parameters<typeof startListenerSender>[0]> = {}) {
+  stop = startListenerSender({
+    allowed: () => true,
+    url,
+    tokenFile,
+    computer: "mini1",
+    batchMs: 10,
+    retryMs: [20],
+    ...overrides,
+  });
+}
+
+function call(over: Partial<Parameters<typeof recordToolActivity>[0]> = {}) {
+  recordToolActivity({
+    kind: "command",
+    tool: "infinitary-axi",
+    ran: "infinitary-axi tasks --limit 3",
+    caller: "FORK-1171",
+    started: Date.now() - 40,
+    ok: true,
+    returned: "3 tasks",
+    ...over,
+  });
+}
+
+async function until(done: () => boolean) {
+  for (let i = 0; i < 200 && !done(); i++) await new Promise((r) => setTimeout(r, 10));
+}
+
+type LogBody = {
+  resourceLogs: {
+    scopeLogs: {
+      logRecords: {
+        body: { stringValue: string };
+        attributes: { key: string; value: Record<string, string> }[];
+      }[];
+    }[];
+  }[];
+};
+function attributesOf(hit: Hit): Record<string, string> {
+  const record = (hit.body as LogBody).resourceLogs[0].scopeLogs[0].logRecords[0];
+  return Object.fromEntries(
+    record.attributes.map((a) => [a.key, Object.values(a.value)[0] as string]),
+  );
+}
+
+describe("the listener sender", () => {
+  it("sends a recorded call as an infinitary.tool.call log record with the bearer token", async () => {
+    start();
+    call();
+    await until(() => hits.length > 0);
+    expect(hits).toHaveLength(1);
+    expect(hits[0].auth).toBe(`Bearer ${TOKEN}`);
+    expect(hits[0].url).toBe("/v1/logs");
+    const body = hits[0].body as LogBody;
+    expect(body.resourceLogs[0].scopeLogs[0].logRecords[0].body.stringValue).toBe(
+      "infinitary.tool.call",
+    );
+    expect(attributesOf(hits[0])).toMatchObject({
+      "event.name": "infinitary.tool.call",
+      "host.name": "mini1",
+      "infinitary.caller": "FORK-1171",
+      tool_name: "infinitary-axi",
+      "process.command_line": "infinitary-axi tasks --limit 3",
+      success: "true",
+      "infinitary.tool.returned": "3 tasks",
+    });
+  });
+
+  it("sends a failed call with success false", async () => {
+    start();
+    call({ ok: false, returned: "exit 2\nno such task" });
+    await until(() => hits.length > 0);
+    expect(attributesOf(hits[0])).toMatchObject({
+      success: "false",
+      "infinitary.tool.returned": "exit 2\nno such task",
+    });
+  });
+
+  it("hides keys in what leaves", async () => {
+    start();
+    const key = "sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123456789ABCDEF";
+    call({
+      ran: `curl -H "Authorization: Bearer ${key}" https://x.test`,
+      args: { token: key },
+      returned: `Authorization: Bearer ${key}`,
+    });
+    await until(() => hits.length > 0);
+    const sent = JSON.stringify(hits[0].body);
+    expect(sent).not.toContain(key);
+    expect(sent).not.toContain(TOKEN);
+  });
+
+  it("keeps the call's answer and tries again when the listener refuses", async () => {
+    status = 401;
+    start();
+    call();
+    await until(() => hits.length >= 1);
+    status = 200;
+    await until(() => hits.length >= 2);
+    expect(hits.length).toBeGreaterThanOrEqual(2);
+    expect(hits.at(-1)?.auth).toBe(`Bearer ${TOKEN}`);
+  });
+
+  it("holds no more than the newest 200 calls for a listener that is away", async () => {
+    status = 503;
+    start({ retryMs: [60] });
+    for (let i = 0; i < 260; i++) call({ returned: `call ${i}` });
+    await until(() => hits.length >= 1);
+    status = 200;
+    await until(() => hits.some((h) => JSON.stringify(h.body).includes("call 259")));
+    const sent = JSON.stringify(hits.slice(1).map((h) => h.body));
+    expect(sent).not.toContain('"call 0"');
+  });
+
+  it("sends nothing without a token file", async () => {
+    rmSync(tokenFile);
+    start();
+    call();
+    await new Promise((r) => setTimeout(r, 150));
+    expect(hits).toHaveLength(0);
+  });
+
+  it("sends nothing where the organization allows no network", async () => {
+    start({ allowed: () => false });
+    call();
+    await new Promise((r) => setTimeout(r, 150));
+    expect(hits).toHaveLength(0);
+  });
+
+  it("sends nothing once the tool-activity setting is off", async () => {
+    start({ batchMs: 80 });
+    call();
+    setToolActivity(false);
+    call();
+    await new Promise((r) => setTimeout(r, 250));
+    expect(hits).toHaveLength(0);
+  });
+});

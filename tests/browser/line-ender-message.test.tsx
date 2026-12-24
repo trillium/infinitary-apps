@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { fakeBridge } from "./bridge";
 import { freshHome, subscribed } from "./freshHome";
@@ -65,6 +65,41 @@ test("a message ending in a line ender is tinted, then sends without the word; a
   await userEvent.keyboard(".");
   expect(waiting()).toBe(false);
   expect(field().value).toBe("keep this gravely.");
+  await clear();
+
+  // Section: undo and redo show an earlier draft that ends in the word, which starts nothing.
+  await type("roll it back bravely");
+  await userEvent.keyboard("{ArrowLeft}{ArrowRight} later");
+  await userEvent.keyboard("{Meta>}z{/Meta}");
+  await expect.poll(() => field().value).toBe("roll it back bravely");
+  expect(waiting()).toBe(false);
+  await userEvent.keyboard("{Meta>}{Shift>}z{/Shift}{/Meta}");
+  await expect.poll(() => field().value).toBe("roll it back bravely later");
+  await userEvent.keyboard("{Meta>}z{/Meta}");
+  await expect.poll(() => field().value).toBe("roll it back bravely");
+  expect(waiting()).toBe(false);
+  await clear();
+
+  // Section: an input method's text starts nothing until it is composed.
+  const setValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+  field().dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+  setValue?.call(field(), "ship it bravely");
+  field().dispatchEvent(new InputEvent("input", { bubbles: true, isComposing: true }));
+  await expect.poll(() => field().value).toBe("ship it bravely");
+  expect(waiting()).toBe(false);
+  field().dispatchEvent(new CompositionEvent("compositionend", { bubbles: true }));
+  expect(waiting()).toBe(true);
+  await clear();
+
+  // Section: words from the built-in dictation start the wait; only the microphone is stood in for.
+  const { voiceController } = await import("../../src/renderer/src/voice/voiceController");
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  const heard = vi.spyOn(voiceController, "finish").mockResolvedValue("spoken aloud bravely");
+  useShellStore.setState({ recording: true, voiceField: null });
+  useShellStore.getState().acceptRecording();
+  await expect.poll(() => field().value).toBe("spoken aloud bravely");
+  await expect.poll(waiting).toBe(true);
+  heard.mockRestore();
   await clear();
 
   // Section: the word alone clears the box and sends nothing.

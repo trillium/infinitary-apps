@@ -119,8 +119,7 @@ export type ComposerSlice = {
   attachImages: (items: ImageAttachment[]) => void;
   removeAttachment: (id: string) => void;
   clearAttachments: () => void;
-  /** Holds a long paste as a chip (`shouldChip`). */
-  /** False when the chip was refused. */
+  /** Holds a long paste as a chip (`shouldChip`). False when the chip was refused. */
   attachPastedText: (text: string, name?: string) => boolean;
   removePaste: (id: string) => void;
   /** Takes non-text / >5 MB files that fit `MESSAGE_FILES_MAX_BYTES`; returns any that did not fit. */

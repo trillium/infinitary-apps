@@ -284,7 +284,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A view whose home does not list the change takes no message in parts, so the main message box keeps such a message whole and says it is too long for the other computer at once (`too-large-for-home`), and says the same when the link refuses one it measured as fitting (`FRAME_REFUSAL`).
   Every text paste over 20 lines or 2,000 characters becomes a file chip (`file · N lines · N KB`), not inline text.
   Short pastes remain inline with normalized line endings.
-- Files hold the exact clipboard text, including line endings, in memory until send.
+- Files hold the exact clipboard text, including line endings, in memory until send; only a closing line ender is taken out ("Line enders").
   Up to four files, 5 MB UTF-8 each; refusals are spoken beside the field without changing held files.
   A chip shows no path and cannot put text back inline.
   Its icon and words are one button that opens its whole text read-only over the window ("Text waiting to be sent" under "Files").
@@ -521,10 +521,10 @@ A card body's fields, a picture's notes and command search never do.
   The box is tinted for one second, then the word goes and the rest is sent exactly as Enter would send it.
   The tint adds no words and moves nothing, and focus stays in the field.
 - **What starts it.**
-  Only an edit made in that box, typed, pasted or dictated, at the end of its draft.
+  Only an edit made in that box, typed, pasted, dictated or deleted back to the word, at the end of its draft.
   A restored, recalled or synced draft, undo and redo, an input method's composition, a recording and a send under way start nothing, and neither does text inside an open code block.
 - **What ends it.**
-  Any further edit, or Escape.
+  Any further edit, Escape, or the message passing between the window and the card layer.
   After Escape the same word in the same place does not start another wait.
   Enter during the wait sends at once.
 - **The word alone.**

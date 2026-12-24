@@ -395,9 +395,9 @@ export const pushContract = {
   "inf:settings:dictation": { payload: dictationSettingsSchema, surface: "core" },
   // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
-  // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
   "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
+  // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },

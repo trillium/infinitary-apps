@@ -54,7 +54,7 @@ export type LineEnderMatch = {
 
 /**
  * Drops the joiner left in front of the word ("status, " becomes "status.")
- * and the space, as SayType's LineEnder does. Line breaks inside stay.
+ * and the space. Line breaks inside stay.
  */
 function tidy(text: string): string {
   const trimmed = text.trimEnd();

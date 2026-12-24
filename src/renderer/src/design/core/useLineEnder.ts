@@ -20,6 +20,16 @@ export type LineEnderBox = {
   write: (field: HTMLTextAreaElement, text: string) => void;
 };
 
+const boxes = new Set<() => void>();
+
+/**
+ * Ends every box's wait, for a message about to be held in another place too:
+ * sent from both, it would arrive twice.
+ */
+export function endLineEnderWaits(): void {
+  for (const cancel of boxes) cancel();
+}
+
 /** The wait in progress: the text that must still stand when it ends. */
 type Armed = {
   value: string;
@@ -164,7 +174,13 @@ export function useLineEnder(box: LineEnderBox) {
   useEffect(() => {
     controls.cancel();
   }, [box.draftKey, box.blocked, settings, controls]);
-  useEffect(() => () => controls.cancel(), [controls]);
+  useEffect(() => {
+    boxes.add(controls.cancel);
+    return () => {
+      boxes.delete(controls.cancel);
+      controls.cancel();
+    };
+  }, [controls]);
 
   // Sends once the host has drawn the text without the word, so a send that
   // reads what was drawn takes the new text.

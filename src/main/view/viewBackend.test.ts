@@ -363,9 +363,9 @@ it("sends the word separators' requests only to a first mate there that lists cu
   await expect(view.dispatch("inf:settings:cursorless-engine:get", [])).resolves.toEqual(
     separators,
   );
-  await expect(
-    view.dispatch("inf:settings:cursorless-engine:set", [separators]),
-  ).resolves.toEqual(separators);
+  await expect(view.dispatch("inf:settings:cursorless-engine:set", [separators])).resolves.toEqual(
+    separators,
+  );
   expect(invoke.mock.calls).toEqual([
     ["inf:settings:cursorless-engine:get", []],
     ["inf:settings:cursorless-engine:set", [separators]],

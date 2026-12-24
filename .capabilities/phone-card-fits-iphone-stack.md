@@ -1,7 +1,7 @@
 # A phone card draws within an iPhone's main-thread stack
 
 - Status: kept (compared with upstream main 8bc38014d and release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `39af6045b`
 - Upstream change: none
 - Present in the tree: `ios/Infinitary/InfinitaryApp/PhoneCards.swift` `ios/Infinitary/InfinitaryTests/PhoneCardStackTests.swift` `release-notes/changes/phone-card-fits-iphone-stack.json`
 

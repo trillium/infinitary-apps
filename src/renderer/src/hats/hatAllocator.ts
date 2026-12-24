@@ -525,10 +525,15 @@ export function allocateOver(
   const visible = windowIde.visibleTextEditors.filter(
     (editor) => !(editor instanceof BoxEditor && editor.hidden),
   );
-  const old = movedWithLines(movedByEdit(previous, editors.boxes), [
-    ...(editors.page ? [editors.page] : []),
-    ...(editors.code ?? []),
-  ]);
+  // The old hats' offsets count the names of empty boxes as the allocator read them, so they move with the names shown.
+  const windowTexts = [...(editors.page ? [editors.page] : []), ...(editors.code ?? [])];
+  for (const editor of windowTexts) editor.expose(true);
+  let old: readonly TokenHat[];
+  try {
+    old = movedWithLines(movedByEdit(previous, editors.boxes), windowTexts);
+  } finally {
+    for (const editor of windowTexts) editor.expose(false);
+  }
   // The words that name empty boxes are tokens only while the engine allocates over them.
   exposeNames(editors, true);
   try {

@@ -250,3 +250,30 @@ test("take round in a message box reads what was typed since the last command", 
   await take(ITEM, hatOn("four"));
   expect(taken()).toBe("four");
 });
+
+/** Intent (the review of FORK-928): the hint of an empty box in a card is never text, so the pair and the item below it are found where the card's words are, not nine characters early. */
+test.each([
+  ["round", pair("parentheses"), "(today or Monday)"],
+  ["item", ITEM, "today or Monday"],
+])(
+  "take %s below a card's empty box with a hint asks the card for the words it names",
+  async (_name, scope, word) => {
+    await withCardLines(
+      `<p>Window words here.</p>`,
+      (own, card) => [
+        ...own,
+        {
+          ...card("Your name"),
+          empty: { kind: "hint", secret: false, width: 100, height: 16, fontFamily: "sans-serif" },
+        } as HatLine,
+        card("Please ship it (today or Monday) now"),
+      ],
+      async (hat, asked) => {
+        await take(scope, hat("today"));
+        expect(asked.map(({ act, line, word }) => ({ act, line, word }))).toEqual([
+          { act: "take", line: 4, word },
+        ]);
+      },
+    );
+  },
+);

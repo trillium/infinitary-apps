@@ -165,7 +165,9 @@ export const FRAME_HATS_SCRIPT = `
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    mirror.style.position = "fixed"; mirror.style.left = (rect.left - field.scrollLeft) + "px"; mirror.style.top = (rect.top - field.scrollTop) + "px";
+    mirror.style.position = "fixed"; // A hint is drawn unscrolled, even in a secret box whose hidden value is scrolled.
+    var scrolled = typeof words !== "string";
+    mirror.style.left = (rect.left - (scrolled ? field.scrollLeft : 0)) + "px"; mirror.style.top = (rect.top - (scrolled ? field.scrollTop : 0)) + "px";
     mirror.style.boxSizing = "border-box"; mirror.style.width = (field.clientWidth + (Number.isFinite(borders) ? borders : 0)) + "px";
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
@@ -540,6 +542,13 @@ export const FRAME_HATS_SCRIPT = `
       if (!text || text.length > ${FRAME_HATS_EDIT_MAX} || box.readOnly || box.disabled || hatsIsSecret(box)) { reply("locked"); return; }
       if (box.value) { reply("moved"); return; }
       hatsEdit(box, 0, 0, text);
+      reply("done");
+      return;
+    }
+    if (data.act === "fold") {
+      var section = box.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
       reply("done");
       return;
     }

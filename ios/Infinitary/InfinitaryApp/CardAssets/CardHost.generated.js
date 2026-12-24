@@ -302613,7 +302613,9 @@ ${FRAME_TAG_SCRIPT}
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    mirror.style.position = "fixed"; mirror.style.left = (rect.left - field.scrollLeft) + "px"; mirror.style.top = (rect.top - field.scrollTop) + "px";
+    mirror.style.position = "fixed"; // A hint is drawn unscrolled, even in a secret box whose hidden value is scrolled.
+    var scrolled = typeof words !== "string";
+    mirror.style.left = (rect.left - (scrolled ? field.scrollLeft : 0)) + "px"; mirror.style.top = (rect.top - (scrolled ? field.scrollTop : 0)) + "px";
     mirror.style.boxSizing = "border-box"; mirror.style.width = (field.clientWidth + (Number.isFinite(borders) ? borders : 0)) + "px";
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
@@ -302988,6 +302990,13 @@ ${FRAME_TAG_SCRIPT}
       if (!text || text.length > ${FRAME_HATS_EDIT_MAX} || box.readOnly || box.disabled || hatsIsSecret(box)) { reply("locked"); return; }
       if (box.value) { reply("moved"); return; }
       hatsEdit(box, 0, 0, text);
+      reply("done");
+      return;
+    }
+    if (data.act === "fold") {
+      var section = box.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
       reply("done");
       return;
     }
@@ -305828,7 +305837,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-OXi6X0DnW+vsVIfqIZCesyaWM8SzQB+KPzBtwd9vB+g=";
+  const FRAME_BRIDGE_SHA256 = "sha256-AL0pCcIJ+p5nj6Ty6rkRz16RIa49DaTBiSNulpDbtP4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;

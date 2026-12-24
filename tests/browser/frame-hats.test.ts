@@ -876,3 +876,46 @@ test("a disabled empty box wears no hat, as it cannot take the caret", async () 
   const lines = (await read(host, 1, "name")) as EmptyLine[];
   expect(lines.filter((line) => line.empty).map((line) => line.text)).toEqual(["Here"]);
 });
+
+/** Intent (the review of FORK-928): fold and unfold on a card's empty box fold the section the box sits in, and a box in no section says so. */
+test("fold on an empty box closes and opens the details section around it", async () => {
+  const host = await mounted(
+    `<details id="part" open><summary>Part</summary><input id="in" type="text" placeholder="Search the notes" value=""></details>` +
+      `<input id="out" type="text" placeholder="Search elsewhere" value="">`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const inside = lines.findIndex((line) => line.text === "Search the notes");
+  const outside = lines.findIndex((line) => line.text === "Search elsewhere");
+  const open = () =>
+    inFrame(() => (document.getElementById("part") as HTMLDetailsElement).open, null);
+  expect(
+    await act(host, 1, { act: "fold", line: inside, from: 0, to: 0, word: "", open: false }),
+  ).toBe("done");
+  expect(await open()).toBe(false);
+  expect(
+    await act(host, 1, { act: "fold", line: inside, from: 0, to: 0, word: "", open: true }),
+  ).toBe("done");
+  expect(await open()).toBe(true);
+  expect(await act(host, 1, { act: "fold", line: outside, from: 0, to: 0, word: "" })).toBe("none");
+});
+
+/** Intent (the review of FORK-928): a secret box's hat stays where its hint is drawn while its hidden value is scrolled. */
+test("a secret box's hat does not move with its hidden value's scroll", async () => {
+  const host = await mounted(
+    `<input id="long" type="password" placeholder="Passphrase" style="font:16px monospace;width:120px" value="${"x".repeat(120)}">`,
+    "",
+  );
+  const before = (await read(host, 1, "name")) as EmptyLine[];
+  const scrolled = await inFrame(() => {
+    const box = document.getElementById("long") as HTMLInputElement;
+    box.scrollLeft = 200;
+    return box.scrollLeft;
+  }, null);
+  expect(scrolled).toBeGreaterThan(0);
+  const after = (await read(host, 2, "name")) as EmptyLine[];
+  const place = (lines: EmptyLine[]) =>
+    lines.filter((line) => line.secret).map(({ left, top }) => [left, top]);
+  expect(place(before)).toHaveLength(1);
+  expect(place(after)).toEqual(place(before));
+});

@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
+import { panelBody } from "./frames";
 import { launchApp } from "./launch";
 import { panelHeaderButton, shownPanelCard, shownPanelCardBody } from "./panelCards";
 import { MAC_ONLY_TAG } from "./tags";
@@ -22,7 +23,8 @@ import { commandSearch, pressWindowKey, runFromSearch } from "./windowKeys";
  * - Data: a fresh home with Cursorless on (the launcher's `hats: true`); the
  *   Cheatsheet panel switch is on by default.
  * - Completion signal: the shown card is the panel's `cheatsheet` card and its page
- *   holds the Actions section.
+ *   holds the Actions section; after each switch round trip, the panel's own page on
+ *   the rail shows its Find field and its Actions list.
  * - Platform prerequisites: none beyond the hermetic launcher.
  * - Shared resources: its own userData and a scratch command-server folder.
  */
@@ -182,8 +184,12 @@ test("turning the Cheatsheet panel switch off and on puts the panel back on its 
         await expect(row.getByRole("switch")).toBeChecked();
         await pressWindowKey(app, "Escape");
         await expect(row).toHaveCount(0);
-        // The goal's bound: on its rail within two seconds of leaving Settings.
+        // The goal's bound: on its rail within two seconds of leaving Settings, its own
+        // page drawn, since the rail places it before that page speaks.
         await expect(section).toBeVisible({ timeout: 2_000 });
+        const body = panelBody(page, PANEL);
+        await expect(body.getByRole("searchbox")).toBeVisible({ timeout: 2_000 });
+        await expect(body.getByRole("heading", { name: "Actions", exact: true })).toBeVisible();
       });
     }
   });

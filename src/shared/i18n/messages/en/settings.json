@@ -1480,6 +1480,8 @@
   "settingsKeyboardAddBeside": "Add beside the others",
   "settingsKeyboardAnywhere": "Anywhere",
   "settingsKeyboardCancel": "Cancel",
+  "settingsKeyboardCardButtonWords": "Say card buttons",
+  "settingsKeyboardCardButtonWordsDescription": "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.",
   "settingsKeyboardCardOverlay": "Show cards over other apps",
   "settingsKeyboardCardOverlayArm": "Cards over other apps do not work on a Windows PC on Arm yet, so this switch stays off.",
   "settingsKeyboardCardOverlayChange": "Change key",

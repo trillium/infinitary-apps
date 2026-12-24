@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "Ajouter à côté des autres";
 "settingsKeyboardAnywhere" = "Partout";
 "settingsKeyboardCancel" = "Annuler";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "Afficher les cartes par-dessus les autres apps";
 "settingsKeyboardCardOverlayArm" = "Les cartes par-dessus les autres apps ne fonctionnent pas encore sur un PC Windows Arm, cet interrupteur reste donc désactivé.";
 "settingsKeyboardCardOverlayChange" = "Changer de raccourci";
@@ -8854,6 +8856,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary a mis plus de cinq minutes à se fermer ; la mise à jour s’est donc arrêtée et rien n’a été installé.";
 "viewBrowserAddressUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant de saisir une adresse ici.";
 "viewBrowserHttpUpdateThere" = "Mettez Infinitary à jour sur %1$@ avant d’ouvrir un site en http ici.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Cet ordinateur peut de nouveau contrôler votre second sur %1$@.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

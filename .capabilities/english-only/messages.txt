@@ -564,6 +564,8 @@ settingsGeneralWordsAct
 settingsGeneralWordsActDescription
 settingsIntegrationsCommandCrew
 settingsIntegrationsCommandCrewNote
+settingsKeyboardCardButtonWords
+settingsKeyboardCardButtonWordsDescription
 settingsKeyboardCursorless
 settingsKeyboardCursorlessCardCursor
 settingsKeyboardCursorlessCardCursorDescription
@@ -792,6 +794,7 @@ uiSnoozeTomorrow
 uiSnoozeTonight
 uiTaskFactsModelSkipped
 updateOffByBuild
+viewCardButtonWordsUpdateThere
 viewCheatsheetUpdateThere
 viewCursorlessEngineUpdateThere
 viewHatsUpdateThere

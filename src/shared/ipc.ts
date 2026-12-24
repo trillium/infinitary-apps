@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
@@ -406,6 +407,8 @@ export const pushContract = {
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
+  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
+  "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

@@ -6417,6 +6417,8 @@
 "settingsKeyboardAddBeside" = "加在其他按鍵旁";
 "settingsKeyboardAnywhere" = "任何地方";
 "settingsKeyboardCancel" = "取消";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "在其他 App 上方顯示卡片";
 "settingsKeyboardCardOverlayArm" = "在其他 App 上方顯示卡片暫不支援 Arm 版 Windows 電腦，所以此開關保持關閉。";
 "settingsKeyboardCardOverlayChange" = "更改按鍵";
@@ -8854,6 +8856,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary 關閉花了超過五分鐘，因此更新已停止，未安裝任何內容。";
 "viewBrowserAddressUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在這裡輸入位址。";
 "viewBrowserHttpUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在這裡透過 http 開啟網站。";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "這部電腦又可以控制 %1$@ 上的大副了。";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

@@ -423,6 +423,8 @@ describe("ipc contract", () => {
       "inf:keyboard:run-answer",
       "inf:keyboard:save",
       "inf:keyboard:send",
+      // FORK-1454: the window tells its own main process what Talon may say; no home hears it.
+      "inf:keyboard:talon-state",
       // INF-10846's approved plan: the yes a person gives at a work computer's own window, which
       // that computer's helper keeps, so no home's protocol carries it.
       "inf:local-yes:work-answer",
@@ -838,6 +840,8 @@ describe("ipc contract", () => {
       "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
+      "inf:settings:card-button-words:get",
+      "inf:settings:card-button-words:set",
       "inf:settings:claude-tokens:change",
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",

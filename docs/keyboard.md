@@ -347,6 +347,7 @@ The main process's own commands, the size keys, are never refused by the page.
   They refuse in Settings, while a recording runs, while the card is still being written, when nothing is shown, when that place has no button, and while the other Mac is out of reach.
   A held key presses once.
   The button shows the installed key, and a person may change it in Keyboard settings.
+- With Talon, saying a footer button's whole label presses it as its choice key would, past the fourth button and Chat included (`docs/talon-door.md`, "Saying a button's label").
 - `regions.next` and `regions.previous`, Go to the next or previous part of the window, move focus between the window's parts ("Parts of the window"); they refuse only while a recording runs.
   The four directional part commands go the same way by where each part is drawn, and refuse only while a recording runs too.
 - The movement commands and Cancel press ←, ↓, ↑, →, Home, End, Page Up, Page Down or Escape where focus is ("Moving by a key of your own").

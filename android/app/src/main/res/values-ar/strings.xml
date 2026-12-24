@@ -8356,6 +8356,8 @@
     <string name="settingsKeyboardAddBeside">إضافة بجانب المفاتيح الأخرى</string>
     <string name="settingsKeyboardAnywhere">في أي مكان</string>
     <string name="settingsKeyboardCancel">إلغاء</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">إظهار البطاقات فوق التطبيقات الأخرى</string>
     <string name="settingsKeyboardCardOverlayArm">لا تعمل البطاقات فوق التطبيقات الأخرى بعد على جهاز Windows بمعالج Arm، لذا يبقى هذا المفتاح مطفأً.</string>
     <string name="settingsKeyboardCardOverlayChange">تغيير المفتاح</string>
@@ -11217,6 +11219,7 @@
     <string name="updateWindowsShutdownTimeout">استغرق Infinitary أكثر من خمس دقائق ليُغلق، لذا توقّف التحديث ولم يُثبَّت شيء.</string>
     <string name="viewBrowserAddressUpdateThere">حدّث Infinitary على %1$s قبل كتابة عنوان هنا.</string>
     <string name="viewBrowserHttpUpdateThere">حدّث Infinitary على %1$s قبل فتح موقع عبر http هنا.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">يمكن لهذا الحاسوب التحكم في نائب القبطان على %1$s مجددًا.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

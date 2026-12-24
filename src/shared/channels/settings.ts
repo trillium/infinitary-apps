@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
+import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
 import {
   claudeTokenChangedSchema,
@@ -411,6 +412,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
+  },
+  // Saying a card's button (docs/talon-door.md): a row of its own.
+  "inf:settings:card-button-words:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardButtonWordsSettingsSchema,
+  },
+  "inf:settings:card-button-words:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardButtonWordsSettingsSchema]),
+    response: cardButtonWordsSettingsSchema,
   },
   // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
   "inf:settings:line-enders:get": {

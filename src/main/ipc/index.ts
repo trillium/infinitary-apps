@@ -43,6 +43,7 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { reportTalonState } from "../commandServer/talonState";
 import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
@@ -409,6 +410,10 @@ export function registerIpc(options: IpcOptions): void {
   });
   handleInvoke("inf:keyboard:run-answer", rendererSource, (_event, id, answer) => {
     windowRuns.answered(id, answer);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
     return { ok: true as const };
   });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({

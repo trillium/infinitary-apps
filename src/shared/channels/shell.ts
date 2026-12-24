@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { talonStateSchema } from "../cardButtonWords";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -391,6 +392,13 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([windowRunAskedSchema.shape.id, windowRunAnswerSchema]),
+    response: okSchema,
+  },
+  // What Talon may say of the shown card, for this window's own `talon-state.json`.
+  "inf:keyboard:talon-state": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([talonStateSchema]),
     response: okSchema,
   },
   // While recording, keys go only to Keyboard settings, never to a command.

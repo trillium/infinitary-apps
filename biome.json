@@ -972,7 +972,8 @@
         "!tests/tall-diagram-frames.test.ts",
         "!tests/client-answer-enter.test.ts",
         "!tests/intake-owed-items.test.ts",
-        "!tests/file-sizes-tree.test.ts"
+        "!tests/file-sizes-tree.test.ts",
+        "!tests/talon-card-buttons.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

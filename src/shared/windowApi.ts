@@ -20,6 +20,7 @@ import type {
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
 import type { BuildContents } from "./buildContents";
+import type { CardButtonWordsSettings, TalonState } from "./cardButtonWords";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -558,6 +559,8 @@ export type FirstmateApi = {
     /** A window command asked from outside the window (`infinitary-axi window`), which the page answers by its id. */
     onRunAsked: (listener: (asked: WindowRunAsked) => void) => () => void;
     answerRun: (id: string, answer: WindowRunAnswer) => Promise<{ ok: true }>;
+    /** What Talon may say of the shown card, told whenever it changes (docs/talon-door.md). */
+    reportTalonState: (state: TalonState) => Promise<unknown>;
     /** A movement command's key for the frame named, which the page hands to it while it holds focus. */
     onMove: (
       listener: (heard: { key: import("./keyboard").MoveKey; frame: string }) => void,
@@ -1169,6 +1172,10 @@ export type FirstmateApi = {
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
+    /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
+    onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
+    getCardButtonWords: () => Promise<CardButtonWordsSettings>;
+    setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;

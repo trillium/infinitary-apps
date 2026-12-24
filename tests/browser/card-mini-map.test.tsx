@@ -201,8 +201,8 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(viewOnMap().height).toBeCloseTo(body().clientHeight * scale(), 0);
 
   // Section: pressing a section's name brings its heading to the body's top.
-  await userEvent.click(nameButton("After"));
-  await expect.poll(() => headingBelowTop("After")).toBeCloseTo(8, 0);
+  await userEvent.click(nameButton(SECTIONS[2]));
+  await expect.poll(() => headingBelowTop(SECTIONS[2])).toBeCloseTo(8, 0);
 
   // Section: a press on the map puts the box's middle under the pointer, and a drag carries it along.
   await scrollBodyTo(0);
@@ -224,6 +224,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   expect(mapBox().top).toBeCloseTo(placed.top, 0);
 
   // Section: the wheel over the map scrolls the body.
+  await scrollBodyTo(0);
   const before = body().scrollTop;
   (map() as HTMLElement).dispatchEvent(
     new WheelEvent("wheel", { deltaY: 120, bubbles: true, cancelable: true }),
@@ -243,7 +244,7 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
       .filter((button) => button.tabIndex === 0)
       .map((button) => button.textContent),
   ).toEqual([SECTIONS[0]]);
-  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus();
+  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
   await inCardBody(WIDE_TITLE, () =>
     document.querySelector("summary")?.focus({ preventScroll: true }),
   );

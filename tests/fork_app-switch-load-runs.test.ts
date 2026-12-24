@@ -223,20 +223,21 @@ describe.skipIf(!onMac)("scripts/app-switch.sh among crew runs", { concurrent: t
     expect(existsSync(c.ask)).toBe(true);
   });
 
-  it("still counts a run as busy that only an earlier switch's answer names as waiting", async (t) => {
+  it("still counts a waiting run as busy when the running build answers no ask, whatever an earlier answer names", async (t) => {
     const c = await crew(t);
-    c.start("long", 60);
-    await until(() => c.state("long") === "running");
-    const pid = c.line.forTask("long").groups()[0]?.pid;
-    // The line has stopped answering, as a build without this answer never does.
-    c.line.dispose();
-    writeFileSync(
-      join(c.w.data, "load/app-switch-answer"),
-      `{"pid":1,"until":1798137585}\n${pid}\n`,
-    );
-    const s = switchTo(c, ["--wait-idle", "3"]);
+    // Kept waiting by an ask of this test's own, which the switch below neither writes nor ends.
+    writeFileSync(c.ask, `{"pid":${process.pid},"until":${Math.floor(Date.now() / 1000) + 600}}`);
+    c.start("next", 1);
+    await until(() => c.state("next") === "waiting");
+    const pid = c.line.forTask("next").groups()[0]?.pid;
+    // A build from before the ask reads none, so the switch's data folder has no line that answers.
+    const older = join(c.w.root, "older-build");
+    mkdirSync(join(older, "load"), { recursive: true });
+    writeFileSync(join(older, "load/app-switch-answer"), `{"pid":1,"until":1798137585}\n${pid}\n`);
+    const s = switchTo(c, ["--wait-idle", "3", "--data-dir", older]);
     expect(await s.ended, s.output()).toBe(2);
     expect(readResult(c.w.apps).reason).toContain(String(pid));
+    expect(live(c.w)).toBe("0.8.16-fork.3");
   });
 
   // 2026-12-18 at a Pacific wall-clock time (UTC-8), as the epoch seconds the script's --now takes.
@@ -270,6 +271,6 @@ describe.skipIf(!onMac)("scripts/app-switch.sh among crew runs", { concurrent: t
     await until(() => s.output().includes("waiting for the hold to end"));
     expect(existsSync(c.ask)).toBe(false);
     await until(() => existsSync(c.ask));
-    expect(s.output()).toContain("the hold has ended");
+    await until(() => s.output().includes("the hold has ended"));
   });
 });

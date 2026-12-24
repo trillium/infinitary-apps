@@ -1459,6 +1459,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。",
   "settingsKeyboardCursorlessSize": "帽子のサイズ",
   "settingsKeyboardCursorlessSizeDescription": "帽子を標準より大きく、または小さく描く割合（パーセント）です。",
+  "settingsKeyboardCursorlessSummaryOff": "Cursorless の帽子はオフです",
+  "settingsKeyboardCursorlessSummaryOn": "Cursorless の帽子はオンです",
   "settingsKeyboardFree": "ほかのコマンドでは使われていません。",
   "settingsKeyboardHeading": "キーボード",
   "settingsKeyboardJobChangesInputSource": "{key} は入力ソースを切り替えます",

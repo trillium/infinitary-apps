@@ -21,6 +21,7 @@
   "hatsNoTextBox": "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte",
   "hatsNotEditable": "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern",
   "hatsNothingToFollow": "Dieses Wort ist kein Link und keine Schaltfläche",
+  "hatsPhoneOnlyLit": "Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

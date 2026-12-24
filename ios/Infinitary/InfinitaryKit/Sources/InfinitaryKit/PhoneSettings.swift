@@ -2,18 +2,19 @@ import Foundation
 import Observation
 
 /// The phone's Settings pages over the computer's own Settings (docs/ios.md, "Settings pages in the computer's
-/// words"): Intelligence, Automation, Usage, Projects and Runbooks. Each page reads what the computer's page reads,
+/// words"): Keyboard, Intelligence, Automation, Usage, Projects and Runbooks. Each page reads what the computer's page reads,
 /// hands it to the computer's own row rules (`PhoneSettingsWords`) and keeps the rows they answer. A page the
 /// computer does not answer stays nil and its row stays off Settings; out of reach, the last reading stays. What a
 /// page changes goes through the computer's existing actions, and signing in stays on the computer.
 @MainActor @Observable public final class PhoneSettings {
-    public enum Section: String, CaseIterable, Sendable { case intelligence, automation, usage, projects, runbooks }
+    public enum Section: String, CaseIterable, Sendable { case keyboard, intelligence, automation, usage, projects, runbooks }
 
     public private(set) var intelligence: PhoneIntelligencePage?
     public private(set) var automation: PhoneAutomationPage?
     public private(set) var usage: PhoneUsagePage?
     public private(set) var projects: PhoneProjectsPage?
     public private(set) var runbooks: PhoneRunbooksPage?
+    public private(set) var keyboard: PhoneKeyboardPage?
     /// The automation whose page is open.
     public private(set) var rule: PhoneRulePage?
     /// Whether every page has been asked for once, so Settings can show its rows together.
@@ -59,6 +60,7 @@ import Observation
         async let fourth: Void = refresh(.projects)
         async let fifth: Void = refresh(.runbooks)
         _ = await (first, second, third, fourth, fifth)
+        await refresh(.keyboard)
         // A cancelled reading asked for nothing it can vouch for: its pages stayed as they were, so Settings would read
         // a page it never received as one the computer no longer has, and close a section a panel had just opened.
         if !Task.isCancelled { read = true }
@@ -71,6 +73,7 @@ import Observation
         case .usage: await readUsage()
         case .projects: await readProjects()
         case .runbooks: await readRunbooks()
+        case .keyboard: buildKeyboard()
         }
     }
 
@@ -302,6 +305,26 @@ import Observation
             let books = try await self.session.request(.runbookApply, args: [id, commit], as: PhoneJSON.self)
             self.answers[.books] = books
             self.buildRunbooks()
+        }
+    }
+
+    // MARK: - Keyboard
+
+    /// The Cursorless row comes with every reach and every change the computer announces (`ReadOnlySession.hats`), so
+    /// the page asks for nothing of its own. The sample keeps no row and shows no Keyboard.
+    private func buildKeyboard() {
+        guard !session.isSample else { keyboard = nil; return }
+        if session.homeKeepsHats, session.hats == nil { return }
+        let hats = session.homeKeepsHats ? session.hats ?? .null : .null
+        keyboard = page("keyboard", ["hats": hats, "home": .string(session.mac.name)], keeping: keyboard)
+    }
+
+    /// Saves the computer's Cursorless row with one field changed, as its own Settings row would.
+    public func setHats(_ path: [String], _ value: PhoneJSON) async {
+        guard let row = keyboard?.row else { return }
+        await change("hats:" + path.joined(separator: ".")) {
+            try await self.session.setHats(PhoneHatsRow(json: row).with(path, value).json)
+            self.buildKeyboard()
         }
     }
 

@@ -174,7 +174,7 @@ A take that runs over several lines of a card's block selects them as one, insid
 While Cursorless uses the card cursor is on, a take over several lines of a block in the shown card's body is one visual selection instead, as any other take on those words is; this block take applies while the switch is off, and on a panel's page or a past card.
 Code is read-only, so scopes select, copy and flash there and the edits stay refused in words.
 Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike, and over several lines of a card where any other take can.
-That search counts characters through `getText()`, so `WindowDocument` (`windowEditor.ts`) gives and takes offsets in that same text.
+That search counts characters through `getText()`, so `WindowDocument` (`windowDocument.ts`) gives and takes offsets in that same text.
 Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
 Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends (`WindowEditor.setSelections`).
 
@@ -225,6 +225,40 @@ A hat color or shape the file renames shows its own word.
 A file that is missing or cannot be read leaves Cursorless's own words, and the page's subtitle says which.
 A phone has no Talon file and reads nothing of this kind: the panel keeps Cursorless's own words there.
 
+## On the iPhone
+
+The iPhone and iPad app draws hats over the words in frame and has hat mode from a hardware keyboard (`ios/Infinitary/InfinitaryApp/PhoneHats.swift`).
+It follows the computer's row: the phone reads `settings.hats` over the view's `inf:settings:hats:get` and the push, so the Settings switch on the phone and the computer's are one, and a computer that does not list `hats-settings`, like the sample, draws no hats on the phone.
+Settings → Keyboard on the phone holds the rows of the computer's `settings.hats` row: the Cursorless switch, Show hats at start, the hat colours and shapes, and the hat size and height, built from it by `keyboardPage` in `src/renderer/src/settings/phonePages.ts` and saved through `inf:settings:hats:set`; against a computer that does not list `hats-settings` the page says to update there.
+Line height for hats and the Cheatsheet panel switch stay off the phone's Keyboard page: the phone draws its hats over its words as they are spaced (`phoneCard.hat` reads a card's page with its own spacing), and it draws the Cursorless cheatsheet with the computer's other app panels while the computer's gate for it is open (`cheatsheetShows`).
+
+iOS hands an app neither the words its labels draw nor where their letters sit, so the phone reads its own screen.
+`PhoneHatsScanner` takes a picture of the app's window, which leaves the hats' own window out, and reads its words on the device with Vision, with nothing sent anywhere; a letter sits where Vision's letter boxes put it when the word's box holds one for each of its characters, and is otherwise worked out from the system font's widths.
+Reading takes some icons for characters, such as the Tasks tab's list for "0-", a chevron for "<" or the gear for "503", so a word read over a symbol or template picture UIKit draws, as the tab strip draws its tabs' marks, or over an icon marked with `.phoneHatIcon()` (`PhoneHatIcons`), as the top bar's gear is, gets no hat whatever reading made of it.
+Another icon SwiftUI draws is no picture the scanner can find, and the letter boxes find nothing in it, so a word with no letter and no letter box in it gets no hat either; any other word with a letter keeps its hat, since the letter boxes miss some words, such as white words on a coloured button.
+A line's hats sit over its tallest letter, so a hat clears a word's one capital, as in "Done".
+The lines go to the desktop's own code run in JavaScriptCore: `ios/Infinitary/HatsRuntime/hatsEngine.ts`, bundled with the vendored engine's allocator over the window's own document (`src/renderer/src/hats/windowDocument.ts`), the row's schema, hat mode's step and its words by `node scripts/generate-phone-hats.ts` into `HatsEngine.generated.js`, which `pnpm check` keeps current.
+A text box the picture shows words in gives its own words in place of the read ones (`PhoneHatsBoxes.lines`): the box holds its text and where each letter sits, which a reading can run together, and a box the picture shows no words in, being covered or scrolled away, gives none.
+A line's slot belongs to its text, since the phone reads no node, so words read again after a scroll keep their hats, which move with the slot to where the line sits now, as the window's do (`movedWithLines`); a line read a little differently, as under a bar's blur, hands its hats to the same words on the new line that shares more than half its words (`carried`).
+Words drawn inside an empty text box are its placeholder, which the box does not hold, so they get no hat, as the desktop puts none on a placeholder.
+A secret box, a password, one-time code or card-number box, gives no words, so no hat sits over its text and no action reads or writes it.
+
+The hats are drawn in a window of their own over the app (`PhoneHatsLayer.swift`) that never takes a touch or a key, in the desktop's shapes and its `--hat-*` colours (`PhoneHatColors.generated.swift`); the window wears the app window's light or dark and its colour theme, dressed again at each placing.
+They are allocated again over what is in frame whenever the frame changes (`PhoneHatsWatch`): a finger lifting once every scroller has come to rest, the keyboard showing or hiding, a text box's text changing, the app coming back, and a look every 1.5 seconds, while no scroller moves, at a small picture of the window that catches a new card, tab, sheet or a list that changed on its own.
+While a finger is down the hats are taken away, so none is left over a word that moved, and a reading whose frame moved while it was read, such as a list still gliding, is dropped with the hats it would replace.
+
+Hat mode starts from ⌃⌘H and Show or hide hats is ⌃⌥H, as on a Mac; both are key commands on the scene (`PhoneHatsKeys.swift`), and hat mode's keys are registered only while it is on, ahead of the text box under them.
+The keys, the status line and its legend are the desktop's (`hatModeStep`, `hatLegend`).
+Hat mode keeps the hats it starts over while the frame stays still; started while none is placed, as just after the frame moved, or when the frame moves under it, as when a hardware key hides the on-screen keyboard, it waits for the next reading and holds the keys typed meanwhile, as the desktop holds them for a fresh read.
+The keyboard's will-change notice takes the hats away before the frame moves and drops a reading already under way, so a key typed as the on-screen keyboard goes waits for the hats placed over the moved frame instead of acting where its word was.
+Take, point and copy select the word when it is in a text field and otherwise light its box for a moment, saying the text cannot be selected (`hatsPhoneOnlyLit`); copy writes the clipboard.
+Over a card body's own words, take selects the word in the card's page through the page's hats bridge (`phoneCard.hat` in `ios/Infinitary/CardRuntime/cardHost.ts`), which finds the word the phone read where its hat sits, and the body then holds focus, so ⌘C copies it.
+Chuck, change and bring write only in a message box marked with `.phoneHatMessageBox()`: the composer, a card's reply and a task's steer box.
+Follow presses a control marked with `.phoneHatFollows(when:)`, which a card's choices and its Done carry, and each segment of the tab strip and the sidebar's picker (`.phoneHatFollowsSegments`) whose name shows, as the iPad's sidebar shows its tabs' names; the iPhone's tab strip draws icons, which wear no hat, so ⌘1 to ⌘4 switch its tabs instead.
+Over a card body's own words the page's bridge presses the link or button around the word, as a press would, and follow refuses in words where neither is under the hat.
+Only the top screen's boxes and buttons are under a hat (`PhoneHatsBoxes.topScreen`): a sheet such as Settings leaves the screen under it in the window, so its message box and its controls take no action while the sheet is over them.
+Without a hardware keyboard hats still show, and nothing on screen starts hat mode.
+
 ## Tests
 
 `src/shared/hats.test.ts` holds the model and the key resolution.
@@ -266,3 +300,6 @@ The phone check's test home saves the Cheatsheet panel switch off before its cor
 The Cursorless panel is set to no project, so it would stay on Panels under every focus.
 `tests/e2e/cursorless-hats.spec.ts` starts with Cursorless on, turns it off and on again in Settings, turns Line height for hats off by its switch's keys and on from command search, hides and shows hats from command search, and takes, copies, brings, follows and chucks words by their hats with real keys under the default Vim preset.
 It also scrolls the message by a line and expects each hat to stay, and, on a Mac, starts hat mode with a card's frame focused and expects the frame to hear no key.
+`tests/phone-hats-engine.test.ts` runs the bundled phone script as the phone does: a word keeping its hat as its line moves in frame and when its line is read a little differently, only words in frame wearing one, each hat over a character of its own word, hat mode's take, chuck and Escape, and a row that cannot be read reading as the defaults.
+The hats part of the phone check (`PhoneJourney+Hats.swift`, `tests/helpers/phoneHats.ts`) starts with the row on and expects no hat over the top bar's or the pager's icons, scrolls Tasks and expects the hats to follow what is in frame and, in the dark appearance too, no hat over the top bar's icons, switches tabs and expects hats over the shown tab's words alone, turns Cursorless off and on in the phone's Settings, chucks, changes and takes words in the message box by their hats, leaves hat mode on Escape, brings and copies a card's words, takes a word of a card's page and follows its button, follows a card's choice, finds no hat over a secret box, hides the hats, finds no hat over the message box's word under Settings, and joins as a computer that does not list `hats-settings`.
+Every other phone part launches with the row off.

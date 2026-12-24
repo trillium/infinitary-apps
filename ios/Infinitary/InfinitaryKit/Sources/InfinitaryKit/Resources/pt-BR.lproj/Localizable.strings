@@ -2490,6 +2490,7 @@
 "hatsNoTextBox" = "Não há caixa de mensagem para trazer a palavra";
 "hatsNotEditable" = "Chuck e change só funcionam nas caixas de mensagem";
 "hatsNothingToFollow" = "Essa palavra não é um link nem um botão";
+"hatsPhoneOnlyLit" = "Este texto não pode ser selecionado, então a palavra foi destacada";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -6461,6 +6462,8 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.";
 "settingsKeyboardCursorlessSize" = "Tamanho do chapéu";
 "settingsKeyboardCursorlessSizeDescription" = "Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.";
+"settingsKeyboardCursorlessSummaryOff" = "Os chapéus do Cursorless estão desativados";
+"settingsKeyboardCursorlessSummaryOn" = "Os chapéus do Cursorless estão ativados";
 "settingsKeyboardFree" = "Nenhum outro comando a usa.";
 "settingsKeyboardHeading" = "Teclado";
 "settingsKeyboardJobChangesInputSource" = "%1$@ muda a fonte de entrada";

@@ -213,6 +213,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     @State private var messageContext: PhoneMessageContext
     @State private var rail = Rail.tasks
     @State private var panels: PhonePanelsModel
+    @State private var hats = PhoneHats()
 
     init(session: ReadOnlySession, tasks: Tasks?, composer: Composer?) {
         self.session = session; self.tasks = tasks; self.composer = composer
@@ -446,6 +447,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
             if let probe = PhoneMenuTapProbe.shared { PhoneMenuTapProbeReading(probe: probe).id(probe.redraws) }
         }
         .task { PhoneMenuTapProbe.shared?.install(session) }
+        .modifier(PhoneHatsHost(session: session, hats: hats))
         .task(id: session.servesPanels) { await panels.run() }
         // A panel that decides for itself whether it shows runs out of sight until it says so.
         .background { PhonePanelsOutOfSight(model: panels) }
@@ -767,6 +769,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         PhoneActivityFeed(session: session, openTask: tasks == nil ? nil : { messageContext.openTask = $0 })
     }
 
+    /// The sidebar picker's segments, in its order.
+    private var rails: [Rail] { [tasks != nil ? Rail.tasks : nil, .activity, panels.available ? .panels : nil].compactMap { $0 } }
+
     // INF-589 item 16: Tasks and Activity as a segmented pair at the sidebar's top, each scrolling alone.
     // INF-944 item 6: in the tabs' order, opening on Tasks.
     private var sidebar: some View {
@@ -777,6 +782,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     Text(PhoneMessages.phoneTabActivity()).tag(Rail.activity)
                     if panels.available { Text(PhoneMessages.phoneTabPanels()).tag(Rail.panels) }
                 }.pickerStyle(.segmented).labelsHidden()
+                    .phoneHatFollowsSegments(rails) { rail = $0 }
                     .padding([.horizontal, .top], PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
                     // INF-1208's direction C: a page wider than the reading column keeps the picker over its lists.
                     .frame(maxWidth: PhoneColumn.width)
@@ -860,6 +866,7 @@ struct PhoneTabStrip: View {
         // One segmented control: a second one bound to the same selection can write a stale tab back after a press.
         // The icons keep their size at every type setting, so the round width always fits between the side buttons.
         picker.frame(width: roundWidth)
+        .phoneHatFollowsSegments(tabs) { selection = $0 }
         .dynamicTypeSize(...DynamicTypeSize.large)
         // A segmented control takes no key equivalents of its own, so Command-1 to -4 ride unseen buttons beside it.
         .background {

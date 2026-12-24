@@ -92130,6 +92130,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That word is not a link or a button`;
   }
+  function hatsPhoneOnlyLit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تحديد هذا النص، لذا أُضيئت الكلمة بدلًا من ذلك`;
+      case "de":
+        return `Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben`;
+      case "es":
+        return `Este texto no se puede seleccionar, así que se resalta la palabra`;
+      case "fr":
+        return `Ce texte ne peut pas être sélectionné, le mot est donc mis en évidence`;
+      case "ja":
+        return `このテキストは選択できないため、代わりに単語を強調表示しました`;
+      case "ko":
+        return `이 텍스트는 선택할 수 없어 대신 단어를 강조했습니다`;
+      case "pt-BR":
+        return `Este texto não pode ser selecionado, então a palavra foi destacada`;
+      case "ru":
+        return `Этот текст нельзя выделить, поэтому слово подсвечено`;
+      case "vi":
+        return `Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó`;
+      case "zh-Hans":
+        return `无法选中这段文字，因此改为突出显示该词`;
+      case "zh-Hant":
+        return `無法選取這段文字，因此改為醒目顯示該詞`;
+      case "en-XA":
+        return `[Ţĥîš ţéẋţ çáññöţ ƀé šéļéçţéð, šö ţĥé ŵöŕð îš ļîţ îñšţéáð ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This text cannot be selected, so the word is lit instead‬`;
+    }
+    return `This text cannot be selected, so the word is lit instead`;
+  }
   function hatsShapeBolt() {
     switch (currentLanguage()) {
       case "ar":
@@ -192196,6 +192227,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
   }
+  function settingsKeyboardCursorlessSummaryOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless متوقفة`;
+      case "de":
+        return `Cursorless-Hüte sind aus`;
+      case "es":
+        return `Los sombreros de Cursorless están desactivados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont désactivés`;
+      case "ja":
+        return `Cursorless の帽子はオフです`;
+      case "ko":
+        return `Cursorless 모자가 꺼져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão desativados`;
+      case "ru":
+        return `Шляпы Cursorless выключены`;
+      case "vi":
+        return `Mũ Cursorless đang tắt`;
+      case "zh-Hans":
+        return `Cursorless 帽子已关闭`;
+      case "zh-Hant":
+        return `Cursorless 帽子已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are off‬`;
+    }
+    return `Cursorless hats are off`;
+  }
+  function settingsKeyboardCursorlessSummaryOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless مفعّلة`;
+      case "de":
+        return `Cursorless-Hüte sind an`;
+      case "es":
+        return `Los sombreros de Cursorless están activados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont activés`;
+      case "ja":
+        return `Cursorless の帽子はオンです`;
+      case "ko":
+        return `Cursorless 모자가 켜져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão ativados`;
+      case "ru":
+        return `Шляпы Cursorless включены`;
+      case "vi":
+        return `Mũ Cursorless đang bật`;
+      case "zh-Hans":
+        return `Cursorless 帽子已开启`;
+      case "zh-Hant":
+        return `Cursorless 帽子已開啟`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are on‬`;
+    }
+    return `Cursorless hats are on`;
+  }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
       case "ar":
@@ -284351,6 +284444,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsNoTextBox,
     hatsNotEditable,
     hatsNothingToFollow,
+    hatsPhoneOnlyLit,
     hatsShapeBolt,
     hatsShapeCrosshairs,
     hatsShapeCurve,
@@ -287212,6 +287306,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
+    settingsKeyboardCursorlessSummaryOff,
+    settingsKeyboardCursorlessSummaryOn,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -292196,6 +292292,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsNoTextBox": [],
     "hatsNotEditable": [],
     "hatsNothingToFollow": [],
+    "hatsPhoneOnlyLit": [],
     "hatsShapeBolt": [],
     "hatsShapeCrosshairs": [],
     "hatsShapeCurve": [],
@@ -295057,6 +295154,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
+    "settingsKeyboardCursorlessSummaryOff": [],
+    "settingsKeyboardCursorlessSummaryOn": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
@@ -325537,6 +325636,79 @@ ${startersHtml()}`;
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
   }
+  const HATS_ANSWER_TIMEOUT_MS = 1e3;
+  class FrameHatsAsk {
+    seq = 0;
+    /** The number of the read the page last answered: a card's measured places belong to it and are void once the page reads again. */
+    lastRead = 0;
+    waiting = /* @__PURE__ */ new Map();
+    next() {
+      return ++this.seq;
+    }
+    ask(seq, kind, send2) {
+      return new Promise((resolve) => {
+        const finish = (answer) => {
+          globalThis.clearTimeout(timer);
+          if (this.waiting.get(seq) === finish) this.waiting.delete(seq);
+          resolve(
+            answer?.type === kind ? answer : void 0
+          );
+        };
+        const timer = globalThis.setTimeout(() => finish(void 0), HATS_ANSWER_TIMEOUT_MS);
+        this.waiting.get(seq)?.(void 0);
+        this.waiting.set(seq, finish);
+        send2();
+      });
+    }
+    /**
+     * The lines of words the page shows inside `view`, with the number the next
+     * place and act name this read by; the page first sets `leading`, Line
+     * height for hats' spacing or null for its own (docs/hats.md).
+     */
+    async read(send2, view, leading) {
+      if (!send2) return void 0;
+      const seq = this.next();
+      const answer = await this.ask(
+        seq,
+        "hats-lines",
+        () => send2({ type: "hats-read", seq, view, leading })
+      );
+      if (answer) this.lastRead = seq;
+      return answer ? { seq, lines: answer.lines, values: answer.values } : void 0;
+    }
+    async place(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.points;
+    }
+    /** The rectangles of each `[line, from, to]` of a read, in the page's pixels. */
+    async measure(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.boxes;
+    }
+    async act(send2, ask) {
+      if (!send2) return void 0;
+      return (await this.ask(ask.seq, "hats-acted", () => send2({ type: "hats-act", ...ask })))?.result;
+    }
+    async insert(send2, text) {
+      return this.act(send2, {
+        seq: this.next(),
+        act: "insert",
+        line: 0,
+        from: 0,
+        to: 0,
+        word: text,
+        text
+      });
+    }
+    /** Hands a page's answer to the ask for its sequence number, if one is waiting. */
+    answer(message) {
+      this.waiting.get(message.seq)?.(message);
+    }
+    /** Lets every waiting ask go with no answer, as when the frame is gone. */
+    clear() {
+      for (const finish of [...this.waiting.values()]) finish(void 0);
+    }
+  }
   function recordBarOf(task) {
     if (task.status === "done") return null;
     if (task.status === "dropped") {
@@ -326322,6 +326494,9 @@ svg { ${pinned} }
   const questionings = /* @__PURE__ */ new Map();
   const questioned = (message) => message.end === true ? "end" : message.top === void 0 || message.height === void 0 ? "none" : { top: message.top, height: message.height };
   const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
+  let following = false;
+  const hats = new FrameHatsAsk();
+  const hatsSend = (message) => send({ ...message, document: documentID });
   let next = 0;
   const collections = /* @__PURE__ */ new Map();
   const send = (message) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
@@ -326477,11 +326652,11 @@ svg { ${pinned} }
         break;
       // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
       case "link":
-        if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
+        if ((pressed() || following) && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
         });
         break;
       case "draft":
-        if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {
+        if (pressed() || following) void native({ type: "draft", text: message.text }).catch(() => {
         });
         break;
       // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
@@ -326527,6 +326702,11 @@ svg { ${pinned} }
         done(questioned(message));
         break;
       }
+      case "hats-lines":
+      case "hats-placed":
+      case "hats-acted":
+        hats.answer(message);
+        break;
       case "revealed": {
         const done = reveals.get(message.seq);
         if (!done) break;
@@ -326744,6 +326924,29 @@ svg { ${pinned} }
       if (input.expanded || typeof state !== "string") return;
       if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });
       else handedBack = { index, state };
+    },
+    // The body's own lines beside the hat, the places of the hat's word in them, then the act on the place under the hat;
+    // the phone read the word from the screen, so a place counts only where its characters are drawn under the hat. The
+    // read is a band around the hat, since a long body holds more lines than one read hands out.
+    async hat(ask) {
+      if (!documentID || !frame || input.expanded || ask.act !== "take" && ask.act !== "follow" || typeof ask.word !== "string" || !ask.word) return "moved";
+      const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
+      const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 }, null);
+      if (!read) return "moved";
+      const places = [];
+      read.lines.forEach((line22, index) => {
+        for (let at = line22.text.indexOf(ask.word); at >= 0 && places.length < 256; at = line22.text.indexOf(ask.word, at + 1)) places.push([index, at, at + ask.word.length]);
+      });
+      if (!places.length) return "moved";
+      const boxes = await hats.measure(hatsSend, read.seq, places) ?? [];
+      const under = places.find((_, index) => (boxes[index] ?? []).some(([left, top, width, height]) => x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
+      if (!under) return "moved";
+      const [line2, from, to] = under;
+      if (ask.act === "take") frame.focus({ preventScroll: true });
+      following = ask.act === "follow";
+      const acted = await hats.act(hatsSend, { seq: read.seq, act: ask.act, line: line2, from, to, word: ask.word });
+      following = false;
+      return acted ?? "moved";
     },
     reveal(value) {
       const note = cardNoteSchema.safeParse(value);

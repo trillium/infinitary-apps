@@ -21,6 +21,7 @@
   "hatsNoTextBox": "単語を持ってくるメッセージ欄がありません",
   "hatsNotEditable": "chuck と change はメッセージ欄でのみ使えます",
   "hatsNothingToFollow": "その単語はリンクでもボタンでもありません",
+  "hatsPhoneOnlyLit": "このテキストは選択できないため、代わりに単語を強調表示しました",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

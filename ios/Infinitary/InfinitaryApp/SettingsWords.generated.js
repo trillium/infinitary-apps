@@ -8434,6 +8434,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${days} at ${times}`;
   }
+  function commandHatsTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار كلمة بقبعتها`;
+      case "de":
+        return `Wort über seinen Hut nehmen`;
+      case "es":
+        return `Tomar una palabra por su sombrero`;
+      case "fr":
+        return `Prendre un mot par son chapeau`;
+      case "ja":
+        return `帽子で単語を選ぶ`;
+      case "ko":
+        return `모자로 단어 선택`;
+      case "pt-BR":
+        return `Pegar uma palavra pelo chapéu`;
+      case "ru":
+        return `Взять слово по его шляпе`;
+      case "vi":
+        return `Lấy một từ bằng mũ của nó`;
+      case "zh-Hans":
+        return `通过帽子选取单词`;
+      case "zh-Hant":
+        return `透過帽子選取單字`;
+      case "en-XA":
+        return `[Ţáķé á ŵöŕð ƀý îţš ĥáţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take a word by its hat‬`;
+    }
+    return `Take a word by its hat`;
+  }
+  function commandHatsToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات أو إخفاؤها`;
+      case "de":
+        return `Hüte zeigen oder verbergen`;
+      case "es":
+        return `Mostrar u ocultar sombreros`;
+      case "fr":
+        return `Afficher ou masquer les chapeaux`;
+      case "ja":
+        return `帽子を表示または非表示`;
+      case "ko":
+        return `모자 표시 또는 숨기기`;
+      case "pt-BR":
+        return `Mostrar ou ocultar chapéus`;
+      case "ru":
+        return `Показать или скрыть шляпы`;
+      case "vi":
+        return `Hiện hoặc ẩn mũ`;
+      case "zh-Hans":
+        return `显示或隐藏帽子`;
+      case "zh-Hant":
+        return `顯示或隱藏帽子`;
+      case "en-XA":
+        return `[Šĥöŵ öŕ ĥîðé ĥáţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show or hide hats‬`;
+    }
+    return `Show or hide hats`;
+  }
   function devicesAwayRestarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -8598,6 +8660,595 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Default‬`;
     }
     return `Default`;
+  }
+  function hatsColorBlue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `blue`;
+      case "de":
+        return `blue`;
+      case "es":
+        return `blue`;
+      case "fr":
+        return `blue`;
+      case "ja":
+        return `blue`;
+      case "ko":
+        return `blue`;
+      case "pt-BR":
+        return `blue`;
+      case "ru":
+        return `blue`;
+      case "vi":
+        return `blue`;
+      case "zh-Hans":
+        return `blue`;
+      case "zh-Hant":
+        return `blue`;
+      case "en-XA":
+        return `[ƀļûé ~~]`;
+      case "ar-XB":
+        return `‮blue‬`;
+    }
+    return `blue`;
+  }
+  function hatsColorGreen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `green`;
+      case "de":
+        return `green`;
+      case "es":
+        return `green`;
+      case "fr":
+        return `green`;
+      case "ja":
+        return `green`;
+      case "ko":
+        return `green`;
+      case "pt-BR":
+        return `green`;
+      case "ru":
+        return `green`;
+      case "vi":
+        return `green`;
+      case "zh-Hans":
+        return `green`;
+      case "zh-Hant":
+        return `green`;
+      case "en-XA":
+        return `[ĝŕééñ ~~]`;
+      case "ar-XB":
+        return `‮green‬`;
+    }
+    return `green`;
+  }
+  function hatsColorPink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `pink`;
+      case "de":
+        return `pink`;
+      case "es":
+        return `pink`;
+      case "fr":
+        return `pink`;
+      case "ja":
+        return `pink`;
+      case "ko":
+        return `pink`;
+      case "pt-BR":
+        return `pink`;
+      case "ru":
+        return `pink`;
+      case "vi":
+        return `pink`;
+      case "zh-Hans":
+        return `pink`;
+      case "zh-Hant":
+        return `pink`;
+      case "en-XA":
+        return `[þîñķ ~~]`;
+      case "ar-XB":
+        return `‮pink‬`;
+    }
+    return `pink`;
+  }
+  function hatsColorRed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `red`;
+      case "de":
+        return `red`;
+      case "es":
+        return `red`;
+      case "fr":
+        return `red`;
+      case "ja":
+        return `red`;
+      case "ko":
+        return `red`;
+      case "pt-BR":
+        return `red`;
+      case "ru":
+        return `red`;
+      case "vi":
+        return `red`;
+      case "zh-Hans":
+        return `red`;
+      case "zh-Hant":
+        return `red`;
+      case "en-XA":
+        return `[ŕéð ~]`;
+      case "ar-XB":
+        return `‮red‬`;
+    }
+    return `red`;
+  }
+  function hatsColorUserColor1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 1`;
+      case "de":
+        return `Benutzerfarbe 1`;
+      case "es":
+        return `Color propio 1`;
+      case "fr":
+        return `Couleur perso 1`;
+      case "ja":
+        return `ユーザー色 1`;
+      case "ko":
+        return `사용자 색 1`;
+      case "pt-BR":
+        return `Cor própria 1`;
+      case "ru":
+        return `Свой цвет 1`;
+      case "vi":
+        return `Màu riêng 1`;
+      case "zh-Hans":
+        return `自定义颜色 1`;
+      case "zh-Hant":
+        return `自訂顏色 1`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 1 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 1‬`;
+    }
+    return `User color 1`;
+  }
+  function hatsColorUserColor2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 2`;
+      case "de":
+        return `Benutzerfarbe 2`;
+      case "es":
+        return `Color propio 2`;
+      case "fr":
+        return `Couleur perso 2`;
+      case "ja":
+        return `ユーザー色 2`;
+      case "ko":
+        return `사용자 색 2`;
+      case "pt-BR":
+        return `Cor própria 2`;
+      case "ru":
+        return `Свой цвет 2`;
+      case "vi":
+        return `Màu riêng 2`;
+      case "zh-Hans":
+        return `自定义颜色 2`;
+      case "zh-Hant":
+        return `自訂顏色 2`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 2 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 2‬`;
+    }
+    return `User color 2`;
+  }
+  function hatsColorUserColor3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 3`;
+      case "de":
+        return `Benutzerfarbe 3`;
+      case "es":
+        return `Color propio 3`;
+      case "fr":
+        return `Couleur perso 3`;
+      case "ja":
+        return `ユーザー色 3`;
+      case "ko":
+        return `사용자 색 3`;
+      case "pt-BR":
+        return `Cor própria 3`;
+      case "ru":
+        return `Свой цвет 3`;
+      case "vi":
+        return `Màu riêng 3`;
+      case "zh-Hans":
+        return `自定义颜色 3`;
+      case "zh-Hant":
+        return `自訂顏色 3`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 3 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 3‬`;
+    }
+    return `User color 3`;
+  }
+  function hatsColorUserColor4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 4`;
+      case "de":
+        return `Benutzerfarbe 4`;
+      case "es":
+        return `Color propio 4`;
+      case "fr":
+        return `Couleur perso 4`;
+      case "ja":
+        return `ユーザー色 4`;
+      case "ko":
+        return `사용자 색 4`;
+      case "pt-BR":
+        return `Cor própria 4`;
+      case "ru":
+        return `Свой цвет 4`;
+      case "vi":
+        return `Màu riêng 4`;
+      case "zh-Hans":
+        return `自定义颜色 4`;
+      case "zh-Hant":
+        return `自訂顏色 4`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 4 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 4‬`;
+    }
+    return `User color 4`;
+  }
+  function hatsColorYellow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `yellow`;
+      case "de":
+        return `yellow`;
+      case "es":
+        return `yellow`;
+      case "fr":
+        return `yellow`;
+      case "ja":
+        return `yellow`;
+      case "ko":
+        return `yellow`;
+      case "pt-BR":
+        return `yellow`;
+      case "ru":
+        return `yellow`;
+      case "vi":
+        return `yellow`;
+      case "zh-Hans":
+        return `yellow`;
+      case "zh-Hant":
+        return `yellow`;
+      case "en-XA":
+        return `[ýéļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮yellow‬`;
+    }
+    return `yellow`;
+  }
+  function hatsShapeBolt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `bolt`;
+      case "de":
+        return `bolt`;
+      case "es":
+        return `bolt`;
+      case "fr":
+        return `bolt`;
+      case "ja":
+        return `bolt`;
+      case "ko":
+        return `bolt`;
+      case "pt-BR":
+        return `bolt`;
+      case "ru":
+        return `bolt`;
+      case "vi":
+        return `bolt`;
+      case "zh-Hans":
+        return `bolt`;
+      case "zh-Hant":
+        return `bolt`;
+      case "en-XA":
+        return `[ƀöļţ ~~]`;
+      case "ar-XB":
+        return `‮bolt‬`;
+    }
+    return `bolt`;
+  }
+  function hatsShapeCrosshairs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `crosshairs`;
+      case "de":
+        return `crosshairs`;
+      case "es":
+        return `crosshairs`;
+      case "fr":
+        return `crosshairs`;
+      case "ja":
+        return `crosshairs`;
+      case "ko":
+        return `crosshairs`;
+      case "pt-BR":
+        return `crosshairs`;
+      case "ru":
+        return `crosshairs`;
+      case "vi":
+        return `crosshairs`;
+      case "zh-Hans":
+        return `crosshairs`;
+      case "zh-Hant":
+        return `crosshairs`;
+      case "en-XA":
+        return `[çŕöššĥáîŕš ~~~~]`;
+      case "ar-XB":
+        return `‮crosshairs‬`;
+    }
+    return `crosshairs`;
+  }
+  function hatsShapeCurve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `curve`;
+      case "de":
+        return `curve`;
+      case "es":
+        return `curve`;
+      case "fr":
+        return `curve`;
+      case "ja":
+        return `curve`;
+      case "ko":
+        return `curve`;
+      case "pt-BR":
+        return `curve`;
+      case "ru":
+        return `curve`;
+      case "vi":
+        return `curve`;
+      case "zh-Hans":
+        return `curve`;
+      case "zh-Hant":
+        return `curve`;
+      case "en-XA":
+        return `[çûŕṽé ~~]`;
+      case "ar-XB":
+        return `‮curve‬`;
+    }
+    return `curve`;
+  }
+  function hatsShapeEx() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ex`;
+      case "de":
+        return `ex`;
+      case "es":
+        return `ex`;
+      case "fr":
+        return `ex`;
+      case "ja":
+        return `ex`;
+      case "ko":
+        return `ex`;
+      case "pt-BR":
+        return `ex`;
+      case "ru":
+        return `ex`;
+      case "vi":
+        return `ex`;
+      case "zh-Hans":
+        return `ex`;
+      case "zh-Hant":
+        return `ex`;
+      case "en-XA":
+        return `[éẋ ~]`;
+      case "ar-XB":
+        return `‮ex‬`;
+    }
+    return `ex`;
+  }
+  function hatsShapeEye() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `eye`;
+      case "de":
+        return `eye`;
+      case "es":
+        return `eye`;
+      case "fr":
+        return `eye`;
+      case "ja":
+        return `eye`;
+      case "ko":
+        return `eye`;
+      case "pt-BR":
+        return `eye`;
+      case "ru":
+        return `eye`;
+      case "vi":
+        return `eye`;
+      case "zh-Hans":
+        return `eye`;
+      case "zh-Hant":
+        return `eye`;
+      case "en-XA":
+        return `[éýé ~]`;
+      case "ar-XB":
+        return `‮eye‬`;
+    }
+    return `eye`;
+  }
+  function hatsShapeFox() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `fox`;
+      case "de":
+        return `fox`;
+      case "es":
+        return `fox`;
+      case "fr":
+        return `fox`;
+      case "ja":
+        return `fox`;
+      case "ko":
+        return `fox`;
+      case "pt-BR":
+        return `fox`;
+      case "ru":
+        return `fox`;
+      case "vi":
+        return `fox`;
+      case "zh-Hans":
+        return `fox`;
+      case "zh-Hant":
+        return `fox`;
+      case "en-XA":
+        return `[ƒöẋ ~]`;
+      case "ar-XB":
+        return `‮fox‬`;
+    }
+    return `fox`;
+  }
+  function hatsShapeFrame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `frame`;
+      case "de":
+        return `frame`;
+      case "es":
+        return `frame`;
+      case "fr":
+        return `frame`;
+      case "ja":
+        return `frame`;
+      case "ko":
+        return `frame`;
+      case "pt-BR":
+        return `frame`;
+      case "ru":
+        return `frame`;
+      case "vi":
+        return `frame`;
+      case "zh-Hans":
+        return `frame`;
+      case "zh-Hant":
+        return `frame`;
+      case "en-XA":
+        return `[ƒŕáɱé ~~]`;
+      case "ar-XB":
+        return `‮frame‬`;
+    }
+    return `frame`;
+  }
+  function hatsShapeHole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `hole`;
+      case "de":
+        return `hole`;
+      case "es":
+        return `hole`;
+      case "fr":
+        return `hole`;
+      case "ja":
+        return `hole`;
+      case "ko":
+        return `hole`;
+      case "pt-BR":
+        return `hole`;
+      case "ru":
+        return `hole`;
+      case "vi":
+        return `hole`;
+      case "zh-Hans":
+        return `hole`;
+      case "zh-Hant":
+        return `hole`;
+      case "en-XA":
+        return `[ĥöļé ~~]`;
+      case "ar-XB":
+        return `‮hole‬`;
+    }
+    return `hole`;
+  }
+  function hatsShapePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `play`;
+      case "de":
+        return `play`;
+      case "es":
+        return `play`;
+      case "fr":
+        return `play`;
+      case "ja":
+        return `play`;
+      case "ko":
+        return `play`;
+      case "pt-BR":
+        return `play`;
+      case "ru":
+        return `play`;
+      case "vi":
+        return `play`;
+      case "zh-Hans":
+        return `play`;
+      case "zh-Hant":
+        return `play`;
+      case "en-XA":
+        return `[þļáý ~~]`;
+      case "ar-XB":
+        return `‮play‬`;
+    }
+    return `play`;
+  }
+  function hatsShapeWing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `wing`;
+      case "de":
+        return `wing`;
+      case "es":
+        return `wing`;
+      case "fr":
+        return `wing`;
+      case "ja":
+        return `wing`;
+      case "ko":
+        return `wing`;
+      case "pt-BR":
+        return `wing`;
+      case "ru":
+        return `wing`;
+      case "vi":
+        return `wing`;
+      case "zh-Hans":
+        return `wing`;
+      case "zh-Hant":
+        return `wing`;
+      case "en-XA":
+        return `[ŵîñĝ ~~]`;
+      case "ar-XB":
+        return `‮wing‬`;
+    }
+    return `wing`;
   }
   function panelAllow() {
     switch (currentLanguage()) {
@@ -12273,6 +12924,442 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Custom API‬`;
     }
     return `Custom API`;
+  }
+  function settingsKeyboardCursorless() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Cursorless`;
+      case "de":
+        return `Cursorless`;
+      case "es":
+        return `Cursorless`;
+      case "fr":
+        return `Cursorless`;
+      case "ja":
+        return `Cursorless`;
+      case "ko":
+        return `Cursorless`;
+      case "pt-BR":
+        return `Cursorless`;
+      case "ru":
+        return `Cursorless`;
+      case "vi":
+        return `Cursorless`;
+      case "zh-Hans":
+        return `Cursorless`;
+      case "zh-Hant":
+        return `Cursorless`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless‬`;
+    }
+    return `Cursorless`;
+  }
+  function settingsKeyboardCursorlessColors() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألوان القبعات`;
+      case "de":
+        return `Hutfarben`;
+      case "es":
+        return `Colores de sombrero`;
+      case "fr":
+        return `Couleurs des chapeaux`;
+      case "ja":
+        return `帽子の色`;
+      case "ko":
+        return `모자 색`;
+      case "pt-BR":
+        return `Cores dos chapéus`;
+      case "ru":
+        return `Цвета шляп`;
+      case "vi":
+        return `Màu mũ`;
+      case "zh-Hans":
+        return `帽子颜色`;
+      case "zh-Hant":
+        return `帽子顏色`;
+      case "en-XA":
+        return `[Ĥáţ çöļöŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat colors‬`;
+    }
+    return `Hat colors`;
+  }
+  function settingsKeyboardCursorlessColorsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.`;
+      case "de":
+        return `Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.`;
+      case "es":
+        return `Los colores que puede tener un sombrero. Menos colores significan menos sombreros en una pantalla.`;
+      case "fr":
+        return `Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.`;
+      case "ja":
+        return `帽子に使える色です。色が少ないと、1画面の帽子も少なくなります。`;
+      case "ko":
+        return `모자가 가질 수 있는 색입니다. 색이 적으면 한 화면의 모자도 적습니다.`;
+      case "pt-BR":
+        return `As cores que um chapéu pode ter. Menos cores significam menos chapéus em uma tela.`;
+      case "ru":
+        return `Какие цвета может иметь шляпа. Меньше цветов — меньше шляп на экране.`;
+      case "vi":
+        return `Các màu một chiếc mũ có thể có. Ít màu thì ít mũ trên một màn hình.`;
+      case "zh-Hans":
+        return `帽子可以使用的颜色。颜色越少，一屏上的帽子越少。`;
+      case "zh-Hant":
+        return `帽子可以使用的顏色。顏色越少，一個畫面上的帽子越少。`;
+      case "en-XA":
+        return `[Ţĥé çöļöŕš á ĥáţ ɱáý ĥáṽé. Ƒéŵéŕ çöļöŕš ɱéáñ ƒéŵéŕ ĥáţš öñ öñé šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The colors a hat may have. Fewer colors mean fewer hats on one screen.‬`;
+    }
+    return `The colors a hat may have. Fewer colors mean fewer hats on one screen.`;
+  }
+  function settingsKeyboardCursorlessDescription(input) {
+    const take = input.take;
+    const toggle = input.toggle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي ${toggle} و${take}.`;
+      case "de":
+        return `Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind ${toggle} und ${take}.`;
+      case "es":
+        return `Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son ${toggle} y ${take}.`;
+      case "fr":
+        return `Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont ${toggle} et ${take}.`;
+      case "ja":
+        return `ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは ${toggle} と ${take} です。`;
+      case "ko":
+        return `창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 ${toggle}과 ${take}입니다.`;
+      case "pt-BR":
+        return `Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são ${toggle} e ${take}.`;
+      case "ru":
+        return `Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: ${toggle} и ${take}.`;
+      case "vi":
+        return `Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là ${toggle} và ${take}.`;
+      case "zh-Hans":
+        return `在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 ${toggle} 和 ${take}。`;
+      case "zh-Hant":
+        return `在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 ${toggle} 和 ${take}。`;
+      case "en-XA":
+        return `[Þûţ á çöļöŕéð ĥáţ öṽéŕ ţĥé ŵöŕðš ţĥé ŵîñðöŵ šĥöŵš, áñð ñáɱé á ŵöŕð ƀý îţš ĥáţ. Îţš çöɱɱáñðš áŕé ${toggle} áñð ${take}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ‬${toggle}‮ and ‬${take}‮.‬`;
+    }
+    return `Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ${toggle} and ${take}.`;
+  }
+  function settingsKeyboardCursorlessHeight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارتفاع القبعة`;
+      case "de":
+        return `Huthöhe`;
+      case "es":
+        return `Altura del sombrero`;
+      case "fr":
+        return `Hauteur des chapeaux`;
+      case "ja":
+        return `帽子の高さ`;
+      case "ko":
+        return `모자 높이`;
+      case "pt-BR":
+        return `Altura do chapéu`;
+      case "ru":
+        return `Высота шляп`;
+      case "vi":
+        return `Độ cao mũ`;
+      case "zh-Hans":
+        return `帽子高度`;
+      case "zh-Hant":
+        return `帽子高度`;
+      case "en-XA":
+        return `[Ĥáţ ĥéîĝĥţ ~~~~]`;
+      case "ar-XB":
+        return `‮Hat height‬`;
+    }
+    return `Hat height`;
+  }
+  function settingsKeyboardCursorlessHeightDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.`;
+      case "de":
+        return `Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.`;
+      case "es":
+        return `Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.`;
+      case "fr":
+        return `De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.`;
+      case "ja":
+        return `帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。`;
+      case "ko":
+        return `모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.`;
+      case "ru":
+        return `Насколько шляпы приподняты над буквами, в процентах от размера текста.`;
+      case "vi":
+        return `Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.`;
+      case "zh-Hans":
+        return `帽子高出字母多少，以文字大小的百分比计。`;
+      case "zh-Hant":
+        return `帽子高出字母多少，以文字大小的百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ƒáŕ ţĥé ĥáţš ŕîšé áƀöṽé ţĥéîŕ ļéţţéŕš, îñ þéŕçéñţ öƒ ţĥé ţéẋţ šîžé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How far the hats rise above their letters, in percent of the text size.‬`;
+    }
+    return `How far the hats rise above their letters, in percent of the text size.`;
+  }
+  function settingsKeyboardCursorlessShapes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشكال القبعات`;
+      case "de":
+        return `Hutformen`;
+      case "es":
+        return `Formas de sombrero`;
+      case "fr":
+        return `Formes des chapeaux`;
+      case "ja":
+        return `帽子の形`;
+      case "ko":
+        return `모자 모양`;
+      case "pt-BR":
+        return `Formas dos chapéus`;
+      case "ru":
+        return `Формы шляп`;
+      case "vi":
+        return `Hình dạng mũ`;
+      case "zh-Hans":
+        return `帽子形状`;
+      case "zh-Hant":
+        return `帽子形狀`;
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes‬`;
+    }
+    return `Hat shapes`;
+  }
+  function settingsKeyboardCursorlessShapesDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.`;
+      case "de":
+        return `Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.`;
+      case "es":
+        return `Cada forma añade otro sombrero por color. La forma simple siempre está activa.`;
+      case "fr":
+        return `Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.`;
+      case "ja":
+        return `形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。`;
+      case "ko":
+        return `모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.`;
+      case "pt-BR":
+        return `Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.`;
+      case "ru":
+        return `Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.`;
+      case "vi":
+        return `Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.`;
+      case "zh-Hans":
+        return `每种形状为每种颜色多增加一顶帽子。普通形状始终开启。`;
+      case "zh-Hant":
+        return `每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。`;
+      case "en-XA":
+        return `[Éáçĥ šĥáþé áððš áñöţĥéŕ ĥáţ þéŕ çöļöŕ. Ţĥé þļáîñ šĥáþé îš áļŵáýš öñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each shape adds another hat per color. The plain shape is always on.‬`;
+    }
+    return `Each shape adds another hat per color. The plain shape is always on.`;
+  }
+  function settingsKeyboardCursorlessShowOnStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات عند البدء`;
+      case "de":
+        return `Hüte beim Start zeigen`;
+      case "es":
+        return `Mostrar sombreros al inicio`;
+      case "fr":
+        return `Afficher les chapeaux au démarrage`;
+      case "ja":
+        return `起動時に帽子を表示`;
+      case "ko":
+        return `시작할 때 모자 표시`;
+      case "pt-BR":
+        return `Mostrar chapéus ao iniciar`;
+      case "ru":
+        return `Показывать шляпы при запуске`;
+      case "vi":
+        return `Hiện mũ khi bắt đầu`;
+      case "zh-Hans":
+        return `启动时显示帽子`;
+      case "zh-Hant":
+        return `啟動時顯示帽子`;
+      case "en-XA":
+        return `[Šĥöŵ ĥáţš áţ šţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show hats at start‬`;
+    }
+    return `Show hats at start`;
+  }
+  function settingsKeyboardCursorlessShowOnStartDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.`;
+      case "de":
+        return `Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.`;
+      case "es":
+        return `Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.`;
+      case "fr":
+        return `Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.`;
+      case "ja":
+        return `Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。`;
+      case "ko":
+        return `Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.`;
+      case "pt-BR":
+        return `Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.`;
+      case "ru":
+        return `Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.`;
+      case "vi":
+        return `Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.`;
+      case "zh-Hans":
+        return `开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。`;
+      case "zh-Hant":
+        return `開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。`;
+      case "en-XA":
+        return `[Ŵĥéñ Çûŕšöŕļéšš ţûŕñš öñ, ţĥé ĥáţš šĥöŵ áţ öñçé. Öţĥéŕŵîšé ţĥéý šţáý ĥîððéñ ûñţîļ ýöû šĥöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.‬`;
+    }
+    return `When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.`;
+  }
+  function settingsKeyboardCursorlessSize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حجم القبعة`;
+      case "de":
+        return `Hutgröße`;
+      case "es":
+        return `Tamaño del sombrero`;
+      case "fr":
+        return `Taille des chapeaux`;
+      case "ja":
+        return `帽子のサイズ`;
+      case "ko":
+        return `모자 크기`;
+      case "pt-BR":
+        return `Tamanho do chapéu`;
+      case "ru":
+        return `Размер шляп`;
+      case "vi":
+        return `Cỡ mũ`;
+      case "zh-Hans":
+        return `帽子大小`;
+      case "zh-Hant":
+        return `帽子大小`;
+      case "en-XA":
+        return `[Ĥáţ šîžé ~~~]`;
+      case "ar-XB":
+        return `‮Hat size‬`;
+    }
+    return `Hat size`;
+  }
+  function settingsKeyboardCursorlessSizeDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.`;
+      case "de":
+        return `Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.`;
+      case "es":
+        return `Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.`;
+      case "fr":
+        return `De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.`;
+      case "ja":
+        return `帽子を標準より大きく、または小さく描く割合（パーセント）です。`;
+      case "ko":
+        return `모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.`;
+      case "ru":
+        return `Насколько шляпы крупнее или мельче обычного, в процентах.`;
+      case "vi":
+        return `Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.`;
+      case "zh-Hans":
+        return `帽子比正常大小放大或缩小多少，以百分比计。`;
+      case "zh-Hant":
+        return `帽子比正常大小放大或縮小多少，以百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ɱûçĥ ļáŕĝéŕ öŕ šɱáļļéŕ ţĥáñ ñöŕɱáļ ţĥé ĥáţš ðŕáŵ, îñ þéŕçéñţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
+    }
+    return `How much larger or smaller than normal the hats draw, in percent.`;
+  }
+  function settingsKeyboardCursorlessSummaryOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless متوقفة`;
+      case "de":
+        return `Cursorless-Hüte sind aus`;
+      case "es":
+        return `Los sombreros de Cursorless están desactivados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont désactivés`;
+      case "ja":
+        return `Cursorless の帽子はオフです`;
+      case "ko":
+        return `Cursorless 모자가 꺼져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão desativados`;
+      case "ru":
+        return `Шляпы Cursorless выключены`;
+      case "vi":
+        return `Mũ Cursorless đang tắt`;
+      case "zh-Hans":
+        return `Cursorless 帽子已关闭`;
+      case "zh-Hant":
+        return `Cursorless 帽子已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are off‬`;
+    }
+    return `Cursorless hats are off`;
+  }
+  function settingsKeyboardCursorlessSummaryOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless مفعّلة`;
+      case "de":
+        return `Cursorless-Hüte sind an`;
+      case "es":
+        return `Los sombreros de Cursorless están activados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont activés`;
+      case "ja":
+        return `Cursorless の帽子はオンです`;
+      case "ko":
+        return `Cursorless 모자가 켜져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão ativados`;
+      case "ru":
+        return `Шляпы Cursorless включены`;
+      case "vi":
+        return `Mũ Cursorless đang bật`;
+      case "zh-Hans":
+        return `Cursorless 帽子已开启`;
+      case "zh-Hant":
+        return `Cursorless 帽子已開啟`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are on‬`;
+    }
+    return `Cursorless hats are on`;
   }
   function settingsPhoneAccountsThere(input) {
     const home = input.home;
@@ -22672,6 +23759,38 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `my tool recommends it`;
   }
+  function viewHatsUpdateThere(input) {
+    const mac = input.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لقراءة قبعات Cursorless فيه وتغييرها من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para leer y cambiar desde aquí sus sombreros de Cursorless.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour lire et modifier d’ici ses chapeaux Cursorless.`;
+      case "ja":
+        return `ここから Cursorless の帽子を読み取って変更するには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 Cursorless 모자를 읽고 바꾸려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para ler e alterar daqui os chapéus do Cursorless dele.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы читать и менять его шляпы Cursorless отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để đọc và đổi mũ Cursorless của nó từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里读取和更改它的 Cursorless 帽子。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡讀取和更改它的 Cursorless 帽子。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ĥáţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless hats from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless hats from here.`;
+  }
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
   const saidPartSchema = strictObject({
@@ -24848,6 +25967,116 @@ ${events}` : prompt;
     get consents() {
       return settingsProjectsDecisionCardsConsents();
     }
+  };
+  const HAT_COLORS = [
+    "blue",
+    "green",
+    "red",
+    "pink",
+    "yellow",
+    "userColor1",
+    "userColor2",
+    "userColor3",
+    "userColor4"
+  ];
+  const HAT_DEFAULT_SHAPE = "default";
+  const HAT_SHAPES = [
+    HAT_DEFAULT_SHAPE,
+    "bolt",
+    "curve",
+    "fox",
+    "frame",
+    "play",
+    "wing",
+    "hole",
+    "ex",
+    "crosshairs",
+    "eye"
+  ];
+  const colorSwitches = object({
+    blue: boolean(),
+    green: boolean(),
+    red: boolean(),
+    pink: boolean(),
+    yellow: boolean(),
+    userColor1: boolean(),
+    userColor2: boolean(),
+    userColor3: boolean(),
+    userColor4: boolean()
+  });
+  const shapeSwitches = object({
+    bolt: boolean(),
+    curve: boolean(),
+    fox: boolean(),
+    frame: boolean(),
+    play: boolean(),
+    wing: boolean(),
+    hole: boolean(),
+    ex: boolean(),
+    crosshairs: boolean(),
+    eye: boolean()
+  });
+  const hatsSettingsSchema = strictObject({
+    enabled: boolean(),
+    showOnStart: boolean(),
+    colors: colorSwitches,
+    shapes: shapeSwitches,
+    /** Percent added to a hat's size; VS Code's own span is wider than anyone needs. */
+    sizeAdjustment: number().int().min(-90).max(300),
+    /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
+    verticalOffset: number().int().min(-100).max(100)
+  });
+  const DEFAULT_HATS = {
+    enabled: true,
+    showOnStart: true,
+    colors: {
+      blue: true,
+      green: true,
+      red: true,
+      pink: true,
+      yellow: true,
+      userColor1: false,
+      userColor2: false,
+      userColor3: false,
+      userColor4: false
+    },
+    shapes: {
+      bolt: false,
+      curve: false,
+      fox: false,
+      frame: false,
+      play: false,
+      wing: false,
+      hole: false,
+      ex: false,
+      crosshairs: false,
+      eye: false
+    },
+    sizeAdjustment: 0,
+    verticalOffset: 0
+  };
+  const HAT_COLOR_WORDS = {
+    blue: hatsColorBlue,
+    green: hatsColorGreen,
+    red: hatsColorRed,
+    pink: hatsColorPink,
+    yellow: hatsColorYellow,
+    userColor1: hatsColorUserColor1,
+    userColor2: hatsColorUserColor2,
+    userColor3: hatsColorUserColor3,
+    userColor4: hatsColorUserColor4
+  };
+  const HAT_SHAPE_WORDS = {
+    bolt: hatsShapeBolt,
+    curve: hatsShapeCurve,
+    fox: hatsShapeFox,
+    frame: hatsShapeFrame,
+    play: hatsShapePlay,
+    wing: hatsShapeWing,
+    hole: hatsShapeHole,
+    ex: hatsShapeEx,
+    crosshairs: hatsShapeCrosshairs,
+    eye: hatsShapeEye
   };
   const batchChangeSchema = object({
     taskId: string(),
@@ -32285,13 +33514,71 @@ ${file.after}`);
       foot: settingsRunbooksFolderRemote({ computer: home })
     };
   }
+  function keyboardPage(input) {
+    if (input.hats === null) {
+      const update = viewHatsUpdateThere({ mac: input.home });
+      return { summary: update, update };
+    }
+    const parsed = hatsSettingsSchema.safeParse(input.hats);
+    const row = parsed.success ? parsed.data : DEFAULT_HATS;
+    const sizeRange = hatsSettingsSchema.shape.sizeAdjustment;
+    const heightRange = hatsSettingsSchema.shape.verticalOffset;
+    return {
+      summary: row.enabled ? settingsKeyboardCursorlessSummaryOn() : settingsKeyboardCursorlessSummaryOff(),
+      row,
+      cursorless: {
+        title: settingsKeyboardCursorless(),
+        description: settingsKeyboardCursorlessDescription({
+          toggle: commandHatsToggle(),
+          take: commandHatsTake()
+        }),
+        on: row.enabled
+      },
+      showOnStart: {
+        title: settingsKeyboardCursorlessShowOnStart(),
+        description: settingsKeyboardCursorlessShowOnStartDescription(),
+        on: row.showOnStart
+      },
+      colors: {
+        title: settingsKeyboardCursorlessColors(),
+        description: settingsKeyboardCursorlessColorsDescription(),
+        items: HAT_COLORS.map((color) => ({
+          id: color,
+          word: HAT_COLOR_WORDS[color](),
+          on: row.colors[color]
+        }))
+      },
+      shapes: {
+        title: settingsKeyboardCursorlessShapes(),
+        description: settingsKeyboardCursorlessShapesDescription(),
+        items: HAT_SHAPES.filter(
+          (shape) => shape !== HAT_DEFAULT_SHAPE
+        ).map((shape) => ({ id: shape, word: HAT_SHAPE_WORDS[shape](), on: row.shapes[shape] }))
+      },
+      size: {
+        title: settingsKeyboardCursorlessSize(),
+        description: settingsKeyboardCursorlessSizeDescription(),
+        value: row.sizeAdjustment,
+        min: sizeRange.minValue ?? 0,
+        max: sizeRange.maxValue ?? 0
+      },
+      height: {
+        title: settingsKeyboardCursorlessHeight(),
+        description: settingsKeyboardCursorlessHeightDescription(),
+        value: row.verticalOffset,
+        min: heightRange.minValue ?? 0,
+        max: heightRange.maxValue ?? 0
+      }
+    };
+  }
   const PHONE_PAGES = {
     intelligence: intelligencePage,
     automation: automationPage,
     automationRule: automationRulePage,
     usage: usagePage,
     projects: projectsPage,
-    runbooks: runbooksPage
+    runbooks: runbooksPage,
+    keyboard: keyboardPage
   };
   function phonePage(name, input) {
     const page2 = PHONE_PAGES[name];

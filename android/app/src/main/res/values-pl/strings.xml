@@ -3059,6 +3059,7 @@
     <string name="hatsNoTextBox">There is no message box to bring the word into</string>
     <string name="hatsNotEditable">Chuck and change work only in the message boxes</string>
     <string name="hatsNothingToFollow">That word is not a link or a button</string>
+    <string name="hatsPhoneOnlyLit">This text cannot be selected, so the word is lit instead</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7910,6 +7911,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.</string>
     <string name="settingsKeyboardCursorlessSize">Hat size</string>
     <string name="settingsKeyboardCursorlessSizeDescription">How much larger or smaller than normal the hats draw, in percent.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless hats are off</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless hats are on</string>
     <string name="settingsKeyboardFree">Nie używa go żadne inne polecenie.</string>
     <string name="settingsKeyboardHeading">Klawiatura</string>
     <string name="settingsKeyboardJobChangesInputSource">Skrót %1$s zmienia źródło wprowadzania</string>

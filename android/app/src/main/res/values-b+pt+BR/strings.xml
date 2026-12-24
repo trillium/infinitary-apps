@@ -2967,6 +2967,7 @@
     <string name="hatsNoTextBox">Não há caixa de mensagem para trazer a palavra</string>
     <string name="hatsNotEditable">Chuck e change só funcionam nas caixas de mensagem</string>
     <string name="hatsNothingToFollow">Essa palavra não é um link nem um botão</string>
+    <string name="hatsPhoneOnlyLit">Este texto não pode ser selecionado, então a palavra foi destacada</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7677,6 +7678,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.</string>
     <string name="settingsKeyboardCursorlessSize">Tamanho do chapéu</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Os chapéus do Cursorless estão desativados</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Os chapéus do Cursorless estão ativados</string>
     <string name="settingsKeyboardFree">Nenhum outro comando a usa.</string>
     <string name="settingsKeyboardHeading">Teclado</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s muda a fonte de entrada</string>

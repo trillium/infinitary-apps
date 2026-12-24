@@ -123,6 +123,10 @@
     {
       "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
       "phrases": ["phoneSettingsNotificationsViaStore"]
+    },
+    {
+      "reason": "Cursorless hats ship on iPhone and iPad only: the hat-mode key commands and the Settings, Keyboard page that holds the hats rows have no Android counterpart, since the Android app draws no hats.",
+      "phrases": ["commandHatsTake", "commandHatsToggle", "panelSettingsKeyboard"]
     }
   ],
   "android": [

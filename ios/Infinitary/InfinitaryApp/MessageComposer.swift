@@ -137,6 +137,7 @@ struct MessageComposer: View {
                         // A copied picture goes in as the Photos button's do, and not while only words can go.
                         .pastesPhotos(when: !session.messagesWhileReading) { pictures in Task { await pastePhotos(pictures) } }
                         .tabReachesPhotos(photos, $look) { focused = false }
+                        .phoneHatMessageBox()
                     if callInSendsPlace {
                         PhoneCallButton(press: dial).hidesKeyboardBefore(focused && messageContext.keyboardUp, diameter: 32, height: 48)
                     } else {

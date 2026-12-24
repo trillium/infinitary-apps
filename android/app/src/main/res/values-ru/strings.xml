@@ -3061,6 +3061,7 @@
     <string name="hatsNoTextBox">Нет поля сообщения, куда можно перенести слово</string>
     <string name="hatsNotEditable">Chuck и change работают только в полях сообщений</string>
     <string name="hatsNothingToFollow">Это слово не ссылка и не кнопка</string>
+    <string name="hatsPhoneOnlyLit">Этот текст нельзя выделить, поэтому слово подсвечено</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7918,6 +7919,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.</string>
     <string name="settingsKeyboardCursorlessSize">Размер шляп</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Насколько шляпы крупнее или мельче обычного, в процентах.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Шляпы Cursorless выключены</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Шляпы Cursorless включены</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
     <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobChangesInputSource">Сочетание %1$s меняет источник ввода</string>

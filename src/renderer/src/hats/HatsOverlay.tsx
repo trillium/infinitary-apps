@@ -1,21 +1,5 @@
-import {
-  HAT_ACTION_KEYS,
-  HAT_ACTIONS,
-  HAT_COLOR_KEYS,
-  HAT_COLORS,
-  HAT_DEFAULT_SHAPE,
-  HAT_FONT_SHARE,
-  HAT_SHAPE_KEYS,
-  HAT_SHAPES,
-  type HatAction,
-  type HatColor,
-  type HatShape,
-  hatKeyOf,
-  hatLift,
-  hatSize,
-  parseHatStyle,
-  resolveHatKeys,
-} from "@shared/hats";
+import { HAT_FONT_SHARE, hatLift, hatModeStep, hatSize, parseHatStyle } from "@shared/hats";
+import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -47,41 +31,6 @@ import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
-
-const ACTION_WORDS: Record<HatAction, () => string> = {
-  take: m.hatsActionTake,
-  copy: m.hatsActionCopy,
-  bring: m.hatsActionBring,
-  point: m.hatsActionPoint,
-  follow: m.hatsActionFollow,
-  chuck: m.hatsActionChuck,
-  change: m.hatsActionChange,
-};
-
-const COLOR_WORDS: Record<HatColor, () => string> = {
-  blue: m.hatsColorBlue,
-  green: m.hatsColorGreen,
-  red: m.hatsColorRed,
-  pink: m.hatsColorPink,
-  yellow: m.hatsColorYellow,
-  userColor1: m.hatsColorUserColor1,
-  userColor2: m.hatsColorUserColor2,
-  userColor3: m.hatsColorUserColor3,
-  userColor4: m.hatsColorUserColor4,
-};
-
-const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
-  bolt: m.hatsShapeBolt,
-  curve: m.hatsShapeCurve,
-  fox: m.hatsShapeFox,
-  frame: m.hatsShapeFrame,
-  play: m.hatsShapePlay,
-  wing: m.hatsShapeWing,
-  hole: m.hatsShapeHole,
-  ex: m.hatsShapeEx,
-  crosshairs: m.hatsShapeCrosshairs,
-  eye: m.hatsShapeEye,
-};
 
 /** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
 function isOwn(record: MutationRecord): boolean {
@@ -335,36 +284,23 @@ export function HatsOverlay() {
     const handle = (press: RecordedKey) => {
       const now = takingRef.current;
       if (!now) return;
-      if (press.key === "Escape") {
+      const step = hatModeStep(now, press, hatsRef.current);
+      if (step.kind === "ignore") return;
+      if (step.kind === "leave") {
         set(null);
         return;
       }
-      if (press.key === "Backspace") {
-        set({ ...now, typed: [...now.typed].slice(0, -1).join("") });
+      if (step.kind === "wait") {
+        set(step.taking);
         return;
       }
-      const key = hatKeyOf(press);
-      if (!key) return;
-      if (key.kind === "action") {
-        const action = HAT_ACTIONS.find(
-          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === key.letter,
-        );
-        if (action && now.typed === "") set({ action, typed: "" });
-        return;
-      }
-      const typed = now.typed + key.char;
-      const found = resolveHatKeys(typed, hatsRef.current);
-      if (found.kind === "more") {
-        set({ ...now, typed });
-        return;
-      }
-      if (found.kind === "none") {
-        setNotice(m.hatsNoHat({ keys: typed }));
-        set({ ...now, typed: "" });
+      if (step.kind === "none") {
+        setNotice(m.hatsNoHat({ keys: step.keys }));
+        set(step.taking);
         return;
       }
       set(null);
-      const outcome = runHatAction(now.action, found.hat, hatReturnField());
+      const outcome = runHatAction(step.action, step.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
       else outcome.later?.then((failed) => failed && setNotice(failed));
     };
@@ -395,22 +331,7 @@ export function HatsOverlay() {
     return () => window.clearTimeout(timer);
   }, [notice, commandNotice?.version]);
 
-  const legend = useMemo(
-    () => [
-      ...HAT_COLORS.filter((color) => view.settings.colors[color]).map((color) => ({
-        keys: HAT_COLOR_KEYS[color].toUpperCase(),
-        word: COLOR_WORDS[color](),
-      })),
-      ...HAT_SHAPES.filter(
-        (shape): shape is Exclude<HatShape, "default"> =>
-          shape !== HAT_DEFAULT_SHAPE && view.settings.shapes[shape],
-      ).map((shape) => ({
-        keys: HAT_SHAPE_KEYS[shape].toUpperCase(),
-        word: SHAPE_WORDS[shape](),
-      })),
-    ],
-    [view.settings.colors, view.settings.shapes],
-  );
+  const legend = useMemo(() => hatLegend(view.settings), [view.settings]);
 
   // A refused command still says so with its hats hidden: Cursorless is on and its scopes work.
   if (!active && !commandNotice) return null;
@@ -449,7 +370,7 @@ export function HatsOverlay() {
       {(taking || notice) && (
         <div className="hats-status" data-hats-status="" role="status">
           <div>
-            {notice ?? m.hatsModeLine({ action: ACTION_WORDS[taking?.action ?? "take"]() })}
+            {notice ?? m.hatsModeLine({ action: HAT_ACTION_WORDS[taking?.action ?? "take"]() })}
           </div>
           {taking && (
             <div className="hats-legend" data-hats-legend="">

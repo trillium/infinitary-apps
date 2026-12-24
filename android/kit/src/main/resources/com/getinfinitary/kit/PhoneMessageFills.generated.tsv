@@ -2584,6 +2584,7 @@ hatsNoHat	keys
 hatsNoTextBox		
 hatsNotEditable		
 hatsNothingToFollow		
+hatsPhoneOnlyLit		
 hatsShapeBolt		
 hatsShapeCrosshairs		
 hatsShapeCurve		
@@ -6703,6 +6704,8 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
+settingsKeyboardCursorlessSummaryOff		
+settingsKeyboardCursorlessSummaryOn		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	

@@ -2779,6 +2779,7 @@
     <string name="hatsNoTextBox">Không có ô tin nhắn để đưa từ vào</string>
     <string name="hatsNotEditable">Chuck và change chỉ dùng được trong các ô tin nhắn</string>
     <string name="hatsNothingToFollow">Từ đó không phải liên kết hay nút</string>
+    <string name="hatsPhoneOnlyLit">Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -7195,6 +7196,8 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.</string>
     <string name="settingsKeyboardCursorlessSize">Cỡ mũ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Mũ Cursorless đang tắt</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Mũ Cursorless đang bật</string>
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
     <string name="settingsKeyboardHeading">Bàn phím</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s đổi nguồn nhập</string>

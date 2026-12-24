@@ -336,6 +336,7 @@ describe("the Settings buttons that run on the captain's words", () => {
       // FORK-867: Let programs zoom your windows is the person's, never a program's to turn on.
       "connector-zoom",
       "connector-batch",
+      "connector-admins",
     ])
       expect(
         wordsPassOrigin({ kind: "connector", service: "zapier" }, name, ["app"], holdsAll).ok,

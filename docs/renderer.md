@@ -670,6 +670,31 @@ each over half of it,
 so the budget passes the band whole and only the measure cuts it.
 The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
 
+## The card mini-map
+
+The captain asked for a mini-map on every card, the way VS Code shows one beside the editor.
+A card whose body is at least 720px wide (`MAP_MIN_BODY_WIDTH`), so a Wide or Full card and every maximized card, and whose body scrolls itself, draws a small copy of its whole body at the body's right, 112px wide (`src/renderer/src/cards/CardMiniMap.tsx`).
+A regular card's 560px body keeps its whole width, and so does a panel's card, whose body scrolls its own page.
+The map takes room, not words: the body's right padding grows by `MAP_ROOM`, so the frame lays out narrower, and the map stands in that padding, pinned beside the body's scroller as the body scrolls.
+The body's own width decides, never its padding, so the room the map takes never undoes the decision, and a card the stage prepares keeps the same room without drawing the map, so its body draws at the width it is shown at.
+Every card's shell asks for the map through `useCardMiniMap` (`src/renderer/src/design/cards/cardMiniMapSlot.tsx`), which the window lends once as it starts (`lendCardMiniMap` in `main.tsx`), so the design system's `ResponseCard` reads no store.
+The map sits in an anchor of no height right after the card's middle (`[data-card-mini-map-anchor]`), so it adds nothing to the card's chrome, which the presentation shell sums from the card's other parts (`chromeParts`), and nothing to the middle's parts, which the files row's fold measures.
+
+What it draws comes from the body as it is drawn (`readBodySketch`, `src/renderer/src/cards/cardMiniMapRead.ts`).
+The window reads its own rows in the body, such as a task record's head, and asks each frame's page for a sketch over the bridge (`map-read`, answered by `map-sketch`; `src/shared/plugins/frameMapScript.ts` and `frameMapSketch.ts`): each line of words as a rectangle in its color, each box's background and border, each picture, canvas, video or inner frame as one block, an inline drawing's shapes by their fill or stroke, and the page's section names, its `h1` to `h4` headings and each folded section's own line (`summary`), in reading order.
+Both sides read colors back from a pixel, so any color syntax a page or a color theme uses comes out as eight hex digits.
+A page answers only the window's ask, at most 8,000 shapes, 256 colors and 64 names of 60 characters, and from its first read on says `map-moved`, carrying nothing, 200 ms after it changes; a page the window never read posts nothing.
+The window reads again after a `map-moved`, a new page in a frame, a change of the body's size or of what it holds, and a change of color theme, at most once every 400 ms.
+The canvas draws boxes and pictures first, then borders, then each line of words as a bar through its middle, as VS Code draws a line it shows no letters of; a body taller than 8,192px at the map's scale is drawn shorter as well as narrower.
+When the drawing is taller than the body's view, it slides up as the body scrolls, so the box over the part in view stays on the map and reaches its foot at the body's end.
+
+A press on the map brings the part under the pointer to the middle of the body, and a drag carries the box along with the pointer; the wheel over the map scrolls the body.
+The section names stand on the map at their heading's place, or just under the name above, and the smallest levels give way first when the map has no room for every name.
+A name scrolls the body so its heading sits 8px under the body's top, and the name of the section in view is marked.
+The names are one Tab stop (`role="toolbar"`): Tab lands on the name of the section in view, the arrows, Home and End move among them with the focus ring, and Enter or Space goes to the section (`docs/keyboard.md`, "Cards and frames").
+Settings, Appearance, Show a mini-map on wide cards (`appearance.cardMiniMap`, on by default) turns it off and gives the body its width back.
+`tests/browser/card-mini-map.test.tsx` holds the map's place, its box, its names, press, drag, wheel and keys, a regular card without it and its switch, over a seeded Full card in the real window.
+
 ## Whole-window size (FI3-489)
 
 Settings → Appearance offers Size at 80, 90, 100, 110, 125 and 150%.

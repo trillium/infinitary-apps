@@ -18,6 +18,7 @@ import type { OnScreenKind } from "../privateDetails";
 import { TASK_KEY_EXACT } from "../taskKeys";
 import { type CapturePermissions, captureAskSchema } from "./capture";
 import { mediatedFetchRequestSchema } from "./fetch";
+import { type FrameMapRead, frameMapMessages } from "./frameMapSketch";
 import type { ReadTransfer } from "./readTransfer";
 
 /** A key that takes a question's option or moves past it: the number keys 1 to 9 and Enter. */
@@ -629,6 +630,8 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   /** The page scrolled or changed since a `hats-read`, so the window reads again; carries no words. */
   z.object({ fm: fmMarker, type: z.literal("hats-moved"), document: z.string() }),
+  /** The card mini-map's sketch and change notice (./frameMapSketch.ts). */
+  ...frameMapMessages(fmMarker, correlationId),
   /** What became of the host's `hats-act` of that number, as a closed word the window turns into its own. */
   z.object({
     fm: fmMarker,
@@ -906,6 +909,8 @@ export type FrameQuestioned =
   | Record<string, never>;
 
 export type HostMessage =
+  /** Ask for the page's sketch for the card mini-map (./frameMapSketch.ts). */
+  | ({ fm: typeof FRAME_BRIDGE_VERSION } & FrameMapRead)
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "annotate-selection"; document: string }
   | {
       fm: typeof FRAME_BRIDGE_VERSION;

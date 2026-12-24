@@ -228,6 +228,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
   { section: "appearance", item: "zen-mode-offered", title: m.settingsAppearanceZenMode },
   { section: "appearance", item: "magazine-columns", title: m.settingsAppearanceMagazineColumns },
+  { section: "appearance", item: "card-mini-map", title: m.settingsAppearanceCardMiniMap },
   {
     section: "appearance",
     item: "crew-labels",

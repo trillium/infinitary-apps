@@ -78,6 +78,8 @@
   "settingsAppearanceCardBackDescription": "Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.",
   "settingsAppearanceCardFull": "Full",
   "settingsAppearanceCardMaximized": "Maximized",
+  "settingsAppearanceCardMiniMap": "Show a mini-map on wide cards",
+  "settingsAppearanceCardMiniMapDescription": "A small drawing of the whole card sits at its right, with a box over the part in view. Press or drag it to move through the card, or press a section's name to go there.",
   "settingsAppearanceCardSize": "Default card size",
   "settingsAppearanceCardSizeDescription": "Choose how cards open. You can still resize each card.",
   "settingsAppearanceCardUsual": "Usual",

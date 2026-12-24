@@ -214,6 +214,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "hats-line-height": { unreadable: "later" },
   "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
+  "card-mini-map": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },
   "window-title-names-view": { unreadable: "later" },
   "next-tab-follows-view": { unreadable: "later" },

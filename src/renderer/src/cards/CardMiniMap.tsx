@@ -1,0 +1,411 @@
+import * as m from "@shared/i18n/messages.generated";
+import { FRAME_MAP_KINDS } from "@shared/plugins/frameMapSketch";
+import type React from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useShellStore } from "../app/store";
+import type { CardMiniMapProps } from "../design/cards/cardMiniMapSlot";
+import { focusWithRing } from "../design/focus";
+import { controllerOf } from "../plugins/frames/frameFocus";
+import { type BodySketch, readBodySketch } from "./cardMiniMapRead";
+import "./cardMiniMap.css";
+
+/**
+ * The card mini-map (docs/renderer.md, "The card mini-map"): a small drawing
+ * of a wide card's whole body, pinned at the body's right as VS Code pins
+ * its mini-map beside the editor. A box over it marks the part of the body in
+ * view; a press brings that part into view and a drag scrolls along; the
+ * body's headings stand on it as names that scroll to their section. It
+ * shows while Settings, Appearance, Card mini-map is on, on a body at least
+ * MAP_MIN_BODY_WIDTH wide that scrolls itself.
+ */
+
+export const MAP_WIDTH = 112;
+/** From the map to the body's right edge, and from the body's words to the map. */
+const MAP_EDGE = 12;
+const MAP_GAP = 16;
+/** The room the map takes past the body's usual 20 px of right padding. */
+export const MAP_ROOM = MAP_GAP + MAP_WIDTH + MAP_EDGE - 20;
+/** A regular card's body (560 px) stays whole; a wide one (800 px) and a full one take the map. */
+export const MAP_MIN_BODY_WIDTH = 720;
+/** The tallest drawing, in the window's pixels; a longer body is drawn shorter, as well as narrower. */
+const MAP_TALLEST = 8_192;
+/** The least room between two names' tops, one name's height and a pixel. */
+const NAME_STEP = 18;
+/** Where a pressed name puts its heading, under the body's top edge. */
+const NAME_LANDING = 8;
+/** The least time between two reads of the body, however often it changes. */
+const READ_GAP_MS = 400;
+
+const KIND = {
+  text: FRAME_MAP_KINDS.indexOf("text"),
+  fill: FRAME_MAP_KINDS.indexOf("fill"),
+  edge: FRAME_MAP_KINDS.indexOf("edge"),
+  media: FRAME_MAP_KINDS.indexOf("media"),
+};
+
+/** The map's drawing scale: the body's content width to the map's, held under MAP_TALLEST. */
+function scaleOf(sketch: BodySketch): number {
+  return Math.min(MAP_WIDTH / Math.max(1, sketch.width), MAP_TALLEST / Math.max(1, sketch.height));
+}
+
+export function CardMiniMap({ body, drawn, onRoom }: CardMiniMapProps) {
+  const on = useShellStore((s) => s.cardMiniMap);
+  const [shown, setShown] = useState(false);
+  useLayoutEffect(() => {
+    if (!on) {
+      setShown(false);
+      return;
+    }
+    // The body's own width, never its padding, decides, so the room the map takes never undoes it.
+    const decide = () =>
+      setShown(
+        body.offsetWidth >= MAP_MIN_BODY_WIDTH &&
+          /^(auto|scroll)$/.test(getComputedStyle(body).overflowY),
+      );
+    decide();
+    const observer = new ResizeObserver(decide);
+    observer.observe(body);
+    return () => observer.disconnect();
+  }, [body, on]);
+  useLayoutEffect(() => onRoom(shown ? MAP_ROOM : 0), [shown, onRoom]);
+  useLayoutEffect(() => () => onRoom(0), [onRoom]);
+  if (!shown || !drawn) return null;
+  return <MiniMapDrawing body={body} />;
+}
+
+/** Reads the body again a moment after anything in it changes: its own rows, a frame's page, its size or the window's colors. */
+function useBodySketch(body: HTMLDivElement): BodySketch | null {
+  const [sketch, setSketch] = useState<BodySketch | null>(null);
+  useEffect(() => {
+    let alive = true;
+    let timer = 0;
+    let busy = false;
+    let again = false;
+    let last = 0;
+    const followed = new Map<HTMLIFrameElement, () => void>();
+    const sizes = new ResizeObserver(() => schedule());
+    const follow = () => {
+      const frames = new Set(body.querySelectorAll("iframe"));
+      for (const [frame, release] of followed)
+        if (!frames.has(frame)) {
+          release();
+          followed.delete(frame);
+        }
+      for (const frame of frames) {
+        sizes.observe(frame);
+        if (followed.has(frame)) continue;
+        const controller = controllerOf(frame);
+        if (controller) followed.set(frame, controller.map.follow(schedule));
+      }
+      for (const child of body.children) sizes.observe(child);
+    };
+    const run = async () => {
+      if (busy) {
+        again = true;
+        return;
+      }
+      busy = true;
+      last = performance.now();
+      follow();
+      const next = await readBodySketch(body);
+      busy = false;
+      if (!alive) return;
+      setSketch(next);
+      if (again) {
+        again = false;
+        schedule();
+      }
+    };
+    function schedule() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(run, Math.max(50, READ_GAP_MS - (performance.now() - last)));
+    }
+    sizes.observe(body);
+    const changes = new MutationObserver(schedule);
+    changes.observe(body, { childList: true, subtree: true, characterData: true });
+    const looks = useShellStore.subscribe((state, previous) => {
+      if (state.theme !== previous.theme || state.colorTheme !== previous.colorTheme) schedule();
+    });
+    void run();
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+      sizes.disconnect();
+      changes.disconnect();
+      looks();
+      for (const release of followed.values()) release();
+    };
+  }, [body]);
+  return sketch;
+}
+
+/** Draws the sketch at scale `k`: boxes and pictures first, then borders, then the lines of words over them. */
+function drawSketch(canvas: HTMLCanvasElement, sketch: BodySketch, k: number): void {
+  const ratio = window.devicePixelRatio || 1;
+  const height = Math.max(1, Math.ceil(sketch.height * k));
+  canvas.width = Math.round(MAP_WIDTH * ratio);
+  canvas.height = Math.round(height * ratio);
+  canvas.style.height = `${height}px`;
+  const paint = canvas.getContext("2d");
+  if (!paint) return;
+  paint.setTransform(ratio, 0, 0, ratio, 0, 0);
+  paint.clearRect(0, 0, MAP_WIDTH, height);
+  const hair = 1 / ratio;
+  const pass = (
+    kind: number,
+    alpha: number,
+    draw: (x: number, y: number, w: number, h: number) => void,
+  ) => {
+    paint.globalAlpha = alpha;
+    for (const [x, y, w, h, shapeKind, color] of sketch.shapes) {
+      if (shapeKind !== kind) continue;
+      const hex = sketch.colors[color];
+      if (!hex) continue;
+      paint.fillStyle = hex;
+      paint.strokeStyle = hex;
+      draw(x * k, y * k, w * k, h * k);
+    }
+  };
+  pass(KIND.fill, 1, (x, y, w, h) => paint.fillRect(x, y, w, h));
+  pass(KIND.media, 0.3, (x, y, w, h) => paint.fillRect(x, y, w, h));
+  paint.lineWidth = hair;
+  pass(KIND.edge, 0.9, (x, y, w, h) =>
+    paint.strokeRect(x + hair / 2, y + hair / 2, Math.max(0, w - hair), Math.max(0, h - hair)),
+  );
+  // A line of words is a bar through its middle, as VS Code draws a line it shows no letters of.
+  pass(KIND.text, 0.8, (x, y, w, h) =>
+    paint.fillRect(x, y + h * 0.22, Math.max(hair, w), Math.max(hair, h * 0.56)),
+  );
+  paint.globalAlpha = 1;
+}
+
+type PlacedName = { top: number; level: number; name: string; at: number };
+
+/**
+ * The names the map has room for, each at its heading's place or just under
+ * the name above: the smallest levels give way first, so a long card keeps
+ * its main headings.
+ */
+function placeNames(names: BodySketch["names"], k: number, room: number): PlacedName[] {
+  for (let deepest = 5; deepest >= 1; deepest--) {
+    let last = Number.NEGATIVE_INFINITY;
+    const placed = names
+      .filter((name) => name.level <= deepest)
+      .map((name) => {
+        last = Math.max(last + NAME_STEP, name.top * k);
+        return { ...name, at: last };
+      });
+    const fits = placed.every((name) => name.at + NAME_STEP <= room);
+    if (fits || deepest === 1) return placed.filter((name) => name.at + NAME_STEP <= room);
+  }
+  return [];
+}
+
+function MiniMapDrawing({ body }: { body: HTMLDivElement }) {
+  const sketch = useBodySketch(body);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const slideRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const namesRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ top: number; y: number } | null>(null);
+  const k = sketch ? scaleOf(sketch) : 0;
+  const drawnHeight = sketch ? Math.max(1, Math.ceil(sketch.height * k)) : 0;
+  const names = useMemo(
+    () => (sketch ? placeNames(sketch.names, k, Math.max(drawnHeight, NAME_STEP * 3)) : []),
+    [sketch, k, drawnHeight],
+  );
+  const lastName = names.length ? (names[names.length - 1]?.at ?? 0) + NAME_STEP : 0;
+  const tall = Math.max(drawnHeight, lastName);
+  const [current, setCurrent] = useState(0);
+
+  const metrics = useCallback(() => {
+    const anchor = anchorRef.current;
+    if (!anchor) return null;
+    const bodyRect = body.getBoundingClientRect();
+    const anchorRect = anchor.getBoundingClientRect();
+    const scale = body.offsetWidth > 0 ? bodyRect.width / body.offsetWidth || 1 : 1;
+    const view = body.clientHeight;
+    const height = Math.min(view, tall);
+    const far = Math.max(0, body.scrollHeight - view);
+    return {
+      scale,
+      left:
+        (bodyRect.left - anchorRect.left) / scale +
+        body.clientLeft +
+        body.clientWidth -
+        MAP_EDGE -
+        MAP_WIDTH,
+      top: (bodyRect.top - anchorRect.top) / scale + body.clientTop,
+      view,
+      height,
+      far,
+      // How far the drawing slides up so the box stays on the map: all of it at the body's end.
+      slide: far > 0 && tall > height ? (body.scrollTop / far) * (tall - height) : 0,
+    };
+  }, [body, tall]);
+
+  const place = useCallback(() => {
+    const map = mapRef.current;
+    const slide = slideRef.current;
+    const view = viewRef.current;
+    const at = metrics();
+    if (!map || !slide || !view || !at) return;
+    map.style.left = `${at.left}px`;
+    map.style.top = `${at.top}px`;
+    map.style.height = `${at.height}px`;
+    slide.style.transform = `translateY(${-at.slide}px)`;
+    view.style.top = `${body.scrollTop * k}px`;
+    view.style.height = `${at.view * k}px`;
+    // The name of the section in view is the one Tab lands on, unless the keys are already among the names.
+    if (!namesRef.current?.contains(document.activeElement)) {
+      let inView = 0;
+      names.forEach((name, index) => {
+        if (name.top <= body.scrollTop + NAME_LANDING + 1) inView = index;
+      });
+      setCurrent(inView);
+    }
+  }, [body, k, metrics, names]);
+
+  useLayoutEffect(() => {
+    if (sketch && canvasRef.current) drawSketch(canvasRef.current, sketch, k);
+  }, [sketch, k]);
+
+  useLayoutEffect(() => {
+    place();
+    const middle = body.parentElement;
+    const section = body.closest("[data-response-card]");
+    const sizes = new ResizeObserver(place);
+    sizes.observe(body);
+    if (section) sizes.observe(section);
+    body.addEventListener("scroll", place, { passive: true });
+    middle?.addEventListener("scroll", place, { passive: true });
+    section?.addEventListener("scroll", place, { passive: true });
+    window.addEventListener("resize", place);
+    return () => {
+      sizes.disconnect();
+      body.removeEventListener("scroll", place);
+      middle?.removeEventListener("scroll", place);
+      section?.removeEventListener("scroll", place);
+      window.removeEventListener("resize", place);
+    };
+  }, [body, place]);
+
+  // The wheel over the map scrolls the body, which is not the map's own scroller; a passive listener could not keep the page still.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const wheel = (event: WheelEvent) => {
+      event.preventDefault();
+      const unit =
+        event.deltaMode === WheelEvent.DOM_DELTA_LINE
+          ? 16
+          : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+            ? body.clientHeight
+            : 1;
+      body.scrollTop += event.deltaY * unit;
+    };
+    map.addEventListener("wheel", wheel, { passive: false });
+    return () => map.removeEventListener("wheel", wheel);
+  }, [body]);
+
+  const scrollTo = (top: number) => {
+    body.scrollTo({
+      top: Math.max(0, Math.min(top, body.scrollHeight - body.clientHeight)),
+      behavior: "instant",
+    });
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const slide = slideRef.current;
+    const at = metrics();
+    if (event.button !== 0 || !slide || !at || !k || (event.target as Element).closest("button"))
+      return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    // A press brings the part under it to the middle of the body; the drag goes on from there.
+    const y = (event.clientY - slide.getBoundingClientRect().top) / at.scale / k;
+    scrollTo(y - at.view / 2);
+    drag.current = { top: body.scrollTop, y: event.clientY };
+    event.currentTarget.toggleAttribute("data-dragging", true);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = drag.current;
+    const at = metrics();
+    if (!start || !at || at.far <= 0) return;
+    // The box moves this far on the map for each pixel the body scrolls, so it stays under the pointer.
+    const travel = (at.height - at.view * k) / at.far;
+    if (travel > 0) scrollTo(start.top + (event.clientY - start.y) / at.scale / travel);
+  };
+  const onPointerEnd = (event: React.PointerEvent<HTMLDivElement>) => {
+    drag.current = null;
+    event.currentTarget.toggleAttribute("data-dragging", false);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const buttons = Array.from(namesRef.current?.querySelectorAll("button") ?? []);
+    const at = buttons.indexOf(document.activeElement as HTMLButtonElement);
+    if (at < 0) return;
+    const to =
+      event.key === "ArrowDown" || event.key === "ArrowRight"
+        ? Math.min(buttons.length - 1, at + 1)
+        : event.key === "ArrowUp" || event.key === "ArrowLeft"
+          ? Math.max(0, at - 1)
+          : event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? buttons.length - 1
+              : -1;
+    if (to < 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const button = buttons[to];
+    if (!button) return;
+    setCurrent(to);
+    focusWithRing(button);
+  };
+
+  const inView = Math.min(current, Math.max(0, names.length - 1));
+  return (
+    <div data-card-mini-map-anchor="" ref={anchorRef}>
+      <div
+        data-card-mini-map=""
+        ref={mapRef}
+        style={{ width: MAP_WIDTH }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onLostPointerCapture={onPointerEnd}
+      >
+        <div data-card-mini-map-slide="" ref={slideRef} style={{ height: tall }}>
+          <canvas ref={canvasRef} />
+          <div data-card-mini-map-view="" ref={viewRef} />
+          {/* The names are one Tab stop, and the arrows move among them (docs/keyboard.md, "A new feature"). */}
+          <div
+            data-card-mini-map-names=""
+            ref={namesRef}
+            role="toolbar"
+            aria-orientation="vertical"
+            aria-label={m.cardMiniMapSections()}
+            onKeyDown={onKeyDown}
+          >
+            {names.map((name, index) => (
+              <button
+                // biome-ignore lint/suspicious/noArrayIndexKey: two sections may share a name and a place; their order is the key
+                key={index}
+                type="button"
+                tabIndex={index === inView ? 0 : -1}
+                aria-current={index === inView ? "location" : undefined}
+                style={{ top: name.at }}
+                onClick={() => scrollTo(name.top - NAME_LANDING)}
+              >
+                {name.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

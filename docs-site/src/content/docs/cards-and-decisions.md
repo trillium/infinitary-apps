@@ -234,6 +234,16 @@ The message box steps aside while a card is maximized.
 Your open side panels stay beside the card while the room between them still fits a Full card, and F6 still reaches them.
 In a narrower window they step aside and the card fills the window; collapse your panels to give it the whole window on a wide one too.
 
+## The mini-map
+
+A wide card, and every maximized card, shows a small drawing of its whole body at its right, as VS Code does beside its editor.
+A box on it marks the part you are reading.
+Press anywhere on the map to bring that part into view, or drag to scroll; the wheel over the map scrolls the card too.
+The card's headings stand on the map as names: press one to go to its section.
+From the keyboard, Tab from the card's words reaches the names; the arrow keys move between them, and Enter goes to that section.
+A regular-width card keeps its whole width and shows no map.
+To turn it off, open **Settings**, then **Appearance**, and switch off **Show a mini-map on wide cards**.
+
 ## When a card no longer fits
 
 Each reason you want a card gone has one way:

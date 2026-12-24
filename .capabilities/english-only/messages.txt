@@ -63,6 +63,7 @@ cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
 cardConsentMovesFastPath
 cardLinkGone
+cardMiniMapSections
 cardNoteDigestOpening
 cardNoteDigestTitle
 cardNoteDigestWords
@@ -353,6 +354,7 @@ nowPanelRowSnoozedUntil
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack
+panelChangeCardMiniMap
 panelChangeChatBeside
 panelChangeChoiceLeavesAtOnce
 panelChangeComputerLinks
@@ -477,6 +479,8 @@ secretsAskUnreadableTitle
 secretsDroppedKept
 settingsAppearanceCardBack
 settingsAppearanceCardBackDescription
+settingsAppearanceCardMiniMap
+settingsAppearanceCardMiniMapDescription
 settingsAppearanceChatBeside
 settingsAppearanceChatBesideDescription
 settingsAppearanceChoiceLeavesAtOnce

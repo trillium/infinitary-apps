@@ -139,6 +139,8 @@ export type AppearanceSlice = {
   zen: boolean;
   /** Whether a maximized card that reads as prose lays out in two columns (docs/renderer.md, "Two columns on maximized cards"). */
   magazineColumns: boolean;
+  /** Whether a wide card draws its mini-map at its body's right (docs/renderer.md, "The card mini-map"). */
+  cardMiniMap: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
@@ -220,6 +222,7 @@ export type AppearanceSlice = {
   setZenOffered: (on: boolean) => void;
   setZen: (on: boolean) => void;
   setMagazineColumns: (on: boolean) => void;
+  setCardMiniMap: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
@@ -275,6 +278,7 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
       ? (appearance.zenOffered ?? true) && s.zen
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     magazineColumns: appearance.magazineColumns ?? true,
+    cardMiniMap: appearance.cardMiniMap ?? true,
     taskKeyNames: appearance.taskKeyNames ?? false,
     privateDetailsShown: appearance.privateDetailsShown ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
@@ -422,6 +426,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         zenOffered: s.zenOffered,
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         magazineColumns: s.magazineColumns,
+        cardMiniMap: s.cardMiniMap,
         taskKeyNames: s.taskKeyNames,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         tradeoffChart: s.tradeoffChart,
@@ -473,6 +478,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     zenOffered: true,
     zen: false,
     magazineColumns: true,
+    cardMiniMap: true,
     taskKeyNames: false,
     privateDetailsShown: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
@@ -651,6 +657,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setMagazineColumns: (magazineColumns) => {
       set({ magazineColumns });
       saveAppearance("magazineColumns", { magazineColumns });
+    },
+    setCardMiniMap: (cardMiniMap) => {
+      set({ cardMiniMap });
+      saveAppearance("cardMiniMap", { cardMiniMap });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

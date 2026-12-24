@@ -134,6 +134,7 @@ export const PANEL_CHANGES = {
     "Line enders are the captain's own, in Settings → Keyboard, since they send messages",
   ],
   "cursorless-card-cursor": true,
+  "card-mini-map": true,
   "cursorless-engine": true,
   "window-title-names-view": true,
   "next-tab-follows-view": true,

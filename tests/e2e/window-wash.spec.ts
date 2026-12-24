@@ -5,6 +5,7 @@ import { THIS_DESKTOP } from "./desktop";
 import { launchApp } from "./launch";
 import { MAC_ONLY_TAG } from "./tags";
 
+// Scratch proof commit, never merged: this line makes the branch check list this journey.
 // The window wash tints the Mac's window material; Linux draws an opaque
 // window and Settings offers no wash there (docs/translucent-window.md).
 test.skip(!THIS_DESKTOP.material, "the window wash is the Mac's");

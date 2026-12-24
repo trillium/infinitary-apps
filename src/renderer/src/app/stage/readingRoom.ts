@@ -74,6 +74,8 @@ type Controller = {
   shown: () => HTMLElement | null;
   /** Lays the card stack out again at once (`useCardPresentation`). */
   settle: () => void;
+  /** Something needs the bars in sight, so nothing takes them. */
+  held: () => boolean;
   room: Room;
   /** The body carrying the filler, and how much taller the bars' leaving made it. */
   filled: { body: HTMLElement; rise: number; gain: number } | null;
@@ -103,6 +105,9 @@ function moveWindowButtons(to: "hide-buttons" | "show-buttons"): void {
 
 export const barsAway = () => root().hasAttribute(AWAY);
 
+/** A part out of sight only because the bars took it: a command still acts on it, bringing them back first. */
+export const hiddenByBars = (part: Element) => barsAway() && part.closest(HIDDEN_PARTS) !== null;
+
 /**
  * The height a reading key pages by. A page up brings the bars back over the body's foot, so its step is the body's
  * height with them in sight, and no line is skipped.
@@ -116,7 +121,7 @@ export function pagedHeight(body: HTMLElement, key: string, shift: boolean): num
 function takeAway(controller: Controller): boolean {
   const entry = controller.shown();
   const body = bodyOf(entry);
-  if (!entry || !body || barsAway()) return false;
+  if (!entry || !body || barsAway() || controller.held()) return false;
   const focused = document.activeElement;
   if (focused instanceof HTMLElement && focused.closest(HIDDEN_PARTS)) {
     if (focused.matches("input, textarea, [contenteditable]")) return false;
@@ -235,7 +240,7 @@ export function useReadingRoom(
     card: string | null;
     /** The shown entry has drawn. */
     ready: boolean;
-    /** Something on the card needs its bars: Find is open, or an error is shown. */
+    /** Something needs the bars: Find is open, an error is shown, or a call's chip holds its Mute and End there. */
     hold: boolean;
     settle: () => void;
   },
@@ -250,6 +255,7 @@ export function useReadingRoom(
       shown: () =>
         shell.current?.querySelector<HTMLElement>(':scope > [data-stage-entry="shown"]') ?? null,
       settle: () => latest.current.settle(),
+      held: () => latest.current.hold,
       room: AT_REST,
       filled: null,
     };
@@ -278,7 +284,7 @@ export function useReadingRoom(
     });
     const scrolled = (event: Event) => {
       const controller = current;
-      if (!armed || !controller || latest.current.hold) return;
+      if (!armed || !controller || controller.held()) return;
       const body = bodyOf(controller.shown());
       if (!body || event.target !== body) return;
       const next = readRoom(controller.room, readingOf(controller, body));

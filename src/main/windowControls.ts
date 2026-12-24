@@ -15,6 +15,21 @@ export function windowState(win: BrowserWindow): WindowState {
   return { maximized: !win.isDestroyed() && win.isMaximized() };
 }
 
+/** Whether each Mac window's page last asked for its buttons hidden (More room for cards). */
+const buttonsHidden = new WeakMap<BrowserWindow, boolean>();
+
+function showMacButtons(win: BrowserWindow, show: boolean): void {
+  if (!buttonsHidden.has(win)) {
+    // Electron shows them on leaving full screen only if they were last set visible.
+    win.on("leave-full-screen", () => win.setWindowButtonVisibility(!buttonsHidden.get(win)));
+    // A page starting over has every bar.
+    win.webContents.on("did-navigate", () => showMacButtons(win, true));
+  }
+  buttonsHidden.set(win, !show);
+  // Full screen keeps the buttons in the menu bar's row, clear of any card, so hiding waits for its end.
+  if (show || !win.isFullScreen()) win.setWindowButtonVisibility(show);
+}
+
 export function controlWindow(win: BrowserWindow, control: WindowControl): WindowState {
   if (control === "front") {
     // A window kept hidden, as every e2e run's is, stays hidden and takes
@@ -27,9 +42,7 @@ export function controlWindow(win: BrowserWindow, control: WindowControl): Windo
     if (hostPlatform() === "darwin") app.focus({ steal: true });
     win.focus();
   } else if (control === "hide-buttons" || control === "show-buttons") {
-    // Full screen keeps the buttons in the menu bar's row, clear of any card.
-    if (hostPlatform() === "darwin" && !win.isFullScreen())
-      win.setWindowButtonVisibility(control === "show-buttons");
+    if (hostPlatform() === "darwin") showMacButtons(win, control === "show-buttons");
   } else if (control === "minimize") win.minimize();
   else if (control === "maximize") {
     if (win.isMaximized()) win.unmaximize();

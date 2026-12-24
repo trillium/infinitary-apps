@@ -17,6 +17,7 @@ import {
   useState,
 } from "react";
 import { coverCapture } from "../../capture/windowCapture";
+import { useCallStore } from "../../call/callController";
 import type { PictureMark } from "../../cards/annotationBridge";
 import { CardFindField } from "../../cards/CardFindField";
 import { CardPictureViewer } from "../../cards/CardPictureViewer";
@@ -132,7 +133,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
-import { useReadingRoom } from "./readingRoom";
+import { bringBarsBack, useReadingRoom } from "./readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -789,9 +790,13 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   // A maximized card's bars leave as it is read down (./readingRoom).
   const cardsRoom = useShellStore((s) => s.cardsRoom);
   const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
+  // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).
+  const onCall = useCallStore((s) => s.state === "connecting" || s.state === "live");
+  const home = useShellStore((s) => s.view === "home");
   useReadingRoom(shellRef, {
     on:
       cardsRoom &&
+      home &&
       maximized &&
       card !== undefined &&
       !card.conversation &&
@@ -800,7 +805,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       !card.crewmateTaskId,
     card: `${cardId}:${card?.recordView ?? ""}`,
     ready: shownReady && stage.revealed,
-    hold: finding || actionError !== undefined,
+    hold: finding || actionError !== undefined || onCall,
     settle: presentation.cancelGeometry,
   });
   // A body that drew before the stage's layout caught up with the window
@@ -1108,6 +1113,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   const sizeAnchor = useRef<{ body: HTMLElement; anchor: ReadingAnchor } | null>(null);
   const toggleSize = (byKey = false) => {
     if (!cardId) return;
+    // The place is read from the body as it is with its bars, which holds no filler.
+    bringBarsBack();
     const body = shellRef.current?.querySelector<HTMLElement>(
       ':scope > [data-stage-entry="shown"] [data-card-body]',
     );

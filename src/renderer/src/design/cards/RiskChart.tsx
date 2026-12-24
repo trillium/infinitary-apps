@@ -89,7 +89,9 @@ export function RiskChart({ risk }: { risk: RiskAssessment }) {
     const moving = movingRef.current;
     if (!scroller || !moving) return;
     const follow = () => {
-      moving.style.transform = scroller.scrollTop ? `translateY(${-scroller.scrollTop}px)` : "";
+      // A title block inside the body (More room for cards) already scrolls the chart with it.
+      const behind = scroller.contains(moving) ? 0 : scroller.scrollTop;
+      moving.style.transform = behind ? `translateY(${-behind}px)` : "";
       if (returningRef.current) returningRef.current = false;
       else setActive(null);
     };

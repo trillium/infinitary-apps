@@ -127,6 +127,29 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   bridge.push("inf:keyboard:command", { command: "cards.bars" });
   await expect.poll(away).toBe(false);
 
+  // Section: while a call is on the bars stay, holding its Mute and End (docs/live-voice.md).
+  const { useCallStore } = await import("../../src/renderer/src/call/callController");
+  useCallStore.setState({ state: "live", liveAt: Date.now() });
+  await nextFrame();
+  await scrollBy(200);
+  expect(away()).toBe(false);
+  useCallStore.setState({ state: "idle", liveAt: null });
+  await nextFrame();
+
+  // Section: a jump up ends with its place in sight under the bars that come back.
+  await scrollBy(1_200);
+  expect(away()).toBe(true);
+  const { revealInCard } = await import("../../src/renderer/src/cards/RevisionNavigation");
+  // A place in the card's page 600 px above the reading edge.
+  const target = body().getBoundingClientRect().top - linesTop() - 600;
+  const before = body().scrollTop;
+  revealInCard(frame(), target);
+  await expect.poll(() => body().scrollTop).toBeLessThan(before - 400);
+  expect(away()).toBe(false);
+  await expect
+    .poll(() => linesTop() + target - body().getBoundingClientRect().top)
+    .toBeGreaterThanOrEqual(0);
+
   // Section: another card starts with every bar.
   await scrollBy(200);
   expect(away()).toBe(true);

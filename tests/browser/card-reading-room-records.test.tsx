@@ -1,0 +1,71 @@
+import type { Appearance, ShellPreferences } from "@shared/preferences";
+import { expect, test } from "vitest";
+import { page } from "vitest/browser";
+import { fakeBridge } from "./bridge";
+import { seededHome, subscribed } from "./freshHome";
+import { inShown, stageAtRest } from "./stack";
+import { openWindow } from "./window";
+
+// FORK-1560's approved plan: More room for cards "covers live cards, past cards and task records".
+
+const TITLE = "Compare the two launch plans";
+const body = () => inShown("[data-card-body]");
+const away = () => document.documentElement.hasAttribute("data-card-bars-away");
+const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+const seen = (selector: string) => {
+  const element = document.querySelector<HTMLElement>(selector);
+  return element?.checkVisibility({ visibilityProperty: true }) ?? false;
+};
+/** The first words in the body, as far down the window as they are drawn. */
+const lineTop = () => {
+  const lead = body().querySelector("[data-card-scroll-lead]");
+  const first = lead?.nextElementSibling ?? body().firstElementChild;
+  if (!first) throw new Error("The body is empty");
+  return first.getBoundingClientRect().top;
+};
+
+async function readsDownAndBack(actions: string): Promise<void> {
+  await expect.poll(() => body().scrollHeight - body().clientHeight).toBeGreaterThan(900);
+  await stageAtRest();
+  await nextFrame();
+  await nextFrame();
+  const rest = body().clientHeight;
+  for (const distance of [300, -60]) {
+    for (let gone = 0; gone < Math.abs(distance); gone += 12) {
+      const before = lineTop();
+      const from = body().scrollTop;
+      body().scrollTop += Math.sign(distance) * 12;
+      await nextFrame();
+      await nextFrame();
+      expect(Math.abs(lineTop() - before + (body().scrollTop - from))).toBeLessThan(1);
+    }
+    expect(away()).toBe(distance > 0);
+    expect(seen("[data-topbar] button")).toBe(distance < 0);
+    if (actions) expect(seen(`[data-stage-entry="shown"] ${actions}`)).toBe(true);
+  }
+  expect(body().clientHeight).toBe(rest);
+}
+
+test("a maximized past card and a task record give up their bars and take them back", async () => {
+  const home = subscribed(await seededHome({ title: TITLE }));
+  const bridge = fakeBridge(home);
+  const read = home["inf:settings:appearance:get"] as Appearance;
+  const appearance: Appearance = { ...read, defaultCardSize: "maximized" };
+  const prefs = home["inf:shell:preferences"] as ShellPreferences;
+  bridge.answer("inf:settings:appearance:get", () => appearance);
+  bridge.answer("inf:shell:preferences", () => ({ ...prefs, appearance }));
+  bridge.answer("inf:window:control", { maximized: false });
+  await page.viewport(1571, 985);
+  await openWindow(bridge);
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+
+  // Section: the past card, whose footer buttons stay.
+  useShellStore.getState().openPastCard("card-room-past");
+  await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  await readsDownAndBack("[data-past-action]");
+
+  // Section: the task record.
+  useShellStore.getState().openRecord("room-record");
+  await expect.poll(() => inShown("[data-record-chrome]")).toBeTruthy();
+  await readsDownAndBack("");
+});

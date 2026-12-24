@@ -263,7 +263,7 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
     // disk, never from these, so the overlay leaves the window's look as it is.
     cardView: overlay || stackOnly ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
-    cardsRoom: appearance.cardsRoom ?? true,
+    cardsRoom: overlay ? false : (appearance.cardsRoom ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     chatBesideWideCards: appearance.chatBesideWideCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,

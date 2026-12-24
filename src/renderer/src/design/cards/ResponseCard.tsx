@@ -300,17 +300,17 @@ const CAPTURE_FLOOR = "36px";
 
 /** The room between the head's parts: its chips, its meta line, its corner. */
 const HEAD_GAP = 10;
-/**
- * The meta line's last part before the model chip widens its gap from the
- * line's own (one mono space) to the head's, at its end, so a chip that
- * moves under the key starts at the line's edge.
- */
 export const SCROLL_LEAD: React.CSSProperties = {
   margin: "0 -20px",
   paddingBottom: 12,
   lineHeight: "normal",
 };
 
+/**
+ * The meta line's last part before the model chip widens its gap from the
+ * line's own (one mono space) to the head's, at its end, so a chip that
+ * moves under the key starts at the line's edge.
+ */
 const beforeChip: React.CSSProperties = { marginInlineEnd: `calc(${HEAD_GAP}px - 1ch)` };
 
 export function ResponseCard({

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-range-copy-matches-take",
+      "kind": "fix",
+      "title": "A spoken copy over several lines copies what take selects",
+      "body": "With Cursorless on, \"copy air past bat\" over several lines of the window, such as a card's thread or a task's Crewmate tab, copies and lights the same words \"take air past bat\" selects: every line of a block of code or an edit's diff between the two words, and none of the words drawn beside them, such as the card's own title and text.",
+      "area": "settings",
+      "noPicture": "The difference is which words a spoken copy puts on the clipboard and lights for a moment; no view of the window looks different.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

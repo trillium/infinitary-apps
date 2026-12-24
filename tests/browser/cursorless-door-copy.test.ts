@@ -1,0 +1,116 @@
+import { codeLanguageOfPath } from "@shared/codeLanguages";
+import { expect, test } from "vitest";
+import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
+import { copyRange, hatOn, installDoorPage, mount, withCardLines } from "./cursorlessDoorKit";
+
+/**
+ * Intent (FORK-1667's goal): a Cursorless range over several lines of the
+ * window's own text copies and flashes exactly the words a take of it
+ * selects: no words of another column drawn between its two ends, and every
+ * line of a block of code that lies between them.
+ */
+
+installDoorPage();
+
+/** Whether a flash box sits on an element's words: its middle is inside the element's box. */
+function lights(box: DOMRect, element: Element): boolean {
+  const at = element.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  return x >= at.left && x <= at.right && y >= at.top && y <= at.bottom;
+}
+
+const line = (words: string) => `<p style="margin: 0">${words}</p>`;
+const ASKED = "Alpha asks whether the notes went out.";
+const ANSWERED = "Bravo answers that they did, at noon.";
+
+test("a copy over several lines of a thread copies and flashes none of the window's words drawn beside it", async () => {
+  const root = mount(
+    `<div style="display: flex; line-height: 20px">` +
+      `<div data-card style="width: 320px">${line("Ship the release notes today")}${line("The notes are ready.")}${line("Every page is checked.")}</div>` +
+      `<div data-thread>${line(ASKED)}${line(ANSWERED)}${line("Charlie wants the list of pages.")}</div>` +
+      `</div>`,
+  );
+  const { copied, flashed } = await copyRange(hatOn("Alpha"), hatOn("Charlie"));
+  expect(copied).toEqual([`${ASKED}\n${ANSWERED}\nCharlie`]);
+  const card = root.querySelector("[data-card]") as Element;
+  expect(flashed.filter((box) => lights(box, card))).toEqual([]);
+  const thread = [...root.querySelectorAll("[data-thread] p")];
+  expect(thread.map((words) => flashed.some((box) => lights(box, words)))).toEqual([
+    true,
+    true,
+    true,
+  ]);
+});
+
+test("a copy over the window's lines copies and flashes none of a card page's words drawn between them", async () => {
+  await withCardLines(
+    `${line(ASKED)}${line(ANSWERED)}`,
+    (own, card) => [own[0] as HatLine, card("The notes are ready."), own[1] as HatLine],
+    async (hat, _asked, frame) => {
+      const { copied, flashed } = await copyRange(hat("Alpha"), hat("Bravo"));
+      expect(copied).toEqual([`${ASKED}\nBravo`]);
+      expect(flashed.filter((box) => lights(box, frame))).toEqual([]);
+    },
+  );
+});
+
+test("a copy from prose above a fenced block to prose below it copies and flashes every line of the block", async () => {
+  const root = mount(
+    `${line("Before the block, read this.")}<pre class="language-ts" style="margin: 0"><code>function add(first) {\n  return first;\n}</code></pre>${line("After the block, stop.")}`,
+  );
+  const { copied, flashed } = await copyRange(hatOn("Before"), hatOn("stop"));
+  expect(copied).toEqual([
+    "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
+  ]);
+  const block = root.querySelector("pre") as Element;
+  const rows = new Set(
+    flashed.filter((box) => lights(box, block)).map((box) => Math.round(box.top)),
+  );
+  expect(rows.size).toBe(3);
+});
+
+test("a copy across a crewmate's Edit diff copies and flashes its removed, added and unchanged rows", async () => {
+  const root = mount(
+    `${line("Reading the Settings code first, then adding the toggle.")}<div data-crew-diff=""></div>${line("Adding the Tab stop as well, then photographing it.")}`,
+  );
+  const diff = root.querySelector("[data-crew-diff]") as HTMLElement;
+  // As the Crewmate tab draws an Edit's diff: the language its path names, one row a line.
+  diff.dataset.language = codeLanguageOfPath("src/settings/AppearanceTab.tsx") ?? "";
+  diff.style.whiteSpace = "pre-wrap";
+  for (const [kind, text] of [
+    ["context", "    <LayoutRow />"],
+    ["removed", "    <ThemeMenuHint />"],
+    ["added", '    <Row label="Theme">'],
+    ["added", "      <GroupedPills value={theme} onChange={setTheme} />"],
+    ["added", "    </Row>"],
+    ["context", "    <WashRow />"],
+  ] as const) {
+    const row = document.createElement("div");
+    row.dataset.diff = kind;
+    row.textContent = text;
+    diff.append(row);
+  }
+  const { copied, flashed } = await copyRange(hatOn("Reading"), hatOn("photographing"));
+  expect(copied).toEqual([
+    [
+      "Reading the Settings code first, then adding the toggle.",
+      "    <LayoutRow />",
+      "    <ThemeMenuHint />",
+      '    <Row label="Theme">',
+      "      <GroupedPills value={theme} onChange={setTheme} />",
+      "    </Row>",
+      "    <WashRow />",
+      "Adding the Tab stop as well, then photographing",
+    ].join("\n"),
+  ]);
+  const rows = [...diff.children];
+  expect(rows.map((row) => flashed.some((box) => lights(box, row)))).toEqual([
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+  ]);
+});

@@ -125,6 +125,7 @@ const CARD_COMMANDS = new Set([
   "task.move-computer",
   "task.close-done",
   "task.edit-tags",
+  "task.fast-path",
   "browser.control",
   "browser.page",
   "browser.address",

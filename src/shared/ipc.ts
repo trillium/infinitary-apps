@@ -51,6 +51,7 @@ import {
 } from "./keyboard";
 import { keymapSnapshotSchema, nextKeysSchema } from "./keymap";
 import { keyRemindersSchema } from "./keyReminders";
+import { lineEnderSettingsSchema } from "./lineEnders";
 import { callLiveSchema } from "./liveVoice";
 import { managedPolicySchema } from "./managedPolicy";
 import { nearbyMacsViewSchema } from "./nearbyMacs";
@@ -395,6 +396,8 @@ export const pushContract = {
   // The Cursorless switch and its hat rows, whole, after every write (docs/hats.md).
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
   // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
+  // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
+  "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },

@@ -193,6 +193,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   dictation: { unreadable: "home" },
   "cursorless-cheatsheet": { unreadable: "later" },
   "hats-line-height": { unreadable: "later" },
+  "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },

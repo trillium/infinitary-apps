@@ -4,6 +4,7 @@ import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
+import { lineEnderLines } from "./lineEnders";
 import {
   type Appearance,
   type CrewLabels,
@@ -47,6 +48,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
  */
 export const appearanceLines = {
   ...hatsLines,
+  ...lineEnderLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",

@@ -6686,6 +6686,10 @@ public enum PhoneMessages {
     public static func `settingsKeyboardKeysAnywhereCtrl`() -> String { PhoneWords.format("settingsKeyboardKeysAnywhereCtrl", []) }
     public static func `settingsKeyboardKeysAnywhereMac`() -> String { PhoneWords.format("settingsKeyboardKeysAnywhereMac", []) }
     public static func `settingsKeyboardKeysCommandMac`() -> String { PhoneWords.format("settingsKeyboardKeysCommandMac", []) }
+    public static func `settingsKeyboardLineEnderWords`() -> String { PhoneWords.format("settingsKeyboardLineEnderWords", []) }
+    public static func `settingsKeyboardLineEnderWordsDescription`() -> String { PhoneWords.format("settingsKeyboardLineEnderWordsDescription", []) }
+    public static func `settingsKeyboardLineEnders`() -> String { PhoneWords.format("settingsKeyboardLineEnders", []) }
+    public static func `settingsKeyboardLineEndersDescription`() -> String { PhoneWords.format("settingsKeyboardLineEndersDescription", []) }
     public static func `settingsKeyboardNoKey`() -> String { PhoneWords.format("settingsKeyboardNoKey", []) }
     public static func `settingsKeyboardNoMatch`() -> String { PhoneWords.format("settingsKeyboardNoMatch", []) }
     public static func `settingsKeyboardNotTyping`() -> String { PhoneWords.format("settingsKeyboardNotTyping", []) }
@@ -9103,6 +9107,7 @@ public enum PhoneMessages {
     public static func `viewHomeUpdateTryAgain`() -> String { PhoneWords.format("viewHomeUpdateTryAgain", []) }
     public static func `viewHomeUpdateWaitingFor`(`tasks`: String) -> String { PhoneWords.format("viewHomeUpdateWaitingFor", [`tasks`]) }
     public static func `viewLineControlOff`() -> String { PhoneWords.format("viewLineControlOff", []) }
+    public static func `viewLineEndersUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewLineEndersUpdateThere", [`mac`]) }
     public static func `viewModelCheckUpdateThere`(`mac`: String) -> String { PhoneWords.format("viewModelCheckUpdateThere", [`mac`]) }
     public static func `viewOwnListOutOfReach`(`mac`: String) -> String { PhoneWords.format("viewOwnListOutOfReach", [`mac`]) }
     public static func `viewOwnUpdatePastHome`(`version`: String) -> String { PhoneWords.format("viewOwnUpdatePastHome", [`version`]) }
@@ -15892,6 +15897,10 @@ extension PhoneWords {
         "settingsKeyboardKeysAnywhereCtrl": [],
         "settingsKeyboardKeysAnywhereMac": [],
         "settingsKeyboardKeysCommandMac": [],
+        "settingsKeyboardLineEnderWords": [],
+        "settingsKeyboardLineEnderWordsDescription": [],
+        "settingsKeyboardLineEnders": [],
+        "settingsKeyboardLineEndersDescription": [],
         "settingsKeyboardNoKey": [],
         "settingsKeyboardNoMatch": [],
         "settingsKeyboardNotTyping": [],
@@ -18309,6 +18318,7 @@ extension PhoneWords {
         "viewHomeUpdateTryAgain": [],
         "viewHomeUpdateWaitingFor": ["tasks"],
         "viewLineControlOff": [],
+        "viewLineEndersUpdateThere": ["mac"],
         "viewModelCheckUpdateThere": ["mac"],
         "viewOwnListOutOfReach": ["mac"],
         "viewOwnUpdatePastHome": ["version"],

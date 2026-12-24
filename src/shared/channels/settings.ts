@@ -15,6 +15,7 @@ import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
+import { lineEnderSettingsSchema } from "../lineEnders";
 import { managedPolicySchema } from "../managedPolicy";
 import {
   outputReportAnswerSchema,
@@ -401,6 +402,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
+  },
+  // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
+  "inf:settings:line-enders:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: lineEnderSettingsSchema,
+  },
+  "inf:settings:line-enders:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([lineEnderSettingsSchema]),
+    response: lineEnderSettingsSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

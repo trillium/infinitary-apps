@@ -8377,6 +8377,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl أو Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘ أو ⌃ أو ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ أو ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">بلا مفتاح</string>
     <string name="settingsKeyboardNoMatch">لا يطابق أي أمر</string>
     <string name="settingsKeyboardNotTyping">في غير أثناء الكتابة</string>
@@ -11165,6 +11169,7 @@
     <string name="viewHomeUpdateTryAgain">حاول مرة أخرى</string>
     <string name="viewHomeUpdateWaitingFor">في انتظار أن تُنهي %1$s ما يعمل الآن.</string>
     <string name="viewLineControlOff">لا يمكن التحكم فيه من هنا</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">حدّث Infinitary على %1$s قبل التحقق من نماذج جديدة هنا.</string>
     <string name="viewOwnListOutOfReach">%1$s خارج المتناول. حاول مرة أخرى عند عودته.</string>
     <string name="viewOwnUpdatePastHome">يتبع هذا الحاسوب حاسوب نائب القبطان، الذي يشغّل %1$s. حدِّث ذلك الحاسوب أولًا.</string>

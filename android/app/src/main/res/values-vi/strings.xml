@@ -7172,6 +7172,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl hoặc Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ hoặc ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ hoặc ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">Không có phím</string>
     <string name="settingsKeyboardNoMatch">Không có lệnh nào khớp</string>
     <string name="settingsKeyboardNotTyping">Khi không gõ</string>
@@ -9695,6 +9699,7 @@
     <string name="viewHomeUpdateTryAgain">Thử lại</string>
     <string name="viewHomeUpdateWaitingFor">Đang chờ %1$s hoàn tất phần đang chạy.</string>
     <string name="viewLineControlOff">không điều khiển được từ đây</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Cập nhật Infinitary trên %1$s trước khi kiểm tra mô hình mới ở đây.</string>
     <string name="viewOwnListOutOfReach">%1$s đang ngoài tầm với. Hãy thử lại khi máy trở lại.</string>
     <string name="viewOwnUpdatePastHome">Máy tính này theo máy tính của thuyền phó, máy đó đang chạy %1$s. Hãy cập nhật máy tính đó trước.</string>

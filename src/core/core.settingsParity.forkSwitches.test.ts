@@ -194,4 +194,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
   });
+
+  // The captain's line enders ask: the words that auto submit are a setting, on by default
+  // with their own words, which the first mate reads and changes as Settings, Keyboard does.
+  it("reads line enders on with the captain's words, and turns them off and on as its Settings row does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "general" })).text).find(
+        (each: { action: string }) => each.action === "line-enders",
+      ).current;
+    const words = ["bravely", "beverly", "gravely", "briefly", "lap"];
+    expect(await line()).toEqual({ enabled: true, words });
+    const off = await asked("line-enders", { enabled: false });
+    expect(await line()).toEqual({ enabled: false, words });
+    expect(off.lines).toEqual(["line enders off"]);
+    const on = await asked("line-enders", { enabled: true });
+    expect(await core.dispatch("inf:settings:line-enders:get", [])).toEqual({
+      enabled: true,
+      words,
+    });
+    expect(on.lines).toEqual(["line enders on"]);
+  });
 });

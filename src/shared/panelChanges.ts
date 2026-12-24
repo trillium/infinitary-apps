@@ -116,6 +116,10 @@ export const PANEL_CHANGES = {
     "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
   ],
   "hats-line-height": true,
+  "line-enders": [
+    "ruling",
+    "Line enders are the captain's own, in Settings → Keyboard, since they send messages",
+  ],
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
   "firstmate-model": true,

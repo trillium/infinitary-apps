@@ -7413,6 +7413,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl oder Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ oder ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ oder ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">Keine Taste</string>
     <string name="settingsKeyboardNoMatch">Kein Befehl passt</string>
     <string name="settingsKeyboardNotTyping">Außer beim Tippen</string>
@@ -9989,6 +9993,7 @@
     <string name="viewHomeUpdateTryAgain">Erneut versuchen</string>
     <string name="viewHomeUpdateWaitingFor">Warte darauf, dass %1$s beendet, was gerade läuft.</string>
     <string name="viewLineControlOff">kann von hier nicht gesteuert werden</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier nach neuen Modellen suchst.</string>
     <string name="viewOwnListOutOfReach">%1$s ist außer Reichweite. Versuche es erneut, sobald er wieder erreichbar ist.</string>
     <string name="viewOwnUpdatePastHome">Dieser Computer folgt dem Computer des ersten Offiziers, auf dem %1$s läuft. Aktualisiere zuerst den Computer des ersten Offiziers.</string>

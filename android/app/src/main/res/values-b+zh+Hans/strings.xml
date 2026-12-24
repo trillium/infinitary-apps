@@ -7172,6 +7172,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 或 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘、⌃ 或 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 或 ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">无按键</string>
     <string name="settingsKeyboardNoMatch">没有匹配的命令</string>
     <string name="settingsKeyboardNotTyping">不在打字时</string>
@@ -9695,6 +9699,7 @@
     <string name="viewHomeUpdateTryAgain">重试</string>
     <string name="viewHomeUpdateWaitingFor">正在等待 %1$s 完成正在运行的内容。</string>
     <string name="viewLineControlOff">无法从这里控制</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">请先更新 %1$s 上的 Infinitary，再在这里检查新模型。</string>
     <string name="viewOwnListOutOfReach">%1$s 无法联系。恢复联系后请重试。</string>
     <string name="viewOwnUpdatePastHome">这台电脑跟随大副所在的电脑，那台电脑运行的是 %1$s。请先更新那台电脑。</string>

@@ -147,6 +147,7 @@ import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
+import type { LineEnderSettings } from "./lineEnders";
 import type { CallLive, CallMoved, CallStarted, LiveVoiceSet, LiveVoiceView } from "./liveVoice";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
@@ -1142,6 +1143,10 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** Settings → Keyboard → Line enders, pushed whole after every write (docs/composer.md, "Line enders"). */
+    onLineEnders: (listener: (setting: LineEnderSettings) => void) => () => void;
+    getLineEnders: () => Promise<LineEnderSettings>;
+    setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;

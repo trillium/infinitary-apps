@@ -6438,6 +6438,10 @@
 "settingsKeyboardKeysAnywhereCtrl" = "Ctrl или Alt";
 "settingsKeyboardKeysAnywhereMac" = "⌘, ⌃ или ⌥";
 "settingsKeyboardKeysCommandMac" = "⌘ или ⌃";
+"settingsKeyboardLineEnderWords" = "Line ender words";
+"settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
+"settingsKeyboardLineEnders" = "Line enders";
+"settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
 "settingsKeyboardNoKey" = "Нет клавиши";
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";
@@ -8802,6 +8806,7 @@
 "viewHomeUpdateTryAgain" = "Попробовать снова";
 "viewHomeUpdateWaitingFor" = "Ожидание, пока завершится текущая работа: %1$@.";
 "viewLineControlOff" = "отсюда управлять нельзя";
+"viewLineEndersUpdateThere" = "Update Infinitary on %1$@ to read and change its line enders from here.";
 "viewModelCheckUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы проверять новые модели отсюда.";
 "viewOwnListOutOfReach" = "Компьютер %1$@ вне досягаемости. Попробуйте снова, когда он вернётся.";
 "viewOwnUpdatePastHome" = "Этот компьютер следует за компьютером старпома, на котором работает версия %1$@. Сначала обновите тот компьютер.";

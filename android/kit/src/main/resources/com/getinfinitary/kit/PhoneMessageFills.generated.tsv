@@ -6680,6 +6680,10 @@ settingsKeyboardJobUndoes	key
 settingsKeyboardKeysAnywhereCtrl		
 settingsKeyboardKeysAnywhereMac		
 settingsKeyboardKeysCommandMac		
+settingsKeyboardLineEnderWords		
+settingsKeyboardLineEnderWordsDescription		
+settingsKeyboardLineEnders		
+settingsKeyboardLineEndersDescription		
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		
@@ -9097,6 +9101,7 @@ viewHomeUpdateStarting	name
 viewHomeUpdateTryAgain		
 viewHomeUpdateWaitingFor	tasks	
 viewLineControlOff		
+viewLineEndersUpdateThere	mac	
 viewModelCheckUpdateThere	mac	
 viewOwnListOutOfReach	mac	
 viewOwnUpdatePastHome	version	

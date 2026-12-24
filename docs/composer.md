@@ -505,6 +505,36 @@ It differs from the prompt only where a card needs it to:
 
 Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps its lines.
 
+## Line enders
+
+A line ender is a word that, last in a message box, sends what stands before it (`src/shared/lineEnders.ts`).
+It works on Mac and Linux desktop and in the web view; the phone apps have none.
+
+The boxes that take one are the first mate's message box, the card layer's message box, a card's reply row and the Crewmate tab's box.
+A card body's fields, a picture's notes and command search never do.
+
+- **Match.**
+  The last word only, whole and in any case, with any punctuation after it ignored; a word joined to what precedes it by a hyphen, slash, dot or underscore, or wrapped in quotes, is no ender.
+- **What goes.**
+  The word and the joiner that led into it: "status, bravely." sends "status.".
+- **The wait.**
+  The box is tinted for one second, then the word goes and the rest is sent exactly as Enter would send it.
+  The tint adds no words and moves nothing, and focus stays in the field.
+- **What starts it.**
+  Only an edit made in that box, typed, pasted or dictated, at the end of its draft.
+  A restored, recalled or synced draft, undo and redo, an input method's composition, a recording and a send under way start nothing, and neither does text inside an open code block.
+- **What ends it.**
+  Any further edit, or Escape.
+  After Escape the same word in the same place does not start another wait.
+  Enter during the wait sends at once.
+- **The word alone.**
+  The field clears, and sends only when files or pictures wait with it.
+- **A send that fails** keeps the text, without the word.
+- **A long paste** that becomes a chip loses the word first, then sends.
+
+Settings → Keyboard → Line enders holds the switch and the words, saved with the first mate as the `lineEnders` settings row (`docs/saved-data-compatibility.md`, "Line enders").
+It starts on with bravely, beverly, gravely, briefly and lap; the first mate changes it through the `line-enders` action.
+
 ## Tests
 
 - Files: `src/shared/attachments.test.ts` (classes, paths), `src/core/attachments.test.ts` (copies, picker import, symlinks), `attachments/intake.test.ts` (drops, batches, cancel, late results), and `tests/e2e/file-drop.spec.ts` (real disk-backed Files through the preload bridge, the picker handler, a card reply).

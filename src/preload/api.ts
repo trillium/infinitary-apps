@@ -658,6 +658,15 @@ export function createApi(
         readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
+      onLineEnders: (listener) => subscribe("inf:settings:line-enders", listener),
+      getLineEnders: () =>
+        readableRequest("inf:settings:line-enders:get", () =>
+          invoke("inf:settings:line-enders:get"),
+        ),
+      setLineEnders: (setting) =>
+        readableRequest("inf:settings:line-enders:set", () =>
+          invoke("inf:settings:line-enders:set", setting),
+        ),
       onCursorlessCheatsheet: (listener) =>
         subscribe("inf:settings:cursorless-cheatsheet", listener),
       getCursorlessCheatsheet: () =>

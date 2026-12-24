@@ -62,6 +62,11 @@ import {
 } from "@shared/keptFiles";
 import { readSavedKeymap, type SavedKeymap, type SavedKeymapRead } from "@shared/keymap";
 import {
+  DEFAULT_LINE_ENDERS,
+  type LineEnderSettings,
+  lineEnderSettingsSchema,
+} from "@shared/lineEnders";
+import {
   DEFAULT_LIVE_VOICE,
   EARLIER_GPT_LIVE_MODEL,
   GPT_LIVE_MODEL,
@@ -1181,6 +1186,16 @@ export class SettingsStore {
 
   setCursorlessEngine(setting: CursorlessEngineSettings): void {
     this.set("cursorlessEngine", setting);
+  }
+
+  /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */
+  getLineEnders(): LineEnderSettings {
+    const parsed = lineEnderSettingsSchema.safeParse(this.get("lineEnders"));
+    return parsed.success ? parsed.data : { ...DEFAULT_LINE_ENDERS };
+  }
+
+  setLineEnders(setting: LineEnderSettings): void {
+    this.set("lineEnders", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {

@@ -266,6 +266,8 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "keyboard-reminders", title: m.settingsKeyboardReminders },
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
+  { section: "keyboard", item: "line-enders", title: m.settingsKeyboardLineEnders },
+  { section: "keyboard", item: "line-ender-words", title: m.settingsKeyboardLineEnderWords },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",

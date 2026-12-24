@@ -40,6 +40,7 @@ import { readCardsAgain } from "./cardsReadAgain";
 import { type ComposerSlice, composerSlice, mainInputHeld, mainSendWaits } from "./composer";
 import { keepWordsByFirstMate } from "./firstMateWords";
 import { followOverlayLending } from "./lendDraft";
+import { rereadLineEnders } from "./lineEndersState";
 import { conversationFocus, projectFocus } from "./projectFocus";
 import { mirrorCardAnswers } from "./savedCardAnswers";
 import { startScreenReport } from "./screenReport";
@@ -412,6 +413,7 @@ function readOnceAgain(): void {
   rereadHats();
   rereadCheatsheet();
   rereadCursorlessEngine();
+  rereadLineEnders();
 }
 
 function readBoard(): Promise<void> {

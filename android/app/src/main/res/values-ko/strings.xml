@@ -7172,6 +7172,10 @@
     <string name="settingsKeyboardKeysAnywhereCtrl">Ctrl 또는 Alt</string>
     <string name="settingsKeyboardKeysAnywhereMac">⌘, ⌃ 또는 ⌥</string>
     <string name="settingsKeyboardKeysCommandMac">⌘ 또는 ⌃</string>
+    <string name="settingsKeyboardLineEnderWords">Line ender words</string>
+    <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
+    <string name="settingsKeyboardLineEnders">Line enders</string>
+    <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
     <string name="settingsKeyboardNoKey">키 없음</string>
     <string name="settingsKeyboardNoMatch">일치하는 명령이 없어요</string>
     <string name="settingsKeyboardNotTyping">입력 중이 아닐 때</string>
@@ -9695,6 +9699,7 @@
     <string name="viewHomeUpdateTryAgain">다시 시도</string>
     <string name="viewHomeUpdateWaitingFor">%1$s이 실행 중인 일을 마치기를 기다리고 있어요.</string>
     <string name="viewLineControlOff">여기서 조작할 수 없음</string>
+    <string name="viewLineEndersUpdateThere">Update Infinitary on %1$s to read and change its line enders from here.</string>
     <string name="viewModelCheckUpdateThere">여기서 새 모델을 확인하려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewOwnListOutOfReach">%1$s에 연락이 닿지 않습니다. 다시 연락이 닿으면 다시 시도하세요.</string>
     <string name="viewOwnUpdatePastHome">이 컴퓨터는 %1$s을(를) 실행하는 일등항해사의 컴퓨터를 따라가요. 그 컴퓨터를 먼저 업데이트하세요.</string>

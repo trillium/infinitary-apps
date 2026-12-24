@@ -673,10 +673,10 @@ The iPhone, iPad and Android apps never receive `columns`, because their card ho
 ## The card mini-map
 
 The captain asked for a mini-map on every card, the way VS Code shows one beside the editor.
-A card whose body is at least 700px wide (`MAP_MIN_BODY_WIDTH`), and whose body scrolls itself, draws a small copy of its whole body at the body's right, 112px wide (`src/renderer/src/cards/CardMiniMap.tsx`).
+A card whose body is at least 700px wide (`MAP_MIN_BODY_WIDTH`), and whose body scrolls itself, draws a small copy of its whole body at the body's end, its right left to right and its left right to left, 112px wide (`src/renderer/src/cards/CardMiniMap.tsx`).
 That is a Wide card, which every card is unless the host sizes it otherwise (`requestedCardWidth`), the conversation, which opens at 720px (`CONVERSATION_WIDTH`), a Full card and every maximized card.
 A regular card's 560px body, which the host gives only a short plain note (`decidedCardWidth`), keeps its whole width, as does a card dragged narrower than that, and so does a panel's card, whose body scrolls its own page.
-The map takes room, not words: the body's right padding grows by `MAP_ROOM`, so the frame lays out narrower, and the map stands in that padding, pinned beside the body's scroller as the body scrolls.
+The map takes room, not words: the body's padding at its end (`paddingInlineEnd`, which `ResponseCard` writes as a longhand so the room can come and go) grows by `MAP_ROOM`, so the frame lays out narrower, and the map stands in that padding, pinned beside the body's scroller as the body scrolls.
 The body's own width decides, never its padding, so the room the map takes never undoes the decision, and a card the stage prepares keeps the same room without drawing the map, so its body draws at the width it is shown at.
 Every card's shell asks for the map through `useCardMiniMap` (`src/renderer/src/design/cards/cardMiniMapSlot.tsx`), which the window lends once as it starts (`lendCardMiniMap` in `main.tsx`), so the design system's `ResponseCard` reads no store.
 The map sits in an anchor of no height right after the card's middle (`[data-card-mini-map-anchor]`), so it adds nothing to the card's chrome, which the presentation shell sums from the card's other parts (`chromeParts`), and nothing to the middle's parts, which the files row's fold measures.

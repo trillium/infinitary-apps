@@ -737,7 +737,7 @@ export function ResponseCard({
             // The bar's strip stands inside the padding, so the words keep their
             // place and width whether or not bars take room.
             // Longhands, never the shorthand: the mini-map's room replaces
-            // paddingRight while it shows, and React clears a longhand it
+            // paddingInlineEnd while it shows, and React clears a longhand it
             // drops without putting a shorthand's part back (cardMiniMapSlot.tsx).
             paddingInlineStart: 20,
             paddingInlineEnd: "calc(20px - var(--bar-room))",

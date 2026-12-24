@@ -73,6 +73,31 @@ export function openProject(projectId: string): boolean {
 
 type Held = { projectId: string; before: string | null };
 
+/**
+ * The focus each open card found when it appeared, kept beside the layout
+ * so a relaunch, which empties the stack while the layout keeps the focus,
+ * still lets go of a focus a card set.
+ */
+const STORAGE_KEY = "infinitary.projectCardFocus";
+
+function readHeld(): Map<string, Held> {
+  try {
+    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    return new Map(raw ? (JSON.parse(raw) as [string, Held][]) : []);
+  } catch {
+    return new Map();
+  }
+}
+
+function writeHeld(held: ReadonlyMap<string, Held>): void {
+  try {
+    if (held.size === 0) globalThis.localStorage?.removeItem(STORAGE_KEY);
+    else globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify([...held]));
+  } catch {
+    // A refused storage only loses the relaunch's release.
+  }
+}
+
 /** The open project cards on the stack, by their ids in the panel. */
 function openCards(records: ReturnType<typeof useShellStore.getState>["records"]): Set<string> {
   const ids = new Set<string>();
@@ -88,26 +113,38 @@ function openCards(records: ReturnType<typeof useShellStore.getState>["records"]
  * Lets go of the focus a project card set when the card goes (Hide), unless
  * the focus changed since: the focus the window had when the card appeared
  * comes back only while the window is still focused on the card's project.
- * The card is a stack entry, so paging away from it keeps it, and its
- * focus, until Hide. Returns the stop function.
+ * A card hidden while another card, opened over it, still names its project
+ * as the earlier focus hands that focus on, so the last Hide never restores
+ * a project whose card is gone. Cards a relaunch left behind in storage
+ * are let go at start, since the stack starts empty. The card is a stack
+ * entry, so paging away from it keeps it, and its focus, until Hide.
+ * Returns the stop function.
  */
 export function startProjectCardFocus(): () => void {
-  const held = new Map<string, Held>();
+  const held = readHeld();
   let known = openCards(useShellStore.getState().records);
+  const release = (id: string) => {
+    const card = held.get(id);
+    held.delete(id);
+    if (!card) return;
+    for (const other of held.values()) {
+      if (other.before === card.projectId) other.before = card.before;
+    }
+    if (card.before !== card.projectId && heldProjectFocus() === card.projectId) {
+      projectFocus.pick(card.before);
+    }
+  };
+  for (const id of [...held.keys()]) if (!known.has(id)) release(id);
+  writeHeld(held);
   return useShellStore.subscribe((state) => {
     const now = openCards(state.records);
     for (const id of now) {
-      if (!known.has(id))
+      if (!known.has(id)) {
         held.set(id, { projectId: id.slice(CARD_PREFIX.length), before: heldProjectFocus() });
-    }
-    for (const id of known) {
-      if (now.has(id)) continue;
-      const card = held.get(id);
-      held.delete(id);
-      if (card && card.before !== card.projectId && heldProjectFocus() === card.projectId) {
-        projectFocus.pick(card.before);
       }
     }
+    for (const id of known) if (!now.has(id)) release(id);
     known = now;
+    writeHeld(held);
   });
 }

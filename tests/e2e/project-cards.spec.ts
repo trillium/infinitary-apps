@@ -18,6 +18,8 @@ import { shownEntry } from "./stack";
  *   and sections; Escape lets it go; with the Project cards switch off the panel is gone.
  * - Data: a fresh home with five seeded tasks in Scratch, the one project there is: one running,
  *   one idle, one queued, one in the backlog and one done, the queued task waiting on the running one.
+ * - Window focus: the project pill shows with two projects, so the focus a card sets and Hide lets go is
+ *   read in src/renderer/src/plugins/point/openProject.test.ts, not here.
  * - Completion signal: the shown card is `projects/project:<id>` and its page holds the Working
  *   section with the running task's key.
  * - Platform prerequisites: none beyond the hermetic launcher.
@@ -89,6 +91,11 @@ test("a row of the Projects panel puts up the project's card, and Escape lets it
     await expect(
       body.locator('[data-project-section="holds"]').getByText(`frees 1 task`),
     ).toBeVisible();
+    // An arrow moves between the card's own controls.
+    const stops = body.locator("[data-project-stop]");
+    await stops.first().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(stops.first()).not.toBeFocused();
     await page.keyboard.press("Escape");
     await expect(entry).toHaveCount(0);
   } finally {
@@ -108,7 +115,7 @@ test("the project part of a task key opens the card and its number part the task
     const key = taskKeyLinks(page).filter({ hasText: running.key }).first();
     await expect(key).toBeVisible({ timeout: 30_000 });
     await taskKeyPart(key, "number").click();
-    await expect(shownEntry(page)).not.toContainText("Waiting on you");
+    await expect(shownEntry(page)).toContainText("Print the spring posters");
     await page.keyboard.press("Escape");
     await taskKeyPart(key, "project").click();
     await expect(shownEntry(page).locator(`[data-panel-card^="${PANEL}/project:"]`)).toBeVisible();

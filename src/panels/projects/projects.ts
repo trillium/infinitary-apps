@@ -49,7 +49,8 @@ export type ProjectCounts = {
   doneWeek: number;
 };
 
-export type HeldBack = { task: PanelTaskRow; frees: number };
+/** An open task, how many live tasks wait on it, and their keys. */
+export type HeldBack = { task: PanelTaskRow; frees: number; freed: string[] };
 
 export type ProjectCard = {
   project: PanelProject;
@@ -80,14 +81,19 @@ export function heldBackOf(
   tasks: readonly PanelTaskRow[],
   board: Pick<PanelTaskBoard, "tasks">,
 ): HeldBack[] {
-  const freed = new Map<string, number>();
+  const freed = new Map<string, string[]>();
   for (const task of board.tasks) {
     if (!isLive(task)) continue;
-    for (const key of new Set(task.blockedBy)) freed.set(key, (freed.get(key) ?? 0) + 1);
+    for (const key of new Set(task.blockedBy))
+      freed.set(key, [...(freed.get(key) ?? []), task.key]);
   }
   return tasks
     .filter((task) => task.status === "open" || task.status === "active")
-    .map((task) => ({ task, frees: freed.get(task.key) ?? 0 }))
+    .map((task) => ({
+      task,
+      frees: freed.get(task.key)?.length ?? 0,
+      freed: freed.get(task.key) ?? [],
+    }))
     .filter((held) => held.frees > 0)
     .sort((a, b) => b.frees - a.frees || a.task.createdAt - b.task.createdAt)
     .slice(0, HOLDS_SHOWN);

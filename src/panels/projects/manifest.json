@@ -5,7 +5,7 @@
   "order": 15,
   "size": "content",
   "presence": { "code": true },
-  "reads": ["tasks.board"],
+  "reads": ["tasks.board", "settings.current"],
   "cards": {
     "project": { "view": "project", "title": "Project", "width": "wide", "height": "fill" }
   },

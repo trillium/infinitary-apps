@@ -15,6 +15,7 @@ Each call is recorded once, when it ends, by the one seam it passes through:
   The page words each caller id from the catalog and shows a key or a program's name as it is.
 
 A person's `mcp-call` is quiet at the door, since the connector records the tool call it relays.
+So is `mcp-listen`, which the `infinitary-axi mcp` launcher runs on its own to wait for a subscribed resource's update (docs/connector.md, "Resources"), so a subscribed program's waits do not crowd out the calls it makes.
 The load wrapper's own requests (`claim`, `receipt`, `peak`, `own`) are quiet too: `infinitary-load-axi run -- <program>` runs its program in the shell, never through the channel (`resources/axi-bin/infinitary-load-run`), so a load run does not show at all.
 A model program's own tools, such as a crewmate's shell, file and search tools, are not Infinitary's and are not recorded; an Infinitary command run in that shell is.
 A crewmate placed on another computer runs its tools and its commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`), asking this computer only for their answers, so neither shows on this page yet.

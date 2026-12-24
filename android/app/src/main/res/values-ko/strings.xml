@@ -3778,6 +3778,7 @@
     <string name="panelChangeInboxLink">받은편지함 연결</string>
     <string name="panelChangeIntegrationCheck">연동 확인</string>
     <string name="panelChangeIntegrationSettings">연동 설정</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">유지 중인 작업 확인</string>
     <string name="panelChangeLanguage">언어</string>
     <string name="panelChangeModelPins">작업 종류별 모델</string>
@@ -5766,6 +5767,8 @@
     <string name="settingsAppearanceHeading">모양</string>
     <string name="settingsAppearanceKeepMaximized">카드 최대화 유지</string>
     <string name="settingsAppearanceKeepMaximizedDescription">카드를 최대화하면, 카드 하나를 원래 크기로 되돌릴 때까지 모든 카드가 최대화된 채로 있어요.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">새 카드 수에서 새 카드 열기</string>
     <string name="settingsAppearanceNewOpensCardsDescription">대화와 카드 목록 아래에서 “카드 66개” 옆의 “새 카드 3개”를 누르면 첫 번째 새 카드가 열리고, 다시 누르면 다음 카드가 열려요.</string>
     <string name="settingsAppearanceOwnLook">%2$s에만 적용돼요. %1$s의 설정은 그대로예요.</string>

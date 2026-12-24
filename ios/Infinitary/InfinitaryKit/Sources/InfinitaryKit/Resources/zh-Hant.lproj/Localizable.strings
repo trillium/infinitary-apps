@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "連結收件匣";
 "panelChangeIntegrationCheck" = "檢查整合";
 "panelChangeIntegrationSettings" = "整合的設定";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "檢查保留的作業";
 "panelChangeLanguage" = "語言";
 "panelChangeModelPins" = "每類任務使用的模型";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "外觀";
 "settingsAppearanceKeepMaximized" = "讓卡片保持最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "從新卡片數打開新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。";
 "settingsAppearanceOwnLook" = "只在 %2$@ 上設定。%1$@ 保留自己的設定。";

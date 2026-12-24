@@ -3778,6 +3778,7 @@
     <string name="panelChangeInboxLink">受信トレイをリンク</string>
     <string name="panelChangeIntegrationCheck">連携を確認</string>
     <string name="panelChangeIntegrationSettings">連携の設定</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">保持中のジョブを確認</string>
     <string name="panelChangeLanguage">言語</string>
     <string name="panelChangeModelPins">タスクの種類ごとのモデル</string>
@@ -5766,6 +5767,8 @@
     <string name="settingsAppearanceHeading">外観</string>
     <string name="settingsAppearanceKeepMaximized">カードを最大化したままにする</string>
     <string name="settingsAppearanceKeepMaximizedDescription">カードを最大化すると、どれかを元に戻すまで、すべてのカードが最大化されたままになります。</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">新着の数から新しいカードを開く</string>
     <string name="settingsAppearanceNewOpensCardsDescription">会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。</string>
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>

@@ -620,6 +620,8 @@ export type TaskDelivery = {
   planCritique?: PlanCritique;
   /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */
   firstmateStep?: import("@shared/afterMerge").FirstmateStepRow;
+  /** This row is a step the first mate promised a captain message and the app filed from `owes`; saved with the change evidence, so no migration adds it. */
+  owedStep?: import("@shared/owedStep").OwedStepRow;
   /** Policies frozen with the closed outcome, never a routing/dispatch stamp. */
   closedPolicies?: EffectiveTaskPolicies;
   mode: TaskDeliveryMode;

@@ -3906,6 +3906,7 @@
     <string name="panelChangeInboxLink">Postfach verknüpfen</string>
     <string name="panelChangeIntegrationCheck">Integration prüfen</string>
     <string name="panelChangeIntegrationSettings">Einstellungen einer Integration</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">Behaltenen Auftrag prüfen</string>
     <string name="panelChangeLanguage">Sprache</string>
     <string name="panelChangeModelPins">Welches Modell jede Art von Aufgabe nutzt</string>
@@ -5979,6 +5980,8 @@
     <string name="settingsAppearanceHeading">Erscheinungsbild</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.</string>
     <string name="settingsAppearanceOwnLook">Nur auf %2$s eingestellt. %1$s behält seine eigene Einstellung.</string>

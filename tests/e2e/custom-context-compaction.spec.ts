@@ -175,6 +175,8 @@ test("Firstmate compacts and keeps answering on a 48k custom model", async () =>
       const args = JSON.stringify({
         title: `Noted part ${calls}`,
         body: "I read the log part you pasted.",
+        // The note owes nothing; without it the once-only refusal sends it back and a second call lands before any condense.
+        owes: [],
       });
       res.end(
         chatFrame({

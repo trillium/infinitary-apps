@@ -403,6 +403,22 @@ export const settingsChannels = {
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
   },
+  // Keep promised steps open (docs/task-capture.md, "Promised steps stay open"): the first mate's
+  // own switch, so a window on any computer reads and turns the one the first mate reads.
+  "inf:settings:keep-promised-steps:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.strictObject({ on: z.boolean() }),
+  },
+  "inf:settings:keep-promised-steps:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.strictObject({ on: z.boolean() }),
+  },
   // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
   "inf:settings:line-enders:get": {
     effect: "read",

@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Vincular uma caixa de entrada";
 "panelChangeIntegrationCheck" = "Verificar uma integração";
 "panelChangeIntegrationSettings" = "As configurações de uma integração";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Verificar um trabalho mantido";
 "panelChangeLanguage" = "Idioma";
 "panelChangeModelPins" = "Qual modelo cada tipo de tarefa usa";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Aparência";
 "settingsAppearanceKeepMaximized" = "Manter os cartões maximizados";
 "settingsAppearanceKeepMaximizedDescription" = "Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Abrir os cartões novos pelo número de novos";
 "settingsAppearanceNewOpensCardsDescription" = "Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.";
 "settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";

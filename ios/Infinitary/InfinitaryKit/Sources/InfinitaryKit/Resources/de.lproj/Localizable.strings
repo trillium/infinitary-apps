@@ -3387,6 +3387,7 @@
 "panelChangeInboxLink" = "Postfach verknüpfen";
 "panelChangeIntegrationCheck" = "Integration prüfen";
 "panelChangeIntegrationSettings" = "Einstellungen einer Integration";
+"panelChangeKeepPromisedSteps" = "Keep promised steps open";
 "panelChangeKeptJobCheck" = "Behaltenen Auftrag prüfen";
 "panelChangeLanguage" = "Sprache";
 "panelChangeModelPins" = "Welches Modell jede Art von Aufgabe nutzt";
@@ -5120,6 +5121,8 @@
 "settingsAppearanceHeading" = "Erscheinungsbild";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
+"settingsAppearanceKeepPromisedSteps" = "Keep promised steps open";
+"settingsAppearanceKeepPromisedStepsDescription" = "When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.";
 "settingsAppearanceNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
 "settingsAppearanceNewOpensCardsDescription" = "Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";

@@ -6508,6 +6508,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
+    "keep-promised-steps": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -110760,6 +110761,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `An integration's settings`;
   }
+  function panelChangeKeepPromisedSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķééþ þŕöɱîšéð šţéþš öþéñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep promised steps open‬`;
+    }
+    return `Keep promised steps open`;
+  }
   function panelChangeKeptJobCheck() {
     switch (currentLanguage()) {
       case "ar":
@@ -146560,6 +146570,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you maximize a card, every card stays maximized until you restore one.‬`;
     }
     return `After you maximize a card, every card stays maximized until you restore one.`;
+  }
+  function settingsAppearanceKeepPromisedSteps() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ķééþ þŕöɱîšéð šţéþš öþéñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Keep promised steps open‬`;
+    }
+    return `Keep promised steps open`;
+  }
+  function settingsAppearanceKeepPromisedStepsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ ýöûŕ ƒîŕšţ ɱáţé ţéļļš ýöû ŵĥáţ îţ ŵîļļ ðö ñéẋţ, éáçĥ šţéþ šţáýš öñ îţš ļîšţ áš áñ öþéñ ţášķ ûñţîļ îţ ƒîñîšĥéš îţ öŕ ðŕöþš îţ ŵîţĥ á ŕéášöñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.‬`;
+    }
+    return `When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.`;
   }
   function settingsAppearanceNewOpensCards() {
     switch (currentLanguage()) {
@@ -285019,6 +285047,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeInboxLink,
     panelChangeIntegrationCheck,
     panelChangeIntegrationSettings,
+    panelChangeKeepPromisedSteps,
     panelChangeKeptJobCheck,
     panelChangeLanguage,
     panelChangeModelPins,
@@ -285971,6 +286000,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
+    settingsAppearanceKeepPromisedSteps,
+    settingsAppearanceKeepPromisedStepsDescription,
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
@@ -292825,6 +292856,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeInboxLink": [],
     "panelChangeIntegrationCheck": [],
     "panelChangeIntegrationSettings": [],
+    "panelChangeKeepPromisedSteps": [],
     "panelChangeKeptJobCheck": [],
     "panelChangeLanguage": [],
     "panelChangeModelPins": [],
@@ -293777,6 +293809,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
+    "settingsAppearanceKeepPromisedSteps": [],
+    "settingsAppearanceKeepPromisedStepsDescription": [],
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],

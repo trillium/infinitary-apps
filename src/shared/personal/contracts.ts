@@ -1277,6 +1277,7 @@ export type PanelChangeSetting =
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"
+  | "keep-promised-steps"
   | "integration-settings"
   | "kept-job-check"
   | "language"

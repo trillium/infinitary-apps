@@ -213,6 +213,24 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
   });
 
+  // FORK-1158's part promised-steps, the captain's "keep promised next steps as open items": the
+  // first mate reads Keep promised steps open on in a fresh home and turns it off and on through
+  // the shared channel a window on any computer uses, never the look of one computer.
+  it("reads keep promised steps open on, and turns it off and on as its Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
+        (each: { action: string }) => each.action === "keep-promised-steps",
+      ).current;
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("keep-promised-steps", { on: false });
+    expect(await core.dispatch("inf:settings:keep-promised-steps:get", [])).toEqual({ on: false });
+    expect(off.lines).toEqual(["promised steps not filed"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("keep-promised-steps", { on: true });
+    expect(await core.dispatch("inf:settings:keep-promised-steps:get", [])).toEqual({ on: true });
+    expect(on.lines).toEqual(["promised steps kept open"]);
+  });
+
   // The captain's line enders ask: the words that auto submit are a setting, on by default
   // with their own words, which the first mate reads and changes as Settings, Keyboard does.
   it("reads line enders on with the captain's words, and turns them off and on as its Settings row does", async () => {

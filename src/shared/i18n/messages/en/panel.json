@@ -52,6 +52,7 @@
   "panelChangeInboxLink": "Link an inbox",
   "panelChangeIntegrationCheck": "Check an integration",
   "panelChangeIntegrationSettings": "An integration's settings",
+  "panelChangeKeepPromisedSteps": "Keep promised steps open",
   "panelChangeKeptJobCheck": "Check a kept job",
   "panelChangeLanguage": "Language",
   "panelChangeModelPins": "Which model each kind of task uses",

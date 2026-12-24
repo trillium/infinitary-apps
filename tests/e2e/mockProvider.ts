@@ -699,12 +699,15 @@ export async function startMockProvider(
           // tool asks; the Firstmate's cards carry none. The mock first
           // mate's own answers name the captain's message they answer, as
           // the prompt asks beside any wake (INF-11307); a spec's scripted
-          // calls go as written.
+          // calls go as written, but a first mate note with no buttons gains
+          // `owes: []` unless the call passes its own (`owingNothing`).
           const calls = isFirstmate
             ? (asWritten || !captainAsk
                 ? scripted
                 : scripted.map((call) => namingAsk(call, captainAsk))
-              ).map((call) => asServedToSeat(rawBody, call))
+              )
+                .map(owingNothing)
+                .map((call) => asServedToSeat(rawBody, call))
             : scripted.map(withDeclaredRisk);
           if (responsesDialect) {
             beginResponsesStream(res, requestNumber);
@@ -1644,6 +1647,23 @@ function typedCaptainTurn(served: string): boolean {
   if (at < 0) return false;
   // The label, the choice's label on one line, then "Choice on" (captainWakes.ts).
   return !/^\[user\](?:\\n|\n)[^\n]*?(?:\\n|\n)Choice on /.test(served.slice(at, at + 2_000));
+}
+
+/**
+ * A scripted first mate note owes the captain's message nothing, as `owes: []` says
+ * (docs/task-capture.md, "Promised steps stay open"); without the field the first
+ * note for a message with no work started is refused once. A decision card and a
+ * script that passes its own `owes` go as written.
+ */
+function owingNothing(call: ScriptedCall): ScriptedCall {
+  const args = call.args as Record<string, unknown>;
+  if (
+    call.name !== "emit_card" ||
+    "owes" in args ||
+    (Array.isArray(args.actions) && args.actions.length > 0)
+  )
+    return call;
+  return { ...call, args: { ...args, owes: [] } } as unknown as ScriptedCall;
 }
 
 /** A first mate call naming the captain's message it answers, unless it names a source already. */

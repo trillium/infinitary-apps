@@ -850,9 +850,35 @@ type ToolHandle = {
   ) => Promise<{ content: { type: string; text?: string }[] }>;
 };
 
-export function toolsOf(specs: SessionSpec[]): Map<string, ToolHandle> {
+/**
+ * The first mate's tools by name. A note it sends owes the captain's message
+ * nothing unless the call says otherwise: `emit_card` without `owes` or buttons goes with
+ * `owes: []`, since the first note for a message with no work started is refused once
+ * without it (docs/task-capture.md, "Promised steps stay open"). `asWritten` sends the
+ * calls untouched, for the tests of that refusal.
+ */
+export function toolsOf(
+  specs: SessionSpec[],
+  options: { asWritten?: boolean } = {},
+): Map<string, ToolHandle> {
   const tools = piToolsOf(specs[0]?.tools ?? []) as unknown as ToolHandle[];
-  return new Map(tools.map((tool) => [tool.name, tool]));
+  return new Map(
+    tools.map((tool) => [
+      tool.name,
+      tool.name === "emit_card" && !options.asWritten
+        ? {
+            ...tool,
+            execute: (id, params) =>
+              tool.execute(
+                id,
+                "owes" in params || (Array.isArray(params.actions) && params.actions.length > 0)
+                  ? params
+                  : { ...params, owes: [] },
+              ),
+          }
+        : tool,
+    ]),
+  );
 }
 
 /**

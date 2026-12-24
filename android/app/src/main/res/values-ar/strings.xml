@@ -4418,6 +4418,7 @@
     <string name="panelChangeInboxLink">ربط صندوق وارد</string>
     <string name="panelChangeIntegrationCheck">فحص تكامل</string>
     <string name="panelChangeIntegrationSettings">إعدادات تكامل</string>
+    <string name="panelChangeKeepPromisedSteps">Keep promised steps open</string>
     <string name="panelChangeKeptJobCheck">فحص مهمة محفوظة</string>
     <string name="panelChangeLanguage">اللغة</string>
     <string name="panelChangeModelPins">النموذج لكل نوع من المهام</string>
@@ -6831,6 +6832,8 @@
     <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
+    <string name="settingsAppearanceKeepPromisedSteps">Keep promised steps open</string>
+    <string name="settingsAppearanceKeepPromisedStepsDescription">When your first mate tells you what it will do next, each step stays on its list as an open task until it finishes it or drops it with a reason.</string>
     <string name="settingsAppearanceNewOpensCards">فتح البطاقات الجديدة من عددها</string>
     <string name="settingsAppearanceNewOpensCardsDescription">أسفل المحادثة وقائمة البطاقات، يفتح الضغط على «3 جديدة» بجانب «66 بطاقة» أول بطاقة جديدة، ثم التالية.</string>
     <string name="settingsAppearanceOwnLook">مضبوط على %2$s فقط. يحتفظ %1$s بإعداده الخاص.</string>

@@ -20,6 +20,7 @@ import {
 } from "@shared/cards";
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
+import type { OwedStep } from "@shared/owedStep";
 import type { SqlViewName } from "@shared/personal/contracts";
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { PLAN_PART_GOAL_MAX, type PlanPart } from "@shared/planParts";
@@ -329,6 +330,13 @@ export type EmittedCard = {
    */
   relatedTaskIds?: string[];
   /**
+   * The steps the first mate still owes the captain message this note or
+   * reply answers (`src/core/orchestrator/owedSteps.ts`): the host files each
+   * as a task assigned to it. Absent means the first mate did not say; an
+   * empty list says nothing is owed. Only the Firstmate's schema carries it.
+   */
+  owes?: OwedStep[];
+  /**
    * The pictures the host verified in the body and copied under the task
    * (card pictures, phase 2): written on the card row, never the bytes.
    */
@@ -409,8 +417,9 @@ export type EmittedCard = {
 };
 
 /**
- * The first mate's own card shown with a thread line (INF-5202): its id and
- * the words saying what that line did to the captain's question.
+ * The first mate's own card shown with a line of words after it (INF-5202):
+ * its id and the words saying what a thread line did to the captain's
+ * question, what `owes` filed, or both.
  */
 export type ShownWithLine = { shown: string; line: string };
 
@@ -435,6 +444,8 @@ export type ReplyAlone = {
   settles?: string;
   /** Passed only beside `settles`, so the host refuses the mark on a progress line. */
   interim?: boolean;
+  /** The steps still owed the message this line answers (`EmittedCard.owes`). */
+  owes?: OwedStep[];
 };
 
 /** The line's mutation, or the words a sign-off answers with. */
@@ -745,6 +756,12 @@ const firstmateCardParams = {
   task_id: Type.Optional(Type.String()),
   review_task_id: Type.Optional(Type.String({ description: CARD_PARAMS.review_task_id })),
   related: Type.Optional(Type.Array(Type.String(), { description: CARD_PARAMS.related })),
+  owes: Type.Optional(
+    Type.Array(
+      Type.Object({ title: Type.String({ minLength: 1 }), goal: Type.String({ minLength: 1 }) }),
+      { description: CARD_PARAMS.owes },
+    ),
+  ),
   // INF-11899 part G: the captain accepts a task's proof gaps on the first
   // mate's card, recorded on that task as its builder's gap card records them.
   validation_request: Type.Optional(
@@ -770,6 +787,7 @@ type EmitCardParams = Omit<Static<typeof crewmateCardParams>, "actions" | "risk"
   task_id?: string;
   review_task_id?: string;
   related?: string[];
+  owes?: { title: string; goal: string }[];
   browser_button?: string;
   validation_request?: { request: string; action: string; gaps?: string[] };
   allows?: { action: string; covers: string; gate?: string };
@@ -1278,6 +1296,7 @@ async function emitCard(
       ...(params.signs_off === true ? { signsOff: true } : {}),
       ...(params.settles !== undefined ? { settles: params.settles } : {}),
       ...(params.settles !== undefined && params.interim === true ? { interim: true } : {}),
+      ...(params.owes ? { owes: owesOf(params.owes) } : {}),
     });
     return typeof written === "string" ? written : cardMutationText(written);
   }
@@ -1426,6 +1445,7 @@ async function emitCard(
     ...(firstmate && relatedOf(params.related).length > 0
       ? { relatedTaskIds: relatedOf(params.related) }
       : {}),
+    ...(firstmate && params.owes ? { owes: owesOf(params.owes) } : {}),
     // On someone else's card (docs/card-threads.md, "Shared cards").
     ...(params.expected_revision?.trim()
       ? { expectedRevision: params.expected_revision.trim() }
@@ -1456,6 +1476,12 @@ function drawnDiagramsOf(body: string): DrawnDiagrams {
     const text = error.refusals.join(" ");
     throw new CardRefusedError(`Card refused: ${text}`, "shape", text);
   }
+}
+
+function owesOf(steps: { title: string; goal: string }[]): OwedStep[] {
+  return steps
+    .map((step) => ({ title: step.title.trim(), goal: step.goal.trim() }))
+    .filter((step) => step.title && step.goal);
 }
 
 function relatedOf(refs: string[] | undefined): string[] {

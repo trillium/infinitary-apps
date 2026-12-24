@@ -83,6 +83,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The phone's Conversation keeps its page when the computer leaves reach](phone-conversation-keeps-page.md) | kept | none |
 | [A phone connection attempt closed during its upgrade answer still ends](phone-close-during-upgrade.md) | kept | none |
 | [Keep a model to Simple work only](simple-work-only.md) | kept | none |
+| [Promised steps stay open](promised-steps-stay-open.md) | kept | none |
 | [The phone presses a computer's Update it](phone-presses-update-it.md) | partly superseded | `202e491df` |
 | [A task a Use when or Use on limit holds waits and says why](limit-holds-say-their-wait.md) | partly superseded | `64f3a0a2e` |
 | [Let the crew's programs read and leave notes with infinitary-axi](crew-runs-infinitary-axi.md) | kept | none |

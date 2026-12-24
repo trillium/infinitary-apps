@@ -144940,6 +144940,52 @@
         ]
       }
     },
+    "inf:settings:keep-promised-steps:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:settings:keep-promised-steps:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
     "inf:settings:line-enders:get": {
       "effect": "read",
       "reach": "views",
@@ -165126,6 +165172,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165849,6 +165896,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166791,6 +166839,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200885,6 +200934,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201608,6 +201658,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202410,6 +202461,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "keep-promised-steps",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",

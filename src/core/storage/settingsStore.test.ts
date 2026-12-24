@@ -322,6 +322,23 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
   });
 
+  // FORK-1158's part promised-steps, under the standing rule that the fork ships each feature on:
+  // keeping promised steps reads on in a home that never chose, and its off is kept in a row of its
+  // own an older build never meets, so no migration adds it.
+  it("keeps promised steps off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getKeepPromisedSteps()).toBe(true);
+    settings.setKeepPromisedSteps(false);
+    expect(readRow("keep-promised-steps")).toBeDefined();
+    expect(new SettingsStore(db).getKeepPromisedSteps()).toBe(false);
+    settings.setKeepPromisedSteps(true);
+    expect(readRow("keep-promised-steps")).toBeUndefined();
+    expect(new SettingsStore(db).getKeepPromisedSteps()).toBe(true);
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

@@ -213,6 +213,9 @@ export function recordedActions(raw: unknown): CardAction[] {
 export function recordedAttribution(args: JsonRecord): void {
   delete args.standalone;
   const actions = Array.isArray(args.actions) ? args.actions : [];
+  // A recorded note predates `owes` and the once-only refusal that asks for it
+  // (docs/task-capture.md, "Promised steps stay open"): it plays as owing nothing.
+  if (actions.length === 0 && args.owes === undefined) args.owes = [];
   if (actions.length > 0 || typeof args.task_id !== "string" || args.review_task_id) return;
   const related = Array.isArray(args.related) ? args.related : [];
   args.related = [...related, args.task_id];

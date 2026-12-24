@@ -84,6 +84,8 @@ const STATUS_CARD = {
   body: "<p>Crewmate 1 is fixing the sign-in test that fails about one run in five.</p>",
   answering: true,
   standalone: true,
+  // The scripted note owes nothing; without it the once-only refusal (docs/task-capture.md, "Promised steps stay open") sends it back.
+  owes: [],
 };
 
 const CARD = {

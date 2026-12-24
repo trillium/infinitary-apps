@@ -2,6 +2,7 @@ import { PicturedAnswer } from "../connector/screenshotTool";
 import { redactDeep, redactObserveText } from "../observe/redact";
 import type { BoundTool, ToolOutput } from "../session/tools";
 import type { SettingsStore } from "../storage/settingsStore";
+import { ANSWER_HIDDEN, hiddenCommandWords, hiddenRequest } from "./credentialRequests";
 
 /**
  * The tool-call feed (docs/tool-activity.md): one event for each Infinitary
@@ -313,7 +314,8 @@ function shellWord(word: string): string {
 /**
  * One command through the task channel or the command door, recorded when its
  * answer comes back: the line as it was typed, and what it printed with its
- * exit status. `quiet` leaves out what is not a command a person ran, such as
+ * exit status, or the request's name alone where the line can carry a key
+ * (credentialRequests.ts). `quiet` leaves out what is not a command a person ran, such as
  * the load wrapper's own claims.
  */
 export async function watchCommand(
@@ -325,42 +327,54 @@ export async function watchCommand(
   const outcome = await run();
   // The launcher sends the path it ran from; the name alone is what was typed.
   const name = command.bin.split(/[\\/]/).at(-1) || command.bin;
-  if (!command.quiet)
+  if (!command.quiet) {
+    const hidden = hiddenCommandWords(command.argv);
+    const printed = hidden === undefined ? outcome.stdout : ANSWER_HIDDEN;
     recordToolActivity({
       kind: "command",
       tool: name,
-      ran: [name, ...command.argv].map(shellWord).join(" "),
+      ran:
+        hidden === undefined
+          ? [name, ...command.argv].map(shellWord).join(" ")
+          : `${name} ${hidden}`,
       caller,
       started,
       ok: outcome.exitCode === 0,
       returned:
         outcome.exitCode === 0
-          ? outcome.stdout
+          ? printed
           : // i18n-exempt: a command's exit status, as a shell names it
-            `exit ${outcome.exitCode}\n${outcome.stdout}`,
+            `exit ${outcome.exitCode}\n${printed}`,
     });
+  }
   return outcome;
 }
 
-/** One request a program sent the command door as JSON (docs/axi-commands.md, "Infinitary over HTTP"). */
+/**
+ * One request a program sent the command door as JSON (docs/axi-commands.md,
+ * "Infinitary over HTTP"), by its name alone where it can carry a key
+ * (credentialRequests.ts).
+ */
 export function recordHttpCommand(call: {
   caller: ToolCaller;
   channel: string;
-  args: unknown;
+  args: readonly unknown[];
   started: number;
   ok: boolean;
   returned: unknown;
 }): void {
+  const hidden = hiddenRequest(call.channel, call.args);
+  const returned = call.ok ? asJson(call.returned) : errorWords(call.returned);
   recordToolActivity({
     kind: "command",
     // i18n-exempt: an HTTP request line, not words
     tool: "POST /command",
     // i18n-exempt: an HTTP request line and the request's channel
-    ran: `POST /command ${call.channel}`,
+    ran: `POST /command ${hidden ? hidden.name : call.channel}`.trimEnd(),
     caller: call.caller,
     started: call.started,
     ok: call.ok,
-    args: call.args,
-    returned: call.ok ? asJson(call.returned) : errorWords(call.returned),
+    args: hidden ? hidden.args : call.args,
+    returned: hidden ? ANSWER_HIDDEN : returned,
   });
 }

@@ -24,6 +24,9 @@ const ready = (id: string, createdAt: number, extra: Partial<Card> = {}) =>
 
 let stop: () => void = () => {};
 beforeEach(() => {
+  vi.stubGlobal("window", {
+    infinitary: { devices: { ownName: () => Promise.resolve({ name: "MacBook" }) } },
+  });
   resetShell();
   stop = followScreenSteps(() => state());
 });
@@ -31,6 +34,7 @@ afterEach(() => {
   screenStepsMode.leave();
   stop();
   resetShell();
+  vi.unstubAllGlobals();
 });
 
 describe("the Screen steps queue", () => {
@@ -44,12 +48,12 @@ describe("the Screen steps queue", () => {
   ];
   const paged = () => stackOf(state()).map((entry) => entry.id);
 
-  it("pages through only the marked cards, by where and then age, and Escape's leave returns the full stack", () => {
+  it("pages through only the marked cards, by where (the task browser first) and then age, and Escape's leave returns the full stack", () => {
     state().applyCards(cards());
     expect(paged()).toHaveLength(6);
 
     screenStepsMode.enter();
-    expect(paged()).toEqual(["macbook-early", "macbook-late", "ultra", "browser"]);
+    expect(paged()).toEqual(["browser", "macbook-early", "macbook-late", "ultra"]);
     state().focusCard("macbook-early");
     expect(shownEntry(state())?.id).toBe("macbook-early");
     state().nextCard();
@@ -71,7 +75,7 @@ describe("the Screen steps queue", () => {
       ready("plain-arrival", 95),
       ready("macbook-first", 1, { screenStep: step("MacBook") }),
     ]);
-    expect(paged()).toEqual(["macbook-first", "macbook-early", "macbook-late", "ultra", "browser"]);
+    expect(paged()).toEqual(["browser", "macbook-first", "macbook-early", "macbook-late", "ultra"]);
   });
 
   it("ends by itself when the last marked card goes", () => {

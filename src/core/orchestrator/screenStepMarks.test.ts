@@ -67,7 +67,7 @@ describe("the mark the host sets", () => {
     expect(marked({ ...base, id: "card-secrets-ask-task-1-vercel" })?.screenStep).toEqual({
       where: "MacBook",
       kind: "secrets",
-      whyOnlyYou: "Secrets are kept and moved only by you, on this computer",
+      whyOnlyYou: "Secrets are kept and moved only by you",
     });
   });
 

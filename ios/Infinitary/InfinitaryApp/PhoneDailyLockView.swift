@@ -28,12 +28,23 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
         var appearance: PhoneAppearance?
         var phase = ScenePhase.active
         private var window: UIWindow?
-        private var host: UIHostingController<AnyView>?
+        private var host: Host?
+        private var keyed: (any NSObjectProtocol)?
+
+        /// The app under the cover takes the keyboard back as its cards draw, and a hardware key would then act
+        /// beneath the lock: while the cover shows, its window is the key one.
+        @MainActor private func holdKeys() {
+            guard let window else { return }
+            window.makeKey()
+            host?.becomeFirstResponder()
+        }
 
         @MainActor func follow(_ anchor: UIView) {
             guard let under = anchor.window else { return }
             guard let session, let appearance, let scene = under.windowScene else {
                 guard let window else { return }
+                if let keyed { NotificationCenter.default.removeObserver(keyed) }
+                keyed = nil
                 window.isHidden = true
                 self.window = nil
                 host = nil
@@ -49,15 +60,28 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
                 under.endEditing(true)
                 let cover = UIWindow(windowScene: scene)
                 cover.windowLevel = .alert + 1
-                let made = UIHostingController(rootView: root)
+                let made = Host(rootView: root)
                 host = made
                 cover.rootViewController = made
                 cover.accessibilityViewIsModal = true
                 window = cover
                 cover.makeKeyAndVisible()
+                keyed = NotificationCenter.default.addObserver(forName: UIWindow.didBecomeKeyNotification, object: nil,
+                                                               queue: .main) { [weak self] note in
+                    let other = note.object as? UIWindow
+                    // Asked again after the other window's own change has landed.
+                    Task { @MainActor in if let self, other !== self.window { self.holdKeys() } }
+                }
+                holdKeys()
             }
             window?.overrideUserInterfaceStyle = under.overrideUserInterfaceStyle
         }
+    }
+
+    /// A first responder of the cover's own, so its window has one to give the keys to.
+    final class Host: UIHostingController<AnyView> {
+        override var canBecomeFirstResponder: Bool { true }
+        override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated); becomeFirstResponder() }
     }
 
     final class Anchor: UIView {

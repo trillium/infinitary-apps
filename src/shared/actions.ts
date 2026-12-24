@@ -17,6 +17,7 @@ import { cardPressLines } from "./cardPressActions";
 import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
 import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
+import { dailyLockLines } from "./dailyLockActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
 import { deviceAbilitySchema } from "./deviceAbilities";
@@ -244,6 +245,7 @@ const actionLines = {
   ...modelPinLines,
   ...wordsActLines,
   ...toolActivityLines,
+  ...dailyLockLines,
   ...cardPressLines,
   "project-setup": {
     area: "projects",

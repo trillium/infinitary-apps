@@ -74,6 +74,8 @@ export const READ_ONLY_ASKS: Readonly<Record<string, (args: readonly unknown[]) 
   // An older app's own word on catching up with the home (`app-follows-home.md`):
   // refused across a split, an app that cannot catch up by itself would be
   // listed as one that does, and nobody would be told to update it.
+  // Confirming the day (`daily-lock.md`): refused across a split, the cover would never open there.
+  "inf:daily-lock:confirm": (args) => args.length === 0,
   "inf:devices:app-follow": (args) =>
     args.length === 1 && appFollowReportSchema.safeParse(args[0]).success,
 };

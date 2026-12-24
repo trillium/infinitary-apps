@@ -176,6 +176,14 @@ export const PANEL_CHANGES = {
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
   ],
+  "daily-lock": [
+    "consent",
+    "Whether the captain's screens lock until their daily confirmation is their own choice, never a panel's",
+  ],
+  "daily-lock-confirm": [
+    "consent",
+    "Only the captain says they did the day's money visualization, never a panel",
+  ],
   "tool-activity": [
     "consent",
     "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's",

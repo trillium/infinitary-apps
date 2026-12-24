@@ -750,6 +750,15 @@ export const readCatalog = {
   // the rail layout the host applies to the window. Written by the window's
   // own controls and by the Firstmate's `personalize` tool alike; every
   // write pushes the whole value, so the read takes the push as its own.
+  // Whether the daily lock covers the screen (docs/daily-lock.md). Every
+  // confirmation, switch change and new day pushes the whole state.
+  "daily-lock.state": entry({
+    channel: "inf:daily-lock:get",
+    args: noArgs,
+    toRequest: () => [],
+    invalidate: { valueFromPush: "inf:daily-lock:changed" },
+    description: "Whether the daily lock covers the screen, and when the next day starts.",
+  }),
   "shell.preferences": entry({
     channel: "inf:shell:preferences",
     args: noArgs,

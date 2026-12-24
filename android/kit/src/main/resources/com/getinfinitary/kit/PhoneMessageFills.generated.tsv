@@ -1853,6 +1853,11 @@ cursorlessPanelCardSubtitleUnreadable
 cursorlessPanelCardTitle		
 cursorlessPanelCount	count	count
 cursorlessPanelOpenRow	form	
+dailyLockBody		
+dailyLockConfirm		
+dailyLockCrew	count	count
+dailyLockHint		
+dailyLockTitle		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -3870,6 +3875,11 @@ phoneComputerNotAnswering
 phoneComputerShowHint		
 phoneComputerTitle		
 phoneCrewSummaryOpenTask		
+phoneDailyLockBody		
+phoneDailyLockConfirm		
+phoneDailyLockCrew	count	count
+phoneDailyLockHint		
+phoneDailyLockTitle		
 phoneFilterCounts	idle,waiting,working	
 phoneFilterProject		
 phoneFilterTitle		
@@ -5787,6 +5797,8 @@ settingsCrewActionsAuto
 settingsCrewActionsDescription		
 settingsCrewActionsFull		
 settingsCrewActionsRunsAs	mode	
+settingsDailyLockDescription		
+settingsDailyLockTitle		
 settingsDecisionUseActionReviewName		
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		

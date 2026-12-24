@@ -21,6 +21,8 @@ import { settingsBack } from "../settings/settingsBack";
 import { CommandSearch } from "./CommandSearch";
 import { ControlOffTakeOver } from "./ControlOffTakeOver";
 import { cardReadyForCommands, cardStage } from "./cardStage";
+import { DailyLockCover } from "./DailyLockCover";
+import { useDailyLock } from "./dailyLockState";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
@@ -82,6 +84,8 @@ export function App() {
   const init = useShellStore((s) => s.init);
   // Under the notice of a command that stopped, nothing in the window is reached.
   const stopped = useShellStore((s) => s.thisMac?.role === "home" && Boolean(s.thisMac.command));
+  // While the daily lock shows, the window draws the crew and the cover alone (docs/daily-lock.md).
+  const locked = useDailyLock()?.locked === true;
   const backButtonRef = useRef<HTMLButtonElement>(null);
   // The captain's layout (hidden panels, moved panels) is applied here,
   // over every registered panel, so a change the Firstmate writes lands on
@@ -259,6 +263,24 @@ export function App() {
     foldRails("settings", away);
     return () => foldRails("settings", false);
   }, [away]);
+
+  if (locked)
+    return (
+      <div
+        inert={stopped}
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "transparent",
+          overflow: "hidden",
+          fontFamily: "var(--font-ui)",
+        }}
+      >
+        <CommandStoppedNotice />
+        <HomeMate covered />
+        <DailyLockCover />
+      </div>
+    );
 
   // The home shell (D5): two dock rails frame a STAGE that holds the fixed
   // geometry. An empty rail is zero-width (design/styles.css), so with both

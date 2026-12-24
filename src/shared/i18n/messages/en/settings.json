@@ -508,6 +508,8 @@
   "settingsCrewActionsDescription": "How much your crew does without your yes. Full access runs every command and edit. Automatic review has a reviewer check each one against your organization's rules first. Ask first runs a command, or an edit outside the working copy, only after your yes on a card.",
   "settingsCrewActionsFull": "Full access",
   "settingsCrewActionsRunsAs": "Your crew runs under {mode}, the nearest mode your organization allows.",
+  "settingsDailyLockDescription": "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.",
+  "settingsDailyLockTitle": "Lock until today's money visualization",
   "settingsDecisionUseActionReviewName": "Review crew actions",
   "settingsDecisionUseActionReviewReads": "Under Automatic review, each command, web request or outside edit a crewmate is about to make is checked before it runs, and a risky one is stopped. It reads the action, the task's goal, your words, the crewmate's recent work and your organization's review rules.",
   "settingsDecisionUseAwakeName": "Keep a computer awake while it works",

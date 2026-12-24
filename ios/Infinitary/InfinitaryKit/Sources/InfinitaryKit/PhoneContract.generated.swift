@@ -75,6 +75,7 @@ public enum PhoneContract {
     public static let shareHiddenWord = 200
     public static let shareName = 60
     public static let cardPages = "card-pages"
+    public static let dailyLock = "daily-lock"
     public static let takeBackWindowMs: Double = 60000
     public static let cards = "inf:cards:list"
     public static let feed = "inf:feed:recent"
@@ -149,6 +150,8 @@ public enum PhoneRequest: String, Sendable {
     case steer = "inf:task:steer"
     case interrupt = "inf:task:interrupt"
     case notifications = "inf:settings:notifications:get"
+    case dailyLock = "inf:daily-lock:get"
+    case dailyLockConfirm = "inf:daily-lock:confirm"
     case conversationState = "inf:conversation:state"
     case computers = "inf:computers:presence"
     case secretApprovals = "inf:secrets:approvals"
@@ -218,7 +221,7 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .dailyLockConfirm, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }
 }
 
@@ -600,6 +603,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     case `cardsList` = "inf:cards:list"
     case `computersResources` = "inf:computers:resources"
     case `crewCounts` = "inf:crew:counts"
+    case `dailyLockGet` = "inf:daily-lock:get"
     case `feedRecent` = "inf:feed:recent"
     case `forgesChanges` = "inf:forges:changes"
     case `knowledgeCollections` = "inf:knowledge:collections"
@@ -650,7 +654,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
         switch self { case .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
     }
     /// The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own.
-    public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
+    public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:daily-lock:changed", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
     /// The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work.
     public static let cardReads: Set<PhonePanelRequest> = [.automationKept, .automationList, .batchesList, .cardsList, .computersResources, .feedRecent, .forgesChanges, .knowledgeCollections, .knowledgeConcepts, .knowledgeDirection, .knowledgeDirections, .knowledgeEntry, .knowledgeFindings, .knowledgeGraph, .quotaSnapshot, .settingsCurrent, .sqlQuery, .tasksBoard, .tasksDetail, .tasksSearch]
     public static let change = "panels-on-the-phone"

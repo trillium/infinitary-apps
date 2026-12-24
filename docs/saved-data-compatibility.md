@@ -1494,6 +1494,11 @@ A second migration adds three tables for what came in from a link (`addCardLinkI
 The tables hold strangers' words: no published view, prompt, search or report reads them.
 An older build refuses the profile for the same reason; undoing the migration drops the three tables and removes its history row.
 
+## The daily lock
+
+The daily lock (`docs/daily-lock.md`) is the `daily-lock` settings row, written only while the switch is off, and `daily-lock-confirmed`, the last day confirmed.
+A profile with neither needs no migration and is locked until that day's first confirmation; an older build ignores both rows and shows no lock.
+
 ## Secrets set to Always allowed
 
 Secrets' protected authority record (`<userData>/secrets/authority.json`) may carry a top-level `alwaysAllowed`, the references of the secrets set to Always allowed (`docs/secrets.md`, "Always allowed").

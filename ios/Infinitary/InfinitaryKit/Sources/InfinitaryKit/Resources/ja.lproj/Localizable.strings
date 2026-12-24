@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。";
 "devicesAbilityCardControlOffTitle" = "%1$@ から一等航海士を操作できないようにしますか？";
 "devicesAbilityCardControlOn" = "そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。";
@@ -3736,6 +3740,10 @@
 "phoneComputerShowHint" = "このコンピューターを表示します";
 "phoneComputerTitle" = "コンピューター";
 "phoneCrewSummaryOpenTask" = "タスクを開く";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockHint" = "Say “visualized” or press Return";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@件があなた待ち · %3$@件が作業中 · %1$@件がアイドル";
 "phoneFilterProject" = "プロジェクト";
 "phoneFilterTitle" = "フィルタ";
@@ -5570,6 +5578,8 @@
 "settingsCrewActionsDescription" = "あなたの承認なしに乗組員がどこまで行うかを決めます。「フルアクセス」はすべてのコマンドと編集を実行します。「自動レビュー」では、レビュー担当が組織のルールに照らして一つずつ先に確認します。「先に確認」は、コマンドや作業コピー外の編集を、カードであなたが承認してから実行します。";
 "settingsCrewActionsFull" = "フルアクセス";
 "settingsCrewActionsRunsAs" = "乗組員は、組織が許可するモードのうち最も近い「%1$@」で動きます。";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "乗組員の操作をレビュー";
 "settingsDecisionUseActionReviewReads" = "自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。";
 "settingsDecisionUseAwakeName" = "作業中はコンピューターをスリープさせない";

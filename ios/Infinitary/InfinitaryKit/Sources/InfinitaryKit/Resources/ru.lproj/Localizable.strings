@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.";
 "devicesAbilityCardControlOffTitle" = "Запретить компьютеру %1$@ управлять вашим старпомом?";
 "devicesAbilityCardControlOn" = "Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.";
@@ -3736,6 +3740,10 @@
 "phoneComputerShowHint" = "Показывает этот компьютер";
 "phoneComputerTitle" = "Ваш компьютер";
 "phoneCrewSummaryOpenTask" = "Открыть задачу";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockHint" = "Say “visualized” or press Return";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "ждут вас: %2$@ · в работе: %3$@ · простаивают: %1$@";
 "phoneFilterProject" = "Проект";
 "phoneFilterTitle" = "Фильтр";
@@ -5570,6 +5578,8 @@
 "settingsCrewActionsDescription" = "Сколько ваш экипаж делает без вашего согласия. «Полный доступ» выполняет каждую команду и каждую правку. В режиме «Автоматическое ревью» ревьюер сначала проверяет каждую из них по правилам вашей организации. «Сначала спрашивать» выполняет команду или правку вне рабочей копии только после вашего согласия на карточке.";
 "settingsCrewActionsFull" = "Полный доступ";
 "settingsCrewActionsRunsAs" = "Ваш экипаж работает в режиме «%1$@» — ближайшем, который разрешает ваша организация.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Проверять действия экипажа";
 "settingsDecisionUseActionReviewReads" = "При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.";
 "settingsDecisionUseAwakeName" = "Не давать компьютеру уснуть, пока он работает";

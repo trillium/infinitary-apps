@@ -3,7 +3,7 @@ import electronPath from "electron";
 import { RUN_WORDS } from "../../src/main/runCommand";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedHatsOff } from "./hatsOff";
+import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 
@@ -33,6 +33,7 @@ export async function runEnv(userDataDir: string, extra: Record<string, string> 
   // The window a journey opens on this folder next reads a running first mate's
   // saved data, which the launcher must not open for writing (docs/e2e-contracts.md).
   seedHatsOff(userDataDir);
+  seedDailyLockOff(userDataDir);
   const homeDir = scratchDir("infinitary-run-command-home-");
   return noScreen({
     ...hermeticEnv({ userDataDir, homeDir, loopbackPort: String(await claimedPort()) }),

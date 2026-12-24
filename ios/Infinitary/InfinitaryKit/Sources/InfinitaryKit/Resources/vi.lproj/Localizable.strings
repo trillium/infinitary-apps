@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.";
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";
 "devicesAbilityCardControlOn" = "Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.";
@@ -3736,6 +3740,10 @@
 "phoneComputerShowHint" = "Hiển thị máy tính này";
 "phoneComputerTitle" = "Máy tính của bạn";
 "phoneCrewSummaryOpenTask" = "Mở tác vụ";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockHint" = "Say “visualized” or press Return";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ đang chờ bạn · %3$@ đang làm · %1$@ đang nghỉ";
 "phoneFilterProject" = "Dự án";
 "phoneFilterTitle" = "Lọc";
@@ -5570,6 +5578,8 @@
 "settingsCrewActionsDescription" = "Thủy thủ đoàn của bạn được làm đến đâu khi chưa có sự đồng ý của bạn. “Toàn quyền” chạy mọi lệnh và mọi chỉnh sửa. Với “Rà soát tự động”, một trình rà soát kiểm tra trước từng lệnh và chỉnh sửa theo quy tắc của tổ chức bạn. “Hỏi trước” chỉ chạy một lệnh, hay một chỉnh sửa ngoài bản làm việc, sau khi bạn đồng ý trên một thẻ.";
 "settingsCrewActionsFull" = "Toàn quyền";
 "settingsCrewActionsRunsAs" = "Thủy thủ đoàn của bạn chạy ở chế độ “%1$@”, chế độ gần nhất mà tổ chức của bạn cho phép.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Rà soát thao tác của thủy thủ đoàn";
 "settingsDecisionUseActionReviewReads" = "Khi bật Rà soát tự động, mỗi lệnh, yêu cầu web hay chỉnh sửa ngoài bản làm việc mà một thủy thủ sắp thực hiện đều được kiểm tra trước khi chạy, và thao tác rủi ro sẽ bị chặn. Nó đọc thao tác, mục tiêu của tác vụ, lời của bạn, công việc gần đây của thủy thủ và quy tắc rà soát của tổ chức bạn.";
 "settingsDecisionUseAwakeName" = "Giữ máy tính thức khi đang làm việc";

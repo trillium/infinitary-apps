@@ -114,6 +114,12 @@ It is on by default, and your words can turn it off.
 When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
 Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
 
+## Daily lock
+
+**Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.
+Press **I did it** or Return, or say "visualized" with Talon.
+A new day starts at 4:00 AM, your crew keeps working behind the cover, and the switch is on until you turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.

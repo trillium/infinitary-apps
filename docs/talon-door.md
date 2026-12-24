@@ -1,7 +1,8 @@
 # The Talon door
 
 Talon's command client can drive Cursorless in Infinitary's window, as it drives it in VS Code: it writes a request in a folder, presses a key, and the window runs the command on the hat a person sees.
-The door is part of Cursorless (`docs/hats.md`): while the Cursorless switch in Settings → Keyboard is off, the app makes no folder, the key is left alone and no engine loads.
+The door serves Cursorless (`docs/hats.md`) and the daily lock (`docs/daily-lock.md`): while the Cursorless switch in Settings → Keyboard and the daily lock's switch are both off, the app makes no folder and the key is left alone.
+With Cursorless off no engine loads, and only the daily lock's command is answered.
 
 ## The protocol
 
@@ -16,7 +17,7 @@ The folder, the files and the key are the ones Pokey's command server and Andrea
 | Signal | `signals/prePhrase` in the folder: Talon's client touches it as a phrase begins. Its modified time is the signal's version (`engineHost.ts`). |
 
 `src/main/commandServer/commandServerIo.ts` owns the files and `commandServerDoor.ts` the key and the order of a request: the main process reads it, asks the focused main window's page, and writes what the page answers.
-The folder is made, for this user alone (mode 0700), when a window starts with the Cursorless switch on and whenever the switch turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
+The folder is made, for this user alone (mode 0700), when a window starts with either switch on and whenever one turns on, because Talon's client stops with "Communication directory not found" when it is missing, before it writes a request or presses the key.
 A folder that another user, a link or the group could write in is refused: anyone who can write a request there can press the window's buttons.
 Presses are answered in turn, so a command spoken while a slow one runs waits for it and is then answered, never dropped.
 A command waits for the pages' next read and holds later reads until it ends; a `cursorless.recomputeDecorations` request only measures again and holds nothing.
@@ -29,6 +30,7 @@ Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinita
 - `talon/infinitary_app.py` declares the app `infinitary` once, and every Talon file for Infinitary matches `app: infinitary`.
   On a Mac it matches the release id `com.getinfinitary.infinitary` and the dev id `com.getinfinitary.infinitary.dev` that local and fork builds keep; on Windows `Infinitary.exe` and on Linux `infinitary`, the executable names the Windows and Linux packages give.
   Talon adds a person's own declaration of `infinitary` to this one, so both match.
+- `talon/infinitary_lock.talon` says `visualized` to confirm the daily lock (`docs/daily-lock.md`).
 - `talon/infinitary_cursorless.py` turns on the tags `user.cursorless` and `user.command_client` while Infinitary's window is in front and names the folder `infinitary-command-server`, as cursorless-talon's and the command client's own files do for VS Code.
   Every Cursorless command Talon knows, such as "take air", "chuck air" and "follow air", then goes to the Infinitary window in front.
 
@@ -45,7 +47,7 @@ The file matches a Mac only; on Linux and Windows the same command answers Ctrl+
 
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids, VS Code's own, so Talon's files need no change:
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids of VS Code's own, so Talon's files need no change, and the daily lock's `infinitary.confirmDailyLock`, which needs no Cursorless (`docs/daily-lock.md`):
 
 - `cursorless.command` runs a Cursorless command through the engine, with the full engine of `src/renderer/src/cursorless/`.
   A command's value comes back as `returnValue` when the request asks for it.

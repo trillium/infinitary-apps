@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary ouvert là-bas n'affiche plus votre second. Il continue à prendre du travail.";
 "devicesAbilityCardControlOffTitle" = "Empêcher %1$@ de contrôler votre second ?";
 "devicesAbilityCardControlOn" = "Infinitary ouvert là-bas affiche de nouveau votre second et ses cartes, sans nouveau lien.";
@@ -3736,6 +3740,10 @@
 "phoneComputerShowHint" = "Affiche cet ordinateur";
 "phoneComputerTitle" = "Votre ordinateur";
 "phoneCrewSummaryOpenTask" = "Ouvrir la tâche";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockHint" = "Say “visualized” or press Return";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ en attente de vous · %3$@ en cours · %1$@ au repos";
 "phoneFilterProject" = "Projet";
 "phoneFilterTitle" = "Filtre";
@@ -5570,6 +5578,8 @@
 "settingsCrewActionsDescription" = "Ce que votre équipage fait sans votre accord. « Accès complet » exécute chaque commande et chaque modification. Avec « Revue automatique », un relecteur vérifie d’abord chacune selon les règles de votre organisation. « Demander d’abord » n’exécute une commande, ou une modification hors de la copie de travail, qu’après votre oui sur une carte.";
 "settingsCrewActionsFull" = "Accès complet";
 "settingsCrewActionsRunsAs" = "Votre équipage travaille en « %1$@ », le mode le plus proche que votre organisation autorise.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Vérifier les actions de l’équipage";
 "settingsDecisionUseActionReviewReads" = "En Revue automatique, chaque commande, requête web ou modification hors de la copie de travail qu’un équipier s’apprête à faire est vérifiée avant de s’exécuter, et une action risquée est arrêtée. Elle lit l’action, l’objectif de la tâche, vos mots, le travail récent de l’équipier et les règles de revue de votre organisation.";
 "settingsDecisionUseAwakeName" = "Garder un ordinateur éveillé pendant qu’il travaille";

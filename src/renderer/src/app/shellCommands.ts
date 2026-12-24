@@ -1,5 +1,6 @@
 import type { SnoozeChoice } from "@shared/cardSnooze";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
+import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
 import * as m from "@shared/i18n/messages.generated";
 import {
   COMMAND_IDS,
@@ -49,6 +50,7 @@ import {
   tabTaskOf,
 } from "../cards/taskTabs";
 import { crewOrbit } from "../character/crew/crewSignal";
+import { confirmDailyLockByWord, DAILY_LOCK_SHOWS, dailyLocked } from "./dailyLockState";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
@@ -1034,7 +1036,8 @@ export function focusPanelCard(entryId: string): void {
  * ran. Command search closes itself before it runs what was chosen in it.
  */
 export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: CommandVia): boolean {
-  if (windowCommandRefusal(id) !== null) return false;
+  // Under the daily lock no command acts on what the cover hides (docs/daily-lock.md).
+  if (dailyLocked() || windowCommandRefusal(id) !== null) return false;
   if (isPanelCommandId(id)) runPanelCommand(pluginHost, id, focusPanelCard);
   else if (isShellCommand(id)) SHELL_COMMANDS[id](via);
   else void window.infinitary.keyboard.run(id).catch(() => {});
@@ -1145,6 +1148,8 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   // Talon's command client: the engine loads only now, never with the window.
   if (ask.kind === "command-server") {
+    // The captain's word for the daily lock needs no Cursorless (docs/daily-lock.md).
+    if (ask.commandId === CONFIRM_DAILY_LOCK_COMMAND) return confirmDailyLockByWord();
     // With the Cursorless switch off nothing loads the engine, whoever asks.
     if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
     const { runCommandServerRequest } = await import("../commandServer/runRequest");
@@ -1204,6 +1209,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   const refusal = windowRunRefusal(ask.command, panels);
   if (refusal) return { ran: false, why: "unknown", message: refusal };
+  if (dailyLocked()) return { ran: false, message: DAILY_LOCK_SHOWS };
   const mistaken = unknownRun(ask);
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);

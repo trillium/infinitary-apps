@@ -2022,6 +2022,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">그곳에서 연 Infinitary에 일등항해사가 더 이상 보이지 않아요. 작업은 계속 맡아요.</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s 컴퓨터에서 일등항해사를 조작하지 못하게 할까요?</string>
     <string name="devicesAbilityCardControlOn">그곳에서 연 Infinitary에 새 링크 없이 일등항해사와 카드가 다시 보여요.</string>
@@ -4145,6 +4153,14 @@
     <string name="phoneComputerShowHint">이 컴퓨터를 보여줘요</string>
     <string name="phoneComputerTitle">내 컴퓨터</string>
     <string name="phoneCrewSummaryOpenTask">작업 열기</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">내 응답 대기 %2$s · 작업 중 %3$s · 유휴 %1$s</string>
     <string name="phoneFilterProject">프로젝트</string>
     <string name="phoneFilterTitle">필터</string>
@@ -6229,6 +6245,8 @@
     <string name="settingsCrewActionsDescription">선원들이 허락 없이 얼마나 할 수 있는지 정해요. ‘전체 권한’은 모든 명령과 편집을 실행해요. ‘자동 검토’에서는 검토자가 조직의 규칙에 맞춰 하나씩 먼저 확인해요. ‘먼저 묻기’는 명령이나 작업 사본 밖의 편집을 카드에서 내가 허락한 뒤에만 실행해요.</string>
     <string name="settingsCrewActionsFull">전체 권한</string>
     <string name="settingsCrewActionsRunsAs">선원들은 조직에서 허용하는 가장 가까운 모드인 ‘%1$s’로 일해요.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">선원들의 동작 검토</string>
     <string name="settingsDecisionUseActionReviewReads">자동 검토에서는 선원이 실행하려는 명령, 웹 요청, 작업 사본 밖의 편집을 실행 전에 하나씩 확인하고 위험한 것은 멈춰요. 그 작업, 작업의 목표, 내 말, 선원의 최근 작업, 조직의 검토 규칙을 읽어요.</string>
     <string name="settingsDecisionUseAwakeName">작업 중에는 컴퓨터를 깨어 있게 하기</string>

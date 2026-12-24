@@ -2022,6 +2022,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s から一等航海士を操作できないようにしますか？</string>
     <string name="devicesAbilityCardControlOn">そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。</string>
@@ -4145,6 +4153,14 @@
     <string name="phoneComputerShowHint">このコンピューターを表示します</string>
     <string name="phoneComputerTitle">コンピューター</string>
     <string name="phoneCrewSummaryOpenTask">タスクを開く</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s件があなた待ち · %3$s件が作業中 · %1$s件がアイドル</string>
     <string name="phoneFilterProject">プロジェクト</string>
     <string name="phoneFilterTitle">フィルタ</string>
@@ -6229,6 +6245,8 @@
     <string name="settingsCrewActionsDescription">あなたの承認なしに乗組員がどこまで行うかを決めます。「フルアクセス」はすべてのコマンドと編集を実行します。「自動レビュー」では、レビュー担当が組織のルールに照らして一つずつ先に確認します。「先に確認」は、コマンドや作業コピー外の編集を、カードであなたが承認してから実行します。</string>
     <string name="settingsCrewActionsFull">フルアクセス</string>
     <string name="settingsCrewActionsRunsAs">乗組員は、組織が許可するモードのうち最も近い「%1$s」で動きます。</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">乗組員の操作をレビュー</string>
     <string name="settingsDecisionUseActionReviewReads">自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。</string>
     <string name="settingsDecisionUseAwakeName">作業中はコンピューターをスリープさせない</string>

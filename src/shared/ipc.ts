@@ -8,6 +8,7 @@ import { activityChannels } from "./channels/activity";
 import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
+import { dailyLockChannels } from "./channels/dailyLock";
 import { deviceChannels } from "./channels/devices";
 import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
@@ -28,6 +29,7 @@ import { upkeepChannels } from "./channels/upkeep";
 import { workChannels } from "./channels/work";
 import { cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "./cursorlessEngine";
+import { dailyLockStateSchema } from "./dailyLock";
 import {
   computerPresenceSchema,
   deviceAddressesSchema,
@@ -153,6 +155,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof knowledgeChannels &
   typeof taskChannels &
   typeof settingsChannels &
+  typeof dailyLockChannels &
   typeof secretsChannels &
   typeof shellChannels &
   typeof activityChannels &
@@ -172,6 +175,7 @@ export const invokeContract: InvokeContract = {
   ...knowledgeChannels,
   ...taskChannels,
   ...settingsChannels,
+  ...dailyLockChannels,
   ...secretsChannels,
   ...shellChannels,
   ...activityChannels,
@@ -402,6 +406,7 @@ export const pushContract = {
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
   // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
   "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
+  "inf:daily-lock:changed": { payload: dailyLockStateSchema, surface: "core" },
   // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").

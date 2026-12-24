@@ -266,6 +266,16 @@ export const REQUEST_COPY = {
     prefix: "Could not save your words setting: ",
   },
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:daily-lock:confirm": {
+    fallback: "Could not confirm today. Please try again.",
+    prefix: "Could not confirm today: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:daily-lock:set": {
+    fallback: "Could not save the daily lock setting. Please try again.",
+    prefix: "Could not save the daily lock setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:tool-activity:set": {
     fallback: "Could not save the tool calls setting. Please try again.",
     prefix: "Could not save the tool calls setting: ",

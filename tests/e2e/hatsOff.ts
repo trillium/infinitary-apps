@@ -23,6 +23,32 @@ export function seedHatsOff(
   userDataDir: string,
   open: typeof openDatabase = openDatabase,
 ): "seeded" | "kept" | "ask" {
+  return seedRowOff(
+    userDataDir,
+    "hats",
+    (settings) => settings.setHats({ ...DEFAULT_HATS, enabled: false }),
+    open,
+  );
+}
+
+/**
+ * The daily lock ships on and would cover every journey's window (docs/daily-lock.md),
+ * so a launch saves it off the same way; a journey about it names `dailyLock: true`.
+ */
+export function seedDailyLockOff(
+  userDataDir: string,
+  open: typeof openDatabase = openDatabase,
+): "seeded" | "kept" | "ask" {
+  return seedRowOff(userDataDir, "daily-lock", (settings) => settings.setDailyLockOn(false), open);
+}
+
+/** Saves the settings row `key` with `write`, unless the home already holds one. */
+function seedRowOff(
+  userDataDir: string,
+  key: "hats" | "daily-lock",
+  write: (settings: SettingsStore) => void,
+  open: typeof openDatabase,
+): "seeded" | "kept" | "ask" {
   const file = join(userDataDir, "firstmate.db");
   if (existsSync(file)) {
     // Opening a write-ahead database read-only still leaves an empty -wal file
@@ -40,7 +66,7 @@ export function seedHatsOff(
       };
       current = done.n === DATABASE_VERSION;
       saved =
-        current && peek.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined;
+        current && peek.prepare("SELECT 1 FROM settings WHERE key = ?").get(key) !== undefined;
     } catch {
       current = false;
     } finally {
@@ -54,8 +80,8 @@ export function seedHatsOff(
   }
   const db = open(userDataDir);
   try {
-    if (db.prepare("SELECT 1 FROM settings WHERE key = 'hats'").get() !== undefined) return "kept";
-    new SettingsStore(db).setHats({ ...DEFAULT_HATS, enabled: false });
+    if (db.prepare("SELECT 1 FROM settings WHERE key = ?").get(key) !== undefined) return "kept";
+    write(new SettingsStore(db));
     return "seeded";
   } finally {
     db.close();

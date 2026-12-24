@@ -101,6 +101,8 @@ import type { SignInReturns } from "./signInReturns";
 import { standbyHandlers } from "./standby/handlers";
 import type { Standbys } from "./standby/wiring";
 import { readStartAtLogin, recordStartAtLogin } from "./storage/startAtLoginRecord";
+import { createDailyLock } from "./dailyLock/dailyLock";
+import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
@@ -240,6 +242,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
+  const dailyLock = createDailyLock({
+    settings: services.settings,
+    now: () => services.ticker.now(),
+    changed: (state) => emit("inf:daily-lock:changed", state),
+  });
+  services.ticker?.register("daily-lock", TICK_PERIOD_MS, () => dailyLock.tick());
   /** The panel library as this run read it, which its build fixed (`inf:plugins:library`). */
   let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
   /**
@@ -1218,6 +1226,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       services.settings.setWordsActLikeClicks(enabled);
       return services.settings.getWordsActLikeClicks();
     },
+    "inf:daily-lock:get": () => dailyLock.get(),
+    "inf:daily-lock:confirm": () => dailyLock.confirm(),
+    "inf:daily-lock:set": (on) => dailyLock.setOn(on),
     "inf:settings:tool-activity:get": () => services.settings.getToolActivity(),
     "inf:settings:tool-activity:set": (enabled) => {
       services.settings.setToolActivity(enabled);

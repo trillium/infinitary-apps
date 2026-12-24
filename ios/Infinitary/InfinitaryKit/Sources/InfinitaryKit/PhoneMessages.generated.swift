@@ -1859,6 +1859,11 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardTitle`() -> String { PhoneWords.format("cursorlessPanelCardTitle", []) }
     public static func `cursorlessPanelCount`(`count`: Int) -> String { PhoneWords.format("cursorlessPanelCount", [`count`]) }
     public static func `cursorlessPanelOpenRow`(`form`: String) -> String { PhoneWords.format("cursorlessPanelOpenRow", [`form`]) }
+    public static func `dailyLockBody`() -> String { PhoneWords.format("dailyLockBody", []) }
+    public static func `dailyLockConfirm`() -> String { PhoneWords.format("dailyLockConfirm", []) }
+    public static func `dailyLockCrew`(`count`: Int) -> String { PhoneWords.format("dailyLockCrew", [`count`]) }
+    public static func `dailyLockHint`() -> String { PhoneWords.format("dailyLockHint", []) }
+    public static func `dailyLockTitle`() -> String { PhoneWords.format("dailyLockTitle", []) }
     public static func `devicesAbilityCardControlOff`() -> String { PhoneWords.format("devicesAbilityCardControlOff", []) }
     public static func `devicesAbilityCardControlOffTitle`(`device`: String) -> String { PhoneWords.format("devicesAbilityCardControlOffTitle", [`device`]) }
     public static func `devicesAbilityCardControlOn`() -> String { PhoneWords.format("devicesAbilityCardControlOn", []) }
@@ -3876,6 +3881,11 @@ public enum PhoneMessages {
     public static func `phoneComputerShowHint`() -> String { PhoneWords.format("phoneComputerShowHint", []) }
     public static func `phoneComputerTitle`() -> String { PhoneWords.format("phoneComputerTitle", []) }
     public static func `phoneCrewSummaryOpenTask`() -> String { PhoneWords.format("phoneCrewSummaryOpenTask", []) }
+    public static func `phoneDailyLockBody`() -> String { PhoneWords.format("phoneDailyLockBody", []) }
+    public static func `phoneDailyLockConfirm`() -> String { PhoneWords.format("phoneDailyLockConfirm", []) }
+    public static func `phoneDailyLockCrew`(`count`: Int) -> String { PhoneWords.format("phoneDailyLockCrew", [`count`]) }
+    public static func `phoneDailyLockHint`() -> String { PhoneWords.format("phoneDailyLockHint", []) }
+    public static func `phoneDailyLockTitle`() -> String { PhoneWords.format("phoneDailyLockTitle", []) }
     public static func `phoneFilterCounts`(`idle`: String, `waiting`: String, `working`: String) -> String { PhoneWords.format("phoneFilterCounts", [`idle`, `waiting`, `working`]) }
     public static func `phoneFilterProject`() -> String { PhoneWords.format("phoneFilterProject", []) }
     public static func `phoneFilterTitle`() -> String { PhoneWords.format("phoneFilterTitle", []) }
@@ -5793,6 +5803,8 @@ public enum PhoneMessages {
     public static func `settingsCrewActionsDescription`() -> String { PhoneWords.format("settingsCrewActionsDescription", []) }
     public static func `settingsCrewActionsFull`() -> String { PhoneWords.format("settingsCrewActionsFull", []) }
     public static func `settingsCrewActionsRunsAs`(`mode`: String) -> String { PhoneWords.format("settingsCrewActionsRunsAs", [`mode`]) }
+    public static func `settingsDailyLockDescription`() -> String { PhoneWords.format("settingsDailyLockDescription", []) }
+    public static func `settingsDailyLockTitle`() -> String { PhoneWords.format("settingsDailyLockTitle", []) }
     public static func `settingsDecisionUseActionReviewName`() -> String { PhoneWords.format("settingsDecisionUseActionReviewName", []) }
     public static func `settingsDecisionUseActionReviewReads`() -> String { PhoneWords.format("settingsDecisionUseActionReviewReads", []) }
     public static func `settingsDecisionUseAwakeName`() -> String { PhoneWords.format("settingsDecisionUseAwakeName", []) }
@@ -11154,6 +11166,11 @@ extension PhoneWords {
         "cursorlessPanelCardTitle": [],
         "cursorlessPanelCount": ["count"],
         "cursorlessPanelOpenRow": ["form"],
+        "dailyLockBody": [],
+        "dailyLockConfirm": [],
+        "dailyLockCrew": ["count"],
+        "dailyLockHint": [],
+        "dailyLockTitle": [],
         "devicesAbilityCardControlOff": [],
         "devicesAbilityCardControlOffTitle": ["device"],
         "devicesAbilityCardControlOn": [],
@@ -13171,6 +13188,11 @@ extension PhoneWords {
         "phoneComputerShowHint": [],
         "phoneComputerTitle": [],
         "phoneCrewSummaryOpenTask": [],
+        "phoneDailyLockBody": [],
+        "phoneDailyLockConfirm": [],
+        "phoneDailyLockCrew": ["count"],
+        "phoneDailyLockHint": [],
+        "phoneDailyLockTitle": [],
         "phoneFilterCounts": ["idle", "waiting", "working"],
         "phoneFilterProject": [],
         "phoneFilterTitle": [],
@@ -15088,6 +15110,8 @@ extension PhoneWords {
         "settingsCrewActionsDescription": [],
         "settingsCrewActionsFull": [],
         "settingsCrewActionsRunsAs": ["mode"],
+        "settingsDailyLockDescription": [],
+        "settingsDailyLockTitle": [],
         "settingsDecisionUseActionReviewName": [],
         "settingsDecisionUseActionReviewReads": [],
         "settingsDecisionUseAwakeName": [],
@@ -18675,6 +18699,7 @@ extension PhoneWords {
         "crewmateMoreLines": "count",
         "crewmatePicturesMissing": "count",
         "cursorlessPanelCount": "count",
+        "dailyLockCrew": "count",
         "devicesCarryStayed": "count",
         "devicesHomeLeftNothing": "count",
         "devicesHomeLeftRunning": "count",
@@ -18728,6 +18753,7 @@ extension PhoneWords {
         "phoneAskedLabelThrough": "count",
         "phoneCardsReplyTooLong": "count",
         "phoneChecksCounted": "count",
+        "phoneDailyLockCrew": "count",
         "phoneFilterWaitingElsewhere": "count",
         "phoneMediaPicturePosition": "count",
         "phoneRecordCrewEarlier": "count",

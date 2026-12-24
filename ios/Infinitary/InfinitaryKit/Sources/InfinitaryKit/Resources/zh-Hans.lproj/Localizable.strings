@@ -1772,6 +1772,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允许 %1$@ 控制你的大副？";
 "devicesAbilityCardControlOn" = "在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。";
@@ -3736,6 +3740,10 @@
 "phoneComputerShowHint" = "显示这台电脑";
 "phoneComputerTitle" = "你的电脑";
 "phoneCrewSummaryOpenTask" = "打开任务";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockHint" = "Say “visualized” or press Return";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ 个等你处理 · %3$@ 个进行中 · %1$@ 个空闲";
 "phoneFilterProject" = "项目";
 "phoneFilterTitle" = "筛选";
@@ -5570,6 +5578,8 @@
 "settingsCrewActionsDescription" = "你的船员在没有你同意时能做多少。“完全访问”会执行每条命令和每次编辑。“自动审查”会先让审查者按你组织的规则逐一检查。“先询问”只有在你于卡片上同意后，才会执行命令或工作副本之外的编辑。";
 "settingsCrewActionsFull" = "完全访问";
 "settingsCrewActionsRunsAs" = "你的船员以“%1$@”运行，这是你的组织允许的最接近的模式。";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "审查船员操作";
 "settingsDecisionUseActionReviewReads" = "在自动审查下，船员即将执行的每条命令、网络请求或工作副本之外的编辑都会在运行前检查，有风险的会被拦下。它读取该操作、任务目标、你的原话、船员最近的工作以及你所在组织的审查规则。";
 "settingsDecisionUseAwakeName" = "工作时让电脑保持唤醒";

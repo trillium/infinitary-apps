@@ -2022,6 +2022,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">在那裡開啟的 Infinitary 不再顯示你的大副。它仍會接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允許 %1$s 控制你的大副？</string>
     <string name="devicesAbilityCardControlOn">在那裡開啟的 Infinitary 會重新顯示你的大副和它的卡片，不需要新連結。</string>
@@ -4145,6 +4153,14 @@
     <string name="phoneComputerShowHint">顯示這台電腦</string>
     <string name="phoneComputerTitle">你的電腦</string>
     <string name="phoneCrewSummaryOpenTask">開啟任務</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockHint">Say “visualized” or press Return</string>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s 項等你處理 · %3$s 項進行中 · %1$s 項閒置</string>
     <string name="phoneFilterProject">專案</string>
     <string name="phoneFilterTitle">篩選</string>
@@ -6229,6 +6245,8 @@
     <string name="settingsCrewActionsDescription">你的船員在沒有你同意時能做多少。「完整存取」會執行每個指令和每次編輯。「自動審查」會先讓審查者依你組織的規則逐一檢查。「先問過你」只有在你於卡片上同意後，才會執行指令或工作副本之外的編輯。</string>
     <string name="settingsCrewActionsFull">完整存取</string>
     <string name="settingsCrewActionsRunsAs">你的船員以「%1$s」執行，這是你的組織允許的最接近模式。</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">審查船員操作</string>
     <string name="settingsDecisionUseActionReviewReads">在自動審查下，船員即將執行的每個命令、網路請求或工作副本之外的編輯都會在執行前檢查，有風險的會被攔下。它讀取該操作、任務目標、你的原話、船員最近的工作以及你所屬組織的審查規則。</string>
     <string name="settingsDecisionUseAwakeName">工作時讓電腦保持喚醒</string>

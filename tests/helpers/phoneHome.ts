@@ -65,6 +65,7 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
+import { seedDailyLockOff } from "../e2e/hatsOff";
 import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import { controlBody } from "./phoneControlBody";
@@ -207,6 +208,8 @@ export async function startPhoneHome(
   );
   if (options.settings) seedPhoneSettings(root, userData);
   seedCheatsheetOff(userData);
+  // The daily lock ships on and would cover the phone app.
+  seedDailyLockOff(userData);
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */

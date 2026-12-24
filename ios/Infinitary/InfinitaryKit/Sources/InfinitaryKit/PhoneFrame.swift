@@ -15,6 +15,7 @@ struct PhoneFrame: Sendable {
         case conversation(PhoneConversationState)
         case lastTurn(PhoneLastTurn?)
         case firstRun(PhoneFirstRun)
+        case dailyLock(PhoneDailyLock)
         case failed
     }
 
@@ -78,6 +79,8 @@ struct PhoneFrame: Sendable {
         case (PhoneRequest.conversationState.rawValue, false): return decoded(PhoneConversationState.self, Payload.conversation)
         case (PhoneRequest.lastTurn.rawValue, false): return decoded(PhoneLastTurn?.self, Payload.lastTurn)
         case (PhoneRequest.firstRun.rawValue, false): return decoded(PhoneFirstRun.self, Payload.firstRun)
+        case ("inf:daily-lock:changed", true), (PhoneRequest.dailyLock.rawValue, false):
+            return decoded(PhoneDailyLock.self, Payload.dailyLock)
         default: return nil
         }
     }
@@ -89,6 +92,7 @@ struct PhoneFrame: Sendable {
     func feed() throws -> [ActivityLine] { if case .feed(let value) = payload { return value }; throw PhoneError.invalidReply }
     func conversation() throws -> PhoneConversationState { if case .conversation(let value) = payload { return value }; throw PhoneError.invalidReply }
     func lastTurn() throws -> PhoneLastTurn? { if case .lastTurn(let value) = payload { return value }; throw PhoneError.invalidReply }
+    func dailyLock() throws -> PhoneDailyLock { if case .dailyLock(let value) = payload { return value }; throw PhoneError.invalidReply }
     func firstRun() throws -> PhoneFirstRun { if case .firstRun(let value) = payload { return value }; throw PhoneError.invalidReply }
 }
 

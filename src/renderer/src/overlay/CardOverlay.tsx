@@ -1,6 +1,8 @@
 import * as m from "@shared/i18n/messages.generated";
 import { holdsWords } from "@shared/overlayDraft";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { DailyLockCover } from "../app/DailyLockCover";
+import { useDailyLock } from "../app/dailyLockState";
 import { cardReadyForCommands, cardStage } from "../app/cardStage";
 import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
@@ -60,6 +62,7 @@ export function CardOverlay() {
   const [phase, setPhase] = useState<Phase>("starting");
   const [revealed, setRevealed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const locked = useDailyLock()?.locked === true;
   useLayoutEffect(() => {
     useShellStore.setState({ cardOverlayArriving: true });
     return () => useShellStore.setState({ cardOverlayArriving: false });
@@ -243,6 +246,14 @@ export function CardOverlay() {
       document.documentElement.removeEventListener("mouseleave", out);
     };
   }, []);
+
+  // The daily lock covers the overlay too: no card shows until today is confirmed (docs/daily-lock.md).
+  if (locked)
+    return (
+      <div ref={root} data-card-overlay-root="" data-revealed="">
+        <DailyLockCover />
+      </div>
+    );
 
   return (
     <div ref={root} data-card-overlay-root="" data-revealed={revealed ? "" : undefined}>

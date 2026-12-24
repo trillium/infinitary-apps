@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { followAmbientMusic } from "./ambient/ambient";
 import { followCaretBlink } from "./app/caretBlink";
 import { followColorTheme } from "./app/colorTheme";
+import { followDailyLockKeys } from "./app/dailyLockKeys";
+import { followDailyLock } from "./app/dailyLockState";
 import { followFonts } from "./app/fonts";
 import { followInteractions } from "./app/interactionTrail";
 import { LanguageRoot } from "./app/LanguageRoot";
@@ -24,6 +26,8 @@ import "./design/styles.css";
 const container = document.getElementById("root");
 if (!container) throw new Error("Renderer root element missing");
 
+// First of all listeners: under the daily lock no other one hears a key (app/dailyLockKeys.ts).
+followDailyLockKeys();
 // The captain's presses are counted before anything else listens, so a
 // card pointed at knows whether a press began since (app/presses.ts).
 countPresses();
@@ -64,7 +68,7 @@ function startWindow(): void {
 // its preload marked on the document, read before anything is worded and
 // followed after (docs/i18n.md, "The language choice"); only that language's
 // words load (docs/i18n.md, "The catalog").
-void Promise.all([hydratePreferences(), documentLanguage()]).then(async ([, computer]) => {
+void Promise.all([hydratePreferences(), documentLanguage(), followDailyLock()]).then(async ([, computer]) => {
   // A language other than English loads its words before the first render.
   await followLanguage(
     computer,

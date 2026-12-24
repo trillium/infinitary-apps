@@ -668,6 +668,15 @@ export function createApi(
         readableRequest("inf:settings:cursorless-cheatsheet:set", () =>
           invoke("inf:settings:cursorless-cheatsheet:set", setting),
         ),
+      onCursorlessEngine: (listener) => subscribe("inf:settings:cursorless-engine", listener),
+      getCursorlessEngine: () =>
+        readableRequest("inf:settings:cursorless-engine:get", () =>
+          invoke("inf:settings:cursorless-engine:get"),
+        ),
+      setCursorlessEngine: (setting) =>
+        readableRequest("inf:settings:cursorless-engine:set", () =>
+          invoke("inf:settings:cursorless-engine:set", setting),
+        ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),
@@ -1205,6 +1214,8 @@ export function createApi(
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorBatch: () => invoke("inf:connector:batch:get"),
+      setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>
         base === undefined
           ? invoke("inf:connector:answer-link", name, how)

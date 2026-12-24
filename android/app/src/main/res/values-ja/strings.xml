@@ -3775,6 +3775,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">乗組員のアニメーションのまとめ方</string>
     <string name="panelChangeCrewLabels">乗組員のラベルの表示内容</string>
     <string name="panelChangeCrewModelNames">乗組員のラベルを表示</string>
@@ -3784,6 +3785,7 @@
     <string name="panelChangeCrewSlotsReset">クルーのモデルをリセット</string>
     <string name="panelChangeCrewSpeed">クルーの速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">接続ファイル</string>
     <string name="panelChangeDecisionModel">判断モデル</string>
     <string name="panelChangeDecisionUseOff">判断モデルの用途を一つオフにする</string>
@@ -5763,6 +5765,8 @@
     <string name="settingsAppearanceCardWide">ワイド</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>
     <string name="settingsAppearanceCrewGroupedByProject">乗組員のアニメーションをプロジェクトごとにまとめました</string>
     <string name="settingsAppearanceCrewGrouping">乗組員のアニメーションのまとめ方</string>
@@ -6110,6 +6114,8 @@
     <string name="settingsConnectorAnswerNote">リンクを知っている人は、このプロジェクトの未処理カードを見て、そのボタンを押せます。新しいリンクを作ると古いリンクは無効になります。</string>
     <string name="settingsConnectorAnswerPage">回答ページ</string>
     <string name="settingsConnectorAsks">このプログラムが許可のないボタンを押したら、カードで確認する</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">許可</string>
     <string name="settingsConnectorCardFrom">その変更は「%1$s から」と表示されます。設定の連携に、一時停止と削除とともに一覧されます。</string>
     <string name="settingsConnectorCardIntro">このコンピュータの %1$s というプログラムが、MCP コマンドでの接続を求めています。下の項目は、チェックされている間だけ許可されます。</string>
@@ -7151,6 +7157,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子の形</string>
     <string name="settingsKeyboardCursorlessShapesDescription">形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">起動時に帽子を表示</string>
@@ -9683,6 +9691,7 @@
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">コンピューターを追加するときにできることを選ぶには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewFromHomeOnly">これは %1$s の設定にしかありません。そちらでこのカードから選んでください。</string>
     <string name="viewFromHomeOnlyThere">これは一等航海士のコンピューターの設定にしかありません。そちらでこのカードから選んでください。</string>

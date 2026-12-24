@@ -3512,6 +3512,7 @@ panelChangeCardSize
 panelChangeChoiceLeavesAtOnce		
 panelChangeCopyStop		
 panelChangeCostLimit		
+panelChangeCrewFinishesDeclared		
 panelChangeCrewGrouping		
 panelChangeCrewLabels		
 panelChangeCrewModelNames		
@@ -3521,6 +3522,7 @@ panelChangeCrewSlots
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
 panelChangeCursorlessCardCursor		
+panelChangeCursorlessEngine		
 panelChangeCustomConnectionFile		
 panelChangeDecisionModel		
 panelChangeDecisionUseOff		
@@ -5330,6 +5332,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceCrewFinishesDeclared		
+settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		
 settingsAppearanceCrewGroupedByProject		
 settingsAppearanceCrewGrouping		
@@ -5668,6 +5672,8 @@ settingsConnectorAnswerNew
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
 settingsConnectorAsks		
+settingsConnectorBatch		
+settingsConnectorBatchNote		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -6659,6 +6665,8 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessSeparators		
+settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
@@ -9085,6 +9093,7 @@ viewBrowserAddressUpdateThere	mac
 viewBrowserHttpUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
+viewCursorlessEngineUpdateThere	mac	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		

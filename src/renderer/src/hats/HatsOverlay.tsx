@@ -21,8 +21,9 @@ import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
+import { useCursorlessEngine } from "./cursorlessEngineState";
 import { runHatAction } from "./hatActions";
-import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import {
   hasFramePages,
   pageIsLive,
@@ -104,6 +105,7 @@ function isOwn(record: MutationRecord): boolean {
  */
 export function HatsOverlay() {
   const view = useHats();
+  const engine = useCursorlessEngine().settings;
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
@@ -152,6 +154,8 @@ export function HatsOverlay() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of spacing moves every word, so the hats are scanned again at once.
   useEffect(() => {
+    // Before the hidden case returns: spoken commands run on the same engine while hats are hidden.
+    configureEngine(engine);
     if (!active) {
       forgetHats();
       pagesRef.current = { lines: [], hats: [] };
@@ -316,7 +320,7 @@ export function HatsOverlay() {
       document.removeEventListener("animationend", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking, setHats, spaced]);
+  }, [active, view.settings, engine, isTaking, setHats, spaced]);
 
   useEffect(() => {
     if (!isTaking) return;

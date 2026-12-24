@@ -1,7 +1,7 @@
 # The load line recovers from a failed save or unreadable holds file
 
 - Status: kept (compared with upstream main 8bc38014de)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `2b3b2ea0f`
 - Upstream change: none
 
 ## What

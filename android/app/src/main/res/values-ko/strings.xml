@@ -3775,6 +3775,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">선택하면 바로 다음 카드로 이동</string>
     <string name="panelChangeCopyStop">다른 컴퓨터의 사본 보관 중지</string>
     <string name="panelChangeCostLimit">작업이 더 쓰기 전에 묻는 시점</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">선원 애니메이션이 선원을 묶는 방식</string>
     <string name="panelChangeCrewLabels">선원 라벨에 보여 줄 내용</string>
     <string name="panelChangeCrewModelNames">선원 라벨 표시</string>
@@ -3784,6 +3785,7 @@
     <string name="panelChangeCrewSlotsReset">크루 모델 초기화</string>
     <string name="panelChangeCrewSpeed">크루의 속도</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">연결 파일</string>
     <string name="panelChangeDecisionModel">판단 모델</string>
     <string name="panelChangeDecisionUseOff">판단 모델의 용도 하나 끄기</string>
@@ -5763,6 +5765,8 @@
     <string name="settingsAppearanceCardWide">넓게</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">선택하면 바로 다음 카드로 이동</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">카드에서 선택지를 누르면 보내는 동안 다음 카드가 나타나요. 실패한 선택은 이유와 함께 돌아와요.</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">선원 애니메이션을 컴퓨터별로 묶었어요</string>
     <string name="settingsAppearanceCrewGroupedByProject">선원 애니메이션을 프로젝트별로 묶었어요</string>
     <string name="settingsAppearanceCrewGrouping">선원 애니메이션 묶기</string>
@@ -6110,6 +6114,8 @@
     <string name="settingsConnectorAnswerNote">링크가 있는 사람은 이 프로젝트의 열린 카드를 보고 버튼을 누를 수 있습니다. 새 링크를 만들면 이전 링크는 끝납니다.</string>
     <string name="settingsConnectorAnswerPage">답변 페이지</string>
     <string name="settingsConnectorAsks">이 프로그램이 허용되지 않은 버튼을 누르면 카드로 묻기</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">허용</string>
     <string name="settingsConnectorCardFrom">변경은 \'%1$s에서\'로 표시돼요. 설정의 연동에 일시중지와 제거와 함께 나열돼요.</string>
     <string name="settingsConnectorCardIntro">이 컴퓨터의 %1$s라는 프로그램이 MCP 명령으로 연결을 요청했어요. 아래 항목은 체크된 동안만 허용돼요.</string>
@@ -7151,6 +7157,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">모자 모양</string>
     <string name="settingsKeyboardCursorlessShapesDescription">모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">시작할 때 모자 표시</string>
@@ -9683,6 +9691,7 @@
     <string name="viewBrowserHttpUpdateThere">여기서 http로 사이트를 열려면 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">이 컴퓨터에서 %1$s의 일등항해사를 다시 조작할 수 있어요.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">컴퓨터를 추가하면서 할 수 있는 일을 선택하려면 먼저 %1$s의 Infinitary를 업데이트하세요.</string>
     <string name="viewFromHomeOnly">이 항목은 %1$s의 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>
     <string name="viewFromHomeOnlyThere">이 항목은 일등항해사의 컴퓨터 설정에만 있어요. 그곳에서 이 카드로 선택하세요.</string>

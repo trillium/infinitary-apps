@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-phone-card-fits-iphone-stack-39af6045b",
+      "reason": "Names a landed commit in the fork's .capabilities/phone-card-fits-iphone-stack.md; it changes no code a person runs."
+    }
+  ]
+}

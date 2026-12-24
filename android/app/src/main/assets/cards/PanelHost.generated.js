@@ -6503,6 +6503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "hats-line-height": true,
     "cursorless-card-cursor": true,
+    "cursorless-engine": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -6566,6 +6567,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "build-contents": true,
+    "crew-finishes-declared": true,
     "send-opens-conversation": true,
     "task-key-names": true,
     "ambient-music": true,
@@ -6717,6 +6719,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-zoom": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-batch": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
@@ -110127,6 +110133,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When a task asks before it spends more`;
   }
+  function panelChangeCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
   function panelChangeCrewGrouping() {
     switch (currentLanguage()) {
       case "ar":
@@ -110397,6 +110412,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cursorless uses the card cursor‬`;
     }
     return `Cursorless uses the card cursor`;
+  }
+  function panelChangeCursorlessEngine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless word separators‬`;
+    }
+    return `Cursorless word separators`;
   }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
@@ -146090,6 +146114,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
   }
+  function settingsAppearanceCrewFinishesDeclared() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ ţĥé áþþ ƒîñîšĥ ŵĥáţ á çŕéŵɱáţé ðéçļáŕéð ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let the app finish what a crewmate declared‬`;
+    }
+    return `Let the app finish what a crewmate declared`;
+  }
+  function settingsAppearanceCrewFinishesDeclaredDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á çŕéŵɱáţé'š ɱéŕĝé çáŕð çáļļ šţöþþéð öñ ŕûññîñĝ çĥéçķš, ţĥé áþþ šĥöŵš ţĥáţ çáŕð îţšéļƒ öñçé ţĥéý þášš áţ ţĥé šáɱé ṽéŕšîöñ, áñð šţáŕţš ţĥé ŕéṽîéŵ á ƀûîļðéŕ ðéçļáŕéð ŕéáðý. Ţûŕñéð öƒƒ, ýöûŕ ƒîŕšţ ɱáţé áñð ţĥé çŕéŵɱáţé áŕé ŵöķéñ áš ƀéƒöŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.‬`;
+    }
+    return `When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.`;
+  }
   function settingsAppearanceCrewGroupedByComputer() {
     switch (currentLanguage()) {
       case "ar":
@@ -157339,6 +157381,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Ask me on a card when this program presses a button it may not‬`;
     }
     return `Ask me on a card when this program presses a button it may not`;
+  }
+  function settingsConnectorBatch() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš ŕéáð áñð ƒîñîšĥ ɱáñý çáŕðš áţ öñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs read and finish many cards at once‬`;
+    }
+    return `Let programs read and finish many cards at once`;
+  }
+  function settingsConnectorBatchNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ɱáý ŕéáð ɱáñý çáŕðš, öŕ þŕéšš Ðöñé öñ ɱáñý ñöţéš, îñ öñé çáļļ îñšţéáð öƒ öñé çáļļ ƒöŕ éáçĥ çáŕð. Ţûŕñ îţ öƒƒ ţö šéŕṽé öñļý ţĥé öñé-çáŕð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.‬`;
+    }
+    return `A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.`;
   }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
@@ -192110,6 +192170,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
+  function settingsKeyboardCursorlessSeparators() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵöŕð šéþáŕáţöŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Word separators‬`;
+    }
+    return `Word separators`;
+  }
+  function settingsKeyboardCursorlessSeparatorsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáŕáçţéŕš ţĥáţ ĵöîñ ŵöŕðš îñţö öñé îðéñţîƒîéŕ, áš _ ðöéš îñ ĥéļļö_ŵöŕļð, šö ţĥé ŵĥöļé îðéñţîƒîéŕ ŵéáŕš öñé ĥáţ. Ţýþé éáçĥ çĥáŕáçţéŕ, ŵîţĥ öŕ ŵîţĥöûţ šþáçéš ƀéţŵééñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.‬`;
+    }
+    return `Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.`;
   }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
@@ -277179,6 +277257,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This computer can control your first mate on ${name} again.`;
   }
+  function viewCursorlessEngineUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators from here.`;
+  }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -284723,6 +284811,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeChoiceLeavesAtOnce,
     panelChangeCopyStop,
     panelChangeCostLimit,
+    panelChangeCrewFinishesDeclared,
     panelChangeCrewGrouping,
     panelChangeCrewLabels,
     panelChangeCrewModelNames,
@@ -284732,6 +284821,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
     panelChangeCursorlessCardCursor,
+    panelChangeCursorlessEngine,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -285677,6 +285767,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceChoiceLeavesAtOnce,
     settingsAppearanceChoiceLeavesAtOnceDescription,
+    settingsAppearanceCrewFinishesDeclared,
+    settingsAppearanceCrewFinishesDeclaredDescription,
     settingsAppearanceCrewGroupedByComputer,
     settingsAppearanceCrewGroupedByProject,
     settingsAppearanceCrewGrouping,
@@ -286015,6 +286107,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
     settingsConnectorAsks,
+    settingsConnectorBatch,
+    settingsConnectorBatchNote,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -287006,6 +287100,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessSeparators,
+    settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
@@ -289432,6 +289528,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewBrowserHttpUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
+    viewCursorlessEngineUpdateThere,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
@@ -292510,6 +292607,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
+    "panelChangeCrewFinishesDeclared": [],
     "panelChangeCrewGrouping": [],
     "panelChangeCrewLabels": [],
     "panelChangeCrewModelNames": [],
@@ -292519,6 +292617,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
     "panelChangeCursorlessCardCursor": [],
+    "panelChangeCursorlessEngine": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -293464,6 +293563,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceChoiceLeavesAtOnce": [],
     "settingsAppearanceChoiceLeavesAtOnceDescription": [],
+    "settingsAppearanceCrewFinishesDeclared": [],
+    "settingsAppearanceCrewFinishesDeclaredDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
     "settingsAppearanceCrewGroupedByProject": [],
     "settingsAppearanceCrewGrouping": [],
@@ -293802,6 +293903,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
     "settingsConnectorAsks": [],
+    "settingsConnectorBatch": [],
+    "settingsConnectorBatchNote": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
@@ -294793,6 +294896,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessSeparators": [],
+    "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
@@ -297219,6 +297324,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewBrowserHttpUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewCursorlessEngineUpdateThere": ["mac"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
@@ -304659,18 +304765,20 @@ ${FRAME_TAG_SCRIPT}
     if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
     line.pieces.forEach(function (piece) {
       var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
-      var node = piece.node;
+      var node = piece.node, scrolled = 0;
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
         var mirror = mirrors.get(line.field) || hatsMirror(line.field);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
+        // The copy never scrolls, and the box may have scrolled since the read, so its scroll is read here and not taken from the read's shift.
+        scrolled = line.field.scrollTop;
       }
       if (!node || !node.isConnected) return;
       try {
         range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
-        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top, rect.width, rect.height]); });
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top - scrolled, rect.width, rect.height]); });
       } catch (e) { return; }
     });
     return out;
@@ -307596,7 +307704,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-VCj/X6qDQJK7Wfz3aBcLQ9MYVCIG7xTMflcPRLRNtFk=";
+  const FRAME_BRIDGE_SHA256 = "sha256-TKj19LFll8YewvklApsmXJazXHERrdpSSnBcZKCvhnc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -311249,6 +311357,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       })
     }
   });
+  function panelComputerLoad(load) {
+    if (!load) return { status: "unknown" };
+    return {
+      status: load.status,
+      runs: load.runs.map((run) => ({
+        taskId: run.taskId,
+        state: run.state,
+        ahead: run.ahead,
+        ...run.priority === void 0 ? {} : { priority: run.priority },
+        demand: { cpu: run.demand.cpu, memoryBytes: run.demand.memoryBytes },
+        ...run.diskFreeBytes !== void 0 ? { reason: "disk" } : run.reason === void 0 ? {} : { reason: run.reason },
+        ...run.ageMs === void 0 ? {} : { ageMs: run.ageMs },
+        ...run.runningMs === void 0 ? {} : { runningMs: run.runningMs }
+      }))
+    };
+  }
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
@@ -311440,7 +311564,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       computers: view.computers.map((computer) => ({
         computerId: computer.computerId,
         label: computer.label,
-        reading: panelReading(computer.reading)
+        reading: panelReading(computer.reading),
+        load: panelComputerLoad(computer.load)
       }))
     };
   }

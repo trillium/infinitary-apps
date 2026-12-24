@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.getinfinitary.kit.CardReading
 import com.getinfinitary.kit.PhoneCardAssets
 import com.getinfinitary.kit.PhoneError
 import com.getinfinitary.kit.PhoneMessages
@@ -86,6 +87,8 @@ object CardSound {
     /** A press on a clip's Listen button: it replaces any sound before it and plays once its bytes are in. */
     fun play(context: Context, card: String, payload: JsonElement, assets: PhoneCardAssets) {
         val src = payload["src"].text ?: return
+        // One sound at a time: a clip stops a card being read aloud.
+        CardReader.handle(CardReading.Event.ClipStarted)
         stop()
         presses += 1
         val clip = Clip(card, src, payload["caption"].text.orEmpty(), max(0.0, payload["durationMs"].numeric ?: 0.0), presses)

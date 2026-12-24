@@ -68,12 +68,14 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { ConnectorTick } from "./connector";
+import type { ConnectorBatch } from "./connectorBatch";
 import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
 import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type {
   CustomApiAddress,
   CustomApiConnectInput,
@@ -1144,6 +1146,10 @@ export type FirstmateApi = {
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
+    /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */
+    onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
+    getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
+    setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;
@@ -1658,6 +1664,8 @@ export type FirstmateApi = {
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    connectorBatch: () => Promise<ConnectorBatch>;
+    setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */
     connectorAnswerLink: (
       name: string,

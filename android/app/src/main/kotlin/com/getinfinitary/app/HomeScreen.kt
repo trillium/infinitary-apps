@@ -127,6 +127,7 @@ import com.getinfinitary.kit.PhoneCardDrafts
 import com.getinfinitary.kit.PhoneCardFile
 import com.getinfinitary.kit.PhoneCardPlace
 import com.getinfinitary.kit.PhoneCardRequest
+import com.getinfinitary.kit.CardReading
 import com.getinfinitary.kit.PhoneCatchUp
 import com.getinfinitary.kit.PhoneChoiceCarry
 import com.getinfinitary.kit.PhoneDraftSync
@@ -664,7 +665,9 @@ internal fun CardPage(
     }
     // The body is built once for its offer, so its presses read whether the card is at the front now.
     val front by rememberUpdatedState(shown)
-    val opens: (JsonElement) -> Unit = { if (front) presentation = it }
+    val opens: (JsonElement) -> Unit = {
+        if (front) { presentation = it; if (it["type"].text == "demo") CardReader.handle(CardReading.Event.ClipStarted) }
+    }
     val expands: (PhoneCardPlace) -> Unit = { if (front) expansion = it }
     val reply = words[card.id].orEmpty()
     val refusal by session.changesOff.collectAsState()
@@ -893,6 +896,7 @@ internal fun CardPage(
     val read = atRest && drew && resumed && !card.isPast
     val reads by rememberUpdatedState(onRead)
     LaunchedEffect(read, card.currentUpdateId) { if (read) reads() }
+    val readAloud = cardReadAloud(card, shown, showsBack, messages, drawn = drew) { drawnBody.get() }
     LaunchedEffect(read, inReach, card.currentUpdateId) { if (read && inReach) session.markSeen(card) }
 
     // A stopped body's choices use its last reading, the last saved answers, and never call it fresh (docs/android.md, "Home").
@@ -938,6 +942,7 @@ internal fun CardPage(
 
     /** Runs one press of a Secrets card; what the computer refused stays under the choices in its words. */
     fun perform(block: suspend () -> String?) {
+        CardReader.handle(CardReading.Event.Answered(card.id))
         busy = true; problem = null
         session.launch {
             try {
@@ -1053,6 +1058,7 @@ internal fun CardPage(
     /** Sends a tapped button's press now; a choice the deck holds for Undo goes first, as a tap sends it at once. */
     fun pressNow(send: CardSend) {
         deck?.flush?.invoke()
+        CardReader.handle(CardReading.Event.Answered(card.id))
         busy = true
         session.launch {
             try { send() } catch (_: Exception) {
@@ -1077,6 +1083,7 @@ internal fun CardPage(
         val held = fieldNow()
         if (!PhoneCard.canSendReply(text, !held.isEmpty) || addingPhotos || unread()) return
         deck?.flush?.invoke()
+        CardReader.handle(CardReading.Event.Answered(card.id))
         val before = PhoneIntentLedger.captainMessages(threads[card.id])
         // The field's words are the reply itself, never an answer beside it, as the Mac and the iPhone send a reply: the
         // computer stores a reply's answers as a settings block under its words, which would echo them.
@@ -1105,6 +1112,7 @@ internal fun CardPage(
         // A past card was never on the computer's stack: Hide only lets it go from this phone's Home.
         if (card.isPast) { onHidePast(); return }
         deck?.flush?.invoke()
+        CardReader.handle(CardReading.Event.Answered(card.id))
         val send = prepareAside()
         session.launch { runCatching { send() } }
     }
@@ -1265,7 +1273,7 @@ internal fun CardPage(
     // A tap on the bar, as on the card's head before, puts the keyboard down; the minus keeps its own tap.
     val bar: @Composable () -> Unit = {
         Box(Modifier.fillMaxWidth().tapPutsKeyboardDown(keyboardNow, keyboardDown)) {
-            CardBar(session, card, enabled = (refusal == null || card.isPast) && !faceAway, onPutAside = ::putAside)
+            CardBar(session, card, enabled = (refusal == null || card.isPast) && !faceAway, onPutAside = ::putAside, onRead = readAloud.toggle)
         }
     }
 
@@ -1355,8 +1363,10 @@ internal fun CardPage(
                             override fun expand(place: PhoneCardPlace) { expands(place) }
                             override fun questioned(top: Double, height: Double) { showInBody(top, height) }
                             override fun focus(box: RectF?) { bodyFocused(box) }
+                            override fun readJump(line: Int) { readAloud.jump(line) }
                             override suspend fun action(id: String, value: JsonElement): JsonElement {
                                 CharacterReactions.pressed(card.id)
+                                CardReader.handle(CardReading.Event.Answered(card.id))
                                 return session.change(
                                     PhoneIntent.Kind.Choose(card.id, card.lifecycleId, card.offerId), PhoneCardRequest.`act`,
                                     listOf(JsonPrimitive(card.id), JsonPrimitive(id), JsonPrimitive("frame"), value, submission()),
@@ -1413,6 +1423,7 @@ internal fun CardPage(
                 CardSteps(card, beforeBody = false)
                 if (!faceAway) {
                     card.value["attachment"].takeIf { it["kind"].text == "browser" }?.let { CardBrowserStrip(session, card, it) }
+                    if (!card.isPast && CardReader.isReading(card.id) && !showsBack) CardReadingStrip()
                     if (!card.isPast && CardSound.clip?.cardId == card.id) CardSoundStrip()
                     // A card's files, open or past, each with Open, from its latest version (INF-9315 part 1).
                     PhoneCardFile.list(card.value["files"]).takeIf { it.isNotEmpty() }?.let { CardFileRows(session, card.id, it) }
@@ -1444,7 +1455,7 @@ internal fun CardPage(
             session, card.title, messages, working, updated, asideEnabled = refusal == null || card.isPast,
             typing = shown && backReplyFocused && keyboardUp,
             onReturn = { turnOver(false) }, onAside = ::putAside,
-            onNote = if (CardBody.supported) revealNote else null,
+            onNote = if (CardBody.supported) revealNote else null, onRead = readAloud.toggle,
             modifier = Modifier.fillMaxSize().zIndex(if (faceUp) 0f else 1f)
                 .graphicsLayer { rotationY = angle - 180f; alpha = if (angle >= 90f) 1f else 0f; cameraDistance = 12f * density }
                 .then(if (faceUp) Modifier.clearAndSetSemantics {} else Modifier)

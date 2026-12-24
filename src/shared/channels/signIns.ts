@@ -16,6 +16,7 @@ import {
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
+import { connectorBatchSchema } from "../connectorBatch";
 import { connectorZoomSchema } from "../connectorZoom";
 import {
   customApiAddressSchema,
@@ -589,6 +590,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([z.boolean()]),
     response: connectorZoomSchema,
+  },
+  // Whether connected programs are served read_cards and done_many (docs/connector.md, "Many cards in one call").
+  "inf:connector:batch:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: connectorBatchSchema,
+  },
+  "inf:connector:batch:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: connectorBatchSchema,
   },
   // A client's answer page (docs/connector.md, "A client's answer page"): make or replace its key, read its
   // address for Copy link, or end it. The address is the only place the key travels.

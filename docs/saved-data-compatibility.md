@@ -604,6 +604,12 @@ The appearance it hands a view carries `newOpensCards` only for a view whose hel
 A choice pressed on a card leaving at once while it is sent (`docs/card-threads.md`, "A choice leaves at once") is the `choice-leaves-at-once` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and keeps each card up until its choice is answered.
 The appearance it hands a view carries `choiceLeavesAtOnce` only for a view whose hello lists the `choice-leaves-at-once` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
 
+## The app finishing what a crewmate declared
+
+The app finishing a crewmate's standing show_merge_card call and starting the review a builder's report declared ready (`docs/delivery-rigor.md`, "A standing merge card call") is the `crew-finishes-declared` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+The appearance it hands a view carries `crewFinishesDeclared` only for a view whose hello lists the `crew-finishes-declared` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+A standing call is the `standingMerge` field of the task's delivery record, which an older build ignores.
+
 ## What's in this build
 
 Listing what the installed build adds to its upstream version (`docs/alpha.md`, "Fork versions") is the `build-contents` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build, which has no list, ignores the row.
@@ -1358,6 +1364,13 @@ The format revision therefore stays at 1.
 
 `connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
 An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A connected program's batch switch
+
+`connector/connector.json` may carry `batchOff: true` beside `services`, the person's Let programs read and finish many cards at once turned off (`docs/connector.md`, "Many cards in one call"); it is written only while the switch is off.
+An earlier build serves no `read_cards` or `done_many`, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 

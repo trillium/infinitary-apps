@@ -8,9 +8,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * What the three app shortcuts send and say (docs/android.md, "App shortcuts"; the iPhone's `PhoneShortcut`), apart from
- * Android so the kit's tests reach it. Message your first mate sends over the phone's own pinned connection; Check
- * what's waiting and Open a waiting card read the home screen widget's record (`PhoneGlance`).
+ * What the Message, Check and Open app shortcuts send and say (docs/android.md, "App shortcuts"; the iPhone's
+ * `PhoneShortcut`), apart from Android so the kit's tests reach it; Read my card waits through `CardReadAsk`.
+ * Message your first mate sends over the phone's own pinned connection; Check what's waiting and Open a waiting card
+ * read the home screen widget's record (`PhoneGlance`).
  */
 object PhoneShortcut {
     /** How long Message your first mate tries before it says nothing was sent, the iPhone's `sendLimit`. */
@@ -150,7 +151,7 @@ object PhoneShortcut {
         }
     }
 
-    /** Whether a shortcut id is a waiting card's, as `cardShortcuts` names them, never one of the three fixed ones. */
+    /** Whether a shortcut id is a waiting card's, as `cardShortcuts` names them, never one of the four fixed ones. */
     fun isCardShortcut(id: String): Boolean = id.startsWith(CARD_PREFIX)
 
     // i18n-exempt: a shortcut id, never shown

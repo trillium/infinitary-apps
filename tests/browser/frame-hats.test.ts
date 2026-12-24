@@ -397,6 +397,48 @@ test("a place that names an end answers the rectangles of its characters", async
   expect(boxes[1]).toEqual([]);
 });
 
+/** Intent (FORK-1422): Talon's flash and highlight, and a scroll to a word, land on the word itself when a card's text box is scrolled inside. */
+test("the rectangles of a text box's words are where the words show, however far the box is scrolled", async () => {
+  // Rows of 20px in a box that shows three of them, its first row's top at the body's 8px margin.
+  const words = ["amber", "bronze", "copper", "denim", "ebony", "garnet", "hazel", "indigo"];
+  const host = await mounted(
+    `<textarea id="box" style="display:block;border:0;padding:0;line-height:20px;height:60px">${words.join("\n")}</textarea>`,
+    "",
+  );
+  const scrollTo = (top: number) =>
+    inFrame((to) => {
+      const box = document.getElementById("box") as HTMLTextAreaElement;
+      box.scrollTop = to;
+      return box.scrollTop;
+    }, top);
+  /** The row of the box, from its top as it shows, that the middle of each word's rectangle is in. */
+  const rows = async (seq: number, lines: Line[], asked: string[]) => {
+    host.heard.length = 0;
+    host.post({
+      type: "hats-place",
+      document: host.document(),
+      seq,
+      at: asked.map((word) => [lines.findIndex((line) => line.text === word), 0, word.length]),
+    });
+    await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+    const boxes = host.heard.find((m) => m.type === "hats-placed")?.boxes as number[][][];
+    return boxes.map(([rect]) =>
+      Math.floor(((rect?.[1] ?? Number.NaN) + (rect?.[3] ?? 0) / 2 - 8) / 20),
+    );
+  };
+  const top = await read(host, 1);
+  expect(await rows(1, top, ["amber", "copper"])).toEqual([0, 2]);
+
+  expect(await scrollTo(80)).toBe(80);
+  const scrolled = await read(host, 2);
+  expect(scrolled.map((line) => line.text)).toEqual(["ebony", "garnet", "hazel"]);
+  expect(await rows(2, scrolled, ["ebony", "hazel"])).toEqual([0, 2]);
+
+  // The box scrolls on before the page is read again: the words are measured where they are now.
+  expect(await scrollTo(100)).toBe(100);
+  expect(await rows(2, scrolled, ["garnet", "hazel"])).toEqual([0, 1]);
+});
+
 test("read-only text cannot be edited, and an act for a read the page did not make is refused", async () => {
   const host = await mounted();
   const lines = await read(host, 3);

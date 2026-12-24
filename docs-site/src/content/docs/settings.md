@@ -108,6 +108,12 @@ Typing a key, a password or a code, and Reset's system confirmation, stay yours.
 Your words also press the button on a card that you would click, such as allowing an integration for a task, merging or discarding; a discard or danger button is read back first, and a button that needs you to type a secret or an administrator password stays on the card.
 It is on by default, and your words can turn it off.
 
+### Let the app finish what a crewmate declared
+
+**Let the app finish what a crewmate declared** is on by default.
+When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
+Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.

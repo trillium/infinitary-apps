@@ -3384,6 +3384,7 @@
 "panelChangeChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "panelChangeCopyStop" = "Dejar de guardar una copia en otra computadora";
 "panelChangeCostLimit" = "Cuándo una tarea pregunta antes de gastar más";
+"panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "panelChangeCrewGrouping" = "Cómo agrupa la animación a la tripulación";
 "panelChangeCrewLabels" = "Qué muestran las etiquetas de la tripulación";
 "panelChangeCrewModelNames" = "Mostrar las etiquetas de la tripulación";
@@ -3393,6 +3394,7 @@
 "panelChangeCrewSlotsReset" = "Restablecer los modelos de la tripulación";
 "panelChangeCrewSpeed" = "La velocidad de la tripulación";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "El archivo de conexiones";
 "panelChangeDecisionModel" = "El modelo de decisiones";
 "panelChangeDecisionUseOff" = "Desactivar un uso del modelo de decisiones";
@@ -5117,6 +5119,8 @@
 "settingsAppearanceCardWide" = "Ancha";
 "settingsAppearanceChoiceLeavesAtOnce" = "Pasar a la siguiente tarjeta en cuanto eliges";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.";
+"settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
+"settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Animación de la tripulación agrupada por computadora";
 "settingsAppearanceCrewGroupedByProject" = "Animación de la tripulación agrupada por proyecto";
 "settingsAppearanceCrewGrouping" = "Agrupar la animación de la tripulación";
@@ -5451,6 +5455,8 @@
 "settingsConnectorAnswerNote" = "Quien tenga el enlace ve las tarjetas abiertas de este proyecto y puede pulsar sus botones. Un enlace nuevo termina el anterior.";
 "settingsConnectorAnswerPage" = "Página de respuestas";
 "settingsConnectorAsks" = "Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar";
+"settingsConnectorBatch" = "Let programs read and finish many cards at once";
+"settingsConnectorBatchNote" = "A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.";
 "settingsConnectorCardAllow" = "Permitir";
 "settingsConnectorCardFrom" = "Sus cambios aparecen como De %1$@. Ajustes, Integraciones lo lista, con Pausar y Quitar.";
 "settingsConnectorCardIntro" = "Un programa de este ordenador llamado %1$@ pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.";
@@ -6417,6 +6423,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessSeparators" = "Word separators";
+"settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "Formas de sombrero";
 "settingsKeyboardCursorlessShapesDescription" = "Cada forma añade otro sombrero por color. La forma simple siempre está activa.";
 "settingsKeyboardCursorlessShowOnStart" = "Mostrar sombreros al inicio";
@@ -8790,6 +8798,7 @@
 "viewBrowserHttpUpdateThere" = "Actualiza Infinitary en %1$@ antes de abrir un sitio por http aquí.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Esta computadora puede volver a controlar a tu primer oficial en %1$@.";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "Actualiza Infinitary en %1$@ antes de elegir qué puede hacer una computadora al agregarla.";
 "viewFromHomeOnly" = "Esto solo está en Configuración en %1$@. Elígelo allí en esta tarjeta.";
 "viewFromHomeOnlyThere" = "Esto solo está en Configuración en la computadora de tu primer oficial. Elígelo allí en esta tarjeta.";

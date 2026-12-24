@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-held-playwright-b49ed7aed",
+      "reason": "Names a landed commit in the fork's .capabilities/held-playwright.md; it changes no code a person runs."
+    }
+  ]
+}

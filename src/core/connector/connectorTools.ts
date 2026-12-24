@@ -36,6 +36,7 @@ import { asTheConnector } from "../askedFromTheCommand";
 import { plainWords } from "../axi/cardWords";
 import type { ScreenPictureTaken } from "../devices/screenPictures";
 import type { Screens } from "../devices/screens";
+import { type BatchDeps, type DoneEntry, doneManyTool, readCardsTool } from "./batchTools";
 import type { CardHolds, Hold } from "./cardGate";
 import { cardFilterShown, cardsDescription, searchedCards } from "./cardSearchTool";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
@@ -53,13 +54,14 @@ import {
 } from "./screensTool";
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
+import { ToolConflict, ToolRefused } from "./toolRefusals";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
 /**
- * The 29 tools a connected service calls (docs/connector.md, "The tools").
+ * The 31 tools a connected service calls (docs/connector.md, "The tools").
  * Each runs as the captain through the published contract's own requests
- * (`ConnectorHost.dispatch`), marked From the service. 27 are each in one of
+ * (`ConnectorHost.dispatch`), marked From the service. 29 are each in one of
  * seven abilities the captain ticked on the connect card, and two are an
  * admin's, served on the `connector` consent alone.
  */
@@ -94,22 +96,7 @@ export type ConnectorHost = {
   home?: () => { name: string; ownName?: string };
 };
 
-export class ToolRefused extends Error {}
-
-/**
- * A press that named a card version the card has since left: nothing was
- * pressed, and `now` is the card as it stands, so the program can choose
- * again without another read.
- */
-export class ToolConflict extends ToolRefused {
-  constructor(
-    message: string,
-    readonly read: string,
-    readonly now: Record<string, unknown>,
-  ) {
-    super(message);
-  }
-}
+export { ToolConflict, ToolRefused };
 
 export type Card = {
   id: string;
@@ -211,6 +198,7 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
+  switch?: "batch";
 } & (
   | { ability: ConnectorAbility }
   /** Served on a consent in place of an ability, since what it does is that consent's alone. */
@@ -427,6 +415,12 @@ export class ConnectorTools {
     this.tools = this.build();
   }
 
+  private readonly batchDeps: BatchDeps = {
+    open: (service) => this.cards(service, { listed: true }),
+    readOne: (input, service, open) => this.readOne(input, service, open),
+    doneOne: (input, service) => this.doneOne(input, service),
+  };
+
   private wait(ms: number): Promise<void> {
     return this.host.wait ? this.host.wait(ms) : new Promise((resolve) => setTimeout(resolve, ms));
   }
@@ -564,6 +558,57 @@ export class ConnectorTools {
         { state: "open", ...this.detailOf(open, service) },
       );
     return open;
+  }
+
+  /** One card as `card` answers it; a batch passes the open cards it already read. */
+  private async readOne(
+    input: { card: string; full?: boolean; thread?: boolean },
+    service: string,
+    open?: Card[],
+  ): Promise<Record<string, unknown>> {
+    const client = this.projectOf(service) !== undefined;
+    const found = (open ?? (await this.cards(service, { listed: true }))).find(
+      (one) => one.id === input.card,
+    );
+    if (!found) {
+      const past = await this.pastOf(input.card, service);
+      if (!past) throw new ToolRefused(`No card ${input.card}`);
+      const media = mediaNamesOf(past.body);
+      return {
+        past: true,
+        card: client ? pastForClient(past) : past,
+        ...(media.pictures.length ? { pictures: media.pictures } : {}),
+        ...(media.recordings.length ? { demos: media.recordings } : {}),
+      };
+    }
+    return {
+      ...this.detailOf(found, service, input.full === true),
+      ...(input.thread && !client
+        ? { thread: await this.host.dispatch("inf:cards:thread", [found.id]) }
+        : {}),
+    };
+  }
+
+  private async doneOne(input: DoneEntry, service: string): Promise<Record<string, unknown>> {
+    const open = await this.cardAt(input.card, input.version, service);
+    const answers = input.words
+      ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
+      : [];
+    // The note's own button carries the field's files and pictures as a choice does.
+    const chrome =
+      answers.length > 0 || input.files?.length || input.images?.length
+        ? {
+            answers,
+            ...(input.files?.length ? { files: input.files } : {}),
+            ...(input.images?.length ? { images: input.images } : {}),
+          }
+        : undefined;
+    await this.host.dispatch("inf:cards:note-done", [
+      open.id,
+      { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
+      ...(chrome ? [chrome] : []),
+    ]);
+    return { card: open.id, done: "yes", now: await this.stateOf(open.id, service) };
   }
 
   /** The task with exactly this key, open or closed at any age, from the record's key index. */
@@ -1103,28 +1148,10 @@ export class ConnectorTools {
           full: z.boolean().optional(),
           thread: z.boolean().optional(),
         }),
-        run: async (input: { card: string; full?: boolean; thread?: boolean }, caller) => {
-          const client = this.projectOf(caller.service) !== undefined;
-          const open = await this.openById(input.card, caller.service);
-          if (!open) {
-            const past = await this.pastOf(input.card, caller.service);
-            if (!past) throw new ToolRefused(`No card ${input.card}`);
-            const media = mediaNamesOf(past.body);
-            return {
-              past: true,
-              card: client ? pastForClient(past) : past,
-              ...(media.pictures.length ? { pictures: media.pictures } : {}),
-              ...(media.recordings.length ? { demos: media.recordings } : {}),
-            };
-          }
-          return {
-            ...this.detailOf(open, caller.service, input.full === true),
-            ...(input.thread && !client
-              ? { thread: await this.host.dispatch("inf:cards:thread", [open.id]) }
-              : {}),
-          };
-        },
+        run: (input: { card: string; full?: boolean; thread?: boolean }, caller) =>
+          this.readOne(input, caller.service),
       }),
+      t(readCardsTool(this.batchDeps)),
       t({
         name: "card_media",
         ability: "read",
@@ -1254,37 +1281,9 @@ export class ConnectorTools {
           files: files.optional(),
           images: images.optional(),
         }),
-        run: async (
-          input: {
-            card: string;
-            version: string;
-            words?: string;
-            files?: { name: string; text: string }[];
-            images?: { mimeType: string; data: string; name?: string }[];
-          },
-          caller,
-        ) => {
-          const open = await this.cardAt(input.card, input.version, caller.service);
-          const answers = input.words
-            ? [{ name: "anything_else", values: [], changed: true, written: input.words }]
-            : [];
-          // The note's own button carries the field's files and pictures as a choice does.
-          const chrome =
-            answers.length > 0 || input.files?.length || input.images?.length
-              ? {
-                  answers,
-                  ...(input.files?.length ? { files: input.files } : {}),
-                  ...(input.images?.length ? { images: input.images } : {}),
-                }
-              : undefined;
-          await this.host.dispatch("inf:cards:note-done", [
-            open.id,
-            { id: `connector-${randomUUID()}`, ...readVersion(input.version) },
-            ...(chrome ? [chrome] : []),
-          ]);
-          return { card: open.id, done: "yes", now: await this.stateOf(open.id, caller.service) };
-        },
+        run: (input: DoneEntry, caller) => this.doneOne(input, caller.service),
       }),
+      t(doneManyTool(this.batchDeps)),
       t({
         name: "close_card",
         ability: "answer",
@@ -1714,6 +1713,10 @@ export class ConnectorTools {
     }));
   }
 
+  offered(tool: Tool): boolean {
+    return tool.switch !== "batch" || this.store.batchOn();
+  }
+
   /** A tool's description for one program, from what the captain allowed it. */
   describe(tool: Tool, allowed: Allowed): string {
     return typeof tool.description === "string" ? tool.description : tool.description(allowed);
@@ -1730,6 +1733,10 @@ export class ConnectorTools {
     const found = this.store.get(service);
     if (!found || found.state !== "connected") throw new ToolRefused(`${service} is not connected`);
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
+    if (!this.offered(tool))
+      throw new ToolRefused(
+        `${name} is switched off in Settings, Integrations, Connected services; use card and done, one card at a time, instead`,
+      );
     if (!served(tool, found))
       throw new ToolRefused(
         "consent" in tool

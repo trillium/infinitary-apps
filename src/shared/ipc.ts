@@ -27,6 +27,7 @@ import { taskChannels } from "./channels/tasks";
 import { upkeepChannels } from "./channels/upkeep";
 import { workChannels } from "./channels/work";
 import { cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
+import { cursorlessEngineSchema } from "./cursorlessEngine";
 import {
   computerPresenceSchema,
   deviceAddressesSchema,
@@ -395,6 +396,8 @@ export const pushContract = {
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
   // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
+  // Word separators, whole, after every write (docs/hats.md, "The setting").
+  "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

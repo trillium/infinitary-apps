@@ -3903,6 +3903,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="panelChangeCopyStop">Kopie auf einem anderen Computer nicht mehr führen</string>
     <string name="panelChangeCostLimit">Wann eine Aufgabe fragt, bevor sie mehr ausgibt</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">Wie die Crew-Animation die Crew gruppiert</string>
     <string name="panelChangeCrewLabels">Was die Crew-Beschriftungen zeigen</string>
     <string name="panelChangeCrewModelNames">Crew-Beschriftungen anzeigen</string>
@@ -3912,6 +3913,7 @@
     <string name="panelChangeCrewSlotsReset">Modelle der Crew zurücksetzen</string>
     <string name="panelChangeCrewSpeed">Tempo der Crew</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">Verbindungsdatei</string>
     <string name="panelChangeDecisionModel">Entscheidungsmodell</string>
     <string name="panelChangeDecisionUseOff">Eine Verwendung des Entscheidungsmodells ausschalten</string>
@@ -5976,6 +5978,8 @@
     <string name="settingsAppearanceCardWide">Breit</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Nach einer Wahl sofort zur nächsten Karte</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Crew-Animation nach Computer gruppiert</string>
     <string name="settingsAppearanceCrewGroupedByProject">Crew-Animation nach Projekt gruppiert</string>
     <string name="settingsAppearanceCrewGrouping">Crew-Animation gruppieren</string>
@@ -6326,6 +6330,8 @@
     <string name="settingsConnectorAnswerNote">Wer den Link hat, sieht die offenen Karten dieses Projekts und kann ihre Schaltflächen drücken. Ein neuer Link beendet den alten.</string>
     <string name="settingsConnectorAnswerPage">Antwortseite</string>
     <string name="settingsConnectorAsks">Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">Erlauben</string>
     <string name="settingsConnectorCardFrom">Seine Änderungen erscheinen als Von %1$s. Einstellungen, Integrationen listet es auf, mit Pausieren und Entfernen.</string>
     <string name="settingsConnectorCardIntro">Ein Programm auf diesem Computer namens %1$s möchte sich über den MCP-Befehl verbinden. Alles unten ist nur erlaubt, solange es angehakt ist.</string>
@@ -7392,6 +7398,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Hutformen</string>
     <string name="settingsKeyboardCursorlessShapesDescription">Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.</string>
     <string name="settingsKeyboardCursorlessShowOnStart">Hüte beim Start zeigen</string>
@@ -9977,6 +9985,7 @@
     <string name="viewBrowserHttpUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du hier eine Seite über http öffnest.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Dieser Computer kann deinen ersten Offizier auf %1$s wieder steuern.</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">Aktualisiere Infinitary auf %1$s, bevor du beim Hinzufügen eines Computers auswählst, was er kann.</string>
     <string name="viewFromHomeOnly">Das gibt es nur in den Einstellungen auf %1$s. Wähle es dort auf dieser Karte.</string>
     <string name="viewFromHomeOnlyThere">Das gibt es nur in den Einstellungen auf dem Computer deines ersten Offiziers. Wähle es dort auf dieser Karte.</string>

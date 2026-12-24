@@ -32,6 +32,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [infinitary-axi served as an MCP connector](axi-connector.md) | kept | none |
 | [A connected program reads and moves the cards each screen shows](connector-screens.md) | kept | none |
 | [A connected program zooms Infinitary's window on a computer it names](connector-zoom.md) | kept | none |
+| [A connected program reads many cards, or presses Done on many, in one call](connector-batch.md) | kept | none |
 | [A connected program takes a picture of a screen as it is drawn now](connector-screen-pictures.md) | kept | none |
 | [A connected program limited to one project's cards](connector-client-project.md) | kept | none |
 | [A client's private answer page](connector-answer-page.md) | kept | none |
@@ -97,6 +98,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
+| [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
@@ -104,6 +106,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
+| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |
 | [A task branch with a pull request runs the branch check once](ci-pull-request-only.md) | kept | none |
@@ -111,9 +114,10 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A test that a kept merge approval held back by a working crewmate merges after the next merge](kept-approval-after-busy-turn.md) | kept | none |
 | [A running job and a long heavy-run wait wake a model only when it has something to do](quiet-job-and-line-waits.md) | kept | none |
 | [Infinitary Listen, a second app that speaks cards](infinitary-listen.md) | kept | none |
-| [A Playwright run under a load hold stays in the hold's process group](held-playwright.md) | kept | none |
+| [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
 | [The app counts its own GitHub calls](github-call-count.md) | kept | none |
+| [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 
 ## How it was checked
 

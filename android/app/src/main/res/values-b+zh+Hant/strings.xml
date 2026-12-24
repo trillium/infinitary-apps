@@ -3775,6 +3775,7 @@
     <string name="panelChangeChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
     <string name="panelChangeCostLimit">任務何時在多花之前詢問</string>
+    <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="panelChangeCrewGrouping">船員動畫如何分組船員</string>
     <string name="panelChangeCrewLabels">船員標籤顯示的內容</string>
     <string name="panelChangeCrewModelNames">顯示船員標籤</string>
@@ -3784,6 +3785,7 @@
     <string name="panelChangeCrewSlotsReset">重設船員的模型</string>
     <string name="panelChangeCrewSpeed">船員的速度</string>
     <string name="panelChangeCursorlessCardCursor">Cursorless uses the card cursor</string>
+    <string name="panelChangeCursorlessEngine">Cursorless word separators</string>
     <string name="panelChangeCustomConnectionFile">連線檔案</string>
     <string name="panelChangeDecisionModel">決策模型</string>
     <string name="panelChangeDecisionUseOff">關閉決策模型的一項用途</string>
@@ -5763,6 +5765,8 @@
     <string name="settingsAppearanceCardWide">寬</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。</string>
+    <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
+    <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">船員動畫已按電腦分組</string>
     <string name="settingsAppearanceCrewGroupedByProject">船員動畫已按專案分組</string>
     <string name="settingsAppearanceCrewGrouping">分組船員動畫</string>
@@ -6110,6 +6114,8 @@
     <string name="settingsConnectorAnswerNote">拿到連結的人可以看到此專案的待處理卡片，並按下其中的按鈕。新連結會讓舊連結失效。</string>
     <string name="settingsConnectorAnswerPage">回答頁面</string>
     <string name="settingsConnectorAsks">當此程式按下它無權按的按鈕時，用卡片詢問我</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">允許</string>
     <string name="settingsConnectorCardFrom">它的變更會顯示為「來自 %1$s」。設定中的整合會列出它，並提供暫停和移除。</string>
     <string name="settingsConnectorCardIntro">這台電腦上名為 %1$s 的程式要求透過 MCP 指令連線。下面每一項只在勾選時才被允許。</string>
@@ -7151,6 +7157,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">帽子高出字母多少，以文字大小的百分比計。</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
+    <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">帽子形狀</string>
     <string name="settingsKeyboardCursorlessShapesDescription">每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。</string>
     <string name="settingsKeyboardCursorlessShowOnStart">啟動時顯示帽子</string>
@@ -9683,6 +9691,7 @@
     <string name="viewBrowserHttpUpdateThere">請先更新 %1$s 上的 Infinitary，才能在這裡透過 http 開啟網站。</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">這部電腦又可以控制 %1$s 上的大副了。</string>
+    <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>
     <string name="viewDevicesAddAbilitiesUpdateThere">請先更新 %1$s 上的 Infinitary，才能在加入電腦時選擇它能做什麼。</string>
     <string name="viewFromHomeOnly">這只在 %1$s 的設定裡。請在那裡的這張卡片上選擇。</string>
     <string name="viewFromHomeOnlyThere">這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。</string>

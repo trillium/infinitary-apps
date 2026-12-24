@@ -278,6 +278,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/core.capture.test.ts",
       "src/core/core.wiring.test.ts",
       "src/core/decisions/correctionCases.test.ts",
+      "src/core/dispatcher/connectorHandlers.batch.test.ts",
       "src/core/dispatcher/crewmateTails.test.ts",
       "src/core/dispatcher/resetHandlers.test.ts",
       "src/core/dispatcher/signInActions.test.ts",

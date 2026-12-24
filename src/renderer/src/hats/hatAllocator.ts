@@ -1,3 +1,4 @@
+import type { CursorlessEngineSettings } from "@shared/cursorlessEngine";
 import { type HatsSettings, hatStyleMap } from "@shared/hats";
 import {
   HatStability,
@@ -45,6 +46,23 @@ export type FramedHat = { hat: TokenHat; line: HatLine };
 /** The IDE the allocator and the engine share (`windowIde.ts`). */
 export const windowIde = new WindowIde();
 const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
+
+/**
+ * Gives the engine Settings' word separators as its own configuration, which
+ * its tokenizer reads, so a spoken command finds the same words the hats sit
+ * on. Separators already set are left alone: each change tells the engine's
+ * configuration listeners.
+ */
+export function configureEngine(settings: CursorlessEngineSettings): void {
+  const configuration = windowIde.configuration;
+  const separators = configuration.getOwnConfiguration("wordSeparators");
+  if (
+    separators.length !== settings.wordSeparators.length ||
+    separators.some((separator, index) => separator !== settings.wordSeparators[index])
+  ) {
+    configuration.mockConfiguration("wordSeparators", [...settings.wordSeparators]);
+  }
+}
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];

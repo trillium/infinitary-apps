@@ -3384,6 +3384,7 @@
 "panelChangeChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "panelChangeCopyStop" = "停止在另一台電腦上保留副本";
 "panelChangeCostLimit" = "任務何時在多花之前詢問";
+"panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "panelChangeCrewGrouping" = "船員動畫如何分組船員";
 "panelChangeCrewLabels" = "船員標籤顯示的內容";
 "panelChangeCrewModelNames" = "顯示船員標籤";
@@ -3393,6 +3394,7 @@
 "panelChangeCrewSlotsReset" = "重設船員的模型";
 "panelChangeCrewSpeed" = "船員的速度";
 "panelChangeCursorlessCardCursor" = "Cursorless uses the card cursor";
+"panelChangeCursorlessEngine" = "Cursorless word separators";
 "panelChangeCustomConnectionFile" = "連線檔案";
 "panelChangeDecisionModel" = "決策模型";
 "panelChangeDecisionUseOff" = "關閉決策模型的一項用途";
@@ -5117,6 +5119,8 @@
 "settingsAppearanceCardWide" = "寬";
 "settingsAppearanceChoiceLeavesAtOnce" = "選擇後立即前往下一張卡片";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。";
+"settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
+"settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "船員動畫已按電腦分組";
 "settingsAppearanceCrewGroupedByProject" = "船員動畫已按專案分組";
 "settingsAppearanceCrewGrouping" = "分組船員動畫";
@@ -5451,6 +5455,8 @@
 "settingsConnectorAnswerNote" = "拿到連結的人可以看到此專案的待處理卡片，並按下其中的按鈕。新連結會讓舊連結失效。";
 "settingsConnectorAnswerPage" = "回答頁面";
 "settingsConnectorAsks" = "當此程式按下它無權按的按鈕時，用卡片詢問我";
+"settingsConnectorBatch" = "Let programs read and finish many cards at once";
+"settingsConnectorBatchNote" = "A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.";
 "settingsConnectorCardAllow" = "允許";
 "settingsConnectorCardFrom" = "它的變更會顯示為「來自 %1$@」。設定中的整合會列出它，並提供暫停和移除。";
 "settingsConnectorCardIntro" = "這台電腦上名為 %1$@ 的程式要求透過 MCP 指令連線。下面每一項只在勾選時才被允許。";
@@ -6417,6 +6423,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "帽子高出字母多少，以文字大小的百分比計。";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessSeparators" = "Word separators";
+"settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "帽子形狀";
 "settingsKeyboardCursorlessShapesDescription" = "每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。";
 "settingsKeyboardCursorlessShowOnStart" = "啟動時顯示帽子";
@@ -8790,6 +8798,7 @@
 "viewBrowserHttpUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在這裡透過 http 開啟網站。";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "這部電腦又可以控制 %1$@ 上的大副了。";
+"viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";
 "viewDevicesAddAbilitiesUpdateThere" = "請先更新 %1$@ 上的 Infinitary，才能在加入電腦時選擇它能做什麼。";
 "viewFromHomeOnly" = "這只在 %1$@ 的設定裡。請在那裡的這張卡片上選擇。";
 "viewFromHomeOnlyThere" = "這只在大副的電腦的設定裡。請在那裡的這張卡片上選擇。";

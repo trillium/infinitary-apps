@@ -43,6 +43,7 @@ import { seedProject } from "../workspace/seedProject";
 import { coveredNextStep, mergeHold } from "./mergeAuthorization";
 import type { MergeCardWalk } from "./mergeCardSteps";
 import { heldLine } from "./settleCardFacts";
+import { keepStanding } from "./standingMergeCard";
 import { renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -57,7 +58,7 @@ const PUSHED = "732a709e5b1c48d2a9f03e6c7d1b84a2f5e90c13";
 async function ready(
   checks: "green" | "pending" | "red" = "green",
   onGitHub = false,
-  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf"> = {},
+  extras: Pick<SetupExtras, "mergeDecision" | "copiesOf" | "crewFinishesDeclared"> = {},
 ) {
   const crewmate = fakeCrewmate();
   let story: ChangePresentation | undefined;
@@ -256,6 +257,94 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toBeUndefined();
   });
 
+  it("keeps the call that stopped on running checks for its version and words, and lets a shown card clear it", async () => {
+    const at = await ready("pending");
+    const answer = await at.call({ id: "merge-meter", asksFirst: "Say before merging" });
+    expect(answer).toContain("the app shows the merge card itself when the checks pass");
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toMatchObject({
+      head: HEAD,
+      revision: 1,
+      request: { id: "merge-meter", asksFirst: "Say before merging" },
+    });
+    at.setChecks("green");
+    await at.call({ id: "merge-meter" });
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
+  // With autonomy on the card merges the change, so the app's finish may show a card
+  // only for the task's own recorded call, at the version and story it recorded.
+  describe("the app finishing a standing call, autonomy on", () => {
+    const finish = async (
+      at: Awaited<ReturnType<typeof ready>>,
+      walk: MergeCardWalk | undefined,
+    ) => {
+      vi.spyOn(at.supervisor.facts, "taskAutonomy").mockReturnValue(true);
+      at.setChecks("green");
+      if (walk) at.mergeCardSteps.mockResolvedValue(walk);
+      const shows = () => at.cards().filter((entry) => entry.title === "The meter reads true");
+      const before = shows().length;
+      const shown = await at.supervisor.watch.standingCalls().finish(at.taskId);
+      return { shown, cards: shows().length - before };
+    };
+
+    it("shows the card for the crewmate's own recorded call at its version", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      // Autonomy merges the card it shows, so only the finish's own answer is read.
+      expect((await finish(at, undefined)).shown).toBe(true);
+    });
+
+    it("shows no card for a recorded call when the switch is off", async () => {
+      const at = await ready("pending", false, { crewFinishesDeclared: () => false });
+      seedDelivery(at.tasks, at.taskId, {});
+      keepStanding(
+        at.tasks,
+        at.taskId,
+        { head: HEAD, revision: 1, title: "The meter reads true" },
+        { id: "merge-meter" },
+        0,
+      );
+      expect(await finish(at, undefined)).toEqual({ shown: false, cards: 0 });
+    });
+
+    it("shows no card when the crewmate never made the call", async () => {
+      const at = await ready("green");
+      expect(await finish(at, undefined)).toEqual({ shown: false, cards: 0 });
+    });
+
+    it("shows no card at another commit than the call's", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      const moved = {
+        did: [],
+        ready: { revision: 1, title: "The meter reads true", head: "9".repeat(40) },
+      };
+      expect(await finish(at, moved)).toEqual({ shown: false, cards: 0 });
+    });
+
+    it("shows no card after the story changed", async () => {
+      const at = await ready("pending");
+      await at.call({ id: "merge-meter" });
+      const moved = { did: [], ready: { revision: 2, title: "The meter reads true", head: HEAD } };
+      expect(await finish(at, moved)).toEqual({ shown: false, cards: 0 });
+    });
+  });
+
+  // The fork's crew-finishes-declared switch, off: today's wake, with no call kept for the app.
+  it("keeps no call and says the checks wake the crewmate when the switch is off", async () => {
+    const at = await ready("pending", false, { crewFinishesDeclared: () => false });
+    const answer = await at.call({ id: "merge-meter" });
+    expect(answer).toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
+  it("keeps no standing call when the checks failed", async () => {
+    const at = await ready("red");
+    await at.call({ id: "merge-meter" });
+    expect(at.tasks.get(at.taskId)?.delivery?.standingMerge).toBeUndefined();
+  });
+
   // INF-3824's review: only registered checks still running wake the
   // crewmate; failed checks and an empty reading are the crewmate's, with
   // the card refusal's whole guidance, recorded as emit_card records it.
@@ -266,7 +355,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     expect(answer).toContain("check_change diagnosis");
     expect(answer).toContain("Merge anyway");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toMatchObject({ reason: "checks" });
   });
 
@@ -278,7 +367,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     const answer = await at.call({ id: "merge-meter" });
     expect(answer).toContain("check_change absentChecks");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
   });
 
   // INF-8759 piece 2: "projects whose checks skip drafts still get the card,
@@ -328,7 +417,7 @@ describe("show_merge_card's card steps (INF-3717 piece 2)", () => {
     );
     expect(answer).toContain("approve waits for a person to start it");
     expect(answer).toContain("Supplied by: you.");
-    expect(answer).not.toContain("the app wakes you when they finish");
+    expect(answer).not.toContain("This call stands for this version");
     expect(at.tasks.get(at.taskId)?.delivery?.cardRefusal).toMatchObject({ reason: "checks" });
   });
 

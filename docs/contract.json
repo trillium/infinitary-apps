@@ -66327,6 +66327,52 @@
         ]
       }
     },
+    "inf:connector:batch:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
+    "inf:connector:batch:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ]
+      }
+    },
     "inf:connector:answer-link": {
       "effect": "change",
       "reach": "views",
@@ -123321,6 +123367,9 @@
           "buildContents": {
             "type": "boolean"
           },
+          "crewFinishesDeclared": {
+            "type": "boolean"
+          },
           "sendOpensConversation": {
             "type": "boolean"
           },
@@ -136202,6 +136251,9 @@
               "buildContents": {
                 "type": "boolean"
               },
+              "crewFinishesDeclared": {
+                "type": "boolean"
+              },
               "sendOpensConversation": {
                 "type": "boolean"
               },
@@ -138219,6 +138271,9 @@
             "type": "boolean"
           },
           "buildContents": {
+            "type": "boolean"
+          },
+          "crewFinishesDeclared": {
             "type": "boolean"
           },
           "sendOpensConversation": {
@@ -140895,6 +140950,9 @@
                 "type": "boolean"
               },
               "buildContents": {
+                "type": "boolean"
+              },
+              "crewFinishesDeclared": {
                 "type": "boolean"
               },
               "sendOpensConversation": {
@@ -144801,6 +144859,72 @@
         },
         "required": [
           "enabled"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:cursorless-engine:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "wordSeparators": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S$"
+                }
+              }
+            },
+            "required": [
+              "wordSeparators"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
         ]
       }
     },
@@ -164506,6 +164630,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -164541,6 +164666,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -165226,6 +165352,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165261,6 +165388,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -166165,6 +166293,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166200,6 +166329,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -172082,6 +172212,9 @@
                   },
                   "needsFirstmate": {
                     "type": "string"
+                  },
+                  "readyForReview": {
+                    "type": "boolean"
                   },
                   "captainWordsFrom": {
                     "type": "string"
@@ -200253,6 +200386,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -200288,6 +200422,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -200973,6 +201108,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201008,6 +201144,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -201772,6 +201909,7 @@
                       "hats",
                       "hats-line-height",
                       "cursorless-card-cursor",
+                      "cursorless-engine",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201807,6 +201945,7 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "build-contents",
+                      "crew-finishes-declared",
                       "send-opens-conversation",
                       "task-key-names",
                       "ambient-music",
@@ -202161,6 +202300,23 @@
         ]
       }
     },
+    "inf:settings:cursorless-engine": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "wordSeparators": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\S$"
+            }
+          }
+        },
+        "required": [
+          "wordSeparators"
+        ]
+      }
+    },
     "inf:shell:preferences": {
       "payload": {
         "type": "object",
@@ -202332,6 +202488,9 @@
                 "type": "boolean"
               },
               "buildContents": {
+                "type": "boolean"
+              },
+              "crewFinishesDeclared": {
                 "type": "boolean"
               },
               "sendOpensConversation": {

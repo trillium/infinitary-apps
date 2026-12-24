@@ -221,6 +221,26 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
   });
 
+  // The captain's SCR-1799 ask under the fork's rule that a feature asked for ships on in every
+  // instance: the app finishes what a crewmate declared unless turned off, and the off is kept in
+  // its own row an older build never meets.
+  it("keeps the app's finishing of declared requests off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().crewFinishesDeclared).toBeUndefined();
+    settings.setAppearance({ theme: "dark", crewFinishesDeclared: false });
+    expect(readRow("crew-finishes-declared")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "crewFinishesDeclared",
+    );
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBe(false);
+    settings.setAppearance({ theme: "light", crewFinishesDeclared: true });
+    expect(readRow("crew-finishes-declared")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBeUndefined();
+  });
+
   // The ask for a plain-words list of what landed in each build, under the fork's rule that a
   // feature asked for ships on in every instance: the list shows unless turned off, and the off is
   // kept in its own row an older build never meets.
@@ -982,6 +1002,45 @@ describe("SettingsStore Cheatsheet panel switch", () => {
     settings.setHats(hats);
     settings.setCursorlessCheatsheet({ enabled: false });
     expect(settings.getCursorlessCheatsheet()).toEqual({ enabled: false });
+    expect(settings.getHats()).toEqual(hats);
+  });
+});
+
+/**
+ * Intent: word separators are a setting (the captain's answer on the Cursorless
+ * hats card, Dec 17), kept in a row of their own so a build that does not know
+ * them never resets the strict `hats` row, and VS Code's default (`_`) where
+ * nothing readable was saved.
+ */
+describe("SettingsStore Cursorless word separators", () => {
+  const VS_CODE_DEFAULT = { wordSeparators: ["_"] };
+
+  it("reads VS Code's default in a home that never saved them, and when the row cannot be read", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULT);
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "cursorlessEngine",
+      '{"wordSeparators":["__"]}',
+    );
+    expect(settings.getCursorlessEngine()).toEqual(VS_CODE_DEFAULT);
+  });
+
+  it("keeps its own values when a later build saved a key this one does not know", () => {
+    const db = openInMemoryDatabase();
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "cursorlessEngine",
+      '{"wordSeparators":["_","-"],"decorationDebounceDelayMs":80}',
+    );
+    expect(new SettingsStore(db).getCursorlessEngine()).toEqual({ wordSeparators: ["_", "-"] });
+  });
+
+  it("saves the separators without changing the hats row", () => {
+    const settings = new SettingsStore(openInMemoryDatabase());
+    const hats = { ...settings.getHats(), sizeAdjustment: 20 };
+    settings.setHats(hats);
+    settings.setCursorlessEngine({ wordSeparators: ["_", "-"] });
+    expect(settings.getCursorlessEngine()).toEqual({ wordSeparators: ["_", "-"] });
     expect(settings.getHats()).toEqual(hats);
   });
 });

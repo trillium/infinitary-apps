@@ -1,7 +1,7 @@
 # A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt
 
 - Status: kept (compared with upstream v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `42eb5429a`
 - Upstream change: none
 
 ## What

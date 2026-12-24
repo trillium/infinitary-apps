@@ -92,7 +92,12 @@ test("with no page to answer, the round that changes the spacing draws a draft's
   Object.assign(window, {
     infinitary: {
       keyboard: { record: async () => {}, onRecorded: () => () => {} },
-      settings: { onHats: () => () => {}, getHats: () => new Promise(() => {}) },
+      settings: {
+        onHats: () => () => {},
+        getHats: () => new Promise(() => {}),
+        onCursorlessEngine: () => () => {},
+        getCursorlessEngine: () => new Promise(() => {}),
+      },
     },
   });
   await openSize();

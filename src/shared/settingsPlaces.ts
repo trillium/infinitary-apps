@@ -289,6 +289,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
   { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
+  {
+    section: "keyboard",
+    item: "cursorless-separators",
+    title: m.settingsKeyboardCursorlessSeparators,
+  },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
     section: "keyboard",
@@ -348,6 +353,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "build-contents",
     title: m.settingsBuildContentsTitle,
     drawnOn: "contents",
+  },
+  {
+    section: "general",
+    item: "crew-finishes-declared",
+    title: m.settingsAppearanceCrewFinishesDeclared,
   },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {

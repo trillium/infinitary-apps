@@ -1086,9 +1086,12 @@ struct PhoneCardPane: View {
     }
 
     var body: some View {
+        // Each modifier below keeps its own copy of the view it wraps on the main thread's stack, 1008K on an iPhone and
+        // eight times that in a simulator. A side held in line fills it before the first card draws; boxed, a copy is a
+        // pointer. Each side's wrapped type never changes, so it keeps its identity and state.
         ZStack(alignment: .top) {
-            front.modifier(PhoneCardTurn(angle: turnAngle, back: false))
-            if backMounted && hasBack { back.modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
+            AnyView(front).modifier(PhoneCardTurn(angle: turnAngle, back: false))
+            if backMounted && hasBack { AnyView(back).modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
         }
         // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in

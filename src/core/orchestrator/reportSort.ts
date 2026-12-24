@@ -43,9 +43,11 @@ import type { CarefulReviewOwed, UnstartedReview } from "./carefulReview";
  *     reader; acceptance's own typed supplier says the reader is missing.
  *  0e. Careful work is committed at a version no passed review covers and
  *     no review of the task is open (INF-7116 fix 3): wake, whatever card
- *     is up or still moves. The host starts no Careful review by itself,
- *     so only the Firstmate starts it; rigor, the committed version and the
- *     review record are typed facts, never a reading of words. Not for a
+ *     is up or still moves. A report declaring `ready_for_review` has its
+ *     review started before this sort (`declaredReview.ts`) and so no
+ *     longer matches; for any other the Firstmate starts it. Rigor, the
+ *     committed version and the review record are typed facts, never a
+ *     reading of words. Not for a
  *     report whose work still runs (`workStillRuns`): its builder is not
  *     done with that version, and its next report without a check-back
  *     wakes the Firstmate instead (INF-11936).

@@ -11,6 +11,12 @@ type Rests = Record<"record" | "outside" | "physical", (way: string) => LimitEnt
 
 /** Takes the ledger's own words for a fact: reading them from limits.ts would meet them before that file has set them. */
 export const forkLimits = ({ record, outside, physical }: Rests): Record<string, Record<string, LimitEntry>> => ({
+  // One batch call's answer travels back through the connector's door (docs/connector.md, "Many cards in one call").
+  "src/core/connector/batchTools.ts": {
+    BATCH_MAX: physical(
+      "a longer list is refused naming 50, and nothing is read or pressed; the program sends the rest in another call",
+    ),
+  },
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(

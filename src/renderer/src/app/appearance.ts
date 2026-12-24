@@ -80,6 +80,8 @@ export type AppearanceSlice = {
   choiceLeavesAtOnce: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
+  /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
+  crewFinishesDeclared: boolean;
   /**
    * Whether a message sent from the main message box opens the conversation
    * (docs/composer.md, "The conversation").
@@ -147,6 +149,7 @@ export type AppearanceSlice = {
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
+  setCrewFinishesDeclared: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
@@ -186,6 +189,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
     buildContents: appearance.buildContents ?? true,
+    crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
@@ -286,6 +290,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
         buildContents: s.buildContents,
+        crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
@@ -323,6 +328,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     newOpensCards: true,
     choiceLeavesAtOnce: true,
     buildContents: true,
+    crewFinishesDeclared: true,
     sendOpensConversation: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
@@ -430,6 +436,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setChoiceLeavesAtOnce: (choiceLeavesAtOnce) => {
       set({ choiceLeavesAtOnce });
       saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
+    },
+    setCrewFinishesDeclared: (crewFinishesDeclared) => {
+      set({ crewFinishesDeclared });
+      saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
     },
     setBuildContents: (buildContents) => {
       set({ buildContents });

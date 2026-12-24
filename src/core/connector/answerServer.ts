@@ -14,6 +14,7 @@ import {
 import type { Card, ConnectorTools } from "./connectorTools";
 import { ToolConflict } from "./connectorTools";
 import { ConnectorGrantRefused, ConnectorOutOfScope, ConnectorWindowOnly } from "./grants";
+import { ToolContent } from "./mediaContent";
 import type { ConnectorStore } from "./store";
 import { askedOf, type GivenAnswer } from "./windowAnswers";
 
@@ -199,10 +200,11 @@ export class AnswerServer {
 }
 
 function pictureBytes(read: unknown): { contentType: string; data: Buffer } | undefined {
-  if (!read || typeof read !== "object") return undefined;
-  const { contentType, data } = read as { contentType?: unknown; data?: unknown };
-  if (typeof contentType !== "string" || typeof data !== "string") return undefined;
-  return { contentType, data: Buffer.from(data, "base64") };
+  if (!(read instanceof ToolContent)) return undefined;
+  for (const one of read.content)
+    if (one.type === "image")
+      return { contentType: one.mimeType, data: Buffer.from(one.data, "base64") };
+  return undefined;
 }
 
 /** The urlencoded form a press sends, or undefined when it is another kind of body or too large. */

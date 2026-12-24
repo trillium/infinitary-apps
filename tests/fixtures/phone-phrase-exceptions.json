@@ -123,6 +123,10 @@
     {
       "reason": "Apple's build sends no notifications itself: they come through the App Store app, where Android uses Firebase (see the Android delivery entry).",
       "phrases": ["phoneSettingsNotificationsViaStore"]
+    },
+    {
+      "reason": "More room for cards, which lets Home's bars recede while a card scrolls down and hides the deck's peeking edges, is this fork's iPhone and iPad switch; the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android has no counterpart.",
+      "phrases": ["phoneSettingsCardsRoom", "phoneSettingsCardsRoomScope"]
     }
   ],
   "android": [

@@ -59,6 +59,7 @@ extension PhoneJourney {
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "label CONTAINS %@", "Name it North Harbour"), object: message, timeout: 30), .completed, app.debugDescription)
         XCTAssertTrue(message.label.contains("Said on a call"), "The message says it was spoken: \(message.label)")
         picture("call-spoken-message")
+        try await callWhileReading()
 
         // End closes the phone's sound and the voice, and says nothing about it.
         tapOnPhone(app.buttons["call-end"])
@@ -129,6 +130,37 @@ extension PhoneJourney {
         try await appearances("call-elsewhere", showing: app.buttons["tab-tasks"])
         tab("Home")
         XCTAssertTrue(chip.waitForAbsence(timeout: 10), "Home's own row stands for the call")
+        XCTAssertTrue(callRow.waitForPresence(timeout: 10), app.debugDescription)
+    }
+
+    /// FORK-734, the captain's choice "chip" on the review of the receding bars: on an iPhone, a long card read down takes
+    /// the message box away with the call's row in it, so the chip stands for the row at the top with the time, Mute and
+    /// End, and a short drag back up brings the row back in its place. An iPad keeps its bars, so it takes no step.
+    /// Data: the cards-top-bar part's long decision (`top-bar-card`), which replaces the call's two cards. It is a task's
+    /// card, and a request said with it in front lands in its thread, not the message box's last turn, so this step comes
+    /// after the spoken message's check.
+    private func callWhileReading() async throws {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return }
+        let fixture = try await home("top-bar-card")
+        showCard(try XCTUnwrap(fixture["title"] as? String))
+        waitForShownBodyRevealed()
+        XCTAssertTrue(callRow.waitForPresence(timeout: 10), app.debugDescription)
+        let scroll = app.scrollViews["card-scroll"].firstMatch
+        let receded = app.descendants(matching: .any).matching(identifier: "phone-composer-receded").firstMatch
+        let chip = app.descendants(matching: .any).matching(identifier: "call-chip").firstMatch
+        dragPhoneCard(scroll, by: -160, in: app)
+        XCTAssertTrue(receded.waitForPresence(timeout: 10), "Reading the card down left the message box in view: \(app.debugDescription)")
+        let chipShows = chip.waitForPresence(timeout: 10)
+        picture("call-bars-away")
+        XCTAssertTrue(chipShows, "No chip stands for the call while the bars are away: \(app.debugDescription)")
+        // The message box's row carries the same time, Mute and End, so these look inside the chip, after the picture's
+        // pause, and fail if the chip's arrival brought the bars back.
+        XCTAssertTrue(receded.exists && chip.exists, "The chip's arrival brought the bars back: \(app.debugDescription)")
+        XCTAssertTrue(chip.staticTexts["call-time"].exists, "The chip counts the call's time")
+        XCTAssertTrue(chip.buttons["call-end"].isHittable && chip.switches["call-mute"].isHittable, "The chip ends and mutes the call")
+        dragPhoneCard(scroll, by: 60, in: app)
+        XCTAssertTrue(receded.waitForAbsence(timeout: 10), "A drag back up left the bars away: \(app.debugDescription)")
+        XCTAssertTrue(chip.waitForAbsence(timeout: 10), "Home's own row stands for the call again")
         XCTAssertTrue(callRow.waitForPresence(timeout: 10), app.debugDescription)
     }
 

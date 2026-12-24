@@ -692,6 +692,8 @@
   "phoneSettingsBackTo": "Quay lại {place}",
   "phoneSettingsCapabilityFull": "Trả lời thẻ, gửi tin nhắn và điều khiển tác vụ trên {computer}.",
   "phoneSettingsCapabilityRead": "Đọc thẻ, Hoạt động và tác vụ. {update}",
+  "phoneSettingsCardsRoom": "Thêm chỗ cho thẻ",
+  "phoneSettingsCardsRoomScope": "Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên và ô tin nhắn sẽ ẩn đi cho đến khi bạn cuộn lên lại, và Vuốt để quyết định không hiện mép thẻ nào phía trên thẻ. Chỉ áp dụng trên {device} này.",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "Cuộc trò chuyện vẫn nằm trên {computer}.",
   "phoneSettingsCrewGrouping": "Nhóm hoạt ảnh thủy thủ đoàn",

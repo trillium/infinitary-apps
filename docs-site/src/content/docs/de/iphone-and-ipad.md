@@ -11,7 +11,7 @@ source:
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -113,6 +113,10 @@ Wenn deine Panels eingeschaltet sind, zeigt ein vierter Tab, **Panels**, sie unt
 Die Tasten eines Panels funktionieren dort auch, etwa **Jetzt starten** und **Pausieren** im Panel **Bündel** oder die Taste eines Panels, die eine Aufgabe startet oder einreiht: Tippe darauf, und es geschieht auf deinem Computer.
 Vom Telefon aus kann ein Panel das eigene Aussehen deines Computers, etwa sein Design, nicht ändern.
 Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel, das du nur in anderen Projekten zeigst, **Panels**, und **Alle Projekte** bringt es an dieselbe Stelle zurück; siehe [Ein Panel nur in manchen Projekten zeigen](/de/panels/#show-a-panel-only-in-some-projects).
+
+Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile unter der Karte und das Nachrichtenfeld aus, sodass die Karte den Bildschirm füllt.
+Scrolle ein Stück zurück nach oben oder zieh am Anfang der Karte nach unten, um sie zurückzuholen.
+Damit sie stehen bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
 

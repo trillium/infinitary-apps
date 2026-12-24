@@ -4270,6 +4270,8 @@ phoneSettingsBack
 phoneSettingsBackTo	place	
 phoneSettingsCapabilityFull	computer	
 phoneSettingsCapabilityRead	update	
+phoneSettingsCardsRoom		
+phoneSettingsCardsRoomScope	device	
 phoneSettingsComputerSummary	computer,reach	
 phoneSettingsConversationStays	computer	
 phoneSettingsCrewGrouping		

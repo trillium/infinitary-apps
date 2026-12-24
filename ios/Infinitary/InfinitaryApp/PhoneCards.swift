@@ -73,8 +73,14 @@ struct PhoneCards<Content: View>: View {
         (!visibleStack.isEmpty || deck.heldEntry != nil) && !messageContext.composerAside && !(messageContext.keyboardUp && phoneOnItsSide(verticalSize))
     }
 
+    /// FORK-734: the arrows and the count leave with the top bar as the card scrolls down, unless a held throw's Undo,
+    /// its words or the deck's menu stand in their place.
+    private var pagerAway: Bool {
+        messageContext.barsAway && deck.heldEntry == nil && deck.notSent == nil && !deck.menuOpen
+    }
+
     private var stage: some View {
-        VStack(spacing: PhoneTheme.space3) {
+        VStack(spacing: 0) {
             if card != nil {
                 if swipeToDecide && past == nil {
                     cardDeck
@@ -92,7 +98,7 @@ struct PhoneCards<Content: View>: View {
             // INF-2095: the count and its menu take the stack in the same update, so it never draws a count its menu lacks.
             // INF-2568: on a phone on its side the keyboard leaves about two lines of room, which the field typed in needs.
             // INF-3468: on any device, while a text box in the card holds the keyboard, the pager steps aside for the card.
-            if hasPager && !sharedFoot { pager }
+            if hasPager && !sharedFoot { pager.padding(.top, PhoneTheme.space3).phoneStandsBack(pagerAway) }
         }
         // INF-3110, the captain's "widen the card only": the card takes the stage's whole width less its gutters on any width,
         // so a card beside it shows the same 8-point edge on an iPad as on an iPhone; the message box keeps the column.
@@ -130,6 +136,9 @@ struct PhoneCards<Content: View>: View {
         .onChange(of: card.map { $0.isPast ? PhoneMessageContext.Card.past($0.id) : .current($0.id) }, initial: true) { _, shown in
             // A panel's card is this phone's own: the computer hears no card it does not hold.
             messageContext.card = card?.panelEntryID == nil ? shown : nil
+            // FORK-734: another card brings the bars back, so a card that fits whole never shows with them away and no
+            // scroll of its own to bring them back.
+            messageContext.bringBarsBack()
             messageContext.cardShown = card != nil
             if card == nil { messageContext.replyTucked = false }
             panels?.shownCard = card?.panelEntryID
@@ -280,10 +289,14 @@ struct PhoneCards<Content: View>: View {
         }
     }
 
-    /// INF-9611: deck view when Swipe to decide is on: up to two peeking cards behind the shown card,
+    /// INF-9611: deck view when Swipe to decide is on: up to two cards waiting behind the shown card,
     /// bottom-anchored lean, bookmark, Reduce Motion darkening + side chip, and throw gesture.
+    /// FORK-734, the captain: the "multiple cards topper thing on the top part of the card area ... is just wasted
+    /// space", so with More room for cards on the cards behind sit hidden under the shown card's top and the shown card
+    /// stands where the row's does; off, their edges peek above it, `peekPt` apart, and push it down by as much.
     private var cardDeck: some View {
-        let peekCount = min(max(visibleStack.count - 1, 0), 2)
+        let peeks = !(appearance?.cardsRoom ?? true)
+        let peekCount = peeks ? min(max(visibleStack.count - 1, 0), 2) : 0
         return ZStack(alignment: .top) {
             ForEach(deckSlots) { place in
                 let c = place.card
@@ -295,10 +308,10 @@ struct PhoneCards<Content: View>: View {
                     cardPane(for: c, shown: shown, visible: shown && !moving && messageContext.cardsVisible,
                              replyLeaves: leaves, deckBridge: shown ? deckBridge : nil)
                         .modifier(PhoneCardDeckPlace(deck: deck, row: row, depth: place.depth, reduceMotion: reduceMotion,
-                                                     rightToLeft: isRightToLeft))
+                                                     peeks: peeks, rightToLeft: isRightToLeft))
                         .zIndex(shown ? 4 : 2)
                 } else {
-                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth)
+                    PhoneCardDeckEdge(row: row, deck: deck, depth: place.depth, peeks: peeks)
                         .background(alignment: .top) { if place.depth == 1 { loading(c) } }
                         .zIndex(Double(3 - place.depth))
                 }
@@ -307,6 +320,12 @@ struct PhoneCards<Content: View>: View {
         .padding(.top, CGFloat(peekCount) * PhoneSwipeDecideMotion.peekPt)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .overlay { if reduceMotion { PhoneCardSwipeChip(deck: deck) } }
+        // FORK-734: with the bars away the tab strip the reason pill stands over is gone, so it stands over the card's top.
+        .overlay(alignment: .top) {
+            if messageContext.barsAway, let reason = messageContext.swipeReason {
+                PhoneCardSwipeReasonPill(reason: reason, context: messageContext).padding(.top, PhoneTheme.space2)
+            }
+        }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { row.width = $0 }
         .gesture(PhoneCardSwipe(allowed: { swipeAllowed }, touched: {
             if messageContext.cardFirst { messageContext.replyTucked = true }
@@ -922,6 +941,8 @@ struct PhoneCardPane: View {
     @State var scrollFrame: CGFloat = 0
     /// A scroll that began on the card while the keyboard was up is still moving: dragged, settling, or following the caret.
     @State var bouncesUntilRest = false
+    /// FORK-734: whether the person's finger moves the face's or the thread's scroller, for the bars' reading.
+    @State var scrollTouch = PhoneScrollTouch()
     /// Whether this pane is the shown card at rest, as its body's drawing reads it (`markSeen`).
     @State var atRest = PhoneCardAtRest()
 
@@ -1281,6 +1302,7 @@ struct PhoneCardPane: View {
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
         if bounces != bouncesUntilRest { bouncesUntilRest = bounces }
+        scrollTouch.phase(phase)
         // INF-2568, the captain: "scrolling a card should dismiss the keyboard if keyboard is up".
         if phase == .interacting && messageContext.keyboardUp { dismissPhoneKeyboard() }
     }
@@ -1288,7 +1310,10 @@ struct PhoneCardPane: View {
     /// INF-2737: a scroller only starts a drag when its content overflows or it bounces, so while the keyboard is up a
     /// card or thread that fits whole above it bounces too, and a flick on it starts the scroll that closes the keyboard.
     /// It bounces on until that scroll settles, after the keyboard has gone; with the keyboard down, one that fits holds still.
-    var bounce: ScrollBounceBehavior { messageContext.keyboardUp || bouncesUntilRest ? .always : .basedOnSize }
+    /// FORK-734: while the bars are away a card that fits whole bounces too, so a pull past its top brings them back.
+    var bounce: ScrollBounceBehavior {
+        messageContext.keyboardUp || bouncesUntilRest || messageContext.barsAway ? .always : .basedOnSize
+    }
 
     /// A scroll holds the bounce from a phase change while the keyboard is up until it comes to rest; one that starts
     /// with the keyboard down holds nothing, so its starts and stops leave the card as it was.
@@ -1380,6 +1405,7 @@ struct PhoneCardPane: View {
                 .accessibilityIdentifier("card-scroll")
                 .scrollDismissesKeyboard(.interactively)
                 .onScrollPhaseChange { _, phase in scrolled(phase) }
+                .phoneReadsBars("face", touch: shown ? scrollTouch : nil)
                 // INF-2568: SwiftUI scrolls a field into view as it takes the focus, but only its top line, and not as it
                 // grows or as the keyboard shortens the scroller, so a reply inside the scroller keeps its foot, where the
                 // caret types, in view.
@@ -1469,7 +1495,7 @@ struct PhoneCardPane: View {
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeadHeight = $0 }
             PhoneThreadScroller(messages: messages, working: working, card: card.id, bounce: bounce,
-                                onHeight: { threadHeight = $0 }, onPhase: scrolled,
+                                onHeight: { threadHeight = $0 }, onPhase: scrolled, scrollTouch: shown ? scrollTouch : nil,
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)

@@ -4581,6 +4581,8 @@
     <string name="phoneSettingsBackTo">Quay lại %1$s</string>
     <string name="phoneSettingsCapabilityFull">Trả lời thẻ, gửi tin nhắn và điều khiển tác vụ trên %1$s.</string>
     <string name="phoneSettingsCapabilityRead">Đọc thẻ, Hoạt động và tác vụ. %1$s</string>
+    <string name="phoneSettingsCardsRoom">Thêm chỗ cho thẻ</string>
+    <string name="phoneSettingsCardsRoomScope">Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên và ô tin nhắn sẽ ẩn đi cho đến khi bạn cuộn lên lại, và Vuốt để quyết định không hiện mép thẻ nào phía trên thẻ. Chỉ áp dụng trên %1$s này.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">Cuộc trò chuyện vẫn nằm trên %1$s.</string>
     <string name="phoneSettingsCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn</string>

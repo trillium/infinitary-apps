@@ -757,6 +757,8 @@
   "phoneSettingsBackTo": "Wróć do: {place}",
   "phoneSettingsCapabilityFull": "Odpowiada na karty, wysyła wiadomości i steruje zadaniami na komputerze {computer}.",
   "phoneSettingsCapabilityRead": "Odczytuje karty, Aktywność i zadania. {update}",
+  "phoneSettingsCardsRoom": "Więcej miejsca na karty",
+  "phoneSettingsCardsRoomScope": "Na iPhonie przewinięcie karty w dół ukrywa górny pasek, strzałki i pole wiadomości, dopóki nie przewiniesz z powrotem w górę, a Przesuń, aby zdecydować nie pokazuje krawędzi kart nad kartą. Ustawiane tylko na urządzeniu {device}.",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "Rozmowa zostaje na komputerze {computer}.",
   "phoneSettingsCrewGrouping": "Grupuj animację załogi",

@@ -119,7 +119,7 @@
   },
   "cards-top-bar": {
     "iphone": {
-      "reads": 400,
+      "reads": 1203,
       "launches": 1
     }
   },
@@ -463,7 +463,7 @@
   },
   "call": {
     "iphone": {
-      "reads": 253,
+      "reads": 344,
       "launches": 2
     },
     "ipad": {

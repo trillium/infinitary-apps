@@ -315,6 +315,8 @@ struct PhoneThreadScroller: View {
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void
+    /// FORK-734: the shown card's touch, so the thread's scroll takes the bars away or brings them back as the face's does.
+    var scrollTouch: PhoneScrollTouch? = nil
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Whether the thread follows: true at its foot, false once the captain leaves it or a long reply opens at its start.
@@ -383,6 +385,7 @@ struct PhoneThreadScroller: View {
                 if phase == .idle { follows = atFoot }
                 onPhase(phase)
             }
+            .phoneReadsBars("thread", touch: scrollTouch)
             .onChange(of: messages.count, initial: true) { old, count in
                 taken = count
                 arrived(from: old, to: count, scroller)

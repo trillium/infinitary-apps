@@ -4118,6 +4118,8 @@
 "phoneSettingsBackTo" = "%1$@(으)로 돌아가기";
 "phoneSettingsCapabilityFull" = "%1$@에서 카드에 답하고, 메시지를 보내고, 작업을 제어해요.";
 "phoneSettingsCapabilityRead" = "카드, 활동, 작업을 읽어요. %1$@";
+"phoneSettingsCardsRoom" = "카드 공간 넓히기";
+"phoneSettingsCardsRoomScope" = "iPhone에서 카드를 아래로 스크롤하면 다시 위로 스크롤할 때까지 위쪽 막대, 화살표, 메시지 상자가 숨겨져요. 스와이프로 결정에서는 카드 위에 다른 카드의 가장자리가 보이지 않아요. 이 %1$@에서만 설정돼요.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "대화는 %1$@에 머물러요.";
 "phoneSettingsCrewGrouping" = "선원 애니메이션 묶기";

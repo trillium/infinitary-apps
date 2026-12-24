@@ -167,12 +167,7 @@ export class Connector {
     });
     this.watch = new ResourceWatch({
       store: this.store,
-      // A refusal, such as a card that is gone, is what the resource reads now.
-      read: (uri) =>
-        this.tools.readResource(uri).catch((error: unknown) => {
-          if (error instanceof ToolRefused) return { refused: error.message };
-          throw error;
-        }),
+      read: (uri) => this.readNow(uri),
       // A client of one project is served no resources, so it hears none.
       hears: (service) => {
         const found = this.store.get(service);
@@ -183,6 +178,14 @@ export class Connector {
           found.project === undefined
         );
       },
+    });
+  }
+
+  /** The core's own read of a resource, as the watch compares it: a refusal, such as a card that is gone, is what it reads now. */
+  private readNow(uri: string): Promise<unknown> {
+    return this.tools.readResource(uri).catch((error: unknown) => {
+      if (error instanceof ToolRefused) return { refused: error.message };
+      throw error;
     });
   }
 
@@ -840,7 +843,8 @@ export class Connector {
           message: `One connection subscribes to at most ${SESSION_URIS_KEPT} resources; unsubscribe from one first`,
         },
       };
-    this.watch.seen(uri, value);
+    // A service's read marks the buttons its grants hold back, so a change is measured from the core's read.
+    this.watch.seen(uri, await this.readNow(uri));
     return { result: {} };
   }
 

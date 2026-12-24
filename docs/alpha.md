@@ -564,7 +564,7 @@ After that setup, a separately authorized alpha proves public fetch-back, both t
 
 ## Cutting an alpha
 
-A rolling `main.yml` run that passed automatically starts an alpha at that exact commit (INF-2259, the captain's accepted override).
+A rolling `main.yml` run that passed automatically starts an alpha at that exact commit (INF-2259, the captain's accepted override); only infinitary-labs' pushes do, so the fork's dispatched night cuts none (its alpha job is guarded to infinitary-labs).
 The alpha cuts only when no earlier alpha is still being cut, no stable is being promoted or rehearsed, and something the desktop app is built from changed since the previous release ("An alpha with nothing new to build", below).
 Main's last job, once every check before it passed, dispatches `release.yml` with `channel` alpha, the checked source as `candidate`, and its own run as `main_run` and `main_run_number`.
 It starts the cut by dispatch, naming its own run, rather than by a completion trigger on `release.yml` (INF-3738).
@@ -1033,7 +1033,7 @@ The name holds no commit: the build's `self-map.json` carries that.
 A repository outside `infinitary-labs` that runs the release workflow is a fork (the resolver reads `RELEASE_REPOSITORY`, the workflow's `github.repository`): its stable is `X.Y.Z+YYYYMMDD.HHMM` and its alpha `X.Y.Z-alpha.R+YYYYMMDD.HHMM`, with R the fork's own run number.
 A stable promoted from a fork alpha keeps that alpha's stamp, so a repeated promotion finds the same version.
 `scripts/resolve-release.sh` refuses any other number from a fork, and refuses to promote an alpha of the other kind.
-Outside `infinitary-labs`, main's last job starts no alpha: `main.yml`'s `alpha` job runs only when `github.repository_owner` is `infinitary-labs` (`.capabilities/fork-ci-and-test-gates.md`), so a fork's main run ends without dispatching `release.yml`, which a fork runs only by hand, and the next main run's wait gives up on a missing alpha after ten minutes.
+Outside `infinitary-labs`, main's last job starts no alpha: `main.yml`'s `alpha` job runs only when `github.repository_owner` is `infinitary-labs` (`.capabilities/fork-ci-and-test-gates.md`), so a fork's main run ends without dispatching `release.yml`, which a fork runs only by hand.
 
 SemVer gives build metadata no order, so `compareSemver` in `src/shared/semver.ts` adds one for a stamp and for nothing else: of two builds of one upstream version the later one is newer, and a stamped build is newer than the bare number it stands on, so upstream's release of that same number never reads as an update over it, and its next number does.
 `parseForkVersion` also reads the names fork builds had before they carried the time, `X.Y.Z-fork.N` and `X.Y.Z-alpha.R.fork.N`, since such builds stay installed and kept: every one is older than every stamped build of its upstream version and than upstream's own release of it.

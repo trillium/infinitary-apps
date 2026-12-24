@@ -85,7 +85,8 @@ On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it
 
 .github/actions/browser-chromium/action.yml
 
-.github/workflows/main.yml (alpha job's `if`)
+.github/workflows/main.yml (alpha job's `if`; the push guards on `alpha-wait`, `sort`, `verify` and `startup`)
+.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`)
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 
@@ -118,6 +119,18 @@ tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures
 .github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
 
 tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
+
+## The fork's nightly main check
+
+Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.
+
+The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches two runs on `main`:
+- `main.yml`, a manual request, which runs the full check's lanes and no alpha cut (the alpha job is infinitary-labs only).
+- `share-page.yml`, which `workflow_dispatch` now also starts; it runs the shared card page's browsers job in its own run, not inside `main.yml`.
+
+A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
+
+The night's red result is a failed `main.yml` or `share-page.yml` run; recording it on a task is FORK-1628, not this workflow.
 
 ## Checked against upstream
 
@@ -154,6 +167,8 @@ The same commit still asks for `@electron/asar` from `electron-builder` in both 
 
 Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
 Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
+
+Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 

@@ -1,4 +1,5 @@
 import { isCodeLanguage } from "@shared/codeLanguages";
+import type { NoHintBox } from "@shared/hats";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
 import { type HatLine, shownBox } from "./hatTargets";
@@ -56,9 +57,12 @@ export function pageIsLive(line: HatLine): boolean {
  * spaced by `leading` first: Line height for hats' spacing, or null for the
  * page's own (docs/hats.md).
  */
-export async function readFrameLines(leading: number | null): Promise<HatLine[]> {
+export async function readFrameLines(
+  leading: number | null,
+  noHint: NoHintBox = "name",
+): Promise<HatLine[]> {
   const frames = framesWithBridge();
-  const reads = await Promise.all(frames.map((frame) => readOne(frame, leading)));
+  const reads = await Promise.all(frames.map((frame) => readOne(frame, leading, noHint)));
   return reads.flat();
 }
 
@@ -67,7 +71,11 @@ export function unspaceFramePages(): void {
   for (const frame of framesWithBridge()) controllerOf(frame)?.hatsSpace(null);
 }
 
-async function readOne(frame: HTMLIFrameElement, leading: number | null): Promise<HatLine[]> {
+async function readOne(
+  frame: HTMLIFrameElement,
+  leading: number | null,
+  noHint: NoHintBox,
+): Promise<HatLine[]> {
   const controller = controllerOf(frame);
   const shown = shownBox(frame);
   const rect = frame.getBoundingClientRect();
@@ -81,6 +89,7 @@ async function readOne(frame: HTMLIFrameElement, leading: number | null): Promis
       bottom: (shown.bottom - rect.top) / scale,
     },
     leading,
+    noHint,
   );
   if (!read) return [];
   const values = new Map(read.values);
@@ -107,6 +116,16 @@ async function readOne(frame: HTMLIFrameElement, leading: number | null): Promis
       top,
       left,
       yShift: 0,
+      ...(line.empty
+        ? {
+            empty: {
+              kind: line.empty,
+              secret: line.secret === true,
+              width: (line.room ?? 0) * scale,
+              height: (line.tall ?? line.font) * scale,
+            },
+          }
+        : {}),
     });
   });
   return lines;

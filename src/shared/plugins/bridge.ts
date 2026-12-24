@@ -501,6 +501,13 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
           field: z.union([z.literal(0), z.literal(1), z.literal(2)]),
           /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
           code: z.tuple([z.number().int().nonnegative(), z.string().max(32)]).nullish(),
+          /** Set when the line names an empty text box, by its hint, its name or a tag, instead of holding words. */
+          empty: z.enum(["hint", "name", "tag"]).optional(),
+          /** An empty box that holds a secret: its value is never read, and its hat only takes the cursor. */
+          secret: z.boolean().optional(),
+          /** For an empty box's line, the width its name may fill and the height of its line. */
+          room: z.number().finite().nonnegative().max(100_000).optional(),
+          tall: z.number().finite().nonnegative().max(100_000).optional(),
         }),
       )
       .max(FRAME_HATS_LINES_MAX),
@@ -888,6 +895,8 @@ export type HostMessage =
       seq: number;
       view: { left: number; top: number; right: number; bottom: number };
       leading: number | null;
+      /** What an empty box with no hint shows: its name (the default), a one-letter tag, or nothing. */
+      empty?: "name" | "tag" | "bare";
     }
   /**
    * Set Line height for hats' spacing on the page's lines, or give the page

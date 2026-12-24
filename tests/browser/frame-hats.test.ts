@@ -94,8 +94,14 @@ async function mounted(html = BODY, script = SCRIPT): Promise<Host> {
 
 const view = { left: 0, top: 0, right: 420, bottom: 700 };
 
-async function read(host: Host, seq: number): Promise<Line[]> {
-  host.post({ type: "hats-read", document: host.document(), seq, view });
+async function read(host: Host, seq: number, empty?: "name" | "tag" | "bare"): Promise<Line[]> {
+  host.post({
+    type: "hats-read",
+    document: host.document(),
+    seq,
+    view,
+    ...(empty ? { empty } : {}),
+  });
   await expect
     .poll(() => host.heard.some((m) => m.type === "hats-lines" && m.seq === seq))
     .toBe(true);
@@ -671,4 +677,97 @@ test("a picture that finishes loading after a read sends one move message", asyn
     (document.getElementById("pic") as HTMLElement).dispatchEvent(new Event("load"));
   }, null);
   await expect.poll(moved).toBe(1);
+});
+
+/** Intent (the captain's plan for empty-box hats): a card's empty text box is a line of its own that a hat names, and a secret box is named without its value read. */
+const EMPTY_BOXES = `
+  <input id="named" type="text" placeholder="Search the notes" value="">
+  <input id="plain" type="text" aria-label="Project title" value="">
+  <textarea id="bare"></textarea>
+  <input id="locked" type="password" value="hunter two">
+  <input id="readonly" type="text" readonly value="">`;
+
+type EmptyLine = Line & { empty?: string; secret?: boolean };
+
+test("an empty box is a line of its own: its hint, else its name, and the answer bare leaves a box with none out", async () => {
+  const host = await mounted(EMPTY_BOXES, "");
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const named = lines.filter((line) => line.empty && line.empty !== "tag");
+  expect(named.map((line) => [line.text, line.empty])).toEqual([
+    ["Search the notes", "hint"],
+    ["Project title", "name"],
+  ]);
+  const tags = (await read(host, 2, "tag")) as EmptyLine[];
+  // Under the tag answer the Project title box wears its one-letter tag, never the name.
+  expect(tags.find((line) => line.text === "p" && line.empty === "tag")).toBeDefined();
+  expect(tags.find((line) => line.text === "Project title")).toBeUndefined();
+  const bare = (await read(host, 3, "bare")) as EmptyLine[];
+  expect(bare.filter((line) => line.empty === "name" || line.empty === "tag")).toEqual([]);
+  expect(bare.find((line) => line.empty === "hint")?.text).toBe("Search the notes");
+});
+
+test("a secret box is named but never read, and taking an empty box puts the caret in it", async () => {
+  const host = await mounted(EMPTY_BOXES, "");
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  expect(JSON.stringify(host.heard)).not.toContain("hunter");
+  const secret = lines.find((line) => line.secret);
+  expect(secret?.field).toBe(2);
+  const named = lines.findIndex((line) => line.empty === "hint");
+  await inFrame(() => {
+    const heardFocus: string[] = [];
+    (window as unknown as { log: string[] }).log = heardFocus;
+    document.addEventListener(
+      "focusin",
+      (event) => heardFocus.push(`focusin:${(event.target as HTMLElement).id}`),
+      true,
+    );
+  }, null);
+  expect(await act(host, 1, { act: "take", line: named, from: 0, to: 0, word: "" })).toBe("done");
+  expect(await inFrame(() => (window as unknown as { log: string[] }).log, null)).toContain(
+    "focusin:named",
+  );
+  const at = lines.indexOf(secret as EmptyLine);
+  expect(await act(host, 1, { act: "edit", line: at, from: 0, to: 0, word: "", text: "x" })).toBe(
+    "locked",
+  );
+  expect(
+    await inFrame(() => (document.getElementById("locked") as HTMLInputElement).value, null),
+  ).toBe("hunter two");
+});
+
+test("follow on an empty box's hat puts the caret in the box, as take does", async () => {
+  const host = await mounted(EMPTY_BOXES, "");
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const named = lines.findIndex((line) => line.empty === "hint");
+  await inFrame(() => {
+    const heardFocus: string[] = [];
+    (window as unknown as { log: string[] }).log = heardFocus;
+    document.addEventListener(
+      "focusin",
+      (event) => heardFocus.push(`focusin:${(event.target as HTMLElement).id}`),
+      true,
+    );
+  }, null);
+  expect(await act(host, 1, { act: "follow", line: named, from: 0, to: 0, word: "" })).toBe("done");
+  expect(await inFrame(() => (window as unknown as { log: string[] }).log, null)).toContain(
+    "focusin:named",
+  );
+});
+
+test("a box named by two aria-labelledby ids, one holding the letter s, shows both names", async () => {
+  const host = await mounted(
+    `<span id="first">Street</span><span id="second">address</span><input id="addr" type="text" aria-labelledby="first second" value="">`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  expect(lines.find((line) => line.empty === "name")?.text).toBe("Street address");
+});
+
+test("a disabled empty box wears no hat, as it cannot take the caret", async () => {
+  const host = await mounted(
+    `<input id="off" type="text" placeholder="Not here" disabled value=""><input id="on" type="text" placeholder="Here" value="">`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  expect(lines.filter((line) => line.empty).map((line) => line.text)).toEqual(["Here"]);
 });

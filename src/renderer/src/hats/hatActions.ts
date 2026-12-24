@@ -1,14 +1,15 @@
 import { type HatAction, hatWrites } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { copyText } from "../clipboard";
-import { editMessageBox } from "../design/core/ComposerField";
 import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
 import { markCardWords } from "./cardTake";
 import { pressControlAround } from "./doorPress";
+import { editAnyBox } from "./editBox";
 import { actOnCardLine } from "./frameActs";
 import type { PlacedHat } from "./hatAllocator";
 import { hatReturnFrame } from "./hatsState";
 import { elementAt, pointIn } from "./hatTargets";
+import { boxWriteRule } from "./windowEditor";
 
 /**
  * What a hat action did: a refusal in words, or the mode ends. A copy, and
@@ -20,9 +21,46 @@ export type HatOutcome = { refused: string } | { done: true; later?: Promise<str
 
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
-/** The message boxes (`ComposerField`) are the only text the writing actions edit. */
+/** The message boxes (`ComposerField`) always take the writing actions; any other text box does under the answer `every-box`. */
 export function isMessageBox(field: Field | null): field is HTMLTextAreaElement {
   return field instanceof HTMLTextAreaElement && field.hasAttribute("data-composer-field");
+}
+
+/** Whether a writing action may edit this box now (`boxWriteRule`). */
+function writableBox(field: Field | null): field is Field {
+  return field !== null && boxWriteRule(field) === "yes";
+}
+
+/** Puts the cursor in an empty box by its hat: the box takes focus with its caret at its empty spot. */
+function takeBox(hat: PlacedHat): void {
+  const { field } = hat.line;
+  if (!field) return;
+  field.focus();
+  try {
+    field.setSelectionRange(0, 0);
+  } catch {
+    // An email or number box has no caret to place.
+  }
+}
+
+/**
+ * An empty box's hat names the box itself (docs/hats.md, "Empty boxes"): take,
+ * point and follow put the cursor there, copy has no words to copy, and the
+ * writing actions have nothing to write over.
+ */
+function runOnEmptyBox(action: HatAction, hat: PlacedHat): HatOutcome {
+  const framed = hat.line.inFrame !== null;
+  switch (action) {
+    case "take":
+    case "point":
+    case "follow":
+    case "copy":
+      if (framed) return { done: true, later: actInFrame("caret", hat, 0) };
+      takeBox(hat);
+      return { done: true };
+    default:
+      return { refused: m.hatsEmptyBoxNoWords() };
+  }
 }
 
 function takeWord(hat: PlacedHat): void {
@@ -52,7 +90,7 @@ const FRAME_REFUSALS = {
 
 /** Acts on a word in a card's page, which edits and selects it itself; the window only names the word (`actOnCardLine`). */
 async function actInFrame(
-  act: "take" | "follow" | "edit",
+  act: "take" | "follow" | "edit" | "caret",
   hat: PlacedHat,
   to: number,
   text?: string,
@@ -106,9 +144,11 @@ function stillThere(hat: PlacedHat): boolean {
 
 /**
  * Runs one hat action on a word (docs/hats.md, "What a hat does"). The
- * writing actions work only in a message box that can be edited and refuse in
- * words anywhere else. `returnTo` is the field that had focus before hat mode;
- * `bring` writes into it only when it is a message box.
+ * writing actions work in a text box that can be edited, every one but a
+ * secret box under `hatWrites` `every-box` (the default) or only a message box
+ * under `message-boxes`, and refuse in words anywhere else. `returnTo` is the
+ * field that had focus before hat mode; `bring` writes into it by the same
+ * rule.
  */
 export function runHatAction(
   action: HatAction,
@@ -116,8 +156,9 @@ export function runHatAction(
   returnTo: Field | null,
 ): HatOutcome {
   const { field, inFrame } = hat.line;
+  if (hat.line.empty) return runOnEmptyBox(action, hat);
   if (inFrame) return runInFrame(action, hat, returnTo);
-  if (hatWrites(action) && !isMessageBox(field)) return { refused: m.hatsNotEditable() };
+  if (hatWrites(action) && !writableBox(field)) return { refused: m.hatsNotEditable() };
   if (!stillThere(hat)) return { refused: m.hatsWordMoved() };
   switch (action) {
     case "take":
@@ -135,8 +176,8 @@ export function runHatAction(
       };
     case "bring": {
       if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
-      if (!returnTo?.isConnected || !isMessageBox(returnTo)) return { refused: m.hatsNoTextBox() };
-      return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
+      if (!returnTo?.isConnected || !writableBox(returnTo)) return { refused: m.hatsNoTextBox() };
+      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
     }
     case "follow": {
       const word = elementAt(hat.line, hat.from);
@@ -145,13 +186,13 @@ export function runHatAction(
     }
     case "chuck":
     case "change": {
-      if (!isMessageBox(field)) return { refused: m.hatsNotEditable() };
+      if (!writableBox(field)) return { refused: m.hatsNotEditable() };
       field.focus();
       field.setSelectionRange(
         hat.start,
         action === "chuck" ? chuckEnd(field.value, hat.end) : hat.end,
       );
-      return editMessageBox(field, "") ? { done: true } : { refused: m.hatsNotEditable() };
+      return editAnyBox(field, "") ? { done: true } : { refused: m.hatsNotEditable() };
     }
   }
 }
@@ -177,8 +218,8 @@ function runInFrame(action: HatAction, hat: PlacedHat, returnTo: Field | null): 
       };
     case "bring":
       if (hatReturnFrame()) return { done: true, later: bringIntoFrame(hat.word) };
-      if (!returnTo?.isConnected || !isMessageBox(returnTo)) return { refused: m.hatsNoTextBox() };
-      return editMessageBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
+      if (!returnTo?.isConnected || !writableBox(returnTo)) return { refused: m.hatsNoTextBox() };
+      return editAnyBox(returnTo, hat.word) ? { done: true } : { refused: m.hatsNotEditable() };
     case "follow":
       return { done: true, later: actInFrame("follow", hat, hat.to) };
     case "chuck":

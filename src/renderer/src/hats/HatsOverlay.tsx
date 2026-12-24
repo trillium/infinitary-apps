@@ -42,6 +42,7 @@ import {
   useHats,
 } from "./hatsState";
 import { type HatLine, scanHatLines } from "./hatTargets";
+import { isHatsOwnMutation } from "./ownMutation";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
@@ -81,21 +82,6 @@ const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
   crosshairs: m.hatsShapeCrosshairs,
   eye: m.hatsShapeEye,
 };
-
-/** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
-function isOwn(record: MutationRecord): boolean {
-  const own = (node: Node) =>
-    node instanceof Element &&
-    (node.hasAttribute("data-hats-overlay") || node.hasAttribute("data-hats-mirror"));
-  const inside = (node: Node) =>
-    (node instanceof Element ? node : node.parentElement)?.closest(
-      "[data-hats-overlay], [data-hats-mirror]",
-    ) != null;
-  return (
-    inside(record.target) ||
-    (record.target === document.body && [...record.addedNodes, ...record.removedNodes].every(own))
-  );
-}
 
 /**
  * The one overlay that draws every hat (docs/hats.md). It exists only while
@@ -170,7 +156,7 @@ export function HatsOverlay() {
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const scan = scanHatLines();
+      const scan = scanHatLines(document.body, view.settings.noHintBox);
       try {
         return placeAllHats(
           [...scan.lines, ...framed].sort(
@@ -203,7 +189,9 @@ export function HatsOverlay() {
       // wait reads the draft's words where they end up.
       if (moved) await Promise.resolve();
       if (stopped) return;
-      const pages = hasFramePages() ? readFrameLines(spacing.current?.leading() ?? null) : null;
+      const pages = hasFramePages()
+        ? readFrameLines(spacing.current?.leading() ?? null, view.settings.noHintBox)
+        : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();
       if (!pages) {
@@ -294,7 +282,7 @@ export function HatsOverlay() {
     };
     void measure();
     const observer = new MutationObserver((records) => {
-      if (!records.every(isOwn)) soon();
+      if (!records.every(isHatsOwnMutation)) soon();
     });
     observer.observe(document.body, { subtree: true, childList: true, characterData: true });
     const offMoved = onHatsMoved(soon);
@@ -409,6 +397,27 @@ export function HatsOverlay() {
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
+      {hats.map((hat) => {
+        const empty = hat.line.empty;
+        if (!empty || empty.kind === "hint") return null;
+        return (
+          <span
+            key={`label-${hat.id}`}
+            className="hats-label"
+            data-hats-label={empty.kind}
+            style={{
+              left: hat.line.left,
+              top: hat.line.top,
+              maxWidth: empty.width || undefined,
+              fontSize: hat.line.fontPx,
+              fontFamily: empty.fontFamily,
+              lineHeight: `${empty.height}px`,
+            }}
+          >
+            {hat.line.text}
+          </span>
+        );
+      })}
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
         const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);

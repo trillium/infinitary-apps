@@ -1,3 +1,5 @@
+import type { NoHintBox } from "@shared/hats";
+
 import type { FrameMessage, HostMessage } from "../../../../shared/plugins/bridge";
 
 /** How long the window waits for a page's hat answer; the page is then read as silent. */
@@ -18,6 +20,8 @@ export type HatsSend = (
     : never,
 ) => void;
 type ActAsk = Omit<Extract<HostMessage, { type: "hats-act" }>, "fm" | "type" | "document">;
+
+export type HatsView = { left: number; top: number; right: number; bottom: number };
 
 /**
  * The hat messages' round trips for one frame (docs/hats.md, "Cards and
@@ -63,13 +67,14 @@ export class FrameHatsAsk {
    */
   async read(
     send: HatsSend | undefined,
-    view: { left: number; top: number; right: number; bottom: number },
+    view: HatsView,
     leading: number | null,
+    empty?: NoHintBox,
   ) {
     if (!send) return undefined;
     const seq = this.next();
     const answer = await this.ask(seq, "hats-lines", () =>
-      send({ type: "hats-read", seq, view, leading }),
+      send({ type: "hats-read", seq, view, leading, ...(empty ? { empty } : {}) }),
     );
     if (answer) this.lastRead = seq;
     return answer ? { seq, lines: answer.lines, values: answer.values } : undefined;

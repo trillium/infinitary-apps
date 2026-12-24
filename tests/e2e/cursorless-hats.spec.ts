@@ -13,7 +13,7 @@ import { cardBody } from "./frames";
 import { launchApp } from "./launch";
 import { readInMain } from "./mainProcess";
 import { promptInput } from "./prompt";
-import { showCard } from "./stack";
+import { cardReply, showCard } from "./stack";
 import { MAC_ONLY_TAG } from "./tags";
 import {
   commandSearch,
@@ -124,6 +124,28 @@ async function untilHat(page: Page, word: string, where: "message" | "button"): 
   const hat = await hatOver(page, word, where);
   if (!hat) throw new Error(`no hat over ${word}`);
   return hat;
+}
+
+/** The hat over the empty message box, which names the box itself: its word is empty and it sits on the box's hint. */
+async function hatOnEmptyMessageBox(page: Page): Promise<Found | null> {
+  const found = await page.evaluate(() => {
+    // The card's reply box is a composer field too, so the main message is named by its own name.
+    const box = document
+      .querySelector<HTMLElement>('[name="task-prompt"]')
+      ?.getBoundingClientRect();
+    if (!box) return "";
+    for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
+      if (hat.dataset.hatWord !== "") continue;
+      const at = hat.getBoundingClientRect();
+      if (at.left >= box.left && at.right <= box.right && at.top >= box.top - 12)
+        return hat.dataset.hat ?? "";
+    }
+    return "";
+  });
+  const split = found.lastIndexOf("-");
+  return split < 1
+    ? null
+    : { style: found.slice(0, split), char: found.slice(split + 1), word: "" };
 }
 
 const selected = (page: Page) =>
@@ -265,6 +287,21 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await pressHat(app, hat);
       await expect(page.locator("[data-hats-status]")).toBeHidden();
       await expect.poll(() => selected(page)).toBe("alpha");
+    });
+
+    await test.step("hat mode takes the empty message box by its hat and puts the cursor in it", async () => {
+      await promptInput(page).fill("");
+      // The window puts focus back in the main message when nothing holds it, so the cursor waits in the card's own reply box.
+      await focusOn(cardReply(page).field);
+      await runCommand(app, page, ...TAKE);
+      await expect(page.locator("[data-hats-status]")).toBeVisible();
+      await expect.poll(async () => (await hatOnEmptyMessageBox(page))?.char ?? "").not.toBe("");
+      const hat = await hatOnEmptyMessageBox(page);
+      if (!hat) throw new Error("no hat on the empty message box");
+      await pressHat(app, hat);
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect(promptInput(page)).toBeFocused();
+      await promptInput(page).fill("alpha beta gamma");
     });
 
     await test.step("copy takes a word onto the clipboard and leaves hat mode", async () => {

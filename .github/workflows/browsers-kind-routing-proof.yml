@@ -1,0 +1,16 @@
+name: browsers-kind-routing-proof
+on:
+  push:
+    branches: ["tmp/browsers-kind-routing-proof"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  kind-named:
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').intake || 'ubuntu-24.04' }}
+    steps:
+      - run: echo "kind intake, runner $RUNNER_NAME, event $GITHUB_EVENT_NAME"
+  kind-unset:
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').routingproofnever || 'ubuntu-24.04' }}
+    steps:
+      - run: echo "kind never set, runner $RUNNER_NAME, event $GITHUB_EVENT_NAME"

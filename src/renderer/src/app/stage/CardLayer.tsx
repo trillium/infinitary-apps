@@ -28,6 +28,8 @@ import {
   type MaximizedAt,
   type ReadingAnchor,
   readingAnchor,
+  scrollLead,
+  wordsBox,
 } from "../../cards/cardMaximize";
 import { useCardPresentation } from "../../cards/cardPresentation";
 import { useCardVisualStage } from "../../cards/cardVisual";
@@ -130,6 +132,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
+import { useReadingRoom } from "./readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -783,6 +786,23 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   useLayoutEffect(() => {
     lastShown.current = card && view ? { entry: card, view } : null;
   });
+  // A maximized card's bars leave as it is read down (./readingRoom).
+  const cardsRoom = useShellStore((s) => s.cardsRoom);
+  const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
+  useReadingRoom(shellRef, {
+    on:
+      cardsRoom &&
+      maximized &&
+      card !== undefined &&
+      !card.conversation &&
+      !card.panelCard &&
+      !card.browserTaskId &&
+      !card.crewmateTaskId,
+    card: `${cardId}:${card?.recordView ?? ""}`,
+    ready: shownReady && stage.revealed,
+    hold: finding || actionError !== undefined,
+    settle: presentation.cancelGeometry,
+  });
   // A body that drew before the stage's layout caught up with the window
   // drew at the width it has now: once the layout names the same document,
   // its drawing is current if the shown entry is as wide as when it drew.
@@ -1095,11 +1115,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
       ? {
           body,
           anchor: readingAnchor(
-            {
-              top: body.scrollTop,
-              height: body.clientHeight,
-              scrollHeight: body.scrollHeight,
-            },
+            wordsBox(body.scrollTop, body.clientHeight, body.scrollHeight, scrollLead(body)),
             columnsIn(body),
           ),
         }

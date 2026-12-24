@@ -24,6 +24,7 @@ import {
   buildContentsValue,
   cardBackValue,
   cardViewValue,
+  cardsRoomValue,
   chatBesideValue,
   choiceLeavesAtOnceValue,
   computerLinksValue,
@@ -174,6 +175,20 @@ export const appearanceLines = {
     toRequest: (v, current) => [{ ...(current as Appearance), sideBySideViews: v.on }],
     readValue: sideBySideValue,
     done: (v) => `side-by-side views ${v.on ? "on" : "off"}`,
+  },
+  "cards-room": {
+    fields: ["cardsRoom"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Give a maximized card more room, when asked: on (the default) lets the top bar, the card's top row, its fact strip and the page arrows step aside as the person scrolls down a maximized card, and bring them back as they scroll up; off keeps them in sight. It changes only how this window lays the card out, never any card.",
+    toRequest: (v, current) => [{ ...(current as Appearance), cardsRoom: v.on }],
+    readValue: cardsRoomValue,
+    // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
+    done: (v) => `more room for cards ${v.on ? "on" : "off"}`,
   },
   "chat-beside": {
     fields: ["chatBesideWideCards"],

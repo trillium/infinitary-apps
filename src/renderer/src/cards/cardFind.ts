@@ -1,6 +1,7 @@
 import { type FindSpan, findMatches } from "@shared/cardFind";
 import { useEffect, useLayoutEffect } from "react";
 import { create } from "zustand";
+import { bringBarsBack } from "../app/stage/readingRoom";
 import { CARD_MENU_TRIGGER } from "../design/cards/CardMenu";
 import { focusWithRing } from "../design/focus";
 import { FRAME_COLLECT_TIMEOUT_MS, onFrameHostUpdate } from "../plugins/frames/frameController";
@@ -501,6 +502,8 @@ export function refindCard(): void {
  * otherwise focus goes back to what had it before.
  */
 export function openCardFind(byMenu: boolean): void {
+  // The field stands in the card's head, which the bars may have taken with them.
+  bringBarsBack();
   const state = useCardFind.getState();
   if (!state.open) {
     const active = document.activeElement;

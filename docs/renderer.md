@@ -824,6 +824,20 @@ and the conversation's and the Crewmate tab's maps with the rows they do not dra
 over a seeded Full card,
 the conversation and a task's Crewmate tab in the real window.
 `tests/browser/fork_card-mini-map-risk.test.tsx` holds the map under a risk chart's foot, at the card's width and maximized, with every name pressable, over a seeded Full card with a declared risk.
+## More room for cards
+
+With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.
+`stage/readingRoom.ts` owns the rule and its styles (`readingRoom.css`); `CardLayer.tsx` only says when it applies.
+`ResponseCard`'s `titleScrolls` draws the title and the lines under it as the first block inside `[data-card-body]` (`data-card-scroll-lead`), and `PastCardColumn` does the same with its title; a task record's title is in its head, which steps aside whole.
+`readRoom` follows the iPhone's rule (`PhoneBarsRecede`): 24 px one way, and a reading whose scroller, height or range differs only restarts the count.
+Counting starts two frames after the shown card has drawn, so a restored reading place hides nothing.
+The bars leave by the `data-card-bars-away` attribute on the document's root: the card layer's top and cap change in the style sheet, the presentation shell lays the card out at once (`cancelGeometry`), and the body takes the rise of its top edge back as a spacer above its words (`data-card-bars-filler`), so `scrollTop` is never written.
+A spare window's height of room is held under the words while the card grows, so the browser never clamps the reader's place.
+`bringBarsBack` returns every bar before a command that needs a hidden part, and a focused control in a part that would leave keeps them up.
+Page up steps by the body's height with the bars back (`pagedHeight`), so the returning bars cover no unread line.
+Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
+On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
+`tests/browser/card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/readingRoom.test.ts` its readings.
 
 ## Whole-window size (FI3-489)
 

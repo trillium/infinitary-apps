@@ -164,6 +164,7 @@ export function RecordPaneChrome({
     <>
       <div
         data-record-title=""
+        data-card-bars=""
         data-task-fact="task"
         style={{
           padding: "8px 20px 0",
@@ -176,13 +177,18 @@ export function RecordPaneChrome({
       >
         {title}
       </div>
-      {tabs && <div style={{ marginTop: "var(--space-2)", flexShrink: 0 }}>{tabs}</div>}
+      {tabs && (
+        <div data-card-bars="" style={{ marginTop: "var(--space-2)", flexShrink: 0 }}>
+          {tabs}
+        </div>
+      )}
     </>
   );
   return (
     <>
       <div
         data-record-chrome=""
+        data-card-bars=""
         style={{
           display: "flex",
           // The corner keeps the top right; the line beside it lines its
@@ -319,6 +325,7 @@ export function RecordPaneChrome({
           {/* The trailing space, not the selected underline, meets the top row
               when only a sliver of the heading fits above the session floor. */}
           <div
+            data-card-bars=""
             style={{
               order: 2,
               flexShrink: 0,

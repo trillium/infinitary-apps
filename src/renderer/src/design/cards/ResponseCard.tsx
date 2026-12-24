@@ -184,6 +184,13 @@ export type ResponseCardProps = {
    */
   unsafeData?: boolean;
   /**
+  /**
+   * The title and the lines under it stand at the top of the body and scroll
+   * off with its words, as on a maximized card with More room for cards on
+   * (docs/renderer.md, "More room for cards").
+   */
+  titleScrolls?: boolean;
+  /**
    * Host chrome right above the body: the row for the card's camera and
    * microphone (../voice/CaptureControls).
    */
@@ -298,6 +305,12 @@ const HEAD_GAP = 10;
  * line's own (one mono space) to the head's, at its end, so a chip that
  * moves under the key starts at the line's edge.
  */
+export const SCROLL_LEAD: React.CSSProperties = {
+  margin: "0 -20px",
+  paddingBottom: 12,
+  lineHeight: "normal",
+};
+
 const beforeChip: React.CSSProperties = { marginInlineEnd: `calc(${HEAD_GAP}px - 1ch)` };
 
 export function ResponseCard({
@@ -335,6 +348,7 @@ export function ResponseCard({
   revised,
   asked,
   unsafeData,
+  titleScrolls = false,
   capture,
   footer,
   bare = false,
@@ -354,6 +368,82 @@ export function ResponseCard({
   const middleRef = useRef<HTMLDivElement>(null);
   useScrolledUnder(middleRef);
   const miniMap = useCardMiniMap(bodyRef, bare);
+  const titleLines = (
+    <>
+      {!bare && !chrome && title && (
+        <div
+          data-card-title=""
+          style={{
+            order: 5,
+            position: aside ? "relative" : undefined,
+            padding: `10px ${asideRoom} 0 20px`,
+            flexShrink: 0,
+            fontSize: "var(--text-lg)",
+            fontWeight: 500,
+            letterSpacing: "var(--tracking-display)",
+            color: "var(--fg-1)",
+            lineHeight: "var(--leading-tight)",
+          }}
+        >
+          {/* The title's own words keep an element of their own beside the chrome. */}
+          {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
+          {aside && (
+            <div
+              ref={aside.ref}
+              data-card-aside=""
+              style={{ position: "absolute", top: 10, right: 20, zIndex: 1 }}
+            >
+              {aside.node}
+            </div>
+          )}
+        </div>
+      )}
+      {!bare && !chrome && revised && (
+        <div
+          data-card-revised=""
+          style={{
+            order: 4,
+            padding: `var(--space-1) ${asideRoom} 0 20px`,
+            flexShrink: 0,
+            fontFamily: "var(--font-mono)",
+            fontSize: "var(--text-xs)",
+            color: "var(--fg-3)",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {revised}
+        </div>
+      )}
+      {!bare && !chrome && asked && (
+        <div
+          data-card-asked-row=""
+          style={{
+            order: 3,
+            padding: `var(--space-2) ${asideRoom} 0 20px`,
+            flexShrink: 0,
+          }}
+        >
+          {asked}
+        </div>
+      )}
+      {!bare && !chrome && unsafeData && (
+        <div
+          data-card-unsafe-data=""
+          style={{
+            order: 2,
+            padding: `var(--space-2) ${asideRoom} 0 20px`,
+            flexShrink: 0,
+            fontSize: "var(--text-xs)",
+            color: "var(--fg-3)",
+          }}
+        >
+          {m.cardReaderUnsafeData()}
+        </div>
+      )}
+    </>
+  );
   return (
     <section
       data-response-card=""
@@ -635,78 +725,7 @@ export function ResponseCard({
           scrollbarWidth: "none",
         }}
       >
-        {!bare && !chrome && title && (
-          <div
-            data-card-title=""
-            style={{
-              order: 5,
-              position: aside ? "relative" : undefined,
-              padding: `10px ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontSize: "var(--text-lg)",
-              fontWeight: 500,
-              letterSpacing: "var(--tracking-display)",
-              color: "var(--fg-1)",
-              lineHeight: "var(--leading-tight)",
-            }}
-          >
-            {/* The title's own words keep an element of their own beside the chrome. */}
-            {aside ? <span>{titleWords ?? title}</span> : (titleWords ?? title)}
-            {aside && (
-              <div
-                ref={aside.ref}
-                data-card-aside=""
-                style={{ position: "absolute", top: 10, right: 20, zIndex: 1 }}
-              >
-                {aside.node}
-              </div>
-            )}
-          </div>
-        )}
-        {!bare && !chrome && revised && (
-          <div
-            data-card-revised=""
-            style={{
-              order: 4,
-              padding: `var(--space-1) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontFamily: "var(--font-mono)",
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-            }}
-          >
-            {revised}
-          </div>
-        )}
-        {!bare && !chrome && asked && (
-          <div
-            data-card-asked-row=""
-            style={{
-              order: 3,
-              padding: `var(--space-2) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-            }}
-          >
-            {asked}
-          </div>
-        )}
-        {!bare && !chrome && unsafeData && (
-          <div
-            data-card-unsafe-data=""
-            style={{
-              order: 2,
-              padding: `var(--space-2) ${asideRoom} 0 20px`,
-              flexShrink: 0,
-              fontSize: "var(--text-xs)",
-              color: "var(--fg-3)",
-            }}
-          >
-            {m.cardReaderUnsafeData()}
-          </div>
-        )}
+        {!titleScrolls && titleLines}
         {!bare && capture && (
           <div style={{ order: 1, padding: `var(--space-3) ${asideRoom} 0 20px`, flexShrink: 0 }}>
             {capture}
@@ -727,7 +746,8 @@ export function ResponseCard({
             minHeight: 0,
             // The air above the body sits outside its scroller, so a scrolled
             // line stops under the line above it instead of flush against it.
-            marginTop: 12,
+            // Scrolling lines bring their own, under them.
+            marginTop: titleScrolls ? 0 : 12,
             // Keep the frame's width independent of overflow: a scrollbar that
             // takes width shrinks fluid content, whose height report can remove
             // that same scrollbar and start an endless resize feedback loop.
@@ -748,6 +768,12 @@ export function ResponseCard({
             ...miniMap.bodyStyle,
           }}
         >
+          {titleScrolls && !bare && !chrome && (
+            // The body's own inline padding is taken back, so each line keeps its place.
+            <div data-card-scroll-lead="" style={SCROLL_LEAD}>
+              {titleLines}
+            </div>
+          )}
           {children}
         </div>
       </div>

@@ -267,6 +267,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "ambient-away": { unreadable: "later" },
   "crew-grouping": { unreadable: "later" },
   "side-by-side-views": { unreadable: "later" },
+  "cards-room": { unreadable: "later" },
   "new-opens-cards": { unreadable: "later" },
   "chat-beside": { unreadable: "later" },
   "choice-leaves-at-once": { unreadable: "later" },

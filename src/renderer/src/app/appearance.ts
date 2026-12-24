@@ -72,6 +72,8 @@ export type AppearanceSlice = {
   cardView: CardView;
   /** Whether a wide window shows the views side by side as columns (docs/renderer.md, "Side-by-side views"). */
   sideBySideViews: boolean;
+  /** Whether a maximized card gives its bars' room to the words (docs/renderer.md, "More room for cards"). */
+  cardsRoom: boolean;
   /**
    * Whether "N new" beside the count of cards, under the conversation and the
    * resting list, opens the first new card and then the next (docs/renderer.md,
@@ -206,6 +208,7 @@ export type AppearanceSlice = {
   setCrewGrouping: (grouping: CrewGrouping) => void;
   setCardView: (view: CardView) => void;
   setSideBySideViews: (on: boolean) => void;
+  setCardsRoom: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChatBesideWideCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
@@ -260,6 +263,7 @@ function lookOf(s: ShellState, appearance: Appearance, stackOnly: boolean): Part
     // disk, never from these, so the overlay leaves the window's look as it is.
     cardView: overlay || stackOnly ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
+    cardsRoom: appearance.cardsRoom ?? true,
     newOpensCards: appearance.newOpensCards ?? true,
     chatBesideWideCards: appearance.chatBesideWideCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
@@ -412,6 +416,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         crewGrouping: s.crewGrouping,
         cardView: s.cardView,
         sideBySideViews: s.sideBySideViews,
+        cardsRoom: s.cardsRoom,
         newOpensCards: s.newOpensCards,
         chatBesideWideCards: s.chatBesideWideCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
@@ -465,6 +470,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     crewGrouping: "computer",
     cardView: "stack",
     sideBySideViews: true,
+    cardsRoom: true,
     newOpensCards: true,
     chatBesideWideCards: true,
     choiceLeavesAtOnce: true,
@@ -579,6 +585,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
+    },
+    setCardsRoom: (cardsRoom) => {
+      set({ cardsRoom });
+      saveAppearance("cardsRoom", { cardsRoom });
     },
     setChatBesideWideCards: (chatBesideWideCards) => {
       set({ chatBesideWideCards });

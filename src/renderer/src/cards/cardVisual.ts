@@ -1,6 +1,7 @@
 import { boundCommand, type KeyPress, keysOf, type MoveKey } from "@shared/keyboard";
 import { useEffect } from "react";
 import { create } from "zustand";
+import { pagedHeight } from "../app/stage/readingRoom";
 import { installedBindings, installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
 import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";
@@ -467,7 +468,7 @@ function scrollBodyAndCarry(
   if (!body) return false;
   const top = readingScrollTop(key, shift, {
     top: body.scrollTop,
-    height: body.clientHeight,
+    height: pagedHeight(body, key, shift),
     scrollHeight: body.scrollHeight,
   });
   if (top === null) return false;

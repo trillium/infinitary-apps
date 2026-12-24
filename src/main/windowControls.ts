@@ -26,6 +26,10 @@ export function controlWindow(win: BrowserWindow, control: WindowControl): Windo
     // is in front, as the browser is when a sign-in finishes there.
     if (hostPlatform() === "darwin") app.focus({ steal: true });
     win.focus();
+  } else if (control === "hide-buttons" || control === "show-buttons") {
+    // Full screen keeps the buttons in the menu bar's row, clear of any card.
+    if (hostPlatform() === "darwin" && !win.isFullScreen())
+      win.setWindowButtonVisibility(control === "show-buttons");
   } else if (control === "minimize") win.minimize();
   else if (control === "maximize") {
     if (win.isMaximized()) win.unmaximize();

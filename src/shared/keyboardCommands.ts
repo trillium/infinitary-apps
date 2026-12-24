@@ -673,6 +673,33 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsMaximizeWords());
     },
   },
+  // More room for cards (docs/renderer.md): the setting by name, as `hats.line-height` is, and the bars by hand.
+  "cards.room": {
+    get label() {
+      return m.commandCardsRoom();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsRoomWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "cards.bars": {
+    get label() {
+      return m.commandCardsBars();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsBarsWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
   // Share in the card's menu (docs/card-links.md, "The Share panel"): opens the shown card's Share panel. INF-15064
   // gives it ⇧⌘S once Share moved into the ⋯ menu, a key no other command, preset or system key holds.
   "cards.share": {

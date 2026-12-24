@@ -117,6 +117,7 @@ import {
   viewBeside,
 } from "./stack";
 import { focusedColumn } from "./stage/columnFocus";
+import { bringBarsBack, toggleBars } from "./stage/readingRoom";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
 import {
@@ -379,6 +380,8 @@ function toShownPart(
   const s = useShellStore.getState();
   const entryId = shownEntry(s)?.id;
   if (!entryId) return;
+  // Every place but the body may sit in a row the bars took with them.
+  if (find !== cardBody) bringBarsBack();
   const returningToReply = beforeReply !== undefined && s.view !== "home";
   const press = pressesSoFar();
   if (s.view !== "home") s.setView("home");
@@ -602,8 +605,19 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.decline": (via) =>
     toShownPart(declineButton, (button) => pressForCommand(button, "cards.decline", via)),
   "cards.maximize": () => onShownCard((stage) => stage.toggleSize()),
-  "cards.share": () => shareShownCard(),
-  "cards.link-input": () => showShownCardLinkInput(),
+  "cards.room": () => {
+    const s = useShellStore.getState();
+    s.setCardsRoom(!s.cardsRoom);
+  },
+  "cards.bars": () => toggleBars(),
+  "cards.share": () => {
+    bringBarsBack();
+    shareShownCard();
+  },
+  "cards.link-input": () => {
+    bringBarsBack();
+    showShownCardLinkInput();
+  },
   "cards.find": () => openCardFind(false),
   "cards.find-next": () => stepCardFind(1),
   "cards.find-previous": () => stepCardFind(-1),
@@ -638,6 +652,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     toShownPart(cardBody, (body) => askQuestionStep(body, 1, true)),
   // The picture viewer's own Point at while it is open, a Browser tab's over its page, else the card's.
   "cards.point-at": () => {
+    bringBarsBack();
     const viewer = viewerPointAt();
     if (viewer) viewer.click();
     else

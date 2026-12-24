@@ -672,3 +672,69 @@ test("a picture that finishes loading after a read sends one move message", asyn
   }, null);
   await expect.poll(moved).toBe(1);
 });
+
+/** Intent (FORK-1423): in a one-line text box of a card scrolled sideways, each hat sits over the word it names, and flash and highlight follow. Where a word really is comes from Chromium's own caret lookup, never from the copy the page measures in. */
+for (const [name, dir, scrolled] of [
+  ["part way", "ltr", 200],
+  ["to its end", "ltr", 10_000],
+  ["part way, in a box written from right to left", "rtl", -200],
+] as const)
+  test(`the words of a one-line box scrolled ${name} are the ones that show, and are placed and measured where they show`, async () => {
+    const words =
+      "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima mike november oscar papa";
+    // The padding hides about three characters on each side: Chromium cuts the words off at it.
+    const host = await mounted(
+      `<input id="box" type="text" dir="${dir}" style="font:16px monospace;width:224px;box-sizing:border-box;border:1px solid;padding:4px 32px" value="${words}">`,
+      "",
+    );
+    /** The place in the box's text that Chromium puts a caret for a click at each `x`. */
+    const carets = (at: number[]) =>
+      inFrame((all) => {
+        const box = document.getElementById("box") as HTMLInputElement;
+        const edge = box.getBoundingClientRect();
+        return all.map((x) => {
+          const found = document.caretPositionFromPoint(x, edge.top + edge.height / 2);
+          return found?.offsetNode === box ? found.offset : -1;
+        });
+      }, at);
+    const sight = await inFrame((to) => {
+      const box = document.getElementById("box") as HTMLInputElement;
+      box.scrollLeft = to;
+      const edge = box.getBoundingClientRect();
+      return { scrolled: box.scrollLeft, left: edge.left + 33, right: edge.right - 33 };
+    }, scrolled);
+    expect(Math.abs(sight.scrolled)).toBeGreaterThan(100);
+
+    const [line, ...more] = await read(host, 1);
+    expect(more).toEqual([]);
+    if (!line) throw new Error("the box was not read");
+    const ends = (await carets([sight.left + 1, sight.right - 1])).sort((a, b) => a - b);
+    expect(Math.abs(line.from - (ends[0] ?? Number.NaN))).toBeLessThanOrEqual(1);
+    expect(Math.abs(line.to - (ends[1] ?? Number.NaN))).toBeLessThanOrEqual(1);
+
+    // One hat over each character that shows, then the first whole word that shows, then the whole line.
+    const shown = Array.from({ length: line.to - line.from }, (_, n) => line.from + n);
+    const start = words.indexOf(" ", line.from) + 1;
+    const end = words.indexOf(" ", start);
+    host.heard.length = 0;
+    host.post({
+      type: "hats-place",
+      document: host.document(),
+      seq: 1,
+      at: [...shown.map((at) => [0, at]), [0, start, end], [0, 0, words.length]],
+    });
+    await expect.poll(() => host.heard.some((m) => m.type === "hats-placed")).toBe(true);
+    const placed = host.heard.find((m) => m.type === "hats-placed");
+    const points = placed?.points as [number, number][];
+    // A little before a character's middle, a caret goes before that character.
+    expect(await carets(points.slice(0, shown.length).map(([x]) => x - 2))).toEqual(shown);
+    const boxes = placed?.boxes as number[][][];
+    const [word] = boxes[shown.length] ?? [];
+    const [whole] = boxes[shown.length + 1] ?? [];
+    const [left = Number.NaN, , width = Number.NaN] = word ?? [];
+    expect(await carets([left + 2, left + width - 2])).toEqual([start, end]);
+    // Chromium rounds how far a box scrolls up to a whole pixel, so at its end the line may stop just short of the edge.
+    const [from = Number.NaN, , span = Number.NaN] = whole ?? [];
+    expect(Math.abs(from - sight.left)).toBeLessThan(1);
+    expect(Math.abs(from + span - sight.right)).toBeLessThan(1);
+  });

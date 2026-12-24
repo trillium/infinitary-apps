@@ -536,9 +536,7 @@ export function placeAllHats(
     range.setStart(point.node, point.offset);
     range.setEnd(point.node, point.offset + 1);
     const rect = range.getBoundingClientRect();
-    placed.push(
-      placedHat(hat, line, rect.left + rect.width / 2, rect.top + line.yShift, line.fontPx),
-    );
+    placed.push(placedHat(hat, line, rect.left + rect.width / 2, rect.top, line.fontPx));
   }
   return { placed, framed };
 }

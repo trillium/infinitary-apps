@@ -106,7 +106,6 @@ async function readOne(frame: HTMLIFrameElement, leading: number | null): Promis
       shown: { from: line.from, to: line.to },
       top,
       left,
-      yShift: 0,
     });
   });
   return lines;

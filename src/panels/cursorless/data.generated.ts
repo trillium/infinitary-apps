@@ -59,6 +59,16 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
+          "id": "showQuickFix",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "quick fix <target>",
+              "description": "Open the card's actions"
+            }
+          ]
+        },
+        {
           "id": "scrollToTop",
           "type": "action",
           "variations": [
@@ -89,6 +99,26 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
+          "id": "foldRegion",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "fold <target>",
+              "description": "Close its section or thread"
+            }
+          ]
+        },
+        {
+          "id": "unfoldRegion",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "unfold <target>",
+              "description": "Open its section or thread"
+            }
+          ]
+        },
+        {
           "id": "experimental.setInstanceReference",
           "type": "action",
           "variations": [
@@ -99,12 +129,72 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           ]
         },
         {
+          "id": "toggleLineComment",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "comment <target>",
+              "description": "Annotate it"
+            }
+          ]
+        },
+        {
+          "id": "revealDefinition",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "define <target>",
+              "description": "Open its task"
+            }
+          ]
+        },
+        {
+          "id": "revealTypeDefinition",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "type deaf <target>",
+              "description": "Show only its project's tasks"
+            }
+          ]
+        },
+        {
+          "id": "showReferences",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "reference <target>",
+              "description": "Point at its part in your next reply"
+            }
+          ]
+        },
+        {
+          "id": "showHover",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "hover <target>",
+              "description": "Show its label or full words"
+            }
+          ]
+        },
+        {
           "id": "findInDocument",
           "type": "action",
           "variations": [
             {
               "spokenForm": "scout <target>",
               "description": "Find in document"
+            }
+          ]
+        },
+        {
+          "id": "findInWorkspace",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "scout all <target>",
+              "description": "Find the words in the Tasks panel"
             }
           ]
         },
@@ -124,7 +214,17 @@ export const CHEATSHEET_DATA: CheatsheetData = {
           "variations": [
             {
               "spokenForm": "follow split <target>",
-              "description": "Press link or button"
+              "description": "Show its task's Browser tab beside the card"
+            }
+          ]
+        },
+        {
+          "id": "showDebugHover",
+          "type": "action",
+          "variations": [
+            {
+              "spokenForm": "inspect <target>",
+              "description": "Show the crewmate's work behind it"
             }
           ]
         },
@@ -990,9 +1090,9 @@ export const CHEATSHEET_DATA: CheatsheetData = {
     }
   ],
   "working": {
-    "any": 14,
+    "any": 24,
     "box": 25,
-    "refused": 23
+    "refused": 13
   },
   "colors": [
     {

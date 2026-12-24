@@ -1,7 +1,7 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c`
+- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts`
 
@@ -34,5 +34,7 @@ Upstream's message box scrolls its caret into view after an edit of its own (src
 A take, pre or post on the read-only words of the shown card's body starts the card's own visual mode or cursor, behind Settings → Keyboard → Cursorless uses the card cursor (on by default, English-only words, the `cursorless-card-cursor` row): `src/renderer/src/hats/cardTake.ts`, `armCardTake` in `src/renderer/src/cards/cardVisual.ts` and `hatsMark` in `src/shared/plugins/frameHatsScript.ts`. Upstream's `cardVisual.ts` carries the one hook, `armCardTake`; keep it at the merge, and repin the bridge hash and regenerate the phone hosts. `hatsMark` calls the private names of upstream's `frameVisualScript.ts` (`visualWords`, `visualIndex`, `visualHas`, `cursorDraw`, `visualDraw`, `visual`, `annotation`, `paintAnnotations`), which an upstream rename breaks only at run time, so check them at each merge.
 
 Hats rank from the text box that holds focus while it shows text, as Cursorless ranks from the editor with focus, so the words being typed keep their hats when a panel's words get hats a moment later (`tests/browser/hats-focused-box.test.ts`).
+
+Cursorless's actions also run Infinitary's: follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run window commands on the card or task under the hat, comment opens Annotate with the caret in the note box (refused in words where Annotate cannot reach), every action has a command id (`src/shared/uiActions.ts`, checked against the contract by `uiActions.test.ts`), and refusals show in the hat status line (`docs/talon-door.md`, `docs/hats.md`).
 
 In a one-line text box scrolled sideways, the window's or a card's, each hat, flash and highlight sits on the word it names, since the hidden copy that measures a box's words is placed as the box is scrolled (`tests/browser/hats-sideways-box.test.ts`).

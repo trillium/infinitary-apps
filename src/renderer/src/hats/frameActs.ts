@@ -15,37 +15,38 @@ function beside(text: string, at: number): string {
  * control around them, replace them, or with no characters between, put a text
  * box's caret there or insert there. A page that answers no more, or one read
  * since, is "moved". The frame gets the window's focus first, since a page's
- * own focus and selection calls are refused while focus is elsewhere; a scroll
+ * own focus and selection calls are refused while focus is elsewhere; a scroll or a fold
  * needs none and leaves focus where it is.
  */
 export async function actOnCardLine(
   line: HatLine,
   ask: {
-    act: "take" | "follow" | "edit" | "scroll" | "caret";
+    act: "take" | "follow" | "edit" | "scroll" | "caret" | "fold";
     from: number;
     to: number;
     text?: string;
     block?: "start" | "center" | "end";
-    /** A take of one block of code that runs on to this later line of the same read, as far as `to` of it. */
+    /** `fold` opens or closes the section around the word; absent, it toggles. */
+    open?: boolean;
+    /** A take that runs on to character `to` of a later line of the same read. */
     end?: { line: HatLine; to: number };
   },
 ): Promise<CardActResult> {
   const where = line.inFrame;
   const controller = where ? controllerOf(where.frame) : null;
   if (!where || !controller) return "moved";
-  if (ask.act !== "scroll") focusFrame(where.frame);
+  if (ask.act !== "scroll" && ask.act !== "fold") focusFrame(where.frame);
   const { end, ...rest } = ask;
+  const endsIn = end?.line.inFrame;
+  // A span ends on a line of the page read it started on, or the page cannot tell where it runs.
+  if (end && (endsIn?.frame !== where.frame || endsIn.seq !== where.seq)) return "moved";
   const result = await controller.hatsAct({
     seq: where.seq,
     line: where.index,
     word: ask.from === ask.to ? beside(line.text, ask.from) : line.text.slice(ask.from, ask.to),
     ...rest,
-    ...(end?.line.inFrame
-      ? {
-          lineEnd: end.line.inFrame.index,
-          endTo: end.to,
-          endWord: end.line.text.slice(0, end.to),
-        }
+    ...(end && endsIn
+      ? { lineEnd: endsIn.index, endTo: end.to, endWord: end.line.text.slice(0, end.to) }
       : {}),
   });
   return result ?? "moved";

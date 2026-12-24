@@ -1,4 +1,6 @@
+import * as m from "@shared/i18n/messages.generated";
 import { URI } from "vscode-uri";
+import { projectFocus } from "../app/projectFocus";
 import { InMemoryTextDocument } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextDocument";
 import { InMemoryTextLine } from "../cursorless/lib-common/ide/inMemoryTextEditor/InMemoryTextLine";
 import {
@@ -27,6 +29,15 @@ import { NOT_IN_WINDOW, ONE_SELECTION_WORDS, refusalOf } from "./cursorlessSuppo
 import { pressControlAround } from "./doorPress";
 import { actOnCardLine, type CardActResult, type CardBoxes, measureCardLine } from "./frameActs";
 import {
+  annotateFrame,
+  foldAtTarget,
+  hoverAtTarget,
+  projectOfTarget,
+  referenceAtTarget,
+  runOnTarget,
+} from "./hatActionMap";
+import { type HatTarget, hatTarget } from "./hatTarget";
+import {
   edgeIn,
   elementAt,
   fieldSight,
@@ -38,22 +49,13 @@ import {
 } from "./hatTargets";
 
 export { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const CURSOR_NAMED_ANOTHER_WAY = NOT_IN_WINDOW("Naming the cursor that way");
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NOTHING_TO_FOLLOW = "There is no link or button there to follow";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NOT_AVAILABLE = "That button cannot be pressed right now";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const READ_ONLY_WORDS =
-  "That text is read-only; only the message boxes and the text boxes of cards can be edited";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const MOVED_WORDS = "That text moved before the command ran; say it again";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const CARD_PAGE_WORDS =
-  "That selection runs over more than one line of a card's own page, which a Talon command cannot select";
-// i18n-exempt: the answer of a Talon command, read where Talon prints it
-export const NO_CARET_WORDS = "A card's read-only words have no caret to put there";
+export const CURSOR_NAMED_ANOTHER_WAY = () => NOT_IN_WINDOW(m.hatsWhatCursor());
+export const NOTHING_TO_FOLLOW = () => m.hatsAnswerNothingToFollow();
+export const NOT_AVAILABLE = () => m.hatsAnswerNotAvailable();
+export const READ_ONLY_WORDS = () => m.hatsAnswerReadOnly();
+export const MOVED_WORDS = () => m.hatsAnswerMoved();
+export const CARD_PAGE_WORDS = () => m.hatsAnswerCardPage();
+export const NO_CARET_WORDS = () => m.hatsAnswerNoCaret();
 
 /** The card frames a Talon edit of the running command changed, which a focusing selection then returns focus to (the page restores the caret). */
 const cardsEdited = new Set<HTMLIFrameElement>();
@@ -183,7 +185,26 @@ export function editsOfCommand(): readonly EditLogEntry[] {
   return editLog;
 }
 
+/**
+ * The range the engine last selected as a command's target, until the command
+ * ends: a custom word's id reads it, since a card's page keeps its own
+ * selection and the window's selections never show it (`executeCommand`).
+ */
+let targeted: { editor: object; range: Range } | null = null;
+
+/** The target the engine selected on `editor` in the running command, if it did. */
+export function targetedOn(editor: object): Range | undefined {
+  return targeted?.editor === editor ? targeted.range : undefined;
+}
+
+/** The window or message-box editor the engine selected the running command's target on, if it did. */
+export function targetedEditor(): WindowEditor | BoxEditor | undefined {
+  const editor = targeted?.editor;
+  return editor instanceof WindowEditor || editor instanceof BoxEditor ? editor : undefined;
+}
+
 export function beginCommand(action: string | null = null): void {
+  targeted = null;
   editLog = [];
   cardsEdited.clear();
   commandStart = document.activeElement;
@@ -365,7 +386,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
         start = held.text.length - held.text.trimStart().length;
         end = start + 1;
       }
-      if (!held.text.slice(start, end).trim()) throw new Error(NOTHING_TO_FOLLOW);
+      if (!held.text.slice(start, end).trim()) throw new Error(NOTHING_TO_FOLLOW());
     }
     const result = await actOnCardLine(held, {
       act,
@@ -397,9 +418,9 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   /** Throws the refusal a page's answer other than done stands for. */
   protected refuseCardMark(result: CardActResult): void {
-    if (result === "moved") throw new Error(MOVED_WORDS);
-    if (result === "none") throw new Error(NOTHING_TO_FOLLOW);
-    if (result === "locked") throw new Error(READ_ONLY_WORDS);
+    if (result === "moved") throw new Error(MOVED_WORDS());
+    if (result === "none") throw new Error(NOTHING_TO_FOLLOW());
+    if (result === "locked") throw new Error(READ_ONLY_WORDS());
   }
 
   /** Whether the text a line named is no longer what the window shows there. */
@@ -433,42 +454,130 @@ abstract class WindowEditorBase implements EditableTextEditor {
 
   /** Copying joins every target through the IDE's clipboard (`windowIde.ts`), so this editor is never asked to. */
   async clipboardCopy(): Promise<void> {
-    throw new Error(NOT_IN_WINDOW("Copying through the editor"));
+    throw new Error(NOT_IN_WINDOW(m.hatsWhatCopy()));
   }
 
   async clipboardPaste(): Promise<void> {
-    throw new Error(NOT_IN_WINDOW("Pasting through the editor"));
+    throw new Error(NOT_IN_WINDOW(m.hatsWhatPaste()));
   }
 
-  async openLink(range: Range): Promise<void> {
+  /** What the command acts on, from the place its target sits in: the range given, else the one the engine selected, else the window's own selection. */
+  hatTarget(range?: Range): HatTarget {
+    const at = range ?? targetedOn(this) ?? (this.selections[0] as Range | undefined);
+    const line = at?.start.line ?? 0;
+    const held = this.cardLine(line);
+    const element = held?.inFrame?.frame ?? this.elementOf(line, at?.start.character);
+    const text = this.document.lineAt(line).text;
+    const single = at && !at.isEmpty && at.isSingleLine;
+    const from = at?.start.character ?? 0;
+    return hatTarget({
+      element: element ?? null,
+      line: text,
+      selected: single ? text.slice(from, at.end.character) : "",
+      at: held?.inFrame
+        ? { line: held, from, to: single ? at.end.character : Math.min(from + 1, text.length) }
+        : null,
+    });
+  }
+
+  async openLink(range: Range, options?: { openAside: boolean }): Promise<void> {
+    // Follow split shows the task's Browser tab beside the card, which a link opens in.
+    if (options?.openAside) return runOnTarget("cards.show-browser", this.hatTarget(range));
     if (
       await this.onCardPage(range.start.line, range.start.character, range.end.character, "follow")
     )
       return;
-    if (this.moved(range.start.line)) throw new Error(MOVED_WORDS);
+    if (this.moved(range.start.line)) throw new Error(MOVED_WORDS());
     const element = this.elementOf(range.start.line, range.start.character);
     const outcome = element ? pressControlAround(element) : "none";
-    if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW);
-    if (outcome === "unavailable") throw new Error(NOT_AVAILABLE);
+    if (outcome === "none") throw new Error(NOTHING_TO_FOLLOW());
+    if (outcome === "unavailable") throw new Error(NOT_AVAILABLE());
   }
 
-  editNewNotebookCellAbove = this.unsupported("Notebook cells");
-  editNewNotebookCellBelow = this.unsupported("Notebook cells");
-  // The words of each refusal are the support table's, which the door reads first (`cursorlessSupport.ts`).
-  fold = this.refuses("foldRegion");
-  unfold = this.refuses("unfoldRegion");
+  /**
+   * Selects a range across lines of one card's page, as the page's own selection,
+   * which Annotate then takes: outside one block of code, the engine's one
+   * selection cannot be set across a card's lines (`CARD_PAGE_WORDS`).
+   */
+  private async takeAcrossCardLines(range: Range, first: HatLine, last: HatLine): Promise<void> {
+    const start = Math.min(range.start.character, Math.max(0, first.text.length - 1));
+    const result = await actOnCardLine(first, {
+      act: "take",
+      from: start,
+      to: first.text.length,
+      end: { line: last, to: range.end.character > 0 ? range.end.character : last.text.length },
+    });
+    if (result === "moved") throw new Error(MOVED_WORDS());
+    if (result !== "done") throw new Error(m.hatsAnswerAnnotateUnreachable());
+  }
+
+  /** Cursorless's comment is Annotate on the target (docs/talon-door.md, "Comment is Annotate"). */
+  async toggleLineComment(ranges?: Range[]): Promise<void> {
+    if (ranges && ranges.length > 1) throw new Error(ONE_SELECTION_WORDS());
+    const range = ranges?.[0];
+    const held = range ? this.cardLine(range.start.line) : undefined;
+    let frame: HTMLIFrameElement | null = held?.inFrame?.frame ?? null;
+    if (range && held && range.start.line !== range.end.line) {
+      const last = this.cardLine(range.end.line);
+      if (!last || last.inFrame?.frame !== frame)
+        throw new Error(m.hatsAnswerAnnotateUnreachable());
+      await this.takeAcrossCardLines(range, held, last);
+    } else if (range && held && !range.isEmpty)
+      await this.onCardPage(range.start.line, range.start.character, range.end.character, "take");
+    else if (
+      !held &&
+      (range?.isEmpty ?? true) &&
+      document.activeElement instanceof HTMLIFrameElement
+    )
+      frame = document.activeElement;
+    noteBoxOpened(await annotateFrame(frame));
+  }
+
+  async fold(ranges?: Range[]): Promise<void> {
+    await foldAtTarget(false, this.hatTarget(ranges?.[0]));
+  }
+
+  async unfold(ranges?: Range[]): Promise<void> {
+    await foldAtTarget(true, this.hatTarget(ranges?.[0]));
+  }
+
+  async showReferences(range?: Range): Promise<void> {
+    const words = range ?? targetedOn(this) ?? (this.selections[0] as Range | undefined);
+    await referenceAtTarget(
+      this.hatTarget(range),
+      words && !words.isEmpty ? () => this.toggleLineComment([words]) : undefined,
+    );
+  }
+
+  async revealDefinition(range?: Range): Promise<void> {
+    await runOnTarget("cards.show-info", this.hatTarget(range));
+  }
+
+  async revealTypeDefinition(range?: Range): Promise<void> {
+    const projectId = await projectOfTarget(this.hatTarget(range));
+    if (!projectId) throw new Error(m.hatsAnswerNoTask());
+    projectFocus.pick(projectId);
+  }
+
+  async showDebugHover(range?: Range): Promise<void> {
+    await runOnTarget("cards.show-crewmate", this.hatTarget(range));
+  }
+
+  async quickFix(range?: Range): Promise<void> {
+    await runOnTarget("focus.card-actions", this.hatTarget(range));
+  }
+
+  async showHover(range?: Range): Promise<void> {
+    hoverAtTarget(this.hatTarget(range));
+  }
+
+  editNewNotebookCellAbove = this.unsupported(() => m.hatsWhatNotebook());
+  editNewNotebookCellBelow = this.unsupported(() => m.hatsWhatNotebook());
   toggleBreakpoint = this.refuses("toggleLineBreakpoint");
-  toggleLineComment = this.refuses("toggleLineComment");
   indentLine = this.refuses("indentLine");
   outdentLine = this.refuses("outdentLine");
-  insertLineAfter = this.unsupported("Insert line");
+  insertLineAfter = this.unsupported(() => m.hatsWhatInsertLine());
   rename = this.refuses("rename");
-  showReferences = this.refuses("showReferences");
-  quickFix = this.refuses("showQuickFix");
-  revealDefinition = this.refuses("revealDefinition");
-  revealTypeDefinition = this.refuses("revealTypeDefinition");
-  showHover = this.refuses("showHover");
-  showDebugHover = this.refuses("showDebugHover");
   extractVariable = this.refuses("extractVariable");
   gitAccept = this.refuses("gitAccept");
   gitRevert = this.refuses("gitRevert");
@@ -477,12 +586,13 @@ abstract class WindowEditorBase implements EditableTextEditor {
   gitStageRange = this.refuses("gitStage");
   gitUnstageRange = this.refuses("gitUnstage");
 
+  /** The words of a refusal are the support table's, which the door reads first (`cursorlessSupport.ts`). */
   private refuses(action: string): () => Promise<void> {
     return () => Promise.reject(new Error(refusalOf(action) ?? NOT_IN_WINDOW(action)));
   }
 
-  private unsupported(what: string): () => Promise<void> {
-    return () => Promise.reject(new Error(NOT_IN_WINDOW(what)));
+  private unsupported(what: () => string): () => Promise<void> {
+    return () => Promise.reject(new Error(NOT_IN_WINDOW(what())));
   }
 }
 
@@ -635,9 +745,10 @@ export class WindowEditor extends WindowEditorBase {
   }
 
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
-    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, null)) return;
+    targeted = { editor: this, range: first };
     const { start, end } = first;
     if (!this.lines[start.line] || !this.lines[end.line]) return;
     let reachable = false;
@@ -680,7 +791,7 @@ export class WindowEditor extends WindowEditorBase {
             held && at !== null && setting
               ? await markCardWords("cursor", held, at, held, at + 1)
               : null;
-          if (marked === null) throw new Error(NO_CARET_WORDS);
+          if (marked === null) throw new Error(NO_CARET_WORDS());
           this.refuseCardMark(marked);
         }
         return;
@@ -699,7 +810,7 @@ export class WindowEditor extends WindowEditorBase {
       return;
     }
     const ends = [start.line, end.line].filter((at) => !this.lines[at]?.inFrame);
-    if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS);
+    if (ends.some((at) => this.moved(at))) throw new Error(MOVED_WORDS());
     // The lines run in reading order and the page's one selection in the order of its nodes,
     // so it runs from the earliest place one of the lines starts to the latest place one ends.
     let from: Point | null = null;
@@ -754,15 +865,15 @@ export class WindowEditor extends WindowEditorBase {
       tail?.code?.block === first.code.block &&
       tail.inFrame?.frame === first.inFrame?.frame;
     if (!first || !tail || !same || last.line === start.line || last.to < 1)
-      throw new Error(CARD_PAGE_WORDS);
+      throw new Error(CARD_PAGE_WORDS());
     const result = await actOnCardLine(first, {
       act: "take",
       from: start.character,
       to: first.text.length,
       end: { line: tail, to: last.to },
     });
-    if (result === "moved") throw new Error(MOVED_WORDS);
-    if (result === "locked") throw new Error(READ_ONLY_WORDS);
+    if (result === "moved") throw new Error(MOVED_WORDS());
+    if (result === "locked") throw new Error(READ_ONLY_WORDS());
   }
 
   async edit(edits: Edit[]): Promise<boolean> {
@@ -773,9 +884,9 @@ export class WindowEditor extends WindowEditorBase {
         edit.range.start.line === edit.range.end.line &&
         this.cardLine(edit.range.start.line)?.inFrame?.writable === 1,
     );
-    if (!writable) throw new Error(READ_ONLY_WORDS);
+    if (!writable) throw new Error(READ_ONLY_WORDS());
     // Before any text changes: one cursor per target cannot be left afterwards.
-    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS());
     // Last edit first, so each earlier range still means what the page read: it checks every word against its own read.
     const ordered = [...edits].sort(
       (a, b) =>
@@ -794,8 +905,8 @@ export class WindowEditor extends WindowEditorBase {
         to: range.end.character,
         text,
       });
-      if (result === "moved") throw new Error(MOVED_WORDS);
-      if (result !== "done") throw new Error(READ_ONLY_WORDS);
+      if (result === "moved") throw new Error(MOVED_WORDS());
+      if (result !== "done") throw new Error(READ_ONLY_WORDS());
     }
     // The act put the window's focus in the card; the cursor goes back to where the command began, as a message box's edit does.
     if (commandStart !== frame) returnCursorToStart();
@@ -803,7 +914,7 @@ export class WindowEditor extends WindowEditorBase {
   }
 
   async insertSnippet(): Promise<void> {
-    throw new Error(READ_ONLY_WORDS);
+    throw new Error(READ_ONLY_WORDS());
   }
 
   protected elementOf(line: number, character = 0): Element | undefined {
@@ -944,12 +1055,13 @@ export class BoxEditor extends WindowEditorBase {
   }
 
   async setSelections(selections: Selection[], opts?: SetSelectionsOpts): Promise<void> {
-    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    if (selections.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const [first] = selections;
     if (!first || cursorStaysInOpenedBox(opts) || restoreElsewhere(opts, this.field)) return;
-    if (!this.field.isConnected) throw new Error(MOVED_WORDS);
+    targeted = { editor: this, range: first };
+    if (!this.field.isConnected) throw new Error(MOVED_WORDS());
     // Offsets of an older text name other characters than the hat did.
-    if (opts?.focusEditor === true && !this.current) throw new Error(MOVED_WORDS);
+    if (opts?.focusEditor === true && !this.current) throw new Error(MOVED_WORDS());
     // A restore puts the cursor back in the box it was in, as Cursorless does in VS Code.
     if (opts?.focusEditor === true || this.field === commandStart) this.field.focus();
     const start = this.document.offsetAt(first.start);
@@ -964,10 +1076,10 @@ export class BoxEditor extends WindowEditorBase {
    */
   async edit(edits: Edit[]): Promise<boolean> {
     if (edits.length === 0) return true;
-    if (!isMessageBox(this.field)) throw new Error(READ_ONLY_WORDS);
-    if (!this.current) throw new Error(MOVED_WORDS);
+    if (!isMessageBox(this.field)) throw new Error(READ_ONLY_WORDS());
+    if (!this.current) throw new Error(MOVED_WORDS());
     // Before any text changes: one cursor per target cannot be left afterwards.
-    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS);
+    if (oneCursorCommand && edits.length > 1) throw new Error(ONE_SELECTION_WORDS());
     const box = this.field;
     // The message box's edit focuses the box it writes in; the cursor goes back to where it was.
     const returnTo = commandStart ?? document.activeElement;
@@ -985,7 +1097,7 @@ export class BoxEditor extends WindowEditorBase {
     });
     for (const span of spans) {
       box.setSelectionRange(span.start, span.end);
-      if (!editMessageBox(box, span.text)) throw new Error(READ_ONLY_WORDS);
+      if (!editMessageBox(box, span.text)) throw new Error(READ_ONLY_WORDS());
     }
     const changes = this.document.edit(edits);
     this.changed({ document: this.document, contentChanges: changes });

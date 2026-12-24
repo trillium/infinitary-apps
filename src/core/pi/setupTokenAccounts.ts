@@ -122,8 +122,16 @@ export class SetupTokenAccounts {
    * `terminalFolder` is the Claude Code folder a login would otherwise be read
    * from: each token account runs in an empty folder beside it, so that login
    * does not win over the file.
+   *
+   * `start: false` starts no client, so it never waits on the network, and it
+   * adds no row: while one file's login is unread, another file for the same
+   * login cannot be told from a new one, and would keep a row of its own.
    */
-  async adopt(tokenDir: string, terminalFolder: string): Promise<string[]> {
+  async adopt(
+    tokenDir: string,
+    terminalFolder: string,
+    { start = true }: { start?: boolean } = {},
+  ): Promise<string[]> {
     const scan = await scanTokenFolder(tokenDir);
     // Adopting on every tick must not turn one failed read into the removal of every file-made account.
     if (scan.unreadable) return [];
@@ -134,6 +142,7 @@ export class SetupTokenAccounts {
         email: entry.account,
         file: basename(entry.file),
       })),
+      start,
     );
   }
 
@@ -145,9 +154,10 @@ export class SetupTokenAccounts {
     tokenDir: string,
     terminalFolder: string,
     files: { email: string; file: string }[],
+    start = true,
   ): Promise<string[]> {
     this.queued += 1;
-    const run = this.adopting.then(() => this.adoptNow(tokenDir, terminalFolder, files));
+    const run = this.adopting.then(() => this.adoptNow(tokenDir, terminalFolder, files, start));
     this.adopting = run
       .catch(() => undefined)
       .finally(() => {
@@ -168,6 +178,7 @@ export class SetupTokenAccounts {
     tokenDir: string,
     terminalFolder: string,
     files: { email: string; file: string }[],
+    start: boolean,
   ): Promise<string[]> {
     this.tokenDir = tokenDir;
     this.terminalFolder = terminalFolder;
@@ -199,6 +210,7 @@ export class SetupTokenAccounts {
         return token
           ? this.loginOf(token, tokenConfigDir(terminalFolder, setupTokenAccountId(file.email)), {
               file: join(tokenDir, file.file),
+              start,
             })
           : undefined;
       }),
@@ -234,6 +246,7 @@ export class SetupTokenAccounts {
           marked = undefined;
         }
       }
+      if (!start && !marked && !created) continue;
       const identified = marked ?? (await this.byLogin(rows, file.email, login, terminalFolder));
       // The file serves the account that is that login. A row added earlier
       // for the same file name is not a second account beside that one.
@@ -306,7 +319,7 @@ export class SetupTokenAccounts {
   private async loginOf(
     token: string,
     configDir: string,
-    source: { file: string },
+    source: { file: string; start: boolean },
   ): Promise<TokenLogin | undefined> {
     const logins = this.logins;
     if (!logins) return undefined;
@@ -319,16 +332,17 @@ export class SetupTokenAccounts {
     const digest = setupTokenDigest(token);
     const missed = this.misses.get(digest);
     const waiting = missed !== undefined && this.host.now() - missed.at < missRetryMs(missed.count);
+    const start = source.start && !checked && !waiting;
     let read: LoginRead;
     try {
       read = await logins.read(token, configDir, {
         fileChangedAt: statSync(source.file).mtimeMs,
-        start: !checked && !waiting,
+        start,
       });
     } catch {
       return undefined;
     }
-    if (!checked && !waiting) {
+    if (start) {
       if (read.login || read.ran) this.misses.delete(digest);
       else this.misses.set(digest, { at: this.host.now(), count: (missed?.count ?? 0) + 1 });
     }

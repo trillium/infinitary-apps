@@ -179,6 +179,9 @@ export const PHONE_PARTS = [
   // INF-3830 pieces 2 and 3: the computer's panels on the Panels tab, from a fixture panel on the test home's real core,
   // with a panel's title-row buttons, its cards on Home and its taps that open a task (one part since INF-4241).
   { name: "panels", test: "testPanelsTab", photos: false, devices: ["ipad"], why: "turned, Panels is the wide layout sidebar's third choice beside the stage" },
+  // FORK-1282 part 1: the Projects panel on the Panels tab and a row putting a project's card up on Home, on a test
+  // home that leaves Project cards on (every other part seeds it off).
+  { name: "project-cards", test: "testProjectCards", photos: false },
   // INF-4241 piece 8: the layout in the Duo's flat poses, the hinge moved inside the part, and a device
   // that never folds showing no Split at the fold.
   { name: "fold", test: "testLayoutFollowsTheFold", photos: false, devices: ["duo"], hinge: "closed", why: "the open Duo gives the card room in both poses, shows panels by key and remembers the choice, keeps both split frames stable through turns, preserves the closed and unsplit layouts, and opens a record in the Tasks panel's place, whose way back points right in Arabic" },

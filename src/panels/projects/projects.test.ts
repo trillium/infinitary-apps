@@ -134,7 +134,9 @@ describe("what holds work back", () => {
       }),
     ];
     const held = projectCardOf(board(rows), "p-poster")?.holds;
-    expect(held?.map((row) => [row.task.key, row.frees])).toEqual([["BAR-133", 2]]);
+    expect(held?.map((row) => [row.task.key, row.frees, row.freed])).toEqual([
+      ["BAR-133", 2, ["BAR-120", "BAR-121"]],
+    ]);
   });
 
   it("counts a waiting task in another project, and names only the three that free the most", () => {
@@ -161,10 +163,10 @@ describe("what holds work back", () => {
       }),
     ];
     const held = heldBackOf(blockers, { tasks: [...blockers, ...waiters] });
-    expect(held.map((row) => [row.task.key, row.frees])).toEqual([
-      ["BAR-141", 3],
-      ["BAR-142", 2],
-      ["BAR-144", 1],
+    expect(held.map((row) => [row.task.key, row.frees, row.freed])).toEqual([
+      ["BAR-141", 3, ["BAR-150", "BAR-151", "FORK-9"]],
+      ["BAR-142", 2, ["BAR-152", "BAR-153"]],
+      ["BAR-144", 1, ["BAR-155"]],
     ]);
   });
 

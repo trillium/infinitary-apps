@@ -196,6 +196,10 @@ export const ANDROID_PARTS = [
  */
 export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string }[] = [
   {
+    part: "project-cards",
+    why: "the fork builds its own features for the iPhone only unless they go upstream (the captain's direction d-teb49u)",
+  },
+  {
     part: "screens",
     why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet",
   },

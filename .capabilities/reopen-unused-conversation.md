@@ -1,7 +1,7 @@
 # A conversation that never took a turn reopens under its own id
 
 - Status: kept (compared with upstream main a66274774b)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `a5a06e47d`
 - Upstream change: none
 - Present in the tree: `src/core/claude/neverTurned.ts` `src/core/orchestrator/foldRestarts.ts`
 

@@ -236,7 +236,7 @@ In a narrower window they step aside and the card fills the window; collapse you
 
 ## The mini-map
 
-A card shows a small drawing of its whole body at its right, as VS Code does beside its editor.
+A card shows a small drawing of its whole body at its right, as VS Code does beside its editor, and so does [the whole conversation](/the-first-mate/#the-whole-conversation).
 A box on it marks the part you are reading.
 Press anywhere on the map to bring that part into view, or drag to scroll; the wheel over the map scrolls the card too.
 The card's headings stand on the map as names: press one to go to its section.

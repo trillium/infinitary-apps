@@ -1,3 +1,4 @@
+import type { ConversationRound } from "@shared/conversation";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -27,9 +28,12 @@ import { openSize, openWindow } from "./window";
  * arrows move through. A regular-width card keeps its whole width, Settings,
  * Appearance turns the map off and on, and the map going while its card
  * stays shown leaves the body's usual 20px right padding (a bug found in
- * review, where the padding went to nothing). Data: a crewmate's note on
- * trimming a quarterly export, long enough to scroll, with a table, a
- * drawing and a folded section.
+ * review, where the padding went to nothing). The conversation, which opens
+ * at 720px between the regular and wide sizes, gets the map too (found in
+ * review under a 720px threshold, which its 718px body missed). Data: a
+ * crewmate's note on trimming a quarterly export, long enough to scroll, with
+ * a table, a drawing and a folded section, and the captain's messages about
+ * the same export.
  */
 
 const WIDE_TITLE = "Trim the quarterly export to the files the team reads";
@@ -74,6 +78,23 @@ const WIDE_BODY = [
   `<details><summary>${SECTIONS[4]}</summary>${p(PARAGRAPHS[2])}<h3>${FOLDED_HEADING}</h3><pre><code>export --skip raw-rows</code></pre>${p(PARAGRAPHS[0])}${p(PARAGRAPHS[1])}</details>`,
 ].join("");
 const NARROW_BODY = PARAGRAPHS.map(p).join("");
+const ASKS = [
+  "Which files does the quarterly export build?",
+  "Who still opens the raw rows?",
+  "How long does the export take now?",
+] as const;
+const START = Date.UTC(2026, 11, 7, 9);
+/** Newest first, as the core pages them: the captain's messages about the export and their replies. */
+const CONVERSATION: ConversationRound[] = Array.from({ length: 12 }, (_, i) => {
+  const n = 12 - i;
+  return {
+    id: `r${n}`,
+    at: START + n * 60_000,
+    kind: "message",
+    you: ASKS[n % ASKS.length] ?? ASKS[0],
+    reply: { text: PARAGRAPHS[n % PARAGRAPHS.length] ?? PARAGRAPHS[0], eligibility: "completed" },
+  };
+});
 
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const box = (element: Element) => element.getBoundingClientRect();
@@ -137,7 +158,7 @@ async function scrollBodyTo(top: number): Promise<void> {
   await nextFrame();
 }
 
-test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch and leaves the body its padding", async () => {
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the conversation", async () => {
   const home = subscribed(
     await seededHome({
       notes: [
@@ -286,5 +307,16 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   useShellStore.getState().setCardMiniMap(true);
   await expect.poll(() => names()).toEqual(expect.arrayContaining([...SECTIONS]));
   expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+
+  // Section: the conversation gets the map too.
+  bridge.answer("inf:conversation:thread", async () => ({ rounds: CONVERSATION, more: false }));
+  useShellStore.getState().openConversation();
+  await expect
+    .poll(() => document.querySelector(`${SHOWN_ENTRY} [data-conversation]`) !== null)
+    .toBe(true);
+  await stageAtRest();
+  await expect.poll(() => map() !== null).toBe(true);
+  expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
+  await expect.poll(inkedPixels).toBeGreaterThan(500);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

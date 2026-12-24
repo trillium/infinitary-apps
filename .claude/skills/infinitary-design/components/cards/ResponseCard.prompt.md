@@ -402,7 +402,7 @@ Paging, closing, a withdrawal, a reply that sends the card back, another card br
 Going to the main message restores the current card until another card comes forward.
 A change of size is a cut: no width tween, no scaled text, no blur.
 **The mini-map.**
-A card whose body is at least 720 px wide - a Wide card, the size a card opens at unless the host makes it regular, a Full card and every maximized card - carries a mini-map at its body's right, as VS Code carries one beside the editor; a regular card's body and a panel's card keep their whole width.
+A card whose body is at least 700 px wide - a Wide card, the size a card opens at unless the host makes it regular, the conversation, a Full card and every maximized card - carries a mini-map at its body's right, as VS Code carries one beside the editor; a regular card's body and a panel's card keep their whole width.
 It is 112 px wide, 12 px in from the body's right edge, with 16 px of air between it and the body's words, which lay out that much narrower; it stays pinned beside the body as the body scrolls, and Settings, Appearance turns it off (docs/renderer.md, "The card mini-map").
 It draws the whole body small on a transparent ground, in the body's own colors: boxes and pictures as blocks, borders as hairlines, and each line of words as a bar through its middle, with no letters.
 A box over it marks the part of the body in view: `--fg-1` at 8% with a `--line-1` inset hairline and `--radius-xs`, 13% under the pointer and 18% while dragged.

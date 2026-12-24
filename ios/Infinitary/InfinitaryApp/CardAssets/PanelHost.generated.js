@@ -112214,6 +112214,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Theme`;
   }
+  function panelChangeTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ţŕáðéöƒƒ çĥáŕţš áŕé ðŕáŵñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How tradeoff charts are drawn‬`;
+    }
+    return `How tradeoff charts are drawn`;
+  }
   function panelChangeUpdateChannel() {
     switch (currentLanguage()) {
       case "ar":
@@ -285482,6 +285491,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeSummaryPoint,
     panelChangeTaskKeyNames,
     panelChangeTheme,
+    panelChangeTradeoffChart,
     panelChangeUpdateChannel,
     panelChangeUpdateCheck,
     panelChangeUsageUnit,
@@ -293331,6 +293341,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeSummaryPoint": [],
     "panelChangeTaskKeyNames": [],
     "panelChangeTheme": [],
+    "panelChangeTradeoffChart": [],
     "panelChangeUpdateChannel": [],
     "panelChangeUpdateCheck": [],
     "panelChangeUsageUnit": [],

@@ -323,6 +323,10 @@ import Observation
     /// this phone last read from it (`PhoneOwnThemes`), which the app's appearance keeps.
     public private(set) var ownThemes: [PhoneOwnTheme]
     @ObservationIgnored private var homeWorksOutOwnThemes = false
+    /// The computer's line enders (docs/composer.md, "Line enders"), read only from a computer that lists
+    /// `line-enders-settings`: nil from any other, and until the first read, which leaves the message boxes as they are.
+    public private(set) var lineEnders: PhoneLineEnderSettings?
+    @ObservationIgnored private var homeKeepsLineEnders = false
     /// The connection ended just as the computer was about to restart for its update: the line says Restarting, never
     /// Out of reach, and after `PhoneHomeRestart.patience` says it has not come back. It never claims the update worked.
     public private(set) var homeRestartingSince: Date?
@@ -612,6 +616,13 @@ import Observation
         ownThemes = answer.themes
     }
 
+    /// Reads the line enders' switch and words, for the message boxes to follow.
+    public func readLineEnders() async throws {
+        guard homeKeepsLineEnders else { return }
+        let answer = try await request(.lineEnders, as: PhoneLineEnderSettings.self)
+        if answer != lineEnders { lineEnders = answer }
+    }
+
     private func readCallsOffered() async throws {
         let answer = try await request(.callShown, as: PhoneCallsShown.self)
         homeOffersCalls = answer.shown
@@ -633,6 +644,7 @@ import Observation
             homeRestartingSince = nil; homeNotBack = false
             if homeUpdates { Task { [weak self] in try? await self?.readHomeUpdate() } }
             if homeWorksOutOwnThemes { Task { [weak self] in try? await self?.readOwnThemes() } }
+            if homeKeepsLineEnders { Task { [weak self] in try? await self?.readLineEnders() } }
             if homeSaysCalls { Task { [weak self] in try? await self?.readCallsOffered() } }
             if homeSaysCallNow { Task { [weak self] in try? await self?.readCallNow() } }
             if homeSharesCards || homeCountsLinkInput { Task { [weak self] in await self?.readCardLinks() } }
@@ -1402,6 +1414,8 @@ import Observation
             homeKeepsHats = homeChanges.contains(PhoneContract.hatsSettings)
             if !homeKeepsHats { hats = nil }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
+            homeKeepsLineEnders = homeChanges.contains(PhoneContract.lineEndersSettings)
+            if !homeKeepsLineEnders { lineEnders = nil }
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
             browsers.paced = homeChanges.contains(PhoneContract.browserPictures)
@@ -1565,6 +1579,10 @@ import Observation
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
             if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }
+            }
+            // A change in Settings → Keyboard → Line enders on the computer reaches the boxes at once.
+            if !replayed, homeKeepsLineEnders, frame["channel"] as? String == "inf:settings:line-enders" {
+                Task { [weak self] in try? await self?.readLineEnders() }
             }
             // A replay ends in reach, where the open page reads again anyway.
             if !replayed, let channel = frame["channel"] as? String,

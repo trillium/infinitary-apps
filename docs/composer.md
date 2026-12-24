@@ -653,7 +653,7 @@ Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps
 ## Line enders
 
 A line ender is a word that, last in a message box, sends what stands before it (`src/shared/lineEnders.ts`).
-It works on Mac and Linux desktop and in the web view; the phone apps have none.
+It works on Mac and Linux desktop, in the web view and in the iPhone and iPad app ("On the phone", below); the Android app has none.
 
 The boxes that take one are the first mate's message box, the card layer's message box, a card's reply row and the Crewmate tab's box.
 A card body's fields, a picture's notes and command search never do.
@@ -679,6 +679,17 @@ A card body's fields, a picture's notes and command search never do.
 
 Settings → Keyboard → Line enders holds the switch and the words, saved with the first mate as the `lineEnders` settings row (`docs/saved-data-compatibility.md`, "Line enders").
 It starts on with bravely, beverly, gravely, briefly and lap; the first mate changes it through the `line-enders` action.
+
+### On the phone
+
+The iPhone and iPad app's message box, a card's reply and a task's message box (the Crewmate tab's) follow the same rules, reading the switch and the words from the computer it is joined to (`inf:settings:line-enders:get`, and again when the computer pushes `inf:settings:line-enders`).
+A computer that does not list `line-enders-settings` leaves them as they were.
+The match is the desktop's, written again in `PhoneLineEnders` and held to the table in `src/shared/lineEnderCases.ts`, which `scripts/generate-phone-line-enders.ts` hands the phone's tests.
+The wait is `PhoneLineEnderWait` in the kit: the field's text is bound through `typed`, whose setter runs only for an edit the person makes, so a draft restored after a refused send, recalled, or put in by a card never starts a wait.
+After one second the word goes and the box sends as its Send button does, and a refused send keeps the text without the word.
+Escape on a keyboard ends the wait; the Return key keeps adding a line.
+The phone cannot see an input method's composition, so a word still being composed can start a wait that the next keystroke ends.
+The Android app has none: the captain uses no Android phone and set aside the rule that both phone apps change together for this feature (`docs/principles.md`, "The two phone apps stay equal"), so its generated files only follow the shared generators.
 
 ## Tests
 

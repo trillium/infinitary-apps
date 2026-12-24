@@ -26,6 +26,7 @@ struct PhoneTaskRecord: View {
     /// The Files tab's thumbnails by served name, kept here so a return to the tab draws them without reading again.
     @State private var fileThumbnails: [String: UIImage] = [:]
     @State private var draft = ""
+    @State private var lineEnder = PhoneLineEnderWait()
     /// The photos waiting in the steer box, sent with its line to a home that takes a Crewmate tab line's pictures.
     @State private var steerPhotos: [PhonePhoto] = []
     @State private var steerSelection: [NSItemProvider] = []
@@ -706,10 +707,17 @@ struct PhoneTaskRecord: View {
                         .accessibilityIdentifier("steer-photos")
                 }
                 // INF-2553: the steer shows in the transcript at the tap, so the box stays open for the next one.
-                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: $draft, axis: .vertical)
+                TextField(working ? PhoneRecordWords.crewPlaceholderWorking : PhoneRecordWords.crewPlaceholderIdle, text: lineEnder.typed($draft), axis: .vertical)
                     .lineLimit(1...4).accessibilityLabel(PhoneRecordWords.crewField).accessibilityIdentifier("steer-box")
                     // The captain: steering from a record in the panel's place brings the panel above the fold.
                     .focused($steerFocused).phonePanelField(steerFocused)
+                    // Docs/composer.md, "Line enders": the word goes and the rest is steered as the Steer button steers it.
+                    .lineEnder(lineEnder, text: draft, session: session, blocked: { busy || steerLoading || !session.canChange }) { rest in
+                        draft = rest
+                        if !rest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || (photosOffered && !steerPhotos.isEmpty) {
+                            steer(photosOffered: photosOffered)
+                        }
+                    }
                     // A copied picture goes in as the Photos button's do, only where that button shows and works.
                     .pastesPhotos(when: photosOffered && !steerLoading && !busy && session.canChange) { pictures in
                         Task { await pasteSteerPhotos(pictures) }

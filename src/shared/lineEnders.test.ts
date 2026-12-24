@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { LINE_ENDER_CASES } from "./lineEnderCases";
 import { DEFAULT_LINE_ENDERS, lineEnderWords, matchLineEnder } from "./lineEnders";
 
 /**
@@ -9,25 +10,11 @@ import { DEFAULT_LINE_ENDERS, lineEnderWords, matchLineEnder } from "./lineEnder
 
 const rest = (text: string) => matchLineEnder(text, DEFAULT_LINE_ENDERS.words)?.rest ?? null;
 
-test("a last word that is a line ender leaves the sentence before it", () => {
-  expect(rest("Please move the meeting to Thursday, bravely.")).toBe(
-    "Please move the meeting to Thursday.",
-  );
-  expect(rest("Move it to Thursday bravely")).toBe("Move it to Thursday");
-  expect(rest("status, bravely.")).toBe("status.");
-  expect(rest("tell Dana I will be late, Beverly")).toBe("tell Dana I will be late.");
-  expect(rest("Is it merged? Gravely")).toBe("Is it merged?");
-  expect(rest("first line\nsecond line briefly")).toBe("first line\nsecond line");
-  expect(rest("send the report LAP!")).toBe("send the report");
-  expect(rest("bravely.")).toBe("");
+test("a last word that is a line ender leaves what stands before it, and any other leaves none", () => {
+  for (const { text, rest: expected } of LINE_ENDER_CASES) expect(rest(text), text).toBe(expected);
 });
 
-test("only the whole last word counts", () => {
-  expect(rest("he fought bravely for hours")).toBeNull();
-  expect(rest("put it on the overlap")).toBeNull();
-  expect(rest("the second over-lap")).toBeNull();
-  expect(rest("open notes.lap")).toBeNull();
-  expect(rest('the word is "bravely"')).toBeNull();
+test("a list with no words matches nothing", () => {
   expect(matchLineEnder("status bravely", [])).toBeNull();
 });
 

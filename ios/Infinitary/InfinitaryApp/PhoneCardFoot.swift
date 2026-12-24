@@ -366,9 +366,13 @@ extension PhoneCardPane {
                 }
                 .disabled(!PhonePictureBudget.hasRoom(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) || host.changing)
                 .accessibilityIdentifier("reply-photos")
-                TextField(PhoneCardWords.replyHint, text: $desk.reply, axis: .vertical).lineLimit(messageContext.pencilRoom ? 4...5 : 1...5)
+                TextField(PhoneCardWords.replyHint, text: lineEnder.typed($desk.reply), axis: .vertical).lineLimit(messageContext.pencilRoom ? 4...5 : 1...5)
                     .padding(.vertical, PhoneTheme.space2).frame(minHeight: 44)
                     .focused($replyFocus, equals: side).accessibilityIdentifier("card-reply")
+                    .lineEnder(lineEnder, text: reply, session: session, blocked: { !session.canChange || host.changing || !host.drawn }) { rest in
+                        reply = rest
+                        if canSendReply { sendReply() }
+                    }
                     .onAppear { if pendingFocus == side { replyFocus = side; pendingFocus = nil } }
                     // A copied picture goes in as Add photos' do, and not while the card is changing.
                     .pastesPhotos(when: !host.changing) { pictures in Task { await pastePhotos(pictures) } }

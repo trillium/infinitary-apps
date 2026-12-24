@@ -6,6 +6,7 @@ struct MessageComposer: View {
     let session: ReadOnlySession
     @Environment(PhoneMessageContext.self) private var messageContext
     @State private var text = ""
+    @State private var lineEnder = PhoneLineEnderWait()
     @State private var photos: [Photo] = []
     @State private var selection: [NSItemProvider] = []
     @State private var libraryOpen = false
@@ -156,7 +157,7 @@ struct MessageComposer: View {
                             .opacity(session.messagesWhileReading ? 0.35 : 1)
                             .accessibilityIdentifier("add-photos")
                     }
-                    TextField(hint.flatMap { hints.contains($0) ? $0 : nil } ?? hints[0], text: $text, axis: .vertical)
+                    TextField(hint.flatMap { hints.contains($0) ? $0 : nil } ?? hints[0], text: lineEnder.typed($text), axis: .vertical)
                         // With a Pencil in hand the box reserves four lines, as Apple's own handwriting fields do.
                         .lineLimit(messageContext.pencilRoom ? 4...4 : besideRest ? 1...1 : 1...(compact ? 2 : 4)).focused($focused)
                         .fittingHint(hints) { hint = $0 }
@@ -165,6 +166,11 @@ struct MessageComposer: View {
                         // Without the photo glyph the words start 16 points in, where the glyph would.
                         .padding(.leading, besideRest ? PhoneTheme.space4 : 3)
                         .accessibilityIdentifier("message-box")
+                        // Docs/composer.md, "Line enders": the word goes and the rest is sent as the Send button sends it.
+                        .lineEnder(lineEnder, text: text, session: session, blocked: { !session.canMessage || loading }) { rest in
+                            text = rest
+                            send()
+                        }
                         .simultaneousGesture(TapGesture().onEnded { messageContext.replyTucked = false })
                         // A copied picture goes in as the Photos button's do, and not while only words can go.
                         .pastesPhotos(when: !session.messagesWhileReading) { pictures in Task { await pastePhotos(pictures) } }

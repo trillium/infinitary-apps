@@ -468,6 +468,7 @@ extension PhoneJourney {
         }
         try await verifyConversationCards()
         try await verifyTakeBack(try XCTUnwrap(fixture["takeBackWords"] as? String))
+        try await verifyLineEnder()
         try await verifyInterrupt(try XCTUnwrap(fixture["hangWords"] as? String), answer: try XCTUnwrap(fixture["hangAnswer"] as? String))
     }
 
@@ -505,6 +506,33 @@ extension PhoneJourney {
         let state = try await ask(words, takenBack: false)
         let presses = try XCTUnwrap(state["writes"] as? [[String: Any]]).compactMap { $0["channel"] as? String }.filter { $0.hasPrefix("inf:firstmate:") }
         XCTAssertEqual(presses, ["inf:firstmate:interrupt", "inf:firstmate:try-again"])
+    }
+
+    /// FORK-1494, line enders on the phone: the test home's computer lists the change with its default words on. Typing on
+    /// within the second keeps the box as typed and sends nothing; a message left ending in `bravely` then loses the word
+    /// after a second and arrives without it, as the Send button would send it. Data: this part's test home with the
+    /// default words. Resources: this part's own simulator.
+    private func verifyLineEnder() async throws {
+        let input = app.textFields["message-box"]
+        let kept = "hold this one bravely and more"
+        focusForPhoneTyping(input, in: app)
+        input.typeText("hold this one bravely")
+        input.typeText(" and more")
+        XCTAssertTrue(phoneStaysUnsatisfied(NSPredicate { _, _ in (input.value as? String) != kept }, object: nil, for: 2.5),
+                      "An edit within the second ends the wait: the box keeps its words \(app.debugDescription)")
+        let before = try await home("talk-state", method: "GET")
+        XCTAssertNotEqual((before["lastTurn"] as? [String: Any])?["you"] as? String, kept, "Nothing was sent while the wait was cancelled")
+        input.typeText(" bravely")
+        var sent: String?
+        for _ in 0..<20 where sent != kept {
+            try await Task.sleep(for: .milliseconds(500))
+            let state = try await home("talk-state", method: "GET")
+            sent = (state["lastTurn"] as? [String: Any])?["you"] as? String
+        }
+        XCTAssertEqual(sent, kept, "A message ending in bravely sends what stands before it")
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate { _, _ in (input.value as? String) != kept + " bravely" }, object: nil, timeout: 10), .completed,
+                       "The box is emptied by the send, the word never put back: \(app.debugDescription)")
+        picture("line-ender-sent")
     }
 
     /// The approved plan to open a waiting photo, with two in the box: the viewer opens at the one tapped and pages the

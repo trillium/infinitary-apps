@@ -132,6 +132,8 @@ struct PhoneCardPane: View {
     @State var questionHold = PhoneQuestionPlace()
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
+    /// The reply box's line ender wait (docs/composer.md, "Line enders").
+    @State var lineEnder = PhoneLineEnderWait()
     @State var look = PhonePhotoLook()
     @State var cameraOpen = false
     /// INF-3296's phone piece: Point at is on, so a tap on a part of the body picks it.

@@ -702,7 +702,7 @@ abstract class WindowEditorBase implements EditableTextEditor {
  * scrolling and copying work on the window's own text a hat names, and copying
  * works on a card page's words too, which its own page selects, scrolls to,
  * follows and, in a text box, edits; every other edit refuses in words, since
- * only a message box can be edited (`BoxEditor`).
+ * only a text box can be edited (`BoxEditor`).
  */
 export class WindowEditor extends WindowEditorBase {
   readonly document: WindowDocument;
@@ -1191,13 +1191,13 @@ export class BoxEditor extends WindowEditorBase {
   }
 
   /** `follow` on an empty box's hat puts the cursor in the box, as take does; on a word it presses the control around it. */
-  override async openLink(range: Range): Promise<void> {
-    if (this.emptyLine) {
+  override async openLink(range: Range, options?: { openAside: boolean }): Promise<void> {
+    if (this.emptyLine && !options?.openAside) {
       this.field.focus();
       selectIn(this.field, 0, 0);
       return;
     }
-    return super.openLink(range);
+    return super.openLink(range, options);
   }
 
   /**

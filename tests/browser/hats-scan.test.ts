@@ -277,6 +277,24 @@ test("a secret box gets a hat and its value is never read", () => {
   expect(reads).toEqual([]);
 });
 
+/** Intent (the review of FORK-928): a secret box's hat stays where its hint is drawn while its hidden value is scrolled. */
+test("a secret box's hat does not move with its hidden value's scroll", () => {
+  mount(
+    `<input id="pass" type="password" placeholder="Passphrase" style="font:16px monospace;width:120px" value="${"x".repeat(120)}">`,
+  );
+  const place = () => {
+    const scan = scanHatLines();
+    scan.release();
+    return scan.lines.map((line) => [line.left, line.top]);
+  };
+  const before = place();
+  const field = document.getElementById("pass") as HTMLInputElement;
+  field.scrollLeft = 200;
+  expect(field.scrollLeft).toBeGreaterThan(0);
+  expect(before).toHaveLength(1);
+  expect(place()).toEqual(before);
+});
+
 test("a disabled empty box wears no hat, since it cannot take the cursor", () => {
   mount(
     `<input id="off" disabled placeholder="Not now" style="font:16px monospace;width:240px">` +

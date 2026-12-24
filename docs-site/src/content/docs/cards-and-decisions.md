@@ -238,6 +238,9 @@ It works the same in a past card, in [the whole conversation](/the-first-mate/#t
 A web address in a card opens in your default browser when you click it, tap it or press Enter on it.
 That includes an address a crewmate wrote as plain words, such as a step that says to open a sign-in page, on your computer and on your iPhone or iPad.
 It takes addresses that start with https://, and http:// addresses on your own computer.
+On your computer, one of your computers written by its short name and a port, such as `macbook:8300`, opens too, as an http:// address.
+A name that is not one of your computers stays plain words, and your iPhone or iPad leaves these names as words.
+**Link your computers' addresses in cards** in [Settings](/settings/#appearance) turns these links off.
 A long address wraps inside the card.
 An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.

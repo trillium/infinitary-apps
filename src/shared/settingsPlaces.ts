@@ -352,6 +352,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "fast-path-presses",
     title: m.settingsAppearanceFastPathPresses,
   },
+  { section: "appearance", item: "computer-links", title: m.settingsAppearanceComputerLinks },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },

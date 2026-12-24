@@ -341,6 +341,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
   });
 
+  // FORK-712 under the captain's standing rule that the fork ships each feature asked for on in
+  // every instance: a computer's short name in a card is a link unless turned off, and the off is
+  // kept in its own row an older build never meets.
+  it("keeps computer links turned off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().computerLinks).toBeUndefined();
+    settings.setAppearance({ theme: "dark", computerLinks: false });
+    expect(readRow("computer-links")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "computerLinks",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().computerLinks).toBe(false);
+    settings.setAppearance({ theme: "light", computerLinks: true });
+    expect(readRow("computer-links")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().computerLinks).toBeUndefined();
+  });
+
   // FORK-89's approved plan: Task keys is off by default, and its on is kept
   // in its own row, which an older build's stricter look never meets.
   it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {

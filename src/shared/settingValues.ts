@@ -74,6 +74,7 @@ export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight
 export const cursorlessCardCursorValue = (c: unknown) => ({
   on: look(c).cursorlessCardCursor ?? true,
 });
+export const computerLinksValue = (c: unknown) => ({ on: look(c).computerLinks ?? true });
 export const taskKeyNamesValue = (c: unknown) => ({ on: look(c).taskKeyNames ?? false });
 export const ambientMusicValue = (c: unknown) => ({
   on: look(c).ambientMusic ?? false,

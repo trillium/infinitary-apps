@@ -3396,6 +3396,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Taille des cartes";
 "panelChangeChoiceLeavesAtOnce" = "Passer à la carte suivante dès le choix";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Arrêter de garder une copie sur un autre ordinateur";
 "panelChangeCostLimit" = "Quand une tâche demande avant de dépenser plus";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -5142,6 +5143,8 @@
 "settingsAppearanceCardWide" = "Large";
 "settingsAppearanceChoiceLeavesAtOnce" = "Passer à la carte suivante dès le choix";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Animation de l’équipage groupée par ordinateur";

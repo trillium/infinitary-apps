@@ -33,7 +33,7 @@ source:
   "#finding-words-in-a-card":
     "e60b2c150ee7b36d"
   "#links-in-a-card":
-    "385e226415cbfc72"
+    "c1030bc6fb595076"
   "#copying-text-from-a-card":
     "5d35743894a1d425"
   "#sharing-a-card":
@@ -275,6 +275,9 @@ Funciona do mesmo jeito em um cartão anterior, na [conversa inteira](/pt-br/the
 Um endereço da web em um cartão abre no seu navegador padrão quando você clica nele, toca nele ou pressiona Enter sobre ele.
 Isso inclui um endereço que um tripulante escreveu como texto comum, como um passo que diz para abrir uma página de login, no seu computador e no seu iPhone ou iPad.
 Vale para endereços que começam com https:// e para endereços http:// do seu próprio computador.
+No seu computador, um dos seus computadores escrito pelo nome curto e uma porta, como `macbook:8300`, também abre, como endereço http://.
+Um nome que não é de um dos seus computadores fica como texto comum, e o seu iPhone ou iPad deixa esses nomes como texto.
+**Link your computers' addresses in cards**, em [Ajustes](/pt-br/settings/#appearance), desativa esses links.
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço que o app não consegue abrir fica como texto, no cartão e na conversa, para nunca parecer um link que não faz nada.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.

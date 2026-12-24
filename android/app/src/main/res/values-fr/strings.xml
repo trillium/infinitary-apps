@@ -4043,6 +4043,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Taille des cartes</string>
     <string name="panelChangeChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Arrêter de garder une copie sur un autre ordinateur</string>
     <string name="panelChangeCostLimit">Quand une tâche demande avant de dépenser plus</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -6214,6 +6215,8 @@
     <string name="settingsAppearanceCardWide">Large</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Passer à la carte suivante dès le choix</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Quand vous appuyez sur un choix d’une carte, la carte suivante s’affiche pendant son envoi. Un choix qui échoue revient avec sa raison.</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animation de l’équipage groupée par ordinateur</string>

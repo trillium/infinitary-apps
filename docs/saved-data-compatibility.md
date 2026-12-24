@@ -648,6 +648,11 @@ The appearance it hands a view carries `cursorlessCardCursor` only for a view wh
 
 The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.
 
+## Computer links in cards
+
+Linking one of the person's computers written in a card by its short name and a port (`docs/card-authoring.md`, "Style") is the `computer-links` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row and links no short name.
+The appearance it hands a view carries `computerLinks` only for a view whose hello lists the `computer-links` change (`unreadLook`), since an older view's strict look refuses a field it does not know.
+
 ## Task keys
 
 Drawing a task key with its project's name (`docs/task-keys.md`) is the `task-key-names` settings row, written only while it is on, so a profile with nothing chosen needs no migration and an older build ignores the row and draws short codes.

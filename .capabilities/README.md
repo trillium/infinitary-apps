@@ -131,6 +131,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A Fast path press puts a task's waiting heavy runs first](fast-path-press.md) | kept | none |
 | [A conversation that never took a turn reopens under its own id](reopen-unused-conversation.md) | kept | none |
 | [What's new lists each upstream release's own changes, and each fork build only the fork's](upstream-releases-credit-their-own-notes.md) | kept | none |
+| [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
 
 ## How it was checked
 

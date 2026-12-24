@@ -3787,6 +3787,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -5788,6 +5789,8 @@
     <string name="settingsAppearanceCardWide">ワイド</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>

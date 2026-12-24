@@ -123452,6 +123452,9 @@
           "fastPathPresses": {
             "type": "boolean"
           },
+          "computerLinks": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136342,6 +136345,9 @@
               "fastPathPresses": {
                 "type": "boolean"
               },
+              "computerLinks": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138368,6 +138374,9 @@
             "type": "boolean"
           },
           "fastPathPresses": {
+            "type": "boolean"
+          },
+          "computerLinks": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -141053,6 +141062,9 @@
                 "type": "boolean"
               },
               "fastPathPresses": {
+                "type": "boolean"
+              },
+              "computerLinks": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -165244,6 +165256,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -165969,6 +165982,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -166914,6 +166928,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -201009,6 +201024,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -201734,6 +201750,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -202539,6 +202556,7 @@
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
                       "task-key-names",
                       "ambient-music",
                       "ambient-own-style",
@@ -203119,6 +203137,9 @@
                 "type": "boolean"
               },
               "fastPathPresses": {
+                "type": "boolean"
+              },
+              "computerLinks": {
                 "type": "boolean"
               },
               "taskKeyNames": {

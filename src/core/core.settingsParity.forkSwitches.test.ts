@@ -250,4 +250,22 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // FORK-712 under the captain's standing rule that the fork puts each feature asked for behind
+  // a setting on by default: the first mate reads and turns the computer links' own switch.
+  it("reads computer links in cards on, and turns them off and on as their Settings switch does", async () => {
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "appearance" })).text).find(
+        (each: { action: string }) => each.action === "computer-links",
+      ).current;
+    const was = await appearance();
+    expect(await line()).toEqual({ on: true });
+    const off = await asked("computer-links", { on: false });
+    expect(await appearance()).toEqual({ ...was, computerLinks: false });
+    expect(off.lines).toEqual(["computer addresses in cards left as words"]);
+    expect(await line()).toEqual({ on: false });
+    const on = await asked("computer-links", { on: true });
+    expect(await appearance()).toEqual(was);
+    expect(on.lines).toEqual(["computer addresses in cards linked"]);
+  });
 });

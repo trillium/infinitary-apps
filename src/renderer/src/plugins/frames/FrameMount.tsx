@@ -373,6 +373,13 @@ export function useFrameController(
     );
   }, [taskKeys, taskLabels, taskNamed]);
 
+  const computers = spec.computers?.join(" ");
+  useEffect(() => {
+    controllerRef.current?.setComputers(
+      computers === undefined ? undefined : computers.split(" ").filter(Boolean),
+    );
+  }, [computers]);
+
   const litKey = spec.litKey ?? null;
   useEffect(() => {
     controllerRef.current?.setLitKey(litKey);

@@ -20,6 +20,7 @@ import {
   buildContentsValue,
   cardBackValue,
   choiceLeavesAtOnceValue,
+  computerLinksValue,
   crewFinishesDeclaredValue,
   crewGroupingValue,
   crewLabelsValue,
@@ -230,6 +231,20 @@ export const appearanceLines = {
     readValue: fastPathPressesValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
+  },
+  "computer-links": {
+    fields: ["computerLinks"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Link the person's computers' addresses in cards, when asked: on (the default) makes one of the person's computers written in a card or its thread by its short name and a port, such as macbook:8300, a link that opens that computer's page over plain http in their browser; off leaves those words plain and opens none of them. Addresses with https:// and this computer's own addresses link either way. It changes only how cards are drawn and opened, never a card's words.",
+    toRequest: (v, current) => [{ ...(current as Appearance), computerLinks: v.on }],
+    readValue: computerLinksValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `computer addresses in cards ${v.on ? "linked" : "left as words"}`,
   },
   "task-key-names": {
     fields: ["taskKeyNames"],

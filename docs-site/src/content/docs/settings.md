@@ -144,6 +144,9 @@ Turned off, your first mate and the crewmate are woken as before and ask for the
 - **Open the conversation when you send a message** is on by default.
   A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
   Turned off, your last two messages and the replies show only above the message box.
+- **Link your computers' addresses in cards** is on by default.
+  One of your computers written in a card by its name and a port, such as `macbook:8300`, opens that page in your browser when you click it.
+  Turned off, those names stay plain words.
 
 ### Fast path buttons
 

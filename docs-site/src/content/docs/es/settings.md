@@ -7,7 +7,7 @@ source:
   "#general":
     "0b527c3fb40bd1dd"
   "#appearance":
-    "0c4162f994912117"
+    "79aaf6bb6821ef84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -136,6 +136,9 @@ Con **Tus paneles** desactivado, la lista aparece debajo del interruptor en **Aj
 - **Abrir la conversación al enviar un mensaje** está activado de forma predeterminada.
   Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.
   Si lo desactivas, tus dos últimos mensajes y las respuestas solo se ven encima del cuadro de mensaje.
+- **Link your computers' addresses in cards** está activado de forma predeterminada.
+  Una de tus computadoras escrita en una tarjeta con su nombre y un puerto, como `macbook:8300`, abre esa página en tu navegador cuando haces clic en ella.
+  Si lo desactivas, esos nombres quedan como texto normal.
 
 ### Fuentes {#fonts}
 

@@ -34,6 +34,26 @@ describe("a page opening an address in its own browser", () => {
     expect(open).not.toHaveBeenCalled();
   });
 
+  // FORK-712: the captain asked that a computer's address such as macbook:4380/card-layouts/
+  // in a card open with no agent work; a page opens it in its own browser for one of the
+  // person's computers alone, as the window's card links read them.
+  it("opens one of the person's computers by its short name, and refuses a name it does not hold", () => {
+    open.mockReturnValue({ opener: {} });
+    const computers = new Set(["macbook", "mini1"]);
+    expect(openInThisBrowser("http://macbook:4380/card-layouts/", computers)).toEqual({ ok: true });
+    expect(open).toHaveBeenCalledWith("http://macbook:4380/card-layouts/", "_blank");
+    open.mockClear();
+    expect(openInThisBrowser("http://buildbox:8300/", computers)).toEqual({
+      ok: false,
+      refused: true,
+    });
+    expect(openInThisBrowser("http://macbook:4380/card-layouts/")).toEqual({
+      ok: false,
+      refused: true,
+    });
+    expect(open).not.toHaveBeenCalled();
+  });
+
   it("throws when the browser blocks the tab, so the sign-in step that asked can say so", () => {
     open.mockReturnValue(null);
     expect(() => openInThisBrowser("https://claude.com/x")).toThrow("did not open a new tab");

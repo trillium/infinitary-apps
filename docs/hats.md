@@ -176,7 +176,9 @@ Code is read-only, so scopes select, copy and flash there and the edits stay ref
 Pairs ("round", "curly", "quad" and the rest) and the comma-separated item need no grammar: Cursorless finds them by searching a document's whole text, so they work on the page's words, a card's words, a block of code and a text box alike, and over several lines of a card where any other take can.
 That search counts characters through `getText()`, so `WindowDocument` (`windowEditor.ts`) gives and takes offsets in that same text.
 Cursorless keeps the last pairs and items it found by a document's address and version, and the window makes new documents for each command, so the Talon door clears what it kept before each one (`commandServer/runRequest.ts`).
-Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends (`WindowEditor.setSelections`).
+Lines run down the window whatever column they are in, so a range over several of the window's own lines leaves out the lines another column draws between its two ends, a card's page included, and holds every line of a block of code between them, though the block is an editor of its own (`takenSpan` in `windowEditor.ts`).
+Its copy, flash and highlight hold those same words, less any piece the page lets no selection hold (`user-select: none`, such as a thread line's time; `windowTake.ts`): the copied engine's copy reads them from the range's editor (`takenText`) in place of the document's text, whose offsets must stay as the engine counts them (`README.md` in `src/renderer/src/cursorless/`).
+A held highlight keeps the words its first measure read, so it stays on them when one of its lines changes.
 
 ## Cursorless on the card cursor
 
@@ -231,6 +233,7 @@ A phone has no Talon file and reads nothing of this kind: the panel keeps Cursor
 `src/renderer/src/hats/hatAllocator.test.ts` runs the adapter's own editor over the engine with stand-in lines: the grey hat, first-letter avoidance, plain before shaped, a hat staying on its word as the view scrolls or the text above it changes, which letters stay bare, and the word separators splitting or joining an identifier.
 `src/renderer/src/commandServer/webTreeSitter.test.ts` runs Cursorless's own queries over each bundled grammar and finds a scope in a sample of each language.
 `tests/browser/cursorless-door-pairs.test.ts` takes pairs and items on the page's words, a card's words, code and a message box, and again after the text changed since the last command, and over several lines with other words beside them, and `tests/e2e/cursorless-pair-scopes.spec.ts` does so in the built app.
+`tests/browser/cursorless-door-copy.test.ts` copies a range over several of the window's lines with another column, a card page's lines, a fenced block and an Edit diff between its ends, and over thread lines with their times, and holds the words on the clipboard and the flash's boxes; it also holds a highlight on its words after a line changes, and copy funk inside one block.
 `tests/browser/cursorless-door-code.test.ts` runs "take funk" and "take key" on code in a real layout, and `tests/e2e/cursorless-code-scopes.spec.ts` runs it in a card of the packaged window under its own policy.
 `src/core/storage/settingsStore.test.ts` holds the separators row's default, a row it cannot read, and that saving it leaves the hats row alone; `src/shared/hatsActions.test.ts` holds the first mate's `cursorless-engine` line.
 `src/renderer/src/hats/hatsState.test.ts` holds the switch, the toggle and the key recording.

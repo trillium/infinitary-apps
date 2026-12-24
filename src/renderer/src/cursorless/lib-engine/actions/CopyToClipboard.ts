@@ -38,7 +38,9 @@ export class CopyToClipboard implements SimpleAction {
 
     // FIXME: We should really keep track of the number of targets from the
     // original copy, as is done in VSCode.
-    const text = targets.map((t) => t.contentText).join("\n");
+    const text = targets
+      .map((t) => t.editor.takenText?.(t.contentRange) ?? t.contentText)
+      .join("\n");
 
     await this.ide.clipboard.writeText(text);
 

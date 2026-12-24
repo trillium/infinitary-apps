@@ -343,6 +343,8 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
   for (const line of readOnly)
     if (line.code) blocks.set(line.code.block, [...(blocks.get(line.code.block) ?? []), line]);
   const pageLines = readOnly.filter((line) => !line.code);
+  // A take over several lines of the window's own text selects in the page, across the editors its lines are split into.
+  const windowOwn = readOnly.filter((line) => !line.inFrame);
   const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
   let nearestLine: HatLine | undefined;
@@ -355,14 +357,21 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
   }, 0);
   const page = pageLines.length
-    ? new WindowEditor(pageLines, slotsOf(pageLines), nearestPage)
+    ? new WindowEditor(pageLines, slotsOf(pageLines), nearestPage, "window", "plaintext", windowOwn)
     : null;
   const code = [...blocks].map(([block, own]) => {
     const near = own.reduce(
       (best, line, index) => (distanceTo(line) < distanceTo(own[best] ?? line) ? index : best),
       0,
     );
-    return new WindowEditor(own, slotsOf(own), near, codeEditorId(block), own[0]?.code?.language);
+    return new WindowEditor(
+      own,
+      slotsOf(own),
+      near,
+      codeEditorId(block),
+      own[0]?.code?.language,
+      windowOwn,
+    );
   });
   const byBox = new Map<Field, HatLine[]>();
   for (const line of lines)

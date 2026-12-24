@@ -18,7 +18,8 @@ const android = loadYamlFile(".github/workflows/android.yml") as Workflow;
 const ci = loadYamlFile(".github/workflows/ci.yml") as Workflow;
 
 const STATUS = /\b(success|failure|always|cancelled)\s*\(/;
-const expression = (condition: string) => condition.trim().replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1");
+const expression = (condition: string) =>
+  condition.trim().replace(/^\$\{\{\s*([\s\S]*?)\s*\}\}$/, "$1");
 
 /**
  * Whether a job never starts on the fork, whatever its run: its condition
@@ -31,7 +32,9 @@ function skipsOnFork(workflow: Workflow, name: string): boolean {
   if (!job) throw new Error(`no job ${name}`);
   const condition = expression(job.if ?? "");
   if (condition.startsWith(CLAUSE)) return true;
-  return !STATUS.test(condition) && [job.needs ?? []].flat().some((need) => skipsOnFork(workflow, need));
+  return (
+    !STATUS.test(condition) && [job.needs ?? []].flat().some((need) => skipsOnFork(workflow, need))
+  );
 }
 
 const unguarded = (workflow: Workflow, jobs: string[]) =>
@@ -42,7 +45,8 @@ const androidOrWindowsJobs = (workflow: Workflow) =>
   Object.entries(workflow.jobs)
     .filter(
       ([, job]) =>
-        ANDROID_OR_WINDOWS.test(job.uses ?? "") || /windows/i.test(JSON.stringify(job["runs-on"] ?? "")),
+        ANDROID_OR_WINDOWS.test(job.uses ?? "") ||
+        /windows/i.test(JSON.stringify(job["runs-on"] ?? "")),
     )
     .map(([name]) => name);
 
@@ -88,11 +92,21 @@ const androidRuns = {
   "a play listing request": request({ parts: "play-listing" }),
   "a build-only request": request({ journeys: false }),
   "a batch's call": {
-    github: { event_name: "pull_request", workflow: "Batch checks", ref: "refs/pull/9/merge", run_attempt: "1" },
+    github: {
+      event_name: "pull_request",
+      workflow: "Batch checks",
+      ref: "refs/pull/9/merge",
+      run_attempt: "1",
+    },
     inputs: { trigger: "Merge batch", ref: "0".repeat(40), journeys: false, fill: false },
   },
   "a release's call": {
-    github: { event_name: "workflow_dispatch", workflow: "release", ref: "refs/heads/main", run_attempt: "1" },
+    github: {
+      event_name: "workflow_dispatch",
+      workflow: "release",
+      ref: "refs/heads/main",
+      run_attempt: "1",
+    },
     inputs: { trigger: "Release", ref: "0".repeat(40), journeys: true, fill: false },
     needs: { request: { result: "success", outputs: { count: "12" } } },
   },
@@ -104,17 +118,29 @@ const at = (repository: string, contexts: Record<string, unknown> & { github: ob
 });
 
 describe("the fork starts no Android job", () => {
-  it.each(Object.entries(androidRuns))("android.yml starts nothing on the fork for %s", (_run, contexts) => {
-    expect(started(android, at(FORK, contexts))).toEqual([]);
-  });
+  it.each(Object.entries(androidRuns))(
+    "android.yml starts nothing on the fork for %s",
+    (_run, contexts) => {
+      expect(started(android, at(FORK, contexts))).toEqual([]);
+    },
+  );
 
-  it.each(Object.entries(androidRuns))("android.yml still starts jobs in infinitary-labs for %s", (_run, contexts) => {
-    expect(started(android, at(UPSTREAM, contexts))).not.toEqual([]);
-  });
+  it.each(Object.entries(androidRuns))(
+    "android.yml still starts jobs in infinitary-labs for %s",
+    (_run, contexts) => {
+      expect(started(android, at(UPSTREAM, contexts))).not.toEqual([]);
+    },
+  );
 
   it("starts an affected request's checks, launch and journeys in infinitary-labs", () => {
     expect(started(android, at(UPSTREAM, androidRuns["an affected request"]))).toEqual(
-      expect.arrayContaining(["checks", "journeys", "release-launch", "replace-older-request", "request"]),
+      expect.arrayContaining([
+        "checks",
+        "journeys",
+        "release-launch",
+        "replace-older-request",
+        "request",
+      ]),
     );
   });
 
@@ -145,10 +171,13 @@ describe("ci.yml starts no Android or Windows job on the fork", () => {
     expect(unguarded(ci, androidOrWindowsJobs(ci)), ADD_CLAUSE).toEqual([]);
   });
 
-  it.each(upstreamWindowsConditions)("lists a Windows job until it carries the fork's clause: %s", (condition) => {
-    const bare = windowsJob(condition);
-    const guarded = windowsJob(CLAUSE + condition);
-    expect(unguarded(bare, androidOrWindowsJobs(bare))).toEqual(["windows-tests"]);
-    expect(unguarded(guarded, androidOrWindowsJobs(guarded))).toEqual([]);
-  });
+  it.each(upstreamWindowsConditions)(
+    "lists a Windows job until it carries the fork's clause: %s",
+    (condition) => {
+      const bare = windowsJob(condition);
+      const guarded = windowsJob(CLAUSE + condition);
+      expect(unguarded(bare, androidOrWindowsJobs(bare))).toEqual(["windows-tests"]);
+      expect(unguarded(guarded, androidOrWindowsJobs(guarded))).toEqual([]);
+    },
+  );
 });

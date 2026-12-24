@@ -6580,6 +6580,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "send-opens-conversation": true,
     "fast-path-presses": true,
     "task-key-names": true,
+    "tradeoff-chart": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
     "ambient-own-style": true,
@@ -147654,6 +147655,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.`;
   }
+  function settingsAppearanceTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŕáðéöƒƒ çĥáŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Tradeoff charts‬`;
+    }
+    return `Tradeoff charts`;
+  }
+  function settingsAppearanceTradeoffChartBars() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓáŕš ~~]`;
+      case "ar-XB":
+        return `‮Bars‬`;
+    }
+    return `Bars`;
+  }
+  function settingsAppearanceTradeoffChartDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ á çáŕð ðŕáŵš ţĥé çĥáŕţ ţĥáţ çöɱþáŕéš á ǫûéšţîöñ'š öþţîöñš: á ƀáŕ ƒöŕ éáçĥ ǫûáļîţý, öŕ á þļáñé öŕ ŕáðáŕ šĥáþé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.‬`;
+    }
+    return `How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.`;
+  }
+  function settingsAppearanceTradeoffChartRadar() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáðáŕ ~~]`;
+      case "ar-XB":
+        return `‮Radar‬`;
+    }
+    return `Radar`;
+  }
   function settingsAppearanceWash() {
     switch (currentLanguage()) {
       case "ar":
@@ -286389,6 +286426,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceThemeOwnRemoveNamed,
     settingsAppearanceThemeYours,
     settingsAppearanceThemeYoursNote,
+    settingsAppearanceTradeoffChart,
+    settingsAppearanceTradeoffChartBars,
+    settingsAppearanceTradeoffChartDescription,
+    settingsAppearanceTradeoffChartRadar,
     settingsAppearanceWash,
     settingsAppearanceWashDescription,
     settingsAppearanceWashValue,
@@ -294234,6 +294275,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceThemeOwnRemoveNamed": ["name"],
     "settingsAppearanceThemeYours": [],
     "settingsAppearanceThemeYoursNote": [],
+    "settingsAppearanceTradeoffChart": [],
+    "settingsAppearanceTradeoffChartBars": [],
+    "settingsAppearanceTradeoffChartDescription": [],
+    "settingsAppearanceTradeoffChartRadar": [],
     "settingsAppearanceWash": [],
     "settingsAppearanceWashDescription": [],
     "settingsAppearanceWashValue": ["percent"],

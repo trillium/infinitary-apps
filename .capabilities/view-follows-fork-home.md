@@ -1,7 +1,7 @@
 # A fork build open as a view follows its fork home's own copy
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: (named once landed)
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What

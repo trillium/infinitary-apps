@@ -1,6 +1,9 @@
 import type { TaskDetail } from "@shared/tasks";
 import { CREWMATE_TAB, goToTab, hasCrewmateTab } from "../cards/taskTabs";
+import { editMessageBox } from "../design/core/ComposerField";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { TYPED_AHEAD_MS } from "../plugins/typedAhead";
+import { typingTarget } from "./notTypingKeys";
 import { shownEntry } from "./stack";
 import { type ShellState, useShellStore } from "./store";
 
@@ -95,6 +98,84 @@ export function toCrewmateTab(): boolean {
   if (entry?.recordTaskId !== undefined)
     goToTab(taskId, CREWMATE_TAB, entry.recordView ?? "info", false);
   return true;
+}
+
+type Held = { text: string; enter: boolean; stop: () => void };
+let held: Held | undefined;
+
+/**
+ * Wraps `enter` so the letters, Backspaces and a closing Enter typed between
+ * the reply key and the Crewmate box taking focus reach the box. The tab the
+ * key shows is inert until it is ready (`StageEntry`), which can take longer
+ * than the 100 ms Talon's chat waits before its words, so without the hold
+ * those words reach no field and are lost, and their Enter goes to whatever
+ * the window does with an Enter. It works as the panels' typed-ahead hold
+ * (../plugins/typedAhead.ts), which hands over letters only; this one also
+ * holds the Enter, and presses it in the box once the words are in, so the
+ * line still sends. Any other key, a pointer press or focus reaching another
+ * field ends the hold and goes where it would have gone. The field that held
+ * focus at the key, such as the main message, does not end it: the words are
+ * the crewmate's, not that field's.
+ */
+export function withTypedAhead(enter: (field: HTMLElement) => void): (field: HTMLElement) => void {
+  held?.stop();
+  const hold: Held = { text: "", enter: false, stop: () => {} };
+  const before = document.activeElement;
+  const key = (event: KeyboardEvent) => {
+    const focus = document.activeElement;
+    if (focus !== before && focus && typingTarget(focus)) {
+      listen(false);
+      return;
+    }
+    const plain = !event.metaKey && !event.ctrlKey && !event.altKey && !event.isComposing;
+    if (plain && [...event.key].length === 1) hold.text += event.key;
+    else if (plain && event.key === "Backspace" && hold.text !== "")
+      hold.text = [...hold.text].slice(0, -1).join("");
+    else if (plain && event.key === "Enter" && !event.shiftKey) {
+      hold.enter = true;
+      listen(false);
+    } else if (event.key === "Shift") return;
+    else {
+      listen(false);
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  };
+  const listen = (on: boolean) => {
+    if (on) {
+      window.addEventListener("keydown", key, true);
+      window.addEventListener("pointerdown", stopOnPointer, true);
+    } else {
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("pointerdown", stopOnPointer, true);
+    }
+  };
+  const stopOnPointer = () => listen(false);
+  // A box that never takes focus never gets them, so words typed for this
+  // key never land in a later box.
+  const timer = window.setTimeout(() => hold.stop(), TYPED_AHEAD_MS);
+  hold.stop = () => {
+    listen(false);
+    window.clearTimeout(timer);
+    if (held === hold) held = undefined;
+  };
+  held = hold;
+  listen(true);
+  return (field) => {
+    if (held !== hold) return enter(field);
+    hold.stop();
+    enter(field);
+    if (!(field instanceof HTMLTextAreaElement)) return;
+    if (hold.text) editMessageBox(field, hold.text);
+    // A frame later, so the box has drawn its words and reads them as sendable.
+    if (hold.enter)
+      requestAnimationFrame(() =>
+        field.dispatchEvent(
+          new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
+        ),
+      );
+  };
 }
 
 /**

@@ -101,6 +101,7 @@ import {
   followShownTask,
   MAIN_MESSAGE_FIELD,
   toCrewmateTab,
+  withTypedAhead,
 } from "./crewmateBox";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
@@ -350,7 +351,7 @@ const declineButton = (entryId: string) =>
  */
 function toCardReply(enter: (field: HTMLElement) => void): void {
   if (toCrewmateTab()) {
-    toShownPart((id) => shownPart(id, CREWMATE_TAB_BOX), enter);
+    toShownPart((id) => shownPart(id, CREWMATE_TAB_BOX), withTypedAhead(enter));
     return;
   }
   toShownPart(replyField, enter, (id) => {

@@ -76,12 +76,18 @@ export function CardMiniMap({ body, drawn, onRoom }: CardMiniMapProps) {
   return <MiniMapDrawing body={body} />;
 }
 
-/** Reads the body again a moment after anything in it changes: its own rows, a frame's page, its size or the window's colors. */
+/**
+ * Reads the body again a moment after anything in it changes: its own rows, a frame's page, its size or
+ * the window's colors. A read on a long card's frame takes several milliseconds, so it waits for the
+ * window's idle time and is skipped while the window or the card is hidden, which shows no map.
+ */
 function useBodySketch(body: HTMLDivElement): BodySketch | null {
   const [sketch, setSketch] = useState<BodySketch | null>(null);
   useEffect(() => {
     let alive = true;
     let timer = 0;
+    let idle = 0;
+    let skipped = false;
     let busy = false;
     let again = false;
     let last = 0;
@@ -107,6 +113,12 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
         again = true;
         return;
       }
+      // The window showing again reads on visibilitychange; a card shown again, on its new size.
+      if (document.hidden || !body.checkVisibility()) {
+        skipped = true;
+        return;
+      }
+      skipped = false;
       busy = true;
       last = performance.now();
       follow();
@@ -121,8 +133,18 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
     };
     function schedule() {
       window.clearTimeout(timer);
-      timer = window.setTimeout(run, Math.max(50, READ_GAP_MS - (performance.now() - last)));
+      window.cancelIdleCallback(idle);
+      timer = window.setTimeout(
+        () => {
+          idle = window.requestIdleCallback(() => void run(), { timeout: READ_GAP_MS });
+        },
+        Math.max(50, READ_GAP_MS - (performance.now() - last)),
+      );
     }
+    const shows = () => {
+      if (skipped && !document.hidden) schedule();
+    };
+    document.addEventListener("visibilitychange", shows);
     sizes.observe(body);
     const changes = new MutationObserver(schedule);
     changes.observe(body, { childList: true, subtree: true, characterData: true });
@@ -133,6 +155,8 @@ function useBodySketch(body: HTMLDivElement): BodySketch | null {
     return () => {
       alive = false;
       window.clearTimeout(timer);
+      window.cancelIdleCallback(idle);
+      document.removeEventListener("visibilitychange", shows);
       sizes.disconnect();
       changes.disconnect();
       looks();

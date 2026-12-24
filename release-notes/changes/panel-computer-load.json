@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "panel-computer-load",
+      "reason": "A panel read now carries each computer's line of declared heavy runs; nothing looks different in the app until a panel draws it."
+    }
+  ]
+}

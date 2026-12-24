@@ -116,6 +116,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Work a load hold starts through pnpm stays in the hold's process group](held-playwright.md) | kept | none |
 | [A crewmate's own words show bold, code and lists](crewmate-reply-formatting.md) | kept | none yet (upstream pull request 1165) |
 | [The app counts its own GitHub calls](github-call-count.md) | kept | none |
+| [A panel reads each computer's line of waiting runs](panel-computer-load.md) | kept | none |
 
 ## How it was checked
 

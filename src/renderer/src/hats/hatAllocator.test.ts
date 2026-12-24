@@ -254,11 +254,6 @@ describe("hats written down from Cursorless's documented rules", () => {
   });
 });
 
-/**
- * Intent: word separators are a setting, so hats can match VS Code (the captain's answer on the Cursorless hats card,
- * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
- * keeps an identifier one word.
- */
 /** Intent: no spoken hat names one that is not drawn (docs/hats.md, "Pane shapes"; FORK-1397 F24): a window hat the fit pass sends bare, by the id its drawn hat has, leaves the allocation. */
 describe("hats the fit pass sends bare", () => {
   it("leave the latest placement by the id of the placed hat", () => {
@@ -272,6 +267,11 @@ describe("hats the fit pass sends bare", () => {
   });
 });
 
+/**
+ * Intent: word separators are a setting, so hats can match VS Code (the captain's answer on the Cursorless hats card,
+ * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
+ * keeps an identifier one word.
+ */
 describe("Settings' word separators", () => {
   afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
 

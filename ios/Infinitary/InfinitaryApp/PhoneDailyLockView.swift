@@ -7,11 +7,12 @@ import UIKit
 struct PhoneDailyLockCover: ViewModifier {
     let model: PhoneModel
     let appearance: PhoneAppearance
+    @Environment(\.scenePhase) private var phase
 
     func body(content: Content) -> some View {
         let session = model.removed ? nil : model.shown
         content.background(PhoneDailyLockWindow(session: session?.dailyLock?.locked == true ? session : nil,
-                                                appearance: appearance))
+                                                appearance: appearance, phase: phase))
     }
 }
 
@@ -19,11 +20,15 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
     /// The locked computer's session, nil while nothing is locked.
     let session: ReadOnlySession?
     let appearance: PhoneAppearance
+    /// A window made by hand hears no scene phase, and the crew moves only while it is active.
+    let phase: ScenePhase
 
     final class Coordinator {
         var session: ReadOnlySession?
         var appearance: PhoneAppearance?
+        var phase = ScenePhase.active
         private var window: UIWindow?
+        private var host: UIHostingController<AnyView>?
 
         @MainActor func follow(_ anchor: UIView) {
             guard let under = anchor.window else { return }
@@ -31,17 +36,22 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
                 guard let window else { return }
                 window.isHidden = true
                 self.window = nil
+                host = nil
                 under.makeKey()
                 return
             }
-            if window == nil {
+            let root = AnyView(PhoneDailyLockView(session: session)
+                .environment(appearance).environment(\.scenePhase, phase).font(PhoneFont.body).tint(PhoneTheme.accent)
+                .foregroundStyle(PhoneTheme.text))
+            if let host {
+                host.rootView = root
+            } else {
                 under.endEditing(true)
                 let cover = UIWindow(windowScene: scene)
                 cover.windowLevel = .alert + 1
-                let host = UIHostingController(rootView: PhoneDailyLockView(session: session)
-                    .environment(appearance).font(PhoneFont.body).tint(PhoneTheme.accent)
-                    .foregroundStyle(PhoneTheme.text))
-                cover.rootViewController = host
+                let made = UIHostingController(rootView: root)
+                host = made
+                cover.rootViewController = made
                 cover.accessibilityViewIsModal = true
                 window = cover
                 cover.makeKeyAndVisible()
@@ -69,6 +79,7 @@ private struct PhoneDailyLockWindow: UIViewRepresentable {
     func updateUIView(_ anchor: Anchor, context: Context) {
         context.coordinator.session = session
         context.coordinator.appearance = appearance
+        context.coordinator.phase = phase
         context.coordinator.follow(anchor)
     }
 }
@@ -86,8 +97,9 @@ struct PhoneDailyLockView: View {
                 .environment(context)
                 .frame(maxWidth: .infinity)
                 .frame(height: 240)
-                // No crewmate opens from under the lock.
+                // No crewmate opens from under the lock, by touch or by a hardware keyboard's keys.
                 .allowsHitTesting(false)
+                .disabled(true)
                 .accessibilityHidden(true)
             Spacer(minLength: 0)
             Text(PhoneMessages.phoneDailyLockTitle())

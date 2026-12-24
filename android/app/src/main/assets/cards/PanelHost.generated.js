@@ -92171,6 +92171,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The word could not be copied`;
   }
+  function hatsEmptyBoxNoWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƀöẋ îš éɱþţý, šö ţĥéŕé áŕé ñö ŵöŕðš ţö ƀŕîñĝ, çĥûçķ öŕ çĥáñĝé; ţáķé îţ áñð ţýþé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That box is empty, so there are no words to bring, chuck or change; take it and type‬`;
+    }
+    return `That box is empty, so there are no words to bring, chuck or change; take it and type`;
+  }
   function hatsModeLine(input2) {
     const action = input2.action;
     switch (currentLanguage()) {
@@ -92238,64 +92247,64 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function hatsNoTextBox() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوجد مربع رسالة لإحضار الكلمة إليه`;
+        return `لا يوجد مربع نص لإحضار الكلمة إليه`;
       case "de":
-        return `Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte`;
+        return `Es gibt kein Textfeld, in das das Wort kommen könnte`;
       case "es":
-        return `No hay un cuadro de mensaje donde traer la palabra`;
+        return `No hay un cuadro de texto donde traer la palabra`;
       case "fr":
-        return `Aucune zone de message n’est disponible pour y amener le mot`;
+        return `Aucune zone de texte n’est disponible pour y amener le mot`;
       case "ja":
-        return `単語を持ってくるメッセージ欄がありません`;
+        return `単語を持ってくるテキスト欄がありません`;
       case "ko":
-        return `단어를 가져올 메시지 입력란이 없습니다`;
+        return `단어를 가져올 텍스트 입력란이 없습니다`;
       case "pt-BR":
-        return `Não há caixa de mensagem para trazer a palavra`;
+        return `Não há caixa de texto para trazer a palavra`;
       case "ru":
-        return `Нет поля сообщения, куда можно перенести слово`;
+        return `Нет текстового поля, куда можно перенести слово`;
       case "vi":
-        return `Không có ô tin nhắn để đưa từ vào`;
+        return `Không có ô văn bản để đưa từ vào`;
       case "zh-Hans":
-        return `没有可放入该单词的消息框`;
+        return `没有可放入该单词的文本框`;
       case "zh-Hant":
-        return `沒有可放入該單字的訊息方塊`;
+        return `沒有可放入該單字的文字方塊`;
       case "en-XA":
-        return `[Ţĥéŕé îš ñö ɱéššáĝé ƀöẋ ţö ƀŕîñĝ ţĥé ŵöŕð îñţö ~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥéŕé îš ñö ţéẋţ ƀöẋ ţö ƀŕîñĝ ţĥé ŵöŕð îñţö ~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮There is no message box to bring the word into‬`;
+        return `‮There is no text box to bring the word into‬`;
     }
-    return `There is no message box to bring the word into`;
+    return `There is no text box to bring the word into`;
   }
   function hatsNotEditable() {
     switch (currentLanguage()) {
       case "ar":
-        return `يعمل chuck وchange في مربعات الرسائل فقط`;
+        return `يعمل chuck وchange في مربعات النص القابلة للتحرير فقط، وليس في مربع سري`;
       case "de":
-        return `Löschen und Ändern funktionieren nur in den Nachrichtenfeldern`;
+        return `Löschen und Ändern funktionieren nur in bearbeitbaren Textfeldern, nie in einem geheimen`;
       case "es":
-        return `Chuck y change solo funcionan en los cuadros de mensaje`;
+        return `Chuck y change solo funcionan en cuadros de texto editables, nunca en uno secreto`;
       case "fr":
-        return `Chuck et change ne fonctionnent que dans les zones de message`;
+        return `Chuck et change ne fonctionnent que dans les zones de texte modifiables, jamais dans une zone secrète`;
       case "ja":
-        return `chuck と change はメッセージ欄でのみ使えます`;
+        return `chuck と change は編集できるテキスト欄でのみ使え、秘密の欄では使えません`;
       case "ko":
-        return `chuck과 change는 메시지 입력란에서만 작동합니다`;
+        return `chuck과 change는 편집할 수 있는 텍스트 입력란에서만 작동하며, 비밀 입력란에서는 작동하지 않습니다`;
       case "pt-BR":
-        return `Chuck e change só funcionam nas caixas de mensagem`;
+        return `Chuck e change só funcionam em caixas de texto editáveis, nunca em uma secreta`;
       case "ru":
-        return `Chuck и change работают только в полях сообщений`;
+        return `Chuck и change работают только в редактируемых текстовых полях, но не в секретных`;
       case "vi":
-        return `Chuck và change chỉ dùng được trong các ô tin nhắn`;
+        return `Chuck và change chỉ dùng được trong các ô văn bản có thể sửa, không dùng được trong ô bí mật`;
       case "zh-Hans":
-        return `chuck 和 change 只能在消息框中使用`;
+        return `chuck 和 change 只能在可编辑的文本框中使用，不能用于机密框`;
       case "zh-Hant":
-        return `chuck 和 change 只能在訊息方塊中使用`;
+        return `chuck 和 change 只能在可編輯的文字方塊中使用，不能用於機密方塊`;
       case "en-XA":
-        return `[Çĥûçķ áñð çĥáñĝé ŵöŕķ öñļý îñ ţĥé ɱéššáĝé ƀöẋéš ~~~~~~~~~~~~~~~~]`;
+        return `[Çĥûçķ áñð çĥáñĝé ŵöŕķ öñļý îñ ţéẋţ ƀöẋéš ýöû çáñ éðîţ, ñéṽéŕ îñ á šéçŕéţ öñé ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Chuck and change work only in the message boxes‬`;
+        return `‮Chuck and change work only in text boxes you can edit, never in a secret one‬`;
     }
-    return `Chuck and change work only in the message boxes`;
+    return `Chuck and change work only in text boxes you can edit, never in a secret one`;
   }
   function hatsNothingToFollow() {
     switch (currentLanguage()) {
@@ -191793,6 +191802,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ${toggle} and ${take}.`;
   }
+  function settingsKeyboardCursorlessHatWrites() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéŕé á ĥáţ ɱáý ŵŕîţé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Where a hat may write‬`;
+    }
+    return `Where a hat may write`;
+  }
+  function settingsKeyboardCursorlessHatWritesDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓŕîñĝ, çĥûçķ áñð çĥáñĝé ƀý á ĥáţ ŵŕîţé îñ ɱéššáĝé, ñöţé áñð çáŕð ƀöẋéš öñļý, öŕ îñ éṽéŕý ţéẋţ ƀöẋ éẋçéþţ šéçŕéţ öñéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Bring, chuck and change by a hat write in message, note and card boxes only, or in every text box except secret ones.‬`;
+    }
+    return `Bring, chuck and change by a hat write in message, note and card boxes only, or in every text box except secret ones.`;
+  }
+  function settingsKeyboardCursorlessHatWritesEveryBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éṽéŕý ţéẋţ ƀöẋ éẋçéþţ šéçŕéţ öñéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Every text box except secret ones‬`;
+    }
+    return `Every text box except secret ones`;
+  }
+  function settingsKeyboardCursorlessHatWritesMessageBoxes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ṁéššáĝé, ñöţé áñð çáŕð ƀöẋéš öñļý ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Message, note and card boxes only‬`;
+    }
+    return `Message, note and card boxes only`;
+  }
   function settingsKeyboardCursorlessHeight() {
     switch (currentLanguage()) {
       case "ar":
@@ -191872,6 +191917,51 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
+  function settingsKeyboardCursorlessNoHintBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓöẋ ŵîţĥ ñö ĥîñţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Box with no hint‬`;
+    }
+    return `Box with no hint`;
+  }
+  function settingsKeyboardCursorlessNoHintBoxBare() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţĥîñĝ: îţ ĝéţš ñö ĥáţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing: it gets no hat‬`;
+    }
+    return `Nothing: it gets no hat`;
+  }
+  function settingsKeyboardCursorlessNoHintBoxDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥáţ áñ éɱþţý ţéẋţ ƀöẋ ŵîţĥ ñö ĥîñţ šĥöŵš šö á ĥáţ çáñ ñáɱé îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮What an empty text box with no hint shows so a hat can name it.‬`;
+    }
+    return `What an empty text box with no hint shows so a hat can name it.`;
+  }
+  function settingsKeyboardCursorlessNoHintBoxName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îţš ñáɱé, ðîɱ îñšîðé ţĥé ƀöẋ, ŵéáŕîñĝ ţĥé ĥáţ ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its name, dim inside the box, wearing the hat‬`;
+    }
+    return `Its name, dim inside the box, wearing the hat`;
+  }
+  function settingsKeyboardCursorlessNoHintBoxTag() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å öñé-ļéţţéŕ ţáĝ áţ îţš ļéƒţ éðĝé, ŵéáŕîñĝ ţĥé ĥáţ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A one-letter tag at its left edge, wearing the hat‬`;
+    }
+    return `A one-letter tag at its left edge, wearing the hat`;
   }
   function settingsKeyboardCursorlessSeparators() {
     switch (currentLanguage()) {
@@ -283935,6 +284025,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsColorUserColor4,
     hatsColorYellow,
     hatsCopyFailed,
+    hatsEmptyBoxNoWords,
     hatsModeLine,
     hatsNoHat,
     hatsNoTextBox,
@@ -286766,10 +286857,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessColors,
     settingsKeyboardCursorlessColorsDescription,
     settingsKeyboardCursorlessDescription,
+    settingsKeyboardCursorlessHatWrites,
+    settingsKeyboardCursorlessHatWritesDescription,
+    settingsKeyboardCursorlessHatWritesEveryBox,
+    settingsKeyboardCursorlessHatWritesMessageBoxes,
     settingsKeyboardCursorlessHeight,
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessNoHintBox,
+    settingsKeyboardCursorlessNoHintBoxBare,
+    settingsKeyboardCursorlessNoHintBoxDescription,
+    settingsKeyboardCursorlessNoHintBoxName,
+    settingsKeyboardCursorlessNoHintBoxTag,
     settingsKeyboardCursorlessSeparators,
     settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
@@ -291699,6 +291799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsColorUserColor4": [],
     "hatsColorYellow": [],
     "hatsCopyFailed": [],
+    "hatsEmptyBoxNoWords": [],
     "hatsModeLine": ["action"],
     "hatsNoHat": ["keys"],
     "hatsNoTextBox": [],
@@ -294530,10 +294631,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessColors": [],
     "settingsKeyboardCursorlessColorsDescription": [],
     "settingsKeyboardCursorlessDescription": ["take", "toggle"],
+    "settingsKeyboardCursorlessHatWrites": [],
+    "settingsKeyboardCursorlessHatWritesDescription": [],
+    "settingsKeyboardCursorlessHatWritesEveryBox": [],
+    "settingsKeyboardCursorlessHatWritesMessageBoxes": [],
     "settingsKeyboardCursorlessHeight": [],
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessNoHintBox": [],
+    "settingsKeyboardCursorlessNoHintBoxBare": [],
+    "settingsKeyboardCursorlessNoHintBoxDescription": [],
+    "settingsKeyboardCursorlessNoHintBoxName": [],
+    "settingsKeyboardCursorlessNoHintBoxTag": [],
     "settingsKeyboardCursorlessSeparators": [],
     "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
@@ -302205,7 +302315,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           /** 0 for read-only text, 1 for a text box that can be written, 2 for one that cannot. */
           field: union([literal(0), literal(1), literal(2)]),
           /** The block of code the line is in and its language, for Cursorless's language scopes (docs/hats.md, "Code scopes"); absent for other words. */
-          code: tuple([number().int().nonnegative(), string().max(32)]).nullish()
+          code: tuple([number().int().nonnegative(), string().max(32)]).nullish(),
+          /** Set when the line names an empty text box, by its hint, its name or a tag, instead of holding words. */
+          empty: _enum(["hint", "name", "tag"]).optional(),
+          /** An empty box that holds a secret: its value is never read, and its hat only takes the cursor. */
+          secret: boolean().optional(),
+          /** For an empty box's line, the width its name may fill and the height of its line. */
+          room: number().finite().nonnegative().max(1e5).optional(),
+          tall: number().finite().nonnegative().max(1e5).optional()
         })
       ).max(FRAME_HATS_LINES_MAX),
       /** The whole value of each text box in `lines`, by owner, which keeps hats on an edited box's later lines. */
@@ -304100,6 +304217,7 @@ ${FRAME_TAG_SCRIPT}
   var HATS_REJECT = "script,style,noscript,template,svg,title,select,option,[data-inf-hats-mirror]";
   var HATS_FIELD_TYPES = /^(text|search|url|tel)$/;
   var HATS_SECRET = /(password|one-time-code|cc-number|cc-csc)/;
+  var HATS_BOX_TYPES = /^(text|search|url|tel|email|password|number)$/;
   var hatsHost = null, hatsShadow = null, hatsArmed = false, hatsTimer = 0;
   var hatsSheet = null, hatsLeading = null, hatsOwn = null;
   var HATS_FOLLOW = "a[href], button, [role=button], [role=link], [role=tab], summary, label, [data-inf-action], [data-inf-draft]";
@@ -304129,6 +304247,40 @@ ${FRAME_TAG_SCRIPT}
     if (node.localName === "textarea") return !HATS_SECRET.test(node.autocomplete || "") ? node : null;
     if (node.localName !== "input" || !HATS_FIELD_TYPES.test(node.type || "text")) return null;
     return HATS_SECRET.test(node.autocomplete || "") ? null : node;
+  }
+  // Every box a person types in, a secret one included: the empty box's hat names the box, never its value.
+  function hatsBoxOf(node) {
+    if (node.localName === "textarea") return node;
+    return node.localName === "input" && HATS_BOX_TYPES.test(node.type || "text") ? node : null;
+  }
+  function hatsIsSecret(box) {
+    return box.type === "password" || HATS_SECRET.test(box.autocomplete || "");
+  }
+  function hatsNameOf(box) {
+    var direct = (box.getAttribute("aria-label") || "").trim();
+    if (direct) return direct;
+    var by = box.getAttribute("aria-labelledby");
+    if (by) {
+      var named = by.split(/\\s+/).map(function (id) { var one = document.getElementById(id); return one ? (one.textContent || "").trim() : ""; }).filter(Boolean).join(" ");
+      if (named) return named;
+    }
+    var labels = box.labels ? Array.prototype.slice.call(box.labels) : [];
+    for (var at = 0; at < labels.length; at++) {
+      var text = (labels[at].textContent || "").trim();
+      if (text) return text;
+    }
+    return (box.title || "").trim();
+  }
+  // What names an empty box for a hat: its hint, or its name or a one-letter tag, or nothing under "bare".
+  function hatsEmptyName(box, mode) {
+    var hint = (box.placeholder || "").trim();
+    if (hint) return { kind: "hint", text: hint.slice(0, ${FRAME_HATS_LINE_MAX}) };
+    if (mode === "bare") return null;
+    var name = hatsNameOf(box);
+    if (mode !== "tag" && name) return { kind: "name", text: name.slice(0, ${FRAME_HATS_LINE_MAX}) };
+    var named = /\\p{L}/u.exec(name);
+    var kind = box.localName === "input" ? (box.type || "text").charAt(0) : "t";
+    return { kind: "tag", text: named ? named[0].toLowerCase() : /\\p{L}/u.test(kind) ? kind : "t" };
   }
   function hatsSeen(element, memo) {
     var known = memo.get(element);
@@ -304180,7 +304332,7 @@ ${FRAME_TAG_SCRIPT}
     }
     return hatsShadow;
   }
-  function hatsMirror(field) {
+  function hatsMirror(field, words) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
@@ -304189,7 +304341,7 @@ ${FRAME_TAG_SCRIPT}
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
     mirror.setAttribute("data-inf-hats-mirror", "");
-    mirror.textContent = field.value;
+    mirror.textContent = typeof words === "string" ? words : field.value;
     hatsRoot().appendChild(mirror);
     return mirror;
   }
@@ -304300,6 +304452,7 @@ ${FRAME_TAG_SCRIPT}
     // The lines are spaced before they are read, so a hat is placed where it is drawn.
     hatsSpace(data.leading);
     var view = data.view;
+    var emptyMode = data.empty === "tag" || data.empty === "bare" ? data.empty : "name";
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
     var inView = function (element) {
@@ -304328,6 +304481,18 @@ ${FRAME_TAG_SCRIPT}
           continue;
         }
         run = null;
+        var box = hatsBoxOf(node);
+        if (box && inView(box) && hatsSeen(box, seenMemo) && box.getClientRects().length) {
+          // A secret box is never read: its hat is for taking the cursor there, whatever it holds.
+          var secret = hatsIsSecret(box);
+          if (secret || !box.value) {
+            // A disabled box cannot take focus, so a hat on it would answer done and move nothing.
+            if (box.disabled) continue;
+            var named = hatsEmptyName(box, emptyMode);
+            if (named) { runs.push({ field: box, text: named.text, pre: true, empty: named.kind, secret: secret }); total++; }
+            continue;
+          }
+        }
         var field = hatsFieldOf(node);
         if (field && field.value && inView(field) && hatsSeen(field, seenMemo) && field.getClientRects().length) { runs.push({ field: field, text: field.value, pre: true }); total++; }
         continue;
@@ -304361,13 +304526,13 @@ ${FRAME_TAG_SCRIPT}
       var shift = 0, clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
-        var mirror = hatsMirror(one.field); mirrors.push(mirror);
+        var mirror = hatsMirror(one.field, one.empty ? one.text : undefined); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
         shift = -one.field.scrollTop;
         var box = one.field.getBoundingClientRect();
         clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
         clipFor = function () { return clip; };
-        if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
+        if (!one.empty && values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
         element = one.unit;
         clipFor = function (piece) { return hatsClip(piece.element, view, clipMemo); };
@@ -304381,12 +304546,15 @@ ${FRAME_TAG_SCRIPT}
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code, empty: one.empty || null });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
-          field: one.field ? (one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
-          code: code
+          field: one.field ? (one.secret || one.field.readOnly || one.field.disabled ? 2 : 1) : 0,
+          code: code,
+          empty: one.empty || undefined, secret: one.secret ? true : undefined,
+          room: one.empty ? Math.max(0, one.field.clientWidth - Number.parseFloat(getComputedStyle(one.field).paddingLeft) - Number.parseFloat(getComputedStyle(one.field).paddingRight)) : undefined,
+          tall: one.empty ? shown.first.height : undefined
         });
       });
     });
@@ -304407,7 +304575,7 @@ ${FRAME_TAG_SCRIPT}
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
-        var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+        var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
         // The copy never scrolls, and the box may have scrolled since the read, so its scroll is read here and not taken from the read's shift.
@@ -304432,7 +304600,7 @@ ${FRAME_TAG_SCRIPT}
         if (piece && line.field) {
           if (!line.field.isConnected) piece = null;
           else {
-            var mirror = mirrors.get(line.field) || hatsMirror(line.field);
+            var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
             mirrors.set(line.field, mirror);
             node = mirror.firstChild;
           }
@@ -304522,6 +304690,29 @@ ${FRAME_TAG_SCRIPT}
     }
     reply(drawn ? "done" : "moved");
   }
+  // An empty box's hat names the box itself: taking it puts the caret in the box, and only a box that can be written takes words.
+  function hatsActEmpty(line, data, reply) {
+    var box = line.field;
+    if (!box || !box.isConnected) { reply("moved"); return; }
+    if (data.act === "scroll") {
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
+      box.scrollIntoView({ block: block, behavior: "instant" });
+      reply("done");
+      return;
+    }
+    if (data.act === "edit") {
+      var text = typeof data.text === "string" ? data.text : "";
+      if (!text || text.length > ${FRAME_HATS_EDIT_MAX} || box.readOnly || box.disabled || hatsIsSecret(box)) { reply("locked"); return; }
+      if (box.value) { reply("moved"); return; }
+      hatsEdit(box, 0, 0, text);
+      reply("done");
+      return;
+    }
+    if (data.act !== "take" && data.act !== "caret" && data.act !== "follow") { reply("none"); return; }
+    box.focus({ preventScroll: true });
+    try { box.setSelectionRange(0, 0); } catch (e) { /* an email or number box has no caret to place */ }
+    reply("done");
+  }
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
@@ -304529,6 +304720,7 @@ ${FRAME_TAG_SCRIPT}
     var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
+    if (line.empty) { hatsActEmpty(line, data, reply); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
     // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
     var tail = null;
@@ -307335,7 +307527,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-UYODoqV2qfhy51BO3GxS2mE7kWJCAWYLlcAjc5I6kj8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-IvXmdIyN4FAQKIQm6VcN8FniHpUiwm75bB9eeqbEhxc=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -307739,13 +307931,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * place and act name this read by; the page first sets `leading`, Line
      * height for hats' spacing or null for its own (docs/hats.md).
      */
-    async read(send, view, leading) {
+    async read(send, view, leading, empty) {
       if (!send) return void 0;
       const seq = this.next();
       const answer = await this.ask(
         seq,
         "hats-lines",
-        () => send({ type: "hats-read", seq, view, leading })
+        () => send({ type: "hats-read", seq, view, leading, ...empty ? { empty } : {} })
       );
       if (answer) this.lastRead = seq;
       return answer ? { seq, lines: answer.lines, values: answer.values } : void 0;
@@ -320064,8 +320256,8 @@ ${FRAME_KEYBOARD_SCRIPT}
       return (message) => this.port.post({ fm: V, document: document2, ...message });
     }
     /** The lines of words the page shows inside `view`, the part of the frame that shows, spaced by `leading` first (docs/hats.md, "Cards and panels"). */
-    hatsRead(view, leading) {
-      return this.hats.read(this.hatsSend(), view, leading);
+    hatsRead(view, leading, empty) {
+      return this.hats.read(this.hatsSend(), view, leading, empty);
     }
     /** Sets Line height for hats' spacing on the page's lines, or its own spacing with null, with no read (docs/hats.md). */
     hatsSpace(leading) {

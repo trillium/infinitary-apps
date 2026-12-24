@@ -2553,6 +2553,7 @@ public enum PhoneMessages {
     public static func `hatsColorUserColor4`() -> String { PhoneWords.format("hatsColorUserColor4", []) }
     public static func `hatsColorYellow`() -> String { PhoneWords.format("hatsColorYellow", []) }
     public static func `hatsCopyFailed`() -> String { PhoneWords.format("hatsCopyFailed", []) }
+    public static func `hatsEmptyBoxNoWords`() -> String { PhoneWords.format("hatsEmptyBoxNoWords", []) }
     public static func `hatsModeLine`(`action`: String) -> String { PhoneWords.format("hatsModeLine", [`action`]) }
     public static func `hatsNoHat`(`keys`: String) -> String { PhoneWords.format("hatsNoHat", [`keys`]) }
     public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
@@ -6635,10 +6636,19 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessColors`() -> String { PhoneWords.format("settingsKeyboardCursorlessColors", []) }
     public static func `settingsKeyboardCursorlessColorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessColorsDescription", []) }
     public static func `settingsKeyboardCursorlessDescription`(`take`: String, `toggle`: String) -> String { PhoneWords.format("settingsKeyboardCursorlessDescription", [`take`, `toggle`]) }
+    public static func `settingsKeyboardCursorlessHatWrites`() -> String { PhoneWords.format("settingsKeyboardCursorlessHatWrites", []) }
+    public static func `settingsKeyboardCursorlessHatWritesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHatWritesDescription", []) }
+    public static func `settingsKeyboardCursorlessHatWritesEveryBox`() -> String { PhoneWords.format("settingsKeyboardCursorlessHatWritesEveryBox", []) }
+    public static func `settingsKeyboardCursorlessHatWritesMessageBoxes`() -> String { PhoneWords.format("settingsKeyboardCursorlessHatWritesMessageBoxes", []) }
     public static func `settingsKeyboardCursorlessHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeight", []) }
     public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
     public static func `settingsKeyboardCursorlessLineHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeight", []) }
     public static func `settingsKeyboardCursorlessLineHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessNoHintBox`() -> String { PhoneWords.format("settingsKeyboardCursorlessNoHintBox", []) }
+    public static func `settingsKeyboardCursorlessNoHintBoxBare`() -> String { PhoneWords.format("settingsKeyboardCursorlessNoHintBoxBare", []) }
+    public static func `settingsKeyboardCursorlessNoHintBoxDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessNoHintBoxDescription", []) }
+    public static func `settingsKeyboardCursorlessNoHintBoxName`() -> String { PhoneWords.format("settingsKeyboardCursorlessNoHintBoxName", []) }
+    public static func `settingsKeyboardCursorlessNoHintBoxTag`() -> String { PhoneWords.format("settingsKeyboardCursorlessNoHintBoxTag", []) }
     public static func `settingsKeyboardCursorlessSeparators`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparators", []) }
     public static func `settingsKeyboardCursorlessSeparatorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparatorsDescription", []) }
     public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
@@ -11757,6 +11767,7 @@ extension PhoneWords {
         "hatsColorUserColor4": [],
         "hatsColorYellow": [],
         "hatsCopyFailed": [],
+        "hatsEmptyBoxNoWords": [],
         "hatsModeLine": ["action"],
         "hatsNoHat": ["keys"],
         "hatsNoTextBox": [],
@@ -15839,10 +15850,19 @@ extension PhoneWords {
         "settingsKeyboardCursorlessColors": [],
         "settingsKeyboardCursorlessColorsDescription": [],
         "settingsKeyboardCursorlessDescription": ["take", "toggle"],
+        "settingsKeyboardCursorlessHatWrites": [],
+        "settingsKeyboardCursorlessHatWritesDescription": [],
+        "settingsKeyboardCursorlessHatWritesEveryBox": [],
+        "settingsKeyboardCursorlessHatWritesMessageBoxes": [],
         "settingsKeyboardCursorlessHeight": [],
         "settingsKeyboardCursorlessHeightDescription": [],
         "settingsKeyboardCursorlessLineHeight": [],
         "settingsKeyboardCursorlessLineHeightDescription": [],
+        "settingsKeyboardCursorlessNoHintBox": [],
+        "settingsKeyboardCursorlessNoHintBoxBare": [],
+        "settingsKeyboardCursorlessNoHintBoxDescription": [],
+        "settingsKeyboardCursorlessNoHintBoxName": [],
+        "settingsKeyboardCursorlessNoHintBoxTag": [],
         "settingsKeyboardCursorlessSeparators": [],
         "settingsKeyboardCursorlessSeparatorsDescription": [],
         "settingsKeyboardCursorlessShapes": [],

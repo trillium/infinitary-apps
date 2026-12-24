@@ -12,7 +12,7 @@ import { englishOf } from "@shared/i18n/said";
 import { afterEach, describe, expect, it } from "vitest";
 import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/helpers/crewHarness";
 import { cardHolds } from "../connector/cardGate";
-import { Connector, PRESS_CARD_PREFIX } from "../connector/connector";
+import { Connector, type ConnectorOptions, PRESS_CARD_PREFIX } from "../connector/connector";
 import { ConnectorGrantRefused } from "../connector/grants";
 import { CardChoiceUnavailableError } from "./cardActions";
 
@@ -34,7 +34,12 @@ afterEach(() => {
 });
 
 /** The program `svc`, connected as an admin that holds `grants`, over one real core. */
-async function connect(h: Harness, grants: ConsentKind[], dataDir?: string) {
+async function connect(
+  h: Harness,
+  grants: ConsentKind[],
+  dataDir?: string,
+  admins?: ConnectorOptions["admins"],
+) {
   const dir = dataDir ?? mkdtempSync(join(tmpdir(), "infinitary-connector-ask-"));
   if (!dataDir) dirs.push(dir);
   const lines: string[] = [];
@@ -45,8 +50,10 @@ async function connect(h: Harness, grants: ConsentKind[], dataDir?: string) {
       holds: (card) => cardHolds({ cards: h.supervisor.cards, options: { tasks: h.tasks } }, card),
     },
     raiseCard: (card) => h.supervisor.cards.hostCards.raiseHostCard(card),
+    reviseCard: (id, body) => h.supervisor.cards.reviseBody(id, body),
     withdrawCard: (id, why) => h.supervisor.cards.hostCards.withdrawHostCard(id, why),
     activity: (line) => lines.push(englishOf(line)),
+    admins,
   });
   h.supervisor.hostOps.setConnectorConsent({
     allow: (arg, answers) => connector.allow(arg, answers),
@@ -351,6 +358,43 @@ describe("asking the captain when a connected program's press is refused", () =>
     call.connector.tick("svc", { grant: "merge", on: true });
 
     expect(pressCard(h)).toBeUndefined();
+  });
+
+  // docs/connector.md, "Asking when a press is refused": "The card goes away when nothing it asks
+  // for is missing or can be given", and while admin programs are off no click gives `connector`.
+  it("takes down a card asking for the admin consent when admin programs turn off, and leaves one asking for another kind", async () => {
+    const h = setup(fakeCrewmate());
+    let on = true;
+    const switchOf = {
+      on: () => on,
+      turn: (next: boolean) => {
+        on = next;
+      },
+    };
+    raiseMerge(h, "card-ship");
+    const call = await connect(h, [], undefined, switchOf);
+    await call.connector.handle(
+      "kiosk",
+      JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+    );
+
+    await choose(h, call, "card-ship");
+    call.connector.turnAdmins(false);
+    expect(call.connector.store.pressKinds("svc")).toEqual(["merge"]);
+    expect(pressCard(h)).toBeDefined();
+
+    call.connector.turnAdmins(true);
+    await choose(h, call, "card-connector-kiosk", "allow");
+    expect(call.connector.store.pressKinds("svc")).toEqual(["connector"]);
+    call.connector.turnAdmins(false);
+    expect(pressCard(h)).toBeUndefined();
+    expect(call.connector.store.pressKinds("svc")).toEqual([]);
+
+    // Not a Not now: the same press asks again once admin programs are on.
+    call.connector.turnAdmins(true);
+    await choose(h, call, "card-connector-kiosk", "allow");
+    expect(pressCard(h)).toBeDefined();
+    expect(call.connector.store.get("kiosk")?.state).toBe("pending");
   });
 
   it("takes the card down when the program is limited to one project, and when an edit of the file gives the kind", async () => {

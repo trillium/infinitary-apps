@@ -26,6 +26,7 @@ function open(): Connector {
     dataDir: dir,
     host: { note: () => ({}), holds: () => new Map() },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
     activity: (line) => lines.push(englishOf(line)),
   });
@@ -163,6 +164,7 @@ describe("an edit of the file", () => {
       dataDir: dir,
       host: { note: () => ({}), holds: () => new Map() },
       raiseCard: () => {},
+      reviseCard: () => {},
       withdrawCard: () => {},
       activity: (line) => lines.push(englishOf(line)),
     });

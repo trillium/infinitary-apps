@@ -5470,6 +5470,9 @@
 "settingsConnectorAbilityRun" = "Bắt đầu, dừng và xếp hàng tác vụ";
 "settingsConnectorAbilityScreens" = "Xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn, đưa một thẻ lên trước và phóng to hoặc thu nhỏ một cửa sổ";
 "settingsConnectorAbilityTalk" = "Trò chuyện với thuyền phó và thủy thủ đoàn của bạn";
+"settingsConnectorAdmins" = "Let programs allow other programs";
+"settingsConnectorAdminsNote" = "A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.";
+"settingsConnectorAdminsTickOff" = "No effect while “%1$@” is off";
 "settingsConnectorAnswerBase" = "Địa chỉ công khai dẫn tới máy tính này, nếu có";
 "settingsConnectorAnswerCopied" = "Đã sao chép liên kết";
 "settingsConnectorAnswerCopy" = "Sao chép liên kết";

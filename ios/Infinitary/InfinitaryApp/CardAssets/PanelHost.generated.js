@@ -6736,6 +6736,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
+    "connector-admins": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
     "allowance-reader-check": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
@@ -157217,6 +157221,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Talk to your first mate and your crew`;
   }
+  function settingsConnectorAdmins() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš áļļöŵ öţĥéŕ þŕöĝŕáɱš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs allow other programs‬`;
+    }
+    return `Let programs allow other programs`;
+  }
+  function settingsConnectorAdminsNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å þŕöĝŕáɱ ţîçķéð ţö áļļöŵ öŕ ŕéƒûšé öţĥéŕš çáñ ţĥéñ ļéţ ţĥéɱ îñ áñð šéţ ŵĥáţ éáçĥ ɱáý ðö. Ŵĥîļé ţĥîš îš öƒƒ, öñļý ýöû çáñ, áñð ţĥáţ ţîçķ ĥáš ñö éƒƒéçţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.‬`;
+    }
+    return `A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.`;
+  }
+  function settingsConnectorAdminsTickOff(input2) {
+    const setting = input2.setting;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö éƒƒéçţ ŵĥîļé “${setting}” îš öƒƒ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No effect while “‬${setting}‮” is off‬`;
+    }
+    return `No effect while “${setting}” is off`;
+  }
   function settingsConnectorAnswerBase() {
     switch (currentLanguage()) {
       case "ar":
@@ -286675,6 +286707,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAbilityRun,
     settingsConnectorAbilityScreens,
     settingsConnectorAbilityTalk,
+    settingsConnectorAdmins,
+    settingsConnectorAdminsNote,
+    settingsConnectorAdminsTickOff,
     settingsConnectorAnswerBase,
     settingsConnectorAnswerCopied,
     settingsConnectorAnswerCopy,
@@ -294520,6 +294555,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAbilityRun": [],
     "settingsConnectorAbilityScreens": [],
     "settingsConnectorAbilityTalk": [],
+    "settingsConnectorAdmins": [],
+    "settingsConnectorAdminsNote": [],
+    "settingsConnectorAdminsTickOff": ["setting"],
     "settingsConnectorAnswerBase": [],
     "settingsConnectorAnswerCopied": [],
     "settingsConnectorAnswerCopy": [],

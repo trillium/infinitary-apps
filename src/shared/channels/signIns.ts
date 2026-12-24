@@ -15,7 +15,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
-import { connectorNameSchema, connectorTickSchema } from "../connector";
+import { adminProgramsSchema, connectorNameSchema, connectorTickSchema } from "../connector";
 import { connectorBatchSchema } from "../connectorBatch";
 import { connectorZoomSchema } from "../connectorZoom";
 import {
@@ -568,6 +568,21 @@ export const signInChannels = {
     reach: "views",
     request: z.tuple([connectorNameSchema, connectorTickSchema]),
     response: integrationsViewSchema,
+  },
+  // Let programs allow other programs (docs/connector.md, "Turning admin programs off"): on until the captain turns it off.
+  "inf:connector:admins:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: adminProgramsSchema,
+  },
+  "inf:connector:admins:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: adminProgramsSchema,
   },
   "inf:connector:remove": {
     effect: "change",

@@ -99,6 +99,7 @@ function start(): Connector {
     dataDir: dir,
     host: { note: () => ({}), holds: (card) => cardHolds(record, card) },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   connector.bind(async (channel, args) => {
@@ -433,7 +434,7 @@ describe("the card gate for a client", () => {
           "chrome",
           associated,
         ),
-      project,
+      { project },
     );
 
   it("passes an ordinary choice on a card of its project", () => {

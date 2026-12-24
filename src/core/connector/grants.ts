@@ -8,6 +8,7 @@ import {
   type HOST_OPS,
 } from "@shared/hostOps";
 import { SERVED_LOCALE } from "@shared/i18n/format";
+import * as m from "@shared/i18n/messages.generated";
 
 /**
  * Which consents a card's button asks for (docs/connector.md, "Consents"):
@@ -214,8 +215,20 @@ const any = (words: readonly string[]) =>
 const all = (words: readonly string[]) =>
   new Intl.ListFormat(SERVED_LOCALE, { type: "conjunction" }).format(words);
 
-/** What the refusal tells the program about asking the captain. */
-export type RefusalAsk = "asks" | "answered" | "off" | "limited";
+/**
+ * Why no program is an admin now, for a program or a terminal: the captain's
+ * switch is off, named as Settings shows it so they find it there.
+ */
+export const adminsOffWords = () =>
+  // i18n-exempt: answered to the connected program or the terminal in English
+  `"${m.settingsConnectorAdmins()}" is off in Settings, Integrations`;
+
+/**
+ * What the refusal tells the program about asking the captain. `admins-off`
+ * is a press that needs the `connector` consent while the captain's switch is
+ * off: no card can give it, so none is raised.
+ */
+export type RefusalAsk = "asks" | "answered" | "off" | "limited" | "admins-off";
 
 /** A press the service's grants do not cover: kept as its pick, never run, and asked of the captain on a card. */
 export class ConnectorGrantRefused extends Error {
@@ -232,11 +245,19 @@ export class ConnectorGrantRefused extends Error {
     readonly quiet = false,
     /** The card's title, which the captain reads beside the button; absent for a task's button. */
     readonly cardTitle?: string,
+    /** The `connector` consent counts for no service while the captain's switch is off. */
+    readonly adminsOff = false,
   ) {
     super(
       ConnectorGrantRefused.words(
         { service, lacks, card, action, limited },
-        limited ? "limited" : quiet ? "off" : "asks",
+        limited
+          ? "limited"
+          : adminsOff && lacks.includes("connector")
+            ? "admins-off"
+            : quiet
+              ? "off"
+              : "asks",
       ),
     );
   }
@@ -257,9 +278,17 @@ export class ConnectorGrantRefused extends Error {
       answered: `The captain answered Not now to this press, so it asks no more. They can still tick ${ticks} for ${service} there, in Settings, Integrations.`,
       // i18n-exempt: the refusal goes back to the connected program in English
       asks: `Pressing it asks the captain on a card, and the press is not repeated: press again once they have allowed it. They can also tick ${ticks} for it there, in Settings, Integrations.`,
+      // i18n-exempt: the refusal goes back to the connected program in English
+      "admins-off": `To let ${service} press such a button itself, the captain turns that on there, with ${ticks} ticked for it.`,
     }[ask];
+    const why =
+      ask === "admins-off"
+        ? // i18n-exempt: the refusal goes back to the connected program in English
+          `${adminsOffWords()} and no program allows or refuses another`
+        : // i18n-exempt: the refusal goes back to the connected program in English
+          `${service} holds no ${any(lacks)} grant`;
     // i18n-exempt: the refusal goes back to the connected program in English
-    return `${service} holds no ${any(lacks)} grant, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for the captain's own click. ${how}`;
+    return `${why}, so ${action} on ${card} was not pressed. The pick is kept in Settings, Integrations, for the captain's own click. ${how}`;
   }
 }
 

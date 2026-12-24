@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "5ac33662fffcf2ed"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -468,6 +468,8 @@ Cada programa tiene un interruptor, **Preguntarme en una tarjeta cuando este pro
 Cada programa tiene además un interruptor **Permitir todo**. Activado, cada capacidad y consentimiento cuenta como permitido, también los tipos que se añadan después, y las casillas sueltas aparecen cubiertas; desactivado, tus propias marcas vuelven a contar tal como las dejaste. Cada cambio que tú o un programa administrador hagáis en una capacidad, un consentimiento o el interruptor deja una línea en Actividad con el nombre del programa y lo que cambió.
 Cada tipo de botón tiene uno, desde una fusión hasta una aprobación de Secretos, así que un programa con todos marcados pulsa los botones que pulsas tú.
 **Permitir o rechazar otros programas y decidir qué puede hacer cada uno** convierte a un programa en administrador: deja entrar a otros programas sin tarjeta, decide qué puede hacer cada uno y puede hacer administrador a otro.
+**Let programs allow other programs**, encima de los servicios conectados, lo desactiva para todos los administradores a la vez.
+Está activado hasta que lo desactives; mientras esté desactivado, solo tú dejas entrar programas y decides qué puede hacer cada uno, un administrador conserva su marca sin efecto y no puedes dar esa marca a ningún otro programa.
 Un programa al que respondiste **Ahora no**, o que limitaste a un proyecto, se queda como lo dejaste.
 Una aprobación de Secretos que permita un programa sigue pidiendo la confirmación del sistema en tu ordenador.
 Un botón que lleva lo que escribes o marcas en los campos de Secretos de Infinitary, o una contraseña de administrador, sigue siendo tuyo marques lo que marques.

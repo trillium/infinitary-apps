@@ -7209,6 +7209,9 @@
     <string name="settingsConnectorAbilityRun">بدء المهام وإيقافها ووضعها في الطابور</string>
     <string name="settingsConnectorAbilityScreens">معرفة البطاقة التي تعرضها كل شاشة، والتقاط صور لنوافذك، وإحضار بطاقة إلى الواجهة، وتكبير نافذة أو تصغيرها</string>
     <string name="settingsConnectorAbilityTalk">التحدث إلى مساعدك الأول وطاقمك</string>
+    <string name="settingsConnectorAdmins">Let programs allow other programs</string>
+    <string name="settingsConnectorAdminsNote">A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.</string>
+    <string name="settingsConnectorAdminsTickOff">No effect while “%1$s” is off</string>
     <string name="settingsConnectorAnswerBase">العنوان العام الذي يصل إلى هذا الكمبيوتر، إن وجد</string>
     <string name="settingsConnectorAnswerCopied">تم نسخ الرابط</string>
     <string name="settingsConnectorAnswerCopy">نسخ الرابط</string>

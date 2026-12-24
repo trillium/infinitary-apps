@@ -144,6 +144,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "connector-answer-link": { unreadable: "act" },
   "connector-zoom": { unreadable: "act" },
   "connector-batch": { unreadable: "act" },
+  "connector-admins": { unreadable: "act" },
   "allowance-reader-check": { unreadable: "act" },
   "repo-offer-folder": { unreadable: "act" },
   "task-interrupt": { unreadable: "act" },

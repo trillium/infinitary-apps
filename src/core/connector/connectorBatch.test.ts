@@ -36,6 +36,7 @@ function connector(): Connector {
     dataDir: dir,
     host: { note: () => ({}), holds: () => new Map() },
     raiseCard: () => {},
+    reviseCard: () => {},
     withdrawCard: () => {},
   });
   made.bind(async (channel, args) => {

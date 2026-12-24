@@ -159,6 +159,16 @@ describe("SettingsStore preferences", () => {
     expect(readRow("crew-grouping")).toBeUndefined();
   });
 
+  // The captain's standing ask that each feature's setting ships on in every home (FORK-770).
+  it("reads admin programs on until the captain turns them off, and keeps that across a relaunch", () => {
+    const db = openInMemoryDatabase();
+    expect(new SettingsStore(db).getAdminProgramsOn()).toBe(true);
+    new SettingsStore(db).setAdminProgramsOn(false);
+    expect(new SettingsStore(db).getAdminProgramsOn()).toBe(false);
+    new SettingsStore(db).setAdminProgramsOn(true);
+    expect(new SettingsStore(db).getAdminProgramsOn()).toBe(true);
+  });
+
   // INF-10197's approved plan: "Show views side by side on wide windows" is
   // on by default and its off is kept in its own row, which an older build's
   // stricter look never meets; a later write of the look keeps the choice.

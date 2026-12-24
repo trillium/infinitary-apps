@@ -6129,6 +6129,9 @@
     <string name="settingsConnectorAbilityRun">작업 시작, 중지, 대기열 추가</string>
     <string name="settingsConnectorAbilityScreens">각 화면에 표시된 카드를 보고, 내 창의 이미지를 찍고, 카드를 앞으로 가져오고, 창을 확대하거나 축소하기</string>
     <string name="settingsConnectorAbilityTalk">일등항해사와 크루에게 말하기</string>
+    <string name="settingsConnectorAdmins">Let programs allow other programs</string>
+    <string name="settingsConnectorAdminsNote">A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.</string>
+    <string name="settingsConnectorAdminsTickOff">No effect while “%1$s” is off</string>
     <string name="settingsConnectorAnswerBase">이 컴퓨터에 닿는 공개 주소(있는 경우)</string>
     <string name="settingsConnectorAnswerCopied">링크를 복사했습니다</string>
     <string name="settingsConnectorAnswerCopy">링크 복사</string>

@@ -762,6 +762,14 @@ export class ConnectorStore {
     return this.find(name)?.pressAsk?.kinds ?? [];
   }
 
+  /** Ends each press ask that needs `kind`, which no click gives now, and names whose ended. */
+  endPressAsks(kind: ConsentKind): string[] {
+    const ended = this.services.filter((one) => one.pressAsk?.kinds.includes(kind) === true);
+    for (const service of ended) if (service.pressAsk) service.pressAsk.kinds = [];
+    if (ended.length > 0) this.save();
+    return ended.map((one) => one.name);
+  }
+
   /** The captain's Not now on the press card: that press never asks again, and nothing else changes. */
   declinePress(name: string): void {
     const service = this.find(name);

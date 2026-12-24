@@ -6345,6 +6345,9 @@
     <string name="settingsConnectorAbilityRun">Aufgaben starten, stoppen und einreihen</string>
     <string name="settingsConnectorAbilityScreens">Sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen, eine Karte nach vorn holen und ein Fenster vergrößern oder verkleinern</string>
     <string name="settingsConnectorAbilityTalk">Mit deinem ersten Offizier und deiner Crew sprechen</string>
+    <string name="settingsConnectorAdmins">Let programs allow other programs</string>
+    <string name="settingsConnectorAdminsNote">A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.</string>
+    <string name="settingsConnectorAdminsTickOff">No effect while “%1$s” is off</string>
     <string name="settingsConnectorAnswerBase">Öffentliche Adresse, die diesen Computer erreicht, falls vorhanden</string>
     <string name="settingsConnectorAnswerCopied">Link kopiert</string>
     <string name="settingsConnectorAnswerCopy">Link kopieren</string>

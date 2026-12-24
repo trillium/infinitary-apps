@@ -625,6 +625,19 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "let" : "stopped"} connected programs read and finish many cards in one call`,
   }),
+  "connector-admins": wordsLine("inf:connector:admins:set", {
+    area: "integrations",
+    current: "inf:connector:admins:get",
+    line: "Let connected programs allow other programs, or stop every one at once, as Let programs allow other programs does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    // The handler answers the switch whether or not it moved, so Activity says it only when it did.
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} connected programs allow other programs`,
+  }),
   "connector-answer-link": wordsLine("inf:connector:answer-link", {
     area: "integrations",
     current: "inf:integrations:list",

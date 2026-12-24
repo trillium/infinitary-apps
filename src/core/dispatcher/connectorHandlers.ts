@@ -8,8 +8,9 @@ type ConnectorHandlers = {
 };
 
 /**
- * The connector's rows in Settings, its zoom switch and its answer links (docs/connector.md): a
- * change to a connected service pushes the whole Integrations view, so every window draws it.
+ * The connector's rows in Settings, its zoom and admin programs switches and its answer links
+ * (docs/connector.md): a change to a connected service pushes the whole Integrations view, so
+ * every window draws it.
  */
 export function connectorHandlers(services: CoreServices): ConnectorHandlers {
   return {
@@ -20,6 +21,12 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
     "inf:connector:allowed": (name, tick) => {
       services.connector.tick(name, tick);
       return services.integrations.changed();
+    },
+    "inf:connector:admins:get": () => ({ on: services.connector.adminsOn }),
+    "inf:connector:admins:set": (on) => {
+      services.connector.turnAdmins(on);
+      services.integrations.changed();
+      return { on: services.connector.adminsOn };
     },
     "inf:connector:remove": (name) => {
       services.connector.remove(name);

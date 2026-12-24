@@ -29,11 +29,14 @@ it("finds this computer's window by its own name in screens and zoom", async () 
     dataDir: dir,
     note: () => ({}),
     record: cardTableRecord(() => []),
-    raiseCard: () => {},
-    withdrawCard: () => {},
+    cards: {
+      reviseBody: () => {},
+      hostCards: { raiseHostCard: () => {}, withdrawHostCard: () => {} },
+    },
     activity: () => {},
     integrations: { connectorsThrough: () => {}, changed: () => {} },
     consent: { setConnectorConsent: () => {} },
+    settings: { getAdminProgramsOn: () => true, setAdminProgramsOn: () => {} },
     emit: () => {},
     screens: {
       devices: () => [],

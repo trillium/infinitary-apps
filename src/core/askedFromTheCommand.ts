@@ -7,6 +7,14 @@ import {
   type Through,
 } from "@shared/through";
 
+/** What else is so of the service asking, beside the grants it holds. */
+export type ConnectorFacts = {
+  /** The one project a client is limited to; absent for a service with no limit. */
+  project?: string;
+  /** No service's `connector` grant counts now: the captain turned admin programs off. */
+  adminsOff?: boolean;
+};
+
 /**
  * Work the captain's own command, `infinitary-axi`, or a service the captain
  * connected asked for (docs/axi-commands.md, "Infinitary from your
@@ -22,14 +30,12 @@ import {
  */
 export type Asking =
   | { kind: "command" }
-  | {
+  | ({
       kind: "connector";
       service: string;
       /** Whether the service holds the grant for a consent kind (`@shared/connector`). */
       holds: (kind: string) => boolean;
-      /** The one project a client is limited to; absent for a service with no limit. */
-      project?: string;
-    }
+    } & ConnectorFacts)
   | { kind: "voice" };
 
 const asking = new AsyncLocalStorage<Asking>();
@@ -46,9 +52,18 @@ export function asTheConnector<T>(
   service: string,
   holds: (kind: string) => boolean,
   work: () => T,
-  project?: string,
+  { project, adminsOff }: ConnectorFacts = {},
 ): T {
-  return asking.run({ kind: "connector", service, holds, ...(project ? { project } : {}) }, work);
+  return asking.run(
+    {
+      kind: "connector",
+      service,
+      holds,
+      ...(project ? { project } : {}),
+      ...(adminsOff ? { adminsOff } : {}),
+    },
+    work,
+  );
 }
 
 /** Runs `work` as a call's voice pressing for the captain. */
@@ -63,13 +78,9 @@ export function askedFromTheCommand(): boolean {
 }
 
 /** The connected service asking now, when one is. */
-export function connectorNow():
-  | { service: string; holds: (kind: string) => boolean; project?: string }
-  | undefined {
+export function connectorNow(): Extract<Asking, { kind: "connector" }> | undefined {
   const now = asking.getStore();
-  return now?.kind === "connector"
-    ? { service: now.service, holds: now.holds, ...(now.project ? { project: now.project } : {}) }
-    : undefined;
+  return now?.kind === "connector" ? now : undefined;
 }
 
 /**

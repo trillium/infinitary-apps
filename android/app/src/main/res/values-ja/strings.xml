@@ -6129,6 +6129,9 @@
     <string name="settingsConnectorAbilityRun">タスクを開始、停止、キュー登録する</string>
     <string name="settingsConnectorAbilityScreens">各画面に表示中のカードを確認し、ウインドウの画像を撮り、カードを前面に出し、ウインドウを拡大・縮小する</string>
     <string name="settingsConnectorAbilityTalk">ファーストメイトやクルーと話す</string>
+    <string name="settingsConnectorAdmins">Let programs allow other programs</string>
+    <string name="settingsConnectorAdminsNote">A program ticked to allow or refuse others can then let them in and set what each may do. While this is off, only you can, and that tick has no effect.</string>
+    <string name="settingsConnectorAdminsTickOff">No effect while “%1$s” is off</string>
     <string name="settingsConnectorAnswerBase">このコンピューターに届く公開アドレス（ある場合）</string>
     <string name="settingsConnectorAnswerCopied">リンクをコピーしました</string>
     <string name="settingsConnectorAnswerCopy">リンクをコピー</string>

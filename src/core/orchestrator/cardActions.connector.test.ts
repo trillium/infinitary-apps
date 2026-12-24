@@ -358,6 +358,7 @@ describe("the connector's tools over the real card gate", () => {
           cardHolds({ cards: h.supervisor.cards, options: { tasks: h.tasks } }, card),
       },
       raiseCard: () => {},
+      reviseCard: () => {},
       withdrawCard: () => {},
     });
     connector.opensThrough(opens);

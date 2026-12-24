@@ -641,6 +641,8 @@ describe("ipc contract", () => {
       "inf:computers:directions",
       "inf:computers:presence",
       "inf:computers:resources",
+      "inf:connector:admins:get",
+      "inf:connector:admins:set",
       "inf:connector:allowed",
       "inf:connector:answer-link",
       "inf:connector:batch:get",

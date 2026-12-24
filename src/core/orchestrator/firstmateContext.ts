@@ -587,7 +587,8 @@ export class FirstmateContext {
         ...(asksEachChange(repo.contribution)
           ? {
               // i18n-exempt: served only to the first mate's model (docs/forge.md).
-              target_project: "asks where each change goes; pass target and target_reason",
+              target_project:
+                "asks where each change goes: on create_task pass target, original or fork, from the project's own directions, and target_reason, one line the captain's card quotes, such as which part only this fork's workflow needs. The card then defaults to target, or to the fork without one",
             }
           : {}),
       }));

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "trim-fork-served-text",
+      "reason": "Shortens or moves the fork's own words in what the first mate and crewmates are served, bringing both back under their budgets; nothing a person sees changes."
+    }
+  ]
+}

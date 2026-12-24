@@ -356,16 +356,10 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
       target: Type.Optional(
         stringEnum(["original", "fork"], {
-          description:
-            "A change in a project asking on each change: where it belongs, from the project's own directions. The captain's card then defaults to it; leave it out and the card defaults to the fork.",
+          description: "As the project's target_project says.",
         }),
       ),
-      target_reason: Type.Optional(
-        Type.String({
-          description:
-            "With target: one line the card quotes, such as which part of the change only this fork's workflow needs.",
-        }),
-      ),
+      target_reason: Type.Optional(Type.String()),
       tags: Type.Optional(TAGS_PARAM),
     }),
     run: async (params) => {

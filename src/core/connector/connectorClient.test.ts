@@ -38,6 +38,8 @@ const card = (id: string, taskId: string | undefined, extra: Record<string, unkn
   ...extra,
 });
 
+const SESSION = "0123456789abcdef0123456789abcdef";
+
 let dir: string;
 let pressed: { card: string; action: string; through: string | undefined }[];
 let open: ReturnType<typeof card>[];
@@ -140,6 +142,9 @@ function start(): Connector {
 
 const rpc = (id: number, method: string, params: unknown = {}) =>
   JSON.stringify({ jsonrpc: "2.0", id, method, params });
+
+const ask = async (connector: Connector, method: string, params: unknown = {}) =>
+  JSON.parse(await connector.handle("acme-client", rpc(9, method, params), { session: SESSION }));
 
 async function call(connector: Connector, name: string, args: unknown) {
   const out = JSON.parse(
@@ -454,5 +459,46 @@ describe("the card gate for a client", () => {
 
   it("leaves a service with no project as it was", () => {
     expect(() => press(undefined, taskOf("p-other"))).not.toThrow();
+  });
+});
+
+// The resources and their updates joined the connector after the limit did:
+// a client reads cards only through its five tools, so no resource, and no
+// update about another project's card, reaches it.
+describe("resources for a client", () => {
+  it("serves it no resources and tells it no update, then tells what it missed once the limit is lifted", async () => {
+    const connector = start();
+    await connector.handle("acme-client", rpc(1, "tools/list"), { session: SESSION });
+    connector.allow("acme-client", [
+      { name: "abilities", values: ["read"], changed: true },
+      { name: "grants", values: [], changed: true },
+    ]);
+    expect(
+      (await ask(connector, "resources/subscribe", { uri: "infinitary://cards" })).result,
+    ).toEqual({});
+    connector.tick("acme-client", { project: "p-acme" });
+
+    for (const method of ["resources/list", "resources/templates/list"]) {
+      const refused = await ask(connector, method);
+      expect(refused.error.message).toBe(
+        `acme-client is limited to one project, so it reads cards with ${CLIENT_TOOLS.join(", ")} and is served no resources`,
+      );
+    }
+    const read = await ask(connector, "resources/read", { uri: "infinitary://cards" });
+    expect(read.error.message).toContain("is served no resources");
+
+    open = open.map((one) => (one.id === "card-out" ? { ...one, title: "Renamed" } : one));
+    connector.pushed("inf:cards");
+    const listen = (waitMs: number) =>
+      connector.listen("acme-client", { session: SESSION, waitMs });
+    expect((await listen(1000)).lines).toEqual([]);
+
+    const waiting = listen(3000);
+    const lifted = Date.now();
+    connector.tick("acme-client", { project: null });
+    expect((await waiting).lines).toEqual([
+      '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+    ]);
+    expect(Date.now() - lifted).toBeLessThan(1000);
   });
 });

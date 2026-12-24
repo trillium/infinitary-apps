@@ -316,6 +316,7 @@ The host enforces the limit, never the program's own care:
 - `connectorCardGate` refuses a press on a card whose task is not in the project (`ConnectorOutOfScope`) before any other check; `choose` and `done` read the card through the same filtered list, so a card outside the project is never found to press.
 - A client reads only a card's title, words, pictures, buttons and questions: its card reads leave out the task id, author and thread (`thread` is ignored), and a past card is built from an allow-list (title, words, buttons, files, how it ended and the answers), so the model, task title, thread and the crew's own steps never reach it.
   A client never hears the chat relay's replies and reports.
+- A client is served no resources ("Resources"): each `resources/` method is refused with the reason, and `ResourceWatch` tells its sessions nothing, so a change to another project's card never reaches it.
 
 Removing the project from the service lifts the limit but leaves its abilities as the client had them, so the captain ticks the rest again.
 
@@ -353,13 +354,13 @@ Reaching the listener from outside is a step in front of it that this page does 
 
 `resources/list` names `infinitary://cards` and `infinitary://conversation`, and `resources/templates/list` names `infinitary://card/{id}` and `infinitary://task/{key}`.
 Each reads as JSON text with what its tool answers: `cards`, `conversation`, `card` with `full` and `thread`, and `task`, so a past card reads as its past card.
-Resources are in the read ability; a service without it is refused, and a URI the connector does not serve, or a card or task that does not exist, is refused with error -32002.
+Resources are in the read ability; a service without it, or a client of one project, is refused, and a URI the connector does not serve, or a card or task that does not exist, is refused with error -32002.
 
 A service subscribes to a resource with `resources/subscribe` and stops with `resources/unsubscribe`, under its session, at most 32 resources a session.
 `ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
 A changed resource waits for its session's next listen.
-A service that does not hear, such as one paused, is told nothing; once it hears again, each of its sessions hears every subscribed resource that changed meanwhile, once.
-A listen already waiting when the service is resumed in Settings or allowed again answers then, not when its wait ends.
+A service that does not hear, such as one paused, one whose read tick is cleared or a client, is told nothing; once it hears again, each of its sessions hears every subscribed resource that changed meanwhile, once.
+A listen already waiting when the service is resumed in Settings, allowed again, has read ticked again or its project limit lifted answers then, not when its wait ends.
 A round that fails before it tells every session tells none, and reads its changed resources again with no push, so each session hears the change once.
 A read that fails is no change: its round fails too, and the retry reads that resource again; a refusal, such as a card that is gone, is what the resource reads.
 That retry waits 2 seconds, twice as long after each further failed round, up to a minute (`RETRY_CEILING_MS`); a push still reads them a quarter of a second later, and a round that passes starts the wait at 2 seconds again.

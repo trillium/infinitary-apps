@@ -175,9 +175,15 @@ export class Connector {
           if (error instanceof ToolRefused) return { refused: error.message };
           throw error;
         }),
+      // A client of one project is served no resources, so it hears none.
       hears: (service) => {
         const found = this.store.get(service);
-        return found?.state === "connected" && !found.paused && found.abilities.includes("read");
+        return (
+          found?.state === "connected" &&
+          !found.paused &&
+          found.abilities.includes("read") &&
+          found.project === undefined
+        );
       },
     });
   }
@@ -302,6 +308,7 @@ export class Connector {
     const found = this.store.get(service);
     if (!found) return;
     this.store.allow(service, ...this.ticksOf(found, answers));
+    this.watch.hearsAgain(service);
   }
 
   /** The abilities and consents a connect card's answers tick, or what the service asked when the card sent none. */
@@ -337,7 +344,6 @@ export class Connector {
         kinds: saidList([first as never, ...(rest as never[])]),
       }),
     );
-    this.watch.hearsAgain(service);
   }
 
   /** An Allow everything, on the press card or the connect card. */
@@ -351,6 +357,7 @@ export class Connector {
     );
     if (!done) return;
     this.options.activity?.(said("feedConnectorAllowedEverything", { service }));
+    this.watch.hearsAgain(service);
   }
 
   /**
@@ -426,10 +433,11 @@ export class Connector {
   }
 
   /**
-   * Settings' tick on a connected service: its next call reads the new lists, with no new connect card.
-   * Settings, the command and an admin program all come here, so each change of an ability, a
-   * consent or Allow everything writes its one Activity line from what the service held before
-   * and after, whoever made it.
+   * Settings' tick on a connected service: its next call reads the new lists, with no new connect card,
+   * and a tick that lets it hear again, such as read ticked back or its project limit lifted, tells it
+   * what changed meanwhile. Settings, the command and an admin program all come here, so each change
+   * of an ability, a consent or Allow everything writes its one Activity line from what the service
+   * held before and after, whoever made it.
    */
   tick(service: string, tick: ConnectorTick): boolean {
     if ("asks" in tick) return this.store.setAsking(service, tick.asks);
@@ -447,12 +455,12 @@ export class Connector {
     if ("add" in tick) this.grant(service, tick);
     else if ("everything" in tick) done = this.setEverything(service, tick.everything);
     else done = this.store.tick(service, tick);
-    if (done) {
-      const after = this.store.ticked(service);
-      const everything = this.store.get(service)?.everything === true;
-      this.saidChange(service, before, after && { ...after, everything });
-    }
-    return done;
+    if (!done) return false;
+    const after = this.store.ticked(service);
+    const everything = this.store.get(service)?.everything === true;
+    this.saidChange(service, before, after && { ...after, everything });
+    this.watch.hearsAgain(service);
+    return true;
   }
 
   /** The switch: on keeps the connection, chats and ticks; off brings the ticks kept beside it back. */
@@ -840,7 +848,11 @@ export class Connector {
 
   /** Why a service that may otherwise call tools cannot read resources. */
   private cannotRead(service: string): string | undefined {
-    if (this.store.get(service)?.abilities.includes("read")) return undefined;
+    const found = this.store.get(service);
+    if (found?.project !== undefined)
+      // i18n-exempt: answered to the connected program in English
+      return `${service} is limited to one project, so it reads cards with ${CLIENT_TOOLS.join(", ")} and is served no resources`;
+    if (found?.abilities.includes("read")) return undefined;
     // i18n-exempt: answered to the connected program in English
     return `${service} was not allowed to read; resources are in that ability`;
   }

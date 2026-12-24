@@ -46,7 +46,8 @@ const SKIPPED_ON_PUSH = [
 
 type Push = {
   event?: string;
-  variable?: string;
+  /** CI_PULL_REQUEST_ONLY's value; null leaves the variable unset. */
+  variable?: string | null;
   /** journeys-list's result, and how many journeys it held for (empty when it named none). */
   list?: string;
   journeys?: string;
@@ -67,7 +68,7 @@ function contexts({
 }: Push) {
   return {
     github: { event_name: event },
-    vars: variable === undefined ? {} : { CI_PULL_REQUEST_ONLY: variable },
+    vars: variable === null ? {} : { CI_PULL_REQUEST_ONLY: variable },
     needs: {
       ...Object.fromEntries(SKIPPED_ON_PUSH.map((id) => [id, { result: others, outputs: {} }])),
       "journeys-list": {
@@ -149,7 +150,7 @@ describe("hold-for-journeys on a push with CI_PULL_REQUEST_ONLY on (ci.yml)", ()
   });
 
   it("keeps upstream's condition when the variable is unset or another value, and on a request by hand", () => {
-    for (const variable of [undefined, "false"]) {
+    for (const variable of [null, "false"]) {
       expect(holds({ variable, call: "failure" })).toBe(false);
       expect(holds({ variable, list: "failure", journeys: "" })).toBe(false);
       expect(holds({ variable })).toBe(true);
@@ -206,7 +207,7 @@ describe("hold-for-journeys on a push with CI_PULL_REQUEST_ONLY on (ci.yml)", ()
   });
 
   it("posts upstream's request words, with no link, after journeys that passed without proving", async () => {
-    const { posted } = await holdScript({ variable: undefined }, []);
+    const { posted } = await holdScript({ variable: null }, []);
     expect(posted).toEqual([
       {
         owner: "trillium",

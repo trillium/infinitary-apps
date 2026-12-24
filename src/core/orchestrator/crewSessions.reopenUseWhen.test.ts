@@ -8,7 +8,11 @@ import type { AccountUseWhen } from "@shared/accountUseWhen";
 import { USE_WHEN_SPENT_WAIT } from "@shared/placement";
 import type { ComputerSignIns } from "@shared/signIns";
 import { expect, it, vi } from "vitest";
-import { computerSelectors, homeAttachment } from "../../../tests/helpers/accountSelectors";
+import {
+  accountRules,
+  computerSelectors,
+  homeAttachment,
+} from "../../../tests/helpers/accountSelectors";
 import {
   fakeCrewmate,
   fakeCrewTimersEachTest,
@@ -30,6 +34,7 @@ import type { Router } from "../routing/router";
 import type { SessionSpec } from "../session/session";
 import { DecisionStore } from "../storage/decisionStore";
 import type { CrewmateSpec } from "./crewSession";
+import { ModelWaitError } from "./moveErrors";
 
 fakeCrewTimersEachTest();
 
@@ -105,7 +110,6 @@ async function taskOnMini() {
     factories: () => ({ pi: { backend: "pi" as const, controlProfile: PI_CONTROL_PROFILE, open } }),
     ready: () => true,
     reattachOnly: () => true,
-    turnRunning: () => inTurnThere,
     nameOf: () => "Mac mini",
     placeOf: () => ({ where: "on Mac mini", name: "Mac mini" }),
     servingAccount: () => bound,
@@ -119,15 +123,7 @@ async function taskOnMini() {
   const accounts = homeAttachment(
     computerSelectors(() => signIns(), {
       decisions: new DecisionStore(h.db),
-      useWhen: {
-        rule: (key) => rules[key],
-        preferEnd: () => undefined,
-        baseline: () => undefined,
-        keepBaseline: () => {},
-        agentsOn: () => 0,
-        hereNow: () => false,
-        lastHereAt: () => undefined,
-      },
+      useWhen: accountRules(rules),
     }),
   );
   const notes: string[] = [];
@@ -248,6 +244,20 @@ it("follows a turn still running there while every account is held or spent, and
   expect(open).toHaveBeenCalledTimes(opens);
   expect(world.heldOn()).toBe("mine");
   expect(opened.flatMap((session) => session.promptCalls).join("\n")).not.toContain("carry on");
+  expect(notes).toEqual([waitLine]);
+  await relaunched.disposeAll();
+});
+
+it("opens what that computer asks for when it joined an open of the task's own that ends in the wait", async () => {
+  const { taskId, relaunched, rules, percent, open, heldOn, notes } = await taskOnMini();
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  const forItsWords = relaunched.sessions.resumeTask(taskId);
+  const askedThere = relaunched.adoptPlaced(taskId);
+  await expect(forItsWords).rejects.toBeInstanceOf(ModelWaitError);
+  await askedThere;
+  expect(open).toHaveBeenCalledTimes(1);
+  expect(heldOn()).toBe("mine");
   expect(notes).toEqual([waitLine]);
   await relaunched.disposeAll();
 });

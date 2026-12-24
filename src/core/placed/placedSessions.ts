@@ -842,14 +842,6 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return there?.open === true || there?.running !== undefined;
   }
 
-  turnRunning(machine: string, taskId: string): boolean {
-    const there = this.devices.get(machine)?.roster?.tasks.get(taskId);
-    if (!there || !working(there)) return false;
-    // The row is read once per contact, and events are taken only by a session that follows them:
-    // one past the row means its turn was followed here, so the row says nothing new of it.
-    return (this.placed.get(taskId) ?? this.load(taskId, machine)).through <= there.seq;
-  }
-
   reattachOnly(machine: string): boolean {
     return this.listsChange(machine, REATTACH_ONLY_OPEN);
   }

@@ -718,18 +718,37 @@ export class CrewSessions {
    * open, and two wakes after a restart each ask. A move or a restart waits
    * for an open under way, whose crewmate it let go (`openResumed`). A switch
    * to another model a quit kept from its turn's end runs first, opening the
-   * conversation itself (docs/task-record.md).
+   * conversation itself (docs/task-record.md). An open that computer asked
+   * for (`adopting`) waits for no account, so one that joined an open which
+   * ended in that wait opens the conversation itself.
    */
-  resumeTask(taskId: string, move?: MoveTarget, restart?: CrewmateRestart): Promise<TaskRuntime> {
+  resumeTask(
+    taskId: string,
+    move?: MoveTarget,
+    restart?: CrewmateRestart,
+    adopting = false,
+  ): Promise<TaskRuntime> {
     const replaces = move !== undefined || restart !== undefined;
     const opening = this.resuming.get(taskId);
-    if (opening && !replaces) return opening;
+    if (opening && !replaces)
+      return adopting
+        ? opening.catch((caught: unknown) => {
+            if (!(caught instanceof ModelWaitError)) throw caught;
+            return this.resumeTask(taskId, undefined, undefined, true);
+          })
+        : opening;
     const live = this.core.tasks.get(taskId);
     if (!opening && !replaces && live?.session && !live.turn.closing) return Promise.resolve(live);
     const ran = replaces || live ? undefined : this.core.moves.switchBeforeOpen(taskId);
-    if (ran) return ran.then(() => this.core.tasks.get(taskId) ?? this.resumeTask(taskId));
+    if (ran)
+      return ran.then(
+        () =>
+          this.core.tasks.get(taskId) ?? this.resumeTask(taskId, undefined, undefined, adopting),
+      );
     const open = () =>
-      openOnLane(this.core, taskId, { move, restart }, (m, r) => this.openResumed(taskId, m, r));
+      openOnLane(this.core, taskId, { move, restart }, (m, r) =>
+        this.openResumed(taskId, m, r, false, adopting),
+      );
     const resuming = opening ? opening.then(open, open) : open();
     this.resuming.set(taskId, resuming);
     const opened = () => {
@@ -745,6 +764,8 @@ export class CrewSessions {
     restart?: CrewmateRestart,
     /** The computer answered that it holds no conversation to reattach to. */
     known = false,
+    /** That computer asked for the conversation, for what it still has to say (`adoptPlaced`). */
+    adopting = false,
   ): Promise<TaskRuntime> {
     const record = this.core.options.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
@@ -898,11 +919,8 @@ export class CrewSessions {
       throw new Error("This task's crewmate was let go while its conversation opened.");
     // Use on: a reopen it left with no allowed account waits as a start would (`bindHere` there).
     const leftOut =
-      attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId);
-    // A turn still running there is followed first; the wait holds the task's next one (`keptLeftOut`).
-    const following =
-      reattaching && this.core.options.machines?.turnRunning?.(machine, record.id) === true;
-    if (!target && leftOut && !following) {
+      !target && (attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId));
+    if (leftOut && !adopting) {
       const on = resumedOn ? parseOfferingKey(resumedOn) : undefined;
       const held = reopenHold(this.core, record.id, attachment, on);
       const wait = boundLeftOutWait(this.core, record, held);
@@ -1014,14 +1032,14 @@ export class CrewSessions {
         this.core.updates.waitForUpdate(record.id, behind);
       // Nothing is held there: a new conversation opens, routed first.
       if (reattaching && caught instanceof NeedsNewConversation)
-        return this.openResumed(taskId, move, restart, true);
+        return this.openResumed(taskId, move, restart, true, adopting);
       // A routed open that surely opened nothing - it failed here, or its
       // computer answered that it left nothing new there - passes that model
       // and account over, and routes among the rest with no delivery spent.
       const nothing = machine === LOCAL_MACHINE_ID || caught instanceof NothingOpenedThere;
       if (rerouted && !superseded() && nothing) {
         rerouted.passOver();
-        return this.openResumed(taskId, move, restart, known);
+        return this.openResumed(taskId, move, restart, known, adopting);
       }
       if (superseded()) throw caught;
       // One on a model it keeps gives its work back unspent all the same.
@@ -1047,9 +1065,9 @@ export class CrewSessions {
       task.session = session;
       this.disposeSession(task);
     };
-    // A computer that runs work holds no Use when rule, so the conversation it kept may be on an
-    // account one skips now. One still in a turn finishes it there: nothing moved yet.
-    const keptLeftOut = reattaching && boundLeftOut(this.core, record.id, undefined);
+    // Open on an account it may not use: one that computer asked for, or kept, since it holds no
+    // Use when rule. Nothing moved, and the task's next turn lets it go (`releaseLeftOut`).
+    const openLeftOut = leftOut || (reattaching && boundLeftOut(this.core, record.id, undefined));
     let verdict: "committed" | "stale" | "again" | "elsewhere";
     try {
       if (
@@ -1078,8 +1096,9 @@ export class CrewSessions {
         // One opened anew on another model than it asked takes no words.
         this.core.moves.refuseOpened(record.id, machine);
         verdict = "elsewhere";
-      } else if (keptLeftOut && !session.isStreaming()) {
-        // An idle one takes no words, and the task opens anew on the account picked.
+      } else if (openLeftOut && !adopting && !session.isStreaming()) {
+        // Opened for the task's own words and idle: it takes none, and the task opens anew on the
+        // account picked.
         this.core.moves.refuseOpened(record.id, machine);
         verdict = "again";
       } else if (creation && !move && !(await this.core.moves.keepsModel(record.id, machine))) {
@@ -1099,7 +1118,7 @@ export class CrewSessions {
     }
     if (verdict !== "committed") {
       refuse();
-      if (verdict === "again") return this.openResumed(taskId, move, restart, known);
+      if (verdict === "again") return this.openResumed(taskId, move, restart, known, adopting);
       if (verdict === "elsewhere") {
         throw new NotAcceptedError(
           "This task's conversation opened on another model or conversation than it asked, so it takes no words.",
@@ -1108,8 +1127,10 @@ export class CrewSessions {
       throw new Error("This task's crewmate was let go while its conversation opened.");
     }
     task.session = session;
-    this.leftOutUnsaid.delete(record.id);
-    this.core.moves.forgetUseOnWait(record.id);
+    if (!openLeftOut) {
+      this.leftOutUnsaid.delete(record.id);
+      this.core.moves.forgetUseOnWait(record.id);
+    }
     // A reopened conversation, not a renewed one, may have had turns, or none
     // yet, and still owes any fold the record says no input told it.
     if (
@@ -1129,7 +1150,7 @@ export class CrewSessions {
     // binds an account there by its own choice, never because the one it
     // ran on failed, so that account is written and not said (INF-14952,
     // part C: a move is the app's own step).
-    if (attachment.changed && !keptLeftOut) {
+    if (attachment.changed && !openLeftOut) {
       this.core.options.tasks.atomic(
         () => {
           attachment.record?.();

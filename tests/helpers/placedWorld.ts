@@ -265,6 +265,7 @@ export function startHome(
     | "policyOf"
     | "workingBranch"
     | "crewApproval"
+    | "useWhen"
     | "personal"
     | "build"
     | "pictures"
@@ -308,6 +309,7 @@ export function startHome(
     ...(extra.policyOf ? { policyOf: extra.policyOf } : {}),
     ...(extra.workingBranch ? { workingBranch: extra.workingBranch } : {}),
     ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
+    ...(extra.useWhen ? { useWhen: extra.useWhen } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
     ...(extra.pictures ? { pictures: true } : {}),
@@ -447,6 +449,8 @@ export async function world(
     workingBranch?: Parameters<typeof startPlacedHome>[0]["workingBranch"];
     /** The crew's approval where a task runs; absent, Full access. */
     crewApproval?: Parameters<typeof startPlacedHome>[0]["crewApproval"];
+    /** The Use when rules of that computer's accounts, kept at the home; absent, the crew chooses no account. */
+    useWhen?: Parameters<typeof startPlacedHome>[0]["useWhen"];
     /** Google's stand-in, which the home's integrations reach. */
     google?: Parameters<typeof startPlacedHome>[0]["google"];
     /** The home's knowledge, whose standing directions its crew is told. */

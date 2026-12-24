@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { type CrewApproval, FULL_ACCESS } from "@shared/approvalMode";
 import { PROTOCOL_VERSION } from "@shared/ipc";
 import { type PlacedEventRecord, type PlacedSpec, workOrders } from "@shared/work";
 import { describe, expect, it, vi } from "vitest";
@@ -455,45 +454,6 @@ describe("a task that runs on a computer that runs work", () => {
     expect(api.requests.length - requests).toBe(2);
     expect(home.inbox.inFlight("t-restart")).toEqual([]);
     expect(home.inbox.allFor("t-restart")).toEqual([]);
-  });
-
-  it("reads a turn that ended since the last contact as over, and gives the next message to its conversation let go and opened again", async () => {
-    // docs/use-when.md, "A task already running": the roster row read at the contact still names the turn.
-    let approval = FULL_ACCESS;
-    const withReviewRules: CrewApproval = {
-      mode: "full",
-      autoReview: {
-        environment: [],
-        allow: [],
-        soft_deny: ["Never push to main"],
-        hard_deny: [],
-      },
-    };
-    const at = await world(undefined, { crewApproval: () => approval });
-    const slow = gate();
-    model([{ held: slow.held, text: "Made the footer blue." }, { text: "Made the header blue." }]);
-    await at.start("t-ended");
-    await expect.poll(() => api.openRequests()).toBe(1);
-    await at.restartHome();
-    const home = at.home();
-    await expect.poll(() => home.tasks.get("t-ended")?.activity).toBe("running");
-    expect(home.placed.turnRunning(at.deviceId, "t-ended")).toBe(true);
-
-    slow.open();
-    await expect.poll(() => home.tasks.get("t-ended")?.outcome).toBe("Made the footer blue.");
-    await expect.poll(() => home.tasks.get("t-ended")?.activity).toBe("idle");
-    expect(home.placed.turnRunning(at.deviceId, "t-ended")).toBe(false);
-
-    // New review rules let the conversation go at its next turn, as an account's rule does
-    // (`releaseLeftOut`), so it opens again with no new contact.
-    approval = withReviewRules;
-    await home.supervisor.steer.steerCrewmate("t-ended", "Make the header blue.");
-    await expect
-      .poll(async () => {
-        await home.supervisor.watch.sweepTaskLane("t-ended", now() + 60_000);
-        return home.tasks.get("t-ended")?.outcome;
-      })
-      .toBe("Made the header blue.");
   });
 
   it("reads a task whose connected computer the home is catching up with after a restart as in reach, catching up since that contact, then caught up (INF-1810 finding 7)", async () => {

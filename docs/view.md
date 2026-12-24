@@ -314,7 +314,7 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 ## The command door on a controlling Mac
 
 A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
-Its `window` verbs for this computer run in this window's main process; every other verb goes to the first mate over the connection as the captain at this computer.
+Its window runs for this computer, `window` verbs' and `card open --newest`'s, run in this window's main process; every other request goes to the first mate over the connection as the captain at this computer.
 
 ## What the window asks
 

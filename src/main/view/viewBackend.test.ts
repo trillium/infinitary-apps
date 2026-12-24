@@ -332,6 +332,46 @@ it("sends the hats row's requests to a first mate there that lists hats-settings
   expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
 });
 
+// docs/hats.md, word separators: a window that views another Mac's first mate asks that first mate for them,
+// and says to update there when it does not list `cursorless-engine-settings`.
+it("sends the word separators' requests only to a first mate there that lists cursorless-engine-settings", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
+  const separators = { wordSeparators: ["_", "-"] };
+  const invoke = vi.fn(async () => separators);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const [channel, args] of [
+    ["inf:settings:cursorless-engine:get", []],
+    ["inf:settings:cursorless-engine:set", [separators]],
+  ] as const)
+    await expect(view.dispatch(channel, args as never)).rejects.toThrow(
+      m.viewCursorlessEngineUpdateThere({ mac: "MacBook Pro" }),
+    );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["cursorless-engine-settings"];
+  await expect(view.dispatch("inf:settings:cursorless-engine:get", [])).resolves.toEqual(
+    separators,
+  );
+  await expect(
+    view.dispatch("inf:settings:cursorless-engine:set", [separators]),
+  ).resolves.toEqual(separators);
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:cursorless-engine:get", []],
+    ["inf:settings:cursorless-engine:set", [separators]],
+  ]);
+});
+
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
 // window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.

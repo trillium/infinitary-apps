@@ -141,8 +141,6 @@ const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
-const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
 /** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
 const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
@@ -239,11 +237,6 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:plugins:personal",
   "inf:plugins:db",
 ]);
-
-// Word separators beside the hats row (`cursorless-engine-settings.md`).
-const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
-);
 
 const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
@@ -1017,11 +1010,6 @@ export class ViewBackend {
       this.homeName(),
     );
     if (hatsRefusal) throw new Error(hatsRefusal);
-    if (
-      ENGINE_CHANNELS.has(channel) &&
-      !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
-    )
-      throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
     if (
       LINE_ENDERS_CHANNELS.has(channel) &&
       !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)

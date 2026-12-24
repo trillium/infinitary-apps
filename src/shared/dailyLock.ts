@@ -13,6 +13,13 @@ export const DAILY_LOCK_START_HOUR = 4;
 /** The command Talon's command client sends for the captain's spoken word (`talon/infinitary_lock.talon`). */
 export const CONFIRM_DAILY_LOCK_COMMAND = "infinitary.confirmDailyLock";
 
+// i18n-exempt: the answers of a Talon command and a refused window command, read where they print
+export const DAILY_LOCK_ANSWERS = {
+  shows: "The daily lock is showing; confirm today first",
+  none: "No daily lock is showing",
+  done: "Done",
+};
+
 export const dailyLockStateSchema = z.object({
   /** The Settings, General switch. */
   on: z.boolean(),
@@ -62,7 +69,7 @@ export function nextDayStart(at: number, zone: string): number {
 
 /** A lock day as the Activity line names it, such as `Thu, Dec 24`. */
 export function lockDayName(day: string): string {
-  return servedDateTime(`${day}T12:00:00Z`, {
+  return servedDateTime(new Date(`${day}T12:00:00Z`), {
     timeZone: "UTC",
     weekday: "short",
     month: "short",

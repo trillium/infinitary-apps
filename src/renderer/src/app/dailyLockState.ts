@@ -1,4 +1,4 @@
-import type { DailyLockState } from "@shared/dailyLock";
+import { DAILY_LOCK_ANSWERS, type DailyLockState } from "@shared/dailyLock";
 import type { WindowRunResult } from "@shared/windowRun";
 import { useSyncExternalStore } from "react";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
@@ -69,22 +69,14 @@ export async function confirmDailyLock(): Promise<void> {
   take(await window.infinitary.dailyLock.confirm());
 }
 
-// i18n-exempt: the answers of a Talon command and a refused window command, read where they print
-const WORDS = {
-  shows: "The daily lock is showing; confirm today first",
-  none: "No daily lock is showing",
-  done: "Done",
-};
-export const DAILY_LOCK_SHOWS = WORDS.shows;
-
 /** The captain's Talon word (`talon/infinitary_lock.talon`), refused in words when nothing is locked. */
 export async function confirmDailyLockByWord(): Promise<WindowRunResult> {
   try {
     // Asked afresh: the window's own reading may be behind the first mate's computer.
     if (!(await window.infinitary.dailyLock.get()).locked)
-      return { ran: false, message: WORDS.none };
+      return { ran: false, message: DAILY_LOCK_ANSWERS.none };
     await confirmDailyLock();
-    return { ran: true, message: WORDS.done };
+    return { ran: true, message: DAILY_LOCK_ANSWERS.done };
   } catch (error) {
     return {
       ran: false,

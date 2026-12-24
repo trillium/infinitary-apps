@@ -1,5 +1,5 @@
 import type { SnoozeChoice } from "@shared/cardSnooze";
-import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
+import { CONFIRM_DAILY_LOCK_COMMAND, DAILY_LOCK_ANSWERS } from "@shared/dailyLock";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -73,7 +73,7 @@ import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered, commandRows } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
-import { confirmDailyLockByWord, DAILY_LOCK_SHOWS, dailyLocked } from "./dailyLockState";
+import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
@@ -1209,7 +1209,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   const refusal = windowRunRefusal(ask.command, panels);
   if (refusal) return { ran: false, why: "unknown", message: refusal };
-  if (dailyLocked()) return { ran: false, message: DAILY_LOCK_SHOWS };
+  if (dailyLocked()) return { ran: false, message: DAILY_LOCK_ANSWERS.shows };
   const mistaken = unknownRun(ask);
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);

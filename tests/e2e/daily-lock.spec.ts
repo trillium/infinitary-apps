@@ -1,7 +1,10 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import * as m from "@shared/i18n/messages.generated";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
+import { DAILY_LOCK_ANSWERS } from "../../src/shared/dailyLock";
+import { dailyLockLines } from "../../src/shared/dailyLockActions";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { newestFeedLine } from "./rails";
@@ -18,8 +21,8 @@ test("the daily lock covers the window at launch and Return alone opens it", asy
   try {
     const cover = page.locator("[data-daily-lock]");
     const topbar = page.locator("[data-topbar]");
-    await expect(cover.getByRole("button", { name: "I did it" })).toBeFocused();
-    await expect(cover).toContainText("Money visualization first");
+    await expect(cover.getByRole("button", { name: m.dailyLockConfirm() })).toBeFocused();
+    await expect(cover).toContainText(m.dailyLockTitle());
     await expect(topbar).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("locked.png") });
 
@@ -33,7 +36,10 @@ test("the daily lock covers the window at launch and Return alone opens it", asy
     await page.keyboard.press("Enter");
     await expect(cover).toHaveCount(0);
     await expect(topbar).toBeVisible();
-    await expect(newestFeedLine(page)).toContainText("Money visualization confirmed for ");
+    const { day } = await page.evaluate(() => window.infinitary.dailyLock.get());
+    await expect(newestFeedLine(page)).toContainText(
+      dailyLockLines["daily-lock-confirm"].done({ day }),
+    );
     await page.screenshot({ path: test.info().outputPath("opened.png") });
   } finally {
     await close();
@@ -72,7 +78,7 @@ test("Talon's word opens the lock with Cursorless off, and is refused in words w
     await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
     expect(await say()).toBeNull();
     await expect(cover).toHaveCount(0);
-    expect(await say()).toBe("No daily lock is showing");
+    expect(await say()).toBe(DAILY_LOCK_ANSWERS.none);
   } finally {
     await close();
   }

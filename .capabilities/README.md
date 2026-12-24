@@ -130,7 +130,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Generated phone words that change only their words start no iPhone part; generated Android files start no journey](generated-phone-files-skip-phones.md) | kept | none |
 | [A Fast path press puts a task's waiting heavy runs first](fast-path-press.md) | kept | none |
 | [A conversation that never took a turn reopens under its own id](reopen-unused-conversation.md) | kept | none |
-| [An upstream release the fork squashed in lists its own changes on What's new](upstream-releases-credit-their-own-notes.md) | kept | none |
+| [What's new lists each upstream release's own changes, and each fork build only the fork's](upstream-releases-credit-their-own-notes.md) | kept | none |
 
 ## How it was checked
 

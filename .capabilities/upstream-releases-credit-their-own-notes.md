@@ -1,27 +1,29 @@
-# An upstream release the fork squashed in lists its own changes on What's new
+# What's new lists each upstream release's own changes, and each fork build only the fork's
 
-- Status: kept (compared with upstream main 08af4d127 and release v0.8.20 205dcebba)
+- Status: kept (compared with upstream main a66274774 and release v0.8.20 205dcebba)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What
 
-The release notes credit each note to the commit that added it. For a release whose source commit the checkout's history does not hold, such as an upstream release the fork took in as one squashed commit, `scripts/release-notes.ts` reads that commit from the release's own history (`addedIn`) instead of the checkout's. So the docs site's What's new lists each upstream release's own changes under it, and the fork's release lists only what the fork adds over the upstream release it stands on. A release the checkout's history holds, as every release of upstream's own checkout does, reads as before.
+The docs site's What's new lists each upstream release with the changes it made over the upstream release before it, and each fork build with only the notes the fork itself added since the fork build before it (the upstream release before it, for the first fork build).
 
-What's new reads a release from its tag, so this holds once the fork's repository has upstream's release tags; `upstream-sync.md` says to push each one when its merge lands.
+- The release notes credit each note to the commit that added it. For a release whose source commit the checkout's history does not hold, such as an upstream release the fork took in as one squashed commit, `scripts/release-notes.ts` reads that commit in the release's own history (`addedIn`) instead of the checkout's. A release the checkout's history holds, as every release of upstream's own checkout does, reads as before.
+- `scripts/fork-whats-new.ts` picks the release each stable counts from, passing over fork builds for an upstream release (`stableBefore`), and keeps of a fork build's notes only those `contents.mjs` lists as the fork's own (`forkOwnNotes`). So upstream changes an upstream merge brings in past the release a fork build stands on are listed under the upstream release that ships them, never under the fork build.
+- What's new reads a release from its tag. The docs site's check fetches upstream's stable release tags, up to the release the fork carries (`ios/Infinitary/UpstreamRelease.xcconfig`), from upstream's public repository (`scripts/fetch-upstream-release-tags.ts`): only tags the checkout lacks, never moving one it has, and without the files' contents.
 
 ## Why
 
-The fork lands upstream merges as squashes, so the commit that added an upstream note to the fork is the squash, which no upstream release holds. Upstream 0.8.18, 0.8.19 and 0.8.20 listed no changes, and the fork's release listed 953, nearly all of them upstream's.
+The fork lands upstream merges as squashes, so the commit that added an upstream note to the fork is the squash, which no upstream release holds, and the fork's history holds no upstream release past 0.8.16. Read from the fork's history alone, each upstream release from 0.8.17 on lists nearly none of its changes, and the fork build after it lists them all as the fork's.
 
 ## Where it lives
 
-scripts/release-notes.ts (`Repo.addedIn`, `derive`), docs/release-notes.md ("The ledger"), docs/docs-site.md ("Generated pages"), tests/release-notes.test.ts ("an upstream release a fork took in as one squashed commit"), upstream-sync.md
+scripts/release-notes.ts (`Repo.addedIn`, `derive`), scripts/fork-whats-new.ts with its hook in scripts/docs-site-whats-new.ts (`stableReleases`), scripts/fetch-upstream-release-tags.ts with `releaseTagsToFetch` in scripts/upstream-release.ts and its hook in .github/workflows/docs-site.yml, docs/release-notes.md ("The ledger"), docs/docs-site.md ("Generated pages"), tests/release-notes.test.ts ("What's new on a fork that takes upstream in as squashed commits"), tests/upstream-release.test.ts
 
 ## Checked against upstream
 
-Upstream main 08af4d127 and v0.8.20 read every note's adding commit in the checkout's own history alone (`addedBy`), which is right for upstream, whose releases are all in its own history.
+Upstream main a66274774 and v0.8.20 read every note's adding commit in the checkout's own history alone (`addedBy`) and count each stable from the stable before it, which is right for upstream: its releases are all in its own history, and it has no fork builds.
 
 ## For the merge
 
-Keep `addedIn` and the branch in `derive` that uses it for a release outside the checkout's history. If upstream reworks `addedBy`, give it the same tip argument.
+Keep `addedIn` and the branch in `derive` that uses it for a release outside the checkout's history; if upstream reworks `addedBy`, give it the same tip argument. Keep the two calls into `scripts/fork-whats-new.ts` in `stableReleases`, and the step that runs `scripts/fetch-upstream-release-tags.ts` after setup-node in docs-site.yml.

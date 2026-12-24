@@ -921,44 +921,78 @@ describe("the offline catalog", () => {
   });
 });
 
-describe("an upstream release a fork took in as one squashed commit", () => {
-  // The fork reaches upstream's 1.1.0 only through its tag: it takes the
-  // release in as one squashed commit, as a fork of Infinitary does with each
-  // upstream release.
-  it("lists its own changes on What's new, and the fork's release only what the fork added", () => {
+describe("What's new on a fork that takes upstream in as squashed commits", () => {
+  // The goal of a fork's What's new: each upstream release lists its own changes, and each fork build only
+  // what the fork added. The fork takes each upstream merge in as one squashed commit that records the
+  // upstream commit in .capabilities/upstream-sync.md, so it reaches an upstream release only through its
+  // tag, and a merge between releases brings in upstream's main past the release its builds stand on.
+  it("lists each upstream release's own changes under it, and each fork build only what the fork added", () => {
     const f = new Fixture();
-    f.commit("feat: first", {
+    const ledger = (name: string) =>
+      readFileSync(join(import.meta.dirname, "..", ".capabilities", name), "utf8");
+    const base = f.commit("feat: first", {
       "src.txt": "0",
       "release-notes/changes/first.json": note("first-feature"),
     });
     f.tag("1.0.0");
-    f.git("checkout", "-q", "-b", "upstream");
+    f.commit("chore(fork): the fork's ledger", {
+      ".capabilities/contents.mjs": ledger("contents.mjs"),
+      ".capabilities/ledger.mjs": ledger("ledger.mjs"),
+      ".capabilities/verify.sh": ledger("verify.sh").replace(/^BASE=\S+/m, `BASE=${base}`),
+      ".capabilities/upstream-sync.md": `Upstream commit: \`${base}\`\n`,
+    });
+    f.git("checkout", "-q", "-b", "upstream", base);
     f.commit("feat: upstream's change", {
       "release-notes/changes/upstream.json": note("upstream-change"),
     });
     f.tag("1.1.0");
+    const upstreamMain = f.commit("feat: upstream's later change", {
+      "release-notes/changes/later.json": note("upstream-later"),
+    });
+    f.commit("feat: upstream's next change", {
+      "release-notes/changes/next.json": note("upstream-next"),
+    });
+    f.tag("1.2.0");
     f.git("checkout", "-q", "main");
-    f.commit("feat: the fork's change", { "release-notes/changes/fork.json": note("fork-change") });
-    // The squash: upstream's files arrive in one commit whose only parent is the fork's.
-    f.git("checkout", "upstream", "--", "release-notes/changes/upstream.json");
-    f.commit("chore(merge): take in upstream's 1.1.0 release", {});
-    f.git("branch", "-q", "-D", "upstream");
-    f.tag("1.1.0+20261221.2350");
-
-    const releases = stableReleases(f.dir);
-    const entries = ledgerEntries(f.dir);
-    const listed = (version: string) => {
-      const stable = releases.find((item) => item.release.version === version);
-      if (!stable) throw new Error(`What's new has no ${version}`);
-      return releaseChanges(stable.release, stable.before, entries).map((entry) => entry.id);
+    const takeIn = (upstream: string, subject: string) => {
+      f.git("checkout", upstream, "--", "release-notes/changes/");
+      f.commit(subject, {
+        ".capabilities/upstream-sync.md": `Upstream commit: \`${f.git("rev-parse", `${upstream}^{commit}`)}\`\n`,
+      });
     };
-    expect(releases.map((item) => item.release.version)).toEqual([
-      "1.1.0+20261221.2350",
-      "1.1.0",
-      "1.0.0",
-    ]);
-    expect(listed("1.1.0")).toEqual(["upstream-change"]);
-    expect(listed("1.1.0+20261221.2350")).toEqual(["fork-change"]);
+    f.commit("feat: the fork's change", { "release-notes/changes/fork.json": note("fork-change") });
+    takeIn("v1.1.0", "chore(merge): take in upstream's 1.1.0 release");
+    f.tag("1.1.0+20261221.2350");
+    takeIn(upstreamMain, "chore(merge): take in upstream's main");
+    f.commit("feat: the fork's second change", {
+      "release-notes/changes/fork-2.json": note("fork-second"),
+    });
+    f.tag("1.1.0+20261222.1433");
+    takeIn("v1.2.0", "chore(merge): take in upstream's 1.2.0 release");
+    f.commit("feat: the fork's third change", {
+      "release-notes/changes/fork-3.json": note("fork-third"),
+    });
+    f.tag("1.2.0+20261223.0906");
+    f.git("branch", "-q", "-D", "upstream");
+
+    const entries = ledgerEntries(f.dir);
+    const listed = Object.fromEntries(
+      stableReleases(f.dir).map(({ release, before }) => [
+        release.version,
+        releaseChanges(release, before, entries)
+          .map((entry) => entry.id)
+          .sort(),
+      ]),
+    );
+
+    expect(listed).toEqual({
+      "1.2.0+20261223.0906": ["fork-third"],
+      "1.2.0": ["upstream-later", "upstream-next"],
+      "1.1.0+20261222.1433": ["fork-second"],
+      "1.1.0+20261221.2350": ["fork-change"],
+      "1.1.0": ["upstream-change"],
+      "1.0.0": ["first-feature"],
+    });
   });
 });
 

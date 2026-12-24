@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kept-journey-history",
+      "reason": "Internal: on a self-hosted runner the journeys workflow keeps main's history beside its workspace and fetches only new commits; nothing a person sees in the app changes."
+    }
+  ]
+}

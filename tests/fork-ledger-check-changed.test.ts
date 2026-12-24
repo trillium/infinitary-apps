@@ -44,7 +44,10 @@ function project({ ledger }: { ledger: boolean }) {
   git("init", "-q", "-b", "main");
   commit("chore: start");
   git("checkout", "-q", "-b", "work");
-  write("src/core/pairing.ts", "export const pairing = 2;\n");
+  // An edit that keeps the file's length, made in the second git last wrote its index, is missing from
+  // the pass check:changed keeps: scripts/rebase-recheck.ts copies the index, and the copy's newer time
+  // stamp ends git's own second look at such a file.
+  write("src/core/pairing.ts", "export const pairing = { version: 2 };\n");
   return {
     commit,
     editEntry: () => appendFileSync(join(dir, ENTRY), "\nPairing names its second version.\n"),

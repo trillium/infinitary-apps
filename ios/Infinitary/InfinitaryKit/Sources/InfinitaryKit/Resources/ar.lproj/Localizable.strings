@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "افتح صفحة الاستخدام على %1$@";
 "cardScreenStep" = "خطوة على الشاشة · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "متصفح المهمة";
+"cardScreenStepWherePhone" = "الهاتف";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "الروابط المجانية المستخدمة: %1$@ من %2$@.";
 "cardShareChanged" = "تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.";

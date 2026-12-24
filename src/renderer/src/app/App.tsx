@@ -132,19 +132,6 @@ export function App() {
           closeCardFind();
           return;
         }
-        // An Escape nothing else used leaves the Screen steps queue for the
-        // full stack (docs/keyboard.md, "Screen steps").
-        if (
-          store.view === "home" &&
-          screenStepsMode.on() &&
-          !event.defaultPrevented &&
-          !event.isComposing &&
-          !store.recording &&
-          !event.composedPath().some(typingTarget)
-        ) {
-          screenStepsMode.leave();
-          return;
-        }
         // An Escape nothing in the card used restores a maximized card
         // before anything else it would do (design skill ResponseCard,
         // "Maximize"); its own controls, the picture viewer and command
@@ -233,6 +220,14 @@ export function App() {
           untaken
         ) {
           store.showList();
+        } else if (
+          // Leaving the queue comes after everything open over it: the one topmost thing closes first
+          // (docs/keyboard.md, "Screen steps").
+          store.view === "home" &&
+          screenStepsMode.on() &&
+          untaken
+        ) {
+          screenStepsMode.leave();
         } else if (store.recording) {
           store.abandonRecording();
         } else if (store.view === "settings") {

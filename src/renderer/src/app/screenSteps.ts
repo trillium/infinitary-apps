@@ -19,6 +19,8 @@ import type { ShellGet } from "./store";
 let on = false;
 /** How many tasks wait on each task, from the board as last read; empty until it is. */
 let unblocks: ReadonlyMap<string, number> = new Map();
+/** The first mate's computer by name, as last read; the queue ranks its steps after the task browser's. */
+let homeName: string | undefined;
 let stopBoard: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
@@ -28,6 +30,13 @@ function notify(): void {
 
 function readBoard(): void {
   if (stopBoard) return;
+  window.infinitary.devices.ownName().then(
+    (read) => {
+      homeName = read.chosen ?? read.name;
+      if (on) notify();
+    },
+    () => {},
+  );
   stopBoard = appReadExecutor().subscribe(
     "tasks.board",
     { closed: false },
@@ -42,9 +51,9 @@ function readBoard(): void {
   );
 }
 
-/** The cards on the stack that carry a screen step, in the order the stack lists them. */
-export function markedCards(cards: readonly Card[]): Card[] {
-  return visibleCards([...cards]).filter((card) => card.screenStep !== undefined);
+/** The cards the stack shows that carry a screen step, in the order the stack lists them; a project focus's held-back cards are not shown. */
+export function markedCards(cards: readonly Card[], heldBackCardIds: readonly string[] = []): Card[] {
+  return visibleCards([...cards], heldBackCardIds).filter((card) => card.screenStep !== undefined);
 }
 
 export const screenStepsMode = {
@@ -84,6 +93,7 @@ export function inQueueOrder(cards: Card[]): Card[] {
   const marked = screenStepQueue(
     cards.flatMap((card) => (card.screenStep ? [{ ...card, screenStep: card.screenStep }] : [])),
     (taskId) => unblocks.get(taskId) ?? 0,
+    homeName,
   );
   const order = new Map(marked.map((card, index) => [card.id, index]));
   const byId = new Map(cards.map((card) => [card.id, card]));
@@ -103,6 +113,6 @@ export function followScreenSteps(get: ShellGet): () => void {
 }
 
 /** The queue ends by itself once no card carries a screen step. */
-export function leaveWhenEmpty(cards: readonly Card[]): void {
-  if (on && markedCards(cards).length === 0) screenStepsMode.leave();
+export function leaveWhenEmpty(cards: readonly Card[], heldBackCardIds: readonly string[] = []): void {
+  if (on && markedCards(cards, heldBackCardIds).length === 0) screenStepsMode.leave();
 }

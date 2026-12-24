@@ -1672,6 +1672,8 @@
     <string name="cardSavedResetsOpenPage">افتح صفحة الاستخدام على %1$s</string>
     <string name="cardScreenStep">خطوة على الشاشة · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">متصفح المهمة</string>
+    <string name="cardScreenStepWherePhone">الهاتف</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">الروابط المجانية المستخدمة: %1$s من %2$s.</string>
     <string name="cardShareChanged">تغيّرت البطاقة منذ أن شاركتها، و«تحديث الرابط» يرسل هذا الإصدار.</string>

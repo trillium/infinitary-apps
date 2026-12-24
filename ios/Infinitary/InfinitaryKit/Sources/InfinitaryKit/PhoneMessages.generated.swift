@@ -1198,6 +1198,8 @@ public enum PhoneMessages {
     public static func `cardSavedResetsOpenPage`(`site`: String) -> String { PhoneWords.format("cardSavedResetsOpenPage", [`site`]) }
     public static func `cardScreenStep`(`where`: String) -> String { PhoneWords.format("cardScreenStep", [`where`]) }
     public static func `cardScreenStepOpenPane`() -> String { PhoneWords.format("cardScreenStepOpenPane", []) }
+    public static func `cardScreenStepWhereBrowser`() -> String { PhoneWords.format("cardScreenStepWhereBrowser", []) }
+    public static func `cardScreenStepWherePhone`() -> String { PhoneWords.format("cardScreenStepWherePhone", []) }
     public static func `cardScreenStepsBanner`(`count`: String, `position`: String) -> String { PhoneWords.format("cardScreenStepsBanner", [`count`, `position`]) }
     public static func `cardShareAllowance`(`inUse`: String, `links`: String) -> String { PhoneWords.format("cardShareAllowance", [`inUse`, `links`]) }
     public static func `cardShareChanged`() -> String { PhoneWords.format("cardShareChanged", []) }
@@ -10408,6 +10410,8 @@ extension PhoneWords {
         "cardSavedResetsOpenPage": ["site"],
         "cardScreenStep": ["where"],
         "cardScreenStepOpenPane": [],
+        "cardScreenStepWhereBrowser": [],
+        "cardScreenStepWherePhone": [],
         "cardScreenStepsBanner": ["count", "position"],
         "cardShareAllowance": ["inUse", "links"],
         "cardShareChanged": [],

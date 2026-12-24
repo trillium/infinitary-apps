@@ -684,6 +684,8 @@
   },
   "cardSavedResetsOpenPage": "Abrir a página de uso em {site}",
   "cardScreenStep": "Etapa na tela · {where}",
+  "cardScreenStepWhereBrowser": "navegador da tarefa",
+  "cardScreenStepWherePhone": "celular",
   "cardShareAllowance": "{inUse} de {links} links gratuitos em uso.",
   "cardShareChanged": "O cartão mudou desde que você o compartilhou, e “Atualizar link” envia esta versão.",
   "cardShareClose": "Fechar",

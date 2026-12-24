@@ -1332,6 +1332,8 @@
     <string name="cardSavedResetsOpenPage">在 %1$s 打开用量页面</string>
     <string name="cardScreenStep">屏幕操作 · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">任务浏览器</string>
+    <string name="cardScreenStepWherePhone">手机</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">已使用 %1$s 个免费链接，共 %2$s 个。</string>
     <string name="cardShareChanged">你分享之后卡片有了变化，点按“更新链接”会发送这个版本。</string>

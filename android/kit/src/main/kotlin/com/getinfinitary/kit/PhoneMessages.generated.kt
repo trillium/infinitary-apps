@@ -1198,6 +1198,8 @@ object PhoneMessages {
     fun `cardSavedResetsOpenPage`(`site`: String): String = PhoneWords.format("cardSavedResetsOpenPage", listOf(`site`))
     fun `cardScreenStep`(`where`: String): String = PhoneWords.format("cardScreenStep", listOf(`where`))
     fun `cardScreenStepOpenPane`(): String = PhoneWords.format("cardScreenStepOpenPane", listOf())
+    fun `cardScreenStepWhereBrowser`(): String = PhoneWords.format("cardScreenStepWhereBrowser", listOf())
+    fun `cardScreenStepWherePhone`(): String = PhoneWords.format("cardScreenStepWherePhone", listOf())
     fun `cardScreenStepsBanner`(`count`: String, `position`: String): String = PhoneWords.format("cardScreenStepsBanner", listOf(`count`, `position`))
     fun `cardShareAllowance`(`inUse`: String, `links`: String): String = PhoneWords.format("cardShareAllowance", listOf(`inUse`, `links`))
     fun `cardShareChanged`(): String = PhoneWords.format("cardShareChanged", listOf())

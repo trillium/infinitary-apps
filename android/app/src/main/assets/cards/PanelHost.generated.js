@@ -45533,6 +45533,72 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open in System Settings`;
   }
+  function cardScreenStepWhereBrowser() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متصفح المهمة`;
+      case "de":
+        return `Aufgabenbrowser`;
+      case "es":
+        return `navegador de la tarea`;
+      case "fr":
+        return `navigateur de la tâche`;
+      case "ja":
+        return `タスクのブラウザ`;
+      case "ko":
+        return `작업 브라우저`;
+      case "pl":
+        return `przeglądarka zadania`;
+      case "pt-BR":
+        return `navegador da tarefa`;
+      case "ru":
+        return `браузер задачи`;
+      case "vi":
+        return `trình duyệt của tác vụ`;
+      case "zh-Hans":
+        return `任务浏览器`;
+      case "zh-Hant":
+        return `任務瀏覽器`;
+      case "en-XA":
+        return `[ţášķ ƀŕöŵšéŕ ~~~~]`;
+      case "ar-XB":
+        return `‮task browser‬`;
+    }
+    return `task browser`;
+  }
+  function cardScreenStepWherePhone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الهاتف`;
+      case "de":
+        return `Telefon`;
+      case "es":
+        return `teléfono`;
+      case "fr":
+        return `téléphone`;
+      case "ja":
+        return `スマートフォン`;
+      case "ko":
+        return `휴대폰`;
+      case "pl":
+        return `telefon`;
+      case "pt-BR":
+        return `celular`;
+      case "ru":
+        return `телефон`;
+      case "vi":
+        return `điện thoại`;
+      case "zh-Hans":
+        return `手机`;
+      case "zh-Hant":
+        return `手機`;
+      case "en-XA":
+        return `[þĥöñé ~~]`;
+      case "ar-XB":
+        return `‮phone‬`;
+    }
+    return `phone`;
+  }
   function cardScreenStepsBanner(input2) {
     const count = input2.count;
     const position = input2.position;
@@ -282684,6 +282750,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSavedResetsOpenPage,
     cardScreenStep,
     cardScreenStepOpenPane,
+    cardScreenStepWhereBrowser,
+    cardScreenStepWherePhone,
     cardScreenStepsBanner,
     cardShareAllowance,
     cardShareChanged,
@@ -290454,6 +290522,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSavedResetsOpenPage": ["site"],
     "cardScreenStep": ["where"],
     "cardScreenStepOpenPane": [],
+    "cardScreenStepWhereBrowser": [],
+    "cardScreenStepWherePhone": [],
     "cardScreenStepsBanner": ["count", "position"],
     "cardShareAllowance": ["inUse", "links"],
     "cardShareChanged": [],

@@ -1332,6 +1332,8 @@
     <string name="cardSavedResetsOpenPage">%1$s에서 사용량 페이지 열기</string>
     <string name="cardScreenStep">화면 작업 · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">작업 브라우저</string>
+    <string name="cardScreenStepWherePhone">휴대폰</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">무료 링크 %2$s개 중 %1$s개 사용 중이에요.</string>
     <string name="cardShareChanged">공유한 뒤 카드가 바뀌었어요. “링크 업데이트”를 누르면 이 버전을 보내요.</string>

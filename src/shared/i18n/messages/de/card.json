@@ -648,6 +648,8 @@
   },
   "cardSavedResetsOpenPage": "Nutzungsseite auf {site} öffnen",
   "cardScreenStep": "Schritt am Bildschirm · {where}",
+  "cardScreenStepWhereBrowser": "Aufgabenbrowser",
+  "cardScreenStepWherePhone": "Telefon",
   "cardShareAllowance": "{inUse} von {links} kostenlosen Links in Gebrauch.",
   "cardShareChanged": "Die Karte hat sich geändert, seit du sie geteilt hast, und „Link aktualisieren“ sendet diese Version.",
   "cardShareClose": "Schließen",

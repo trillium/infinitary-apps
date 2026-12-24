@@ -1,11 +1,13 @@
 import type { Card } from "@shared/cards";
+import type { CaptainAction, RequiredAction } from "@shared/requiredActions";
 import { describe, expect, it } from "vitest";
+import { requiredActionCard } from "./requiredActionCard";
 import { setup } from "../../../tests/helpers/cardServiceHarness";
 
 /**
  * Intent (the approved screen-steps plan, FORK-1511): the host marks a card
  * for the captain's screen itself, from typed facts alone - a Secrets keep or
- * bring card at the first mate's computer, and a required step with a
+ * bring card at the first mate's computer, and a required step's own card with a
  * terminal command or a site - and every write of the card keeps the mark.
  */
 
@@ -25,6 +27,33 @@ const base: Card = {
   status: "ready",
   createdAt: 1000,
 };
+
+function stepAction(
+  fields: Pick<RequiredAction, "id" | "completion"> & Partial<RequiredAction>,
+): CaptainAction {
+  return {
+    requirements: [
+      {
+        source: "source-1",
+        offer: "offer-1",
+        action: {
+          target: "A computer",
+          title: "A step",
+          consequence: "Work waits.",
+          instructions: ["Do it."],
+          criterion: "It is done.",
+          prerequisites: [],
+          ...fields,
+        },
+      },
+    ],
+    generation: 1,
+    state: "ready",
+    cardId: "card-step",
+    presentedGeneration: 1,
+    activatedAt: 1,
+  };
+}
 
 function marked(card: Card): Card | undefined {
   const { make } = setup();
@@ -48,57 +77,53 @@ describe("the mark the host sets", () => {
     );
   });
 
-  it("marks a required step with a terminal command at that step's computer, the command as its address", () => {
+  it("marks a required step's own card with a terminal command at that step's computer, the command as its address", () => {
     const command = "security add-generic-password -a me -s heartbeat -w";
-    const card = marked({
-      ...base,
-      requiredActions: [
-        {
-          id: "keychain",
-          target: "Keychain",
-          title: "Add the heartbeat key",
-          consequence: "The heartbeat row can sign.",
-          whyOnlyYou: "Only you can type the key into the Keychain",
-          instructions: ["Run the command."],
-          criterion: "The key is in the Keychain.",
-          prerequisites: [],
-          completion: { kind: "terminal" },
-          terminal: { command, on: ["device-ultra"] },
-        },
-      ],
+    const action = stepAction({
+      id: "keychain",
+      completion: { kind: "terminal" },
+      whyOnlyYou: "Only you can type the key into the Keychain",
+      terminal: { command, on: ["device-ultra"] },
     });
-    expect(card?.screenStep).toEqual({
+    const card = requiredActionCard("task-1", action, 10, {
+      filedFrom: () => "task-1",
+      computerName: (id) => computers.named(id) ?? id,
+    });
+    expect(card.screenStep).toEqual({
       where: "ultra",
       kind: "terminal",
       open: command,
       whyOnlyYou: "Only you can type the key into the Keychain",
     });
+    expect(marked(card)?.screenStep).toEqual(card.screenStep);
   });
 
-  it("marks a required step with a site as a step by hand in the task browser, the site as its page", () => {
-    const card = marked({
-      ...base,
-      requiredActions: [
-        {
-          id: "burst",
-          target: "Burst",
-          title: "Sign up at Burst",
-          consequence: "The shop can send mail.",
-          whyOnlyYou: "Only you can create the account",
-          instructions: ["Sign up."],
-          criterion: "The account exists.",
-          prerequisites: [],
-          completion: { kind: "manual", label: "I signed up" },
-          site: "burst.shopify.com",
-        },
-      ],
-    });
-    expect(card?.screenStep).toEqual({
+  it("marks a required step's own card with a site as a step by hand in the task browser, the site as its page", () => {
+    const card = requiredActionCard(
+      "task-1",
+      stepAction({
+        id: "burst",
+        completion: { kind: "manual", label: "I signed up" },
+        whyOnlyYou: "Only you can create the account",
+        site: "burst.shopify.com",
+      }),
+      10,
+    );
+    expect(card.screenStep).toEqual({
       where: "task browser",
       kind: "by-hand",
       open: "https://burst.shopify.com",
       whyOnlyYou: "Only you can create the account",
     });
+  });
+
+  it("leaves a merge card that only declares a later terminal step unmarked", () => {
+    const declared = stepAction({
+      id: "keychain",
+      completion: { kind: "terminal" },
+      terminal: { command: "echo hi", on: ["device-ultra"] },
+    }).requirements[0]?.action;
+    expect(marked({ ...base, requiredActions: declared ? [declared] : [] })?.screenStep).toBeUndefined();
   });
 
   it("leaves a card those facts do not reach unmarked, and keeps a declared step on it", () => {

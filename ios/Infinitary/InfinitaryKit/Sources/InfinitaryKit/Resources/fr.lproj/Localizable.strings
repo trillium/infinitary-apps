@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "Ouvrir la page d’utilisation sur %1$@";
 "cardScreenStep" = "Étape à l'écran · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "navigateur de la tâche";
+"cardScreenStepWherePhone" = "téléphone";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "%1$@ liens gratuits utilisés sur %2$@.";
 "cardShareChanged" = "La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.";

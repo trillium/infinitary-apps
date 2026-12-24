@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "Otwórz stronę użycia w serwisie %1$@";
 "cardScreenStep" = "Krok na ekranie · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "przeglądarka zadania";
+"cardScreenStepWherePhone" = "telefon";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "Używane darmowe linki: %1$@ z %2$@.";
 "cardShareChanged" = "Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.";

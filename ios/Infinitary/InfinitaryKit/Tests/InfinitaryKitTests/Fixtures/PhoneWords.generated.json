@@ -1175,6 +1175,8 @@
   {"said":{"m":"cardSavedResetsOpenPage","a":{"site":"‹site›"}},"words":"Open the usage page on ‹site›"},
   {"said":{"m":"cardScreenStep","a":{"where":"‹where›"}},"words":"Screen step · ‹where›"},
   {"said":{"m":"cardScreenStepOpenPane"},"words":"Open in System Settings"},
+  {"said":{"m":"cardScreenStepWhereBrowser"},"words":"task browser"},
+  {"said":{"m":"cardScreenStepWherePhone"},"words":"phone"},
   {"said":{"m":"cardScreenStepsBanner","a":{"count":"‹count›","position":"‹position›"}},"words":"Screen steps · ‹position› of ‹count›. Escape shows every card."},
   {"said":{"m":"cardShareAllowance","a":{"inUse":"‹inUse›","links":"‹links›"}},"words":"‹inUse› of ‹links› free links in use."},
   {"said":{"m":"cardShareChanged"},"words":"The card changed since you shared it, and Update link sends this version."},

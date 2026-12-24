@@ -1,6 +1,10 @@
 import type { Card } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
-import { SCREEN_STEP_TASK_BROWSER, screenStepOpenKind } from "@shared/screenStep";
+import {
+  SCREEN_STEP_PHONE,
+  SCREEN_STEP_TASK_BROWSER,
+  screenStepOpenKind,
+} from "@shared/screenStep";
 import { useState, useSyncExternalStore } from "react";
 import { markedCards, screenStepsMode } from "../app/screenSteps";
 import { stackOf } from "../app/stack";
@@ -8,6 +12,15 @@ import { useShellStore } from "../app/store";
 import { copyText } from "../clipboard";
 import { Button, MicroLabel } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+
+/** A place in the window's words: the task browser and the phone from the catalog, a computer by its own name. */
+export function placeWords(where: string): string {
+  return where === SCREEN_STEP_TASK_BROWSER
+    ? m.cardScreenStepWhereBrowser()
+    : where === SCREEN_STEP_PHONE
+      ? m.cardScreenStepWherePhone()
+      : where;
+}
 
 /**
  * The words of a card's screen step in its head (docs/card-authoring.md, "A
@@ -26,6 +39,7 @@ export function useScreenStepHead(card: Card): { tag: string; position?: string 
     if (!inQueue || !card.screenStep) return undefined;
     const marked = markedCards(
       stackOf(s).flatMap((entry) => ("title" in entry ? [entry as Card] : [])),
+      s.heldBackCardIds,
     );
     const at = marked.findIndex((entry) => entry.id === card.id);
     return at < 0
@@ -34,7 +48,7 @@ export function useScreenStepHead(card: Card): { tag: string; position?: string 
   });
   if (!shown || !card.screenStep) return undefined;
   return {
-    tag: m.cardScreenStep({ where: card.screenStep.where }),
+    tag: m.cardScreenStep({ where: placeWords(card.screenStep.where) }),
     ...(position ? { position } : {}),
   };
 }
@@ -69,7 +83,7 @@ export function ScreenStepStrip({ card }: { card: Card }) {
         fontSize: "var(--text-xs)",
       }}
     >
-      <MicroLabel style={{ flexShrink: 0 }}>{m.cardScreenStep({ where: step.where })}</MicroLabel>
+      <MicroLabel style={{ flexShrink: 0 }}>{m.cardScreenStep({ where: placeWords(step.where) })}</MicroLabel>
       <span
         data-screen-step-why=""
         style={{ flex: 1, minWidth: 0, color: "var(--fg-2)", overflowWrap: "anywhere" }}

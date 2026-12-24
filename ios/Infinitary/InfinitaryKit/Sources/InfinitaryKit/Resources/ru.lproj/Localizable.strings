@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "Открыть страницу использования на %1$@";
 "cardScreenStep" = "Шаг на экране · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "браузер задачи";
+"cardScreenStepWherePhone" = "телефон";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "Используется бесплатных ссылок: %1$@ из %2$@.";
 "cardShareChanged" = "Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.";

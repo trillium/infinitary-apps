@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "%1$@ の使用量ページを開く";
 "cardScreenStep" = "画面での操作 · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "タスクのブラウザ";
+"cardScreenStepWherePhone" = "スマートフォン";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "無料リンク：%2$@件中%1$@件を使用中。";
 "cardShareChanged" = "共有した後にカードが変わりました。「リンクを更新」を押すと、このバージョンが送信されます。";

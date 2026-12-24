@@ -1332,6 +1332,8 @@
     <string name="cardSavedResetsOpenPage">Mở trang sử dụng trên %1$s</string>
     <string name="cardScreenStep">Bước trên màn hình · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">trình duyệt của tác vụ</string>
+    <string name="cardScreenStepWherePhone">điện thoại</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">Đang dùng %1$s/%2$s liên kết miễn phí.</string>
     <string name="cardShareChanged">Thẻ đã thay đổi kể từ khi bạn chia sẻ, và “Cập nhật liên kết” sẽ gửi phiên bản này.</string>

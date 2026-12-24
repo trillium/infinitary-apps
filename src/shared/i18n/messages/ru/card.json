@@ -720,6 +720,8 @@
   },
   "cardSavedResetsOpenPage": "Открыть страницу использования на {site}",
   "cardScreenStep": "Шаг на экране · {where}",
+  "cardScreenStepWhereBrowser": "браузер задачи",
+  "cardScreenStepWherePhone": "телефон",
   "cardShareAllowance": "Используется бесплатных ссылок: {inUse} из {links}.",
   "cardShareChanged": "Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.",
   "cardShareClose": "Закрыть",

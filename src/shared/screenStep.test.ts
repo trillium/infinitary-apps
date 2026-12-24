@@ -6,6 +6,7 @@ import {
   readScreenStep,
   type ScreenStep,
   screenStepOpenKind,
+  canonicalPlace,
   screenStepQueue,
 } from "./screenStep";
 
@@ -117,6 +118,23 @@ describe("the facts the host reads", () => {
   });
 });
 
+describe("a host mark with a place the schema would refuse", () => {
+  it("leaves a Secrets card unmarked for a blank home name instead of throwing, and cuts one past 64 characters", () => {
+    expect(hostScreenStep({ id: "card-secrets-ask-t-x" }, { home: () => "  " })).toBeUndefined();
+    expect(
+      hostScreenStep({ id: "card-secrets-ask-t-x" }, { home: () => "m".repeat(90) })?.where,
+    ).toHaveLength(64);
+  });
+});
+
+describe("a place as it is stored", () => {
+  it("keeps the task browser and the phone in one form whatever the author's case", () => {
+    expect(canonicalPlace(" Task Browser ")).toBe("task browser");
+    expect(canonicalPlace("PHONE")).toBe("phone");
+    expect(canonicalPlace("MacBook")).toBe("MacBook");
+  });
+});
+
 describe("the queue's order", () => {
   const step = (where: string): ScreenStep => ({ where, kind: "look", whyOnlyYou: "Look" });
   const at = (id: string, where: string, createdAt: number, taskId?: string) => ({
@@ -126,7 +144,7 @@ describe("the queue's order", () => {
     ...(taskId ? { taskId } : {}),
   });
 
-  it("goes by where, then tasks unblocked, then age, with the phone last", () => {
+  it("goes by where, then tasks unblocked, then age: the task browser, the first mate's computer, the others, the phone", () => {
     const unblocks = new Map([
       ["t-many", 3],
       ["t-one", 1],
@@ -142,14 +160,15 @@ describe("the queue's order", () => {
         at("macbook-old", "MacBook", 2),
       ],
       (taskId) => unblocks.get(taskId) ?? 0,
+      "MacBook",
     ).map((one) => one.id);
     expect(order).toEqual([
+      "browser-old",
       "macbook-many",
       "macbook-one",
       "macbook-old",
       "macbook-none",
       "ultra-new",
-      "browser-old",
       "phone",
     ]);
   });

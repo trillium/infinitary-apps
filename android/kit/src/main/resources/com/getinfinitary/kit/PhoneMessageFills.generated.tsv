@@ -1192,6 +1192,8 @@ cardSavedResetsNow	account,count	count
 cardSavedResetsOpenPage	site	
 cardScreenStep	where	
 cardScreenStepOpenPane		
+cardScreenStepWhereBrowser		
+cardScreenStepWherePhone		
 cardScreenStepsBanner	count,position	
 cardShareAllowance	inUse,links	
 cardShareChanged		

@@ -1056,7 +1056,7 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
       // A card landed behind the shown one: the character's notice pulse, a
       // side channel like the emotes - never shell state.
       if (noticed > 0) requestCharacterNotice();
-      leaveWhenEmpty(get().cards);
+      leaveWhenEmpty(get().cards, get().heldBackCardIds);
     },
     dragCard: (cardId, width) =>
       set((s) =>

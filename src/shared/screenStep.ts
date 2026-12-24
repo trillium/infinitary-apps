@@ -63,6 +63,15 @@ export function screenStepOpenKind(open: string): ScreenStepOpen {
   return "command";
 }
 
+/** A place as it is stored: the task browser and the phone in their one form whatever the author's case, any computer's name as written. */
+export function canonicalPlace(where: string): string {
+  const trimmed = where.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower === SCREEN_STEP_TASK_BROWSER) return SCREEN_STEP_TASK_BROWSER;
+  if (lower === SCREEN_STEP_PHONE) return SCREEN_STEP_PHONE;
+  return trimmed;
+}
+
 export const screenStepSchema = z.strictObject({
   where: z.string().trim().min(1).max(SCREEN_STEP_WHERE_MAX),
   kind: z.enum(SCREEN_STEP_KINDS),
@@ -130,7 +139,7 @@ export function readScreenStep(
       refusal: `${own("kind")} is ${JSON.stringify(fields.kind ?? null)}, which is no kind of screen step; the kinds are ${named(SCREEN_STEP_KINDS)}.`,
     };
   const parsed = screenStepSchema.safeParse({
-    where: fields.where,
+    where: typeof fields.where === "string" ? canonicalPlace(fields.where) : fields.where,
     kind: fields.kind,
     ...(fields.open === undefined ? {} : { open: fields.open }),
     whyOnlyYou: fields.why_only_you,
@@ -218,20 +227,25 @@ export function hostScreenStep(
   computers: ScreenStepComputers,
 ): ScreenStep | undefined {
   if (facts.browserHandoff) return handoffScreenStep(facts.browserHandoff);
-  if (SECRET_CARD_PREFIXES.some((prefix) => facts.id.startsWith(prefix)))
+  if (SECRET_CARD_PREFIXES.some((prefix) => facts.id.startsWith(prefix))) {
+    const where = cut(computers.home().trim(), SCREEN_STEP_WHERE_MAX);
+    if (!where) return undefined;
     return screenStepSchema.parse({
-      where: computers.home(),
+      where,
       kind: "secrets",
       // i18n-exempt: a stored fact the app words, shown as the author's line
-      whyOnlyYou: "Secrets are kept and moved only by you, on this computer",
+      whyOnlyYou: "Secrets are kept and moved only by you",
     });
+  }
   for (const step of facts.requiredActions ?? []) {
     // i18n-exempt: the line an author would write on the card, which is English card text like the rest of a card's words
     const why = cut(step.whyOnlyYou?.trim() || "Only you can do this step", SCREEN_STEP_WHY_MAX);
     if (step.terminal) {
       const on = step.terminal.on[0] ?? "";
+      const where = cut((computers.named?.(on) ?? on).trim(), SCREEN_STEP_WHERE_MAX);
+      if (!where) return undefined;
       return screenStepSchema.parse({
-        where: computers.named?.(on) ?? on,
+        where,
         kind: "terminal",
         open: cut(step.terminal.command.trim(), SCREEN_STEP_OPEN_MAX),
         whyOnlyYou: why,
@@ -249,16 +263,22 @@ export function hostScreenStep(
 }
 
 /**
- * The queue's order (`Screen steps`): by where, with the computers first by
- * name, then the task browser, and the phone last, so the captain moves from
- * screen to screen once; within a place the card whose task unblocks more
- * tasks first; then the older.
+ * The queue's order (`Screen steps`): by where, with the task browser first,
+ * then the first mate's computer, then the other computers by name, and the
+ * phone last, so the captain moves from screen to screen once; within a place
+ * the card whose task unblocks more tasks first; then the older.
  */
 export function screenStepQueue<
   Item extends { id: string; createdAt: number; screenStep: ScreenStep; taskId?: string },
->(items: readonly Item[], unblocks: (taskId: string) => number): Item[] {
+>(items: readonly Item[], unblocks: (taskId: string) => number, home?: string): Item[] {
   const rank = (where: string) =>
-    where === SCREEN_STEP_TASK_BROWSER ? 1 : where === SCREEN_STEP_PHONE ? 2 : 0;
+    where === SCREEN_STEP_TASK_BROWSER
+      ? 0
+      : home !== undefined && where === home
+        ? 1
+        : where === SCREEN_STEP_PHONE
+          ? 3
+          : 2;
   const counted = (item: Item) => (item.taskId ? unblocks(item.taskId) : 0);
   return [...items].sort(
     (a, b) =>

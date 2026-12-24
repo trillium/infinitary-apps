@@ -684,6 +684,8 @@
   },
   "cardSavedResetsOpenPage": "Ouvrir la page d’utilisation sur {site}",
   "cardScreenStep": "Étape à l'écran · {where}",
+  "cardScreenStepWhereBrowser": "navigateur de la tâche",
+  "cardScreenStepWherePhone": "téléphone",
   "cardShareAllowance": "{inUse} liens gratuits utilisés sur {links}.",
   "cardShareChanged": "La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.",
   "cardShareClose": "Fermer",

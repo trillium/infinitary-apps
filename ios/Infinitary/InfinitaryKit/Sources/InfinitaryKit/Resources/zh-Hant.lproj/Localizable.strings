@@ -1125,6 +1125,8 @@
 "cardSavedResetsOpenPage" = "在 %1$@ 開啟用量頁面";
 "cardScreenStep" = "螢幕操作 · %1$@";
 "cardScreenStepOpenPane" = "Open in System Settings";
+"cardScreenStepWhereBrowser" = "任務瀏覽器";
+"cardScreenStepWherePhone" = "手機";
 "cardScreenStepsBanner" = "Screen steps · %2$@ of %1$@. Escape shows every card.";
 "cardShareAllowance" = "已使用 %1$@ 個免費連結，共 %2$@ 個。";
 "cardShareChanged" = "你分享之後卡片有了變化，按下「更新連結」會送出這個版本。";

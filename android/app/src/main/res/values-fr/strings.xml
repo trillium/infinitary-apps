@@ -1468,6 +1468,8 @@
     <string name="cardSavedResetsOpenPage">Ouvrir la page d’utilisation sur %1$s</string>
     <string name="cardScreenStep">Étape à l\'écran · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">navigateur de la tâche</string>
+    <string name="cardScreenStepWherePhone">téléphone</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">%1$s liens gratuits utilisés sur %2$s.</string>
     <string name="cardShareChanged">La carte a changé depuis que vous l’avez partagée, et « Mettre à jour le lien » envoie cette version.</string>

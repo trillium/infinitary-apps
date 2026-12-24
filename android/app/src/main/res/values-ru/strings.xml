@@ -1536,6 +1536,8 @@
     <string name="cardSavedResetsOpenPage">Открыть страницу использования на %1$s</string>
     <string name="cardScreenStep">Шаг на экране · %1$s</string>
     <string name="cardScreenStepOpenPane">Open in System Settings</string>
+    <string name="cardScreenStepWhereBrowser">браузер задачи</string>
+    <string name="cardScreenStepWherePhone">телефон</string>
     <string name="cardScreenStepsBanner">Screen steps · %2$s of %1$s. Escape shows every card.</string>
     <string name="cardShareAllowance">Используется бесплатных ссылок: %1$s из %2$s.</string>
     <string name="cardShareChanged">Карточка изменилась с тех пор, как вы ею поделились, и «Обновить ссылку» отправит эту версию.</string>

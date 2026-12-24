@@ -460,7 +460,7 @@ const REFUSALS: Readonly<
       ? m.refuseSettingsIsOpen()
       : s.screenSteps === false
         ? m.refuseScreenStepsOff()
-        : !screenStepsMode.on() && markedCards(s.cards).length === 0
+        : !screenStepsMode.on() && markedCards(s.cards, s.heldBackCardIds).length === 0
           ? m.refuseNoScreenSteps()
           : null,
   // A saved look, chosen from anywhere, as the crew grouping is.

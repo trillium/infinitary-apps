@@ -710,6 +710,8 @@
   },
   "cardSavedResetsOpenPage": "Otwórz stronę użycia w serwisie {site}",
   "cardScreenStep": "Krok na ekranie · {where}",
+  "cardScreenStepWhereBrowser": "przeglądarka zadania",
+  "cardScreenStepWherePhone": "telefon",
   "cardShareAllowance": "Używane darmowe linki: {inUse} z {links}.",
   "cardShareChanged": "Karta zmieniła się od udostępnienia, a „Zaktualizuj link” wyśle tę wersję.",
   "cardShareClose": "Zamknij",

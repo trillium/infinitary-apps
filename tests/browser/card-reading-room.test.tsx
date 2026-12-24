@@ -81,6 +81,8 @@ test("a maximized card gives its bars' room to the words as it is read down, wit
   expect(seen("[data-card-head]")).toBe(true);
 
   // Section: scrolling down takes the bars away and the card runs from 8 px under the top to 8 px above the foot.
+  // Maximizing leaves focus on the size button, in the row that leaves.
+  inShown("[data-card-size-toggle]").focus();
   expect(await scrollBy(300)).toBeLessThan(1);
   expect(away()).toBe(true);
   const surface = inShown("[data-card-surface]").getBoundingClientRect();

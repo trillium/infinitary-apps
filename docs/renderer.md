@@ -833,7 +833,8 @@ With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maxi
 Counting starts two frames after the shown card has drawn, so a restored reading place hides nothing.
 The bars leave by the `data-card-bars-away` attribute on the document's root: the card layer's top and cap change in the style sheet, the presentation shell lays the card out at once (`cancelGeometry`), and the body takes the rise of its top edge back as a spacer above its words (`data-card-bars-filler`), so `scrollTop` is never written.
 A spare window's height of room is held under the words while the card grows, so the browser never clamps the reader's place.
-`bringBarsBack` returns every bar before a command that needs a hidden part, and a focused control in a part that would leave keeps them up.
+`bringBarsBack` returns every bar before a command that needs a hidden part, and text being written in a part that would leave keeps them up.
+A button that holds focus there, such as the size button after Maximize, hands it to the card as the bars leave.
 Page up steps by the body's height with the bars back (`pagedHeight`), so the returning bars cover no unread line.
 Scroll anchoring is off on the body while its spacer comes and goes, or it would write `scrollTop` itself and move the line.
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).

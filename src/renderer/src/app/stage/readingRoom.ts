@@ -65,7 +65,7 @@ export function readRoom(room: Room, reading: Reading): Room {
 
 const AWAY = "data-card-bars-away";
 const FILLED = "data-card-bars-filler";
-/** The parts the bars take with them inside the card, which a person's focus keeps in sight (readingRoom.css). */
+/** The parts the bars take with them (readingRoom.css). Text being written in one keeps them in sight. */
 const HIDDEN_PARTS =
   "[data-topbar],[data-window-controls],[data-card-pager-lane],[data-card-head],[data-card-bars],[data-card-facts],[data-card-comment-row]";
 
@@ -116,7 +116,12 @@ function takeAway(controller: Controller): boolean {
   const entry = controller.shown();
   const body = bodyOf(entry);
   if (!entry || !body || barsAway()) return false;
-  if (document.activeElement?.closest(HIDDEN_PARTS)) return false;
+  const focused = document.activeElement;
+  if (focused instanceof HTMLElement && focused.closest(HIDDEN_PARTS)) {
+    if (focused.matches("input, textarea, [contenteditable]")) return false;
+    // Maximizing leaves focus on the size button in the top row; reading on from there hands it to the card.
+    entry.focus({ preventScroll: true });
+  }
   const surface = surfaceOf(entry);
   const from = surface?.getBoundingClientRect();
   const top = body.getBoundingClientRect().top;

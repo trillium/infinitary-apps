@@ -59,6 +59,7 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
   const accounts = existing;
   const reads: string[] = [];
   const starts: boolean[] = [];
+  const ran = new Set<string>();
   const changed: (number | undefined)[] = [];
   let open = 0;
   let widest = 0;
@@ -90,7 +91,10 @@ function world(logins: Record<string, Answer>, existing: AccountRecord[] = []): 
         await new Promise((resolve) => setTimeout(resolve, 5));
         await hold.until;
         open -= 1;
-        if (!options.start) return { turn: false, ran: false };
+        // The client keeps its answer in the token's folder, so a read that
+        // starts none finds one only where a client has run.
+        if (options.start) ran.add(token);
+        if (!ran.has(token)) return { turn: false, ran: false };
         const answer = logins[token] ?? { turn: false };
         return { ...answer, ran: answer.ran ?? true };
       },

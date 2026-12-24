@@ -1603,7 +1603,7 @@
   {"said":{"m":"commandPanelProjectsFocus"},"words":"Focus on this project"},
   {"said":{"m":"commandPanelProjectsFocusWords"},"words":"project, card, filter"},
   {"said":{"m":"commandPanelProjectsOpen"},"words":"Show projects"},
-  {"said":{"m":"commandPanelProjectsOpenWords"},"words":"projects, project cards, list, overview"},
+  {"said":{"m":"commandPanelProjectsOpenWords"},"words":"projects, cards, list, overview"},
   {"said":{"m":"commandPanelsGoTo"},"words":"Go to a panel"},
   {"said":{"m":"commandPanelsGoToWords"},"words":"switch, open, jump, panel, rail, show"},
   {"said":{"m":"commandProjectCardOpen","a":{"name":"‹name›"}},"words":"Open ‹name›"},

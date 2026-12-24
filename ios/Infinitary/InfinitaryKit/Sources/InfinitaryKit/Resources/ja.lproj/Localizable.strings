@@ -1521,7 +1521,7 @@
 "commandPanelProjectsFocus" = "Focus on this project";
 "commandPanelProjectsFocusWords" = "project, card, filter";
 "commandPanelProjectsOpen" = "Show projects";
-"commandPanelProjectsOpenWords" = "projects, project cards, list, overview";
+"commandPanelProjectsOpenWords" = "projects, cards, list, overview";
 "commandPanelsGoTo" = "パネルに移動";
 "commandPanelsGoToWords" = "切り替え, 開く, ジャンプ, パネル, レール, 表示";
 "commandProjectCardOpen" = "Open %1$@";

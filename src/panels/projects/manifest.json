@@ -14,7 +14,7 @@
       "id": "open",
       "label": "Show projects",
       "asks": "open",
-      "words": ["projects", "project cards", "list", "overview"]
+      "words": ["projects", "cards", "list", "overview"]
     },
     {
       "id": "focus",

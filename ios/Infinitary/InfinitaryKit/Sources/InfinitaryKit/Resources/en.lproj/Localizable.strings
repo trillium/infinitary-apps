@@ -1521,7 +1521,7 @@
 "commandPanelProjectsFocus" = "Focus on this project";
 "commandPanelProjectsFocusWords" = "project, card, filter";
 "commandPanelProjectsOpen" = "Show projects";
-"commandPanelProjectsOpenWords" = "projects, project cards, list, overview";
+"commandPanelProjectsOpenWords" = "projects, cards, list, overview";
 "commandPanelsGoTo" = "Go to a panel";
 "commandPanelsGoToWords" = "switch, open, jump, panel, rail, show";
 "commandProjectCardOpen" = "Open %1$@";

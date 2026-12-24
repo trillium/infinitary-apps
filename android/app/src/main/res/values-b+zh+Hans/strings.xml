@@ -1752,7 +1752,7 @@
     <string name="commandPanelProjectsFocus">Focus on this project</string>
     <string name="commandPanelProjectsFocusWords">project, card, filter</string>
     <string name="commandPanelProjectsOpen">Show projects</string>
-    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
+    <string name="commandPanelProjectsOpenWords">projects, cards, list, overview</string>
     <string name="commandPanelsGoTo">前往面板</string>
     <string name="commandPanelsGoToWords">切换, 打开, 跳转, 面板, 侧栏, 显示</string>
     <string name="commandProjectCardOpen">Open %1$s</string>

@@ -1828,7 +1828,7 @@
     <string name="commandPanelProjectsFocus">Focus on this project</string>
     <string name="commandPanelProjectsFocusWords">project, card, filter</string>
     <string name="commandPanelProjectsOpen">Show projects</string>
-    <string name="commandPanelProjectsOpenWords">projects, project cards, list, overview</string>
+    <string name="commandPanelProjectsOpenWords">projects, cards, list, overview</string>
     <string name="commandPanelsGoTo">Go to a panel</string>
     <string name="commandPanelsGoToWords">switch, open, jump, panel, rail, show</string>
     <string name="commandProjectCardOpen">Open %1$s</string>

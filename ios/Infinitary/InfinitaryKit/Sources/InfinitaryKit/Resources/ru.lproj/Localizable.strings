@@ -5425,6 +5425,8 @@
 "settingsConnectorAnswerNote" = "Каждый, у кого есть ссылка, видит открытые карточки этого проекта и может нажимать их кнопки. Новая ссылка закрывает прежнюю.";
 "settingsConnectorAnswerPage" = "Страница ответов";
 "settingsConnectorAsks" = "Спрашивать меня на карточке, когда эта программа нажимает кнопку, которую ей нельзя нажимать";
+"settingsConnectorBatch" = "Let programs read and finish many cards at once";
+"settingsConnectorBatchNote" = "A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.";
 "settingsConnectorCardAllow" = "Разрешить";
 "settingsConnectorCardFrom" = "Изменения, которые она вносит, подписаны «От %1$@». В Настройки → Интеграции она есть в списке, с кнопками «Пауза» и «Удалить».";
 "settingsConnectorCardIntro" = "Программа %1$@ на этом компьютере попросила подключиться через команду MCP. Каждое действие ниже разрешено, только пока оно отмечено.";

@@ -5642,6 +5642,8 @@ settingsConnectorAnswerNew
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
 settingsConnectorAsks		
+settingsConnectorBatch		
+settingsConnectorBatchNote		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	

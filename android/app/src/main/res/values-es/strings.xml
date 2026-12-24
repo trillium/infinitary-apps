@@ -6516,6 +6516,8 @@
     <string name="settingsConnectorAnswerNote">Quien tenga el enlace ve las tarjetas abiertas de este proyecto y puede pulsar sus botones. Un enlace nuevo termina el anterior.</string>
     <string name="settingsConnectorAnswerPage">Página de respuestas</string>
     <string name="settingsConnectorAsks">Preguntarme en una tarjeta cuando este programa pulse un botón que no puede pulsar</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">Permitir</string>
     <string name="settingsConnectorCardFrom">Sus cambios aparecen como De %1$s. Ajustes, Integraciones lo lista, con Pausar y Quitar.</string>
     <string name="settingsConnectorCardIntro">Un programa de este ordenador llamado %1$s pidió conectarse con el comando MCP. Cada cosa de abajo solo se permite mientras esté marcada.</string>

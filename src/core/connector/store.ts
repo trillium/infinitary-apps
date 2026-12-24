@@ -169,6 +169,8 @@ type Kept = {
   services: KeptService[];
   /** Written only when the person turned it off, so a file from before the switch reads as on. */
   zoomOff?: boolean;
+  /** Written only while the batch tools are off, as `zoomOff` is. */
+  batchOff?: boolean;
 };
 
 /**
@@ -298,6 +300,7 @@ export class ConnectorStore {
   private readonly now: () => number;
   private services: Service[] = [];
   private zoomOff = false;
+  private batchOff = false;
   private changed: () => void;
 
   constructor(private readonly options: ConnectorStoreOptions) {
@@ -318,6 +321,7 @@ export class ConnectorStore {
     const kept = this.readFile();
     this.services = kept?.services ?? [];
     this.zoomOff = kept?.zoomOff === true;
+    this.batchOff = kept?.batchOff === true;
     this.settleCards();
     this.settlePress();
   }
@@ -349,18 +353,32 @@ export class ConnectorStore {
     this.save();
   }
 
+  /** Whether connected programs are served read_cards and done_many; on until the person turns it off (docs/connector.md, "Many cards in one call"). */
+  batchOn(): boolean {
+    this.takeEdits();
+    return !this.batchOff;
+  }
+
+  setBatchOn(on: boolean): void {
+    this.takeEdits();
+    if (this.batchOff !== on) return;
+    this.batchOff = !on;
+    this.save();
+  }
+
   /**
    * What the file holds, or undefined when it cannot be read whole, as
    * while an edit is being written. The app's next write replaces such a file,
    * so a copy stays beside it for whoever made the edit.
    */
-  private readFile(): { services: Service[]; zoomOff: boolean } | undefined {
+  private readFile(): { services: Service[]; zoomOff: boolean; batchOff: boolean } | undefined {
     try {
       const kept = JSON.parse(readFileSync(this.file, "utf8")) as Kept;
       if (Array.isArray(kept.services))
         return {
           services: kept.services.flatMap((raw) => serviceOf(raw) ?? []),
           zoomOff: kept.zoomOff === true,
+          batchOff: kept.batchOff === true,
         };
     } catch {
       // Not JSON, which is kept like a file that holds no list of services.
@@ -391,6 +409,7 @@ export class ConnectorStore {
     this.seen = version;
     const file = this.readFile();
     this.zoomOff = file?.zoomOff ?? this.zoomOff;
+    this.batchOff = file?.batchOff ?? this.batchOff;
     for (const edited of file?.services ?? []) {
       const held = this.services.find((one) => one.name === edited.name);
       if (held?.project) continue;
@@ -465,6 +484,7 @@ export class ConnectorStore {
         version: 1,
         services: this.services.map(keptOf),
         ...(this.zoomOff ? { zoomOff: true } : {}),
+        ...(this.batchOff ? { batchOff: true } : {}),
       } satisfies Kept)}\n`,
       {
         mode: 0o600,

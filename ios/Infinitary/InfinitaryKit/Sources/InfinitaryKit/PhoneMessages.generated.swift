@@ -5648,6 +5648,8 @@ public enum PhoneMessages {
     public static func `settingsConnectorAnswerNote`() -> String { PhoneWords.format("settingsConnectorAnswerNote", []) }
     public static func `settingsConnectorAnswerPage`() -> String { PhoneWords.format("settingsConnectorAnswerPage", []) }
     public static func `settingsConnectorAsks`() -> String { PhoneWords.format("settingsConnectorAsks", []) }
+    public static func `settingsConnectorBatch`() -> String { PhoneWords.format("settingsConnectorBatch", []) }
+    public static func `settingsConnectorBatchNote`() -> String { PhoneWords.format("settingsConnectorBatchNote", []) }
     public static func `settingsConnectorCardAllow`() -> String { PhoneWords.format("settingsConnectorCardAllow", []) }
     public static func `settingsConnectorCardFrom`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardFrom", [`service`]) }
     public static func `settingsConnectorCardIntro`(`service`: String) -> String { PhoneWords.format("settingsConnectorCardIntro", [`service`]) }
@@ -14852,6 +14854,8 @@ extension PhoneWords {
         "settingsConnectorAnswerNote": [],
         "settingsConnectorAnswerPage": [],
         "settingsConnectorAsks": [],
+        "settingsConnectorBatch": [],
+        "settingsConnectorBatchNote": [],
         "settingsConnectorCardAllow": [],
         "settingsConnectorCardFrom": ["service"],
         "settingsConnectorCardIntro": ["service"],

@@ -419,6 +419,8 @@ settingsConnectorAnswerNew
 settingsConnectorAnswerNote
 settingsConnectorAnswerPage
 settingsConnectorAsks
+settingsConnectorBatch
+settingsConnectorBatchNote
 settingsConnectorCardAllow
 settingsConnectorCardFrom
 settingsConnectorCardIntro

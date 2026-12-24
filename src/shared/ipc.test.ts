@@ -639,6 +639,8 @@ describe("ipc contract", () => {
       "inf:computers:resources",
       "inf:connector:allowed",
       "inf:connector:answer-link",
+      "inf:connector:batch:get",
+      "inf:connector:batch:set",
       "inf:connector:pause",
       "inf:connector:remove",
       "inf:connector:zoom:get",

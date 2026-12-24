@@ -613,6 +613,18 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "let" : "stopped"} connected programs zoom Infinitary's windows`,
   }),
+  "connector-batch": wordsLine("inf:connector:batch:set", {
+    area: "integrations",
+    current: "inf:connector:batch:get",
+    line: "Let connected programs read and finish many cards in one call, or stop them, as Let programs read and finish many cards at once does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "let" : "stopped"} connected programs read and finish many cards in one call`,
+  }),
   "connector-answer-link": wordsLine("inf:connector:answer-link", {
     area: "integrations",
     current: "inf:integrations:list",

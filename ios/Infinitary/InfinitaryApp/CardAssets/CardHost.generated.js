@@ -156637,6 +156637,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask me on a card when this program presses a button it may not`;
   }
+  function settingsConnectorBatch() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš ŕéáð áñð ƒîñîšĥ ɱáñý çáŕðš áţ öñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs read and finish many cards at once‬`;
+    }
+    return `Let programs read and finish many cards at once`;
+  }
+  function settingsConnectorBatchNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ɱáý ŕéáð ɱáñý çáŕðš, öŕ þŕéšš Ðöñé öñ ɱáñý ñöţéš, îñ öñé çáļļ îñšţéáð öƒ öñé çáļļ ƒöŕ éáçĥ çáŕð. Ţûŕñ îţ öƒƒ ţö šéŕṽé öñļý ţĥé öñé-çáŕð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.‬`;
+    }
+    return `A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.`;
+  }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -285314,6 +285332,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
     settingsConnectorAsks,
+    settingsConnectorBatch,
+    settingsConnectorBatchNote,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -293078,6 +293098,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
     "settingsConnectorAsks": [],
+    "settingsConnectorBatch": [],
+    "settingsConnectorBatchNote": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
@@ -307351,6 +307373,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-zoom": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-batch": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],

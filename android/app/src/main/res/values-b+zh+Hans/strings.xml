@@ -6084,6 +6084,8 @@
     <string name="settingsConnectorAnswerNote">拿到链接的人可以看到此项目的待处理卡片，并按下其中的按钮。新链接会让旧链接失效。</string>
     <string name="settingsConnectorAnswerPage">回答页面</string>
     <string name="settingsConnectorAsks">当此程序按下它无权按的按钮时，用卡片询问我</string>
+    <string name="settingsConnectorBatch">Let programs read and finish many cards at once</string>
+    <string name="settingsConnectorBatchNote">A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.</string>
     <string name="settingsConnectorCardAllow">允许</string>
     <string name="settingsConnectorCardFrom">它的更改会显示为“来自 %1$s”。设置中的集成会列出它，并提供暂停和移除。</string>
     <string name="settingsConnectorCardIntro">这台电脑上名为 %1$s 的程序请求通过 MCP 命令连接。下面每一项只在勾选时才被允许。</string>

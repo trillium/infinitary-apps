@@ -244,8 +244,8 @@ export type CrewMachines = {
    */
   conversationOpen?(machine: string, taskId: string): boolean;
   /**
-   * Whether that computer's roster says a turn of the task runs there; false while it is unread.
-   * The turn may have ended since: only the reattached session says so.
+   * Whether that computer's roster says the task's conversation works there and no event taken here
+   * has passed that answer; false while the roster is unread.
    */
   turnRunning?(machine: string, taskId: string): boolean;
   /**

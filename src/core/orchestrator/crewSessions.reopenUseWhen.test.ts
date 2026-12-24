@@ -81,7 +81,6 @@ async function taskOnMini() {
   // computer's own pick, which reads no Use when rule (`bindHere`).
   let bound: string | undefined = "mine";
   let inTurnThere = false;
-  let rosterSaysTurn = false;
   const opened: ReturnType<typeof fakeCrewmate>[] = [];
   const open = vi.fn(async (spec: SessionSpec) => {
     if (spec.shape.turns !== "rolling" || !spec.shape.record.reattach)
@@ -106,7 +105,7 @@ async function taskOnMini() {
     factories: () => ({ pi: { backend: "pi" as const, controlProfile: PI_CONTROL_PROFILE, open } }),
     ready: () => true,
     reattachOnly: () => true,
-    turnRunning: () => rosterSaysTurn,
+    turnRunning: () => inTurnThere,
     nameOf: () => "Mac mini",
     placeOf: () => ({ where: "on Mac mini", name: "Mac mini" }),
     servingAccount: () => bound,
@@ -159,9 +158,7 @@ async function taskOnMini() {
     heldOn: () => bound,
     startTurnThere: () => {
       inTurnThere = true;
-      rosterSaysTurn = true;
     },
-    /** The turn there ends, which the roster read at the last contact does not say. */
     endTurnThere: () => {
       inTurnThere = false;
       opened.at(-1)?.settle();
@@ -229,7 +226,7 @@ it("keeps a conversation still in a turn there on the account a rule now skips",
 });
 
 it("follows a turn still running there while every account is held or spent, and waits once it ends", async () => {
-  // Review finding running-turn-not-followed-while-held: the app started again while the turn ran.
+  // The app started again while the turn ran there: its events and tool calls need a session here.
   const world = await taskOnMini();
   const { taskId, relaunched, rules, percent, open, opened, notes, passes } = world;
   world.startTurnThere();

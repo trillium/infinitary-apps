@@ -247,7 +247,7 @@ It reads the bundle's `self-map.json` through `fork-release.mjs`, then asks the 
    A `422` because a concurrent run made the release first counts as present; any other answer, including a write the app holds for the captain's click, is refused with the forge tool's own words.
 
 The notes gain an "iPhone alpha" line naming the alpha the iPhone job installed last when `.switch/phone-install.json` in the app folder (or `--phone-record`) holds a JSON record with a `version` (and optionally `commit` and `installedAt`); no record or an unreadable one adds no line.
-Nothing writes that record yet: the iPhone alpha job owns writing it.
+The job that rebuilds the alpha writes that record after each install (`docs/ios.md`, "The alpha rebuilds itself after a merge").
 
 GitHub is reached only through the running crew task's own sign-in: the reads, the release and the branch push go through `infinitary-forge-axi` and the checkout's own remote (`--forge` names another forge command, which is how `tests/fork-publish-release.test.ts` answers with stand-in GitHub answers on a scratch repository that refuses tag pushes), so no token is stored on the Mac.
 The captain's approval of publishing these releases on the public fork covers each send, with no card.

@@ -354,8 +354,12 @@ async function workComputer() {
     return { accounts, host };
   };
   let run = await start();
-  const token = run.accounts.vault.list(CLAUDE_PROVIDER_ID)[0]?.id;
-  if (!token) throw new Error("The token file was not adopted.");
+  // The start does not wait for a new file's read, so its account follows it.
+  const token = await vi.waitFor(() => {
+    const [row] = run.accounts.vault.list(CLAUDE_PROVIDER_ID);
+    if (!row) throw new Error("The token file was not adopted.");
+    return row.id;
+  });
   // A new file's account starts paused until the captain resumes it.
   run.accounts.vault.setEnabled(token, true);
   await run.accounts.readAllowance("demand");
@@ -495,7 +499,6 @@ it("a crewmate stopped on a work computer goes on after that computer restarted,
     await there.restart();
     expect(there.account()).toMatchObject({ cutOff: held, loginIds: ACCOUNT_A });
     expect(there.row()?.windows).toEqual([]);
-    expect(there.loginReads()).toBe(1);
 
     vi.setSystemTime(STOPPED + 60 * MINUTE);
     here = readAtHome(60, 100);
@@ -513,6 +516,8 @@ it("a crewmate stopped on a work computer goes on after that computer restarted,
     await early.read();
     await settle();
     expect(crewmate.promptCalls).toHaveLength(3);
+    // Counted last: the restarted computer reads its token files behind its start.
+    expect(there.loginReads()).toBe(1);
   } finally {
     await there.close();
   }

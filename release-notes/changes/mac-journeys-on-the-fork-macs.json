@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "mac-journeys-on-the-fork-macs",
+      "reason": "Internal: a repository variable can send the Mac part of a journeys request or branch check to the project's own Mac runner instead of GitHub's hosted macOS; nothing a person sees in the app changes."
+    }
+  ]
+}

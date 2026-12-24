@@ -1708,6 +1708,7 @@ It asks GitHub again after an error, three times over about fourteen seconds (gi
 An artifact-list error that outlasts those, or a failed download, still fails the chooser.
 `scripts/journey-budget.ts` places every chosen file on Linux, and on the Mac only the chosen files that hold a test tagged `MAC_ONLY_TAG`, whose `affected-journeys` job runs only those tests (`--grep @mac-only`), as "Tests that need a Mac" says.
 That Mac part runs on GitHub's `macos-15`, as the swept batch's Mac lanes do, unless it holds a journey GitHub's Mac runs too close to a fixed line (`PROJECT_MAC_JOURNEYS`, `tests/e2e/lanes.ts`): the chooser then prints `project-mac` true and the part takes the `journeys` kind's queue or the `MAC_RUNNER` label, as the sweep's tenth desktop group takes the project's Mac.
+In the fork, where GitHub seldom places a `macos-15` job, `MAC_QUEUES`'s `affected_journeys` kind takes the part instead wherever it would ask for `macos-15` ("Each Mac job's kind and size").
 A file with a tagged test runs on both: its tagged tests on the Mac, and its other tests on Linux, where its tagged tests skip or run their shared steps.
 A tagged test still needs native proof; a Linux-only request does not claim to provide that proof.
 `linux-overflow` packs the chosen files into six-minute groups separately for parallel and desktop files, on Linux machines running beside the Mac.
@@ -2321,6 +2322,7 @@ Other jobs read `fromJSON(vars.MAC_QUEUES || '{}').<kind>` before their old labe
 | `native` | `verify.yml`'s native tests, replay and package and its parallel journeys, ahead of `split`; the swept batch and the alpha pass `macos-15` for every Mac lane instead | GitHub's own `macos-15`, not the placement service |
 | `check` | none of its own: the full Mac check's lanes fall back to it after `split` and `journeys` | anywhere |
 | `journeys` | `journeys.yml`'s `affected-journeys` when its part holds a `PROJECT_MAC_JOURNEYS` journey; any other part runs on GitHub's `macos-15` | anywhere |
+| `affected_journeys` | The fork's own kind (`.capabilities/mac-journeys-on-the-fork-macs.md`): `journeys.yml`'s `affected-journeys` wherever it would ask for GitHub's `macos-15`, after a hosted call, a request's `mac_runner` and a `PROJECT_MAC_JOURNEYS` part's `journeys` kind or `MAC_RUNNER`; `verify.yml`'s lanes never read it | on the fork's own Mac runner |
 | `phone` | `phone.yml`'s `native-phone` | on any compute Mac's phone place |
 | `phone_small` | `phone.yml`'s `native-phone` when the request job dealt one or two jobs | as `phone`, ahead of a bigger check's `phone` jobs |
 | `testflight` | `ios-release.yml`'s `testflight`, which signs after the separate unsigned phone job succeeds | on the real Mac |

@@ -27,6 +27,7 @@ A command waits for the pages' next read and holds later reads until it ends; a 
 
 `talon/` holds the Talon files for Infinitary, which a person copies into a folder of their Talon user folder, such as `~/.talon/user/infinitary/`; the app puts nothing in Talon.
 Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinitary_cursorless.py` also needs Talon's community command client and cursorless-talon, as Cursorless in VS Code does; they change nothing in either.
+`talon/infinitary_buttons.py` needs the same two, and `talon/infinitary_cursorless.py` beside it, which names the folder its request goes to.
 
 - `talon/infinitary_app.py` declares the app `infinitary` once, and every Talon file for Infinitary matches `app: infinitary`.
   On a Mac it matches the release id `com.getinfinitary.infinitary` and the dev id `com.getinfinitary.infinitary.dev` that local and fork builds keep; on Windows `Infinitary.exe` and on Linux `infinitary`, the executable names the Windows and Linux packages give.
@@ -36,7 +37,7 @@ Every one of them needs `talon/infinitary_app.py` beside it, and `talon/infinita
 
 - `talon/infinitary_card_back.talon` adds the words "card back" ("Going back to a card" below).
 
-The folder's name is written twice, in that file and as `COMMAND_SERVER_NAME` in `commandServerIo.ts`, and the two change together.
+The folder's name is written in `talon/infinitary_cursorless.py`, in `talon/infinitary_buttons.py` and as `COMMAND_SERVER_NAME` in `commandServerIo.ts`, and the three change together.
 
 ### Going back to a card
 

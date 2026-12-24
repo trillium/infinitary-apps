@@ -48,7 +48,7 @@ export type ResourceWatchOptions = {
    * value it had and is read again on the next round.
    */
   read: (uri: string) => Promise<unknown>;
-  /** Whether a service hears updates now: connected, not paused, allowed to read. */
+  /** Whether a service hears updates now: connected, not paused, allowed to read, and not limited to one project. */
   hears: (service: string) => boolean;
   gatherMs?: number;
   retryMs?: number;

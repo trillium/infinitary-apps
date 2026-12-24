@@ -39,9 +39,9 @@ export function foldRestarts(inbox: InboxStore, taskId: string): void {
     rows
       .flatMap(({ facts }) => [...(facts.also ?? []), facts.restart])
       .filter(toldOnlyHere)
-      .map((restart) => [restart.changed, restart]),
+      .map((restart) => [toldAs(restart), restart]),
   );
-  also.delete(told.restart.changed);
+  also.delete(toldAs(told.restart));
   const { brief: _brief, reviewRest: _rest, earlier: _earlier, also: _also, ...reason } = told;
   const facts: RestartFacts = {
     ...reason,
@@ -52,6 +52,13 @@ export function foldRestarts(inbox: InboxStore, taskId: string): void {
     ...(earlier ? { earlier } : {}),
   };
   if (inbox.revise(newest.id, { facts })) inbox.ack(rows.slice(0, -1).map((row) => row.id));
+}
+
+/** Which words a restart tells: each move off a computer out of reach left its own work there. */
+function toldAs(restart: CrewmateRestart): string {
+  return restart.changed === "computer" && restart.leftBehind
+    ? `${restart.leftBehind.on} ${restart.leftBehind.head}`
+    : String(restart.changed);
 }
 
 /** A repair's rules, what a move left behind and a crash's warning. */

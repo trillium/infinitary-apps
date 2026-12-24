@@ -1533,3 +1533,10 @@ A task the first mate set to merge by itself at its start keeps the direction it
 Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them merges as its setting says with no direction named.
 An older build does not read either, so it still merges the task by its setting, shows no direction on its merge lines and holds nothing for that direction.
 The format revision therefore stays at 1.
+
+## Restart messages folded into one
+
+A crewmate lane row of kind `conversation-restart` may carry an optional `also`: the earlier restarts folded into it whose words nothing else repeats, a repair's rules, what a move left behind and a crash's warning (`src/core/orchestrator/foldRestarts.ts`).
+It lives in the row's existing `payload` JSON, so no migration adds it, and a row saved before it carries none and reads as before.
+An older build reads past the key, since it reads a row's facts by the fields it knows, and serves the row without those words; the rows folded into it are gone, so it does not get them back.
+The format revision therefore stays at 1.

@@ -15,7 +15,7 @@ Each reopen of a parked task made another empty conversation and queued the whol
 
 ## Where it lives
 
-src/core/claude/neverTurned.ts and src/core/orchestrator/foldRestarts.ts (the fork's own), with calls from src/core/claude/session.ts, src/core/orchestrator/crewSessions.ts and src/core/orchestrator/crewFacts.ts, and docs/claude-client.md.
+src/core/claude/neverTurned.ts and src/core/orchestrator/foldRestarts.ts (the fork's own), with calls from src/core/claude/session.ts, src/core/orchestrator/crewSessions.ts and src/core/orchestrator/crewFacts.ts, the `also` words in src/core/orchestrator/crewSession.ts, the `also` field in src/core/orchestrator/turnWakes.ts, docs/claude-client.md and docs/saved-data-compatibility.md.
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream main a66274774b still opens a new id for a never-used conversation and 
 
 ## For the merge
 
-Keep until upstream fixes issue 2691, then drop the two files and their calls. Upstream main also restores a swept transcript from the app's copy for coding sessions, in the same lines of `openRolling`; keep the `neverTurned` case after that restore.
+Keep until upstream fixes issue 2691, then drop the two files and their calls, the `also` words and field, and the saved-data section. Upstream main also restores a swept transcript from the app's copy for coding sessions, in the same lines of `openRolling`; keep the `neverTurned` case after that restore.

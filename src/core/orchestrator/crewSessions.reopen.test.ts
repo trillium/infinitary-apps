@@ -1625,6 +1625,78 @@ describe("CrewSupervisor", () => {
     },
   );
 
+  const offOf = (on: string, head: string) =>
+    ({
+      from: `c-${on}`,
+      changed: "computer",
+      to: "studio",
+      leftBehind: { on, head },
+    }) as const;
+
+  // A second move before any turn still left the first one's work behind.
+  it.each([
+    { second: offOf("desktop", "fedcba9876"), from: "desktop" },
+    { second: { from: "c1", changed: "computer", to: "studio" } as const, from: undefined },
+  ])("keeps what a move left behind over a second move off $from", async ({ second, from }) => {
+    const parked = stackedTask(OLD_CLAUDE, [offOf("laptop", "abcdef1234"), second]);
+    await parked.supervisor.steer.steerCrewmate("t-parked", "carry on");
+    const prompt = await expectToldOnce(parked, "c-laptop");
+    expect(prompt).toContain("nothing came from laptop");
+    if (from) expect(prompt).toContain(`nothing came from ${from}`);
+  });
+
+  // A saved switch to another provider runs as the lane opens the task, after
+  // the lane read its rows, and queues the restart that folds them away.
+  it("tells once of a restart queued while the lane opens the task", async () => {
+    const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
+    const moved = fakeCrewmate({
+      model: sol,
+      sessionId: "s-moved",
+      resume: { backend: "pi", sessionFile: "/tmp/s-moved.jsonl" },
+    });
+    const { supervisor, tasks, inbox } = setup(moved, {
+      routedModel: sol,
+      movePick: () => sol,
+      alsoServes: ["claude"],
+    });
+    seedTask(tasks, {
+      id: "t-switching",
+      title: "Old task",
+      prompt: "old work",
+      repoId: null,
+      repoDir: "/tmp/repo",
+      worktreeDir: "/tmp/wt",
+      branch: "fm/task-t-switching",
+      sessionFile: OLD_CLAUDE,
+      accountId: "acct_signed_in",
+      status: "idle",
+      createdAt: Date.now(),
+    });
+    tasks.recordBrief("t-switching", ["Goal: count the rivets."]);
+    const model = `${sol.provider}/${sol.id}`;
+    tasks.placement.setModelSwitch("t-switching", {
+      by: "captain",
+      model,
+      to: model,
+      at: Date.now(),
+    });
+    inbox.enqueueWake(
+      "t-switching",
+      conversationRestartWake({
+        restart: { from: OLD_CLAUDE, changed: "context" },
+        taskKey: tasks.get("t-switching")?.key ?? "",
+        brief: "Goal: count the rivets.",
+      }),
+      "agent",
+      "t-switching",
+    );
+    await supervisor.watch.sweepTaskLane("t-switching", Date.now());
+    await tick();
+    const prompt = moved.promptCalls[0] ?? "";
+    expect(prompt.split("Your conversation has restarted").length - 1).toBe(1);
+    expect(prompt.split("Goal: count the rivets.").length - 1).toBe(1);
+  });
+
   it("tells once of waiting restarts on a reopened crewmate's own carry-on turn", async () => {
     const parked = stackedTask(OLD_CLAUDE, [empty("c0"), empty("c1")]);
     const task = await parked.supervisor.sessions.resumeTask("t-parked");

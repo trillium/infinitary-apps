@@ -7,7 +7,8 @@ import { type WordsPassed, wordsScreenName } from "@shared/wordsAuthority";
 import { plainWords } from "../axi/cardWords";
 import { associatedTaskOf } from "../orchestrator/reviewCard";
 import { consentsAsked, type GateRecord } from "./cardGate";
-import { type Card, cardDetail, versionOf } from "./connectorTools";
+import { cardDetail, versionOf } from "./connectorCardViews";
+import type { Card } from "./connectorTools";
 import { needsWindow, windowOnlyReason } from "./grants";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 

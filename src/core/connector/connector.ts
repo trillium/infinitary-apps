@@ -14,27 +14,38 @@ import {
 import { ABILITY_MESSAGE, ABILITY_WORDS, KIND_MESSAGE, KIND_WORDS } from "@shared/connectorWords";
 import * as m from "@shared/i18n/messages.generated";
 import { type Said, said, saidList } from "@shared/i18n/said";
-import { CONNECTOR_NAME } from "@shared/through";
+import { CAPTAIN_COMMAND, CONNECTOR_NAME } from "@shared/through";
 import { z } from "zod";
 import { asTheConnector, connectorNow } from "../askedFromTheCommand";
 import { watchConnectorCall } from "../toolActivity/toolActivity";
 import {
+  CONNECTOR_RESOURCE_TEMPLATES,
+  CONNECTOR_RESOURCES,
   type ConnectorHost,
   ConnectorTools,
+  isResourceUri,
   served,
   ToolConflict,
+  ToolContent,
   ToolRefused,
 } from "./connectorTools";
 import { ConnectorGrantRefused, type RefusalAsk } from "./grants";
 import { ConnectorAnswers } from "./homeAnswers";
+import { ResourceWatch } from "./resourceWatch";
 import { PicturedAnswer } from "./screenshotTool";
-import { ConnectorStore, type ConnectorStoreOptions, type Held } from "./store";
+import {
+  ConnectorStore,
+  type ConnectorStoreOptions,
+  type Held,
+  SESSION_URIS_KEPT,
+} from "./store";
 
 /**
  * The MCP server a connected service talks to (docs/connector.md): one
  * JSON-RPC message in, one out. The launcher's bridge sends each line the
  * client wrote as one request, so nothing is held between messages but what
- * `ConnectorStore` keeps.
+ * `ConnectorStore` keeps; what a subscribed resource's change sends the
+ * client goes out through the launcher's listen (`ResourceWatch`).
  */
 
 const PROTOCOL = "2025-06-18";
@@ -64,6 +75,41 @@ type Rpc = {
   params?: Record<string, unknown>;
 };
 
+/** What the launcher says beside each line: its run's session, and what the service asks for. */
+export type ConnectorContext = {
+  /** The session the launcher made up for this run of the client; none from a launcher before subscriptions. */
+  session?: string;
+  /** `--abilities`, as the comma list given. */
+  abilities?: string;
+  /** `--grants`, as the comma list given. */
+  grants?: string;
+};
+
+type Asked = { abilities: ConnectorAbility[]; grants: ConsentKind[] };
+
+/** What a service that names neither `--abilities` nor `--grants` asks for: every ability and no consent. */
+const askedByDefault = (): Asked => ({ abilities: [...CONNECTOR_ABILITIES], grants: [] });
+
+/** The words of one ask flag, or the refusal naming the known ones. */
+function wordsOf<T extends string>(
+  raw: string | undefined,
+  known: readonly T[],
+  flag: string,
+): T[] | string | undefined {
+  if (raw === undefined) return undefined;
+  const words = raw
+    .split(",")
+    .map((one) => one.trim())
+    .filter(Boolean);
+  const unknown = words.filter((one) => !known.includes(one as T));
+  // i18n-exempt: answered to the connected program in English
+  if (unknown.length > 0)
+    return `${flag} takes ${known.join(", ")}; ${unknown.join(", ")} ${unknown.length === 1 ? "is" : "are"} not one of them`;
+  return [...new Set(words)] as T[];
+}
+
+const RESOURCE_NOT_FOUND = -32002;
+
 function reply(
   id: Rpc["id"],
   body: { result: unknown } | { error: { code: number; message: string } },
@@ -87,6 +133,7 @@ export class Connector {
   readonly tools: ConnectorTools;
   /** A client's private answer page (docs/connector.md, "A client's answer page"). */
   readonly answers: ConnectorAnswers;
+  private readonly watch: ResourceWatch;
 
   private dispatcher: ConnectorHost["dispatch"] = () =>
     Promise.reject(new Error("Infinitary is still starting"));
@@ -120,11 +167,20 @@ export class Connector {
       tools: this.tools,
       style: options.style ?? (() => ""),
     });
+    this.watch = new ResourceWatch({
+      store: this.store,
+      read: (uri) => this.tools.readResource(uri),
+      hears: (service) => {
+        const found = this.store.get(service);
+        return found?.state === "connected" && !found.paused && found.abilities.includes("read");
+      },
+    });
   }
 
   /** The core's dispatch, bound once it exists: every tool asks the contract through it. */
   bind(dispatch: ConnectorHost["dispatch"]): void {
     this.dispatcher = dispatch;
+    this.watch.start();
   }
 
   /** The window on this computer, bound once the core can ask it: a press that opens a page is refused until then. */
@@ -160,9 +216,26 @@ export class Connector {
     return asTheConnector(service, (kind) => this.holds(service, kind), work, found?.project);
   }
 
-  /** The abilities and grants a new service's connect card starts with: every ability asked, no grant. */
-  asked(): { abilities: ConnectorAbility[]; grants: ConsentKind[] } {
-    return { abilities: [...CONNECTOR_ABILITIES], grants: [] };
+  /**
+   * The abilities and grants a new service's connect card starts with: what
+   * the launcher's `--abilities` and `--grants` asked, else every ability
+   * and no grant; or the refusal naming the known words.
+   */
+  asked(context: ConnectorContext = {}): Asked | string {
+    const abilities = wordsOf(context.abilities, CONNECTOR_ABILITIES, "--abilities");
+    if (typeof abilities === "string") return abilities;
+    const grants = wordsOf(context.grants, CONSENT_KINDS, "--grants");
+    if (typeof grants === "string") return grants;
+    if (abilities?.length === 0)
+      // i18n-exempt: answered to the connected program in English
+      return `--abilities names at least one of ${CONNECTOR_ABILITIES.join(", ")}`;
+    const fallback = askedByDefault();
+    return {
+      abilities: abilities
+        ? CONNECTOR_ABILITIES.filter((one) => abilities.includes(one))
+        : fallback.abilities,
+      grants: grants ? CONSENT_KINDS.filter((one) => grants.includes(one)) : fallback.grants,
+    };
   }
 
   private cardOf(service: string): void {
@@ -489,7 +562,7 @@ export class Connector {
     );
     const grants = after(CONSENT_KINDS, connected ? (kept?.grants ?? found.grants) : []);
     this.store.batch(() => {
-      this.store.ensure(name, this.asked());
+      this.store.ensure(name, askedByDefault());
       this.store.allow(name, abilities, grants);
       if (remove.length > 0) this.store.endEverything(name);
     });
@@ -513,8 +586,53 @@ export class Connector {
     this.tools.heard(payload);
   }
 
+  /** Any push the core sent: a subscribed resource it reaches is read again. */
+  pushed(channel: string): void {
+    this.watch.pushed(channel);
+  }
+
+  /**
+   * One listen of a launcher's session (`mcp-listen`): the notification
+   * lines for its subscribed resources that changed, and this run's epoch
+   * to name next time. `end` says the launcher stopped.
+   */
+  async listen(
+    service: string,
+    request: { session: string; since?: string; waitMs: number; end?: boolean },
+  ): Promise<{ epoch: string; lines: string[] }> {
+    // i18n-exempt: answered to the connected program in English
+    if (!CONNECTOR_NAME.test(service)) throw new Error(`${service} is not a service name`);
+    if (!ConnectorStore.isSession(request.session))
+      // i18n-exempt: answered to the connected program in English
+      throw new Error(`${request.session} is not a session the launcher makes`);
+    const { epoch } = this.watch;
+    if (request.end) {
+      this.watch.end(service, request.session);
+      return { epoch, lines: [] };
+    }
+    const uris = await this.watch.listen(service, request.session, {
+      ...(request.since ? { since: request.since } : {}),
+      waitMs: request.waitMs,
+    });
+    return {
+      epoch,
+      lines: uris.map((uri) =>
+        JSON.stringify({
+          jsonrpc: "2.0",
+          method: "notifications/resources/updated",
+          params: { uri },
+        }),
+      ),
+    };
+  }
+
+  /** The core stops: every waiting listen answers now. */
+  close(): void {
+    this.watch.close();
+  }
+
   /** One JSON-RPC message from a service's client; the empty string answers a notification. */
-  async handle(service: string, raw: string): Promise<string> {
+  async handle(service: string, raw: string, context: ConnectorContext = {}): Promise<string> {
     if (!CONNECTOR_NAME.test(service))
       // i18n-exempt: answered to the connected program in English
       return reply(null, { error: { code: -32600, message: `${service} is not a service name` } });
@@ -527,16 +645,41 @@ export class Connector {
     }
     const { id, method = "", params = {} } = message;
     if (id === undefined) return "";
+    const asked = this.asked(context);
+    if (typeof asked === "string") return reply(id, { error: { code: -32602, message: asked } });
+    const { session } = context;
+    if (session !== undefined && !ConnectorStore.isSession(session))
+      return reply(id, {
+        // i18n-exempt: answered to the connected program in English
+        error: { code: -32602, message: `${session} is not a session the launcher makes` },
+      });
     try {
       switch (method) {
         case "initialize":
           return reply(id, {
-            result: { protocolVersion: PROTOCOL, capabilities: { tools: {} }, serverInfo: SERVER },
+            result: {
+              protocolVersion: PROTOCOL,
+              capabilities: {
+                tools: {},
+                // A launcher that names no session keeps no listen, so it cannot hear an update.
+                resources: { subscribe: session !== undefined, listChanged: false },
+              },
+              serverInfo: SERVER,
+            },
           });
         case "ping":
           return reply(id, { result: {} });
+        case "resources/list":
+        case "resources/templates/list":
+        case "resources/read":
+        case "resources/subscribe":
+        case "resources/unsubscribe": {
+          const unavailable = this.unavailable(service, asked) ?? this.cannotRead(service);
+          if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
+          return reply(id, await this.resources(service, method, params, session));
+        }
         case "tools/list": {
-          const unavailable = this.unavailable(service);
+          const unavailable = this.unavailable(service, asked);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           const kept = this.store.get(service);
           const allowed = {
@@ -565,7 +708,7 @@ export class Connector {
         }
         case "tools/call": {
           const name = String(params.name ?? "");
-          const unavailable = this.unavailable(service);
+          const unavailable = this.unavailable(service, asked);
           if (unavailable) return reply(id, { error: { code: -32001, message: unavailable } });
           try {
             // Each call shows on the live feed under the program's name (docs/tool-activity.md).
@@ -586,7 +729,12 @@ export class Connector {
                 },
               });
             return reply(id, {
-              result: { content: [{ type: "text", text: JSON.stringify(value ?? null) }] },
+              result: {
+                content:
+                  value instanceof ToolContent
+                    ? value.content
+                    : [{ type: "text", text: JSON.stringify(value ?? null) }],
+              },
             });
           } catch (error) {
             const asked = error instanceof ConnectorGrantRefused ? this.askPress(error) : undefined;
@@ -624,11 +772,85 @@ export class Connector {
     }
   }
 
-  /** Why a service's tools are not served now; a new one raises its connect card. */
-  private unavailable(service: string): string | undefined {
-    const { service: found, created } = this.store.ensure(service, this.asked());
+  /** The resources methods, for a service that may read. */
+  private async resources(
+    service: string,
+    method: string,
+    params: Record<string, unknown>,
+    session: string | undefined,
+  ): Promise<{ result: unknown } | { error: { code: number; message: string } }> {
+    if (method === "resources/list") return { result: { resources: CONNECTOR_RESOURCES } };
+    if (method === "resources/templates/list")
+      return { result: { resourceTemplates: CONNECTOR_RESOURCE_TEMPLATES } };
+    const uri = typeof params.uri === "string" ? params.uri : "";
+    if ((method === "resources/subscribe" || method === "resources/unsubscribe") && !session)
+      return {
+        error: {
+          code: -32602,
+          // i18n-exempt: answered to the connected program in English
+          message: `This ${CAPTAIN_COMMAND} names no session, so it cannot hear updates; run the one Infinitary installs now`,
+        },
+      };
+    if (method === "resources/unsubscribe") {
+      if (session) this.store.unsubscribe(service, session, uri);
+      return { result: {} };
+    }
+    // i18n-exempt: answered to the connected program in English
+    const notFound = (why: string) => ({
+      error: { code: RESOURCE_NOT_FOUND, message: `Resource not found: ${why}` },
+    });
+    // i18n-exempt: answered to the connected program in English
+    if (!isResourceUri(uri))
+      return notFound(
+        `${uri || "no uri"} is not a resource of this server; resources/list and resources/templates/list name them`,
+      );
+    let value: unknown;
+    try {
+      value = await this.tools.readResource(uri, service);
+    } catch (error) {
+      if (error instanceof ToolRefused) return notFound(error.message);
+      throw error;
+    }
+    if (method === "resources/read")
+      return {
+        result: {
+          contents: [{ uri, mimeType: "application/json", text: JSON.stringify(value ?? null) }],
+        },
+      };
+    if (!session) return { result: {} };
+    if (this.store.subscribe(service, session, uri) === "full")
+      return {
+        error: {
+          code: -32602,
+          // i18n-exempt: answered to the connected program in English
+          message: `One connection subscribes to at most ${SESSION_URIS_KEPT} resources; unsubscribe from one first`,
+        },
+      };
+    this.watch.seen(uri, value);
+    return { result: {} };
+  }
+
+  /** Why a service that may otherwise call tools cannot read resources. */
+  private cannotRead(service: string): string | undefined {
+    if (this.store.get(service)?.abilities.includes("read")) return undefined;
+    // i18n-exempt: answered to the connected program in English
+    return `${service} was not allowed to read; resources are in that ability`;
+  }
+
+  /**
+   * Why a service's tools are not served now; a new one raises its connect
+   * card, ticked as it asked, and a pending one that asks again for other
+   * rows has its card redrawn. A connected service keeps what was allowed.
+   */
+  private unavailable(service: string, asked: Asked): string | undefined {
+    const { service: found, created } = this.store.ensure(service, asked);
     if (found.state === "pending") {
-      if (created || !found.card) this.cardOf(service);
+      const differs =
+        !created &&
+        (found.asked.abilities.join(",") !== asked.abilities.join(",") ||
+          found.asked.grants.join(",") !== asked.grants.join(","));
+      if (differs) this.store.asked(service, asked);
+      if (created || differs || !found.card) this.cardOf(service);
       // i18n-exempt: answered to the connected program in English
       return `${service} is waiting for you to allow it on the card Allow ${service} to use Infinitary? Try again after you answer it.`;
     }

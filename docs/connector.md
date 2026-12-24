@@ -2,21 +2,26 @@
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
 Through 31 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through four resources it reads the open cards, one card, the conversation and one task, and hears when one it subscribed to changes.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
 
 The launcher (`resources/axi-bin/infinitary-axi`) reads one JSON-RPC line at a time from stdin and answers each in the background, so a long wait for the first mate never holds the calls behind it.
-It writes the line to a file and runs itself as the hidden `mcp-call <service> -` reading that file, then prints the one line it answers, one at a time under a lock.
+It writes the line to a file and runs itself as the hidden `mcp-call <service> --session <id> -` reading that file, with the `--abilities` and `--grants` it was given, then prints the one line it answers, one at a time under a lock.
+The session is 32 hex digits the launcher makes from `/dev/urandom` when it starts: one run of the client, which its subscriptions belong to.
 A line over 1 MiB is answered by the launcher itself with an error naming its id, because the door takes at most that.
 `mcp-call` posts to the local door like every other verb of the command, as the `captain.connector` operation, and `CommandDoor` hands it to `Connector.handle`.
-Nothing is held between lines, so a service may start and stop at will; what lasts is in `connector.json`.
+Nothing but the session's subscriptions is held between lines, so a service may start and stop at will; what lasts is in `connector.json`.
 The door's checks stand: a program Infinitary started is refused, and the inbox switch in Settings, Integrations, turns the connector off with the rest of the command.
 
 ## Connecting
 
-A service's first call that needs its tools (`tools/list` or `tools/call`) records it as pending and puts up the card `card-connector-<name>`.
+A service's first call that needs its tools or resources (`tools/list`, `tools/call` or a `resources/` method) records it as pending and puts up the card `card-connector-<name>`.
 It lists the seven abilities and the seventeen consents, each ticked as the service asked and ticked or cleared by the captain.
+The service asks with the launcher's `--abilities` and `--grants`, comma lists of the words below, such as `infinitary-axi mcp --as deploy-bot --abilities read,answer --grants merge`; with neither, every ability is ticked and no consent.
+A word the connector does not know is refused on every call, naming the words it takes, and puts up no card; the launcher itself refuses anything but lowercase letters, commas and dashes, or more than 200 of them.
+A service still waiting that asks again for other rows has its card redrawn with them; once it is connected, what the captain allowed stands until it is removed.
 Allow connects it with what stayed ticked (the host ops `connector-allow` and `connector-decline`); Allow everything connects it with `everything` on ("Allow everything"); Not now leaves it refused until it is removed in Settings.
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
@@ -64,6 +69,7 @@ With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_run` of `cards.done`, `cards.decline` or `cards.choice-N` needs the `answer` ability too, refused in `choose`'s words before any screen is asked; with it, `window_run` asks the screen which button it would press (`dry`) and presses that button as `choose` does, through `inf:cards:act` or `inf:cards:note-done`, so the same consents are checked, read from the button, and one that needs the person there is refused; every other command runs on the screen as its key would.
 `window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
+`card_media` answers as MCP content the client can show: a picture or a whole GIF as an image, a whole sound clip as audio, and anything else, such as a recording, a part of one or a file, as an embedded resource with a text item giving its size, and the next offset when the part does not reach the end.
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
 
 
@@ -153,6 +159,7 @@ That process also answers task starts, so a walk over a long history stops after
 | `connector` | a connect card's Allow and Not now, and the two admin tools |
 
 `CardActions.act` refuses a press of a kind the asking service holds no grant for, before anything is recorded, and the refusal names every tick the press still needs, keeps the pick in Settings for the captain's own click and asks them on a card ("Asking when a press is refused").
+A connected service's pick shows on its card in the window, never pressed: the footer names the service and the button, and that button's rest label and accessible description say the same (`connectorPicks.ts` reads the integrations view's `connectors`); Settings lists it too.
 A kind is pressed only on its own grant; one grant never opens another.
 Every consent starts unticked unless the program asked for it and the captain left it ticked on the connect card, and only the captain, an admin program or an edit of the file adds one to a connected service.
 A service is paused, removed and has its abilities and consents ticked in the desktop window only, and the iPhone and iPad app does not list `connector-services`, so it does not show the connected services nor a service's mark on a line.
@@ -342,6 +349,20 @@ A new link with no address typed keeps the address already kept, a typed address
 A key also ends when its client is moved to another project.
 Reaching the listener from outside is a step in front of it that this page does not take: a proxy on a server the captain runs, carried to this computer by their own relay, each hop keyed.
 
+## Resources
+
+`resources/list` names `infinitary://cards` and `infinitary://conversation`, and `resources/templates/list` names `infinitary://card/{id}` and `infinitary://task/{key}`.
+Each reads as JSON text with what its tool answers: `cards`, `conversation`, `card` with `full` and `thread`, and `task`, so a past card reads as its past card.
+Resources are in the read ability; a service without it is refused, and a URI the connector does not serve, or a card or task that does not exist, is refused with error -32002.
+
+A service subscribes to a resource with `resources/subscribe` and stops with `resources/unsubscribe`, under its session, at most 32 resources a session.
+`ResourceWatch` marks the subscribed resources each push of the core can change (`inf:cards`, `inf:cards:thread`, `inf:event`, `inf:tasks`, `inf:tasks:delta`), reads them again a quarter of a second later and compares each with what it read last, so a push that changed nothing a resource shows tells nobody.
+A changed resource waits for its session's next listen.
+Beside its client the launcher keeps one listen open, the hidden `mcp-listen <service> --session <id> [--since <run>]` as the `captain.connector-listen` operation, which answers within 45 seconds: the core's run on the first line, then one `notifications/resources/updated` line per changed resource, which the launcher prints to the client.
+A listen that names an earlier run hears every resource the session subscribed to, since what changed while the app was away was never read.
+When the client closes stdin, or the launcher is stopped, it sends `mcp-listen --end`, which answers the waiting listen and drops the session's subscriptions.
+A session not heard from for a day is dropped, and a service keeps its eight newest sessions.
+
 ## Whose change it is
 
 `asTheConnector(service, holds, work)` (`askedFromTheCommand.ts`) runs a tool; `throughNow()` then marks what it records `connector:<service>` (`Through`, `src/shared/through.ts`), and the window draws From that name.
@@ -365,7 +386,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 ## What is kept
 
-`connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
+`connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, what it asked for, last use, the presses its grants did not cover, its channels and its sessions' subscriptions.
 `ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
 `recorded`, what each connected program held at the app's last write, is how an edit made while the app was closed is told; an older build drops it (`docs/saved-data-compatibility.md`, "A connected program's recorded ticks").
 `everything` and `pressAsk` are fields an older build drops when it writes the file (`docs/saved-data-compatibility.md`, "A connected program's press card").
@@ -379,5 +400,6 @@ A cleared ability or consent applies on the service's next call; a newly ticked 
 ## A new feature
 
 A new tool goes in `connectorTools.ts` under one of the seven abilities, or under a consent when what it does is that consent's alone, and in the table above.
+A new resource goes in `CONNECTOR_RESOURCES` or `CONNECTOR_RESOURCE_TEMPLATES` with the tool that reads it (`resourceTool`), and in `ResourceWatch`'s pushes that can change it.
 A new consent kind goes in `CONSENT_KINDS`, `consentKindsOf`, the catalog words in every language and this page, under a contract change of its own that keeps it from the homes and views that do not know it, as `connector-admin` does, with its refused presses kept outside `picks` (`NEWER_KINDS` in `store.ts`).
 A new host operation that leaves its work to a page goes in `OPENS_PAGE` (`grants.ts`).

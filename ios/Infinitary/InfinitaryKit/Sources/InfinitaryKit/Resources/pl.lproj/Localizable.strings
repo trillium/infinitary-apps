@@ -8275,6 +8275,7 @@
 "shellCallOpenSettings" = "Otwórz ustawienia";
 "shellCallTryAgain" = "Spróbuj ponownie";
 "shellCallUnavailable" = "Logowanie lub klucz modelu głosu na żywo nie są już dostępne.";
+"shellCardConnectorPick" = "Program %2$@ chciał nacisnąć „%1$@”: nacisnąć go możesz tylko ty";
 "shellCardFoldPanels" = "Zwiń panele";
 "shellCardMateAnswering" = "Twój pierwszy oficer odpowiada na tej karcie";
 "shellCardNotesFirst" = "Najpierw wyślij uwagi jako odpowiedź";

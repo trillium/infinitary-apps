@@ -9948,6 +9948,7 @@
     <string name="shellCallOpenSettings">Otwórz ustawienia</string>
     <string name="shellCallTryAgain">Spróbuj ponownie</string>
     <string name="shellCallUnavailable">Logowanie lub klucz modelu głosu na żywo nie są już dostępne.</string>
+    <string name="shellCardConnectorPick">Program %2$s chciał nacisnąć „%1$s”: nacisnąć go możesz tylko ty</string>
     <string name="shellCardFoldPanels">Zwiń panele</string>
     <string name="shellCardMateAnswering">Twój pierwszy oficer odpowiada na tej karcie</string>
     <string name="shellCardNotesFirst">Najpierw wyślij uwagi jako odpowiedź</string>

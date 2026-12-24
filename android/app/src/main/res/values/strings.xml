@@ -9402,6 +9402,7 @@
     <string name="shellCallOpenSettings">Open settings</string>
     <string name="shellCallTryAgain">Try again</string>
     <string name="shellCallUnavailable">The live voice model\'s sign-in or key is gone.</string>
+    <string name="shellCardConnectorPick">%2$s wanted to press %1$s: only your click presses it</string>
     <string name="shellCardFoldPanels">Fold panels</string>
     <string name="shellCardMateAnswering">Your first mate is answering on this card</string>
     <string name="shellCardNotesFirst">Send the notes as a reply first</string>

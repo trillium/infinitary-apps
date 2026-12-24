@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "ee5663de49920587"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -451,6 +451,7 @@ Desative-o, e o comando responde com um erro, enquanto as notas salvas ficam.
 ### Conectar um programa como serviço {#connect-a-program-as-a-service}
 
 Um programa que fala MCP pode usar o Infinitary pelo comando: adicione `infinitary-axi mcp --as <name>` às configurações de MCP dele, com um nome curto à sua escolha.
+Ele pode pedir o que precisa com `--abilities` e `--grants`, por exemplo `--abilities read,answer --grants merge`; sem eles, pede tudo o que pode fazer e nenhum consentimento.
 A primeira chamada dele exibe um cartão que pergunta se ele é permitido.
 O cartão lista o que ele pode fazer, que é ler, notas, falar com o seu primeiro oficial, responder cartões, executar tarefas, ver qual cartão cada tela mostra, tirar imagens das suas janelas e executar os comandos do Infinitary nas suas telas, e cada consentimento que ele pode pressionar, como fazer merge ou descartar uma tarefa.
 Cada um vem marcado como o programa pediu, e você marca ou desmarca antes de **Permitir**.
@@ -459,10 +460,12 @@ Até você responder, toda chamada dele é recusada, e **Agora não** o mantém 
 Depois de permitido, o que ele altera aparece marcado com **De** e o nome dele, na janela e para o seu primeiro oficial.
 Um programa com permissão para responder cartões pressiona os botões de um cartão e responde às perguntas dele como o seu clique na janela faria: o botão padrão espera cada resposta obrigatória, e um cartão que mudou desde que o programa o leu é recusado, com o cartão como está agora.
 Um programa fica sabendo quais escolhas não pode fazer, e por quê: um cartão que ele não pode responder, um consentimento que você não marcou ou um botão que precisa de você em pessoa.
+Um programa com permissão de ler também pode ler seus cartões abertos, um cartão anterior, a conversa e uma tarefa, e ser avisado quando um deles muda.
 Assim que um programa se conecta, **Serviços conectados** é a primeira caixa da página. Ali, cada programa mostra suas capacidades e consentimentos como caixas de seleção e quando perguntou pela última vez, com **Pausar** e **Remover**.
 Você marca ou desmarca qualquer uma delas ali a qualquer momento, sem remover o programa.
 Desmarcar uma vale a partir da próxima chamada do programa, e as ferramentas de uma capacidade recém-marcada aparecem quando o programa lista suas ferramentas de novo, por exemplo ao reiniciar.
 Um consentimento que você não marcou é recusado a esse programa e fica para o seu próprio clique.
+Se ele pressionar um botão cujo consentimento você não marcou, o cartão mostra esse programa e o botão, e só o seu clique o pressiona.
 O Infinitary também pergunta em um cartão quando um botão é recusado a um programa: **Permitir este tipo** adiciona os consentimentos que faltam, **Permitir tudo** deixa o programa pressionar todo botão, agora e depois, inclusive Mesclar e gastos, e **Agora não** não muda nada e não pergunta de novo sobre esse botão. O programa pressiona de novo quando você permite.
 Cada programa tem uma chave, **Perguntar-me em um cartão quando este programa apertar um botão que não pode apertar**, em Ajustes, Integrações. Ela fica ligada até você desligar; desligada, um botão recusado não pergunta nada e fica lá para o seu próprio clique.
 Cada programa também tem um interruptor **Permitir tudo**. Ligado, cada capacidade e consentimento conta como permitido, inclusive os tipos adicionados depois, e as marcas avulsas aparecem cobertas; desligado, suas próprias marcas voltam a valer como você as deixou. Cada mudança que você ou um programa administrador fizer numa capacidade, num consentimento ou no interruptor deixa uma linha em Atividade com o nome do programa e o que mudou.

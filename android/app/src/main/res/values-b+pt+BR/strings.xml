@@ -9681,6 +9681,7 @@
     <string name="shellCallOpenSettings">Abrir ajustes</string>
     <string name="shellCallTryAgain">Tentar de novo</string>
     <string name="shellCallUnavailable">O login ou a chave do modelo de voz ao vivo não existe mais.</string>
+    <string name="shellCardConnectorPick">%2$s quis apertar %1$s: só o seu clique aperta</string>
     <string name="shellCardFoldPanels">Recolher painéis</string>
     <string name="shellCardMateAnswering">Seu imediato está respondendo neste cartão</string>
     <string name="shellCardNotesFirst">Envie as notas como resposta primeiro</string>

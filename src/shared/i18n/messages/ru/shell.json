@@ -10,6 +10,7 @@
   "shellCallOpenSettings": "Открыть настройки",
   "shellCallTryAgain": "Попробовать снова",
   "shellCallUnavailable": "Вход или ключ модели живого голоса пропал.",
+  "shellCardConnectorPick": "Программа {service} хотела нажать «{label}»: нажать эту кнопку можете только вы",
   "shellCardFoldPanels": "Свернуть панели",
   "shellCardMateAnswering": "Ваш старпом отвечает на этой карточке",
   "shellCardNotesFirst": "Сначала отправьте пометки ответом",

@@ -8555,6 +8555,7 @@ shellCallNotStarted
 shellCallOpenSettings		
 shellCallTryAgain		
 shellCallUnavailable		
+shellCardConnectorPick	label,service	
 shellCardFoldPanels		
 shellCardMateAnswering		
 shellCardNotesFirst		

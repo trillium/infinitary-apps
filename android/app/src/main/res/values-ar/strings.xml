@@ -10518,6 +10518,7 @@
     <string name="shellCallOpenSettings">فتح الإعدادات</string>
     <string name="shellCallTryAgain">إعادة المحاولة</string>
     <string name="shellCallUnavailable">لم يعد تسجيل دخول نموذج الصوت المباشر أو مفتاحه موجودًا.</string>
+    <string name="shellCardConnectorPick">أراد %2$s الضغط على %1$s: لا يضغطه إلا نقرتك</string>
     <string name="shellCardFoldPanels">طي اللوحات</string>
     <string name="shellCardMateAnswering">نائب القبطان يجيب في هذه البطاقة</string>
     <string name="shellCardNotesFirst">أرسل الملاحظات كرد أولًا</string>

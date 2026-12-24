@@ -8275,6 +8275,7 @@
 "shellCallOpenSettings" = "Mở cài đặt";
 "shellCallTryAgain" = "Thử lại";
 "shellCallUnavailable" = "Đăng nhập hoặc khóa của mô hình giọng nói trực tiếp không còn nữa.";
+"shellCardConnectorPick" = "%2$@ muốn bấm %1$@: chỉ cú nhấp của bạn mới bấm được";
 "shellCardFoldPanels" = "Thu gọn các bảng";
 "shellCardMateAnswering" = "Thuyền phó của bạn đang trả lời trên thẻ này";
 "shellCardNotesFirst" = "Hãy gửi các ghi chú dưới dạng phản hồi trước";

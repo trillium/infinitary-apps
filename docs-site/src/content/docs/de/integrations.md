@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "ee5663de49920587"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -451,6 +451,7 @@ Schalt ihn aus, und der Befehl antwortet mit einem Fehler, während die gespeich
 ### Ein Programm als Dienst verbinden {#connect-a-program-as-a-service}
 
 Ein Programm, das MCP spricht, kann Infinitary über den Befehl nutzen: Trag `infinitary-axi mcp --as <name>` mit einem kurzen Namen deiner Wahl in dessen MCP-Einstellungen ein.
+Mit `--abilities` und `--grants` kann es angeben, was es braucht, etwa `--abilities read,answer --grants merge`; ohne sie fragt es nach allem, was es darf, und nach keiner Zustimmung.
 Sein erster Aufruf zeigt eine Karte, die fragt, ob es erlaubt sein soll.
 Die Karte listet auf, was es darf, nämlich lesen, Notizen, mit deinem ersten Offizier sprechen, Karten beantworten, Aufgaben ausführen, sehen, welche Karte jeder Bildschirm zeigt, Bilder deiner Fenster aufnehmen und Infinitary-Befehle auf deinen Bildschirmen ausführen, und jede Zustimmung, die es drücken darf, etwa Mergen oder eine Aufgabe verwerfen.
 Jede ist so angehakt, wie das Programm sie wollte, und du hakst sie vor **Erlauben** an oder ab.
@@ -459,10 +460,12 @@ Bis du antwortest, wird jeder seiner Aufrufe abgelehnt, und **Nicht jetzt** häl
 Ist es erlaubt, steht bei dem, was es ändert, **Von** und sein Name, im Fenster und für deinen ersten Offizier.
 Ein Programm, das Karten beantworten darf, drückt die Schaltflächen einer Karte und beantwortet ihre Fragen so, wie dein Klick im Fenster es täte: Die Standardschaltfläche wartet auf jede erforderliche Antwort, und eine Karte, die sich geändert hat, seit das Programm sie gelesen hat, wird abgelehnt, und die Ablehnung zeigt die Karte, wie sie jetzt ist.
 Ein Programm erfährt, welche Entscheidungen es nicht treffen darf und warum: eine Karte, die es nicht beantworten darf, eine Zustimmung, die du nicht angehakt hast, oder eine Schaltfläche, die dich selbst braucht.
+Ein Programm, das lesen darf, kann auch deine offenen Karten, eine frühere Karte, das Gespräch und eine Aufgabe lesen und erfahren, wenn sich eines davon ändert.
 Sobald ein Programm verbunden ist, steht **Verbundene Dienste** als erstes Feld auf der Seite. Dort zeigt jedes Programm seine Fähigkeiten und Zustimmungen als Häkchen und wann es zuletzt gefragt hat, mit **Pausieren** und **Entfernen**.
 Du hakst jedes davon dort jederzeit an oder ab, ohne das Programm zu entfernen.
 Ein Abhaken gilt beim nächsten Aufruf des Programms, und die Werkzeuge einer neu angehakten Fähigkeit erscheinen, sobald das Programm seine Werkzeuge erneut abruft, etwa wenn es neu startet.
 Eine Zustimmung, die du nicht angehakt hast, wird diesem Programm verweigert und bleibt deinem eigenen Klick vorbehalten.
+Drückt es eine Schaltfläche, deren Zustimmung du nicht angehakt hast, nennt die Karte dieses Programm und die Schaltfläche, und nur dein Klick drückt sie.
 Infinitary fragt dich außerdem auf einer Karte, wenn einem Programm ein Button verweigert wird: **Diese Art erlauben** fügt die fehlenden Zustimmungen hinzu, **Alles erlauben** lässt das Programm jetzt und später jeden Button drücken, auch Zusammenführen und Ausgaben, und **Nicht jetzt** ändert nichts und fragt zu diesem Button nicht erneut. Das Programm drückt erneut, sobald du es erlaubst.
 Jedes Programm hat in den Einstellungen unter Integrationen einen Schalter, **Mich auf einer Karte fragen, wenn dieses Programm eine Taste drückt, die es nicht darf**. Er ist an, bis du ihn ausschaltest; aus fragt ein abgelehnter Button nichts und bleibt dort für deinen eigenen Klick.
 Jedes Programm hat außerdem einen Schalter **Alles erlauben**. Ist er an, gilt jede Fähigkeit und Zustimmung als erlaubt, auch später hinzugekommene Arten, und die einzelnen Haken erscheinen als abgedeckt; ist er aus, gelten Ihre eigenen Haken wieder, so wie Sie sie gelassen haben. Jede Änderung, die Sie oder ein Admin-Programm an einer Fähigkeit, einer Zustimmung oder dem Schalter vornehmen, hinterlässt eine Zeile in der Aktivität mit dem Namen des Programms und dem, was sich geändert hat.

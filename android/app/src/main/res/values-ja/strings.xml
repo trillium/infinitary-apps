@@ -9123,6 +9123,7 @@
     <string name="shellCallOpenSettings">設定を開く</string>
     <string name="shellCallTryAgain">もう一度試す</string>
     <string name="shellCallUnavailable">ライブ音声モデルのサインインまたはキーがなくなりました。</string>
+    <string name="shellCardConnectorPick">%2$s が %1$s を押そうとしました。押せるのはあなたのクリックだけです</string>
     <string name="shellCardFoldPanels">パネルをたたむ</string>
     <string name="shellCardMateAnswering">一等航海士がこのカードで回答中です</string>
     <string name="shellCardNotesFirst">先にメモを返信として送ってください</string>

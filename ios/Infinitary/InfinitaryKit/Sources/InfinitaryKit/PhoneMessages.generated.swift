@@ -8561,6 +8561,7 @@ public enum PhoneMessages {
     public static func `shellCallOpenSettings`() -> String { PhoneWords.format("shellCallOpenSettings", []) }
     public static func `shellCallTryAgain`() -> String { PhoneWords.format("shellCallTryAgain", []) }
     public static func `shellCallUnavailable`() -> String { PhoneWords.format("shellCallUnavailable", []) }
+    public static func `shellCardConnectorPick`(`label`: String, `service`: String) -> String { PhoneWords.format("shellCardConnectorPick", [`label`, `service`]) }
     public static func `shellCardFoldPanels`() -> String { PhoneWords.format("shellCardFoldPanels", []) }
     public static func `shellCardMateAnswering`() -> String { PhoneWords.format("shellCardMateAnswering", []) }
     public static func `shellCardNotesFirst`() -> String { PhoneWords.format("shellCardNotesFirst", []) }
@@ -17859,6 +17860,7 @@ extension PhoneWords {
         "shellCallOpenSettings": [],
         "shellCallTryAgain": [],
         "shellCallUnavailable": [],
+        "shellCardConnectorPick": ["label", "service"],
         "shellCardFoldPanels": [],
         "shellCardMateAnswering": [],
         "shellCardNotesFirst": [],

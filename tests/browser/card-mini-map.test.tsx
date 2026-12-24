@@ -39,7 +39,7 @@ const PARAGRAPHS = [
   "The quarterly export holds three files: the report as a spreadsheet, the same figures as a printable page, and the raw rows the reviewers asked for last spring. Only the first two are opened now, and the raw rows take most of the space.",
   "Each export is sent to the finance team on the first Monday of the quarter. They open the spreadsheet to check the totals, print the page for the meeting, and have not opened the raw rows since the spring review ended.",
   "The raw rows are still built every time, which takes eleven minutes of the forty the export runs, and they make the archive four times larger than the two files people read.",
-];
+] as const;
 const p = (text: string) => `<p>${text}</p>`;
 const TABLE =
   "<table><tr><th>File</th><th>Size</th><th>Last opened</th></tr>" +

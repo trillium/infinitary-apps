@@ -232,22 +232,25 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect.poll(() => body().scrollTop).toBeCloseTo(before + 120, 0);
 
   // Section: Tab from the body's last control lands on the name of the section in view, the names'
-  // one Tab stop; the arrows move among them with the ring and Enter goes to the section.
+  // one Tab stop; the arrows move among them with the ring and Enter goes to the section. The keys
+  // start in the body, so the name the press above left focused lets go and the stop follows the scroll.
+  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
+  await inCardBody(WIDE_TITLE, () =>
+    document.querySelector("summary")?.focus({ preventScroll: true }),
+  );
   await scrollBodyTo(0);
   const buttons = () => [
     ...(map() as HTMLElement).querySelectorAll<HTMLButtonElement>(
       "[data-card-mini-map-names] button",
     ),
   ];
-  expect(
-    buttons()
-      .filter((button) => button.tabIndex === 0)
-      .map((button) => button.textContent),
-  ).toEqual([SECTIONS[0]]);
-  (cardBodyFrame(WIDE_TITLE) as HTMLIFrameElement).focus({ preventScroll: true });
-  await inCardBody(WIDE_TITLE, () =>
-    document.querySelector("summary")?.focus({ preventScroll: true }),
-  );
+  await expect
+    .poll(() =>
+      buttons()
+        .filter((button) => button.tabIndex === 0)
+        .map((button) => button.textContent),
+    )
+    .toEqual([SECTIONS[0]]);
   await userEvent.keyboard("{Tab}");
   expect(document.activeElement).toBe(buttons()[0]);
   expect(document.activeElement?.getAttribute("aria-current")).toBe("location");

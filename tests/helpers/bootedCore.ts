@@ -57,7 +57,7 @@ export function fakeHost(
     join(userDataDir, "resources/self-source/resources/runbooks"),
     { recursive: true },
   );
-  // A packaged core on a Mac adopts the token files of the person running the tests.
+  // A packaged core adopts the token files of the person running the tests.
   if (packaged) configureClaudeTokenFolder(join(userDataDir, "claude-tokens"));
   const opened: OpenedUrl[] = [];
   const notified: { title: string; body: string }[] = [];

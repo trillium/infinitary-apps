@@ -17,12 +17,6 @@ vi.mock("./utilityQos", async (importOriginal) =>
   (await import("../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 
-// Only an installed Mac app adopts token files, and this runs on Linux too.
-vi.mock("./platform", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("./platform")>()),
-  hostPlatform: () => "darwin" as const,
-}));
-
 // The installed Claude client, offline: a start of it answers only once the test lets it.
 const client = vi.hoisted(() => ({ probe: undefined as ClientProbe | undefined }));
 vi.mock("./claude/claudeTokenLoginClient", () => ({

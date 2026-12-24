@@ -42,6 +42,7 @@ test("selecting a base Ollama model creates a hidden alias and serves a visible 
                 id: "arithmetic",
                 title: "Four",
                 body: "<p>2 + 2 is 4.</p>",
+                owes: [],
               },
             }),
           ],
@@ -99,7 +100,7 @@ test("Retry replays the ask, and a successful operation ends on its answer card"
           ? [
               nativeCall(`call-${phase}`, {
                 name: "emit_card",
-                args: { title: "Four", body: "<p>4</p>" },
+                args: { title: "Four", body: "<p>4</p>", owes: [] },
               }),
             ]
           : [
@@ -117,6 +118,7 @@ test("Retry replays the ask, and a successful operation ends on its answer card"
                   title: "The light theme is on",
                   body: "<p>The app now uses the light theme.</p>",
                   answering: true,
+                  owes: [],
                 },
               }),
             ],

@@ -3,6 +3,7 @@ import { CREWMATE_TAB, goToTab, hasCrewmateTab } from "../cards/taskTabs";
 import { editMessageBox } from "../design/core/ComposerField";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { TYPED_AHEAD_MS } from "../plugins/typedAhead";
+import { available } from "./focusRecovery";
 import { typingTarget } from "./notTypingKeys";
 import { shownEntry } from "./stack";
 import { type ShellState, useShellStore } from "./store";
@@ -112,18 +113,26 @@ let held: Held | undefined;
  * the window does with an Enter. It works as the panels' typed-ahead hold
  * (../plugins/typedAhead.ts), which hands over letters only; this one also
  * holds the Enter, and presses it in the box once the words are in, so the
- * line still sends. Any other key, a pointer press or focus reaching another
- * field ends the hold and goes where it would have gone. The field that held
- * focus at the key, such as the main message, does not end it: the words are
- * the crewmate's, not that field's.
+ * line still sends. Any other key, a pointer press or focus moved to another
+ * field ends the hold and goes where it would have gone. Neither the field
+ * that held focus at the key, such as the main message, nor the window's own
+ * landing of focus the swap left on an inert control (`landLostFocus`, which
+ * puts it in the main message) ends it: the words are the crewmate's. A move
+ * counts while the element focused at the key is still usable, or once a
+ * focus command such as Go to the main message has asked since the key.
  */
 export function withTypedAhead(enter: (field: HTMLElement) => void): (field: HTMLElement) => void {
   held?.stop();
   const hold: Held = { text: "", enter: false, stop: () => {} };
   const before = document.activeElement;
+  const request = useShellStore.getState().focusRequest;
+  const moved = (focus: Element | null) =>
+    focus !== null &&
+    focus !== before &&
+    typingTarget(focus) &&
+    ((before !== null && available(before)) || useShellStore.getState().focusRequest !== request);
   const key = (event: KeyboardEvent) => {
-    const focus = document.activeElement;
-    if (focus !== before && focus && typingTarget(focus)) {
+    if (moved(document.activeElement)) {
       listen(false);
       return;
     }

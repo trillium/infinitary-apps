@@ -520,8 +520,8 @@ export class CommandDoor {
 
   /**
    * The crew's reach, once the captain lets the crew run the command: reads,
-   * `watch` and the inbox alone. A connected service's MCP line is refused,
-   * since it would act with that service's grants.
+   * `watch` and the inbox alone. A connected service's MCP line and its listen
+   * are refused, since they would act and read with that service's grants.
    */
   private readonly crewTool: CaptainTool = {
     "captain.request": (input) => this.request(input, true),
@@ -530,6 +530,10 @@ export class CommandDoor {
     "captain.connector": async () => {
       // i18n-exempt: a terminal command's answer, never shown in the window
       throw new Error(crewChangeRefused("A connected service's line"));
+    },
+    "captain.connector-listen": async () => {
+      // i18n-exempt: a terminal command's answer, never shown in the window
+      throw new Error(crewChangeRefused("A connected service's listen"));
     },
   };
 

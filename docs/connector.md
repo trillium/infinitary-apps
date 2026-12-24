@@ -366,6 +366,7 @@ A read that fails is no change: its round fails too, and the retry reads that re
 That retry waits 2 seconds, twice as long after each further failed round, up to a minute (`RETRY_CEILING_MS`); a push still reads them a quarter of a second later, and a round that passes starts the wait at 2 seconds again.
 From its client's first `resources/subscribe` the launcher keeps one listen open, the hidden `mcp-listen <service> --session <id> [--since <run>]` as the `captain.connector-listen` operation, which answers within 45 seconds: the core's run on the first line, then one `notifications/resources/updated` line per changed resource, which the launcher prints to the client.
 A client that never subscribes keeps no listen, since each listen is a command process of the app's.
+On a computer whose window controls the first mate from elsewhere the window's own door refuses the listen, since its relay carries none, so a program there reads a resource again to see a change (`docs/connection.md`, "The window's own door"); the crew's door refuses it with the line.
 A listen that fails, with the app quit or the command off in Settings, waits 2 seconds before the next, twice as long after each further failure, up to a minute.
 A listen that names an earlier run hears every resource the session subscribed to, since what changed while the app was away was never read.
 When the client closes stdin, or the launcher is stopped, it sends `mcp-listen --end`, which answers the waiting listen and drops the session's subscriptions.

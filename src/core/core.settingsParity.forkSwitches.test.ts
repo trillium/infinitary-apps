@@ -211,6 +211,8 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const on = await asked("cursorless-card-cursor", { on: true });
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["Cursorless uses the card cursor on"]);
+  });
+
   // FORK-1158's part promised-steps, the captain's "keep promised next steps as open items": the
   // first mate reads Keep promised steps open on in a fresh home and turns it off and on through
   // the shared channel a window on any computer uses, never the look of one computer.

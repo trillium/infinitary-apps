@@ -10,7 +10,7 @@ import { commandSearch, focusOn, pressKey, pressWindowKey, typeInto } from "./wi
 
 /**
  * The captain, 2026-12-23: "I need a command to go to the card that I just
- * interacted with. Something like card back". ⌥⇧⌘[ shows the last card used in
+ * interacted with. Something like card back". ⌥⌘B shows the last card used in
  * the window, answered, replied on, put aside or opened, and one earlier each
  * time (docs/keyboard.md, "Going back to a card"). Talon's words press this key.
  * Data: four first mate cards in a private home. Signal: the stage's shown
@@ -69,13 +69,13 @@ const minimized = (page: Page, id: string) =>
     id,
   );
 
-test("⌥⇧⌘[ goes back to the last card used, answered, replied on or put aside, until its switch is off", async () => {
+test("⌥⌘B goes back to the last card used, answered, replied on or put aside, until its switch is off", async () => {
   test.setTimeout(180_000);
   const { app, page, close } = await launchApp({
     userDataDir: seeded(),
     withMockProvider: true,
   });
-  const back = () => pressWindowKey(app, "[", ["meta", "alt", "shift"]);
+  const back = () => pressWindowKey(app, "b", ["meta", "alt"]);
   const search = commandSearch(page);
   try {
     await test.step("with no card used yet the key does nothing, and command search says why", async () => {

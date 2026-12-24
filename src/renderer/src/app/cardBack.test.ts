@@ -133,6 +133,39 @@ describe("going back to the last card used", () => {
     expect(shown()).toBe("launch");
   });
 
+  // docs/keyboard.md, "Going back to a card": using a card, one gone back to included, makes it the newest.
+  it("counts the card a step stood on as used once the captain opens it themselves", async () => {
+    owner();
+    state().focusCard("launch");
+    state().focusCard("signin");
+    page("footer");
+    await back();
+    await back();
+    expect(shown()).toBe("launch");
+
+    page("budget");
+    state().focusCard("launch");
+    expect(canGoBack(state())).toBe(true);
+    page("footer");
+    await back();
+    expect(shown()).toBe("launch");
+    await back();
+    expect(shown()).toBe("signin");
+  });
+
+  // The same page: a card only paged past is never used, and with the views side by side ⌥⌘→
+  // moves the keyboard to the card that merely shows in its column.
+  it("takes the keyboard moving to the card's column as no use of the card showing there", async () => {
+    owner();
+    useShellStore.setState({ viewBand: 2 });
+    state().focusCard("launch");
+    page("budget");
+    expect(state().focusColumn("stack")).toBe(true);
+    page("footer");
+    await back();
+    expect(shown()).toBe("launch");
+  });
+
   it("counts an answer picked on the shown card, and not the form read again as the card is drawn", async () => {
     owner();
     const reading = (values: string[], picked: number) => ({
@@ -159,6 +192,20 @@ describe("going back to the last card used", () => {
     await back();
     await vi.waitFor(() => expect(shown()).toBe("launch"));
     expect(home.cards.minimize).toHaveBeenLastCalledWith("launch", false);
+  });
+
+  it("goes one card earlier from a card it brought back to the stack", async () => {
+    owner();
+    state().focusCard("budget");
+    page("launch");
+    await state().minimizeCard("launch");
+    state().focusCard("signin");
+    page("footer");
+    await back();
+    await back();
+    await vi.waitFor(() => expect(shown()).toBe("launch"));
+    await back();
+    expect(shown()).toBe("budget");
   });
 
   it("takes putting every card aside as no use of any one of them", () => {

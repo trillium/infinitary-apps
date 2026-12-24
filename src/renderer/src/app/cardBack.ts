@@ -51,6 +51,12 @@ export function earlierCards(used: UsedCards, onScreen: string | null): string[]
 let used = NONE;
 /** The step back under way; a newer one takes over from it. */
 let step = 0;
+/**
+ * The card that step is opening, until it shows: that one opening goes through
+ * the captain's own doors and is no use of the card. One put aside shows later,
+ * once the first mate's computer brought it back.
+ */
+let opening: string | null = null;
 
 export function noteCardUsed(cardId: string): void {
   used = withUsed(used, cardId);
@@ -59,12 +65,23 @@ export function noteCardUsed(cardId: string): void {
 export function forgetUsedCards(): void {
   used = NONE;
   step += 1;
+  opening = null;
 }
 
 /** The card an entry shows, open or closed; a task's record, a browser or a panel's card shows none. */
 function cardOf(entry: StackEntry | undefined): string | null {
   if (!entry) return null;
   return entry.pastCardId ?? (isHeldEntry(entry) ? null : entry.id);
+}
+
+/**
+ * A row pressed in the list's column (docs/keyboard.md, "Side-by-side views").
+ * The column tells it here: to the store the press only moves the keyboard to
+ * the card's column, as ⌥⌘→ does for a card merely showing there.
+ */
+export function noteRowOpened(entry: StackEntry | undefined): void {
+  const cardId = cardOf(entry);
+  if (cardId !== null) noteCardUsed(cardId);
 }
 
 type Shown = Pick<
@@ -108,12 +125,15 @@ function filledIn(s: ShellState, was: ShellState, cardId: string): boolean {
 export function followUsedCards(
   subscribe: (listener: (state: ShellState, previous: ShellState) => void) => () => void,
 ): () => void {
-  // A step back opens its card through the same doors, and is no use of it.
   const opened = (cardId: string | null) => {
-    if (cardId !== null && cardId !== used.at) noteCardUsed(cardId);
+    if (cardId === null) return;
+    if (cardId === opening) opening = null;
+    else noteCardUsed(cardId);
   };
   return subscribe((s, was) => {
-    if (s.cardFocusRequest !== was.cardFocusRequest && s.cardFocusTarget !== null)
+    // The keyboard moving to the card's column asks for focus too, and opens nothing (`noteRowOpened`).
+    const columnMoved = s.columnFocus !== was.columnFocus;
+    if (s.cardFocusRequest !== was.cardFocusRequest && s.cardFocusTarget !== null && !columnMoved)
       opened(cardOf(stackOf(s).find((entry) => entry.id === s.cardFocusTarget)));
     if (s.records !== was.records) {
       const front = s.records[0];
@@ -207,8 +227,11 @@ export async function goBackToCard(shell: Shell): Promise<void> {
     const stepped = leaving !== undefined && leaving === used.at;
     used = { ...used, at: cardId };
     if (stepped) s.closePastCard(leaving);
+    const aside = live && s.cards.some((card) => card.id === cardId && card.minimized);
+    opening = cardId;
     if (live) s.focusCard(cardId);
     else s.openPastCard(cardId, from);
+    if (!aside) opening = null;
     if (shell.getState().view !== "home") shell.getState().setView("home");
     return;
   }

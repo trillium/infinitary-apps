@@ -458,7 +458,8 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
-  // The mirror of the next new card's key, so ⌘[ stays free for a history of every view.
+  // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+  // the quote it types, which no chord matches, while a letter falls back to its physical key.
   "cards.back": {
     get label() {
       return m.commandCardsBack();
@@ -470,10 +471,7 @@ export const KEYBOARD_COMMANDS = {
     runs: "shell",
     repeat: false,
     risk: "navigate",
-    keys: [
-      { key: "[", meta: true, alt: true, shift: true },
-      { key: "{", meta: true, alt: true, shift: true },
-    ],
+    keys: [{ key: "b", meta: true, alt: true }],
   },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.

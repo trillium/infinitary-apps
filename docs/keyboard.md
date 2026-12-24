@@ -101,7 +101,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.previous`, Show the previous card | window, run by the shell page | ⇧⌘[ (`[` or `{` with Shift) |
 | `cards.next`, Show the next card | window, run by the shell page | ⇧⌘] (`]` or `}` with Shift) |
 | `cards.next-new`, Show the next new card | window, run by the shell page | ⌥⇧⌘] (`]` or `}` with ⌥ and Shift; unread, new and jump find it too) |
-| `cards.back`, Go back to the last card you used | window, run by the shell page | ⌥⇧⌘[ (`[` or `{` with ⌥ and Shift; back, previous, last, history, return and undo find it too); "Going back to a card" |
+| `cards.back`, Go back to the last card you used | window, run by the shell page | ⌥⌘B (back, previous, last, history, return and undo find it too); "Going back to a card" |
 | `cards.view`, Switch between the card stack and the card list | window, run by the shell page | ⇧⌘U |
 | `views.left`, `views.right`, Show the view on the left or on the right | window, run by the shell page | ⌥⌘← and ⌥⌘→ on a Mac; none on Linux and Windows, where Ctrl+Alt and an arrow is the desktop's ("Keys on each system"): chosen by name (list, stack, conversation and view find them too) |
 | `cards.minimize`, Put card aside | window, run by the shell page | ⇧⌘M |
@@ -735,6 +735,7 @@ A question's radio and checkbox options are not typing ("Keys used when not typi
 `cards.back` shows the last card the person used in this window, and each further press from there shows the card used before it.
 A card is used when they open it (its row in the list, Go to a card, a tile, a link, or their first mate or a connected program showing it), press a choice, Done or its minus, snooze it, pick an answer on it, write in its reply field or queue a note there, or send a reply.
 A card only paged past is never used, and neither is one that Put every card aside took away with the rest of the stack.
+With the views side by side, moving the keyboard to the card's column opens nothing, so it is no use of the card showing there; pressing the card's row in the list's column is one.
 
 - An open card comes up live with the keyboard's focus.
 - A card put aside or snoozed comes back to the stack first, as Go to a card brings it.
@@ -749,7 +750,8 @@ With nothing earlier the command is refused with "No earlier card to go back to"
 Settings, Appearance, "Go back to the last card you used" turns the command off; it is on by default (`cardBack`, `docs/saved-data-compatibility.md`).
 
 `src/renderer/src/app/cardBack.ts` keeps the list: 50 card ids at most, in the window's memory, so a reload starts empty and each window has its own.
-It watches the store (`followUsedCards`) and hears each press from `noteCardPress`, so no door that opens a card reports to it.
+It watches the store (`followUsedCards`) and hears each press from `noteCardPress`, so no door that opens a card reports to it but one: a row in the list's column (`noteRowOpened`), whose press only moves the keyboard to the card already showing beside it.
+The key is a letter because a Mac reports ⌥ held with a bracket as the quote it types, which no chord matches, while a letter falls back to its physical key (`letterOf` in `src/shared/keyboard.ts`).
 Task records, panels, Settings pages and the conversation are not in it, and there is no forward step.
 
 ## Finding in the shown card

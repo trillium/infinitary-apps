@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "card-text-box-flash-on-the-word",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Talon's flash and highlight sit on the word in a card's scrolled text box",
+      "body": "With Cursorless on, a flash or highlight on a word of a card's text box was drawn below the word once the box was scrolled, by as far as it was scrolled, so it lit other words or the text under the box. It now sits on the word itself.",
+      "picture": {
+        "dark": "card-text-box-flash-on-the-word-dark.webp",
+        "light": "card-text-box-flash-on-the-word-light.webp",
+        "alt": "A card whose scrolled text box shows lines 7 to 10, with Talon's highlight on the word hazel in line 8"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

@@ -376,11 +376,11 @@ describe("ipc contract", () => {
       "inf:composer:keep",
       "inf:composer:lent",
       "inf:composer:take-kept",
-      // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
-      "inf:devices:confirm-move",
       // The person's own Talon words, read in the home folder of the computer whose window asks
       // (docs/hats.md, "The cheatsheet").
       "inf:cursorless:spoken-forms",
+      // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
+      "inf:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
       "inf:devices:control-from-here",
       // The approved plan for several first mates on a desktop: the list this computer

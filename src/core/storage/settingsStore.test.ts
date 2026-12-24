@@ -259,6 +259,27 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBeUndefined();
   });
 
+  // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", under
+  // the fork's rule that a feature asked for ships on in every instance: cards offer Read aloud unless
+  // turned off, and the off is kept in its own row an older build never meets.
+  it("keeps Read cards aloud off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().readCardsAloud).toBeUndefined();
+    settings.setAppearance({ theme: "dark", readCardsAloud: false });
+    expect(readRow("read-cards-aloud")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "readCardsAloud",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().readCardsAloud).toBe(false);
+    settings.setAppearance({ theme: "light", readCardsAloud: true });
+    expect(readRow("read-cards-aloud")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().readCardsAloud).toBeUndefined();
+  });
+
   // The ask for a plain-words list of what landed in each build, under the fork's rule that a
   // feature asked for ships on in every instance: the list shows unless turned off, and the off is
   // kept in its own row an older build never meets.

@@ -6575,6 +6575,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
     "card-back": true,
+    "read-cards-aloud": true,
     "build-contents": true,
     "crew-finishes-declared": true,
     "send-opens-conversation": true,
@@ -40936,6 +40937,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Quick answer`;
   }
+  function cardReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð áļöûð ~~~~]`;
+      case "ar-XB":
+        return `‮Read aloud‬`;
+    }
+    return `Read aloud`;
+  }
+  function cardReadAloudChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥöîçéš ~~~]`;
+      case "ar-XB":
+        return `‮Choices‬`;
+    }
+    return `Choices`;
+  }
+  function cardReadAloudDefault(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label}, ţĥé ðéƒáûļţ ~~~~~]`;
+      case "ar-XB":
+        return `${label}‮, the default‬`;
+    }
+    return `${label}, the default`;
+  }
+  function cardReadAloudLines(input2) {
+    const count = input2.count;
+    const current = input2.current;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ${current} öƒ ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Line ‬${current}‮ of ‬${count}`;
+    }
+    return `Line ${current} of ${count}`;
+  }
+  function cardReadAloudNext() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ļîñé ~~~]`;
+      case "ar-XB":
+        return `‮Next line‬`;
+    }
+    return `Next line`;
+  }
+  function cardReadAloudPrevious() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þŕéṽîöûš ļîñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Previous line‬`;
+    }
+    return `Previous line`;
+  }
+  function cardReadAloudRecommended(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${words2}, ŕéçöɱɱéñðéð ~~~~~]`;
+      case "ar-XB":
+        return `${words2}‮, recommended‬`;
+    }
+    return `${words2}, recommended`;
+  }
+  function cardReadAloudSays(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${who}: ~]`;
+      case "ar-XB":
+        return `${who}‮:‬`;
+    }
+    return `${who}:`;
+  }
+  function cardReadAloudSpeed(input2) {
+    const rate = input2.rate;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šþééð ${rate} ~~]`;
+      case "ar-XB":
+        return `‮Speed ‬${rate}`;
+    }
+    return `Speed ${rate}`;
+  }
+  function cardReadAloudStop() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šţöþ ŕéáðîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Stop reading‬`;
+    }
+    return `Stop reading`;
+  }
+  function cardReadAloudWord() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáðîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Reading‬`;
+    }
+    return `Reading`;
+  }
   function cardReaderAsksTitle(input2) {
     const place = input2.place;
     switch (currentLanguage()) {
@@ -54593,6 +54699,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮decision, pick, option, answer, jump‬`;
     }
     return `decision, pick, option, answer, jump`;
+  }
+  function commandCardsReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð ţĥé šĥöŵñ çáŕð áļöûð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read the shown card aloud‬`;
+    }
+    return `Read the shown card aloud`;
+  }
+  function commandCardsReadAloudWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çáŕð, ŕéáð, áļöûð, šþéáķ, ṽöîçé, šþééçĥ, šţöþ ŕéáðîñĝ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮card, read, aloud, speak, voice, speech, stop reading‬`;
+    }
+    return `card, read, aloud, speak, voice, speech, stop reading`;
   }
   function commandCardsSelectWords() {
     switch (currentLanguage()) {
@@ -111821,6 +111945,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The projects folder`;
   }
+  function panelChangeReadCardsAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Read cards aloud‬`;
+    }
+    return `Read cards aloud`;
+  }
   function panelChangeRefreshUsage() {
     switch (currentLanguage()) {
       case "ar":
@@ -134100,6 +134233,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It is focused now`;
   }
+  function refuseReadCardsAloudIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð çáŕðš áļöûð îš öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read cards aloud is off in Settings‬`;
+    }
+    return `Read cards aloud is off in Settings`;
+  }
   function refuseRunbooksFolderOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -134903,6 +135045,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Words are found in a card, a past card or a task's record‬`;
     }
     return `Words are found in a card, a past card or a task's record`;
+  }
+  function refuseThisCardCannotBeReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð çáññöţ ƀé ŕéáð áļöûð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card cannot be read aloud‬`;
+    }
+    return `This card cannot be read aloud`;
   }
   function refuseThisCardCannotBeShared() {
     switch (currentLanguage()) {
@@ -146997,6 +147148,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Set on ‬${place}‮ only. ‬${computer}‮ keeps its own.‬`;
     }
     return `Set on ${place} only. ${computer} keeps its own.`;
+  }
+  function settingsAppearanceReadCardsAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Read cards aloud‬`;
+    }
+    return `Read cards aloud`;
+  }
+  function settingsAppearanceReadCardsAloudDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åððš á Ŕéáð áļöûð ƀûţţöñ ţö éáçĥ çáŕð, ŵĥîçĥ ŕéáðš îţ îñ ţĥîš çöɱþûţéŕ'š öŵñ ṽöîçé. Ŕéáðîñĝ šţöþš ŵĥéñ ýöû áñšŵéŕ öŕ ļéáṽé ţĥé çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.‬`;
+    }
+    return `Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.`;
   }
   function settingsAppearanceSendOpensConversation() {
     switch (currentLanguage()) {
@@ -283348,6 +283517,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPlanCritiqueStarting,
     cardPlanCritiqueStopped,
     cardQuickAnswer,
+    cardReadAloud,
+    cardReadAloudChoices,
+    cardReadAloudDefault,
+    cardReadAloudLines,
+    cardReadAloudNext,
+    cardReadAloudPrevious,
+    cardReadAloudRecommended,
+    cardReadAloudSays,
+    cardReadAloudSpeed,
+    cardReadAloudStop,
+    cardReadAloudWord,
     cardReaderAsksTitle,
     cardReaderCallChanges,
     cardReaderCallReads,
@@ -283719,6 +283899,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsPreviousTab,
     commandCardsPreviousTabWords,
     commandCardsQuestionWords,
+    commandCardsReadAloud,
+    commandCardsReadAloudWords,
     commandCardsSelectWords,
     commandCardsSelectWordsWords,
     commandCardsShare,
@@ -285433,6 +285615,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeProjectRunsOn,
     panelChangeProjectSettings,
     panelChangeProjectsFolder,
+    panelChangeReadCardsAloud,
     panelChangeRefreshUsage,
     panelChangeReleasePage,
     panelChangeRunbook,
@@ -285994,6 +286177,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
     refuseProjectFocusedNow,
+    refuseReadCardsAloudIsOff,
     refuseRunbooksFolderOn,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
@@ -286019,6 +286203,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseTheseAreTheLastProjects,
     refuseThisCardAsksNoQuestions,
     refuseThisCardCannotBeFound,
+    refuseThisCardCannotBeReadAloud,
     refuseThisCardCannotBeShared,
     refuseThisCardHasNoBodyToSelect,
     refuseThisCardHasNoButtons,
@@ -286369,6 +286554,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
+    settingsAppearanceReadCardsAloud,
+    settingsAppearanceReadCardsAloudDescription,
     settingsAppearanceSendOpensConversation,
     settingsAppearanceSendOpensConversationDescription,
     settingsAppearanceSideBySide,
@@ -291193,6 +291380,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPlanCritiqueStarting": [],
     "cardPlanCritiqueStopped": [],
     "cardQuickAnswer": [],
+    "cardReadAloud": [],
+    "cardReadAloudChoices": [],
+    "cardReadAloudDefault": ["label"],
+    "cardReadAloudLines": ["count", "current"],
+    "cardReadAloudNext": [],
+    "cardReadAloudPrevious": [],
+    "cardReadAloudRecommended": ["words"],
+    "cardReadAloudSays": ["who"],
+    "cardReadAloudSpeed": ["rate"],
+    "cardReadAloudStop": [],
+    "cardReadAloudWord": [],
     "cardReaderAsksTitle": ["place"],
     "cardReaderCallChanges": [],
     "cardReaderCallReads": [],
@@ -291564,6 +291762,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsPreviousTab": [],
     "commandCardsPreviousTabWords": [],
     "commandCardsQuestionWords": [],
+    "commandCardsReadAloud": [],
+    "commandCardsReadAloudWords": [],
     "commandCardsSelectWords": [],
     "commandCardsSelectWordsWords": [],
     "commandCardsShare": [],
@@ -293278,6 +293478,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeProjectRunsOn": [],
     "panelChangeProjectSettings": [],
     "panelChangeProjectsFolder": [],
+    "panelChangeReadCardsAloud": [],
     "panelChangeRefreshUsage": [],
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
@@ -293839,6 +294040,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
     "refuseProjectFocusedNow": [],
+    "refuseReadCardsAloudIsOff": [],
     "refuseRunbooksFolderOn": ["computer"],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
@@ -293864,6 +294066,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseTheseAreTheLastProjects": [],
     "refuseThisCardAsksNoQuestions": [],
     "refuseThisCardCannotBeFound": [],
+    "refuseThisCardCannotBeReadAloud": [],
     "refuseThisCardCannotBeShared": [],
     "refuseThisCardHasNoBodyToSelect": [],
     "refuseThisCardHasNoButtons": [],
@@ -294214,6 +294417,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
+    "settingsAppearanceReadCardsAloud": [],
+    "settingsAppearanceReadCardsAloudDescription": [],
     "settingsAppearanceSendOpensConversation": [],
     "settingsAppearanceSendOpensConversationDescription": [],
     "settingsAppearanceSideBySide": [],
@@ -299021,6 +299226,22 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return searchWords(commandCardsSoundWords());
       }
     },
+    // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
+    // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+    // key the phone reads on.
+    "cards.read-aloud": {
+      get label() {
+        return commandCardsReadAloud();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "r", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCardsReadAloudWords());
+      }
+    },
     // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
     // Activity (INF-2261), the crewmate's session and the browser's pages,
     // and on a card about a task its way to them (INF-358). No key of their
@@ -302974,6 +303195,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_HATS_LINES_MAX = 600;
   const FRAME_HATS_LINE_MAX = 2e3;
   const FRAME_HATS_EDIT_MAX = 2e3;
+  const FRAME_READ_LINES_MAX = 2e3;
+  const FRAME_READ_LINE_MAX = 8192;
   const FRAME_PICTURE_ALT_MAX = 4096;
   const FRAME_PICTURE_WHERE_MAX = 60;
   const FRAME_EXPAND_STATE_MAX = 4096;
@@ -303216,6 +303439,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       document: string(),
       seq: correlationId,
       text: string().max(FRAME_FIND_TEXT_MAX)
+    }),
+    /**
+     * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
+     * reading rule (`src/shared/readAloud.ts`; docs/card-authoring.md, "Reading a card aloud"), and the
+     * document's own language.
+     */
+    object({
+      fm: fmMarker,
+      type: literal("read-lines"),
+      document: string(),
+      seq: correlationId,
+      lines: array(
+        strictObject({
+          text: string().min(1).max(FRAME_READ_LINE_MAX),
+          recommended: literal(true).optional()
+        })
+      ).max(FRAME_READ_LINES_MAX),
+      language: string().max(64)
+    }),
+    /** While the host reads aloud, a click on a body line that is not a control: the line, counted from 0. */
+    object({
+      fm: fmMarker,
+      type: literal("read-jump"),
+      document: string(),
+      line: number().int().nonnegative().max(FRAME_READ_LINES_MAX)
     }),
     /**
      * The matches of the host's `find-mark` of that number are drawn: the
@@ -306714,6 +306962,259 @@ ${FRAME_TAG_SCRIPT}
   }, true);
   window.addEventListener("keydown", function () { press.acted = false; }, true);
 `;
+  const FRAME_READ_RULE = `var infReadAloud = (function(exports) {
+  'use strict';
+  const INLINE = /* @__PURE__ */ new Set([
+    "a",
+    "abbr",
+    "b",
+    "bdi",
+    "bdo",
+    "cite",
+    "code",
+    "data",
+    "del",
+    "dfn",
+    "em",
+    "i",
+    "ins",
+    "kbd",
+    "mark",
+    "q",
+    "s",
+    "samp",
+    "small",
+    "span",
+    "strong",
+    "sub",
+    "sup",
+    "time",
+    "u",
+    "var",
+    "wbr",
+    "br",
+    "label"
+  ]);
+  const SKIPPED = /* @__PURE__ */ new Set([
+    "script",
+    "style",
+    "template",
+    "noscript",
+    "svg",
+    "canvas",
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "option",
+    "datalist",
+    "audio",
+    "video",
+    "iframe",
+    "object",
+    "embed",
+    "head",
+    "meta",
+    "link",
+    "title"
+  ]);
+  const BLOCK_TEXT = /* @__PURE__ */ new Set([
+    "p",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "blockquote",
+    "pre",
+    "dt",
+    "dd",
+    "li",
+    "figcaption",
+    "summary",
+    "legend"
+  ]);
+  const OPTION_INPUTS = "input[type=radio], input[type=checkbox]";
+  const squash = (text) => (text ?? "").replace(/\\s+/g, " ").trim();
+  function hidden(element) {
+    if (element.hasAttribute("hidden") || element.getAttribute("aria-hidden") === "true") return true;
+    const style = element.ownerDocument.defaultView?.getComputedStyle(element);
+    return style?.display === "none" || style?.visibility === "hidden";
+  }
+  function words(node) {
+    if (node.nodeType === 3) return node.textContent ?? "";
+    if (!(node instanceof Element) || hidden(node)) return "";
+    const name = node.localName;
+    if (SKIPPED.has(name)) return "";
+    if (name === "br") return " ";
+    if (name === "img") return node.getAttribute("alt") ?? "";
+    return Array.from(node.childNodes, words).join("");
+  }
+  function hasBlock(element) {
+    return Array.from(element.children).some((child) => {
+      const name = child.localName;
+      if (SKIPPED.has(name) || hidden(child)) return false;
+      return !INLINE.has(name) && name !== "img";
+    });
+  }
+  function optionWords(input) {
+    const own = input.closest("label");
+    if (own) return squash(words(own));
+    const id = input.getAttribute("id");
+    const named = id ? input.ownerDocument.querySelector(\`label[for="\${CSS.escape(id)}"]\`) : null;
+    return squash(named ? words(named) : input.getAttribute("aria-label"));
+  }
+  function readBody(root) {
+    const lines = [];
+    const owners = [];
+    const say = (text, owner, extra = {}) => {
+      const spoken = squash(text);
+      if (!spoken) return;
+      lines.push({ text: spoken, ...extra });
+      owners.push(owner);
+    };
+    function walk(element) {
+      if (element.localName === "select") {
+        choose(element);
+        return;
+      }
+      if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer"))
+        return;
+      const name = element.localName;
+      if (name === "figure") figure(element);
+      else if (name === "details") details(element);
+      else if (name === "fieldset") fieldset(element);
+      else if (name === "table") table(element);
+      else if (name === "img") say(element.getAttribute("alt") ?? "", element);
+      else if (BLOCK_TEXT.has(name) && !hasBlock(element)) {
+        say(words(element), element);
+        chooseWithin(element);
+      } else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+        say(words(element), element);
+        chooseWithin(element);
+      } else run(element);
+    }
+    function run(element) {
+      let pending = "";
+      const flush = () => {
+        say(pending, element);
+        pending = "";
+      };
+      for (const child of Array.from(element.childNodes)) {
+        if (child instanceof Element && !INLINE.has(child.localName) && child.localName !== "img") {
+          flush();
+          walk(child);
+        } else if (child instanceof Element && child.localName === "img") {
+          flush();
+          walk(child);
+        } else {
+          pending += words(child);
+          if (child instanceof Element && !hidden(child)) {
+            if (child.querySelector("select")) {
+              flush();
+              chooseWithin(child);
+            }
+          }
+        }
+      }
+      flush();
+    }
+    function figure(element) {
+      say(element.getAttribute("aria-label") ?? "", element);
+      for (const child of Array.from(element.children)) {
+        if (child.localName === "figcaption") continue;
+        walk(child);
+      }
+      const caption = element.querySelector(":scope > figcaption");
+      if (caption && !hidden(caption)) say(words(caption), caption);
+    }
+    function details(element) {
+      const summary = element.querySelector(":scope > summary");
+      if (element.hasAttribute("data-inf-tradeoff-table")) {
+        for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+        return;
+      }
+      if (summary) say(words(summary), summary);
+      if (!element.hasAttribute("open")) return;
+      for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+    }
+    function fieldset(element) {
+      for (const child of Array.from(element.children)) {
+        if (child.localName === "legend") say(words(child), child);
+        else if (child.matches(OPTION_INPUTS) || child.localName === "label" || child.querySelector(OPTION_INPUTS))
+          options(child);
+        else walk(child);
+      }
+    }
+    function options(box) {
+      const inputs = box.matches(OPTION_INPUTS) ? [box] : Array.from(box.querySelectorAll(OPTION_INPUTS));
+      for (const input of inputs) {
+        if (hidden(input.closest("label") ?? input)) continue;
+        const label = input.closest("label");
+        const marked = input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
+        say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
+      }
+      chooseWithin(box);
+    }
+    function chooseWithin(element) {
+      for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+    }
+    function choose(select) {
+      for (let up = select; up; up = up.parentElement) if (hidden(up)) return;
+      for (const option of Array.from(select.querySelectorAll("option"))) {
+        if (option.getAttribute("value") === "" || hidden(option)) continue;
+        say(
+          option.textContent ?? "",
+          option,
+          option.hasAttribute("data-inf-recommended") ? { recommended: true } : {}
+        );
+      }
+    }
+    function table(element) {
+      for (const row of Array.from(element.querySelectorAll("tr"))) {
+        if (hidden(row)) continue;
+        const cells = Array.from(row.children).map((cell) => squash(words(cell))).filter(Boolean);
+        say(cells.join(", "), row);
+      }
+    }
+    run(root);
+    return { lines, owners };
+  }
+  const CONTROLS = "a, button, input, select, textarea, label, [role=button]";
+  function lineAt(map, target) {
+    if (target.closest(CONTROLS)) return -1;
+    for (let at = target; at; at = at.parentElement) {
+      const index = map.owners.indexOf(at);
+      if (index >= 0) return index;
+    }
+    return -1;
+  }
+  exports.lineAt = lineAt;
+  exports.readBody = readBody;
+  Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+  return exports;
+})({});`;
+  const FRAME_READ_SCRIPT = `
+  ${FRAME_READ_RULE}
+  // The last read's owners, which a click names a line by, and whether the host reads them now. Named apart from
+  // the bridge's own reading function, the height it reports, which a var of that name would replace.
+  var aloud = { map: null, on: false };
+  function readLines(seq) {
+    var map = infReadAloud.readBody(document.body || document.documentElement);
+    aloud.map = map;
+    var lines = map.lines.slice(0, ${FRAME_READ_LINES_MAX}).map(function (line) {
+      var text = line.text.slice(0, ${FRAME_READ_LINE_MAX});
+      return line.recommended ? { text: text, recommended: true } : { text: text };
+    });
+    post({ type: "read-lines", seq: seq, lines: lines, language: (document.documentElement.lang || "").slice(0, 64) });
+  }
+  document.addEventListener("click", function (event) {
+    if (!aloud.on || !aloud.map || !(event.target instanceof Element)) return;
+    var line = infReadAloud.lineAt(aloud.map, event.target);
+    if (line >= 0 && line < ${FRAME_READ_LINES_MAX}) post({ type: "read-jump", line: line });
+  }, true);
+`;
   const FRAME_SOUND_SCRIPT = `  // A clip's length as the strip's clock shows it, m:ss, and in words.
   var soundClock = function (ms) {
     var whole = Math.max(1, Math.round(ms / 1000));
@@ -307581,6 +308082,7 @@ ${FRAME_TAG_SCRIPT}
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_READ_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -308012,6 +308514,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
+    } else if (data.type === "read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      readLines(data.seq);
+    } else if (data.type === "reading") {
+      if (data.document !== documentId) return;
+      aloud.on = data.on === true;
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
@@ -308413,7 +308921,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-L7HbYna1Bf/tWyrlb8EsEt98xnNYeIZbYwZP7I4NRgY=";
+  const FRAME_BRIDGE_SHA256 = "sha256-5vMQ2a43Ly/6jF91pBb2dbcjw5K4VTqV5K/QIMbMac4=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -308874,6 +309382,60 @@ ${FRAME_KEYBOARD_SCRIPT}
     const href = "href" in data ? data.href : void 0;
     const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
     noteFrameLink(shown, `not opened, ${why}`);
+  }
+  class FrameReadAloud {
+    constructor(page, timeoutMs) {
+      this.page = page;
+      this.timeoutMs = timeoutMs;
+    }
+    page;
+    timeoutMs;
+    seq = 0;
+    waiter;
+    on = false;
+    /**
+     * The body's lines to read aloud, in drawn order by the shared reading
+     * rule, and the document's language; undefined when the document is not
+     * born or does not answer. A click on a line names it by its place in the
+     * latest read.
+     */
+    lines() {
+      const document2 = this.page.document();
+      if (!document2) return Promise.resolve(void 0);
+      this.waiter?.done(void 0);
+      const seq = ++this.seq;
+      return new Promise((resolve) => {
+        const timer = globalThis.setTimeout(() => done(void 0), this.timeoutMs);
+        const done = (read) => {
+          globalThis.clearTimeout(timer);
+          if (this.waiter?.seq === seq) this.waiter = void 0;
+          resolve(read);
+        };
+        this.waiter = { seq, done };
+        this.page.post({ fm: FRAME_BRIDGE_VERSION, type: "read", document: document2, seq });
+      });
+    }
+    /** Whether the host reads this mount aloud now: only then does a click on a body line come back. */
+    set(on) {
+      if (on === this.on) return;
+      this.on = on;
+      this.tell();
+    }
+    /** A document is born: while the host reads aloud, it hears so before any click. */
+    born() {
+      if (this.on) this.tell();
+    }
+    answer(message, onJump) {
+      if (message.type === "read-lines") {
+        if (this.waiter?.seq === message.seq)
+          this.waiter.done({ lines: message.lines, language: message.language });
+      } else if (this.on) onJump?.(message.line);
+    }
+    tell() {
+      const document2 = this.page.document();
+      if (document2)
+        this.page.post({ fm: FRAME_BRIDGE_VERSION, type: "reading", document: document2, on: this.on });
+    }
   }
   en().localeError;
   const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
@@ -320640,6 +321202,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     findMarks = 0;
     hats = new FrameHatsAsk();
     finding;
+    reading = new FrameReadAloud(
+      {
+        post: (message) => this.port.post(message),
+        document: () => this.disposed || !this.ready ? void 0 : this.documentId
+      },
+      FRAME_COLLECT_TIMEOUT_MS
+    );
     collectSeq = 0;
     questionSeq = 0;
     questioning;
@@ -320832,6 +321401,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           if (message.document)
             this.port.post({ fm: V, type: "initialize", document: message.document });
           if (this.activated) this.port.post({ fm: V, type: "activate" });
+          this.reading.born();
           this.armWatchdog();
           this.listenToStore();
           this.spec.onBorn?.();
@@ -320891,6 +321461,10 @@ ${FRAME_KEYBOARD_SCRIPT}
           if (message.document === this.documentId) notifyHatsMoved();
           return;
         }
+        case "read-lines":
+        case "read-jump":
+          this.reading.answer(message, this.spec.onReadJump);
+          return;
         case "found": {
           if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
             this.finding.mark?.(
@@ -321103,6 +321677,17 @@ ${FRAME_KEYBOARD_SCRIPT}
         this.finding = { seq, read: finish };
         this.port.post({ fm: V, type: "find-read", document: this.documentId, seq });
       });
+    }
+    /**
+     * The body's lines to read aloud and the document's language
+     * (`FrameReadAloud.lines`; docs/card-authoring.md, "Reading a card aloud").
+     */
+    readLines() {
+      return this.reading.lines();
+    }
+    /** Whether the host reads this mount aloud now: only then does a click on a body line come back as `onReadJump`. */
+    setReading(on) {
+      this.reading.set(on);
     }
     /**
      * Draws the matches of the read numbered `seq` - offsets into its words -

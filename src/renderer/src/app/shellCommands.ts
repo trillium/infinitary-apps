@@ -256,6 +256,10 @@ const threadJumpButton = (entryId: string) => shownPart(entryId, "[data-thread-j
 const soundToggle = (entryId: string) =>
   shownPart(entryId, "[data-card-sound] button[data-sound-toggle]:not(:disabled)");
 
+/** The shown card's speaker: Read aloud, or Stop reading while it reads (docs/card-authoring.md, "Reading a card aloud"). */
+const readAloudButton = (entryId: string) =>
+  shownPart(entryId, "button[data-card-read-aloud]:not(:disabled)");
+
 /**
  * The shown card's Done or Got it, or on the resting list the lit row's
  * check (docs/renderer.md, "The list view"), which presses the same note.
@@ -594,6 +598,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.read-aloud": () => toShownPart(readAloudButton, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -919,6 +924,10 @@ function windowFacts(s: ShellState): WindowFacts {
     soundStrip: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
+    })(),
+    readAloud: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && readAloudButton(id) !== null;
     })(),
     taskMove: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

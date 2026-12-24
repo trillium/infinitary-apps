@@ -1319,6 +1319,17 @@
     <string name="cardPlanCritiqueStarting">Critique : en démarrage.</string>
     <string name="cardPlanCritiqueStopped">Critique : pas faite, car elle s’est arrêtée avant son rapport.</string>
     <string name="cardQuickAnswer">Réponse rapide</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">Autoriser les écritures sur %1$s et des pages web ?</string>
     <string name="cardReaderCallChanges">Change quelque chose en dehors de votre projet.</string>
     <string name="cardReaderCallReads">Lit seulement et ne change rien.</string>
@@ -1754,6 +1765,8 @@
     <string name="commandCardsPreviousTab">Onglet précédent</string>
     <string name="commandCardsPreviousTabWords">tâche, onglet</string>
     <string name="commandCardsQuestionWords">décision, choisir, option, réponse, sauter</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Sélectionner des mots dans la carte</string>
     <string name="commandCardsSelectWordsWords">visuel, vim, sélectionner, surligner, copier, annoter</string>
     <string name="commandCardsShare">Partager la carte sous forme de lien</string>
@@ -4095,6 +4108,7 @@
     <string name="panelChangeProjectRunsOn">L’ordinateur qui exécute les tâches d’un projet</string>
     <string name="panelChangeProjectSettings">Les réglages d’un projet</string>
     <string name="panelChangeProjectsFolder">Le dossier des projets</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Actualiser l’utilisation</string>
     <string name="panelChangeReleasePage">Ouvrir la page d’une version</string>
     <string name="panelChangeRunbook">Les procédures activées</string>
@@ -5806,6 +5820,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Seule une carte ouverte peut être reportée</string>
     <string name="refuseOnlyOneFirstMate">Un seul second est gardé ici</string>
     <string name="refuseProjectFocusedNow">Il est déjà au centre</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Votre dossier de procédures est sur %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secrets n’est pas inclus dans cette version</string>
     <string name="refuseSecretsTab">Secrets</string>
@@ -5831,6 +5846,7 @@
     <string name="refuseTheseAreTheLastProjects">Ce sont les derniers projets</string>
     <string name="refuseThisCardAsksNoQuestions">Cette carte ne pose aucune question</string>
     <string name="refuseThisCardCannotBeFound">Les mots se recherchent dans une carte, une carte passée ou le dossier d’une tâche</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Cette carte ne peut pas être partagée</string>
     <string name="refuseThisCardHasNoBodyToSelect">Cette carte n’a pas de corps où sélectionner des mots</string>
     <string name="refuseThisCardHasNoButtons">Cette carte n’a pas de boutons</string>
@@ -6237,6 +6253,8 @@
     <string name="settingsAppearanceNewOpensCards">Ouvrir les nouvelles cartes depuis leur nombre</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Sous la conversation et la liste des cartes, appuyer sur « 3 nouvelles » à côté de « 66 cartes » ouvre la première nouvelle carte, puis la suivante.</string>
     <string name="settingsAppearanceOwnLook">Réglé sur %2$s seulement. %1$s garde le sien.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Ouvrir la conversation à l’envoi d’un message</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.</string>
     <string name="settingsAppearanceSideBySide">Afficher les vues côte à côte dans les fenêtres larges</string>

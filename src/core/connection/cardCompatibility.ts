@@ -66,6 +66,8 @@ export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
 export const CARD_BACK = contractChange("card-back");
 /** The app finishing what a crewmate declared, in the look (`crew-finishes-declared.md`). */
 export const CREW_FINISHES_DECLARED = contractChange("crew-finishes-declared");
+/** A card's Read aloud, in the look (`read-cards-aloud.md`). */
+export const READ_CARDS_ALOUD = contractChange("read-cards-aloud");
 /** The list of what a build adds, in the look (`build-contents.md`). */
 export const BUILD_CONTENTS = contractChange("build-contents");
 /** A sent message opening the conversation, in the look (`send-opens-conversation.md`). */

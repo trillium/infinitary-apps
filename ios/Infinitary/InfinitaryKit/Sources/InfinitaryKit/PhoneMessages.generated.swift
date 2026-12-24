@@ -1081,6 +1081,17 @@ public enum PhoneMessages {
     public static func `cardPlanCritiqueStarting`() -> String { PhoneWords.format("cardPlanCritiqueStarting", []) }
     public static func `cardPlanCritiqueStopped`() -> String { PhoneWords.format("cardPlanCritiqueStopped", []) }
     public static func `cardQuickAnswer`() -> String { PhoneWords.format("cardQuickAnswer", []) }
+    public static func `cardReadAloud`() -> String { PhoneWords.format("cardReadAloud", []) }
+    public static func `cardReadAloudChoices`() -> String { PhoneWords.format("cardReadAloudChoices", []) }
+    public static func `cardReadAloudDefault`(`label`: String) -> String { PhoneWords.format("cardReadAloudDefault", [`label`]) }
+    public static func `cardReadAloudLines`(`count`: String, `current`: String) -> String { PhoneWords.format("cardReadAloudLines", [`count`, `current`]) }
+    public static func `cardReadAloudNext`() -> String { PhoneWords.format("cardReadAloudNext", []) }
+    public static func `cardReadAloudPrevious`() -> String { PhoneWords.format("cardReadAloudPrevious", []) }
+    public static func `cardReadAloudRecommended`(`words`: String) -> String { PhoneWords.format("cardReadAloudRecommended", [`words`]) }
+    public static func `cardReadAloudSays`(`who`: String) -> String { PhoneWords.format("cardReadAloudSays", [`who`]) }
+    public static func `cardReadAloudSpeed`(`rate`: String) -> String { PhoneWords.format("cardReadAloudSpeed", [`rate`]) }
+    public static func `cardReadAloudStop`() -> String { PhoneWords.format("cardReadAloudStop", []) }
+    public static func `cardReadAloudWord`() -> String { PhoneWords.format("cardReadAloudWord", []) }
     public static func `cardReaderAsksTitle`(`place`: String) -> String { PhoneWords.format("cardReaderAsksTitle", [`place`]) }
     public static func `cardReaderCallChanges`() -> String { PhoneWords.format("cardReaderCallChanges", []) }
     public static func `cardReaderCallReads`() -> String { PhoneWords.format("cardReaderCallReads", []) }
@@ -1452,6 +1463,8 @@ public enum PhoneMessages {
     public static func `commandCardsPreviousTab`() -> String { PhoneWords.format("commandCardsPreviousTab", []) }
     public static func `commandCardsPreviousTabWords`() -> String { PhoneWords.format("commandCardsPreviousTabWords", []) }
     public static func `commandCardsQuestionWords`() -> String { PhoneWords.format("commandCardsQuestionWords", []) }
+    public static func `commandCardsReadAloud`() -> String { PhoneWords.format("commandCardsReadAloud", []) }
+    public static func `commandCardsReadAloudWords`() -> String { PhoneWords.format("commandCardsReadAloudWords", []) }
     public static func `commandCardsSelectWords`() -> String { PhoneWords.format("commandCardsSelectWords", []) }
     public static func `commandCardsSelectWordsWords`() -> String { PhoneWords.format("commandCardsSelectWordsWords", []) }
     public static func `commandCardsShare`() -> String { PhoneWords.format("commandCardsShare", []) }
@@ -3582,6 +3595,7 @@ public enum PhoneMessages {
     public static func `panelChangeProjectRunsOn`() -> String { PhoneWords.format("panelChangeProjectRunsOn", []) }
     public static func `panelChangeProjectSettings`() -> String { PhoneWords.format("panelChangeProjectSettings", []) }
     public static func `panelChangeProjectsFolder`() -> String { PhoneWords.format("panelChangeProjectsFolder", []) }
+    public static func `panelChangeReadCardsAloud`() -> String { PhoneWords.format("panelChangeReadCardsAloud", []) }
     public static func `panelChangeRefreshUsage`() -> String { PhoneWords.format("panelChangeRefreshUsage", []) }
     public static func `panelChangeReleasePage`() -> String { PhoneWords.format("panelChangeReleasePage", []) }
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
@@ -5009,6 +5023,7 @@ public enum PhoneMessages {
     public static func `refuseOnlyAnOpenCardCanBeSnoozed`() -> String { PhoneWords.format("refuseOnlyAnOpenCardCanBeSnoozed", []) }
     public static func `refuseOnlyOneFirstMate`() -> String { PhoneWords.format("refuseOnlyOneFirstMate", []) }
     public static func `refuseProjectFocusedNow`() -> String { PhoneWords.format("refuseProjectFocusedNow", []) }
+    public static func `refuseReadCardsAloudIsOff`() -> String { PhoneWords.format("refuseReadCardsAloudIsOff", []) }
     public static func `refuseRunbooksFolderOn`(`computer`: String) -> String { PhoneWords.format("refuseRunbooksFolderOn", [`computer`]) }
     public static func `refuseSecretsIsNotInThisBuild`() -> String { PhoneWords.format("refuseSecretsIsNotInThisBuild", []) }
     public static func `refuseSecretsTab`() -> String { PhoneWords.format("refuseSecretsTab", []) }
@@ -5034,6 +5049,7 @@ public enum PhoneMessages {
     public static func `refuseTheseAreTheLastProjects`() -> String { PhoneWords.format("refuseTheseAreTheLastProjects", []) }
     public static func `refuseThisCardAsksNoQuestions`() -> String { PhoneWords.format("refuseThisCardAsksNoQuestions", []) }
     public static func `refuseThisCardCannotBeFound`() -> String { PhoneWords.format("refuseThisCardCannotBeFound", []) }
+    public static func `refuseThisCardCannotBeReadAloud`() -> String { PhoneWords.format("refuseThisCardCannotBeReadAloud", []) }
     public static func `refuseThisCardCannotBeShared`() -> String { PhoneWords.format("refuseThisCardCannotBeShared", []) }
     public static func `refuseThisCardHasNoBodyToSelect`() -> String { PhoneWords.format("refuseThisCardHasNoBodyToSelect", []) }
     public static func `refuseThisCardHasNoButtons`() -> String { PhoneWords.format("refuseThisCardHasNoButtons", []) }
@@ -5384,6 +5400,8 @@ public enum PhoneMessages {
     public static func `settingsAppearanceNewOpensCards`() -> String { PhoneWords.format("settingsAppearanceNewOpensCards", []) }
     public static func `settingsAppearanceNewOpensCardsDescription`() -> String { PhoneWords.format("settingsAppearanceNewOpensCardsDescription", []) }
     public static func `settingsAppearanceOwnLook`(`computer`: String, `place`: String) -> String { PhoneWords.format("settingsAppearanceOwnLook", [`computer`, `place`]) }
+    public static func `settingsAppearanceReadCardsAloud`() -> String { PhoneWords.format("settingsAppearanceReadCardsAloud", []) }
+    public static func `settingsAppearanceReadCardsAloudDescription`() -> String { PhoneWords.format("settingsAppearanceReadCardsAloudDescription", []) }
     public static func `settingsAppearanceSendOpensConversation`() -> String { PhoneWords.format("settingsAppearanceSendOpensConversation", []) }
     public static func `settingsAppearanceSendOpensConversationDescription`() -> String { PhoneWords.format("settingsAppearanceSendOpensConversationDescription", []) }
     public static func `settingsAppearanceSideBySide`() -> String { PhoneWords.format("settingsAppearanceSideBySide", []) }
@@ -10373,6 +10391,17 @@ extension PhoneWords {
         "cardPlanCritiqueStarting": [],
         "cardPlanCritiqueStopped": [],
         "cardQuickAnswer": [],
+        "cardReadAloud": [],
+        "cardReadAloudChoices": [],
+        "cardReadAloudDefault": ["label"],
+        "cardReadAloudLines": ["count", "current"],
+        "cardReadAloudNext": [],
+        "cardReadAloudPrevious": [],
+        "cardReadAloudRecommended": ["words"],
+        "cardReadAloudSays": ["who"],
+        "cardReadAloudSpeed": ["rate"],
+        "cardReadAloudStop": [],
+        "cardReadAloudWord": [],
         "cardReaderAsksTitle": ["place"],
         "cardReaderCallChanges": [],
         "cardReaderCallReads": [],
@@ -10744,6 +10773,8 @@ extension PhoneWords {
         "commandCardsPreviousTab": [],
         "commandCardsPreviousTabWords": [],
         "commandCardsQuestionWords": [],
+        "commandCardsReadAloud": [],
+        "commandCardsReadAloudWords": [],
         "commandCardsSelectWords": [],
         "commandCardsSelectWordsWords": [],
         "commandCardsShare": [],
@@ -12874,6 +12905,7 @@ extension PhoneWords {
         "panelChangeProjectRunsOn": [],
         "panelChangeProjectSettings": [],
         "panelChangeProjectsFolder": [],
+        "panelChangeReadCardsAloud": [],
         "panelChangeRefreshUsage": [],
         "panelChangeReleasePage": [],
         "panelChangeRunbook": [],
@@ -14301,6 +14333,7 @@ extension PhoneWords {
         "refuseOnlyAnOpenCardCanBeSnoozed": [],
         "refuseOnlyOneFirstMate": [],
         "refuseProjectFocusedNow": [],
+        "refuseReadCardsAloudIsOff": [],
         "refuseRunbooksFolderOn": ["computer"],
         "refuseSecretsIsNotInThisBuild": [],
         "refuseSecretsTab": [],
@@ -14326,6 +14359,7 @@ extension PhoneWords {
         "refuseTheseAreTheLastProjects": [],
         "refuseThisCardAsksNoQuestions": [],
         "refuseThisCardCannotBeFound": [],
+        "refuseThisCardCannotBeReadAloud": [],
         "refuseThisCardCannotBeShared": [],
         "refuseThisCardHasNoBodyToSelect": [],
         "refuseThisCardHasNoButtons": [],
@@ -14676,6 +14710,8 @@ extension PhoneWords {
         "settingsAppearanceNewOpensCards": [],
         "settingsAppearanceNewOpensCardsDescription": [],
         "settingsAppearanceOwnLook": ["computer", "place"],
+        "settingsAppearanceReadCardsAloud": [],
+        "settingsAppearanceReadCardsAloudDescription": [],
         "settingsAppearanceSendOpensConversation": [],
         "settingsAppearanceSendOpensConversationDescription": [],
         "settingsAppearanceSideBySide": [],

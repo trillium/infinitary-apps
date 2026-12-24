@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "評審：正在開始。";
 "cardPlanCritiqueStopped" = "評審：未進行，因為它在報告前停止了。";
 "cardQuickAnswer" = "快速回答";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "允許在 %1$@ 上寫入並開啟網頁嗎？";
 "cardReaderCallChanges" = "變更你專案之外的內容。";
 "cardReaderCallReads" = "只讀取，不變更任何內容。";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "上一個分頁";
 "commandCardsPreviousTabWords" = "任務, 分頁";
 "commandCardsQuestionWords" = "決定, 選擇, 選項, 回答, 跳轉";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "選取卡片中的文字";
 "commandCardsSelectWordsWords" = "可視, vim, 選取, 醒目, 拷貝, 加註";
 "commandCardsShare" = "以連結分享卡片";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "執行專案任務的電腦";
 "panelChangeProjectSettings" = "專案的設定";
 "panelChangeProjectsFolder" = "專案資料夾";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "重新整理用量";
 "panelChangeReleasePage" = "開啟版本的發行頁面";
 "panelChangeRunbook" = "啟用的作業手冊";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能延後未結束的卡片";
 "refuseOnlyOneFirstMate" = "這裡只有一位大副";
 "refuseProjectFocusedNow" = "已在聚焦";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "你的作業手冊資料夾在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "這個版本沒有機密功能";
 "refuseSecretsTab" = "機密";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "這已經是最後面的專案";
 "refuseThisCardAsksNoQuestions" = "這張卡片沒有提問";
 "refuseThisCardCannotBeFound" = "只能在卡片、過去的卡片或任務紀錄中尋找文字";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "這張卡片無法分享";
 "refuseThisCardHasNoBodyToSelect" = "這張卡片沒有可選取文字的內文";
 "refuseThisCardHasNoButtons" = "這張卡片沒有按鈕";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "從新卡片數打開新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。";
 "settingsAppearanceOwnLook" = "只在 %2$@ 上設定。%1$@ 保留自己的設定。";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "送出訊息時打開對話";
 "settingsAppearanceSendOpensConversationDescription" = "從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。";
 "settingsAppearanceSideBySide" = "在寬視窗中並排顯示檢視";

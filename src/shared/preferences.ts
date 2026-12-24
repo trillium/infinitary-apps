@@ -271,6 +271,13 @@ export const appearanceSchema = z.strictObject({
    */
   cardBack: z.boolean().optional(),
   /**
+   * Whether a card offers Read aloud, which reads it in this computer's own
+   * voice (docs/card-authoring.md, "Reading a card aloud"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  readCardsAloud: z.boolean().optional(),
+  /**
    * Whether Settings lists what this build adds to the upstream version it
    * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
    * install and an older one. The core keeps it in a row of its own, written

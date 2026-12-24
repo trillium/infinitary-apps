@@ -11,6 +11,7 @@ import {
 } from "../../src/renderer/src/design/cards/cardSizeWords";
 import { POINT_AT } from "../../src/shared/cardNotes";
 import type { Card } from "../../src/shared/cards";
+import * as m from "../../src/shared/i18n/messages.generated";
 import { scratchDir } from "../helpers/scratchDirs";
 import { ANY_CARD_BODY_SELECTOR, cardBody } from "./frames";
 import { launchApp } from "./launch";
@@ -203,7 +204,9 @@ test("a card maximizes into the window and comes back with its page, answers, re
       // INF-1879 places the one minus after Maximize, retaining the whole focus round.
       await pressKey(sizeControl(page, PUT_ASIDE_LABEL), "Shift+Tab");
       await expect(sizeControl(page, RESTORE_LABEL)).toBeFocused();
-      // The card's ⋯ menu, holding Find in this card and Share, stands just before Maximize (INF-15064).
+      // Read aloud, on by default, stands between the card's ⋯ menu, which holds Find in this card and Share (INF-15064), and Maximize.
+      await page.keyboard.press("Shift+Tab");
+      await expect(sizeControl(page, m.cardReadAloud())).toBeFocused();
       await page.keyboard.press("Shift+Tab");
       await expect(sizeControl(page, CARD_MENU_LABEL)).toBeFocused();
       // Point at leads a replyable card's head, before the menu (INF-9039).
@@ -219,6 +222,8 @@ test("a card maximizes into the window and comes back with its page, answers, re
       await expect(sizeControl(page, POINT_AT)).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(sizeControl(page, CARD_MENU_LABEL)).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(sizeControl(page, m.cardReadAloud())).toBeFocused();
       await page.keyboard.press("Tab");
       await expect(sizeControl(page, RESTORE_LABEL)).toBeFocused();
       await page.keyboard.press("Tab");

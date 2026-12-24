@@ -1075,6 +1075,17 @@ cardPlanCritiqueRunning	model
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadAloud		
+cardReadAloudChoices		
+cardReadAloudDefault	label	
+cardReadAloudLines	count,current	
+cardReadAloudNext		
+cardReadAloudPrevious		
+cardReadAloudRecommended	words	
+cardReadAloudSays	who	
+cardReadAloudSpeed	rate	
+cardReadAloudStop		
+cardReadAloudWord		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -1446,6 +1457,8 @@ commandCardsPreviousQuestion
 commandCardsPreviousTab		
 commandCardsPreviousTabWords		
 commandCardsQuestionWords		
+commandCardsReadAloud		
+commandCardsReadAloudWords		
 commandCardsSelectWords		
 commandCardsSelectWordsWords		
 commandCardsShare		
@@ -3576,6 +3589,7 @@ panelChangeProjectName
 panelChangeProjectRunsOn		
 panelChangeProjectSettings		
 panelChangeProjectsFolder		
+panelChangeReadCardsAloud		
 panelChangeRefreshUsage		
 panelChangeReleasePage		
 panelChangeRunbook		
@@ -5003,6 +5017,7 @@ refuseNothingIsBeingFound
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
 refuseProjectFocusedNow		
+refuseReadCardsAloudIsOff		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
@@ -5028,6 +5043,7 @@ refuseTheseAreTheLastComputers
 refuseTheseAreTheLastProjects		
 refuseThisCardAsksNoQuestions		
 refuseThisCardCannotBeFound		
+refuseThisCardCannotBeReadAloud		
 refuseThisCardCannotBeShared		
 refuseThisCardHasNoBodyToSelect		
 refuseThisCardHasNoButtons		
@@ -5378,6 +5394,8 @@ settingsAppearanceKeepMaximizedDescription
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
+settingsAppearanceReadCardsAloud		
+settingsAppearanceReadCardsAloudDescription		
 settingsAppearanceSendOpensConversation		
 settingsAppearanceSendOpensConversationDescription		
 settingsAppearanceSideBySide		

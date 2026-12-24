@@ -1016,6 +1016,17 @@
 "cardPlanCritiqueStarting" = "批評：開始中。";
 "cardPlanCritiqueStopped" = "批評：未実行。報告の前に止まりました。";
 "cardQuickAnswer" = "クイック回答";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "%1$@ への書き込みと Web ページを許可しますか？";
 "cardReaderCallChanges" = "プロジェクトの外にあるものを変更します。";
 "cardReaderCallReads" = "読み取るだけで、何も変更しません。";
@@ -1371,6 +1382,8 @@
 "commandCardsPreviousTab" = "前のタブ";
 "commandCardsPreviousTabWords" = "タスク, タブ";
 "commandCardsQuestionWords" = "判断, 選択, 選択肢, 回答, ジャンプ";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "カード内の言葉を選択";
 "commandCardsSelectWordsWords" = "ビジュアル, vim, 選択, ハイライト, コピー, 注釈";
 "commandCardsShare" = "カードをリンクで共有";
@@ -3448,6 +3461,7 @@
 "panelChangeProjectRunsOn" = "プロジェクトのタスクを実行するコンピュータ";
 "panelChangeProjectSettings" = "プロジェクトの設定";
 "panelChangeProjectsFolder" = "プロジェクトフォルダ";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "使用量を更新";
 "panelChangeReleasePage" = "バージョンのリリースページを開く";
 "panelChangeRunbook" = "有効なランブック";
@@ -4804,6 +4818,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "スヌーズできるのは開いているカードだけです";
 "refuseOnlyOneFirstMate" = "ここにある一等航海士は1人だけです";
 "refuseProjectFocusedNow" = "すでに絞り込み中です";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "ランブックのフォルダは %1$@ にあります";
 "refuseSecretsIsNotInThisBuild" = "このビルドにはシークレットがありません";
 "refuseSecretsTab" = "シークレット";
@@ -4829,6 +4844,7 @@
 "refuseTheseAreTheLastProjects" = "最後のプロジェクトを表示しています";
 "refuseThisCardAsksNoQuestions" = "このカードには質問がありません";
 "refuseThisCardCannotBeFound" = "言葉を検索できるのはカード、過去のカード、タスクの記録です";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "このカードは共有できません";
 "refuseThisCardHasNoBodyToSelect" = "このカードには言葉を選択できる本文がありません";
 "refuseThisCardHasNoButtons" = "このカードにはボタンがありません";
@@ -5165,6 +5181,8 @@
 "settingsAppearanceNewOpensCards" = "新着の数から新しいカードを開く";
 "settingsAppearanceNewOpensCardsDescription" = "会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。";
 "settingsAppearanceOwnLook" = "%2$@ だけの設定です。%1$@ は独自の設定を保ちます。";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "メッセージを送ったら会話を開く";
 "settingsAppearanceSendOpensConversationDescription" = "メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。";
 "settingsAppearanceSideBySide" = "広いウィンドウでビューを並べて表示";

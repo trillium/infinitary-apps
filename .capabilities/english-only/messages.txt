@@ -53,6 +53,17 @@ cardPageNoteMeta
 cardPageNoteTitle
 cardPageOpen
 cardPageOpenRefused
+cardReadAloud
+cardReadAloudChoices
+cardReadAloudDefault
+cardReadAloudLines
+cardReadAloudNext
+cardReadAloudPrevious
+cardReadAloudRecommended
+cardReadAloudSays
+cardReadAloudSpeed
+cardReadAloudStop
+cardReadAloudWord
 cardRecordUnreadable
 cardThreadRemoveNamed
 cardThreadRemovePicture
@@ -89,6 +100,8 @@ clientCopyStepNext
 clientCopyStepSkipped
 commandCardsBack
 commandCardsBackWords
+commandCardsReadAloud
+commandCardsReadAloudWords
 commandCardsSnooze
 commandCardsSnoozeHour
 commandCardsSnoozeTomorrow
@@ -306,6 +319,7 @@ panelChangeHats
 panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeNewOpensCards
+panelChangeReadCardsAloud
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
@@ -357,7 +371,9 @@ refuseNoPanelsToGoTo
 refuseNoTrailInABrowser
 refuseOnlyAnOpenCardCanBeSnoozed
 refuseProjectFocusedNow
+refuseReadCardsAloudIsOff
 refuseShowAnOpenTasksRecordFirst
+refuseThisCardCannotBeReadAloud
 refuseTonightIsOfferedUntil8
 refuseUpdatesAreOffInThisBuild
 secretsAskDropChanged
@@ -401,6 +417,8 @@ settingsAppearanceFastPathPresses
 settingsAppearanceFastPathPressesDescription
 settingsAppearanceNewOpensCards
 settingsAppearanceNewOpensCardsDescription
+settingsAppearanceReadCardsAloud
+settingsAppearanceReadCardsAloudDescription
 settingsAppearanceSendOpensConversation
 settingsAppearanceSendOpensConversationDescription
 settingsAppearanceTaskKeyNames

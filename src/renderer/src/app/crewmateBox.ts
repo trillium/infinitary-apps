@@ -20,9 +20,8 @@ export const MAIN_MESSAGE_FIELD = 'textarea[data-message-field="main-message"]';
 
 /**
  * The shown task's record, as the read its card and Crewmate tab draw from
- * last answered. The Tasks panel's board can lag that read by a push: a key
- * pressed the moment a crewmate starts found the board still saying it had
- * not, and did nothing on a card already showing its Crewmate tab.
+ * last answered. The box is judged from this read, not the Tasks panel's
+ * board, so the key agrees with the tab strip on screen.
  */
 type Followed = { taskId: string; detail: TaskDetail | null; stop: () => void };
 let followed: Followed | undefined;

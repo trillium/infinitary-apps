@@ -1,12 +1,12 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadYamlFile, workflowString, workflowValue } from "./helpers/releaseWorkflows";
 
 // The fork's affected_journeys kind (.capabilities/mac-journeys-on-the-fork-macs.md):
 // GitHub seldom places the fork's macos-15 jobs, so the branch check's
 // "Journeys the change requests" stayed red with no step run. With MAC_QUEUES
-// naming the kind, journeys.yml's Mac part asks for the fork's own Mac
-// wherever it would ask for macos-15, while a hosted call, a request's
+// naming the kind, journeys.yml's Mac part asks for the fork's own Mac in
+// place of its closing macos-15 fallback, while a hosted call, a request's
 // mac_runner and a project-Mac part's journeys kind or MAC_RUNNER come first.
 
 type Job = { "runs-on"?: string; strategy?: { matrix?: Record<string, unknown> } };
@@ -16,14 +16,10 @@ const jobsOf = (file: string) =>
   (loadYamlFile(`.github/workflows/${file}`) as { jobs: Record<string, Job> }).jobs;
 const macPart = jobsOf("journeys.yml")["affected-journeys"]?.["runs-on"] ?? "";
 
-// The fork's own value of MAC_QUEUES, as its ledger entry records it, and the
-// label it names for the kind.
-const forkQueues =
-  readFileSync(
-    new URL("../.capabilities/mac-journeys-on-the-fork-macs.md", import.meta.url),
-    "utf8",
-  ).match(/`MAC_QUEUES` reads `(\{[^`]*\})`/)?.[1] ?? "{}";
-const forkLabel: unknown = JSON.parse(forkQueues).affected_journeys;
+// The fork's own value of MAC_QUEUES (.capabilities/mac-journeys-on-the-fork-macs.md,
+// "The fork's home settings").
+const forkLabel = "fork-mac-journeys";
+const forkQueues = JSON.stringify({ phone: "mini-mac-phone", affected_journeys: forkLabel });
 
 /** The placement journeys-list hands on, with the choose-journeys action's own keys. */
 const placement = (projectMac: boolean) =>
@@ -37,20 +33,24 @@ const placement = (projectMac: boolean) =>
     journeys: "1",
   });
 
+type Contexts = { inputs: Record<string, unknown>; needs: Record<string, unknown> };
 /** journeys.yml's contexts for a request, which chooses in its own job, and for the branch check's call. */
-const ways = {
-  request: (projectMac: boolean, inputs: Record<string, unknown> = {}) => ({
+const ways: Record<
+  "request" | "branchCheck",
+  (projectMac: boolean, inputs?: Record<string, unknown>) => Contexts
+> = {
+  request: (projectMac, inputs = {}) => ({
     inputs: { placement: "", hosted: false, mac_runner: "", ...inputs },
     needs: {
       "choose-journeys": { result: "success", outputs: { "project-mac": String(projectMac) } },
     },
   }),
-  branchCheck: (projectMac: boolean, inputs: Record<string, unknown> = {}) => ({
+  branchCheck: (projectMac, inputs = {}) => ({
     inputs: { placement: placement(projectMac), hosted: false, mac_runner: "", ...inputs },
     needs: { "choose-journeys": { result: "skipped", outputs: {} } },
   }),
 };
-const runner = (contexts: ReturnType<typeof ways.request>, vars: Record<string, string>) =>
+const runner = (contexts: Contexts, vars: Record<string, string>) =>
   workflowValue(macPart, { ...contexts, vars });
 
 describe("the fork's affected_journeys kind", () => {

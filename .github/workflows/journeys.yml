@@ -312,8 +312,9 @@ jobs:
     # mac_runner comes first (docs/testing.md, "Journeys on request").
     # Fork only (.capabilities/mac-journeys-on-the-fork-macs.md): GitHub
     # seldom places the fork's macos-15 jobs, so the affected_journeys kind,
-    # when named, takes every part that would ask for 'macos-15' here. It is
-    # a kind of its own because verify.yml's Mac lanes also read journeys.
+    # when named, takes each part that would fall through to the closing
+    # 'macos-15'; a hosted call keeps its own. It is a kind of its own
+    # because verify.yml's Mac lanes also read journeys.
     runs-on: ${{ inputs.hosted && 'macos-15' || inputs.mac_runner || (inputs.placement && fromJSON(inputs.placement)['project-mac'] || needs.choose-journeys.outputs.project-mac) == 'true' && (fromJSON(vars.MAC_QUEUES || '{}').journeys || vars.MAC_RUNNER) || fromJSON(vars.MAC_QUEUES || '{}').affected_journeys || 'macos-15' }}
     # Every crewmate works under "Application Support", and so does this job
     # (verify.yml): a check that only fails from a path with a space fails

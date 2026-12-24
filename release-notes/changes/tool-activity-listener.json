@@ -3,7 +3,7 @@
   "exclusions": [
     {
       "id": "tool-activity-listener",
-      "reason": "Sends the tool-call feed's records to the fleet's own event listener, a fork-only service; the app's own screens and words do not change."
+      "reason": "Sends the tool-call feed's records to the fleet's own event listener, a fork-only service; the only visible change is one English-only sentence in the Tool calls on a display intro."
     }
   ]
 }

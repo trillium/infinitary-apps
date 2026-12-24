@@ -62,7 +62,7 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
   const computer = options.computer ?? hostname();
   const batchMs = options.batchMs ?? BATCH_MS;
   const retry = options.retryMs ?? RETRY_MS;
-
+  if (!options.packaged) return () => {};
   let queue: ToolActivityEvent[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let failures = 0;
@@ -83,9 +83,10 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
     timer.unref?.();
   };
 
-  async function deliver(batch: ToolActivityEvent[]): Promise<boolean> {
+  async function deliver(batch: ToolActivityEvent[], began: number): Promise<boolean> {
     // Read for each request: the installer may put the file down after the app started.
     const token = (await readFile(tokenFile, "utf8").catch(() => "")).trim();
+    if (began !== generation || stopped) return true;
     // With no token the listener would refuse every request, so nothing waits for one.
     if (!token || !options.allowed()) return true;
     const answer = await postOtlpHttp(
@@ -106,7 +107,7 @@ export function startListenerSender(options: ListenerSenderOptions): () => void 
     const batch = queue.splice(0, BATCH_MAX);
     let delivered = false;
     try {
-      delivered = await deliver(batch);
+      delivered = await deliver(batch, began);
     } catch {
       // Whatever went wrong is the feed's own business, never a call's.
     }

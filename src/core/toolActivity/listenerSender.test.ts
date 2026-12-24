@@ -217,13 +217,17 @@ describe("the listener sender", () => {
     expect(hits).toHaveLength(0);
   });
 
-  it("drops a batch whose token read began before the setting went off", async () => {
-    start({ batchMs: 5 });
+  it("drops a batch whose switch goes off after it was taken and before it posts", async () => {
+    // allowed() runs after the token read and before the post, so the switch goes off exactly there.
+    start({
+      batchMs: 5,
+      allowed: () => {
+        setToolActivity(false);
+        return true;
+      },
+    });
     call();
-    // The timer fires and the batch is taken; the switch goes off before the request goes.
-    await new Promise((r) => setTimeout(r, 5));
-    setToolActivity(false);
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 200));
     expect(hits).toHaveLength(0);
   });
 

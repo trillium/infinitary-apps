@@ -60,6 +60,7 @@ A request is said once, while this computer is in reach: one that fails is dropp
 Both senders wait for this computer to list `tool-activity-elsewhere` and send nothing to an older one.
 The other computers have no switch of their own: this computer keeps a sent call only while its switch is on, and drops it otherwise (`keepSentToolActivity`).
 It keeps a placed task's call under the task's key and the door's under `you`, each with the sending computer's name, and redacts the words again, so a sender's older patterns never decide alone what the page shows.
+A request that can carry a key is hidden on the sending computer, by its own list ("What a call keeps"); a request newer than that computer's build is one its contract does not know, whose arguments it hides too.
 A placed task's call is kept before the task's closed check, so a call that ended as the task closed still shows.
 The page shows the computer's name beside the caller, in the large view and in the call's row; its time is that computer's clock, and the list is in the order calls arrived.
 A computer whose own first mate runs keeps its own feed and sends nothing.

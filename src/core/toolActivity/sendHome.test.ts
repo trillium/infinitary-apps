@@ -162,6 +162,42 @@ describe("a computer whose window controls the first mate", () => {
     });
   });
 
+  // FORK-1414's rule holds for a window's commands: a key's request shows by its name alone.
+  it("sends a code host sign-in typed at its door by the request's name, without the key", async () => {
+    const key = "madeup7customapikey4plainwords";
+    const sent: SentToolCall[] = [];
+    stops.push(
+      sendDoorCallsHome(async (call) => {
+        sent.push(call);
+      }),
+    );
+    await watchCommand(
+      PERSON_CALLER,
+      {
+        bin: "/usr/local/bin/infinitary-axi",
+        argv: [
+          "api",
+          "inf:forges:sign-in-key",
+          JSON.stringify({ kind: "gitlab", address: "https://code.example.invalid", key }),
+        ],
+      },
+      async () => ({
+        exitCode: 0,
+        stdout: 'channel: "inf:forges:sign-in-key"\nvalue:\n  ok: false\n',
+      }),
+    );
+    await settled();
+    expect(sent).toMatchObject([
+      {
+        kind: "command",
+        tool: "infinitary-axi",
+        ran: "infinitary-axi api inf:forges:sign-in-key [arguments hidden]",
+        returned: "[answer hidden]",
+      },
+    ]);
+    expect(JSON.stringify(sent)).not.toContain(key);
+  });
+
   it("sends over the window's link only while the first mate lists the change", async () => {
     const invoked: { channel: string; args: unknown }[] = [];
     const link = (changes: string[]) => ({

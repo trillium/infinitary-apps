@@ -12,7 +12,13 @@ export const asked: HomeRead[] = [];
 export default function seed(userDataDir: string, { name, key }: Input): void {
   const db = openDatabase(userDataDir);
   try {
-    seedProject(db, { id: `repo-${name}`, name, path: join(userDataDir, name), setupKind: "adopt", key });
+    seedProject(db, {
+      id: `repo-${name}`,
+      name,
+      path: join(userDataDir, name),
+      setupKind: "adopt",
+      key,
+    });
   } finally {
     db.close();
   }

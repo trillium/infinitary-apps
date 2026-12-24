@@ -91,7 +91,7 @@ What was said is kept in memory, so a task still waiting when the app starts aga
 
 A running task whose account stops being allowed follows the captain's moving answer: it moves at its next turn, as it does when Use on stops allowing it.
 A computer that runs work reads no rule, so asked to reattach it keeps an idle conversation on the account a rule now skips; the home refuses that conversation and opens the task anew on the account it picked (`CrewSessions.openResumed`, `ModelReroutes.refusedThere`).
-One still in a turn there is kept until that turn ends.
+One still in a turn there is kept until that turn ends, even with every account held or spent, so an app that starts again meanwhile still follows it (`CrewMachines.turnRunning`).
 
 ## Where it is kept and set
 

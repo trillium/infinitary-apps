@@ -899,7 +899,10 @@ export class CrewSessions {
     // Use on: a reopen it left with no allowed account waits as a start would (`bindHere` there).
     const leftOut =
       attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId);
-    if (!target && leftOut) {
+    // A turn still running there is followed first; the wait holds the task's next one (`keptLeftOut`).
+    const following =
+      reattaching && this.core.options.machines?.turnRunning?.(machine, record.id) === true;
+    if (!target && leftOut && !following) {
       const on = resumedOn ? parseOfferingKey(resumedOn) : undefined;
       const held = reopenHold(this.core, record.id, attachment, on);
       const wait = boundLeftOutWait(this.core, record, held);

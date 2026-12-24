@@ -244,6 +244,11 @@ export type CrewMachines = {
    */
   conversationOpen?(machine: string, taskId: string): boolean;
   /**
+   * Whether that computer's roster says a turn of the task runs there; false while it is unread.
+   * The turn may have ended since: only the reattached session says so.
+   */
+  turnRunning?(machine: string, taskId: string): boolean;
+  /**
    * Whether that computer opens only the conversation it holds when asked to
    * reattach, and answers that a new one is needed otherwise
    * (`reattach-only-open.md`), so the home routes before anything new opens.

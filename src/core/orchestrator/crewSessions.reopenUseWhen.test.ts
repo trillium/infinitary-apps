@@ -81,6 +81,7 @@ async function taskOnMini() {
   // computer's own pick, which reads no Use when rule (`bindHere`).
   let bound: string | undefined = "mine";
   let inTurnThere = false;
+  let rosterSaysTurn = false;
   const opened: ReturnType<typeof fakeCrewmate>[] = [];
   const open = vi.fn(async (spec: SessionSpec) => {
     if (spec.shape.turns !== "rolling" || !spec.shape.record.reattach)
@@ -105,6 +106,7 @@ async function taskOnMini() {
     factories: () => ({ pi: { backend: "pi" as const, controlProfile: PI_CONTROL_PROFILE, open } }),
     ready: () => true,
     reattachOnly: () => true,
+    turnRunning: () => rosterSaysTurn,
     nameOf: () => "Mac mini",
     placeOf: () => ({ where: "on Mac mini", name: "Mac mini" }),
     servingAccount: () => bound,
@@ -157,6 +159,13 @@ async function taskOnMini() {
     heldOn: () => bound,
     startTurnThere: () => {
       inTurnThere = true;
+      rosterSaysTurn = true;
+    },
+    /** The turn there ends, which the roster read at the last contact does not say. */
+    endTurnThere: () => {
+      inTurnThere = false;
+      opened.at(-1)?.settle();
+      opened.at(-1)?.emit({ type: "continuation_ended" });
     },
     notes,
     passes,
@@ -216,6 +225,33 @@ it("keeps a conversation still in a turn there on the account a rule now skips",
     expect.stringContaining("carry on"),
   );
   expect(notes.filter((note) => note.includes("moved to"))).toEqual([]);
+  await relaunched.disposeAll();
+});
+
+it("follows a turn still running there while every account is held or spent, and waits once it ends", async () => {
+  // Review finding running-turn-not-followed-while-held: the app started again while the turn ran.
+  const world = await taskOnMini();
+  const { taskId, relaunched, rules, percent, open, opened, notes, passes } = world;
+  world.startTurnThere();
+  rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
+  percent.other = 0;
+  await relaunched.adoptPlaced(taskId);
+  expect(open).toHaveBeenCalledTimes(1);
+  expect(world.heldOn()).toBe("mine");
+  expect(opened[0]?.disposed).toBe(false);
+  expect(notes).toEqual([]);
+
+  world.endTurnThere();
+  await tick();
+  await relaunched.steer.steerCrewmate(taskId, "carry on").catch(() => undefined);
+  await tick();
+  await passes(1);
+  const opens = open.mock.calls.length;
+  await passes(3);
+  expect(open).toHaveBeenCalledTimes(opens);
+  expect(world.heldOn()).toBe("mine");
+  expect(opened.flatMap((session) => session.promptCalls).join("\n")).not.toContain("carry on");
+  expect(notes).toEqual([waitLine]);
   await relaunched.disposeAll();
 });
 

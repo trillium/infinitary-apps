@@ -842,6 +842,12 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
     return there?.open === true || there?.running !== undefined;
   }
 
+  turnRunning(machine: string, taskId: string): boolean {
+    const there = this.devices.get(machine)?.roster?.tasks.get(taskId);
+    // One the crewmate carries on by itself has no prompt, and only its state says it streams.
+    return there?.running !== undefined || there?.state?.streaming === true;
+  }
+
   reattachOnly(machine: string): boolean {
     return this.listsChange(machine, REATTACH_ONLY_OPEN);
   }

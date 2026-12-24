@@ -3590,6 +3590,7 @@ public enum PhoneMessages {
     public static func `panelChangeRunbook`() -> String { PhoneWords.format("panelChangeRunbook", []) }
     public static func `panelChangeRunbookCopy`() -> String { PhoneWords.format("panelChangeRunbookCopy", []) }
     public static func `panelChangeSendOpensConversation`() -> String { PhoneWords.format("panelChangeSendOpensConversation", []) }
+    public static func `panelChangeShortReload`() -> String { PhoneWords.format("panelChangeShortReload", []) }
     public static func `panelChangeShowInDock`() -> String { PhoneWords.format("panelChangeShowInDock", []) }
     public static func `panelChangeShowWhatsNew`() -> String { PhoneWords.format("panelChangeShowWhatsNew", []) }
     public static func `panelChangeSideBySideViews`() -> String { PhoneWords.format("panelChangeSideBySideViews", []) }
@@ -12887,6 +12888,7 @@ extension PhoneWords {
         "panelChangeRunbook": [],
         "panelChangeRunbookCopy": [],
         "panelChangeSendOpensConversation": [],
+        "panelChangeShortReload": [],
         "panelChangeShowInDock": [],
         "panelChangeShowWhatsNew": [],
         "panelChangeSideBySideViews": [],

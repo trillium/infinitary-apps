@@ -4103,6 +4103,7 @@
     <string name="panelChangeRunbook">Quais manuais estão ativos</string>
     <string name="panelChangeRunbookCopy">Fazer sua própria cópia de um manual</string>
     <string name="panelChangeSendOpensConversation">Abrir a conversa ao enviar uma mensagem</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Mostrar no Dock</string>
     <string name="panelChangeShowWhatsNew">Mostrar as novidades</string>
     <string name="panelChangeSideBySideViews">Mostrar as visualizações lado a lado em janelas largas</string>

@@ -3456,6 +3456,7 @@
 "panelChangeRunbook" = "Les procédures activées";
 "panelChangeRunbookCopy" = "Faire votre copie d’une procédure";
 "panelChangeSendOpensConversation" = "Ouvrir la conversation à l’envoi d’un message";
+"panelChangeShortReload" = "Short reload after a condense";
 "panelChangeShowInDock" = "Afficher dans le Dock";
 "panelChangeShowWhatsNew" = "Afficher les nouveautés";
 "panelChangeSideBySideViews" = "Afficher les vues côte à côte dans les fenêtres larges";

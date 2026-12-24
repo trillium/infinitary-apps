@@ -4231,6 +4231,7 @@
     <string name="panelChangeRunbook">Какие руководства включены</string>
     <string name="panelChangeRunbookCopy">Сделать свою копию руководства</string>
     <string name="panelChangeSendOpensConversation">Открывать разговор при отправке сообщения</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Показывать в Dock</string>
     <string name="panelChangeShowWhatsNew">Показывать, что нового</string>
     <string name="panelChangeSideBySideViews">Показывать виды рядом в широких окнах</string>

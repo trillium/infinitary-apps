@@ -3847,6 +3847,7 @@
     <string name="panelChangeRunbook">啟用的作業手冊</string>
     <string name="panelChangeRunbookCopy">複製一份自己的作業手冊</string>
     <string name="panelChangeSendOpensConversation">送出訊息時打開對話</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">在 Dock 中顯示</string>
     <string name="panelChangeShowWhatsNew">顯示新功能</string>
     <string name="panelChangeSideBySideViews">在寬視窗中並排顯示檢視</string>

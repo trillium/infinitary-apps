@@ -3847,6 +3847,7 @@
     <string name="panelChangeRunbook">Những quy trình đang bật</string>
     <string name="panelChangeRunbookCopy">Tạo bản sao quy trình của riêng bạn</string>
     <string name="panelChangeSendOpensConversation">Mở cuộc trò chuyện khi bạn gửi tin nhắn</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Hiện trên Dock</string>
     <string name="panelChangeShowWhatsNew">Hiện có gì mới</string>
     <string name="panelChangeSideBySideViews">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>

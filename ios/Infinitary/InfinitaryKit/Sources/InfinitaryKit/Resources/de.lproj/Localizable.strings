@@ -3456,6 +3456,7 @@
 "panelChangeRunbook" = "Welche Leitfäden aktiv sind";
 "panelChangeRunbookCopy" = "Eigene Kopie eines Leitfadens anlegen";
 "panelChangeSendOpensConversation" = "Unterhaltung öffnen, wenn du eine Nachricht sendest";
+"panelChangeShortReload" = "Short reload after a condense";
 "panelChangeShowInDock" = "Im Dock anzeigen";
 "panelChangeShowWhatsNew" = "Neuigkeiten anzeigen";
 "panelChangeSideBySideViews" = "Ansichten in breiten Fenstern nebeneinander zeigen";

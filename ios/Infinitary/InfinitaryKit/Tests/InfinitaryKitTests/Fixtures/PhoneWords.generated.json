@@ -3247,6 +3247,7 @@
   {"said":{"m":"panelChangeRunbook"},"words":"Which runbooks are on"},
   {"said":{"m":"panelChangeRunbookCopy"},"words":"Make your own copy of a runbook"},
   {"said":{"m":"panelChangeSendOpensConversation"},"words":"Open the conversation when you send a message"},
+  {"said":{"m":"panelChangeShortReload"},"words":"Short reload after a condense"},
   {"said":{"m":"panelChangeShowInDock"},"words":"Show in the Dock"},
   {"said":{"m":"panelChangeShowWhatsNew"},"words":"Show what's new"},
   {"said":{"m":"panelChangeSideBySideViews"},"words":"Show views side by side on wide windows"},

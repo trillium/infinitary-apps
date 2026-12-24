@@ -3456,6 +3456,7 @@
 "panelChangeRunbook" = "Những quy trình đang bật";
 "panelChangeRunbookCopy" = "Tạo bản sao quy trình của riêng bạn";
 "panelChangeSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
+"panelChangeShortReload" = "Short reload after a condense";
 "panelChangeShowInDock" = "Hiện trên Dock";
 "panelChangeShowWhatsNew" = "Hiện có gì mới";
 "panelChangeSideBySideViews" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";

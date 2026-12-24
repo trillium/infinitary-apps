@@ -4229,6 +4229,7 @@
     <string name="panelChangeRunbook">Które procedury są włączone</string>
     <string name="panelChangeRunbookCopy">Utwórz własną kopię procedury</string>
     <string name="panelChangeSendOpensConversation">Open the conversation when you send a message</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Pokazuj w Docku</string>
     <string name="panelChangeShowWhatsNew">Pokaż nowości</string>
     <string name="panelChangeSideBySideViews">Pokazuj widoki obok siebie w szerokich oknach</string>

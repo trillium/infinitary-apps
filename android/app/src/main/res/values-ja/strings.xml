@@ -3847,6 +3847,7 @@
     <string name="panelChangeRunbook">有効なランブック</string>
     <string name="panelChangeRunbookCopy">ランブックの自分用コピーを作る</string>
     <string name="panelChangeSendOpensConversation">メッセージを送ったら会話を開く</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Dockに表示</string>
     <string name="panelChangeShowWhatsNew">新機能を表示</string>
     <string name="panelChangeSideBySideViews">広いウィンドウでビューを並べて表示</string>

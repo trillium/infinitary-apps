@@ -4487,6 +4487,7 @@
     <string name="panelChangeRunbook">أدلة التشغيل المفعّلة</string>
     <string name="panelChangeRunbookCopy">إنشاء نسختك من دليل تشغيل</string>
     <string name="panelChangeSendOpensConversation">فتح المحادثة عند إرسال رسالة</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">العرض في Dock</string>
     <string name="panelChangeShowWhatsNew">عرض الجديد</string>
     <string name="panelChangeSideBySideViews">عرض طرق العرض جنبًا إلى جنب في النوافذ العريضة</string>

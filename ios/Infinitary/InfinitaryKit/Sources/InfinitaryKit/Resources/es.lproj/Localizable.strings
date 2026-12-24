@@ -3456,6 +3456,7 @@
 "panelChangeRunbook" = "Qué manuales están activados";
 "panelChangeRunbookCopy" = "Hacer tu propia copia de un manual";
 "panelChangeSendOpensConversation" = "Abrir la conversación al enviar un mensaje";
+"panelChangeShortReload" = "Short reload after a condense";
 "panelChangeShowInDock" = "Mostrar en el Dock";
 "panelChangeShowWhatsNew" = "Mostrar las novedades";
 "panelChangeSideBySideViews" = "Mostrar las vistas lado a lado en ventanas anchas";

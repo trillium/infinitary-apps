@@ -310,6 +310,7 @@ panelChangeHatsLineHeight
 panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
+panelChangeShortReload
 panelChangeTaskKeyNames
 phoneModelSharedListHeld
 phoneReadAloud

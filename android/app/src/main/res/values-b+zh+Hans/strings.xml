@@ -3847,6 +3847,7 @@
     <string name="panelChangeRunbook">启用的操作手册</string>
     <string name="panelChangeRunbookCopy">复制一份自己的操作手册</string>
     <string name="panelChangeSendOpensConversation">发送消息时打开对话</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">在程序坞中显示</string>
     <string name="panelChangeShowWhatsNew">显示新功能</string>
     <string name="panelChangeSideBySideViews">在宽窗口中并排显示视图</string>

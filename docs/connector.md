@@ -28,7 +28,7 @@ A program is let in with no card when an admin program, the captain's command or
 | read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards` |
 | answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` |
+| run | `task_button` (start, stop, continue, queue, unqueue, drop, `fast_path`, `leave_fast_path`) |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
@@ -171,6 +171,7 @@ A service connected before `standing`, `app`, `secrets` and `connector` existed 
 A service connected before `spend`, `account`, `install` and `stop` existed holds none of them either, and the `connector-admin` change keeps them from older homes and views the same way.
 A validation approval is the button of a task's requested validation permission, read from the task's record, never from a field on the card.
 `task_button` stop needs the `stop` or the `danger` grant and drop needs `danger`, and the host refuses them to a service without it (`lacksToEnd` in `grants.ts`).
+`task_button` `fast_path` and `leave_fast_path` need the `run` ability and no consent: they write priority 0, or the one it had, through `inf:task:fast-path` as the captain does, and refuse while Settings, Appearance, Fast path buttons is off.
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
 
 ## Allow everything

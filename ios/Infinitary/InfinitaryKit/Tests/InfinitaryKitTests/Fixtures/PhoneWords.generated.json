@@ -791,6 +791,7 @@
   {"said":{"m":"cardConsentKeepsUpTo","a":{"size":"‹size›"}},"words":"Up to ‹size› of data of its own"},
   {"said":{"m":"cardConsentMoves"},"words":"Moves"},
   {"said":{"m":"cardConsentMovesDetail"},"words":"Your tasks, each only when you click or press a key in it. It can never merge or discard."},
+  {"said":{"m":"cardConsentMovesFastPath"},"words":"Also the fast path: it can put a task's waiting heavy runs first in line, when you click."},
   {"said":{"m":"cardConsentMovesLine"},"words":"Can queue, start and drop your tasks when you click"},
   {"said":{"m":"cardConsentMovesValue"},"words":"Your tasks when you click: queue, start and drop"},
   {"said":{"m":"cardConsentNothingOfYours"},"words":"Nothing of yours"},

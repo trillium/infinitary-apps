@@ -1436,12 +1436,37 @@ export class ConnectorTools {
         name: "task_button",
         ability: "run",
         description:
-          "Start, stop, continue, queue, unqueue or drop a task. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant.",
+          "Start, stop, continue, queue, unqueue or drop a task, or put it on the fast path (fast_path) or take it off (leave_fast_path), which starts its waiting heavy runs first. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant. The fast path buttons are off while Settings, Appearance, Fast path buttons is off.",
         input: z.strictObject({
           key: task,
-          button: z.enum(["start", "stop", "continue", "queue", "unqueue", "drop"]),
+          button: z.enum([
+            "start",
+            "stop",
+            "continue",
+            "queue",
+            "unqueue",
+            "drop",
+            "fast_path",
+            "leave_fast_path",
+          ]),
         }),
         run: async (input: { key: string; button: string }, caller) => {
+          if (input.button === "fast_path" || input.button === "leave_fast_path") {
+            const look = (await this.host.dispatch("inf:settings:appearance:get", [])) as {
+              fastPathPresses?: boolean;
+            };
+            if (look.fastPathPresses === false)
+              throw new ToolRefused(
+                "The fast path buttons are off in Settings, Appearance, Fast path buttons, so this does nothing until the captain turns them on.",
+              );
+            const id = (await this.taskOf(input.key)).id;
+            const done = (await this.host.dispatch("inf:task:fast-path", [
+              id,
+              input.button === "fast_path",
+            ])) as { ok: boolean; changed?: boolean; text?: string };
+            if (!done.ok) throw new ToolRefused(done.text ?? "Refused.");
+            return { task: input.key, [input.button]: done.changed === false ? "already" : "yes" };
+          }
           const ops = {
             start: "start-task",
             stop: "stop-task",

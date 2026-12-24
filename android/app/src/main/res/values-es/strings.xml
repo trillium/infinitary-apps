@@ -1060,6 +1060,7 @@
     <string name="cardConsentKeepsUpTo">Hasta %1$s de datos propios</string>
     <string name="cardConsentMoves">Mueve</string>
     <string name="cardConsentMovesDetail">Tus tareas, cada una solo cuando haces clic o pulsas una tecla en el panel. Nunca puede fusionar ni descartar.</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">Puede poner en cola, iniciar y abandonar tus tareas cuando haces clic</string>
     <string name="cardConsentMovesValue">Tus tareas cuando haces clic: poner en cola, iniciar y abandonar</string>
     <string name="cardConsentNothingOfYours">Nada tuyo</string>

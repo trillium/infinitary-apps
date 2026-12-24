@@ -190,6 +190,20 @@ test("a second declared run waits for disk space while its disk reads under 10 G
     await expectRecordBody(page);
     const row = recordCard(page).locator("[data-task-load]");
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
+    // FORK-1269: a third run waits behind the second; its record's Fast path button
+    // puts its task first in line at the next feed push.
+    const third = await start(`${LOAD_RUN_MARKER} behind the second`);
+    await expect.poll(async () => (await third.run())?.ahead).toBe(1);
+    expect((await third.run())?.priority).toBeUndefined();
+    await pressRow(page, third.key);
+    await expectRecordBody(page);
+    const press = recordCard(page).locator("[data-task-load-fast-path]");
+    await expect(press).toBeVisible();
+    await press.click();
+    await expect.poll(async () => (await third.run())?.ahead, { timeout: 15_000 }).toBe(0);
+    expect((await third.run())?.priority).toBe(0);
+    expect((await second.run())?.ahead).toBe(1);
+    await expect(press).toHaveCount(0);
   } finally {
     // The held run would start only once the first ends, so each run's wrapper group is
     // ended here, by the group the line saved, before the app closes.

@@ -9,8 +9,10 @@ import {
   taskResourceWords,
 } from "@shared/resources";
 import { useEffect, useState } from "react";
+import { useShellStore } from "../../app/store";
 import { useHereAs } from "../../devices/useFirstMatePlace";
 import { resourcePushes } from "../../plugins/reads/appExecutor";
+import { Button } from "./Button";
 import { RecordCell } from "./TaskFacts";
 
 /**
@@ -65,6 +67,16 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
         return [m.uiTaskResourceRunUnavailable({ computer: label })];
       return own.map((run) => loadRunWords(run, label));
     }) ?? [];
+  // A press for a run waiting behind others, not already first in line or on
+  // the fast path; it puts the whole task on the fast path (docs/heavy-runs.md).
+  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
+  const behind =
+    view?.computers.some((computer) =>
+      computer.load?.runs.some(
+        (run) =>
+          run.taskId === taskId && run.state === "waiting" && run.ahead > 0 && run.priority !== 0,
+      ),
+    ) ?? false;
   const sampled = view?.computers.some(
     (computer) =>
       computer.reading.status === "fresh" &&
@@ -82,6 +94,16 @@ export function TaskResourceUse({ taskId }: { taskId: string }) {
       {runs.length > 0 && (
         <RecordCell label={m.uiTaskResourceRun()} dim data-task-load="">
           {runs.join("; ")}
+          {fastPathPresses && behind && (
+            <Button
+              variant="ghost"
+              size="sm"
+              data-task-load-fast-path=""
+              onClick={() => void window.infinitary.task.fastPath(taskId, true).catch(() => {})}
+            >
+              {m.taskFastPathOn()}
+            </Button>
+          )}
         </RecordCell>
       )}
     </>

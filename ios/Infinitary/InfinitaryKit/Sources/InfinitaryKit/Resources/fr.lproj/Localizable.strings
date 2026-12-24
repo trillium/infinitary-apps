@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Jusqu’à %1$@ de données à lui";
 "cardConsentMoves" = "Déplace";
 "cardConsentMovesDetail" = "Vos tâches, chacune seulement quand vous cliquez ou appuyez sur une touche dans le panneau. Il ne peut jamais fusionner ni abandonner.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Peut mettre en file, démarrer et écarter vos tâches quand vous cliquez";
 "cardConsentMovesValue" = "Vos tâches, quand vous cliquez : mettre en file, démarrer et écarter";
 "cardConsentNothingOfYours" = "Rien de vos données";

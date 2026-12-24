@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Do %1$@ własnych danych";
 "cardConsentMoves" = "Obsługuje";
 "cardConsentMovesDetail" = "Twoje zadania, każde tylko wtedy, gdy klikniesz lub naciśniesz w nim klawisz. Nigdy nie może scalać ani odrzucać.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Może dodawać twoje zadania do kolejki, uruchamiać je i porzucać, gdy klikniesz";
 "cardConsentMovesValue" = "Twoje zadania, gdy klikniesz: dodanie do kolejki, uruchomienie i porzucenie";
 "cardConsentNothingOfYours" = "Nic twojego";

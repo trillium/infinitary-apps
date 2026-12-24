@@ -972,6 +972,7 @@
     <string name="cardConsentKeepsUpTo">最大 %1$s の独自データ</string>
     <string name="cardConsentMoves">操作</string>
     <string name="cardConsentMovesDetail">タスクは、パネル内でクリックかキーを押したときだけ1件ずつ扱います。マージや破棄は決してできません。</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">クリックしたときにタスクをキューに入れ、開始し、取りやめにできます</string>
     <string name="cardConsentMovesValue">クリックしたときのタスク: キューに入れる、開始、取りやめ</string>
     <string name="cardConsentNothingOfYours">あなたのデータはなし</string>

@@ -886,6 +886,7 @@ public enum PhoneMessages {
     public static func `cardConsentKeepsUpTo`(`size`: String) -> String { PhoneWords.format("cardConsentKeepsUpTo", [`size`]) }
     public static func `cardConsentMoves`() -> String { PhoneWords.format("cardConsentMoves", []) }
     public static func `cardConsentMovesDetail`() -> String { PhoneWords.format("cardConsentMovesDetail", []) }
+    public static func `cardConsentMovesFastPath`() -> String { PhoneWords.format("cardConsentMovesFastPath", []) }
     public static func `cardConsentMovesLine`() -> String { PhoneWords.format("cardConsentMovesLine", []) }
     public static func `cardConsentMovesValue`() -> String { PhoneWords.format("cardConsentMovesValue", []) }
     public static func `cardConsentNothingOfYours`() -> String { PhoneWords.format("cardConsentNothingOfYours", []) }
@@ -10148,6 +10149,7 @@ extension PhoneWords {
         "cardConsentKeepsUpTo": ["size"],
         "cardConsentMoves": [],
         "cardConsentMovesDetail": [],
+        "cardConsentMovesFastPath": [],
         "cardConsentMovesLine": [],
         "cardConsentMovesValue": [],
         "cardConsentNothingOfYours": [],

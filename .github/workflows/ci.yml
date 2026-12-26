@@ -1201,7 +1201,7 @@ jobs:
   # check.
   linux-secrets:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.linux-secrets != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY != 'true' && needs.journeys-list.outputs.linux-secrets != 'false' }}
     name: Branch push · Linux Secrets
     permissions:
       contents: read
@@ -1211,7 +1211,7 @@ jobs:
 
   share-page:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.share-page != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY != 'true' && needs.journeys-list.outputs.share-page != 'false' }}
     name: Branch push · Shared card page
     permissions:
       contents: read
@@ -1221,7 +1221,7 @@ jobs:
 
   docs-site:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.docs-site != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY != 'true' && needs.journeys-list.outputs.docs-site != 'false' }}
     name: Branch push · Docs site
     permissions:
       contents: read

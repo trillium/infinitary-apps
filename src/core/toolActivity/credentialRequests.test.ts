@@ -201,6 +201,7 @@ describe("a command that carries no key, on the feed", () => {
  */
 const NO_CREDENTIAL: Partial<Record<CoreInvokeChannel, string>> = {
   "inf:accounts:add": "asks for a setup token to be made; it holds none",
+  "inf:admin-step:home": "a computer's public key",
   "inf:cards:draft": "a note's place on a card",
   "inf:cards:reply": "a note's place on a card",
   "inf:connector:allowed": "a consent's name",

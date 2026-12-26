@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   APP_PANEL_CARD_TITLE_WORDS,
@@ -24,6 +26,19 @@ import { APP_PANEL_FOLDERS } from "./surfaces.ts";
  * Each panel's manifest keeps its English as its author's format; these
  * hold the manifests and the catalog's table to one another.
  */
+
+const englishOnly = new Set(
+  readFileSync(join(__dirname, "../../.capabilities/english-only/messages.txt"), "utf8").split(
+    "\n",
+  ),
+);
+
+/** Holds a word to its German, or to its English when the fork's English-only list names it (docs/i18n.md, "Translating"). */
+function expectGerman(words: () => string, english: string | undefined, what: string): void {
+  const id = Object.entries(m).find(([, message]) => message === words)?.[0];
+  if (id !== undefined && englishOnly.has(id)) expect(inLanguage("de", words), what).toBe(english);
+  else expect(inLanguage("de", words), what).not.toBe(english);
+}
 
 /** Every command the app's own panel folders name, as the window installs them. */
 const appPanelCommands: PanelCommand[] = APP_PANEL_FOLDERS.flatMap((folder) =>
@@ -90,7 +105,7 @@ describe("the app's own panels' titles", () => {
     for (const folder of APP_PANEL_FOLDERS) {
       const words = appPanelTitleWords(folder.id);
       if (!words) throw new Error(`no title words for ${folder.id}`);
-      expect(inLanguage("de", words), folder.id).not.toBe(folder.manifest.title);
+      expectGerman(words, folder.manifest.title, folder.id);
     }
     expect(inLanguage("de", () => appPanelTitleWords("activity")?.())).toBe("Aktivität");
     expect(inLanguage("ja", () => appPanelTitleWords("now")?.())).toBe("タスク");
@@ -123,7 +138,7 @@ describe("the app's own panels' header buttons and named cards", () => {
       const words = appPanelHeaderWords(button.panel, button.id);
       if (!words) throw new Error(`no words for ${button.panel}/${button.id}`);
       expect(inLanguage(SOURCE_LANGUAGE, words), `${button.panel}/${button.id}`).toBe(button.label);
-      expect(inLanguage("de", words), `${button.panel}/${button.id}`).not.toBe(button.label);
+      expectGerman(words, button.label, `${button.panel}/${button.id}`);
     }
     const named = new Set(buttons.map((button) => `${button.panel}/${button.id}`));
     expect(Object.keys(APP_PANEL_HEADER_WORDS).filter((key) => !named.has(key))).toEqual([]);
@@ -135,7 +150,7 @@ describe("the app's own panels' header buttons and named cards", () => {
       const words = appPanelCardTitleWords(card.panel, card.name);
       if (!words) throw new Error(`no words for ${card.panel}/${card.name}`);
       expect(inLanguage(SOURCE_LANGUAGE, words), `${card.panel}/${card.name}`).toBe(card.title);
-      expect(inLanguage("de", words), `${card.panel}/${card.name}`).not.toBe(card.title);
+      expectGerman(words, card.title, `${card.panel}/${card.name}`);
     }
     const named = new Set(cards.map((card) => `${card.panel}/${card.name}`));
     expect(Object.keys(APP_PANEL_CARD_TITLE_WORDS).filter((key) => !named.has(key))).toEqual([]);

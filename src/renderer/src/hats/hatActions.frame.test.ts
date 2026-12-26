@@ -24,7 +24,7 @@ vi.mock("../plugins/frames/frameFocus", () => ({
   focusFrame: () => order.push("focus"),
   giveFocusBack: () => order.push("giveBack"),
 }));
-vi.mock("./hatsState", () => ({ hatReturnFrame: () => returnFrame }));
+vi.mock("./hatsState", () => ({ hatReturnFrame: () => returnFrame, rereadHats: () => {} }));
 
 function hatInFrame(): PlacedHat {
   return {

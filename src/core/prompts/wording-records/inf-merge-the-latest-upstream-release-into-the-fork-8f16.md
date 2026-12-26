@@ -1,0 +1,2 @@
+The merge of upstream release v0.8.23-alpha.277 joins upstream's card rules (open with the ask and end with what happens next, code libraries and binary files, one split Before and After picture, motion that may start on arrival) with the fork's two passages, a box-and-wire figure written as data and a code block that names its language. Neither side's words changed in the merge.
+reviewed CARD_AUTHORING read=12776797d73a3327 lines=-

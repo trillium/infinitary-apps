@@ -1314,13 +1314,14 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     session.emit({ type: "context_compacted", turn: "goes-on" });
     await tick();
     const recovery = decodeContext(session.steers.at(-1) as string);
-    expect(recovery.delivery).toBe(DELIVERY_COMPLETE);
-    expect(recovery).toHaveProperty("repos");
+    expect(recovery.delivery).toBe(DELIVERY_COMPACT);
+    expect(recovery).toHaveProperty("project_scopes");
     await agent.converse("and one more thing");
     await tick();
     const captain = decodeContext(session.steers.at(-1) as string);
     expect(captain.delivery).toBe(DELIVERY_CHANGES);
     expect(captain).not.toHaveProperty("repos");
+    expect(captain).not.toHaveProperty("project_scopes");
     expect(captain).not.toHaveProperty("crew");
     session.readSteers();
     session.emitTurnEnd("Read it back.");
@@ -1329,6 +1330,7 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const next = await turn(fixture, "anything new?");
     expect(next.delivery).toBe(DELIVERY_CHANGES);
     expect(next).not.toHaveProperty("repos");
+    expect(next).not.toHaveProperty("project_scopes");
   });
 
   // FORK-1208: a complete context the session refused never reaches the
@@ -1349,12 +1351,12 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     };
     session.emit({ type: "context_compacted", turn: "goes-on" });
     await tick();
-    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPLETE);
+    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPACT);
     await agent.converse("and one more thing");
     await tick();
     const captain = decodeContext(session.steers.at(-1) as string);
-    expect(captain.delivery).toBe(DELIVERY_COMPLETE);
-    expect(captain).toHaveProperty("repos");
+    expect(captain.delivery).toBe(DELIVERY_COMPACT);
+    expect(captain).toHaveProperty("project_scopes");
     expect(captain.crew.map((row) => row.task_id)).toEqual(["t1"]);
   });
 
@@ -1378,13 +1380,13 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     };
     await agent.converse("first thought");
     await tick();
-    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPLETE);
+    expect(decodeContext(refused[0] as string).delivery).toBe(DELIVERY_COMPACT);
     session.steer = steer;
     await agent.converse("second thought");
     await tick();
     const captain = decodeContext(session.steers.at(-1) as string);
-    expect(captain.delivery).toBe(DELIVERY_COMPLETE);
-    expect(captain).toHaveProperty("repos");
+    expect(captain.delivery).toBe(DELIVERY_COMPACT);
+    expect(captain).toHaveProperty("project_scopes");
   });
 
   // FORK-1208: Claude Code runs a turn of its own after a background command
@@ -1400,16 +1402,17 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const idle = session.isStreaming;
     session.isStreaming = () => true;
     session.emit({ type: "continuation_started" });
-    session.emit({ type: "context_compacted", turn: "goes-on" });
+    // A fold after the continuation's last request steers nothing; the captain's message is complete.
+    session.emit({ type: "context_compacted" });
     session.holdSteers();
     await agent.converse("while it works");
     await tick();
-    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_COMPLETE);
+    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_COMPACT);
     session.isStreaming = idle;
     session.emit({ type: "continuation_ended" });
     const next = await turn(fixture, "anything new?");
-    expect(next.delivery).toBe(DELIVERY_COMPLETE);
-    expect(next).toHaveProperty("repos");
+    expect(next.delivery).toBe(DELIVERY_COMPACT);
+    expect(next).toHaveProperty("project_scopes");
   });
 
   // A fold after the turn's last request, its input read, is the turn's

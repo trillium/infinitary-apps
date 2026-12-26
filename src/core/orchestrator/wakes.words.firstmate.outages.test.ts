@@ -328,7 +328,7 @@ const CASES: WordsCases<FirstmateOutageWakeKind> = {
         },
       },
       words:
-        '[fm-op] hy4-flash-free has spent its free limit on OpenCode free models, so the crewmates on that model are paused while its other models serve: task 479823ee "Restructure the wakes file". Their guidance is kept, and nothing is sent to hy4-flash-free until that limit resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own: to go on sooner, spawn a follow-up on another model.',
+        "[fm-op] hy4-flash-free has spent its free limit on OpenCode free models, so the crewmates on that model are paused while its other models serve: task 479823ee \"Restructure the wakes file\". Their guidance is kept, and nothing is sent to hy4-flash-free until that limit resets at Thu, Nov 5, 12:32 PM PST; you will hear when it answers again. Nothing moves a crewmate to another model on its own; that is yours to weigh, task by task, and the goal is that its work goes on. When the wait is long for that work and a model is named for it, update_task its key unstick move carries it on in place, at its level, with its branch, working copy and record. When the reset is near, waiting can cost less than a change of model, which may start its conversation over. The captain's own choices come first: a standing direction to wait, or their Wait on the card for this allowance, already answers for the task, so it waits and you do not ask them again. Ask them first when a direction says to ask, or when the wait is long and they named the task's model. A task with no model named here waits for the reset.",
     },
     {
       // #982: an Antigravity model group's own weekly limit, spent.

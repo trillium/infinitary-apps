@@ -12,7 +12,7 @@
   - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--text "<Substring over title and goal>"] [--limit <1-100 list rows (default 30) or history entries>]`
   - `infinitary-task-axi conversation --since "<since>"`
   - `infinitary-task-axi sql --query "<query>"`
-- `infinitary-card-axi`: Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.
+- `infinitary-card-axi`: Show, close and gather cards, reply in card threads, and revise required actions.
   - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json|@file>] [--asking]`
     A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.
     A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.
@@ -25,7 +25,7 @@
   - `infinitary-change-axi open --title "<The pull request's title>" --presentation <The revision infinitary-change-axi prepare returned.>`
   - `infinitary-change-axi check [--diagnosis <{headSha: string; check: string; classification: 'own-regression'|'baseline-blocked'|'suspected-flake'|'unknown'; evidence: string; dependencyTask?: string; changedTest?: boolean}>]`
   - `infinitary-change-axi merge-card --id "<The merge card's stable kebab-case id, such as merge-footer-fix.>"`
-- `infinitary-forge-axi`: Read and write where your project lives, read CI runs and logs, and download artifacts.
+- `infinitary-forge-axi`: Read and write where your project lives, and read its CI runs, logs and artifacts.
   - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`
   - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request's JSON text>"] [--allowance "<allowance>"]`
   - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`
@@ -55,7 +55,7 @@
   - `infinitary-task-axi tasks --key "<One task by key or id>" [--field "<field>"] [--text "<Substring over title and goal>"] [--limit <1-100 list rows (default 30) or history entries>]`
   - `infinitary-task-axi conversation --since "<since>"`
   - `infinitary-task-axi sql --query "<query>"`
-- `infinitary-card-axi`: Show cards to the captain, close your own cards, gather cards onto one page, reply in card threads, and revise required actions.
+- `infinitary-card-axi`: Show, close and gather cards, reply in card threads, and revise required actions.
   - `infinitary-card-axi emit --title "<Short sentence-case title>" --id "<Stable kebab-case id>" --body-file "<body_file>" [--actions <json>] [--asking]`
     A decision gives 2 or 3 actions and marks exactly one default, the step you would take; every action closes the card, and changes come by reply, never a revise button.
     A hand-off is a decision naming site and why, with exactly one action whose effect is { kind: "open", target: "browser" }, labeled as their step such as Open browser and sign in, beside one such as Leave waiting.
@@ -68,7 +68,7 @@
   - `infinitary-change-axi open --title "<The pull request's title>" --presentation <The revision infinitary-change-axi prepare returned.>`
   - `infinitary-change-axi check [--diagnosis-json <{headSha: string; check: string; classification: 'own-regression'|'baseline-blocked'|'suspected-flake'|'unknown'; evidence: string; dependencyTask?: string; changedTest?: boolean}>]`
   - `infinitary-change-axi merge-card --id "<The merge card's stable kebab-case id, such as merge-footer-fix.>"`
-- `infinitary-forge-axi`: Read and write where your project lives, read CI runs and logs, and download artifacts.
+- `infinitary-forge-axi`: Read and write where your project lives, and read its CI runs, logs and artifacts.
   - `infinitary-forge-axi read --path "<path>" --fields "<fields>" --fields "<fields>"`
   - `infinitary-forge-axi write --method <POST|PATCH|PUT|DELETE> --path "<path>" [--body "<The request's JSON text>"] [--allowance "<allowance>"]`
   - `infinitary-forge-axi workflow --run-id <runId> [--job-id <Job whose log to read; omit for a short run read.>] [--save] [--limit <Log lines per page: 1 to 500, default 200>]`

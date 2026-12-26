@@ -1157,6 +1157,7 @@ describe("INF-3379's recorded phone requests", () => {
       "project-filter-cards",
       "tasks-rest",
       "scene-drift",
+      "screens", // The fork's connector screens part, which INF-1109's paths do not reach.
       "body-field",
       "card-questions",
       "panels-files",

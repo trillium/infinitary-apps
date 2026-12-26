@@ -157,6 +157,7 @@ describe("a change to the Settings words bundle", () => {
       "push",
       "widget",
       "shortcuts",
+      "talk-tasks",
       "cards-swipe",
       "panels",
       "languages",

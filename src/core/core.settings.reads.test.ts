@@ -171,6 +171,7 @@ describe("what the first mate and panels read of Settings, driven through the co
       "captainAllowed",
       "current",
       "firstmateAllowed",
+      "line",
       "valueSchema",
     ]);
     expect(one).toMatchObject(

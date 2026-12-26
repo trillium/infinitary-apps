@@ -1,17 +1,12 @@
-import {
-  copyFileSync,
-  cpSync,
-  existsSync,
-  lstatSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-} from "node:fs";
+import { copyFileSync, cpSync, existsSync } from "node:fs";
 import { rm } from "node:fs/promises";
-import { basename, dirname, isAbsolute, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
+import { kindAt, walk } from "../files/noFollow";
 import { git } from "../workspace/git";
+import { gitPath } from "../workspace/linkFiles";
 import { OPERATION_UNDER_WAY } from "../workspace/operationUnderWay";
 import { packWork, unpackWork } from "../workspace/workMove";
+import { worktreeAdmin } from "../workspace/worktreeLink";
 import type { HandOverJournal } from "./handOverJournal";
 import { carryNamed } from "./handOverObjects";
 
@@ -27,19 +22,6 @@ import { carryNamed } from "./handOverObjects";
 
 /** How a copy was handed over: re-linked in place, packed and unpacked anew, or left on the service's clone. */
 export type CopyHandOver = "linked" | "unpacked" | "clone";
-
-/** The worktree's own folder in the repository it belongs to, from its `.git` file; null for anything else. */
-export function worktreeAdmin(copy: string): string | null {
-  const file = join(copy, ".git");
-  try {
-    if (!statSync(file).isFile()) return null;
-    const line = /^gitdir: (.+)$/m.exec(readFileSync(file, "utf8"))?.[1]?.trim();
-    if (!line) return null;
-    return isAbsolute(line) ? line : resolve(copy, line);
-  } catch {
-    return null;
-  }
-}
 
 type Reading = { head: string; branch: string; indexTree: string; workTree: string };
 
@@ -198,7 +180,7 @@ async function relink(
   before: Reading,
   journal: HandOverJournal,
 ): Promise<void> {
-  const admin = worktreeAdmin(copy);
+  const admin = await worktreeAdmin(copy);
   if (!admin || !existsSync(admin)) throw new Error("it is not a worktree of a clone here");
   if (OPERATION_UNDER_WAY.some((name) => existsSync(join(admin, name))))
     throw new Error("it is in the middle of a merge, rebase or similar");
@@ -219,9 +201,9 @@ async function relink(
     recursive: true,
     filter: (from) => !["gitdir", "commondir", "locked"].includes(basename(from)) || from === admin,
   });
-  journal.write(join(own, "gitdir"), `${join(copy, ".git")}\n`);
+  journal.write(join(own, "gitdir"), `${gitPath(join(copy, ".git"))}\n`);
   journal.write(join(own, "commondir"), "../..\n");
-  journal.write(join(copy, ".git"), `gitdir: ${own}\n`);
+  journal.write(join(copy, ".git"), `gitdir: ${gitPath(own)}\n`);
   const after = await readCopy(copy);
   if (!same(before, after)) throw new Error("it did not read the same after the re-link");
 }
@@ -320,35 +302,29 @@ export const TASK_FOLDERS = [
  * Brings a task's folders on the service into the first mate's own for it.
  * A file only one side holds lands where it is; where both hold one, the
  * service's, where the conversation ran, takes the place and the first
- * mate's copy goes aside under `aside`. Nothing is written over.
+ * mate's copy goes aside under `aside`. Nothing is written over. The walk
+ * never follows a link (`walk`): a staged skill is a link (a junction on
+ * Windows) into a working copy or a person's own skill folder, so a link
+ * moves as a link and only two real folders are walked.
  */
-export function bringTaskFolders(
+export async function bringTaskFolders(
   from: string,
   to: string,
   aside: string,
   journal: HandOverJournal,
-): void {
-  for (const folder of TASK_FOLDERS)
-    bringEntry(join(from, folder), join(to, folder), join(aside, folder), journal);
-}
-
-// Read with lstat, never stat: a staged skill is a link (a junction on
-// Windows) into a working copy or a person's own skill folder, and a walk
-// through it would rename that folder's files into the first mate's task folder.
-// A link moves as a link, and only two real folders are walked.
-function bringEntry(from: string, to: string, aside: string, journal: HandOverJournal): void {
-  const fromEntry = lstatSync(from, { throwIfNoEntry: false });
-  if (!fromEntry) return;
-  const toEntry = lstatSync(to, { throwIfNoEntry: false });
-  if (!toEntry) {
-    journal.rename(from, to);
-    return;
-  }
-  if (fromEntry.isDirectory() && toEntry.isDirectory()) {
-    for (const name of readdirSync(from))
-      bringEntry(join(from, name), join(to, name), join(aside, name), journal);
-    return;
-  }
-  journal.rename(to, aside);
-  journal.rename(from, to);
+): Promise<void> {
+  const folders = new Set<string>(TASK_FOLDERS);
+  await walk(from, async (entry) => {
+    if (!folders.has(entry.name.split("/")[0] as string)) return false;
+    const at = join(to, ...entry.name.split("/"));
+    const there = await kindAt(at);
+    if (there === undefined) {
+      journal.rename(join(from, ...entry.name.split("/")), at);
+      return false;
+    }
+    if (entry.kind === "folder" && there === "folder") return true;
+    journal.rename(at, join(aside, ...entry.name.split("/")));
+    journal.rename(join(from, ...entry.name.split("/")), at);
+    return false;
+  });
 }

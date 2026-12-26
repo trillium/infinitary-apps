@@ -87,7 +87,7 @@ describe("the card search's pages", () => {
     raise("grants-last", 20, 21, { title: "grants, last pass" });
     let reads = 0;
     const oneAtATime = {
-      cards: async (input: Parameters<typeof selectEndedCards>[1]) => {
+      endedCards: async (input: Parameters<typeof selectEndedCards>[1]) => {
         reads += 1;
         let clock = 0;
         return selectEndedCards(db, input, () => {
@@ -107,7 +107,7 @@ describe("the card search's pages", () => {
   it("list a card that ends while the history is read once, as ended", async () => {
     raise("leaving", 5);
     const during = {
-      cards: async (input: Parameters<typeof selectEndedCards>[1]) => {
+      endedCards: async (input: Parameters<typeof selectEndedCards>[1]) => {
         if (store.listOpen().length > 0) store.resolve("leaving", "close");
         return selectEndedCards(db, input);
       },

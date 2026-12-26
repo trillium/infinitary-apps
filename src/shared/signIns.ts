@@ -7,6 +7,7 @@ import {
 } from "./accounts";
 import { useOnSchema } from "./accountUseOn";
 import { allowanceReaderCheckSchema, allowanceReaderCommandSchema } from "./allowanceReader";
+import { missingClientsSchema, setupClient } from "./clientSetup";
 import { crewSpeedSchema } from "./crewSpeed";
 import {
   customApiAddressSchema,
@@ -40,6 +41,7 @@ import {
   forgeSignInStateSchema,
 } from "./forges";
 import * as m from "./i18n/messages.generated.ts";
+import { modelCheckSchema } from "./modelCheck";
 import { listedIds } from "./modelListing";
 import { reasoningCapabilitiesSchema } from "./modelSlots";
 import { authNoticeSchema, authPromptSchema, providerViewSchema } from "./providers";
@@ -119,6 +121,8 @@ export const computerForgesSchema = z.object({
       state: forgeSignInStateSchema,
       commitIdentity: connectionIdentityViewSchema.optional(),
       identityRevision: z.string().length(64).optional(),
+      /** The account's private commit address there (`forge-account-address`). */
+      accountAddress: commitIdentitySchema.optional(),
       /** When the sign-in was made there. */
       since: z.number().int().nonnegative(),
       /** Made through that computer's own GitHub CLI, which it asks for each sign-in. */
@@ -169,6 +173,12 @@ export const computerServedModelSchema = z.object({
    */
   servedSpeed: crewSpeedSchema.optional(),
   servedSpeedAt: z.number().int().nonnegative().optional(),
+  /**
+   * Until when the account's own list, as that computer read it, names
+   * OpenAI's Persistent reasoning level for the model (docs/model-lists.md,
+   * "Persistent"). An older computer sends none, so none is offered there.
+   */
+  persistentUntil: z.number().int().nonnegative().optional(),
   reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
   provider: z.string().min(1).max(256),
   id: z.string().min(1).max(256),
@@ -337,6 +347,16 @@ export type SetupTokenMint = z.infer<typeof setupTokenMintSchema>;
 
 /** The orders a home asks a computer that runs work about its sign-ins. */
 export const signInOrders = {
+  "inf:sign-ins:missing-clients": {
+    effect: "read",
+    request: z.tuple([]),
+    response: missingClientsSchema,
+  },
+  "inf:sign-ins:install-client": {
+    effect: "change",
+    request: z.tuple([setupClient]),
+    response: z.boolean(),
+  },
   "inf:sign-ins:list": {
     effect: "read",
     request: z.tuple([]),
@@ -598,6 +618,19 @@ export const signInOrders = {
     request: z.tuple([z.object({ command: allowanceReaderCommandSchema })]),
     response: allowanceReaderCheckSchema,
   },
+  /**
+   * Check for new models on one of that computer's own accounts
+   * (docs/model-lists.md, "Checking one account now"): it reads that
+   * account's model list there now, with no model turn, and answers how the
+   * read ended and what it found, from the contract change
+   * `model-check-on-computers`. That computer keeps no Models board, so the
+   * home adds the models its board marks new.
+   */
+  "inf:sign-ins:model-check": {
+    effect: "change",
+    request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
+    response: modelCheckSchema,
+  },
   /** Extends a limited account’s list on its own computer (`project-setup-account-choices`). */
   "inf:sign-ins:allow-new-project": {
     effect: "change",
@@ -821,6 +854,12 @@ export const deviceSignInsSchema = z.object({
    * item stays dim.
    */
   autoSavedResets: z.boolean().optional(),
+  /**
+   * It checks its own accounts for new models on the home's order (the
+   * contract change `model-check-on-computers`). Absent means it does not,
+   * so the item stays dim.
+   */
+  modelCheck: z.boolean().optional(),
   /**
    * It takes Use on for its own accounts (the contract change
    * `account-use-on`). Absent means it does not, so the item stays dim.

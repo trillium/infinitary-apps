@@ -20,7 +20,8 @@ The exception is allowance (INF-9161, the captain's near-floor answer): while a 
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
-The same rule serves this Mac's pool, a computer's own pool, a reopen's route and the repair assessment.
+A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
+The same rule serves this Mac's pool, a computer's own pool, a reopen's route, an account switch that routes again, the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu, `TaskMoves.switchOptions`): the sign-in card's Move, `update_task unstick move`, a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose, so a review moved off its own provider lands on its builder's only by this rule's exception; a switch to a named model keeps rule R0, as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
@@ -253,6 +254,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the captain named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
+  Persistent, OpenAI's level above Max, opens at Max and goes as Persistent per request (`docs/model-lists.md`, "Persistent"); Quick care steps a Settings Persistent down to Max, and a Persistent the captain named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.
@@ -273,6 +275,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 - Serveability (`docs/quota.md` "The cut-off on the account"): an account withheld by a fact beside its credential - no client to run it, or a standing `refused` / `signed_out` cut-off - leaves the routing pool (`AccountVault.availableModelsByAccount`), is never the flagship, and is skipped by account selection with `withheld (<reason>)` in the spawn's `account` row, which also names a withheld account of another provider that routing never reached.
   One predicate, `servesModels`, answers for every reader.
   A spent allowance is not withheld: its pushed `rejected` reading is a zero window until the reset, read like any other headroom.
+  A refusal holds this Mac's account at once while the reading that shows it lands only with the next allowance request,
+  so the home's router lays each held account at no room over its reading (`layHeld`,
+  the rule a computer's pool uses,
+  `heldReadings` in `src/core/routing/computerPool.ts`),
+  and a start or a move right after a refusal passes over it.
   A task served from a weaker slot than it asked for says so in the feed (`downgradeLine` in `src/core/orchestrator/starts.ts`), and the line names the cause from typed facts.
   `Router.preview` reruns the same ladder with the withheld accounts' models back in the pool (`AccountVault.withheldModels` here, a computer's pool's own `withheld` list there), each with a catalog row of its own when its account read none; when that run serves the slot asked for from one of them, the route carries its provider and the account's reason (`RouteResult.withheld`, also a line in the routing reasons), and on a computer that runs work the computer's name.
   The line then says that provider's models in the slot are paused until you sign in again, while it refuses your sign-in, or because it cannot run on this computer.

@@ -128,8 +128,10 @@ describe("an unsafe data reader's command tool", () => {
         .filter((verb) => !READER_HOLDS.includes(verb.tool))
         .map((verb) => `${def.command} ${verb.verb} --text 'x' --id 'x' --name 'x'`),
     );
-    // Upstream's fifteen and the fork's `card gather` (.capabilities/agents-gather-cards-one-page.md).
-    expect(others).toHaveLength(16);
+    // Every bridged verb outside the reader's holds, the record query (sql) and the fork's
+    // `card gather` (.capabilities/agents-gather-cards-one-page.md) among them.
+    expect(others).toHaveLength(18);
+    expect(others.some((line) => line.startsWith("infinitary-task-axi sql "))).toBe(true);
     for (const line of others) {
       const answer = await run(tool, line);
       expect(calls, `${line}: ${answer}`).toEqual([]);

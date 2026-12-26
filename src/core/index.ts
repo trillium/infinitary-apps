@@ -30,9 +30,11 @@ import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
 import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
+import { foldLogOffThread } from "./storage/logFold";
 import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { startToolActivity } from "./toolActivity/toolActivity";
+import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
 import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
@@ -90,6 +92,7 @@ export type CoreOptions = {
    * one already stopping throws, so the core starts nothing.
    */
   accepted?: () => void;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
   /**
    * This computer's own work service a move put beside the first mate
    * (docs/devices.md, "Work a move left beside the first mate"): stopped and
@@ -128,8 +131,9 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   // the records and the crew, and only this computer's window, opened
   // beside it in another program, touches the desktop (docs/run.md, "The
   // window opened beside it"). So its own Dock call does nothing, it posts
-  // no notification, and a page's file picker, a Secrets recovery's pickers
-  // and a panel's picture are the window's to take.
+  // no notification, and a page's file picker, a Secrets recovery's pickers,
+  // a panel's picture and, on Linux, Copy value's write are the window's to take,
+  // and on a Windows PC the window owns the prompt that confirms the person.
   const ownWindow = options.startedByCommand
     ? new OwnWindow((asked) => events.emit("inf:own-window:ask", asked))
     : undefined;
@@ -152,12 +156,25 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
               }
             : {}),
           // This program draws no panel: the window beside it photographs its own.
-          capture: { capturePanel: (input) => ownWindow.capturePanel(input) },
-          ...(given.secrets?.recovery?.atPaths
+          capture: { capturePanel: (input, signal) => ownWindow.capturePanel(input, signal) },
+          ...(given.secrets
             ? {
                 secrets: {
                   ...given.secrets,
-                  recovery: besideRecovery(ownWindow, given.secrets.recovery.atPaths),
+                  ...(given.secrets.recovery?.atPaths
+                    ? { recovery: besideRecovery(ownWindow, given.secrets.recovery.atPaths) }
+                    : {}),
+                  ...(given.secrets.authentication
+                    ? { authentication: ownWindow.confirmation(given.secrets.authentication) }
+                    : {}),
+                  ...(given.secrets.clipboard
+                    ? {
+                        clipboard: ownWindow.secretClipboard(
+                          given.secrets.clipboard,
+                          given.app.platform,
+                        ),
+                      }
+                    : {}),
                 },
               }
             : {}),
@@ -201,6 +218,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     ...(options.policy ? { policy: options.policy } : {}),
     ...(options.computerLanguage ? { computerLanguage: options.computerLanguage } : {}),
     ...(paused ? { paused } : {}),
+    ...(options.progress ? { progress: options.progress } : {}),
     ...(options.accepted ? { accepted: options.accepted } : {}),
   }).catch((caught: unknown) => {
     letCleanupsRun();
@@ -322,6 +340,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   else if (!ownWindow) recordStartAtLogin(services.paths.userData, host.presence.getStartAtLogin());
   services.projectSetups.bindDispatch(dispatch);
   services.projectChanges.bindDispatch(dispatch);
+  services.settingPress.bindDispatch(dispatch, () => standbys !== undefined && !remoteOff());
   // Each project's address is read against git in the background, so a
   // folder or a git that does not answer never keeps the door shut: a run
   // opens its door only once this returns (INF-4622).
@@ -354,6 +373,10 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         if (!savedWork.signal.aborted) console.warn("[workspace] saved work was not read:", caught);
       })
       .finally(letCleanupsRun);
+  const stopLogFold = foldLogOffThread(services.recordDatabase, {
+    repeat: restClock.every,
+    log: (line) => console.warn(line),
+  });
   // Build any new or changed optional query indexes after the core starts
   // running so first starts after updates never stall database open (INF-9443, INF-9464).
   const cancelDeferredIndexes = paused
@@ -385,6 +408,8 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.runNote.end();
       cancelDeferredIndexes();
       stopCacheRest();
+      const logFolded = stopLogFold();
+      const startReads = services.stopStartReads();
       savedWork.abort();
       letCleanupsRun();
       // The health log dates the quit and the sign-in on file first, so a
@@ -399,6 +424,7 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.corrections?.stop();
       services.tagging?.stop();
       services.stopWorkPresentation();
+      services.stopAsks();
       services.scheduler.stop();
       // An attach still in flight would make the first mate's folders after the quit.
       const firstmate = services.firstmate.dispose();
@@ -414,18 +440,21 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.taskProtocol.dispose();
       services.quota.stop();
       const usageSent = services.stopLivenessSweep();
-      services.personal.dispose();
+      const panels = withinQuit(services.personal.dispose());
       // The query process holds a read snapshot while it runs: stop it.
       services.sql.dispose();
+      services.agentSqlService.dispose();
       const records = services.recordReader.dispose();
       stopSendingCustom();
       services.deviceSignIns.dispose();
       services.automaticPlacement.dispose();
       services.loadLine.dispose();
+      const lineJournal = services.loadLine.journalLog.written();
       services.stopCrewWatch();
       services.computerLoads.dispose();
       services.computerResourceFeed.dispose();
       services.computerResources.dispose();
+      services.computers.dispose();
       services.devices.dispose();
       services.nearbyMacs.dispose();
       services.homeAnnouncement.dispose();
@@ -447,8 +476,14 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
         records,
         catalog,
         usageSent,
+        logFolded,
+        startReads,
+        panels,
+        lineJournal,
         freezeStopped,
-      ]).then(() => services.stopGitRoute());
+      ])
+        .then(() => services.placed.answersWritten())
+        .then(() => services.stopGitRoute());
     },
   };
 }

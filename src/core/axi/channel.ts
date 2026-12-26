@@ -46,10 +46,12 @@ import {
   refusedWords,
   SECRET_ASK_WORDS,
   SECRET_BRING_WORDS,
+  SECRET_GIVE_COMMAND_WORDS,
   SECRETS_CHECK_WORDS,
   SECRETS_ELSEWHERE_HELP,
   SECRETS_STATUS_WORDS,
 } from "../secrets/commandWords";
+import type { SecretGiveRequest } from "../secrets/give";
 import {
   type InjectAnswer,
   type Injection,
@@ -407,6 +409,27 @@ function stoppedOutcome(command: { tool: string; argv: string[] }): Outcome {
 function receiptAnswer(receipt: InjectAnswer): SecretsAnswer {
   const help = receiptWords(receipt);
   return { receipt, ...(help ? { help } : {}) };
+}
+
+/**
+ * A refused use's --id answers its refusal again and asks no one (#505). The
+ * same run's check, from the same folder, says whether a new --id would raise
+ * the captain's card; only then do the words say so, since under a saved
+ * Never, an allow or a failed check a new --id raises none.
+ */
+async function refusalAnswer(
+  secrets: SecretsCommand,
+  receipt: InjectAnswer,
+  message: AxiCallMessage,
+  cwd: string,
+): Promise<SecretsAnswer> {
+  const { argv, env } = message.input as Injection;
+  // A check that cannot answer leaves the receipt as it is, without words,
+  // rather than the bare unavailable a thrown error would answer.
+  const check = await secrets.check({ argv, env, ...(cwd ? { cwd } : {}) }).catch(() => undefined);
+  return check && "decision" in check && check.decision === "ask"
+    ? { receipt, help: SECRETS_CHECK_WORDS.refused }
+    : receiptAnswer(receipt);
 }
 
 function failed(message: string, code: string, exitCode = 1): Outcome {
@@ -1417,6 +1440,7 @@ export class AxiChannel {
             ...(message.input as Injection),
             ...(cwd ? { cwd } : {}),
           });
+          if (receipt.state === "denied") return refusalAnswer(secrets, receipt, message, cwd);
           if (receipt.state !== "unavailable") return receiptAnswer(receipt);
           const storage = await secrets.storage?.();
           if (storage && storage.state !== "open") return { receipt, ...storedAnswer(storage) };
@@ -1446,11 +1470,24 @@ export class AxiChannel {
               : {}),
           };
         }
+        case "secrets.give": {
+          if (!secrets.give) return { unavailable: true, help: SECRET_GIVE_COMMAND_WORDS.notHere };
+          const answer = await secrets.give(message.input as SecretGiveRequest);
+          if (answer.state === "unavailable") {
+            const { help, ...give } = answer;
+            return { give, help };
+          }
+          return answer.state === "waiting"
+            ? { give: answer, help: SECRET_GIVE_COMMAND_WORDS.waiting }
+            : { give: answer };
+        }
         case "secrets.status": {
           const id = (message.input as { request: string }).request;
           // A bring answers by the id it was asked with: its state and each outcome, never a value.
           const bring = await secrets.bringStatus?.(id);
           if (bring) return { bring };
+          const give = await secrets.giveStatus?.(id);
+          if (give) return { give };
           const receipt = await secrets.status(id);
           if (receipt) return receiptAnswer(receipt);
           // An ask answers by the id it was asked with: waiting, or how it ended, never a value.
@@ -1491,6 +1528,8 @@ export class AxiChannel {
             return { ask: { ask: request, state: "withdrawn" } };
           if (await secrets.cancelBring?.(request))
             return { bring: { bring: request, state: "withdrawn" } };
+          if (await secrets.cancelGive?.(request))
+            return { give: { give: request, state: "withdrawn" } };
           const receipt = await secrets.cancel(request);
           return receipt ? { receipt } : { unavailable: true };
         }

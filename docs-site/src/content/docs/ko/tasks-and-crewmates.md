@@ -1,39 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "defd451ae580806b"
-  "#the-mark-beside-each-task":
-    "ebf508fa38b04a21"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "9be64c333b17ce3a"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "033c3ab27c1f5bdc"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "da013bd4e54bb297"
-  "#change-a-tasks-reasoning":
-    "44d42d6aff6b7ee9"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
-  "#closing-a-task":
-    "ca2df79640bb1c66"
 title: 작업과 선원
 description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진행되는지, 어디서 지켜보는지, 그리고 작업을 하는 선원에게 지시하는 방법이에요.
 ---
@@ -117,6 +82,8 @@ description: 작업이 무엇인지, 백로그에서 완료까지 어떻게 진�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="작업 보드: 프로젝트의 태그 줄, 맨 위에 선장님을 기다리는 작업 하나, 그 아래에 백로그, 대기 중, 작업 중 열." width="876" height="493" />
 
 보드의 보기에서는 백로그 전체, 완료 · 7일, 이번 주에 중단된 작업도 볼 수 있어요.
+**내 요청**에는 보드에서 작업을 시작한 내 메시지가 최신순으로 나오고, 각 메시지가 시작한 작업도 함께 보여요.
+병합된 작업은 앱에 이미 반영됐는지 알려 주고, 끝난 작업은 열어 볼 수 있는 한 줄로 접혀요.
 **작업 찾기**에 키나 제목을 입력하면, 오래전에 끝난 작업을 포함해 모든 줄이 좁혀져요.
 프로젝트에 태그가 있으면 보드에 태그 줄이 보이고, 태그 하나를 누르면 보드가 그 태그가 붙은 작업으로 좁혀져요. [태그](#tags)를 보세요.
 

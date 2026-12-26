@@ -360,6 +360,9 @@ beforeEach(() => {
   // Codex's own callback page would listen on this Mac; a pasted code is the path under test.
   vi.stubEnv("PI_OAUTH_CALLBACK_HOST", "203.0.113.1");
   vi.stubEnv("PI_OFFLINE", "1");
+  // A computer started on its own clock asks the served starter list at
+  // once; an unused port, as every journey's, keeps it off the real feed.
+  vi.stubEnv("INFINITARY_STARTERS_URL", "http://127.0.0.1:9/infinitary-starters.json");
   // GitHub at its own address, which the stand-in answers.
   vi.stubEnv("INFINITARY_GITHUB_OAUTH_URL", "");
   vi.stubEnv("INFINITARY_GITHUB_API_URL", "");
@@ -415,6 +418,8 @@ export async function joined(
       /** Finds the stand-in client; a test holds it to cancel while the client is being found. */
       claude?: MintDeps["claude"];
     };
+    /** Starts that computer's own clock (`ComputerAccountsOptions.clock`); off by default, so tests drive its readings. */
+    clock?: boolean;
   } = {},
 ) {
   const homeDir = scratchDir("infinitary-signins-home-");
@@ -588,7 +593,7 @@ export async function joined(
                 }
               : {}),
             http: allowance.http,
-            clock: false,
+            clock: options.clock ?? false,
             claudeList: {
               read: async () => {
                 claude.listReads += 1;

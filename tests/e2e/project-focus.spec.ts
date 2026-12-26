@@ -29,7 +29,7 @@ import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { heroShot, regionShot } from "./pictures";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
-import { latestServedTurn, servedContext } from "./providerRequest";
+import { latestContext, latestServedTurn } from "./providerRequest";
 import {
   activityFrame,
   dockFrameElement,
@@ -119,7 +119,7 @@ async function filterLineFor(
           (segment) => segment.kind === "user" && segment.body.includes(words),
         ),
       );
-    return body ? servedContext(body) : undefined;
+    return body ? latestContext(body) : undefined;
   };
   await expect.poll(asked).toBeDefined();
   return asked()?.project_filter;

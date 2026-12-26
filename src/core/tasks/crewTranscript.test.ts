@@ -27,6 +27,7 @@ import {
   CrewTranscripts,
   diffOf,
   entryNote,
+  heldTranscriptRecord,
   inputNote,
 } from "./crewTranscript";
 import { TaskProtocol } from "./taskProtocol";
@@ -253,6 +254,38 @@ describe("the Crewmate tab's transcript", () => {
     expect(kinds(lines)).toEqual(["brief", "said", "tool"]);
     expect(ofKind(lines, "tool")[0]).toMatchObject({ name: "read", target: "a.ts" });
     expect(ofKind(lines, "tool")[0]?.result?.preview).toBe("export const a = 1;");
+  });
+
+  it("gives a window a short id for a call whose gateway signed 100,000 characters into it, with its result (#1781)", () => {
+    const { dir, transcripts } = setup();
+    const signed = `call_1__thought__${"A".repeat(100_000)}`;
+    const message = (seconds: number, body: Line): Line => ({
+      type: "message",
+      id: `e${seconds}`,
+      timestamp: iso(seconds),
+      message: body,
+    });
+    writeFileSync(
+      join(dir, "2026-10-09_pi.jsonl"),
+      jsonl([
+        { type: "session", id: "pi-session", timestamp: iso(0) },
+        message(1, { role: "user", content: [{ type: "text", text: BRIEF }] }),
+        message(2, {
+          role: "assistant",
+          content: [{ type: "toolCall", id: signed, name: "read", arguments: { path: "a.ts" } }],
+        }),
+        message(3, {
+          role: "toolResult",
+          toolCallId: signed,
+          toolName: "read",
+          content: [{ type: "text", text: "export const a = 1;" }],
+          isError: false,
+        }),
+      ]),
+    );
+    const [call] = ofKind(transcripts.of(task(), [], false).lines, "tool");
+    expect(call?.id.length).toBeLessThanOrEqual(256);
+    expect(call?.result?.preview).toBe("export const a = 1;");
   });
 
   it("tells who sent each line from the record, and keeps the captain's typed line queued until the session holds it", () => {
@@ -1455,7 +1488,7 @@ describe("the Crewmate tab's transcript", () => {
     const file = join(dir, `${SESSION}.jsonl`);
     const typed = steer(1, 20, typedLine(TYPED), "crewmate-tab");
     writeFileSync(file, jsonl([claude.prompt(1, BRIEF), claude.prompt(21, typed.text)]));
-    expect(transcripts.captainSent(task(), [typed], false)).toEqual([TYPED]);
+    expect(transcripts.captainSent(task(), heldTranscriptRecord([typed]), false)).toEqual([TYPED]);
 
     // Other crewmates' transcripts, read as the action gate reads each running one's.
     for (let n = 0; n < 40; n += 1) {
@@ -1465,27 +1498,34 @@ describe("the Crewmate tab's transcript", () => {
       transcripts.of(task(`o${n}`), [], false);
     }
     const read = vi.spyOn(transcripts, "of");
-    expect(transcripts.captainSent(task(), [typed], false)).toEqual([TYPED]);
+    expect(transcripts.captainSent(task(), heldTranscriptRecord([typed]), false)).toEqual([TYPED]);
     expect(read).not.toHaveBeenCalled();
 
-    // The transcript the one read since the last look built: its captain's lines and whether each is queued.
-    const reread = () => {
-      expect(read).toHaveBeenCalledTimes(1);
-      const built = read.mock.results[0]?.value.lines ?? [];
+    // INF-17326: no read since the last look read the conversation whole. The transcript itself,
+    // read after it: its captain's lines and whether each is queued.
+    const reread = (events: TaskEvent[]) => {
+      expect(read).not.toHaveBeenCalled();
+      const { lines } = transcripts.of(task(), events, false);
       read.mockClear();
-      return ofKind(built, "sent").map(({ text, queued }) => ({ text, queued }));
+      return ofKind(lines, "sent").map(({ text, queued }) => ({ text, queued }));
     };
     // A new line the captain sent reads queued from the record alone, then sent once the session holds it.
     const menu = "Put the toggle in the menu bar as well";
     const later = steer(2, 30, typedLine(menu), "crewmate-tab");
-    expect(transcripts.captainSent(task(), [typed, later], false)).toEqual([TYPED, menu]);
-    expect(reread()).toEqual([
+    expect(transcripts.captainSent(task(), heldTranscriptRecord([typed, later]), false)).toEqual([
+      TYPED,
+      menu,
+    ]);
+    expect(reread([typed, later])).toEqual([
       { text: TYPED, queued: false },
       { text: menu, queued: true },
     ]);
     appendFileSync(file, jsonl([claude.prompt(31, later.text)]));
-    expect(transcripts.captainSent(task(), [typed, later], false)).toEqual([TYPED, menu]);
-    expect(reread()).toEqual([
+    expect(transcripts.captainSent(task(), heldTranscriptRecord([typed, later]), false)).toEqual([
+      TYPED,
+      menu,
+    ]);
+    expect(reread([typed, later])).toEqual([
       { text: TYPED, queued: false },
       { text: menu, queued: false },
     ]);

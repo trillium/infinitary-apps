@@ -242,6 +242,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
             reads: () => false,
             speeds: () => undefined,
             speedExpiresAt: () => undefined,
+            persistentUntil: () => undefined,
             servedSpeed: () => undefined,
             noteServedSpeed: () => {},
           },
@@ -261,8 +262,11 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
           emit: () => {},
         },
         firstRun: () => ({ reconcile: () => {} }),
+        // AccountStore.checkAccount's own cases are accountStore.test.ts's; no case here presses it.
+        checkModels: async () => ({ outcome: "none" }),
         now: () => 1,
         copies: {} as never,
+        folders: {} as never,
         policy: { current: () => UNMANAGED },
       },
       {
@@ -271,6 +275,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
         reachOf: () => "in-reach",
         versions: { version: () => undefined },
         copies: { copiesOn: () => ({}) as never },
+        orders: { ask: async () => ({}) },
       },
     ),
     broadcastEvent: () => {},

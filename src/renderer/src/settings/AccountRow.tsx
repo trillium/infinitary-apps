@@ -11,6 +11,7 @@ import { rowSaysMonth } from "../accounts/accountSpendWords";
 import { menuItemForUseOn, type UseOnOffer, UseOnPanel, UseOnTag } from "../accounts/UseOnPanel";
 import { UseWhenEditor, type UseWhenOffer, UseWhenTag } from "../accounts/UseWhenPanel";
 import { preferWords, ruleSummary, whyWords } from "../accounts/useWhenWords";
+import { PrivateText } from "../app/PrivateText";
 import type { RowMenuItem } from "../design";
 import { Button, Input, QuotaMicroMeter, RowMenu, StatusDot } from "../design";
 import { useOverflowTitle } from "../design/core/overflowTitle";
@@ -266,6 +267,7 @@ export function AccountRow({
   onShowModels,
   onResetSlots,
   onCheckModels,
+  checkModelsOff,
   modelCheck,
   useOn,
   onAnswerUseOn,
@@ -326,6 +328,8 @@ export function AccountRow({
    * row offers none.
    */
   onCheckModels?: () => void;
+  /** Why Check for new models is dim: its computer cannot take the check yet. */
+  checkModelsOff?: string;
   /** How this account's last Check for new models stands, told under the row. */
   modelCheck?: ModelCheckLine;
   /** Its Use on item and projects picker (docs/subscriptions-tab.md, "Use on"); absent where the row offers none. */
@@ -482,7 +486,8 @@ export function AccountRow({
         ? {
             id: "check-models",
             label: m.settingsSubscriptionsMenuCheckModels(),
-            detail: m.settingsSubscriptionsMenuCheckModelsDetail(),
+            detail: checkModelsOff ?? m.settingsSubscriptionsMenuCheckModelsDetail(),
+            ...(checkModelsOff ? { disabled: true } : {}),
             onSelect: onCheckModels,
           }
         : null,
@@ -583,7 +588,7 @@ export function AccountRow({
                 <span className="fm-subs-label">
                   <span className="fm-subs-name" data-account-name="">
                     <span className="fm-subs-prov-inline">{providerName} · </span>
-                    {account.label}
+                    <PrivateText text={account.label} />
                   </span>
                   {/* A one-at-a-time provider's account in use shows by its lit stop, in a group. */}
                   {account.pinned && !isOneActiveProvider(account.providerId) && (

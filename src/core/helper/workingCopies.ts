@@ -9,7 +9,7 @@ import {
   readSync,
 } from "node:fs";
 import { mkdir, readdir, readFile, realpath, rename, rm, writeFile } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative } from "node:path";
+import { basename, dirname, isAbsolute, join, relative } from "node:path";
 import { forgeOf, forgePlace, type KnownForgeHost } from "@shared/forge";
 import { englishOf, said } from "@shared/i18n/said";
 import { cutText } from "@shared/textCut";
@@ -26,9 +26,11 @@ import type { LANDING_REFUSED_THERE } from "@shared/workCopyOrders";
 import { z } from "zod";
 import { checkKeptFile, refuseUnkeptWork } from "../computers/copies";
 import { writePiece } from "../files/pieces";
+import type { GitEndpoint } from "../forge/gitEndpoint/gitEndpoint";
 import type { KeyOwner } from "../forge/gitEndpoint/keys";
 import { isRepository } from "../forge/gitEndpoint/openGitRoute";
 import { KeyedTurns } from "../keyedTurns";
+import type { RestingTaskFilesOptions } from "../tasks/restingTaskFiles";
 import { adoptTaskBranch } from "../workspace/adoptTaskBranch";
 import { writeArtifact } from "../workspace/artifacts";
 import { bundleRef, commitOf, sha256Of, takeBundle } from "../workspace/bundles";
@@ -46,6 +48,7 @@ import {
 } from "../workspace/git";
 import { diskFreeBytes, spaceWords } from "../workspace/landingRehearsal";
 import { clearOtherFormat, initRepository } from "../workspace/objectFormat";
+import type { ApprovedVersion } from "../workspace/stackedBase";
 import { branchOfTask, defaultTaskBranch, taskBranches } from "../workspace/taskBranches";
 import { type MovedFolders, packWork, readManifest, unpackWork } from "../workspace/workMove";
 import {
@@ -146,6 +149,12 @@ export type WorkingCopiesOptions = Pick<WorkspaceServiceOptions, "pnpm" | "pool"
   knownHosts?: () => readonly KnownForgeHost[];
   /** The free disk space where working copies go, in bytes; the disk's own reading unless named. */
   freeBytes?: (dir: string) => number;
+  /**
+   * This computer's git endpoint's list of the branches each task created
+   * through it, which a move carries both ways (`packWork`'s `created`).
+   * Absent, as with no endpoint, a move carries none.
+   */
+  gitCreated?: Pick<GitEndpoint, "createdBy" | "carryCreated">;
 };
 
 const branchNoteSchema = z.object({
@@ -169,6 +178,7 @@ export class WorkingCopies {
   private readonly bundlesDir: string;
   private readonly artifactsDir: string;
   private readonly workspace: WorkspaceService;
+  private readonly trashDir: string;
   private readonly fetchTimeoutMs: number;
   private readonly freeBytes: (dir: string) => number;
   /** One clone of a project at a time. */
@@ -177,6 +187,7 @@ export class WorkingCopies {
   private readonly chains = new KeyedTurns();
   private readonly arriving = new Map<string, Arriving>();
   private readonly signedInTo: (host: string) => boolean;
+  private readonly gitCreated: WorkingCopiesOptions["gitCreated"];
   private readonly signedInAs: (host: string, account: string) => boolean;
   /**
    * The account each origin's project uses, as the home last named it: a
@@ -198,6 +209,7 @@ export class WorkingCopies {
 
   constructor(dataDir: string, options: WorkingCopiesOptions = {}) {
     this.signedInTo = options.signedInTo ?? (() => false);
+    this.gitCreated = options.gitCreated;
     this.signedInAs = options.signedInAs ?? (() => true);
     this.knownHosts = options.knownHosts ?? (() => []);
     this.worktreesDir = worktreesDirOf(dataDir);
@@ -208,10 +220,11 @@ export class WorkingCopies {
     this.artifactsDir = join(dataDir, "artifacts");
     this.fetchTimeoutMs = options.fetchTimeoutMs ?? FETCH_TIMEOUT_MS;
     this.freeBytes = options.freeBytes ?? diskFreeBytes;
+    this.trashDir = join(dataDir, "worktree-trash");
     this.workspace = copyKeeper(
       {
         worktreesDir: this.worktreesDir,
-        worktreeTrashDir: join(dataDir, "worktree-trash"),
+        worktreeTrashDir: this.trashDir,
         worktreePoolDir: join(dataDir, "worktree-pool"),
         worktreeSeedsDir: join(dataDir, "worktree-seeds"),
         defaultWorkspaceDir: this.defaultWorkspaceDir,
@@ -338,6 +351,18 @@ export class WorkingCopies {
     return rm(join(this.branchesDir, `${checked(task)}.json`), { force: true });
   }
 
+  /** How this computer frees a resting task's files (`RestingTaskFiles`): the same owners as the home's. */
+  restingFiles(): Pick<
+    RestingTaskFilesOptions,
+    "cleanCheckout" | "trashDir" | "deleteInBackground"
+  > {
+    return {
+      cleanCheckout: (work) => this.workspace.cleanCheckout(work),
+      trashDir: this.trashDir,
+      deleteInBackground: (dir) => this.workspace.deleteInBackground(dir),
+    };
+  }
+
   dir(task: string): string {
     return join(this.worktreesDir, checked(task));
   }
@@ -397,6 +422,7 @@ export class WorkingCopies {
     base?: WorkingCopyBase,
     branch?: string,
     workingBranch?: string,
+    local?: string,
   ): Promise<PreparedCopy> {
     return this.serial(task, async () => {
       if (base?.task === task) throw new Error("A working copy must be separate from its source.");
@@ -449,15 +475,25 @@ export class WorkingCopies {
           return { dir: existing.cwd, branch: existing.branch, cloned: false };
         }
       }
+      if (local && (project || base || !seed))
+        throw new Error("A project kept on the home starts only from the commit the home sent.");
       const repo = source
         ? { dir: source.repoDir, cloned: false }
         : project
           ? await this.cloneOf(project.origin)
-          : undefined;
+          : local && seed
+            ? { dir: await this.localProject(local, seed), cloned: false }
+            : undefined;
       if (repo) await this.forgetSavedNames(repo.dir);
-      // Ordinary projectless work starts from the home's seeded workspace.
+      // Ordinary projectless work starts from the home's seeded workspace,
+      // and a project the home keeps on itself from the commit it sent.
       // A review instead uses its builder's local repository and exact commit.
-      const startAt = !base && !project && seed ? await this.seededBase(seed) : undefined;
+      const startAt =
+        local && seed && repo
+          ? await this.seededProjectBase(repo.dir, seed)
+          : !base && !project && seed
+            ? await this.seededBase(seed)
+            : undefined;
       const made = await this.workspace.createTaskWorktree(
         checked(task),
         repo?.dir,
@@ -497,19 +533,32 @@ export class WorkingCopies {
   seed(
     request: WorkOrderRequest<"inf:working-copy:seed">[0],
   ): Promise<WorkOrderResponse<"inf:working-copy:seed">> {
-    const { task, sha, piece } = request;
+    const { task, sha, piece, project } = request;
     return this.serial(`${task}:seed`, async () => {
-      const repo = await this.workspace.ensureDefaultRepo(objectFormatOf(sha));
+      const repo = project
+        ? await this.localProject(project.local, sha)
+        : await this.workspace.ensureDefaultRepo(objectFormatOf(sha));
+      if (project) await git(repo, ["check-ref-format", "--branch", project.branch]);
+      const settle = async () => {
+        if (project) await this.seedBranch(repo, project.branch, sha);
+      };
       if (!piece) {
         const seeded = await commitOf(repo, SEEDED_REF);
-        if (seeded === sha) return { outcome: "have" as const };
+        if (seeded === sha) {
+          await settle();
+          return { outcome: "have" as const };
+        }
         // What it holds may be under Firstmate 3000's name, from before an update.
         const held = seeded ?? (await commitOf(repo, OLDER_SEEDED_REF));
         // Held already, say as a part of an earlier one: only the ref moves.
         if (await commitOf(repo, sha)) {
           await git(repo, ["update-ref", SEEDED_REF, sha]);
+          await settle();
           return { outcome: "have" as const };
         }
+        // A project's repository here also holds its tasks' branches, whose
+        // commits a task merged there already holds, so it names them too.
+        if (project) return { outcome: "need" as const, have: await this.tips(repo) };
         return { outcome: "need" as const, ...(held ? { have: [held] } : {}) };
       }
       const file = join(this.bundlesDir, `${checked(task)}-seed.bundle`);
@@ -524,15 +573,30 @@ export class WorkingCopies {
           repo,
           file,
           { size: piece.size, sha256: piece.sha256 },
-          "HEAD",
+          project ? `refs/heads/${project.branch}` : "HEAD",
           SEEDED_REF,
           sha,
         );
       } finally {
         await rm(file, { force: true });
       }
+      await settle();
       return { outcome: "ready" as const };
     });
+  }
+
+  /** The newest commits this repository's branches and seed stand at, as many as an answer holds. */
+  private async tips(repoDir: string): Promise<string[]> {
+    const tips = await git(repoDir, [
+      "for-each-ref",
+      "--count=64",
+      "--sort=-committerdate",
+      "--format=%(objectname)",
+      "refs/heads",
+      "refs/remotes",
+      SEEDED_REF,
+    ]);
+    return [...new Set(tips.split("\n").filter(Boolean))].slice(0, 64);
   }
 
   /** Where a seeded task starts: the commit the home sent, which must be here. */
@@ -541,6 +605,40 @@ export class WorkingCopies {
     if ((await commitOf(repo, SEEDED_REF)) !== seed)
       throw new Error("The home's workspace did not arrive here before the working copy.");
     return { sha: seed, ref: `main (${seed.slice(0, 7)})`, fetch: "none" };
+  }
+
+  /**
+   * A project's branch here follows the commit the home sent, as its branch
+   * there stands, so a review here measures a task's change from where it
+   * meets that branch (`reviewDiffBase`) and not from an older commit; the
+   * repository's HEAD names it once, as a clone's names its default branch.
+   * A branch a working copy has checked out is left as it is: moving it
+   * would change that copy's files under the crewmate.
+   */
+  private async seedBranch(repoDir: string, branch: string, sha: string): Promise<void> {
+    const ref = `refs/heads/${branch}`;
+    const listed = await git(repoDir, ["worktree", "list", "--porcelain"]).catch(() => "");
+    // i18n-exempt: a line of git's worktree list, not words a person reads.
+    if (!listed.split("\n").includes(`branch ${ref}`)) await git(repoDir, ["update-ref", ref, sha]);
+    if (!(await git(repoDir, ["rev-parse", "--verify", "--quiet", "HEAD"]).catch(() => "")))
+      await git(repoDir, ["symbolic-ref", "HEAD", ref]);
+  }
+
+  /**
+   * Where a task of a project the home keeps on itself starts: the commit
+   * the home sent, which must be here. Two tasks of the project may seed it
+   * one after the other, each moving `SEEDED_REF`, so the commit is checked
+   * as held rather than as the ref's (`seed` keeps the branch on it).
+   */
+  private async seededProjectBase(repoDir: string, seed: string): Promise<DispatchBase> {
+    if (!(await commitOf(repoDir, seed)))
+      throw new Error("The home's project did not arrive here before the working copy.");
+    const branch = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
+      () => "",
+    );
+    const at = branch ? await commitOf(repoDir, `refs/heads/${branch}`) : null;
+    const short = seed.slice(0, 7);
+    return { sha: seed, ref: at === seed ? `${branch} (${short})` : short, fetch: "none" };
   }
 
   /** The working copy's dependencies, as a new one's are installed at the home. */
@@ -694,6 +792,8 @@ export class WorkingCopies {
     /** As the order's `since`: the version a reviewer conversation last read. */
     since?: string,
     fileStats?: true,
+    /** As the order's `countFrom` and `landed`: approved versions the line count leaves out, beside `builtOn`. */
+    countFrom: readonly ApprovedVersion[] = [],
   ): Promise<WorkOrderResponse<"inf:working-copy:revision">> {
     const workspace = await this.workspaceOf(task);
     if (!workspace) throw new Error("The source task has no working copy here.");
@@ -733,10 +833,11 @@ export class WorkingCopies {
     const changeLines = await this.workspace.changeLines(
       workspace.repoDir,
       head,
-      from,
+      [...countFrom, ...(from ? [{ head: from }] : [])],
       base,
       batchBases,
     );
+    const commitsUnder = await this.workspace.commitsUnder(workspace.repoDir, head, base);
     const sinceRead = since ? await this.workspace.sinceRead(workspace.repoDir, since, head) : null;
     return {
       headSha: head,
@@ -745,6 +846,7 @@ export class WorkingCopies {
       changedFiles,
       ...(changeReading ? { changeReading } : {}),
       ...(filesTree ? { filesTree } : {}),
+      commitsUnder,
       ...(changeLines ? { changeLines } : {}),
       ...(sinceRead ? { since: sinceRead } : {}),
     };
@@ -770,6 +872,7 @@ export class WorkingCopies {
         present: true,
         ...(await this.workspace.taskWorkStatus(left)),
         origin: origin || null,
+        ...this.localOf(left.repoDir),
         folder: null,
         leftoverBranch: left.branch,
       };
@@ -793,12 +896,24 @@ export class WorkingCopies {
       present: true,
       ...held,
       origin: origin || null,
+      ...this.localOf(workspace.repoDir),
       folder: workspace.cwd,
       ...(checkedOut
         ? { checkedOut: { ...checkedOut, ...(former.length ? { renamedFrom: former } : {}) } }
         : {}),
       ...(unpushed ? { unpushed } : {}),
     };
+  }
+
+  /** The project the home keeps on itself whose repository here this is (`localProject`), as `status` names it. */
+  private localOf(repoDir: string): { local?: string } {
+    // By name, not by path: git may answer the repository through a link
+    // (a temporary folder on macOS) that this computer's own path does not take.
+    const inRepos = basename(dirname(repoDir)) === basename(this.reposDir);
+    const local = inRepos
+      ? /^local-([A-Za-z0-9_-]{1,64})$/.exec(basename(repoDir))?.[1]
+      : undefined;
+    return local ? { local } : {};
   }
 
   /**
@@ -989,6 +1104,7 @@ export class WorkingCopies {
         folders,
         this.bundleFile(task, "move"),
         keep,
+        this.gitCreated?.createdBy(task),
       );
       return { head: manifest.head, branch, pack };
     });
@@ -1022,19 +1138,7 @@ export class WorkingCopies {
         throw new Error("The home's workspace did not arrive here before the moved work.");
       if (!request.pack) {
         if (await commitOf(repoDir, head)) return { outcome: "need" as const, have: [head] };
-        const tips = await git(repoDir, [
-          "for-each-ref",
-          "--count=64",
-          "--sort=-committerdate",
-          "--format=%(objectname)",
-          "refs/heads",
-          "refs/remotes",
-          SEEDED_REF,
-        ]);
-        return {
-          outcome: "need" as const,
-          have: [...new Set(tips.split("\n").filter(Boolean))].slice(0, 64),
-        };
+        return { outcome: "need" as const, have: await this.tips(repoDir) };
       }
       const branch = request.branch || defaultTaskBranch(checked(task));
       if (request.bundle && files.bundle && !(await commitOf(repoDir, head))) {
@@ -1066,7 +1170,8 @@ export class WorkingCopies {
           )
         ).cwd;
       }
-      await unpackWork(dir, pack, folders, request.pack);
+      const arrived = await unpackWork(dir, pack, folders, request.pack);
+      if (arrived.created) this.gitCreated?.carryCreated(task, arrived.created);
       await this.noteBranch(task, {
         branch,
         ...(project && "origin" in project ? { origin: project.origin } : {}),

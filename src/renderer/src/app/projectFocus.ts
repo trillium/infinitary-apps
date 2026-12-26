@@ -10,6 +10,7 @@ import type { TaskBoard } from "@shared/tasks";
 import { useSyncExternalStore } from "react";
 import { railStore } from "../plugins/railStore";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { namesOf } from "../settings/projectGroups";
 import { isWebViewPage } from "../webView/webViewPage";
 
 /**
@@ -30,6 +31,8 @@ export type ProjectFocusState = {
   /** Null until the board is read. */
   pills: ProjectPills | null;
   projectNames: ReadonlyMap<string, string>;
+  /** The live projects that hold more than one repository, by the board as last read. */
+  severalProjects: readonly { id: string; name: string }[];
   /** The focus that holds now; null is All projects. */
   focus: string | null;
   /** Whether the pill shows: two projects or more. */
@@ -93,6 +96,7 @@ function savedFocus(): string | null {
 
 let pills: ProjectPills | null = null;
 let projectNames: ReadonlyMap<string, string> = new Map();
+let severalProjects: ProjectFocusState["severalProjects"] = [];
 /** Each task's project, by the board as last read; null until it is read. */
 let taskProjects: ReadonlyMap<string, string> | null = null;
 let open = false;
@@ -110,6 +114,7 @@ function compute(): ProjectFocusState {
   return {
     pills,
     projectNames,
+    severalProjects,
     focus,
     shown: pills ? pillShown(pills) : false,
     elsewhere: pills ? waitingElsewhere(pills, focus) : 0,
@@ -136,6 +141,9 @@ function start(): void {
         const board = value as TaskBoard;
         pills = projectPillsOf(board);
         projectNames = new Map(board.projects.map(({ id, name }) => [id, name]));
+        severalProjects = board.projects
+          .filter((project) => !project.archived && namesOf(project).length > 1)
+          .map(({ id, name }) => ({ id, name }));
         taskProjects = new Map(board.tasks.map((task) => [task.id, task.projectId]));
         notify();
       },

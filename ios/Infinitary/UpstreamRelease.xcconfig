@@ -1,4 +1,4 @@
 // The upstream release the fork's main carries, which names the fork's phone builds (docs/ios.md, "The release a fork phone build names").
 // Rewritten at each upstream merge by node scripts/refresh-upstream-release.ts <upstream commit>; never edited by hand.
-// Upstream commit: c6b49504a50b759fda21970a426da6ebb859a51a
-INF_UPSTREAM_RELEASE = 0.8.20
+// Upstream commit: 0fca0ae523b9c3c5bac1df47e4ee6b62dbe1adcc
+INF_UPSTREAM_RELEASE = 0.8.22

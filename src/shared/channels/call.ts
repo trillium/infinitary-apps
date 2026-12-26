@@ -2,11 +2,13 @@ import { z } from "zod";
 import {
   callAudioSchema,
   callMovedSchema,
+  callOutputSchema,
   callStartedSchema,
   callStartSchema,
   liveVoiceSetSchema,
   liveVoiceViewSchema,
 } from "../liveVoice";
+import { liveVoiceStyleSetSchema } from "../liveVoiceStyle";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 const callIdSchema = z.string().min(1).max(64);
@@ -31,6 +33,18 @@ export const callChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([liveVoiceSetSchema]),
+    response: liveVoiceViewSchema,
+  },
+  /**
+   * How calls sound: the pace, the wait or one model's speaker
+   * (`src/shared/contract-changes/live-voice-style.md`). It changes no pick or
+   * approval, so it holds no test call; a call open now moves to it at its next pause.
+   */
+  "inf:settings:live-voice:style": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([liveVoiceStyleSetSchema]),
     response: liveVoiceViewSchema,
   },
   /** The person's own Gemini key, write-only: the answer is the list as it now stands. */
@@ -64,13 +78,16 @@ export const callChannels = {
     request: z.tuple([callStartSchema]),
     response: callStartedSchema,
   },
-  /** A piece of the captain's speech, 16 kHz 16-bit mono as base64; never kept. */
+  /**
+   * A piece of the captain's speech, 16 kHz 16-bit mono as base64; never kept. `heardAt` is when the home heard it, in
+   * ms on the home's own clock, so only the time between two answers means anything (`call-speech-heard-at.md`).
+   */
   "inf:call:audio": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([callIdSchema, callAudioSchema]),
-    response: okSchema,
+    response: okSchema.extend({ heardAt: z.number().optional() }),
   },
   /** The card now in front, or none, which the voice knows from then on. */
   "inf:call:card": {
@@ -78,6 +95,14 @@ export const callChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([callIdSchema, z.string().min(1).max(128).nullable()]),
+    response: okSchema,
+  },
+  /** Where the phone that started the call plays the voice now, at the call's start and on each change. */
+  "inf:call:output": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([callIdSchema, callOutputSchema]),
     response: okSchema,
   },
   /** What the window's run of a voice move came to, which the voice says. */

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { type FSWatcher, realpathSync, watch } from "node:fs";
+import { realpathSync } from "node:fs";
 import { readdir, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { isPanelChange } from "@shared/panelChanges";
@@ -41,6 +41,7 @@ import { type PluginCapabilities, unservableGrants } from "@shared/plugins/manif
 import { panelCardsProblem, withoutPanelCards } from "@shared/plugins/panelCards";
 import { isPublishedView, sqlQuerySchema, sqlRefusal } from "@shared/sql";
 import { zodRefusal } from "@shared/zodRefusal";
+import { type FolderWatcher, watchFolder } from "../folderWatch";
 import type { PanelCaller } from "../integrations";
 import {
   NO_PANEL_INTEGRATIONS,
@@ -101,9 +102,9 @@ import { seedPersonalWorkspace } from "./workspace";
  *   edited server module is disposed and loaded again, a removed
  *   directory is unmounted, a refused import is recorded against the
  *   extension with the offending path named and its panel stays absent.
- *   The watcher is `fs.watch`. macOS can lose its event: libuv restarts
- *   the process's one FSEvents stream whenever any folder watch opens or
- *   closes, and ignores the kernel's dropped-event flags. A missed save
+ *   The watcher (../folderWatch.ts) can miss a save on a Mac: a new watch
+ *   hears nothing for its first moment, and the system drops changes when
+ *   the disk is busy without naming them. A missed save
  *   would leave the old panel drawing, so for a few seconds after each
  *   sign of activity (the watch opening, a folder event, a crewmate's
  *   write) the source mtimes are read again on a short clock, and once
@@ -254,7 +255,7 @@ export class PersonalExtensions {
    * still refused never landed: the press is free again (INF-3307 audit).
    */
   private readonly updateAsked = new Map<string, string | null>();
-  private watcher: FSWatcher | null = null;
+  private watcher: FolderWatcher | null = null;
   private debounce: ReturnType<typeof setTimeout> | null = null;
   private poll: ReturnType<typeof setInterval> | null = null;
   private settle: ReturnType<typeof setInterval> | null = null;
@@ -531,8 +532,8 @@ export class PersonalExtensions {
     return this.buildTools.lint(id);
   }
 
-  capture(id: string, taskId: string): Promise<PanelCaptureResult> {
-    return this.buildTools.capture(id, taskId);
+  capture(id: string, taskId: string, signal?: AbortSignal): Promise<PanelCaptureResult> {
+    return this.buildTools.capture(id, taskId, signal);
   }
 
   place(taskId: string, id?: string): Promise<PanelPlaceResult> {
@@ -644,6 +645,26 @@ export class PersonalExtensions {
   /** The captain's Ask the first mate on a panel's failing reads; false when it told no one. */
   askFirstmate(extensionId: string): boolean {
     return this.reads.ask(this.loaded.get(extensionId));
+  }
+
+  /**
+   * The captain's first press in a panel's page (`inf:plugins:pressed`):
+   * kept, so its pages may start sound from their next load on
+   * (`PanelPresses`). False for a panel not served now, a draft, which no
+   * window sends, or one pressed in before.
+   */
+  notePressed(extensionId: string): boolean {
+    const entry = this.loaded.get(extensionId);
+    if (!entry || !this.options.presses?.note(panelKey(entry))) return false;
+    this.push();
+    return true;
+  }
+
+  /** The panel left (`removePanel`): its next page waits for a press again. */
+  forgetPressed(source: PluginSource, extensionId: string): void {
+    this.options.presses?.forget(
+      (key) => key === panelKey({ source, id: extensionId, runbook: null, slice: extensionId }),
+    );
   }
 
   private async answerIntegrations(
@@ -764,8 +785,9 @@ export class PersonalExtensions {
    * list while off. A change mid-reconcile queues one more pass.
    */
   refresh(): Promise<void> {
+    if (this.disposed) return Promise.resolve();
     if (!this.enabled) {
-      if (!this.disposed) this.options.emit("inf:plugins:personal", this.lastSnapshot);
+      this.options.emit("inf:plugins:personal", this.lastSnapshot);
       return Promise.resolve();
     }
     if (this.refreshing) {
@@ -811,6 +833,17 @@ export class PersonalExtensions {
     for (const slice of this.options.store.slices())
       if (which(slice)) this.options.store.clearExtension(slice);
     await this.options.keptFiles?.clearWhere(which);
+    this.forgetSlicePresses(which);
+  }
+
+  /**
+   * Forgets the captain's press in every panel whose slice `which` names,
+   * as a project or an added runbook takes its panels away: a panel that
+   * comes back under the same slice waits for a press of its own.
+   */
+  forgetSlicePresses(which: (slice: string) => boolean): void {
+    // A runbook's or a project's panel's key ends in its slice (`panelKey`).
+    this.options.presses?.forget((key) => which(key.slice(key.indexOf(":") + 1)));
   }
 
   /**
@@ -907,6 +940,7 @@ export class PersonalExtensions {
   async purge(): Promise<void> {
     this.unloadAll();
     this.options.store.clear();
+    this.options.presses?.forget(() => true);
     await this.options.keptFiles?.purge();
     await rm(this.options.cacheRoot, { recursive: true, force: true });
     if (this.options.installed) {
@@ -915,15 +949,18 @@ export class PersonalExtensions {
     await this.refresh();
   }
 
-  dispose(): void {
+  /** Resolves once a rebuild already running has ended, so it writes nothing after the stop. */
+  async dispose(): Promise<void> {
     this.disposed = true;
     this.generation += 1;
     this.stopWatching();
     this.events?.dispose();
     for (const off of this.unsubscribe) off();
-    for (const entry of [...this.loaded.values(), ...this.drafts.values()]) entry.server?.dispose();
+    // Also ends one still loading, whose code may never load and would hold the rebuild.
+    this.options.runtimes?.disposeAll();
     this.loaded.clear();
     this.drafts.clear();
+    await Promise.allSettled([this.refreshing]);
   }
 
   private unloadAll(): void {
@@ -965,7 +1002,7 @@ export class PersonalExtensions {
       // The path we have is still watchable if realpath cannot resolve it.
     }
     try {
-      this.watcher = watch(dir, { recursive: true }, (_event, name) => {
+      this.watcher = watchFolder(dir, { recursive: true }, (_event, name) => {
         if (typeof name === "string" && name.split(/[\\/]/)[0] === ".git") return;
         this.scheduleRefresh();
         this.lookAgain();
@@ -1343,7 +1380,8 @@ export class PersonalExtensions {
           kind: "server",
           cacheRoot: this.options.cacheRoot,
         });
-        if (compiled.hash !== next.serverHash || !next.server) {
+        const wanted = generation === this.generation;
+        if (wanted && (compiled.hash !== next.serverHash || !next.server)) {
           next.server?.dispose();
           next.server = null;
           next.serverHash = compiled.hash;
@@ -1667,8 +1705,16 @@ export class PersonalExtensions {
     return lines.length > 0 ? { integrationAsks: lines } : {};
   }
 
+  /** A draft is never pressed: only a panel on its rail carries the captain's press. */
+  private pressed(entry: Loaded): Pick<PersonalExtensionView, "pressed"> {
+    return this.options.presses?.has(panelKey(entry)) ? { pressed: true } : {};
+  }
+
   private build(): PersonalSnapshot {
-    const extensions = [...this.loaded.values()].map((entry) => this.view(entry));
+    const extensions = [...this.loaded.values()].map((entry) => ({
+      ...this.view(entry),
+      ...this.pressed(entry),
+    }));
     return {
       extensions,
       ...(this.drafts.size > 0

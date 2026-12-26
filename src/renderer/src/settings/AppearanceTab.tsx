@@ -191,9 +191,18 @@ export function AppearanceTab() {
   useEffect(() => {
     useShellStore.getState().refreshAppearance();
   }, []);
+  const themeRow = (
+    <SettingRow
+      id="theme"
+      error={errorFor("theme")}
+      title={m.settingsAppearanceTheme()}
+      description={null}
+      detail={<ThemeTiles />}
+      control={null}
+    />
+  );
   return (
     <div>
-      <SectionLabel>{m.settingsAppearanceHeading()}</SectionLabel>
       {isView(thisMac) && (
         <p
           data-own-look=""
@@ -203,6 +212,7 @@ export function AppearanceTab() {
         </p>
       )}
       <div style={{ display: "flex", flexDirection: "column", gap: ROW_GAP }}>
+        {themeRow}
         <SettingRow
           id="size"
           error={errorFor("size")}
@@ -255,6 +265,19 @@ export function AppearanceTab() {
           }
         />
         <SettingRow
+          id="side-by-side-views"
+          error={errorFor("sideBySideViews")}
+          title={m.settingsAppearanceSideBySide()}
+          description={m.settingsAppearanceSideBySideDescription()}
+          control={
+            <Switch
+              checked={sideBySideViews}
+              aria-label={m.settingsAppearanceSideBySide()}
+              onChange={setSideBySideViews}
+            />
+          }
+        />
+        <SettingRow
           id="crew-labels"
           error={errorFor("crewLabels")}
           title={m.settingsAppearanceCrewLabels()}
@@ -276,6 +299,27 @@ export function AppearanceTab() {
             />
           }
         />
+        {groupingShown && (
+          <SettingRow
+            id="crew-grouping"
+            error={errorFor("crewGrouping")}
+            title={m.settingsAppearanceCrewGrouping()}
+            description={m.settingsAppearanceCrewGroupingDescription()}
+            control={
+              <GroupedPills
+                name={m.settingsAppearanceCrewGrouping()}
+                htmlName="crew-grouping"
+                value={crewGrouping}
+                options={[
+                  { value: "computer", label: m.settingsAppearanceCrewGroupingComputer() },
+                  { value: "project", label: m.settingsAppearanceCrewGroupingProject() },
+                  { value: "none", label: m.settingsAppearanceCrewGroupingNone() },
+                ]}
+                onChange={setCrewGrouping}
+              />
+            }
+          />
+        )}
         {/* Only a window over the system's material has a wash (docs/translucent-window.md);
             it takes the theme's color (docs/themes.md), so it sits just above the tiles. */}
         {desktop.material && (
@@ -313,30 +357,6 @@ export function AppearanceTab() {
             }
           />
         )}
-        {/* The tiles are tall: above them sit only the rows a Mac window always shows, so the
-            tiles still show in the smallest window. A new row, or one that shows only for some
-            people, goes below them, as the view switches and the grouping switch here do. */}
-        <SettingRow
-          id="theme"
-          error={errorFor("theme")}
-          title={m.settingsAppearanceTheme()}
-          description={m.settingsAppearanceThemeDescription()}
-          detail={<ThemeTiles />}
-          control={null}
-        />
-        <SettingRow
-          id="side-by-side-views"
-          error={errorFor("sideBySideViews")}
-          title={m.settingsAppearanceSideBySide()}
-          description={m.settingsAppearanceSideBySideDescription()}
-          control={
-            <Switch
-              checked={sideBySideViews}
-              aria-label={m.settingsAppearanceSideBySide()}
-              onChange={setSideBySideViews}
-            />
-          }
-        />
         <SettingRow
           id="task-key-names"
           error={errorFor("taskKeyNames")}
@@ -415,27 +435,6 @@ export function AppearanceTab() {
             />
           }
         />
-        {groupingShown && (
-          <SettingRow
-            id="crew-grouping"
-            error={errorFor("crewGrouping")}
-            title={m.settingsAppearanceCrewGrouping()}
-            description={m.settingsAppearanceCrewGroupingDescription()}
-            control={
-              <GroupedPills
-                name={m.settingsAppearanceCrewGrouping()}
-                htmlName="crew-grouping"
-                value={crewGrouping}
-                options={[
-                  { value: "computer", label: m.settingsAppearanceCrewGroupingComputer() },
-                  { value: "project", label: m.settingsAppearanceCrewGroupingProject() },
-                  { value: "none", label: m.settingsAppearanceCrewGroupingNone() },
-                ]}
-                onChange={setCrewGrouping}
-              />
-            }
-          />
-        )}
         {/* Below the rows above, so they stay on screen in the smallest window. */}
         <FontRows />
         {/* Last, so the rows above stay on screen in the smallest window. */}

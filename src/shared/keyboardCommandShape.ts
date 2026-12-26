@@ -1,8 +1,6 @@
 /**
- * The shape of a keyboard command (docs/keyboard.md): the keys it answers
- * to, where it works, who runs it and what it may change, and the words
- * command search finds it by. The commands themselves are `KEYBOARD_COMMANDS`
- * (keyboardCommands.ts).
+ * The shape of a keyboard command and its keys, apart from the catalog of
+ * commands (`KEYBOARD_COMMANDS` in `keyboardCommands.ts`, docs/keyboard.md).
  */
 
 /**
@@ -104,4 +102,13 @@ export type KeyboardCommand = {
   | { scope: "message-field" | "main-message"; runs?: never }
 );
 
-export { searchWords } from "./searchWords";
+/**
+ * A command's other search words, from its catalog message: one string of
+ * words separated by commas, so a translation keeps them as one message.
+ */
+export function searchWords(words: string): readonly string[] {
+  return words
+    .split(/[,、，]/)
+    .map((word) => word.trim())
+    .filter(Boolean);
+}

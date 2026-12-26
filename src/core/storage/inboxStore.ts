@@ -308,6 +308,31 @@ function originOf(value: string | null): ServedOrigin | null {
   return SERVED_ORIGINS.find((origin) => origin === value) ?? null;
 }
 
+/** A message's envelope with what is due in it replaced. */
+export type WakeScrub = (payload: unknown) => { value: unknown; replaced: number };
+
+/** A row's payload written again through `scrub`, and the identity `revise` gives its body: its facts, or its prose; undefined when nothing in it was due. */
+export function scrubbedWake(
+  row: Pick<Row, "payload" | "origin">,
+  scrub: WakeScrub,
+): { payload: string; hash: string; replaced: number } | undefined {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(row.payload);
+  } catch {
+    return undefined;
+  }
+  const done = scrub(parsed);
+  if (done.replaced === 0) return undefined;
+  const payload = JSON.stringify(done.value);
+  const read = decodeWake(payload);
+  const body =
+    read.facts !== undefined
+      ? ({ facts: read.facts, ways: read.ways } as WakeBody)
+      : (read.text ?? payload);
+  return { payload, hash: wakeIdentity(body, originOf(row.origin)), replaced: done.replaced };
+}
+
 function fromRow(row: Row): InboxRow {
   return {
     ...decodeWake(row.payload),
@@ -349,6 +374,11 @@ const CUT = "delivered_at = NULL, attempts = MAX(attempts - 1, 0), cuts = cuts +
 const NOT_CRASH_HELD = `NOT EXISTS (SELECT 1 FROM inbox held WHERE held.recipient = inbox.recipient
   AND held.stuck_crashes IS NOT NULL AND held.stuck_at IS NOT NULL
   AND held.delivered_at IS NULL AND held.escalated_at IS NULL)`;
+
+/** The names a wake went out once under about one ref, by their first words (`InboxStore.wokenNames`). */
+export const WOKEN_NAMES =
+  // i18n-exempt: SQL, never shown to a person
+  "SELECT once_key FROM inbox_once WHERE ref = ? AND substr(once_key, 1, length(?)) = ? ORDER BY at, once_key";
 
 export class InboxStore {
   private readonly serviceRecipients = new Set([FIRSTMATE_RECIPIENT, SUPERVISION_RECIPIENT]);
@@ -612,12 +642,23 @@ export class InboxStore {
    * that such a fact ended - across a restart, when no memory holds it.
    */
   wokenNames(ref: string, prefix: string): string[] {
+    const rows = this.db.prepare(WOKEN_NAMES).all(ref, prefix, prefix) as { once_key: string }[];
+    return rows.map((row) => row.once_key);
+  }
+
+  /**
+   * The wakes about `ref` named `once` or `once` and a repeat (`once:again:N`),
+   * with when each went, oldest first: what an owner's repeated wake reads
+   * to count the wakes it sent and time the next (`firstmateRepeat`).
+   */
+  wokenTimes(ref: string, once: string): { once: string; at: number }[] {
     const rows = this.db
       .prepare(
-        "SELECT once_key FROM inbox_once WHERE ref = ? AND substr(once_key, 1, length(?)) = ? ORDER BY at, once_key",
+        // i18n-exempt: SQL, never shown to a person
+        "SELECT once_key, at FROM inbox_once WHERE ref = ? AND (once_key = ? OR substr(once_key, 1, length(?)) = ?) ORDER BY at, once_key",
       )
-      .all(ref, prefix, prefix) as { once_key: string }[];
-    return rows.map((row) => row.once_key);
+      .all(ref, once, `${once}:again:`, `${once}:again:`) as { once_key: string; at: number }[];
+    return rows.map((row) => ({ once: row.once_key, at: row.at }));
   }
 
   /**
@@ -966,6 +1007,25 @@ export class InboxStore {
   }
 
   /**
+   * The provider answered on the lane's computer, though not on this lane
+   * yet (docs/inbox.md, "A computer that cannot reach the provider"): every
+   * row still backing off is due now. Its failures stay, so the lane's own
+   * turn that goes through still ends its outage and says so on its
+   * timeline. A lane stuck or held stays as it is.
+   */
+  retryNow(recipient: string): void {
+    const changed = this.db
+      .prepare(
+        // i18n-exempt: SQL, never shown
+        `UPDATE inbox SET next_attempt_at = NULL
+         WHERE recipient = ? AND failures > 0 AND next_attempt_at IS NOT NULL
+           AND delivered_at IS NULL AND escalated_at IS NULL AND stuck_at IS NULL`,
+      )
+      .run(recipient).changes;
+    if (changed > 0) this.changed();
+  }
+
+  /**
    * The lane's task moved to another provider (INF-849): what waits on it
    * is due now, with the attempts and failures the provider it left spent
    * given back, so the new provider gets the whole budget, and a lane stuck
@@ -1259,6 +1319,23 @@ export class InboxStore {
   }
 
   /**
+   * The conversation a turn runs in took the row's words in: a row in
+   * flight carries `body`, the same words with that fact beside them. False
+   * when no turn holds the row, which changes nothing.
+   */
+  noteRead(id: number, body: WakeBody): boolean {
+    this.changed();
+    return (
+      this.db
+        .prepare(
+          // i18n-exempt: SQL, never shown to a person
+          "UPDATE inbox SET payload = ? WHERE id = ? AND delivered_at IS NOT NULL",
+        )
+        .run(encodeWake(body), id).changes > 0
+    );
+  }
+
+  /**
    * A row the lane set aside goes back on it, carrying `body` from now on,
    * with a fresh ladder in its own place, ahead of anything queued after it.
    * False when the row is gone, in flight or was never set aside.
@@ -1292,7 +1369,7 @@ export class InboxStore {
    * instead. Each row keeps its id, place, attempts and backoff, as
    * `revise` keeps them. Answers how many it replaced.
    */
-  rewritePending(scrub: (payload: unknown) => { value: unknown; replaced: number }): number {
+  rewritePending(scrub: WakeScrub): number {
     return this.transaction(() => {
       const rows = this.db
         .prepare(
@@ -1304,22 +1381,9 @@ export class InboxStore {
       );
       let replaced = 0;
       for (const row of rows) {
-        let parsed: unknown;
-        try {
-          parsed = JSON.parse(row.payload);
-        } catch {
-          continue;
-        }
-        const done = scrub(parsed);
-        if (done.replaced === 0) continue;
-        const payload = JSON.stringify(done.value);
-        const read = decodeWake(payload);
-        // The same identity `revise` gives a body: its facts, or its prose.
-        const body =
-          read.facts !== undefined
-            ? ({ facts: read.facts, ways: read.ways } as WakeBody)
-            : (read.text ?? payload);
-        update.run(payload, wakeIdentity(body, originOf(row.origin)), row.id);
+        const done = scrubbedWake(row, scrub);
+        if (!done) continue;
+        update.run(done.payload, done.hash, row.id);
         replaced += done.replaced;
       }
       if (replaced > 0) this.changed();
@@ -1347,7 +1411,7 @@ export class InboxStore {
    * lane, by lane and then oldest first, read in one statement that decodes
    * no row of another kind. The statement still reads every waiting
    * payload, so its rows are kept until the next inbox write: a read
-   * repeated on every task write, such as an update's Resuming work
+   * repeated after each turn's task writes, such as an update's Resuming work
    * (`CrewUpdates.resumingByComputer`), then decodes only its few rows.
    */
   allOfKind<K extends WakeFacts["kind"]>(

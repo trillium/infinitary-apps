@@ -19,7 +19,9 @@ import {
 import { GITHUB_STUB_KEY, type GitHubStub, STUB_LOGIN, STUB_USER_ID } from "./githubStub";
 import type { LaunchedApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
-import { projectSettings } from "./projects";
+import { holdCpuBusy, homeReading, replayedCpu } from "./placementCpu";
+import { replayedMemory, replayMemoryWithRoom } from "./placementMemory";
+import { openAddProject, projectSettings } from "./projects";
 import { shownCard } from "./stack";
 
 /**
@@ -33,7 +35,9 @@ import { shownCard } from "./stack";
  * signs in again; signing it out once more moves its projects to octo. The GitHub
  * stand-in answers each token as its own account; a local `git http-backend`
  * stands in for github.com behind the app's git endpoint
- * (`INFINITARY_GIT_UPSTREAM_URL`). Every sign-in is made up.
+ * (`INFINITARY_GIT_UPSTREAM_URL`). Every sign-in is made up. This
+ * computer's processor and memory readings are recorded ones with room
+ * (`placementCpu.ts`, `placementMemory.ts`).
  */
 
 /** The second account, as GitHub knows it. */
@@ -138,7 +142,7 @@ async function repoNamed(page: Page, name: string) {
 
 /** Adds `fullName` from `login`'s list in Add project, and returns the added project. */
 async function addFromAccount(page: Page, login: string, fullName: string, hidden: string) {
-  const add = page.locator("[data-add-project]");
+  const add = await openAddProject(page);
   await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
   // The host holds two accounts, so Add project asks which account's list to show.
   const account = add.locator("[data-add-project-account] select");
@@ -179,6 +183,20 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
   github = arranged.github;
   const stub = arranged.github;
   const { page } = launched;
+  // The runner is not the computer this journey describes: on a hosted Mac's
+  // three processors and 7 GB, its own load can leave no room for a standard
+  // task, and the task octo-work's sign-in resumes then rightly waits for
+  // room instead of starting. So the home reads the recorded available
+  // processor counters and a memory reading with room before any task is
+  // asked for.
+  await (await holdCpuBusy(arranged.launched))();
+  await replayMemoryWithRoom(arranged.launched);
+  await expect
+    .poll(() => homeReading(arranged.launched), { timeout: 90_000 })
+    .toMatchObject({
+      status: "fresh",
+      observation: { cpu: replayedCpu("available"), memory: replayedMemory() },
+    });
   stub.addAccount({
     ...WORK,
     projects: [
@@ -256,6 +274,7 @@ test("two GitHub accounts: each project's requests carry its own account, and a 
     const add = page.locator("[data-add-project]");
     const paste = async (fullName: string) => {
       await page.locator("[data-project-back]").click();
+      await openAddProject(page);
       await add.getByRole("button", { name: "GitHub repo", exact: true }).click();
       const link = add.getByPlaceholder("https://github.com/owner/project");
       await link.fill(`https://github.com/${fullName}`);

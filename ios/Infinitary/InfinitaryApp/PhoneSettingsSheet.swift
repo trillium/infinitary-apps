@@ -110,10 +110,9 @@ struct PhoneSettingsSheet: View {
         let detail: Detail?
     }
 
-    /// What the open page reads again on: where it is, the computer coming into reach, and what the computer said changed.
+    /// What the open page reads again on: where it is and what the computer said changed. The session follows contact.
     private struct Watch: Hashable {
         let place: Place
-        let contact: String
         let settings: Int
         let work: Int
     }
@@ -152,7 +151,7 @@ struct PhoneSettingsSheet: View {
                 .keyboardShortcut(",", modifiers: .command).hidden()
         }
         // INF-3454: Integrations shows once the computer answered its connections; one that cannot hides it.
-        .task(id: session.contact) { await google?.refresh() }
+        .task { await session.follow { await google?.refresh() } }
         .task(id: watch) { await follow() }
         // A page the computer stopped answering leaves the list, and the sheet with it.
         .onChange(of: shown) { _, shown in
@@ -372,7 +371,7 @@ struct PhoneSettingsSheet: View {
     }
 
     private var watch: Watch {
-        Watch(place: Place(section: section, detail: path.last), contact: session.contact,
+        Watch(place: Place(section: section, detail: path.last),
               settings: session.settingsRevision, work: section == .usage ? session.workRevision : 0)
     }
 
@@ -386,13 +385,9 @@ struct PhoneSettingsSheet: View {
             if Task.isCancelled { return }
         }
         followed = place
-        guard let section else { await settings.refresh(); return }
-        guard let live = section.live else { return }
-        await settings.refresh(live)
-        while let wait = section.readsEvery {
-            try? await Task.sleep(for: wait)
-            if Task.isCancelled { return }
-            await settings.refresh(live)
+        await session.follow(poll: section?.readsEvery) {
+            guard let section else { await settings.refresh(); return }
+            if let live = section.live { await settings.refresh(live) }
         }
     }
 

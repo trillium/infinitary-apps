@@ -1,10 +1,12 @@
 import { writeFile } from "node:fs/promises";
+import { isIP } from "node:net";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
 import type { BrowserViewer } from "@core/browser/browserViews";
 import { CONTRACT_CHANGES } from "@core/connection/contractChanges";
 import { setUpHere, setUpStandIns } from "@core/devices/setUpHere";
+import { systemSsh } from "@core/devices/ssh";
 import {
   saveAllIntoDownloads,
   saveBytesIntoDownloads,
@@ -13,8 +15,7 @@ import {
 import type { HostCapabilities } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
-import { hostPlatform } from "@core/platform";
-import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
+import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
 import { CHOSEN_FILES_MAX } from "@shared/attachments";
@@ -29,10 +30,12 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
-import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
+import { screenSharingHost } from "@shared/thisMac";
+import { RecognizerError, type RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
   BrowserWindow,
+  clipboard,
   dialog,
   type MessageBoxOptions,
   type OpenDialogOptions,
@@ -42,6 +45,7 @@ import {
 import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
+import { callShare, followCallPage } from "../callsShared";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
@@ -56,13 +60,17 @@ import {
 import type { KeyReminderStore } from "../keyReminders";
 import type { WorkLocalYes } from "../localYesWork";
 import { noticedCard, takeNotifiedCard } from "../notifiedCard";
+import { onPageLeft } from "../pageLeft";
 import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
+import { runLogTail, startDetails } from "../startDetails";
+import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
+import type { VoiceHelper } from "../voice/voiceHelper";
 import type { WebViewSwitch } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
@@ -136,7 +144,12 @@ export type IpcOptions = {
   /** The file viewer's open views (`../frames/fileViews`). */
   fileViews: FileViews;
   /** Where this computer transcribes, asked once per run, and the voice helper that does it there. */
-  voice: { place: () => Promise<RecognizerPlace>; helper: RecognizerClient };
+  voice: {
+    place: () => Promise<RecognizerPlace>;
+    helper: Pick<VoiceHelper, "warmUp" | "transcribe">;
+    /** Keeps a line in the app's voice log. */
+    log: (line: string) => void;
+  };
   /** Reset Infinitary, once the person confirmed it in Settings (./reset/running.ts). */
   reset: (ask?: ResetAsk) => Promise<ResetAnswer>;
   /** The yes of the work this computer runs for another first mate (docs/managed-policy.md, "A yes on this computer"). */
@@ -180,6 +193,9 @@ export function registerIpc(options: IpcOptions): void {
     // A page that died is gone as well, even one the app never loads again
     // (../rendererRecovery.ts): it watches no browser and holds no call.
     sender.on("render-process-gone", gone);
+    // The overlay's panel leaves as it hides, before it is destroyed: a call it started ends then
+    // (docs/live-voice/in-the-card-overlay.md).
+    onPageLeft(sender, gone);
     const viewer: BrowserViewer = {
       show: (frame) => {
         if (!sender.isDestroyed()) sender.send("inf:browser:frame", frame);
@@ -271,6 +287,16 @@ export function registerIpc(options: IpcOptions): void {
   // The person's own Talon words, from this computer's home folder whatever first mate
   // the window shows (docs/hats.md, "The cheatsheet").
   handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
+  // Never accept a URL from the page or widen the general external-link gate to VNC.
+  handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
+    const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
+    if (!target) return false;
+    const ip = isIP(target);
+    if (!ip && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(target)) return false;
+    const address = ip === 6 ? `[${target}]` : target;
+    await host.openExternal(`vnc://${address}`);
+    return true;
+  });
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -299,7 +325,21 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:devices:reach-at", rendererSource, (_event, address) => shell.reachAt(address));
   // Set up from your first mate's computer, at the first launch (docs/view.md, "Joining").
   // A development or end-to-end run reads its own stand-ins; an installed app reads none.
-  const setUpRead = setUpStandIns(readStandIns(host.app.packaged, process.env));
+  const standIns = readStandIns(host.app.packaged, process.env);
+  const setUpRead = setUpStandIns(standIns);
+  handleInvoke("inf:admin-step:read", rendererSource, (_event, source) =>
+    readAdminStep(shell.adminConnection(), source).catch(() => null),
+  );
+  handleInvoke("inf:admin-step:run", rendererSource, async (_event, offer, password) => {
+    try {
+      const ssh = standIns.ssh ? { program: standIns.ssh, args: [] } : systemSsh();
+      return await runAdminStep(shell.adminConnection(), ssh, offer, password);
+    } catch {
+      return "unknown" as const;
+    } finally {
+      password.fill(0);
+    }
+  });
   handleInvoke("inf:devices:set-up-here", rendererSource, (_event, reads) =>
     setUpHere({ ...setUpRead, reads }),
   );
@@ -400,6 +440,21 @@ export function registerIpc(options: IpcOptions): void {
     cardOverlay.pointer(event.sender, over);
     return { ok: true as const };
   });
+  // One call in every page of this program (../callShare.ts, docs/live-voice.md).
+  handleInvoke("inf:call:shared", rendererSource, (event) => {
+    followCallPage(event.sender);
+    return callShare.shownTo(event.sender);
+  });
+  handleInvoke("inf:call:share", rendererSource, (event, call) => {
+    followCallPage(event.sender);
+    callShare.tell(event.sender, call);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:call:ask", rendererSource, (event, ask) => {
+    followCallPage(event.sender);
+    callShare.ask(event.sender, ask);
+    return { ok: true as const };
+  });
   handleInvoke("inf:overlay:shape", rendererSource, (event, boxes) => {
     cardOverlay.shape(event.sender, boxes);
     return { ok: true as const };
@@ -448,14 +503,14 @@ export function registerIpc(options: IpcOptions): void {
       );
       throw caught;
     }
-    // The What's new note's star ask links here: once the person opened the
-    // page, later notes leave the ask out (docs/release-notes.md "The star
-    // ask"). Only this computer's own core keeps it; a window controlling
-    // another computer records nothing there.
-    if (url === STAR_PAGE_URL) {
-      const settings = shell.core()?.services.settings;
-      if (settings) recordStarPageOpened(settings, Date.now());
-    }
+    // The What's new note's star ask and Settings' Community tab link here:
+    // once the person opened the page, later notes leave the ask out
+    // (docs/release-notes.md "The star ask"). The first mate's computer keeps
+    // it; one too old to take it from here, or out of reach, records nothing.
+    if (url === STAR_PAGE_URL)
+      shell.dispatch("inf:star:opened", []).catch((caught: unknown) => {
+        console.warn("[infinitary] the star page's visit was not recorded:", caught);
+      });
     return { ok: true as const };
   });
 
@@ -517,6 +572,26 @@ export function registerIpc(options: IpcOptions): void {
 
   // The notice over a window whose command stopped (docs/run.md, "When the command stops").
   handleInvoke("inf:app:start-here", rendererSource, () => shell.startHere());
+  handleInvoke("inf:app:start-details", rendererSource, async (_event, action) => {
+    const details = shell.commandDetails();
+    if (!details) return false;
+    const system = hostPlatform();
+    // i18n-exempt: OS identifiers in the technical report for maintainers
+    const platform = system === "darwin" ? "macOS" : system === "win32" ? "Windows" : "Linux";
+    const { facts, url } = startDetails(
+      details,
+      host.app.version,
+      `${platform} ${hostSystemVersion() ?? ""}`,
+      process.arch,
+    );
+    if (action === "report") await host.openExternal(url);
+    else {
+      // Beside a run, Electron's userData is the window's separate browser profile.
+      const tail = await runLogTail(dataDir);
+      clipboard.writeText(tail ? `${facts}\n\nrun.log\n${tail}` : facts);
+    }
+    return true;
+  });
   handleInvoke("inf:app:restart-command", rendererSource, () => shell.restartCommand());
   handleInvoke("inf:app:stop-command", rendererSource, () => shell.stopCommand());
   // Only this window's own Reset Infinitary row asks it. On a computer that
@@ -792,7 +867,11 @@ export function registerIpc(options: IpcOptions): void {
   };
   handleInvoke("inf:frames:mount", rendererSource, async (event, request) => {
     const mount =
-      request.kind === "panel" ? await frameMounts.mountPanel(request) : frameMounts.mount(request);
+      request.kind === "panel"
+        ? await frameMounts.mountPanel(request)
+        : request.kind === "card"
+          ? await frameMounts.mountCard(request)
+          : frameMounts.mount(request);
     if ("mountId" in mount) heldBy(event.sender, mount.mountId);
     return mount;
   });
@@ -808,11 +887,9 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
 
   // Whether macOS lets this app use the microphone, for the line under the
-  // input (docs/composer.md, "Voice"); reading it never asks. Voice stays
-  // on the Mac that holds Firstmate (docs/view.md), whose first ask with
-  // dictation on records the first hold to talk.
+  // input (docs/composer.md, "Voice"); reading it never asks. Only the
+  // speaking computer remembers the first hold with dictation on.
   handleInvoke("inf:voice:mic-access", rendererSource, () => {
-    // The first mate records it, for its own window and the one opened beside it.
     if (shell.dictationEnabled())
       void shell.dispatch("inf:voice:primed", []).catch(() => {
         // Asked again with the next reading.
@@ -832,11 +909,23 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:voice:recognizer", rendererSource, async () => ({
     where: await voice.place(),
   }));
+  handleInvoke("inf:voice:window-failure", rendererSource, (_event, failure) => {
+    // i18n-exempt: a voice log line, never shown to a person
+    voice.log(`The window's ${failure.request} failed: ${failure.message}`);
+    return { ok: true as const };
+  });
   handleInvoke("inf:voice:warm-up", rendererSource, async () => {
     await voice.helper.warmUp();
     return { ok: true as const };
   });
-  handleInvoke("inf:voice:transcribe", rendererSource, async (_event, audio) => ({
-    text: await voice.helper.transcribe(audio),
-  }));
+  handleInvoke("inf:voice:transcribe", rendererSource, async (_event, audio) => {
+    try {
+      return { text: await voice.helper.transcribe(audio) };
+    } catch (error) {
+      // A reason the window words itself crosses as a typed answer, since an
+      // invoke's rejection reaches the window as words alone.
+      if (error instanceof RecognizerError && error.failure) return { failure: error.failure };
+      throw error;
+    }
+  });
 }

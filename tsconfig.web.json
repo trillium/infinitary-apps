@@ -71,10 +71,14 @@
     "tests/browser/**/*.ts",
     "tests/browser/**/*.tsx",
     "tests/helpers/browserProvided.ts",
+    // Browser measurements and the branch guard expand the same per-screen findings.
+    "scripts/languageDebt.ts",
     // The home's drafts for one window, shared by the browser layer and the window's unit test.
     "tests/helpers/cardDraftStandIn.ts",
     "tests/helpers/loadClock.ts",
     "tests/helpers/architectureMap.ts",
+    // A small library and engine a card names, which the frame controller's test asks for.
+    "tests/helpers/cardLibraryFixture.ts",
     // The seeded generator a panel's property test draws its cases from.
     "tests/helpers/seededRandom.ts",
     // The 280-tool stand-in's tool names, which the group rules' browser test draws.

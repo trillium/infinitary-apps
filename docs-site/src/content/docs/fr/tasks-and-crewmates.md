@@ -1,39 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "defd451ae580806b"
-  "#the-mark-beside-each-task":
-    "ebf508fa38b04a21"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "9be64c333b17ce3a"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "033c3ab27c1f5bdc"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "da013bd4e54bb297"
-  "#change-a-tasks-reasoning":
-    "44d42d6aff6b7ee9"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
-  "#closing-a-task":
-    "ca2df79640bb1c66"
 title: Tâches et équipiers
 description: Ce qu’est une tâche, comment elle passe de la réserve à terminée, où la suivre et comment orienter l’équipier qui s’en charge.
 ---
@@ -119,6 +84,8 @@ Le tableau affiche En attente de vous en haut, puis trois colonnes : Réserve, 
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="Le tableau des tâches : une rangée des étiquettes du projet, une tâche en attente de vous en haut, puis les colonnes Réserve, En attente et En cours." width="876" height="493" />
 
 Ses vues listent aussi toute la réserve, Terminées · 7 j et le travail écarté cette semaine.
+**Vos demandes** liste chacun de vos messages qui a lancé du travail sur le tableau, le plus récent d'abord, avec les tâches qu'il a lancées.
+Une tâche fusionnée dit si votre app l'a déjà, et les tâches terminées se replient en une ligne que vous pouvez ouvrir.
 Tapez une clé ou un titre dans **Rechercher une tâche** pour restreindre chaque colonne, y compris le travail terminé plus ancien.
 Quand votre projet a des étiquettes, le tableau en affiche une rangée, et appuyer sur l’une d’elles restreint le tableau à ses tâches ; voir [Étiquettes](#tags).
 

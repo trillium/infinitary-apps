@@ -16,7 +16,10 @@ import {
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { buildFseventsdRestartHelper } from "../scripts/build-load-supervisor.ts";
+import {
+  buildFolderWatchHelper,
+  buildFseventsdRestartHelper,
+} from "../scripts/build-load-supervisor.ts";
 import { ARCHES, manifestEntry } from "../scripts/ensure-bundled-git.ts";
 import { SIGNING_TEAMS } from "../scripts/release-signing-team.ts";
 import { speechModelPath } from "../src/core/call/speechDetector";
@@ -33,6 +36,7 @@ import {
 import { packagedFlavor } from "../src/main/userDataDir";
 import { isPseudoLanguage } from "../src/shared/i18n/languages";
 import { CATALOG_LANGUAGES } from "../src/shared/i18n/messages.generated";
+import { unfenced } from "./helpers/closedRun";
 import { electronBinary } from "./helpers/electronBundle";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -834,13 +838,13 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
     plantAppGit(contents);
     plantAppTailscale(contents);
     buildFseventsdRestartHelper();
+    buildFolderWatchHelper();
     mkdirSync(join(contents, "Resources", "load-bin"));
-    const helper = join(contents, "Resources", "load-bin", "infinitary-fseventsd-restart");
-    writeFileSync(
-      helper,
-      readFileSync(join(root, "vendor", "load-bin", "infinitary-fseventsd-restart")),
-    );
-    chmodSync(helper, 0o755);
+    for (const name of ["infinitary-fseventsd-restart", "infinitary-folder-watch"]) {
+      const helper = join(contents, "Resources", "load-bin", name);
+      writeFileSync(helper, readFileSync(join(root, "vendor", "load-bin", name)));
+      chmodSync(helper, 0o755);
+    }
     const koffi = createRequire(require.resolve("koffi"));
     const addons: string[] = [];
     for (const name of koffiDarwinPackages()) {
@@ -870,7 +874,7 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       const result = verifyApp(fixtureApp());
       expect(result.stderr).toBe("");
       expect(result.status).toBe(0);
-      expect(result.stdout).toContain("10 Mach-O files, 6 single-arch under mac.x64ArchFiles");
+      expect(result.stdout).toContain("11 Mach-O files, 6 single-arch under mac.x64ArchFiles");
       expect(result.stdout).toMatch(/, git version \d+\.\d+\.\d+\)$/m);
     },
   );
@@ -914,6 +918,18 @@ describe("verify-app single-arch allowance is mac.x64ArchFiles", () => {
       );
     },
   );
+
+  it.skipIf(!darwin)("fails a bundle without the folder watch program, naming it", () => {
+    // docs/fseventsd.md, "The app's own folder watches": without it the app watches by itself,
+    // which froze it for 58 seconds when the file change service restarted (INF-18705).
+    const app = fixtureApp();
+    rmSync(join(app, "Contents/Resources/load-bin/infinitary-folder-watch"));
+    const result = verifyApp(app);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain(
+      "the folder watch program (Contents/Resources/load-bin/infinitary-folder-watch) is missing or not executable",
+    );
+  });
 
   it.skipIf(!darwin)("fails a background file built for one chip only", () => {
     const app = fixtureApp();
@@ -1395,7 +1411,7 @@ describe("the alpha (roadmap 1.2)", () => {
     // Diagnostics is disclosed - the events, the install ID and its reset -
     // with its opt-out (docs/sharing.md).
     expect(notice).toContain(
-      "the app opening, a first mate turn finishing or failing, and how far first-time setup has come",
+      "the app opening, a first mate turn finishing or failing, a card being shared as a link, and how far first-time setup has come",
     );
     // A paired phone's events go through its computer (INF-2631, the captain:
     // "update the notice, Settings summary, alpha notice and draft terms").
@@ -1440,7 +1456,9 @@ describe("the alpha (roadmap 1.2)", () => {
     mkdirSync(join(dir, "tmp"));
     // Nothing of the machine's own Homebrew, git or XDG configuration rides along.
     const env: NodeJS.ProcessEnv = {};
-    for (const [key, value] of Object.entries(hostEnv())) {
+    // Homebrew fetches the style gems the installed one lacks, and its own
+    // package list, from the network: the one reach this test makes.
+    for (const [key, value] of Object.entries(unfenced(hostEnv()))) {
       if (!/^(HOMEBREW_|XDG_|GIT_)/.test(key)) env[key] = value;
     }
     Object.assign(env, {

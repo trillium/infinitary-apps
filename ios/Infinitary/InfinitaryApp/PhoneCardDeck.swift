@@ -73,9 +73,11 @@ struct PhoneCardDeckSlot: Identifiable {
 
 /// Observable state for Swipe to decide on Home: drag position, tap fly-off, the choice's label (`stamp*`), haptic tick, popover menu, and 4s Undo hold.
 @MainActor @Observable final class PhoneCardDeckState {
+    /// The shown card's travel on screen in points, positive to the right in either layout direction, as the finger's is.
     var offset: CGFloat = 0
     var offsetY: CGFloat = 0
     var tapOpacity: Double = 1
+    /// The shown card's lean on screen in degrees, positive clockwise in either layout direction.
     var lean: Double = 0
     var progress: Double = 0
     var dim: Double = 0
@@ -230,6 +232,11 @@ struct PhoneCardDeckPlace: ViewModifier {
     func body(content: Content) -> some View {
         let shown = depth == 0
         let moves = shown && !reduceMotion
+        // The deck's offset and lean are the card's travel and turn on screen, read from the finger, and SwiftUI mirrors
+        // `offset` and `rotationEffect` in a right-to-left layout, so they are drawn flipped there to follow the finger.
+        let screen: CGFloat = rightToLeft ? -1 : 1
+        let travel = moves ? deck.offset * screen : 0
+        let lean = moves ? deck.lean * Double(screen) : 0
         let advance = deck.resisted ? 0 : deck.progress
         let effective = max(0, Double(depth) - advance)
         let base = content
@@ -249,10 +256,8 @@ struct PhoneCardDeckPlace: ViewModifier {
                         words: deck.stampWords,
                         isMain: (deck.stampSide ?? .towardMain) == .towardMain,
                         armed: deck.armed,
-                        // SwiftUI mirrors `offset` and `rotationEffect` in a right-to-left layout, so on screen the
-                        // card travels and leans the other way from the deck's numbers there.
-                        travel: rightToLeft ? -deck.offset : deck.offset,
-                        lean: rightToLeft ? -deck.lean : deck.lean,
+                        travel: deck.offset,
+                        lean: deck.lean,
                         cardSize: cardSize
                     )
                     .opacity(deck.stampOpacity)
@@ -269,7 +274,7 @@ struct PhoneCardDeckPlace: ViewModifier {
                 }
             }
             .opacity(shown ? deck.tapOpacity : 1)
-            .offset(x: moves ? deck.offset : 0, y: moves ? deck.offsetY : 0)
+            .offset(x: travel, y: moves ? deck.offsetY : 0)
             .scaleEffect(1 - (1 - PhoneSwipeDecideMotion.peekScale) * effective, anchor: .top)
             .offset(y: -PhoneSwipeDecideMotion.peekPt * effective)
             .allowsHitTesting(shown)
@@ -277,11 +282,11 @@ struct PhoneCardDeckPlace: ViewModifier {
 
         if #available(iOS 26, *) {
             base
-                .scrollEdgeEffectHidden(moves && deck.lean != 0, for: .top)
-                .rotationEffect(.degrees(moves ? deck.lean : 0), anchor: .bottom)
+                .scrollEdgeEffectHidden(lean != 0, for: .top)
+                .rotationEffect(.degrees(lean), anchor: .bottom)
         } else {
             base
-                .rotationEffect(.degrees(moves ? deck.lean : 0), anchor: .bottom)
+                .rotationEffect(.degrees(lean), anchor: .bottom)
         }
     }
 }
@@ -1054,7 +1059,8 @@ extension PhoneCards {
         }
         let state = currentDeckCardState()
         // A question must open on the card, not send a choice through the deck’s Undo hold.
-        if rowItem.action["confirmDiscard"].flag || PhoneSwipeDecision.onMac(rowItem.action, on: live)
+        if rowItem.action["confirmDiscard"].flag || PhoneTheirs.carefulQuestion(live.value, action: rowItem.action) != nil
+            || PhoneSwipeDecision.onMac(rowItem.action, on: live)
             || PhoneSwipeDecision.isSecretAction(rowItem.action, isSecretsApproval: state.isSecretsApproval) {
             glideDeckBack(speed: nil)
             deckBridge.runDirectAction?(rowItem.action)
@@ -1168,7 +1174,10 @@ extension PhoneCards {
             let stillSame = stack.first(where: { $0.id == menuVersion.cardID }).map(PhoneSwipeCardVersion.init) == menuVersion
             if !stillSame { dismissDeckMenu(glideBack: true) }
         }
-        let effect = deck.hold.stackChanged(stack.map(PhoneSwipeCardVersion.init))
+        // Set only when it changed: a change made in place draws the cards again even when it left the hold as it was.
+        var hold = deck.hold
+        let effect = hold.stackChanged(stack.map(PhoneSwipeCardVersion.init))
+        if hold != deck.hold { deck.hold = hold }
         if case .dropped(let entry) = effect {
             deck.cancelHoldTimer()
             let open = stack.contains(where: { $0.id == entry.version.cardID })
@@ -1197,7 +1206,9 @@ extension PhoneCards {
         if !session.canChange && deck.menuOpen {
             dismissDeckMenu(glideBack: true)
         }
-        let effect = deck.hold.reachChanged(canChange: session.canChange)
+        var hold = deck.hold
+        let effect = hold.reachChanged(canChange: session.canChange)
+        if hold != deck.hold { deck.hold = hold }
         if case .dropped(let entry) = effect {
             deck.cancelHoldTimer()
             bringBack(entry.version.cardID, words: notSentForReach)
@@ -1226,15 +1237,15 @@ extension PhoneCards {
             if session.cardDrafts.words[cardID]?.trimmingCharacters(in: .whitespacesAndNewlines) == prepared.words {
                 session.cardDrafts.type(cardID, words: "")
             }
-            if !prepared.photos.isEmpty { fieldPhotos[cardID] = [] }
+            if !prepared.photos.isEmpty { desks.desk(cardID, session).photos = [] }
             if !prepared.notes.isEmpty { session.cardDrafts.note(cardID, notes: []) }
         }
         let restore: (@MainActor () -> Void)? = prepared.clearsDraft ? { @MainActor in
             if !prepared.words.isEmpty && (session.cardDrafts.words[cardID]?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ?? true) {
                 session.cardDrafts.type(cardID, words: prepared.words)
             }
-            if !prepared.photos.isEmpty && (fieldPhotos[cardID]?.isEmpty ?? true) {
-                fieldPhotos[cardID] = prepared.photos
+            if !prepared.photos.isEmpty && desks.desk(cardID, session).photos.isEmpty {
+                desks.desk(cardID, session).photos = prepared.photos
             }
             if !prepared.notes.isEmpty && (session.cardDrafts.notes[cardID]?.isEmpty ?? true) {
                 session.cardDrafts.note(cardID, notes: prepared.notes)
@@ -1252,6 +1263,19 @@ extension PhoneCards {
             // The session now holds the card back while its change is out, or brings it back on a refusal.
             deck.hold.settled(cardID)
             keepDeckBodies()
+        }
+    }
+
+    /// The timed run's throw (`PhoneHoldProbe`): the calls a finger's drag and flick toward the main choice make.
+    func throwForProbe() {
+        let way: CGFloat = isRightToLeft ? -1 : 1
+        Task { @MainActor in
+            deckSwipeBegan()
+            for step in 1...16 {
+                deckSwiped(CGFloat(step) * 13 * way)
+                try? await Task.sleep(for: .milliseconds(8))
+            }
+            deckReleased(208 * way, 1400 * way)
         }
     }
 }

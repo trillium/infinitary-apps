@@ -241,7 +241,11 @@ function stampDocs(git, root, pages) {
   for (const page of ready) {
     const r = run("node", ["scripts/docs-site-languages.ts", "--stamp", page], { cwd: root });
     if (r.status !== 0) failures.push({ file: page, error: r.stderr.trim().split("\n").slice(-4).join("\n") });
-    else git.out(["add", "--", page]);
+    else {
+      // --stamp also writes the page's fingerprint and review records under docs-site/fingerprints and docs-site/reviews.
+      const records = ["docs-site/fingerprints", "docs-site/reviews"].filter((dir) => existsSync(join(root, dir)));
+      git.out(["add", "--", page, ...records]);
+    }
   }
   return { stamped: ready.length - failures.length, waiting, failures };
 }

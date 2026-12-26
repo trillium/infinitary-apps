@@ -17,6 +17,15 @@
   "refuseHatsInBrowserPage": "لا تُرسم القبعات في صفحة المتصفح لأن مفاتيح وضع القبعات لا تصل إليها",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "تعذّر على Infinitary التأكد من طريقة تثبيت هذه النسخة",
   "refuseNoCallIsOn": "لا توجد مكالمة جارية",
+  "refuseNoCardInThisProjectIsPutAside": {
+    "plural": "count",
+    "zero": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}",
+    "one": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}",
+    "two": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}",
+    "few": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}",
+    "many": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}",
+    "other": "لا توجد بطاقة موضوعة جانبًا في هذا المشروع؛ البطاقات الموضوعة جانبًا في مشاريع أخرى: {count}"
+  },
   "refuseNoCardIsNew": "لا توجد بطاقة جديدة",
   "refuseNoCardIsShown": "لا توجد بطاقة معروضة",
   "refuseNoCardIsShownOrPutAside": "لا توجد بطاقة معروضة أو موضوعة جانبًا",
@@ -47,6 +56,7 @@
   "refuseShowABrowserPageYouControlFirst": "اعرض أولًا صفحة متصفح تتحكم فيها",
   "refuseShowABrowserWithControlAvailableFirst": "اعرض أولًا متصفحًا يمكن تولّي التحكم فيه",
   "refuseShowACardBesideABrowserPageFirst": "اعرض أولًا بطاقة بجانب صفحة متصفح",
+  "refuseShowACardWithAModelMenu": "اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج",
   "refuseShowAStartedTaskThatCanMove": "اعرض أولًا مهمة بدأت ويمكن نقلها إلى حاسوب آخر",
   "refuseShowAStartedTaskThatCanSwitchModel": "اعرض أولًا معلومات مهمة بدأت ويمكنها تبديل نموذجها",
   "refuseShowAStartedTasksRecordFirst": "اعرض أولًا سجل مهمة بدأت",

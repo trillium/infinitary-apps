@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone et iPad
 description: Téléchargez Infinitary pour iPhone et iPad dans l’App Store, puis rejoignez votre ordinateur pour lire les cartes et envoyer des messages.
 ---
@@ -57,7 +14,6 @@ Il nécessite iOS 18 ou une version ultérieure.
 ## L’obtenir {#getting-it}
 
 Téléchargez Infinitary pour iPhone et iPad dans l’[App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Pour essayer les nouvelles versions en avance, [écrivez à help@getinfinitary.com pour rejoindre TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Rejoindre votre ordinateur {#join-your-computer}
 
@@ -113,6 +69,17 @@ Quand vos panneaux sont activés, un quatrième onglet, **Panneaux**, les affich
 Les boutons d'un panneau y fonctionnent aussi, comme **Démarrer maintenant** et **Mettre en pause** dans le panneau **Lots**, ou le bouton d'un panneau qui démarre une tâche ou la met en file : touchez-en un et l'action a lieu sur votre ordinateur.
 Depuis votre téléphone, un panneau ne peut pas changer l'apparence propre de votre ordinateur, comme son thème.
 Tant que **Filtre** concentre votre téléphone sur un projet, un panneau que vous affichez seulement dans d'autres projets quitte **Panneaux**, et **Tous les projets** le remet à la même place ; voir [Afficher un panneau seulement dans certains projets](/fr/panels/#show-a-panel-only-in-some-projects).
+
+## Lire une carte avec plus de place {#read-a-card-with-more-room}
+
+Sur un iPhone tenu droit ou de côté, quand **Accueil** affiche une carte, le sélecteur de cartes se place en bas à gauche, à côté d’une zone de message plus courte qui indique **Demandez au second** ; sur iPad aussi, tant que la fenêtre d’Infinitary est étroite.
+Touchez la zone pour écrire : elle prend toute la ligne, et le bouton des photos et vos derniers messages reviennent.
+Faites défiler une longue carte vers le bas : la barre du haut, le sélecteur, la zone de message et les boutons au pied de la carte s’écartent, et la carte remplit l’écran tandis que les mots que vous lisez restent à leur place.
+Près de la fin de la carte, ses boutons et la zone de message reviennent avec votre défilement.
+Remontez un peu, touchez la ligne de titre de la carte, déplacez le focus du clavier ou atteignez sa fin, et ils reviennent.
+Tant qu’ils sont écartés, la ligne de titre de la carte indique la carte où vous êtes.
+Avec VoiceOver ou Contrôle de sélection activé, ou pendant un appel, ils restent en place.
+**Panneaux** écarte sa barre du haut de la même façon quand vous faites défiler ; **Tâches** et **Activité** gardent la leur.
 
 ## Balayer pour décider {#swipe-to-decide}
 

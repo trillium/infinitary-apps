@@ -25,7 +25,7 @@ import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
 import { boardPlaces, useProjectFocus } from "../projectFocus";
 import { snoozedUntilWords } from "../snoozeWords";
-import { isHeldEntry, type StackEntry } from "../stack";
+import { isHeldEntry, panelCardTitle, type StackEntry } from "../stack";
 import { useTaskKeyNames } from "../taskKeyNames";
 import { type ListGroup, listOrder, steppedRow } from "./cardListGroups";
 import "./cardList.css";
@@ -93,13 +93,14 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   const of = (heading: string, id: string | undefined) => ({
     key: task(id)?.key ?? "",
     title: heading,
-    task: task(id)?.title ?? "",
     about: task(id),
   });
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
   if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
-  if (entry.panelCard) return of(entry.panelCard.title, undefined);
+  if (entry.restartLock)
+    return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
+  if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
 
@@ -420,14 +421,13 @@ type RowFacts = {
   /** A first mate card's projects' keys, read before its key (#311). */
   projects?: readonly string[];
   title: string;
-  task: string;
   /** The task it shows, for its priority mark; none for a card about no task. */
   about?: { priority: number; status: string } | undefined;
 };
 
 /**
  * What a card's row says: its kind, its task's key or the first mate after
- * the projects it is about, its title and its task's.
+ * the projects it is about, and its own title.
  */
 function useCardRow(card: Card): RowFacts {
   const task = useCardTask(card);
@@ -439,7 +439,6 @@ function useCardRow(card: Card): RowFacts {
       ? { projects: card.projects.map((project) => project.key) }
       : {}),
     title: card.title,
-    task: task?.title ?? "",
     about: firstmate ? undefined : (task ?? undefined),
   };
 }
@@ -849,12 +848,6 @@ function ListRow({
         >
           {facts.title}
         </span>
-        {facts.task && (
-          <span style={{ color: "var(--fg-3)" }}>
-            {"  "}
-            {facts.task}
-          </span>
-        )}
       </span>
       <span
         style={{
@@ -992,7 +985,6 @@ export function AsideRow({
           }
         >
           {row.title}
-          {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
         </span>
         {card.snoozedUntil !== undefined && (
           <span

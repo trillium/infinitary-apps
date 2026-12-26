@@ -3,9 +3,10 @@ import type { ShellAuditBody } from "@shared/auditEvents";
 import type { CutOff } from "@shared/authFailure";
 import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
 import type { FmEvent } from "@shared/events";
-import type { Reasoning } from "@shared/reasoning";
+import type { PersistentSelection, persistentAskSchema, Reasoning } from "@shared/reasoning";
 import type { SourceIdentity } from "@shared/selfSource";
 import type { ToolObservation } from "@shared/toolCompletion";
+import type { z } from "zod";
 import type { RunbookSkillFiles, ServedRunbook } from "../../shared/runbooks";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import type { ModelRuntime } from "../pi/types";
@@ -231,6 +232,8 @@ export type SessionBounds = {
     requestTimeoutMs?: number;
     /** One prompt, whole. */
     turnTimeoutMs?: number;
+    /** The app command the turn waits on now, by name, which its cut then names. */
+    waitingOn?: () => string | undefined;
   };
   request?: {
     maxOutputTokens?: number;
@@ -250,6 +253,10 @@ export type TaskShell = { env: Readonly<Record<string, string>>; path: readonly 
  * Neither leaves the backend's own trigger (`summaryCompaction`).
  */
 export type SessionCompaction = { maxContextTokens?: number; belowPriceStep?: true };
+
+/** What the task asks of Persistent for one request (`persistentAskSchema`); undefined asks nothing. */
+export type PersistentAsk = NonNullable<z.infer<typeof persistentAskSchema>> | undefined;
+export type { PersistentSelection };
 
 export type SessionSpec = {
   homeSource?: SourceIdentity;
@@ -275,6 +282,20 @@ export type SessionSpec = {
   speed?: {
     requested: (model: { provider: string; id: string }) => CrewSpeed | Promise<CrewSpeed>;
     record: (model: { provider: string; id: string }, selection: SpeedSelection) => void;
+  };
+  /**
+   * OpenAI's Persistent reasoning level for a crew session (docs/model-lists.md,
+   * "Persistent"): asked before each request, so a change reaches the open
+   * conversation at its next request. Absent sends every request as Pi built it.
+   */
+  persistent?: {
+    ask: (model: { provider: string; id: string }) => PersistentAsk | Promise<PersistentAsk>;
+    record: (
+      model: { provider: string; id: string; name?: string },
+      selection: PersistentSelection,
+    ) => void;
+    /** The session opens with Persistent in force, so its reasoning names Persistent from the start. */
+    opens?: true;
   };
   thinking: { level: ThinkingLevel | "off"; perTurn?: boolean; quick?: boolean };
   /** The base prompt the role built, and the captain-owned text served after it. */
@@ -351,6 +372,11 @@ export type SessionSpec = {
    * channel"): its shell, if any, is granted none of them.
    */
   appCommandTool?: true;
+  /**
+   * Command-only app tools (`COMMAND_ONLY_TOOLS`) a session on tools holds in
+   * its shell alone: its shell is granted them beside the bridged ones among `tools`.
+   */
+  shellCommands?: readonly BoundTool[];
   shape: SessionShape;
   bounds?: SessionBounds;
   /**
@@ -364,6 +390,13 @@ export type SessionSpec = {
    * fold keeps its own prompt.
    */
   summaryInstructions?: string;
+  /**
+   * Told what each request of the conversation itself held, in tokens as the
+   * provider counted them: its whole input, cached or not. A client's own
+   * summary requests and a subagent's are left out, and a request with no
+   * count is not told.
+   */
+  onRequestTokens?: (tokens: number) => void;
   /**
    * How much a crewmate does without a person's yes, read at each client
    * start (docs/managed-policy.md, "Approval modes"): the person's Crew
@@ -436,6 +469,12 @@ export type SessionEvent =
        * A backend that cannot tell leaves it absent and says `unknown`.
        */
       turn?: "goes-on" | "unknown";
+      /**
+       * Pi's overflow recovery: it folded to send the refused request again.
+       * Pi sends it again once per input it reads, so a line steered into the
+       * turn now would earn it another fold (`CrewSessions.hearFold`).
+       */
+      retry?: true;
     }
   | {
       type: "background_work_changed";
@@ -511,6 +550,9 @@ export type SessionEvent =
 
 export type WritingModel = { model: string; modelEffort?: Reasoning["level"] };
 
+/** A steer whose turn ended before the client said whether it took it (`steersInQuestion`). */
+export type SteerInQuestion = { text: string; taken: Promise<boolean> };
+
 /** A live session. */
 export type ModelSession = {
   readonly sessionId: string;
@@ -567,8 +609,23 @@ export type ModelSession = {
    * recovery after a fold. A session without it takes a steer.
    */
   steerFirst?(text: string, images?: SessionImage[]): Promise<void>;
+  /**
+   * Moves each shell command the running turn waits on to the client's
+   * background, where it goes on and is announced when it ends, so a steer is
+   * read at once. Never a subagent. Answers whether any moved; absent where a
+   * waiting command never holds a steer back.
+   */
+  backgroundCommands?(): Promise<boolean>;
   /** Steers accepted that no turn took in, taken idle at a turn's end. */
   takeUndeliveredSteers(): string[];
+  /**
+   * The steers a turn's end left with a live client that may still take each
+   * in a turn it starts by itself (Claude). Asking takes them out of
+   * `takeUndeliveredSteers`; `taken` then settles once for each: true when
+   * the client read it, false when it no longer can, so the owner delivers
+   * it again. An owner that never asks gets them back undelivered.
+   */
+  steersInQuestion?(): SteerInQuestion[];
   /** Honored when the spec asked for `thinking.perTurn`. */
   setThinkingLevel(level: ThinkingLevel): void;
   /**

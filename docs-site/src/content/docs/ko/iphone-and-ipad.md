@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone과 iPad
 description: App Store에서 iPhone과 iPad용 Infinitary를 받고, 컴퓨터에 연결해 카드를 읽고 메시지를 보내세요.
 ---
@@ -57,7 +14,6 @@ iOS 18 이상이 필요해요.
 ## 받기 {#getting-it}
 
 iPhone과 iPad용 Infinitary는 [App Store](https://apps.apple.com/app/infinitary/id6838484382)에서 받을 수 있어요.
-새 버전을 먼저 써 보려면 [help@getinfinitary.com으로 메일을 보내 TestFlight에 참여하세요](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## 컴퓨터에 연결하기 {#join-your-computer}
 
@@ -114,6 +70,17 @@ Mac에서는 원격 로그인이, Linux에서는 SSH 서버가 켜져 있을 때
 패널의 버튼도 거기서 작동해요. 예를 들어 **일괄 끌어오기 요청** 패널의 **지금 시작**과 **일시 정지**, 작업을 시작하거나 대기열에 넣는 패널 버튼이 있어요. 탭하면 컴퓨터에서 실행돼요.
 휴대폰에서는 패널이 테마 같은 컴퓨터 자체의 모양을 바꿀 수 없어요.
 **필터**로 휴대폰을 한 프로젝트에 집중하는 동안에는 다른 프로젝트에서만 보이도록 설정한 패널이 **패널**에서 빠지고, **모든 프로젝트**를 고르면 같은 자리로 돌아와요. [일부 프로젝트에서만 패널 보이기](/ko/panels/#show-a-panel-only-in-some-projects)를 보세요.
+
+## 카드를 더 넓게 읽기 {#read-a-card-with-more-room}
+
+iPhone을 세우거나 눕혀 들고 **홈**에 카드가 보일 때, 카드 넘기기는 왼쪽 아래에 있고 그 옆에 **일등항해사에게 묻기**라고 적힌 짧은 메시지 상자가 있어요. iPad에서도 Infinitary 창이 좁으면 똑같아요.
+상자를 탭하면 입력할 수 있어요. 상자가 줄 전체를 차지하고, 사진 버튼과 최근 메시지가 돌아와요.
+긴 카드를 아래로 스크롤하면 위쪽 막대, 카드 넘기기, 메시지 상자, 카드 아래쪽 버튼이 비켜서 카드가 화면을 채우고, 읽고 있던 글은 제자리에 있어요.
+카드 끝 가까이에서는 버튼과 메시지 상자가 스크롤을 따라 다시 들어와요.
+위로 조금 스크롤하거나, 카드 제목 줄을 탭하거나, 키보드 포커스를 옮기거나, 카드 끝에 닿으면 다시 돌아와요.
+비켜 있는 동안에는 카드 제목 줄에 지금 보고 있는 카드가 표시돼요.
+VoiceOver나 스위치 제어가 켜져 있거나 통화 중이면 제자리에 있어요.
+**패널**도 스크롤하면 같은 방식으로 위쪽 막대를 비켜요. **작업**과 **활동**은 막대를 그대로 둬요.
 
 ## 스와이프로 결정 {#swipe-to-decide}
 

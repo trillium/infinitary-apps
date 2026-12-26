@@ -39,6 +39,12 @@ describe("the Settings buttons that run on the captain's words", () => {
         "inf:settings:live-voice:set",
         // The captain's own Change now or Keep on a task record (upstream c6b49504a5).
         "inf:task:switch-effort",
+        // The person's own Install on the named computer runs the vendor's installer there.
+        "inf:auth:install-client",
+        // Only the controlling computer's own program asks it, after the person reviewed the step there.
+        "inf:admin-step:home",
+        // The gesture itself, as the window counts it in a panel's page, lets its pages start sound.
+        "inf:plugins:pressed",
       ].sort(),
     );
   });

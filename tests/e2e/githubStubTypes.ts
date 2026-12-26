@@ -28,6 +28,8 @@ export type StubPull = {
   checksHead?: string;
   /** A draft: GitHub reads it `draft` until it is marked ready for review. */
   draft?: boolean;
+  /** Who opened it, as GitHub's `user`; `octo-crew` with no number unless a spec names one. */
+  author?: { login: string; id: number };
   /** The paths it changes, as GitHub lists its files. */
   files?: string[];
   /** The review GitHub holds it for once it is marked ready, asking its code owners then. */
@@ -221,6 +223,7 @@ export type GitHubStub = {
     draft?: boolean;
     files?: string[];
     readyReview?: StubReview;
+    author?: { login: string; id: number };
   }) => void;
   /**
    * Earlier pull requests ran workflows, while this head has none, so an
@@ -288,6 +291,8 @@ export type GitHubStub = {
   };
   /** The person's repositories `GET /user/repos` lists, newest first. */
   setProjects: (projects: { fullName: string; private?: boolean; updatedAt?: string }[]) => void;
+  /** The projects the person starred, `owner/name`, which `GET /user/starred/{owner}/{name}` answers 204 for. */
+  setStarred: (fullNames: readonly string[]) => void;
   /**
    * Another GitHub account, whose sign-in carries `token` (`device.approve(token)`):
    * `GET /user` answers its login and number, `GET /user/repos` its own projects,

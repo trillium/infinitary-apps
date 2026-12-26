@@ -40,7 +40,13 @@ import { WebSocket } from "ws";
  */
 
 type Welcome = Extract<HomeFrame, { t: "welcome" }>;
-export type ReceivedPush = { seq: number; channel: PushChannel; payload: unknown };
+export type ReceivedPush = {
+  seq: number;
+  channel: PushChannel;
+  payload: unknown;
+  /** The home's mark on an event that changes Activity (`feed-push-stamp.md`). */
+  changesFeed?: true;
+};
 /** A `live` frame: for this connection alone, never numbered (docs/connection.md, "Live pushes"). */
 export type ReceivedLive = { channel: string; payload: unknown };
 
@@ -185,7 +191,12 @@ export async function connectClient(
       // A replayed push a later whole list replaced is numbered and carries nothing.
       if (ownChannel(channel) !== REPLACED_PUSH_CHANNEL)
         pushContract[ownChannel(channel) as PushChannel].payload.parse(payload);
-      pushes.push({ seq: frame.seq, channel, payload });
+      pushes.push({
+        seq: frame.seq,
+        channel,
+        payload,
+        ...(frame.changesFeed ? { changesFeed: frame.changesFeed } : {}),
+      });
       for (const watcher of watchers) watcher();
     } else if (frame.t === "live") {
       // A push channel's payload is checked against the contract; a picture rides its own channel.

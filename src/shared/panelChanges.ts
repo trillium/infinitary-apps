@@ -48,10 +48,12 @@ export const PANEL_CHANGES = {
   "private-site-allow": ["consent", "Widens what every task browser may reach"],
   "device-remove": ["destructive", "Removes a computer and the work it holds"],
   "device-rename": true,
+  "device-hours": true,
   "device-ability": [
     "consent",
     "Decides whether another computer may control your first mate or take work",
   ],
+  "device-scheduler": ["consent", "Decides whether heavy runs on a computer wait their turn"],
   "device-update": ["other-computer", "Installs a new version on another computer"],
   "device-sign-in": ["credential", "Signs another computer in to a subscription"],
   "device-address": ["not-a-setting", "A link carries every address; nothing is chosen"],
@@ -132,6 +134,7 @@ export const PANEL_CHANGES = {
   "model-use-when": true,
   "model-pins": true,
   "decision-model": true,
+  "live-voice-style": true,
   "refresh-usage": true,
   "account-rename": true,
   "account-pause": true,
@@ -194,6 +197,7 @@ export const PANEL_CHANGES = {
   "send-opens-conversation": true,
   "fast-path-presses": true,
   "task-key-names": true,
+  "card-view": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
   "ambient-own-style": true,

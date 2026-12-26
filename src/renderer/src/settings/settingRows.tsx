@@ -112,7 +112,9 @@ export function SettingRow({
         padding: "14px 18px",
       }}
     >
-      <div style={{ flex: phone ? "1 1 12rem" : 1, minWidth: 0 }}>
+      {/* A run with no break, such as a path or an address, wraps at the column's
+          edge; otherwise it runs under the control and past the row. */}
+      <div style={{ flex: phone ? "1 1 12rem" : 1, minWidth: 0, overflowWrap: "break-word" }}>
         {controlOnTitle ? (
           <div
             style={{

@@ -1,33 +1,4 @@
 ---
-source:
-  start:
-    "ffd055e0083c7e6c"
-  "#add-a-project":
-    "c5bba8ab6df7d818"
-  "#your-github-gitlab-or-bitbucket-sign-in":
-    "bb876d3cdfb6c2ce"
-  "#several-accounts-on-one-host":
-    "706bd5f27a5ff0c5"
-  "#several-repositories-in-one-project":
-    "32a59e372a5d527f"
-  "#move-a-repository-to-another-project":
-    "c8f36ce7b626de8d"
-  "#tags":
-    "6943174dfe3fb49d"
-  "#working-copies":
-    "d41ec02a271c0d74"
-  "#focus-on-one-project":
-    "2972d5ea4b4ea0fb"
-  "#how-changes-reach-your-project":
-    "d4861632f7a0c2a1"
-  "#settings-from-a-projects-files":
-    "082a97436fcc7e45"
-  "#the-accounts-a-project-uses":
-    "6b0171e915a198d4"
-  "#remove-a-project":
-    "075fb61057ceb150"
-  "#next":
-    "064e29330dd32907"
 title: Dự án
 description: Cách thêm một dự án vào Infinitary, đặt nhiều kho lưu trữ vào một dự án, gắn nhãn cho dự án, tập trung cửa sổ vào một dự án, chọn cách gộp các thay đổi của dự án và gỡ bỏ dự án.
 ---
@@ -46,13 +17,16 @@ Bạn có thể thêm một dự án theo hai cách.
   Khi yêu cầu của bạn nêu công việc cần làm, thẻ thiết lập sẽ đặt công việc đó lên đầu, gộp các cài đặt được gợi ý vào một dòng, và bắt đầu khi bạn nhấn **Bắt đầu**.
   Khi chưa có công việc nào để bắt đầu, thẻ nêu tên dự án và các cài đặt của nó, và không có gì được thêm cho đến khi bạn nhấn **Thêm dự án**.
 - **Tự thêm.**
-  Mở **Cài đặt → Dự án** và dùng hàng **Thêm dự án** ở cuối danh sách.
+  Mở **Cài đặt → Dự án** và nhấn **Thêm dự án** ở cuối danh sách.
 
-Hàng **Thêm dự án** có bốn nút:
+**Thêm dự án** mở một hàng có bốn nút:
 
 1. **Thư mục trên máy tính này** thêm một thư mục bạn đã có trên máy tính nơi thuyền phó của bạn sống.
    Trên máy tính điều khiển thuyền phó của bạn, nút này nêu tên máy tính đó, chẳng hạn **Thư mục trên Mac mini**, và nhận đường dẫn của thư mục ở đó.
    Nếu thư mục chưa dùng git, Infinitary khởi tạo git ở đó với một commit đầu tiên trống.
+   Với mỗi máy tính khác chạy công việc cho thuyền phó của bạn, dòng này còn có một nút như **Thư mục trên Studio Mac**: nhập đường dẫn của thư mục ở đó, và Infinitary sao chép thư mục vào thư mục dự án của bạn cùng mọi nhánh, mọi tag và mọi thay đổi chưa commit.
+   Các tệp git bỏ qua, như `.env`, ở lại, và thư mục trên máy tính đó vẫn giữ nguyên, không nhận phần việc nào của thủy thủ đoàn; trong một cửa sổ trên máy tính đó, **Thư mục trên máy tính này** tạo cùng bản sao từ bộ chọn thư mục của nó.
+   Với thư mục không dùng git, các tệp của nó thành commit đầu tiên của bản sao, và chỉ các tệp mà `.gitignore` của nó nêu tên ở lại.
 2. **Dự án GitHub**, **Dự án GitLab** hoặc **Dự án Bitbucket** clone một dự án từ nơi lưu trữ dự án.
    Chọn nó từ **Các dự án GitHub của bạn**, dùng **Tìm dự án** để tìm kiếm, hoặc dán liên kết của nó.
    Khi có nhiều dự án, một số có thể chưa được kiểm tra, và danh sách sẽ cho biết điều đó; hãy dán liên kết để thêm một dự án còn thiếu.
@@ -105,12 +79,14 @@ Nếu tài khoản của một dự án bị đăng xuất hoặc mất quyền 
 
 Trong **Cài đặt → Tích hợp**, nhấn **Đổi** ở **Commit với tên**, dưới một đăng nhập trong nhóm của một máy tính, để đặt tên và email cho các commit mới của tác vụ trên máy tính đó.
 Chọn **Dùng cài đặt của Git** để giữ mặc định.
+Khi cả hai đều không đặt tên, các commit mới mang địa chỉ commit riêng tư mà GitHub hoặc GitLab cấp cho tài khoản của bạn, liên kết chúng với bạn mà không lộ email; **Commit với tên** hiển thị địa chỉ đó.
+Trên GitHub Enterprise Server, địa chỉ đó có thể không liên kết với tài khoản của bạn.
 Việc này không thay đổi đăng nhập của bạn hay các commit trước đó.
 
 ## Nhiều kho lưu trữ trong một dự án {#several-repositories-in-one-project}
 
 Một dự án bắt đầu với một kho lưu trữ và có thể chứa thêm.
-Trang của dự án liệt kê chúng dưới **Kho lưu trữ**, mỗi kho có một thẻ mục.
+Trang của dự án có một thẻ mục cho mỗi kho, rồi đến **Toàn bộ dự án** cho những gì chúng dùng chung.
 
 Bạn có thể thêm một kho lưu trữ vào dự án theo hai cách.
 
@@ -139,6 +115,18 @@ Kho lưu trữ giữ nguyên tên, thư mục và các cài đặt của nó.
 Các tác vụ của nó đi cùng, và mọi tác vụ đều giữ nguyên mã.
 Một dự án không còn kho lưu trữ nào sẽ rời khỏi danh sách: các tác vụ còn lại, nhãn và các tự động hóa của nó gia nhập dự án kia, và mã của nó không bao giờ được dùng lại.
 Để kết hợp hai dự án, hãy chuyển các kho lưu trữ của dự án này sang dự án kia.
+
+## Di chuyển thư mục của một dự án {#move-a-projects-folder}
+
+Một dự án có thể đi theo thư mục của nó đến vị trí mới trên máy tính nơi thuyền phó của bạn ở.
+
+1. Trước tiên, hãy tự di chuyển hoặc đổi tên thư mục.
+   Việc thay đổi trong Cài đặt không bao giờ di chuyển tệp.
+2. Mở dự án trong **Cài đặt → Dự án** và nhập vị trí mới vào **Thư mục**.
+3. Nhấn **Lưu chi tiết**.
+
+Các tác vụ đang mở sẽ đi cùng, kèm các commit và những chỉnh sửa chưa commit, và một thủy thủ đang làm dở vẫn làm tiếp.
+Hãy nhập thư mục đã di chuyển, không phải một bản sao khác của dự án: nếu thư mục không chứa công việc của một tác vụ đã bắt đầu, Infinitary sẽ nêu tên tác vụ đó và không thay đổi gì.
 
 ## Nhãn {#tags}
 
@@ -239,6 +227,8 @@ Khi một lô đã đạt kiểm tra mà nửa giờ sau vẫn chưa được g�
 Trong khi một tác vụ sửa chữa đang xử lý hoặc một bản sửa đang chờ bạn phê duyệt, bảng **Lô** chỉ hiển thị trạng thái (với **Xem bản sửa** hoặc **Mở thẻ** khi có một thẻ đang chờ bạn), và các thao tác can thiệp bằng tay vẫn nằm trong **Cài đặt → Dự án** dưới **Tự can thiệp**.
 Bảng cho biết điều đang diễn ra, như **đang sửa 14 phút** hoặc **đang chờ bạn 14 phút**, ai giữ bước tiếp theo và dòng báo cáo mới nhất của tác vụ sửa chữa, và chỉ hiện thanh kiểm tra trong khi các bước kiểm tra đang chạy.
 Dưới các thay đổi đang chờ, một dòng đếm bao nhiêu thay đổi khớp với lô tiếp theo, đang xây dựng lại, đang chờ sửa chữa, đang chờ một thay đổi khác mà nó được xây dựng trên đó (nêu theo mã của thay đổi đó) hoặc chưa kiểm tra, và nêu tên bản sửa của lô đang tạm giữ đang chờ ở đó, nên các con số cộng lại bằng số thay đổi đang chờ.
+Dòng đó cũng cho biết bao nhiêu thay đổi xung đột với nhánh mà công việc của bạn đi vào, hoặc đã thay đổi sau khi bạn phê duyệt.
+Các con số vẫn còn sau khi khởi động lại và sau khi một lô được hợp nhất: khi đó dòng này kết thúc bằng việc đã kiểm tra cách đây bao lâu, như **đã kiểm tra 8 phút trước**, cho đến khi một lượt kiểm tra mới thay thế.
 Trong lúc các bước kiểm tra của một lô đang tạm giữ chạy lại với bản sửa của nó, dòng đó đếm các thay đổi đang chờ trên phiên bản của lượt chạy ấy, ghi **trên lượt chạy sớm**, và không yêu cầu thay đổi nào xây dựng lại cho đến khi lượt chạy đó trở thành phiên bản của lô; khi không có lượt chạy như vậy, dòng đó cho biết bao nhiêu thay đổi đang chờ lượt sửa chữa của lô.
 Thẻ chi tiết của bảng, mở từ nút trên đầu bảng hoặc từ hàng của một lô, mở ngay tại lô đó, liệt kê từng bước kiểm tra thất bại, bản sửa và các thay đổi trong lô, cùng cách từng thay đổi đang chờ vừa với lô tiếp theo, kể cả khi được kiểm tra với ảnh chụp của một lô đang tạm giữ mà không trộn công việc đang chờ vào phần sửa chữa của lô đó.
 

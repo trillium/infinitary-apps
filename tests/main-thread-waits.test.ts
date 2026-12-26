@@ -117,8 +117,10 @@ describe("main-thread file and utility waits", () => {
   });
 
   // INF-16581: a split that moves references into another file adds none, so
-  // the rise is the change's total, counted in its base's code.
-  it("accepts only exact file counts whose total does not grow against the base's code", () => {
+  // the rise is the change's total, counted in its base's code. INF-16913: no
+  // per-file list is kept, since one goes out of step when a batch combines a
+  // change with main's split of the file it counted.
+  it("accepts any file counts whose total does not grow against the base's code", () => {
     const moves = "src/core/helper/serviceMoves.ts";
     const references = new Map<string, Wait[]>();
     const refs = (file: string, count: number) => {
@@ -137,26 +139,17 @@ describe("main-thread file and utility waits", () => {
     const counts = [0, 1, 2];
     for (const before of counts)
       for (const movesBefore of counts)
-        for (const listed of counts)
-          for (const movesListed of counts)
-            for (const actual of counts)
-              for (const movesActual of counts) {
-                const ledger = {
-                  ...(listed ? { [path]: listed } : {}),
-                  ...(movesListed ? { [moves]: movesListed } : {}),
-                };
-                const problems = fileProblems(
-                  [...refs(path, actual), ...refs(moves, movesActual)],
-                  ledger,
-                  [...refs(path, before), ...refs(moves, movesBefore)],
-                );
-                const counted = { before, movesBefore, listed, movesListed, actual, movesActual };
-                expect(problems.length === 0, JSON.stringify(counted)).toBe(
-                  actual === listed &&
-                    movesActual === movesListed &&
-                    actual + movesActual <= before + movesBefore,
-                );
-              }
+        for (const actual of counts)
+          for (const movesActual of counts) {
+            const problems = fileProblems(
+              [...refs(path, actual), ...refs(moves, movesActual)],
+              [...refs(path, before), ...refs(moves, movesBefore)],
+            );
+            const counted = { before, movesBefore, actual, movesActual };
+            expect(problems.length === 0, JSON.stringify(counted)).toBe(
+              actual + movesActual <= before + movesBefore,
+            );
+          }
   });
 
   it("exempts upstream's code files from the rise only when the change moves the upstream commit", () => {
@@ -175,17 +168,14 @@ describe("main-thread file and utility waits", () => {
       list("c6b49504a50b759fda21970a426da6ebb859a51a"),
       list("c6b49504a50b759fda21970a426da6ebb859a51a"),
     );
-    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], merged)).toEqual([]);
-    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], ordinary)).toHaveLength(1);
-    expect(fileProblems([wait(forkPath)], { [forkPath]: 1 }, [], merged)).toHaveLength(1);
-    expect(fileProblems([wait(upstreamPath)], {}, [], merged)).toHaveLength(1);
+    expect(fileProblems([wait(upstreamPath)], [], merged)).toEqual([]);
+    expect(fileProblems([wait(upstreamPath)], [], ordinary)).toHaveLength(1);
+    expect(fileProblems([wait(forkPath)], [], merged)).toHaveLength(1);
     const unreadable = upstreamExemption(list("c6b49504a50b759fda21970a426da6ebb859a51a"), {
       commit: undefined,
       paths: new Set(),
     });
-    expect(fileProblems([wait(upstreamPath)], { [upstreamPath]: 1 }, [], unreadable)).toHaveLength(
-      1,
-    );
+    expect(fileProblems([wait(upstreamPath)], [], unreadable)).toHaveLength(1);
   });
 
   it("requires each utility process to be the child whose stop is wrapped", () => {

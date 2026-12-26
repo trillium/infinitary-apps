@@ -1,11 +1,18 @@
 import { z } from "zod";
+import {
+  adminAnswerSchema,
+  adminOfferSchema,
+  adminRequestSchema,
+  adminResultSchema,
+  adminSourceSchema,
+} from "../adminStep";
 import { buildContentsSchema } from "../buildContents";
 import { decisionModelIdSchema, decisionsSettingsSchema, decisionsViewSchema } from "../decisions";
 import { decisionUseRequestSchema } from "../decisionUses";
 import { homeUpdateSchema } from "../homeUpdate";
 import { trailRecordsSchema } from "../interactionTrail";
 import { keptFilesComputersSchema, keptFilesLengthSchema, keptFilesViewSchema } from "../keptFiles";
-import { releaseNotesViewSchema, shownReleaseNoteSchema } from "../releaseTracking";
+import { releaseNotesViewSchema, shownReleaseNoteSchema, starViewSchema } from "../releaseTracking";
 import { resetScopeSchema } from "../reset";
 import { keptOutsideDataSchema, outsideDataDeletedSchema } from "../savedOutsideData";
 import {
@@ -21,6 +28,25 @@ const homeLoginSchema = z.strictObject({ startAtLogin: z.boolean(), platform: z.
 
 /** Decisions and their keys, the app's own updates, release notes, presence and retention. */
 export const upkeepChannels = {
+  "inf:admin-step:home": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([adminRequestSchema]),
+    response: adminAnswerSchema,
+  },
+  "inf:admin-step:read": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([adminSourceSchema]),
+    response: adminOfferSchema.nullable(),
+  },
+  "inf:admin-step:run": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([adminOfferSchema, z.instanceof(Uint8Array)]),
+    response: adminResultSchema,
+  },
   // Decision models (S7b, design section 5.3). Four channels, and the
   // split between them is the point: the ROW travels on the first pair and
   // carries no secret, so it can be read, logged and pushed; the KEY has
@@ -214,6 +240,23 @@ export const upkeepChannels = {
     surface: "host",
     request: z.tuple([]),
     response: buildContentsSchema.nullable(),
+  },
+  // The star on the project, for Settings' Community tab (docs/release-notes.md
+  // "The star ask"): reads GitHub when no answer is a day old yet, then answers.
+  "inf:star:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: starViewSchema,
+  },
+  // The person opened the project's page, from any window: main asks it, no page does.
+  "inf:star:opened": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: okSchema,
   },
   "inf:home-login:get": {
     effect: "read",

@@ -1,39 +1,4 @@
 ---
-source:
-  start:
-    "806201a37b5f0720"
-  "#where-a-task-stands":
-    "defd451ae580806b"
-  "#the-mark-beside-each-task":
-    "ebf508fa38b04a21"
-  "#the-task-board":
-    "3e251e34b174a872"
-  "#a-tasks-card":
-    "4364e2928c2d27d5"
-  "#a-task-split-into-parts":
-    "9be64c333b17ce3a"
-  "#tags":
-    "6bed00f97966b8f6"
-  "#steering-a-crewmate":
-    "1d3f51a22bed8474"
-  "#rigor":
-    "033c3ab27c1f5bdc"
-  "#when-a-new-review-runs":
-    "6a247cbcabfa7cff"
-  "#when-a-live-check-cannot-run":
-    "9eacaca65498afce"
-  "#which-model-reviews":
-    "aafa49e9940f1417"
-  "#switch-a-tasks-model":
-    "da013bd4e54bb297"
-  "#change-a-tasks-reasoning":
-    "44d42d6aff6b7ee9"
-  "#asking-before-merging":
-    "253f96cb080d6559"
-  "#a-step-that-waits-on-work":
-    "0b054ac81962355a"
-  "#closing-a-task":
-    "ca2df79640bb1c66"
 title: 任務與船員
 description: 任務是什麼、它如何從待辦清單走到完成、在哪裡追蹤它，以及如何引導處理它的船員。
 ---
@@ -117,6 +82,8 @@ description: 任務是什麼、它如何從待辦清單走到完成、在哪裡�
 <img class="picture-light" src="/pictures/task-board-light.webp" alt="任務看板：一排專案的標籤，頂端有一項在等你的任務，下面是待辦清單、排入佇列和工作中三欄。" width="876" height="493" />
 
 它的檢視也會列出整個待辦清單、已完成 · 7 天，以及這一週放棄的工作。
+**你的請求**按從新到舊列出你每則在看板上開始了工作的訊息，以及它開始的任務。
+已合併的任務會說明你的 App 是否已經有它，已完成的任務會收進一行，你可以展開。
 在 **搜尋任務** 裡輸入編號或標題，就能縮小每一欄的範圍，包括較早完成的工作。
 你的專案有標籤時，看板會顯示一排標籤，按下其中一個，看板就只顯示帶有它的任務；請看 [標籤](#tags)。
 

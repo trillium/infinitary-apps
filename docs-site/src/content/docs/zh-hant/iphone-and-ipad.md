@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone 和 iPad
 description: 在 App Store 取得 iPhone 和 iPad 版 Infinitary，然後加入你的電腦來讀卡片、傳訊息。
 ---
@@ -57,7 +14,6 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 ## 取得它 {#getting-it}
 
 在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 取得 iPhone 和 iPad 版 Infinitary。
-想搶先試用新版本，請[寫信到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request)。
 
 ## 加入你的電腦 {#join-your-computer}
 
@@ -113,6 +69,17 @@ iPhone 和 iPad 上的 Infinitary 會顯示你電腦上的大副。
 面板裡的按鈕在這裡也能用，例如 **批次** 面板中的 **立即開始** 和 **暫停**，或面板上開始或排入一個任務的按鈕：點一下，動作就在你的電腦上進行。
 在手機上，面板不能更改電腦本身的外觀，例如主題。
 當 **篩選** 讓手機聚焦在一個專案時，你設為只在其他專案中顯示的面板會離開 **面板**，選 **所有專案** 就會讓它回到原來的位置；請看[只在部分專案中顯示面板](/zh-hant/panels/#show-a-panel-only-in-some-projects)。
+
+## 用更大的空間讀卡片 {#read-a-card-with-more-room}
+
+直拿或橫拿 iPhone、**首頁** 顯示一張卡片時，卡片翻頁器位於左下角，旁邊是一個較短的訊息框，寫著 **問大副**；在 iPad 上，Infinitary 的視窗較窄時也是如此。
+輕點訊息框即可輸入：它會佔滿整列，照片按鈕和最近的訊息也會回來。
+在長卡片中向下捲動時，頂端列、翻頁器、訊息框和卡片底部的按鈕會讓開，卡片鋪滿螢幕，正在讀的文字留在原處。
+接近卡片結尾時，按鈕和訊息框會隨著捲動滑回來。
+稍微向上捲動、輕點卡片的標題列、移動鍵盤焦點或捲到卡片結尾，它們就會回來。
+它們讓開時，卡片的標題列會顯示你正在看哪張卡片。
+開啟 VoiceOver 或切換控制時，或通話期間，它們留在原處。
+**面板** 捲動時也會以同樣方式讓開頂端列；**任務** 和 **動態** 保留頂端列。
 
 ## 滑動決定 {#swipe-to-decide}
 

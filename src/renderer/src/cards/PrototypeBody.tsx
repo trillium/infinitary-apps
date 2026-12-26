@@ -25,6 +25,7 @@ import type {
   FrameSound,
 } from "@shared/plugins/bridge";
 import { FRAME_ALLOW, FRAME_SANDBOX } from "@shared/plugins/containment";
+import { cardLibraryNames } from "@shared/plugins/frameBodyGuard";
 import { type FrameMount, type FrameTheme, frameTitle } from "@shared/plugins/frameDocument";
 import { frameVoteMessageSchema } from "@shared/plugins/frameVoteScript";
 import { randomId } from "@shared/randomId";
@@ -255,7 +256,7 @@ type BodyProps = {
    * card on screen, its frame holding the window's focus. Absent, a press
    * does nothing.
    */
-  onDraft?: (text: string) => void;
+  onDraft?: (text: string, starter?: import("@shared/welcome").WelcomeStarter) => void;
   /** Only a newly shown surface opts into its first body fade. */
   reveal?: boolean;
   /**
@@ -350,6 +351,8 @@ type SrcdocProps = Omit<BodyProps, "inset"> & {
    * changing under it.
    */
   inPlace?: boolean;
+  /** The width the fact strip takes on one line, each time it lays out (`FrameMountSpec.onFactsLine`). */
+  onFactsLine?: (width: number | undefined) => void;
 };
 
 /**
@@ -623,6 +626,7 @@ function cardFrameSpec(
     actions: props.declaredActionIds,
     // Only the data files this body names, as the host kept them.
     data: new Set(cardDataNames(props.body)),
+    binary: new Set(cardLibraryNames(props.body).binary),
     ...(props.width ? { width: props.width } : {}),
     ...(props.maximized
       ? { maximized: isPreviewBody(props.body) ? ("preview" as const) : ("reading" as const) }
@@ -638,6 +642,7 @@ function cardFrameSpec(
     onLiveChange: interaction,
     addresses: true,
     onResize: (reported) => setHeight(cardBodyHeight(reported, props.floor)),
+    ...(props.onFactsLine ? { onFactsLine: props.onFactsLine } : {}),
     // A drawing counts at the frame's own width, once the frame is back at
     // it (./drawnAtWidth).
     onDrawn: (_height, width, held) => {
@@ -663,7 +668,7 @@ function cardFrameSpec(
       }),
     // Words for the message box move the captain's focus there: only his
     // own press, as a link opens only then.
-    onDraft: (text) => fromCaptain(() => props.onDraft?.(text)),
+    onDraft: (text, starter) => fromCaptain(() => props.onDraft?.(text, starter)),
     onImage: (index, pictures, _frame, asked) => {
       // A playable preview's drawings are its own controls' (INF-3107): a press opens
       // nothing from them, only the body's own script asking (`inf.picture`).
@@ -958,7 +963,7 @@ function useBodyReveal(
 }
 
 /**
- * A settle card's fact strip, above its buttons so it stays in view however
+ * A settle card's fact strip, with its buttons so it stays in view however
  * long the body is (`splitSettleFacts`): the vehicle a body without a script
  * rides, without the body's inset or floor, so it is exactly as tall as the
  * strip. It declares no actions; its pull request link opens like a body's.
@@ -973,6 +978,7 @@ export function CardFactsFrame(props: {
   theme: FrameTheme;
   title: string;
   width?: CardWidth;
+  onLine: (width: number | undefined) => void;
   onRefusedLink?: (href: string) => void;
   onOpenedLink?: () => void;
 }) {
@@ -989,6 +995,7 @@ export function CardFactsFrame(props: {
       onAction={() => Promise.resolve()}
       onRefusedLink={props.onRefusedLink}
       onOpenedLink={props.onOpenedLink}
+      onFactsLine={props.onLine}
       inPlace
       {...(props.width ? { width: props.width } : {})}
     />
@@ -1138,6 +1145,7 @@ type MountState =
   | { phase: "pending" }
   | { phase: "mounted"; mount: FrameMount }
   | { phase: "failed" }
+  | { phase: "unread" }
   | { phase: "stopped" };
 
 function ScriptedCardBody(props: SrcdocProps) {
@@ -1162,7 +1170,7 @@ function ScriptedCardBody(props: SrcdocProps) {
   // A prepared page refused or stopped before the card was shown: shown, it
   // mounts afresh, as a card nobody prepared does, and Retry is that mount's.
   const preparedFailed = useRef(false);
-  const failed = (phase: "failed" | "stopped") => {
+  const failed = (phase: "failed" | "unread" | "stopped") => {
     setState({ phase });
     if (activeRef.current) {
       props.onDrawn?.();
@@ -1210,7 +1218,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         ...(shared ? { votes: true as const } : {}),
       })
       .then((mount) => {
-        // Only a panel mount answers a refusal; a card's cap rejects below.
+        // Too many cards with drawings are open (the host's card cap); Retry asks again once one closes.
         if ("refused" in mount) {
           if (current) failed("failed");
           return;
@@ -1224,10 +1232,9 @@ function ScriptedCardBody(props: SrcdocProps) {
         }
       })
       .catch(() => {
-        // The host refused the mount: too many cards with drawings are open
-        // (its card cap). A body over the size limit never asks (`cardBodyVehicle`),
-        // so Retry, once one closes, asks again.
-        if (current) failed("failed");
+        // A code library the body runs could not be read, as when the computer that keeps it is out of reach. A body
+        // over the size limit never asks (`cardBodyVehicle`).
+        if (current) failed("unread");
       });
     return () => {
       current = false;
@@ -1283,7 +1290,7 @@ function ScriptedCardBody(props: SrcdocProps) {
   );
   useActivation(controllerRef, active);
 
-  if (state.phase === "stopped" || state.phase === "failed") {
+  if (state.phase !== "pending" && state.phase !== "mounted") {
     return (
       <div
         data-card-body-stopped=""
@@ -1296,7 +1303,7 @@ function ScriptedCardBody(props: SrcdocProps) {
         }}
       >
         <p style={{ margin: 0, color: "var(--fg-3)", fontSize: "var(--text-sm)" }}>
-          {state.phase === "stopped" ? CARD_BODY_WORDS.stopped : CARD_BODY_WORDS.failed}
+          {CARD_BODY_WORDS[state.phase]}
         </p>
         <Button variant="secondary" size="sm" onClick={() => setAttempt((n) => n + 1)}>
           {m.cardBodyRetry()}

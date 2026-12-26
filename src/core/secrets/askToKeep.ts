@@ -76,7 +76,7 @@ async function standing(owner: AskOwner | undefined): Promise<Standing | undefin
 }
 
 /**
- * One of the controller's one-time passes (`SecretsSettings`' offers), as an
+ * One of the controller's one-time passes (`SecretOffers.passes`), as an
  * ask's card makes and spends them: an ask card's Keep is spent only by
  * `keep`, with the values the window sends (`ask` names the waiting ask).
  */
@@ -114,10 +114,6 @@ export type AskHost = {
   /** As `ready`, or `opening` once the store has taken too long to open for a command to wait on it. */
   readyWithin: (initialize?: boolean) => Promise<AskOwner | undefined | "opening">;
   now: () => number;
-  /** The owner open now, without opening one. */
-  owner: () => AskOwner | undefined;
-  /** Lets go of this owner while it is the open one and opened without its store, so the next read opens it again. */
-  letGo: (owner: AskOwner) => void;
 };
 
 /**
@@ -372,8 +368,6 @@ export class SecretAsks {
           // With no store, Check again only reads it again: no prompt can help.
           const unlocked =
             setup === "no-store" || unreadable ? false : await this.host.options.unlock?.();
-          const owner = this.host.owner();
-          if (owner) this.host.letGo(owner);
           const now = unlocked
             ? undefined
             : await standing(await this.host.ready().catch(() => undefined));
@@ -603,9 +597,6 @@ export class SecretAsks {
               : state === "lost" || state === "tampered"
                 ? "recovery"
                 : "unreadable";
-        // As Unlock does: only an owner that is itself no longer open is let go,
-        // never one whose custody locked while its uses still wait or run.
-        if (owner) this.host.letGo(owner);
       } else {
         const done = await keepFields(owner, ask.fields, buffers);
         kept = done.kept;
@@ -687,7 +678,7 @@ export class SecretAsks {
       return { taken: false, folder };
     }
     if (input.template) return { taken: false, template: askTemplate(ask) };
-    const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
+    const owner = await this.host.ready().catch(() => undefined);
     if (!owner || !(await this.takesDrops(owner))) return { taken: false, words: words.dropWaits };
     const folder = await this.drops.open(ask.key).catch(() => undefined);
     if (!folder) return { taken: false, words: words.dropRefused("not-a-file") };
@@ -717,7 +708,7 @@ export class SecretAsks {
   /** A file landed in an ask's folder: take it when storage is open, else leave it for the next scan. */
   private async ingest(key: string, path: string): Promise<void> {
     if (!this.asks.get(key) || this.saving.has(key)) return;
-    const owner = this.host.owner() ?? (await this.host.ready().catch(() => undefined));
+    const owner = await this.host.ready().catch(() => undefined);
     if (!owner || !(await this.takesDrops(owner))) return;
     const why = await this.take(key, path);
     if (why && !this.saving.has(key)) await this.said(key, why);

@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone và iPad
 description: Tải Infinitary cho iPhone và iPad trên App Store, rồi tham gia máy tính của bạn để đọc thẻ và gửi tin nhắn.
 ---
@@ -57,7 +14,6 @@ Thuyền phó của bạn, các tác vụ của nó và công việc của chún
 ## Tải ứng dụng {#getting-it}
 
 Tải Infinitary cho iPhone và iPad trên [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Để dùng thử sớm các phiên bản mới, [gửi email tới help@getinfinitary.com để tham gia TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Tham gia máy tính của bạn {#join-your-computer}
 
@@ -114,6 +70,17 @@ Khi các bảng của bạn đang bật, thẻ mục thứ tư, **Bảng**, hi�
 Các nút của bảng cũng hoạt động ở đó, chẳng hạn **Bắt đầu ngay** và **Tạm dừng** trong bảng **Lô**, hoặc nút của bảng để bắt đầu hay xếp hàng một tác vụ: chạm vào và việc đó diễn ra trên máy tính của bạn.
 Từ điện thoại, bảng không thể thay đổi giao diện riêng của máy tính, chẳng hạn chủ đề của nó.
 Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bảng bạn đặt chỉ hiện trong các dự án khác sẽ rời **Bảng**, và **Tất cả dự án** đưa nó về đúng chỗ cũ; xem [Chỉ hiện một bảng trong vài dự án](/vi/panels/#show-a-panel-only-in-some-projects).
+
+## Đọc thẻ với nhiều chỗ hơn {#read-a-card-with-more-room}
+
+Trên iPhone cầm dọc hoặc xoay ngang, khi **Trang chủ** hiện một thẻ, nút chuyển thẻ nằm ở góc dưới bên trái, cạnh ô tin nhắn ngắn hơn ghi **Hỏi thuyền phó**; trên iPad cũng vậy khi cửa sổ Infinitary hẹp.
+Chạm vào ô để gõ: ô chiếm cả hàng, và nút ảnh cùng các tin nhắn gần nhất quay lại.
+Cuộn xuống trong một thẻ dài, thanh trên cùng, nút chuyển thẻ, ô tin nhắn và các nút ở chân thẻ tránh sang một bên, để thẻ lấp đầy màn hình trong khi chữ bạn đang đọc vẫn ở nguyên chỗ.
+Gần cuối thẻ, các nút và ô tin nhắn trượt vào lại theo lần cuộn của bạn.
+Cuộn lên một chút, chạm vào hàng tiêu đề của thẻ, di chuyển tiêu điểm bàn phím hoặc tới cuối thẻ, và chúng quay lại.
+Khi chúng tránh đi, hàng tiêu đề của thẻ cho biết bạn đang ở thẻ nào.
+Khi bật VoiceOver hoặc Điều khiển bằng công tắc, hoặc trong cuộc gọi, chúng ở yên chỗ.
+**Bảng** cũng tránh thanh trên cùng như vậy khi bạn cuộn; **Tác vụ** và **Hoạt động** giữ nguyên thanh.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 

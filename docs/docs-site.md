@@ -93,13 +93,17 @@ Text in Chinese, Japanese, Korean, Arabic and Russian takes the visitor's own ty
 
 A translated page has the English page's file name in its language's folder.
 Its headings end with the English heading's id (`## المتطلبات {#requirements}`), so a link to a heading works the same in every language, and its links to the site's pages carry its language's segment (`/ar/install/`).
-Its frontmatter's `source` records the English page it was written from, part by part: a fingerprint of the page's start (its frontmatter and the lines before its first heading) and one of each heading's section, keyed by the heading's id, each on a line of its own beneath its key.
-Two changes that edit different parts of one English page then rewrite different lines of `source` and combine in a batch without a clash, where one fingerprint of the whole page would be rewritten by both.
+The English page's file under `docs-site/fingerprints/`,
+generated and never edited by hand,
+records the English each translated page was written from,
+part by part:
+a fingerprint of the page's start (its frontmatter and the lines before its first heading) and one of each heading's section,
+keyed by the heading's id.
 Write a translation from the language's glossary (`.claude/skills/infinitary-design/copy/glossary/<tag>.md`), one sentence per line, keeping "Infinitary", key names and code as written, and the app's own words for what it shows on screen; add a term the glossary lacks to it.
 A browser draws a line break inside a paragraph as a space, which Chinese and Japanese never put between sentences or after full-width punctuation, so the site's Markdown step (`docs-site/sentence-lines.mjs`) drops a line break between two Chinese or Japanese characters, or beside full-width punctuation such as 。 or 」, leaving nothing in its place.
 A quotation mark that closes a Chinese or Japanese sentence, as in 看不到。”, counts as full-width punctuation; Korean, which puts spaces between words, and every other language keep their space.
 In a right-to-left language, a key written in prose sits in `<bdi dir="ltr">⇧⌘]</bdi>`, so it keeps its order and its brackets; `<kbd>` is isolated the same way by the site's stylesheet.
-Then record the fingerprint:
+Then record that you re-read it:
 
 ```sh
 node scripts/docs-site-languages.ts --stamp docs-site/src/content/docs/ar/install.md
@@ -108,12 +112,35 @@ node scripts/docs-site-languages.ts --stamp docs-site/src/content/docs/ar/instal
 Whoever changes an English page writes every shipped language's version in the same pull request, and stamps each once it is re-read.
 In this fork, a page or section only the fork has may stay English: once `.capabilities/english-only/docs-site.txt` names it (`docs/i18n.md`, "Translating"), a shipped language may lack the page, and a translated page may lack the section, stamped without it.
 A listed section a translated page keeps is held to the English page as every other part is.
+A stamp adds to the change's own file under `docs-site/reviews/` and writes the fingerprints,
+and both are committed;
+a batch computes a fingerprint two changes both moved from those records (`docs/testing/review-fingerprints.md`).
 Keyboard is generated in each shipped language (`node scripts/docs-site-keyboard.ts`), and What's new and each stable's own page stay English in every language under Starlight's notice that the page is not translated yet, since release notes are written in English only; the notes are marked English and the notice, through `src/components/FallbackContentNotice.astro`, the reader's language and direction.
 
 ### The languages check
 
 `node scripts/docs-site-languages.ts --check` runs in `pnpm check`, and a pushed branch's check runs it again on the branch merged onto `main`'s current version (`docs/testing.md`, "A pushed branch"), so a language added after the branch left `main` refuses its out-of-step pages before its batch.
-It never judges the prose; it refuses a shipped language that lacks a page English has and the fork's English-only list does not name, folders included, or holds one English lacks, an English-only entry that names no English page or no heading of its page, a translated page whose `source` does not name the English page's current fingerprint of every part, a listed section the page leaves out aside, naming each part that moved, a translated page whose links (its language's segment aside), pictures and videos (a video's file and poster), code, keys, frontmatter, line for line with nested values included (title and description aside) or headings' levels and ids differ from the English page's, a translated page's link to an English page, however it is written (a link to a file the site serves, such as a sample, keeps its one address), and a catalog language whose words file is missing, lacks a word the site reads in it (the sidebar's for every language, and the share image and Keyboard words for each shipped one), has a blank one or one the site does not use.
+It never judges the prose;
+it refuses a shipped language that lacks a page English has and the fork's English-only list does not name,
+folders included,
+or holds one English lacks,
+an English-only entry that names no English page or no heading of its page,
+a translated page whose recorded fingerprints do not match every part of the English page, a listed section the page leaves out aside,
+naming each part that moved,
+a translated page whose links (its language's segment aside),
+pictures and videos (a video's file and poster),
+code,
+keys,
+frontmatter,
+line for line with nested values included (title and description aside) or headings' levels and ids differ from the English page's,
+a translated page's link to an English page,
+however it is written (a link to a file the site serves,
+such as a sample,
+keeps its one address),
+and a catalog language whose words file is missing,
+lacks a word the site reads in it (the sidebar's for every language,
+and the share image and Keyboard words for each shipped one),
+has a blank one or one the site does not use.
 `tests/docs-site-languages.test.ts` holds it to the site's own pages.
 
 ### Adding a language
@@ -146,7 +173,12 @@ It also opens the home page with the system asking for dark and then for light, 
 
 `--origin <address>` opens the pages at that address instead of serving `dist/`, and fails on anything the site's security policy blocks.
 
-`.github/workflows/docs-site.yml` runs the build, the check, the site's tests (`pnpm --dir docs-site test`: the publish checks' and the Markdown step's) and a publish rehearsal on each pushed task branch and pull request that touches `docs-site/`, the token and font files it reads, the app icon, the What's new script, the language list, the release-notes ledger or the workflow itself (a catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`), with the full history the What's new page reads.
+`.github/workflows/docs-site.yml` runs the build, the check, the site's tests and a publish rehearsal.
+The tests are `pnpm --dir docs-site test`: the publish checks' and the Markdown step's.
+It runs, with the full history the What's new page reads, on each pushed task branch and pull request whose own changes are on the workflow's list.
+`docs/testing/own-files-checks.md` says how.
+The list holds `docs-site/`, the token and font files the site reads, the app icon, the What's new script, the language list, the release-notes ledger and the workflow itself.
+A catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`.
 In this fork, a change to its part of What's new, `scripts/fork-whats-new.ts` or `scripts/fetch-upstream-release-tags.ts`, starts it too.
 With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
 A pushed branch's run, and the publish, fetch only `main`'s history, every release tag (`v*`, stable and alpha) and the commit they check, with plain `git fetch` as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches; a pull request's run checks out its merge commit with every branch and tag.
@@ -173,7 +205,11 @@ The built site's `favicon.svg` is the skill's `assets/app-icon.svg`, copied at b
 - Write for someone who has never opened a terminal, in the project's vocabulary (`docs/vocabulary.md` and the design skill's `copy/Vocabulary.prompt.md`), one sentence per line.
 - Check every claim against the app and the project page that owns the subject.
 - Link to the [public downloads page](https://getinfinitary.com/downloads/) for stable desktop releases, not directly to versioned files or to the private alpha page.
-- Link to the App Store listing for Infinitary on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`), offer TestFlight's early versions only by email to `help@getinfinitary.com`, and keep Discord for support, not installation.
+- Link to the App Store listing for Infinitary on iPhone and iPad (`APP_STORE_PAGE` in `src/shared/sitePages.ts`),
+  offer the public no way to join TestFlight,
+  which is kept for internal development,
+  and keep Discord for support,
+  not installation.
 - Link to [infinitary-apps](https://github.com/infinitary-labs/infinitary-apps) when referring to the source; it is the development and release repository.
 - Make no promise the privacy policy and terms do not make.
 - The site loads nothing from another host: no analytics, no web fonts from a service, no embeds.

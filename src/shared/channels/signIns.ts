@@ -15,6 +15,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
+import { missingClientsSchema, setupClient } from "../clientSetup";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
 import { connectorBatchSchema } from "../connectorBatch";
 import { connectorZoomSchema } from "../connectorZoom";
@@ -48,6 +49,7 @@ import {
   integrationAddHowSchema,
   integrationClientFileSchema,
   integrationConfigureSchema,
+  integrationDiscordRequestSchema,
   integrationEffectSchema,
   integrationIdSchema,
   integrationKindSchema,
@@ -80,6 +82,20 @@ const signInStartedSchema = z.object({ signInId: signInIdSchema });
 const FORGE_SIGN_IN_KEY = z.string().min(1).max(300);
 
 export const signInChannels = {
+  "inf:auth:missing-clients": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([DEVICE]),
+    response: missingClientsSchema,
+  },
+  "inf:auth:install-client": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([setupClient, DEVICE]),
+    response: z.boolean(),
+  },
   "inf:auth:providers": {
     effect: "read",
     surface: "core",
@@ -744,6 +760,18 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationKindSchema, z.strictObject({ add: z.boolean() })]),
+    response: z
+      .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
+      .strict(),
+  },
+  // A Discord bot from its token, a new token for its row, or which team
+  // member is the person (docs/integrations.md, "Discord"). The token goes
+  // into Secrets, and the answer never carries it.
+  "inf:integrations:discord": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([integrationDiscordRequestSchema]),
     response: z
       .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
       .strict(),

@@ -79,6 +79,7 @@ import com.getinfinitary.kit.PhoneSentFile
 import com.getinfinitary.kit.PhoneSentLine
 import com.getinfinitary.kit.PhoneSentPictures
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneWords
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.list
@@ -151,7 +152,7 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
     ) {
         Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who))
         Text(
-            PhoneSentLine.cue(last), style = PhoneFonts.caption, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            PhoneSentLine.cue(last), style = PhoneFonts.caption.ownDirectionFromLeading(), maxLines = 1, overflow = TextOverflow.Ellipsis,
             color = if (who == "host") palette.muted else palette.secondary, modifier = Modifier.weight(1f),
         )
         Text(state, style = PhoneFonts.mono, color = if (unread > 0 && !working) palette.accent else palette.muted)
@@ -160,6 +161,31 @@ internal fun ThreadCue(messages: List<JsonElement>, working: Boolean, unread: In
             RowChevron(14.dp)
             if (unread > 0) Box(Modifier.align(Alignment.TopEnd).offset(3.dp, (-3).dp).size(6.dp).background(palette.accent, CircleShape))
         }
+    }
+}
+
+/**
+ * INF-16612, the captain: a card nobody replied under has no latest line, so its crewmate looked idle while it worked. While
+ * that crewmate's turn runs this row stands where [ThreadCue] would - working, the app's spinner and a chevron, as the
+ * iPhone's `workingRow` - and [onOpen] opens the task record's Crewmate tab.
+ */
+@Composable
+internal fun WorkingCue(onOpen: () -> Unit) {
+    val palette = LocalPalette.current
+    val label = PhoneMessages.`cardWorkingCueLabel`()
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onOpen)
+            .clearAndSetSemantics {
+                testTag = "working-cue"
+                contentDescription = label
+            }
+            .padding(horizontal = PhoneTheme.space4),
+        horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2), verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(PhoneCardWords.threadWorking, style = PhoneFonts.mono, color = palette.muted)
+        CircularProgressIndicator(Modifier.size(12.dp), color = palette.muted, strokeWidth = 1.5.dp)
+        Spacer(Modifier.weight(1f))
+        RowChevron(14.dp)
     }
 }
 
@@ -192,6 +218,8 @@ internal fun CardBack(
     card: PhoneCard? = null,
     /** Read aloud, which reads the title and the thread, while the card offers it. */
     onRead: (() -> Unit)? = null,
+    /** The shown card on the bottom row's Home: its thread feeds the full-screen chrome's rule as the face's words do. */
+    chromeReads: Boolean = false,
     foot: @Composable () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -199,6 +227,7 @@ internal fun CardBack(
     val floor = with(LocalDensity.current) { threadFloor.roundToPx() }
     // Read from its end, so the foot stays in view however the room or the content changes.
     val whole = rememberScrollState()
+    PhoneMotion.Scroll(whole)
     val keyboardNow = rememberKeyboardUp()
     val keyboardDown = rememberKeyboardDown()
     // The back's height never depends on where the head sits, so the two cannot trade places.
@@ -237,7 +266,7 @@ internal fun CardBack(
                     Icon(PhoneIcons.minus, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
                 }
             }
-            Text(title, style = PhoneFonts.caption, color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            Text(title, style = PhoneFonts.caption.ownDirectionFromLeading(), color = palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(start = PhoneTheme.space4, end = PhoneTheme.space4, bottom = PhoneTheme.space2).testTag("thread-title"))
         }
     }
@@ -257,7 +286,7 @@ internal fun CardBack(
                 modifier = Modifier.fillMaxWidth().verticalScroll(whole, reverseScrolling = true),
                 content = {
                     if (headStays) Box(Modifier) else head()
-                    CompositionLocalProvider(LocalReadingCard provides card?.id) { ThreadScroller(session, messages, working, onNote) }
+                    CompositionLocalProvider(LocalReadingCard provides card?.id) { ThreadScroller(session, messages, working, onNote, chromeReads) }
                     Column(
                         Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
                             .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
@@ -293,12 +322,31 @@ private val threadFloor = 96.dp
  * left it, and floats the jump down over its foot while the view is above it, counting the lines that came below.
  */
 @Composable
-private fun ThreadScroller(session: PhoneSession, messages: List<JsonElement>, working: Boolean, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?) {
+private fun ThreadScroller(
+    session: PhoneSession, messages: List<JsonElement>, working: Boolean, onNote: (suspend (JsonElement) -> CardBody.NoteReveal)?,
+    chromeReads: Boolean,
+) {
     val palette = LocalPalette.current
     val slack = with(LocalDensity.current) { PhoneTheme.space5.roundToPx() }
     val place = remember { ThreadPlace(slack) }
     // Opens at its foot from its first frame: the scroll comes down to the content's end once it is measured.
     val scroll = remember { ScrollState(Int.MAX_VALUE) }
+    PhoneMotion.Scroll(scroll)
+    // The full-screen chrome's rule reads the thread as it reads the face. The back's foot is its reply field and stays,
+    // so there is no end zone, and a thread resting at its foot is at its end, where the chrome shows. As the top bar
+    // leaves or returns the thread scrolls by its move, so the lines keep their place; one held at its foot keeps it.
+    val chrome = LocalHomeChrome.current
+    val px = LocalDensity.current.density
+    val readerMoves = rememberReaderMoves(scroll)
+    LaunchedEffect(scroll, chromeReads, chrome) {
+        if (!chromeReads || chrome == null) return@LaunchedEffect
+        launch {
+            snapshotFlow { scroll.value to scroll.maxValue }.collect { (value, max) ->
+                chrome.scrolled(value / px.toDouble(), max / px.toDouble(), 0.0, readerMoves.value)
+            }
+        }
+        chrome.holdWords(scroll, px) { scroll.value < scroll.maxValue - 1 }
+    }
     val scope = rememberCoroutineScope()
     var follows by remember { mutableStateOf(true) }
     var unread by remember { mutableIntStateOf(0) }
@@ -416,7 +464,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             LocalReadingCard.current?.let { MessageReadButton(threadReadLines(message), it) }
         }
         if (text.isNotEmpty() || (notes.isEmpty() && sent == null && files.isEmpty())) {
-            Text(linkedWords(text, palette.accent), style = PhoneFonts.callout, color = if (who == "host") palette.secondary else palette.text,
+            Text(linkedWords(text, palette.accent), style = PhoneFonts.callout.ownDirectionFromLeading(), color = if (who == "host") palette.secondary else palette.text,
                 modifier = Modifier.testTag("thread-words"))
         }
         if (notes.isNotEmpty()) ThreadNotes(notes, onNote)
@@ -426,7 +474,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             host = who == "host", label = message["contributor"]["label"].text, clarification = message["clarification"].flag,
         )
         if (contributor.isNotEmpty()) {
-            Text(contributor, style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.testTag("thread-contributor"))
+            Text(contributor, style = PhoneFonts.micro.ownDirectionFromLeading(), color = palette.muted, modifier = Modifier.testTag("thread-contributor"))
         }
         val rows = if (who == "captain") PhoneThreadSettings.rows(message["answers"].list) else emptyList()
         if (rows.isNotEmpty()) ThreadSettings(rows)
@@ -465,10 +513,11 @@ private fun ThreadSettings(rows: List<PhoneThreadSettings.Row>) {
         }
         if (open) Column(Modifier.fillMaxWidth().testTag("thread-settings-rows"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (row in rows) {
+                val said = PhoneWords.led(row.key, row.value, "  ")
                 Text(buildAnnotatedString {
-                    withStyle(SpanStyle(color = palette.secondary)) { append(row.key) }
-                    append("  ")
-                    append(row.value)
+                    val end = said.indexOf(row.key) + row.key.length
+                    withStyle(SpanStyle(color = palette.secondary)) { append(said.take(end)) }
+                    append(said.drop(end))
                 }, style = PhoneFonts.mono, color = palette.text)
             }
         }

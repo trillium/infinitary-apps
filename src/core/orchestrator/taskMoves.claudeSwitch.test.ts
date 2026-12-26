@@ -423,6 +423,7 @@ describe("the Claude switch card's Move", () => {
           holdsAtALevel: () => true,
           modelRuleStops: () => false,
           reasoningChoice: () => undefined,
+          persistentChoice: () => false,
           recordNamedAccountless: () => {},
         }) as never,
     });

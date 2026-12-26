@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone 和 iPad
 description: 在 App Store 获取 iPhone 和 iPad 版 Infinitary，然后连接你的电脑，阅读卡片并发送消息。
 ---
@@ -57,7 +14,6 @@ iPhone 和 iPad 上的 Infinitary 会显示你电脑上的大副。
 ## 获取 {#getting-it}
 
 在 [App Store](https://apps.apple.com/app/infinitary/id6838484382) 获取 iPhone 和 iPad 版 Infinitary。
-想提前试用新版本，请[发邮件到 help@getinfinitary.com 加入 TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request)。
 
 ## 加入你的电脑 {#join-your-computer}
 
@@ -113,6 +69,17 @@ iPhone 和 iPad 上的 Infinitary 会显示你电脑上的大副。
 面板里的按钮在这里也能用，比如 **批量拉取请求** 面板中的 **立即开始** 和 **暂停**，或面板上开始或排队一个任务的按钮：点一下，操作就在你的电脑上进行。
 在手机上，面板不能更改电脑自己的外观，比如主题。
 当 **筛选** 让手机聚焦于一个项目时，你设为只在其他项目中显示的面板会离开 **面板**，选 **所有项目** 就会让它回到原来的位置；请参阅[只在部分项目中显示面板](/zh-hans/panels/#show-a-panel-only-in-some-projects)。
+
+## 用更大的空间读卡片 {#read-a-card-with-more-room}
+
+竖着或横着拿 iPhone、**主页** 显示一张卡片时，卡片翻页器位于左下角，旁边是一个更短的消息框，写着 **问大副**；在 iPad 上，Infinitary 的窗口较窄时也是如此。
+轻点消息框即可输入：它会占满整行，照片按钮和最近的消息也会回来。
+在长卡片中向下滚动时，顶部栏、翻页器、消息框和卡片底部的按钮会让开，卡片铺满屏幕，正在读的文字留在原处。
+接近卡片末尾时，按钮和消息框会随着滚动滑回来。
+稍微向上滚动、轻点卡片的标题行、移动键盘焦点或滚到卡片末尾，它们就会回来。
+它们让开时，卡片的标题行会显示你正在看哪张卡片。
+打开 VoiceOver 或切换控制时，或通话期间，它们留在原处。
+**面板** 滚动时也会以同样方式让开顶部栏；**任务** 和 **动态** 保留顶部栏。
 
 ## 滑动决定 {#swipe-to-decide}
 

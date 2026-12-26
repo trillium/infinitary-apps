@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone und iPad
 description: Hol dir Infinitary für iPhone und iPad im App Store und verbinde dich dann mit deinem Computer, um Karten zu lesen und Nachrichten zu senden.
 ---
@@ -57,7 +14,6 @@ Es braucht iOS 18 oder neuer.
 ## So bekommst du es {#getting-it}
 
 Hol dir Infinitary für iPhone und iPad im [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Um neue Versionen früher auszuprobieren, [schreib eine E-Mail an help@getinfinitary.com, um bei TestFlight mitzumachen](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Mit deinem Computer verbinden {#join-your-computer}
 
@@ -114,6 +70,17 @@ Wenn deine Panels eingeschaltet sind, zeigt ein vierter Tab, **Panels**, sie unt
 Die Tasten eines Panels funktionieren dort auch, etwa **Jetzt starten** und **Pausieren** im Panel **Bündel** oder die Taste eines Panels, die eine Aufgabe startet oder einreiht: Tippe darauf, und es geschieht auf deinem Computer.
 Vom Telefon aus kann ein Panel das eigene Aussehen deines Computers, etwa sein Design, nicht ändern.
 Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel, das du nur in anderen Projekten zeigst, **Panels**, und **Alle Projekte** bringt es an dieselbe Stelle zurück; siehe [Ein Panel nur in manchen Projekten zeigen](/de/panels/#show-a-panel-only-in-some-projects).
+
+## Eine Karte mit mehr Platz lesen {#read-a-card-with-more-room}
+
+Auf einem iPhone, aufrecht oder quer gehalten, steht, während **Übersicht** eine Karte zeigt, das Blättern der Karten unten links, neben einem kürzeren Nachrichtenfeld mit **Frag den ersten Offizier**; auf dem iPad ebenso, solange das Fenster von Infinitary schmal ist.
+Tipp auf das Feld, um zu schreiben: Es nimmt die ganze Zeile ein, und die Fototaste und deine letzten Nachrichten kommen zurück.
+Scrollst du in einer langen Karte nach unten, gehen die obere Leiste, das Blättern, das Nachrichtenfeld und die Tasten am Fuß der Karte aus dem Weg, und die Karte füllt den Bildschirm, während die Wörter, die du liest, an ihrer Stelle bleiben.
+Kurz vor dem Ende der Karte gleiten ihre Tasten und das Nachrichtenfeld mit deinem Scrollen wieder herein.
+Scroll ein wenig nach oben, tipp auf die Titelzeile der Karte, bewege den Tastaturfokus oder erreiche ihr Ende, und sie kommen zurück.
+Solange sie weg sind, zeigt die Titelzeile der Karte, bei welcher Karte du bist.
+Mit VoiceOver oder Schaltersteuerung oder während eines Anrufs bleiben sie an ihrem Platz.
+**Panels** nimmt seine obere Leiste beim Scrollen genauso aus dem Weg; **Aufgaben** und **Aktivität** behalten ihre.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
 

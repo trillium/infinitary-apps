@@ -12,7 +12,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { englishOf, said } from "@shared/i18n/said";
 import type { ProjectFileChange, ProjectSettingChange } from "@shared/projectFiles";
 import { cutText } from "@shared/textCut";
-import type { SinceRead } from "@shared/work";
+import { COMMITS_UNDER_READ, type SinceRead } from "@shared/work";
 import { retireCopy } from "../computers/copies";
 import { homeCopies } from "../computers/homeCopies";
 import { hostEnv } from "../hostEnv";
@@ -34,7 +34,6 @@ import {
   git,
   gitFailure,
   inheritWorktreeRemotes,
-  isGitRepo,
   nearestAncestor,
   REMOTE_TIMEOUT_MS,
   readFilesTree,
@@ -43,10 +42,12 @@ import {
 } from "./git";
 import { countChangeLines, type LineTotals } from "./lineCount";
 import {
+  checkLocalMergeTree,
   headLandedIn,
   type LocalLanding,
   landBesideFolder,
   landingBranch,
+  mergeInFolder,
   requireFolderTakesMerge,
 } from "./localLand";
 import { type FolderStartReading, ManagedCheckout } from "./managedCheckout";
@@ -54,6 +55,7 @@ import { clearOtherFormat, initRepository, type ObjectFormat } from "./objectFor
 import { PNPM_NOT_FOUND, type PnpmCommand, pnpmCommand } from "./pnpmCommand";
 import { ProjectFilesHeads } from "./projectFilesHeads";
 import { readBranchHead, readSince } from "./reviewRevision";
+import { type ApprovedVersion, stackedBase } from "./stackedBase";
 import {
   branchForWorktree,
   deleteTaskBranch,
@@ -82,6 +84,7 @@ import {
   OLDER_SEEDED_REF,
   SEEDED_REF,
 } from "./workspaceRefs";
+import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
   dropHandoverMark,
@@ -209,7 +212,7 @@ export {
   type KeptWork,
   keptRefFor,
   keptRefsFor,
-  keptWorkWords,
+  keptWorkSaid,
   OLDER_KEPT_REF_PREFIX,
   OLDER_SEEDED_REF,
   SEEDED_REF,
@@ -256,6 +259,9 @@ export class WorkspaceService {
   private readonly projectHeads = new ProjectFilesHeads((repoDir, fetch) =>
     this.dispatchBase(repoDir, "origin", { fetch, hostDefault: true }),
   );
+
+  /** Each project's tracked file names at the commit last read (`projectFileNames`). */
+  private readonly fileNames = new Map<string, { sha: string; names: Promise<string[]> }>();
 
   constructor(
     private readonly paths: WorkspacePaths,
@@ -467,30 +473,68 @@ export class WorkspaceService {
   }
 
   /**
-   * The offered change's net text edits. A batch it was rebuilt on is not
-   * part of the change, so prefer that verified ancestor to the fork point.
+   * The commits under a head that the default branch does not hold, each
+   * before the ones it builds on, so the first approved version among them
+   * is the nearest. The nearest `COMMITS_UNDER_READ` only; none when they
+   * cannot be read.
+   */
+  async commitsUnder(
+    repoDir: string,
+    headSha: string,
+    /** As `reviewChangedFiles`'s. */
+    defaultBranch?: string,
+  ): Promise<string[]> {
+    try {
+      const base = await reviewDiffBase(
+        repoDir,
+        defaultBranch,
+        this.options.workingBranch?.(repoDir),
+      );
+      const listed = await git(repoDir, [
+        "rev-list",
+        "--topo-order",
+        `--max-count=${COMMITS_UNDER_READ}`,
+        `${headSha}^@`,
+        `^${base}`,
+      ]);
+      return listed.split("\n").filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * The offered change's net text edits, from the default branch as it took
+   * it. The batch it was rebuilt on and the approved versions under it are
+   * not part of the change (`stackedBase`).
    */
   async changeLines(
     repoDir: string,
     headSha: string,
-    /** As `reviewChangedFiles`'s: a part's own lines are counted from the approved version it started on. */
-    builtOn?: string,
+    /**
+     * The approved versions the change may be built on, by their own ids or
+     * replayed by a rebase: those under it are left out of the count
+     * (`stackedBase`), and any other changes nothing.
+     */
+    builtOn: string | readonly ApprovedVersion[] = [],
     /** As `reviewChangedFiles`'s. */
     defaultBranch?: string,
     batchBases: readonly string[] = [],
   ): Promise<ChangeLineCount | null> {
     if (!(await resolveCommit(repoDir, headSha))) return null;
     try {
-      const fork = await git(repoDir, [
-        "merge-base",
-        await reviewDiffBase(repoDir, defaultBranch, this.options.workingBranch?.(repoDir)),
-        headSha,
-      ]);
-      const startingPoint =
-        (await this.builtOnAt(repoDir, builtOn, headSha, defaultBranch)) ?? fork;
-      const batch = await nearestAncestor(repoDir, headSha, batchBases);
-      const base =
-        batch && !(await isAncestor(repoDir, batch, startingPoint)) ? batch : startingPoint;
+      const main = await reviewDiffBase(
+        repoDir,
+        defaultBranch,
+        this.options.workingBranch?.(repoDir),
+      );
+      const base = await stackedBase(repoDir, {
+        head: headSha,
+        main,
+        fork: await git(repoDir, ["merge-base", main, headSha]),
+        batch: await nearestAncestor(repoDir, headSha, batchBases),
+        versions: typeof builtOn === "string" ? [{ head: builtOn }] : builtOn,
+      });
       const lines = await countChangeLines(repoDir, base, headSha);
       return { base, ...lines, ...(await projectFolderChanges(repoDir, base, headSha)) };
     } catch {
@@ -734,12 +778,20 @@ export class WorkspaceService {
       throw new Error("The working copy has edits; nothing was replaced.");
     if (place.refused === "commits")
       throw new Error("The working copy has other commits; nothing was replaced.");
+    if (place.refused === "stranded")
+      throw new Error(
+        m.projectsFolderCopyStranded({ copy: cwd, folder: dirname(place.repository) }),
+      );
     if (place.refused === "other")
       throw new Error(`Worktree path ${cwd} exists but is not on ${branch}; refuse to reuse it.`);
     if (place.place === "reuse") {
-      // Only an idle copy still at its assigned base may move. --keep
-      // also refuses an edit that raced the clean check in `worktreePlace`.
-      if (place.reset) await git(cwd, ["reset", "--keep", place.reset]);
+      // Only an idle copy still at its assigned base may move. A checkout reads
+      // a file whose details git saved are stale, as a resting pass leaves every
+      // file it shares again (`shareFiles`), where `reset --keep` refuses it
+      // unread (INF-17839). It also refuses an edit that raced the clean check
+      // in `worktreePlace`, and takes the branch along from a detached HEAD.
+      if (place.moveTo) await git(cwd, ["checkout", "--quiet", "-B", branch, place.moveTo]);
+      else if (place.attach) await git(cwd, ["checkout", "--quiet", branch]);
       if (remote) await inheritWorktreeRemotes(repo, cwd, remote);
       // A quit between a warm copy's switch and the drop below leaves the pool's ref there.
       if (own) await dropHandoverMark(cwd);
@@ -911,6 +963,31 @@ export class WorkspaceService {
    */
   projectFilesHead(repoDir: string, fetch: boolean): Promise<string> {
     return this.projectHeads.head(repoDir, fetch);
+  }
+
+  /**
+   * The names of the files a project tracks where its work starts, from its
+   * own copy with nothing fetched, none for a repository with no commit yet.
+   * The same array answers until that commit moves.
+   */
+  async projectFileNames(repoDir: string): Promise<readonly string[]> {
+    let sha: string;
+    try {
+      sha = this.options.workingBranch?.(repoDir)?.trim()
+        ? (await this.dispatchBase(repoDir, "origin", { fetch: false })).sha
+        : await this.projectFilesHead(repoDir, false);
+    } catch (caught) {
+      if ((await git(repoDir, ["rev-list", "--all", "--max-count=1"])) === "") return [];
+      throw caught;
+    }
+    const kept = this.fileNames.get(repoDir);
+    if (kept?.sha === sha) return kept.names;
+    const names = git(repoDir, ["ls-tree", "-r", "-z", "--name-only", sha], { trim: false }).then(
+      (listing) => listing.split("\0").filter(Boolean),
+    );
+    this.fileNames.set(repoDir, { sha, names });
+    names.catch(() => this.fileNames.delete(repoDir));
+    return names;
   }
 
   /**
@@ -1158,6 +1235,7 @@ export class WorkspaceService {
       ? [authored.subject, authored.body].filter(Boolean).join("\n\n")
       : "integrate task work";
     if (into === current) {
+      if (base !== target) await checkLocalMergeTree(repoDir, into, target, head);
       await requireFolderTakesMerge(repoDir, base, head);
       check();
       // Read just before the merge, so the commits it names as landed are
@@ -1170,15 +1248,7 @@ export class WorkspaceService {
         // Fall through to a real merge commit.
       }
       check();
-      try {
-        await git(repoDir, ["merge", "--no-ff", "-m", message, head]);
-      } catch (caught) {
-        await git(repoDir, ["merge", "--abort"]).catch(() => {});
-        const said = caught instanceof Error ? caught.message : String(caught);
-        throw new Error(
-          `Merging ${branch} into ${into} hit a conflict; resolve it manually. ${firstGitError(said)}`,
-        );
-      }
+      await mergeInFolder({ repoDir, branch, into, target: from, head, message });
       return {
         mode: "merge",
         into,
@@ -1235,9 +1305,9 @@ export class WorkspaceService {
   /**
    * What removing the worktree would lose, by the one reading every
    * computer uses (`unmergedWork`): edits the kept commit does not hold,
-   * and commits of its checkout and its branch that neither landed (its
-   * repository's checked-out HEAD or a tracked integration ref,
-   * `trackedIntegrationRefs`) nor are in `kept`. Without `strict`, a
+   * and commits of its branch, and those its checkout made, that neither
+   * landed (its repository's checked-out HEAD or a tracked integration
+   * ref, `trackedIntegrationRefs`) nor are in `kept`. Without `strict`, a
    * missing worktree or branch counts as nothing to lose, so a discard can
    * still clean up the bookkeeping.
    */
@@ -1524,6 +1594,11 @@ export class WorkspaceService {
     if (this.seeds) void this.seeds.sweep().catch(() => {});
   }
 
+  /** The clean checkout kept for a working copy's repository, if there is one (`WorktreeSeeds.seedFor`). */
+  async cleanCheckout(work: string): Promise<string | null> {
+    return (await this.seeds?.seedFor(work)) ?? null;
+  }
+
   /** Resolves once every pool return started so far has finished: a reset waits on it before undoing a project's links, and tests do. */
   async poolSettled(): Promise<void> {
     await this.pool?.settled();
@@ -1612,57 +1687,11 @@ async function deleteTree(dir: string): Promise<void> {
   }
 }
 
-/**
- * What the folder `cwd` means for a task's working copy made there on
- * `branch` (`createTaskWorktree`), read without changing it: `free` with
- * nothing there; `clear` with a folder that is no git repository, which
- * goes; `reuse` with a working copy already on `branch`, moved to `at`'s
- * commit by `reset` when it is still idle at `previousHead`; `take` with a
- * copy a quit left at the task's `own` path before its branch switch, which
- * switches losing nothing (`copyToTakeBack`); else `refused`: the copy has
- * `edits` or other `commits`, or the folder holds `other` work.
- */
-async function worktreePlace(
-  repo: string,
-  cwd: string,
-  branch: string,
-  at: { headSha: string; previousHead?: string } | undefined,
-  own: boolean,
-): Promise<
-  | { place: "free" | "clear"; refused?: undefined }
-  | { place: "reuse"; reset?: string; refused?: undefined }
-  | { place: "take"; source: "pool" | "new"; refused?: undefined }
-  | { refused: "edits" | "commits" | "other"; place?: undefined }
-> {
-  if (await isMatchingWorktree(cwd, branch)) {
-    if (!at) return { place: "reuse" };
-    const head = await readBranchHead(repo, branch);
-    if (await git(cwd, ["status", "--porcelain"])) return { refused: "edits" };
-    if (head === at.headSha) return { place: "reuse" };
-    if (!at.previousHead || head !== at.previousHead) return { refused: "commits" };
-    return { place: "reuse", reset: at.headSha };
-  }
-  if (!existsSync(cwd)) return { place: "free" };
-  const source = own ? await copyToTakeBack(cwd, repo) : null;
-  if (source) return { place: "take", source };
-  if (at || (await isGitRepo(cwd))) return { refused: "other" };
-  return { place: "clear" };
-}
-
 /** What `rehearseMovingWorktree` reads: a refusal, a branch tip to read where `head` is, or nothing that refuses. */
 export type WorktreeRehearsal =
   | { refused: { kind: "path" | "branch"; text: string }; unread?: undefined }
   | { unread: { branch: string; tip: string }; refused?: undefined }
   | { refused?: undefined; unread?: undefined };
-
-async function isMatchingWorktree(cwd: string, branch: string): Promise<boolean> {
-  if (!existsSync(cwd)) return false;
-  try {
-    return (await git(cwd, ["rev-parse", "--abbrev-ref", "HEAD"])) === branch;
-  } catch {
-    return false;
-  }
-}
 
 async function branchExists(repo: string, branch: string): Promise<boolean> {
   try {
@@ -1683,13 +1712,4 @@ function installError(caught: unknown): string {
     .filter(Boolean);
   const reason = lines.find((line) => /ERR_|error/i.test(line)) ?? lines.at(-1) ?? "unknown error";
   return reason.length > 200 ? `${cutText(reason, 200)}...` : reason;
-}
-
-/** The first stderr-ish line of a git failure, for a card-sized reason. */
-function firstGitError(message: string): string {
-  const line = message
-    .split("\n")
-    .map((entry) => entry.trim())
-    .find((entry) => entry.startsWith("CONFLICT") || entry.startsWith("error:"));
-  return line ?? "";
 }

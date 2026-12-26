@@ -13,6 +13,7 @@ import {
   type SignInStep,
   signInOrders,
 } from "@shared/signIns";
+import { installClient, missingClients } from "../accounts/clientSetup";
 import { ANTIGRAVITY_ON_COMPUTERS } from "../antigravity/placedContract";
 import { primeClaudeExecutable } from "../claude/claudeCli";
 import { type MintDeps, TokenMints } from "../claude/claudeTokenMint";
@@ -223,6 +224,10 @@ export class SignInHost {
     request: SignInOrderRequest<C>,
   ): Promise<unknown> {
     switch (channel) {
+      case "inf:sign-ins:missing-clients":
+        return missingClients();
+      case "inf:sign-ins:install-client":
+        return installClient((request as SignInOrderRequest<"inf:sign-ins:install-client">)[0]);
       case "inf:sign-ins:list":
         return this.list();
       case "inf:sign-ins:start": {
@@ -369,6 +374,14 @@ export class SignInHost {
         const run = this.options.accounts.checkReader;
         if (!run) throw new Error("This computer reads no allowance with a reader.");
         return run(check.command);
+      }
+      case "inf:sign-ins:model-check": {
+        const [check] = request as SignInOrderRequest<"inf:sign-ins:model-check">;
+        this.ownAccount(check.accountId);
+        const run = this.options.accounts.checkModels;
+        if (!run) throw new Error("This computer checks no account for new models.");
+        // The home asks for this computer's rows once a read landed, so its lists reach its board.
+        return run(check.accountId);
       }
       case "inf:sign-ins:use-on": {
         const [use] = request as SignInOrderRequest<"inf:sign-ins:use-on">;

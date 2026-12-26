@@ -35,7 +35,7 @@ const pairedSecretsChannels = [
   "inf:secrets:bring",
   "inf:secrets:decide",
   "inf:secrets:enroll",
-  // A controlling computer's program confirms an approver's setup on a home that cannot confirm (#372).
+  // Only the controlling computer's program can spend its setup confirmation.
   "inf:secrets:enroll-confirm",
   "inf:secrets:entry",
   "inf:secrets:history",
@@ -331,6 +331,9 @@ describe("ipc contract", () => {
    */
   it("keeps the host surface to the shell's own affordances", () => {
     expect([...HOST_INVOKE_CHANNELS].sort()).toEqual([
+      // The administrator password never crosses the paired channel (docs/required-actions.md).
+      "inf:admin-step:read",
+      "inf:admin-step:run",
       // What this computer's own build adds to its upstream version (docs/alpha.md, "Fork versions").
       "inf:app:build-contents",
       "inf:app:choose-file",
@@ -347,8 +350,14 @@ describe("ipc contract", () => {
       // Wrapped's save sheet, on the window the person pressed Save picture in (docs/usage.md).
       "inf:app:save-picture",
       "inf:app:save-secret-template",
+      "inf:app:start-details",
       "inf:app:start-here",
       "inf:app:stop-command",
+      // INF-15581's approved plan: one call drawn in every page of this program, the card
+      // overlay's panel included, and what those pages ask of the one holding it.
+      "inf:call:ask",
+      "inf:call:share",
+      "inf:call:shared",
       "inf:cards:open-saved-file",
       "inf:cards:open-task-folder",
       // A card's file saved into the Downloads of the computer whose window
@@ -379,6 +388,8 @@ describe("ipc contract", () => {
       // The person's own Talon words, read in the home folder of the computer whose window asks
       // (docs/hats.md, "The cheatsheet").
       "inf:cursorless:spoken-forms",
+      // The controlling computer owns the file picker (docs/task-browser.md).
+      "inf:devices:browser-files",
       // A move from a controlling window: only that computer's program may confirm the transfer of Secrets.
       "inf:devices:confirm-move",
       // Control it from here, once a home turned this computer's control back on: the window follows that grant, switching only itself (docs/view.md, "A computer that cannot control").
@@ -402,6 +413,8 @@ describe("ipc contract", () => {
       "inf:devices:reach",
       // Try it under the Controlling row while out of reach (docs/view.md, "Out of reach: another address").
       "inf:devices:reach-at",
+      "inf:devices:screen-sharing",
+      "inf:devices:secret-recovery",
       "inf:devices:set-up-here",
       // Try again on a Mac whose work could not be set up (docs/view.md, "A Mac that runs work").
       "inf:devices:set-up-work",
@@ -461,6 +474,7 @@ describe("ipc contract", () => {
       "inf:voice:recognizer",
       "inf:voice:transcribe",
       "inf:voice:warm-up",
+      "inf:voice:window-failure",
       "inf:webview:keyless:set",
       "inf:webview:reach",
       "inf:webview:set",
@@ -504,6 +518,9 @@ describe("ipc contract", () => {
       "inf:keyboard:next",
       // INF-7063's approved plan: the card overlay's switch, and its panel told to let go.
       "inf:overlay:settings",
+      // INF-15581's approved plan: the call on in another page, and an ask for the page holding it.
+      "inf:call:shared",
+      "inf:call:asked",
       "inf:overlay:leave",
       // INF-7222's accepted plan: the window asked for its unsent message, given it back,
       // and told words are kept (docs/card-overlay.md, "The message box").
@@ -561,11 +578,14 @@ describe("ipc contract", () => {
       "inf:accounts:use-saved-resets",
       "inf:accounts:use-when",
       "inf:accounts:use-when:read",
+      "inf:admin-step:home",
       "inf:app:first-run",
       "inf:app:first-run:crew-word",
       "inf:app:healthcheck",
       "inf:app:reset-scope",
       "inf:auth:cancel",
+      "inf:auth:install-client",
+      "inf:auth:missing-clients",
       "inf:auth:prompt-reply",
       "inf:auth:providers",
       "inf:automation:apply",
@@ -582,6 +602,7 @@ describe("ipc contract", () => {
       "inf:automation:preview",
       "inf:automation:save",
       "inf:automation:state",
+      "inf:automation:watch-preview",
       "inf:batches:list",
       "inf:browser:ask",
       "inf:browser:input",
@@ -604,6 +625,7 @@ describe("ipc contract", () => {
       "inf:call:card",
       "inf:call:end",
       "inf:call:moved",
+      "inf:call:output",
       "inf:call:shown",
       "inf:call:start",
       "inf:card-link-input:card",
@@ -622,6 +644,7 @@ describe("ipc contract", () => {
       "inf:cards:draft",
       "inf:cards:drafts",
       "inf:cards:file",
+      "inf:cards:library",
       "inf:cards:list",
       "inf:cards:log",
       "inf:cards:media",
@@ -632,6 +655,7 @@ describe("ipc contract", () => {
       "inf:cards:picture",
       "inf:cards:places",
       "inf:cards:reply",
+      "inf:cards:review-models",
       "inf:cards:search",
       "inf:cards:seen",
       "inf:cards:seen-update",
@@ -687,9 +711,11 @@ describe("ipc contract", () => {
       "inf:devices:forge-sign-in-cli",
       "inf:devices:forge-sign-in-key",
       "inf:devices:forge-sign-out",
+      "inf:devices:hours",
       "inf:devices:invite",
       "inf:devices:keep",
       "inf:devices:list",
+      "inf:devices:mac-prompt",
       "inf:devices:nearby",
       "inf:devices:own-name",
       "inf:devices:phone-tailscale",
@@ -699,6 +725,8 @@ describe("ipc contract", () => {
       "inf:devices:restart",
       "inf:devices:runs-on",
       "inf:devices:set-ability",
+      "inf:devices:set-hours",
+      "inf:devices:set-scheduler",
       "inf:devices:shown",
       "inf:devices:sign-in",
       "inf:devices:sign-in:answer",
@@ -706,6 +734,7 @@ describe("ipc contract", () => {
       "inf:devices:sign-ins",
       "inf:devices:sign-out",
       "inf:devices:stop",
+      "inf:devices:stop-command",
       "inf:devices:tailscale:devices",
       "inf:devices:tailscale:get",
       "inf:devices:tailscale:logout",
@@ -748,6 +777,7 @@ describe("ipc contract", () => {
       "inf:integrations:command-crew:get",
       "inf:integrations:command-crew:set",
       "inf:integrations:configure",
+      "inf:integrations:discord",
       "inf:integrations:forget-place",
       "inf:integrations:group-rule",
       "inf:integrations:inbox-link",
@@ -780,6 +810,7 @@ describe("ipc contract", () => {
       "inf:log-links:list",
       "inf:models:available",
       "inf:models:check",
+      "inf:models:reasoning:persistent:set",
       "inf:models:reasoning:set",
       "inf:models:simple-only:set",
       "inf:models:slots",
@@ -808,6 +839,9 @@ describe("ipc contract", () => {
       "inf:plugins:off-panels",
       "inf:plugins:personal:list",
       "inf:plugins:personal:mounts",
+      // A panel the captain pressed in from any window may start sound on its later loads
+      // (docs/live-prototype-security.md, "Sound").
+      "inf:plugins:pressed",
       "inf:plugins:remove",
       "inf:plugins:retry",
       // The captain asked why the Batches panel on another device shows no Start or Pause:
@@ -878,8 +912,10 @@ describe("ipc contract", () => {
       "inf:settings:layout:get",
       "inf:settings:line-enders:get",
       "inf:settings:line-enders:set",
+      "inf:settings:listings:get",
       "inf:settings:live-voice",
       "inf:settings:live-voice:set",
+      "inf:settings:live-voice:style",
       "inf:settings:local-orchestrator:get",
       "inf:settings:local-orchestrator:set",
       "inf:settings:notifications:get",
@@ -931,6 +967,8 @@ describe("ipc contract", () => {
       "inf:standby:name",
       "inf:standby:other-home",
       "inf:standby:ready",
+      "inf:star:get",
+      "inf:star:opened",
       "inf:task:abort",
       "inf:task:close-done",
       "inf:task:delete",
@@ -946,6 +984,8 @@ describe("ipc contract", () => {
       "inf:task:switch-model",
       "inf:task:switch-options",
       "inf:task:tags",
+      // Your asks (docs/task-board.md): another computer's board draws the view as the home's does.
+      "inf:tasks:asks",
       "inf:tasks:board",
       "inf:tasks:crewmate",
       "inf:tasks:crewmate:live",
@@ -983,8 +1023,9 @@ describe("ipc contract", () => {
    * home, the private sites list and the home's browser engine key it reads,
    * an unsafe data reader's integrations and web reads, which the home answers
    * under the reader's own fences (docs/agents-reach.md, "An unsafe data
-   * reader"), what a bare task command shows of its task (docs/axi-commands.md),
-   * and nothing a view or the window asks.
+   * reader"), what a bare task command shows of its task and the captain's
+   * conversation in a review window (docs/axi-commands.md), and nothing a view
+   * or the window asks.
    */
   it("lets a computer that runs work ask only the work requests", () => {
     expect([...WORK_INVOKE_CHANNELS].sort()).toEqual([
@@ -1000,6 +1041,7 @@ describe("ipc contract", () => {
       "inf:work:check-change",
       "inf:work:client-copy",
       "inf:work:close-card",
+      "inf:work:conversation",
       "inf:work:copy-file",
       "inf:work:download-artifact",
       "inf:work:events",
@@ -1016,6 +1058,8 @@ describe("ipc contract", () => {
       "inf:work:knowledge",
       "inf:work:media",
       "inf:work:open-change",
+      "inf:work:persistent",
+      "inf:work:persistent-note",
       "inf:work:picture",
       "inf:work:policy",
       "inf:work:prepare-change",
@@ -1037,8 +1081,10 @@ describe("ipc contract", () => {
       "inf:work:show-merge-card",
       "inf:work:sign-in",
       "inf:work:sign-ins",
+      "inf:work:silent",
       "inf:work:speed",
       "inf:work:speed-note",
+      "inf:work:sql",
       "inf:work:start-program",
       "inf:work:tailscale",
       "inf:work:task-command-facts",

@@ -53,6 +53,7 @@ export function startHomeChangeDelivery({
   beforeAct,
   later,
   step,
+  holdUpdates,
   boardRows,
   screenBotComments,
 }: {
@@ -74,12 +75,14 @@ export function startHomeChangeDelivery({
   inbox: InboxStore;
   /** The freeze recorder's step runner (docs/freeze-recorder.md, "Work outside the pass"). */
   step: StepRunner;
+  /** One board push and presentation refresh for writes spread over turns (`ChangeDeliveryOptions.holdUpdates`). */
+  holdUpdates: () => () => void;
   broadcastEvent: (event: FmEvent) => void;
   /** The bot comment screen, bound once the decision models exist (`botCommentScreen`). */
   screenBotComments: NonNullable<ChangeDeliveryOptions["screenBotComments"]>;
   beforeAct: () => Promise<void>;
-  /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`). */
-  boardRows: () => readonly BatchHoldRow[];
+  /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`); null before the board is built. */
+  boardRows: () => readonly BatchHoldRow[] | null;
   /** Owners built after this one, read when a callback runs. */
   later: {
     supervisor: () => Pick<CrewSupervisor, "settling" | "reportIntake" | "mergeDirections">;
@@ -126,6 +129,7 @@ export function startHomeChangeDelivery({
     }),
     mergeDecision: (record, review, head) =>
       later.supervisor().mergeDirections?.current(record, review, head),
+    approvalsRead: () => later.supervisor().mergeDirections?.approvalsRead(),
     firstmate: () => later.firstmate(),
     note: (fact) => broadcastEvent({ type: "firstmate_note", ...saidLine(fact) }),
     // The Batches panel reads the project again (docs/forge.md, "The Batches panel").
@@ -143,6 +147,7 @@ export function startHomeChangeDelivery({
   });
   const changeDelivery: ChangeDelivery = createChangeDelivery({
     step,
+    holdUpdates,
     tasks,
     repos,
     workspace,

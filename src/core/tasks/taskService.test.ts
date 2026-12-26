@@ -493,6 +493,28 @@ describe("close invariants (interaction P0, WI-7)", () => {
       expect(record.closedAt, record.id).toBeGreaterThan(0);
     }
   });
+
+  // Intent: INF-17050, a task's allowance on a secret ends when the task closes,
+  // even if the task is open again before anyone reads that. Opening clears closed_at.
+  it("still tells that a task closed once it is open again, from the time it closed", () => {
+    const { tasks, tick } = setup();
+    tasks.create({ id: "stream", title: "Stream", prompt: "p", repoId: null });
+    tasks.create({ id: "part", title: "Part", prompt: "p", repoId: null, parentId: "stream" });
+    tick(9);
+    expect(tasks.closedSince("stream", 1_000)).toBe(false);
+    tasks.close("stream", {
+      status: "done",
+      reason: "finished",
+      actor: "host",
+      data: { container: true },
+    });
+    tick(10);
+    expect(tasks.reopenHeldContainers()).toEqual(["stream"]);
+    expect(tasks.get("stream")?.closedAt ?? null).toBeNull();
+    expect(tasks.closedSince("stream", 1_009)).toBe(true);
+    expect(tasks.closedSince("stream", 1_010)).toBe(false);
+    expect(tasks.closedSince("part", 1_000)).toBe(false);
+  });
 });
 
 describe("TaskService (task-system P0)", () => {
@@ -727,7 +749,11 @@ describe("TaskService (task-system P0)", () => {
     seedDelivery(tasks, "older", { ci: "merged" });
     expect(saved()).toEqual({
       shape: { ...shape, deliverable: "change" },
-      delivery: { ...facts, ci: "merged" },
+      delivery: {
+        ...facts,
+        // The writer's receipt keeps the reported merge time (ciAt), not the retired landedAt.
+        standaloneReceipt: { outcome: "merged", approved: false, origin: "unknown", at: 5_200 },
+      },
     });
   });
 
@@ -888,6 +914,8 @@ describe("TaskService (task-system P0)", () => {
       firstAt: createdAt,
       lastAt: again[0]?.at,
       kinds: { created: 1, progress: foldedCount - 1 + secondFold - 1 },
+      // Its line as a fact, worded in the reader's language.
+      said: { m: "recordCompacted", a: { count: foldedCount + secondFold - 1 } },
     });
     expect(tasks.get("t")?.status).toBe("active");
   });

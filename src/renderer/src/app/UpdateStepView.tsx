@@ -228,13 +228,14 @@ export function UpdateStepButtons({
       data-update-buttons=""
       style={{
         display: "flex",
+        // French, German and Russian labels are wider together than the 340px notice.
+        flexWrap: "wrap",
         justifyContent: "flex-end",
         alignItems: "center",
         gap: "var(--space-2)",
         // At phone width two buttons, such as Check for updates beside Update and restart,
         // can be wider than the row; the pair's one-line width would then be what the row
         // cannot narrow below, so the second button wraps under the first instead.
-        flexWrap: phone ? "wrap" : undefined,
         flexShrink: phone ? 1 : 0,
       }}
     >

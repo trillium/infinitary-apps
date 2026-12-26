@@ -33,11 +33,24 @@ import { CAPTAIN_RECORD as LONG } from "./e2e/captainSizedRecord";
 import { computerSelectors } from "./helpers/accountSelectors";
 import { freshDatabase } from "./helpers/database";
 import { fakeBinding, fakeSessionFactory } from "./helpers/fakeSession";
+import { lineGrowth, measureBatches } from "./helpers/scaleBatches";
 import { measureLogins, measureTracker } from "./helpers/scaleOutside";
 import { measureProjects } from "./helpers/scaleProjects";
 import { growth, liveDebt, scaleMeter } from "./helpers/scaleWork";
 import { scratchDir } from "./helpers/scratchDirs";
-import { outsideCensus } from "./helpers/statementCheck";
+import { seedOutsideCensus } from "./helpers/statementCheck";
+
+const gitProcesses = vi.hoisted(() => ({ started: 0 }));
+vi.mock("@core/workspace/gitProcess", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@core/workspace/gitProcess")>();
+  return {
+    ...real,
+    runGitProcess: (...args: Parameters<typeof real.runGitProcess>) => {
+      gitProcesses.started += 1;
+      return real.runGitProcess(...args);
+    },
+  };
+});
 
 // B1: repeat the same triggers on independently seeded records so the first
 // refill belongs to the trigger that paid for it, never to a warm-up run.
@@ -95,6 +108,20 @@ it("bounds repeated work per shown row as closed history and live work grow inde
   });
 });
 
+// INF-17854's approved part "batch tests at real size": the batch code's work grows no faster
+// than the line waiting behind a held batch, and a crewmate's write starts within one pass.
+it("keeps the batch code's work within the line's growth, with a crewmate's write one pass away", async () => {
+  // Git runs as real processes, whose time limits need real timers.
+  vi.useRealTimers();
+  const shorter = await measureBatches(15, () => gitProcesses.started);
+  const longer = await measureBatches(60, () => gitProcesses.started);
+  console.info("scale batches", JSON.stringify([shorter, longer]));
+  expect({
+    passesAheadOfCrewWrite: [shorter.passesAheadOfCrewWrite, longer.passesAheadOfCrewWrite],
+    growth: lineGrowth(shorter, longer),
+  }).toEqual({ passesAheadOfCrewWrite: [0, 0], growth: {} });
+});
+
 async function sample(large: boolean, closed: number) {
   const paths = appPathsFor(scratchDir("infinitary-scale-check-"));
   const db = freshDatabase();
@@ -130,11 +157,12 @@ async function sample(large: boolean, closed: number) {
   let closedSeeded = 0;
   /**
    * Closed work from before the board's week: tasks, their events, cards,
-   * threads and answered messages. The app's writers prepare about 135
+   * threads and answered messages. The app's writers prepare about 120
    * statements a task, and better-sqlite3 frees a statement only after the
-   * event loop turns, so one transaction over every task held about 3 GB at
-   * 3,400 tasks and the Linux runner killed the worker. A turn between
-   * batches lets them go.
+   * event loop turns: compiling each one held about 3 GB over 3,400 tasks in
+   * one transaction, and took most of this file's time on a hosted Linux
+   * runner. So a batch compiles each statement text once
+   * (`seedOutsideCensus`), and a turn between batches lets them go.
    */
   const addClosedHistory = async (count: number) => {
     for (let batch = 0; batch < count; batch += SEED_BATCH) {
@@ -143,7 +171,8 @@ async function sample(large: boolean, closed: number) {
     }
   };
   const seedClosed = (count: number) => {
-    outsideCensus(
+    seedOutsideCensus(
+      db,
       db.transaction(() => {
         for (let n = 0; n < count; n += 1) {
           const index = closedSeeded++;
@@ -241,7 +270,8 @@ async function sample(large: boolean, closed: number) {
   const heldClosed = large ? LONG.held - LONG.live : QUEUED;
   for (let start = 0; start < queued; start += SEED_BATCH) {
     await new Promise((resolve) => setImmediate(resolve));
-    outsideCensus(
+    seedOutsideCensus(
+      db,
       db.transaction(() => {
         for (let index = start; index < Math.min(start + SEED_BATCH, queued); index++) {
           const blockedBy = [`closed-${index}`];
@@ -294,7 +324,8 @@ async function sample(large: boolean, closed: number) {
     ];
     for (let i = 0; i < ids.length; i += SEED_BATCH) {
       await new Promise((resolve) => setImmediate(resolve));
-      outsideCensus(
+      seedOutsideCensus(
+        db,
         db.transaction(() => {
           for (const taskId of ids.slice(i, i + SEED_BATCH))
             for (let n = 0; n < notes; n++)

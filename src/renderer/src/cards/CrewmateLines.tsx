@@ -328,7 +328,9 @@ type RowProps = {
  * (`useWindowedRows`, docs/renderer.md "Long lists"), so a session of
  * thousands of lines opens at its newest line as fast as a short one; the
  * lines above and below stand as space of their height. `log` is the
- * transcript's scroller, and `atEnd` whether the captain reads at its end.
+ * transcript's scroller, `atEnd` whether the captain reads at its end, and
+ * `onScroll` hears each of its scrolls the rows read, told whether it moved
+ * up (`useWindowedRows`).
  */
 export function CrewmateLines({
   taskId,
@@ -345,6 +347,7 @@ export function CrewmateLines({
   onOpenChange,
   log,
   atEnd,
+  onScroll,
 }: {
   taskId: string;
   detail: TaskDetail;
@@ -361,6 +364,7 @@ export function CrewmateLines({
   onOpenChange: (url: string) => void;
   log: React.RefObject<HTMLElement | null>;
   atEnd: () => boolean;
+  onScroll: (movedUp: boolean) => void;
 }) {
   const list = useRef<HTMLDivElement | null>(null);
   const keys = useMemo(() => lines.map((line) => line.id), [lines]);
@@ -373,6 +377,7 @@ export function CrewmateLines({
     estimate: LINE_ESTIMATE_PX,
     follow: atEnd,
     all: finding,
+    onScroll,
   });
   return (
     <>

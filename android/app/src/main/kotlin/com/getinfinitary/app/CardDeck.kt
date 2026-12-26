@@ -87,6 +87,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.getinfinitary.app.scene.CrewSceneHost
 import com.getinfinitary.kit.PhoneCard
 import com.getinfinitary.kit.PhoneCardDeckOrder
+import com.getinfinitary.kit.PhoneChrome
 import com.getinfinitary.kit.PhoneMessages
 import com.getinfinitary.kit.PhoneNewWalk
 import com.getinfinitary.kit.PhoneReach
@@ -103,6 +104,7 @@ import com.getinfinitary.kit.PhoneSwipeOutcome
 import com.getinfinitary.kit.PhoneSwipeSide
 import com.getinfinitary.kit.PhoneSwipeWait
 import com.getinfinitary.kit.PhoneSession
+import com.getinfinitary.kit.PhoneTheirs
 import com.getinfinitary.kit.flag
 import com.getinfinitary.kit.get
 import com.getinfinitary.kit.text
@@ -343,7 +345,8 @@ internal fun CardDeck(
         if (live == null || PhoneSwipeCardVersion.of(live) != opened.version || bridge.cardId != live.id) return
         val state = bridge.state()
         // A question must open on the card, not send a choice through the deck’s Undo hold.
-        if (row.action["confirmDiscard"].flag || PhoneSwipeDecision.onMac(row.action, live) || PhoneSwipeDecision.isSecretAction(row.action, state.isSecretsApproval)) {
+        if (row.action["confirmDiscard"].flag || PhoneTheirs.carefulQuestion(live.value, row.action) != null ||
+            PhoneSwipeDecision.onMac(row.action, live) || PhoneSwipeDecision.isSecretAction(row.action, state.isSecretsApproval)) {
             bridge.press(row.action); return
         }
         commit(live, PhoneSwipeSide.TowardOther, PhoneSwipeOutcome.PressAction(row.action), row.action["label"].text ?: PhoneMessages.`phoneCardsChooseFallback`(), opened)
@@ -492,7 +495,7 @@ internal fun CardDeck(
                 val edge = cardWidth / 2f + ((x - direction * cardWidth / 2f) * kotlin.math.cos(angle) + rise * kotlin.math.sin(angle)).toFloat()
                 val tabLeft = if (direction > 0) edge - slidePx else edge + slidePx - tabWidth
                 Text(
-                    now.words, style = PhoneFonts.callout, fontWeight = FontWeight.Medium, maxLines = 1,
+                    now.words, style = PhoneFonts.callout.ownDirection(), fontWeight = FontWeight.Medium, maxLines = 1,
                     color = if (now.outcome is PhoneSwipeOutcome.Resist) palette.secondary else palette.onAccent,
                     // Placed on screen's own left and right, as the card's travel is, whatever the layout's direction.
                     modifier = Modifier.align(AbsoluteAlignment.TopLeft)
@@ -560,7 +563,7 @@ internal fun CardDeck(
                         if (dim > 0f) Box(Modifier.fillMaxSize().clip(shape).background(palette.background.copy(alpha = dim)))
                         // With animations removed the card stays put and a chip names the choice it would throw toward.
                         if (!motion && now?.words != null) Text(
-                            now.words, style = PhoneFonts.callout, fontWeight = FontWeight.Medium, color = palette.onAccent, maxLines = 1,
+                            now.words, style = PhoneFonts.callout.ownDirection(), fontWeight = FontWeight.Medium, color = palette.onAccent, maxLines = 1,
                             modifier = Modifier.align(Alignment.Center).clip(RoundedCornerShape(PhoneTheme.controlRadius))
                                 .background(if (now.outcome is PhoneSwipeOutcome.Resist) palette.secondary else palette.accent)
                                 .padding(horizontal = PhoneTheme.space3, vertical = PhoneTheme.space2).testTag("swipe-chip"),
@@ -568,6 +571,8 @@ internal fun CardDeck(
                     }
                     // The menu opens at the side the throw went, rows a beat after it opens so the finger's lift picks none.
                     menu?.let { opened ->
+                        fun awake() = SystemClock.uptimeMillis() - opened.openedAt >= PhoneSwipeDecideMotion.MENU_WAKE_MS
+                        PhoneMotion.Signal(opened) { awake() }
                         Box(Modifier.align(if ((PhoneSwipeSide.TowardOther.physicalDirection(rtl) > 0)) AbsoluteAlignment.CenterRight else AbsoluteAlignment.CenterLeft)) {
                             DropdownMenu(
                                 true, onDismissRequest = { menu = null }, containerColor = palette.panel,
@@ -576,10 +581,10 @@ internal fun CardDeck(
                                 opened.rows.forEach { row ->
                                     DropdownMenuItem(
                                         text = {
-                                            Text(top.label(row.action) ?: PhoneMessages.`phoneCardsChooseFallback`(), style = PhoneFonts.callout,
+                                            Text(top.label(row.action) ?: PhoneMessages.`phoneCardsChooseFallback`(), style = PhoneFonts.callout.ownDirectionFromLeading(),
                                                 color = if (row.isDanger) palette.danger else palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         },
-                                        onClick = { if (SystemClock.uptimeMillis() - opened.openedAt >= PhoneSwipeDecideMotion.MENU_WAKE_MS) pick(row) },
+                                        onClick = { if (awake()) pick(row) },
                                         modifier = Modifier.testTag("swipe-menu-row-${row.id}"),
                                     )
                                 }
@@ -591,53 +596,59 @@ internal fun CardDeck(
             // The reason a throw cannot decide, over the top of the deck, while the finger holds it there and a moment after.
             val pill = now?.takeIf { it.outcome is PhoneSwipeOutcome.Resist && it.past }?.words ?: reason
             if (pill != null) Text(
-                pill, style = PhoneFonts.callout, fontWeight = FontWeight.Medium, color = palette.text, maxLines = 1,
+                pill, style = PhoneFonts.callout.ownDirection(), fontWeight = FontWeight.Medium, color = palette.text, maxLines = 1,
                 modifier = Modifier.align(Alignment.TopCenter).zIndex(2f).padding(top = PhoneTheme.space2)
                     .clip(RoundedCornerShape(50)).background(palette.panel).border(1.dp, palette.lineStrong, RoundedCornerShape(50))
                     .padding(horizontal = PhoneTheme.space4, vertical = PhoneTheme.space2).testTag("swipe-reason"),
             )
         }
         notSent?.let {
-            Text(it, style = PhoneFonts.callout, color = palette.warning,
+            Text(it, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.warning,
                 modifier = Modifier.padding(horizontal = PhoneTheme.space4, vertical = 4.dp).testTag("swipe-not-sent"))
         }
         val holding = held.let { hold.current }
-        if ((showable.size > 1 || holding != null) && !pagerAside) {
-            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                Spacer(Modifier.weight(1f))
-                Row(Modifier.fillMaxHeight().testTag("card-pager"), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = { turn(-1) }) {
-                        Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-                    }
-                    if (holding != null) UndoCapsule(holding.label, heldAt, motion, level.rate(view.display?.refreshRate ?: 60f)) { undo() }
-                    else {
-                        var pagerMenu by remember { mutableStateOf(false) }
-                        Box {
-                            Text(
-                                PhoneMessages.`phoneCardsPagerPosition`(`position` = (showable.indexOfFirst { it.id == shownId } + 1).toString(), `total` = showable.size.toString()),
-                                style = PhoneFonts.mono, color = palette.secondary,
-                                modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { pagerMenu = true }
-                                    .wrapContentHeight().padding(horizontal = PhoneTheme.space2).testTag("card-pager-count"),
-                            )
-                            DropdownMenu(pagerMenu, onDismissRequest = { pagerMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
-                                showable.forEach { card ->
-                                    DropdownMenuItem(
-                                        text = { Text(card.title, style = PhoneFonts.callout, color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                                        onClick = { pagerMenu = false; show(card.id) },
-                                        modifier = Modifier.testTag("card-pager-pick-${card.id}"),
-                                    )
-                                }
+        // Undo, its not-sent words, the reason pill and the swipe menu each hold the chrome shown while up (`PhoneChrome.Pin`).
+        val chrome = LocalHomeChrome.current
+        val reasonUp = reason != null || drag?.let { it.outcome is PhoneSwipeOutcome.Resist && it.past } == true
+        LaunchedEffect(chrome, holding != null || notSent != null, reasonUp, menu != null) {
+            chrome?.change {
+                pin(PhoneChrome.Pin.Undo, holding != null || notSent != null)
+                pin(PhoneChrome.Pin.Reason, reasonUp)
+                pin(PhoneChrome.Pin.Menu, menu != null)
+            }
+        }
+        PagerPlace((showable.size > 1 || holding != null) && !pagerAside, PhoneMessages.`phoneCardsPagerPosition`(`position` = (showable.indexOfFirst { it.id == shownId } + 1).toString(), `total` = showable.size.toString()), pager = {
+            Row(Modifier.fillMaxHeight().testTag("card-pager"), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { turn(-1) }) {
+                    Icon(PhoneIcons.chevronLeft, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
+                }
+                if (holding != null) UndoCapsule(holding.label, heldAt, motion, level.rate(view.display?.refreshRate ?: 60f)) { undo() }
+                else {
+                    var pagerMenu by remember { mutableStateOf(false) }
+                    Box {
+                        Text(
+                            PhoneMessages.`phoneCardsPagerPosition`(`position` = (showable.indexOfFirst { it.id == shownId } + 1).toString(), `total` = showable.size.toString()),
+                            style = PhoneFonts.mono, color = palette.secondary,
+                            modifier = Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { pagerMenu = true }
+                                .wrapContentHeight().padding(horizontal = PhoneTheme.space2).testTag("card-pager-count"),
+                        )
+                        DropdownMenu(pagerMenu, onDismissRequest = { pagerMenu = false }, containerColor = palette.panel, modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                            showable.forEach { card ->
+                                DropdownMenuItem(
+                                    text = { Text(card.title, style = PhoneFonts.callout.ownDirectionFromLeading(), color = palette.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    onClick = { pagerMenu = false; show(card.id) },
+                                    modifier = Modifier.testTag("card-pager-pick-${card.id}"),
+                                )
                             }
                         }
                     }
-                    IconButton(onClick = { turn(1) }) {
-                        Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
-                    }
                 }
-                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                    if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size, pressNew)
+                IconButton(onClick = { turn(1) }) {
+                    Icon(PhoneIcons.chevronRight, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(18.dp))
                 }
             }
+        }) {
+            if (walk.unshown(showable, top, isNew).isNotEmpty()) NewCards(walk.fresh(showable, top, isNew).size, pressNew)
         }
     }
 }
@@ -670,7 +681,7 @@ private fun UndoCapsule(label: String, since: Long, motion: Boolean, rate: Float
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(PhoneIcons.undo, contentDescription = null, tint = palette.text, modifier = Modifier.size(14.dp))
-            Text(words, style = PhoneFonts.caption, fontWeight = FontWeight.Medium, color = palette.text, maxLines = 1,
+            Text(words, style = PhoneFonts.caption.ownDirectionFromLeading(), fontWeight = FontWeight.Medium, color = palette.text, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             val accent = palette.accent
             val track = palette.line

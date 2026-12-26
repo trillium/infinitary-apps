@@ -3,7 +3,9 @@ import { allowanceResetOf, BATCH_CHECK, type ForgeReadiness, isRedCheckState } f
 import { REQUEST_QUIET_MS, underSignal } from "../session/requestLimit";
 import type { InboxStore } from "../storage/inboxStore";
 import type { CiWatch, TaskRecord } from "../storage/taskRecords";
+import { checksFollowed } from "../tasks/checksFollowed";
 import { TaskService } from "../tasks/taskService";
+import { onlyStillRunning, toldRunningAt } from "./checksToldRunning";
 import {
   type CoveredFailure,
   coveredNextStep,
@@ -11,7 +13,9 @@ import {
   keptApprovalLine,
   waitsOnRulesAt,
 } from "./mergeAuthorization";
+import type { ReadingTurns } from "./readingTurns";
 import type { TypedWake, WakeFacts } from "./wakes";
+import { queueAfter, WATCH_LIMIT_MS, watchTimedOut } from "./watchQueue";
 
 /**
  * The check watch (docs/forge.md, "The check watch"): the host reads a
@@ -34,21 +38,34 @@ import type { TypedWake, WakeFacts } from "./wakes";
  *   that first sees a failure and also sees the checks finished sends
  *   only the end wake.
  * - Bounded: it reads on the shared tick, every minute for ten minutes
- *   and then every two, and stops at `CHECK_WATCH_BOUND_MS`.
+ *   and then every two, and stops at `CHECK_WATCH_BOUND_MS`, leaving out
+ *   time its run waited in its CI's queue while another run of the same
+ *   project was running (`watchQueue.ts`), and always by `WATCH_LIMIT_MS`.
  * - Finished checks on live pull requests refresh quietly every five minutes
  *   through the same reader, and on the first tick after the crewmate's
  *   turn ends, since that turn may have pushed a new version.
  *   Changed observations reach the crew for judgment.
  *   A refresh that finds the pull request clean at the version its kept
  *   approval waits on the host's branch rules runs that approval (#1170).
- *   Only a running new head arms another watch.
+ *   A running new head arms another watch, and so do the version's own
+ *   checks running at a head already recorded (INF-18094, #1748): a notice
+ *   that checks still run makes the crewmate answer, and the read after that
+ *   answer would bring the next notice.
+ * - Told once at the bound: checks that only run on after it arm no watch
+ *   and send nothing (`checksToldRunning.ts`). They are still read quietly, a
+ *   pushed branch's too, so a new check, a changed result or their end is heard.
  *   A task idle behind another task is not refreshed while it waits.
  *
  * While a watch stands the crewmate is waiting on the host, so the idle
  * ladder reads the task as moving (`Witnesses.checksWatched`).
  */
 
-/** How long a watch reads one head before it wakes the crewmate that its checks are still running. */
+/**
+ * How long a watch reads one head before it wakes the crewmate that its
+ * checks are still running, not counting time its run waits in its CI's
+ * queue while another run of the project runs; every watch ends by
+ * `WATCH_LIMIT_MS` (`./watchQueue.ts`).
+ */
 export const CHECK_WATCH_BOUND_MS = 2 * 60 * 60 * 1000;
 
 /** How long finished checks on a live pull request stand before the quiet refresh reads them again. */
@@ -91,7 +108,25 @@ function legacyEndOnce(watch: CiWatch): string {
  * A check a wake names; `manual` waits for a person to start it and holds,
  * and `expected`, also `manual`, is required by a rule and never reported.
  */
-export type WatchedCheck = { name: string; state: string; manual?: boolean; expected?: boolean };
+export type WatchedCheck = {
+  name: string;
+  state: string;
+  manual?: boolean;
+  expected?: boolean;
+  /** A `pending` check its CI has not started (`@shared/checkSnapshot`'s `queued`). */
+  queued?: true;
+  queuedAt?: number;
+};
+
+/** Set where the change never had a pull request: its words, and that it is a pushed branch. */
+type BranchOnly = { change?: string; branch?: true };
+
+function branchOnlyOf(read: BranchOnly): BranchOnly {
+  return {
+    ...(read.change ? { change: read.change } : {}),
+    ...(read.branch ? { branch: true } : {}),
+  };
+}
 
 /**
  * What one read of a watched change found (`ChangeChecks.readWatched`).
@@ -107,6 +142,17 @@ export type WatchedReading =
       pending: WatchedCheck[];
       /** A complete reading where no check ran: none reported, or every one skipped. */
       noneStarted?: boolean;
+      /**
+       * The pull request read beside it conflicts with its base at `head`
+       * (#1757): GitHub starts no `pull_request` workflow until it is
+       * brought up to date, so the watch wakes for that instead of waiting.
+       */
+      conflict?: true;
+      /**
+       * A check of the version's own, not the batch's, already finished, so
+       * its run started even while every pending check waits in its CI's queue.
+       */
+      someFinished?: true;
       /** The change is a pushed branch with no pull request of its own, which joins a batch. */
       branch?: true;
       /** Red checks seen while others still run. Absent when none are red. */
@@ -130,8 +176,8 @@ export type WatchedReading =
        */
       readiness?: ForgeReadiness;
     }
-  | { kind: "gone" }
-  | {
+  | ({ kind: "gone" } & BranchOnly)
+  | ({
       kind: "failed";
       transient: boolean;
       problem: string;
@@ -144,7 +190,7 @@ export type WatchedReading =
       observationId?: string;
       /** The reading was recorded on the task before its checks proved unreadable. */
       recorded?: boolean;
-    };
+    } & BranchOnly);
 
 export type CheckWatcherHost = {
   tasks: TaskService;
@@ -166,6 +212,24 @@ export type CheckWatcherHost = {
   reconcileMerged?(taskId: string): Promise<boolean>;
   /** The supervisor's own steer on the task's durable lane. */
   steer(taskId: string, wake: TypedWake): Promise<unknown>;
+  /**
+   * Whether another run of the task's project runs now, not one at `own`'s
+   * version (`Forge.runsRunning`): asked only while the watched run waits in
+   * its CI's queue, and read once a tick per project. A read that fails
+   * answers false, so the wait counts as it always did. Absent = never.
+   */
+  othersRunning?(
+    taskId: string,
+    own: { head?: string; run?: number },
+    now: number,
+  ): Promise<boolean>;
+  /**
+   * The line the minute's readings take (`ChangeChecks.turns`). `read` hands
+   * its own answer on in a turn; the watches waiting on one read of the
+   * project's runs take theirs here, or they would all write at once.
+   * Absent = a reading goes on as soon as its answer lands.
+   */
+  turns?: Pick<ReadingTurns, "after">;
   /**
    * Run the task's kept merge approval (INF-4018): the passed checks at a
    * version it covers send the crewmate no wake, so no turn's end runs it;
@@ -245,7 +309,15 @@ export class CheckWatcher {
 
   /** One pass on the shared tick: every watch that is due reads once. */
   async poll(now: number): Promise<void> {
-    const due = this.host.tasks.listLive().filter((record) => this.due(record, now));
+    const live = this.host.tasks.listLive();
+    for (const { id, delivery } of live) {
+      const told = delivery?.ciToldRunning;
+      if (told && !told.over && now - told.since >= WATCH_LIMIT_MS)
+        this.host.tasks.delivery.recordChangeEvidence(id, {
+          ciToldRunning: { ...told, over: true },
+        });
+    }
+    const due = live.filter((record) => this.due(record, now));
     await Promise.all(due.map((record) => this.pollGuarded(record, now)));
   }
 
@@ -287,16 +359,23 @@ export class CheckWatcher {
         delivery.ciWatch.nextAt <= now || (this.turnSince(record) && this.refreshesChecks(record))
       );
     if (delivery?.prNumber === undefined) {
-      // A branch-only change has no merge to confirm and no quiet refresh:
+      // A branch-only change has no merge to confirm and, but for checks
+      // running past their watch's bound, no quiet refresh:
       // it is read when a turn ends, when a run starts on it, and each tick
-      // while its merge card waits on the version.
-      if (!this.watchesChange(record) || !this.refreshesChecks(record)) return false;
+      // while its merge card waits on the version. Those moments are asked
+      // first: whether the app reads the change at all reads its project and
+      // its work posture, and most live tasks with a pushed branch have none
+      // of them on a given tick (INF-17121).
       const lastRead = this.lastRead(record);
-      return (
+      const asked =
         this.turnSince(record) ||
         (delivery?.runWatches ?? []).some((watch) => watch.since > lastRead) ||
-        (this.host.versionAwaited?.(record) === true && now >= lastRead + CHECK_WATCH_FAST_MS)
-      );
+        (this.host.versionAwaited?.(record) === true && now >= lastRead + CHECK_WATCH_FAST_MS) ||
+        // Past the bound no watch reads the end of its checks, so the quiet refresh does.
+        (delivery?.ciToldRunning !== undefined &&
+          delivery.ciToldRunning.head === delivery.headSha &&
+          now >= lastRead + CHECK_REFRESH_MS);
+      return asked && this.watchesChange(record) && this.refreshesChecks(record);
     }
     // A named pull request stays monitored until the task closes. Only
     // its checks skip refresh behind another task (INF-721 friction 6);
@@ -414,7 +493,7 @@ export class CheckWatcher {
   }
 
   private async refreshTask(taskId: string, now: number): Promise<void> {
-    const head = this.host.tasks.get(taskId)?.delivery?.headSha;
+    const before = this.host.tasks.get(taskId)?.delivery;
     const read = await this.host.read(taskId);
     this.readRecorded(taskId, read);
     const after = this.host.tasks.get(taskId);
@@ -423,17 +502,73 @@ export class CheckWatcher {
       this.waitForAllowance(taskId, read.retryAt, now);
       return;
     }
-    // A new push whose checks are running gets the existing bounded watch.
-    // On a branch-only change a reading with nothing running - no check
-    // started, or each waiting for a person - arms none (INF-6241): nothing
-    // would end it but its bound.
+    const told = after.delivery?.ciToldRunning;
     if (
-      read.kind === "pending" &&
-      read.head !== head &&
-      (after.delivery?.prNumber !== undefined || runningCheck(read))
+      read.kind === "failed" &&
+      !read.transient &&
+      !read.recorded &&
+      told &&
+      checksFollowed(after.delivery)
     ) {
+      // The crewmate waits for news the app can no longer read: told once, and
+      // no longer moving until a reading comes back.
       this.host.tasks.delivery.recordChangeEvidence(taskId, {
-        ciWatch: armWatch(undefined, read.head, now),
+        ciToldRunning: { ...told, at: now },
+      });
+      this.notifyObservation(
+        taskId,
+        {
+          facts: {
+            kind: "checks-settled",
+            outcome: "unreadable",
+            problem: read.problem,
+            ...(read.signIn ? { signIn: true } : {}),
+            ...branchOnlyOf(read),
+          },
+          once: `check-unreadable:${told.head}:${now}`,
+        },
+        undefined,
+      );
+      return;
+    }
+    const checks = after.delivery?.checks;
+    const onPull = after.delivery?.prNumber !== undefined;
+    let arms = false;
+    if (read.kind === "pending" && read.head !== before?.headSha) {
+      // A new push whose checks are running gets the existing bounded watch.
+      // On a branch-only change a reading with nothing running - no check
+      // started, or each waiting for a person - arms none (INF-6241): nothing
+      // would end it but its bound.
+      arms = onPull || runningCheck(read);
+    } else if (read.kind === "pending" && ownPending(read).length > 0) {
+      if (told?.head === read.head) {
+        // A notice named before a restart and never delivered still goes out.
+        const owed = after.delivery?.ciObservation;
+        if (
+          checks &&
+          onlyStillRunning(told, checks) &&
+          !(owed?.id === read.observationId && owed?.notice && !owed.forwarded)
+        )
+          return;
+        // News: a pull request's goes out below and its refresh reads on; a
+        // pushed branch's gets a watch.
+        arms = !onPull;
+        if (onPull && checks)
+          this.host.tasks.delivery.recordChangeEvidence(taskId, {
+            ciToldRunning: toldRunningAt(checks, told),
+          });
+      } else {
+        // A conflicting pull request would end the watch at its first read,
+        // and the next refresh would arm it again.
+        arms = !read.conflict;
+      }
+    }
+    if (arms && read.kind === "pending") {
+      this.host.tasks.delivery.recordChangeEvidence(taskId, {
+        ciWatch: {
+          ...armWatch(undefined, read.head, now),
+          ...(failuresHeard(before, read) ? { failureSeen: true } : {}),
+        },
       });
       // Its armed watch owns the next failure/finish notice, not a second initial wake.
       return;
@@ -451,7 +586,12 @@ export class CheckWatcher {
         {
           facts:
             read.kind === "failed"
-              ? { kind: "checks-settled", outcome: "unreadable", problem: read.problem }
+              ? {
+                  kind: "checks-settled",
+                  outcome: "unreadable",
+                  problem: read.problem,
+                  ...branchOnlyOf(read),
+                }
               : {
                   kind: "checks-settled",
                   outcome: "observed",
@@ -582,6 +722,10 @@ export class CheckWatcher {
       .catch((caught: unknown) => console.warn("[crew] check observation not forwarded:", caught));
   }
 
+  private inTurn<T>(answer: Promise<T>): Promise<T> {
+    return this.host.turns?.after({}, answer) ?? answer;
+  }
+
   private async pollTask(taskId: string, now: number, afterTurn: boolean): Promise<void> {
     const watch = this.watchOf(taskId);
     if (!watch) return;
@@ -607,17 +751,61 @@ export class CheckWatcher {
         ...(retryAt !== undefined ? { retryAt } : {}),
       };
     }
+    // A run waiting in its CI's queue asks whether another run of the
+    // project runs meanwhile: only then is the wait not the watch's to count.
+    const waiting = read.kind === "pending" && waitsInItsQueue(read);
+    const held =
+      waiting && read.kind === "pending" && this.host.othersRunning
+        ? await this.inTurn(this.host.othersRunning(taskId, { head: read.head }, now))
+        : false;
     // The task closed while the read was out: nothing wakes a closed task.
     const after = this.host.tasks.get(taskId);
     if (!after || TaskService.isClosed(after)) return;
     // A reading taken meanwhile re-armed or ended the watch: that one is in charge.
     if (!sameWatch(after.delivery?.ciWatch, watch)) return;
     // A new push re-arms the watch for the new head.
-    const current =
+    const rearmed =
       (read.kind === "pending" || read.kind === "finished") && read.head !== watch.head
         ? { head: read.head, since: now, nextAt: now, tries: 0 }
         : watch;
-    const inBound = now - current.since < CHECK_WATCH_BOUND_MS;
+    const queue = queueAfter(rearmed.queue, rearmed.since, now, waiting, held);
+    const current: CiWatch = { ...rearmed, queue };
+    const inBound = !watchTimedOut({
+      since: current.since,
+      now,
+      boundMs: CHECK_WATCH_BOUND_MS,
+      queue,
+      waiting,
+      held,
+    });
+    // A conflict ends the watch at once, finished or not (#544, #1757): the
+    // checks it lacks will not start until the branch is brought up to date.
+    if (
+      (read.kind === "pending" && read.conflict) ||
+      (read.kind === "finished" && read.readiness === "conflict")
+    )
+      return this.end(
+        taskId,
+        current,
+        {
+          outcome: "conflict",
+          change: read.change,
+          head: read.head,
+          checks:
+            read.kind === "finished" ? read.checks : [...read.pending, ...(read.failing ?? [])],
+        },
+        read.observationId,
+      );
+    // Before the wake, so a restart between the two never tells it twice.
+    const last = after.delivery?.checks;
+    const runsOn =
+      !inBound &&
+      last?.headSha === current.head &&
+      (read.kind === "failed" || (read.kind === "pending" && ownPending(read).length > 0));
+    if (runsOn)
+      this.host.tasks.delivery.recordChangeEvidence(taskId, {
+        ciToldRunning: toldRunningAt(last, { since: current.since, at: now }),
+      });
     switch (read.kind) {
       case "pending": {
         if (!inBound) {
@@ -630,7 +818,14 @@ export class CheckWatcher {
               head: read.head,
               checks: read.pending,
               waitedMs: now - current.since,
+              ...(queue.waitedMs > 0
+                ? {
+                    queuedMs: queue.waitedMs,
+                    ...(waiting && !read.someFinished ? { notStarted: true } : {}),
+                  }
+                : {}),
               ...(read.noneStarted ? { noneStarted: true } : {}),
+              ...(runsOn ? { stillRead: true } : {}),
               ...(read.branch ? { branch: true } : {}),
               ...(read.batch ? { batch: read.batch } : {}),
             },
@@ -654,7 +849,7 @@ export class CheckWatcher {
           read.observationId,
         );
       case "gone":
-        return this.end(taskId, current, { outcome: "gone" });
+        return this.end(taskId, current, { outcome: "gone", ...branchOnlyOf(read) });
       case "failed":
         // A host hiccup is not a verdict: read again, inside the bound.
         if (read.transient && inBound)
@@ -666,6 +861,7 @@ export class CheckWatcher {
             outcome: "unreadable",
             problem: read.problem,
             ...(read.signIn ? { signIn: true } : {}),
+            ...branchOnlyOf(read),
           },
           read.observationId,
         );
@@ -786,6 +982,42 @@ function settledPassed(facts: SettledWakeFacts): boolean {
         check.manual !== true &&
         !isRedCheckState(check.state as Parameters<typeof isRedCheckState>[0]),
     )
+  );
+}
+
+/**
+ * Whether the watched reading's run has not started: every check still
+ * pending, the app's own batch check aside, waits in its CI's queue.
+ */
+function waitsInItsQueue(read: Extract<WatchedReading, { kind: "pending" }>): boolean {
+  const own = ownPending(read);
+  return own.length > 0 && own.every((check) => check.queued === true);
+}
+
+/**
+ * The version's own checks the reading saw running or queued: neither one
+ * waiting for a person nor the app's batch check, which stays pending for as
+ * long as the version waits in line.
+ */
+function ownPending(read: Extract<WatchedReading, { kind: "pending" }>): WatchedCheck[] {
+  if (read.noneStarted) return [];
+  return read.pending.filter((check) => check.manual !== true && check.name !== BATCH_CHECK);
+}
+
+/**
+ * Whether the crewmate already heard every red check of a reading that arms
+ * a watch, so its early failure wake would only repeat them.
+ */
+function failuresHeard(
+  before: TaskRecord["delivery"] | undefined,
+  read: Extract<WatchedReading, { kind: "pending" }>,
+): boolean {
+  const failing = read.failing ?? [];
+  if (failing.length === 0 || before?.checks?.headSha !== read.head) return false;
+  const heard = before.checks.items.filter((item) => isRedCheckState(item.state));
+  return (
+    before.ciObservation?.forwarded === true &&
+    failing.every((check) => heard.some((item) => item.name === check.name))
   );
 }
 

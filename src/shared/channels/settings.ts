@@ -17,6 +17,7 @@ import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
 import { lineEnderSettingsSchema } from "../lineEnders";
+import { listingsViewSchema } from "../listings";
 import { managedPolicySchema } from "../managedPolicy";
 import {
   outputReportAnswerSchema,
@@ -522,6 +523,18 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: z.array(runbookViewSchema),
+  },
+  /**
+   * The public list of shared panels and runbooks as the home keeps it
+   * (docs/personal-panels.md, "Adding a listed one"); true asks for it again
+   * first, else it is asked for only when a day old.
+   */
+  "inf:settings:listings:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: listingsViewSchema,
   },
   /** Settings, General's Crew actions row (docs/managed-policy.md, "Approval modes"). */
   "inf:settings:crew-actions:get": {

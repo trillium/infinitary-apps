@@ -10,10 +10,15 @@ import { operationRefs } from "../forge/gitEndpoint/appOperation";
 import { bundledGit, gitOperationKey, gitRouteParameters, hostEnv } from "../hostEnv";
 import { atUtilityQos } from "../utilityQos";
 import { fetchFailureKind } from "./fetchFailure";
-import { GitCleanups } from "./gitCleanup";
+import {
+  GitCleanups,
+  ONLY_WORKTREE_PRUNING,
+  packLeftLooseObjects,
+  WITHOUT_WORKTREE_PRUNING,
+} from "./gitCleanup";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
-import { GitStarts } from "./gitStarts";
+import { gitStarts } from "./gitStarts";
 
 /**
  * The one identity the app commits under for itself (a fresh fleet init, the
@@ -80,6 +85,8 @@ export async function git(
      * it started, its remote helpers included (`gitProcess.ts`).
      */
     signal?: AbortSignal;
+    /** Hears git's process number as it starts (`gitProcess.ts`). */
+    onStart?: (pid: number) => void;
   } = {},
 ): Promise<string> {
   if (args[0] === "worktree")
@@ -121,21 +128,28 @@ const cleanups = new GitCleanups({
     // Git reads this setting only where a command of its own starts the cleanup.
     if (wanted === "false") return;
     // Before git 2.47 the cleanup puts itself in the background unless told not to, and says nothing of how it ended.
-    const run = () =>
-      runGit(gitFolder, ["-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"], {
-        ownGroup: true,
-      });
-    try {
-      await run();
-    } catch (caught) {
-      // Read only once a cleanup failed: a project with many branches has a file for each.
-      const removed = await removeLeftOverLocks(gitFolder);
-      if (removed.length === 0) throw caught;
-      console.warn(
-        `[workspace] cleaning up ${gitFolder}: removed ${removed.join(", ")}, left by a stopped git; trying again`,
-      );
-      await run();
-    }
+    const maintain = async (only: readonly string[]) => {
+      const run = () =>
+        runGit(
+          gitFolder,
+          [...only, "-c", "gc.autoDetach=false", "maintenance", "run", "--auto", "--quiet"],
+          { ownGroup: true },
+        );
+      try {
+        await run();
+      } catch (caught) {
+        // Read only once a cleanup failed: a project with many branches has a file for each.
+        const removed = await removeLeftOverLocks(gitFolder);
+        if (removed.length === 0) throw caught;
+        console.warn(
+          `[workspace] cleaning up ${gitFolder}: removed ${removed.join(", ")}, left by a stopped git; trying again`,
+        );
+        await run();
+      }
+    };
+    await maintain(WITHOUT_WORKTREE_PRUNING);
+    await withWorktreeFiles(gitFolder, () => maintain(ONLY_WORKTREE_PRUNING));
+    await packLeftLooseObjects(gitFolder, (args) => runGit(gitFolder, args, { ownGroup: true }));
   },
   onFailure: (gitFolder, caught, waitMs) =>
     console.warn(
@@ -451,16 +465,13 @@ async function editGitConfig(
 
 const worktreeCommands = new Map<string, Promise<unknown>>();
 
-/** Every git the runner starts, in the order asked and a few per turn of the main thread. */
-const starts = new GitStarts();
-
 function runGit(
   repoDir: string,
   args: string[],
   options: Parameters<typeof startGit>[2],
 ): Promise<string> {
   // The whole start waits its turn, the environment it builds included: that is half its cost.
-  return starts.start(() => startGit(repoDir, args, options));
+  return gitStarts.start(() => startGit(repoDir, args, options));
 }
 
 async function startGit(
@@ -475,6 +486,7 @@ async function startGit(
     /** Keeps this command from starting git's automatic cleanup (`gitCleanup.ts`). */
     noCleanup?: boolean;
     ownGroup?: boolean;
+    onStart?: (pid: number) => void;
   },
 ): Promise<string> {
   const app = bundledGit();
@@ -496,6 +508,7 @@ async function startGit(
     ...(options.input === undefined ? {} : { input: options.input }),
     ...(options.signal ? { signal: options.signal } : {}),
     ...(options.ownGroup ? { ownGroup: true } : {}),
+    ...(options.onStart ? { onStart: options.onStart } : {}),
     env: {
       // Named here, so `hostEnv` reads none of the route's hosts for settings this replaces.
       ...hostEnv({ GIT_CONFIG_PARAMETERS: parameters }),

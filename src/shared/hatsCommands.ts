@@ -1,6 +1,6 @@
 import * as m from "./i18n/messages.generated.ts";
+import { searchWords } from "./keyboardCommandShape.ts";
 import type { KeyboardCommand } from "./keyboardCommands";
-import { searchWords } from "./searchWords";
 
 /**
  * Settings → Keyboard's Cursorless group (docs/hats.md): VS Code's

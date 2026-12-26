@@ -251,7 +251,9 @@ export class RecordCloses {
               ...(unsent ? { writeAsks: asks?.filter((ask) => ask.sentAt !== undefined) } : {}),
               ...(allowed ? { integrationDeclines: undefined } : {}),
             })
-          : record.delivery;
+          : record.delivery
+            ? { ...record.delivery }
+            : null;
       if (input.status === "dropped" && delivery?.captainAction) {
         delivery.captainAction = {
           ...delivery.captainAction,
@@ -266,16 +268,25 @@ export class RecordCloses {
       // (INF-3366).
       if (record.placement)
         this.tasks.placement.releasePlacement(id, record.placement.snapshot.orderId, "ended");
+      // Its start attempt ends too: a Start still waiting for the first mate
+      // when the task closed would otherwise read Starting beside the close.
+      this.tasks.starts.clearStartAttempt(id);
       this.writer.patch(id, {
         status: input.status,
         activity: null,
         closedReason: input.reason,
         closedAt: at,
+        merges: this.writer.mergeWrites(record, delivery, input.delivery ?? {}, {
+          reason: input.reason,
+          at,
+        }),
         gate: null,
         delivery,
         pendingSettle: null,
         updatedAt: at,
       });
+      // Every close ends the task's stay in its own write (docs/helper/stay-holder.md).
+      this.tasks.placement.endStay(id);
       if (input.reason === "merged" || input.reason === "landed") {
         this.tasks.delivery.activateRequiredActions(id, undefined, true);
         this.tasks.delivery.activateAfterMergeSteps(id, input.actor);

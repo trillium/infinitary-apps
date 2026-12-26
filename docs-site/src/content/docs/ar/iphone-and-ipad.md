@@ -1,47 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "cab3b9b0fefecd83"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "d1dac04ffb8c65a6"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "554e13f8183ecd46"
-  "#when-your-computer-is-out-of-reach":
-    "cf4c2031d74d70f7"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone وiPad
 description: احصل على Infinitary لـ iPhone وiPad من App Store، ثم انضم إلى حاسوبك لقراءة البطاقات وإرسال الرسائل.
 ---
@@ -57,7 +14,6 @@ description: احصل على Infinitary لـ iPhone وiPad من App Store، ثم
 ## الحصول عليه {#getting-it}
 
 احصل على Infinitary لـ iPhone وiPad من [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-لتجربة الإصدارات الجديدة مبكرًا، [راسل help@getinfinitary.com للانضمام إلى TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## الانضمام إلى حاسوبك {#join-your-computer}
 
@@ -114,6 +70,17 @@ description: احصل على Infinitary لـ iPhone وiPad من App Store، ثم
 تعمل أزرار اللوحة هناك أيضًا، مثل **ابدأ الآن** و**إيقاف مؤقت** في لوحة **الدفعات**، أو زر لوحة يبدأ مهمة أو يضعها في الدور: المسه ويحدث ذلك على حاسوبك.
 من هاتفك، لا تستطيع اللوحة تغيير مظهر حاسوبك الخاص، مثل سمته.
 حين يركّز **تصفية** هاتفك على مشروع واحد، تغادر **اللوحات** كل لوحة ضبطتها لتظهر في مشاريع أخرى فقط، ويعيدها **كل المشاريع** إلى مكانها نفسه؛ انظر [إظهار لوحة في بعض المشاريع فقط](/ar/panels/#show-a-panel-only-in-some-projects).
+
+## اقرأ البطاقة بمساحة أكبر {#read-a-card-with-more-room}
+
+على iPhone وهو قائم أو على جانبه، بينما تظهر بطاقة في **الرئيسية**، يقف متصفح البطاقات أسفل اليسار، بجانب مربع رسالة أقصر مكتوب فيه **اسأل نائب القبطان**؛ وكذلك على iPad ما دامت نافذة Infinitary ضيقة.
+اضغط على المربع لتكتب: يأخذ الصف كله، ويعود زر الصور ورسائلك الأخيرة.
+مرّر لأسفل في بطاقة طويلة، فيبتعد الشريط العلوي ومتصفح البطاقات ومربع الرسالة والأزرار أسفل البطاقة عن الطريق، وتملأ البطاقة الشاشة بينما تبقى الكلمات التي تقرؤها في مكانها.
+قرب نهاية البطاقة، تعود أزرارها ومربع الرسالة مع تمريرك.
+مرّر لأعلى قليلًا، أو اضغط على صف عنوان البطاقة، أو حرّك تركيز لوحة المفاتيح، أو بلغ نهاية البطاقة، فتعود.
+وما دامت بعيدة، يُظهر صف عنوان البطاقة أي بطاقة تقرأ.
+مع تشغيل VoiceOver أو Switch Control، أو أثناء مكالمة، تبقى في مكانها.
+تُبعد **اللوحات** شريطها العلوي بالطريقة نفسها وأنت تمرّر، وتُبقي **المهام** و**النشاط** شريطهما.
 
 ## السحب لاتخاذ القرار {#swipe-to-decide}
 

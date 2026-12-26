@@ -33,7 +33,14 @@ describe('the pager\'s "N new" badge', () => {
 describe('"N new" beside the count of cards', () => {
   const counted = (props: Parameters<typeof CardStack>[0]) =>
     renderToStaticMarkup(
-      <CardStack count={66} index={0} listing onNew={() => {}} unreadAfter={3} {...props} />,
+      <CardStack
+        count={66}
+        index={0}
+        pagerView="conversation"
+        onNew={() => {}}
+        unreadAfter={3}
+        {...props}
+      />,
     );
 
   it("presses to open a new card while the new count opens cards", () => {

@@ -3,7 +3,11 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "electron-vite";
 import type { Plugin } from "vite";
 import { asciiSourcePlugin } from "./scripts/ascii-source";
-import { buildFseventsdRestartHelper, buildLoadSupervisor } from "./scripts/build-load-supervisor";
+import {
+  buildFolderWatchHelper,
+  buildFseventsdRestartHelper,
+  buildLoadSupervisor,
+} from "./scripts/build-load-supervisor";
 import { BUNDLED_PACKAGES, bundledPackagesPlugin } from "./scripts/bundled-packages";
 import { frameLibPlugin } from "./scripts/frame-lib";
 import { writeCompiledMessages } from "./scripts/generate-messages";
@@ -101,6 +105,9 @@ export default defineConfig({
           // A task browser's loopback relay, also a utility process: it holds the
           // page's sockets on a task's server's port (src/core/browser/).
           loopbackRelayProcess: resolve(__dirname, "src/core/browser/loopbackRelayProcess.ts"),
+          // The guard that wakes a server the system paused, which only a
+          // process outside it can (src/core/silence/).
+          silenceGuardProcess: resolve(__dirname, "src/core/silence/guardProcess.ts"),
         },
       },
     },
@@ -121,6 +128,7 @@ export default defineConfig({
         buildStart: () => {
           buildLoadSupervisor();
           buildFseventsdRestartHelper();
+          buildFolderWatchHelper();
         },
       },
       bundledPackagesPlugin(__dirname),

@@ -23,6 +23,7 @@ import { ChangeStore } from "./changeStore";
 import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
+import { type HeldRecords, ProjectedRecords } from "./projectedRecords";
 import { storedKeyNamedIn } from "./projectKeyNames";
 import { retentionHolds } from "./retentionHolds";
 import { prepared } from "./statements";
@@ -40,6 +41,7 @@ import {
   TaskExecutionStore,
 } from "./taskExecutionStore";
 import { EVERY_STATUS } from "./taskInvariants";
+import { TaskMarkerStore } from "./taskMarkerStore";
 import { TaskOwnedShapeStore } from "./taskOwnedShapeStore";
 import { splitPolicies, TaskPolicyStore } from "./taskPolicyStore";
 import { composed, fromRow, parseJson, type Row } from "./taskRecordRows";
@@ -155,6 +157,7 @@ const PATCH_COLUMNS = {
 type PatchField = keyof typeof PATCH_COLUMNS;
 
 export type TaskPatch = Partial<Pick<TaskRecord, PatchField>> & {
+  merges?: readonly import("./mergeReceipt").MergeEvent[];
   placement?: CommittedPlacement | null;
   intent?: SpawnIntent | null;
   /** The work shape (S3): written as JSON, like the other structured columns. */
@@ -175,7 +178,7 @@ const CHANGE_PATCH_FIELDS: readonly (keyof TaskPatch)[] = [
   "shape",
 ];
 
-type CoverageRow = Pick<
+export type CoverageRow = Pick<
   Row,
   "id" | "key" | "title" | "status" | "closed_reason" | "created_at" | "started_at"
 >;
@@ -198,6 +201,16 @@ function childOrder(rows: Pick<Row, "id" | "created_at" | "seq">[]): string[] {
     .map((row) => row.id);
 }
 
+/** These tasks' rows, from the `task_records` view or, on an older schema, `tasks`. */
+export const recordsOfTasks = (table: "task_records" | "tasks") =>
+  // i18n-exempt: SQL, never shown to a person
+  `SELECT * FROM ${table} WHERE id IN (SELECT value FROM json_each(?))`;
+
+/** The live tasks and those closed since a time, unordered (`TaskStore.liveOrClosedSinceIds`). */
+export const LIVE_OR_CLOSED_SINCE =
+  // i18n-exempt: SQL, never shown to a person
+  "SELECT id, created_at, seq FROM tasks WHERE status IN ('open', 'active') OR closed_at >= ?";
+
 export class TaskStore {
   private taskColumns: Set<string> | undefined;
   /**
@@ -206,9 +219,11 @@ export class TaskStore {
    * drops that task's kept record, which moves the stamp.
    */
   private readonly keptLists = new Map<string, { stamp: number; ids: string[] }>();
+  /** Each answer `keptUntilWrite` kept, at the kept copy's stamp before it was read. */
+  private readonly keptAnswers = new Map<string, { stamp: number; answer: unknown }>();
   private projection:
     | {
-        records: Map<string, TaskRecord | undefined>;
+        records: ProjectedRecords;
         lists: Map<string, TaskRecord[]>;
         coverage: Map<string, TaskCoverageFields | undefined>;
         /** `hostRaised` of tasks read ahead (`primeHostRaised`). */
@@ -221,10 +236,10 @@ export class TaskStore {
     | undefined;
 
   /** A synchronous derived view composes each task once, including nested readers. */
-  readProjection<T>(read: () => T, known: readonly TaskRecord[] = []): T {
+  readProjection<T>(read: () => T, known: readonly TaskRecord[] | HeldRecords = []): T {
     const outer = this.projection;
     this.projection ??= {
-      records: new Map(),
+      records: new ProjectedRecords(),
       lists: new Map(),
       coverage: new Map(),
       raised: new Map(),
@@ -233,8 +248,11 @@ export class TaskStore {
     try {
       // The board's row-cache owner already has these current records.
       // Prefer a row this projection read itself when one is present.
-      for (const record of known)
-        if (!this.projection.records.has(record.id)) this.projection.records.set(record.id, record);
+      if ("get" in known) this.projection.records.hold(known);
+      else
+        for (const record of known)
+          if (!this.projection.records.has(record.id))
+            this.projection.records.set(record.id, record);
       return read();
     } finally {
       if (!outer) this.projection = undefined;
@@ -271,6 +289,8 @@ export class TaskStore {
   readonly shapes: TaskOwnedShapeStore;
   /** The tags a task carries (docs/task-tags.md); written only by TaskService. */
   readonly tags: TaskTagStore;
+  /** The markers a task carries (docs/task-record.md, "A task's markers"); written only by TaskService. */
+  readonly markers: TaskMarkerStore;
   /** Each finished task's time totals (docs/task-record.md); written only by TaskService. */
   readonly times: TaskTimeStore;
 
@@ -292,6 +312,7 @@ export class TaskStore {
     this.serves = options.keep ?? false;
     this.freeze = options.freeze ?? false;
     this.tags = new TaskTagStore(db);
+    this.markers = new TaskMarkerStore(db);
     this.times = new TaskTimeStore(db);
     this.specifications = new TaskSpecificationStore(db);
     this.shapes = new TaskOwnedShapeStore(db);
@@ -320,6 +341,24 @@ export class TaskStore {
     return this.kept.keep(record, this.freeze);
   }
 
+  /**
+   * What `read` answers, kept under `key` until any task's write or another
+   * connection's commit (`KeptTaskRecords.stamp`), and read afresh inside a
+   * transaction. Only for an answer drawn from task records and
+   * stays (`TaskExecutionStore.setStayState`), since no other change moves the stamp.
+   */
+  keptUntilWrite<T>(key: string, read: () => T): T {
+    const kept = this.keeping();
+    if (!kept) return read();
+    const stamp = kept.stamp();
+    const held = this.keptAnswers.get(key);
+    if (held?.stamp === stamp) return held.answer as T;
+    const answer = read();
+    // At the stamp before the read: a commit seen during it leaves this answer already old.
+    this.keptAnswers.set(key, { stamp, answer });
+    return answer;
+  }
+
   /** Drops these tasks' kept records: a committed write named them. */
   forget(ids: Iterable<string>): void {
     this.kept.forget(ids);
@@ -331,14 +370,14 @@ export class TaskStore {
   }
 
   /** Writes the change this task's record now describes, once its saved row says so. */
-  private projectChange(id: string): void {
+  private projectChange(id: string, events?: TaskPatch["merges"], importing = false): void {
     if (!this.changes.exists()) return;
     const saved = this.get(id);
-    if (saved) this.changes.project(saved);
+    if (saved) this.changes.project(saved, events, importing);
   }
 
   /** Older migration fixtures still read the schema they were written against. */
-  private readTable(): string {
+  private readTable(): "task_records" | "tasks" {
     return this.specifications.exists() ? "task_records" : "tasks";
   }
 
@@ -364,6 +403,8 @@ export class TaskStore {
           }
         : undefined,
     );
+    const receipt = this.changes.receiptsFor([row.id]).get(row.id);
+    if (receipt) result.changeReceipt = receipt;
     const shared = kept ? this.keep(result) : result;
     this.projection?.records.set(row.id, shared);
     return shared;
@@ -403,11 +444,9 @@ export class TaskStore {
       else missing.push(id);
     }
     if (missing.length > 0) {
-      const rows = prepared(
-        this.db,
-        // i18n-exempt: SQL, never shown to a person
-        `SELECT * FROM ${this.readTable()} WHERE id IN (SELECT value FROM json_each(?))`,
-      ).all(JSON.stringify(missing)) as Row[];
+      const rows = prepared(this.db, recordsOfTasks(this.readTable())).all(
+        JSON.stringify(missing),
+      ) as Row[];
       for (const record of this.build(rows, kept)) held.set(record.id, record);
     }
     return ids.flatMap((id) => held.get(id) ?? []);
@@ -422,6 +461,7 @@ export class TaskStore {
     const execution = this.execution.listFor(executing ? records.map((record) => record.id) : []);
     const delivering = this.delivery.exists();
     const delivery = this.delivery.listFor(delivering ? records.map((record) => record.id) : []);
+    const receipts = this.changes.receiptsFor(records.map((record) => record.id));
     const composedRecords = records.map((record) => {
       const result = composed(
         record,
@@ -435,6 +475,8 @@ export class TaskStore {
             }
           : undefined,
       );
+      const receipt = receipts.get(record.id);
+      if (receipt) result.changeReceipt = receipt;
       return kept ? this.keep(result) : result;
     });
     if (!this.projection) return composedRecords;
@@ -666,7 +708,7 @@ export class TaskStore {
         placement: record.placement,
         deviceId: record.placement.snapshot.computerId,
       });
-    this.projectChange(record.id);
+    this.projectChange(record.id, [], true);
   }
 
   openByTestPath(testPath: string): TaskRecord | undefined {
@@ -783,7 +825,7 @@ export class TaskStore {
       this.db.prepare(`UPDATE tasks SET ${sets.join(", ")} WHERE id = ?`).run(...values);
     }
     // The change a task carries follows the facts that can move it (INF-1868 piece 1).
-    if (CHANGE_PATCH_FIELDS.some((field) => field in patch)) this.projectChange(id);
+    if (CHANGE_PATCH_FIELDS.some((field) => field in patch)) this.projectChange(id, patch.merges);
   }
 
   /**
@@ -901,6 +943,12 @@ export class TaskStore {
     const fields = row ? coverageOf(row) : undefined;
     this.projection?.coverage.set(id, fields);
     return fields;
+  }
+
+  primeCoverageRow(row: CoverageRow): void {
+    const projection = this.projection;
+    if (projection && !projection.records.has(row.id) && !projection.coverage.has(row.id))
+      projection.coverage.set(row.id, coverageOf(row));
   }
 
   /**
@@ -1038,10 +1086,10 @@ export class TaskStore {
    * too much for one turn of the main thread.
    */
   liveOrClosedSinceIds(since: number): string[] {
-    const rows = prepared(
-      this.db,
-      "SELECT id, created_at, seq FROM tasks WHERE status IN ('open', 'active') OR closed_at >= ?",
-    ).all(since) as Pick<Row, "id" | "created_at" | "seq">[];
+    const rows = prepared(this.db, LIVE_OR_CLOSED_SINCE).all(since) as Pick<
+      Row,
+      "id" | "created_at" | "seq"
+    >[];
     return rows
       .sort((a, b) => a.created_at - b.created_at || (a.seq ?? 0) - (b.seq ?? 0))
       .map((row) => row.id);
@@ -1283,7 +1331,7 @@ export class TaskStore {
   /**
    * How many active rows each computer that runs work holds, by its device
    * id, read from `task_execution` without composing a record: Settings ->
-   * Devices counts them again after every task write (`Computers.list`).
+   * Devices counts them again after each turn that wrote a task (`Computers`).
    * CROSS JOIN keeps the status index first, never a walk of execution rows.
    */
   countActiveByDevice(): Map<string, number> {
@@ -1402,10 +1450,9 @@ export class TaskStore {
     if (ids.length === 0) return [];
     const kept = this.keeping();
     if (kept) return oldestFirst(this.readIds([...new Set(ids)], kept));
-    const rows = prepared(
-      this.db,
-      `SELECT * FROM ${this.readTable()} WHERE id IN (SELECT value FROM json_each(?))`,
-    ).all(JSON.stringify(ids)) as Row[];
+    const rows = prepared(this.db, recordsOfTasks(this.readTable())).all(
+      JSON.stringify(ids),
+    ) as Row[];
     return oldestFirst(this.read(rows));
   }
 

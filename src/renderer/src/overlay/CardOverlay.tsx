@@ -12,6 +12,7 @@ import { shownEntry, stackEmptied, stackOf } from "../app/stack";
 import { CardLayer, HOLD_LIMIT_MS } from "../app/stage/CardLayer";
 import { cardMaximized, followCardMaximized } from "../app/stage/cardMaximized";
 import { useShellStore } from "../app/store";
+import { anyCallOn, endOwnCall } from "../call/callController";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
 import { endLineEnderWaits } from "../design/core/useLineEnder";
@@ -19,6 +20,7 @@ import { focusWithRing } from "../design/focus";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
 import { giveHandedFocusBack, guardFrameFocus } from "../plugins/frames/frameFocus";
 import { OverlayMessage } from "./OverlayMessage";
+import { startOverlayCall } from "./overlayCall";
 import { followOverlayShape } from "./overlayShape";
 import { settleOverlayDrafts, startOverlayStore, takeLentDraft } from "./overlayStart";
 import { overlayTarget } from "./overlayTarget";
@@ -57,6 +59,7 @@ export function CardOverlay() {
   useEffect(() => guardHeldPresses(), []);
   useEffect(() => followShellCommands(), []);
   useEffect(() => followNotTypingKeys(), []);
+  useEffect(() => startOverlayCall(), []);
   const [phase, setPhase] = useState<Phase>("starting");
   const [revealed, setRevealed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -103,10 +106,13 @@ export function CardOverlay() {
     };
   }, []);
 
+  // A call this page started ends as the overlay hides, however it hides (the
+  // captain, INF-15581); the main process also hangs it up as the panel leaves.
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
     endLineEnderWaits();
+    endOwnCall();
     void settleOverlayDrafts()
       .catch(() => {})
       .finally(() => void window.infinitary.cardOverlay.hide());
@@ -174,7 +180,9 @@ export function CardOverlay() {
     () =>
       useShellStore.subscribe((state, before) => {
         if (phase !== "cards" || !state.cardsSnapshotLoaded) return;
-        if (stackEmptied(state, before) && !holdsWords(mainDraftOf(state))) leave();
+        // During a call the overlay stays until the person leaves it: leaving would end a call
+        // held here, and drop the page a hand-off opens here when another page holds it.
+        if (stackEmptied(state, before) && !holdsWords(mainDraftOf(state)) && !anyCallOn()) leave();
       }),
     [phase, leave],
   );

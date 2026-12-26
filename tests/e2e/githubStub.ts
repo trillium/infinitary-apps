@@ -68,6 +68,8 @@ export const STUB_USER_CODE = "WDJB-MJHT";
 export const STUB_LOGIN = "octo";
 /** The stand-in account's permanent number, which GitHub answers beside its login. */
 export const STUB_USER_ID = 583231;
+/** The stand-in account's display name, which GitHub answers beside its login. */
+export const STUB_NAME = "Octo Example";
 /** The one open issue every stand-in project holds, which a reader's Build row names. */
 export const STUB_OPEN_ISSUE = 14;
 /** The notification `/notifications` answers with, and the pull request on a listing's second page. */
@@ -197,6 +199,8 @@ export async function startGitHubStub(
       refresh_token_expires_in: 15_897_600,
     };
   };
+  /** The projects the person starred on GitHub, `owner/name`. */
+  let starred: readonly string[] = [];
   let projects = [{ fullName: "octo/meterlab", private: true, updatedAt: "2026-09-20T10:00:00Z" }];
   /** Further accounts (`addAccount`), by the token each one's sign-in carries. */
   const accounts = new Map<string, StubAccount>();
@@ -434,8 +438,14 @@ export async function startGitHubStub(
             200,
             account
               ? { login: account.login, id: account.id }
-              : { login: STUB_LOGIN, id: STUB_USER_ID },
+              : { login: STUB_LOGIN, id: STUB_USER_ID, name: STUB_NAME },
           );
+          return;
+        }
+        // GitHub answers a star with 204 and no body, and none with 404.
+        if (method === "GET" && path.startsWith("/user/starred/")) {
+          if (starred.includes(path.slice("/user/starred/".length))) res.writeHead(204).end();
+          else send(404, { message: "Not Found" });
           return;
         }
         if (method === "GET" && path === "/user/repos") {
@@ -999,7 +1009,7 @@ export async function startGitHubStub(
             merge_commit_sha: pull.merged ? mergedShaOf(pull) : null,
             draft: pull.draft === true,
             node_id: `PR_${number}`,
-            user: { login: "octo-crew" },
+            user: pull.author ?? { login: "octo-crew" },
             base: { ref: "main" },
             mergeable: undecided ? null : !conflict,
             mergeable_state: undecided
@@ -1108,9 +1118,7 @@ export async function startGitHubStub(
             ...branchOf(number),
             pull_requests: target ? [{ number: target.number }] : [],
             head_sha: url.searchParams.get("head_sha"),
-            status: checkRuns.every((check) => check.run !== number || check.status === "completed")
-              ? "completed"
-              : "in_progress",
+            status: runStatus(checkRuns.filter((check) => check.run === number)),
           }));
           send(200, { total_count: runs.length, workflow_runs: runs });
           return;
@@ -1487,6 +1495,7 @@ export async function startGitHubStub(
       draft?: boolean;
       files?: string[];
       readyReview?: StubReview;
+      author?: { login: string; id: number };
     }) {
       opened.set(pull.branch, { ...pull });
     },
@@ -1559,6 +1568,9 @@ export async function startGitHubStub(
         updatedAt: project.updatedAt ?? "2026-09-20T10:00:00Z",
       }));
     },
+    setStarred: (next) => {
+      starred = next;
+    },
     addAccount: (next) => {
       accounts.set(next.token, { ...next, projects: [...next.projects] });
     },
@@ -1618,6 +1630,18 @@ export async function startGitHubStub(
 }
 
 /**
+ * A workflow run's status from its check runs, as GitHub reads one: finished
+ * once every check run is, in progress once a machine runs one, and otherwise
+ * what its check runs say - `pending` for a run a concurrency group holds,
+ * `queued` for one waiting for a machine.
+ */
+function runStatus(checks: readonly StubCheckRun[]): string {
+  if (checks.every((check) => check.status === "completed")) return "completed";
+  if (checks.some((check) => check.status === "in_progress")) return "in_progress";
+  return checks.find((check) => check.status !== "completed")?.status ?? "in_progress";
+}
+
+/**
  * A GitHub sign-in already made, exactly where the app keeps one
  * (`userData/forges/github.com/sign-in.json`, 0700 and 0600): for the specs
  * whose subject is a proposed change rather than signing in.
@@ -1626,6 +1650,8 @@ export function seedGitHubSignIn(
   userDataDir: string,
   token = GITHUB_STUB_KEY,
   host = "github.com",
+  /** GitHub's number for the account, as a sign-in made since numbers were kept holds it. */
+  user?: number,
 ): void {
   const dir = join(userDataDir, "forges", host);
   mkdirSync(dir, { recursive: true, mode: 0o700 });
@@ -1635,7 +1661,7 @@ export function seedGitHubSignIn(
   const server = host === "github.com" ? {} : { kind: "github", gitUser: "x-access-token" };
   writeFileSync(
     file,
-    `${JSON.stringify({ token, scopes: ["repo"], login: STUB_LOGIN, createdAt: 1, ...server })}\n`,
+    `${JSON.stringify({ token, scopes: ["repo"], login: STUB_LOGIN, createdAt: 1, ...server, ...(user === undefined ? {} : { user: String(user) }) })}\n`,
     { mode: 0o600 },
   );
 }

@@ -13,6 +13,8 @@ import { earlierResultNote, FINISHES_LAST } from "../prompts/liveVoiceCall";
 
 /** The stand-in's fixed speech: a short tone, as 24 kHz 16-bit PCM. */
 const SPEECH = Buffer.alloc(4_800, 1).toString("base64");
+/** The same tone for `seconds`, for a reply long enough to watch or to talk over. */
+const speechOf = (seconds: number) => Buffer.alloc(seconds * 48_000, 1).toString("base64");
 /** How a note of an earlier request's result opens, whatever the request. */
 const EARLIER_RESULT = earlierResultNote("\u0000", "").split("\u0000")[0] ?? "";
 const SILENCE = Buffer.alloc(4_800).toString("base64");
@@ -40,6 +42,11 @@ export class VoiceStandIn {
   refuseWith: number | undefined;
   /** Closes each session at its setup with this code instead of accepting it, as xAI does at a quota limit. */
   closeAtSetup: number | undefined;
+  /**
+   * Answers a setup whose session this picks with an error event, as OpenAI
+   * answers a field it does not take, and accepts any other.
+   */
+  refusesSetup: ((session: Record<string, unknown>) => boolean) | undefined;
   /** Answers typed words by speaking alone, never calling work, as a voice model without tool calls does. */
   speaksWithoutWork = false;
   /** How many more Live sessions let their opening words pass in silence, as GPT-Live sometimes does. */
@@ -171,20 +178,31 @@ export class VoiceStandIn {
     ]);
   }
 
+  /** The provider writes out turn `item` as the captain speaks: the whole of it so far, which may still change. */
+  writes(words: string, item: string): void {
+    this.speak([
+      {
+        type: "conversation.item.input_audio_transcription.updated",
+        transcript: words,
+        item_id: item,
+      },
+    ]);
+  }
+
   /** The provider took the captain's turn into the conversation, naming it `item` when given. */
   takesTurn(item?: string): void {
     this.speak([{ type: "input_audio_buffer.committed", ...(item ? { item_id: item } : {}) }]);
   }
 
-  /** The voice speaks these words, as audio with its transcript. */
-  say(words: string): void {
+  /** The voice speaks these words, as audio with its transcript, all sent at once as real voices do. */
+  say(words: string, seconds?: number): void {
     if (this.live) {
       this.unsaid.push(words);
       return;
     }
     this.speak([
       { type: "response.created" },
-      { type: "response.output_audio.delta", delta: SPEECH },
+      { type: "response.output_audio.delta", delta: seconds ? speechOf(seconds) : SPEECH },
       { type: "response.output_audio_transcript.delta", delta: words },
       this.done(30, 10),
     ]);
@@ -195,9 +213,14 @@ export class VoiceStandIn {
     this.speak([{ type: "input_audio_buffer.speech_started" }]);
   }
 
-  /** Closes the session from the provider's side. */
-  hangUp(): void {
-    this.socket?.close(1000, "done");
+  /** The provider sends an error event, as a session does when it hits a limit before it closes. */
+  sendsError(error: Record<string, unknown>): void {
+    this.speak([{ type: "error", error }]);
+  }
+
+  /** Closes the session from the provider's side, with the close code and reason given. */
+  hangUp(code = 1000, reason = "done"): void {
+    this.socket?.close(code, reason);
   }
 
   async stop(): Promise<void> {
@@ -252,6 +275,10 @@ export class VoiceStandIn {
     if (message.type === "session.update" || message.type === "session.start") {
       if (this.closeAtSetup) {
         socket.close(this.closeAtSetup);
+        return;
+      }
+      if (this.refusesSetup?.(message.session as Record<string, unknown>)) {
+        socket.send(JSON.stringify({ type: "error", error: { type: "invalid_request_error" } }));
         return;
       }
       const { input } = message.session as { input?: unknown[] };

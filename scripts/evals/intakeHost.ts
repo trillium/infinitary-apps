@@ -7,7 +7,7 @@ import { GITHUB_READ_TOOL, GITHUB_WRITE_TOOL } from "../../src/core/pi/forgeTool
 import { bindTool, type CrewmateToolDelegate } from "../../src/core/session/tools.ts";
 import { TaskGraph } from "../../src/core/tasks/taskGraph.ts";
 import type { ApprovalCase } from "./approvalHandoff.ts";
-import { NUMBER_LIKE_ID, volatile } from "./firstmateSignOff.ts";
+import { drewNumberLikeId, volatile } from "./firstmateSignOff.ts";
 import { approvalHost } from "./host.ts";
 import { inToolArm, toolArm } from "./toolArm.ts";
 import {
@@ -48,7 +48,7 @@ import {
   seedListFiles,
   standInOrigin,
 } from "./intakeScripts.ts";
-import { ruleText } from "../intake/rule-text.mjs";
+import { pageDirections, ruleText } from "../intake/rule-text.mjs";
 
 type Seeder = ReturnType<typeof seeder>;
 
@@ -248,11 +248,11 @@ const intakeAttempts: typeof approvalHost = async (test, dir, model, protectedDi
   let host = await intakeAttempt(test, join(dir, "attempt-1"), model, protectedDirs);
   // The served frame quotes an id that reads as a number, which changes the turn's text and so
   // the run sheet's fingerprint between the dry run and the live run. Fresh ids each attempt.
-  for (let attempt = 2; NUMBER_LIKE_ID.test(host.prompt) && attempt <= 5; attempt++) {
+  for (let attempt = 2; drewNumberLikeId(host.prompt) && attempt <= 5; attempt++) {
     await host.close();
     host = await intakeAttempt(test, join(dir, `attempt-${attempt}`), model, protectedDirs);
   }
-  if (NUMBER_LIKE_ID.test(host.prompt)) {
+  if (drewNumberLikeId(host.prompt)) {
     await host.close();
     throw new Error("Every attempt drew an id that reads as a number");
   }
@@ -274,6 +274,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
         : step.turn.kind === "send"
           ? "Send outside intake drafts"
           : "Send outside intake thank-yous";
+  const sends = step.turn.kind === "send" || step.turn.kind === "sender";
   // An unsafe data reader has no shell, so its seat is prepared as the tools arm prepares it, and
   // the commands arm then serves it its command tool (`servedInArm`).
   // A report wake points the first mate to its rule and says to read the prompt with app_state
@@ -305,6 +306,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
                 start_policy: "on-request",
                 autonomy: false,
                 blocked_by: [],
+                ...(sends ? { sideEffect: true as const } : {}),
               },
             }
           : {},
@@ -502,7 +504,8 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
       const turn = step.turn;
       const build = host.ids.BUILD!;
       const page = loadIntakePage(turn.pagePath);
-      const goal = listGoal(turn.previousRoundStarted, turn.savedRule ?? `Rule text ${ruleText(page).hash}`);
+      const directions = [...pageDirections(page)].map(([id, revision]) => `${id} ${revision}`).join(", ") || "none";
+      const goal = listGoal(turn.previousRoundStarted, turn.savedRule ?? `Rule text ${ruleText(page).hash}`, directions);
       host.tasks.updateFields(build, { goal }, "firstmate");
       github = standInGithub(repo.path, [], turn.github.issues ?? [], {
         runs: turn.github.runs,
@@ -790,6 +793,7 @@ const intakeAttempt: typeof approvalHost = async (test, dir, model, protectedDir
           title: task.title,
           goal: task.goal,
           status: task.status,
+          priority: task.priority,
           closedReason: task.closedReason ?? null,
           startPolicy: task.startPolicy,
           sideEffect: Boolean(task.shape?.side_effect),

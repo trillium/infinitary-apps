@@ -50,9 +50,18 @@ import { rowSaysMonth, spendParts } from "../accounts/accountSpendWords";
 import { orderedAccounts } from "../accounts/signInFlow";
 import { isAlways, markWords } from "../accounts/useWhenWords";
 import { quotaMicroMeterLook } from "../design/quota/quotaMeterLook";
-import { accountsSummary, awayNote, clockOf, DEVICE_SIGN_INS_WORDS, rowView } from "./accountRows";
+import {
+  accountsSummary,
+  awayNote,
+  clockOf,
+  computerTabWhy,
+  DEVICE_SIGN_INS_WORDS,
+  groupRowView,
+  rowView,
+} from "./accountRows";
 import {
   AUTOMATION_SHEET_WORDS,
+  automationRunbookNote,
   automationStoppedWhen,
   DELIVERY_TONES,
   deliveryNote,
@@ -206,12 +215,22 @@ export type PhoneAccountGroup = {
   line?: string;
   note?: string;
   empty?: string;
+  /**
+   * While its computer's pick carries the `--warn` mark, as the desktop's
+   * computer tab does: the pick's spoken name, its label and why.
+   */
+  marked?: string;
   rows: PhoneAccountRow[];
 };
 
 export type PhoneIntelligence = {
   summary: string;
   asOf?: string;
+  /**
+   * With more than one computer, the name of the pick between them; the page
+   * shows one computer's group at a time, as the desktop's computer tabs do.
+   */
+  computers?: string;
   groups: PhoneAccountGroup[];
   /** What a mark beside an account's name means, for each mark some row shows. */
   marks: { mark: string; words: string }[];
@@ -240,8 +259,7 @@ function accountRow(
   spend: readonly AccountSpend[] | undefined,
   seat?: OneActiveSeat,
 ): PhoneAccountRow {
-  const row = quota?.providers.find((entry) => entry.accountId === account.id);
-  const view = rowView(account, row, now);
+  const view = rowView(account, quotaRowOf(quota, account.id), now);
   const dimmed = saysNotActive(seat, view);
   if (dimmed) view.verdict = { text: m.settingsSubscriptionsNotActive(), tone: "neutral" };
   const provider = providerName(account.providerId);
@@ -318,7 +336,15 @@ function accountRow(
   };
 }
 
-/** Settings → Intelligence on the phone: every account, grouped by the computer it is on. Read only. */
+/** One account's allowance in a reading, as its row reads it. */
+function quotaRowOf(quota: QuotaSnapshotView | null | undefined, accountId: string) {
+  return quota?.providers.find((entry) => entry.accountId === accountId);
+}
+
+/**
+ * Settings → Intelligence on the phone: every account, grouped by the
+ * computer it is on, one computer at a time once there are two. Read only.
+ */
 export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
   const { accounts, snapshot, providers, devices, home, now } = input;
   const nameIn = (list: readonly ProviderView[]) => (id: string) =>
@@ -340,10 +366,26 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
       homeSeats.get(account.id),
     ),
   );
+  // The desktop's tab marks (`ComputerAccountGroups`), from the same rules and words.
+  const marked = (label: string, why: string | null) =>
+    why === null ? {} : { marked: m.settingsSubscriptionsComputerMarked({ computer: label, why }) };
   const groups: PhoneAccountGroup[] = [
     {
       id: "home",
-      ...(devices.length > 0 ? { label: home } : {}),
+      ...(devices.length > 0
+        ? {
+            label: home,
+            ...marked(
+              home,
+              computerTabWhy(
+                homeListed.map((account) =>
+                  groupRowView(account, quotaRowOf(snapshot, account.id), now, false),
+                ),
+                null,
+              ),
+            ),
+          }
+        : {}),
       ...(homeRows.length === 0 ? { empty: PHONE_SETTINGS_WORDS.noAccounts } : {}),
       rows: homeRows,
     },
@@ -367,11 +409,18 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
           seats.get(account.id),
         ),
       );
+      const why = computerTabWhy(
+        listed.map((account) =>
+          groupRowView(account, quotaRowOf(device.signIns?.quota, account.id), now, true),
+        ),
+        note,
+      );
       return {
         id: device.deviceId,
         label: place.label,
         line: DEVICE_SIGN_INS_WORDS.own(place.where),
         ...(note ? { note } : {}),
+        ...marked(place.label, why),
         ...(rows.length === 0
           ? {
               empty: device.unanswered
@@ -389,6 +438,7 @@ export function intelligencePage(input: IntelligenceInput): PhoneIntelligence {
     ...(snapshot && snapshot.providers.length > 0
       ? { asOf: PHONE_SETTINGS_WORDS.asOf(clockOf(snapshot.fetchedAt)) }
       : {}),
+    ...(groups.length > 1 ? { computers: m.settingsSubscriptionsComputers() } : {}),
     groups,
     marks: [
       ...(every.some((row) => row.marks.includes(CREW_PREFERRED_MARK))
@@ -626,6 +676,7 @@ export function automationRulePage(input: RuleInput): PhoneRule {
           ]
         : []),
       ...(rule.state === "draft" && !rule.stopped ? [AUTOMATION_SHEET_WORDS.draftNote] : []),
+      ...(rule.runbook ? [automationRunbookNote(rule.runbook)] : []),
       // A rule from a repository's files names its file below instead.
       ...(rule.captainRequested || rule.source ? [] : [PHONE_SETTINGS_WORDS.byFirstMate]),
       ...fileNotes(rule),
@@ -966,9 +1017,8 @@ export function projectsPage(input: {
   const projects = ordered.map((repo): PhoneProject => {
     const group = groupOf.get(repo.id);
     const personal = repo.kind === "personal";
-    // As the computer's row: a project with an address can be placed even before any computer is paired.
-    const computers =
-      devices?.length || (repo.kind === "project" && repo.origin) ? (devices ?? []) : null;
+    // As the computer's row: a project can be placed even before any computer is paired.
+    const computers = devices?.length || repo.kind === "project" ? (devices ?? []) : null;
     const words = projectRowWords(repo, folder, computers ? runsOnWhere(repo, computers) : null);
     const cost = personal ? undefined : costOf(repo.costLimit);
     // A rigor the repository's own settings.json sets changes only in that file, as on the computer.

@@ -1,6 +1,6 @@
-# A change that adds a message only this fork has adds its id here.
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
+# A change that adds a message only this fork has adds its id here.
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
@@ -14,6 +14,18 @@ accountsClaudeSetupTokenRefused
 accountsClaudeSetupTokenRefusedLine
 accountsClaudeSetupTokenRenew
 accountsCustomApiFilePickerWebView
+accountsCustomApiOllamaConflict
+accountsCustomApiOllamaInfo
+accountsCustomApiOllamaMemory
+accountsCustomApiOllamaOld
+accountsCustomApiOllamaWindow
+accountsCustomApiPresetLines
+accountsCustomApiPresetLlamaCpp
+accountsCustomApiPresetLlamaCppPort
+accountsCustomApiPresetMlx
+accountsCustomApiPresetOllama
+accountsCustomApiPresetSizes
+accountsCustomApiPresetsLabel
 accountsOpenCodeFreeLimit
 accountsOpenCodeHelperSession
 accountsOpenCodeInstallFirst
@@ -155,6 +167,8 @@ cursorlessPanelCardSubtitleUnreadable
 cursorlessPanelCardTitle
 cursorlessPanelCount
 cursorlessPanelOpenRow
+devicesAbilityCardOffThere
+devicesAbilityCardOpen
 devicesFirstMatesLineOwn
 devicesRemoteLineControlling
 devicesRemoteLineLive
@@ -311,6 +325,10 @@ panelChangeModelUseWhen
 panelChangeNewOpensCards
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
+phoneCardWebTooLarge
+phoneChecksAllowedToFail
+phoneChecksError
+phoneChecksNeutral
 phoneModelSharedListHeld
 phoneReadAloud
 phoneReadChoices
@@ -335,6 +353,13 @@ phoneSettingsNotificationsViaStore
 phoneShortcutPhraseRead
 phoneShortcutReadDescription
 phoneShortcutReadTitle
+phoneTaskFactsCheckDidNotStart
+phoneTaskFactsCheckNeedsDecision
+phoneTaskFactsCheckOutOfDate
+phoneTaskFactsCheckTimedOut
+phoneTaskFactsChecksNone
+phoneTaskFactsChecksNoneReported
+phoneTaskFactsChecksUnreadableWhy
 placeUseWhenWait
 placeUseWhenWaitAny
 placeUseWhenWaitAnyDays
@@ -402,12 +427,14 @@ settingsAppearanceCrewModelNames
 settingsAppearanceCrewModelNamesDescription
 settingsAppearanceFastPathPresses
 settingsAppearanceFastPathPressesDescription
+settingsAppearanceHeading
 settingsAppearanceNewOpensCards
 settingsAppearanceNewOpensCardsDescription
 settingsAppearanceSendOpensConversation
 settingsAppearanceSendOpensConversationDescription
 settingsAppearanceTaskKeyNames
 settingsAppearanceTaskKeyNamesDescription
+settingsAppearanceThemeDescription
 settingsAutomationFilterReleaseRepository
 settingsBuildContentsDescription
 settingsBuildContentsFeature
@@ -528,9 +555,17 @@ settingsConnectorZoom
 settingsConnectorZoomNote
 settingsDecisionUseBotCommentsName
 settingsDecisionUseBotCommentsReads
+settingsDecisionsActions
 settingsDecisionsAnswerBotNothing
 settingsDecisionsAnswerBotWork
+settingsDecisionsKeyRejected
 settingsDecisionsLastAnswer
+settingsDecisionsProviderUnavailable
+settingsDecisionsTurnOff
+settingsDecisionsUseAuto
+settingsDecisionsUseNative
+settingsDecisionsUseProvider
+settingsDecisionsUseSpecific
 settingsDevicesTokenGo
 settingsDevicesTokenLink
 settingsDevicesTokenNameLabel
@@ -541,6 +576,8 @@ settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
 settingsForgeCommitIdentitySummary
+settingsGeneralShowInDockDescription
+settingsGeneralStartAtLoginDescription
 settingsGeneralWebView
 settingsGeneralWebViewBeside
 settingsGeneralWebViewCode
@@ -564,6 +601,9 @@ settingsGeneralWordsAct
 settingsGeneralWordsActDescription
 settingsIntegrationsCommandCrew
 settingsIntegrationsCommandCrewNote
+settingsIntegrationsCommandOff
+settingsIntegrationsQuiet
+settingsKeyboardAnywhere
 settingsKeyboardCursorless
 settingsKeyboardCursorlessCardCursor
 settingsKeyboardCursorlessCardCursorDescription
@@ -584,14 +624,24 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription
 settingsKeyboardCursorlessSize
 settingsKeyboardCursorlessSizeDescription
+settingsKeyboardHeading
 settingsKeyboardLineEnderWords
 settingsKeyboardLineEnderWordsDescription
 settingsKeyboardLineEnders
 settingsKeyboardLineEndersDescription
+settingsKeyboardRemoveLabel
+settingsKeyboardResetLabel
+settingsKeyboardWhereLabel
 settingsLevelsSimpleOnly
 settingsLevelsSimpleOnlyLabel
 settingsLevelsSimpleOnlyNote
 settingsLevelsSimpleOnlyRefusal
+settingsLiveVoiceActions
+settingsLiveVoiceModels
+settingsLiveVoiceNoModels
+settingsLiveVoiceOff
+settingsLiveVoiceTalkThrough
+settingsLiveVoiceTurnOff
 settingsLogLinksCancel
 settingsLogLinksCopied
 settingsLogLinksEnd
@@ -629,7 +679,13 @@ settingsLogPageTabHost
 settingsLogPageTiming
 settingsLogPageTitle
 settingsLogPageUnreadable
+settingsModelsSummaryDecisions
+settingsModelsSummaryDecisionsAuto
+settingsModelsSummaryDecisionsUnanswered
+settingsPanelsHeading
+settingsPrivateSitesEmpty
 settingsProjectsFolderPickerWebView
+settingsProjectsProjectLabel
 settingsRecToolAddressLabel
 settingsRecToolCommandHint
 settingsRecToolDescription
@@ -644,6 +700,7 @@ settingsRecToolProblemBadPath
 settingsRecToolProblemPlainHttp
 settingsRecToolSave
 settingsRecToolTitle
+settingsRunbookBatchesPanel
 settingsRunbooksBack
 settingsRunbooksFileNotShown
 settingsRunbooksFiles
@@ -679,6 +736,8 @@ settingsToolActivityPageYou
 settingsToolActivityTitle
 settingsToolActivityToggle
 settingsToolActivityWhere
+settingsUsageDailyPartial
+settingsUsageLead
 settingsUseWhenAgentsNow
 settingsUseWhenAlways
 settingsUseWhenCancel

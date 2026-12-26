@@ -368,6 +368,20 @@ export type MergeAuthorization = {
    * a new click does.
    */
   holds?: boolean;
+  /**
+   * A version newer than the one the standing direction answered ended this
+   * approval, so that direction may still approve the change once it is asked
+   * at that version (`MergeDirections.mayApproveAgain`, INF-17450). Absent on
+   * any other end.
+   */
+  newerVersion?: true;
+  /**
+   * Approvals the app took for the task's other changes that new work ended,
+   * one per change, kept once another approval stands in their place: each
+   * still names the story note held for its change's merge (INF-17474). An
+   * end that ends the app's other approvals too drops them.
+   */
+  replaced?: MergeAuthorization[];
   /** What the newest run stopped on while it stands. */
   waiting?: { on: MergeWait; head?: string; at: number };
   /**
@@ -426,7 +440,7 @@ export type MergeAuthorization = {
    * `task` is the host's own reference to a merge it took and has not
    * confirmed, which a later read asks how it ended.
    * `unbound` keeps identity failures read-only even on a host naming a merge version.
-   * `unconfirmed` is a merge the host took and could not confirm (`ForgeMergeUnconfirmed`),
+   * `unconfirmed` is a merge the host took and could not confirm (`MergeAnswer.unconfirmed`),
    * such as GitHub's background merge whose result could not be read: it may still land, so
    * it is read-only the same way.
    */
@@ -489,12 +503,24 @@ export type PlanCritiqueRun = {
   model?: string;
   /** Findings by seriousness, once its verdict is in. */
   counts?: { serious: number; worthRaising: number };
-  /** Why it did not run: no model could take it, it stopped before reporting, the critic could not read the plan, or the start failed. */
-  notRun?: "no-model" | "stopped" | "blocked" | "failed";
+  /**
+   * Why it did not run: no model could take it, the model picked on the
+   * button cannot take it now (`miss` says why), it stopped before reporting,
+   * the critic could not read the plan, or the start failed.
+   */
+  notRun?: "no-model" | "picked" | "stopped" | "blocked" | "failed";
+  /** Why the model picked on the button, named in `model`, cannot take it now. */
+  miss?: import("@shared/modelSwitch").SwitchMiss;
   /** The words for why it did not run: the critic's own when blocked, else the app's English for the record. */
   why?: string;
   /** The words the captain sent with the press. */
   words?: string;
+  /**
+   * When the press sent the card off the stack: the card waits off it for
+   * this critique until its planner's close-out after the verdict, at once
+   * once it did not run, and no longer than `JOB_BOUND_MS` from here.
+   */
+  awayAt?: number;
   at: number;
   /** When the findings went to the planner, so they go once. */
   toldAt?: number;
@@ -502,6 +528,9 @@ export type PlanCritiqueRun = {
 
 /** Delivery facts, as they become known (check_pr_ci, land, merge-pr, review). */
 export type TaskDelivery = {
+  /** A delivery write carries the result to ChangeStore in the same transaction. */
+  mergeResult?: import("./mergeReceipt").MergeResult;
+  standaloneReceipt?: import("@shared/change").ChangeReceipt;
   /** A prepared task's publication target, independent of later project route choices. */
   publicationOrigin?: string;
   /** Credential-free push transport captured with the task's publication route. */
@@ -519,6 +548,11 @@ export type TaskDelivery = {
     reason?: string;
   };
   contributionState?: import("@shared/contributions").ContributionState;
+  /**
+   * Whom a contribution's own commits credit, read as its pull request opened: the card
+   * says how many credit nobody (docs/forge.md, "Contributing through an owned fork").
+   */
+  contributionCredit?: import("@shared/contributions").ContributionCredit;
   /**
    * Whether a person's review still holds the task's pull request, as its
    * host last read it with the pull request (docs/forge.md, "A review the
@@ -672,6 +706,8 @@ export type TaskDelivery = {
    * working copy cannot answer keeps the last reading.
    */
   localTip?: { head: string; at: number };
+  /** A local merge refused at this commit, even if the landing branch moves again. */
+  localConflict?: { into: string; target: string; head: string; files: string[] };
   /**
    * The lines the whole offered change adds and deletes (INF-820), read by
    * the host from git at `head` against its starting commit `base`; the fact
@@ -734,34 +770,17 @@ export type TaskDelivery = {
    * of the same change waits for its own merge.
    */
   landedHead?: string;
-  /** The resulting merge, not the proposed branch head: for a local land, the commit it left its branch at. */
+  /** Local land inputs and legacy delivery facts. Read the saved result from the receipt. */
   mergedSha?: string;
-  /**
-   * The commit the default branch stood at before a local land or a plain
-   * Git push the app sent: it brought in every commit from here to
-   * `mergedSha` (`LocalLanding`, `PrOutcome.receipt.from`).
-   */
   landedFrom?: string;
-  /**
-   * Set when the captain's own merge card click sent a local land, which
-   * the change receipt names as his (`ChangeReceipt.by`). The app's land
-   * under autonomy or a direction, and the first mate's, leave it out;
-   * project files count each of them as his too (docs/project-files.md,
-   * "Which text runs").
-   */
   landedBy?: "captain";
-  /**
-   * Set when the app itself sent the merge of a pull request that left the
-   * default branch at `mergedSha`, by any sender, as against a merge it
-   * found already made on the host. Project files count such a merge as the
-   * captain's (docs/project-files.md, "Which text runs").
-   */
+  /** Only legacy records encode attribution separately from the receipt. */
   mergedByApp?: true;
   /**
    * The pull request and version a merge the app sent with no kept approval
    * handed to the host's own merge queue, and when: nothing reads the queue
    * for it, so a merge found made there at that version is the app's own
-   * (`handedToQueueReceipt`, docs/project-files.md, "Which text runs").
+   * (`mergeResult`, docs/project-files.md, "Which text runs").
    * A kept approval keeps its own (`MergeAuthorization.handed`).
    */
   handedToQueue?: { number: number; head: string; at: number };
@@ -862,6 +881,13 @@ export type TaskDelivery = {
    * (`orchestrator/standingMergeCard.ts`). Written only from that call.
    */
   standingMerge?: StandingMergeCard;
+  /**
+   * Set when that watch ended at its bound with checks still running, and
+   * the crewmate was told: those checks running on start no watch and send
+   * no notice (`checksToldRunning.ts`). A new check or a changed result
+   * does; a new version or a finished run drops it.
+   */
+  ciToldRunning?: ChecksToldRunning;
   /** The Batch check cell's reading; the name is the one saved records carry. */
   queueStatus?: import("@shared/batches").BatchCheckFact;
   /**
@@ -995,7 +1021,22 @@ export type RunWatch = {
   failureSeen?: boolean;
   /** What the app's newest read of the unfinished run saw, for the merge card's strip. */
   reading?: RunWatchReading;
+  /** The queue's account of this watch (`WatchQueue`); absent on a watch saved before the app kept it. */
+  queue?: WatchQueue;
+  /**
+   * The cancelled run the crewmate asked about, which this run took the place
+   * of, through any runs between them, and when the app first moved on from it.
+   */
+  replaced?: { runId: number; at: number };
 };
+
+/**
+ * How long a watched run has waited in its CI's own queue, by the app's
+ * reads (docs/forge.md, "The check watch"): `waitedMs` all of it, and
+ * `heldMs` the part another run of the same project was running, which the
+ * watch's bound does not count. `at` is the read the account last added to.
+ */
+export type WatchQueue = { waitedMs: number; heldMs: number; at: number };
 
 /**
  * A watched run as the app last read it while it had not finished: the
@@ -1024,6 +1065,23 @@ export type CiWatch = {
   nextAt: number;
   tries: number;
   failureSeen?: boolean;
+  /** The queue's account of this watch (`WatchQueue`); absent on a watch saved before the app kept it. */
+  queue?: WatchQueue;
+};
+
+/** The version whose checks still ran at the watch's bound, and each check as the crewmate last heard it. */
+export type ChecksToldRunning = {
+  head: string;
+  /** When the watch that ended began. */
+  since: number;
+  /**
+   * When it ended, or when a read was last refused since: a reading from
+   * then on says the checks can still be read.
+   */
+  at: number;
+  /** `WATCH_LIMIT_MS` passed since the watch began: the checks no longer keep their task moving. */
+  over?: true;
+  checks: { name: string; state: string; manual?: boolean }[];
 };
 
 /** A show_merge_card call kept to be finished when its checks pass (`TaskDelivery.standingMerge`). */
@@ -1038,6 +1096,8 @@ export type StandingMergeCard = {
 };
 
 export type TaskRecord = {
+  /** Read from the own change, never written to the task row. */
+  changeReceipt?: import("@shared/change").ChangeReceipt;
   id: string;
   /** `<PROJECT_KEY>-<seq>`, the conversational handle (D6). */
   key: string;

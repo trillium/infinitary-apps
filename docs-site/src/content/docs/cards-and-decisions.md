@@ -196,7 +196,7 @@ A card shown inside an automation's card moves with that card.
 
 ## Snoozing a card
 
-Hold or right-click a card's minus, or press **Snooze card** (⌥⌘S, Ctrl+Alt+S on Linux and Windows), to put it aside until a time you pick: **1 hour**, **Tonight** at 9:00 PM (offered until 8:00 PM) or **Tomorrow** at 8:00 AM.
+Hold or right-click a card's minus, or press **Snooze card** (⌥⌘Y, Ctrl+Alt+Y on Linux and Windows), to put it aside until a time you pick: **1 hour**, **Tonight** at 9:00 PM (offered until 8:00 PM) or **Tomorrow** at 8:00 AM.
 The day turns at 4:00 AM, so Tomorrow at 1:00 AM means that same morning, and times follow this screen's time zone.
 The card leaves your stack and waits in the list's put-aside group and under Waiting on you in Tasks, marked **Snoozed until** its time.
 When the time comes it returns on top as a new card, and opening it early ends the snooze.

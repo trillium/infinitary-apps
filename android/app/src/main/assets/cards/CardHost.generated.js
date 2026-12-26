@@ -397307,7 +397307,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       runs: "shell",
       repeat: false,
       risk: "view",
-      keys: [{ key: "s", meta: true, alt: true }]
+      keys: [{ key: "y", meta: true, alt: true }]
     },
     "cards.snooze-hour": {
       get label() {

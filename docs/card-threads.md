@@ -1217,7 +1217,14 @@ A journey in `tests/e2e/card-annotations.spec.ts` marks a card's picture by poin
 ## Snooze
 
 Snooze takes a card off the stack until a time and brings it back on its own; nothing else about it differs from Put aside.
-The captain asks for it by `cards.snooze` (⌥⌘S, which opens a menu of times on the shown card or the list's lit row), by `cards.snooze-hour`, `cards.snooze-tonight` or `cards.snooze-tomorrow` (no key; the window's `run` and a voice command take them), by holding or right-clicking a card's minus, or in a terminal by `infinitary-axi card act <id> snooze [--until 1h|tonight|tomorrow|<time>]`, which means one hour when bare.
+The captain asks for it by `cards.snooze` (⌥⌘Y,
+which opens a menu of times on the shown card or the list's lit row),
+by `cards.snooze-hour`,
+`cards.snooze-tonight` or `cards.snooze-tomorrow` (no key;
+the window's `run` and a voice command take them),
+by holding or right-clicking a card's minus,
+or in a terminal by `infinitary-axi card act <id> snooze [--until 1h|tonight|tomorrow|<time>]`,
+which means one hour when bare.
 `src/shared/cardSnooze.ts` owns the choices: one hour; Tonight at 9:00 PM, offered only from 4:00 AM until 8:00 PM; Tomorrow at 8:00 AM.
 The day turns at 4:00 AM, so Tomorrow at 1:00 AM is that same morning, and every time is read in the time zone of the screen that asked.
 The request is the channel `inf:cards:snooze` (`[cardId, { choice, zone } | { at }]`, reach views); the home reads its own clock, so a view's clock decides nothing, and a web page that only watches refuses it as it refuses Put aside.

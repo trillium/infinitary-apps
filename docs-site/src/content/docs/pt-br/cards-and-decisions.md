@@ -196,7 +196,7 @@ Um cartão mostrado dentro do cartão de uma automação se move junto com esse 
 
 ## Adiar um cartão {#snoozing-a-card}
 
-Mantenha pressionado o sinal de menos de um cartão ou clique nele com o botão direito, ou pressione **Adiar cartão** (⌥⌘S, Ctrl+Alt+S no Linux e no Windows), para deixá-lo de lado até o horário que escolher: **1 hora**, **Hoje à noite** às 21:00 (oferecido até as 20:00) ou **Amanhã** às 8:00.
+Mantenha pressionado o sinal de menos de um cartão ou clique nele com o botão direito, ou pressione **Adiar cartão** (⌥⌘Y, Ctrl+Alt+Y no Linux e no Windows), para deixá-lo de lado até o horário que escolher: **1 hora**, **Hoje à noite** às 21:00 (oferecido até as 20:00) ou **Amanhã** às 8:00.
 O dia vira às 4:00, então Amanhã à 1:00 significa a mesma manhã, e os horários seguem o fuso horário desta tela.
 O cartão sai da sua pilha e espera no grupo de cartões deixados de lado da lista e em Esperando por você em Tarefas, marcado com **Adiado até** o horário.
 Quando chega a hora, ele volta ao topo como um cartão novo, e abri-lo antes encerra o adiamento.

@@ -1034,7 +1034,7 @@ export function CustomApiForm({
       )}
       {/* Held still while Save runs, so what is checked is what is saved. */}
       <fieldset className="fm-custom-body" disabled={busy === "save"}>
-        {!locked && !original && (
+        {!locked && !original && !preset && (
           <CustomPresets chosen={serverPreset} disabled={busy !== ""} onChoose={choosePreset} />
         )}
         <div className="fm-custom-field">

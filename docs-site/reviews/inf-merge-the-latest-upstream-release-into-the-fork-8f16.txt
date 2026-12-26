@@ -1527,3 +1527,14 @@ reviewed zh-hant/your-other-computers.md #if-the-lost-computer-comes-back read=0
 reviewed zh-hant/your-other-computers.md #the-map-of-your-devices read=1ea7ae3e0d4f7459 lines=6591c6dd,089b61a6,ba5413f4,abfc2cd9,fae249f3,47042089,857cbfa5,c0de9540,7ae95d72,4d38ed7b,0db84852,d7ffea66,4b2ebed0,f2ab7ba6,c58f6a61,479b49de,8af99e77,67b80b08,f2eb9a6a,4788b99f
 reviewed zh-hant/your-other-computers.md #the-hours-a-computer-takes-work read=3286d518b0f379ed lines=31ecadcc,f89cee63,d71253e3,cb8c0b76,a6270844,1f1413e6,1b7a4390,97e3d2f1
 reviewed zh-hant/your-other-computers.md #let-heavy-runs-wait-their-turn read=c6845ae9947cdd44 lines=0023f2d8,df83db17,f181edc1,b1777e65,61d44088,2e85d6e8,7b71b032,ce528b1f,cbc2644a,a0b5634b
+reviewed ar/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed de/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed es/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed fr/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed ja/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed ko/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed pt-br/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed ru/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed vi/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed zh-hans/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed zh-hant/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06

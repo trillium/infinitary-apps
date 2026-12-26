@@ -182,7 +182,7 @@ describe("command search's list", () => {
         keys: "⌥⇧⌘M",
         refusal: null,
       },
-      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘S", refusal: null },
+      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘Y", refusal: null },
       { id: "cards.snooze-hour", label: "Snooze card for 1 hour", keys: undefined, refusal: null },
       {
         id: "cards.snooze-tonight",
@@ -284,7 +284,7 @@ describe("command search's list", () => {
       ["cards.view", "⇧⌘U"],
       ["cards.minimize", "⇧⌘M"],
       ["cards.minimize-all", "⌥⇧⌘M"],
-      ["cards.snooze", "⌥⌘S"],
+      ["cards.snooze", "⌥⌘Y"],
       ["cards.snooze-hour", undefined],
       ["cards.snooze-tonight", undefined],
       ["cards.snooze-tomorrow", undefined],

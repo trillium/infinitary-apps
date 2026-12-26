@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "upstream-merge-alpha-277",
+      "reason": "Bring upstream's v0.8.23-alpha.277 release into the fork's main; the merge is internal to how the fork is built."
+    }
+  ]
+}

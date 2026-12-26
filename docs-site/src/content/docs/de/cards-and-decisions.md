@@ -196,7 +196,7 @@ Eine Karte, die in der Karte einer Automatisierung gezeigt wird, bewegt sich mit
 
 ## Eine Karte zurückstellen {#snoozing-a-card}
 
-Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⌥⌘S, Ctrl+Alt+S unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
+Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⌥⌘Y, Ctrl+Alt+Y unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
 Der Tag wechselt um 4:00 Uhr, daher meint Morgen um 1:00 Uhr denselben Morgen, und die Zeiten folgen der Zeitzone dieses Bildschirms.
 Die Karte verlässt deinen Stapel und wartet in der Beiseite-Gruppe der Liste und unter Wartet auf dich in Aufgaben, markiert mit **Zurückgestellt bis** ihrer Zeit.
 Sobald die Zeit da ist, kommt sie als neue Karte nach oben zurück; öffnest du sie früher, endet das Zurückstellen.

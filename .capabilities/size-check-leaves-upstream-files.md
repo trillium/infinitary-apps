@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a46cd095e)
 - Commits: `cdbff6444`
 - Upstream change: none
-- Present in the tree: `scripts/upstream-files.ts` `scripts/refresh-upstream-files.ts` `scripts/main-thread-waits.ts` `scripts/main-thread-files.json` `tests/main-thread-waits.test.ts` `.capabilities/upstream-code-files.txt` `tests/upstream-files.test.ts` `release-notes/changes/size-check-leaves-upstream-files.json`
+- Present in the tree: `scripts/upstream-files.ts` `scripts/refresh-upstream-files.ts` `scripts/main-thread-waits.ts` `tests/main-thread-waits.test.ts` `.capabilities/upstream-code-files.txt` `tests/upstream-files.test.ts` `release-notes/changes/size-check-leaves-upstream-files.json`
 
 ## What
 
@@ -23,7 +23,7 @@ At the fork's main 17d752d77, `--warn` named 41 upstream files within 25 lines o
 
 scripts/upstream-files.ts (the list's reader, `exceptUpstream`, `forkOwnedSizes`), scripts/refresh-upstream-files.ts, .capabilities/upstream-code-files.txt, tests/upstream-files.test.ts
 
-scripts/main-thread-waits.ts (`upstreamExemption`, which exempts upstream's code files from the synchronous-call rise only in a change that moves the list's upstream commit, and `readBaseUpstreamList`), tests/main-thread-waits.test.ts (the rise cases), scripts/main-thread-files.json (the ledger counts upstream's files too)
+scripts/main-thread-waits.ts (`upstreamExemption`, which exempts upstream's code files from the synchronous-call rise only in a change that moves the list's upstream commit, and `readBaseUpstreamList`), tests/main-thread-waits.test.ts (the rise cases)
 
 scripts/file-sizes.ts (the `forkOwnedSizes` import and the four readings in its main block that call it)
 

@@ -1402,15 +1402,16 @@ describe("INF-1712: a context carries what changed, and a fold's context brings 
     const idle = session.isStreaming;
     session.isStreaming = () => true;
     session.emit({ type: "continuation_started" });
-    // A fold after the continuation's last request steers nothing; the captain's message is complete.
-    session.emit({ type: "context_compacted" });
+    // Held before the fold, so the recovery the fold steers is unread when the continuation ends.
     session.holdSteers();
+    session.emit({ type: "context_compacted", turn: "goes-on" });
     await agent.converse("while it works");
     await tick();
-    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_COMPACT);
+    expect(decodeContext(session.steers.at(-1) as string).delivery).toBe(DELIVERY_CHANGES);
     session.isStreaming = idle;
     session.emit({ type: "continuation_ended" });
     const next = await turn(fixture, "anything new?");
+    // After a fold the complete context is compact (INF-16820, upstream); it still carries the whole context.
     expect(next.delivery).toBe(DELIVERY_COMPACT);
     expect(next).toHaveProperty("project_scopes");
   });

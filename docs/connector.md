@@ -168,7 +168,7 @@ never as a card choice,
 the three background service restarts of `docs/fseventsd.md` open an administrator's password prompt where they are pressed,
 and `change-setting` changes a setting only on the captain's own press (`primitives/app-actions.md`,
 "A card whose press changes the setting").
-Their refusal (`ConnectorWindowOnly`) tells the program which of the two it is.
+Their refusal (`ConnectorWindowOnly`) tells the program which of the three it is.
 A button that opens a page, such as Add account, Make a setup token or Open the page, opens it in the window on the first mate's own computer, where it does what the captain's click does (`openHere` in `windowRunChannels.ts`, `openEffect` in `src/renderer/src/app/cardActions.ts`), so a program's press can move that window to another page.
 `choose` asks for that window before such a press (`needsWindow` in `grants.ts`), and refuses the press with the card still up when none can take it.
 Its answer names the page alone, never a card page's address or a token's account.

@@ -196,7 +196,7 @@ Une carte affichée dans la carte d’une automatisation se déplace avec cette 
 
 ## Reporter une carte {#snoozing-a-card}
 
-Maintenez le moins d’une carte ou faites un clic droit dessus, ou appuyez sur **Reporter la carte** (⌥⌘S, Ctrl+Alt+S sous Linux et Windows), pour la mettre de côté jusqu’à l’heure choisie : **1 heure**, **Ce soir** à 21 h (proposé jusqu’à 20 h) ou **Demain** à 8 h.
+Maintenez le moins d’une carte ou faites un clic droit dessus, ou appuyez sur **Reporter la carte** (⌥⌘Y, Ctrl+Alt+Y sous Linux et Windows), pour la mettre de côté jusqu’à l’heure choisie : **1 heure**, **Ce soir** à 21 h (proposé jusqu’à 20 h) ou **Demain** à 8 h.
 La journée change à 4 h, donc Demain à 1 h désigne ce même matin, et les heures suivent le fuseau horaire de cet écran.
 La carte quitte votre pile et attend dans le groupe des cartes mises de côté de la liste et sous En attente de vous dans Tâches, avec la mention **Reportée jusqu’à** son heure.
 À l’heure dite elle revient au sommet comme une nouvelle carte, et l’ouvrir plus tôt met fin au report.

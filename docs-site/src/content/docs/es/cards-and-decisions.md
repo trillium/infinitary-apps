@@ -196,7 +196,7 @@ Una tarjeta que se muestra dentro de la tarjeta de una automatización se mueve 
 
 ## Posponer una tarjeta {#snoozing-a-card}
 
-Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⌥⌘S, Ctrl+Alt+S en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
+Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⌥⌘Y, Ctrl+Alt+Y en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
 El día cambia a las 4:00, así que Mañana a la 1:00 significa esa misma mañana, y las horas siguen la zona horaria de esta pantalla.
 La tarjeta sale de tu pila y espera en el grupo de apartadas de la lista y en Esperando tu respuesta de Tareas, marcada con **Pospuesta hasta** su hora.
 Cuando llega la hora vuelve arriba como tarjeta nueva, y abrirla antes termina el aplazamiento.

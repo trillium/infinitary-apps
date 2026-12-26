@@ -33252,13 +33252,13 @@ ${events}` : prompt;
         return condition.days === "every" ? settingsUseWhenSumHours({ from, to }) : settingsUseWhenSumHoursDays({ from, to, days: daysWords(condition.days) });
       }
       case "keep":
-        return settingsUseWhenSumKeep({ pct: String(condition.pct) });
+        return settingsUseWhenSumKeep({ pct: formatNumber(condition.pct) });
       case "stretch":
-        return hoursOf(rule) ? settingsUseWhenSumStretchNight({ points: String(condition.points) }) : settingsUseWhenSumStretchDay({ points: String(condition.points) });
+        return hoursOf(rule) ? settingsUseWhenSumStretchNight({ points: formatNumber(condition.points) }) : settingsUseWhenSumStretchDay({ points: formatNumber(condition.points) });
       case "agents":
         return settingsUseWhenSumAgents({ count: condition.max });
       case "away":
-        return settingsUseWhenSumAway({ minutes: String(condition.minutes) });
+        return settingsUseWhenSumAway({ minutes: formatNumber(condition.minutes) });
       case "only":
         return condition.who === "crew" ? settingsUseWhenSumCrew() : settingsUseWhenSumFirstMate();
       case "tool":

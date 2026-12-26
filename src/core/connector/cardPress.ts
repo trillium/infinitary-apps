@@ -104,7 +104,9 @@ export async function readCardPress(
       `${button.label} on ${id} needs the captain at the window: ${
         asked === "typed"
           ? "it goes with what they type or tick in the card's own fields"
-          : "it asks for an administrator's password on that computer"
+          : asked === "setting"
+            ? "it changes a setting, which only their own press on the card does"
+            : "it asks for an administrator's password on that computer"
       }. I brought the card to the front; nothing was pressed.`,
     );
   }

@@ -4205,6 +4205,7 @@
     <string name="panelBackgroundStopped">このパネルのバックグラウンド処理が応答しなくなりました。</string>
     <string name="panelBackgroundUpdate">パネルを更新</string>
     <string name="panelCardStopped">このカードは描画を停止しました。</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">アカウントの一時停止と再開</string>
     <string name="panelChangeAccountPrefer">最初に使うアカウント</string>
     <string name="panelChangeAccountRename">アカウントの名前</string>

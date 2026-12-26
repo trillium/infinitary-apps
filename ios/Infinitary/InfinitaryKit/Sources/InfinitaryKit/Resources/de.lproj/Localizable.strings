@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "Die Hintergrundarbeit dieses Panels reagiert nicht mehr.";
 "panelBackgroundUpdate" = "Panel aktualisieren";
 "panelCardStopped" = "Diese Karte zeichnet nicht mehr.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "Konto pausieren oder fortsetzen";
 "panelChangeAccountPrefer" = "Welches Konto zuerst dran ist";
 "panelChangeAccountRename" = "Name eines Kontos";

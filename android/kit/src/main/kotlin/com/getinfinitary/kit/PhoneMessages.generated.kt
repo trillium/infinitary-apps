@@ -3922,6 +3922,7 @@ object PhoneMessages {
     fun `panelBackgroundStopped`(): String = PhoneWords.format("panelBackgroundStopped", listOf())
     fun `panelBackgroundUpdate`(): String = PhoneWords.format("panelBackgroundUpdate", listOf())
     fun `panelCardStopped`(): String = PhoneWords.format("panelCardStopped", listOf())
+    fun `panelCardTitleCursorless`(): String = PhoneWords.format("panelCardTitleCursorless", listOf())
     fun `panelChangeAccountPause`(): String = PhoneWords.format("panelChangeAccountPause", listOf())
     fun `panelChangeAccountPrefer`(): String = PhoneWords.format("panelChangeAccountPrefer", listOf())
     fun `panelChangeAccountRename`(): String = PhoneWords.format("panelChangeAccountRename", listOf())

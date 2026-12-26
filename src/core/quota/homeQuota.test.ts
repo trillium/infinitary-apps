@@ -251,6 +251,7 @@ describe("a spent allowance this Mac's own reading does not show yet", () => {
       placedWork: new PlacedWorkScores(db, settings),
       ledger: new DecisionStore(db),
       tasks: { get: () => undefined, onChange: () => () => {} } as never,
+      accountOf: () => undefined,
       ticker: { now: Date.now, register: () => () => {} } as never,
     });
     routing.slots.reconcile();

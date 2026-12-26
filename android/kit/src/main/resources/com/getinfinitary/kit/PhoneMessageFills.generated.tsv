@@ -3916,6 +3916,7 @@ panelBackgroundPaused
 panelBackgroundStopped		
 panelBackgroundUpdate		
 panelCardStopped		
+panelCardTitleCursorless		
 panelChangeAccountPause		
 panelChangeAccountPrefer		
 panelChangeAccountRename		

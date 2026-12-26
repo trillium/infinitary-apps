@@ -4628,6 +4628,7 @@
     <string name="panelBackgroundStopped">Фоновая работа этой панели перестала отвечать.</string>
     <string name="panelBackgroundUpdate">Обновить панель</string>
     <string name="panelCardStopped">Эта карточка перестала отображаться.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Поставить на паузу или возобновить аккаунт</string>
     <string name="panelChangeAccountPrefer">Какой аккаунт идёт первым</string>
     <string name="panelChangeAccountRename">Название аккаунта</string>

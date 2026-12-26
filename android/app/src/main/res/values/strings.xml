@@ -4346,6 +4346,7 @@
     <string name="panelBackgroundStopped">This panel\'s background work stopped responding.</string>
     <string name="panelBackgroundUpdate">Update panel</string>
     <string name="panelCardStopped">This card stopped drawing.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Pause or resume an account</string>
     <string name="panelChangeAccountPrefer">Which account goes first</string>
     <string name="panelChangeAccountRename">An account\'s name</string>

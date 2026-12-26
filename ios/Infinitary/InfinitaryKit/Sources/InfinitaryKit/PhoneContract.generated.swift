@@ -787,6 +787,7 @@ public enum PhonePanelWords {
         case "automation": PhoneMessages.`panelTitleAutomation`()
         case "knowledge": PhoneMessages.`panelTitleKnowledge`()
         case "now": PhoneMessages.`panelTitleTasks`()
+        case "cursorless": PhoneMessages.`settingsKeyboardCursorless`()
         case "batches-panel": PhoneMessages.`panelTitleBatches`()
         default: nil
         }
@@ -799,6 +800,7 @@ public enum PhonePanelWords {
         case "now/board": PhoneMessages.`commandPanelNowBoard`()
         case "knowledge/open": PhoneMessages.`commandPanelKnowledgeOpen`()
         case "automation/open": PhoneMessages.`commandSettingsAutomation`()
+        case "cursorless/open": PhoneMessages.`commandPanelCursorlessOpen`()
         case "batches-panel/open": PhoneMessages.`commandPanelBatchesPanelOpen`()
         default: nil
         }
@@ -808,6 +810,7 @@ public enum PhonePanelWords {
         switch "\(panel)/\(card)" {
         case "now/board": PhoneMessages.`panelTitleTasks`()
         case "knowledge/browser": PhoneMessages.`panelTitleKnowledge`()
+        case "cursorless/cheatsheet": PhoneMessages.`panelCardTitleCursorless`()
         case "batches-panel/details": PhoneMessages.`panelTitleBatches`()
         default: nil
         }

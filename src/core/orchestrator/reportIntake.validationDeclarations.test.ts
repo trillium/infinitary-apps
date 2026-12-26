@@ -166,6 +166,22 @@ const CASES: Record<Field, Case> = {
         "Start the firmware task so the count check can run.",
       ),
   },
+  readyForReview: {
+    text: "Planned the count check; the committed version is ready for its review.",
+    declare: async (env) => {
+      // The app starts a declared review for Careful work with a commit of its own.
+      env.tasks.updateFields(env.taskId, { policies: { rigor: "reviewed" } }, "firstmate");
+      vi.mocked(env.workspace.taskWorkStatus).mockResolvedValue({
+        dirty: false,
+        unlandedCommits: 1,
+      });
+      return { readyForReview: true };
+    },
+    kept: (env) =>
+      expect(
+        env.tasks.graph.children(env.taskId).filter((child) => child.shape?.kind === "review"),
+      ).toHaveLength(1),
+  },
   captainWordsFrom: {
     text: "Planned the count check the captain asked for in the Crewmate tab.",
     declare: async (env) => {

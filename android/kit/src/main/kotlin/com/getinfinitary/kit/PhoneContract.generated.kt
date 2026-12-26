@@ -923,6 +923,7 @@ object PhonePanelWords {
         "automation" -> PhoneMessages.`panelTitleAutomation`()
         "knowledge" -> PhoneMessages.`panelTitleKnowledge`()
         "now" -> PhoneMessages.`panelTitleTasks`()
+        "cursorless" -> PhoneMessages.`settingsKeyboardCursorless`()
         "batches-panel" -> PhoneMessages.`panelTitleBatches`()
         else -> null
     }
@@ -933,6 +934,7 @@ object PhonePanelWords {
         "now/board" -> PhoneMessages.`commandPanelNowBoard`()
         "knowledge/open" -> PhoneMessages.`commandPanelKnowledgeOpen`()
         "automation/open" -> PhoneMessages.`commandSettingsAutomation`()
+        "cursorless/open" -> PhoneMessages.`commandPanelCursorlessOpen`()
         "batches-panel/open" -> PhoneMessages.`commandPanelBatchesPanelOpen`()
         else -> null
     }
@@ -940,6 +942,7 @@ object PhonePanelWords {
     fun appCardTitle(panel: String, card: String): String? = when ("$panel/$card") {
         "now/board" -> PhoneMessages.`panelTitleTasks`()
         "knowledge/browser" -> PhoneMessages.`panelTitleKnowledge`()
+        "cursorless/cheatsheet" -> PhoneMessages.`panelCardTitleCursorless`()
         "batches-panel/details" -> PhoneMessages.`panelTitleBatches`()
         else -> null
     }

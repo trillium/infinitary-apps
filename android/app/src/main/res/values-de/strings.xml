@@ -4346,6 +4346,7 @@
     <string name="panelBackgroundStopped">Die Hintergrundarbeit dieses Panels reagiert nicht mehr.</string>
     <string name="panelBackgroundUpdate">Panel aktualisieren</string>
     <string name="panelCardStopped">Diese Karte zeichnet nicht mehr.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Konto pausieren oder fortsetzen</string>
     <string name="panelChangeAccountPrefer">Welches Konto zuerst dran ist</string>
     <string name="panelChangeAccountRename">Name eines Kontos</string>

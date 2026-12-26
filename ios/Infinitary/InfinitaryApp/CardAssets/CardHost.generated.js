@@ -129523,6 +129523,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `This card stopped drawing.`;
   }
+  function panelCardTitleCursorless() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš çĥéáţšĥééţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless cheatsheet‬`;
+    }
+    return `Cursorless cheatsheet`;
+  }
   function panelChangeAccountPause() {
     switch (currentLanguage()) {
       case "ar":
@@ -371271,6 +371280,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelBackgroundStopped,
     panelBackgroundUpdate,
     panelCardStopped,
+    panelCardTitleCursorless,
     panelChangeAccountPause,
     panelChangeAccountPrefer,
     panelChangeAccountRename,
@@ -380894,6 +380904,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelBackgroundStopped": [],
     "panelBackgroundUpdate": [],
     "panelCardStopped": [],
+    "panelCardTitleCursorless": [],
     "panelChangeAccountPause": [],
     "panelChangeAccountPrefer": [],
     "panelChangeAccountRename": [],

@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "Práce tohoto panelu na pozadí přestala reagovat.";
 "panelBackgroundUpdate" = "Aktualizovat panel";
 "panelCardStopped" = "Tato karta se přestala vykreslovat.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "Pozastavit nebo obnovit účet";
 "panelChangeAccountPrefer" = "Který účet je na řadě první";
 "panelChangeAccountRename" = "Název účtu";

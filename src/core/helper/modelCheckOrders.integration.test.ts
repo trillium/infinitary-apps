@@ -110,6 +110,7 @@ async function world(options: { changes?: readonly string[] } = {}) {
       setKeepGoingOnCredits: () => {},
       noteCutOff: () => {},
       recordClaudeRateLimit: () => {},
+      recordTokenReading: () => {},
       checkModels: store.checkAccount,
       close: () => {},
     },

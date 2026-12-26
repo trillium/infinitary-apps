@@ -16,6 +16,7 @@ export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => str
   automation: m.panelTitleAutomation,
   knowledge: m.panelTitleKnowledge,
   now: m.panelTitleTasks,
+  cursorless: m.settingsKeyboardCursorless,
   "batches-panel": m.panelTitleBatches,
 };
 
@@ -39,6 +40,7 @@ export const APP_PANEL_TITLE_SAID: Readonly<Record<BuiltinFramePanel, SaidPart>>
   automation: saidPart("panelTitleAutomation"),
   knowledge: saidPart("panelTitleKnowledge"),
   now: saidPart("panelTitleTasks"),
+  cursorless: saidPart("settingsKeyboardCursorless"),
   "batches-panel": saidPart("panelTitleBatches"),
 };
 
@@ -153,18 +155,20 @@ export const APP_PANEL_HEADER_WORDS: Readonly<Record<string, () => string>> = {
   "now/board": m.commandPanelNowBoard,
   "knowledge/open": m.commandPanelKnowledgeOpen,
   "automation/open": m.commandSettingsAutomation,
+  "cursorless/open": m.commandPanelCursorlessOpen,
   "batches-panel/open": m.commandPanelBatchesPanelOpen,
 };
 
 /**
  * The titles of the cards the app's own panels name in their manifests,
- * keyed `<panel>/<card>`: each is its panel opened wide, so it reads as the
- * panel's title does (`APP_PANEL_TITLE_WORDS`). `appPanelWords.test.ts`
+ * keyed `<panel>/<card>`: each but Cursorless's cheatsheet is its panel
+ * opened wide, so it reads as the panel's title does (`APP_PANEL_TITLE_WORDS`). `appPanelWords.test.ts`
  * holds every named card to this table, its English included.
  */
 export const APP_PANEL_CARD_TITLE_WORDS: Readonly<Record<string, () => string>> = {
   "now/board": APP_PANEL_TITLE_WORDS.now,
   "knowledge/browser": APP_PANEL_TITLE_WORDS.knowledge,
+  "cursorless/cheatsheet": m.panelCardTitleCursorless,
   "batches-panel/details": APP_PANEL_TITLE_WORDS["batches-panel"],
 };
 

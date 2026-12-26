@@ -310,6 +310,7 @@ nowPanelBoardDoneLeftFastPath
 nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
+panelCardTitleCursorless
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack

@@ -4205,6 +4205,7 @@
     <string name="panelBackgroundStopped">这个面板的后台工作停止响应了。</string>
     <string name="panelBackgroundUpdate">更新面板</string>
     <string name="panelCardStopped">这张卡片停止绘制了。</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">暂停或恢复账号</string>
     <string name="panelChangeAccountPrefer">优先使用的账号</string>
     <string name="panelChangeAccountRename">账号的名称</string>

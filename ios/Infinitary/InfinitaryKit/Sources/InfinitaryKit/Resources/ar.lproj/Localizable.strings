@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "توقف العمل الخلفي لهذه اللوحة عن الاستجابة.";
 "panelBackgroundUpdate" = "تحديث اللوحة";
 "panelCardStopped" = "توقفت هذه البطاقة عن الرسم.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "إيقاف حساب مؤقتًا أو استئنافه";
 "panelChangeAccountPrefer" = "الحساب الذي يُستخدم أولًا";
 "panelChangeAccountRename" = "اسم حساب";

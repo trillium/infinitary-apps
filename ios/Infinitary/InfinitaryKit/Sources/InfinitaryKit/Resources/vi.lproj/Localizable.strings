@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "Công việc chạy nền của bảng này đã ngừng phản hồi.";
 "panelBackgroundUpdate" = "Cập nhật bảng";
 "panelCardStopped" = "Thẻ này đã ngừng hiển thị.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "Tạm dừng hoặc tiếp tục một tài khoản";
 "panelChangeAccountPrefer" = "Tài khoản nào được ưu tiên dùng trước";
 "panelChangeAccountRename" = "Tên của một tài khoản";

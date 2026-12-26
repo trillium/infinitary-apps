@@ -6,6 +6,7 @@
   "panelBackgroundStopped": "This panel's background work stopped responding.",
   "panelBackgroundUpdate": "Update panel",
   "panelCardStopped": "This card stopped drawing.",
+  "panelCardTitleCursorless": "Cursorless cheatsheet",
   "panelChangeAccountPause": "Pause or resume an account",
   "panelChangeAccountPrefer": "Which account goes first",
   "panelChangeAccountRename": "An account's name",

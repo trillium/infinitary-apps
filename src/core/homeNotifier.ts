@@ -55,7 +55,7 @@ export function startHomeNotifier({
     // The Task keys setting draws a key in the Mac's own notification as the window does.
     drawKeys: (text) =>
       settings.getAppearance().taskKeyNames
-        ? drawTaskKeysIn(text, projectNameParts(board().projects))
+        ? drawTaskKeysIn(text, projectNameParts(board()?.projects ?? []))
         : text,
     homeName,
     // The words' typed facts (INF-5030's plan): the task's project, its title

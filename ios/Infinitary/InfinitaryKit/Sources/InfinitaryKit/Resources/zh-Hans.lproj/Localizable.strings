@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "这个面板的后台工作停止响应了。";
 "panelBackgroundUpdate" = "更新面板";
 "panelCardStopped" = "这张卡片停止绘制了。";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "暂停或恢复账号";
 "panelChangeAccountPrefer" = "优先使用的账号";
 "panelChangeAccountRename" = "账号的名称";

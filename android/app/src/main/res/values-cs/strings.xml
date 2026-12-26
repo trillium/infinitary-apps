@@ -4626,6 +4626,7 @@
     <string name="panelBackgroundStopped">Práce tohoto panelu na pozadí přestala reagovat.</string>
     <string name="panelBackgroundUpdate">Aktualizovat panel</string>
     <string name="panelCardStopped">Tato karta se přestala vykreslovat.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Pozastavit nebo obnovit účet</string>
     <string name="panelChangeAccountPrefer">Který účet je na řadě první</string>
     <string name="panelChangeAccountRename">Název účtu</string>

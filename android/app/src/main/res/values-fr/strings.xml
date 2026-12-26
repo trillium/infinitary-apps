@@ -4487,6 +4487,7 @@
     <string name="panelBackgroundStopped">Le travail en arrière-plan de ce panneau ne répond plus.</string>
     <string name="panelBackgroundUpdate">Mettre à jour le panneau</string>
     <string name="panelCardStopped">Cette carte a cessé de s’afficher.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Mettre en pause ou reprendre un compte</string>
     <string name="panelChangeAccountPrefer">Le compte utilisé en premier</string>
     <string name="panelChangeAccountRename">Le nom d’un compte</string>

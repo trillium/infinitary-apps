@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "Фоновая работа этой панели перестала отвечать.";
 "panelBackgroundUpdate" = "Обновить панель";
 "panelCardStopped" = "Эта карточка перестала отображаться.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "Поставить на паузу или возобновить аккаунт";
 "panelChangeAccountPrefer" = "Какой аккаунт идёт первым";
 "panelChangeAccountRename" = "Название аккаунта";

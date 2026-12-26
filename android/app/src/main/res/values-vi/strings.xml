@@ -4205,6 +4205,7 @@
     <string name="panelBackgroundStopped">Công việc chạy nền của bảng này đã ngừng phản hồi.</string>
     <string name="panelBackgroundUpdate">Cập nhật bảng</string>
     <string name="panelCardStopped">Thẻ này đã ngừng hiển thị.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">Tạm dừng hoặc tiếp tục một tài khoản</string>
     <string name="panelChangeAccountPrefer">Tài khoản nào được ưu tiên dùng trước</string>
     <string name="panelChangeAccountRename">Tên của một tài khoản</string>

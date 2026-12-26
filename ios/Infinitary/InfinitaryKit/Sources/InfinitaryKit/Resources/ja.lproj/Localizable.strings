@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "このパネルのバックグラウンド処理が応答しなくなりました。";
 "panelBackgroundUpdate" = "パネルを更新";
 "panelCardStopped" = "このカードは描画を停止しました。";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "アカウントの一時停止と再開";
 "panelChangeAccountPrefer" = "最初に使うアカウント";
 "panelChangeAccountRename" = "アカウントの名前";

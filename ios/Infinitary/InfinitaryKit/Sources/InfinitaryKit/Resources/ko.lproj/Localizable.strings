@@ -3775,6 +3775,7 @@
 "panelBackgroundStopped" = "이 패널의 백그라운드 작업이 응답을 멈췄어요.";
 "panelBackgroundUpdate" = "패널 업데이트";
 "panelCardStopped" = "이 카드가 그리기를 멈췄어요.";
+"panelCardTitleCursorless" = "Cursorless cheatsheet";
 "panelChangeAccountPause" = "계정 일시 중지 또는 재개";
 "panelChangeAccountPrefer" = "먼저 쓸 계정";
 "panelChangeAccountRename" = "계정 이름";

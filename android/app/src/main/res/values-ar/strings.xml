@@ -4910,6 +4910,7 @@
     <string name="panelBackgroundStopped">توقف العمل الخلفي لهذه اللوحة عن الاستجابة.</string>
     <string name="panelBackgroundUpdate">تحديث اللوحة</string>
     <string name="panelCardStopped">توقفت هذه البطاقة عن الرسم.</string>
+    <string name="panelCardTitleCursorless">Cursorless cheatsheet</string>
     <string name="panelChangeAccountPause">إيقاف حساب مؤقتًا أو استئنافه</string>
     <string name="panelChangeAccountPrefer">الحساب الذي يُستخدم أولًا</string>
     <string name="panelChangeAccountRename">اسم حساب</string>

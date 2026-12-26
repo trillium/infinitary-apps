@@ -286,7 +286,6 @@ function startHome(options: {
     servedChoice: () => undefined,
     modelRuleStops: () => false,
     servedProvider: () => options.routedTo.provider,
-    servedChoice: () => undefined,
     modelLabel: (ref: { provider: string; id: string }) => ref.id,
   } as unknown as Router;
   const supervisor = new CrewSupervisor({

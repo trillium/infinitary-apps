@@ -44,8 +44,21 @@ It keeps its brokered uses in `BrokeredUses` ([`../src/core/secrets/brokeredUses
 The crew's pre-check is in `UseChecks` ([`../src/core/secrets/useChecks.ts`](../src/core/secrets/useChecks.ts)).
 This computer's confirmations of waiting uses are in `UseConfirmations` ([`../src/core/secrets/useConfirmations.ts`](../src/core/secrets/useConfirmations.ts)).
 The host supplies custody (`SecretCustody`), fresh authentication (`FreshAuthentication`) and the clipboard writer behind the person's Copy value (`SecretClipboard`) through the adapters in `src/main/host/`.
-Copy value is the one way a value leaves the owner for a person: only the window's own Settings request starts it, each press asks the requesting computer's confirmation, with the enrolled key and Touch ID on a paired Mac or Windows Hello on a paired PC, and the copy is journaled before the value moves ([`../docs/secrets.md`](../docs/secrets.md), "Copying a value").
-For a copy or move, values leave sealed to the other computer’s own lock: to a copy's lock the captain confirmed on that computer, or, at a move, to the destination's lock through a one-use pass that this computer's own fresh confirmation gives the owner (`confirmMove`, `sealForMove`; [`../docs/devices.md`](../docs/devices.md), "Secrets in a move").
+Copy value is the one way a value leaves the owner for a person:
+only the window's own Settings request starts it,
+each press asks the requesting computer's confirmation,
+with the enrolled key and Touch ID on a paired Mac or Windows Hello on a paired PC,
+and the copy is journaled before the value moves ([`../docs/secrets.md`](../docs/secrets.md),
+"Copying a value").
+For a copy or move,
+values leave sealed to the other computer’s own lock:
+to a copy's lock the captain confirmed on that computer,
+or,
+at a move,
+to the destination's lock through a one-use pass that this computer's own fresh confirmation gives the owner (`confirmMove`,
+`sealForMove`;
+[`../docs/devices.md`](../docs/devices.md),
+"Secrets in a move").
 A move's destination alone also starts with the approving devices the move sealed for its lock, and the old computer among them; saved decisions never leave ([`../docs/devices.md`](../docs/devices.md), "Approving devices in a move").
 The agent facade contains only metadata/receipt reads,
 `inject`,
@@ -105,7 +118,10 @@ The journal makes each use durable: after a restart a consumed use with no recor
 
 Protected rules apply conjunctively to all required secrets and operation facts; Never precedes a secret set to Always allowed, then Ask, then Allow, and no match asks (`docs/secrets.md`, "Always allowed").
 Always allowed is a per-secret setting in the protected authority record, never an Allow rule without an operation, and the administrator's `disableSecretsWithoutAsking` policy stops it from applying.
-Rules live in a record checked by a custody key, with its head in custody, and are saved with fresh local confirmation or a signed decision from an enrolled approving computer for the exact use or revision; an Allow rule always names one operation.
+Rules live in a record checked by a custody key,
+with its head in custody,
+and are saved with fresh local confirmation or a signed decision from an enrolled approving computer for the exact use or revision;
+an Allow rule always names one operation.
 New operations begin at Ask and human Allow requires fresh system authentication, except an app sign-in's own brokered use ("App sign-ins").
 A task's ask waits for the captain until it is answered, withdrawn, a bound fact changes or its task closes; any other use, such as an app service's, ends after 300 seconds.
 Each confirmation, local or a phone's, binds a fresh 300-second window from when it is asked, and the click still re-checks every bound fact.
@@ -131,7 +147,8 @@ Authenticated remote approval needs exact digest, nonce, expiry, enrollment gene
 An approving Mac or Windows PC signs each lasting choice under its own confirmation; the home checks its pairing and the signed scope, spends the challenge once and saves through the authority writer.
 Phones keep the computer-only link for those choices.
 Any controlling computer can confirm the first device after a code comparison.
-Later remote enrollments require the requesting computer’s current approval signature unless the home cannot confirm the person and no enrolled Mac or Windows PC controls it; then a controlling Mac or Windows PC can confirm locally.
+Later remote enrollments require the requesting computer’s current approval signature unless the home cannot confirm the person and no enrolled Mac or Windows PC controls it;
+then a controlling Mac or Windows PC can confirm locally.
 [Devices](../docs/devices.md)' pairing stays a separate identity ([`../docs/secrets.md`](../docs/secrets.md), "Remote decisions").
 
 ## Failure and recovery
@@ -146,10 +163,16 @@ Encrypted recovery needs a separately held recovery key; platform/non-exportable
 The private archive, native file choices, history-preserving restore coordinator and Settings recovery controls share the protected owner ([`../docs/secrets.md`](../docs/secrets.md), "Recovery boundary").
 An enrolled computer signs each remote backup, restore or start over, with both chosen file digests bound for a restore.
 Its program alone chooses files; archive pieces and the separate key travel over its paired connection.
-Restore requires fresh local or signed confirmation, drains pending work without starting an effect, refuses running uses or uncollected results, and syncs a fresh sealed home before one native activation.
+Restore requires fresh local or signed confirmation,
+drains pending work without starting an effect,
+refuses running uses or uncollected results,
+and syncs a fresh sealed home before one native activation.
 It resets permissions and approval-device trust, keeps local history and marks archive history as recovered metadata rather than live authority.
 Unknown activation retains its stage for reconciliation and never repeats the write; previous history is removed only by explicit deletion.
-Where storage reads lost or tampered and no backup exists, Start over takes the same path with no archive under fresh local or signed confirmation: an empty store with reset permissions and kept history ([`../docs/secrets.md`](../docs/secrets.md), "Starting over").
+Where storage reads lost or tampered and no backup exists,
+Start over takes the same path with no archive under fresh local or signed confirmation:
+an empty store with reset permissions and kept history ([`../docs/secrets.md`](../docs/secrets.md),
+"Starting over").
 No automatic scan or import of unrelated user files is permitted.
 
 ## Uses

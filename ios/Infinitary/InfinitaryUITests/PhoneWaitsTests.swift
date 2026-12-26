@@ -58,16 +58,18 @@ import XCTest
         XCTAssertEqual(phoneRequestBudget(60), 600, "Long waits keep the approved ten-minute cap")
     }
 
-    func testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads() {
+    func testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads() async throws {
         // FORK-276: a check that something never comes ends after a bounded number of screen reads on a busy runner,
         // whose reads took up to 110 ms each. Each read here stalls as long; a stall counts at most two load-clock ticks,
         // so a span held on the load clock would read again and again past its wall length.
         var readStarts: [TimeInterval] = []
         let span: TimeInterval = 1
         let started = ProcessInfo.processInfo.systemUptime
-        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
-            readStarts.append(ProcessInfo.processInfo.systemUptime - started)
-            Thread.sleep(forTimeInterval: 0.11)
+        let away = try await phoneStaysUnsatisfied(NSPredicate { _, _ in
+            let read = ProcessInfo.processInfo.systemUptime
+            readStarts.append(read - started)
+            let slow = NSPredicate { _, _ in ProcessInfo.processInfo.systemUptime - read >= 0.11 }
+            XCTAssertEqual(waitForPhonePredicate(slow, object: nil, timeout: 10), .completed)
             return false
         }, object: nil, for: span)
         let elapsed = ProcessInfo.processInfo.systemUptime - started
@@ -78,12 +80,12 @@ import XCTest
         print("Stays-away span: reads=\(readStarts.count), starts=\(readStarts), wall=\(elapsed)s, span=\(span)s")
     }
 
-    func testStaysAwayFailsAtTheReadThatFindsIt() {
+    func testStaysAwayFailsAtTheReadThatFindsIt() async throws {
         // FORK-276: bounding the reads keeps what the check guards: what comes inside the span fails it at once.
         var reads = 0
         let span: TimeInterval = 3
         let started = ProcessInfo.processInfo.systemUptime
-        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
+        let away = try await phoneStaysUnsatisfied(NSPredicate { _, _ in
             reads += 1
             return reads == 2
         }, object: nil, for: span)

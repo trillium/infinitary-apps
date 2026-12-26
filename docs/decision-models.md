@@ -173,8 +173,24 @@ a section of its own beside Models (the captain's pick on INF-17677),
 introduced as "One model answers quick questions,
 such as which level a task needs."
 
-One line, by state, names what answers now: `auto · your cheapest slotted model` by default; the pinned model's name while it answers; `Jev · TypeSafe · on` or `Gemini Decision 1 · Google · on` with `last answer · Task classification: Fix · 412 tokens` when the native option is ready; the provider model and its price while a provider pick answers.
-A saved choice that does not answer yet says so, who answers in its place and until when, so a choice saved where no approval is asked, as a configuration command saves it, never reads as auto (INF-12346): `You chose Jev · your cheapest placed model answers until you turn it on`, `… until its key is added`, `… until its key is replaced` after the vendor refuses the key (a 401, and for Google a 400 naming `API_KEY_INVALID`), `… until OpenRouter is signed in`, or `… until OpenRouter lists it again`.
+One line,
+by state,
+names what answers now:
+`auto · your cheapest slotted model` by default;
+the pinned model's name while it answers;
+`Jev · TypeSafe · on` or `Gemini Decision 1 · Google · on` with `last answer · Task classification: Fix · 412 tokens` when the native option is ready;
+the provider model and its price while a provider pick answers.
+A saved choice that does not answer yet says so,
+who answers in its place and until when,
+so a choice saved where no approval is asked,
+as a configuration command saves it,
+never reads as auto (INF-12346):
+`You chose Jev · your cheapest placed model answers until you turn it on`,
+`… until its key is added`,
+`… until its key is replaced` after the vendor refuses the key (a 401,
+and for Google a 400 naming `API_KEY_INVALID`),
+`… until OpenRouter is signed in`,
+or `… until OpenRouter lists it again`.
 The last answer is the newest call that answered, from whichever use asked: the home keeps the use and every answer of that call in memory until the app quits, and the row names the use and words each answer from the catalog in the window's language (`decisionLastAnswerLine`, `src/shared/decisionAnswerWords.ts`), on a smaller line beneath the answerer line that wraps rather than being cut, such as `last answer · Reader check on cards: sentences too long and opening says what it means · 612 tokens`, never an option id.
 A failed call leaves it as it was (rule 5), and a home that does not send the use (`src/shared/contract-changes/decision-last-use.md`) gets the tokens alone.
 The line names a pinned model only while it is the model answering: the view's `pinned` state comes from the same checks the call makes before it picks an account (`AdaptedDecisionModel.pinState`).
@@ -183,20 +199,50 @@ Neither names the model, since a model that is gone may have only its id left.
 
 ### Every provider in the list
 
-Below the line, every choice shows in the open as one list, laid out like Live voice's (`.claude/skills/infinitary-design/components/core/SupportedChoices.prompt.md`), so a person who signed in to one provider still sees what else can answer and what each needs (INF-16365, from the captain's report that people took the providers they were signed in to as the only ones supported):
+Below the line,
+every choice shows in the open as one list,
+laid out like Live voice's (`.claude/skills/infinitary-design/components/core/SupportedChoices.prompt.md`),
+so a person who signed in to one provider still sees what else can answer and what each needs (INF-16365,
+from the captain's report that people took the providers they were signed in to as the only ones supported):
 
 - **Auto**, your cheapest placed model.
-- **A specific model**, which opens the picker of placed models; it lists the listed models, and a pick binds from the whole signed-in pool, slot or no slot, so every model it offers can answer (naming a model is its own placement, so a premium offering, or one that is not in use, is allowed here as it is everywhere a user names one).
+- **A specific model**,
+  which opens the picker of placed models;
+  it lists the listed models,
+  and a pick binds from the whole signed-in pool,
+  slot or no slot,
+  so every model it offers can answer (naming a model is its own placement,
+  so a premium offering,
+  or one that is not in use,
+  is allowed here as it is everywhere a user names one).
 - **Jev** and **Gemini Decision 1**, each under its maker's name with `key kept`, `key rejected` or `not connected`.
-  Without a key the row says it needs one, kept in Secrets for Decisions (Gemini Decision 1's adds that Live voice's Gemini key, when one is kept, stays apart: each key is spent only through its own broker), and its one button, "Add a TypeSafe key" or "Add a Google key", opens the consent dialog with the three rows, a write-only key field inside it, and one "Turn on".
+  Without a key the row says it needs one,
+  kept in Secrets for Decisions (Gemini Decision 1's adds that Live voice's Gemini key,
+  when one is kept,
+  stays apart:
+  each key is spent only through its own broker),
+  and its one button,
+  "Add a TypeSafe key" or "Add a Google key",
+  opens the consent dialog with the three rows,
+  a write-only key field inside it,
+  and one "Turn on".
   With a key kept, the row picks the model (the dialog first if it was never approved), and the maker's key menu holds "Replace key", which opens the same dialog, and "Remove".
-  The list offers only the native models the home sends in the view's `natives`, so a newer view on an older home never offers one the home would refuse (`src/shared/contract-changes/gemini-decision-model.md`).
+  The list offers only the native models the home sends in the view's `natives`,
+  so a newer view on an older home never offers one the home would refuse (`src/shared/contract-changes/gemini-decision-model.md`).
 - **OpenRouter** and **OpenCode Go**, one row each for every decision provider (`DECISION_PROVIDERS`), named with how many decision models its catalog lists.
   A ready one opens its grouped model list ("Decision models from a provider" below).
-  A locked one says it needs a sign-in, why when it has one (paused, signed out, or a catalog that lists no decision model), and its one button, "Connect OpenRouter", opens Add account for that provider in Intelligence.
+  A locked one says it needs a sign-in,
+  why when it has one (paused,
+  signed out,
+  or a catalog that lists no decision model),
+  and its one button,
+  "Connect OpenRouter",
+  opens Add account for that provider in Intelligence.
 
 The home sends every provider in the view's `catalog`, ready or locked, each with its model count, which it reads from Pi's catalog with no sign-in (`src/core/decisions/decisionCatalog.ts`).
-One reading gives each provider's entry and the models a person can pick, so the list never shows a provider ready that a pick would refuse: ready exactly when one of its accounts is turned on and signed in and its catalog lists a decision model.
+One reading gives each provider's entry and the models a person can pick,
+so the list never shows a provider ready that a pick would refuse:
+ready exactly when one of its accounts is turned on and signed in and its catalog lists a decision model.
 The view reads the list again when an account changes, so a sign-in finished with Settings open turns its row ready in place.
 A view that does not list `decision-catalog` gets the view without it (`src/shared/contract-changes/decision-catalog.md`), and a home that sends none shows only its ready providers.
 
@@ -279,7 +325,16 @@ The listed uses are:
 - `event-screen`, Screen automation events: a new event of an automation that says what it waits for is asked `match`, `unrelated` or `unclear`, and only `unrelated` keeps it from the first mate (`docs/automation.md`, "The event screen").
   Its disclosure names what leaves: each event's summary, such as an email's sender and subject, which anyone who can email the person writes.
 - `bot-comments`, Screen bot comments: before a pull request comment wake, each new comment a bot wrote is asked `work`, `nothing` or `unclear` from the bot's name, the comment's kind, its file and line and its words with HTML comments and images taken out, kept to 10,000 characters with both ends (`src/core/decisions/botCommentScreen.ts`), and only `nothing` keeps it out of the wake (`docs/forge.md`, "Comments on a pull request").
-  The fork ships it on, as it does every feature it adds, and a failed or doubtful answer changes nothing, because only `nothing` leaves a comment out.- `card-reader`, Reader check on cards: three readings of a crewmate's card once it is up (short sentences, an opening that says what the card is about and where it stands, and the next step), told to its author as facts (`docs/card-authoring.md`, "The reader check").
+  The fork ships it on,
+  as it does every feature it adds,
+  and a failed or doubtful answer changes nothing,
+  because only `nothing` leaves a comment out.- `card-reader`,
+  Reader check on cards:
+  three readings of a crewmate's card once it is up (short sentences,
+  an opening that says what the card is about and where it stands,
+  and the next step),
+  told to its author as facts (`docs/card-authoring.md`,
+  "The reader check").
   It needs the person's OK because it asks three questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").
   It is asked once per spent allowance and only for an account whose switch the person turned on, and its facts are allowance numbers, so it is on by default like the reviewer question.
@@ -287,7 +342,17 @@ The listed uses are:
   It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag.
 - `inside-job`, Screen approval requests: when a crewmate's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the captain's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
   It needs the person's OK because a yes they gave then reaches a request they never saw.
-- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, and for a changed test file how many tests the change added, removed and newly skipped there, the task’s recorded origin, its care by the name the person sees, such as Careful, and its review at the offered version, the risk radar the crewmate declared on the card, the person’s words and the applicable standing directions.
+- `merge`,
+  Merge under your directions:
+  at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file,
+  and for a changed test file how many tests the change added,
+  removed and newly skipped there,
+  the task’s recorded origin,
+  its care by the name the person sees,
+  such as Careful,
+  and its review at the offered version,
+  the risk radar the crewmate declared on the card,
+  the person’s words and the applicable standing directions.
   The computer holding the working copy counts a test file's tests from both versions of the file (`testCounts`, `src/core/workspace/changeTestCounts.ts`) and sends only the counts, never code lines, for a change touching at most 100 test files, each up to 2 MiB; a test is a declaration a common test framework names, such as `it`, `test`, `def test_`, `func Test` or `@Test`, and newly skipped counts the skipped declarations gained, such as `it.skip`, `describe.skip`, `@pytest.mark.skip` or `#[ignore]`, never a skip decided at run time; a renamed or moved test counts as removed where it was and added where it is now.
   The question tells the model that these counts are facts, never the card's account, so a change that removes or skips a test the card does not mention is read as deleting or skipping one.
   It also tells the model that the counts miss a removed row of a table of cases and a skip decided at run time, so a zero does not show that no test was deleted or skipped.

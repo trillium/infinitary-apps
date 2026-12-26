@@ -177,7 +177,8 @@ Qualquer outra mudança aparece sob o manual com cada arquivo alterado, **Antes*
 ## De outro computador {#from-another-computer}
 
 Em um computador que controla seu imediato de outro lugar, os interruptores mudam os manuais onde seu imediato vive.
-**Ver** e **Abrir pasta** listam os arquivos nesse computador para você ler nesta janela sem alterá-los.
+**Ver** mostra o manual daquele computador, e **Abrir pasta** lista os arquivos da sua pasta de manuais lá, para você ler nesta janela sem alterá-los.
+**Mostrar na pasta** funciona apenas naquele computador.
 Veja [Seus outros computadores](/pt-br/your-other-computers/).
 
 ## Usar o teclado {#use-the-keyboard}

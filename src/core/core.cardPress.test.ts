@@ -84,7 +84,7 @@ describe("the captain's words press a card's button, driven through the whole co
       press: (value, words) =>
         readCardPress(
           {
-            gate: {
+            record: {
               cards: cards(),
               options: { tasks: core.services.tasks },
             },
@@ -167,7 +167,7 @@ describe("the captain's words press a card's button, driven through the whole co
     };
     const read = await readCardPress(
       {
-        gate: {
+        record: {
           cards: { shown: () => card, runs: { answerable: () => [] } },
           options: { tasks: core.services.tasks },
         } as never,
@@ -301,7 +301,7 @@ describe("the captain's words press a card's button, driven through the whole co
       actions,
     };
     const host = (ran: boolean, holds = true) => ({
-      gate: {
+      record: {
         cards: { shown: () => card, runs: { answerable: () => [] } },
         options: { tasks: core.services.tasks },
       } as never,

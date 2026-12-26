@@ -40,6 +40,7 @@ describe("the phone files every part owns", () => {
       "take-over",
       "talk-compose",
       "talk-drafts",
+      "talk-tasks",
     ]);
   });
 

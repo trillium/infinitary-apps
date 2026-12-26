@@ -177,7 +177,8 @@ Mọi thay đổi khác hiện dưới quy trình cùng từng tệp đã thay �
 ## Từ một máy tính khác {#from-another-computer}
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, các công tắc thay đổi quy trình ở nơi thuyền phó của bạn sống.
-**Xem** và **Mở thư mục** liệt kê các tệp trên máy tính đó để bạn có thể đọc trong cửa sổ này mà không thay đổi chúng.
+**Xem** hiển thị quy trình từ máy tính đó, và **Mở thư mục** liệt kê các tệp trong thư mục quy trình của bạn ở đó, để bạn có thể đọc trong cửa sổ này mà không thay đổi chúng.
+**Hiện trong thư mục** chỉ hoạt động trên máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Dùng bàn phím {#use-the-keyboard}

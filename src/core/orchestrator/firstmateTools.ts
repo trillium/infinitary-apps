@@ -1093,7 +1093,7 @@ export function buildFirstmateTools(
       press: (value, words) =>
         readCardPress(
           {
-            gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
+            record: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
             showOpenCard: (id) => supervisor.cards.showOpenCard(id),
             holds: host.options.connectorHolds ?? (() => false),
             windowTakes: async (said) => {

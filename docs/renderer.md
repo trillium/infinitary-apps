@@ -400,7 +400,10 @@ How the keyboard moves among the columns is in `docs/keyboard.md`, "Side-by-side
 The stage shows the waiting cards as a stack or as a list (the captain's INF-8704 plan; the look is the design skill's `CardStack.prompt.md`, "The list view").
 Which one is `appearance.cardView`, saved in its own `card-view` row only while it is `list` (`docs/saved-data-compatibility.md`, "The card list view"), and changed by the view switch beside the pager or `cards.view`, both of which close the conversation; side by side they move the keyboard among the columns instead and leave the saved look as it is.
 When asked, the first mate changes `card-view` on the computer the captain uses or names.
-In one view after the initial read, a changed view in the core's look takes the same `switchCardView` step as the switch, closing the conversation and revealing the list over a focused card when there are enough entries, without saving again.
+In one view after the initial read,
+a changed view in the core's look takes the same `switchCardView` step as the switch,
+closing the conversation and revealing the list over a focused card when there are enough entries,
+without saving again.
 Side by side, the change keeps the choice for a narrower window and leaves the columns in place, except that asking for the list in two columns replaces the conversation when the list fits.
 An unchanged view leaves an open card alone, and the card overlay always keeps the stack.
 The list (`stage/CardList.tsx`) draws a fixed 48 px head ("Open cards" and a top-right Put every card aside minus that runs `putEveryCardAside` with `cards.minimize-all`'s key hint and reminder),
@@ -436,7 +439,14 @@ The conversation keeps its heights with its visit (`conversationVisit.ts`), so c
 While Find in this card is open, both lists draw every row they hold (`all`), so it finds in all of them; opening it finds a frame later, once they have drawn every row, and closing it reads the scroller before the next paint, so the rows drawn are the ones around the match it brought into sight.
 A list that opens at its end, as both do, reads its box as the list's end while the reader stands there (`follow`), so its first draw lays out only the newest screenful, and stays at the end as rows are measured and arrive, unless the scroller moved up since it was last read, whose scroll event comes a frame later; a list with no rows, such as the conversation's Cards view, follows nothing.
 Each scroll event it reads tells its owner (`onScroll`) whether the scroller moved up from where the list last read or moved it and stands short of its end, so an owner that reads its end with some slack still lets the reader's own move up, however short, leave it.
-The conversation and the Crewmate tab read their end that way, through one rule (`standsAtEnd`): a move up leaves the end, only standing at the end again rejoins it, and a scroll that did not move up keeps a reader who stood at the end there within the owner's slack, since the list can grow between the follow's scroll and its scroll event: 80 px for the conversation's foot, 24 px for the Crewmate tab's end.
+The conversation and the Crewmate tab read their end that way,
+through one rule (`standsAtEnd`):
+a move up leaves the end,
+only standing at the end again rejoins it,
+and a scroll that did not move up keeps a reader who stood at the end there within the owner's slack,
+since the list can grow between the follow's scroll and its scroll event:
+80 px for the conversation's foot,
+24 px for the Crewmate tab's end.
 A row taken from the list's place (the conversation's pressed round) is brought into the drawn rows by `reveal`, then centred once it draws; code that moves the scroller calls `sync` so the drawn rows follow before the frame paints.
 Chromium's scroll anchoring keeps a reader's place when rows above them are measured taller or shorter than their estimate.
 
@@ -483,7 +493,11 @@ The entry, its frame, its answers and its reply stay mounted: only the layer's s
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
 `entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-inf-maximized` while its card is maximized and never otherwise.
-The host sets the mark's value from the body as written: `preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet, or a canvas or a script outside every figure), otherwise `reading`; the change bars' own style block never makes a body a preview.
+The host sets the mark's value from the body as written:
+`preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet,
+or a canvas or a script outside every figure),
+otherwise `reading`;
+the change bars' own style block never makes a body a preview.
 Under that mark `CARD_MAXIMIZED_STYLE` (`src/renderer/src/cards/prototypeSrcdoc.ts`) centers a reading body as a column of the 66-character measure.
 A table, code, a picture group, a lone picture or a drawing whose parent is the body, or a section or article directly in the body with no class or style of its own, breaks out of the column, centered: tables, code and pictures to their own width up to 2,400px, a table never narrower than a Full card, and a drawing at the width `capFigures` gives it (its viewBox width).
 One inside a folded section, a panel, a grid, a row, a list item, a table cell, a control or any other box keeps to its box at the column's width, as on the stage.

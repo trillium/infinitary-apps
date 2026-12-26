@@ -222,7 +222,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
   ] },
   // Settings' sheet and its Theme tiles, drawn once a part presses Settings.
-  { parts: SETTINGS, files: [
+  // The fork's record pin steps turn its switch there, so talk-tasks presses Settings too.
+  { parts: [...SETTINGS, "talk-tasks"], files: [
     "ios/Infinitary/InfinitaryApp/PhoneSettingsSheet.swift",
     "ios/Infinitary/InfinitaryApp/PhoneThemeTiles.swift",
   ] },

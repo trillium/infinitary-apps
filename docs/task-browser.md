@@ -143,7 +143,13 @@ An address of a scheme the browser does not load itself (`opensAnotherApp`, `src
 Chrome's own pausing never sees a move to one, and Chrome asks the person whether to open the app that claims it, in a question attached to the tab and shown in Chrome's own minimized window; until someone answers it there, the page takes no input, and a reload keeps it (outside request #743).
 So each engine refuses such a move before Chrome acts on it, in three ways:
 
-- The page guard both engines add to every document and frame (`pickerGuard`, `src/main/host/pageGuard.ts`) cancels the document's own move through its navigate event - a link, a script's move, a refresh tag, a timed move - stops a form sent to one as it is sent, since Chrome acts on a form's move before that event, and refuses a frame's address a script sets to one (`src` and `setAttribute`).
+- The page guard both engines add to every document and frame (`pickerGuard`,
+  `src/main/host/pageGuard.ts`) cancels the document's own move through its navigate event - a link,
+  a script's move,
+  a refresh tag,
+  a timed move - stops a form sent to one as it is sent,
+  since Chrome acts on a form's move before that event,
+  and refuses a frame's address a script sets to one (`src` and `setAttribute`).
   It tells the host, which asks the core's `allow`, so the core hears of it as it hears the built-in engine's own refusal (`will-navigate`).
 - Chrome pauses each document's answer too (`Fetch.requestPaused` at the response stage, `src/main/host/chrome/chromePage.ts`): a redirect whose `Location` is such an address ends as aborted, which leaves the page where it was, and the core is asked.
 - A move Chrome still starts, such as a frame written in the page itself, is heard as Chrome starts it (`Page.frameStartedNavigating`, in every session of the page), and the core is asked.
@@ -260,7 +266,13 @@ Inside such a frame, and into or out of one, nothing is dropped, while a drag a 
 
 ## A passkey request
 
-While the crewmate drives, a page that asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`, in the page or any of its frames, or through a window it opened) is told at once that it is not allowed, the way a browser with no passkey answers, so the site offers its other ways, such as a password or a code.
+While the crewmate drives,
+a page that asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`,
+in the page or any of its frames,
+or through a window it opened) is told at once that it is not allowed,
+the way a browser with no passkey answers,
+so the site offers its other ways,
+such as a password or a code.
 A passkey request the page asks for never reaches the Mac's own passkey prompt, which would attach to the hidden window and wait for a person nobody can see.
 The host also answers that no passkey this device holds can be used (`isUserVerifyingPlatformAuthenticatorAvailable`).
 A quiet request that only offers saved passkeys in a sign-in field (`mediation: "conditional"`) is never offered: the page guard answers that the browser has none (`isConditionalMediationAvailable` is false, as are `conditionalGet` and `conditionalCreate` in `getClientCapabilities`), so a site asks through its own passkey button, which the host sees.
@@ -270,14 +282,52 @@ While the captain holds the page, a passkey request is the captain's ("A site's 
 
 ## A site's asks
 
-A page asks for what needs a person's yes through the page guard both engines add to every document (`pickerGuard` in `src/main/host/pageGuard.ts`): a passkey (`navigator.credentials.get` or `create` with `publicKey`, not the quiet sign-in-field request), whether this device holds one (`isUserVerifyingPlatformAuthenticatorAvailable`), the camera, the microphone or both (`getUserMedia`, and the older `navigator.getUserMedia` and `webkitGetUserMedia` Chromium still has), notifications (`Notification.requestPermission`), and reading the clipboard (`navigator.clipboard.read` and `readText`).
+A page asks for what needs a person's yes through the page guard both engines add to every document (`pickerGuard` in `src/main/host/pageGuard.ts`):
+a passkey (`navigator.credentials.get` or `create` with `publicKey`,
+not the quiet sign-in-field request),
+whether this device holds one (`isUserVerifyingPlatformAuthenticatorAvailable`),
+the camera,
+the microphone or both (`getUserMedia`,
+and the older `navigator.getUserMedia` and `webkitGetUserMedia` Chromium still has),
+notifications (`Notification.requestPermission`),
+and reading the clipboard (`navigator.clipboard.read` and `readText`).
 The guard holds the page's call and tells the host, which asks the core (`HostPageEvents.onAsk`, a `HostAskKind`, the asking site and a promise that settles when the call ended or its document went), and answers the call in the frame that asked.
-The host answers through the guard's answer function with the key it holds a document with ("Copy"; `answerScript` in `src/main/host/pageHold.ts`), so a page that finds that function and calls it answers nothing, and the guard settles the page's call only with built-ins it kept before the page's own script ran, so a page that replaces `Promise`, `Map` or `Object` methods gets no yes either.
-The key matters most in Chrome's kept profile, where a grant is by site: a page that answered its own ask would get the clipboard, the camera or notifications wherever the captain allowed that site in another browser of the profile.
-A page's `read` or `readText` taken from a window it opened, or from a window that one opened, asks through the page's own guard the same way: the built-in engine gives that window a guard of its own only after the page can reach into it, while Chrome's engine holds each new window until its guard is in (`waitForDebuggerOnStart`).
-So do a passkey `get` or `create`, the device check and the quiet request's offer taken from such a window, which ask or answer as the page's own would; a window the page opens with `document.open` given three arguments, which the HTML standard makes `window.open`, counts as such a window for each of these.
-The guard reads a camera or microphone request's `audio` and `video` once each, as the browser reads them, and gives the browser a copy holding what it read, so a request that reads differently the second time gets only what was asked about; a `null` or `document.all` track counts as asked for, as the browser counts it.
-The guard reads a passkey request's `mediation` and `publicKey` once each, as the browser reads them, and gives the browser the request with those two fixed to what it read, its other members still the page's own, so a request that reads as no passkey or as the quiet request to the guard reaches the browser as just that; a `publicKey` that is any object, `document.all` included, counts as a passkey request, as the browser counts it.
+The host answers through the guard's answer function with the key it holds a document with ("Copy";
+`answerScript` in `src/main/host/pageHold.ts`),
+so a page that finds that function and calls it answers nothing,
+and the guard settles the page's call only with built-ins it kept before the page's own script ran,
+so a page that replaces `Promise`,
+`Map` or `Object` methods gets no yes either.
+The key matters most in Chrome's kept profile,
+where a grant is by site:
+a page that answered its own ask would get the clipboard,
+the camera or notifications wherever the captain allowed that site in another browser of the profile.
+A page's `read` or `readText` taken from a window it opened,
+or from a window that one opened,
+asks through the page's own guard the same way:
+the built-in engine gives that window a guard of its own only after the page can reach into it,
+while Chrome's engine holds each new window until its guard is in (`waitForDebuggerOnStart`).
+So do a passkey `get` or `create`,
+the device check and the quiet request's offer taken from such a window,
+which ask or answer as the page's own would;
+a window the page opens with `document.open` given three arguments,
+which the HTML standard makes `window.open`,
+counts as such a window for each of these.
+The guard reads a camera or microphone request's `audio` and `video` once each,
+as the browser reads them,
+and gives the browser a copy holding what it read,
+so a request that reads differently the second time gets only what was asked about;
+a `null` or `document.all` track counts as asked for,
+as the browser counts it.
+The guard reads a passkey request's `mediation` and `publicKey` once each,
+as the browser reads them,
+and gives the browser the request with those two fixed to what it read,
+its other members still the page's own,
+so a request that reads as no passkey or as the quiet request to the guard reaches the browser as just that;
+a `publicKey` that is any object,
+`document.all` included,
+counts as a passkey request,
+as the browser counts it.
 A yes makes the page's own call go on to the engine, with the permission granted for that site (`AskGrants`): the built-in engine's permission handlers read it, and Chrome sets it on the browser's context (`Browser.setPermission`).
 A no ends the call as a browser does when a person says no: `NotAllowedError`, or `denied` for notifications.
 
@@ -440,8 +490,15 @@ A click waits for the address or title to change, including a move that does not
 A click on a link, Enter, and typing that sends a form wait up to four seconds; any other click waits up to two.
 A page that closes itself during that wait still reports the click, and the answer reads the page that remains.
 So does a click, key, typed text or drag that closes its own page before the browser answers it: the input landed, and what was left of the action is not sent (`act`, `src/main/host/pageProtocol.ts`).
-Chromium sends the pointer to a frame from another site by the layout it last put together, so just after such a frame appears a press on it could go to the document around it, answered as if it landed.
-A click, hover or drag therefore moves the pointer first and asks the frame under it whether the pointer is over it, moving again until it is, for up to a second (`aim`, `src/main/host/pageProtocol.ts`); a frame elsewhere or behind something else is never waited for (`PageFrames.under`).
+Chromium sends the pointer to a frame from another site by the layout it last put together,
+so just after such a frame appears a press on it could go to the document around it,
+answered as if it landed.
+A click,
+hover or drag therefore moves the pointer first and asks the frame under it whether the pointer is over it,
+moving again until it is,
+for up to a second (`aim`,
+`src/main/host/pageProtocol.ts`);
+a frame elsewhere or behind something else is never waited for (`PageFrames.under`).
 The captain's own press waits the same way before it is sent (`aimPress`), and never longer than that second, even on a page stopped on a dialog.
 Any other action waits a moment, and waits further when the address or title has already changed.
 
@@ -1031,7 +1088,13 @@ A site may write the clipboard through `navigator.clipboard.write` and `writeTex
 The page guard puts nothing on the clipboard unless the captain holds the browser, so a crewmate's click on a site's copy button writes nothing.
 `allowCopies` holds every document of the page, each frame from another site included as it starts, and every page a site opens while the captain holds the browser; Return control releases them (`holdPage` in `src/main/host/pageHold.ts`).
 The host holds a document through the guard's answer function with a key the page never sees, so a page never holds itself.
-Unheld, the guard refuses a copy or cut command (`document.execCommand` answers false, as a browser does for a copy no click asked for) and a write (`NotAllowedError`), in its own document, in a window the page opened and in a window that one opened, and it stops a copy event that reached the page another way and empties its selection, so the browser's own copy finds nothing to put.
+Unheld,
+the guard refuses a copy or cut command (`document.execCommand` answers false,
+as a browser does for a copy no click asked for) and a write (`NotAllowedError`),
+in its own document,
+in a window the page opened and in a window that one opened,
+and it stops a copy event that reached the page another way and empties its selection,
+so the browser's own copy finds nothing to put.
 The grant is by site, so in Chrome's kept profile it reaches that site in every browser of the profile, another task's included, until Return control; the guard refuses a page's write in each browser the captain does not hold, whatever the grant says.
 A site's write needs no Allow once: it is the captain's own press, as in a person's browser, and the site never reads the clipboard without the captain's yes ("A site's asks").
 A write from inside a frame from another site writes nothing, since the grant is the top page's.
@@ -1435,7 +1498,11 @@ It uses its installed browser identity and does not suppress its automation indi
   On a Mac it uses a stand-in keychain (`--use-mock-keychain`), so Chrome's own stored passwords and keys never reach the person's keychain; the system's passkeys are still offered, as "A passkey request" says.
 - Chrome drops a pointer event that reaches a new document before its first frame, so a click, hover or drag waits up to a second for the page to draw (`pageDrawn`).
 - The page is sized, never the installed browser's window, whose own bars take room of their own.
-  On Linux, Chrome never answers its own screenshot of a minimized window, and on Windows it leaves a fresh page's first screenshot unanswered and then every other one (#540), so on both a picture comes from the page's picture stream instead and the window stays minimized (`streamCapture` in `src/main/host/pageProtocol.ts`); a Mac's Chrome answers its own screenshot.
+  On Linux,
+  Chrome never answers its own screenshot of a minimized window,
+  and on Windows it leaves a fresh page's first screenshot unanswered and then every other one (#540),
+  so on both a picture comes from the page's picture stream instead and the window stays minimized (`streamCapture` in `src/main/host/pageProtocol.ts`);
+  a Mac's Chrome answers its own screenshot.
   A picture of the visible page is one PNG frame of the stream, drawn after the page's last change, and a picture of an element is cut from one (`src/main/host/pngCrop.ts`).
   A whole-page picture scrolls the page to its top, lays it out at the picture's size through the protocol for one frame, then puts the page back at its own size and scroll position; a page scrolled down sees a scroll to its top and back.
   Every frame belongs to the picture until its stream has stopped, and a watched page's stream starts again once the page is back at its own size, so the view never gets a picture's frame.
@@ -1541,10 +1608,71 @@ and that other words there refuse nothing.
 `pageProtocol.menu.test.ts` holds the right click against a stand-in engine in every order Chromium may run a click's inputs and commands and deliver their answers and the guard's report, for one or two clicks with the menu fired at the press or the release, on the page or inside a frame from another site that runs its own commands and tells on its own channel: a release answers `menu` exactly when the document under the pointer left that click's menu to the browser.
 It walks one order of each pair of the engine's moves that commute, a run and a delivery or runs in two documents (a sleep set), which reaches every order of what the host hears.
 `tests/browser/page-guard-copy.test.ts` runs the page guard in a real Chromium page, a browser of its own, across every combination of copy or cut, what is selected, what the page's copy handler does and whether the page then removes what it selected, and checks that a copy comes back exactly when Chromium put new words on the clipboard; a copy event the page's own script dispatches is never told.
-`tests/browser/page-guard-hold.test.ts` runs the same guard, never held, held, held and released, or told to hold by the page itself, across every combination of copy or cut command, its spelling, what is selected, what the page's copy handler does, and a write, through the page's own function, one from a window it opened, one from a window that window opened, or the browser's own command kept from before the guard ran, on a site holding the write grant; the clipboard changes only while the host holds the page, to exactly what Chromium's copy or write puts, and the page's call otherwise answers a refusal.
-`tests/browser/page-guard-read.test.ts` runs the same guard with the host's own answers, no as while the crewmate drives and yes as after Allow once, across `read` and `readText` through the page's own function, one from a window it opened (on the page's clipboard or that window's own), one from a window that window opened, or one from a frame, after the page forged the host's answer, replaced the `Promise`, `Map`, `Object` or array built-ins the guard calls, or shadowed `globalThis` to catch the host's answer, on a site holding the read grant; a no always ends the read as `NotAllowedError`, a yes gets the clipboard's words, and the host hears one ask per read.
-`tests/browser/page-guard-media.test.ts` runs the same guard with the host's own answers on a site holding the camera and microphone grants, with Chromium's stand-in devices, across the camera, the microphone or both, written plainly, as track constraints, as `null` or `document.all`, inherited, or through a getter or proxy that reads differently the second time, and through the page's own `getUserMedia`, one from a frame, or the older callback calls on the page's `Navigator`; the page gets a track only after a yes to an ask naming it, and a request that reads the same each time asks once, for what it wants.
-`tests/browser/page-guard-passkeys.test.ts` runs the same guard with the host's own answers on a page whose tab holds Chromium's virtual authenticator with a passkey for the site, across a passkey sign-in or a new passkey written plainly, inherited, with `document.all` as its `publicKey`, or through a getter, a proxy or a `toString` that reads its `publicKey` or `mediation` differently the second time, the device check and the quiet request's offer, through the page's own function, one from a frame, one from a window it opened, one from a window that window opened, or one from a `document.open` window, each window left without a guard of its own as the built-in engine leaves it until the host reaches it; the authenticator is used only after a yes to a passkey ask, a request that reads the same each time asks once, the device check asks once, and no window offers the quiet request.
+`tests/browser/page-guard-hold.test.ts` runs the same guard,
+never held,
+held,
+held and released,
+or told to hold by the page itself,
+across every combination of copy or cut command,
+its spelling,
+what is selected,
+what the page's copy handler does,
+and a write,
+through the page's own function,
+one from a window it opened,
+one from a window that window opened,
+or the browser's own command kept from before the guard ran,
+on a site holding the write grant;
+the clipboard changes only while the host holds the page,
+to exactly what Chromium's copy or write puts,
+and the page's call otherwise answers a refusal.
+`tests/browser/page-guard-read.test.ts` runs the same guard with the host's own answers,
+no as while the crewmate drives and yes as after Allow once,
+across `read` and `readText` through the page's own function,
+one from a window it opened (on the page's clipboard or that window's own),
+one from a window that window opened,
+or one from a frame,
+after the page forged the host's answer,
+replaced the `Promise`,
+`Map`,
+`Object` or array built-ins the guard calls,
+or shadowed `globalThis` to catch the host's answer,
+on a site holding the read grant;
+a no always ends the read as `NotAllowedError`,
+a yes gets the clipboard's words,
+and the host hears one ask per read.
+`tests/browser/page-guard-media.test.ts` runs the same guard with the host's own answers on a site holding the camera and microphone grants,
+with Chromium's stand-in devices,
+across the camera,
+the microphone or both,
+written plainly,
+as track constraints,
+as `null` or `document.all`,
+inherited,
+or through a getter or proxy that reads differently the second time,
+and through the page's own `getUserMedia`,
+one from a frame,
+or the older callback calls on the page's `Navigator`;
+the page gets a track only after a yes to an ask naming it,
+and a request that reads the same each time asks once,
+for what it wants.
+`tests/browser/page-guard-passkeys.test.ts` runs the same guard with the host's own answers on a page whose tab holds Chromium's virtual authenticator with a passkey for the site,
+across a passkey sign-in or a new passkey written plainly,
+inherited,
+with `document.all` as its `publicKey`,
+or through a getter,
+a proxy or a `toString` that reads its `publicKey` or `mediation` differently the second time,
+the device check and the quiet request's offer,
+through the page's own function,
+one from a frame,
+one from a window it opened,
+one from a window that window opened,
+or one from a `document.open` window,
+each window left without a guard of its own as the built-in engine leaves it until the host reaches it;
+the authenticator is used only after a yes to a passkey ask,
+a request that reads the same each time asks once,
+the device check asks once,
+and no window offers the quiet request.
 `tests/e2e/task-browser-copy.spec.ts` drives the real view, guard and Electron host: a site's copy command is refused on a click behind the crewmate, a drag on the picture while the captain holds the page selects the page's words and lets the site write the clipboard, a right click opens the window's Copy, Paste and Select All and its Select All reaches the page, the captain's press runs the site's copy command in a page reloaded meanwhile, and Return control takes the write and the copy command back; it answers the window's menu itself, its copy command copies with nothing selected, and it never touches the clipboard.
 `tests/e2e/task-browser-asks.spec.ts` drives the real guard and Electron host while the captain holds the page: Allow once lets its notifications through, Not now ends its clipboard read as not allowed, its passkey request ends at once with the row saying why, and Return control takes the permission back.
 `tests/e2e/task-browser-frames.spec.ts` drives the real core and Electron host on a page whose form sits in a frame from another site: the frame reads under its site's line, the crewmate types into its field and sends it with Enter, the page believes it is in front, and a passkey request in the frame ends as not allowed before a second passes on the frame's own clock, with its notice.
@@ -1574,15 +1702,83 @@ where each document lays its text out,
 the whole-page picture's width and the navigation-payload error left out of an answer.
 `taskBrowsers.reading.test.ts` holds a click on a link, and a button click, whose address changes after the click, answering with the new page, a full read of a cut line, a long page read from its top, from a line, around words and on screen after a scroll, and a wait answered with the part that holds its words.
 It also holds a ref from before a move refused for every action and a full read, with nothing sent to the page, while the element that took its place keeps its own ref, and a ref from a browser the task had before refused.
-`chromeEngine.integration.test.ts` (`src/main/host/chrome/`, a probe that skips where Chrome is not installed or a Linux computer has no display) starts the installed Chrome against a local site and the real connection guard: a page sites see as Chrome and not automation, sized as asked, real typing and clicks, a refused request, a public name reached only through the guard, a certificate that does not verify, a site's sign-in box, a confirm and a prompt held until the core answers and given its OK and answer, a dialog left unanswered ended with its page, a request for a file, a second page let in and one refused, a second page that closes itself told as closed, a download, a file built in a frame from another site and in a frame inside it saved where the core says in an empty context and in the kept profile, with nothing left in Chrome's temporary folder, a form never reloaded, a form whose answer opens in a second page sent once and never again on its reload, each browser's own empty site data, a site's notifications ask granted in Chrome on a yes and asked again once taken back, each clipboard read a site makes in a kept browser the crewmate drives asking the core, on its page, in a window it opened and in a frame inside that window, with every read and write there refused while no browser holds a clipboard grant, pictures of a long scrolled page, the visible part, the whole page from its top and one element, taken without the window ever showing and with the page's size and scroll put back, and a watched page made larger whose stream's pictures come at its new size, and the real task browsers on it sending each top-level page, a redirect's hop, a refused page and a download with its hash to a local collector (`docs/audit-stream.md`).
-`chromeEngine.profiles.integration.test.ts`, a probe like it, holds a page a site lets Chrome keep for an hour, in a kept profile and a fresh one under a scratch home's app data folder: the kept profile's cache inside its folder and none in the cache folder, and nothing of the fresh profile's left in either once its browser closes.
-`chromeEngine.ownBrowser.integration.test.ts`, a probe like them, holds on a Mac a task window that a person zoomed, closed and Chrome opened zoomed in the Dock again handing the person's own browser nothing, and a Dock click on it opening it once.
-`chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link, a script's move, a form, a refresh tag, a timed move, a frame a script adds, the server's redirect of the page and of a frame, a frame written in the page, a new window and a link to a new tab - refused, told to the core, and leaving the page where it was and taking input; the blank page and back running once until new input and never in a loop, never when no app claims the address but on Linux, where Chrome asks anyway, and never from a form's answer, which is sent once.
-`chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`, in the Windows check's tests job, `docs/windows.md`) takes six pictures in a row of a fresh page, the third of the whole page, in the machine's own Edge and in Chrome where it is installed, and each comes back at the page's size, the first showing the page's own colour.
+`chromeEngine.integration.test.ts` (`src/main/host/chrome/`,
+a probe that skips where Chrome is not installed or a Linux computer has no display) starts the installed Chrome against a local site and the real connection guard:
+a page sites see as Chrome and not automation,
+sized as asked,
+real typing and clicks,
+a refused request,
+a public name reached only through the guard,
+a certificate that does not verify,
+a site's sign-in box,
+a confirm and a prompt held until the core answers and given its OK and answer,
+a dialog left unanswered ended with its page,
+a request for a file,
+a second page let in and one refused,
+a second page that closes itself told as closed,
+a download,
+a file built in a frame from another site and in a frame inside it saved where the core says in an empty context and in the kept profile,
+with nothing left in Chrome's temporary folder,
+a form never reloaded,
+a form whose answer opens in a second page sent once and never again on its reload,
+each browser's own empty site data,
+a site's notifications ask granted in Chrome on a yes and asked again once taken back,
+each clipboard read a site makes in a kept browser the crewmate drives asking the core,
+on its page,
+in a window it opened and in a frame inside that window,
+with every read and write there refused while no browser holds a clipboard grant,
+pictures of a long scrolled page,
+the visible part,
+the whole page from its top and one element,
+taken without the window ever showing and with the page's size and scroll put back,
+and a watched page made larger whose stream's pictures come at its new size,
+and the real task browsers on it sending each top-level page,
+a redirect's hop,
+a refused page and a download with its hash to a local collector (`docs/audit-stream.md`).
+`chromeEngine.profiles.integration.test.ts`,
+a probe like it,
+holds a page a site lets Chrome keep for an hour,
+in a kept profile and a fresh one under a scratch home's app data folder:
+the kept profile's cache inside its folder and none in the cache folder,
+and nothing of the fresh profile's left in either once its browser closes.
+`chromeEngine.ownBrowser.integration.test.ts`,
+a probe like them,
+holds on a Mac a task window that a person zoomed,
+closed and Chrome opened zoomed in the Dock again handing the person's own browser nothing,
+and a Dock click on it opening it once.
+`chromeEngine.integration.test.ts` also holds a page's move to another app in each of the eleven ways a page makes one - a link,
+a script's move,
+a form,
+a refresh tag,
+a timed move,
+a frame a script adds,
+the server's redirect of the page and of a frame,
+a frame written in the page,
+a new window and a link to a new tab - refused,
+told to the core,
+and leaving the page where it was and taking input;
+the blank page and back running once until new input and never in a loop,
+never when no app claims the address but on Linux,
+where Chrome asks anyway,
+and never from a form's answer,
+which is sent once.
+`chromePictures.windows.integration.test.ts` (`src/main/host/chrome/`,
+in the Windows check's tests job,
+`docs/windows.md`) takes six pictures in a row of a fresh page,
+the third of the whole page,
+in the machine's own Edge and in Chrome where it is installed,
+and each comes back at the page's size,
+the first showing the page's own colour.
 It first reads both browsers' program files once, since a hosted Windows machine reads them slowly the first time and a browser's first start there could pass the engine's 20 s bound.
 `pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine: the first PNG frame at the page's size is the picture, a watcher gets only JPEG frames at the page's own size, a whole page scrolls to its top before it takes its picture's size, and a size the core asked for meanwhile is kept; `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
-`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.
-`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead, with stand-ins for a Chrome too old and one that does not start, and Chrome stopped after an open that failed.
+`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site,
+and of its worker,
+refused by the core,
+and websockets reaching only the port on this computer the browser opened,
+from a page there and from one off it.
+`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead,
+with stand-ins for a Chrome too old and one that does not start,
+and Chrome stopped after an open that failed.
 `pageFrameIds.test.ts` holds the frames a Chrome page owns for its downloads: every tree of up to three frames under the page, each in the page's process or its own, in every order Chrome tells of them, and each frame's removal.
 `chromeEngine.test.ts` holds the oldest version driven on each platform, where Chrome would keep a profile's cache outside it on a Mac, on Linux and on Windows, and the removal of those caches leaving the rest of the cache folder.
 `findChrome.test.ts`,

@@ -65,7 +65,8 @@ extension PhoneJourney {
         reach("Live", timeout: 30)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value BEGINSWITH %@", secondName + " · "), object: computer, timeout: 10),
                        .completed, "The bar names the computer shown: \(app.debugDescription)")
-        XCTAssertTrue(app.alerts["Get a notification for each card?"].staysAway(for: 3), "The question is asked once")
+        let questionStaysAway = try await app.alerts["Get a notification for each card?"].staysAway(for: 3)
+        XCTAssertTrue(questionStaysAway, "The question is asked once")
         // The second computer gets its own registration under a key of its own, with no second ask of the relay.
         let secondPushes = try await homeAt(secondControl, "push-registered", budget: 90)
         XCTAssertEqual(secondPushes["registered"] as? Bool, true, "\(secondPushes)")

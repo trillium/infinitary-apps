@@ -86,35 +86,37 @@ let phoneStaysAwayGap: TimeInterval = 0.5
 /// phone runner, whose clock counted under 3 seconds in 60, it stretched such a 3-second span to its 60-second wall cap
 /// and read the screen 556 to 900 times. A read starts every `phoneStaysAwayGap` and the last once the span is over, so
 /// a span of s seconds reads at most s / gap + 1 times; what comes later than the span shows on a quieter run, and what
-/// comes and goes between two reads is not seen. True when no read satisfied `predicate`.
-@MainActor func phoneStaysUnsatisfied(_ predicate: NSPredicate, object: Any?, for span: TimeInterval) -> Bool {
+/// comes and goes between two reads is not seen. `staysTrue` owns the waiting between reads. True when no read
+/// satisfied `predicate`.
+@MainActor func phoneStaysUnsatisfied(_ predicate: NSPredicate, object: Any?, for span: TimeInterval) async throws -> Bool {
+    // Thrown at the read that finds it, so the caller's own assertion says why, not `staysTrue`'s.
+    struct Found: Error {}
     let started = ProcessInfo.processInfo.systemUptime
     var reads = 0
-    while true {
-        let read = ProcessInfo.processInfo.systemUptime
-        reads += 1
-        if predicate.evaluate(with: object) {
-            print("Phone stays-away check found it at read \(reads), \(read - started)s into its \(span)s")
-            return false
-        }
-        if read - started >= span {
-            print("Phone stays-away check held \(span)s: \(reads) reads over \(ProcessInfo.processInfo.systemUptime - started)s")
+    var next = started
+    var over = false
+    do {
+        try await staysTrue(span, "What must stay away came") {
+            let read = ProcessInfo.processInfo.systemUptime
+            if over || read < next { return true }
+            reads += 1
+            if predicate.evaluate(with: object) {
+                print("Phone stays-away check found it at read \(reads), \(read - started)s into its \(span)s")
+                throw Found()
+            }
+            over = read - started >= span
+            next = min(read + phoneStaysAwayGap, started + span)
             return true
         }
-        let next = min(read + phoneStaysAwayGap, started + span)
-        // The run loop services native reads between them. With no input source it returns at once instead of
-        // waiting, so the wait sleeps then rather than spinning a busy runner's processor.
-        while ProcessInfo.processInfo.systemUptime < next {
-            let left = next - ProcessInfo.processInfo.systemUptime
-            if !RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: left)) { Thread.sleep(forTimeInterval: left) }
-        }
-    }
+    } catch is Found { return false }
+    print("Phone stays-away check held \(span)s: \(reads) reads over \(ProcessInfo.processInfo.systemUptime - started)s")
+    return true
 }
 
 @MainActor extension XCUIElement {
     /// A check that something never comes, such as a viewer a cancelled read must not open (`phoneStaysUnsatisfied`).
-    func staysAway(for span: TimeInterval) -> Bool {
-        phoneStaysUnsatisfied(NSPredicate { _, _ in self.exists }, object: self, for: span)
+    func staysAway(for span: TimeInterval) async throws -> Bool {
+        try await phoneStaysUnsatisfied(NSPredicate { _, _ in self.exists }, object: self, for: span)
     }
 }
 

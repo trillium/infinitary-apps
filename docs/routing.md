@@ -20,8 +20,23 @@ The exception is allowance (INF-9161, the captain's near-floor answer): while a 
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
-A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
-The same rule serves this Mac's pool, a computer's own pool, a reopen's route, an account switch that routes again, the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu, `TaskMoves.switchOptions`): the sign-in card's Move, `update_task unstick move`, a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose, so a review moved off its own provider lands on its builder's only by this rule's exception; a switch to a named model keeps rule R0, as a start on one does.
+A review started on a named model is recorded under that model's rule R0,
+never R9,
+so Why this model says the person asked for it;
+when nothing serves the named model,
+the ladder that takes over still prefers another provider than the builder's.
+The same rule serves this Mac's pool,
+a computer's own pool,
+a reopen's route,
+an account switch that routes again,
+the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu,
+`TaskMoves.switchOptions`):
+the sign-in card's Move,
+`update_task unstick move`,
+a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose,
+so a review moved off its own provider lands on its builder's only by this rule's exception;
+a switch to a named model keeps rule R0,
+as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
@@ -254,12 +269,31 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the captain named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
-  Persistent, OpenAI's level above Max, opens at Max and goes as Persistent per request (`docs/model-lists.md`, "Persistent"); Quick care steps a Settings Persistent down to Max, and a Persistent the captain named stays.
+  Persistent,
+  OpenAI's level above Max,
+  opens at Max and goes as Persistent per request (`docs/model-lists.md`,
+  "Persistent");
+  Quick care steps a Settings Persistent down to Max,
+  and a Persistent the captain named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.
-  Every reopen of a conversation works the level out again from the task's own effort, the Settings choice and the level's default, so a resumed conversation opens at the level that holds when it reopens; a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`, "Changing a started task's effort").
-  The session says what it opened at (`ModelSession.reasoning()`, FI3-439: the level after the cap and the Quick step, why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning, `default` where the app sends no level and the model keeps its own: Claude where it sends none, and a custom connection's model with no reasoning profile), the supervisor records it on the `dispatched` timeline row beside the model, and on the line of a reopen that carried out a change of effort, and `TaskDetail.reasoning` carries the newest one while the record still names that model; the crewmate summary shows it.
+  Every reopen of a conversation works the level out again from the task's own effort,
+  the Settings choice and the level's default,
+  so a resumed conversation opens at the level that holds when it reopens;
+  a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`,
+  "Changing a started task's effort").
+  The session says what it opened at (`ModelSession.reasoning()`,
+  FI3-439:
+  the level after the cap and the Quick step,
+  why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning,
+  `default` where the app sends no level and the model keeps its own:
+  Claude where it sends none,
+  and a custom connection's model with no reasoning profile),
+  the supervisor records it on the `dispatched` timeline row beside the model,
+  and on the line of a reopen that carried out a change of effort,
+  and `TaskDetail.reasoning` carries the newest one while the record still names that model;
+  the crewmate summary shows it.
 - Same-tier routing order: spend priority first (the scope whose paid allowance is most on track to expire unused; a known signal, even negative, outranks an unmeasurable one, and unknown is NEVER zero), then a newer id within the same model line (dotted/dashed version tokens; the line is the id's prefix AND suffix around the version, so gpt-5.6-luna never outranks gpt-5.3-codex-spark) still overrides; unmeasurable candidates keep runway order, except that models no allowance is read for take turns ("Models no allowance is read for" above) (`newerId` + the ranked pool in `src/core/routing/routingEngine.ts`; the account pick in `accountPolicy.ts` ranks the same way).
   A crew task ranks by allowance band first (INF-1714, `spendBand` and `compareBandRank` in `src/shared/quotaSignals.ts`), decided from the raw, model-scoped reading before any placed-work charge: room (above the near-floor, a known score projected to last through every reset), conserve (above the near-floor, projected to run out first), near-floor (a known allowance at or below `CREW_NEAR_FLOOR_PERCENT`, 10%), then unknown (no usable, fresh reading), then credits (a spent allowance whose account keeps going on credits, `docs/quota.md` "Keep going on credits"; the published model choice names it `near_floor` with `onCredits`).
   So Claude at 20% that runs out still outranks Codex at 4%, whatever their scores: the larger remaining allowance is spent before a near-floor one.

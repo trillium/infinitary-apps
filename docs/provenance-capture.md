@@ -74,7 +74,13 @@ The data is `DecisionRecord` (`src/shared/provenance.ts`, zod schema):
 | `served.steers` | captain words steered into the running turn, located the same way |
 | `disposition` | `outcome` (`clean` / `failed` / `unreported`), the redacted error, what happened to the inbox rows (`acked` / `released` / `reassigned` / `none`), the asks and where they attached, Pi tool call ids (the exact join to arguments and results in the session), card ids emitted, tasks touched, and for a triage the verdict, the `supervision_outcomes` row id and the first mate's lane row an escalation handed off (the id the consuming first mate decision lists on its wake segment) |
 
-A Pi session keeps, with its prompt, the live messages the prompt was appended to, and fingerprints them when its owner reads its served state (`ServedPrefix`, `src/core/pi/servedPrefix.ts`), through the digest a Claude-served seat uses (`PrefixDigest`, section 4).
+A Pi session keeps,
+with its prompt,
+the live messages the prompt was appended to,
+and fingerprints them when its owner reads its served state (`ServedPrefix`,
+`src/core/pi/servedPrefix.ts`),
+through the digest a Claude-served seat uses (`PrefixDigest`,
+section 4).
 Nothing is serialized while Pi serves the prompt: the digest reads the messages ahead, one per turn of the event loop, while the model answers, so the read hashes only what is left.
 The failed-turn thinking strip is the one change made to a message in place after it is served, so it lets go of the digest whenever it changes anything.
 

@@ -93,7 +93,15 @@ It reads three things and stores nothing:
   A working crewmate's new line then costs a view about its own bytes; the window on the home takes these answers, a paired view or phone only when its hello lists that change, and any other reader, or one naming an older revision, gets the whole transcript.
   A reader whose tail does not fit what it holds reads the whole transcript again.
   The revision names each session by its file's name and its follower's generation, which no other follower shares, because the client's own file and the app's copy share a name: when one stands in for the other, the transcript moves too, and never keeps lines from before the swap.
-  The merge question reads only the words of the lines the captain sent (`captainSent`), from the task's steer, interrupt and brief events alone (`TaskService.eventsOfKinds`), which the reader keeps per task with each session file's path, inode, size and last write and the record's own part of the revision; while none of them moved, a read takes those words without reading or redacting a session, even after other tasks' reads pushed the task out of the followers and transcripts the reader keeps.
+  The merge question reads only the words of the lines the captain sent (`captainSent`),
+  from the task's steer,
+  interrupt and brief events alone (`TaskService.eventsOfKinds`),
+  which the reader keeps per task with each session file's path,
+  inode,
+  size and last write and the record's own part of the revision;
+  while none of them moved,
+  a read takes those words without reading or redacting a session,
+  even after other tasks' reads pushed the task out of the followers and transcripts the reader keeps.
   The record's part of the revision is read without the events' words (`TaskService.transcriptMarks`):
   the steers,
   the newest one's id and the inputs that carried them from the `task_events_steer_reads` index,

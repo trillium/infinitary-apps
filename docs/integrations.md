@@ -50,7 +50,13 @@ Anything else is a name or an id, and reaches a row only when exactly one row an
 
 Every kind takes another connection for each account the person adds, so a second Notion workspace or Slack team is one more row with its own name, reference, rules, approvals and Automation rules (INF-14501's approved plan, part 1).
 A kind holds one connection only for a reason its binding declares (`IntegrationBinding.one`): the inbox and the stand-in hold one for good.
-GitHub and the other code hosts take one row per account signed in where projects live (`docs/forge.md`, "Several accounts on one host"): the host's first account keeps the fixed id, and each further one gets the fixed id with its sign-in's own suffix (`accountConnectionId`), so each account has its own rules, approvals and name, such as `GitHub (octo)`.
+GitHub and the other code hosts take one row per account signed in where projects live (`docs/forge.md`,
+"Several accounts on one host"):
+the host's first account keeps the fixed id,
+and each further one gets the fixed id with its sign-in's own suffix (`accountConnectionId`),
+so each account has its own rules,
+approvals and name,
+such as `GitHub (octo)`.
 The open changes list reads every account on a host and lists a change that two accounts both see once, by its address (`changes` in `src/core/forge/homeForges.ts`).
 Settings stops offering a kind that declares one once it is connected, and offers every other kind always.
 A new kind takes several accounts: `src/core/integrations/bindingAccounts.contract.test.ts` builds every registered binding and fails one that holds one connection without a reason, or keeps an identity without declaring one.
@@ -112,7 +118,15 @@ An event may also declare `checkFilter`, which reads a rule's whole filter and a
 
 ### A watch
 
-Every connection with a read action also tells `answer_changed`, "Its answer changes" ("A watch" in `docs/automation.md`, "Watches"): GitHub, GitHub Enterprise, GitLab and Bitbucket rows, Google, an MCP server with at least one read-only tool, and the stand-in.
+Every connection with a read action also tells `answer_changed`,
+"Its answer changes" ("A watch" in `docs/automation.md`,
+"Watches"):
+GitHub,
+GitHub Enterprise,
+GitLab and Bitbucket rows,
+Google,
+an MCP server with at least one read-only tool,
+and the stand-in.
 Its spec declares `watches`, which names the read a rule's filter makes, so the integrations service can ask the read's own rule before each save and look (`IntegrationListen.watch`).
 A forge row's filters are `path`,
 a path its `read` takes,
@@ -121,7 +135,12 @@ comma-separated dot-paths it keeps as `read`'s `fields` does;
 its look goes through the host's own free look read (`GithubGatewayService.readForLook`),
 so it takes no task's or the first mate's share of the calls left.
 Another kind's filters are `read`, the name of one of its read actions, and `input`, that action's input as JSON, which its schema checks on save; its look calls the action as the first mate would.
-A look whose read is Off, or that would ask while the rule holds no Turn on for it, is refused with words saying so; a host's rate-limit refusal holds every look on that connection (`LookHolds`; `docs/automation.md`, "When the host says to wait").
+A look whose read is Off,
+or that would ask while the rule holds no Turn on for it,
+is refused with words saying so;
+a host's rate-limit refusal holds every look on that connection (`LookHolds`;
+`docs/automation.md`,
+"When the host says to wait").
 Its lines are what anyone who can write there wrote, so they arrive fenced even from a kind whose other events are the app's own facts.
 
 ## A stand-in
@@ -338,7 +357,11 @@ The integration's actions keep their own approvals ("The rules").
 A run without Secrets, such as a computer with no system secret store, keeps no key, so a kind that needs one cannot sign in there.
 A key the binding holds in memory, such as an access key, is replaced by "[a kept key]" in every answer and refusal that leaves the service (`IntegrationBinding.redact`), so a place that echoes it back cannot pass it to a caller.
 Removing an integration forgets its key in Secrets.
-No kind takes a key typed into its row except a signed-out Discord row, which takes its bot's new token in a field under it through `inf:integrations:discord` ("Discord"); the older request that set a key, `inf:integrations:secret`, refuses every slot.
+No kind takes a key typed into its row except a signed-out Discord row,
+which takes its bot's new token in a field under it through `inf:integrations:discord` ("Discord");
+the older request that set a key,
+`inf:integrations:secret`,
+refuses every slot.
 An MCP server's keys move into Secrets too, and its Runs line keeps only references to them ("MCP servers").
 
 The app starts its panels before it builds Secrets, which raises its cards through the crew, and attaches the code-host sign-ins after Secrets.
@@ -631,28 +654,80 @@ X refusing the key renews it once, and a refusal after that turns the row signed
 
 ## Discord
 
-Discord connects through a bot the person makes in Discord's Developer Portal, `https://discord.com/developers/applications`: one row of kind `discord` per bot, covering every server the bot is in (`src/shared/discord.ts`, `src/core/integrations/providers/discord/`).
+Discord connects through a bot the person makes in Discord's Developer Portal,
+`https://discord.com/developers/applications`:
+one row of kind `discord` per bot,
+covering every server the bot is in (`src/shared/discord.ts`,
+`src/core/integrations/providers/discord/`).
 A second bot is another row; the rows take the kind's name, and the bot's name beside it while two rows share it ("Several accounts"), since the row's account is the bot's name.
-Settings offers the Discord chip beside Slack's and X's while the home lists Discord as addable, which a home lists only to a view that lists the `discord-integration` change; it opens Discord's setup in the MCP form's place (`DiscordSetup.tsx`):
+Settings offers the Discord chip beside Slack's and X's while the home lists Discord as addable,
+which a home lists only to a view that lists the `discord-integration` change;
+it opens Discord's setup in the MCP form's place (`DiscordSetup.tsx`):
 
 1. Open the Developer Portal, sign in to Discord, press New Application and name it.
 2. On the application's Bot page, turn on Message Content Intent and turn Public Bot off.
-3. Press Reset Token and paste the token; it goes only to the home, which keeps it in Secrets as "<bot name> bot token", leaving out a final "bot" the name already has, and never answers it back (`inf:integrations:discord`).
-4. Connect checks the token with `GET /users/@me` and `GET /applications/@me`, which answer the bot's name, the application's id and its owner, and `GET /users/@me/guilds` for its servers; Discord refusing the token adds nothing and says so.
-5. The setup then offers Add to a server, the invite link `https://discord.com/oauth2/authorize?client_id=<application>&scope=bot&permissions=309237763136`, saying that adding a bot needs the Manage Server permission there, and Check now, which lists the servers it is in.
+3. Press Reset Token and paste the token;
+   it goes only to the home,
+   which keeps it in Secrets as "<bot name> bot token",
+   leaving out a final "bot" the name already has,
+   and never answers it back (`inf:integrations:discord`).
+4. Connect checks the token with `GET /users/@me` and `GET /applications/@me`,
+   which answer the bot's name,
+   the application's id and its owner,
+   and `GET /users/@me/guilds` for its servers;
+   Discord refusing the token adds nothing and says so.
+5. The setup then offers Add to a server,
+   the invite link `https://discord.com/oauth2/authorize?client_id=<application>&scope=bot&permissions=309237763136`,
+   saying that adding a bot needs the Manage Server permission there,
+   and Check now,
+   which lists the servers it is in.
 
-The invite asks for eight permissions alone (`DISCORD_PERMISSION_BITS`): View Channels, Read Message History, Send Messages, Send Messages in Threads, Create Public Threads, Add Reactions, Embed Links and Attach Files.
+The invite asks for eight permissions alone (`DISCORD_PERMISSION_BITS`):
+View Channels,
+Read Message History,
+Send Messages,
+Send Messages in Threads,
+Create Public Threads,
+Add Reactions,
+Embed Links and Attach Files.
 Moderation, roles, channel and server settings, invites, webhooks and voice are off the invite and off the action table.
 Message Content Intent is read from the application's flags (`1 << 18` or `1 << 19`); while it is off the setup and the row say messages arrive without their words, with a button to the Bot page.
-Before Connect the setup says the bot posts under its own name, reads only the channels a server lets it into, that Discord reviews a bot more than 10,000 people can see before it may keep reading the words of messages, and that Discord forbids using those words to train an AI model without its permission while the AI provider's own terms decide what it trains on.
+Before Connect the setup says the bot posts under its own name,
+reads only the channels a server lets it into,
+that Discord reviews a bot more than 10,000 people can see before it may keep reading the words of messages,
+and that Discord forbids using those words to train an AI model without its permission while the AI provider's own terms decide what it trains on.
 
-"You" is the application's owner, as `GET /applications/@me` names them; an application a Discord team owns lists its members on the row, which asks which member is the person, and a send to the person's direct messages is refused until they choose.
-Every request with the token goes through the `discord-bot` broker (`DISCORD_BROKER`), which adds `Authorization: Bot <token>` to one checked request to `https://discord.com/api/v10/` at a time, with Discord's `DiscordBot (…)` User-Agent; the binding never reads the token back.
+"You" is the application's owner,
+as `GET /applications/@me` names them;
+an application a Discord team owns lists its members on the row,
+which asks which member is the person,
+and a send to the person's direct messages is refused until they choose.
+Every request with the token goes through the `discord-bot` broker (`DISCORD_BROKER`),
+which adds `Authorization: Bot <token>` to one checked request to `https://discord.com/api/v10/` at a time,
+with Discord's `DiscordBot (…)` User-Agent;
+the binding never reads the token back.
 The guarded fetch reaches only `https://discord.com/api/v10/` and, for an attachment, `https://cdn.discordapp.com/`, which is fetched without the token.
 
 The row's actions are a fixed table (`DISCORD_ACTIONS`):
 
-- Reads: list the servers; list the channels the bot can see in a server, worked out from the server's roles and each channel's overwrites; read a channel's or thread's messages before, after or around one, up to 100; read one message by its link; search a server's messages by words, author, mention, channel, what they have, and before or after; list a server's active threads or a channel's archived ones; read a member; list a channel's pins; and save an attachment as a file (`delivers: "file"`).
+- Reads:
+  list the servers;
+  list the channels the bot can see in a server,
+  worked out from the server's roles and each channel's overwrites;
+  read a channel's or thread's messages before,
+  after or around one,
+  up to 100;
+  read one message by its link;
+  search a server's messages by words,
+  author,
+  mention,
+  channel,
+  what they have,
+  and before or after;
+  list a server's active threads or a channel's archived ones;
+  read a member;
+  list a channel's pins;
+  and save an attachment as a file (`delivers: "file"`).
 - Sends: a message to a channel, a thread or the person's direct messages, up to 2,000 characters, optionally as a reply; and start a thread, or a post in a forum.
 - Changes: add a reaction; edit the bot's own message; and delete the bot's own message, which is destructive.
 
@@ -661,9 +736,18 @@ Every post sends `allowed_mentions` with `parse: []`, so it pings only the membe
 Answers are fenced as `discord-data`; Discord's Developer Policy sets no number of days, so they are kept for no days as Slack's are, with no sweep.
 A 429 holds that route on that row for Discord's `retry_after`, or a minute, and a global 429 the whole row; a call in the hold fails without reaching Discord.
 A 401 signs the row out at once: nothing is sent until a new token for the same application is pasted on the row.
-A 403 answers Discord's code and words and names the permissions the action needs there; a direct message's says instead that the person shares no server with the bot or turned off direct messages from that server's members, which no permission changes.
-Discord's messages do not name their server, so a message's link takes it from the link the call gave, or from its channel, read once per channel (`GET /channels/<channel>`); a message whose server Discord did not say has no link.
-The row's `about` says a link's shape, `https://discord.com/channels/<server>/<channel>/<message>` with `@me` for direct messages, that a thread's link is its own channel, and that posts show under the bot's name.
+A 403 answers Discord's code and words and names the permissions the action needs there;
+a direct message's says instead that the person shares no server with the bot or turned off direct messages from that server's members,
+which no permission changes.
+Discord's messages do not name their server,
+so a message's link takes it from the link the call gave,
+or from its channel,
+read once per channel (`GET /channels/<channel>`);
+a message whose server Discord did not say has no link.
+The row's `about` says a link's shape,
+`https://discord.com/channels/<server>/<channel>/<message>` with `@me` for direct messages,
+that a thread's link is its own channel,
+and that posts show under the bot's name.
 Removing the row forgets the token in Secrets, and Settings says the token works until the person resets it or deletes the application in the Developer Portal.
 The first mate's `integration-add` with kind `discord` puts up a card whose click opens the setup (`settingsItem` `discord`); it never takes a token.
 A development or end-to-end run may set `INFINITARY_DISCORD_URL`, which the binding reaches in Discord's place, its `/api/v10/` and `/attachments/`; a packaged app ignores it.
@@ -746,7 +830,12 @@ A row already signed out asks Discord for nothing.
 
 An MCP server that lets a client subscribe to its resources tells one event, `resource_changed` ("A resource changed"): the binding subscribes when a rule first looks, through the 2026-07-28 era's `subscriptions/listen` or the 2025 era's per-resource subscribe, and keeps each change it hears with its resource's address.
 A look (`IntegrationsService.look`) answers the changes since a cursor; a cursor from before the program last started, or older than the 500 changes kept, answers `resynced`, because nothing can say what changed while the program was down.
-A server with a read-only tool also tells a watch on that tool's answer ("A watch"), looked at on its other events' cadence, else every minute; a tool that changes things, or one the server marks unavailable, is refused with words naming the tools that pass.
+A server with a read-only tool also tells a watch on that tool's answer ("A watch"),
+looked at on its other events' cadence,
+else every minute;
+a tool that changes things,
+or one the server marks unavailable,
+is refused with words naming the tools that pass.
 
 ## Google
 
@@ -833,7 +922,11 @@ Google asks the person before anything reads a sender, subject or text from some
 A rule may save one filter, `search`: Gmail's own search words, such as a sender, which the look adds in parentheses after its inbox and time words, so Google does the matching, the look still asks for ids alone and only matching mail fires; a rule with none fires for every new mail as before.
 The words are refused when the rule is saved if they would leave those parentheses: more than one line, a quote left open, or a parenthesis or brace closed out of order (`searchWordsProblem`), since an `OR` outside them would join the inbox or the window.
 The event's description names the field, so the first mate fills it from the person's words through `schedule_prompt`'s `event_filter`.
-A Google row also tells a watch on one of its read actions ("A watch"), inside the same shared five minutes, so its looks spend one rule's share of the allowance; a read Google would ask the person about has nobody to answer on a look, so that look fails with Google's words.
+A Google row also tells a watch on one of its read actions ("A watch"),
+inside the same shared five minutes,
+so its looks spend one rule's share of the allowance;
+a read Google would ask the person about has nobody to answer on a look,
+so that look fails with Google's words.
 The cursor is a time to the second with the mailbox it belongs to, and consecutive looks search windows that meet without overlapping: in seconds since 1970 Gmail's `before:` holds its own second, as `after:` does, so a look searches up to the second before the next look starts; mail under a minute old waits for the next look, since Gmail's search may not hold it yet.
 Google counts each `search_threads` as 10 of the Gmail MCP server's 5,000 requests a day for the person's Google Cloud project, so one rule looking every five minutes spends 2,880 a day and leaves the rest for the crew's reads.
 Every rule listening for mail shares that budget (`shared` on the event, `scheduler.ts`): with n turned-on rules that look, each looks every 5×n minutes, held or put-off rules counted and rules waiting on a paused integration or a replaced connection left out, so together they look about once every five minutes.
@@ -1003,7 +1096,14 @@ Its action rules and event rows draw in `IntegrationActions.tsx`, write-only key
 Where your projects live holds one group per computer (`ComputerGroup.tsx`): the first mate's computer first, then each computer that runs work in the Devices order, each headed by a hairline, the computer's name as a micro label and one line.
 The first mate's computer's group holds its code-host sign-ins - GitHub, GitHub Enterprise, GitLab and Bitbucket - each the full row below, "GitHub · octo" over "clones and pushes · 12 actions", and its line says the first mate and the crew on every computer reach those hosts through it.
 Each other computer's group holds that computer's own sign-ins ("A computer's own sign-in" in `docs/forge.md`): "GitHub · octo" over "clones and pushes", with no actions, or "GitHub" over "not signed in to GitHub" with its Sign in and its code under the row; its line says a task that runs there uses only these, and a computer that has not reported yet shows its wait line and no chips.
-Under each signed-in code-host row, on its grid with no dot and no hairline, Commits as shows the name and email new task commits through that sign-in carry on that computer, or Git's settings there, else the account's private commit address where the sign-in keeps one, and its Change opens the form under it (`CommitsAs.tsx`; `docs/forge.md`, "Commit identity on a connection").
+Under each signed-in code-host row,
+on its grid with no dot and no hairline,
+Commits as shows the name and email new task commits through that sign-in carry on that computer,
+or Git's settings there,
+else the account's private commit address where the sign-in keeps one,
+and its Change opens the form under it (`CommitsAs.tsx`;
+`docs/forge.md`,
+"Commit identity on a connection").
 Each group's foot holds the chips for the hosts it can still add, "+ GitHub" while GitHub is not connected and "+ GitHub Enterprise", "+ GitLab" and "+ Bitbucket", with the code or key form opening under the foot; for GitHub a chip starts the device flow and shows the code in the tab.
 Where GitHub CLI is on a computer, one line under that code, and under the GitHub Enterprise key form, offers "Use GitHub CLI" for an organization that blocks apps like Infinitary.
 

@@ -207,6 +207,14 @@ Phần chi tiết của tác vụ và thẻ gộp của nó ghi tên nhánh đó
 
 Một dự án chỉ nằm trên máy tính nơi thuyền phó của bạn sống chỉ có lựa chọn **Gộp cục bộ**.
 
+Khi dự án là bản fork của bạn từ một dự án khác, **Target project** có các lựa chọn **Original project**, **My fork** và **Hỏi mỗi thay đổi**.
+**Original project** đề xuất mỗi thay đổi cho dự án bạn đã fork, dưới dạng một pull request từ bản fork của bạn.
+**My fork** giữ các thay đổi trong bản fork của bạn.
+**Hỏi mỗi thay đổi** hỏi bạn mỗi lần: trước khi một thay đổi bắt đầu, một thẻ nêu tên nó và hỏi nó nên đi đâu, với **Contribute to original**, **Giữ trong bản fork của tôi** và **Để sau**.
+Thuyền phó của bạn gợi ý một câu trả lời kèm lý do một dòng từ những gì đã đọc trong dự án, và thẻ bắt đầu ở gợi ý đó; nếu không, thẻ bắt đầu ở **Giữ trong bản fork của tôi**.
+**Contribute to original** gửi riêng thay đổi đó đến dự án gốc, bắt đầu từ nhánh chính của bản gốc, kể cả trong một dự án vốn build cục bộ.
+Câu trả lời của bạn không làm thay đổi lựa chọn của chính dự án, nên thay đổi tiếp theo sẽ hỏi lại.
+
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến cho bạn một thẻ gộp.
 Nút của thẻ cho biết nó làm gì, chẳng hạn **Gộp pull request**, **Gộp nhánh** hoặc **Gộp trong lô tiếp theo**.
 Nếu các kiểm tra vẫn đang chạy, nút sẽ ghi **Gộp khi các kiểm tra đạt**, và Infinitary sẽ gộp khi chúng đạt.

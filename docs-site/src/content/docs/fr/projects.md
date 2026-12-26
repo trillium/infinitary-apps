@@ -207,6 +207,14 @@ Les détails de la tâche et sa carte de fusion nomment cette branche.
 
 Un projet qui n’existe que sur l’ordinateur où vit votre second ne propose que **fusion locale**.
 
+Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Demander à chaque modification**.
+**Original project** propose chaque changement au projet que vous avez forké, en demande de tirage depuis votre fork.
+**My fork** garde les changements dans votre fork.
+**Demander à chaque modification** vous pose la question à chaque fois : avant qu’un changement ne commence, une carte le nomme et demande où il doit aller, avec **Contribute to original**, **Garder dans mon fork** et **Pas maintenant**.
+Votre second suggère une réponse avec une raison d’une ligne tirée de ce qu’il a lu dans le projet, et la carte démarre sur cette suggestion ; sinon elle démarre sur **Garder dans mon fork**.
+**Contribute to original** envoie ce seul changement au projet d’origine, en partant de la branche principale de l’original, même dans un projet qui par ailleurs construit en local.
+Votre réponse ne change rien au choix propre du projet, donc le changement suivant pose à nouveau la question.
+
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.
 Si les vérifications sont encore en cours, le bouton indique **Fusionner une fois les vérifications réussies**, et Infinitary fusionne dès qu’elles réussissent.

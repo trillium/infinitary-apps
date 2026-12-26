@@ -6,7 +6,12 @@ How it looks and reads is the design skill's `components/devices/JoinAnotherMac`
 
 When the administrator sets `disableRemoteAccess`, this computer cannot become a view or connect to another first mate, and its first launch offers only This computer (`docs/first-launch.md`).
 Turning it on closes a remote view already connected; this computer’s own window remains available.
-An `allowRemoteAccess` list without `computer-windows` does the same for windows alone: another computer's window cannot control this first mate, this computer cannot become a view, its first launch offers neither Another computer nor One already running, and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`, "Remote access by kind").
+An `allowRemoteAccess` list without `computer-windows` does the same for windows alone:
+another computer's window cannot control this first mate,
+this computer cannot become a view,
+its first launch offers neither Another computer nor One already running,
+and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`,
+"Remote access by kind").
 
 ## What this app is
 
@@ -318,7 +323,13 @@ It reads the door's address, pin and key from the door's folder at each dial, as
   Writes such as marking a card seen keep their own reach rules.
   The read layer never replays them.
 - **Beside a command.**
-  The window opened while a command runs the first mate in another program is the same view of it, from a process with no core of its own, and the only window that touches this computer's desktop for that first mate: it follows the first mate's look and keys, applies its Dock choice, posts its notifications and answers what only a program in the person's session can (`docs/run.md`, "The window opened beside it").
+  The window opened while a command runs the first mate in another program is the same view of it,
+  from a process with no core of its own,
+  and the only window that touches this computer's desktop for that first mate:
+  it follows the first mate's look and keys,
+  applies its Dock choice,
+  posts its notifications and answers what only a program in the person's session can (`docs/run.md`,
+  "The window opened beside it").
   The command reads and changes its own startup entry; only a command without an eligible starter asks that window about its native login item.
   Once the command no longer runs it says so over itself and starts no first mate by itself (`docs/run.md`, "When the command stops").
 - **When the door cannot open**, when it never welcomes the window, or when it refuses the window's key, and for a command's first mate, which has no window, the window asks the core directly as before, and the log says why.
@@ -393,7 +404,8 @@ The home's Devices (`DeviceTailscaleHub`, `src/core/tailscale/deviceTailscale.ts
 When Move now in this window needs confirmation to carry Secrets, the first mate asks only this paired computer over `inf:view:ask` (`inf:devices:confirm-move`, `move-from-a-view`).
 The window's program checks its pending destination before asking its own approval signer; its page and the first mate's tools cannot call the signer (`docs/secrets.md`, "Remote decisions").
 During a move's Ready list, the old home asks each connected window that lists the `home-move-reach-devices` change to dial the computer the first mate moves to (`inf:devices:reach`, in `WINDOW_CHANNELS` and `WINDOW_ONLY_CHANNELS`, waiting ten seconds, `DEVICE_REACH_WAIT_MS`); the window answers from its own process (`answerReachAsk`, `src/core/homeMove/reach.ts`), trying a Tailscale address through its own built-in Tailscale too, side by side within the same 5 seconds (`dialTailscale`), never through `ViewBackend.dispatch` (docs/devices.md, "The Ready list").
-A page the captain holds on the first mate’s computer asks the controlling window for a file selection through `inf:devices:browser-files` when the window lists `prompts-reach-you` (`docs/task-browser.md`, “A page that asks for a file”).
+A page the captain holds on the first mate’s computer asks the controlling window for a file selection through `inf:devices:browser-files` when the window lists `prompts-reach-you` (`docs/task-browser.md`,
+“A page that asks for a file”).
 The picker has five minutes for the person to choose; each piece then has the usual thirty seconds.
 A phone whose hello lists `home-move-reach-phone` is asked the same `inf:devices:reach` and answers it from the phone (docs/ios.md, "Moving the first mate").
 `app_state` and `app_change` each take the computer by its name or id in `computer`, from the computers that control this one; left out, it means this computer.
@@ -430,7 +442,11 @@ A connected program's `zoom` asks a window's Size the same way, as the captain, 
 The key reminder only a window's own program keeps, so the first mate's computer asks its own window for it through the local door (`LocalWindow`, and the window beside a command), and a reminder no window answers reads as unknown in `app_state`.
 When no such window is connected, nothing is sent and nothing changes, and the first mate is told so.
 When a window was asked but did not answer within thirty seconds (`WINDOW_ANSWER_WAIT_MS`), or answered what the contract does not admit, the change may or may not have been made there, and the first mate is told to look before asking again.
-The connection holds each ask's id for the window it went to until that window answers, its channel’s wait runs out or that window leaves, whichever comes first (`heldAsks`, `src/core/connection/heldAsks.ts`); an answer after that reaches nothing.
+The connection holds each ask's id for the window it went to until that window answers,
+its channel’s wait runs out or that window leaves,
+whichever comes first (`heldAsks`,
+`src/core/connection/heldAsks.ts`);
+an answer after that reaches nothing.
 
 ## The first mate's own words
 
@@ -446,7 +462,9 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   A project's Runs on line, a computer gone out of reach and the way to run a waiting task here instead save theirs, so a project moved back reads "harbour-site runs on MacBook Pro now" and its next task "starts on MacBook Pro" there.
 - In a task's record (`inf:tasks:detail`), each Activity line the core marks as its own words (`saidHere`, set by `condenseActivity` in `src/core/tasks/recordActivity.ts`), folded lines included: what the host, its own steering or the first mate wrote, never the captain's words or a crewmate's.
   A pull request a line links moves with the words before it.
-  A line whose fact saves this computer as a place has its places named and its words worded again, as a feed line's are, so Automatic's line choosing the first mate's computer reads "Automatic chose MacBook Pro" in the view's language.
+  A line whose fact saves this computer as a place has its places named and its words worded again,
+  as a feed line's are,
+  so Automatic's line choosing the first mate's computer reads "Automatic chose MacBook Pro" in the view's language.
   The record's Activity draws a line's timeline reading in its place (`timeline`, `src/core/tasks/taskTimeline.ts`), so each reading the same writers wrote is named the same way: its summary, its whole text and its retained details (`speaksAsFirstMatesComputer`, `src/shared/tasks.ts`).
   The brief and a turn's decision are kept exactly as served and stay as written.
   The record's newest problem (`plainProblem`) is named too, and so is why its start could not begin (`startNotice`), which the host writes from the same failure as its own Activity line.
@@ -497,7 +515,10 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
 - **Where each panel was drawn.**
   Every window says what it did with each panel (`inf:plugins:personal:mounts`); the first mate keeps only its own computer's window's word, since that is the window a crewmate's capture photographs, and beside a command that window's own program takes the picture (`docs/personal-panels.md`, "Placed on the rail").
 - **The switch and the layout.**
-  The panels switch in Settings is the first mate's, set from any controlling window; a view reads it from `inf:shell:preferences` at each welcome and follows it when it changes, and takes nothing else of that look (`ViewLook.heardPanels`).
+  The panels switch in Settings is the first mate's,
+  set from any controlling window;
+  a view reads it from `inf:shell:preferences` at each welcome and follows it when it changes,
+  and takes nothing else of that look (`ViewLook.heardPanels`).
   A switch heard before this Mac has a look of its own waits for the other Mac's saved look, so the window is never drawn in the default look first (`ViewBackend.heardPanels`).
   How the panels sit is each computer's own layout, except in the window opened beside a command, which follows the first mate's whole look.
   A panel's `settings.current` read follows the same split: a setting this Mac's own look holds, such as the theme or the music, is read from that look, and only the rest, such as notifications or the cost limit, is asked of the first mate (`settingsNowWithLook`, `src/main/view/windowLook.ts`).
@@ -552,7 +573,14 @@ The first mate also serves a phone the app's own panels it shows now, so the pho
 
 ## Pages it would open
 
-A page the first mate would open in a browser for a view's request, such as a sign-in's consent page, goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`, `src/core/askedFromAView.ts`), and each of those computers' Infinitary opens it in its own browser once, as it arrives; one a welcome replays after a drop is old news and is not opened (`HomePages.openPage`, `src/main/view/homePages.ts`).
+A page the first mate would open in a browser for a view's request,
+such as a sign-in's consent page,
+goes to the computers that control it as the push `inf:app:open-page` instead of opening on the first mate's computer (`asAView`,
+`src/core/askedFromAView.ts`),
+and each of those computers' Infinitary opens it in its own browser once,
+as it arrives;
+one a welcome replays after a drop is old news and is not opened (`HomePages.openPage`,
+`src/main/view/homePages.ts`).
 A page the first mate's own window asks for opens on that computer, as a command's first mate has none and sends all of them to its views (`docs/run.md`, "Control from another computer").
 A Claude sign-in asked from a view runs the client with no browser on the first mate's computer, and the link the client prints opens on the view instead (`loginWithBrowser`, `src/core/claude/claudeAuth.ts`).
 A web view's page is not a paired view, but a Claude sign-in it asks runs the same way where this program's core answers the page directly, and the page opens the link itself (`docs/web-view.md`, "Signing in from a page").
@@ -563,7 +591,11 @@ A sign-in whose page sends the browser back to the first mate's own loopback add
 
 Google's sign-in for an installed app sends the browser back to `127.0.0.1` at a port the first mate's computer listens on, which reaches nothing on another computer (INF-3454's plan, the captain's answer direction=catch-here).
 So a sign-in asked from a view hands the view its page and the port, as the push `inf:app:sign-in-page` with a return id, in place of `inf:app:open-page` (`openSignInPage`, `src/core/index.ts`).
-The view listens on the same port of its own loopback address, opens the page once, and passes the path and query the browser brings back to the first mate's computer (`inf:integrations:sign-in-return`, `HomePages.openSignInPage`, `src/main/view/homePages.ts`).
+The view listens on the same port of its own loopback address,
+opens the page once,
+and passes the path and query the browser brings back to the first mate's computer (`inf:integrations:sign-in-return`,
+`HomePages.openSignInPage`,
+`src/main/view/homePages.ts`).
 The first mate's computer hands it only to its own waiting sign-in's port, only with GET, and only once: a return the sign-in took with 200 spends the id, and one that ended or was cancelled refuses it (`SignInReturns`, `src/core/signInReturns.ts`).
 Only the one-time code and the sign-in's state cross, and the code is useless without the check the waiting sign-in keeps; Google's keys stay on the first mate's computer.
 The browser then shows the sign-in's own page, passed back as it answered, and the view stops listening.
@@ -601,8 +633,7 @@ the Crewmate tab's files (`crewmateFiles`),
 the exact update seen (`seenUpdates`),
 shared card drafts (`cardDrafts`),
 which card each screen shows (`screens`, `docs/screens.md`),
-snoozing a card (`cardSnooze`; a view offers Snooze only when its home lists `card-snooze`)
-and a review button's model menu (`reviewModelMenu`,
+snoozing a card (`cardSnooze`; a view offers Snooze only when its home lists `card-snooze`) and a review button's model menu (`reviewModelMenu`,
 which a window without it leaves undrawn so the button presses as Auto).
 Each is absent before the first welcome and whenever the latest welcome does not list its change, except that notes on a card hold for a first mate on major 16 or later and the exact update seen on major 13 or later, which no longer list those names; so the window acts as against an older first mate until it hears otherwise.
 The window on the first mate's own computer still asks its own first mate's healthcheck for the update seen and card drafts, since a command an earlier version started may run it.
@@ -793,7 +824,10 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
   It also keeps it as that first mate's own copy, `own-list.json` in that first mate's folder, written after the look, so a computer that keeps several first mates knows which picks came from which list.
   It follows each change by the `inf:shell:preferences` push, whose look carries the list; of the rest of that look it still takes only the panels switch.
 - **Joining once.**
-  On its first connect after the update, once caught up, a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`FollowedLook.followOwnList`, `src/main/view/viewLook.ts`).
+  On its first connect after the update,
+  once caught up,
+  a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`FollowedLook.followOwnList`,
+  `src/main/view/viewLook.ts`).
   Each kept first mate marks its own, in its `kept/<id>/` folder.
   Since every first mate shows with this computer's one look (above, "Switching"), one shown for the first time joins the list that look holds: the copy of the first mate shown before it, or this computer's own.
   The first mate's computer keeps every item it holds as it is and adds each joining one under its own name, or, when that name holds different content, under the name and the lowest number from 2 that gives a free id (`joinOwnList`); nothing is dropped.
@@ -847,10 +881,19 @@ A link or command made here is the first mate's computer's, so the computer it a
 The Notifications switch there governs this Mac's notifications too ("Notifications", above).
 Its words name the computer the first mate lives on where they would say this computer (`firstMatePlace`, `useFirstMatePlace`), and a sentence that computer says of itself as this computer is shown with its name (`hereAs`, through `useHereAs`).
 An account row under a computer that runs work names that computer instead, since the account is on it (`AccountRow`'s `place`, from `ComputerAccountGroups`).
-When the first mate lists `home-settings`, General shows Start at login for the named computer and Your panels, including the removal list after safe mode (`GeneralTab`), in Settings and command search.
+When the first mate lists `home-settings`,
+General shows Start at login for the named computer and Your panels,
+including the removal list after safe mode (`GeneralTab`),
+in Settings and command search.
 `inf:home-login:get` and `inf:home-login:set` read and change only that computer's startup entry, never its Dock or the controlling computer's login item (`docs/run.md`, "The window starts it").
 A view leaves out Show in Dock.
-Runbooks offers View, which opens a runbook's files in the app's viewer, and Open folder, which lists them in the row, both read-only, from that computer (`docs/runbooks.md`); no path opens on the controlling computer.
+Runbooks offers View,
+which opens a runbook's files in the app's viewer,
+and Open folder,
+which lists them in the row,
+both read-only,
+from that computer (`docs/runbooks.md`);
+no path opens on the controlling computer.
 A view of an older first mate leaves out both General rows and the file controls and names the computer that holds the folder.
 Dictation and its key in General belong to the computer showing the window, whoever runs the first mate.
 `Shell.dispatch` keeps the five dictation requests on this computer, including the first microphone check, the model's status and its download.
@@ -940,7 +983,11 @@ Paste a new link to come back."
 
 Returning to its own first launch starts this Mac's core in place when this process never ran it - the app started as a view.
 A core already stopped in this process (the app joined in this run) is never started twice: the app starts again in a new process instead, and an isolated run (e2e) quits so its driver starts it.
-A window opened beside a command starts again in a new process too, since its browser profile is not the data folder: that launch starts the command again, as any launch does (`docs/run.md`, "The window starts it").
+A window opened beside a command starts again in a new process too,
+since its browser profile is not the data folder:
+that launch starts the command again,
+as any launch does (`docs/run.md`,
+"The window starts it").
 The first-launch gate stays derived (`docs/first-launch.md`); the line only says what happened.
 
 ## Tests
@@ -952,7 +999,13 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
   `src/core/dispatcher.placement.test.ts`, `src/core/placed/placedReach.test.ts` and `src/core/placed/placedRunsOn.test.ts`: the lines that save here as a place.
   `src/core/connection/phoneNamedCards.test.ts`: a phone gets the first mate's own cards naming its computer, and a computer's window gets them as written; `src/shared/deviceNames.test.ts`: every catalog language's forms of this computer, named in whole messages; `src/core/core.computersReadingsName.test.ts`: the computers readings label the first mate's computer by its name.
 - `src/main/view/viewLook.test.ts`: this Mac's own look refuses an appearance or layout save it cannot write and keeps the saved look, while the beside window's copy of its first mate's look stays quiet; and a bounded check that, over every state two kept first mates' lists, this computer's copies of them, the shown one and its pick can reach, with every step from each, what it wears and plays changes only on the person's pick or when a first mate whose copy held it is heard without it.
-- `src/main/view/viewBackend.owners.test.ts`: the pictures and fonts kept up to 64 MB and let go in the background, a sign-in's return refused, replaced, ended or lost with what to do in Settings, each request a window refuses for an older home before sending it, and Remove on an own list that has not joined.
+- `src/main/view/viewBackend.owners.test.ts`:
+  the pictures and fonts kept up to 64 MB and let go in the background,
+  a sign-in's return refused,
+  replaced,
+  ended or lost with what to do in Settings,
+  each request a window refuses for an older home before sending it,
+  and Remove on an own list that has not joined.
 - `src/core/connection/localDoor.test.ts`, "the local door": the door the window dials (`docs/connection.md`, "Tests").
   Every journey drives the window through it.
 - `src/main/view/viewRecordHeld.test.ts`: against a real home, with `home.json` held open from the moment it appears as a Windows program may hold it, a welcome's new address and the home's name land in one write, and a refused write is kept when the home next answers.

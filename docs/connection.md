@@ -159,7 +159,11 @@ A `view` connection is also `full` from the home's view floor (`VIEW_FLOOR`) up 
 Both sides ignore a frame's fields they do not know, so a later minor can add one.
 
 Every core push but a `live` one ("Live pushes" below) is numbered once, at the connection, by one journal per listening run (`EventJournal`, `src/core/connection/journal.ts`): `seq` counts from 1 in a fresh random `epoch`, and every welcomed device is sent the same frame under the same number.
-A whole list runs to megabytes, so the text of a push is encoded once for all the devices sent the same text (`encodedOnce`, `src/core/connection/outbox.ts`), and its length is measured once, when the journal records it.
+A whole list runs to megabytes,
+so the text of a push is encoded once for all the devices sent the same text (`encodedOnce`,
+`src/core/connection/outbox.ts`),
+and its length is measured once,
+when the journal records it.
 The journal keeps the newest 4,096 pushes or 16 MiB of frames, whichever is smaller, and the newest push whenever it keeps any.
 It keeps them only while something is paired or a pairing link is open: otherwise only the local door's clients dial, on the same computer, so each push is numbered and nothing is kept, and a local client that dropped reloads unless it missed nothing.
 A cursor is replayed when its epoch is this journal's and its `seq` is no newer than the journal's and no older than the push before the oldest one kept; anything else is a reload.
@@ -269,7 +273,11 @@ A tool's end that reports usage, or requests Observe alone records (`observed`),
 A phone is sent none of them, since it never reads them.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, which moves its cursor nowhere, so it reads them as before; a major that breaks views removes that.
 
-The computers' processor and memory readings are live the same way (`computer-readings-live`): `inf:computers:resources` goes as a `live` frame, every two seconds while crew work runs or a screen asks, and every four while only a task record's Use cell asks (`docs/helper.md`, "Shared live readings").
+The computers' processor and memory readings are live the same way (`computer-readings-live`):
+`inf:computers:resources` goes as a `live` frame,
+every two seconds while crew work runs or a screen asks,
+and every four while only a task record's Use cell asks (`docs/helper.md`,
+"Shared live readings").
 Each reading is whole and the next one replaces it, so a replay that skips the ones a view missed leaves nothing behind.
 A phone is sent none of them, since it never shows them, so they never wake it while crew work runs.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, as with streamed events; a major that breaks views removes that.
@@ -336,7 +344,12 @@ A home without the change reads no `held` field and answers whole; the phone nam
 ### The board's own text
 
 A whole board is the largest answer the home writes, and most of its rows stay the same from one read to the next.
-The home keeps each row's JSON, and the links' list's, for as long as the board's row cache holds that object, and joins them into the answer (`boardText`, `src/core/connection/boardText.ts`), so a read writes only the rows that changed since the last.
+The home keeps each row's JSON,
+and the links' list's,
+for as long as the board's row cache holds that object,
+and joins them into the answer (`boardText`,
+`src/core/connection/boardText.ts`),
+so a read writes only the rows that changed since the last.
 The cache replaces a row that changes and never writes into one, which is what lets a kept text stand for its row.
 The answer is built and sent on a turn of its own, once any push built before it is out (`TaskProtocol.boardRead`, `docs/task-record.md`).
 `src/core/connection/boardText.property.test.ts` holds the answer byte for byte the JSON of the board the home holds, after every write of seeded random records.
@@ -344,7 +357,11 @@ The answer is built and sent on a turn of its own, once any push built before it
 ### Holding for a move
 
 While the first mate moves to another computer (`docs/devices.md`, "Moving the first mate"), `hold(why)` holds the connection: a change a view asks is refused with `why`, and a request a computer that runs work asks is left unanswered, so it is asked again of the new home.
-One change passes the hold: `inf:home-move:start-here` (`HOME_MOVE_START_HERE`), the captain's confirmation to start the first mate again on the old home, from a controlling window or one beside a command (`docs/devices.md`, "A destination that never answers").
+One change passes the hold:
+`inf:home-move:start-here` (`HOME_MOVE_START_HERE`),
+the captain's confirmation to start the first mate again on the old home,
+from a controlling window or one beside a command (`docs/devices.md`,
+"A destination that never answers").
 The hold lasts until the process ends: a move that did not finish starts the first mate here again by starting the app again, whose connection holds nothing.
 `moved(payload)` then sends every welcomed client, the local door's included, the live frame `inf:home:moved`, and resolves once each was sent or a short wait passed; the connection ends with the old home's process.
 The welcome carries `homeNumber` from `devices/home-number.json`.
@@ -371,7 +388,10 @@ A device that pings nothing of its own is heard only in its pongs and requests, 
 A device that stops reading and sends nothing is still cut within two heartbeats; one whose own pings still arrive cuts the link itself once nothing reaches it (`homeLink.ts`; the phone's silence watch, `docs/ios.md`).
 A beat that fell due while the home's process was held, such as by work that kept its event loop busy past a heartbeat, runs as the process wakes, before the event loop has read what the devices sent meanwhile, so the beat judges one turn later (`setImmediate`), after that read: a device whose pong waited in its socket through the hold stays, and one that sent nothing since the beat before the hold is cut.
 
-Frames wait in the order they were sent, except as the next paragraphs say: a click's answer does not wait behind long reads or pushes queued before it, and a call's voice waits behind no list (below).
+Frames wait in the order they were sent,
+except as the next paragraphs say:
+a click's answer does not wait behind long reads or pushes queued before it,
+and a call's voice waits behind no list (below).
 The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result` or `change-result`, or a frame of a `call`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
@@ -385,7 +405,10 @@ Settings' device list and allowance snapshot;
 the organization's policy,
 `followPolicy`;
 the phone's `supersede`).
-The same order comes about with no queue on a busy computer: the link hands a push on as it reads it and an answer only once its promise settles, so of two frames read in one go the push comes first, and Electron keeps no order between a request's answer and a push to its page.
+The same order comes about with no queue on a busy computer:
+the link hands a push on as it reads it and an answer only once its promise settles,
+so of two frames read in one go the push comes first,
+and Electron keeps no order between a request's answer and a push to its page.
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
 
 The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
@@ -490,7 +513,20 @@ The names are open strings: a client ignores one it does not know, and a newer h
 ## Tests
 
 - `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
-- `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, a card list encoded and measured once however many windows it goes to, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
+- `src/core/connection/connection.test.ts`:
+  admission,
+  pairing,
+  the numbering and catch-up,
+  a card list encoded and measured once however many windows it goes to,
+  and where it listens said only when that changes,
+  against a stand-in core,
+  the real event bus and the real pairing;
+  `connection.reach.test.ts`:
+  which requests a view may ask;
+  `connection.work.test.ts`:
+  the work requests and the home's own requests to a computer that runs work,
+  the versions it reports,
+  and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
 - `tests/e2e/window-run-from-outside.spec.ts`, "a computer whose window controls another": two real apps, one joined to the other, run the launcher from a shell for a window verb, a relayed verb and mcp, with the switch off and on, across a restart and after Leave.
 - `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's, one a crewmate's shell left running, and a request from a shell that carries a task's key), the switch off, no window open, and another door's files kept when it closes.
@@ -549,7 +585,12 @@ The names are open strings: a client ignores one it does not know, and a newer h
   returns and answers,
   the window never goes back to an older organization's policy and ends on the newest once a return's read answers,
   and a row that reads its own list reads it again for every change and never for the policy it was drawn with.
-- `src/renderer/src/app/askThread.bounded.test.ts`: in every order of one open, one reply, one author's line and one gap, no answer takes a line away from a card's thread, and the window ends with every line the home accepted.
+- `src/renderer/src/app/askThread.bounded.test.ts`:
+  in every order of one open,
+  one reply,
+  one author's line and one gap,
+  no answer takes a line away from a card's thread,
+  and the window ends with every line the home accepted.
 - `src/core/connection/outbox.test.ts`, "what a phone hears once its link slowed": after a fast spell, each part of a long push heard inside the phone's 20 s patience on a link that slowed to 1 KB/s; and in its check over every sequence of up to four steps, no message a phone is sent longer than its part.
 - `src/core/core.connection.test.ts`, "the connection serves the core to paired devices": the real core, two devices, a dropped one caught up exactly, and every no-argument read a view may ask parsed against its own schema after the wire.
 - `src/core/core.contract.test.ts`, "a client that knows only the published contract": `scripts/contract-client.ts`, which reads only `docs/contract.json`, answers a card and reads the feed over the connection, and the version rule's window from both sides (`docs/contract.md`).

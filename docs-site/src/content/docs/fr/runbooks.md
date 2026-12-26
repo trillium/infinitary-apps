@@ -177,7 +177,8 @@ Toute autre modification s’affiche sous la procédure avec chaque fichier modi
 ## Depuis un autre ordinateur {#from-another-computer}
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, les interrupteurs changent les procédures là où vit votre second.
-**Voir** et **Ouvrir le dossier** affichent les fichiers de cet ordinateur pour vous permettre de les lire dans cette fenêtre sans les modifier.
+**Voir** affiche la procédure de cet ordinateur, et **Ouvrir le dossier** liste les fichiers de votre dossier de procédures là-bas, pour vous permettre de les lire dans cette fenêtre sans les modifier.
+**Afficher dans le dossier** ne fonctionne que sur cet ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
 ## Utiliser le clavier {#use-the-keyboard}

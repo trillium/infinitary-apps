@@ -1,6 +1,7 @@
 import { ACCOUNT_LABEL_MAX, type AccountView, standingCutOff } from "@shared/accounts";
 import type { AccountBudget } from "@shared/budget";
 import { hereAs } from "@shared/deviceNames";
+import { formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import { allowanceProviderOf, type QuotaProviderView, savedResetsNow } from "@shared/quota";
@@ -750,7 +751,7 @@ export function AccountRow({
           </button>
           {useWhen.state && useWhen.state.agents > 0 && (
             <span data-use-when-agents="">
-              {m.settingsUseWhenAgentsNow({ count: String(useWhen.state.agents) })}
+              {m.settingsUseWhenAgentsNow({ count: formatNumber(useWhen.state.agents) })}
             </span>
           )}
         </div>

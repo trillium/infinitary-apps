@@ -141,12 +141,24 @@ An open page sends the bare text `ping` each 30 seconds to keep its connection, 
 ## What is counted
 
 The share service counts new links and viewers, tied to no one (its own `docs/share-service.md`, "What it sends").
-The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
+The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`,
+`src/share-page/viewer.ts`),
+so a browser counts once per link until its storage is cleared.
 The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
 A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
-With Diagnostics on, the first mate's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+With Diagnostics on,
+the first mate's computer also records `card_link_created` each time Create link makes a link,
+whichever window or phone pressed it (`CardLinksDeps.created`),
+with only the app version and the install ID (`docs/sharing.md`,
+"The events"):
+never the link,
+its fingerprint,
+its length or anything of the card.
 A press for a card that already has a link, a refused press and Update link record nothing.
-The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active first mates are counted in.
+The service keeps each link's creation time beside its fingerprint's digest,
+so a `card_link_created` could be lined up with a link by time;
+that trade lets shares count per install,
+the unit active first mates are counted in.
 
 ## Sharing from the app
 
@@ -223,7 +235,11 @@ The service holds the limits and offers no read of a sharer's allowance, so the 
 The service may count no open links for one sharer, and only its answer to a new link says so: `openLinks`, the open links that sharer may have, or null for no count.
 The app keeps the newest answer's word beside its share fingerprint (`CardLinkStore.countLifted`).
 While that word is null and the first week is over, Create link holds no count, and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
-A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
+A number,
+an answer without the field or a refusal for too many open links puts the app's own 10 back;
+any other refusal,
+or a service that cannot be reached,
+says nothing about the count and changes nothing.
 The days a link may last and the first week stay the same either way.
 Because only a new link's answer lifts the count, a first mate already at 10 open links ends one before it learns that it has none.
 
@@ -268,7 +284,11 @@ Remove deletes a note and its replies from the page and the app.
 The iPhone, iPad and Android apps offer the same Share in a card's ⋯ menu in its top bar, and the same count beside it on a shared card, while the first mate's computer lists the `card-links` and `card-link-input` contract changes (docs/ios.md, docs/android.md).
 The phone asks the same channels a window on another computer does and holds no key: the first mate's computer builds the preview, seals the copy, talks to the share service and reads what came in.
 The Share sheet shows the panel's parts in its order; the finished page is drawn by the phone's card host (`phoneCard.preview`, `ios/Infinitary/CardRuntime/cardHost.ts`) from the same markup as the panel's frame (`sharePreviewPage`), and the look it sends is that host's card stylesheet.
-Link lasts lists the panel's lengths, those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit): on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off, since a menu picker holds off no single choice, and on Android chips held off.
+Link lasts lists the panel's lengths,
+those past the first week's allowance held off with the day they open (`PhoneCardLinks.dayLengths` in each phone kit):
+on the iPhone and iPad a menu whose open lengths are a picker and whose later ones are buttons held off,
+since a menu picker holds off no single choice,
+and on Android chips held off.
 Create link then opens the phone's own share sheet with the link's address; opening a link inside the apps is not offered.
 A shared card's body runs the author's vote drawing in the phone's card frame as on the Mac (`phoneCard.votes`), and From the link offers the same votes, notes, Use in my reply and Remove.
 
@@ -293,7 +313,11 @@ The release workflow builds both at the release's version, and its upload job pu
 `share-page.yml` runs them on GitHub's hosted Linux for each pushed task branch and pull request whose own changes touch the page, its sealing, its frame or its words.
 A pushed branch starts it as `docs/testing/own-files-checks.md` says.
 Firefox starts only there.
-The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`), which holds every system library they load, so the check downloads no Ubuntu package, a slow package mirror cannot use up its 30 minutes, and a Playwright upgrade moves the image with it.
+The browsers there come from Playwright's own published image for the version the project locks (`mcr.microsoft.com/playwright:v<version>-noble`),
+which holds every system library they load,
+so the check downloads no Ubuntu package,
+a slow package mirror cannot use up its 30 minutes,
+and a Playwright upgrade moves the image with it.
 The dependencies install on the runner as in every other check, and only the tests run in the container, as the runner's own user with its home, Node and network.
 A pull of the image that takes seven minutes ends and starts once more, and the check then fails saying the browsers did not arrive.
 With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).

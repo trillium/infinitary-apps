@@ -321,7 +321,13 @@ A `device_update` event may carry `copy` and `run`, a computer's `otherVersion` 
 ### Calls
 
 A call's pushes (`inf:call:live`) go only to the window or phone that started it (`docs/live-voice.md`, "A call").
-A listener whose connection lists `call-turns` also hears `turn`, each exchange of the call whole each time it changes, and an optional `reply` on each `audio` push, the reply the turn holding the voice's words names (`callTurnSchema`, `src/shared/liveVoice.ts`; `docs/live-voice.md`, "Turns").
+A listener whose connection lists `call-turns` also hears `turn`,
+each exchange of the call whole each time it changes,
+and an optional `reply` on each `audio` push,
+the reply the turn holding the voice's words names (`callTurnSchema`,
+`src/shared/liveVoice.ts`;
+`docs/live-voice.md`,
+"Turns").
 One that does not list it hears exactly the kinds and fields it heard before, `words` included, since its strict reader drops a push with a kind or field it does not know.
 A spoken message's `user_turn` event, its last round and its conversation round carry an optional `callTurn`, the key of the turn it was spoken in, which an older side ignores.
 
@@ -390,7 +396,12 @@ The push goes to a view as a `live` frame, outside the numbering, and to a phone
 A fresh reading can include `disks` with a name, free bytes and total bytes per observed startup or working-copy disk; a missing list or disk is unknown.
 The published startup entry also carries `startup: true` and a name in the home’s language.
 Viewers use the marker to translate that name locally, leaving other disk names unchanged.
-The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure, known disks and each computer's line of declared runs (`load`), never the raw memory counts.
+The published reading keeps every raw count,
+and a panel is handed installed memory,
+the memory-used figure,
+Mac pressure,
+known disks and each computer's line of declared runs (`load`),
+never the raw memory counts.
 
 ### Files
 

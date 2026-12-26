@@ -369,6 +369,7 @@ describe("the Duo and iPad passes of a branch request", () => {
       "sample",
       "settings-pages",
       "talk-compose",
+      "talk-tasks",
     ]);
     expect(plan.duoParts).toEqual(["fold"]);
   });

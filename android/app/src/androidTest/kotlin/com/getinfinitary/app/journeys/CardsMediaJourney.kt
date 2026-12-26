@@ -227,33 +227,33 @@ class CardsMediaJourney : Journey() {
         assertFalse("Nothing reads before the press\n${dump()}", exists(reading()))
         val speaker = cardSpeaker()
         assertEquals(READ_ALOUD, speaker.contentDescription)
-        speaker.click()
+        speaker.tapWhenStill()
         val count = reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         assertTrue("The strip starts at the title: ${count.text}", count.text.startsWith("Line 1 of "))
         speakerReads(STOP_READING, "The speaker now stops the reading")
         assertTrue("A reading takes the sound from the clip that was playing\n${dump()}", waitForGone(soundStrip()))
         // Pause at once, so the checks below drive a reading that holds still.
-        readingControl("card-reading-toggle").click()
+        readingControl("card-reading-toggle").tapWhenStill()
         readingToggleReads(PLAY, "Pause holds the reading")
         // Step on to a later line first, so the jump below has somewhere to come back from whatever line the pause caught.
-        readingControl("card-reading-forward").click()
-        readingControl("card-reading-forward").click()
+        readingControl("card-reading-forward").tapWhenStill()
+        readingControl("card-reading-forward").tapWhenStill()
         val stepped = readingCount()
         assertFalse("Two lines forward leave the first two: $stepped", stepped.startsWith("Line 1 of ") || stepped.startsWith("Line 2 of "))
         // A tap on the body's own first line, the reading's second after the title, jumps the reading there.
-        reveal("the body's first line", By.text(BODY_FIRST_LINE)).click()
+        reveal("the body's first line", By.text(BODY_FIRST_LINE)).tapWhenStill()
         eventually("A tap on a body line jumps the reading to it") { readingCount().startsWith("Line 2 of ") }
         readingToggleReads(PLAY, "A jump keeps a paused reading paused")
         val held = readingCount()
-        readingControl("card-reading-forward").click()
+        readingControl("card-reading-forward").tapWhenStill()
         eventually("A line forward moves the paused reading") { readingCount() != held }
-        readingControl("card-reading-back").click()
+        readingControl("card-reading-back").tapWhenStill()
         eventually("A line back moves it again") { readingCount() == held }
         assertEquals("Speed 1\u00D7", readingControl("card-reading-speed").contentDescription)
-        readingControl("card-reading-speed").click()
+        readingControl("card-reading-speed").tapWhenStill()
         eventually("The speed button steps the speed") { readingControl("card-reading-speed").contentDescription == "Speed 1.25\u00D7" }
         // Play goes on, and the stand-in clock ends the line so the reading moves on by itself.
-        readingControl("card-reading-toggle").click()
+        readingControl("card-reading-toggle").tapWhenStill()
         readingToggleReads(PAUSE, "Play goes on")
         eventually("The speech clock ends the line and the reading moves on by itself", READ_START_MS) { readingCount().startsWith("Line 3 of ") }
         picture("card-reading")
@@ -264,14 +264,14 @@ class CardsMediaJourney : Journey() {
         reveal("the reading strip after coming back", reading())
         readingToggleReads(PLAY, "Leaving the app paused the reading")
         // A sound clip takes the sound back and stops the reading.
-        reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN)).click()
+        reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN)).tapWhenStill()
         reveal("the sound strip's toggle", soundToggle(), timeout = PLAYER_MS)
         assertTrue("A clip stops the reading\n${dump()}", waitForGone(reading()))
         speakerReads(READ_ALOUD, "A clip stops the reading")
         // Stop ends a reading and leaves the card as it was.
-        cardSpeaker().click()
+        cardSpeaker().tapWhenStill()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
-        readingControl("card-reading-stop").click()
+        readingControl("card-reading-stop").tapWhenStill()
         assertTrue("Stop ends the reading\n${dump()}", waitForGone(reading()))
         speakerReads(READ_ALOUD, "The speaker reads Read aloud again")
         // Ctrl+Alt+S starts a reading of the shown card and, pressed again, stops it.
@@ -282,7 +282,7 @@ class CardsMediaJourney : Journey() {
         speakerReads(READ_ALOUD, "Ctrl+Alt+S pressed again stops it")
         // Read cards aloud turned off, as Settings' switch does (PhoneSettingsScreensTest presses it), stops a reading
         // and takes the speaker away; on again brings the speaker back.
-        cardSpeaker().click()
+        cardSpeaker().tapWhenStill()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         instrumentation.runOnMainSync { CardReader.enable(false) }
         assertTrue("Turning Read cards aloud off stops the reading\n${dump()}", waitForGone(reading()))
@@ -329,14 +329,14 @@ class CardsMediaJourney : Journey() {
      * message box's reply from its own, each ended by Stop, with the card still turned over.
      */
     private fun readFromTheThread() {
-        reveal("a thread message's speaker", By.res("read-aloud-message")).click()
+        reveal("a thread message's speaker", By.res("read-aloud-message")).tapWhenStill()
         // The back's strip sits in its foot, under the thread's own scroll that `reveal` looks in, and stays on screen.
         requireVisible(reading(), "the thread message's reading strip", timeout = READ_START_MS)
-        requireVisible(By.res("card-reading-stop"), "the thread message strip's Stop").click()
+        requireVisible(By.res("card-reading-stop"), "the thread message strip's Stop").tapWhenStill()
         assertTrue("Stop ends a message's reading\n${dump()}", waitForGone(reading()))
-        requireVisible(By.res("read-aloud-reply"), "the message box reply's speaker").click()
+        requireVisible(By.res("read-aloud-reply"), "the message box reply's speaker").tapWhenStill()
         requireVisible(reading(), "the reply's reading strip", timeout = READ_START_MS)
-        requireVisible(By.res("card-reading-stop"), "the reply strip's Stop").click()
+        requireVisible(By.res("card-reading-stop"), "the reply strip's Stop").tapWhenStill()
         assertTrue("Stop ends the reply's reading\n${dump()}", waitForGone(reading()))
         requireVisible(By.res("card-back"), "The card stays turned over")
     }
@@ -402,7 +402,7 @@ class CardsMediaJourney : Journey() {
         home("hold-card-action")
         requireVisible(chartColumn, "the chart card on the stage")
         // A reading stops with the card's answer.
-        cardSpeaker().click()
+        cardSpeaker().tapWhenStill()
         reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         reveal("the body's choice", By.text(BODY_CHOICE)).tapWhenStill()
         home("card-action-held")

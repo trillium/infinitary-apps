@@ -5,6 +5,7 @@ import {
   type CaptureConstraints,
   type CaptureKind,
 } from "@shared/plugins/capture";
+import { randomId } from "@shared/randomId";
 
 type Numbers = { exact?: number; ideal?: number; min?: number; max?: number };
 
@@ -62,7 +63,7 @@ export class CaptureIds {
     if (id === undefined || OPEN_IDS.has(id)) return id ?? "";
     let given = this.given.get(id);
     if (!given) {
-      given = crypto.randomUUID().replaceAll("-", "");
+      given = randomId().replaceAll("-", "");
       this.given.set(id, given);
       this.real.set(given, id);
     }

@@ -46,7 +46,7 @@ main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.reposit
 
 The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
 
-`test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch.
+`test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch. The workflow is also disabled in the fork's Actions settings, and the `if` keeps it quiet if someone re-enables it.
 
 ## Why
 
@@ -187,7 +187,7 @@ Keep the start count's removal in `removeAll` (tests/helpers/scratchDirs.ts) thr
 
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
 
-Keep the `if` on test-times.yml's `refresh` job through a conflict there: without it, the daily run fails on the fork every day.
+Keep the `if` on test-times.yml's `refresh` job through a conflict there: without it, a re-enabled workflow fails on the fork every day (the workflow is also disabled in the fork's Actions settings).
 
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 

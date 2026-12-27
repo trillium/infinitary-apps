@@ -60,11 +60,13 @@ export type UsageNowInput = {
 
 /** The newest ledger row matching a condition, with its task's key and computer. */
 // i18n-exempt: SQL, never shown to a person
-const newestCall = (tasks: string, where: string) =>
-  `SELECT u.at, u.provider, u.model, u.task_id, t.key AS key, t.device_id AS device_id
-   FROM usage_events u LEFT JOIN ${tasks} t ON t.id = u.task_id
+const newestCall = (where: string) =>
+  `SELECT u.at, u.provider, u.model, u.task_id FROM usage_events u
    WHERE ${where}
    ORDER BY u.at DESC, u.id DESC LIMIT 1`;
+/** A task's key and computer, by id; a join through the task view made the read walk every task for each account. */
+// i18n-exempt: SQL, never shown to a person
+const taskOf = (tasks: string) => `SELECT key, device_id FROM ${tasks} WHERE id = ?`;
 // i18n-exempt: SQL, never shown to a person
 const NO_ACCOUNT_WHERE = "u.account_id IS NULL AND u.provider = ?";
 // i18n-exempt: SQL, never shown to a person
@@ -111,8 +113,15 @@ type Entry = {
 export function readUsageNow(input: UsageNowInput): UsageNow {
   const { db, now } = input;
   const tasks = taskReadTable(db as AppDatabase);
-  const newestFor = db.prepare(newestCall(tasks, "u.account_id = ?"));
-  const lastOf = (id: string): Last | undefined => newestFor.get(id) as Last | undefined;
+  const newestFor = db.prepare(newestCall("u.account_id = ?"));
+  const taskRow = db.prepare(taskOf(tasks));
+  const withTask = (row: LedgerRow | undefined): Last | undefined => {
+    if (!row) return undefined;
+    const task = taskRow.get(row.task_id) as { key: string; device_id: string | null } | undefined;
+    return { ...row, key: task?.key ?? null, device_id: task?.device_id ?? null };
+  };
+  const lastOf = (id: string): Last | undefined =>
+    withTask(newestFor.get(id) as LedgerRow | undefined);
 
   const knownById = new Map(input.known.map((account) => [account.id, account]));
   const entries: Entry[] = [];
@@ -148,7 +157,9 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
   }
   const unnamed = db.prepare(UNNAMED_PROVIDERS).all(now - RECENT_MS) as { provider: string }[];
   for (const { provider } of unnamed) {
-    const last = db.prepare(newestCall(tasks, NO_ACCOUNT_WHERE)).get(provider) as Last | undefined;
+    const last = withTask(
+      db.prepare(newestCall(NO_ACCOUNT_WHERE)).get(provider) as LedgerRow | undefined,
+    );
     if (last) add({ provider, ids: [], name: noAccountName(provider), last });
   }
 

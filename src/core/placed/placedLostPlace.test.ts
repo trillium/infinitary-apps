@@ -154,13 +154,12 @@ describe("a home that lost its place in a task's events (INF-18772)", () => {
       { tools: [{ name: "bash", args: { command: suite, background: true } }] },
       reports("Made the header blue."),
       { text: "Reported." },
-      { text: "I pick the suite up when it ends." },
       { text: "The suite passed." },
       { text: "Made the border blue." },
     ]);
     await firstTurn(at);
     const before = readFileSync(placeFile(at), "utf8");
-    await turn(at, "Make the header blue.", "I pick the suite up when it ends.");
+    await turn(at, "Make the header blue.", "Made the header blue.");
     const { kept } = await savedPlaceAtHome(at.home(), at.deviceId, TASK);
     await expect.poll(() => there(at).kept).toBe(kept);
     await at.restartHome(async () => {

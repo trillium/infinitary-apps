@@ -128,6 +128,7 @@ test("a message sent as a turn closes shows the first mate working until it is a
 
   // A later message joins that turn, and a card may name both.
   await say(page, FM_SEAT_STEER_WORD);
+  await leaveConversation(page);
   await expect
     .poll(() => claudeQueued(homeDir, FM_SEAT_STEER_WORD), { timeout: 30_000 })
     .toBe(true);
@@ -153,12 +154,14 @@ test("a message the client never took is handed over again and answered", async 
   const { page, mockProvider, homeDir, client } = seat;
   await closingTurn(seat, "exit");
   await say(page, `how is everyone doing? ${FM_SEAT_HOLD_MARKER}`);
+  await leaveConversation(page);
   await expect.poll(() => mockProvider.heldFirstmate(), { timeout: 45_000 }).toBe(1);
   expect(times(client, FM_SEAT_HOLD_MARKER)).toBe(2);
   await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
 
   // The mock provider answers a held step's turn once another message joins it.
   await say(page, FM_SEAT_STEER_WORD);
+  await leaveConversation(page);
   await expect
     .poll(() => claudeQueued(homeDir, FM_SEAT_STEER_WORD), { timeout: 30_000 })
     .toBe(true);

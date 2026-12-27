@@ -83,7 +83,7 @@ export const LASTING_KEYS: Readonly<Record<string, Keeps>> = {
   effect: "interrupted",
   filesAt: "steered",
   through: "steered",
-  onWords: "operation",
+  onWords: "status",
   inboxId: "steered",
   outcome: "steered",
   prompts: "steered",

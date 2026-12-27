@@ -1,5 +1,4 @@
 import { cutText } from "@shared/textCut";
-import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import { INTEGRATIONS_COMMAND } from "../integrations";
 import { APPROVAL_REASON_WORDS } from "../prompts/approvalReason";

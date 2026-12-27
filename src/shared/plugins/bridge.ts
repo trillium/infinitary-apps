@@ -427,6 +427,13 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
   }),
   z.object({ fm: fmMarker, type: z.literal("selection-cleared"), document: z.string() }),
   z.object({ fm: fmMarker, type: z.literal("pointer-down"), document: z.string() }),
+  /** Where the part being read starts after the columns turned on or off (`FRAME_MAGAZINE_SCRIPT`). */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("magazine-place"),
+    document: z.string(),
+    top: z.number().finite().nonnegative().max(1_000_000),
+  }),
   z.object({
     fm: fmMarker,
     type: z.literal("revealed"),

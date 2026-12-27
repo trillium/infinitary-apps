@@ -77,6 +77,7 @@ import {
 } from "./knowledgeLinks";
 import { MAGAZINE_COLUMNS_STYLE } from "./magazineColumns";
 import { useMagazineColumns } from "./magazineColumnsHost";
+import { COLUMNS_MARK, keepMagazinePlace } from "./magazineReadingAnchor";
 import {
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,
@@ -502,6 +503,7 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
   return (
     <div
       ref={wrapperRef}
+      {...(magazine && props.maximized && !isPreviewBody(props.body) ? { [COLUMNS_MARK]: "" } : {})}
       style={
         props.expanded
           ? { height: "100%" }
@@ -663,6 +665,7 @@ function cardFrameSpec(
     onLiveChange: interaction,
     addresses: true,
     onResize: (reported) => setHeight(cardBodyHeight(reported, props.floor)),
+    onMagazinePlace: (top) => keepMagazinePlace(frameRef.current, top),
     // A drawing counts at the frame's own width, once the frame is back at
     // it (./drawnAtWidth).
     onDrawn: (_height, width, held) => {

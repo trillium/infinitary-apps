@@ -103,6 +103,8 @@ export type FrameMountSpec = {
   onSelectionCleared?: () => void;
   /** The captain pressed inside the frame's annotated document. */
   onPointerDown?: () => void;
+  /** Where the part being read now starts in the page, after its columns turned on or off. */
+  onMagazinePlace?: (top: number) => void;
   revision?: { offerId: string; starts: readonly number[] };
   /** Read-catalog names the plugin declared (its manifest's capabilities.reads). */
   reads: readonly string[];
@@ -445,7 +447,7 @@ function widthMessage(
     type: "width",
     width,
     ...(maximized ? { maximized } : {}),
-    ...(maximized && magazine?.columns ? { columns: true, page: magazine.page } : {}),
+    ...(magazine?.columns ? { columns: true, page: magazine.page } : {}),
   };
 }
 
@@ -861,6 +863,9 @@ export class FrameController {
         return;
       case "pointer-down":
         this.spec.onPointerDown?.();
+        return;
+      case "magazine-place":
+        this.spec.onMagazinePlace?.(message.top);
         return;
       case "revealed": {
         const pending = this.revealing;

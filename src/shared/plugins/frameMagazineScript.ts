@@ -15,9 +15,21 @@
  * so it is the same however often it runs: on the width message, a changed
  * page, a folded section opening or closing, a picture loading and any resize
  * of the document.
+ *
+ * The reading place across a change of layout: while the switch is on, an
+ * observer tracks which flow parts are in view. When the columns turn on or off
+ * the first part in view is remembered, and for a moment after each relayout the
+ * bridge posts where it now starts (`magazine-place`), for the host to scroll it
+ * back into view: a fraction of the height is no place once columns and cuts move text.
  */
 export const FRAME_MAGAZINE_SCRIPT = `
-  var magazine = { on: false, page: 0, queued: false };
+  var magazine = { on: false, page: 0, queued: false, watching: false, part: null, until: 0 };
+  var magazineSeen = new Set();
+  var magazineWatcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) magazineSeen.add(entry.target); else magazineSeen.delete(entry.target);
+    });
+  });
   function magazineFlow(parent, into) {
     for (var node = parent.firstElementChild; node; node = node.nextElementSibling) {
       if (node.localName === "script" || node.localName === "style" || node.hasAttribute("data-inf-bars") || node.hasAttribute("data-inf-bar")) continue;
@@ -33,8 +45,16 @@ export const FRAME_MAGAZINE_SCRIPT = `
     for (var i = 0; i < rects.length; i++) height += rects[i].height;
     return height + (parseFloat(style.marginTop) || 0) + (parseFloat(style.marginBottom) || 0);
   }
+  // After the layout changes, tells the host where the part being read now starts, so it can keep it in view.
+  function magazinePlace() {
+    if (magazine.part && Date.now() < magazine.until) post({ type: "magazine-place", top: Math.max(0, magazine.part.getBoundingClientRect().top) });
+  }
   function magazineBands() {
     magazine.queued = false;
+    magazineCut();
+    magazinePlace();
+  }
+  function magazineCut() {
     var root = document.documentElement;
     var old = document.querySelectorAll("[data-inf-band-break]");
     for (var i = 0; i < old.length; i++) old[i].remove();
@@ -73,6 +93,16 @@ export const FRAME_MAGAZINE_SCRIPT = `
   function magazineWidth(data) {
     var on = data.columns === true && (data.maximized === "reading");
     var page = on ? Math.max(0, Math.round(Number(data.page) || 0)) : 0;
+    // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
+    if (data.columns === true && document.body) {
+      magazine.watching = true;
+      magazineFlow(document.body, []).forEach(function (node) { magazineWatcher.observe(node); });
+    }
+    if (on !== magazine.on && magazine.watching && document.body) {
+      // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
+      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineFlow(document.body, []).filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      magazine.until = Date.now() + 1500;
+    }
     if (on) document.documentElement.setAttribute("data-inf-columns", "");
     else document.documentElement.removeAttribute("data-inf-columns");
     magazine.on = on;

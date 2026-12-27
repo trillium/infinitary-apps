@@ -10,11 +10,12 @@ const readingScroller = (from: HTMLElement): HTMLElement | null =>
   from.closest<HTMLElement>("[data-card-body]");
 
 /**
- * What the frame is told with its width while a card is maximized: whether the
- * Two columns on wide cards switch is on, and the height of the area the body
- * is read in, which the frame's bridge cuts a tall band of columns to
- * (`FRAME_MAGAZINE_SCRIPT`). The height is the card body's own, or the
- * window's where the body sits in none, and follows both.
+ * What the frame is told with its width: whether the Two columns on wide cards
+ * switch is on, always, so the bridge can follow the reading place before the
+ * card is maximized, and the height of the area the body is read in, which the
+ * bridge cuts a tall band of columns to (`FRAME_MAGAZINE_SCRIPT`). The height
+ * is the card body's own, or the window's where the body sits in none, and
+ * follows both while the card is maximized.
  */
 export function useMagazineColumns(
   wrapper: RefObject<HTMLElement | null>,
@@ -22,10 +23,10 @@ export function useMagazineColumns(
 ): FrameMagazine | undefined {
   const columns = useShellStore((s) => s.magazineColumns);
   const [page, setPage] = useState(() => window.innerHeight);
-  const on = columns && maximized === true;
+  const reading = columns && maximized === true;
   useEffect(() => {
     const box = wrapper.current;
-    if (!on || !box) return;
+    if (!reading || !box) return;
     const scroller = readingScroller(box);
     const read = () => setPage(Math.round(scroller?.clientHeight || window.innerHeight));
     read();
@@ -36,6 +37,6 @@ export function useMagazineColumns(
       watch.disconnect();
       window.removeEventListener("resize", read);
     };
-  }, [on, wrapper]);
-  return on ? { columns: true, page } : undefined;
+  }, [reading, wrapper]);
+  return columns ? { columns: true, page } : undefined;
 }

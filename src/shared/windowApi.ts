@@ -276,6 +276,7 @@ import type {
   UsageConnectionSaved,
   UsageConnectionView,
 } from "./usageConnection";
+import type { ConnectorUsage } from "./usageNow";
 import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
@@ -1685,6 +1686,8 @@ export type FirstmateApi = {
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    connectorUsage: () => Promise<ConnectorUsage>;
+    setConnectorUsage: (on: boolean) => Promise<ConnectorUsage>;
     connectorBatch: () => Promise<ConnectorBatch>;
     setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */

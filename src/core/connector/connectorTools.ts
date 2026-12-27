@@ -24,6 +24,7 @@ import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";
 import { cutText } from "@shared/textCut";
+import { USAGE_SWITCH_OFF } from "@shared/usageNow";
 import {
   WINDOW_PRESS_COMMANDS,
   WINDOW_SIZE_COMMANDS,
@@ -74,6 +75,7 @@ import {
 import type { ChatItem, ChatTag, ConnectorStore } from "./store";
 import { type TalkHints, talkAndWait } from "./talkTool";
 import { ToolConflict, ToolRefused } from "./toolRefusals";
+import { usageTool } from "./usageTool";
 import { askedOf, type GivenAnswer, windowAnswers } from "./windowAnswers";
 import { type ConnectorWindow, ZOOM_WORDS, zoomTool } from "./zoomTool";
 
@@ -216,7 +218,7 @@ type Tool = {
    */
   offered?: (allowed: Allowed) => z.ZodType;
   run: (input: never, caller: Caller) => Promise<unknown>;
-  switch?: "batch";
+  switch?: "batch" | "usage";
 } & (
   | { ability: ConnectorAbility }
   /** Served on a consent in place of an ability, since what it does is that consent's alone. */
@@ -981,6 +983,7 @@ export class ConnectorTools {
           this.readOne(input, caller.service),
       }),
       t(readCardsTool(this.batchDeps)),
+      t(usageTool(this.host)),
       t({
         name: "card_media",
         ability: "read",
@@ -1543,6 +1546,7 @@ export class ConnectorTools {
   }
 
   offered(tool: Tool): boolean {
+    if (tool.switch === "usage") return this.store.usageOn();
     return tool.switch !== "batch" || this.store.batchOn();
   }
 
@@ -1564,7 +1568,9 @@ export class ConnectorTools {
     if (found.paused) throw new ToolRefused(`${service} is paused in Settings, Integrations`);
     if (!this.offered(tool))
       throw new ToolRefused(
-        `${name} is switched off in Settings, Integrations, Connected services; use card and done, one card at a time, instead`,
+        tool.switch === "usage"
+          ? USAGE_SWITCH_OFF
+          : `${name} is switched off in Settings, Integrations, Connected services; use card and done, one card at a time, instead`,
       );
     if (!served(tool, found))
       throw new ToolRefused(

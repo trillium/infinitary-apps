@@ -646,6 +646,8 @@ describe("ipc contract", () => {
       "inf:connector:batch:get",
       "inf:connector:batch:set",
       "inf:connector:pause",
+      "inf:connector:usage:get",
+      "inf:connector:usage:set",
       "inf:connector:remove",
       "inf:connector:zoom:get",
       "inf:connector:zoom:set",
@@ -945,6 +947,7 @@ describe("ipc contract", () => {
       "inf:tasks:search",
       // A view's export reads the first mate's interaction trail (docs/interaction-trail.md).
       "inf:trail:records",
+      "inf:usage:now",
       "inf:usage:reporting",
       "inf:usage:summary",
       "inf:usage:task-costs",

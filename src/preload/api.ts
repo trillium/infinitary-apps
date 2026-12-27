@@ -1232,6 +1232,8 @@ export function createApi(
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorUsage: () => invoke("inf:connector:usage:get"),
+      setConnectorUsage: (on) => invoke("inf:connector:usage:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>

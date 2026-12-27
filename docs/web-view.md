@@ -86,6 +86,10 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
   Every other device, and every keyed hello, keeps the token as above.
   The Settings switch "Open with no link from your own devices" must be on for the check to run: off, every keyless hello is closed with 4401 whatever the check would answer (`keylessPeerFor`), and the switch is read at each ask, so it reaches a running page at once.
+- **Usage on the tailnet.**
+  `GET /usage.json` answers the crew and account use read (`docs/usage-now.md`) as JSON to a device the same keyless owner check admits: a tailnet peer, never loopback, signed in as the same user with no tags, while "Open with no link from your own devices" is on (`keylessPeerFor`).
+  A request that carries an `Origin`, any other peer, or a read refused because Settings, Integrations, Serve crew and account use is off, answers 403.
+  It serves one read-only document and nothing else, so no page can ask it and no token is involved.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.

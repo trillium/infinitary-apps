@@ -201,6 +201,11 @@ export type WebViewOptions = {
    * Without it, no keyless page is let in.
    */
   keylessPeer?: (address: string) => Promise<boolean>;
+  /**
+   * The crew and account use read `GET /usage.json` answers (docs/usage-now.md);
+   * it throws while its Settings switch is off. Without it the route is not served.
+   */
+  usage?: () => Promise<unknown>;
   log?: (line: string) => void;
 };
 
@@ -242,6 +247,9 @@ export type WebViewRunPage = {
   isDestroyed(): boolean;
   send(channel: string, payload: unknown): void;
 };
+
+/** Where the crew and account use read is served (docs/usage-now.md). */
+export const USAGE_JSON_PATH = "/usage.json";
 
 /** The setting word that listens on every Tailscale address this Mac has. */
 export const WEB_VIEW_TAILNET_WORD = "tailnet";
@@ -561,6 +569,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       response.writeHead(204, { "cache-control": "max-age=86400" });
       return void response.end();
     }
+    if (pathname === USAGE_JSON_PATH && options.usage)
+      return void (await serveUsage(options.usage, request, response, plain));
     if (pathname === WEB_VIEW_LOGS_PATH) return void (await readLogs(request, response, plain));
     if (options.logPage && isLogPath(pathname))
       return void (await serveLogPage(options.logPage, pathname, request, response, plain));
@@ -630,6 +640,42 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   function originIsOurs(request: IncomingMessage): boolean {
     const origin = request.headers.origin;
     return origin === undefined || origin === `http://${request.headers.host}`;
+  }
+
+  /**
+   * The crew and account use read, to the captain's own untagged tailnet
+   * devices alone, with no key: the keyless hello's own check (`keylessPeer`,
+   * which also reads the Open with no link switch). Loopback, any other peer
+   * and any request carrying an Origin are refused, so no page can ask it.
+   */
+  async function serveUsage(
+    read: () => Promise<unknown>,
+    request: IncomingMessage,
+    response: import("node:http").ServerResponse,
+    plain: (code: number, body: string) => void,
+  ) {
+    if (
+      request.headers.origin !== undefined ||
+      !(await keylessAdmitted(
+        request.socket.remoteAddress ?? "",
+        (address) => options.keylessPeer?.(address) ?? Promise.resolve(false),
+      ))
+    )
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
+      return plain(403, "Only your own devices on the tailnet read this, with no page asking.");
+    let body: string;
+    try {
+      body = `${JSON.stringify(await read(), null, 2)}\n`;
+    } catch (error) {
+      return plain(403, error instanceof Error ? error.message : "Not served.");
+    }
+    response.writeHead(200, {
+      // i18n-exempt: a content type, not shown
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+    });
+    response.end(request.method === "HEAD" ? undefined : body);
   }
 
   function isLogPath(pathname: string): boolean {

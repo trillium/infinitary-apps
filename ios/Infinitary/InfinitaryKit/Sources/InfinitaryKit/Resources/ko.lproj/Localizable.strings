@@ -5529,6 +5529,8 @@
 "settingsConnectorRemove" = "제거";
 "settingsConnectorResume" = "다시 시작";
 "settingsConnectorTitle" = "연결된 서비스";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "카드에서 답을 기다리는 중";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";

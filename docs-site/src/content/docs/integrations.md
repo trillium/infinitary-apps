@@ -443,6 +443,9 @@ It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step l
 An iPhone or iPad keeps its own Text Size, so no program zooms it.
 A program allowed to read your cards can read up to 50 of them in one request, and a program allowed to answer can press Got it or Done on up to 50 notes in one request, so it needs no request for each card.
 **Let programs read and finish many cards at once**, in **Connected services**, stops both; it is on until you turn it off.
+A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.
+The `infinitary-axi usage` command prints the same, and a device signed in to Tailscale as you can open `usage.json` on your computer's tailnet address with no link.
+**Serve crew and account use**, in **Connected services**, stops all three; it is on until you turn it off.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to see your screens and read your cards can also take a picture of one window as it looks right now, on this computer or on a Mac that controls your first mate from elsewhere.
 The program looks at the picture itself, or sends it with its words to your first mate or to a task's crewmate.

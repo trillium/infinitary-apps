@@ -6595,6 +6595,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "side-by-side-views": true,
     "magazine-columns": true,
     "new-opens-cards": true,
+    "chat-beside": true,
     "choice-leaves-at-once": true,
     "card-back": true,
     "read-cards-aloud": true,
@@ -110667,6 +110668,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Card size`;
   }
+  function panelChangeChatBeside() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáţ ƀéšîðé ŵîðé çáŕðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Chat beside wide cards‬`;
+    }
+    return `Chat beside wide cards`;
+  }
   function panelChangeChoiceLeavesAtOnce() {
     switch (currentLanguage()) {
       case "ar":
@@ -146898,6 +146908,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Wide‬`;
     }
     return `Wide`;
+  }
+  function settingsAppearanceChatBeside() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáţ ƀéšîðé ŵîðé çáŕðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Chat beside wide cards‬`;
+    }
+    return `Chat beside wide cards`;
+  }
+  function settingsAppearanceChatBesideDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å ɱáẋîɱîžéð çáŕð ţĥáţ ţáķéš ŕéþļîéš öþéñš îţš çĥáţ çöļûɱñ ƀéšîðé îţ ƀéƒöŕé áñý ɱéššáĝé, ŵîţĥ ţĥé ŕéþļý ƒîéļð áñð ţĥé çáŕð’š ƀûţţöñš îñ îţ, ŵĥîļé ţĥé çáŕð ķééþš áţ ļéášţ 800 þẋ ƀéšîðé ţĥé çĥáţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.‬`;
+    }
+    return `A maximized card that takes replies opens its chat column beside it before any message, with the reply field and the card’s buttons in it, while the card keeps at least 800 px beside the chat.`;
   }
   function settingsAppearanceChoiceLeavesAtOnce() {
     switch (currentLanguage()) {
@@ -286649,6 +286677,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeBuildContents,
     panelChangeCardBack,
     panelChangeCardSize,
+    panelChangeChatBeside,
     panelChangeChoiceLeavesAtOnce,
     panelChangeComputerLinks,
     panelChangeCopyStop,
@@ -287630,6 +287659,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardSizeDescription,
     settingsAppearanceCardUsual,
     settingsAppearanceCardWide,
+    settingsAppearanceChatBeside,
+    settingsAppearanceChatBesideDescription,
     settingsAppearanceChoiceLeavesAtOnce,
     settingsAppearanceChoiceLeavesAtOnceDescription,
     settingsAppearanceComputerLinks,
@@ -294604,6 +294635,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeBuildContents": [],
     "panelChangeCardBack": [],
     "panelChangeCardSize": [],
+    "panelChangeChatBeside": [],
     "panelChangeChoiceLeavesAtOnce": [],
     "panelChangeComputerLinks": [],
     "panelChangeCopyStop": [],
@@ -295585,6 +295617,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardSizeDescription": [],
     "settingsAppearanceCardUsual": [],
     "settingsAppearanceCardWide": [],
+    "settingsAppearanceChatBeside": [],
+    "settingsAppearanceChatBesideDescription": [],
     "settingsAppearanceChoiceLeavesAtOnce": [],
     "settingsAppearanceChoiceLeavesAtOnceDescription": [],
     "settingsAppearanceComputerLinks": [],

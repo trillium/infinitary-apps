@@ -140,8 +140,9 @@ describe("a maximized card's thread before any message", () => {
   });
 
   it("leaves a card with messages as it was and the switch off as it was", () => {
-    expect(view(1400, { threads: { "card-costs": [REPLY] }, closedThreadIds: ["card-costs"] }))
-      .toMatchObject({ threadOpen: false, collapsed: true });
+    expect(
+      view(1400, { threads: { "card-costs": [REPLY] }, closedThreadIds: ["card-costs"] }),
+    ).toMatchObject({ threadOpen: false, collapsed: true });
     expect(view(1400, { chatBesideWideCards: false })).toMatchObject({ threadOpen: false });
   });
 

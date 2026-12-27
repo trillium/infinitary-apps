@@ -15,7 +15,7 @@ A panel showing where work waits needs each computer's line, and the projection 
 
 ## For the merge
 
-The fork's lines in upstream's files are one import and one `load: panelComputerLoad(computer.load)` line in `panelComputerResources` (`src/shared/resources.ts`), the optional types in `src/shared/personal/contracts.ts`, and a few sentences in docs and the personal-panel skill. The projection lives in `src/shared/panelLoad.ts`.
+The fork's lines in upstream's files are two imports (the `PanelComputerResourcesWithLoad` type and the load orders in `src/shared/resources.ts`), one `load: panelComputerLoad(computer.load)` line in `panelComputerResources` (`src/shared/resources.ts`), the optional types in `src/shared/personal/contracts.ts` beside upstream's `computerContracts` split, and a few sentences in docs and the personal-panel skill. The projection lives in `src/shared/panelLoad.ts`.
 
 ## Where it lives
 

@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode did not confirm the free model, so Infinitary sent it no work.";
 "accountsOpenScreenSharing" = "Otwórz Udostępnianie ekranu";
 "accountsPanelPlace" = "Konto %1$@";
-"accountsPrivacyOn" = "macOS czeka na odpowiedź na komputerze %1$@. Zezwól tam na dostęp do danych innych aplikacji albo zatrzymaj to polecenie.";
-"accountsPrivacyStopped" = "Polecenie zatrzymano bez zezwalania na dostęp do danych innych aplikacji.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go nie znalazło aktywnego planu Go dla tego klucza.";
 "accountsSavedResetBusy" = "Infinitary już wykorzystuje zapisany reset na koncie %1$@. Poczekaj, aż skończy.";
 "accountsSavedResetCodexStopped" = "Codex przestał odpowiadać, zanim cokolwiek wykorzystał, więc nie wykorzystano żadnego zapisanego resetu. Spróbuj ponownie.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Projekt %3$@ · znów wymaga kontroli pull requestów: kontrola %2$@ uruchomiła się na zmianie %1$@.";
 "feedNoChecksRecorded" = "Projekt %1$@ · nie uruchamia kontroli pull requestów, co ustalił członek załogi zadania %2$@. Jego zmiany są scalane bez czekania na kontrole.";
 "feedNoted" = "Odnotowano: %1$@";
-"feedNotedMergeEndedChanged" = "Odnotowano: %1$@ już nie obowiązuje: %2$@. Decydujesz na nowej karcie scalenia tej zmiany.";
-"feedNotedMergeEndedChangedDirections" = "Odnotowano: %1$@ już nie obowiązuje: %2$@. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.";
-"feedNotedMergeEndedChangedSelf" = "Odnotowano: %1$@ już nie obowiązuje: %2$@. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.";
-"feedNotedMergeKeptEndedApp" = "Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację przestało obowiązywać: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Odnotowano: Twoje zachowane zatwierdzenie scalenia przestało obowiązywać: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną przestało obowiązywać: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Odnotowano: Zachowane zatwierdzenia scalenia %1$@ również przestały obowiązywać: %2$@.";
 "feedPersonalized" = "Pierwszy oficer · spersonalizowano: %1$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "coś poszło nie tak – twój pierwszy oficer już wie";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "Uruchomić zadanie %1$@ teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.";
 "nowPanelBoardAskStartAgain" = "Uruchomić zadanie %1$@ ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.";
 "nowPanelBoardAskedAt" = "Poprosiłeś · %1$@";
-"nowPanelBoardAsksHint" = "Strzałki przesuwają · %1$@ otwiera";
 "nowPanelBoardBroughtCard" = "Wysunięto na pierwszy plan jego kartę scalenia. Scala tylko przycisk na samej karcie.";
 "nowPanelBoardCancel" = "Anuluj";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Znajdź na tablicy zadań";
 "nowPanelBoardFindPlaceholder" = "Znajdź zadanie";
-"nowPanelBoardHint" = "Strzałki przesuwają · %1$@ otwiera · %2$@ menu";
 "nowPanelBoardKeyList" = "%1$@ i %2$@";
 "nowPanelBoardLabel" = "Tablica zadań";
 "nowPanelBoardLandedAsks" = "Kafelek trafił na miejsce i pyta raz. „Anuluj” cofa go z powrotem.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Gotowe · 7 dni";
 "nowPanelBoardViews" = "Widoki tablicy zadań";
 "nowPanelBoardWaitRecorded" = "Oczekiwanie zapisano %1$@";
-"nowPanelBoardWaitingNote" = "Karty czekające na ciebie";
 "nowPanelCloseSearch" = "Zamknij wyszukiwanie";
 "nowPanelFilterLabel" = "Filtruj zadania";
 "nowPanelFilterPlaceholder" = "klucz lub tytuł";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Jego folder zmienił się w wersji %1$@, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja jest pokazywana, dopóki nie zastosujesz tej zmiany.";
 "settingsPanelsProjects" = "Projekty";
 "settingsPanelsProjectsLegend" = "Pokazuj panel %1$@ w";
-"settingsPanelsProjectsOf" = "Projekty, w których widać panel %1$@";
 "settingsPanelsReset" = "Przywróć domyślne";
 "settingsPanelsResetConfirm" = "Potwierdź przywrócenie";
 "settingsPanelsRightBottom" = "Prawy pasek boczny, dół";

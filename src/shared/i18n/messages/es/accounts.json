@@ -461,8 +461,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode no confirmó el modelo gratuito, así que Infinitary no le envió trabajo.",
   "accountsOpenScreenSharing": "Abrir Compartir Pantalla",
   "accountsPanelPlace": "Cuenta {number}",
-  "accountsPrivacyOn": "macOS espera tu respuesta en {computer}. Permite allí el acceso a los datos de otras apps o detén este comando.",
-  "accountsPrivacyStopped": "Detuviste el comando sin permitir el acceso a los datos de otras apps.",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go no encontró un plan Go activo para esta clave.",
   "accountsSavedResetBusy": "Infinitary ya está usando un restablecimiento guardado en {account}. Espera a que termine.",
   "accountsSavedResetCodexStopped": "Codex dejó de responder antes de usar nada, así que no se usó ningún reinicio guardado. Inténtalo de nuevo.",

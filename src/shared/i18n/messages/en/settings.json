@@ -2193,7 +2193,6 @@
   "settingsPanelsProjectWaiting": "Its folder changed at {commit} in a change you did not merge. The version you added shows until you apply this change.",
   "settingsPanelsProjects": "Projects",
   "settingsPanelsProjectsLegend": "Show {title} in",
-  "settingsPanelsProjectsOf": "Projects {title} shows in",
   "settingsPanelsReset": "Reset to defaults",
   "settingsPanelsResetConfirm": "Confirm reset",
   "settingsPanelsRightBottom": "Right rail, bottom",

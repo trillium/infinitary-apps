@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode가 무료 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.";
 "accountsOpenScreenSharing" = "화면 공유 열기";
 "accountsPanelPlace" = "계정 %1$@";
-"accountsPrivacyOn" = "%1$@에서 macOS가 응답을 기다리고 있습니다. 그 컴퓨터에서 다른 앱의 데이터에 접근하도록 허용하거나 이 명령을 중단하세요.";
-"accountsPrivacyStopped" = "다른 앱의 데이터에 접근하도록 허용하지 않고 명령을 중단했습니다.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go에서 이 키에 활성 Go 요금제를 찾지 못했어요.";
 "accountsSavedResetBusy" = "Infinitary가 이미 %1$@에서 저장된 재설정을 사용하고 있어요. 끝날 때까지 기다리세요.";
 "accountsSavedResetCodexStopped" = "Codex가 무엇이든 사용하기 전에 응답을 멈춰서 저장된 재설정은 사용되지 않았습니다. 다시 시도하세요.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "프로젝트 %3$@ · 끌어오기 요청 검사를 다시 요구해요: %1$@에서 %2$@가 실행됐어요.";
 "feedNoChecksRecorded" = "프로젝트 %1$@ · %2$@의 선원이 확인한 대로 끌어오기 요청 검사를 실행하지 않아요. 변경은 검사를 기다리지 않고 병합돼요.";
 "feedNoted" = "기록함: %1$@";
-"feedNotedMergeEndedChanged" = "기록함: %1$@이 끝났어요: %2$@. 새 병합 카드는 직접 결정해요.";
-"feedNotedMergeEndedChangedDirections" = "기록함: %1$@이 끝났어요: %2$@. 상시 지침 중 하나에 해당하지 않으면 새 병합 카드에서 직접 결정해요.";
-"feedNotedMergeEndedChangedSelf" = "기록함: %1$@이 끝났어요: %2$@. 알아서 병합하는 작업이므로, 검사를 통과하면 앱이 새 병합 카드를 승인해요.";
-"feedNotedMergeKeptEndedApp" = "기록함: 보관된 앱의 병합 승인이 끝났어요: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "기록함: 보관된 선장님의 병합 승인이 끝났어요: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "기록함: 지침에 따른 보관된 앱의 병합 승인이 끝났어요: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "기록함: %1$@의 보관된 병합 승인도 끝났어요: %2$@.";
 "feedPersonalized" = "일등항해사 · 맞춤 설정: %1$@";
 "feedProblem" = "문제: %1$@";
 "feedProblemFirstMateTold" = "문제가 생겼어요. 일등항해사에게 알렸어요";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "%1$@을(를) 지금 시작할까요? 사용 한도를 쓰고, 기다리는 작업은 먼저 다시 확인해요.";
 "nowPanelBoardAskStartAgain" = "%1$@을(를) 다시 시작할까요? 선원이 같은 대화에서 이어서 하고 사용 한도를 써요.";
 "nowPanelBoardAskedAt" = "요청함 · %1$@";
-"nowPanelBoardAsksHint" = "화살표로 이동 · %1$@ 열기";
 "nowPanelBoardBroughtCard" = "병합 카드를 앞으로 가져왔어요. 병합은 카드의 버튼으로만 해요.";
 "nowPanelBoardCancel" = "취소";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "작업 보드에서 찾기";
 "nowPanelBoardFindPlaceholder" = "작업 찾기";
-"nowPanelBoardHint" = "화살표로 이동 · %1$@ 열기 · %2$@ 메뉴";
 "nowPanelBoardKeyList" = "%1$@ 및 %2$@";
 "nowPanelBoardLabel" = "작업 보드";
 "nowPanelBoardLandedAsks" = "타일을 놓았고 한 번 물어봐요. 취소하면 제자리로 돌아가요.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "완료 · 7일";
 "nowPanelBoardViews" = "작업 보드 보기";
 "nowPanelBoardWaitRecorded" = "기다림 기록 %1$@";
-"nowPanelBoardWaitingNote" = "선장님을 기다리는 카드";
 "nowPanelCloseSearch" = "검색 닫기";
 "nowPanelFilterLabel" = "작업 필터";
 "nowPanelFilterPlaceholder" = "키 또는 제목";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "직접 병합하지 않은 변경으로 커밋 %1$@에서 폴더가 바뀌었어요. 이 변경을 적용할 때까지 추가한 버전이 보여요.";
 "settingsPanelsProjects" = "프로젝트";
 "settingsPanelsProjectsLegend" = "%1$@ 표시 범위";
-"settingsPanelsProjectsOf" = "%1$@이(가) 표시되는 프로젝트";
 "settingsPanelsReset" = "기본값으로 재설정";
 "settingsPanelsResetConfirm" = "재설정 확인";
 "settingsPanelsRightBottom" = "오른쪽 레일, 아래";

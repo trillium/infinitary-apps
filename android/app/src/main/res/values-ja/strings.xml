@@ -447,8 +447,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode が無料モデルを確認しなかったため、Infinitary は作業を送りませんでした。</string>
     <string name="accountsOpenScreenSharing">画面共有を開く</string>
     <string name="accountsPanelPlace">アカウント %1$s</string>
-    <string name="accountsPrivacyOn">%1$s で macOS が回答を待っています。そこでほかのアプリのデータへのアクセスを許可するか、このコマンドを停止してください。</string>
-    <string name="accountsPrivacyStopped">ほかのアプリのデータへのアクセスを許可せずにコマンドを停止しました。</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go で、このキーに有効な Go プランが見つかりませんでした。</string>
     <string name="accountsSavedResetBusy">Infinitary はすでに %1$s で保存済みのリセットを使っています。終わるまでお待ちください。</string>
     <string name="accountsSavedResetCodexStopped">Codex が何かを使う前に応答しなくなったため、保存済みのリセットは使われていません。もう一度お試しください。</string>
@@ -2987,13 +2985,6 @@
     <string name="feedNoChecksEnded">プロジェクト %3$s · プルリクエストのチェックを再び必須にしました：%1$sで%2$sが実行されました。</string>
     <string name="feedNoChecksRecorded">プロジェクト %1$s · %2$sの乗組員が確認したとおり、プルリクエストのチェックを実行しません。変更はチェックを待たずにマージされます。</string>
     <string name="feedNoted">メモ：%1$s</string>
-    <string name="feedNotedMergeEndedChanged">メモ：%1$sは終了しました：%2$s。新しいマージカードで判断するのはあなたです。</string>
-    <string name="feedNotedMergeEndedChangedDirections">メモ：%1$sは終了しました：%2$s。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。</string>
-    <string name="feedNotedMergeEndedChangedSelf">メモ：%1$sは終了しました：%2$s。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。</string>
-    <string name="feedNotedMergeKeptEndedApp">メモ：アプリの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedCaptain">メモ：あなたの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeKeptEndedDirection">メモ：方針に基づくアプリの保留中のマージ承認は終了しました：%1$s。</string>
-    <string name="feedNotedMergeQueuedEndedToo">メモ：%1$s の保留中のマージ承認も終了しました：%2$s。</string>
     <string name="feedPersonalized">一等航海士 · パーソナライズ：%1$s</string>
     <string name="feedProblem">問題：%1$s</string>
     <string name="feedProblemFirstMateTold">問題が発生しました - 一等航海士に伝えました</string>
@@ -4147,7 +4138,6 @@
     <string name="nowPanelBoardAskStart">%1$s を今すぐ開始しますか？プランの利用枠を消費します。待っている対象は先に改めて確認されます。</string>
     <string name="nowPanelBoardAskStartAgain">%1$s を再び開始しますか？担当の乗組員が同じ会話で続け、プランの利用枠を消費します。</string>
     <string name="nowPanelBoardAskedAt">依頼 · %1$s</string>
-    <string name="nowPanelBoardAsksHint">矢印キーで移動 · %1$s で開く</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">あなたの依頼、%1$s 件のメッセージ</item>
     </plurals>
@@ -4172,9 +4162,6 @@
     <string name="nowPanelBoardDragStarted">列までドラッグしてください。各列に、ドロップしたときの動作が表示されます。</string>
     <string name="nowPanelBoardDropAsks">「タスクを取りやめ」は一度だけ確認します。キャンセルしても何も書き込まれません。</string>
     <string name="nowPanelBoardDropChanged">%1$s が変更されました。ドロップする前にもう一度確認してください。</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">取りやめ · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">検索は最新の一致で止まります。キーやタイトルをもっと入力して絞り込んでください。</string>
     <string name="nowPanelBoardEarlierReading">以前のタスクを探しています…</string>
     <string name="nowPanelBoardEarlierUnavailable">以前の結果は現在利用できません。「完了 · 7日」には今週の分が引き続き表示されます。</string>
@@ -4189,7 +4176,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">タスクボードで検索</string>
     <string name="nowPanelBoardFindPlaceholder">タスクを検索</string>
-    <string name="nowPanelBoardHint">矢印キーで移動 · %1$s で開く · %2$s でメニュー</string>
     <string name="nowPanelBoardKeyList">%1$s と %2$s</string>
     <string name="nowPanelBoardLabel">タスクボード</string>
     <string name="nowPanelBoardLandedAsks">タイルをドロップしました。一度だけ確認します。キャンセルすると元に戻ります。</string>
@@ -4278,7 +4264,6 @@
     <string name="nowPanelBoardViewLanded">完了 · 7日</string>
     <string name="nowPanelBoardViews">タスクボードの表示</string>
     <string name="nowPanelBoardWaitRecorded">%1$s に待ちを記録</string>
-    <string name="nowPanelBoardWaitingNote">あなたを待っているカード</string>
     <string name="nowPanelCloseSearch">検索を閉じる</string>
     <string name="nowPanelFilterLabel">タスクを絞り込む</string>
     <string name="nowPanelFilterPlaceholder">キーまたはタイトル</string>
@@ -9310,7 +9295,6 @@
     <string name="settingsPanelsProjectWaiting">あなたがマージしていない変更で、コミット %1$s でフォルダが変わりました。この変更を適用するまで、追加したバージョンが表示されます。</string>
     <string name="settingsPanelsProjects">プロジェクト</string>
     <string name="settingsPanelsProjectsLegend">%1$s を表示するプロジェクト</string>
-    <string name="settingsPanelsProjectsOf">%1$s を表示するプロジェクト</string>
     <string name="settingsPanelsReset">初期設定に戻す</string>
     <string name="settingsPanelsResetConfirm">リセットを確定</string>
     <string name="settingsPanelsRightBottom">右のパネル列、下</string>

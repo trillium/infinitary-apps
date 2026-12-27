@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "لم يؤكّد OpenCode النموذج المجاني، لذلك لم يرسل Infinitary إليه أي عمل.";
 "accountsOpenScreenSharing" = "فتح مشاركة الشاشة";
 "accountsPanelPlace" = "الحساب %1$@";
-"accountsPrivacyOn" = "ينتظر macOS ردك على %1$@. اسمح هناك بالوصول إلى بيانات التطبيقات الأخرى أو أوقف هذا الأمر.";
-"accountsPrivacyStopped" = "أوقفت الأمر من دون السماح بالوصول إلى بيانات التطبيقات الأخرى.";
 "accountsQuotaOpenCodeGoNoPlan" = "لم يجد OpenCode Go خطة Go نشطة لهذا المفتاح.";
 "accountsSavedResetBusy" = "يستخدم Infinitary إعادة تعيين محفوظة على %1$@ بالفعل. انتظر حتى ينتهي.";
 "accountsSavedResetCodexStopped" = "توقف Codex عن الرد قبل أن يستخدم أي شيء، لذلك لم تُستخدم أي إعادة تعيين محفوظة. حاول مرة أخرى.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "المشروع %3$@ · يطلب فحوصات طلبات السحب من جديد: عمل %2$@ على %1$@.";
 "feedNoChecksRecorded" = "المشروع %1$@ · لا يشغّل فحوصات طلبات السحب، كما وجد فرد طاقم %2$@. تُدمج تغييراته دون انتظار الفحوصات.";
 "feedNoted" = "ملاحظة: %1$@";
-"feedNotedMergeEndedChanged" = "ملاحظة: انتهت %1$@: %2$@. أنت من يقرر في بطاقة الدمج الجديدة.";
-"feedNotedMergeEndedChangedDirections" = "ملاحظة: انتهت %1$@: %2$@. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.";
-"feedNotedMergeEndedChangedSelf" = "ملاحظة: انتهت %1$@: %2$@. المهمة تدمج تلقائيًا، لذا يوافق التطبيق على بطاقة الدمج الجديدة بعد نجاح فحوصاتها.";
-"feedNotedMergeKeptEndedApp" = "ملاحظة: انتهت موافقة التطبيق المحفوظة على الدمج: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "ملاحظة: انتهت موافقة القبطان المحفوظة على الدمج: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "ملاحظة: انتهت موافقة التطبيق المحفوظة على الدمج وفق توجيه دائم: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "ملاحظة: انتهت أيضًا موافقات الدمج المحفوظة لـ %1$@: %2$@.";
 "feedPersonalized" = "نائب القبطان · خصّص: %1$@";
 "feedProblem" = "مشكلة: %1$@";
 "feedProblemFirstMateTold" = "حدث خطأ - أُبلغ نائب القبطان";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "بدء %1$@ الآن؟ تستهلك من رصيد باقتك، ويُتحقق أولًا مجددًا مما تنتظره.";
 "nowPanelBoardAskStartAgain" = "بدء %1$@ من جديد؟ يواصل فرد الطاقم في المحادثة نفسها ويستهلك من رصيد باقتك.";
 "nowPanelBoardAskedAt" = "طلبتَ · %1$@";
-"nowPanelBoardAsksHint" = "الأسهم للتنقل · %1$@ للفتح";
 "nowPanelBoardBroughtCard" = "أُظهرت بطاقة الدمج الخاصة بها. وحده زر البطاقة نفسها يدمج.";
 "nowPanelBoardCancel" = "إلغاء";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "البحث في لوح المهام";
 "nowPanelBoardFindPlaceholder" = "البحث عن مهمة";
-"nowPanelBoardHint" = "الأسهم للتنقل · %1$@ للفتح · %2$@ للقائمة";
 "nowPanelBoardKeyList" = "%1$@ و%2$@";
 "nowPanelBoardLabel" = "لوح المهام";
 "nowPanelBoardLandedAsks" = "أُفلتت البطاقة وتسأل مرة واحدة. الإلغاء يعيدها.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "تمّت · 7 أيام";
 "nowPanelBoardViews" = "طرق عرض لوح المهام";
 "nowPanelBoardWaitRecorded" = "سُجّل الانتظار %1$@";
-"nowPanelBoardWaitingNote" = "بطاقات بانتظارك";
 "nowPanelCloseSearch" = "إغلاق البحث";
 "nowPanelFilterLabel" = "تصفية المهام";
 "nowPanelFilterPlaceholder" = "المعرّف أو العنوان";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "تغيّر مجلدها عند الإيداع %1$@ في تغيير لم تدمجه أنت. تبقى النسخة التي أضفتها معروضة حتى تطبّق هذا التغيير.";
 "settingsPanelsProjects" = "المشاريع";
 "settingsPanelsProjectsLegend" = "إظهار %1$@ في";
-"settingsPanelsProjectsOf" = "المشاريع التي تظهر فيها %1$@";
 "settingsPanelsReset" = "إعادة التعيين إلى الافتراضي";
 "settingsPanelsResetConfirm" = "تأكيد إعادة التعيين";
 "settingsPanelsRightBottom" = "الشريط الأيمن، أسفل";

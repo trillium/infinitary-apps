@@ -459,8 +459,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode no confirmó el modelo gratuito, así que Infinitary no le envió trabajo.</string>
     <string name="accountsOpenScreenSharing">Abrir Compartir Pantalla</string>
     <string name="accountsPanelPlace">Cuenta %1$s</string>
-    <string name="accountsPrivacyOn">macOS espera tu respuesta en %1$s. Permite allí el acceso a los datos de otras apps o detén este comando.</string>
-    <string name="accountsPrivacyStopped">Detuviste el comando sin permitir el acceso a los datos de otras apps.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go no encontró un plan Go activo para esta clave.</string>
     <string name="accountsSavedResetBusy">Infinitary ya está usando un restablecimiento guardado en %1$s. Espera a que termine.</string>
     <string name="accountsSavedResetCodexStopped">Codex dejó de responder antes de usar nada, así que no se usó ningún reinicio guardado. Inténtalo de nuevo.</string>
@@ -3185,13 +3183,6 @@
     <string name="feedNoChecksEnded">Proyecto %3$s · vuelve a exigir comprobaciones: %2$s se ejecutó en %1$s.</string>
     <string name="feedNoChecksRecorded">Proyecto %1$s · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de %2$s. Sus cambios se fusionan sin esperar comprobaciones.</string>
     <string name="feedNoted">Anotado: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Anotado: %1$s terminó: %2$s. Tú decides en su nueva tarjeta de fusión.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Anotado: %1$s terminó: %2$s. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Anotado: %1$s terminó: %2$s. La tarea fusiona por su cuenta, así que la app aprueba su nueva tarjeta de fusión cuando se superen sus comprobaciones.</string>
-    <string name="feedNotedMergeKeptEndedApp">Anotado: La aprobación de fusión pendiente de la app terminó: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Anotado: La aprobación de fusión pendiente del capitán terminó: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Anotado: La aprobación de fusión pendiente que dio la app según una directriz permanente terminó: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Anotado: Las aprobaciones de fusión pendientes de %1$s también terminaron: %2$s.</string>
     <string name="feedPersonalized">Primer oficial · personalizó: %1$s</string>
     <string name="feedProblem">Problema: %1$s</string>
     <string name="feedProblemFirstMateTold">algo salió mal: tu primer oficial ya lo sabe</string>
@@ -4405,7 +4396,6 @@
     <string name="nowPanelBoardAskStart">¿Iniciar %1$s ahora? Gasta la asignación de tu plan; antes se vuelve a comprobar lo que espera.</string>
     <string name="nowPanelBoardAskStartAgain">¿Volver a iniciar %1$s? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.</string>
     <string name="nowPanelBoardAskedAt">Pediste · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Flechas mueven · %1$s abre</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Tus peticiones, %1$s mensaje</item>
         <item quantity="many">Tus peticiones, %1$s de mensajes</item>
@@ -4432,11 +4422,6 @@
     <string name="nowPanelBoardDragStarted">Arrastra a una columna. Cada una dice qué haría al soltarla ahí.</string>
     <string name="nowPanelBoardDropAsks">Abandonar tarea pregunta una vez. Cancelar no escribe nada.</string>
     <string name="nowPanelBoardDropChanged">%1$s cambió. Vuelve a mirarla antes de soltarla.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Abandonadas · %1$s</item>
-        <item quantity="many">Abandonadas · %1$s</item>
-        <item quantity="other">Abandonadas · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">La búsqueda se detiene en sus coincidencias más recientes. Escribe más de una clave o un título para acotarlas.</string>
     <string name="nowPanelBoardEarlierReading">Buscando tareas anteriores…</string>
     <string name="nowPanelBoardEarlierUnavailable">Los resultados anteriores no están disponibles ahora. Terminadas · 7 d sigue listando las de esta semana.</string>
@@ -4451,7 +4436,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Buscar en el tablero de tareas</string>
     <string name="nowPanelBoardFindPlaceholder">Buscar una tarea</string>
-    <string name="nowPanelBoardHint">Flechas mueven · %1$s abre · %2$s menú</string>
     <string name="nowPanelBoardKeyList">%1$s y %2$s</string>
     <string name="nowPanelBoardLabel">Tablero de tareas</string>
     <string name="nowPanelBoardLandedAsks">La ficha se soltó y pregunta una vez. Cancelar la devuelve.</string>
@@ -4548,7 +4532,6 @@
     <string name="nowPanelBoardViewLanded">Terminadas · 7 d</string>
     <string name="nowPanelBoardViews">Vistas del tablero de tareas</string>
     <string name="nowPanelBoardWaitRecorded">Espera registrada %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Tarjetas que te esperan</string>
     <string name="nowPanelCloseSearch">Cerrar búsqueda</string>
     <string name="nowPanelFilterLabel">Filtrar tareas</string>
     <string name="nowPanelFilterPlaceholder">clave o título</string>
@@ -9882,7 +9865,6 @@
     <string name="settingsPanelsProjectWaiting">Su carpeta cambió en %1$s con un cambio que no fusionaste tú. La versión que agregaste se muestra hasta que apliques este cambio.</string>
     <string name="settingsPanelsProjects">Proyectos</string>
     <string name="settingsPanelsProjectsLegend">Mostrar %1$s en</string>
-    <string name="settingsPanelsProjectsOf">Proyectos en los que se muestra %1$s</string>
     <string name="settingsPanelsReset">Restablecer los valores predeterminados</string>
     <string name="settingsPanelsResetConfirm">Confirmar el restablecimiento</string>
     <string name="settingsPanelsRightBottom">Barra derecha, abajo</string>

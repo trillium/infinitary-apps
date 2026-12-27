@@ -459,8 +459,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode n’a pas confirmé le modèle gratuit, donc Infinitary ne lui a envoyé aucun travail.</string>
     <string name="accountsOpenScreenSharing">Ouvrir Partage d’écran</string>
     <string name="accountsPanelPlace">Compte %1$s</string>
-    <string name="accountsPrivacyOn">macOS attend votre réponse sur %1$s. Autorisez-y l’accès aux données des autres apps ou arrêtez cette commande.</string>
-    <string name="accountsPrivacyStopped">Vous avez arrêté la commande sans autoriser l’accès aux données des autres apps.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go n’a trouvé aucun forfait Go actif pour cette clé.</string>
     <string name="accountsSavedResetBusy">Infinitary utilise déjà une réinitialisation enregistrée sur %1$s. Attendez qu’elle se termine.</string>
     <string name="accountsSavedResetCodexStopped">Codex a cessé de répondre avant d\'utiliser quoi que ce soit : aucune réinitialisation enregistrée n\'a été utilisée. Réessayez.</string>
@@ -3185,13 +3183,6 @@
     <string name="feedNoChecksEnded">Projet %3$s · exige de nouveau les vérifications : %2$s s’est exécutée sur %1$s.</string>
     <string name="feedNoChecksRecorded">Projet %1$s · n’exécute aucune vérification de demande de tirage, comme l’a constaté l’équipier de %2$s. Ses modifications sont fusionnées sans attendre de vérifications.</string>
     <string name="feedNoted">Noté : %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Noté : %1$s a pris fin : %2$s. C’est vous qui décidez sur sa nouvelle carte de fusion.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Noté : %1$s a pris fin : %2$s. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Noté : %1$s a pris fin : %2$s. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.</string>
-    <string name="feedNotedMergeKeptEndedApp">Noté : L’approbation de fusion conservée de l’app a pris fin : %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Noté : L’approbation de fusion conservée du capitaine a pris fin : %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Noté : L’approbation de fusion conservée de l’app, en vertu d’une consigne, a pris fin : %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Noté : Les approbations de fusion conservées de %1$s ont aussi pris fin : %2$s.</string>
     <string name="feedPersonalized">Second · personnalisé : %1$s</string>
     <string name="feedProblem">Problème : %1$s</string>
     <string name="feedProblemFirstMateTold">un problème est survenu – votre second est prévenu</string>
@@ -4405,7 +4396,6 @@
     <string name="nowPanelBoardAskStart">Démarrer %1$s maintenant ? Elle consomme l’allocation de votre forfait ; ce qu’elle attend est d’abord revérifié.</string>
     <string name="nowPanelBoardAskStartAgain">Redémarrer %1$s ? Son équipier poursuit dans la même conversation et consomme l’allocation de votre forfait.</string>
     <string name="nowPanelBoardAskedAt">Vous avez demandé · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Flèches : déplacer · %1$s : ouvrir</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Vos demandes, %1$s message</item>
         <item quantity="many">Vos demandes, %1$s messages</item>
@@ -4432,11 +4422,6 @@
     <string name="nowPanelBoardDragStarted">Faites glisser vers une colonne. Chacune indique ce que le dépôt ferait.</string>
     <string name="nowPanelBoardDropAsks">Écarter la tâche demande une fois. Annuler n’écrit rien.</string>
     <string name="nowPanelBoardDropChanged">%1$s a changé. Regardez-la de nouveau avant de la déposer.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Écartées · %1$s</item>
-        <item quantity="many">Écartées · %1$s</item>
-        <item quantity="other">Écartées · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">La recherche s’arrête à ses résultats les plus récents. Tapez davantage d’une clé ou d’un titre pour les affiner.</string>
     <string name="nowPanelBoardEarlierReading">Recherche de tâches plus anciennes…</string>
     <string name="nowPanelBoardEarlierUnavailable">Les résultats plus anciens sont indisponibles pour l’instant. Terminées · 7 j liste toujours celles de cette semaine.</string>
@@ -4451,7 +4436,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Rechercher dans le tableau des tâches</string>
     <string name="nowPanelBoardFindPlaceholder">Rechercher une tâche</string>
-    <string name="nowPanelBoardHint">Flèches : déplacer · %1$s : ouvrir · %2$s : menu</string>
     <string name="nowPanelBoardKeyList">%1$s et %2$s</string>
     <string name="nowPanelBoardLabel">Tableau des tâches</string>
     <string name="nowPanelBoardLandedAsks">La vignette a été déposée et demande une fois. Annuler la remet en place.</string>
@@ -4548,7 +4532,6 @@
     <string name="nowPanelBoardViewLanded">Terminées · 7 j</string>
     <string name="nowPanelBoardViews">Vues du tableau des tâches</string>
     <string name="nowPanelBoardWaitRecorded">Attente enregistrée %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cartes qui vous attendent</string>
     <string name="nowPanelCloseSearch">Fermer la recherche</string>
     <string name="nowPanelFilterLabel">Filtrer les tâches</string>
     <string name="nowPanelFilterPlaceholder">clé ou titre</string>
@@ -9882,7 +9865,6 @@
     <string name="settingsPanelsProjectWaiting">Son dossier a changé au commit %1$s, dans une modification que vous n’avez pas fusionnée. La version que vous avez ajoutée s’affiche jusqu’à ce que vous appliquiez cette modification.</string>
     <string name="settingsPanelsProjects">Projets</string>
     <string name="settingsPanelsProjectsLegend">Afficher %1$s dans</string>
-    <string name="settingsPanelsProjectsOf">Projets où %1$s s’affiche</string>
     <string name="settingsPanelsReset">Rétablir les valeurs par défaut</string>
     <string name="settingsPanelsResetConfirm">Confirmer la réinitialisation</string>
     <string name="settingsPanelsRightBottom">Colonne de droite, bas</string>

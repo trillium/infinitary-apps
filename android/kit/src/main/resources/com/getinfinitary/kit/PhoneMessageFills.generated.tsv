@@ -431,8 +431,6 @@ accountsOpenCodeTurnEnded	reason
 accountsOpenCodeUnconfirmed		
 accountsOpenScreenSharing		
 accountsPanelPlace	number	
-accountsPrivacyOn	computer	
-accountsPrivacyStopped		
 accountsQuotaOpenCodeGoNoPlan		
 accountsSavedResetBusy	account	
 accountsSavedResetCodexStopped		
@@ -2782,13 +2780,6 @@ feedMovedOnTier	key,tier
 feedNoChecksEnded	change,check,name	
 feedNoChecksRecorded	name,task	
 feedNoted	text	
-feedNotedMergeEndedChanged	approval,reason	
-feedNotedMergeEndedChangedDirections	approval,reason	
-feedNotedMergeEndedChangedSelf	approval,reason	
-feedNotedMergeKeptEndedApp	why	
-feedNotedMergeKeptEndedCaptain	why	
-feedNotedMergeKeptEndedDirection	why	
-feedNotedMergeQueuedEndedToo	names,why	
 feedPersonalized	text	
 feedProblem	problem	
 feedProblemFirstMateTold		
@@ -3882,7 +3873,6 @@ nowPanelBoardAskQueue	key
 nowPanelBoardAskStart	key	
 nowPanelBoardAskStartAgain	key	
 nowPanelBoardAskedAt	when	
-nowPanelBoardAsksHint	enter	
 nowPanelBoardAsksLabel	count	count
 nowPanelBoardBroughtCard		
 nowPanelBoardCancel		
@@ -3905,7 +3895,6 @@ nowPanelBoardDoneUnqueued	key
 nowPanelBoardDragStarted		
 nowPanelBoardDropAsks		
 nowPanelBoardDropChanged	key	
-nowPanelBoardDroppedToggle	count	count
 nowPanelBoardEarlierCapped		
 nowPanelBoardEarlierReading		
 nowPanelBoardEarlierUnavailable		
@@ -3920,7 +3909,6 @@ nowPanelBoardEmptyWorking
 nowPanelBoardFastPathDetail		
 nowPanelBoardFindLabel		
 nowPanelBoardFindPlaceholder		
-nowPanelBoardHint	enter,space	
 nowPanelBoardKeyList	keys,last	
 nowPanelBoardLabel		
 nowPanelBoardLandedAsks		
@@ -4001,7 +3989,6 @@ nowPanelBoardViewEarlier
 nowPanelBoardViewLanded		
 nowPanelBoardViews		
 nowPanelBoardWaitRecorded	when	
-nowPanelBoardWaitingNote		
 nowPanelCloseSearch		
 nowPanelFilterLabel		
 nowPanelFilterPlaceholder		
@@ -8728,7 +8715,6 @@ settingsPanelsProjectPolicy
 settingsPanelsProjectWaiting	commit	
 settingsPanelsProjects		
 settingsPanelsProjectsLegend	title	
-settingsPanelsProjectsOf	title	
 settingsPanelsReset		
 settingsPanelsResetConfirm		
 settingsPanelsRightBottom		

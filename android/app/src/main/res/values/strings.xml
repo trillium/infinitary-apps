@@ -453,8 +453,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode did not confirm the free model, so Infinitary sent it no work.</string>
     <string name="accountsOpenScreenSharing">Open Screen Sharing</string>
     <string name="accountsPanelPlace">Account %1$s</string>
-    <string name="accountsPrivacyOn">macOS is waiting for you on %1$s. Allow access to other apps’ data there or stop this command.</string>
-    <string name="accountsPrivacyStopped">You stopped the command without granting access to other apps’ data.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go found no active Go plan for this key.</string>
     <string name="accountsSavedResetBusy">Infinitary is already using a saved reset on %1$s. Wait for it to finish.</string>
     <string name="accountsSavedResetCodexStopped">Codex stopped answering before it used anything, so no saved reset was used. Try again.</string>
@@ -3086,13 +3084,6 @@
     <string name="feedNoChecksEnded">Project %3$s · requires pull request checks again: %2$s ran on %1$s.</string>
     <string name="feedNoChecksRecorded">Project %1$s · runs no pull request checks, as the crewmate of %2$s found. Its changes merge without waiting for checks.</string>
     <string name="feedNoted">Noted: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Noted: %1$s ended: %2$s. You decide on its new merge card.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Noted: %1$s ended: %2$s. Its new merge card asks you unless one of your standing directions covers it.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Noted: %1$s ended: %2$s. The task merges on its own, so the app approves its new merge card once its checks pass.</string>
-    <string name="feedNotedMergeKeptEndedApp">Noted: The app\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Noted: The captain\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Noted: The app under a standing direction\'s kept merge approval ended: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Noted: The kept merge approvals of %1$s ended too: %2$s.</string>
     <string name="feedPersonalized">First mate · personalized: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">something went wrong - your first mate is told</string>
@@ -4276,7 +4267,6 @@
     <string name="nowPanelBoardAskStart">Start %1$s now? It spends your plan\'s allowance; what it waits on is checked again first.</string>
     <string name="nowPanelBoardAskStartAgain">Start %1$s again? Its crewmate carries on in the same conversation and spends your plan\'s allowance.</string>
     <string name="nowPanelBoardAskedAt">You asked · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Arrows move · %1$s opens</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Your asks, %1$s message</item>
         <item quantity="other">Your asks, %1$s messages</item>
@@ -4302,10 +4292,6 @@
     <string name="nowPanelBoardDragStarted">Drag to a column. Each one says what the drop would do.</string>
     <string name="nowPanelBoardDropAsks">Drop task asks once. Cancel writes nothing.</string>
     <string name="nowPanelBoardDropChanged">%1$s changed. Look at it again before dropping it.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Dropped · %1$s</item>
-        <item quantity="other">Dropped · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">The search stops at its newest matches. Type more of a key or title to narrow them.</string>
     <string name="nowPanelBoardEarlierReading">Looking for earlier tasks…</string>
     <string name="nowPanelBoardEarlierUnavailable">Earlier results are unavailable right now. Done · 7d still lists this week’s.</string>
@@ -4320,7 +4306,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Find on task board</string>
     <string name="nowPanelBoardFindPlaceholder">Find a task</string>
-    <string name="nowPanelBoardHint">Arrows move · %1$s opens · %2$s menu</string>
     <string name="nowPanelBoardKeyList">%1$s and %2$s</string>
     <string name="nowPanelBoardLabel">Task board</string>
     <string name="nowPanelBoardLandedAsks">The tile landed and asks once. Cancel returns it.</string>
@@ -4413,7 +4398,6 @@
     <string name="nowPanelBoardViewLanded">Done · 7d</string>
     <string name="nowPanelBoardViews">Task board views</string>
     <string name="nowPanelBoardWaitRecorded">Wait recorded %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cards waiting for you</string>
     <string name="nowPanelCloseSearch">Close search</string>
     <string name="nowPanelFilterLabel">Filter tasks</string>
     <string name="nowPanelFilterPlaceholder">key or title</string>
@@ -9596,7 +9580,6 @@
     <string name="settingsPanelsProjectWaiting">Its folder changed at %1$s in a change you did not merge. The version you added shows until you apply this change.</string>
     <string name="settingsPanelsProjects">Projects</string>
     <string name="settingsPanelsProjectsLegend">Show %1$s in</string>
-    <string name="settingsPanelsProjectsOf">Projects %1$s shows in</string>
     <string name="settingsPanelsReset">Reset to defaults</string>
     <string name="settingsPanelsResetConfirm">Confirm reset</string>
     <string name="settingsPanelsRightBottom">Right rail, bottom</string>

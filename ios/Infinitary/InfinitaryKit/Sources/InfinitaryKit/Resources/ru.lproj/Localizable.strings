@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode не подтвердил бесплатную модель, поэтому Infinitary не отправил ему работу.";
 "accountsOpenScreenSharing" = "Открыть «Общий экран»";
 "accountsPanelPlace" = "Аккаунт %1$@";
-"accountsPrivacyOn" = "macOS ждёт вашего ответа на %1$@. Разрешите там доступ к данным других приложений или остановите команду.";
-"accountsPrivacyStopped" = "Вы остановили команду, не разрешив доступ к данным других приложений.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go не нашёл активного тарифа Go для этого ключа.";
 "accountsSavedResetBusy" = "Infinitary уже использует сохранённый сброс для аккаунта %1$@. Дождитесь завершения.";
 "accountsSavedResetCodexStopped" = "Codex перестал отвечать, ещё ничего не использовав, поэтому сохранённый сброс не использован. Попробуйте снова.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Проект %3$@ · снова требует проверок пул-реквестов: проверка %2$@ выполнена для %1$@.";
 "feedNoChecksRecorded" = "Проект %1$@ · не запускает проверок пул-реквестов — это выяснил член экипажа задачи %2$@. Его изменения сливаются без ожидания проверок.";
 "feedNoted" = "Заметка: %1$@";
-"feedNotedMergeEndedChanged" = "Заметка: %1$@ больше не действует: %2$@. Вы решаете на его новой карточке слияния.";
-"feedNotedMergeEndedChangedDirections" = "Заметка: %1$@ больше не действует: %2$@. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.";
-"feedNotedMergeEndedChangedSelf" = "Заметка: %1$@ больше не действует: %2$@. Задача сливается сама, поэтому приложение одобрит её новую карточку слияния, как только проверки будут пройдены.";
-"feedNotedMergeKeptEndedApp" = "Заметка: Сохранённое одобрение слияния от приложения больше не действует: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Заметка: Сохранённое одобрение слияния от капитана больше не действует: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Заметка: Сохранённое одобрение слияния от приложения по постоянному указанию больше не действует: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Заметка: Сохранённые одобрения слияния %1$@ тоже больше не действуют: %2$@.";
 "feedPersonalized" = "Старпом · персонализация: %1$@";
 "feedProblem" = "Проблема: %1$@";
 "feedProblemFirstMateTold" = "что-то пошло не так — ваш старпом в курсе";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "Запустить задачу %1$@ сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.";
 "nowPanelBoardAskStartAgain" = "Запустить задачу %1$@ снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.";
 "nowPanelBoardAskedAt" = "Вы просили · %1$@";
-"nowPanelBoardAsksHint" = "Стрелки — перемещение · %1$@ — открыть";
 "nowPanelBoardBroughtCard" = "Карточка слияния выведена вперёд. Слить можно только кнопкой на самой карточке.";
 "nowPanelBoardCancel" = "Отменить";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Поиск по доске задач";
 "nowPanelBoardFindPlaceholder" = "Найти задачу";
-"nowPanelBoardHint" = "Стрелки — перемещение · %1$@ — открыть · %2$@ — меню";
 "nowPanelBoardKeyList" = "%1$@ и %2$@";
 "nowPanelBoardLabel" = "Доска задач";
 "nowPanelBoardLandedAsks" = "Плитка опущена и спросит один раз. «Отменить» вернёт её.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Готово · 7 д";
 "nowPanelBoardViews" = "Виды доски задач";
 "nowPanelBoardWaitRecorded" = "Ожидание записано %1$@";
-"nowPanelBoardWaitingNote" = "Карточки, которые ждут вас";
 "nowPanelCloseSearch" = "Закрыть поиск";
 "nowPanelFilterLabel" = "Фильтр задач";
 "nowPanelFilterPlaceholder" = "номер или название";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Его папка изменилась на коммите %1$@ в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.";
 "settingsPanelsProjects" = "Проекты";
 "settingsPanelsProjectsLegend" = "Где показывать панель «%1$@»";
-"settingsPanelsProjectsOf" = "Проекты, где видна панель «%1$@»";
 "settingsPanelsReset" = "Сбросить к исходным";
 "settingsPanelsResetConfirm" = "Подтвердить сброс";
 "settingsPanelsRightBottom" = "Правая колонка, внизу";

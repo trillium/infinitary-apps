@@ -1538,3 +1538,14 @@ reviewed ru/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=
 reviewed vi/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
 reviewed zh-hans/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
 reviewed zh-hant/cards-and-decisions.md #snoozing-a-card read=68510bed9c606693 lines=9d2fca15,1308ee06
+reviewed ar/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed de/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed es/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed fr/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed ja/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed ko/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed pt-br/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed ru/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed vi/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed zh-hans/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617
+reviewed zh-hant/projects.md #how-changes-reach-your-project read=c0bd3bc6fc90c2d3 lines=bd09a8d7,52f38733,80bbf392,ecbc2211,04ae71b0,87b71617

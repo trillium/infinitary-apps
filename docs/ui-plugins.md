@@ -232,6 +232,7 @@ a project's setup,
 configuration or removal and a change to a task whose record says a next step it shows (`taskMovesBatches`),
 and every minute (`docs/forge.md`,
 "The Batches panel").
+The Cursorless cheatsheet added `cursorless.cheatsheet` over the host channel `inf:cursorless:spoken-forms`, the first read the window's own computer answers: Talon's spoken-forms file in its home folder, re-read every five seconds (`docs/hats.md`, "The cheatsheet").
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.

@@ -1999,7 +1999,6 @@
   "settingsPanelsProjectWaiting": "Jeho složka se změnila v commitu {commit} ve změně, která ještě není sloučená. Dokud tuto změnu nepoužijete, zobrazuje se dříve přidaná verze.",
   "settingsPanelsProjects": "Projekty",
   "settingsPanelsProjectsLegend": "Zobrazit {title} v projektech",
-  "settingsPanelsProjectsOf": "Projekty, ve kterých se zobrazuje {title}",
   "settingsPanelsReset": "Obnovit výchozí",
   "settingsPanelsResetConfirm": "Potvrdit obnovení",
   "settingsPanelsRightBottom": "Pravá lišta, dole",

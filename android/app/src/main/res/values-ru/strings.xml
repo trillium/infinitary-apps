@@ -465,8 +465,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode не подтвердил бесплатную модель, поэтому Infinitary не отправил ему работу.</string>
     <string name="accountsOpenScreenSharing">Открыть «Общий экран»</string>
     <string name="accountsPanelPlace">Аккаунт %1$s</string>
-    <string name="accountsPrivacyOn">macOS ждёт вашего ответа на %1$s. Разрешите там доступ к данным других приложений или остановите команду.</string>
-    <string name="accountsPrivacyStopped">Вы остановили команду, не разрешив доступ к данным других приложений.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go не нашёл активного тарифа Go для этого ключа.</string>
     <string name="accountsSavedResetBusy">Infinitary уже использует сохранённый сброс для аккаунта %1$s. Дождитесь завершения.</string>
     <string name="accountsSavedResetCodexStopped">Codex перестал отвечать, ещё ничего не использовав, поэтому сохранённый сброс не использован. Попробуйте снова.</string>
@@ -3284,13 +3282,6 @@
     <string name="feedNoChecksEnded">Проект %3$s · снова требует проверок пул-реквестов: проверка %2$s выполнена для %1$s.</string>
     <string name="feedNoChecksRecorded">Проект %1$s · не запускает проверок пул-реквестов — это выяснил член экипажа задачи %2$s. Его изменения сливаются без ожидания проверок.</string>
     <string name="feedNoted">Заметка: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Заметка: %1$s больше не действует: %2$s. Вы решаете на его новой карточке слияния.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Заметка: %1$s больше не действует: %2$s. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Заметка: %1$s больше не действует: %2$s. Задача сливается сама, поэтому приложение одобрит её новую карточку слияния, как только проверки будут пройдены.</string>
-    <string name="feedNotedMergeKeptEndedApp">Заметка: Сохранённое одобрение слияния от приложения больше не действует: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Заметка: Сохранённое одобрение слияния от капитана больше не действует: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Заметка: Сохранённое одобрение слияния от приложения по постоянному указанию больше не действует: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Заметка: Сохранённые одобрения слияния %1$s тоже больше не действуют: %2$s.</string>
     <string name="feedPersonalized">Старпом · персонализация: %1$s</string>
     <string name="feedProblem">Проблема: %1$s</string>
     <string name="feedProblemFirstMateTold">что-то пошло не так — ваш старпом в курсе</string>
@@ -4534,7 +4525,6 @@
     <string name="nowPanelBoardAskStart">Запустить задачу %1$s сейчас? Она расходует лимит вашего тарифа; сначала будет заново проверено то, чего она ждёт.</string>
     <string name="nowPanelBoardAskStartAgain">Запустить задачу %1$s снова? Её член экипажа продолжит в том же разговоре и будет расходовать лимит вашего тарифа.</string>
     <string name="nowPanelBoardAskedAt">Вы просили · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Стрелки — перемещение · %1$s — открыть</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Ваши просьбы, %1$s сообщение</item>
         <item quantity="few">Ваши просьбы, %1$s сообщения</item>
@@ -4562,12 +4552,6 @@
     <string name="nowPanelBoardDragStarted">Перетащите в столбец. Каждый подскажет, что произойдёт.</string>
     <string name="nowPanelBoardDropAsks">«Снять задачу» спросит один раз. «Отменить» ничего не записывает.</string>
     <string name="nowPanelBoardDropChanged">Задача %1$s изменилась. Посмотрите на неё ещё раз, прежде чем снимать.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Снято · %1$s</item>
-        <item quantity="few">Снято · %1$s</item>
-        <item quantity="many">Снято · %1$s</item>
-        <item quantity="other">Снято · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Поиск показывает только самые новые совпадения. Введите номер или название подробнее, чтобы сузить их.</string>
     <string name="nowPanelBoardEarlierReading">Поиск более ранних задач…</string>
     <string name="nowPanelBoardEarlierUnavailable">Более ранние результаты сейчас недоступны. В «Готово · 7 д» по-прежнему есть задачи этой недели.</string>
@@ -4582,7 +4566,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Поиск по доске задач</string>
     <string name="nowPanelBoardFindPlaceholder">Найти задачу</string>
-    <string name="nowPanelBoardHint">Стрелки — перемещение · %1$s — открыть · %2$s — меню</string>
     <string name="nowPanelBoardKeyList">%1$s и %2$s</string>
     <string name="nowPanelBoardLabel">Доска задач</string>
     <string name="nowPanelBoardLandedAsks">Плитка опущена и спросит один раз. «Отменить» вернёт её.</string>
@@ -4683,7 +4666,6 @@
     <string name="nowPanelBoardViewLanded">Готово · 7 д</string>
     <string name="nowPanelBoardViews">Виды доски задач</string>
     <string name="nowPanelBoardWaitRecorded">Ожидание записано %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Карточки, которые ждут вас</string>
     <string name="nowPanelCloseSearch">Закрыть поиск</string>
     <string name="nowPanelFilterLabel">Фильтр задач</string>
     <string name="nowPanelFilterPlaceholder">номер или название</string>
@@ -10168,7 +10150,6 @@
     <string name="settingsPanelsProjectWaiting">Его папка изменилась на коммите %1$s в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.</string>
     <string name="settingsPanelsProjects">Проекты</string>
     <string name="settingsPanelsProjectsLegend">Где показывать панель «%1$s»</string>
-    <string name="settingsPanelsProjectsOf">Проекты, где видна панель «%1$s»</string>
     <string name="settingsPanelsReset">Сбросить к исходным</string>
     <string name="settingsPanelsResetConfirm">Подтвердить сброс</string>
     <string name="settingsPanelsRightBottom">Правая колонка, внизу</string>

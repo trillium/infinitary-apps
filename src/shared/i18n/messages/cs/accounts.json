@@ -428,8 +428,6 @@
   "accountsMacPromptFailed": "Zkontrolujte dotaz na počítači {computer} a zkuste to znovu.",
   "accountsOpenScreenSharing": "Otevřít Sdílení obrazovky",
   "accountsPanelPlace": "Účet {number}",
-  "accountsPrivacyOn": "Na počítači {computer} čeká macOS na vaši odpověď. Povolte tam přístup k datům ostatních aplikací, nebo tento příkaz zastavte.",
-  "accountsPrivacyStopped": "Příkaz se zastavil bez udělení přístupu k datům ostatních aplikací.",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go pro tento klíč nenašel žádný aktivní tarif Go.",
   "accountsSavedResetBusy": "Aplikace Infinitary už uplatňuje uložený reset u účtu {account}. Počkejte, až skončí.",
   "accountsSavedResetCodexStopped": "Codex přestal odpovídat dřív, než cokoli uplatnil, takže žádný uložený reset nebyl uplatněn. Zkuste to znovu.",

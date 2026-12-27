@@ -453,8 +453,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode hat das kostenlose Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.</string>
     <string name="accountsOpenScreenSharing">Bildschirmfreigabe öffnen</string>
     <string name="accountsPanelPlace">Konto %1$s</string>
-    <string name="accountsPrivacyOn">macOS wartet auf %1$s auf deine Antwort. Erlaube dort den Zugriff auf Daten anderer Apps oder stoppe diesen Befehl.</string>
-    <string name="accountsPrivacyStopped">Du hast den Befehl gestoppt, ohne den Zugriff auf Daten anderer Apps zu erlauben.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go hat für diesen Schlüssel kein aktives Go-Abo gefunden.</string>
     <string name="accountsSavedResetBusy">Infinitary löst bereits einen gespeicherten Reset für %1$s ein. Warte, bis es fertig ist.</string>
     <string name="accountsSavedResetCodexStopped">Codex hat nicht mehr geantwortet, bevor etwas eingelöst wurde, daher wurde kein gespeicherter Reset eingelöst. Versuch es noch einmal.</string>
@@ -3086,13 +3084,6 @@
     <string name="feedNoChecksEnded">Projekt %3$s · verlangt wieder Überprüfungen für Pull Requests: %2$s lief auf %1$s.</string>
     <string name="feedNoChecksRecorded">Projekt %1$s · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von %2$s feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.</string>
     <string name="feedNoted">Notiert: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Notiert: %1$s ist beendet: %2$s. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Notiert: %1$s ist beendet: %2$s. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Notiert: %1$s ist beendet: %2$s. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.</string>
-    <string name="feedNotedMergeKeptEndedApp">Notiert: Die vorgemerkte Bestätigung der App zum Zusammenführen ist beendet: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Notiert: Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, ist beendet: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von %1$s sind ebenfalls beendet: %2$s.</string>
     <string name="feedPersonalized">Erster Offizier · personalisiert: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">etwas ist schiefgelaufen – dein erster Offizier ist informiert</string>
@@ -4276,7 +4267,6 @@
     <string name="nowPanelBoardAskStart">%1$s jetzt starten? Das verbraucht das Kontingent deines Tarifs; worauf sie wartet, wird vorher noch einmal geprüft.</string>
     <string name="nowPanelBoardAskStartAgain">%1$s erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.</string>
     <string name="nowPanelBoardAskedAt">Du hast gefragt · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Pfeile bewegen · %1$s öffnet</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Deine Anfragen, %1$s Nachricht</item>
         <item quantity="other">Deine Anfragen, %1$s Nachrichten</item>
@@ -4302,10 +4292,6 @@
     <string name="nowPanelBoardDragStarted">Zieh sie in eine Spalte. Jede sagt, was das Ablegen bewirken würde.</string>
     <string name="nowPanelBoardDropAsks">„Aufgabe aufgeben“ fragt einmal. Abbrechen schreibt nichts.</string>
     <string name="nowPanelBoardDropChanged">%1$s hat sich geändert. Sieh sie dir noch einmal an, bevor du sie ablegst.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Aufgegeben · %1$s</item>
-        <item quantity="other">Aufgegeben · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Die Suche endet bei ihren neuesten Treffern. Tipp mehr von einem Schlüssel oder Titel, um sie einzugrenzen.</string>
     <string name="nowPanelBoardEarlierReading">Frühere Aufgaben werden gesucht …</string>
     <string name="nowPanelBoardEarlierUnavailable">Frühere Ergebnisse sind gerade nicht verfügbar. „Fertig · 7 T.“ listet weiterhin die dieser Woche.</string>
@@ -4320,7 +4306,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Auf dem Aufgabenboard suchen</string>
     <string name="nowPanelBoardFindPlaceholder">Aufgabe suchen</string>
-    <string name="nowPanelBoardHint">Pfeile bewegen · %1$s öffnet · %2$s Menü</string>
     <string name="nowPanelBoardKeyList">%1$s und %2$s</string>
     <string name="nowPanelBoardLabel">Aufgabenboard</string>
     <string name="nowPanelBoardLandedAsks">Die Kachel wurde abgelegt und fragt einmal. Abbrechen bringt sie zurück.</string>
@@ -4413,7 +4398,6 @@
     <string name="nowPanelBoardViewLanded">Fertig · 7 T.</string>
     <string name="nowPanelBoardViews">Ansichten des Aufgabenboards</string>
     <string name="nowPanelBoardWaitRecorded">Warten erfasst %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karten, die auf dich warten</string>
     <string name="nowPanelCloseSearch">Suche schließen</string>
     <string name="nowPanelFilterLabel">Aufgaben filtern</string>
     <string name="nowPanelFilterPlaceholder">Schlüssel oder Titel</string>
@@ -9596,7 +9580,6 @@
     <string name="settingsPanelsProjectWaiting">Sein Ordner hat sich bei %1$s in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.</string>
     <string name="settingsPanelsProjects">Projekte</string>
     <string name="settingsPanelsProjectsLegend">%1$s anzeigen in</string>
-    <string name="settingsPanelsProjectsOf">Projekte, in denen %1$s erscheint</string>
     <string name="settingsPanelsReset">Auf Standard zurücksetzen</string>
     <string name="settingsPanelsResetConfirm">Zurücksetzen bestätigen</string>
     <string name="settingsPanelsRightBottom">Rechte Leiste, unten</string>

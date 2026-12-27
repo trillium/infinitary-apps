@@ -449,8 +449,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode가 무료 모델을 확인하지 않아서 Infinitary는 작업을 보내지 않았어요.",
   "accountsOpenScreenSharing": "화면 공유 열기",
   "accountsPanelPlace": "계정 {number}",
-  "accountsPrivacyOn": "{computer}에서 macOS가 응답을 기다리고 있습니다. 그 컴퓨터에서 다른 앱의 데이터에 접근하도록 허용하거나 이 명령을 중단하세요.",
-  "accountsPrivacyStopped": "다른 앱의 데이터에 접근하도록 허용하지 않고 명령을 중단했습니다.",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go에서 이 키에 활성 Go 요금제를 찾지 못했어요.",
   "accountsSavedResetBusy": "Infinitary가 이미 {account}에서 저장된 재설정을 사용하고 있어요. 끝날 때까지 기다리세요.",
   "accountsSavedResetCodexStopped": "Codex가 무엇이든 사용하기 전에 응답을 멈춰서 저장된 재설정은 사용되지 않았습니다. 다시 시도하세요.",

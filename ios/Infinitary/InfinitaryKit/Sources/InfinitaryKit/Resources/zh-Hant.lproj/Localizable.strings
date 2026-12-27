@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode 沒有確認該免費模型，因此 Infinitary 沒有向它傳送工作。";
 "accountsOpenScreenSharing" = "打開螢幕共享";
 "accountsPanelPlace" = "帳號 %1$@";
-"accountsPrivacyOn" = "macOS 正在 %1$@ 上等你回覆。你可以在那裡允許取用其他 App 的資料，或停止此指令。";
-"accountsPrivacyStopped" = "你已停止指令，未允許取用其他 App 的資料。";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go 找不到這個金鑰的有效 Go 方案。";
 "accountsSavedResetBusy" = "Infinitary 已在 %1$@ 上使用已儲存的重設。請等待它完成。";
 "accountsSavedResetCodexStopped" = "Codex 在使用任何內容之前停止了回應，因此沒有使用已儲存的重設。請再試一次。";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "專案 %3$@ · 重新要求 pull request 檢查：%2$@ 在 %1$@ 上執行了。";
 "feedNoChecksRecorded" = "專案 %1$@ · 不執行 pull request 檢查，這是 %2$@ 的船員發現的。它的變更不等檢查就會合併。";
 "feedNoted" = "已記下：%1$@";
-"feedNotedMergeEndedChanged" = "已記下：%1$@已結束：%2$@。新的合併卡片由你決定。";
-"feedNotedMergeEndedChangedDirections" = "已記下：%1$@已結束：%2$@。除非你的某條長期指示適用，新的合併卡片會詢問你。";
-"feedNotedMergeEndedChangedSelf" = "已記下：%1$@已結束：%2$@。這個任務會自行合併，所以新的合併卡片在檢查通過後由 Infinitary 核准。";
-"feedNotedMergeKeptEndedApp" = "已記下：應用程式保留的合併核准已結束：%1$@。";
-"feedNotedMergeKeptEndedCaptain" = "已記下：船長保留的合併核准已結束：%1$@。";
-"feedNotedMergeKeptEndedDirection" = "已記下：應用程式依長期指引保留的合併核准已結束：%1$@。";
-"feedNotedMergeQueuedEndedToo" = "已記下：%1$@ 保留的合併核准也已結束：%2$@。";
 "feedPersonalized" = "大副 · 已個人化：%1$@";
 "feedProblem" = "問題：%1$@";
 "feedProblemFirstMateTold" = "出了點問題，已告知你的大副";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "現在開始 %1$@ 嗎？這會使用你的方案額度；它等待的項目會先重新確認。";
 "nowPanelBoardAskStartAgain" = "再次開始 %1$@ 嗎？船員會在同一段對話中繼續，並使用你的方案額度。";
 "nowPanelBoardAskedAt" = "你的請求 · %1$@";
-"nowPanelBoardAsksHint" = "方向鍵移動 · %1$@ 開啟";
 "nowPanelBoardBroughtCard" = "已把它的合併卡片帶到前面。只有卡片自己的按鈕能合併。";
 "nowPanelBoardCancel" = "取消";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "在任務看板中搜尋";
 "nowPanelBoardFindPlaceholder" = "搜尋任務";
-"nowPanelBoardHint" = "方向鍵移動 · %1$@ 開啟 · %2$@ 選單";
 "nowPanelBoardKeyList" = "%1$@ 和 %2$@";
 "nowPanelBoardLabel" = "任務看板";
 "nowPanelBoardLandedAsks" = "任務已放下，會詢問一次。取消會把它放回原處。";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "已完成 · 7 天";
 "nowPanelBoardViews" = "任務看板檢視";
 "nowPanelBoardWaitRecorded" = "等待紀錄於 %1$@";
-"nowPanelBoardWaitingNote" = "等你處理的卡片";
 "nowPanelCloseSearch" = "關閉搜尋";
 "nowPanelFilterLabel" = "篩選任務";
 "nowPanelFilterPlaceholder" = "編號或標題";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "它的資料夾在提交 %1$@ 中被變更，這項變更不是你合併的。在你套用這項變更之前，仍會顯示你加入的版本。";
 "settingsPanelsProjects" = "專案";
 "settingsPanelsProjectsLegend" = "在以下專案顯示「%1$@」";
-"settingsPanelsProjectsOf" = "顯示「%1$@」的專案";
 "settingsPanelsReset" = "重設為預設值";
 "settingsPanelsResetConfirm" = "確認重設";
 "settingsPanelsRightBottom" = "右側欄，下方";

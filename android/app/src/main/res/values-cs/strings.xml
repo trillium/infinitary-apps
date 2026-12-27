@@ -465,8 +465,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode did not confirm the free model, so Infinitary sent it no work.</string>
     <string name="accountsOpenScreenSharing">Otevřít Sdílení obrazovky</string>
     <string name="accountsPanelPlace">Účet %1$s</string>
-    <string name="accountsPrivacyOn">Na počítači %1$s čeká macOS na vaši odpověď. Povolte tam přístup k datům ostatních aplikací, nebo tento příkaz zastavte.</string>
-    <string name="accountsPrivacyStopped">Příkaz se zastavil bez udělení přístupu k datům ostatních aplikací.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go pro tento klíč nenašel žádný aktivní tarif Go.</string>
     <string name="accountsSavedResetBusy">Aplikace Infinitary už uplatňuje uložený reset u účtu %1$s. Počkejte, až skončí.</string>
     <string name="accountsSavedResetCodexStopped">Codex přestal odpovídat dřív, než cokoli uplatnil, takže žádný uložený reset nebyl uplatněn. Zkuste to znovu.</string>
@@ -3282,13 +3280,6 @@
     <string name="feedNoChecksEnded">Projekt %3$s · znovu vyžaduje kontroly pull requestů: kontrola %2$s proběhla na změně %1$s.</string>
     <string name="feedNoChecksRecorded">Projekt %1$s · nespouští žádné kontroly pull requestů, jak zjistil člen posádky úkolu %2$s. Jeho změny se slučují bez čekání na kontroly.</string>
     <string name="feedNoted">Poznamenáno: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Poznamenáno: %1$s skončilo: %2$s. Rozhodnete na nové kartě sloučení.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Poznamenáno: %1$s skončilo: %2$s. Nová karta sloučení se vás zeptá, pokud se na ni nevztahuje některá z vašich trvalých zásad.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Poznamenáno: %1$s skončilo: %2$s. Úkol se slučuje sám, takže aplikace jeho novou kartu sloučení schválí, jakmile projdou kontroly.</string>
-    <string name="feedNotedMergeKeptEndedApp">Poznamenáno: Zachované schválení sloučení od aplikace skončilo: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Poznamenáno: Zachované schválení sloučení od kapitána skončilo: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Poznamenáno: Zachované schválení sloučení od aplikace podle trvalé zásady skončilo: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Poznamenáno: Skončila i zachovaná schválení sloučení pro %1$s: %2$s.</string>
     <string name="feedPersonalized">První důstojník · přizpůsobeno: %1$s</string>
     <string name="feedProblem">Problém: %1$s</string>
     <string name="feedProblemFirstMateTold">něco se pokazilo – váš první důstojník o tom ví</string>
@@ -4532,7 +4523,6 @@
     <string name="nowPanelBoardAskStart">Spustit úkol %1$s hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.</string>
     <string name="nowPanelBoardAskStartAgain">Spustit úkol %1$s znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.</string>
     <string name="nowPanelBoardAskedAt">Požádali jste · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Šipky přesouvají · %1$s otevře</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Vaše žádosti, %1$s zpráva</item>
         <item quantity="few">Vaše žádosti, %1$s zprávy</item>
@@ -4560,12 +4550,6 @@
     <string name="nowPanelBoardDragStarted">Přetáhněte ho do sloupce. U každého je vidět, co by se po puštění stalo.</string>
     <string name="nowPanelBoardDropAsks">„Vzdát úkol“ se jednou zeptá. „Zrušit“ nic nezapíše.</string>
     <string name="nowPanelBoardDropChanged">Úkol %1$s se změnil. Než ho vzdáte, podívejte se na něj znovu.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Vzdáno · %1$s</item>
-        <item quantity="few">Vzdáno · %1$s</item>
-        <item quantity="many">Vzdáno · %1$s</item>
-        <item quantity="other">Vzdáno · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Hledání končí u nejnovějších shod. Pro zúžení napište víc ze zkratky nebo názvu.</string>
     <string name="nowPanelBoardEarlierReading">Hledají se starší úkoly…</string>
     <string name="nowPanelBoardEarlierUnavailable">Starší výsledky teď nejsou k dispozici. „Hotovo · 7 d“ dál ukazuje úkoly z tohoto týdne.</string>
@@ -4580,7 +4564,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Hledat na nástěnce úkolů</string>
     <string name="nowPanelBoardFindPlaceholder">Najít úkol</string>
-    <string name="nowPanelBoardHint">Šipky přesouvají · %1$s otevře · %2$s nabídka</string>
     <string name="nowPanelBoardKeyList">%1$s a %2$s</string>
     <string name="nowPanelBoardLabel">Nástěnka úkolů</string>
     <string name="nowPanelBoardLandedAsks">Dlaždice je na místě a jednou se zeptá. „Zrušit“ ji vrátí zpět.</string>
@@ -4681,7 +4664,6 @@
     <string name="nowPanelBoardViewLanded">Hotovo · 7 d</string>
     <string name="nowPanelBoardViews">Zobrazení nástěnky úkolů</string>
     <string name="nowPanelBoardWaitRecorded">Čekání zaznamenáno %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karty, které na vás čekají</string>
     <string name="nowPanelCloseSearch">Zavřít hledání</string>
     <string name="nowPanelFilterLabel">Filtrovat úkoly</string>
     <string name="nowPanelFilterPlaceholder">zkratka nebo název</string>
@@ -10160,7 +10142,6 @@
     <string name="settingsPanelsProjectWaiting">Jeho složka se změnila v commitu %1$s ve změně, která ještě není sloučená. Dokud tuto změnu nepoužijete, zobrazuje se dříve přidaná verze.</string>
     <string name="settingsPanelsProjects">Projekty</string>
     <string name="settingsPanelsProjectsLegend">Zobrazit %1$s v projektech</string>
-    <string name="settingsPanelsProjectsOf">Projekty, ve kterých se zobrazuje %1$s</string>
     <string name="settingsPanelsReset">Obnovit výchozí</string>
     <string name="settingsPanelsResetConfirm">Potvrdit obnovení</string>
     <string name="settingsPanelsRightBottom">Pravá lišta, dole</string>

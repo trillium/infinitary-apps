@@ -456,8 +456,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode did not confirm the free model, so Infinitary sent it no work.",
   "accountsOpenScreenSharing": "Open Screen Sharing",
   "accountsPanelPlace": "Account {number}",
-  "accountsPrivacyOn": "macOS is waiting for you on {computer}. Allow access to other apps’ data there or stop this command.",
-  "accountsPrivacyStopped": "You stopped the command without granting access to other apps’ data.",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go found no active Go plan for this key.",
   "accountsSavedResetBusy": "Infinitary is already using a saved reset on {account}. Wait for it to finish.",
   "accountsSavedResetCodexStopped": "Codex stopped answering before it used anything, so no saved reset was used. Try again.",

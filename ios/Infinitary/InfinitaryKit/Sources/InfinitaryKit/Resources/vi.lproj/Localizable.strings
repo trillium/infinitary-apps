@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode không xác nhận mô hình miễn phí, nên Infinitary không gửi việc cho nó.";
 "accountsOpenScreenSharing" = "Mở Chia sẻ màn hình";
 "accountsPanelPlace" = "Tài khoản %1$@";
-"accountsPrivacyOn" = "macOS đang chờ bạn trả lời trên %1$@. Hãy cho phép truy cập dữ liệu của ứng dụng khác ở đó hoặc dừng lệnh này.";
-"accountsPrivacyStopped" = "Bạn đã dừng lệnh mà không cho phép truy cập dữ liệu của ứng dụng khác.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go không tìm thấy gói Go nào đang hoạt động cho khóa này.";
 "accountsSavedResetBusy" = "Infinitary đang dùng một lượt đặt lại đã lưu trên %1$@. Hãy chờ quá trình hoàn tất.";
 "accountsSavedResetCodexStopped" = "Codex đã ngừng trả lời trước khi sử dụng gì, nên chưa dùng lượt đặt lại đã lưu nào. Hãy thử lại.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Dự án %3$@ · lại yêu cầu các kiểm tra cho pull request: %2$@ đã chạy trên %1$@.";
 "feedNoChecksRecorded" = "Dự án %1$@ · không chạy các kiểm tra cho pull request, như thủy thủ của %2$@ đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.";
 "feedNoted" = "Đã ghi nhận: %1$@";
-"feedNotedMergeEndedChanged" = "Đã ghi nhận: %1$@ đã kết thúc: %2$@. Bạn quyết định trên thẻ gộp mới.";
-"feedNotedMergeEndedChangedDirections" = "Đã ghi nhận: %1$@ đã kết thúc: %2$@. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.";
-"feedNotedMergeEndedChangedSelf" = "Đã ghi nhận: %1$@ đã kết thúc: %2$@. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.";
-"feedNotedMergeKeptEndedApp" = "Đã ghi nhận: Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Đã ghi nhận: Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Đã ghi nhận: Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Đã ghi nhận: Các phê duyệt gộp được giữ lại của %1$@ cũng đã kết thúc: %2$@.";
 "feedPersonalized" = "Thuyền phó · đã cá nhân hóa: %1$@";
 "feedProblem" = "Sự cố: %1$@";
 "feedProblemFirstMateTold" = "đã có lỗi xảy ra - thuyền phó của bạn đã được báo";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "Khởi chạy %1$@ ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.";
 "nowPanelBoardAskStartAgain" = "Khởi chạy lại %1$@? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.";
 "nowPanelBoardAskedAt" = "Bạn đã yêu cầu · %1$@";
-"nowPanelBoardAsksHint" = "Phím mũi tên di chuyển · %1$@ mở";
 "nowPanelBoardBroughtCard" = "Đã đưa thẻ gộp lên phía trước. Chỉ nút trên chính thẻ đó mới thực hiện gộp.";
 "nowPanelBoardCancel" = "Hủy";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Tìm trên bảng tác vụ";
 "nowPanelBoardFindPlaceholder" = "Tìm một tác vụ";
-"nowPanelBoardHint" = "Phím mũi tên di chuyển · %1$@ mở · %2$@ menu";
 "nowPanelBoardKeyList" = "%1$@ và %2$@";
 "nowPanelBoardLabel" = "Bảng tác vụ";
 "nowPanelBoardLandedAsks" = "Ô đã thả và sẽ hỏi lại một lần. Hủy để trả về chỗ cũ.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Xong · 7 ng";
 "nowPanelBoardViews" = "Chế độ xem bảng tác vụ";
 "nowPanelBoardWaitRecorded" = "Ghi nhận chờ %1$@";
-"nowPanelBoardWaitingNote" = "Các thẻ đang chờ bạn";
 "nowPanelCloseSearch" = "Đóng tìm kiếm";
 "nowPanelFilterLabel" = "Lọc tác vụ";
 "nowPanelFilterPlaceholder" = "mã hoặc tiêu đề";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Thư mục của bảng này đã thay đổi tại %1$@ trong một thay đổi bạn chưa gộp. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn áp dụng thay đổi này.";
 "settingsPanelsProjects" = "Dự án";
 "settingsPanelsProjectsLegend" = "Hiện %1$@ trong";
-"settingsPanelsProjectsOf" = "Các dự án hiện %1$@";
 "settingsPanelsReset" = "Đặt lại mặc định";
 "settingsPanelsResetConfirm" = "Xác nhận đặt lại";
 "settingsPanelsRightBottom" = "Thanh bên phải, phía dưới";

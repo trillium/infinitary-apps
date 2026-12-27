@@ -449,8 +449,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode が無料モデルを確認しなかったため、Infinitary は作業を送りませんでした。",
   "accountsOpenScreenSharing": "画面共有を開く",
   "accountsPanelPlace": "アカウント {number}",
-  "accountsPrivacyOn": "{computer} で macOS が回答を待っています。そこでほかのアプリのデータへのアクセスを許可するか、このコマンドを停止してください。",
-  "accountsPrivacyStopped": "ほかのアプリのデータへのアクセスを許可せずにコマンドを停止しました。",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go で、このキーに有効な Go プランが見つかりませんでした。",
   "accountsSavedResetBusy": "Infinitary はすでに {account} で保存済みのリセットを使っています。終わるまでお待ちください。",
   "accountsSavedResetCodexStopped": "Codex が何かを使う前に応答しなくなったため、保存済みのリセットは使われていません。もう一度お試しください。",

@@ -459,8 +459,6 @@
     <string name="accountsOpenCodeUnconfirmed">O OpenCode não confirmou o modelo gratuito, então o Infinitary não enviou trabalho.</string>
     <string name="accountsOpenScreenSharing">Abrir Compartilhamento de Tela</string>
     <string name="accountsPanelPlace">Conta %1$s</string>
-    <string name="accountsPrivacyOn">O macOS espera sua resposta em %1$s. Permita lá o acesso aos dados de outros apps ou pare este comando.</string>
-    <string name="accountsPrivacyStopped">Você parou o comando sem permitir o acesso aos dados de outros apps.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">O OpenCode Go não encontrou um plano Go ativo para esta chave.</string>
     <string name="accountsSavedResetBusy">O Infinitary já está usando uma redefinição salva em %1$s. Espere terminar.</string>
     <string name="accountsSavedResetCodexStopped">O Codex parou de responder antes de usar qualquer coisa, então nenhuma redefinição salva foi usada. Tente de novo.</string>
@@ -3185,13 +3183,6 @@
     <string name="feedNoChecksEnded">Projeto %3$s · volta a exigir verificações: %2$s rodou em %1$s.</string>
     <string name="feedNoChecksRecorded">Projeto %1$s · não roda verificações nas solicitações de pull, como o tripulante de %2$s constatou. Suas alterações são mescladas sem esperar verificações.</string>
     <string name="feedNoted">Anotado: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Anotado: %1$s terminou: %2$s. Você decide no novo cartão de mesclagem.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Anotado: %1$s terminou: %2$s. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Anotado: %1$s terminou: %2$s. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.</string>
-    <string name="feedNotedMergeKeptEndedApp">Anotado: A aprovação de mesclagem guardada do app terminou: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Anotado: A aprovação de mesclagem guardada do capitão terminou: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Anotado: A aprovação de mesclagem guardada do app, sob uma diretriz permanente, terminou: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Anotado: As aprovações de mesclagem guardadas para %1$s também terminaram: %2$s.</string>
     <string name="feedPersonalized">Imediato · personalizou: %1$s</string>
     <string name="feedProblem">Problema: %1$s</string>
     <string name="feedProblemFirstMateTold">algo deu errado - seu imediato foi avisado</string>
@@ -4405,7 +4396,6 @@
     <string name="nowPanelBoardAskStart">Iniciar %1$s agora? Ela gasta a franquia do seu plano; o que ela aguarda é verificado de novo antes.</string>
     <string name="nowPanelBoardAskStartAgain">Iniciar %1$s de novo? O tripulante dela continua na mesma conversa e gasta a franquia do seu plano.</string>
     <string name="nowPanelBoardAskedAt">Você pediu · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Setas movem · %1$s abre</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Seus pedidos, %1$s mensagem</item>
         <item quantity="many">Seus pedidos, %1$s mensagens</item>
@@ -4432,11 +4422,6 @@
     <string name="nowPanelBoardDragStarted">Arraste para uma coluna. Cada uma diz o que soltar ali faria.</string>
     <string name="nowPanelBoardDropAsks">Abandonar tarefa pergunta uma vez. Cancelar não grava nada.</string>
     <string name="nowPanelBoardDropChanged">%1$s mudou. Olhe de novo antes de soltá-la.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Abandonadas · %1$s</item>
-        <item quantity="many">Abandonadas · %1$s</item>
-        <item quantity="other">Abandonadas · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">A busca para nos resultados mais recentes. Digite mais de uma chave ou de um título para refinar.</string>
     <string name="nowPanelBoardEarlierReading">Procurando tarefas anteriores…</string>
     <string name="nowPanelBoardEarlierUnavailable">Os resultados anteriores não estão disponíveis agora. Concluídas · 7 d ainda lista as desta semana.</string>
@@ -4451,7 +4436,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Buscar no quadro de tarefas</string>
     <string name="nowPanelBoardFindPlaceholder">Buscar uma tarefa</string>
-    <string name="nowPanelBoardHint">Setas movem · %1$s abre · %2$s menu</string>
     <string name="nowPanelBoardKeyList">%1$s e %2$s</string>
     <string name="nowPanelBoardLabel">Quadro de tarefas</string>
     <string name="nowPanelBoardLandedAsks">O bloco foi solto e pergunta uma vez. Cancelar o devolve.</string>
@@ -4548,7 +4532,6 @@
     <string name="nowPanelBoardViewLanded">Concluídas · 7 d</string>
     <string name="nowPanelBoardViews">Visualizações do quadro de tarefas</string>
     <string name="nowPanelBoardWaitRecorded">Espera registrada %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Cartões aguardando você</string>
     <string name="nowPanelCloseSearch">Fechar busca</string>
     <string name="nowPanelFilterLabel">Filtrar tarefas</string>
     <string name="nowPanelFilterPlaceholder">chave ou título</string>
@@ -9882,7 +9865,6 @@
     <string name="settingsPanelsProjectWaiting">A pasta dele mudou no commit %1$s, em uma alteração que você não mesclou. A versão que você adicionou aparece até você aplicar esta alteração.</string>
     <string name="settingsPanelsProjects">Projetos</string>
     <string name="settingsPanelsProjectsLegend">Mostrar %1$s em</string>
-    <string name="settingsPanelsProjectsOf">Projetos em que %1$s aparece</string>
     <string name="settingsPanelsReset">Redefinir para o padrão</string>
     <string name="settingsPanelsResetConfirm">Confirmar redefinição</string>
     <string name="settingsPanelsRightBottom">Barra lateral direita, embaixo</string>

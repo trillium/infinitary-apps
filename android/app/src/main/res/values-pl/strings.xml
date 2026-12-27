@@ -465,8 +465,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode did not confirm the free model, so Infinitary sent it no work.</string>
     <string name="accountsOpenScreenSharing">Otwórz Udostępnianie ekranu</string>
     <string name="accountsPanelPlace">Konto %1$s</string>
-    <string name="accountsPrivacyOn">macOS czeka na odpowiedź na komputerze %1$s. Zezwól tam na dostęp do danych innych aplikacji albo zatrzymaj to polecenie.</string>
-    <string name="accountsPrivacyStopped">Polecenie zatrzymano bez zezwalania na dostęp do danych innych aplikacji.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go nie znalazło aktywnego planu Go dla tego klucza.</string>
     <string name="accountsSavedResetBusy">Infinitary już wykorzystuje zapisany reset na koncie %1$s. Poczekaj, aż skończy.</string>
     <string name="accountsSavedResetCodexStopped">Codex przestał odpowiadać, zanim cokolwiek wykorzystał, więc nie wykorzystano żadnego zapisanego resetu. Spróbuj ponownie.</string>
@@ -3282,13 +3280,6 @@
     <string name="feedNoChecksEnded">Projekt %3$s · znów wymaga kontroli pull requestów: kontrola %2$s uruchomiła się na zmianie %1$s.</string>
     <string name="feedNoChecksRecorded">Projekt %1$s · nie uruchamia kontroli pull requestów, co ustalił członek załogi zadania %2$s. Jego zmiany są scalane bez czekania na kontrole.</string>
     <string name="feedNoted">Odnotowano: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Odnotowano: %1$s już nie obowiązuje: %2$s. Decydujesz na nowej karcie scalenia tej zmiany.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Odnotowano: %1$s już nie obowiązuje: %2$s. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Odnotowano: %1$s już nie obowiązuje: %2$s. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.</string>
-    <string name="feedNotedMergeKeptEndedApp">Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację przestało obowiązywać: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Odnotowano: Twoje zachowane zatwierdzenie scalenia przestało obowiązywać: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną przestało obowiązywać: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Odnotowano: Zachowane zatwierdzenia scalenia %1$s również przestały obowiązywać: %2$s.</string>
     <string name="feedPersonalized">Pierwszy oficer · spersonalizowano: %1$s</string>
     <string name="feedProblem">Problem: %1$s</string>
     <string name="feedProblemFirstMateTold">coś poszło nie tak – twój pierwszy oficer już wie</string>
@@ -4532,7 +4523,6 @@
     <string name="nowPanelBoardAskStart">Uruchomić zadanie %1$s teraz? Zużywa limit twojego planu; najpierw zostanie ponownie sprawdzone, na co czeka.</string>
     <string name="nowPanelBoardAskStartAgain">Uruchomić zadanie %1$s ponownie? Jego członek załogi kontynuuje w tej samej rozmowie i zużywa limit twojego planu.</string>
     <string name="nowPanelBoardAskedAt">Poprosiłeś · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Strzałki przesuwają · %1$s otwiera</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="one">Twoje prośby, %1$s wiadomość</item>
         <item quantity="few">Twoje prośby, %1$s wiadomości</item>
@@ -4560,12 +4550,6 @@
     <string name="nowPanelBoardDragStarted">Przeciągnij do kolumny. Każda mówi, co się stanie po upuszczeniu.</string>
     <string name="nowPanelBoardDropAsks">„Porzuć zadanie” pyta raz. „Anuluj” niczego nie zapisuje.</string>
     <string name="nowPanelBoardDropChanged">Zadanie %1$s się zmieniło. Przyjrzyj mu się jeszcze raz, zanim je porzucisz.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="one">Porzucone · %1$s</item>
-        <item quantity="few">Porzucone · %1$s</item>
-        <item quantity="many">Porzucone · %1$s</item>
-        <item quantity="other">Porzucone · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Wyszukiwanie kończy się na najnowszych wynikach. Wpisz większą część klucza lub tytułu, aby je zawęzić.</string>
     <string name="nowPanelBoardEarlierReading">Szukanie wcześniejszych zadań…</string>
     <string name="nowPanelBoardEarlierUnavailable">Wcześniejsze wyniki są teraz niedostępne. „Gotowe · 7 dni” nadal pokazuje zadania z tego tygodnia.</string>
@@ -4580,7 +4564,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Znajdź na tablicy zadań</string>
     <string name="nowPanelBoardFindPlaceholder">Znajdź zadanie</string>
-    <string name="nowPanelBoardHint">Strzałki przesuwają · %1$s otwiera · %2$s menu</string>
     <string name="nowPanelBoardKeyList">%1$s i %2$s</string>
     <string name="nowPanelBoardLabel">Tablica zadań</string>
     <string name="nowPanelBoardLandedAsks">Kafelek trafił na miejsce i pyta raz. „Anuluj” cofa go z powrotem.</string>
@@ -4681,7 +4664,6 @@
     <string name="nowPanelBoardViewLanded">Gotowe · 7 dni</string>
     <string name="nowPanelBoardViews">Widoki tablicy zadań</string>
     <string name="nowPanelBoardWaitRecorded">Oczekiwanie zapisano %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Karty czekające na ciebie</string>
     <string name="nowPanelCloseSearch">Zamknij wyszukiwanie</string>
     <string name="nowPanelFilterLabel">Filtruj zadania</string>
     <string name="nowPanelFilterPlaceholder">klucz lub tytuł</string>
@@ -10160,7 +10142,6 @@
     <string name="settingsPanelsProjectWaiting">Jego folder zmienił się w wersji %1$s, w zmianie scalonej bez twojego udziału. Dodana przez ciebie wersja jest pokazywana, dopóki nie zastosujesz tej zmiany.</string>
     <string name="settingsPanelsProjects">Projekty</string>
     <string name="settingsPanelsProjectsLegend">Pokazuj panel %1$s w</string>
-    <string name="settingsPanelsProjectsOf">Projekty, w których widać panel %1$s</string>
     <string name="settingsPanelsReset">Przywróć domyślne</string>
     <string name="settingsPanelsResetConfirm">Potwierdź przywrócenie</string>
     <string name="settingsPanelsRightBottom">Prawy pasek boczny, dół</string>

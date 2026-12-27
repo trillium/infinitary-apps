@@ -2115,7 +2115,6 @@
   "settingsPanelsProjectWaiting": "它的文件夹在提交 {commit} 中被更改，该更改不是你合并的。在你应用此更改之前，仍显示你添加的版本。",
   "settingsPanelsProjects": "项目",
   "settingsPanelsProjectsLegend": "在以下项目显示 {title}",
-  "settingsPanelsProjectsOf": "显示 {title} 的项目",
   "settingsPanelsReset": "恢复默认",
   "settingsPanelsResetConfirm": "确认重置",
   "settingsPanelsRightBottom": "右侧栏，底部",

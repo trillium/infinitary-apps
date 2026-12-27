@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode no confirmó el modelo gratuito, así que Infinitary no le envió trabajo.";
 "accountsOpenScreenSharing" = "Abrir Compartir Pantalla";
 "accountsPanelPlace" = "Cuenta %1$@";
-"accountsPrivacyOn" = "macOS espera tu respuesta en %1$@. Permite allí el acceso a los datos de otras apps o detén este comando.";
-"accountsPrivacyStopped" = "Detuviste el comando sin permitir el acceso a los datos de otras apps.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go no encontró un plan Go activo para esta clave.";
 "accountsSavedResetBusy" = "Infinitary ya está usando un restablecimiento guardado en %1$@. Espera a que termine.";
 "accountsSavedResetCodexStopped" = "Codex dejó de responder antes de usar nada, así que no se usó ningún reinicio guardado. Inténtalo de nuevo.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Proyecto %3$@ · vuelve a exigir comprobaciones: %2$@ se ejecutó en %1$@.";
 "feedNoChecksRecorded" = "Proyecto %1$@ · no ejecuta comprobaciones en las solicitudes de incorporación de cambios, según encontró el tripulante de %2$@. Sus cambios se fusionan sin esperar comprobaciones.";
 "feedNoted" = "Anotado: %1$@";
-"feedNotedMergeEndedChanged" = "Anotado: %1$@ terminó: %2$@. Tú decides en su nueva tarjeta de fusión.";
-"feedNotedMergeEndedChangedDirections" = "Anotado: %1$@ terminó: %2$@. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.";
-"feedNotedMergeEndedChangedSelf" = "Anotado: %1$@ terminó: %2$@. La tarea fusiona por su cuenta, así que la app aprueba su nueva tarjeta de fusión cuando se superen sus comprobaciones.";
-"feedNotedMergeKeptEndedApp" = "Anotado: La aprobación de fusión pendiente de la app terminó: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Anotado: La aprobación de fusión pendiente del capitán terminó: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Anotado: La aprobación de fusión pendiente que dio la app según una directriz permanente terminó: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Anotado: Las aprobaciones de fusión pendientes de %1$@ también terminaron: %2$@.";
 "feedPersonalized" = "Primer oficial · personalizó: %1$@";
 "feedProblem" = "Problema: %1$@";
 "feedProblemFirstMateTold" = "algo salió mal: tu primer oficial ya lo sabe";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "¿Iniciar %1$@ ahora? Gasta la asignación de tu plan; antes se vuelve a comprobar lo que espera.";
 "nowPanelBoardAskStartAgain" = "¿Volver a iniciar %1$@? Su tripulante sigue en la misma conversación y gasta la asignación de tu plan.";
 "nowPanelBoardAskedAt" = "Pediste · %1$@";
-"nowPanelBoardAsksHint" = "Flechas mueven · %1$@ abre";
 "nowPanelBoardBroughtCard" = "Su tarjeta de fusión pasó al frente. Solo el botón de la propia tarjeta fusiona.";
 "nowPanelBoardCancel" = "Cancelar";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Buscar en el tablero de tareas";
 "nowPanelBoardFindPlaceholder" = "Buscar una tarea";
-"nowPanelBoardHint" = "Flechas mueven · %1$@ abre · %2$@ menú";
 "nowPanelBoardKeyList" = "%1$@ y %2$@";
 "nowPanelBoardLabel" = "Tablero de tareas";
 "nowPanelBoardLandedAsks" = "La ficha se soltó y pregunta una vez. Cancelar la devuelve.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Terminadas · 7 d";
 "nowPanelBoardViews" = "Vistas del tablero de tareas";
 "nowPanelBoardWaitRecorded" = "Espera registrada %1$@";
-"nowPanelBoardWaitingNote" = "Tarjetas que te esperan";
 "nowPanelCloseSearch" = "Cerrar búsqueda";
 "nowPanelFilterLabel" = "Filtrar tareas";
 "nowPanelFilterPlaceholder" = "clave o título";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Su carpeta cambió en %1$@ con un cambio que no fusionaste tú. La versión que agregaste se muestra hasta que apliques este cambio.";
 "settingsPanelsProjects" = "Proyectos";
 "settingsPanelsProjectsLegend" = "Mostrar %1$@ en";
-"settingsPanelsProjectsOf" = "Proyectos en los que se muestra %1$@";
 "settingsPanelsReset" = "Restablecer los valores predeterminados";
 "settingsPanelsResetConfirm" = "Confirmar el restablecimiento";
 "settingsPanelsRightBottom" = "Barra derecha, abajo";

@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode hat das kostenlose Modell nicht bestätigt, deshalb hat Infinitary ihm keine Arbeit geschickt.";
 "accountsOpenScreenSharing" = "Bildschirmfreigabe öffnen";
 "accountsPanelPlace" = "Konto %1$@";
-"accountsPrivacyOn" = "macOS wartet auf %1$@ auf deine Antwort. Erlaube dort den Zugriff auf Daten anderer Apps oder stoppe diesen Befehl.";
-"accountsPrivacyStopped" = "Du hast den Befehl gestoppt, ohne den Zugriff auf Daten anderer Apps zu erlauben.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go hat für diesen Schlüssel kein aktives Go-Abo gefunden.";
 "accountsSavedResetBusy" = "Infinitary löst bereits einen gespeicherten Reset für %1$@ ein. Warte, bis es fertig ist.";
 "accountsSavedResetCodexStopped" = "Codex hat nicht mehr geantwortet, bevor etwas eingelöst wurde, daher wurde kein gespeicherter Reset eingelöst. Versuch es noch einmal.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Projekt %3$@ · verlangt wieder Überprüfungen für Pull Requests: %2$@ lief auf %1$@.";
 "feedNoChecksRecorded" = "Projekt %1$@ · führt keine Überprüfungen für Pull Requests aus, wie das Crewmitglied von %2$@ feststellte. Seine Änderungen werden ohne Warten auf Überprüfungen zusammengeführt.";
 "feedNoted" = "Notiert: %1$@";
-"feedNotedMergeEndedChanged" = "Notiert: %1$@ ist beendet: %2$@. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.";
-"feedNotedMergeEndedChangedDirections" = "Notiert: %1$@ ist beendet: %2$@. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.";
-"feedNotedMergeEndedChangedSelf" = "Notiert: %1$@ ist beendet: %2$@. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.";
-"feedNotedMergeKeptEndedApp" = "Notiert: Die vorgemerkte Bestätigung der App zum Zusammenführen ist beendet: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Notiert: Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, ist beendet: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von %1$@ sind ebenfalls beendet: %2$@.";
 "feedPersonalized" = "Erster Offizier · personalisiert: %1$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "etwas ist schiefgelaufen – dein erster Offizier ist informiert";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "%1$@ jetzt starten? Das verbraucht das Kontingent deines Tarifs; worauf sie wartet, wird vorher noch einmal geprüft.";
 "nowPanelBoardAskStartAgain" = "%1$@ erneut starten? Ihr Crewmitglied macht in derselben Unterhaltung weiter und verbraucht das Kontingent deines Tarifs.";
 "nowPanelBoardAskedAt" = "Du hast gefragt · %1$@";
-"nowPanelBoardAsksHint" = "Pfeile bewegen · %1$@ öffnet";
 "nowPanelBoardBroughtCard" = "Ihre Karte zum Zusammenführen wurde nach vorn geholt. Nur der Knopf der Karte selbst führt zusammen.";
 "nowPanelBoardCancel" = "Abbrechen";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Auf dem Aufgabenboard suchen";
 "nowPanelBoardFindPlaceholder" = "Aufgabe suchen";
-"nowPanelBoardHint" = "Pfeile bewegen · %1$@ öffnet · %2$@ Menü";
 "nowPanelBoardKeyList" = "%1$@ und %2$@";
 "nowPanelBoardLabel" = "Aufgabenboard";
 "nowPanelBoardLandedAsks" = "Die Kachel wurde abgelegt und fragt einmal. Abbrechen bringt sie zurück.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Fertig · 7 T.";
 "nowPanelBoardViews" = "Ansichten des Aufgabenboards";
 "nowPanelBoardWaitRecorded" = "Warten erfasst %1$@";
-"nowPanelBoardWaitingNote" = "Karten, die auf dich warten";
 "nowPanelCloseSearch" = "Suche schließen";
 "nowPanelFilterLabel" = "Aufgaben filtern";
 "nowPanelFilterPlaceholder" = "Schlüssel oder Titel";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Sein Ordner hat sich bei %1$@ in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.";
 "settingsPanelsProjects" = "Projekte";
 "settingsPanelsProjectsLegend" = "%1$@ anzeigen in";
-"settingsPanelsProjectsOf" = "Projekte, in denen %1$@ erscheint";
 "settingsPanelsReset" = "Auf Standard zurücksetzen";
 "settingsPanelsResetConfirm" = "Zurücksetzen bestätigen";
 "settingsPanelsRightBottom" = "Rechte Leiste, unten";

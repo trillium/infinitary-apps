@@ -2229,7 +2229,6 @@
   "settingsPanelsProjectWaiting": "Его папка изменилась на коммите {commit} в изменении, которое вы не сливали. Добавленная вами версия показывается, пока вы не примените это изменение.",
   "settingsPanelsProjects": "Проекты",
   "settingsPanelsProjectsLegend": "Где показывать панель «{title}»",
-  "settingsPanelsProjectsOf": "Проекты, где видна панель «{title}»",
   "settingsPanelsReset": "Сбросить к исходным",
   "settingsPanelsResetConfirm": "Подтвердить сброс",
   "settingsPanelsRightBottom": "Правая колонка, внизу",

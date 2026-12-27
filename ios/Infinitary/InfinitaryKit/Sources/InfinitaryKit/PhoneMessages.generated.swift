@@ -437,8 +437,6 @@ public enum PhoneMessages {
     public static func `accountsOpenCodeUnconfirmed`() -> String { PhoneWords.format("accountsOpenCodeUnconfirmed", []) }
     public static func `accountsOpenScreenSharing`() -> String { PhoneWords.format("accountsOpenScreenSharing", []) }
     public static func `accountsPanelPlace`(`number`: String) -> String { PhoneWords.format("accountsPanelPlace", [`number`]) }
-    public static func `accountsPrivacyOn`(`computer`: String) -> String { PhoneWords.format("accountsPrivacyOn", [`computer`]) }
-    public static func `accountsPrivacyStopped`() -> String { PhoneWords.format("accountsPrivacyStopped", []) }
     public static func `accountsQuotaOpenCodeGoNoPlan`() -> String { PhoneWords.format("accountsQuotaOpenCodeGoNoPlan", []) }
     public static func `accountsSavedResetBusy`(`account`: String) -> String { PhoneWords.format("accountsSavedResetBusy", [`account`]) }
     public static func `accountsSavedResetCodexStopped`() -> String { PhoneWords.format("accountsSavedResetCodexStopped", []) }
@@ -2788,13 +2786,6 @@ public enum PhoneMessages {
     public static func `feedNoChecksEnded`(`change`: String, `check`: String, `name`: String) -> String { PhoneWords.format("feedNoChecksEnded", [`change`, `check`, `name`]) }
     public static func `feedNoChecksRecorded`(`name`: String, `task`: String) -> String { PhoneWords.format("feedNoChecksRecorded", [`name`, `task`]) }
     public static func `feedNoted`(`text`: String) -> String { PhoneWords.format("feedNoted", [`text`]) }
-    public static func `feedNotedMergeEndedChanged`(`approval`: String, `reason`: String) -> String { PhoneWords.format("feedNotedMergeEndedChanged", [`approval`, `reason`]) }
-    public static func `feedNotedMergeEndedChangedDirections`(`approval`: String, `reason`: String) -> String { PhoneWords.format("feedNotedMergeEndedChangedDirections", [`approval`, `reason`]) }
-    public static func `feedNotedMergeEndedChangedSelf`(`approval`: String, `reason`: String) -> String { PhoneWords.format("feedNotedMergeEndedChangedSelf", [`approval`, `reason`]) }
-    public static func `feedNotedMergeKeptEndedApp`(`why`: String) -> String { PhoneWords.format("feedNotedMergeKeptEndedApp", [`why`]) }
-    public static func `feedNotedMergeKeptEndedCaptain`(`why`: String) -> String { PhoneWords.format("feedNotedMergeKeptEndedCaptain", [`why`]) }
-    public static func `feedNotedMergeKeptEndedDirection`(`why`: String) -> String { PhoneWords.format("feedNotedMergeKeptEndedDirection", [`why`]) }
-    public static func `feedNotedMergeQueuedEndedToo`(`names`: String, `why`: String) -> String { PhoneWords.format("feedNotedMergeQueuedEndedToo", [`names`, `why`]) }
     public static func `feedPersonalized`(`text`: String) -> String { PhoneWords.format("feedPersonalized", [`text`]) }
     public static func `feedProblem`(`problem`: String) -> String { PhoneWords.format("feedProblem", [`problem`]) }
     public static func `feedProblemFirstMateTold`() -> String { PhoneWords.format("feedProblemFirstMateTold", []) }
@@ -3888,7 +3879,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardAskStart`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskStart", [`key`]) }
     public static func `nowPanelBoardAskStartAgain`(`key`: String) -> String { PhoneWords.format("nowPanelBoardAskStartAgain", [`key`]) }
     public static func `nowPanelBoardAskedAt`(`when`: String) -> String { PhoneWords.format("nowPanelBoardAskedAt", [`when`]) }
-    public static func `nowPanelBoardAsksHint`(`enter`: String) -> String { PhoneWords.format("nowPanelBoardAsksHint", [`enter`]) }
     public static func `nowPanelBoardAsksLabel`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardAsksLabel", [`count`]) }
     public static func `nowPanelBoardBroughtCard`() -> String { PhoneWords.format("nowPanelBoardBroughtCard", []) }
     public static func `nowPanelBoardCancel`() -> String { PhoneWords.format("nowPanelBoardCancel", []) }
@@ -3911,7 +3901,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardDragStarted`() -> String { PhoneWords.format("nowPanelBoardDragStarted", []) }
     public static func `nowPanelBoardDropAsks`() -> String { PhoneWords.format("nowPanelBoardDropAsks", []) }
     public static func `nowPanelBoardDropChanged`(`key`: String) -> String { PhoneWords.format("nowPanelBoardDropChanged", [`key`]) }
-    public static func `nowPanelBoardDroppedToggle`(`count`: Int) -> String { PhoneWords.format("nowPanelBoardDroppedToggle", [`count`]) }
     public static func `nowPanelBoardEarlierCapped`() -> String { PhoneWords.format("nowPanelBoardEarlierCapped", []) }
     public static func `nowPanelBoardEarlierReading`() -> String { PhoneWords.format("nowPanelBoardEarlierReading", []) }
     public static func `nowPanelBoardEarlierUnavailable`() -> String { PhoneWords.format("nowPanelBoardEarlierUnavailable", []) }
@@ -3926,7 +3915,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardFastPathDetail`() -> String { PhoneWords.format("nowPanelBoardFastPathDetail", []) }
     public static func `nowPanelBoardFindLabel`() -> String { PhoneWords.format("nowPanelBoardFindLabel", []) }
     public static func `nowPanelBoardFindPlaceholder`() -> String { PhoneWords.format("nowPanelBoardFindPlaceholder", []) }
-    public static func `nowPanelBoardHint`(`enter`: String, `space`: String) -> String { PhoneWords.format("nowPanelBoardHint", [`enter`, `space`]) }
     public static func `nowPanelBoardKeyList`(`keys`: String, `last`: String) -> String { PhoneWords.format("nowPanelBoardKeyList", [`keys`, `last`]) }
     public static func `nowPanelBoardLabel`() -> String { PhoneWords.format("nowPanelBoardLabel", []) }
     public static func `nowPanelBoardLandedAsks`() -> String { PhoneWords.format("nowPanelBoardLandedAsks", []) }
@@ -4007,7 +3995,6 @@ public enum PhoneMessages {
     public static func `nowPanelBoardViewLanded`() -> String { PhoneWords.format("nowPanelBoardViewLanded", []) }
     public static func `nowPanelBoardViews`() -> String { PhoneWords.format("nowPanelBoardViews", []) }
     public static func `nowPanelBoardWaitRecorded`(`when`: String) -> String { PhoneWords.format("nowPanelBoardWaitRecorded", [`when`]) }
-    public static func `nowPanelBoardWaitingNote`() -> String { PhoneWords.format("nowPanelBoardWaitingNote", []) }
     public static func `nowPanelCloseSearch`() -> String { PhoneWords.format("nowPanelCloseSearch", []) }
     public static func `nowPanelFilterLabel`() -> String { PhoneWords.format("nowPanelFilterLabel", []) }
     public static func `nowPanelFilterPlaceholder`() -> String { PhoneWords.format("nowPanelFilterPlaceholder", []) }
@@ -8734,7 +8721,6 @@ public enum PhoneMessages {
     public static func `settingsPanelsProjectWaiting`(`commit`: String) -> String { PhoneWords.format("settingsPanelsProjectWaiting", [`commit`]) }
     public static func `settingsPanelsProjects`() -> String { PhoneWords.format("settingsPanelsProjects", []) }
     public static func `settingsPanelsProjectsLegend`(`title`: String) -> String { PhoneWords.format("settingsPanelsProjectsLegend", [`title`]) }
-    public static func `settingsPanelsProjectsOf`(`title`: String) -> String { PhoneWords.format("settingsPanelsProjectsOf", [`title`]) }
     public static func `settingsPanelsReset`() -> String { PhoneWords.format("settingsPanelsReset", []) }
     public static func `settingsPanelsResetConfirm`() -> String { PhoneWords.format("settingsPanelsResetConfirm", []) }
     public static func `settingsPanelsRightBottom`() -> String { PhoneWords.format("settingsPanelsRightBottom", []) }
@@ -11805,8 +11791,6 @@ extension PhoneWords {
         "accountsOpenCodeUnconfirmed": [],
         "accountsOpenScreenSharing": [],
         "accountsPanelPlace": ["number"],
-        "accountsPrivacyOn": ["computer"],
-        "accountsPrivacyStopped": [],
         "accountsQuotaOpenCodeGoNoPlan": [],
         "accountsSavedResetBusy": ["account"],
         "accountsSavedResetCodexStopped": [],
@@ -14156,13 +14140,6 @@ extension PhoneWords {
         "feedNoChecksEnded": ["change", "check", "name"],
         "feedNoChecksRecorded": ["name", "task"],
         "feedNoted": ["text"],
-        "feedNotedMergeEndedChanged": ["approval", "reason"],
-        "feedNotedMergeEndedChangedDirections": ["approval", "reason"],
-        "feedNotedMergeEndedChangedSelf": ["approval", "reason"],
-        "feedNotedMergeKeptEndedApp": ["why"],
-        "feedNotedMergeKeptEndedCaptain": ["why"],
-        "feedNotedMergeKeptEndedDirection": ["why"],
-        "feedNotedMergeQueuedEndedToo": ["names", "why"],
         "feedPersonalized": ["text"],
         "feedProblem": ["problem"],
         "feedProblemFirstMateTold": [],
@@ -15256,7 +15233,6 @@ extension PhoneWords {
         "nowPanelBoardAskStart": ["key"],
         "nowPanelBoardAskStartAgain": ["key"],
         "nowPanelBoardAskedAt": ["when"],
-        "nowPanelBoardAsksHint": ["enter"],
         "nowPanelBoardAsksLabel": ["count"],
         "nowPanelBoardBroughtCard": [],
         "nowPanelBoardCancel": [],
@@ -15279,7 +15255,6 @@ extension PhoneWords {
         "nowPanelBoardDragStarted": [],
         "nowPanelBoardDropAsks": [],
         "nowPanelBoardDropChanged": ["key"],
-        "nowPanelBoardDroppedToggle": ["count"],
         "nowPanelBoardEarlierCapped": [],
         "nowPanelBoardEarlierReading": [],
         "nowPanelBoardEarlierUnavailable": [],
@@ -15294,7 +15269,6 @@ extension PhoneWords {
         "nowPanelBoardFastPathDetail": [],
         "nowPanelBoardFindLabel": [],
         "nowPanelBoardFindPlaceholder": [],
-        "nowPanelBoardHint": ["enter", "space"],
         "nowPanelBoardKeyList": ["keys", "last"],
         "nowPanelBoardLabel": [],
         "nowPanelBoardLandedAsks": [],
@@ -15375,7 +15349,6 @@ extension PhoneWords {
         "nowPanelBoardViewLanded": [],
         "nowPanelBoardViews": [],
         "nowPanelBoardWaitRecorded": ["when"],
-        "nowPanelBoardWaitingNote": [],
         "nowPanelCloseSearch": [],
         "nowPanelFilterLabel": [],
         "nowPanelFilterPlaceholder": [],
@@ -20102,7 +20075,6 @@ extension PhoneWords {
         "settingsPanelsProjectWaiting": ["commit"],
         "settingsPanelsProjects": [],
         "settingsPanelsProjectsLegend": ["title"],
-        "settingsPanelsProjectsOf": ["title"],
         "settingsPanelsReset": [],
         "settingsPanelsResetConfirm": [],
         "settingsPanelsRightBottom": [],
@@ -22870,7 +22842,6 @@ extension PhoneWords {
         "modelWhyUnplaced": "count",
         "nowPanelBoardAskFold": "count",
         "nowPanelBoardAsksLabel": "count",
-        "nowPanelBoardDroppedToggle": "count",
         "nowPanelBoardListLabel": "count",
         "nowPanelBoardNewCount": "count",
         "nowPanelBoardPartsFinished": "count",

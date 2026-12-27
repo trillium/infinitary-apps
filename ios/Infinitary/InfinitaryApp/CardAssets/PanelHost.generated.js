@@ -22741,77 +22741,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Account ${number2}`;
   }
-  function accountsPrivacyOn(input2) {
-    const computer = input2.computer;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ينتظر macOS ردك على ${computer}. اسمح هناك بالوصول إلى بيانات التطبيقات الأخرى أو أوقف هذا الأمر.`;
-      case "cs":
-        return `Na počítači ${computer} čeká macOS na vaši odpověď. Povolte tam přístup k datům ostatních aplikací, nebo tento příkaz zastavte.`;
-      case "de":
-        return `macOS wartet auf ${computer} auf deine Antwort. Erlaube dort den Zugriff auf Daten anderer Apps oder stoppe diesen Befehl.`;
-      case "es":
-        return `macOS espera tu respuesta en ${computer}. Permite allí el acceso a los datos de otras apps o detén este comando.`;
-      case "fr":
-        return `macOS attend votre réponse sur ${computer}. Autorisez-y l’accès aux données des autres apps ou arrêtez cette commande.`;
-      case "ja":
-        return `${computer} で macOS が回答を待っています。そこでほかのアプリのデータへのアクセスを許可するか、このコマンドを停止してください。`;
-      case "ko":
-        return `${computer}에서 macOS가 응답을 기다리고 있습니다. 그 컴퓨터에서 다른 앱의 데이터에 접근하도록 허용하거나 이 명령을 중단하세요.`;
-      case "pl":
-        return `macOS czeka na odpowiedź na komputerze ${computer}. Zezwól tam na dostęp do danych innych aplikacji albo zatrzymaj to polecenie.`;
-      case "pt-BR":
-        return `O macOS espera sua resposta em ${computer}. Permita lá o acesso aos dados de outros apps ou pare este comando.`;
-      case "ru":
-        return `macOS ждёт вашего ответа на ${computer}. Разрешите там доступ к данным других приложений или остановите команду.`;
-      case "vi":
-        return `macOS đang chờ bạn trả lời trên ${computer}. Hãy cho phép truy cập dữ liệu của ứng dụng khác ở đó hoặc dừng lệnh này.`;
-      case "zh-Hans":
-        return `macOS 正在 ${computer} 上等你答复。你可以在那里允许访问其他 App 的数据，或停止此命令。`;
-      case "zh-Hant":
-        return `macOS 正在 ${computer} 上等你回覆。你可以在那裡允許取用其他 App 的資料，或停止此指令。`;
-      case "en-XA":
-        return `[ɱáçÖŠ îš ŵáîţîñĝ ƒöŕ ýöû öñ ${computer}. Åļļöŵ áççéšš ţö öţĥéŕ áþþš’ ðáţá ţĥéŕé öŕ šţöþ ţĥîš çöɱɱáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮macOS is waiting for you on ‬${computer}‮. Allow access to other apps’ data there or stop this command.‬`;
-    }
-    return `macOS is waiting for you on ${computer}. Allow access to other apps’ data there or stop this command.`;
-  }
-  function accountsPrivacyStopped() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `أوقفت الأمر من دون السماح بالوصول إلى بيانات التطبيقات الأخرى.`;
-      case "cs":
-        return `Příkaz se zastavil bez udělení přístupu k datům ostatních aplikací.`;
-      case "de":
-        return `Du hast den Befehl gestoppt, ohne den Zugriff auf Daten anderer Apps zu erlauben.`;
-      case "es":
-        return `Detuviste el comando sin permitir el acceso a los datos de otras apps.`;
-      case "fr":
-        return `Vous avez arrêté la commande sans autoriser l’accès aux données des autres apps.`;
-      case "ja":
-        return `ほかのアプリのデータへのアクセスを許可せずにコマンドを停止しました。`;
-      case "ko":
-        return `다른 앱의 데이터에 접근하도록 허용하지 않고 명령을 중단했습니다.`;
-      case "pl":
-        return `Polecenie zatrzymano bez zezwalania na dostęp do danych innych aplikacji.`;
-      case "pt-BR":
-        return `Você parou o comando sem permitir o acesso aos dados de outros apps.`;
-      case "ru":
-        return `Вы остановили команду, не разрешив доступ к данным других приложений.`;
-      case "vi":
-        return `Bạn đã dừng lệnh mà không cho phép truy cập dữ liệu của ứng dụng khác.`;
-      case "zh-Hans":
-        return `你已停止命令，未允许访问其他 App 的数据。`;
-      case "zh-Hant":
-        return `你已停止指令，未允許取用其他 App 的資料。`;
-      case "en-XA":
-        return `[Ýöû šţöþþéð ţĥé çöɱɱáñð ŵîţĥöûţ ĝŕáñţîñĝ áççéšš ţö öţĥéŕ áþþš’ ðáţá. ~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮You stopped the command without granting access to other apps’ data.‬`;
-    }
-    return `You stopped the command without granting access to other apps’ data.`;
-  }
   function accountsQuotaOpenCodeGoNoPlan() {
     switch (currentLanguage()) {
       case "ar":
@@ -105089,262 +105018,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Noted: ‬${text2}`;
     }
     return `Noted: ${text2}`;
-  }
-  function feedNotedMergeEndedChanged(input2) {
-    const approval = input2.approval;
-    const reason = input2.reason;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت ${approval}: ${reason}. أنت من يقرر في بطاقة الدمج الجديدة.`;
-      case "cs":
-        return `Poznamenáno: ${approval} skončilo: ${reason}. Rozhodnete na nové kartě sloučení.`;
-      case "de":
-        return `Notiert: ${approval} ist beendet: ${reason}. Du entscheidest auf ihrer neuen Karte zum Zusammenführen.`;
-      case "es":
-        return `Anotado: ${approval} terminó: ${reason}. Tú decides en su nueva tarjeta de fusión.`;
-      case "fr":
-        return `Noté : ${approval} a pris fin : ${reason}. C’est vous qui décidez sur sa nouvelle carte de fusion.`;
-      case "ja":
-        return `メモ：${approval}は終了しました：${reason}。新しいマージカードで判断するのはあなたです。`;
-      case "ko":
-        return `기록함: ${approval}이 끝났어요: ${reason}. 새 병합 카드는 직접 결정해요.`;
-      case "pl":
-        return `Odnotowano: ${approval} już nie obowiązuje: ${reason}. Decydujesz na nowej karcie scalenia tej zmiany.`;
-      case "pt-BR":
-        return `Anotado: ${approval} terminou: ${reason}. Você decide no novo cartão de mesclagem.`;
-      case "ru":
-        return `Заметка: ${approval} больше не действует: ${reason}. Вы решаете на его новой карточке слияния.`;
-      case "vi":
-        return `Đã ghi nhận: ${approval} đã kết thúc: ${reason}. Bạn quyết định trên thẻ gộp mới.`;
-      case "zh-Hans":
-        return `已记下：${approval}已结束：${reason}。新的合并卡片由你决定。`;
-      case "zh-Hant":
-        return `已記下：${approval}已結束：${reason}。新的合併卡片由你決定。`;
-      case "en-XA":
-        return `[Ñöţéð: ${approval} éñðéð: ${reason}. Ýöû ðéçîðé öñ îţš ñéŵ ɱéŕĝé çáŕð. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: ‬${approval}‮ ended: ‬${reason}‮. You decide on its new merge card.‬`;
-    }
-    return `Noted: ${approval} ended: ${reason}. You decide on its new merge card.`;
-  }
-  function feedNotedMergeEndedChangedDirections(input2) {
-    const approval = input2.approval;
-    const reason = input2.reason;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت ${approval}: ${reason}. بطاقة الدمج الجديدة تسألك ما لم يشملها أحد توجيهاتك الدائمة.`;
-      case "cs":
-        return `Poznamenáno: ${approval} skončilo: ${reason}. Nová karta sloučení se vás zeptá, pokud se na ni nevztahuje některá z vašich trvalých zásad.`;
-      case "de":
-        return `Notiert: ${approval} ist beendet: ${reason}. Ihre neue Karte zum Zusammenführen fragt dich, außer eine deiner dauerhaften Anweisungen gilt dafür.`;
-      case "es":
-        return `Anotado: ${approval} terminó: ${reason}. Su nueva tarjeta de fusión te pregunta, salvo que una de tus directrices permanentes la cubra.`;
-      case "fr":
-        return `Noté : ${approval} a pris fin : ${reason}. Sa nouvelle carte de fusion vous demande, sauf si l’une de vos directives permanentes la couvre.`;
-      case "ja":
-        return `メモ：${approval}は終了しました：${reason}。常設の指示のいずれかが該当しない限り、新しいマージカードであなたに確認します。`;
-      case "ko":
-        return `기록함: ${approval}이 끝났어요: ${reason}. 상시 지침 중 하나에 해당하지 않으면 새 병합 카드에서 직접 결정해요.`;
-      case "pl":
-        return `Odnotowano: ${approval} już nie obowiązuje: ${reason}. Nowa karta scalenia zapyta Cię, chyba że obejmuje ją jedna z Twoich stałych wytycznych.`;
-      case "pt-BR":
-        return `Anotado: ${approval} terminou: ${reason}. O novo cartão de mesclagem pergunta a você, a menos que uma das suas diretrizes permanentes o abranja.`;
-      case "ru":
-        return `Заметка: ${approval} больше не действует: ${reason}. Новая карточка слияния спросит вас, если ни одно из ваших постоянных указаний её не охватывает.`;
-      case "vi":
-        return `Đã ghi nhận: ${approval} đã kết thúc: ${reason}. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.`;
-      case "zh-Hans":
-        return `已记下：${approval}已结束：${reason}。除非你的某条长期指示适用，新的合并卡片会询问你。`;
-      case "zh-Hant":
-        return `已記下：${approval}已結束：${reason}。除非你的某條長期指示適用，新的合併卡片會詢問你。`;
-      case "en-XA":
-        return `[Ñöţéð: ${approval} éñðéð: ${reason}. Îţš ñéŵ ɱéŕĝé çáŕð ášķš ýöû ûñļéšš öñé öƒ ýöûŕ šţáñðîñĝ ðîŕéçţîöñš çöṽéŕš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: ‬${approval}‮ ended: ‬${reason}‮. Its new merge card asks you unless one of your standing directions covers it.‬`;
-    }
-    return `Noted: ${approval} ended: ${reason}. Its new merge card asks you unless one of your standing directions covers it.`;
-  }
-  function feedNotedMergeEndedChangedSelf(input2) {
-    const approval = input2.approval;
-    const reason = input2.reason;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت ${approval}: ${reason}. المهمة تدمج تلقائيًا، لذا يوافق التطبيق على بطاقة الدمج الجديدة بعد نجاح فحوصاتها.`;
-      case "cs":
-        return `Poznamenáno: ${approval} skončilo: ${reason}. Úkol se slučuje sám, takže aplikace jeho novou kartu sloučení schválí, jakmile projdou kontroly.`;
-      case "de":
-        return `Notiert: ${approval} ist beendet: ${reason}. Die Aufgabe führt selbst zusammen, deshalb bestätigt die App ihre neue Karte zum Zusammenführen, sobald ihre Überprüfungen erfolgreich sind.`;
-      case "es":
-        return `Anotado: ${approval} terminó: ${reason}. La tarea fusiona por su cuenta, así que la app aprueba su nueva tarjeta de fusión cuando se superen sus comprobaciones.`;
-      case "fr":
-        return `Noté : ${approval} a pris fin : ${reason}. La tâche fusionne seule, donc l’app approuve sa nouvelle carte de fusion une fois ses vérifications réussies.`;
-      case "ja":
-        return `メモ：${approval}は終了しました：${reason}。このタスクは自動でマージするので、新しいマージカードはチェックに合格した時点でアプリが承認します。`;
-      case "ko":
-        return `기록함: ${approval}이 끝났어요: ${reason}. 알아서 병합하는 작업이므로, 검사를 통과하면 앱이 새 병합 카드를 승인해요.`;
-      case "pl":
-        return `Odnotowano: ${approval} już nie obowiązuje: ${reason}. Zadanie scala samodzielnie, więc aplikacja zatwierdzi jego nową kartę scalenia, gdy tylko kontrole będą zaliczone.`;
-      case "pt-BR":
-        return `Anotado: ${approval} terminou: ${reason}. A tarefa mescla por conta própria, então o app aprova o novo cartão de mesclagem assim que as verificações passarem.`;
-      case "ru":
-        return `Заметка: ${approval} больше не действует: ${reason}. Задача сливается сама, поэтому приложение одобрит её новую карточку слияния, как только проверки будут пройдены.`;
-      case "vi":
-        return `Đã ghi nhận: ${approval} đã kết thúc: ${reason}. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.`;
-      case "zh-Hans":
-        return `已记下：${approval}已结束：${reason}。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。`;
-      case "zh-Hant":
-        return `已記下：${approval}已結束：${reason}。這個任務會自行合併，所以新的合併卡片在檢查通過後由 Infinitary 核准。`;
-      case "en-XA":
-        return `[Ñöţéð: ${approval} éñðéð: ${reason}. Ţĥé ţášķ ɱéŕĝéš öñ îţš öŵñ, šö ţĥé áþþ áþþŕöṽéš îţš ñéŵ ɱéŕĝé çáŕð öñçé îţš çĥéçķš þášš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: ‬${approval}‮ ended: ‬${reason}‮. The task merges on its own, so the app approves its new merge card once its checks pass.‬`;
-    }
-    return `Noted: ${approval} ended: ${reason}. The task merges on its own, so the app approves its new merge card once its checks pass.`;
-  }
-  function feedNotedMergeKeptEndedApp(input2) {
-    const why = input2.why;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت موافقة التطبيق المحفوظة على الدمج: ${why}.`;
-      case "cs":
-        return `Poznamenáno: Zachované schválení sloučení od aplikace skončilo: ${why}.`;
-      case "de":
-        return `Notiert: Die vorgemerkte Bestätigung der App zum Zusammenführen ist beendet: ${why}.`;
-      case "es":
-        return `Anotado: La aprobación de fusión pendiente de la app terminó: ${why}.`;
-      case "fr":
-        return `Noté : L’approbation de fusion conservée de l’app a pris fin : ${why}.`;
-      case "ja":
-        return `メモ：アプリの保留中のマージ承認は終了しました：${why}。`;
-      case "ko":
-        return `기록함: 보관된 앱의 병합 승인이 끝났어요: ${why}.`;
-      case "pl":
-        return `Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację przestało obowiązywać: ${why}.`;
-      case "pt-BR":
-        return `Anotado: A aprovação de mesclagem guardada do app terminou: ${why}.`;
-      case "ru":
-        return `Заметка: Сохранённое одобрение слияния от приложения больше не действует: ${why}.`;
-      case "vi":
-        return `Đã ghi nhận: Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: ${why}.`;
-      case "zh-Hans":
-        return `已记下：应用保留的合并批准已结束：${why}。`;
-      case "zh-Hant":
-        return `已記下：應用程式保留的合併核准已結束：${why}。`;
-      case "en-XA":
-        return `[Ñöţéð: Ţĥé áþþ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: The app's kept merge approval ended: ‬${why}‮.‬`;
-    }
-    return `Noted: The app's kept merge approval ended: ${why}.`;
-  }
-  function feedNotedMergeKeptEndedCaptain(input2) {
-    const why = input2.why;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت موافقة القبطان المحفوظة على الدمج: ${why}.`;
-      case "cs":
-        return `Poznamenáno: Zachované schválení sloučení od kapitána skončilo: ${why}.`;
-      case "de":
-        return `Notiert: Die vorgemerkte Bestätigung des Kapitäns zum Zusammenführen ist beendet: ${why}.`;
-      case "es":
-        return `Anotado: La aprobación de fusión pendiente del capitán terminó: ${why}.`;
-      case "fr":
-        return `Noté : L’approbation de fusion conservée du capitaine a pris fin : ${why}.`;
-      case "ja":
-        return `メモ：あなたの保留中のマージ承認は終了しました：${why}。`;
-      case "ko":
-        return `기록함: 보관된 선장님의 병합 승인이 끝났어요: ${why}.`;
-      case "pl":
-        return `Odnotowano: Twoje zachowane zatwierdzenie scalenia przestało obowiązywać: ${why}.`;
-      case "pt-BR":
-        return `Anotado: A aprovação de mesclagem guardada do capitão terminou: ${why}.`;
-      case "ru":
-        return `Заметка: Сохранённое одобрение слияния от капитана больше не действует: ${why}.`;
-      case "vi":
-        return `Đã ghi nhận: Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: ${why}.`;
-      case "zh-Hans":
-        return `已记下：船长保留的合并批准已结束：${why}。`;
-      case "zh-Hant":
-        return `已記下：船長保留的合併核准已結束：${why}。`;
-      case "en-XA":
-        return `[Ñöţéð: Ţĥé çáþţáîñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: The captain's kept merge approval ended: ‬${why}‮.‬`;
-    }
-    return `Noted: The captain's kept merge approval ended: ${why}.`;
-  }
-  function feedNotedMergeKeptEndedDirection(input2) {
-    const why = input2.why;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت موافقة التطبيق المحفوظة على الدمج وفق توجيه دائم: ${why}.`;
-      case "cs":
-        return `Poznamenáno: Zachované schválení sloučení od aplikace podle trvalé zásady skončilo: ${why}.`;
-      case "de":
-        return `Notiert: Die vorgemerkte Bestätigung zum Zusammenführen, die die App gemäß einer dauerhaften Vorgabe erteilt hat, ist beendet: ${why}.`;
-      case "es":
-        return `Anotado: La aprobación de fusión pendiente que dio la app según una directriz permanente terminó: ${why}.`;
-      case "fr":
-        return `Noté : L’approbation de fusion conservée de l’app, en vertu d’une consigne, a pris fin : ${why}.`;
-      case "ja":
-        return `メモ：方針に基づくアプリの保留中のマージ承認は終了しました：${why}。`;
-      case "ko":
-        return `기록함: 지침에 따른 보관된 앱의 병합 승인이 끝났어요: ${why}.`;
-      case "pl":
-        return `Odnotowano: Zachowane zatwierdzenie scalenia przez aplikację zgodnie ze stałą wytyczną przestało obowiązywać: ${why}.`;
-      case "pt-BR":
-        return `Anotado: A aprovação de mesclagem guardada do app, sob uma diretriz permanente, terminou: ${why}.`;
-      case "ru":
-        return `Заметка: Сохранённое одобрение слияния от приложения по постоянному указанию больше не действует: ${why}.`;
-      case "vi":
-        return `Đã ghi nhận: Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: ${why}.`;
-      case "zh-Hans":
-        return `已记下：应用依据长期指引保留的合并批准已结束：${why}。`;
-      case "zh-Hant":
-        return `已記下：應用程式依長期指引保留的合併核准已結束：${why}。`;
-      case "en-XA":
-        return `[Ñöţéð: Ţĥé áþþ ûñðéŕ á šţáñðîñĝ ðîŕéçţîöñ'š ķéþţ ɱéŕĝé áþþŕöṽáļ éñðéð: ${why}. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: The app under a standing direction's kept merge approval ended: ‬${why}‮.‬`;
-    }
-    return `Noted: The app under a standing direction's kept merge approval ended: ${why}.`;
-  }
-  function feedNotedMergeQueuedEndedToo(input2) {
-    const names = input2.names;
-    const why = input2.why;
-    switch (currentLanguage()) {
-      case "ar":
-        return `ملاحظة: انتهت أيضًا موافقات الدمج المحفوظة لـ ${names}: ${why}.`;
-      case "cs":
-        return `Poznamenáno: Skončila i zachovaná schválení sloučení pro ${names}: ${why}.`;
-      case "de":
-        return `Notiert: Die vorgemerkten Bestätigungen zum Zusammenführen von ${names} sind ebenfalls beendet: ${why}.`;
-      case "es":
-        return `Anotado: Las aprobaciones de fusión pendientes de ${names} también terminaron: ${why}.`;
-      case "fr":
-        return `Noté : Les approbations de fusion conservées de ${names} ont aussi pris fin : ${why}.`;
-      case "ja":
-        return `メモ：${names} の保留中のマージ承認も終了しました：${why}。`;
-      case "ko":
-        return `기록함: ${names}의 보관된 병합 승인도 끝났어요: ${why}.`;
-      case "pl":
-        return `Odnotowano: Zachowane zatwierdzenia scalenia ${names} również przestały obowiązywać: ${why}.`;
-      case "pt-BR":
-        return `Anotado: As aprovações de mesclagem guardadas para ${names} também terminaram: ${why}.`;
-      case "ru":
-        return `Заметка: Сохранённые одобрения слияния ${names} тоже больше не действуют: ${why}.`;
-      case "vi":
-        return `Đã ghi nhận: Các phê duyệt gộp được giữ lại của ${names} cũng đã kết thúc: ${why}.`;
-      case "zh-Hans":
-        return `已记下：${names} 保留的合并批准也已结束：${why}。`;
-      case "zh-Hant":
-        return `已記下：${names} 保留的合併核准也已結束：${why}。`;
-      case "en-XA":
-        return `[Ñöţéð: Ţĥé ķéþţ ɱéŕĝé áþþŕöṽáļš öƒ ${names} éñðéð ţöö: ${why}. ~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Noted: The kept merge approvals of ‬${names}‮ ended too: ‬${why}‮.‬`;
-    }
-    return `Noted: The kept merge approvals of ${names} ended too: ${why}.`;
   }
   function feedPersonalized(input2) {
     const text2 = input2.text;
@@ -278211,42 +277884,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show ${title} in`;
   }
-  function settingsPanelsProjectsOf(input2) {
-    const title = input2.title;
-    switch (currentLanguage()) {
-      case "ar":
-        return `المشاريع التي تظهر فيها ${title}`;
-      case "cs":
-        return `Projekty, ve kterých se zobrazuje ${title}`;
-      case "de":
-        return `Projekte, in denen ${title} erscheint`;
-      case "es":
-        return `Proyectos en los que se muestra ${title}`;
-      case "fr":
-        return `Projets où ${title} s’affiche`;
-      case "ja":
-        return `${title} を表示するプロジェクト`;
-      case "ko":
-        return `${title}이(가) 표시되는 프로젝트`;
-      case "pl":
-        return `Projekty, w których widać panel ${title}`;
-      case "pt-BR":
-        return `Projetos em que ${title} aparece`;
-      case "ru":
-        return `Проекты, где видна панель «${title}»`;
-      case "vi":
-        return `Các dự án hiện ${title}`;
-      case "zh-Hans":
-        return `显示 ${title} 的项目`;
-      case "zh-Hant":
-        return `顯示「${title}」的專案`;
-      case "en-XA":
-        return `[Þŕöĵéçţš ${title} šĥöŵš îñ ~~~~~~]`;
-      case "ar-XB":
-        return `‮Projects ‬${title}‮ shows in‬`;
-    }
-    return `Projects ${title} shows in`;
-  }
   function settingsPanelsReset() {
     switch (currentLanguage()) {
       case "ar":
@@ -378475,8 +378112,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsOpenCodeUnconfirmed,
     accountsOpenScreenSharing,
     accountsPanelPlace,
-    accountsPrivacyOn,
-    accountsPrivacyStopped,
     accountsQuotaOpenCodeGoNoPlan,
     accountsSavedResetBusy,
     accountsSavedResetCodexStopped,
@@ -380619,13 +380254,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     feedNoChecksEnded,
     feedNoChecksRecorded,
     feedNoted,
-    feedNotedMergeEndedChanged,
-    feedNotedMergeEndedChangedDirections,
-    feedNotedMergeEndedChangedSelf,
-    feedNotedMergeKeptEndedApp,
-    feedNotedMergeKeptEndedCaptain,
-    feedNotedMergeKeptEndedDirection,
-    feedNotedMergeQueuedEndedToo,
     feedPersonalized,
     feedProblem,
     feedProblemFirstMateTold,
@@ -385292,7 +384920,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPanelsProjectWaiting,
     settingsPanelsProjects,
     settingsPanelsProjectsLegend,
-    settingsPanelsProjectsOf,
     settingsPanelsReset,
     settingsPanelsResetConfirm,
     settingsPanelsRightBottom,
@@ -388360,8 +387987,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsOpenCodeUnconfirmed": [],
     "accountsOpenScreenSharing": [],
     "accountsPanelPlace": ["number"],
-    "accountsPrivacyOn": ["computer"],
-    "accountsPrivacyStopped": [],
     "accountsQuotaOpenCodeGoNoPlan": [],
     "accountsSavedResetBusy": ["account"],
     "accountsSavedResetCodexStopped": [],
@@ -390504,13 +390129,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "feedNoChecksEnded": ["change", "check", "name"],
     "feedNoChecksRecorded": ["name", "task"],
     "feedNoted": ["text"],
-    "feedNotedMergeEndedChanged": ["approval", "reason"],
-    "feedNotedMergeEndedChangedDirections": ["approval", "reason"],
-    "feedNotedMergeEndedChangedSelf": ["approval", "reason"],
-    "feedNotedMergeKeptEndedApp": ["why"],
-    "feedNotedMergeKeptEndedCaptain": ["why"],
-    "feedNotedMergeKeptEndedDirection": ["why"],
-    "feedNotedMergeQueuedEndedToo": ["names", "why"],
     "feedPersonalized": ["text"],
     "feedProblem": ["problem"],
     "feedProblemFirstMateTold": [],
@@ -395177,7 +394795,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPanelsProjectWaiting": ["commit"],
     "settingsPanelsProjects": [],
     "settingsPanelsProjectsLegend": ["title"],
-    "settingsPanelsProjectsOf": ["title"],
     "settingsPanelsReset": [],
     "settingsPanelsResetConfirm": [],
     "settingsPanelsRightBottom": [],

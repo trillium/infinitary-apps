@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode 没有确认该免费模型，因此 Infinitary 没有向它发送工作。";
 "accountsOpenScreenSharing" = "打开屏幕共享";
 "accountsPanelPlace" = "账户 %1$@";
-"accountsPrivacyOn" = "macOS 正在 %1$@ 上等你答复。你可以在那里允许访问其他 App 的数据，或停止此命令。";
-"accountsPrivacyStopped" = "你已停止命令，未允许访问其他 App 的数据。";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go 没有找到这个密钥的有效 Go 套餐。";
 "accountsSavedResetBusy" = "Infinitary 已在 %1$@ 上使用已保存的重置。请等待它完成。";
 "accountsSavedResetCodexStopped" = "Codex 在使用任何内容之前停止了响应，因此没有使用已保存的重置。请重试。";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "项目 %3$@ · 重新要求拉取请求检查：%2$@ 在 %1$@ 上运行了。";
 "feedNoChecksRecorded" = "项目 %1$@ · 不运行拉取请求检查，这是 %2$@ 的船员发现的。它的改动不等检查就会合并。";
 "feedNoted" = "已记下：%1$@";
-"feedNotedMergeEndedChanged" = "已记下：%1$@已结束：%2$@。新的合并卡片由你决定。";
-"feedNotedMergeEndedChangedDirections" = "已记下：%1$@已结束：%2$@。除非你的某条长期指示适用，新的合并卡片会询问你。";
-"feedNotedMergeEndedChangedSelf" = "已记下：%1$@已结束：%2$@。这个任务会自动合并，所以新的合并卡片在检查通过后由应用批准。";
-"feedNotedMergeKeptEndedApp" = "已记下：应用保留的合并批准已结束：%1$@。";
-"feedNotedMergeKeptEndedCaptain" = "已记下：船长保留的合并批准已结束：%1$@。";
-"feedNotedMergeKeptEndedDirection" = "已记下：应用依据长期指引保留的合并批准已结束：%1$@。";
-"feedNotedMergeQueuedEndedToo" = "已记下：%1$@ 保留的合并批准也已结束：%2$@。";
 "feedPersonalized" = "大副 · 已个性化：%1$@";
 "feedProblem" = "问题：%1$@";
 "feedProblemFirstMateTold" = "出了点问题——已告知你的大副";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "现在开始 %1$@ 吗？这会消耗你的套餐额度；它所等待的内容会先重新确认。";
 "nowPanelBoardAskStartAgain" = "再次开始 %1$@ 吗？它的船员会在同一段对话中继续，并消耗你的套餐额度。";
 "nowPanelBoardAskedAt" = "你的请求 · %1$@";
-"nowPanelBoardAsksHint" = "方向键移动 · %1$@ 打开";
 "nowPanelBoardBroughtCard" = "已把它的合并卡片调到前面。只有卡片自己的按钮能合并。";
 "nowPanelBoardCancel" = "取消";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "在任务看板中查找";
 "nowPanelBoardFindPlaceholder" = "查找任务";
-"nowPanelBoardHint" = "方向键移动 · %1$@ 打开 · %2$@ 菜单";
 "nowPanelBoardKeyList" = "%1$@ 和 %2$@";
 "nowPanelBoardLabel" = "任务看板";
 "nowPanelBoardLandedAsks" = "任务已放下，会询问一次。取消会把它放回原处。";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "已完成 · 7 天";
 "nowPanelBoardViews" = "任务看板视图";
 "nowPanelBoardWaitRecorded" = "等待记录于 %1$@";
-"nowPanelBoardWaitingNote" = "等你处理的卡片";
 "nowPanelCloseSearch" = "关闭搜索";
 "nowPanelFilterLabel" = "筛选任务";
 "nowPanelFilterPlaceholder" = "编号或标题";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "它的文件夹在提交 %1$@ 中被更改，该更改不是你合并的。在你应用此更改之前，仍显示你添加的版本。";
 "settingsPanelsProjects" = "项目";
 "settingsPanelsProjectsLegend" = "在以下项目显示 %1$@";
-"settingsPanelsProjectsOf" = "显示 %1$@ 的项目";
 "settingsPanelsReset" = "恢复默认";
 "settingsPanelsResetConfirm" = "确认重置";
 "settingsPanelsRightBottom" = "右侧栏，底部";

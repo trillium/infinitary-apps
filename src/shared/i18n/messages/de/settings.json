@@ -2153,7 +2153,6 @@
   "settingsPanelsProjectWaiting": "Sein Ordner hat sich bei {commit} in einer Änderung geändert, die du nicht zusammengeführt hast. Die Version, die du hinzugefügt hast, wird angezeigt, bis du diese Änderung übernimmst.",
   "settingsPanelsProjects": "Projekte",
   "settingsPanelsProjectsLegend": "{title} anzeigen in",
-  "settingsPanelsProjectsOf": "Projekte, in denen {title} erscheint",
   "settingsPanelsReset": "Auf Standard zurücksetzen",
   "settingsPanelsResetConfirm": "Zurücksetzen bestätigen",
   "settingsPanelsRightBottom": "Rechte Leiste, unten",

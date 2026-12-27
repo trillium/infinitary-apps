@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode did not confirm the free model, so Infinitary sent it no work.";
 "accountsOpenScreenSharing" = "Otevřít Sdílení obrazovky";
 "accountsPanelPlace" = "Účet %1$@";
-"accountsPrivacyOn" = "Na počítači %1$@ čeká macOS na vaši odpověď. Povolte tam přístup k datům ostatních aplikací, nebo tento příkaz zastavte.";
-"accountsPrivacyStopped" = "Příkaz se zastavil bez udělení přístupu k datům ostatních aplikací.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go pro tento klíč nenašel žádný aktivní tarif Go.";
 "accountsSavedResetBusy" = "Aplikace Infinitary už uplatňuje uložený reset u účtu %1$@. Počkejte, až skončí.";
 "accountsSavedResetCodexStopped" = "Codex přestal odpovídat dřív, než cokoli uplatnil, takže žádný uložený reset nebyl uplatněn. Zkuste to znovu.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Projekt %3$@ · znovu vyžaduje kontroly pull requestů: kontrola %2$@ proběhla na změně %1$@.";
 "feedNoChecksRecorded" = "Projekt %1$@ · nespouští žádné kontroly pull requestů, jak zjistil člen posádky úkolu %2$@. Jeho změny se slučují bez čekání na kontroly.";
 "feedNoted" = "Poznamenáno: %1$@";
-"feedNotedMergeEndedChanged" = "Poznamenáno: %1$@ skončilo: %2$@. Rozhodnete na nové kartě sloučení.";
-"feedNotedMergeEndedChangedDirections" = "Poznamenáno: %1$@ skončilo: %2$@. Nová karta sloučení se vás zeptá, pokud se na ni nevztahuje některá z vašich trvalých zásad.";
-"feedNotedMergeEndedChangedSelf" = "Poznamenáno: %1$@ skončilo: %2$@. Úkol se slučuje sám, takže aplikace jeho novou kartu sloučení schválí, jakmile projdou kontroly.";
-"feedNotedMergeKeptEndedApp" = "Poznamenáno: Zachované schválení sloučení od aplikace skončilo: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Poznamenáno: Zachované schválení sloučení od kapitána skončilo: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Poznamenáno: Zachované schválení sloučení od aplikace podle trvalé zásady skončilo: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Poznamenáno: Skončila i zachovaná schválení sloučení pro %1$@: %2$@.";
 "feedPersonalized" = "První důstojník · přizpůsobeno: %1$@";
 "feedProblem" = "Problém: %1$@";
 "feedProblemFirstMateTold" = "něco se pokazilo – váš první důstojník o tom ví";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "Spustit úkol %1$@ hned? Čerpá limit vašeho tarifu; nejdřív se znovu ověří, na co čeká.";
 "nowPanelBoardAskStartAgain" = "Spustit úkol %1$@ znovu? Jeho člen posádky pokračuje ve stejné konverzaci a čerpá limit vašeho tarifu.";
 "nowPanelBoardAskedAt" = "Požádali jste · %1$@";
-"nowPanelBoardAsksHint" = "Šipky přesouvají · %1$@ otevře";
 "nowPanelBoardBroughtCard" = "Jeho karta ke sloučení je teď vpředu. Sloučit může jen tlačítko na samotné kartě.";
 "nowPanelBoardCancel" = "Zrušit";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Hledat na nástěnce úkolů";
 "nowPanelBoardFindPlaceholder" = "Najít úkol";
-"nowPanelBoardHint" = "Šipky přesouvají · %1$@ otevře · %2$@ nabídka";
 "nowPanelBoardKeyList" = "%1$@ a %2$@";
 "nowPanelBoardLabel" = "Nástěnka úkolů";
 "nowPanelBoardLandedAsks" = "Dlaždice je na místě a jednou se zeptá. „Zrušit“ ji vrátí zpět.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Hotovo · 7 d";
 "nowPanelBoardViews" = "Zobrazení nástěnky úkolů";
 "nowPanelBoardWaitRecorded" = "Čekání zaznamenáno %1$@";
-"nowPanelBoardWaitingNote" = "Karty, které na vás čekají";
 "nowPanelCloseSearch" = "Zavřít hledání";
 "nowPanelFilterLabel" = "Filtrovat úkoly";
 "nowPanelFilterPlaceholder" = "zkratka nebo název";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Jeho složka se změnila v commitu %1$@ ve změně, která ještě není sloučená. Dokud tuto změnu nepoužijete, zobrazuje se dříve přidaná verze.";
 "settingsPanelsProjects" = "Projekty";
 "settingsPanelsProjectsLegend" = "Zobrazit %1$@ v projektech";
-"settingsPanelsProjectsOf" = "Projekty, ve kterých se zobrazuje %1$@";
 "settingsPanelsReset" = "Obnovit výchozí";
 "settingsPanelsResetConfirm" = "Potvrdit obnovení";
 "settingsPanelsRightBottom" = "Pravá lišta, dole";

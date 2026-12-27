@@ -449,8 +449,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode 沒有確認該免費模型，因此 Infinitary 沒有向它傳送工作。",
   "accountsOpenScreenSharing": "打開螢幕共享",
   "accountsPanelPlace": "帳號 {number}",
-  "accountsPrivacyOn": "macOS 正在 {computer} 上等你回覆。你可以在那裡允許取用其他 App 的資料，或停止此指令。",
-  "accountsPrivacyStopped": "你已停止指令，未允許取用其他 App 的資料。",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go 找不到這個金鑰的有效 Go 方案。",
   "accountsSavedResetBusy": "Infinitary 已在 {account} 上使用已儲存的重設。請等待它完成。",
   "accountsSavedResetCodexStopped": "Codex 在使用任何內容之前停止了回應，因此沒有使用已儲存的重設。請再試一次。",

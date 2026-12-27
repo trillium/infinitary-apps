@@ -467,8 +467,6 @@
   "accountsOpenCodeUnconfirmed": "OpenCode не подтвердил бесплатную модель, поэтому Infinitary не отправил ему работу.",
   "accountsOpenScreenSharing": "Открыть «Общий экран»",
   "accountsPanelPlace": "Аккаунт {number}",
-  "accountsPrivacyOn": "macOS ждёт вашего ответа на {computer}. Разрешите там доступ к данным других приложений или остановите команду.",
-  "accountsPrivacyStopped": "Вы остановили команду, не разрешив доступ к данным других приложений.",
   "accountsQuotaOpenCodeGoNoPlan": "OpenCode Go не нашёл активного тарифа Go для этого ключа.",
   "accountsSavedResetBusy": "Infinitary уже использует сохранённый сброс для аккаунта {account}. Дождитесь завершения.",
   "accountsSavedResetCodexStopped": "Codex перестал отвечать, ещё ничего не использовав, поэтому сохранённый сброс не использован. Попробуйте снова.",

@@ -447,8 +447,6 @@
     <string name="accountsOpenCodeUnconfirmed">OpenCode không xác nhận mô hình miễn phí, nên Infinitary không gửi việc cho nó.</string>
     <string name="accountsOpenScreenSharing">Mở Chia sẻ màn hình</string>
     <string name="accountsPanelPlace">Tài khoản %1$s</string>
-    <string name="accountsPrivacyOn">macOS đang chờ bạn trả lời trên %1$s. Hãy cho phép truy cập dữ liệu của ứng dụng khác ở đó hoặc dừng lệnh này.</string>
-    <string name="accountsPrivacyStopped">Bạn đã dừng lệnh mà không cho phép truy cập dữ liệu của ứng dụng khác.</string>
     <string name="accountsQuotaOpenCodeGoNoPlan">OpenCode Go không tìm thấy gói Go nào đang hoạt động cho khóa này.</string>
     <string name="accountsSavedResetBusy">Infinitary đang dùng một lượt đặt lại đã lưu trên %1$s. Hãy chờ quá trình hoàn tất.</string>
     <string name="accountsSavedResetCodexStopped">Codex đã ngừng trả lời trước khi sử dụng gì, nên chưa dùng lượt đặt lại đã lưu nào. Hãy thử lại.</string>
@@ -2987,13 +2985,6 @@
     <string name="feedNoChecksEnded">Dự án %3$s · lại yêu cầu các kiểm tra cho pull request: %2$s đã chạy trên %1$s.</string>
     <string name="feedNoChecksRecorded">Dự án %1$s · không chạy các kiểm tra cho pull request, như thủy thủ của %2$s đã ghi nhận. Các thay đổi của dự án sẽ được gộp mà không chờ kiểm tra.</string>
     <string name="feedNoted">Đã ghi nhận: %1$s</string>
-    <string name="feedNotedMergeEndedChanged">Đã ghi nhận: %1$s đã kết thúc: %2$s. Bạn quyết định trên thẻ gộp mới.</string>
-    <string name="feedNotedMergeEndedChangedDirections">Đã ghi nhận: %1$s đã kết thúc: %2$s. Thẻ gộp mới sẽ hỏi bạn, trừ khi một chỉ dẫn thường trực của bạn áp dụng cho nó.</string>
-    <string name="feedNotedMergeEndedChangedSelf">Đã ghi nhận: %1$s đã kết thúc: %2$s. Tác vụ này tự động gộp, nên ứng dụng phê duyệt thẻ gộp mới khi các kiểm tra đạt.</string>
-    <string name="feedNotedMergeKeptEndedApp">Đã ghi nhận: Phê duyệt gộp được giữ lại của ứng dụng đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedCaptain">Đã ghi nhận: Phê duyệt gộp được giữ lại của thuyền trưởng đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeKeptEndedDirection">Đã ghi nhận: Phê duyệt gộp được giữ lại mà ứng dụng cấp theo một chỉ dẫn cố định đã kết thúc: %1$s.</string>
-    <string name="feedNotedMergeQueuedEndedToo">Đã ghi nhận: Các phê duyệt gộp được giữ lại của %1$s cũng đã kết thúc: %2$s.</string>
     <string name="feedPersonalized">Thuyền phó · đã cá nhân hóa: %1$s</string>
     <string name="feedProblem">Sự cố: %1$s</string>
     <string name="feedProblemFirstMateTold">đã có lỗi xảy ra - thuyền phó của bạn đã được báo</string>
@@ -4147,7 +4138,6 @@
     <string name="nowPanelBoardAskStart">Khởi chạy %1$s ngay? Tác vụ sẽ dùng hạn mức gói của bạn; các mục đang chờ sẽ được kiểm tra lại trước.</string>
     <string name="nowPanelBoardAskStartAgain">Khởi chạy lại %1$s? Thủy thủ phụ trách sẽ tiếp tục trong cùng cuộc trò chuyện và dùng hạn mức gói của bạn.</string>
     <string name="nowPanelBoardAskedAt">Bạn đã yêu cầu · %1$s</string>
-    <string name="nowPanelBoardAsksHint">Phím mũi tên di chuyển · %1$s mở</string>
     <plurals name="nowPanelBoardAsksLabel">
         <item quantity="other">Yêu cầu của bạn, %1$s tin nhắn</item>
     </plurals>
@@ -4172,9 +4162,6 @@
     <string name="nowPanelBoardDragStarted">Kéo sang một cột. Mỗi cột sẽ cho biết thao tác thả làm gì.</string>
     <string name="nowPanelBoardDropAsks">Thao tác bỏ qua tác vụ sẽ hỏi lại một lần. Hủy sẽ không ghi gì.</string>
     <string name="nowPanelBoardDropChanged">%1$s đã thay đổi. Hãy xem lại trước khi bỏ qua.</string>
-    <plurals name="nowPanelBoardDroppedToggle">
-        <item quantity="other">Đã bỏ qua · %1$s</item>
-    </plurals>
     <string name="nowPanelBoardEarlierCapped">Tìm kiếm dừng ở các kết quả mới nhất. Nhập thêm mã hoặc tiêu đề để thu hẹp.</string>
     <string name="nowPanelBoardEarlierReading">Đang tìm các tác vụ cũ hơn…</string>
     <string name="nowPanelBoardEarlierUnavailable">Hiện không thể xem kết quả cũ hơn. Xong · 7 ng vẫn liệt kê các tác vụ trong tuần này.</string>
@@ -4189,7 +4176,6 @@
     <string name="nowPanelBoardFastPathDetail">Starts its waiting heavy runs first · at once</string>
     <string name="nowPanelBoardFindLabel">Tìm trên bảng tác vụ</string>
     <string name="nowPanelBoardFindPlaceholder">Tìm một tác vụ</string>
-    <string name="nowPanelBoardHint">Phím mũi tên di chuyển · %1$s mở · %2$s menu</string>
     <string name="nowPanelBoardKeyList">%1$s và %2$s</string>
     <string name="nowPanelBoardLabel">Bảng tác vụ</string>
     <string name="nowPanelBoardLandedAsks">Ô đã thả và sẽ hỏi lại một lần. Hủy để trả về chỗ cũ.</string>
@@ -4278,7 +4264,6 @@
     <string name="nowPanelBoardViewLanded">Xong · 7 ng</string>
     <string name="nowPanelBoardViews">Chế độ xem bảng tác vụ</string>
     <string name="nowPanelBoardWaitRecorded">Ghi nhận chờ %1$s</string>
-    <string name="nowPanelBoardWaitingNote">Các thẻ đang chờ bạn</string>
     <string name="nowPanelCloseSearch">Đóng tìm kiếm</string>
     <string name="nowPanelFilterLabel">Lọc tác vụ</string>
     <string name="nowPanelFilterPlaceholder">mã hoặc tiêu đề</string>
@@ -9310,7 +9295,6 @@
     <string name="settingsPanelsProjectWaiting">Thư mục của bảng này đã thay đổi tại %1$s trong một thay đổi bạn chưa gộp. Phiên bản bạn đã thêm vẫn hiển thị cho đến khi bạn áp dụng thay đổi này.</string>
     <string name="settingsPanelsProjects">Dự án</string>
     <string name="settingsPanelsProjectsLegend">Hiện %1$s trong</string>
-    <string name="settingsPanelsProjectsOf">Các dự án hiện %1$s</string>
     <string name="settingsPanelsReset">Đặt lại mặc định</string>
     <string name="settingsPanelsResetConfirm">Xác nhận đặt lại</string>
     <string name="settingsPanelsRightBottom">Thanh bên phải, phía dưới</string>

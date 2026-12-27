@@ -426,8 +426,6 @@
 "accountsOpenCodeUnconfirmed" = "OpenCode did not confirm the free model, so Infinitary sent it no work.";
 "accountsOpenScreenSharing" = "Open Screen Sharing";
 "accountsPanelPlace" = "Account %1$@";
-"accountsPrivacyOn" = "macOS is waiting for you on %1$@. Allow access to other apps’ data there or stop this command.";
-"accountsPrivacyStopped" = "You stopped the command without granting access to other apps’ data.";
 "accountsQuotaOpenCodeGoNoPlan" = "OpenCode Go found no active Go plan for this key.";
 "accountsSavedResetBusy" = "Infinitary is already using a saved reset on %1$@. Wait for it to finish.";
 "accountsSavedResetCodexStopped" = "Codex stopped answering before it used anything, so no saved reset was used. Try again.";
@@ -2683,13 +2681,6 @@
 "feedNoChecksEnded" = "Project %3$@ · requires pull request checks again: %2$@ ran on %1$@.";
 "feedNoChecksRecorded" = "Project %1$@ · runs no pull request checks, as the crewmate of %2$@ found. Its changes merge without waiting for checks.";
 "feedNoted" = "Noted: %1$@";
-"feedNotedMergeEndedChanged" = "Noted: %1$@ ended: %2$@. You decide on its new merge card.";
-"feedNotedMergeEndedChangedDirections" = "Noted: %1$@ ended: %2$@. Its new merge card asks you unless one of your standing directions covers it.";
-"feedNotedMergeEndedChangedSelf" = "Noted: %1$@ ended: %2$@. The task merges on its own, so the app approves its new merge card once its checks pass.";
-"feedNotedMergeKeptEndedApp" = "Noted: The app's kept merge approval ended: %1$@.";
-"feedNotedMergeKeptEndedCaptain" = "Noted: The captain's kept merge approval ended: %1$@.";
-"feedNotedMergeKeptEndedDirection" = "Noted: The app under a standing direction's kept merge approval ended: %1$@.";
-"feedNotedMergeQueuedEndedToo" = "Noted: The kept merge approvals of %1$@ ended too: %2$@.";
 "feedPersonalized" = "First mate · personalized: %1$@";
 "feedProblem" = "Problem: %1$@";
 "feedProblemFirstMateTold" = "something went wrong - your first mate is told";
@@ -3753,7 +3744,6 @@
 "nowPanelBoardAskStart" = "Start %1$@ now? It spends your plan's allowance; what it waits on is checked again first.";
 "nowPanelBoardAskStartAgain" = "Start %1$@ again? Its crewmate carries on in the same conversation and spends your plan's allowance.";
 "nowPanelBoardAskedAt" = "You asked · %1$@";
-"nowPanelBoardAsksHint" = "Arrows move · %1$@ opens";
 "nowPanelBoardBroughtCard" = "Brought its merge card forward. Only the card's own button merges.";
 "nowPanelBoardCancel" = "Cancel";
 "nowPanelBoardCannotFastPath" = "This board cannot change the fast path here.";
@@ -3789,7 +3779,6 @@
 "nowPanelBoardFastPathDetail" = "Starts its waiting heavy runs first · at once";
 "nowPanelBoardFindLabel" = "Find on task board";
 "nowPanelBoardFindPlaceholder" = "Find a task";
-"nowPanelBoardHint" = "Arrows move · %1$@ opens · %2$@ menu";
 "nowPanelBoardKeyList" = "%1$@ and %2$@";
 "nowPanelBoardLabel" = "Task board";
 "nowPanelBoardLandedAsks" = "The tile landed and asks once. Cancel returns it.";
@@ -3866,7 +3855,6 @@
 "nowPanelBoardViewLanded" = "Done · 7d";
 "nowPanelBoardViews" = "Task board views";
 "nowPanelBoardWaitRecorded" = "Wait recorded %1$@";
-"nowPanelBoardWaitingNote" = "Cards waiting for you";
 "nowPanelCloseSearch" = "Close search";
 "nowPanelFilterLabel" = "Filter tasks";
 "nowPanelFilterPlaceholder" = "key or title";
@@ -8441,7 +8429,6 @@
 "settingsPanelsProjectWaiting" = "Its folder changed at %1$@ in a change you did not merge. The version you added shows until you apply this change.";
 "settingsPanelsProjects" = "Projects";
 "settingsPanelsProjectsLegend" = "Show %1$@ in";
-"settingsPanelsProjectsOf" = "Projects %1$@ shows in";
 "settingsPanelsReset" = "Reset to defaults";
 "settingsPanelsResetConfirm" = "Confirm reset";
 "settingsPanelsRightBottom" = "Right rail, bottom";

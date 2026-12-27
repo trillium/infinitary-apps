@@ -1,6 +1,5 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
-import { leaveConversation } from "./lastTurn";
 import { networkInterfaces } from "node:os";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
@@ -11,6 +10,7 @@ import {
   RETURN_CONTROL_LABEL,
   TAKE_CONTROL_LABEL,
 } from "../../src/shared/taskBrowser";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";

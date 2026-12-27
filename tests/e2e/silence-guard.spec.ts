@@ -1,6 +1,5 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { leaveConversation } from "./lastTurn";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { feedLineFrom } from "@shared/feed";
@@ -13,6 +12,7 @@ import { canPause, pausesOf } from "../helpers/pausedProcess";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { endCommands, run, runEnv } from "./commandRun";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { mockModelsJson } from "./mockModels";
 import { SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";

@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 import { openDatabase } from "../../src/core/storage/db";
-import { leaveConversation } from "./lastTurn";
 import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
@@ -8,6 +7,7 @@ import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { crewComposer, crewmateView, sentBy } from "./crewmateTab";
 import { seedRepo } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";

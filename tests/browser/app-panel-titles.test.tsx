@@ -52,16 +52,23 @@ const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
   },
 };
 
-/** Each panel's header title and its section's name, as the rails draw them. */
+/**
+ * Each panel's header title and its section's name, as the rails draw them.
+ * Only the panels this test names: the fork's Cursorless cheatsheet panel also
+ * draws on a rail when its settings are on, and its title is the product's
+ * name, which no language translates, so it is not a title this test checks.
+ */
 function railTitles(): Record<string, { header: string; name: string }> {
   return Object.fromEntries(
-    [...document.querySelectorAll<HTMLElement>("[data-rail] [data-side-panel]")].map((section) => [
-      section.dataset.sidePanel,
-      {
-        header: section.querySelector(":scope > header > span")?.textContent ?? "",
-        name: section.getAttribute("aria-label") ?? "",
-      },
-    ]),
+    [...document.querySelectorAll<HTMLElement>("[data-rail] [data-side-panel]")]
+      .filter((section) => (PANELS as readonly string[]).includes(section.dataset.sidePanel ?? ""))
+      .map((section) => [
+        section.dataset.sidePanel,
+        {
+          header: section.querySelector(":scope > header > span")?.textContent ?? "",
+          name: section.getAttribute("aria-label") ?? "",
+        },
+      ]),
   );
 }
 

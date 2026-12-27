@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { leaveConversation } from "./lastTurn";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 import { feedLineFrom } from "@shared/feed";
@@ -159,6 +160,7 @@ test("a first mate that stays paused is restarted once, and not again within the
         await expect(input).toBeEnabled({ timeout: 60_000 });
         await input.fill(`${SPAWN_PROMPT_MARKER} ${HELD_MOVE_TURN_MARKER} on the checklist`);
         await input.press("Enter");
+        await leaveConversation(page);
         await expect.poll(() => provider.heldRequests(), { timeout: 60_000 }).toBe(1);
       });
 
@@ -225,6 +227,7 @@ test("a first mate the system pauses once goes on in the same process with the t
       await expect(input).toBeEnabled({ timeout: 60_000 });
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await expect.poll(() => provider.heldRequests(), { timeout: 60_000 }).toBe(1);
 
       const pausedAt = Date.now();

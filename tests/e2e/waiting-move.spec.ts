@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { leaveConversation } from "./lastTurn";
 import { userInfo } from "node:os";
 import { join } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
@@ -218,6 +219,7 @@ async function start(
   await input.press("ControlOrMeta+A");
   await typeInto(input, options.words);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });

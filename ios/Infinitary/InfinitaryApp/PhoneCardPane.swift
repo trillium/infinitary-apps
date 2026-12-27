@@ -25,12 +25,6 @@ struct PhoneCardPane: View {
     var reply: String { get { desk.reply } nonmutating set { desk.reply = newValue } }
     var notes: [PhoneJSON] { get { desk.notes } nonmutating set { desk.notes = newValue } }
     var photos: [PhonePhoto] { get { desk.photos } nonmutating set { desk.photos = newValue } }
-    /// How many more pictures the picker takes, typed apart so the body's modifier chain type-checks in reasonable time.
-    private var photoSelectionLimit: Int? { PhonePictureBudget.selectionLimit(held: photos.map(\.data.count), sets: session.homeTakesPictureSets) }
-    /// Whether a live part's cover shows; closing it hands the part's place back.
-    private var expansionShown: Binding<Bool> {
-        Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })
-    }
     let onSeen: () -> Void
     /// The card drew while shown at rest, in reach or not, which is what "N new" counts as read (`newRead`).
     let onRead: () -> Void
@@ -411,11 +405,8 @@ struct PhoneCardPane: View {
             if shared, let input = await session.cardLinkInputJSON(card.id) { host.showVotes(input) }
         }
         .onDisappear { CardSound.shared.stop(card: card.id) }
-        .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, start: startWaitingReading))
-        .background {
-            PhoneTurnKey(turn: shown && (showsBack || !messages.isEmpty) ? { turnOver(back: !showsBack) } : nil)
-                .frame(width: 0, height: 0)
-        }
+        .modifier(PhoneCardReadingTurns(card: card, shown: shown, host: host, start: startWaitingReading,
+                                        turn: shown && (showsBack || !messages.isEmpty) ? { turnOver(back: !showsBack) } : nil))
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
         .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil; carefulOffer = nil }
@@ -444,11 +435,11 @@ struct PhoneCardPane: View {
             if let presentation = host.presentation { CardMediaView(presentation: presentation, session: session) }
         }
         // INF-3881: a part that opens live, such as the map, opens in a cover of its own, which hands its place back on Done.
-        .fullScreenCover(isPresented: expansionShown) {
+        .fullScreenCover(isPresented: Binding(get: { host.expansion != nil }, set: { if !$0 { host.expansion = nil } })) {
             if let request = host.expansion { CardDiagramCover(host: host, request: request, session: session) }
         }
         .photoLibrary(isPresented: $libraryOpen,
-                      maxSelectionCount: photoSelectionLimit) {
+                      maxSelectionCount: PhonePictureBudget.selectionLimit(held: photos.map(\.data.count), sets: session.homeTakesPictureSets)) {
             photoSelection = $0
         }
         .task(id: photoSelection) { await loadPhotos() }

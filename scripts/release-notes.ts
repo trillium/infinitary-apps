@@ -168,6 +168,7 @@ class Repo {
   private readonly ancestorCache = new Map<string, Set<string>>();
   private readonly addedCache = new Map<string, Map<string, string>>();
   private tagCache: { version: string; commit: string }[] | null = null;
+  private headCache: string | null = null;
 
   readonly root: string;
 
@@ -212,6 +213,12 @@ class Repo {
 
   resolve(rev: string): string {
     return this.git("rev-parse", "--verify", `${rev}^{commit}`);
+  }
+
+  /** The checkout's commit, resolved once, so a walk of it is keyed by the commit and shared with the release's walk. */
+  head(): string {
+    this.headCache ??= this.resolve("HEAD");
+    return this.headCache;
   }
 
   /** Whether this checkout shares history with the commit, not just its objects. */
@@ -483,7 +490,7 @@ function derive(
   // each note from its own history: the squash that added the note here is
   // none of its ancestors, so it would get none of its own notes and the
   // fork's next release all of them.
-  const added = repo.ancestors("HEAD").has(release.sourceCommit)
+  const added = repo.ancestors(repo.head()).has(release.sourceCommit)
     ? repo.addedBy
     : repo.addedIn(release.sourceCommit);
   const commits = entryCommits(loaded.files, added);

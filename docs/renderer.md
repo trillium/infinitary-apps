@@ -492,7 +492,7 @@ Settings → Appearance → Two columns on wide cards (`appearance.magazineColum
 It is saved in its own `magazine-columns` row only while off (`docs/saved-data-compatibility.md`, "Two columns on maximized cards").
 It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage and a card with the switch off keep their layout.
 
-`PrototypeBody.tsx` asks `useMagazineColumns` (`cards/magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`).
+`PrototypeBody.tsx` asks `useMagazineColumns` (`cards/magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
 The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.
 The switch moves no document: the style is always in the frame and the attribute follows the switch.
 
@@ -510,7 +510,11 @@ It starts from no markers each time, so it gives the same cuts however often it 
 A heading is never left at a piece's foot: the cut goes before it.
 When the body is too narrow for two 40ch columns and the gap (Size 150% in the smallest window, or a thread open beside the card), one column draws and nothing is cut.
 A part taller than a screen on its own is never cut.
-Find in this card, Point at, the hats and the reading place read the same words in the same order, since the markers hold none.
+Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
+
+`holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/magazineReadingAnchor.ts`).
+The frame keeps the place instead: while the switch is on it watches which parts of the flow are in view (`IntersectionObserver`), keeps the part being read through a width change (the first one seen when the old part has left), and for 1.5 seconds after the change posts `magazine-place` with that part's top; the host scrolls the card's body to it (`keepMagazinePlace`).
+`tests/browser/magazine-columns-place.test.tsx` maximizes and restores a long body read from its middle.
 `tests/browser/magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 The iPhone, iPad and Android apps send no maximized mark, so they never receive `columns`; their card hosts carry the bridge text and are regenerated with it.
 

@@ -1,7 +1,7 @@
 # Restart the work a limit stopped when it resets early
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `ec2b22282`
 - Upstream change: none
 - Present in the tree: `src/core/quota/earlyReset.ts` `src/core/quota/earlyReset.test.ts` `src/core/quota/earlyReset.home.test.ts` `src/shared/earlyResetActions.ts` `src/shared/contract-changes/early-limit-reset.md` `src/renderer/src/settings/EarlyResetRow.tsx` `tests/helpers/earlyResetCases.ts` `tests/e2e/early-limit-reset.spec.ts` `release-notes/changes/early-limit-reset.json`
 

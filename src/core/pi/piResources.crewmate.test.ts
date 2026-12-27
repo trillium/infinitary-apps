@@ -738,6 +738,17 @@ describe("buildCrewmateSystemPrompt (contract v2.0: policy only, one note per ba
     }
   });
 
+  // A crewmate served commands typed the card read as `infinitary-task-axi tasks card`, a word
+  // the command refuses: its read of one card is the `--card` flag, and a tools seat's is `card`.
+  it("names the read of an answered card in each tool form's own words", () => {
+    expect(withAppToolWords("commands", () => buildCrewmateSystemPrompt("claude"))).toContain(
+      "read that card with infinitary-task-axi tasks --card and act on its answer",
+    );
+    expect(withAppToolWords("tools", () => buildCrewmateSystemPrompt("pi"))).toContain(
+      "read that card with tasks card and act on its answer",
+    );
+  });
+
   // INF-13677's approved plan, part `commands-words-less-output`: Claude's client takes an
   // optional description on every Bash call, and real Claude sessions wrote one on each task
   // command line at about 150 output tokens a trial; only a Claude seat served commands is told
@@ -811,7 +822,7 @@ describe("the stops paragraph names the listener only", () => {
       "To stop a server by its port, end only the program listening on it, such as `lsof -ti tcp:PORT -sTCP:LISTEN | xargs kill`; never end every program connected to the port, since Infinitary itself or the captain's browser may be one.";
     expect(CREWMATE_STOPS_LINE).toContain(portSentence);
     expect(CREWMATE_STOPS_LINE).toContain(
-      `only stops what it borrowed. ${portSentence} Keep disks`,
+      `only stops what it borrowed. ${portSentence} Never leave cleanup`,
     );
   });
 });

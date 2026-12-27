@@ -56,7 +56,7 @@ El filtro de proyecto de la parte superior de la ventana la centra en un proyect
 Puedes elegir a qué proyectos pertenece cada panel, para que el filtro aparte los demás paneles.
 
 1. Abre **Configuración** y luego **Paneles**.
-2. Haz clic en **Proyectos** en la fila de un panel, o pulsa P en la fila.
+2. Abre el menú **⋯** al final de la fila de un panel y elige **Proyectos**, o pulsa P en la fila.
 3. Elige **Proyectos elegidos** y marca los proyectos del panel.
    Busca por el nombre o la clave de un proyecto, o usa **Elegir todos los mostrados**.
 4. Haz clic en **Guardar**.
@@ -75,7 +75,7 @@ Puedes quitar un panel que pediste, o uno que añadiste.
 - **En las barras.**
   Arrastra la cabecera del panel hasta el recuadro **Suelta aquí para quitar** que aparece sobre el cuadro de mensaje, y suéltala.
 - **En la configuración.**
-  Abre **Configuración**, luego **Paneles**, y haz clic en el botón de la papelera al final de la fila del panel.
+  Abre **Configuración**, luego **Paneles**, y elige **Quitar** en el menú **⋯** al final de la fila del panel.
 - **Con el teclado.**
   Pulsa ⌫ sobre la flecha de la cabecera del panel, o sobre su fila en **Configuración**, **Paneles**.
 
@@ -124,6 +124,7 @@ Pasa las páginas y haz zoom en un PDF con las flechas y + o -, reproduce un vid
 **Guardar** copia el archivo en tu carpeta Descargas.
 El panel guarda su propia copia de cada archivo, hasta 2 GB, y suelta primero las más antiguas.
 Sus copias se van cuando quitas el panel.
+Si el panel leyó tu contenido de Google o de X, cada copia también se va 30 días después de que el panel la guardó por última vez, o en cuanto eliminas ese contenido en Configuración → **Integraciones**.
 En tu iPhone o iPad, el archivo se abre en el visor de tu teléfono, como [los archivos de una tarjeta](/es/iphone-and-ipad/#open-a-cards-files).
 
 ## Lo que un panel puede leer {#what-a-panel-can-read}

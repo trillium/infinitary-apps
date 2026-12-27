@@ -52,6 +52,15 @@ vi.mock("./combine", async (importOriginal) => {
   };
 });
 
+vi.mock("./stackReplay", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./stackReplay")>();
+  return {
+    ...actual,
+    versionsClashEach: (...args: Parameters<typeof actual.versionsClashEach>) =>
+      steps.wait(["versionsClashEach", ...args], () => actual.versionsClashEach(...args)),
+  };
+});
+
 vi.mock("./ownEdits", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./ownEdits")>();
   return {
@@ -304,7 +313,7 @@ it("tells and keeps the reading of every change nothing touched, and only versio
             { move: other, step: at },
           ]);
     }
-  // Twelve moves at each of nineteen steps, and every two of them at every two steps.
-  expect({ steps: still.steps, cases }).toEqual({ steps: 19, cases: 24_054 });
+  // Twelve moves at each of fifteen steps, and every two of them at every two steps.
+  expect({ steps: still.steps, cases }).toEqual({ steps: 15, cases: 15_030 });
   expect(wrong).toEqual([]);
 });

@@ -181,6 +181,7 @@
   "shellTopBarWrapped": "Wrapped {year}",
   "shellTranscribeFailed": "Не удалось распознать речь. Вы по-прежнему можете печатать.",
   "shellTranscribeGraphicsMemory": "Для диктовки нужно около 2,5 ГБ памяти видеокарты, больше, чем свободно на этом компьютере. Вы по-прежнему можете печатать.",
+  "shellTranscribeGraphicsUnsupported": "Диктовка не может работать на видеокарте этого компьютера. Вы по-прежнему можете печатать.",
   "shellUpdateAlpha": "Альфа-обновления",
   "shellUpdateAvailable": "Доступно обновление: {version}",
   "shellUpdateInstall": "Установить",

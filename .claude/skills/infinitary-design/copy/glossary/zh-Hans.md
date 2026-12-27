@@ -53,6 +53,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Calendar, Drive, Docs, Sheets (Google's products) | 日历、云端硬盘、文档、表格 | Google's own Simplified Chinese names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | 通话 | Kept apart from 调用, one request an integration sends. |
 | call (one request an integration action sends) | 调用 | “停止了这次调用”. |
+| camera (a computer's own, which a card may ask for) | 摄像头 | As macOS and Windows Chinese name a computer's own. |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以运行你的大副; 运行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移动 | The record's button while the move waits. |
 | captain | 船长 | The ship's captain, the word a crew uses. |
@@ -125,6 +126,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完全访问 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把关 | The same word as the Rigor setting: 不经过任何把关. |
+| Graphics chip | 图形芯片 | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | 组策略 | Microsoft's own Simplified Chinese name. |
 | guest (an anonymous viewer of a shared card) | 访客 | “访客 3”. |
 | guidance (words held for a crewmate) | 引导 |  |
@@ -179,6 +181,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Merges on its own / Asks first | 自动合并 / 先询问 | Used instead of autonomy. |
 | message box / main message | 消息框 / 主消息框 | |
 | metric (a reported measure) | 指标 | A log record is 日志记录. |
+| microphone | 麦克风 | |
 | middle half (Usage, Cost per task) | 中间一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | |
 | mount (a FUSE file system's, on Linux) | 挂载 | |
@@ -256,6 +259,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | Runbooks | 操作手册 | |
 | runner (a CI's machine that runs checks) | 运行器 | GitHub's Simplified Chinese docs. |
 | Runs on | 运行于 | |
+| sample (a voice's, under Hear it) | 试听 | "试听" is Hear it. |
 | Save secret / Don't save (an ask for a secret) | 保存机密 / 不保存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已保存的重置 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets (the Settings section) | 机密 | |
@@ -290,6 +294,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | task | 任务 | |
 | task board | 任务看板 | 看板 alone for the Board view. |
 | task key | 任务编号前缀 | The letters tasks are numbered with, such as {key}-1; 键 alone would read as a keyboard key. |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | 待办列表 / 排队中 / 启动中 / 工作中 / 空闲 / 已中断 / 等你处理 / 已完成 / 已放弃 | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | 租户 | Microsoft's own Chinese word; in the administrator guide's section on the crew's browser. |
 | test call (when a live voice model is picked) | 测试通话 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |

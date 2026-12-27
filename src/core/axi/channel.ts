@@ -15,6 +15,7 @@ import { CLIENT_COPY_COMMAND } from "@shared/clientCopy";
 import { FEEDBACK_COMMAND, GITHUB_ISSUE_BODY_MAX } from "@shared/feedback";
 import { FILES_COMMAND, type FilesAnswer } from "@shared/files";
 import { STOPS_COMMAND } from "@shared/leftoverPrograms";
+import { SHARE_COMMAND } from "@shared/listingShare";
 import { LOAD_COMMAND } from "@shared/load";
 import { RESOURCE_REFRESH_MS } from "@shared/resources";
 import { HERE } from "../../shared/deviceNames";
@@ -33,6 +34,7 @@ import {
 } from "../integrations/commandWords";
 import { isIntegrationAnswer } from "../integrations/serviceTypes";
 import { JOB_ID } from "../jobs/jobManager";
+import type { ShareAnswer, TaskShare } from "../listings/shareCommand";
 import { windowsBash } from "../pi/windowsBash";
 import type { LoadClaim, LoadReceipt, TaskLoad } from "../placed/loadLine";
 import { loadDiskWords, loadLargeWords, loadWaitWords } from "../placed/loadWords";
@@ -96,6 +98,7 @@ import {
   type IntegrationOpInput,
 } from "./protocol";
 import type { SecretsAnswer } from "./secretsCommands";
+import type { ShareOpInput } from "./shareCommands";
 import type { StopsOpInput } from "./stopCommands";
 
 const NO_LEFT_BEHIND: TaskStopsAnswer = {
@@ -136,9 +139,10 @@ const NO_LEFT_BEHIND: TaskStopsAnswer = {
  * still answer, not from when this request arrives: a slow launcher must not
  * answer after Pi has already turned the command into a background job. A
  * request that arrives once that limit has run out counts from receipt. An
- * operation still running then goes on, and its answer is kept for the task's
- * next command, which gets it instead of running, even when the limit has
- * already run out. Nothing is ever sent twice.
+ * operation still running then goes on, and its answer is kept for a later
+ * command of its tool, which gets it instead of running, even when the limit
+ * has already run out. Overlapping commands that both run past the limit keep
+ * both answers, read back oldest first, each once. Nothing is ever sent twice.
  *
  * The answer still has to come back through the shell, and a loaded Mac can
  * hold up that way back, or this process, past the limit, which no margin
@@ -171,6 +175,8 @@ export type TaskTools = {
    * docs/feedback.md), for a task on this Mac.
    */
   feedback?: TaskFeedback;
+  /** Sharing a panel or runbook (`infinitary-share-axi`, docs/listing-share.md), for a task on this Mac. */
+  share?: TaskShare;
   /**
    * One project's client copy (`infinitary-client-copy-axi`,
    * docs/client-copy.md), for any task granted the command: on this Mac it reads the stores, on a computer that runs work it asks the home for the page.
@@ -227,6 +233,7 @@ type OpAnswer =
   | TaskStopsAnswer
   | FeedbackAnswer
   | ClientCopyAnswer
+  | ShareAnswer
   | AppToolAnswer;
 
 export type AxiChannelOptions = {
@@ -297,11 +304,12 @@ type Grant = {
   /** How served app-tool mentions render for this task's command processes, captured when granted. */
   appToolWords: AppToolWordsMode;
   /**
-   * An operation that ran past its shell's limit, kept for the task's next
-   * command of the same tool: a browser's answer never reaches an
-   * integrations command, nor the other way.
+   * Operations that ran past their shell's limit, oldest first, each kept for
+   * one later command of the same tool: a browser's answer never reaches an
+   * integrations command, nor the other way. Overlapping commands can each
+   * run past the limit, so one tool can hold several.
    */
-  parked: Map<string, { command: string; work: Promise<OpAnswer> }>;
+  parked: Map<string, { command: string; work: Promise<OpAnswer> }[]>;
 };
 
 type Outcome = { exitCode: number; stdout: string };
@@ -730,6 +738,7 @@ export class AxiChannel {
       (tool === STOPS_COMMAND && grant.tools.stops !== undefined) ||
       (tool === FEEDBACK_COMMAND && grant.tools.feedback !== undefined) ||
       (tool === CLIENT_COPY_COMMAND && grant.tools.clientCopy !== undefined) ||
+      (tool === SHARE_COMMAND && grant.tools.share !== undefined) ||
       (appSpecs !== undefined && appSpecs.length > 0);
     if (!has) {
       answer(
@@ -957,11 +966,18 @@ export class AxiChannel {
         message.op === "load.own")
         ? `${tool}:${message.command}`
         : tool;
-    const parked = grant.parked.get(parkedKey);
-    if (parked) {
+    for (;;) {
+      const parked = grant.parked.get(parkedKey)?.[0];
+      if (!parked) break;
       const settled = await within(parked.work, deadline);
       if (settled === TIMEOUT) return { kind: "busy", command: parked.command };
-      if (grant.parked.get(parkedKey) === parked) grant.parked.delete(parkedKey);
+      // Another later command may have read this one back while both waited:
+      // an answer is read back once, so this command takes the next kept one.
+      const queue = grant.parked.get(parkedKey);
+      const at = queue ? queue.indexOf(parked) : -1;
+      if (!queue || at < 0) continue;
+      queue.splice(at, 1);
+      if (queue.length === 0) grant.parked.delete(parkedKey);
       // A browser command refused only because the captain held the browser
       // did nothing, and its words go stale once he returns control: this
       // command runs in its place and reads who holds the browser now.
@@ -993,9 +1009,11 @@ export class AxiChannel {
                     ? this.feedback(grant, message, command.cwd)
                     : tool === CLIENT_COPY_COMMAND
                       ? this.clientCopy(grant, message, command.cwd)
-                      : isAppToolCommand(tool)
-                        ? this.appTool(grant, tool, message)
-                        : this.operate(grant, message, command.cwd),
+                      : tool === SHARE_COMMAND
+                        ? this.share(grant, message)
+                        : isAppToolCommand(tool)
+                          ? this.appTool(grant, tool, message)
+                          : this.operate(grant, message, command.cwd),
     );
     // A copy or bridged app-tool verb may outlast the command's process: park it
     // before the 60-second process bound even on shells with no cap (such as
@@ -1007,7 +1025,9 @@ export class AxiChannel {
         : deadline,
     );
     if (settled === TIMEOUT) {
-      grant.parked.set(parkedKey, { command: message.command, work });
+      const kept = grant.parked.get(parkedKey);
+      if (kept) kept.push({ command: message.command, work });
+      else grant.parked.set(parkedKey, [{ command: message.command, work }]);
       return { kind: "running", command: message.command };
     }
     return { kind: "answer", answer: settled };
@@ -1269,6 +1289,47 @@ export class AxiChannel {
         default:
           // i18n-exempt: the feedback command's answers are read by a crewmate, in English
           return { text: "The feedback command does not do that.", refused: "invalid" };
+      }
+    } catch (caught) {
+      return {
+        text: caught instanceof Error ? caught.message : String(caught),
+        refused: "refused",
+      };
+    }
+  }
+
+  /** One of the share command's operations, for this task alone. */
+  private async share(grant: Grant, message: AxiCallMessage): Promise<ShareAnswer> {
+    const { share } = grant.tools;
+    // i18n-exempt: the share command's answers are read by a crewmate, in English
+    if (!share) return { text: "This task has no share command.", refused: "refused" };
+    const input = (message.input ?? {}) as Partial<ShareOpInput["share.draft"]> & { id?: unknown };
+    const words = (value: unknown) => (typeof value === "string" ? value : "");
+    const meantPublic = Array.isArray(input.meantPublic) ? input.meantPublic.map(String) : [];
+    try {
+      switch (message.op) {
+        case "share.list":
+          return await share.items();
+        case "share.check":
+          return await share.check({ folder: words(input.folder), meantPublic });
+        case "share.draft":
+          return await share.draft({
+            folder: words(input.folder),
+            name: words(input.name),
+            description: words(input.description),
+            license: words(input.license),
+            ...(typeof input.repository === "string" ? { repository: input.repository } : {}),
+            meantPublic,
+          });
+        case "share.withdraw":
+          return await share.withdraw({ id: words(input.id) });
+        case "share.status":
+          return await share.status(typeof input.id === "string" ? { id: input.id } : {});
+        case "share.finish":
+          return await share.finish();
+        default:
+          // i18n-exempt: the share command's answers are read by a crewmate, in English
+          return { text: "The share command does not do that.", refused: "invalid" };
       }
     } catch (caught) {
       return {

@@ -668,6 +668,9 @@ class Replay {
       flagDuplicate: (input) => this.supervisor.flagDuplicate(input),
       seats: { pi: sessions },
       appToolCommands: () => this.firstmateCommands,
+      // Each recorded report had a turn of its own, and a captain turn plays no
+      // answer to a report it carries: a held one would lose what it led to.
+      reportHold: null,
     };
     const host = wireIsolatedHost(crewOptions, seatOptions);
     this.supervisor = host.supervisor;

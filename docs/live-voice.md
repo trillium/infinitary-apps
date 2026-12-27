@@ -35,32 +35,11 @@ The first mate's computer sends the list as the view's `sources` (`LiveVoiceMode
   `answers` leaves held buttons to the click;
   `talks` makes no move) and who pays for it.
   Calls read `namesTurns` from the same rule, so the row and the call agree.
-- **Locked**,
-  with the voices it would offer (Gemini's names come from Google only with a key,
-  so its row reads "Gemini live voices"),
-  what it needs,
-  and a closed reason code read only from typed facts:
-  `no-account`,
-  `key-only` (a Grok API key),
-  `paused`,
-  `signed-out`,
-  `no-key`,
-  `key-rejected`,
-  `no-storage`,
-  `other-plan` (a Codex subscription),
-  `no-profile` (a Bedrock key without an AWS profile),
-  `region`,
-  `custom-address` (an organization's own Bedrock address,
-  or a connection on OpenAI's host at another address) and `key-command`.
-  A reason other than `no-account` and Gemini's `no-key` shows as one line saying why a sign-in the person has does not count.
-  One button starts the unlock:
-  Grok,
-  Amazon Bedrock and OpenRouter land on that provider's Add account in Intelligence (`arrivalOf`,
-  `src/renderer/src/settings/accountArrival.ts`);
-  Google opens the Gemini key dialog;
-  OpenAI opens the custom API form filled in with the name OpenAI and `https://api.openai.com/v1`,
-  which fetches the server's model list once a key is typed and focus leaves it.
-  A computer that cannot keep a key offers no Gemini button.
+- **Locked**, with the voices it would offer (Gemini's names come from Google only with a key, so its row reads "Gemini live voices"), what it needs, and a closed reason code read only from typed facts: `no-account`, `key-only` (a Grok API key), `paused`, `signed-out`, `no-key`, `key-rejected`, `no-storage`, `other-plan` (a Codex subscription), `no-profile` (a Bedrock key without an AWS profile), `region`, `custom-address` (an organization's own Bedrock address, or a connection on OpenAI's host at another address) and `key-command`.
+  A reason other than `no-account` and Gemini's `no-key` shows as one line saying why a sign-in the person has does not count;
+  Google's four more say why its list could not be read (`docs/live-voice/gemini-list.md`).
+  One button starts the unlock: Grok, Amazon Bedrock and OpenRouter land on that provider's Add account in Intelligence (`arrivalOf`, `src/renderer/src/settings/accountArrival.ts`); Google opens the Gemini key dialog; OpenAI opens the custom API form filled in with the name OpenAI and `https://api.openai.com/v1`, which fetches the server's model list once a key is typed and focus leaves it.
+  A computer that cannot keep a key offers no Gemini button, and neither does a row whose list could not be read.
 
 The list is read again when Settings asks for the group, when the accounts change, when the Gemini key changes and when the custom API form closes.
 The group shows whenever calls are offered, even when the Models board has nothing to place.
@@ -80,13 +59,8 @@ A source is ready while these sign-ins and keys reach its voices (`LiveVoiceMode
   Google also lists live models made for one job other than a conversation, and they cannot open the app's call: transcription and robotics models refuse its audio replies at setup, translation models accept the setup but refuse the typed card note every call sends next, and an extended-thinking model refuses a setup that sets no thinking level.
   Google's list carries no field that tells them apart, so the app leaves out each model whose ID holds one of those words: `transcribe`, `translate`, `robotics` or `extended-thinking`.
   It also leaves out versions 2.5 and 3.1 (`geminiVoiceRemoved`): they hold the test call, but on the call replay they did what was asked 66 to 79 times in 100, where a voice needs 90.
-  Every other live model Google lists shows with no change to the app.
-  A pick saved on a removed version stays saved and is named above the voices as unavailable;
-  a call reads it as no voice picked (`callablePick`,
-  `src/core/call/liveVoiceModels.ts`),
-  so Call opens Settings,
-  a phone asks for a voice to be picked,
-  and nothing reaches Google.
+  Every other live model Google lists shows with no change to the app; when the list held only ones left out, Google's row names them (`docs/live-voice/gemini-list.md`).
+  A pick saved on a removed version stays saved and is named above the voices as unavailable; a call reads it as no voice picked (`callablePick`, `src/core/call/liveVoiceModels.ts`), so Call opens Settings, a phone asks for a voice to be picked, and nothing reaches Google.
   The list is read again when Settings asks for the group and when the key changes.
 - **GPT-Live 1.2** and **GPT-Realtime-2.1**, while a custom API saved for OpenAI's own address with a key is on ("OpenAI" below).
 - **Nova 2.5 Sonic** and **Nova 2 Sonic**, while an Amazon Bedrock account that can open Nova's stream is on ("Nova Sonic" below).
@@ -98,7 +72,9 @@ A view from before these sources reads the list without them (`liveVoiceSourcesF
 A pick is kept only after two things:
 
 1. **Its source's approval screen.**
-   The first pick from a source opens a consent dialog naming what goes to the provider, what it costs and that nothing is sent until a call (`liveVoiceConsent`, `src/shared/liveVoice.ts`).
+   The first pick from a source opens a consent dialog naming what goes to the provider,
+   what it costs and that nothing is sent until a call or a press of Hear it (`liveVoiceConsent`,
+   `src/shared/liveVoice.ts`).
    Its version is `LIVE_VOICE_APPROVAL_VERSION`; a newer screen asks again before a call uses that source.
 2. **One test call.**
    The model is sent fixed words (`TEST_CALL_WORDS`, `src/core/prompts/liveVoiceCall.ts`) and passes once it both spoke and asked for `work` within `TEST_CALL_MS`.
@@ -133,7 +109,7 @@ The key is a Secrets entry of its own (consumer `live-voice`, `docs/secrets.md`)
 The dialog stays open until the save answers, and a key Secrets could not keep says so inside it.
 Replace and Remove sit in the menu on Google's row while a key is kept.
 It stays apart from the Gemini key Decisions keeps (`docs/decision-models.md`), each spent only through its own broker in Secrets.
-While Decisions keeps one and Google's row is locked,
+While Decisions keeps one and Google's row is locked for its key,
 the row says that key is kept apart and Live voice spends only a key added here;
 the Models board hands the group what the Decisions view says it keeps (`decisionsGeminiKept`).
 Secrets applies it to two requests to Google alone: the live model list, and a one-session token (`auth_tokens`) for each session of a call or test call, which opens within two minutes and holds for at most thirty; a quiet call takes a fresh one each time it opens a session ("A quiet call").
@@ -291,7 +267,13 @@ It reads typed facts alone, never what the words mean:
   words without one follow the turn's last piece as the provider spaced them,
   with a space added only after a finished sentence (`joinHeard`,
   `src/shared/liveVoice.ts`),
-  and the voice's words join exactly as they arrive.
+  and the voice's words join exactly as they arrive,
+  except that a new response's first words get a space after the reply's last sentence when neither has one:
+  providers write each response with no space before it (`opens`,
+  `VoiceEvents`;
+  `ReplyClock`,
+  `src/core/call/callTurns.ts`),
+  and the words pushes to older windows and phones carry the same space.
 - A request takes every word of its turn not yet sent; its turn is the one whose words the voice is answering, else the open one.
   Words heard after a request and before its answer join the same turn,
   unsent,
@@ -703,7 +685,7 @@ past the voice's level meter (`CallPlayback`;
 and that hum is the sound the wait hears reach the device.
 Many USB speakers, sound adapters and headsets switch their amplifier off in quiet stretches and take a quarter to half a second to switch it on again, which cut the first word of each reply; the hum keeps them on, and sits under what small speakers reproduce.
 Keep the hum under about 50 dB below full scale: louder, the echo canceller treats it as the voice talking during the call's first seconds and drops the person's first words, which a 40 dB hum did to a sentence spoken right after the call went live.
-Audio is only ever in memory: nothing writes it to disk (D-13).
+A call's audio is only ever in memory (D-13); the one sound kept is a voice reading the app's own line (`docs/live-voice/hear-it.md`).
 The main process allows the window's microphone during a call even with dictation off (`src/main/callsHere.ts`).
 On a Mac the first call can be the first time macOS asks for the microphone, so the sentence it shows names calls as well as dictation (`docs/composer.md`, "Voice").
 
@@ -992,14 +974,8 @@ send a real Live session's messages again (`replays`),
 send an `error` event (`sendsError`) or close the session with a close code and reason of its own (`hangUp`).
 On the Live protocol it speaks only once audio reaches it, and answers that audio with silence, as OpenAI does.
 `NovaVoiceStandIn` (`src/core/call/novaVoiceStandIn.ts`) answers Nova's stream in AWS's own wire format, so the shipped AWS client signs and reads it.
-`GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length,
-which a test shortens;
-a test can also make it close each session with a code and reason of its own,
-at the setup or at the first message after it,
-as Google closes one on a model that refuses it or for a project out of credit or quota,
-and speak a piece first,
-as Google's quota close came after a call's greeting (`closes`).
-`INFINITARY_LIVE_VOICE_GROK_URL` and `INFINITARY_LIVE_VOICE_OPENAI_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in,
+`GeminiVoiceStandIn` (`src/core/call/geminiVoiceStandIn.ts`) accepts a Gemini Live session and ends one opened without compression at Google's session length, which a test shortens; a test can also make it close each session with a code and reason of its own, at the setup or at the first message after it, as Google closes one on a model that refuses it or for a project out of credit or quota, and speak a piece first, as Google's quota close came after a call's greeting (`closes`).
+`INFINITARY_LIVE_VOICE_GROK_URL`, `INFINITARY_LIVE_VOICE_GEMINI_URL` and `INFINITARY_LIVE_VOICE_OPENAI_URL` (`src/core/standIns.ts`) point a development run or a journey at a stand-in,
 and `INFINITARY_BEDROCK_TEST_URL` points Nova's stream at one;
 the hermetic launcher closes them and the network fence refuses every other provider address,
 so no call in a journey reaches a provider.

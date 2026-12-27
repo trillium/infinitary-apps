@@ -109,9 +109,9 @@ export const starViewSchema = z.object({ starred: z.boolean() });
 export type StarView = z.infer<typeof starViewSchema>;
 
 /**
- * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in a sentence.
- * The core names each note by it, and Settings names the version running
- * by it before the notes are read.
+ * "stable 0.1.27", "alpha 0.1.28-alpha.3": one name for each, in an English
+ * sentence, as the core's release notes write it. Settings names versions in
+ * the reader's language with `versionLabel` (updateWords.ts).
  */
 export function versionName(version: string): string {
   // A fork's version already says it is one and which upstream it stands on:
@@ -126,7 +126,10 @@ export function versionName(version: string): string {
  */
 export const shownReleaseNoteSchema = z.object({
   version: z.string(),
-  /** The version as a sentence names it, with its channel: "stable 0.1.27", "alpha 0.1.28-alpha.3". */
+  /**
+   * The version as an English sentence names it, with its channel: "stable 0.1.27".
+   * Settings names it from `version` in the reader's language; this stays for windows built before.
+   */
   name: z.string(),
   cardId: z.string(),
   /** It listed changes; false for a note that said nothing was new or that the notes could not be read. */
@@ -136,7 +139,7 @@ export const shownReleaseNoteSchema = z.object({
 export type ShownReleaseNote = z.infer<typeof shownReleaseNoteSchema>;
 
 export const releaseNotesViewSchema = z.object({
-  /** The version running now, and its name in a sentence. */
+  /** The version running now, and its English name in a sentence, as `ShownReleaseNote.name`. */
   version: z.string(),
   name: z.string(),
   /** Every note the app showed, newest first. */

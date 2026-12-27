@@ -33,6 +33,7 @@ import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";
+import type { VoiceSamples } from "./call/voiceSamples";
 import type { CardLinkInput } from "./cardLinks/cardLinkInput";
 import type { CardLinks } from "./cardLinks/cardLinks";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
@@ -50,6 +51,7 @@ import type { Computers } from "./devices/computers";
 import type { DeviceSignIns } from "./devices/deviceSignIns";
 import type { FarBuild } from "./devices/farBuilds";
 import type { HomeDevices } from "./devices/homeDevices";
+import type { MacQuestions } from "./devices/macQuestions";
 import type { NearbyMacs } from "./devices/nearby";
 import type { DevicePairing } from "./devices/pairing";
 import type { RemoteLogin } from "./devices/remoteLogin";
@@ -101,7 +103,6 @@ import type { SaidPolicies } from "./policy/computerPolicies";
 import type { LocalYes } from "./policy/localYes";
 import type { ManagedPolicyOwner } from "./policy/managedPolicy";
 import type { ShellPreferencesService } from "./preferences/shellPreferences";
-import type { AppDataWatch } from "./privacy/appDataWatch";
 import type { ProjectFileRules } from "./projectFiles/projectFileRules";
 import type { QuotaService } from "./quota/quotaService";
 import type { ModelSlots } from "./routing/modelSlots";
@@ -289,6 +290,10 @@ export type CoreServices = {
   removeRunbook: (id: string) => Promise<string>;
   /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */
   listings: Pick<ListingIndex, "view">;
+  /** Starts, or finds, the task that prepares one of the captain's own panels or runbooks for others (`inf:settings:share`). */
+  startShare: (
+    item: import("@shared/listingShare").ShareItem,
+  ) => Promise<import("@shared/listingShare").ShareStart>;
   /** What the window did with each panel, as it last said (`inf:plugins:personal:mounts`). */
   panelMounts: PanelMountsHolder;
   /**
@@ -410,14 +415,10 @@ export type CoreServices = {
   tailscale: TailscaleService;
   /** The door a phone signed in over SSH asks for a link at; closed at dispose. */
   stopPhoneDoor: () => void;
-  /** The crew memory watch the heavy-run line reads on Linux (docs/helper.md); stopped at dispose. */
+  /** The crew memory watch the heavy-run line reads on Linux (docs/helper.md) and the watches of macOS's privacy log; stopped at dispose. */
   stopCrewWatch: () => void;
-  /**
-   * The privacy watch on macOS (docs/macos-privacy.md): each "data from
-   * other apps" question a crewmate's search raises, on its task's
-   * timeline; null where there is no privacy log to read.
-   */
-  privacyWatch: AppDataWatch | null;
+  /** What a window shows and does about the questions macOS asks on each Mac (docs/macos-privacy.md). */
+  macQuestions: MacQuestions;
   /** The freeze recorder (docs/freeze-recorder.md); null outside an alpha build. Stopped at dispose. */
   freezeRecorder: FreezeRecorder | null;
   /**
@@ -463,6 +464,7 @@ export type CoreServices = {
   webSearchKeys: SearchKeys;
   /** Live voice models in Settings, and the one call with the first mate (docs/live-voice.md). */
   liveVoice: LiveVoiceModels;
+  voiceSamples: VoiceSamples;
   calls: Calls;
   /** The crew's pictures from a Codex plan and the Image generation list (docs/image-generation.md). */
   images: HomeImages;

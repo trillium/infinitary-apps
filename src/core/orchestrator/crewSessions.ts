@@ -50,6 +50,7 @@ import { TaskService } from "../tasks/taskService";
 import { provisionTaskTemp } from "../tasks/taskTemp";
 import { openInWords } from "./crewAppCommands";
 import type { CrewCore } from "./crewCore";
+import { waitsForItsOpen } from "./crewFacts";
 import { foldRecoveryText, foldTold, heardFold } from "./crewFolds";
 import { CrewHandover } from "./crewHandover";
 import { crewHostedTools } from "./crewHostedTools";
@@ -523,6 +524,10 @@ export class CrewSessions {
     const review = prompt !== undefined;
     const brief = prompt !== undefined ? served?.slice(prompt.length).trimStart() : served;
     const earlier = this.savedConversation(taskId, machine, restart.from);
+    // Known here for a restart whose open may wait or fail, leaving the lane's sweep to serve it.
+    // Any other cuts no work by itself, a move of an idle task included: `CrewLane` marks
+    // the one whose work was stopped for it.
+    const carriesOn = waitsForItsOpen(restart) && !this.core.options.tasks.turns.waitStands(taskId);
     this.core.options.inbox.enqueueWake(
       taskId,
       conversationRestartWake({
@@ -531,6 +536,7 @@ export class CrewSessions {
         ...(brief ? { brief } : {}),
         ...(review ? { reviewRest: true as const } : {}),
         ...(earlier ? { earlier } : {}),
+        ...(carriesOn ? { carriesOn: true as const } : {}),
       }),
       "agent",
       taskId,
@@ -675,14 +681,7 @@ export class CrewSessions {
       const facts = row.facts;
       if (facts?.kind !== "conversation-restart") continue;
       const restart = facts.restart;
-      if (
-        (restart.changed === "context" ||
-          restart.changed === "refused" ||
-          restart.changed === "crashed" ||
-          restart.changed === "repair") &&
-        restart.from === record.sessionFile
-      )
-        return restart;
+      if (waitsForItsOpen(restart) && restart.from === record.sessionFile) return restart;
     }
     return undefined;
   }

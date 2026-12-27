@@ -105,6 +105,7 @@ Card rows, revisions and threads remain on the record; they do not return after 
 A recoverable provider-failed turn or interruption is still an idle boundary, not a task close.
 Emission also rechecks the task at publication, so a completion check that finishes after closure cannot recreate a retired choice.
 A task that closes done keeps its crewmate's notes, the first mate's notes (cards with no actions) and the app's note of an automatic choice (`docs/fleet.md`, "Decision cards") on the stack until the captain closes them.
+A story note its merge closed unshown never reaches it (`docs/card-authoring.md`, "Merge notes turned off").
 A note asks nothing, so the close does not answer it, and an unread note must not vanish (FI3-419, FI3-1581).
 A question card still comes down with the close, and a dropped or cancelled task still retires everything.
 The crewmate is gone, so a captain reply on its kept note goes to the first mate, as on its own cards: its closing words land in the note's thread (`recordFirstmateThreadAnswer`), its reply naming the captain's message answers it, its turn's end after that answer releases the wait (`closeOut`), and the WI-12 refusal does not send it to steer a crewmate that is gone, so a card of its own on that task shows.
@@ -936,8 +937,18 @@ The window's draft of the card stays while its choice is on its way (`src/render
   `stackActions.test.ts` owns `departureIndex`, `dismissalSuccessor` and the reply that moves nothing.
 - `crewmateCards.emit.test.ts` ("a card reaches the stage at its author's close-out") - the design's recorded exchanges A, B and C replayed at their offsets through the real card, thread and report paths, each answered only at its turn's end, and a card put aside that its crewmate answers mid-turn; `firstmateAgent.turns.test.ts` - case D on the first mate's own card and the mid-turn capture; `cardService.test.ts` - the kept card across a restart.
 - `tests/e2e/thread-waiting.spec.ts` - a reply under a Claude crewmate's card that meets a refusal shows the held waiting line, keeps it across a restart, and loses it to the crewmate's answer once another login serves.
-  `threadWait.test.ts`, `CardThread.test.tsx` and `workPosture.test.ts` own the wait per posture, its words and the row; `cardActions.settle.test.ts` and `crewmateCards.completion.test.ts` the typed hold on the posture and the checks refusal's thread answer.
-- `cardActions.settle.test.ts` ("the card thread") - the steer's shape and its `via: "thread"` record, the refusals, the host's revision line, the crewmate's own reply, the whose-turn fact, the context facts, a first mate card routing to a captain turn, and an image on a crewmate steer.
+  `threadWait.test.ts`,
+  `CardThread.test.tsx` and `workPosture.test.ts` own the wait per posture,
+  its words and the row;
+  `cardActions.thread.test.ts` and `crewmateCards.completion.test.ts` the typed hold on the posture and the checks refusal's thread answer.
+- `cardActions.thread.test.ts` ("the card thread") - the steer's shape and its `via: "thread"` record,
+  the refusals,
+  the host's revision line,
+  the crewmate's own reply,
+  the whose-turn fact,
+  the context facts,
+  a first mate card routing to a captain turn,
+  and an image on a crewmate steer.
 - `firstmateAgent.capture.test.ts` - the about-card line and the prose capture at turn end.
 - `cardStore.test.ts`, `reportSort.test.ts`, `threadGeometry.test.ts`, `observeService.test.ts` / `observe.frame.test.ts` (threads on the detail header).
 
@@ -1072,6 +1083,15 @@ five cards of someone else's,
 a line and each revision with or without `reply` and `answers_message`,
 and each state of the four fields (1,500 cases).
 
+A write that lands as a line names what the line left out (INF-18081).
+`review_task_id` labels the findings a card's own body relays, so a contribution naming it is refused, a line or a revision.
+A first mate's `task_id` naming a task other than the card's own is refused, as on a line without a body; naming the card's own task is already so.
+The typed result's `leftOut` names the title,
+body or choices the write sent that differ from the card's,
+and `answering` true on a line that ends no captain question,
+and the receipt says each was left out.
+`firstmateLine.bounded.test.ts` checks the first mate's on five cards of someone else's and each state of seven fields (832 cases), and `sharedCards.test.ts` a crewmate's (32 cases).
+
 The record keeps who really wrote (migration `addCardContributions`).
 A thread line written by anyone but the card's answerer carries its contributor in `card_messages.contributor_json`: the first mate, or the crewmate by its task, with the host's own label such as "the crewmate on INF-12".
 A revision's line carries it too.
@@ -1103,8 +1123,8 @@ The author's own close-out still ends what its turn held, so its next turn revis
 A revision the stage takes at once, such as the first mate's on a card that waits on nobody, holds nothing and waits for no one's turn.
 
 The receipt is read from the typed result the host saved (`CardMutation`, `cardMutationText`), never written ahead of it: `created`, `revised`, `reply-only`, `unchanged` or `refused`, with the current revision, what stayed as it was, whether the captain sees it now or when the writer's turn ends, and what the line did to the captain's question.
-A first mate's line on someone else's card that ends no question and passed `answering` true adds that the mark did nothing there,
-and names each message the captain typed to the first mate in the main message box that has no answering card up and no work running,
+A line on someone else's card that ends no question and passed `answering` true adds that the mark did nothing there;
+a first mate's also names each message the captain typed to the first mate in the main message box that has no answering card up and no work running,
 as still open,
 with the step that answers it:
 its own card with `answering` true.

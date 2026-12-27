@@ -21,6 +21,7 @@ import {
   writeJson,
 } from "../../../tests/helpers/workTakeoverWorld";
 import { AccountVault } from "../pi/accountVault";
+import { dropLeftCopy } from "../standby/leftCopy";
 import { keptJobsAt } from "../tasks/keptJobs";
 import { KeptRunning, keptJobId } from "../tasks/keptRunning";
 import {
@@ -470,6 +471,9 @@ describe("a join taken back", () => {
     async () => {
       const at = await world();
       withBackground(at.workDir);
+      // The copy of the record it kept, which a look for a left one never takes from a join cut short (#2384).
+      const standby = join(at.workDir, "standby");
+      writeJson(join(standby, "copy", "devices", "devices.json"), {});
       const before = filesOf(at.root);
 
       // A cut keeps failing every later step, as a full disk or a lost permission does: part 1 absorbs a
@@ -501,6 +505,7 @@ describe("a join taken back", () => {
           if (how === "end") {
             expect(outcome).toBe("ended");
             expect(existsSync(join(at.homeData, JOINING_FILE))).toBe(true);
+            await dropLeftCopy(at.homeData, () => {});
             // The next start takes it back before anything else.
             expect(await join_(at, { service })).toBe("failed");
           } else expect([step, outcome]).toEqual([step, "failed"]);
@@ -516,6 +521,9 @@ describe("a join taken back", () => {
         if (!reached) break;
       }
       expect(step).toBeGreaterThan(10);
+      expect(existsSync(standby)).toBe(true);
+      await dropLeftCopy(at.homeData, () => {});
+      expect(existsSync(standby)).toBe(false);
       expect(readdirSync(join(at.homeData, MOVED_AWAY_DIR)).length).toBe(1);
     },
     BOUNDED_TIMEOUT_MS,

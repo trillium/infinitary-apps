@@ -117,6 +117,8 @@ export class KeptMerge {
               placeOf(this.host.repos, record, ""),
               currentCheckStatus(this.host.tasks.get(taskId)?.delivery),
               this.host.tasks.get(taskId)?.delivery?.pullReview,
+              undefined,
+              result.asked,
             ),
           );
         }
@@ -385,6 +387,7 @@ export class KeptMerge {
         currentCheckStatus(record?.delivery),
         record?.delivery?.pullReview,
         result.refusal,
+        result.asked,
       ),
     );
     this.settle.wakeOnSettle(

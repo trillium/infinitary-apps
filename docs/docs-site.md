@@ -181,7 +181,9 @@ The list holds `docs-site/`, the token and font files the site reads, the app ic
 A catalog message edit starts nothing: the site reads only the catalog's folder names, and a new language adds its words file under `docs-site/`.
 In this fork, a change to its part of What's new, `scripts/fork-whats-new.ts` or `scripts/fetch-upstream-release-tags.ts`, starts it too.
 With the repository variable `CI_PULL_REQUEST_ONLY` set to `true`, a push of a task branch skips this run and its pull request runs it (`.capabilities/ci-pull-request-only.md`).
-A pushed branch's run, and the publish, fetch only `main`'s history, every release tag (`v*`, stable and alpha) and the commit they check, with plain `git fetch` as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches; a pull request's run checks out its merge commit with every branch and tag.
+Every run, and the publish, fetch only `main`'s history, every release tag (`v*`) and the commit they check.
+For a pull request, that commit is its merge commit.
+They use plain `git fetch`, as the branch check does (`docs/testing.md`, "A pushed branch"), and leave out the repository's other branches.
 It holds no secret and publishes nothing.
 
 The app's own checks leave the site alone: `docs-site/` is one of `scripts/pr-paths.ts`'s light paths, so a change to the site alone skips the app's build and the critical path, and it is in `main.yml`'s `paths-ignore`, so it starts no desktop release check.

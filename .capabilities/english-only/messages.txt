@@ -41,6 +41,8 @@ accountsOpenCodeStoppedSaying
 accountsOpenCodeTooOld
 accountsOpenCodeTurnEnded
 accountsOpenCodeUnconfirmed
+accountsPrivacyOn
+accountsPrivacyStopped
 accountsSetupTokenClient
 accountsSetupTokenMissing
 accountsSetupTokenRow
@@ -188,6 +190,13 @@ feedConnectorGaveTook
 feedConnectorTook
 feedHeavyRunWaited
 feedModelFreeLimitSpent
+feedNotedMergeEndedChanged
+feedNotedMergeEndedChangedDirections
+feedNotedMergeEndedChangedSelf
+feedNotedMergeKeptEndedApp
+feedNotedMergeKeptEndedCaptain
+feedNotedMergeKeptEndedDirection
+feedNotedMergeQueuedEndedToo
 feedProviderRefusedSignIn
 hatsActionBring
 hatsActionChange
@@ -304,11 +313,15 @@ listenWordsSummary
 listenWordsUp
 listenWordsYes
 menuExportTrail
+nowPanelBoardAsksHint
 nowPanelBoardCannotFastPath
 nowPanelBoardDoneFastPath
 nowPanelBoardDoneLeftFastPath
+nowPanelBoardDroppedToggle
 nowPanelBoardFastPathDetail
+nowPanelBoardHint
 nowPanelBoardLeaveFastPathDetail
+nowPanelBoardWaitingNote
 nowPanelRowSnoozedUntil
 panelCardTitleCursorless
 panelChangeAccountUseWhen
@@ -684,6 +697,7 @@ settingsModelsSummaryDecisions
 settingsModelsSummaryDecisionsAuto
 settingsModelsSummaryDecisionsUnanswered
 settingsPanelsHeading
+settingsPanelsProjectsOf
 settingsPrivateSitesEmpty
 settingsProjectsFolderPickerWebView
 settingsProjectsProjectLabel

@@ -28,6 +28,7 @@ import type { ManagedPolicyOwner } from "./policy/managedPolicy";
 import { restClock } from "./restClock";
 import { createServices } from "./services";
 import { SIGN_IN_RETURN, SIGN_IN_RETURN_WORDS, SignInReturns } from "./signInReturns";
+import { dropLeftCopy } from "./standby/leftCopy";
 import { type Standbys, standbyCopies } from "./standby/wiring";
 import { giveCacheBackAtRest } from "./storage/cacheAtRest";
 import { foldLogOffThread } from "./storage/logFold";
@@ -38,7 +39,7 @@ import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
 import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
-import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
+import { findLostSaves, nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 
 /**
  * The application core, entire (daemon study D1,
@@ -357,18 +358,37 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
     void repairHandedOver(host.app.userDataDir, (line) => console.warn(`[devices] ${line}`)).catch(
       () => {},
     );
+  // A copy of the record left by a work service that is gone from beside the
+  // first mate goes, in the background, since a large one takes a minute.
+  if (!paused) {
+    const log = (line: string) => console.warn(`[devices] ${line}`);
+    void dropLeftCopy(host.app.userDataDir, log).catch((error: unknown) =>
+      // i18n-exempt: a line of the app's own log, never shown
+      log(`could not delete the copy left here, tried again at the next start: ${String(error)}`),
+    );
+  }
   // Saved work whose ref is gone from its project's folder is named again,
   // in the background (docs/task-record.md, "Saved work named again").
   const savedWork = new AbortController();
   if (!services.recordReader.available) letCleanupsRun();
+  const savedWorkIn = {
+    folderOf: (repoId: string | null) =>
+      repoId ? services.repos.get(repoId)?.path : services.paths.defaultWorkspaceDir,
+    signal: savedWork.signal,
+    log: (line: string) => console.info(line),
+  };
   const nameSavedWork = () =>
     void nameSavedWorkAgain({
+      ...savedWorkIn,
       page: (after, limit) => services.recordReader.savedWork(after, limit),
-      folderOf: (repoId) =>
-        repoId ? services.repos.get(repoId)?.path : services.paths.defaultWorkspaceDir,
-      signal: savedWork.signal,
-      log: (line) => console.info(line),
     })
+      .then(async () =>
+        findLostSaves({
+          ...savedWorkIn,
+          lost: await services.recordReader.lostSaves(),
+          found: (taskId, save) => services.tasks.placement.nameLostSave(taskId, save),
+        }),
+      )
       .catch((caught) => {
         if (!savedWork.signal.aborted) console.warn("[workspace] saved work was not read:", caught);
       })
@@ -459,7 +479,6 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       services.nearbyMacs.dispose();
       services.homeAnnouncement.dispose();
       services.stopPhoneDoor();
-      services.privacyWatch?.dispose();
       // The freeze recorder's threads write in the app folder until they end, so the quit waits for them.
       const freezeStopped = services.freezeRecorder?.stop();
       // A clean quit is not a crash, however early it comes (Step 5).

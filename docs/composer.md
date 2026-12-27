@@ -150,6 +150,8 @@ A round is one thing the captain did and what came back: a message and the reply
   Neither carries quotation marks.
   Each line is one line; a line too long for its row ends on the last whole word that fits beside an ellipsis, never part way through a word, and resting on a cut line shows its whole text.
   The cut follows the row's width as the window or a side rail changes it, the line keeps all its words for a reader, and only a first word too wide for the row is cut part way (`src/renderer/src/design/core/wholeWords.ts`).
+  Lines that share a row, such as a card round's name and words, are cut together in the room the row gives each, and cut again when something joins the row, such as the working mark.
+  A line mixing both reading directions ends on the last whole word drawn before the ellipsis, wherever that word stands in the text.
   A press anywhere on a round opens the conversation (below) at that round, unless it ended a drag that selected words, so no press on the strip opens a card: a card opens from its tile in the conversation (INF-6623's plan, the captain's Approve and build: "always open up the conversation first"); the captain's words take no Tab stop and draw no underline or focus ring.
   Each round has one Tab stop, a button that opens the conversation at its round: a message's reply line, the older one included, or a card round's name (below); it takes the focus ring and no other chrome; the working words are not a button.
   While a card or another stack entry is up, only the newest round shows, so a card keeps about the room it had with one round.
@@ -459,14 +461,21 @@ ends the speech model wherever it runs (the voice helper or the window's worker)
 hides voice notices,
 and denies microphone access in the main process,
 except to a window while it holds a call with the first mate (`docs/live-voice.md`,
-"Audio").
+"Audio") or a card's allowed capture (`docs/live-prototype-security.md`,
+"Camera and microphone").
 While a call is on, the dictation key dictates nothing: it mutes and unmutes the call (`docs/live-voice.md`, "Mute").
 The downloaded model stays; an already-running download finishes quietly. macOS retains any permission previously given.
-A computer with no graphics card its speech library can run on has no dictation: the hint reads "message your first mate" and the key does nothing, as on a Mac without WebGPU (`docs/architecture.md` section 8, "Where speech runs").
+A computer with no graphics card that can run the speech model,
+one without 16-bit shader work included,
+has no dictation:
+the hint reads "message your first mate" and the key does nothing,
+as on a Mac without WebGPU (`docs/architecture.md` section 8,
+"Where speech runs" and "A graphics card without 16-bit shaders").
 A recording the graphics card has no memory for says so under the input,
 that dictation needs about 2.5 GB of graphics card memory and you can still type,
 after the voice helper has tried another card where the computer has one (`docs/architecture.md` section 8,
-"A graphics card too small for the model");
+"A graphics card too small for the model").
+Where only a recording shows that the card cannot run the model, the line says dictation cannot run on this computer's graphics card;
 any other failed recording says it could not be transcribed.
 A transcription that outlasts its time limit ends the speech model and shows the could-not-transcribe line (`shellTranscribeFailed`);
 the next press starts a fresh one (`docs/architecture.md` section 8,
@@ -482,7 +491,13 @@ On Linux the lines name the desktop instead of macOS, and access off says to tur
 Any other failure to open the microphone keeps the line that says it is unavailable and you can still type.
 A line about access stays through later holds until one works, and the window reads macOS again when it comes back, so access turned on in System Settings takes the line down without a restart.
 The macOS prompt carries the app's own sentence (`NSMicrophoneUsageDescription` in `electron-builder.yml`, which the local app's config inherits).
-Since macOS asks once for dictation and calls alike, the sentence says that dictation turns speech into text on this computer, that a call sends it to the live voice model the person picked (`docs/live-voice.md`), and that Infinitary never keeps the sound.
+Since macOS asks once for dictation,
+calls and cards alike,
+the sentence says that dictation turns speech into text on this computer,
+that a call sends it to the live voice model the person picked (`docs/live-voice.md`),
+that a card sends what it hears only when the person presses something in it (`docs/live-prototype-security.md`,
+"Camera and microphone"),
+and that Infinitary never keeps the sound.
 A "Microphone access" card an earlier version raised comes down at the next launch.
 Development and e2e runs stand in for macOS's answer with `INFINITARY_MIC_ACCESS`; the e2e launcher sets `granted` unless a spec names another.
 
@@ -631,6 +646,9 @@ It starts on with bravely, beverly, gravely, briefly and lap; the first mate cha
   with a scripted first mate),
   `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it,
   both lines end on a whole word with the bubble hugging its words),
+  `tests/browser/last-turn-card-round-words.test.tsx` (a card round's name and words end on whole words at every width,
+  before and after the working mark arrives,
+  in both reading directions and in Arabic that goes on in English),
   `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run,
   a card coming up during the leave included),
   and `tests/e2e/last-turn.spec.ts` (renderer lane:

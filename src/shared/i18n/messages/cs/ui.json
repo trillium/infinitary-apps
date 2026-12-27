@@ -124,6 +124,10 @@
   "uiTaskFactsBrowser": "Prohlížeč",
   "uiTaskFactsBudget": "Rozpočet: {spent}",
   "uiTaskFactsChecks": "Kontroly",
+  "uiTaskFactsChecksAfter": "{checks} po {duration}",
+  "uiTaskFactsChecksFor": "{checks} už {duration}",
+  "uiTaskFactsChecksIn": "{checks} za {duration}",
+  "uiTaskFactsChecksStarted": "Začátek {started}",
   "uiTaskFactsDifficulty": "Obtížnost",
   "uiTaskFactsFoldedDone": {
     "plural": "count",
@@ -176,6 +180,7 @@
   "uiTaskPriorityLow": "Nízká",
   "uiTaskPriorityNormal": "Běžná",
   "uiTaskPriorityUrgent": "Naléhavá",
+  "uiTaskResourceGraphics": "{percent} % grafického čipu",
   "uiTaskResourceMemoryGb": "{size} GB paměti",
   "uiTaskResourceMemoryMb": "{size} MB paměti",
   "uiTaskResourceRun": "Běh",

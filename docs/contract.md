@@ -368,7 +368,9 @@ A computer that runs work gives its crewmates the browser command as `infinitary
 It recovers saved conversations once, before any opens (`docs/helper.md`, "After the one-time move").
 
 `inf:session:clean-files` removes only a closed placed task's leftover files, after the home checks its retention age and live dependencies, and answers the removed names (`removedFiles`) and byte count (`bytes`).
-`inf:session:clean-temp` removes only a closed task's provisioned temporary folder (`docs/task-retention.md`, "A task's temporary folder"); a pending answer is not final and is asked again.
+`inf:session:clean-temp` removes a closed task's provisioned temporary folder and the Antigravity program's own folder in its record (`docs/task-retention.md`,
+"A task's temporary folder" and "The Antigravity program's own conversations");
+a pending answer is not final and is asked again.
 
 `inf:session:copy` may carry `refresh`, which has the computer refresh its app-owned session record from the live client's transcript before answering the first piece of a copy (`docs/helper.md`, "The record's copy").
 It may also carry `withoutStaged`, sent only to a computer that lists `record-copy-leaves-staged`, which leaves the sessions' staged skills out of the answer (#1997).
@@ -396,12 +398,8 @@ The push goes to a view as a `live` frame, outside the numbering, and to a phone
 A fresh reading can include `disks` with a name, free bytes and total bytes per observed startup or working-copy disk; a missing list or disk is unknown.
 The published startup entry also carries `startup: true` and a name in the home’s language.
 Viewers use the marker to translate that name locally, leaving other disk names unchanged.
-The published reading keeps every raw count,
-and a panel is handed installed memory,
-the memory-used figure,
-Mac pressure,
-known disks and each computer's line of declared runs (`load`),
-never the raw memory counts.
+A sampled observation may carry `graphics.busyFraction`, the share of the graphics chip in use, which only a Mac with an Apple chip reads; absent is unknown (`graphics-use.md`).
+The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure, known disks, graphics use and each computer's line of declared runs (`load`), never the raw memory counts.
 
 ### Files
 

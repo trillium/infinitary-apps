@@ -73,6 +73,8 @@
           "background-off",
           "no-background",
           "newer-work",
+          "not-started",
+          "not-running",
           "local-network",
           "not-reached"
         ],
@@ -3806,6 +3808,86 @@
               "text": {
                 "type": "string",
                 "minLength": 1
+              },
+              "said": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "time": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "time"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
               }
             },
             "required": [
@@ -3881,6 +3963,86 @@
               "text": {
                 "type": "string",
                 "minLength": 1
+              },
+              "said": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "time": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "time"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
               }
             },
             "required": [
@@ -4411,6 +4573,9 @@
                 "recommend",
                 "choose"
               ]
+            },
+            "mergeNotes": {
+              "type": "boolean"
             },
             "rigor": {
               "anyOf": [
@@ -7922,6 +8087,9 @@
                   "recommend",
                   "choose"
                 ]
+              },
+              "mergeNotes": {
+                "type": "boolean"
               },
               "rigor": {
                 "anyOf": [
@@ -11477,6 +11645,9 @@
                   "choose"
                 ]
               },
+              "mergeNotes": {
+                "type": "boolean"
+              },
               "rigor": {
                 "anyOf": [
                   {
@@ -11811,6 +11982,9 @@
               "recommend",
               "choose"
             ]
+          },
+          "mergeNotes": {
+            "type": "boolean"
           },
           "rigor": {
             "anyOf": [
@@ -15190,6 +15364,9 @@
               "recommend",
               "choose"
             ]
+          },
+          "mergeNotes": {
+            "type": "boolean"
           },
           "rigor": {
             "anyOf": [
@@ -19609,6 +19786,19 @@
                                 "freeBytes"
                               ]
                             },
+                            "graphics": {
+                              "type": "object",
+                              "properties": {
+                                "busyFraction": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "busyFraction"
+                              ]
+                            },
                             "processes": {
                               "oneOf": [
                                 {
@@ -19647,6 +19837,11 @@
                                             "type": "number",
                                             "minimum": 0
                                           },
+                                          "graphicsFraction": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
                                           "taskId": {
                                             "type": "string",
                                             "minLength": 1
@@ -19680,6 +19875,11 @@
                                         "cpuCores": {
                                           "type": "number",
                                           "minimum": 0
+                                        },
+                                        "graphicsFraction": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
                                         }
                                       },
                                       "required": [
@@ -20447,6 +20647,31 @@
                                 ]
                               }
                             }
+                          },
+                          "fillsGraphics": {
+                            "type": "object",
+                            "properties": {
+                              "busyFraction": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "runPart": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "overMs": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "busyFraction",
+                              "runPart",
+                              "overMs"
+                            ]
                           }
                         },
                         "required": [
@@ -20562,6 +20787,54 @@
                           "id",
                           "device",
                           "program",
+                          "agoMs"
+                        ]
+                      }
+                    },
+                    "privacyWaits": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "question": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "program": {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          "state": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "standing": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "agoMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "question",
+                          "program",
+                          "state",
                           "agoMs"
                         ]
                       }
@@ -21220,6 +21493,8 @@
                     "background-off",
                     "no-background",
                     "newer-work",
+                    "not-started",
+                    "not-running",
                     "local-network",
                     "not-reached"
                   ]
@@ -21984,6 +22259,8 @@
                       "background-off",
                       "no-background",
                       "newer-work",
+                      "not-started",
+                      "not-running",
                       "local-network",
                       "not-reached"
                     ]
@@ -23217,6 +23494,8 @@
                       "background-off",
                       "no-background",
                       "newer-work",
+                      "not-started",
+                      "not-running",
                       "local-network",
                       "not-reached"
                     ]
@@ -25368,6 +25647,8 @@
                         "background-off",
                         "no-background",
                         "newer-work",
+                        "not-started",
+                        "not-running",
                         "local-network",
                         "not-reached"
                       ]
@@ -27788,6 +28069,8 @@
                   "background-off",
                   "no-background",
                   "newer-work",
+                  "not-started",
+                  "not-running",
                   "local-network",
                   "not-reached"
                 ]
@@ -28529,6 +28812,8 @@
                   "background-off",
                   "no-background",
                   "newer-work",
+                  "not-started",
+                  "not-running",
                   "local-network",
                   "not-reached"
                 ]
@@ -29184,6 +29469,8 @@
                   "background-off",
                   "no-background",
                   "newer-work",
+                  "not-started",
+                  "not-running",
                   "local-network",
                   "not-reached"
                 ]
@@ -29462,6 +29749,8 @@
                   "background-off",
                   "no-background",
                   "newer-work",
+                  "not-started",
+                  "not-running",
                   "local-network",
                   "not-reached"
                 ]
@@ -30193,6 +30482,8 @@
                       "background-off",
                       "no-background",
                       "newer-work",
+                      "not-started",
+                      "not-running",
                       "local-network",
                       "not-reached"
                     ]
@@ -30548,6 +30839,19 @@
               "computer": {
                 "type": "string"
               },
+              "question": {
+                "type": "string"
+              },
+              "program": {
+                "type": "string"
+              },
+              "computerId": {
+                "type": "string"
+              },
+              "screenSharing": {
+                "type": "boolean",
+                "const": true
+              },
               "token": {
                 "type": "string"
               }
@@ -30555,6 +30859,71 @@
             "required": [
               "computer"
             ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "inf:devices:mac-questions": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "computer": {
+              "type": "string"
+            },
+            "question": {
+              "type": "string"
+            },
+            "program": {
+              "type": "string"
+            },
+            "computerId": {
+              "type": "string"
+            },
+            "screenSharing": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "computer",
+            "question",
+            "program"
+          ]
+        }
+      }
+    },
+    "inf:devices:screen-address": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "string"
           },
           {
             "type": "null"
@@ -31358,6 +31727,9 @@
               "recommend",
               "choose"
             ]
+          },
+          "mergeNotes": {
+            "type": "boolean"
           },
           "rigor": {
             "anyOf": [
@@ -34565,6 +34937,8 @@
                     "background-off",
                     "no-background",
                     "newer-work",
+                    "not-started",
+                    "not-running",
                     "local-network",
                     "not-reached"
                   ]
@@ -46000,6 +46374,10 @@
                       "host",
                       "frame"
                     ]
+                  },
+                  "quietMerge": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -53380,6 +53758,10 @@
                       "host",
                       "frame"
                     ]
+                  },
+                  "quietMerge": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -55782,6 +56164,10 @@
                   "host",
                   "frame"
                 ]
+              },
+              "quietMerge": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -109417,7 +109803,11 @@
                         "no-profile",
                         "region",
                         "custom-address",
-                        "key-command"
+                        "key-command",
+                        "list-region",
+                        "list-limited",
+                        "list-unreachable",
+                        "list-failed"
                       ]
                     },
                     "voices": {
@@ -109464,6 +109854,33 @@
                 }
               ]
             }
+          },
+          "geminiLeftOut": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "supported": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "required": [
+              "names",
+              "supported"
+            ]
           },
           "style": {
             "type": "object",
@@ -109604,6 +110021,10 @@
                         "wait"
                       ]
                     }
+                  },
+                  "sample": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -109980,7 +110401,11 @@
                         "no-profile",
                         "region",
                         "custom-address",
-                        "key-command"
+                        "key-command",
+                        "list-region",
+                        "list-limited",
+                        "list-unreachable",
+                        "list-failed"
                       ]
                     },
                     "voices": {
@@ -110027,6 +110452,33 @@
                 }
               ]
             }
+          },
+          "geminiLeftOut": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "supported": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "required": [
+              "names",
+              "supported"
+            ]
           },
           "style": {
             "type": "object",
@@ -110167,6 +110619,10 @@
                         "wait"
                       ]
                     }
+                  },
+                  "sample": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -110556,7 +111012,11 @@
                         "no-profile",
                         "region",
                         "custom-address",
-                        "key-command"
+                        "key-command",
+                        "list-region",
+                        "list-limited",
+                        "list-unreachable",
+                        "list-failed"
                       ]
                     },
                     "voices": {
@@ -110603,6 +111063,33 @@
                 }
               ]
             }
+          },
+          "geminiLeftOut": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "supported": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "required": [
+              "names",
+              "supported"
+            ]
           },
           "style": {
             "type": "object",
@@ -110743,6 +111230,10 @@
                         "wait"
                       ]
                     }
+                  },
+                  "sample": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -110769,6 +111260,127 @@
           "geminiKey",
           "approvals",
           "approvalVersion"
+        ]
+      }
+    },
+    "inf:live-voice:sample": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xai",
+                  "gemini",
+                  "openai",
+                  "bedrock",
+                  "openrouter"
+                ]
+              },
+              "model": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "source",
+              "model"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "heard"
+              },
+              "audio": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 384000,
+                "format": "base64",
+                "contentEncoding": "base64",
+                "pattern": "^$|^(?:[0-9a-zA-Z+/]{4})*(?:(?:[0-9a-zA-Z+/]{2}==)|(?:[0-9a-zA-Z+/]{3}=))?$"
+              }
+            },
+            "required": [
+              "outcome",
+              "audio"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "approve"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "busy"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "refused"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "type": "string",
+                "const": "unreachable"
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "timeout",
+                  "sign-in",
+                  "limited",
+                  "network",
+                  "no-account"
+                ]
+              }
+            },
+            "required": [
+              "outcome",
+              "reason"
+            ]
+          }
         ]
       }
     },
@@ -111078,7 +111690,11 @@
                         "no-profile",
                         "region",
                         "custom-address",
-                        "key-command"
+                        "key-command",
+                        "list-region",
+                        "list-limited",
+                        "list-unreachable",
+                        "list-failed"
                       ]
                     },
                     "voices": {
@@ -111125,6 +111741,33 @@
                 }
               ]
             }
+          },
+          "geminiLeftOut": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "supported": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "required": [
+              "names",
+              "supported"
+            ]
           },
           "style": {
             "type": "object",
@@ -111265,6 +111908,10 @@
                         "wait"
                       ]
                     }
+                  },
+                  "sample": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -111592,7 +112239,11 @@
                         "no-profile",
                         "region",
                         "custom-address",
-                        "key-command"
+                        "key-command",
+                        "list-region",
+                        "list-limited",
+                        "list-unreachable",
+                        "list-failed"
                       ]
                     },
                     "voices": {
@@ -111639,6 +112290,33 @@
                 }
               ]
             }
+          },
+          "geminiLeftOut": {
+            "type": "object",
+            "properties": {
+              "names": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "supported": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "required": [
+              "names",
+              "supported"
+            ]
           },
           "style": {
             "type": "object",
@@ -111779,6 +112457,10 @@
                         "wait"
                       ]
                     }
+                  },
+                  "sample": {
+                    "type": "boolean",
+                    "const": true
                   }
                 },
                 "required": [
@@ -115825,6 +116507,86 @@
                     "problem": {
                       "type": "string"
                     },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "leftBehind": {
                       "type": "string"
                     },
@@ -117913,6 +118675,9 @@
                     "since": {
                       "type": "number"
                     },
+                    "starts": {
+                      "type": "number"
+                    },
                     "said": {
                       "type": "object",
                       "properties": {
@@ -118491,6 +119256,86 @@
               },
               "problem": {
                 "type": "string"
+              },
+              "problemSaid": {
+                "type": "object",
+                "properties": {
+                  "m": {
+                    "type": "string"
+                  },
+                  "a": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "time": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "time"
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "m": {
+                              "type": "string"
+                            },
+                            "a": {
+                              "type": "object",
+                              "propertyNames": {
+                                "type": "string"
+                              },
+                              "additionalProperties": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "m"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "m"
+                ]
               },
               "leftBehind": {
                 "type": "string"
@@ -120580,6 +121425,9 @@
               "since": {
                 "type": "number"
               },
+              "starts": {
+                "type": "number"
+              },
               "said": {
                 "type": "object",
                 "properties": {
@@ -120763,6 +121611,9 @@
               "limit",
               "source"
             ]
+          },
+          "parentKey": {
+            "type": "string"
           },
           "parts": {
             "type": "array",
@@ -121062,6 +121913,86 @@
                     },
                     "problem": {
                       "type": "string"
+                    },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
                     },
                     "leftBehind": {
                       "type": "string"
@@ -123149,6 +124080,9 @@
                       "type": "string"
                     },
                     "since": {
+                      "type": "number"
+                    },
+                    "starts": {
                       "type": "number"
                     },
                     "said": {
@@ -123610,6 +124544,86 @@
                     "problem": {
                       "type": "string"
                     },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "leftBehind": {
                       "type": "string"
                     },
@@ -125696,6 +126710,9 @@
                       "type": "string"
                     },
                     "since": {
+                      "type": "number"
+                    },
+                    "starts": {
                       "type": "number"
                     },
                     "said": {
@@ -126258,6 +127275,10 @@
                   }
                 }
               },
+              "oneTask": {
+                "type": "boolean",
+                "const": true
+              },
               "demand": {
                 "type": "object",
                 "properties": {
@@ -126601,6 +127622,19 @@
                                     "freeBytes"
                                   ]
                                 },
+                                "graphics": {
+                                  "type": "object",
+                                  "properties": {
+                                    "busyFraction": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1
+                                    }
+                                  },
+                                  "required": [
+                                    "busyFraction"
+                                  ]
+                                },
                                 "processes": {
                                   "oneOf": [
                                     {
@@ -126639,6 +127673,11 @@
                                                 "type": "number",
                                                 "minimum": 0
                                               },
+                                              "graphicsFraction": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1
+                                              },
                                               "taskId": {
                                                 "type": "string",
                                                 "minLength": 1
@@ -126672,6 +127711,11 @@
                                             "cpuCores": {
                                               "type": "number",
                                               "minimum": 0
+                                            },
+                                            "graphicsFraction": {
+                                              "type": "number",
+                                              "minimum": 0,
+                                              "maximum": 1
                                             }
                                           },
                                           "required": [
@@ -132248,6 +133292,86 @@
                 "problem": {
                   "type": "string"
                 },
+                "problemSaid": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
+                },
                 "leftBehind": {
                   "type": "string"
                 },
@@ -134334,6 +135458,9 @@
                   "type": "string"
                 },
                 "since": {
+                  "type": "number"
+                },
+                "starts": {
                   "type": "number"
                 },
                 "said": {
@@ -134817,6 +135944,86 @@
                 "problem": {
                   "type": "string"
                 },
+                "problemSaid": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "number"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "time": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "time"
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "m": {
+                                "type": "string"
+                              },
+                              "a": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "number"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "time": {
+                                          "type": "number"
+                                        }
+                                      },
+                                      "required": [
+                                        "time"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "m"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ]
+                },
                 "leftBehind": {
                   "type": "string"
                 },
@@ -136903,6 +138110,9 @@
                   "type": "string"
                 },
                 "since": {
+                  "type": "number"
+                },
+                "starts": {
                   "type": "number"
                 },
                 "said": {
@@ -137414,6 +138624,86 @@
                     },
                     "problem": {
                       "type": "string"
+                    },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
                     },
                     "leftBehind": {
                       "type": "string"
@@ -139501,6 +140791,9 @@
                       "type": "string"
                     },
                     "since": {
+                      "type": "number"
+                    },
+                    "starts": {
                       "type": "number"
                     },
                     "said": {
@@ -166511,6 +167804,89 @@
         ]
       }
     },
+    "inf:settings:share": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "panel",
+                  "runbook"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "kind",
+              "id"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "started": {
+                "type": "boolean",
+                "const": true
+              },
+              "taskId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "already": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "started",
+              "taskId",
+              "title",
+              "already"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "started": {
+                "type": "boolean",
+                "const": false
+              },
+              "why": {
+                "type": "string",
+                "enum": [
+                  "runbook-off",
+                  "not-yours",
+                  "could-not-start"
+                ]
+              }
+            },
+            "required": [
+              "started",
+              "why"
+            ]
+          }
+        ]
+      }
+    },
     "inf:settings:crew-actions:get": {
       "effect": "read",
       "reach": "views",
@@ -170947,7 +172323,8 @@
                     "usage-report",
                     "web-search",
                     "decision-models",
-                    "live-voice"
+                    "live-voice",
+                    "custom-api"
                   ]
                 },
                 "unnamed": {
@@ -172004,7 +173381,8 @@
                     "usage-report",
                     "web-search",
                     "decision-models",
-                    "live-voice"
+                    "live-voice",
+                    "custom-api"
                   ]
                 },
                 "unnamed": {
@@ -173580,7 +174958,8 @@
                     "usage-report",
                     "web-search",
                     "decision-models",
-                    "live-voice"
+                    "live-voice",
+                    "custom-api"
                   ]
                 },
                 "unnamed": {
@@ -192350,6 +193729,12 @@
                       "type": "string"
                     }
                   },
+                  "leftOut": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
                   "display": {
                     "type": "string",
                     "enum": [
@@ -201861,26 +203246,60 @@
                         "minLength": 1
                       },
                       "to": {
-                        "type": "object",
-                        "properties": {
-                          "connection": {
-                            "type": "string",
-                            "minLength": 1
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "connection": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "variable": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "runs": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": [
+                              "connection",
+                              "variable"
+                            ],
+                            "additionalProperties": false
                           },
-                          "variable": {
-                            "type": "string",
-                            "minLength": 1
-                          },
-                          "runs": {
-                            "type": "string",
-                            "minLength": 1
+                          {
+                            "type": "object",
+                            "properties": {
+                              "place": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "field": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "with": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "place"
+                            ],
+                            "additionalProperties": false
                           }
-                        },
-                        "required": [
-                          "connection",
-                          "variable"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     },
                     "required": [
@@ -202192,6 +203611,9 @@
                       "secret": {
                         "type": "string"
                       },
+                      "place": {
+                        "type": "string"
+                      },
                       "connection": {
                         "type": "string"
                       },
@@ -202259,6 +203681,9 @@
                         ]
                       },
                       "secret": {
+                        "type": "string"
+                      },
+                      "place": {
                         "type": "string"
                       },
                       "connection": {
@@ -219372,6 +220797,86 @@
                     "problem": {
                       "type": "string"
                     },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "leftBehind": {
                       "type": "string"
                     },
@@ -221458,6 +222963,9 @@
                       "type": "string"
                     },
                     "since": {
+                      "type": "number"
+                    },
+                    "starts": {
                       "type": "number"
                     },
                     "said": {
@@ -221990,6 +223498,86 @@
                     "problem": {
                       "type": "string"
                     },
+                    "problemSaid": {
+                      "type": "object",
+                      "properties": {
+                        "m": {
+                          "type": "string"
+                        },
+                        "a": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "anyOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "time": {
+                                        "type": "number"
+                                      }
+                                    },
+                                    "required": [
+                                      "time"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "m": {
+                                    "type": "string"
+                                  },
+                                  "a": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string"
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "time": {
+                                              "type": "number"
+                                            }
+                                          },
+                                          "required": [
+                                            "time"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "m"
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "m"
+                      ]
+                    },
                     "leftBehind": {
                       "type": "string"
                     },
@@ -224076,6 +225664,9 @@
                       "type": "string"
                     },
                     "since": {
+                      "type": "number"
+                    },
+                    "starts": {
                       "type": "number"
                     },
                     "said": {
@@ -231121,6 +232712,8 @@
                     "background-off",
                     "no-background",
                     "newer-work",
+                    "not-started",
+                    "not-running",
                     "local-network",
                     "not-reached"
                   ]
@@ -231327,6 +232920,19 @@
                                 "freeBytes"
                               ]
                             },
+                            "graphics": {
+                              "type": "object",
+                              "properties": {
+                                "busyFraction": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "busyFraction"
+                              ]
+                            },
                             "processes": {
                               "oneOf": [
                                 {
@@ -231365,6 +232971,11 @@
                                             "type": "number",
                                             "minimum": 0
                                           },
+                                          "graphicsFraction": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1
+                                          },
                                           "taskId": {
                                             "type": "string",
                                             "minLength": 1
@@ -231398,6 +233009,11 @@
                                         "cpuCores": {
                                           "type": "number",
                                           "minimum": 0
+                                        },
+                                        "graphicsFraction": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1
                                         }
                                       },
                                       "required": [
@@ -232165,6 +233781,31 @@
                                 ]
                               }
                             }
+                          },
+                          "fillsGraphics": {
+                            "type": "object",
+                            "properties": {
+                              "busyFraction": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "runPart": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
+                              "overMs": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "busyFraction",
+                              "runPart",
+                              "overMs"
+                            ]
                           }
                         },
                         "required": [
@@ -232280,6 +233921,54 @@
                           "id",
                           "device",
                           "program",
+                          "agoMs"
+                        ]
+                      }
+                    },
+                    "privacyWaits": {
+                      "maxItems": 50,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 64
+                          },
+                          "taskId": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "question": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "program": {
+                            "type": "string",
+                            "maxLength": 200
+                          },
+                          "state": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 40
+                          },
+                          "standing": {
+                            "type": "boolean",
+                            "const": true
+                          },
+                          "agoMs": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "question",
+                          "program",
+                          "state",
                           "agoMs"
                         ]
                       }
@@ -234016,6 +235705,8 @@
                     "background-off",
                     "no-background",
                     "newer-work",
+                    "not-started",
+                    "not-running",
                     "local-network",
                     "not-reached"
                   ]
@@ -239353,6 +241044,11 @@
                     "minimum": 0,
                     "maximum": 9007199254740991
                   },
+                  "kept": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
                   "state": {
                     "type": "object",
                     "properties": {
@@ -241537,6 +243233,9 @@
                   "type": "boolean",
                   "const": true
                 },
+                "store": {
+                  "type": "boolean"
+                },
                 "holdReopen": {
                   "type": "boolean"
                 }
@@ -241776,6 +243475,10 @@
               }
             },
             "reopen": {
+              "type": "boolean",
+              "const": true
+            },
+            "storeWent": {
               "type": "boolean",
               "const": true
             }
@@ -242412,6 +244115,39 @@
                     "required": [
                       "version",
                       "merge"
+                    ]
+                  }
+                },
+                "ownEarlier": {
+                  "maxItems": 256,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "version": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{40}(?:[0-9a-f]{24})?$"
+                      },
+                      "changes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 256
+                      },
+                      "places": {
+                        "minItems": 1,
+                        "maxItems": 256,
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      }
+                    },
+                    "required": [
+                      "version",
+                      "changes",
+                      "places"
                     ]
                   }
                 },
@@ -243798,6 +245534,46 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 2000
+                },
+                "said": {
+                  "type": "object",
+                  "properties": {
+                    "m": {
+                      "type": "string"
+                    },
+                    "a": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "time": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "time"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "m"
+                  ],
+                  "additionalProperties": false
                 }
               },
               "required": [
@@ -256638,6 +258414,31 @@
                         ]
                       }
                     }
+                  },
+                  "fillsGraphics": {
+                    "type": "object",
+                    "properties": {
+                      "busyFraction": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "runPart": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "overMs": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "busyFraction",
+                      "runPart",
+                      "overMs"
+                    ]
                   }
                 },
                 "required": [
@@ -256753,6 +258554,54 @@
                   "id",
                   "device",
                   "program",
+                  "agoMs"
+                ]
+              }
+            },
+            "privacyWaits": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64
+                  },
+                  "taskId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "program": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "state": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "standing": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "agoMs": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "id",
+                  "question",
+                  "program",
+                  "state",
                   "agoMs"
                 ]
               }
@@ -257050,6 +258899,30 @@
             "runs",
             "kept"
           ]
+        }
+      },
+      "inf:computer:stop-waiting": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          ],
+          "items": false,
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "response": {
+          "type": "boolean"
         }
       },
       "inf:computer:kept-job": {
@@ -258086,6 +259959,19 @@
                     "freeBytes"
                   ]
                 },
+                "graphics": {
+                  "type": "object",
+                  "properties": {
+                    "busyFraction": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "busyFraction"
+                  ]
+                },
                 "processes": {
                   "oneOf": [
                     {
@@ -258124,6 +260010,11 @@
                                 "type": "number",
                                 "minimum": 0
                               },
+                              "graphicsFraction": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1
+                              },
                               "taskId": {
                                 "type": "string",
                                 "minLength": 1
@@ -258157,6 +260048,11 @@
                             "cpuCores": {
                               "type": "number",
                               "minimum": 0
+                            },
+                            "graphicsFraction": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
                             }
                           },
                           "required": [

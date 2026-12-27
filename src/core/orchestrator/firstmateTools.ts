@@ -54,6 +54,7 @@ import {
   createSupervisionLogTool,
 } from "../pi/supervisionTools";
 import { createTaskTools } from "../pi/taskTools";
+import { QUIET_MERGE_WORDS } from "../prompts/quietMergeWords";
 import { START_DIRECTION_NOT_SPAWNED } from "../prompts/startDirection";
 import { secretAskCardId } from "../secrets/askCard";
 import { pageToolAnswers } from "../session/answerPages";
@@ -213,7 +214,10 @@ export function buildFirstmateTools(
       host.noteDelivery({ outcome: "action", kind: "work", tool: "settle_task", ref: taskId });
       // The parent this close left with no open part, named for the first mate to judge (INF-4509).
       const parent = supervisor.intake.parentCloseNote(taskId);
-      if (parent) return { ...result, text: `${result.text} ${parent}` };
+      const id = host.options.tasks.resolve(taskId)?.id ?? taskId;
+      const quiet = supervisor.askEnding.leavesNoNote(id) ? QUIET_MERGE_WORDS : undefined;
+      if (parent || quiet)
+        return { ...result, text: [result.text, quiet, parent].filter(Boolean).join(" ") };
     }
     return result;
   };
@@ -621,7 +625,8 @@ export function buildFirstmateTools(
         ? [{ id: askId, excerpt: excerptOf(thread.ask.text) }]
         : [];
     });
-    return { mutation, note: answeringOnCommentWords(open) };
+    const note = answeringOnCommentWords(open, mutation.leftOut?.includes("answering"));
+    return note ? { mutation, note } : mutation;
   };
   const withNote = (
     written: CardMutation | NotedMutation,
@@ -640,7 +645,11 @@ export function buildFirstmateTools(
       // The tasks it names in related link to that card's record, as a line's do.
       const target = supervisor.cards.targetOf({ actor: "firstmate" }, card.id);
       const others = "card" in target ? target.card : undefined;
-      const names = { relatedTaskIds: card.relatedTaskIds };
+      // One that lands as a line never moves the card, as a line without a body never does.
+      const names = {
+        relatedTaskIds: card.relatedTaskIds,
+        ...(card.expectedRevision === undefined ? { taskId: card.taskId } : {}),
+      };
       const refusal = others && lineNamesRefusal(host.options.tasks, others, false, names);
       if (refusal) throw new Error(refusal);
       const contribution = supervisor.contributeAsFirstmate(card);

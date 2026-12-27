@@ -346,8 +346,9 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/axi/secretsCommands.ts": 15,
   "src/core/axi/stopCommands.ts": 26,
   "src/core/batches/batches.ts": 14,
-  "src/core/batches/combine.ts": 11,
   "src/core/batches/description.ts": 5,
+  // Split out of combine.ts with the words it held.
+  "src/core/batches/leftOutWords.ts": 11,
   // Split out of batches.ts with the words each held.
   "src/core/batches/stories.ts": 2,
   "src/core/batches/words.ts": 11,
@@ -796,7 +797,7 @@ export const RAW_WORDS_LEDGER: Readonly<Record<string, number>> = {
   "src/core/plugins/pluginLint.ts": 10,
   "src/core/plugins/pluginRecords.ts": 8,
   "src/core/plugins/pluginSource.ts": 1,
-  "src/core/privacy/appDataWatch.ts": 6,
+  "src/core/privacy/privacyLog.ts": 1,
   "src/core/program/programAsk.ts": 5,
   "src/core/program/programRunner.ts": 30,
   "src/core/program/programScript.ts": 5,

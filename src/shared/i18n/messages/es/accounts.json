@@ -441,6 +441,8 @@
   "accountsInstallFailed": "Infinitary no pudo confirmar la instalación. Inténtalo de nuevo.",
   "accountsInstalling": "Instalando…",
   "accountsLocalNetworkOn": "{computer} necesita acceso a la red local. Permite el acceso de Infinitary en Configuración del Sistema › Privacidad y seguridad › Red local.",
+  "accountsMacAsks": "macOS pregunta en {computer} si Infinitary puede leer, para {program}: {place}.",
+  "accountsMacAsksAny": "macOS pide un permiso en {computer}, para {program}.",
   "accountsMacPromptFailed": "Revisa la pregunta en {computer} e inténtalo de nuevo.",
   "accountsOpenCodeFreeLimit": "El límite gratuito de OpenCode para {model} se agotó hasta que se restablezca.",
   "accountsOpenCodeHelperSession": "OpenCode inició una sesión auxiliar cuyo modelo Infinitary no puede comprobar, así que el turno se detuvo.",

@@ -426,7 +426,10 @@ The switch lists `alpha` and `stable`; releases of either channel also update th
   Stapling writes into the app, so it waits until all four gates passed and Apple accepted; a failure of any of them ends the job with nothing stapled.
   Most of the disk image's time is Apple's notarization wait, so the signing job starts the disk image in the background once the zip is built and the record read.
   Meanwhile it runs the zip's Gatekeeper and launch gates and uploads the zip's artifact; then it waits for the disk image, prints its log, fails on its exit status, and uploads the manifest and the disk image.
-  The update check fetches only the zip's artifact, so it need not wait for the rest: the `zip` job reads the run every half minute until the signing job's latest attempt lists its zip artifact, then hands its id to the update check (`scripts/release-zip.mjs`).
+  The update check fetches only the zip's artifact,
+  so it need not wait for the rest:
+  the `zip` job reads the run every half minute until it lists a zip artifact made since the signing job's latest execution started,
+  then hands its id to the update check (`scripts/release-zip.mjs`).
   The upload job checks that the zip the update check tested is the one the signing job handed over; when the signing job ran again after its zip passed the update check, the upload job refuses and asks for every job to run again.
 - **Notarization survives a dropped connection to Apple.**
   The app and the disk image are each notarized through the workflow's own `scripts/notarize.ts`, so a release that builds an older commit notarizes the same way.
@@ -951,7 +954,10 @@ Keep the Homebrew casks publishing alongside direct installers; neither a shared
 ## The update check
 
 Every alpha, a dry run included, proves on Apple silicon that the version alpha subscribers have now updates to it (INF-1900, the captain's direction D).
-`.github/workflows/mac-update.yml` runs `scripts/check-update-from-alpha.mjs` in a placement-service virtual Mac, on the `release_light` kind's queue in a publishing release, otherwise the `light` kind's or `mini-mac-virtual` (`docs/testing.md`, "Each Mac job's kind and size").
+`.github/workflows/mac-update.yml` runs `scripts/check-update-from-alpha.mjs` in a placement-service virtual Mac,
+on the `release_publish` kind's queue in a publishing release,
+then `release_light`,
+otherwise the `light` kind's or `mini-mac-virtual` (`docs/testing/release-publish-queue.md`).
 Intel is a best-effort side effect of the universal build: no release runs a hosted Mac for it (the captain, INF-1900).
 It reads the published alpha feed, `feeds/alpha-mac.yml`, for the version alpha subscribers have now, which is a promoted stable right after a promotion.
 It downloads that version's public disk image, checks it against its published checksum and copies the app into `/Applications` the way a person installs it, with its direct-installation receipt.

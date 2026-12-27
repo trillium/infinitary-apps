@@ -227,9 +227,11 @@ or another lane row reaches the task,
 such as a job's end or a batch's or pull request's news,
 which the put-off keeps as `moved` (`PutOffs.witness`,
 `PutOffs.noteRowsOut` from `CrewTurns.deliverRows`);
-a standing notice (`isStandingNotice`),
-a priority notice,
-a row carrying on an earlier turn or conversation,
+a row that leaves the task as it was (`leavesTaskAsItWas`:
+a standing or priority notice,
+a quiet look,
+or the reason a conversation is new),
+a row carrying on an earlier turn,
 and the turn that only hears a put-off card's choice or a thread reply under one move nothing.
 From then the task is read as if nothing were put off, so a job that fails or a look-again that passes is noticed as for any task, and the card still comes back at its moment.
 The next-move check counts the task and every part under it as held by the captain, so no standing-still wake or card follows a put-off (`docs/report-sort.md`, "The next-move check").
@@ -1091,6 +1093,21 @@ and every other network path fail under the frame policy.
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
   A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.
+- A script may use the camera and microphone with a website's own calls,
+  `navigator.mediaDevices.getUserMedia`,
+  `enumerateDevices` and `navigator.permissions.query`,
+  while its card is open in a desktop window (`docs/live-prototype-security.md`,
+  "Camera and microphone").
+  The stream works with a `<video>`, `MediaRecorder`, Web Audio or a script's own tracker.
+  Ask from a press on the card's own button, with words saying what it is for: the app then draws a row above the card with Allow and Not now, and Stop while it runs.
+  Handle a refusal as a website does:
+  `NotAllowedError` after Not now or on a closed card,
+  and `NotFoundError` for a camera on a Mac,
+  which offers a card the microphone alone,
+  so ask for each device apart where the card can do with one.
+  On a phone `navigator.mediaDevices` can be missing altogether, so check for it before the call; a web link runs no scripts.
+  Listen for `ended`, `mute` and `unmute`: the card leaving the front ends the capture, and a call or dictation mutes the microphone.
+  Once a device was allowed, each `inf.action`, copy and draft needs a press of its own, and only links the card came with open, so send what was captured from a button.
 - The card must still read without its script: the frame renders the markup first, and a script that fails leaves only the markup.
 - A script that moves a figure sits inside that `<figure>`,
   one per figure in its own scope (`document.currentScript.closest("figure")` finds it),
@@ -1745,6 +1762,46 @@ The crewmate on such a change is told to show the captain a card only for what o
 The crewmate on such an answer is told its report is the answer, for the first mate, and that a next move it recommends goes in that report, not on a card (`FLEET_STARTED_ANSWER_WORDS`, INF-4574).
 The note has no actions, so it places no gate and nothing in the whose-turn sort reads it.
 Activity's line for a drop the first mate made reads `Dropped:` and the same sentence (`droppedLine`), and an `update_task` drop's reason is that sentence too.
+
+### Merge notes turned off
+
+The outside ask was a way to turn off notes about work that merged by itself,
+and the captain's words on its plan:
+"Decline it and plan the setting,
+under #1391:
+people can turn these notes off fully,
+but it adds a setting".
+Each repository's page in Settings → Projects has Show a note when work merges on its own under Ask before merging, and the phone's project page has the same row (`docs/fleet.md`, "Merge notes").
+It is on until a person turns it off.
+Off, a merge no click of the captain's sent shows no note, and every other card shows exactly as with it on:
+
+- The switch is read once,
+  as the merge is recorded:
+  the change's receipt keeps `quiet` (`TaskWriter.mergeWrites`),
+  so turning the switch later changes no merge already made,
+  and reading the same merge again never does either.
+- A merge is quiet when its receipt is,
+  and neither the receipt nor the close that merged names the captain (`StoryNoteReads.quietMergeAt`,
+  by the same rule that writes "Merged on its own",
+  `mergedWithoutClick`).
+  A release and a contribution to someone else's project are never quiet.
+- The story note held for that merge gets its merged line and closes onto the task's record unshown (`CardRelease.release`),
+  whichever way it would have reached the stack:
+  the settle's end,
+  the task's close,
+  the next start or its crewmate's close-out.
+  Its past card says it closed because notes for work that merges on its own are off, from `quietMerge` on its `exit` observation (`docs/card-evidence.md`).
+- The first mate's closing note stays off too (`TaskClosing.placeOutcome`); its sentence stays on the task's record.
+  A message sent after a merge that kept its task open is not answered by that merge, so the note goes up as its answer when the task closes (`AskEnding.leavesNoNote`).
+- A note the captain has already seen or written under stays, and so does one the crewmate's newest report names as what the captain must read.
+
+Failures, decisions, merge cards, consents and steps only the captain can do are never this note, so the switch never reaches them.
+Activity keeps the merge's line.
+The merge ends the captain's message whose work it was as its note would have (`docs/task-capture.md`,
+"How a message ends"),
+and where that rule leaves no note the first mate is told none went up (`QUIET_MERGE_WORDS`),
+so it writes no card in its place.
+`src/core/orchestrator/quietMerge.bounded.test.ts` checks the rule over every way a merge lands.
 
 ## Copy rules
 

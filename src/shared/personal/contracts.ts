@@ -1,3 +1,4 @@
+import type { PanelComputerResources } from "./computerContracts";
 import type {
   PanelKnowledgeCollections,
   PanelKnowledgeConcepts,
@@ -93,57 +94,7 @@ export type PanelReadName =
   | "settings.current"
   | "cursorless.cheatsheet";
 
-/**
- * Physical-system observations, not task limits or available scheduling capacity.
- * A panel sees installed memory, the one memory-used figure, Mac pressure and known disks.
- * It does not see the raw counts, so it cannot compute its own RAM used.
- * Unknown never means zero usage. A missing figure is unknown, never zero.
- * Ages come from the home's receiver, not a computer's wall clock.
- * Live readings stay in memory and are not history.
- */
-export type PanelComputerResourceReading =
-  | {
-      status: "fresh";
-      ageMs: number;
-      /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
-      memoryUsedBytes?: number;
-      /** The localized startup disk name and working-copy disk names with their byte counts. A missing list or disk means unknown, never zero. */
-      disks?: { name: string; freeBytes: number; totalBytes: number }[];
-      observation: {
-        status: "sampled";
-        epoch: string;
-        sequence: number;
-        sampleMs: number;
-        cpu: { logicalCpus: number; idleFraction: number };
-        memory: {
-          totalBytes: number;
-          /** Absent when this reading did not carry a Mac pressure level. */
-          memoryPressure?: "normal" | "warning" | "critical";
-        };
-      };
-    }
-  | {
-      status: "unknown";
-      reason:
-        | "missing"
-        | "stale"
-        | "out-of-reach"
-        | "unsupported"
-        | "unavailable"
-        | "invalid"
-        | "timeout";
-    };
-
-/** computers.resources: the home (null) and each paired work computer. */
-export type PanelComputerResources = {
-  computers: {
-    computerId: string | null;
-    label: string;
-    reading: PanelComputerResourceReading;
-    /** Absent from an older window: unknown, never an empty line. */
-    load?: PanelComputerLoad;
-  }[];
-};
+export type * from "./computerContracts";
 
 /**
  * One computer's line of declared heavy runs (`docs/heavy-runs.md`). `unknown`
@@ -169,6 +120,14 @@ export type PanelComputerLoadRun = {
   ageMs?: number;
   /** Milliseconds since admission; absent when none was saved. */
   runningMs?: number;
+};
+
+/** What computers.resources delivers: each computer's reading beside its line of heavy runs. */
+export type PanelComputerResourcesWithLoad = {
+  computers: (PanelComputerResources["computers"][number] & {
+    /** Absent from an older window: unknown, never an empty line. */
+    load?: PanelComputerLoad;
+  })[];
 };
 
 /** One window of one account's quota, as the app's own sensor reads it. */
@@ -311,7 +270,7 @@ export type PanelTaskRow = {
    */
   waitChain?: { on: string; end?: string; until?: number; update?: true };
   /** The home’s dated start-wait line, also read by the first mate. */
-  queueWait?: { line: string; since?: number };
+  queueWait?: { line: string; since?: number; starts?: number };
   /**
    * Started work that went back to the backlog: when it went. It waits for Start with its work
    * kept. Absent otherwise, and on an older home.
@@ -705,7 +664,7 @@ export type PanelCursorlessCheatsheet =
 
 /** The value each read delivers. */
 export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
-  ? PanelComputerResources
+  ? PanelComputerResourcesWithLoad
   : N extends "quota.snapshot"
     ? PanelQuotaSnapshot
     : N extends "tasks.board"

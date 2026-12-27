@@ -24,11 +24,14 @@ export async function readLsof(
 ): Promise<string | null> {
   try {
     // `-b` keeps lsof off the kernel calls that can block on a stuck mount,
-    // which once held a whole reading past its time limit.
+    // which once held a whole reading past its time limit. The limit is an
+    // `AbortSignal.timeout`, so a unit test reading through it counts it on
+    // its load clock (`requestDeadlinesOnLoadClock`) and a loaded computer
+    // does not fail it.
     const { stdout } = await exec("/usr/sbin/lsof", ["-b", "-n", "-P", "-w", ...select], {
       env: hostEnv({ LC_ALL: "C" }),
       encoding: "utf8",
-      timeout: options.timeoutMs,
+      signal: AbortSignal.timeout(options.timeoutMs),
       ...(options.maxBuffer ? { maxBuffer: options.maxBuffer } : {}),
     });
     return stdout;

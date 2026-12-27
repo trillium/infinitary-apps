@@ -33,6 +33,7 @@ import type { RunningComputerVersion } from "./computerFacts";
 import type { CrewSupervisor } from "./crewSupervisor";
 import type { Flagship } from "./flagship";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
+import type { ReportHold } from "./routineWakes";
 
 export type FirstmateAgentOptions = {
   paths: AppPaths;
@@ -253,7 +254,11 @@ export type FirstmateAgentOptions = {
     observed?: true;
     /** The seat's session that made the request, for the usage report (`ModelSession.sessionId`). */
     sessionId?: string;
+    /** When the request began: a prompt cache's lifetime counts from there. */
+    requestStartedAt?: number;
   }) => void;
+  /** When the conversation's last request began, for a late turn's cut; absent, no turn is late. */
+  lastRequestAt?: () => number | undefined;
   /**
    * The supervision outcome store's query side (design B): powers the
    * supervision_log tool and the context block's recent-outcomes lines;
@@ -337,6 +342,11 @@ export type FirstmateAgentOptions = {
    * without a real-time wait.
    */
   coalesceMs?: number;
+  /**
+   * How long routine reports wait while the first mate is busy
+   * (`routineWakes.ts`); defaults to `REPORT_HOLD`. Null holds none.
+   */
+  reportHold?: ReportHold | null;
 };
 
 export type FirstmateTurnOutcome =

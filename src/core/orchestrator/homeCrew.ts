@@ -28,6 +28,7 @@ import type { HomeIntegrations } from "../integrations/homeIntegrations";
 import type { IntegrationsService } from "../integrations/service";
 import { type JobManager, withJobStop } from "../jobs/jobManager";
 import type { KnowledgeService } from "../knowledge/knowledgeService";
+import { type ShareHost, taskShare } from "../listings/shareCommand";
 import { takeOwnTurn } from "../ownTurns";
 import type { AppPaths } from "../paths";
 import type { HomePersonal } from "../personal/homePersonal";
@@ -87,6 +88,7 @@ import { PurgedFolderHolds, removeLeftPurgedFolders } from "./purgedFolders";
 import { ReaderWebService } from "./readerWeb";
 import { reviewerChooser } from "./reviewerChoice";
 import type { Ticker } from "./ticker";
+import { WatchRound } from "./watchRound";
 import type { WorkflowEvidenceService } from "./workflowEvidence";
 
 /**
@@ -161,6 +163,7 @@ export function startHomeCrew({
   taskCommands,
   feedback,
   clientCopy,
+  share,
   leftBehind,
   loadLine,
   loadScheduler,
@@ -249,6 +252,8 @@ export function startHomeCrew({
   feedback?: FeedbackHost;
   /** What the client copy command writes (docs/client-copy.md); absent, no crewmate has it. */
   clientCopy?: TaskClientCopy & ClientCopyPageOfHome;
+  /** What the share command reaches (docs/listing-share.md); absent, no crewmate has it. */
+  share?: ShareHost;
   leftBehind: ReturnType<LeftoverPrograms["leftBehind"]>;
   loadLine: HomeDevices["loadLine"];
   loadScheduler: HomeDevices["scheduler"];
@@ -305,6 +310,11 @@ export function startHomeCrew({
     there: (deviceId) => homeDevices.signIns.lastSaid(deviceId)?.accounts,
   });
   const purgedFolders = new PurgedFolderHolds(settings);
+  const watchRound = new WatchRound({
+    runPlace: (taskId) => workflowEvidence.runPlace(taskId),
+    changePlace: (taskId) => changeDelivery.checks.changePlace(taskId),
+    readRun: (taskId, runId) => workflowEvidence.readWatched(taskId, runId),
+  });
   const supervisor: CrewSupervisor = new CrewSupervisor({
     captainPlaces,
     captainTimeZone: (at) => timeZoneFact(at),
@@ -578,7 +588,9 @@ export function startHomeCrew({
     githubWrite: (taskId, input) => githubGateway.write(taskId, input),
     webRead: (taskId, input, signal) => readerWeb.read(taskId, input, signal),
     readerOpenIssue: (taskId, issue) => githubGateway.readerOpenIssue(taskId, issue),
-    readCheckWatch: (taskId, afterTurn) => changeDelivery.checks.readWatched(taskId, afterTurn),
+    watchRound,
+    readCheckWatch: (taskId, afterTurn, asked) =>
+      changeDelivery.checks.readWatched(taskId, afterTurn, watchRound, asked),
     othersRunning: (taskId, own, now) => changeDelivery.checks.othersRunning(taskId, own, now),
     readingTurns: changeDelivery.checks.turns,
     readComments: (taskId) => changeDelivery.comments.readTask(taskId),
@@ -612,6 +624,7 @@ export function startHomeCrew({
             ? { feedback: { forTask: (taskId: string) => taskFeedback(feedback, taskId) } }
             : {}),
           ...(clientCopy ? { clientCopy } : {}),
+          ...(share ? { share: { forTask: (taskId: string) => taskShare(share, taskId) } } : {}),
           load: {
             // A crewmate here stops its own background job with its run cancel.
             forTask: (taskId: string) => withJobStop(loadLine.forTask(taskId), jobs, taskId),

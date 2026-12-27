@@ -255,3 +255,38 @@ for (const language of ["ja", "zh-Hans"]) {
     });
   }
 }
+
+// INF-18490: on an iPhone in Arabic the Joins column read 9: on one line and 25 م on the next, as
+// WebKit breaks a time after its colon under the narrow card's keep-all, where this page's Chromium
+// keeps it whole. `line-break: anywhere` stands in for an engine that breaks inside the time.
+for (const language of ["ar", "en", "zh-Hant"]) {
+  test(`in ${language} at a phone's width a join time breaks only between its digits and its marker`, () => {
+    const before = document.documentElement.lang;
+    document.documentElement.lang = language;
+    try {
+      const host = draw(270, phoneRepo);
+      const joins = host.querySelector<HTMLElement>(
+        "[data-batches-details-line] tbody .fm-batches-details-joins",
+      );
+      if (!joins) throw new Error("no join time drawn");
+      joins.style.lineBreak = "anywhere";
+      const time = (joins.textContent ?? "").match(/\p{Nd}+:\p{Nd}+/u)?.[0];
+      expect(time).toBeDefined();
+      const tops = new Set<number>();
+      const walker = document.createTreeWalker(joins, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const at = (node.textContent ?? "").indexOf(time ?? "");
+        if (at < 0) continue;
+        for (let each = at; each < at + (time ?? "").length; each++) {
+          const range = document.createRange();
+          range.setStart(node, each);
+          range.setEnd(node, each + 1);
+          tops.add(Math.round(range.getBoundingClientRect().top));
+        }
+      }
+      expect(tops.size).toBe(1);
+    } finally {
+      document.documentElement.lang = before;
+    }
+  });
+}

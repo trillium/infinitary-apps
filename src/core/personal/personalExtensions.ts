@@ -50,6 +50,7 @@ import {
   stoppedLine,
 } from "../panels/panelRuntimes";
 import type { PanelStop } from "../panels/panelStops";
+import { removePastRefusals } from "../removePastRefusals";
 import { APP_GIT_IDENTITY, git, isGitRepo } from "../workspace/git";
 import {
   type CompiledModule,
@@ -87,6 +88,7 @@ import { type LiveTurnCommit, PanelLiveBuilds } from "./panelLiveBuilds";
 import { PanelReadCounting } from "./panelReadCounting";
 import type { PersonalExtensionsOptions } from "./personalExtensionsOptions";
 import { retiredViewsLine } from "./retiredViews";
+import { SliceLoads } from "./sliceLoads";
 import { seedPersonalWorkspace } from "./workspace";
 
 /**
@@ -245,6 +247,7 @@ export class PersonalExtensions {
   private readonly loaded = new Map<string, Loaded>();
   /** The working files of the extensions crewmates are building, run apart ("Built apart"). */
   private readonly drafts = new Map<string, Loaded>();
+  private readonly sliceLoads = new SliceLoads();
   /** Each refused `server.ts` already logged, by id and the hash of its text: one line per code version. */
   private readonly refusalsLogged = new Set<string>();
   private refusedRunbookPanels: NonNullable<PersonalSnapshot["refused"]> = [];
@@ -936,17 +939,23 @@ export class PersonalExtensions {
     return this.options.keptFiles.piece(entry.slice, fileId, offset);
   }
 
-  /** The D-13 purge: every store slice and every compiled module; the workspace itself stays. */
-  async purge(): Promise<void> {
+  /**
+   * The D-13 purge: every store slice, kept file and compiled module; the
+   * workspace itself stays. A folder that refuses removal leaves the rest to
+   * go and the panels to load again; the answer is the refusals.
+   */
+  async purge(): Promise<unknown[]> {
     this.unloadAll();
     this.options.store.clear();
     this.options.presses?.forget(() => true);
-    await this.options.keptFiles?.purge();
-    await rm(this.options.cacheRoot, { recursive: true, force: true });
-    if (this.options.installed) {
-      await rm(this.options.installed.cacheRoot, { recursive: true, force: true });
-    }
+    const { keptFiles, cacheRoot, installed } = this.options;
+    const refusals = [
+      ...((await keptFiles?.purge()) ?? []),
+      ...(await removePastRefusals(cacheRoot)),
+      ...(installed ? await removePastRefusals(installed.cacheRoot) : []),
+    ];
     await this.refresh();
+    return refusals;
   }
 
   /** Resolves once a rebuild already running has ended, so it writes nothing after the stop. */
@@ -1092,6 +1101,10 @@ export class PersonalExtensions {
         ? await this.touched()
         : await this.serialWrite(() => this.liveBuilds.stamp());
     if (!this.enabled || generation !== this.generation) return;
+    // Taken before any panel is read, after the stamps it would otherwise
+    // count as a save: a save landing while this pass reads or compiles then
+    // differs at the next look, which builds it again.
+    const fingerprint = await this.workspaceFingerprint();
     const ids = await this.discover();
     // Built apart: what a crewmate is building, the rails take from its
     // last commit, or not at all until it has one. While a crewmate's
@@ -1141,11 +1154,13 @@ export class PersonalExtensions {
       // The switch can be thrown mid-scan (Step 5): whatever this pass had
       // loaded is dropped by `setEnabled`, so it must not push over it.
       if (this.disposed || !this.enabled || generation !== this.generation) return;
-      await this.load(id, live.get(id) as string, building.get(id) ?? null, generation);
+      const load = this.load(id, live.get(id) as string, building.get(id) ?? null, generation);
+      await this.sliceLoads.run(id, load);
     }
     for (const id of drafted) {
       if (this.disposed || !this.enabled || generation !== this.generation) return;
-      await this.loadDraft(id, building.get(id) as string, generation);
+      const load = this.loadDraft(id, building.get(id) as string, generation);
+      await this.sliceLoads.run(draftSlice(id), load);
     }
     // The second root (Phase A item 2): the plugins the captain added, by
     // the record. An id his own workspace also holds is his own panel's.
@@ -1213,7 +1228,7 @@ export class PersonalExtensions {
     }
     if (!this.enabled || generation !== this.generation) return;
     this.refusedRunbookPanels = refused;
-    this.lastFingerprint = await this.workspaceFingerprint();
+    this.lastFingerprint = fingerprint;
     this.pushIfChanged();
   }
 
@@ -1520,15 +1535,18 @@ export class PersonalExtensions {
     });
   }
 
-  /** A background call on its integrations, by the slice its process writes. */
-  private slicedIntegrations(slice: string, request: PanelIntegrationsRequest): Promise<unknown> {
+  /** The panel a server's slice writes, once a load of it in progress has recorded it. */
+  private async sliceEntry(slice: string): Promise<Loaded | undefined> {
+    await this.sliceLoads.settled(slice);
     const draftOf = draftSliceOwner(slice);
-    const entry = draftOf ? this.drafts.get(draftOf) : this.loaded.get(slice);
-    if (!entry)
-      return Promise.resolve(
-        request.op === "list" ? [] : { text: NO_PANEL_INTEGRATIONS, refused: "refused" },
-      );
-    return this.answerIntegrations(entry, request);
+    return draftOf ? this.drafts.get(draftOf) : this.loaded.get(slice);
+  }
+
+  /** A background call on its integrations, by the slice its process writes. */
+  private async slicedIntegrations(slice: string, request: PanelIntegrationsRequest) {
+    const entry = await this.sliceEntry(slice);
+    if (entry) return this.answerIntegrations(entry, request);
+    return request.op === "list" ? [] : { text: NO_PANEL_INTEGRATIONS, refused: "refused" };
   }
 
   /** A running server the host just stopped: its panel says so and its actions are refused. */
@@ -1559,8 +1577,7 @@ export class PersonalExtensions {
       );
     }
     if (!this.options.sql) throw new Error("this app has no query process");
-    const draftOf = draftSliceOwner(slice);
-    const entry = draftOf ? this.drafts.get(draftOf) : this.loaded.get(slice);
+    const entry = await this.sliceEntry(slice);
     const views = (entry?.granted.sql ?? []).filter(isPublishedView);
     return this.options.sql({ ...parsed.data, views });
   }

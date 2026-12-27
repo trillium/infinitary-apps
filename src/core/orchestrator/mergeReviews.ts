@@ -59,7 +59,7 @@ import {
 import { MERGE_CHECKS_HOLD_REASON, standingAuthorization } from "./mergeAuthorization";
 import { guardedSend, mergedReceipt } from "./mergeHostState";
 import { approvalOwner } from "./mergeIssuerWords";
-import { reasonOf } from "./mergeOutcome";
+import { reasonOf, withdrawnOutcome } from "./mergeOutcome";
 import { mergedPastRulesLine } from "./settleWords";
 import { mergesInOwnBatch, taskContributesUpstream } from "./workShape";
 
@@ -1049,7 +1049,9 @@ export class MergeReviews {
       };
     const caught = send.cause;
     if (caught instanceof MergeWithdrawn)
-      return { ok: false, stop: caught.stop, text: caught.message, refusal: caught.refusal };
+      return caught.held
+        ? withdrawnOutcome(caught.held)
+        : { ok: false, stop: caught.stop, text: caught.message, refusal: caught.refusal };
     const message = caught instanceof Error ? caught.message : String(caught);
     const refusal = guard
       ? await this.merges.refusalStop(forge, guard, caught, message, taskId)

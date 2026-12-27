@@ -54,6 +54,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Docs, Sheets | Google's own French names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | appel | Masculine; "raccrocher" to end it; the same word as an integration's call, told apart by context. |
 | call (one request an integration action sends) | appel | Masculine; "{place} a arrêté l’appel". |
+| camera (a computer's own, which a card may ask for) | caméra | Feminine; macOS and Windows French say "caméra" for the computer's too. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Peut faire tourner votre second ; Fait tourner votre second | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Annuler le déplacement | The record's button while the move waits. |
 | captain | capitaine | The word a ship's crew uses; masculine default form, lowercase mid-sentence ("Bienvenue à bord d’Infinitary, capitaine"). |
@@ -125,6 +126,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | frame (a frame inside a web page) | cadre | Masculine; in the administrator guide's section on the crew's browser. |
 | Full access | Accès complet | a Crew actions mode |
 | gate (the checks work passes before it merges) | point de contrôle | "Ici, rien ne passe par un point de contrôle"; kept apart from "les vérifications". |
+| Graphics chip | puce graphique | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | stratégie de groupe | Windows’s own French name. |
 | guest (an anonymous viewer of a shared card) | invité | "Invité 3"; masculine default. |
 | guidance (words held for a crewmate) | instructions |  |
@@ -180,6 +182,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | merge queue (the host's own) | file de fusion | |
 | Merges on its own | Fusionne seul | "fusionne seul" in the feed. |
 | message box | zone de message | |
+| microphone | micro | Masculine; the short form, as people say it. |
 | middle half (Usage, Cost per task) | moitié centrale | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modèle | |
 | mount (a FUSE file system's, on Linux) | montage | "limite de montages" for FUSE's limit. |
@@ -253,6 +256,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Run over SSH | Exécuter via SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | runbooks | procédures | The Settings section "Procédures". |
 | runner (a CI's machine that runs checks) | exécuteur | GitHub's French docs say "exécuteur". |
+| sample (a voice's, under Hear it) | extrait | "Écouter" is Hear it. |
 | Save secret / Don't save (an ask for a secret) | Enregistrer le secret / Ne pas enregistrer | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | réinitialisation enregistrée | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets approvals (the phone's Settings row) | Approbations des secrets | Under This phone. |
@@ -285,6 +289,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | tag (a project's name for a kind of task) | étiquette | The catalog's own word ("Étiquettes", "Ajouter une étiquette"), plain French for a label put on a thing; feminine, so "une étiquette renommée"; a task "porte" one and the verb is "étiqueter". |
 | task | tâche | Feminine, so feed lines about a task agree ("Terminée", "Écartée"). |
 | task board / its lanes | tableau des tâches / En attente de vous, Réserve, En attente, En cours, Terminées · 7 j | |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Réserve / En attente / Démarrage / Au travail / Au repos / Interrompue / En attente de vous / Terminée / Écartée | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | locataire | Microsoft's own French word ("restrictions de locataire"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | appel de test | "un court appel de test". |
 | Text size; Text Size, Control Center (iOS's own names) | Taille du texte; Taille du texte, centre de contrôle | iOS's own French names for the control. |

@@ -56,7 +56,7 @@ Der Projektfilter oben im Fenster richtet es auf ein Projekt aus.
 Du kannst wählen, zu welchen Projekten jedes Panel gehört, damit der Filter die anderen Panels aus dem Weg räumt.
 
 1. Öffne **Einstellungen** und dann **Panels**.
-2. Klicke in der Zeile eines Panels auf **Projekte**, oder drücke P in der Zeile.
+2. Öffne das Menü **⋯** am Ende der Zeile eines Panels und wähle **Projekte**, oder drücke P in der Zeile.
 3. Wähle **Ausgewählte Projekte** und hake die Projekte des Panels an.
    Suche nach dem Namen oder Schlüssel eines Projekts, oder nimm **Alle angezeigten auswählen**.
 4. Klicke auf **Speichern**.
@@ -75,7 +75,7 @@ Du kannst ein Panel entfernen, um das du gebeten hast, oder eines, das du hinzug
 - **Auf den Leisten.**
   Zieh die Kopfzeile des Panels auf das Feld **Hier ablegen zum Entfernen**, das über dem Nachrichtenfeld erscheint, und lass los.
 - **In den Einstellungen.**
-  Öffne **Einstellungen** und dann **Panels**, und klick auf den Papierkorb am Ende der Zeile des Panels.
+  Öffne **Einstellungen** und dann **Panels**, und wähle **Entfernen** im Menü **⋯** am Ende der Zeile des Panels.
 - **Mit der Tastatur.**
   Drück ⌫ auf dem Pfeil in der Kopfzeile des Panels oder auf seiner Zeile unter **Einstellungen**, **Panels**.
 
@@ -124,6 +124,7 @@ Blättere und zoome in einem PDF mit den Pfeiltasten und + oder -, spiel ein Vid
 **Sichern** kopiert die Datei in deinen Ordner Downloads.
 Das Panel behält von jeder Datei eine eigene Kopie, bis zu 2 GB, und gibt die ältesten zuerst ab.
 Seine Kopien verschwinden, wenn du das Panel entfernst.
+Hat das Panel deine Google- oder X-Inhalte gelesen, verschwindet jede Kopie auch 30 Tage, nachdem das Panel sie zuletzt behalten hat, oder sobald du diese Inhalte in Einstellungen → **Integrationen** löschst.
 Auf deinem iPhone oder iPad öffnet sich die Datei stattdessen in der Vorschau deines Telefons, wie [die Dateien einer Karte](/de/iphone-and-ipad/#open-a-cards-files).
 
 ## Was ein Panel lesen kann {#what-a-panel-can-read}

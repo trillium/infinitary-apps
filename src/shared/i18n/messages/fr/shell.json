@@ -178,6 +178,7 @@
   "shellTopBarWrapped": "Wrapped {year}",
   "shellTranscribeFailed": "Transcription impossible. Vous pouvez toujours taper.",
   "shellTranscribeGraphicsMemory": "La dictée a besoin d’environ 2,5 Go de mémoire de carte graphique, plus que cet ordinateur n’en a de libre. Vous pouvez toujours taper.",
+  "shellTranscribeGraphicsUnsupported": "La dictée ne peut pas fonctionner sur la carte graphique de cet ordinateur. Vous pouvez toujours taper.",
   "shellUpdateAlpha": "Mises à jour alpha",
   "shellUpdateAvailable": "Mise à jour disponible : {version}",
   "shellUpdateInstall": "Installer",

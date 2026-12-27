@@ -332,7 +332,16 @@ Toward the main choice presses the card's default or a note's one button; the ot
 A throw alone never presses a danger choice, one that must happen on the computer, a Secrets approval, save or bring, or a default with a required question unanswered: on the main side the card moves 30% as far as the finger, its reason shows in a pill at the deck's top and the card returns, stepping to the unanswered question; on the other side the menu opens.
 Before the card's body draws, a throw toward its choices or a note's one button resists with still loading in the pill, as their taps wait ("Home").
 The card that comes up is the one drawn underneath when the throw began, and a card arriving while the menu is open waits behind it.
-A thrown choice or a menu row waits 4 seconds with an Undo capsule in the count's place (the undo mark, the choice and a draining ring), which Undo or Ctrl+Z takes back; leaving the app, the next throw, a button's tap or turning the switch off sends it at once, and a changed or closed card or losing reach drops it unsent, the card coming back with a line saying why.
+A thrown choice or a menu row waits 4 seconds with an Undo capsule in the count's place (the undo mark,
+the choice and a draining ring;
+beside the message box the pill leaves the choice's name to TalkBack,
+`docs/android/reading-nearly-full-screen.md`),
+which Undo or Ctrl+Z takes back;
+leaving the app,
+the next throw,
+a button's tap or turning the switch off sends it at once,
+and a changed or closed card or losing reach drops it unsent,
+the card coming back with a line saying why.
 The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 The card follows the finger in a right-to-left language: it moves by its physical offset, a throw to the right is toward the main choice only where the main choice sits on the right, and the bookmark and menu are placed by the screen's left and right, unlike the iPhone, whose card moves the other way there (INF-10796).
@@ -345,7 +354,12 @@ While the deck moves it asks the display for the rate the crew scene's level all
 
 The bar's strip is Material 3's connected button group: Home, Tasks and Activity, each an icon with its name read aloud.
 On a compact window the strip switches the screen; on a wide one (`PhoneLayout.wide`) Home stays on the right and a sidebar on the left holds Tasks or Activity.
-Tasks draws the kit's `PhoneTaskList` sections with their marks, words and wait lines, a search that also reads older closed work from the computer, and the tag row; Backlog and Done fold.
+Tasks draws the kit's `PhoneTaskList` sections with their marks,
+the task's short name or its title without one,
+words and wait lines,
+a search that also reads older closed work from the computer,
+and the tag row;
+Backlog and Done fold.
 An urgent, high or low open or active task adds the Mac's priority mark between the status mark and the key (`TaskPriorityMark`, read by `PhoneTaskList.priority` as the Mac's `taskPriorityMarkOf` reads it), and its word ends the row's spoken label.
 The board follows the computer's deltas (`PhoneBoard.applying`) and reads it whole again past a gap; a delta that arrives while a board read is out folds onto that read's answer, and only a gap it leaves there reads the board again, as on the iPhone (INF-14706); a catch-up whose replayed delta has such a gap keeps the board it showed, which the board's `StateFlow` passes over as unchanged, and changes it once when the read answers (INF-14775, `docs/ios.md`); closed rows are read only when Done is opened, a search runs or a closed task's key is pressed.
 A list resting at its top stays there when rows arrive above what it shows,
@@ -574,7 +588,7 @@ and `PanelPage` sends the panel's first lift as its press and turns `mediaPlayba
 A page hears only the pushes an iPhone's page hears (`PhonePanelRequest.pagePushes`), never the panel list's own, which `PanelsModel` alone reads.
 Only the height-capped Share preview keeps the default scroll bars.
 Their clients serve or refuse requests locally, so Safe Browsing is off.
-Only panels ask for their own hardware layer: a tall card body can exceed the largest texture.
+Only panels ask for their own hardware layer, which the frost copies: a card body can be taller than the GPU's largest texture, and one that tall fits no layer.
 Every WebView of the app shares one renderer process,
 and every page's client claims its end (`WebRenderer`),
 so a renderer Android ends never ends the app:
@@ -631,7 +645,21 @@ The open page reads again when the computer comes into reach and once the comput
 On a phone the computer lets only read, and out of reach, every page shows with its switches and buttons off.
 Signing in, and making, changing or deleting, stay on the computer, and each page's last line says where.
 Intelligence picks one computer at a time where other computers run work, with its pills, the warn dot after a computer's name while it needs a look and TalkBack reading why, as on the iPhone.
-Intelligence and Usage only show; Automation's rows, each its name ending in the row's arrow over its schedule and next run, with its one button at those lines' end as on the iPhone, offer Pause, Resume and Turn on… with the computer's review, and Pause all asks first; Projects opens a project to where its changes go, whether merging asks first, its decision cards, its rigor and its cost limit; Runbooks has the computer's switch for each, and Apply beside a project runbook's waiting change, as on the iPhone.
+Intelligence and Usage only show;
+Automation's rows,
+each its name ending in the row's arrow over its schedule and next run,
+with its one button at those lines' end as on the iPhone,
+offer Pause,
+Resume and Turn on… with the computer's review,
+and Pause all asks first;
+Projects opens a project to where its changes go,
+whether merging asks first,
+whether work that merges on its own leaves a note (its info mark opens what on and off do),
+its decision cards,
+its rigor and its cost limit;
+Runbooks has the computer's switch for each,
+and Apply beside a project runbook's waiting change,
+as on the iPhone.
 Every row, button, switch and choice is a keyboard stop: the arrows and Tab move among them, Enter or Space presses one, the left and right arrows step a choice, its options stacked one a line at a large text size or not, an automation's Right reaches its button, and Escape or Back goes back one page.
 `PhoneSettingsTest` checks, on a real session over a stand-in computer, that a phone that may only read or is out of reach sends no change from any page, and that each page keeps its last reading out of reach; the settings-pages journey drives the pages on a home that holds accounts, rules, usage, projects and runbooks (`tests/helpers/phoneSettings.ts`), on a phone and the tablet.
 
@@ -963,8 +991,7 @@ and whenever Android turns window blur off,
 they draw the solid panel the iPhone draws before iOS 26 (the captain's glass answer on INF-10335).
 The strip, the message box, the pager's pill and the notices blur the screen under them with Haze; a sheet blurs what lies behind its window with Android's window blur.
 A view cannot blur a `SurfaceView`'s pixels, so over the crew scene the scene's own pen blurs and tints the region under each floating surface, which then draws only its border.
-The frost draws the screen under it in an offscreen layer, where Android's GL renderer ends the app when it draws a WebView there itself through a scratch surface it cannot get: none when the WebView's part inside that layer is empty or taller than the GPU's largest texture.
-So every WebView reaches the frost from a layer of its own, which the frost copies: a card body from its card's rounded corners, a panel's page from the hardware layer `PanelPage` gives it.
+The frost draws the screen under it in an offscreen layer, where every WebView the app draws is a `ClippedWebView` (`docs/android/web-views-under-the-frost.md`).
 A WebView taller than the GPU's largest texture fits no layer, so Home and Panels draw the solid panel while they keep a card body or a panel's page that tall (`PhoneGpu`).
 Both looks are pictured in the checks.
 A sheet that opens half way goes whole once the software keyboard comes up for a field in it (`PhoneSheet`), since the keyboard would otherwise cover its lower half; it stays whole when the keyboard leaves.

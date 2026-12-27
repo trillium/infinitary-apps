@@ -40,6 +40,20 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
     ],
   },
+  // What a move offers, refuses or waits for is read further off: the spent allowance's refusal
+  // and the hours, unfinished and rehearsal moves through the move harness, and what a move
+  // leaves behind through two placed computers (INF-17673).
+  {
+    owns: (path) => path === "src/core/orchestrator/computerMoveEligibility.ts",
+    readers: [
+      "src/core/orchestrator/computerMoveSpent.test.ts",
+      "src/core/orchestrator/taskMoves.hours.test.ts",
+      "src/core/orchestrator/taskMoves.rehearsal.test.ts",
+      "src/core/orchestrator/taskMoves.unfinished.test.ts",
+      "src/core/placed/placedStuckStop.test.ts",
+      "src/core/placed/placedWorkingCopies.moves.test.ts",
+    ],
+  },
   // These Settings owners sit an extra import behind the built-in panel registration.
   {
     owns: (path) =>
@@ -176,6 +190,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/crewSteer.pictures.test.ts",
       "src/core/orchestrator/crewSteer.test.ts",
       "src/core/orchestrator/handedResult.test.ts",
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedOutside.test.ts",
     ],
@@ -185,6 +200,26 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) =>
       path === "tests/helpers/reachTimings.json" || path === "tests/helpers/shardTimings.json",
     readers: ["tests/unit-repeats.test.ts"],
+  },
+  // INF-7820's audit, the captain's pick "Four reach rows": a renamed job failed cut-stop.test.ts
+  // in the merge batch, and these tests hold the same job-name assertions through
+  // tests/helpers/ciJobNames.ts. Several read ci.yml or release.yml in no recorded scenario, so
+  // the read ledger, which credits a called helper's reads to its caller, never selects them.
+  {
+    owns: (path) => path === ".github/workflows/ci.yml" || path === ".github/workflows/release.yml",
+    readers: [
+      "tests/batch-pull.alpha.test.ts",
+      "tests/batch-pull.confirm.test.ts",
+      "tests/batch-pull.main.test.ts",
+      "tests/batch-pull.test.ts",
+      "tests/ci-job-names.test.ts",
+      "tests/cut-stop.test.ts",
+      "tests/installer-reuse.test.ts",
+      "tests/journey-budget.test.ts",
+      "tests/phone-order.test.ts",
+      "tests/release-workflows-main-check.test.ts",
+      "tests/release-workflows-verification.test.ts",
+    ],
   },
   // Tool-surface moves broke the first mate tests whose stand-ins answer these channels (INF-10458, INF-11301).
   {
@@ -579,6 +614,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/helper/signIns.test.ts",
       "src/core/helper/stoppingLink.test.ts",
       "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedClaude.contract.test.ts",
       "src/core/placed/placedClaudeCost.integration.test.ts",
@@ -763,6 +799,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/taskMoves.computerUnavailable.test.ts",
       "src/core/orchestrator/workPosture.test.ts",
       "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedCutOff.test.ts",
       "src/core/placed/placedRunsOn.test.ts",
@@ -894,6 +931,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/pi/codingSession.summaryFits.test.ts",
       "src/core/placed/moveLeavesLine.test.ts",
       "src/core/placed/placedAccounts.test.ts",
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
       "src/core/placed/placedCallbacks.test.ts",
       "src/core/placed/placedClaudeCost.integration.test.ts",
       "src/core/placed/placedCutOff.test.ts",
@@ -952,10 +990,22 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     readers: ["src/core/orchestrator/crewPrograms.test.ts"],
   },
   // A placed computer's copies and sessions run under tests/helpers/placedHome.ts.
+  // These two files were one: by imports alone, only the first reaches placedSession.ts,
+  // appendLog.ts and awayFile.ts, and only the second placedWork.ts and taskService.ts.
   {
-    owns: (path) =>
-      path === "src/core/placed/placedCopies.ts" || path === "src/core/placed/placedSessions.ts",
-    readers: ["src/core/placed/placedCallbacks.test.ts"],
+    owns: (path, root) =>
+      path === "src/core/placed/placedCopies.ts" ||
+      path === "src/core/placed/placedSessions.ts" ||
+      path === "src/core/placed/placedWork.ts" ||
+      path === "src/core/storage/appendLog.ts" ||
+      path === "src/core/storage/awayFile.ts" ||
+      path === "src/core/tasks/taskService.ts" ||
+      path === PLACED_SESSION ||
+      moduleImports(root, PLACED_SESSION).has(path),
+    readers: [
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
+      "src/core/placed/placedCallbacks.test.ts",
+    ],
   },
   {
     owns: (path) => path === "src/core/placed/placedCopies.ts",
@@ -1193,6 +1243,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/orchestrator/cardActions.merge.test.ts",
       "src/core/orchestrator/cardActions.settle.test.ts",
       "src/core/orchestrator/cardActions.test.ts",
+      "src/core/orchestrator/cardActions.thread.test.ts",
       "src/core/orchestrator/cardActions.wordsReader.test.ts",
       "src/core/orchestrator/cardAnnotations.test.ts",
       "src/core/orchestrator/cardCaptainInput.test.ts",
@@ -1408,8 +1459,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/storage/settingsMigrations.test.ts",
     ],
   },
-  // These four tests pin the exact arguments a card reply passes to the first
-  // mate, through tests/helpers/crewHarness.ts (a hub over TWO_HOP_IMPORTER_CAP).
+  // Card replies and settles reach these owners through tests/helpers/crewHarness.ts
+  // (a hub over TWO_HOP_IMPORTER_CAP).
   {
     owns: (path) =>
       /^src\/core\/orchestrator\/(cardActions|crewSupervisorOptions|firstmateAgent|firstmateContext|projectFilter)\.ts$/.test(
@@ -1417,6 +1468,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       ),
     readers: [
       "src/core/orchestrator/cardActions.settle.test.ts",
+      "src/core/orchestrator/cardActions.thread.test.ts",
       "src/core/orchestrator/cardAnnotations.test.ts",
       "src/core/orchestrator/idleLadder.test.ts",
       "src/core/orchestrator/starts.queued.test.ts",
@@ -1631,10 +1683,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/axi/appToolSwitch.ts",
     readers: ["src/core/core.lineWait.test.ts"],
   },
-  // The card tool refuses an unknown Settings section by listing the ones this file names,
-  // three imports away through settingsPlaces.ts (INF-17177, merge batch #2794).
+  // The card tool refuses an unknown Settings section by listing the ones showActions.ts names,
+  // three imports away through settingsPlaces.ts, which writes that refusal (INF-17177, merge
+  // batch #2794).
   {
-    owns: (path) => path === "src/shared/showActions.ts",
+    owns: (path) => path === "src/shared/showActions.ts" || path === "src/shared/settingsPlaces.ts",
     readers: ["src/core/pi/cardTool.test.ts"],
   },
 ];
@@ -1643,6 +1696,7 @@ const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const MCP_SIGN_INS = "src/core/integrations/providers/mcp/mcpSignIns.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
 const CARD_SERVICE_HARNESS = "tests/helpers/cardServiceHarness.ts";
+const PLACED_SESSION = "src/core/placed/placedSession.ts";
 const CORE_INDEX = "src/core/index.ts";
 const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 

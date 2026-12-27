@@ -435,6 +435,8 @@
   "accountsInstallFailed": "Infinitary nie może potwierdzić instalacji. Spróbuj ponownie.",
   "accountsInstalling": "Instalowanie…",
   "accountsLocalNetworkOn": "Komputer {computer} potrzebuje dostępu do sieci lokalnej. Zezwól na dostęp aplikacji Infinitary w Ustawieniach systemowych › Prywatność i ochrona › Sieć lokalna.",
+  "accountsMacAsks": "macOS pyta na komputerze {computer}, czy Infinitary może odczytać dla programu {program}: {place}.",
+  "accountsMacAsksAny": "macOS prosi na komputerze {computer} o uprawnienie dla programu {program}.",
   "accountsMacPromptFailed": "Sprawdź prośbę na komputerze {computer} i spróbuj ponownie.",
   "accountsOpenScreenSharing": "Otwórz Udostępnianie ekranu",
   "accountsPanelPlace": "Konto {number}",

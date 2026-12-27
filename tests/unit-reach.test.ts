@@ -399,9 +399,10 @@ describe("local direct unit reach", () => {
     "src/core/storage/cardThreadMigrations.test.ts",
     "src/core/storage/settingsMigrations.test.ts",
   ];
-  // The four tests the batch repair for the project filter change re-typed.
+  // The readers re-typed by the project filter batch repair, including the split card suite.
   const cardReplyReaders = [
     "src/core/orchestrator/cardActions.settle.test.ts",
+    "src/core/orchestrator/cardActions.thread.test.ts",
     "src/core/orchestrator/cardAnnotations.test.ts",
     "src/core/orchestrator/idleLadder.test.ts",
     "src/core/orchestrator/starts.queued.test.ts",
@@ -699,6 +700,8 @@ describe("local direct unit reach", () => {
   it("keeps the readers of a card's answers selected through cards.ts", () => {
     const readers = [
       "src/core/orchestrator/answeredQuestion.test.ts",
+      "src/core/orchestrator/cardActions.settle.test.ts",
+      "src/core/orchestrator/cardActions.thread.test.ts",
       "src/core/orchestrator/cardEmit.test.ts",
       "tests/browser/card-drafts.test.tsx",
     ];
@@ -791,6 +794,23 @@ describe("local direct unit reach", () => {
       expect(directUnitReach([owner], readers, root)).toEqual(readers);
       expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
     }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
+  // INF-17464 changed the refusal computerMoveSpent.test.ts compares whole, passed its branch
+  // check without that test and failed it locally.
+  it("selects the tests that read what a move offers or waits for when eligibility changes", () => {
+    const readers = [
+      "src/core/orchestrator/computerMoveSpent.test.ts",
+      "src/core/orchestrator/taskMoves.hours.test.ts",
+      "src/core/orchestrator/taskMoves.rehearsal.test.ts",
+      "src/core/orchestrator/taskMoves.unfinished.test.ts",
+      "src/core/placed/placedStuckStop.test.ts",
+      "src/core/placed/placedWorkingCopies.moves.test.ts",
+    ];
+    const eligibility = "src/core/orchestrator/computerMoveEligibility.ts";
+    expect(directUnitReach([eligibility], readers, root)).toEqual(readers);
+    expect(selectLinuxReach([eligibility], root).run).toEqual(expect.arrayContaining(readers));
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
@@ -1037,6 +1057,31 @@ describe("local direct unit reach", () => {
     expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
   });
 
+  // docs/testing.md, "The split tasks": the size warning's split of placedCallbacks.test.ts moved its
+  // kept answers' cases into a file of their own, and loses no test a change to the code both run
+  // ran in the one file.
+  it("keeps both files of the placed callbacks' tests selected for the code they run", () => {
+    const readers = [
+      "src/core/placed/placedCallbacks.keptAnswers.test.ts",
+      "src/core/placed/placedCallbacks.test.ts",
+    ];
+    for (const owner of [
+      "src/core/connection/connection.ts",
+      "src/core/orchestrator/crewSessions.ts",
+      "src/core/placed/placedCopies.ts",
+      "src/core/placed/placedSession.ts",
+      "src/core/placed/placedSessions.ts",
+      "src/core/placed/placedWork.ts",
+      "src/core/storage/appendLog.ts",
+      "src/core/tasks/taskService.ts",
+      "tests/helpers/placedWorld.ts",
+    ]) {
+      expect(directUnitReach([owner], readers, root)).toEqual(readers);
+      expect(selectLinuxReach([owner], root).run).toEqual(expect.arrayContaining(readers));
+    }
+    expect(directUnitReach(["src/shared/voice.ts"], readers, root)).toEqual([]);
+  });
+
   // docs/testing.md, "What a task branch requests": the owners the protected Secrets owner keeps
   // behind its own methods select the tests that drive them, which reach them only through that hub.
   it("keeps the protected Secrets owner's readers selected for the owners behind its methods", () => {
@@ -1232,6 +1277,7 @@ describe("local direct unit reach", () => {
   it.each([
     { folder: "src/core/axi", name: "appToolSwitch.ts", broke: "src/core/core.lineWait.test.ts" },
     { folder: "src/shared", name: "showActions.ts", broke: "src/core/pi/cardTool.test.ts" },
+    { folder: "src/shared", name: "settingsPlaces.ts", broke: "src/core/pi/cardTool.test.ts" },
   ])("routes $name to $broke, which failed in the merge batch", ({ folder, name, broke }) => {
     const [file = ""] = inFolder(folder, name);
     expect(directUnitReach([file], [broke], root)).toEqual([broke]);

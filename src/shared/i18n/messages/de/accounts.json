@@ -435,6 +435,8 @@
   "accountsInstallFailed": "Infinitary konnte die Installation nicht bestätigen. Versuche es erneut.",
   "accountsInstalling": "Installation läuft…",
   "accountsLocalNetworkOn": "{computer} braucht Zugriff auf das lokale Netzwerk. Erlaube Infinitary den Zugriff unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk.",
+  "accountsMacAsks": "macOS fragt auf {computer}, ob Infinitary für {program} Folgendes lesen darf: {place}.",
+  "accountsMacAsksAny": "macOS fragt auf {computer} nach einer Berechtigung für {program}.",
   "accountsMacPromptFailed": "Prüfe die Anfrage auf {computer} und versuche es erneut.",
   "accountsOpenCodeFreeLimit": "OpenCodes kostenloses Limit für {model} ist aufgebraucht, bis es sich zurücksetzt.",
   "accountsOpenCodeHelperSession": "OpenCode hat eine Hilfssitzung gestartet, deren Modell Infinitary nicht prüfen kann, daher wurde der Durchgang beendet.",

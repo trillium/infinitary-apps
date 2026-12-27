@@ -17,6 +17,8 @@
   "refuseHatsInBrowserPage": "ブラウザのページでは、帽子モードのキーが届かないため帽子を描きません",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary はこのコピーのインストール方法を確認できませんでした",
   "refuseNoCallIsOn": "通話中ではありません",
+  "refuseNoCaptureIsOn": "カメラやマイクがオンのカードはありません",
+  "refuseNoCardAsksForCapture": "カメラやマイクを求めているカードはありません",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",
     "other": "このプロジェクトで脇に置いたカードはありません。ほかのプロジェクトで{count}枚を脇に置いています"

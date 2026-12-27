@@ -164,8 +164,7 @@ export function createFlagMissedEscalationTool(delegate: MissedEscalationDelegat
       outcome_id: Type.Optional(
         Type.Number({
           description:
-            "The supervision_log outcome id (#N) when a specific one is meant; " +
-            "otherwise the task's most recent routine outcome is labelled",
+            "The supervision_log outcome id (#N) meant; omit for the task's most recent routine one",
         }),
       ),
     }),

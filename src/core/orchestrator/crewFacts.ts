@@ -41,6 +41,7 @@ import { moveHoldsLane } from "./computerMoveEligibility";
 import { costCardId } from "./costLimits";
 import type { CrewCore } from "./crewCore";
 import type { LaneHold } from "./crewRuntime";
+import type { CrewmateRestart } from "./crewSession";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
 import { foldRestarts } from "./foldRestarts";
 import { premiumRetryPossible } from "./holds";
@@ -84,12 +85,50 @@ export function isStandingNotice(row: InboxRow): boolean {
 }
 
 /**
- * A row that moves nothing by being read: a standing notice, or the priority
- * notice, which starts a turn of its own and still ends nothing the task
- * waits for.
+ * A restart kept on its lane before its new conversation opens, so the lane's
+ * sweep can open and serve it (`CrewSessions.waitingRestart`). Each replaces a
+ * conversation that could not go on, or opens a repair.
+ */
+export function waitsForItsOpen({ changed }: Pick<CrewmateRestart, "changed">): boolean {
+  return (
+    changed === "context" || changed === "refused" || changed === "crashed" || changed === "repair"
+  );
+}
+
+type CarryingFacts = Extract<
+  NonNullable<InboxRow["facts"]>,
+  { kind: "conversation-restart" | "task-priority-changed" }
+>;
+
+/** A row that can bring a cut crewmate back with nothing else to say its work goes on (`carriesWorkOn`). */
+export function mayCarryWorkOn(row: InboxRow): row is InboxRow & { facts: CarryingFacts } {
+  return row.facts?.kind === "conversation-restart" || row.facts?.kind === "task-priority-changed";
+}
+
+/**
+ * Whether the turn that reads this row may go on with work an earlier one was
+ * cut in, so its closing words must be heard. Saved on the row, since a retry,
+ * a relaunch or the lane's sweep may deliver it after whoever knew is gone.
+ */
+export function carriesWorkOn(row: InboxRow): boolean {
+  return mayCarryWorkOn(row) && row.facts.carriesOn === true;
+}
+
+/**
+ * The one owner of which rows move nothing by being read, so a turn of only
+ * these ends nothing its task waits for: a standing notice, the priority
+ * notice and the quiet look, which start turns of their own, and a new
+ * conversation's reason, which says how the crewmate reads on, never that its
+ * task moved. None does on a row that carries work on.
  */
 export function leavesTaskAsItWas(row: InboxRow): boolean {
-  return isStandingNotice(row) || isPriorityNotice(row);
+  if (carriesWorkOn(row)) return false;
+  return (
+    isStandingNotice(row) ||
+    isPriorityNotice(row) ||
+    row.facts?.kind === "quiet-look" ||
+    row.facts?.kind === "conversation-restart"
+  );
 }
 
 /** Whether a lane row is due as `InboxStore.pending` selects one, its limit aside. */
@@ -443,10 +482,7 @@ export class CrewFacts {
     const sessionFile = task ? undefined : this.core.options.tasks.get(taskId)?.sessionFile;
     const waited = (row: InboxRow) =>
       row.facts?.kind === "conversation-restart" &&
-      (row.facts.restart.changed === "context" ||
-        row.facts.restart.changed === "refused" ||
-        row.facts.restart.changed === "crashed" ||
-        row.facts.restart.changed === "repair") &&
+      waitsForItsOpen(row.facts.restart) &&
       sessionFile !== undefined &&
       row.facts.restart.from === sessionFile;
     const rest = withoutOlderNotices(this.core.options.inbox, taskId, rows).filter(

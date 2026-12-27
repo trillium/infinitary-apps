@@ -60,6 +60,8 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type KeysReady, keysReadyGate } from "./integrations/keysReady";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
+import { startShare } from "./listings/shareFromApp";
+import { homeShareHost } from "./listings/shareHost";
 import { startHomeLog } from "./logLinks/openLog";
 import { SETTINGS_READ_GAP_TICKS } from "./models/accountStore";
 import { startHomeObserve } from "./observe/homeObserve";
@@ -83,7 +85,7 @@ import type { TypedWake } from "./orchestrator/wakes";
 import { initOverflowDir } from "./overflow";
 import { appPathsFor } from "./paths";
 import { watchHomeLaunch } from "./personal/homeLaunchWatch";
-import { startHomePersonal } from "./personal/homePersonal";
+import { homePanelFiles, startHomePersonal } from "./personal/homePersonal";
 import { PanelOutsideData } from "./personal/panelOutsideData";
 import { PersonalStore } from "./personal/personalStore";
 import { setupTokenAdopter } from "./pi/adoptSetupTokens";
@@ -687,7 +689,8 @@ async function buildServices(
   });
   // The panels' own saved data (one plugin vehicle, Phase A) and how long each holds outside words.
   const personalStore = new PersonalStore(db);
-  const panelOutside = new PanelOutsideData(paths.integrationsDir, personalStore);
+  const panelFiles = homePanelFiles(host, paths);
+  const panelOutside = new PanelOutsideData(paths.integrationsDir, personalStore, panelFiles);
   // The app's own task commands, the inbox's among them (docs/axi-commands.md).
   const axiBinDir = host.app.packaged
     ? join(host.app.resourcesDir, "axi-bin")
@@ -695,6 +698,9 @@ async function buildServices(
   // Secrets is built after the crew it raises cards through, so these keys reach it late.
   const secretKeys = lateSecretKeys(() => host.secrets !== undefined);
   const integrationKeys = usageRoutes.keys(secretKeys.keys);
+  vault.keepCustomKeysIn(integrationKeys, (draftId) =>
+    computerPort.at(null).signIns.custom.save(draftId, false),
+  );
   // The home's action gate, built once the decision models exist below.
   let actionGate: ActionGate;
   // Integrations (docs/integrations.md): every binding, the inbox and the asks.
@@ -743,6 +749,7 @@ async function buildServices(
     db,
     settings,
     store: personalStore,
+    keptFiles: panelFiles,
     repos,
     knowledge,
     skillsSourceDir: runbookSource,
@@ -877,6 +884,18 @@ async function buildServices(
     paths,
     style: () => host.clientCopyStyle?.() ?? "",
   });
+  // What the share command and Settings' Share reach (docs/listing-share.md).
+  const shareHost = homeShareHost({
+    paths,
+    workspaceDir: paths.personalWorkspaceDir,
+    builtinRunbooksDir: join(runbookSource, "resources/runbooks"),
+    runbooks,
+    forgeSignIns,
+    accountForge: forges.accountForge,
+    githubGateway,
+    held: feedbackHost.held,
+    now: ticker.now,
+  });
   // A call's voice reads the card in front with its picks, so a change to its draft reaches the call too.
   let draftChanged = () => {};
   const cardDrafts = new CardDrafts(db, (draft) => {
@@ -985,6 +1004,7 @@ async function buildServices(
     taskCommands,
     feedback: feedbackHost,
     clientCopy,
+    share: shareHost,
     leftBehind,
     loadLine,
     loadScheduler,
@@ -1243,6 +1263,7 @@ async function buildServices(
     ownKeyAt: (address) => devices.ownKeyPlacedIn(address),
     homeComputerName: homeName,
     host,
+    standIns,
     runbooks,
     paths,
     inbox,
@@ -1282,6 +1303,7 @@ async function buildServices(
     noteCutOff,
     agentSql,
     recordUsage,
+    usageStore,
     ledger,
     preferences,
     personal,
@@ -1296,7 +1318,7 @@ async function buildServices(
   notifyFirstmate = (wake, origin) => firstmate.notifyOp(wake, origin);
   homePersonal.attachFirstmate((wake) => firstmate.notifyOp(wake, "agent"));
   // A call with the first mate (docs/live-voice.md): its voice, its key and its bridge to the turn.
-  const { liveVoice, calls } = openHomeCalls({
+  const { liveVoice, voiceSamples, calls } = openHomeCalls({
     build: host.app,
     settings,
     keys: integrationKeys,
@@ -1693,6 +1715,8 @@ async function buildServices(
     removePanel,
     removeRunbook,
     listings,
+    startShare: (item) =>
+      startShare(item, { items: shareHost.items, runbooks, tasks, intake: supervisor.intake }),
     panelMounts,
     get browsers() {
       return readBrowsers();
@@ -1737,6 +1761,7 @@ async function buildServices(
     leftovers: leftoverPrograms,
     webSearchKeys,
     liveVoice,
+    voiceSamples,
     calls,
     images,
     forgeChanges: forges.changes,

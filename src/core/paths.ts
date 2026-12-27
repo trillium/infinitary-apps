@@ -109,6 +109,12 @@ export type AppPaths = {
    */
   homeTrailLogPath: string;
   /**
+   * What Hear it played (docs/live-voice/hear-it.md): one file of a voice
+   * reading the app's own line for each voice and pace, written only by
+   * `VoiceSamples`, so hearing one again costs nothing.
+   */
+  voiceSamplesDir: string;
+  /**
    * The task channel's keys (docs/axi-commands.md, "The channel"): 0700,
    * one 0600 file per task granted a command, emptied each time the app
    * opens and closes the channel, written only by `AxiChannel`.
@@ -251,6 +257,7 @@ export function appPathsFor(userData: string): AppPaths {
     homeTrailLogPath: join(userData, "logs", "home-trail.jsonl"),
     updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
     callTracesDir: join(userData, "logs", "call-traces"),
+    voiceSamplesDir: join(userData, "voice-samples"),
     taskChannelDir: join(userData, "task-channel"),
     gitEndpointDir: join(userData, "git-endpoint"),
     phoneDoorDir: join(userData, PHONE_DOOR_FOLDER),
@@ -356,6 +363,15 @@ export function crewmateCaptainWordsFile(
  */
 export function crewmateCardPicturesDir(paths: AppPaths, taskId: string): string {
   return join(paths.crewmatesDir, taskId, "cards");
+}
+
+/**
+ * The app's copies of what a crewmate drafted to share (docs/listing-share.md,
+ * "What is kept"): `crewmates/<taskId>/share/`, a folder a draft, outside the
+ * working copy, so the click publishes the files its card showed.
+ */
+export function crewmateShareDir(paths: Pick<AppPaths, "crewmatesDir">, taskId: string): string {
+  return join(paths.crewmatesDir, taskId, "share");
 }
 
 /**

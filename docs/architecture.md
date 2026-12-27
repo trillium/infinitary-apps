@@ -72,7 +72,22 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
   Direct-install updates, Linux updates and paired-computer downloads read the build-owned `downloads.getinfinitary.com` HTTPS feed and immutable release files (`docs/alpha.md`, “Download storage”), with the public tap retained for historical versions and before the download host exists.
   When the person presses Add or Update for a Mac reached by its address, that Mac may download this computer's published version from that download service or the public tap's GitHub release, following HTTPS redirects to its release-asset storage and checking the published SHA-256 and the release publisher's signature before starting the app.
   The same download, with the same checks, is made by a Mac a command added when the person presses Update and it takes the download order, and by the command for another Mac after the person there types yes (`docs/devices.md`, "Downloading over the connection" and "Joining by a command").
-  A call with the first mate reaches the live voice model the person picked, only after they accepted its approval screen, during one short test call when they pick it, and while a call they started is on (`docs/live-voice.md`): Grok Voice at `api.x.ai/v1/realtime` with the Grok subscription account's own sign-in, as its model list sends it; Gemini Live at `generativelanguage.googleapis.com`, whose live model list and one-session tokens are asked with the person's Gemini key applied inside Secrets, and whose session opens with that token alone; GPT-Live and GPT-Realtime at `api.openai.com/v1` with the key of a custom API saved for that address; Nova Sonic at the Amazon Bedrock account's own `bedrock-runtime` address, signed with its AWS profile; or Grok Voice at `openrouter.ai/api/alpha/realtime` with the OpenRouter account's key, which passes it on to xAI.
+  A call with the first mate reaches the live voice model the person picked,
+  only after they accepted its approval screen,
+  during one short test call when they pick it,
+  while a call they started is on,
+  and while it reads one sample they pressed Hear it for (`docs/live-voice.md`,
+  `docs/live-voice/hear-it.md`):
+  Grok Voice at `api.x.ai/v1/realtime` with the Grok subscription account's own sign-in,
+  as its model list sends it;
+  Gemini Live at `generativelanguage.googleapis.com`,
+  whose live model list and one-session tokens are asked with the person's Gemini key applied inside Secrets,
+  and whose session opens with that token alone;
+  GPT-Live and GPT-Realtime at `api.openai.com/v1` with the key of a custom API saved for that address;
+  Nova Sonic at the Amazon Bedrock account's own `bedrock-runtime` address,
+  signed with its AWS profile;
+  or Grok Voice at `openrouter.ai/api/alpha/realtime` with the OpenRouter account's key,
+  which passes it on to xAI.
   It carries the person's speech, the card in front's title, words and choices, and the first mate's replies; nothing reaches any of them on a default install.
   Card pushes reach `push.getinfinitary.com` with a phone's push address, its relay grant and the card sealed under that phone's own key, only while a paired phone has asked for them, which it does only while its own notification setting is on (`docs/phone-push.md`).
   While built-in Tailscale is turned on (off by default, INF-9620), each computer (Settings -> Devices, `infinitary-<computer>`) and phone (`docs/ios.md`) reaches Tailscale's coordination server, its relays (DERP), and its certificate authority for its own embedded Tailscale device, with Tailscale log upload compiled out (`ts_omit_logtail`).
@@ -125,6 +140,10 @@ Releases are **properly signed and notarized**, never ad-hoc signed (captain-dir
   Private HTTPS alone may append approved public PEM CAs to Node bundled normal roots, retaining hostname/chain/expiry verification.
   Pause gates subsequent requests; Disconnect stops matching work without migrating it or deleting siblings/history.
   See `docs/custom-api.md` for the profiles, storage/retention limits and packaged transport evidence.
+- **A panel or runbook the person shares** (`docs/listing-share.md`) goes to GitHub on their click of one card that shows every file and the listing.
+  The app pushes the files to a public repository of theirs, making it when they have none, and forks Infinitary's public project into their account.
+  It pushes the listing to that fork and opens the pull request; once, it posts their acceptance of the Contributor License Agreement.
+  All of it goes through their github.com sign-in, and before the click the app only reads from GitHub.
 - **The app brings its own git** (git integration phase 2, `docs/forge.md` "The app's own git"): dugite-native's macOS git for both architectures ships in the bundle (`Contents/Resources/git/`, GPLv2, named in `NOTICE`), every host git runs it, and a crewmate's shell finds it first on its search path.
   It reaches nothing the git egress above does not already name; a Mac with no developer tools needs none.
 - **Listeners have explicit scopes.**
@@ -306,7 +325,11 @@ Non-negotiable baseline (enforced by a startup assertion in dev builds):
   Card chrome (chip, title, close, pager, and footer actions) is app-owned React; only the body is freeform.
 - **Navigation lockdown**: `will-navigate` prevented; `setWindowOpenHandler` denies, routing vetted `https:` URLs through `shell.openExternal` behind a github-only allowlist.
   Plain-text card links call `inf:app:open-external` (any `https:` plus `http` loopback) so they do not depend on that host list.
-- **Permissions**: deny all except `media` (microphone) and `clipboard-sanitized-write` (Projects' copy-code button) for our own renderer document.
+- **Permissions**:
+  deny all except `media` (the microphone,
+  and the camera only while a card's allowed capture runs;
+  `docs/live-prototype-security.md`,
+  "Camera and microphone") and `clipboard-sanitized-write` (Projects' copy-code button) for our own renderer document.
   Clipboard reads and foreign documents remain denied.
 - **The task browser** (captain-approved 2026-10-04 with the task browser design, rev-10; `docs/task-browser.md`): each task may have one browser of its own, on the computer it runs on, which its crewmate drives; a task on a computer that runs work has its browser there, owned by that computer's own `TaskBrowsers`, while the captain reads and drives it from the home (`docs/task-browser.md`, "On another computer").
   The page is a hidden window of its own, never a view in the app's window, with an in-memory site-data store unique to that browser and cleared when it closes.
@@ -539,7 +562,12 @@ Persistence:
   A retired `supervision/sessions/` directory stays readable until the Settings purge removes it with those.
   `task_execution.session_file` is the backend's resume token, not always a path (`src/core/observe/transcriptSource.ts`).
 - `userData/settings.json` (a file the person writes and the app only reads, for the first mate's effort; `docs/orchestrator-contract.md`) · `userData/auth/` (0600) · `userData/accounts/` (one 0700 store per account) · `userData/models/` (voice model manifest) · `userData/web-sign-ins/` (the sites signed in to in task browsers' kept profile and the rule for each, 0700 with one 0600 file per site; `docs/task-browser.md`, "Signed-in sites").
-- **Retention (decision D-13, amended by D2 on 2026-09-08)**: voice audio is never persisted (transcribe-and-discard).
+- **Retention (decision D-13,
+  amended by D2 on 2026-09-08)**:
+  a person's voice audio,
+  and a call's,
+  is never persisted (transcribe-and-discard);
+  the one sound kept is a live voice model reading the app's own line (`docs/saved-data/voice-samples.md`).
   A task is a record, not a handle: settling (land, merge, discard) removes the worktree and branch only, and so does every other close - always, with whatever never landed saved first as one commit on the hidden ref `refs/infinitary/kept/<task-id>` (a failed save is the one case a tree stays, said in the feed; boot sweeps closed rows' trees and record-less directories under `userData/worktrees` the same way; a saved tree is reset clean into the warm worktree pool rather than deleted, see D-8); the row, its timeline and its session JSONL stay, and Observe can open a closed task's kept session.
   Ordinary timeline history is compacted past a 500-event target into one `compacted` event (counts, never content); prospective-provenance events remain verbatim, so evidence-heavy timelines may exceed the target.
   The board push is the live set, as deltas after the first push at any size.
@@ -580,7 +608,16 @@ Persistence:
   or none in 10 s,
   leaves the answer to the library as before.
   With none the answer is `none`, and dictation hides as on a Mac without WebGPU: the captain's answer was hide, not a slower processor path.
-  Otherwise a helper started for this one question loads the library, answers the providers it lists (`listSupportedBackends`), opens no graphics device and ends (`askSpeechAbility`); a listed graphics provider (`SPEECH_GPU_PROVIDERS`: WebGPU, on Metal for Apple silicon and Vulkan for Linux x64) puts the recognizer in the helper, and anything else puts it in the window, whose own adapter then decides.
+  Otherwise a helper started for these questions alone loads the library,
+  answers the providers it lists (`listSupportedBackends`) and,
+  where one is a graphics provider,
+  whether the card can run the model ("A graphics card without 16-bit shaders" below),
+  then ends (`askSpeechAbility`).
+  A listed graphics provider (`SPEECH_GPU_PROVIDERS`:
+  WebGPU,
+  on Metal for Apple silicon and Vulkan for Linux x64) on such a card puts the recognizer in the helper,
+  and no listed one puts it in the window,
+  whose own adapter then decides.
   Today that is the helper on Apple silicon and Linux x64, and the window on an Intel Mac, where the library ships no build, and on Linux arm64, whose build carries no graphics provider.
   Windows' build also carries DirectML (`dml`), which a Windows plan may add to `SPEECH_GPU_PROVIDERS`.
   The library's Windows build imports the Visual C++ v14 runtime,
@@ -591,6 +628,7 @@ Persistence:
   without them the library failed to load and dictation hid (#1517).
   The main process keeps the answer,
   what it read to decide,
+  whether each card asked does 16-bit shader work,
   a library that failed to load,
   the helper's unexpected exit,
   its move to another graphics card with the error that moved it,
@@ -618,6 +656,19 @@ Persistence:
   or on the other card too,
   the window says the graphics card lacks the memory (`shellTranscribeGraphicsMemory`) instead of that the recording could not be transcribed;
   `inf:voice:transcribe` answers that reason as `{ failure: "graphics-memory" }`.
+- **A graphics card without 16-bit shaders** (#1366, #1545): the fp16 encoder needs WebGPU's `shader-f16`, which some cards with WebGPU lack (both reports name an NVIDIA GTX 10 series card).
+  ONNX Runtime makes the session on such a card and fails at the first pass, so dictation would be offered and then fail on every try.
+  So before anything is offered or downloaded,
+  the helper that lists the providers runs the encoder's first step alone on the card,
+  a 118-byte model that casts four numbers to float16 and back (`src/main/voice/halfPrecisionProbe.ts`).
+  Where the card refuses and Linux has another (`otherCardEnv`), the main process asks the same of that one and, if it runs the step, starts the voice helper there for the run.
+  With no other card, or one that refuses or cannot be checked, the place is `none` and dictation hides.
+  The window's recognizer needs the same feature of its own adapter (`detectVoiceSupport`), and moves to no other: transformers.js checks the adapter the browser gives by default.
+  A check that fails for another reason, or takes over 10 s, leaves speech in the helper;
+  a warm-up or recording that then meets the refusal carries its own reason,
+  `graphics-f16`,
+  moves to the other card as above,
+  and where there is none the window says dictation cannot run on this graphics card (`shellTranscribeGraphicsUnsupported`).
 - **Capture**: `getUserMedia` with browser DSP on (AEC/NS/AGC) → AudioWorklet, 1024-sample mono Float32 chunks transferred zero-copy → 300 ms pre-roll ring buffer → pieces of at most 120 s, each cut at a pause past 100 s and transcribed while capture goes on, under a 20-minute recording guard (`docs/composer.md`, "Talking for a long time") → AnalyserNode waveform → linear resample to 16 kHz and silence check in a separate PCM worker.
   One no-output AudioContext and its worklet module live for the window session; each recording still releases its microphone tracks and graph on stop.
   The PCM worker starts during microphone setup and terminates after transferring the recording's last piece, or on abandon before preparation.
@@ -643,7 +694,9 @@ Persistence:
   no slow card has been measured against it.
   Past it the recognizer is ended as Dictation off ends it, so every pending request fails, the window says it could not transcribe, and the next press starts a fresh one (#1517, #1686).
 - **Quality guards**: RMS silence gate (0.006), 0.4 s minimum clip for holds (not toggled or explicitly accepted recordings), whole-transcript stock-hallucination filter (letters of every script count, so a transcript in another script is never read as empty), warm-up inference, capture-before-warm-up ordering.
-- **Graphics gate**: no graphics card or WebGPU where the model runs → the voice affordance hides entirely (the captain's answer for Linux too).
+- **Graphics gate**:
+  no graphics card or WebGPU where the model runs,
+  or a card without `shader-f16` and no other card that has it → the voice affordance hides entirely (the captain's answer for Linux too).
   The window asks for its own adapter only when its worker runs the model; the voice helper brings its own.
 - **Keybind (decision D-10, revised)**: **focused-window tap-to-toggle and hold-to-talk.**
   A quick press of the saved key (right ⌥ by default; right ⌘ or right ⌃ also offered) starts talking; the next press stops it.
@@ -857,7 +910,7 @@ The Contribution switch (redacted `decided` records, the corpus export's shapes)
 | D-10 | Voice keybind: focused-window quick press toggles talking; a hold ends on release; never ask for Input Monitoring |
 | D-11 | Machines cut from v1 entirely; architecture must keep them cheap to add (the session factory, `machine` on every spec; amended 2026-09-27). **Amended 2026-10-03**: the captain's multi-machine plan (FI3-673) adds them back - one home Mac, views and computers that run work over one paired connection (§9, `docs/connection.md`). The captain held it development-only behind one switch, `multiMachineEnabled`, so a release never showed a partial build; on 2026-10-07 the captain lifted it ("let's also remove gating for the multi-machine setup"): the switch is gone, and every build offers it |
 | D-12 | Telemetry: Umami with build-time config. **Revised 2026-09-21 (roadmap 1.4, captain lock F4c)**: off by default behind the Diagnostics switch, payload shown before the first send. **Revised 2026-09-22 (EONA alpha decision)**: on by default, disclosed in the alpha notice and on the first launch, opt-out; the same day the captain set the payload to an allowlisted event set (launch, first mate turn end/failure, the first-run funnel) with an anonymous random install ID for funnel and retention accounting - §12, `docs/sharing.md` |
-| D-13 | Retention: audio never persisted; purge control. **Amended 2026-09-08 (task-system D2)**: a task row, its timeline and its session JSONL are durable - settling removes only the worktree and branch; the purge is the one destructive control; session pruning is a measured proposal (`docs/task-retention.md`), never automatic. **Amended by FI3-1199**: a closed task's leftover files go a week after the close; its sessions, card copies and record stay. **Amended by INF-8658**: the person may keep a closed task's working files longer (30 days, 90 days, a year, or until they remove them), moved apart into a kept folder that is not the record; the purge deletes them too (`docs/task-retention.md`, "Keeping working files longer"). **Amended 2026-12 (the voice call plan)**: a call's audio is never persisted either - it passes through memory to the live voice model and back - while its words are kept as the conversation's messages, marked spoken, and the approval screen names what goes to the provider, since Grok's and Gemini's sessions offer no switch to keep nothing and what each other provider keeps is set by its own terms (`docs/live-voice.md`) |
+| D-13 | Retention: audio never persisted; purge control. **Amended 2026-09-08 (task-system D2)**: a task row, its timeline and its session JSONL are durable - settling removes only the worktree and branch; the purge is the one destructive control; session pruning is a measured proposal (`docs/task-retention.md`), never automatic. **Amended by FI3-1199**: a closed task's leftover files go a week after the close; its sessions, card copies and record stay. **Amended by INF-8658**: the person may keep a closed task's working files longer (30 days, 90 days, a year, or until they remove them), moved apart into a kept folder that is not the record; the purge deletes them too (`docs/task-retention.md`, "Keeping working files longer"). **Amended 2026-12 (the voice call plan)**: a call's audio is never persisted either - it passes through memory to the live voice model and back - while its words are kept as the conversation's messages, marked spoken, and the approval screen names what goes to the provider, since Grok's and Gemini's sessions offer no switch to keep nothing and what each other provider keeps is set by its own terms (`docs/live-voice.md`). **Amended 2026-12 (the live voice settings plan)**: a live voice model's sample of the app's own line is kept, so a person pays for it once; it holds nothing anybody said (`docs/live-voice/hear-it.md`) |
 | D-15 | Naming: "Firstmate 3000" · `com.kunchenguid.firstmate3000` · cask `firstmate-3000` · repo `kunchenguid/firstmate-3000` |
 | D-16 | Dark + light themes both ship in v1 |
 | D-17 | Presence: dock on, tray off, start-at-login off |
@@ -1321,8 +1374,9 @@ so that one save copies every page and waits for the disk on the main thread.
 The database thread (`src/core/storage/sqliteThread.ts`) folds it instead: a look every five seconds that finds new writes asks it to, and it folds only a log that long.
 A save waits for a fold only while the fold flushes the log itself, the one file both write; it never waits for the pages copied or for the database's own, longer flush.
 SQLite's own fold stays as the limit, at 16,000 pages, and at its own 1,000 again while the thread's folds fail.
-The first commit after a whole fold cuts a longer log's file back to 1,000 pages, 4 MB (`limitLogFile`, SQLite's `journal_size_limit`, set on the record's and knowledge's writers).
+The first commit after a whole fold cuts a longer log's file back to 16,000 pages, 64 MB (`limitLogFile`, SQLite's `journal_size_limit`, set on the record's and knowledge's writers).
 Without it the file stays at the longest the log ever was, through a crash and a restart too.
+The cut is at the limit, not at 1,000 pages: an ordinary log passes 1,000 before its fold, and a file cut there grows again under the next saves, which then wait for the disk.
 A truncating checkpoint is not used: it holds saves off while it waits for every reader, and a standby copy's reading takes the emptied log for changes lost.
 While copies are kept on other computers, their stream decides when each log is folded, on the same thread (`docs/devices.md`, "One numbered stream").
 

@@ -6,6 +6,7 @@ import { isHeldEntry, shownEntry } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { setCallLevels } from "../voice/callLevels";
 import { readMicAccess, settledMicLine } from "../voice/micAccess";
+import { microphone } from "../voice/microphone";
 import { CallCapture, CallPlayback } from "./callAudio";
 import { turnsAfterRecord, turnsEnded, turnsFromWords, turnsPaced, turnTaken } from "./callTurns";
 import { broughtBack, runVoiceMove, shownCardArriving } from "./voiceMove";
@@ -153,6 +154,8 @@ export const microphoneOpen = (call: Pick<CallView, "muted" | "heldOpen">): bool
  * answer that comes after the hang-up opens nothing.
  */
 type Attempt = {
+  /** Lets this window's microphone go (../voice/microphone). */
+  releaseMicrophone: () => void;
   id: string | null;
   /** Stops telling the other pages how this call stands. */
   unshare: () => void;
@@ -280,6 +283,26 @@ function asked(ask: CallAsk): void {
   else endCall();
 }
 
+/** Lets go of this page's microphone, kept for the call another page holds. */
+let releaseShared: (() => void) | null = null;
+
+/**
+ * A call another page holds uses this computer's microphone, so it takes it
+ * from a card here as this page's own call does
+ * (docs/live-voice/who-has-the-microphone.md).
+ */
+function holdForShared(): void {
+  if (useSharedCall.getState().call) releaseShared ??= microphone.claim("call");
+}
+
+function heardShared(call: SharedCall | null): void {
+  useSharedCall.setState({ call });
+  holdForShared();
+  if (call) return;
+  releaseShared?.();
+  releaseShared = null;
+}
+
 /**
  * This page's part in the one call of this program: it draws a call
  * another page holds and acts on what other pages ask of the call it holds.
@@ -291,15 +314,18 @@ export function followSharedCall(): () => void {
     const before = useSharedCall.getState().call;
     if (call) dropEndedTurns();
     else if (before) keepEndedTurns(before.turns);
-    useSharedCall.setState({ call });
+    heardShared(call);
   });
+  // Dictation here can end while the call goes on elsewhere: the call has the microphone next.
+  const stopFree = microphone.onFree(holdForShared);
   const stopAsked = api.onCallAsked(asked);
   void api
     .sharedCall()
-    .then((call) => useSharedCall.setState({ call }))
+    .then(heardShared)
     .catch(() => {});
   return () => {
     stopShared();
+    stopFree();
     stopAsked();
   };
 }
@@ -521,6 +547,7 @@ function finish(call: Attempt, reason: CallEnd): void {
   // A card another page named was for this call: the next call hears it named again.
   namedElsewhere = undefined;
   hushed = false;
+  call.releaseMicrophone();
   setCallLevels(null);
   keepEndedTurns(useCallStore.getState().turns);
   useCallStore.setState({
@@ -566,7 +593,14 @@ function follow(call: Attempt, cardAtStart: string | undefined): void {
 /** Starts a call; answers why it could not start, or null once it is on or was hung up. */
 export async function startCall(): Promise<CallEnd | null> {
   if (current || useSharedCall.getState().call !== null) return null;
+  const releaseMicrophone = microphone.claim("call");
+  if (!releaseMicrophone) {
+    // A dictation the person already let go of still waits for the computer's answer.
+    useCallStore.setState({ problem: problemOf("failed", false) });
+    return "failed";
+  }
   const call: Attempt = {
+    releaseMicrophone,
     id: null,
     unshare: () => {},
     over: null,

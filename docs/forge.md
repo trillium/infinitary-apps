@@ -358,6 +358,8 @@ Each code-host sign-in's lasting value - its refresh token where it renews, else
 - **At the home, in Secrets.**
   Each sign-in, not each host, is one hidden Secrets entry labelled "GitHub sign-in: octo", which the sign-in's file names by reference (`secret`) beside the sign-in's own `id`, with the host's permanent user number (`user`: GitHub's and GitLab's account id, Bitbucket Cloud's uuid) beside the login in the file, read at the sign-in and at each health read that finds none.
   The file keeps only what is not secret: login, scopes, kind, gitUser, way, program, generations and expiry times.
+  An access key already kept in Secrets is given with one Allow for GitLab, GitHub Enterprise and Bitbucket (`docs/secrets.md`, "The other places a key goes").
+  The host names the key's account first, so a give replaces only the account its card names, or adds a further one.
   Every use of the entry goes through the `forge-sign-in` broker, declared `signIn` like Google's sign-in, so no use asks: signing in to the host in the app is the consent ("App sign-ins" in `docs/secrets.md`).
   Settings -> Secrets lists the entry with "Manage in Integrations", and its Use history names each read and renewal.
   The crew's catalog never lists it, and no crew command can name it.
@@ -1242,6 +1244,9 @@ A computer that runs work sends `replaces` home only to a home that lists the `g
 An integration's action that changes or sends is kept in the same list as an ask of kind `integration`, carried by the same `request_write` card and taken once by the same click, which runs it through its integration rather than this gateway (`docs/integrations.md`, "The rules").
 A release file's bytes are read when the click sends it, not when the ask is kept.
 A `/feedback` draft is kept the same way by its own command, never by `github_write`: `GithubGatewayService.keepFeedback` keeps it through the github.com sign-in even for a task in the destination project, and its strip draws the title and body as readable text (`docs/feedback.md`, "The review card").
+A panel or runbook the captain shares is kept that way too (`keepShare`), and every rule here that names a `/feedback` draft holds for it.
+Its button reads "Share it publicly" or "Take it back" (`shareWords`), and its click runs several reads and writes in order.
+One that stopped partway goes on without a second click (`docs/listing-share.md`, "What the click does").
 For such an ask the answer names its id and tells the crewmate to put it on a card.
 `emit_card` takes an action whose effect is `{ kind: "request_write", ask }`, beside the crewmate's own Not now and its words on why.
 The emit refuses an ask that is not the task's or was already taken, two asks on one card, and an ask beside a merge or discard; only a crewmate's card on its own task may carry one.
@@ -1626,10 +1631,16 @@ A crewmate on a computer that runs work does the same with a branch it checked o
 A kept approval that waits at the task's current version on something that moves without its builder - the batch line, the host's merge queue, the review its host requires, its checks still running with none failed, or the host working out the merge (`keptMergeRests`, `restsOn`, `src/core/orchestrator/mergeAuthorization.ts`) - lets the builder rest (INF-10951).
 A send-back from its batch of a version the approval covers stops the rest until its crewmate answers it, so a passed run, the idle watch and the heartbeat reach the crewmate that owes the send-back's checks ("A change sent back"; `sendBackOwed`, INF-12070).
 At the idle boundary after the turn that left it waiting, once no background job of its own still runs, the builder's conversation ends and the task's timeline says so once; the task stays open and idle, and the board, the task record and the crew scene still show it waiting, with its branch, working copy, saved conversation, approval, story and reviews kept (`CrewSessions.restBuilder`).
-While it rests with no conversation open,
-the host's notices that ask nothing of it go to the timeline once and are never delivered (`quietWhileResting`,
-`src/core/orchestrator/restingBuilder.ts`);
-every other host row opens a repair,
+While it rests with no conversation open, the host's notices that ask nothing of it go to the timeline once and are never delivered (`quietWhileResting`, `src/core/orchestrator/restingBuilder.ts`).
+A failed read of its checks at a version the approval covers is one of them unless the app is not signed in where the project lives:
+the kept merge's own reads go on,
+and a read that finds a red check is its own notice.
+A conversation that stays open while the approval rests,
+such as one an app update or a change in instructions renewed,
+or one with no saved session to end,
+is not told that it waits in line either:
+that notice is one timeline line (`DependencySteers.tellMergeLine`).
+Every other host row opens a repair,
 except one answering the rested conversation's own work or a priority notice,
 which reopens it (`OWN_WORK_ROWS`,
 below),
@@ -1642,7 +1653,19 @@ as well as at every idle boundary,
 so a resting change merges once its checks pass with no model turn,
 even after the check watch stopped at its two-hour bound.
 When that bound ends the watch while the builder rests, the timeline says so and the first mate is woken once for that version (`longChecksWake`, once-named `kept-checks-long`), in case the checks look stuck; the builder is not woken (the captain's choice on this change's review).
-Evidence: `restingBuilder.test.ts` (the bounded check over every wake kind, every kept-merge wait, the checks reading, the version, the open conversation and the task's state, and each kept row's timeline line in every catalog language), `restingBuilder.lane.test.ts` (each delivery path: a host steer, the lane's sweep, and a job's end told at the next start or after a computer that runs work reported its count at zero) and `idleLadder.mergeLine.test.ts` (the rest itself, the one notice to a conversation still open, and a failed check climbing as before).
+Evidence:
+`restingBuilder.test.ts` (the bounded check over every wake kind,
+every kept-merge wait,
+the checks reading,
+the version,
+the open conversation and the task's state,
+and each kept row's timeline line in every catalog language),
+`restingBuilder.lane.test.ts` (each delivery path:
+a host steer,
+the lane's sweep,
+and a job's end told at the next start or after a computer that runs work reported its count at zero) and `idleLadder.mergeLine.test.ts` (the rest itself,
+the one timeline line for a conversation still open,
+and a failed check climbing as before).
 
 ### A repair of an approved change
 
@@ -2328,10 +2351,21 @@ whose last batch goes through Bitbucket's merge queue.
 
 ### Line counts on merge cards
 
-The merge card measures a change rebuilt on a batch from the batch version it builds on, using the same recorded rebuild versions and Git ancestry as the batch.
-One built on a version no pass offers it is counted from where it meets the default branch until a batch carries it,
-so its count includes that version's other changes,
-which the batch leaves out ("A change rebuilt on an open batch").
+The merge card measures a change built on a batch from the version the combine reads it from,
+using the same recorded versions and Git ancestry as the batch (`changeCountFrom`,
+`src/core/batches/countFrom.ts`).
+A change no mark covers is counted from the nearest version the record names that its branch holds and that carried another change,
+or whose changes the record cannot say,
+also one no pass offers it any more,
+or from an ended batch's version whose changes all merged,
+so its count leaves out that version's other changes,
+as the batch does ("A change rebuilt on an open batch").
+Where that version carried an earlier version of the change itself that did not merge there,
+the count first takes that earlier version's commit out of it,
+as the combine does (`ownWork`),
+so the earlier version's files count as the change's own.
+Where those commits cannot be told apart, the combine leaves the change out, and the count reads from the version as it stands.
+A change on another computer is counted the same way there; one whose computer predates this (`own-earlier-line-count.md`) counts from the version as it stands.
 The count is the net diff from that version, not a sum of each commit's edits or of the batch's changes.
 
 A repair of a captain-approved Careful change goes through builder validation and lineage, without a routine reread of code or proof.
@@ -2373,6 +2407,7 @@ Every other outside pull request merges alone as before, and so does any on GitL
 At the click the app runs every gate a merge alone runs, reads the project's merges again, and makes the last look before anything is sent.
 It then sends one approving review with no words to the pull request at the approved version, under the captain's sign-in (`Forge.approveChange`), so its author sees the approval at once; the review is marked on the merge review before it goes out (`MergeReview.approval`) and never sent again, whatever came back.
 The approved version goes in line with its number and source repository (`BatchChange.number`, `BatchChange.fork`), carrying the crew's story title and words; the saved-story card's merge and a merge card naming the review do the same (`ChangeMerge.outsideInLine`).
+It names no task to go behind (`BatchChange.after`), even when the review's working copy started on another task's approved version, since the contributor's branch is not built on it.
 A project that stopped allowing merge commits by the click merges it alone, with no approving review.
 
 The combine reads its approved head from the host's own pull request ref (`refs/pull/<n>/head`) and leaves it out as moved unless the ref is at that version (`combineOutside` in `combine.ts`).
@@ -2522,7 +2557,34 @@ is left out when that other version carried a change that no longer stands (`dep
 and its crewmate is told to rebuild it without that version (`LEFT_OUT_WORDS.departedWork`).
 An earlier version of the task it was built on is no such change where that task's version was built on that batch version.
 A version whose changes the record cannot say leaves the change out too (`LEFT_OUT_WORDS.unknownWork`).
-A practice that finds either tells the same reason,
+A change built on another task's approved version may also hold an earlier version of that task,
+as after a merge of the newer version, or of a batch version that carries it, into a branch started on the older one.
+Git's merge then keeps what only the older version had,
+though that task's newer approval dropped it.
+So the combine reads the batch before and after the change against each earlier version of that task its branch still holds (`droppedWork`,
+`src/core/batches/droppedWork.ts`,
+from `CombineInput.parentVersions`),
+and leaves the change out when it brings back a file,
+a line or a deletion that only that version had,
+in a file the change moved since too,
+naming the version and the files (`LEFT_OUT_WORDS.parentDropped`).
+It never takes that work out by itself,
+since the change may hold it on purpose,
+as when work moved from one task to the other:
+rebuilt without that version,
+the change goes with whatever of it the crewmate brings in as its own.
+A change that holds such a version and none of its dropped work goes as any other,
+also where it deletes or moves a file that version edited.
+Where that version put a line in place of another and the change has neither,
+the change is left out too:
+its files do not say which of the two it started from.
+Commits of an earlier version that a crewmate copied onto the newer one,
+as a plain rebase does,
+read as the change's own.
+So do lines the change rewrote or moved into another file,
+and a moved file git no longer reads as the same one,
+as when the change rewrote most of it or the file is only a few lines long.
+A practice that finds any of these tells the same reason,
 whatever version it names to rebuild on.
 The record names an ended batch's versions for 14 days ("A held batch");
 a change approved later on one of them is carried whole.
@@ -2572,6 +2634,11 @@ the same change built on another task's version;
 a branch holding two versions;
 a version saved without its changes;
 and what the waiting line's try and a practice say of each),
+`src/core/batches/combine.droppedWork.bounded.test.ts` (real git:
+every kind of work a task's newer version can drop,
+against both ways that version was written and was taken in,
+with that task ahead or merged,
+for a change that kept the dropped work and one that did not),
 `src/core/batches/combine.ownEarlier.bounded.test.ts` (real git:
 every route a change approved again on the batch version that carried its earlier version takes to a combine,
 a held batch's fix approved after that batch ended included,
@@ -2662,18 +2729,16 @@ Once its base merged:
 That practice version is published only then, at a ref that is no branch or tag (`refs/infinitary/practice/…`, `PRACTICE_REF_PREFIX`), the captain's choice: a host's push triggers watch branches and tags alone, so it starts no check run on any project and shows in no branch list.
 The crewmate fetches it by that ref; a host that refuses the push tells nothing, and the change is left out as the batch forms.
 The record keeps each published ref (`BatchRecord.practiced`), and a pass deletes it with a push once no told rebuild names it, a ref already gone counting as deleted, so a task that closes or is told again leaves none behind.
-A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet:
-it waits for that rebuild,
-so its crewmate rebuilds once,
-on a version that carries both.
-Own edits are what a version changed since the newest commit it shares with the branch work goes into,
-or since the batch or practice version it was rebuilt on (`OwnEdits`,
-`src/core/batches/ownEdits.ts`),
-and they clash where both changed the same lines,
-in a file batches do not write again ("A clash only in generated files").
-Their whole versions clashing is not enough (INF-17168):
-an old change that clashes with newer work on the default branch does so with every later change that carries that work,
-and one waiting on it would hold them all back.
+A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet: it waits for that rebuild, so its crewmate rebuilds once, on a version that carries both.
+Own edits are what a version changed since the newest commit it shares with the branch work goes into, or since the batch or practice version it was rebuilt on (`OwnEdits`, `src/core/batches/ownEdits.ts`), and they clash where both changed the same lines, in a file batches do not write again ("A clash only in generated files").
+Practice reads every pair of whole versions it has not read yet for one clashing change,
+against the changes ahead of it or the earlier changes still to be rebuilt,
+in one git process (`versionsClashEach`,
+`merge-tree --stdin`),
+so a line where a steady share clashes starts git processes in proportion to the line;
+a pair git cannot read that way,
+a clash where batches regenerate and a change tried as its own difference from a merged base are each read alone.
+Their whole versions clashing is not enough (INF-17168): an old change that clashes with newer work on the default branch does so with every later change that carries that work, and one waiting on it would hold them all back.
 A change that settled a clash between the version it was rebuilt on and newer work edited those lines itself.
 Git marks a whole stretch of lines where an old change meets newer work, so an edit of another change's inside that stretch still reads as a clash and waits.
 The told rebuild is kept as any other,
@@ -3175,7 +3240,25 @@ and the next practice tells it.
 The record keeps each batch that merged or closed as `BatchRecord.finished` - its number, link, members, when it formed and ended, its outcome and how many times it held (`finishedWith`, `src/core/batches/line.ts`) - and the view lists only those that ended in the last day (`FINISHED_BATCH_KEPT_MS`, `finishedWithin`).
 A batch that closed also names the changes sent back from it, by the title each send-back keeps (`BatchSendBack.title`), so one that closed once every change was sent back still lists them.
 An older entry stays saved until the next batch ends, which drops it.
-`batches.list` is read again on each change to a batch record (`repo_batch`), each new checks reading (`batch_checks`), a project set up, configured or removed, each change to a task record (`task_changed`), which moves a left-out change's next step, and once a minute, so a batch leaves Last day a day after it ended; an answer the same as the last is not delivered.
+`batches.list` is read again on each change to a batch record (`repo_batch`),
+each new checks reading (`batch_checks`),
+a project set up,
+configured or removed,
+and once a minute,
+so a batch leaves Last day a day after it ended;
+an answer the same as the last is not delivered.
+A change to a task record reads it again only when it may move the answer held (`taskMovesBatches`,
+`src/shared/batchMoves.ts`):
+one to a left-out change's task,
+to the task repairing the open batch,
+or to the open review of either,
+whose title and next step the answer takes from the task record,
+and a task's move to another project,
+which gives it another key.
+Every other task the answer names is a change the project's own record titles,
+so a line on its timeline asks for nothing:
+a busy computer changes tasks about 50 times a minute,
+and each answer reads every project (`src/core/batches/viewMoves.bounded.test.ts`).
 
 Collapsed, the panel's header says the open batch's state and how long it has held it ("checking 49m"; "merging 35m" once its checks passed with nothing holding it, counted from then ("A batch whose checks passed"); "waits for" and a task's key while it is ready to merge and that task's crewmate owes an answer to the captain's newer words, "Words to a change's crewmate"; for a hold, who has it: "repairing 5m", "rerun passed", "needs you 5m" or "held 5m", and "checking fix 12m" from the run's push while the crew has it and the early run with its fix still has checks running) and how many changes wait and are left out.
 Its first words are bright unless the crew has the hold, and its left-out count is bright while a left-out change needs the captain or no one, as every panel marks what needs the captain.
@@ -3470,21 +3553,11 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   through `ChangeChecks.readWatched`):
   every minute for 10 minutes,
   then every 2,
+  asked together with the other watches ("Batched watch reads" below),
   up to the two-hour bound,
   which leaves out time held in its CI's queue ("Waiting in its CI's queue" below).
-- **Waiting in its CI's queue**:
-  a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`,
-  `checkItemSchema`),
-  a typed host fact:
-  on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created,
-  so a waiting one carries no start);
-  on GitLab a pipeline or job that is `created`,
-  `pending` or `waiting_for_resource`;
-  on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
-  GitHub's readings were confirmed on a test repository:
-  a run held by a `concurrency` group reads `pending`,
-  and one waiting for a missing runner reads `queued`;
-  GitLab's and Bitbucket's follow their documentation.
+- **Waiting in its CI's queue**: a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`, `checkItemSchema`), a typed host fact: on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created, so a waiting one carries no start); on GitLab a pipeline or job that is `created`, `pending` or `waiting_for_resource`; on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
+  GitHub's readings were confirmed on a test repository: a run held by a `concurrency` group reads `pending`, and one waiting for a missing runner reads `queued`; GitLab's and Bitbucket's follow their documentation.
   A GitHub run's `waiting` (an environment's approval) and `requested` wait for a person or GitHub, not a machine, and read as running.
   The queued time comes from a run's `run_started_at`,
   which a re-run resets;
@@ -3648,7 +3721,10 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   and reads again at the time GitHub named,
   or a minute on when it named none (`ForgeAllowanceSpent.resetAt`,
   INF-2149,
-  INF-16087);
+  INF-16087),
+  past its two hours too,
+  so the next read that answers decides (`waitsOutRefusal`,
+  INF-18500);
   the quiet refresh and the merge read wait the same.
   Each wake is named by the watch and the event (`check-watch:<head>:<since>:failure` or `:end`), and the inbox records the name with the row it queues (`InboxStore.enqueueSteerOnce`), so a restart between the wake and the clear never sends it again.
   A wake recorded before the early wake existed, named `check-watch:<head>:<since>`, still counts as the end wake.
@@ -3716,7 +3792,10 @@ Wherever the app shows a task's checks - the fact strip on the crew summary and 
 Every reading writes `ciStartedAt` and `ciFinishedAt` on the task's delivery facts (`checksTimes` in `src/shared/checksSpan.ts`): the first check's start; once green the last check's finish; once red the first failure's finish.
 A merge card's Checks state on a reading that carries the batch check shows no duration, since that reading's times span the change's place in its batch ("Batches of your own" above).
 A reading with no start clears both, so a new version starts the count again, and a rerun that the host lists as the newer check counts from its own start.
-The task record's cell reads `running for 15m`, `passed in 14m · 5m ago` or `failed after 9m · 5m ago`, in whole minutes redrawn each minute (`src/shared/checksSpan.ts`); on rest it shows when the first check started and when the app last read them.
+The task record's cell reads `running for 15m`,
+`passed in 14m · 5m ago` or `failed after 9m · 5m ago`,
+in whole minutes redrawn each minute (`src/shared/checksSpan.ts`) and worded in the window's language (`docs/i18n/checks-line.md`);
+on rest it shows when the first check started and when the app last read them.
 The merge card's Checks state says `running for 15m`, `passed · 5m ago` or `failed · 5m ago` in the open, and keeps the counts, how long the checks took and both times for rest (`checksRestWords`, INF-3709's plan).
 The crew summary says the checks as one state with that time beside the pull request, with no counts and no `ago` (`running for 11m`, `checkSnapshotState`, INF-2528).
 A reading of an earlier version of the change says `not read for this version` there, as the task record does, never that version's result (`currentCheckState`, INF-2538).
@@ -3745,7 +3824,10 @@ A run read at another version shows no state, and the state goes when the watch 
 
 A crewmate's short `read_workflow({ runId })` of a run still going saves a watch in the task's `runWatches` delivery facts (`WorkflowEvidenceService`, `RunWatcher`).
 The short read says the app is watching and tells the crewmate to end its turn, never sleep or loop on reads.
-The run and its latest jobs are read on the supervisor's shared 60-second tick, through the project's forge and app-owned sign-in, with no model turn and outside the gateway's sharing.
+The run and its latest jobs are read on the supervisor's shared 60-second tick,
+together with every other watched run ("Batched watch reads" below),
+through the project's forge and app-owned sign-in,
+with no model turn and outside the gateway's sharing.
 Each task watches up to five runs, each for three hours from its first read; another read preserves that start, and an over-cap read explicitly says no wake will come for that run.
 A read that finds the run queued while another run of the project runs leaves that time out of the three hours,
 as the check watch does ("The check watch",
@@ -3767,8 +3849,9 @@ a gone run or an unreadable run sends an end wake too.
 A typed transient host failure reads again within the bound; a sign-in or other permission refusal ends the watch immediately.
 A refusal for the host's rate limit,
 a spent hourly allowance or GitHub's secondary limit,
-is a wait within the bound,
-never an unreadable run:
+is a wait,
+past the three hours too,
+never an unreadable run until the watch's 24 hours end (`waitsOutRefusal`):
 the next read goes no sooner than the time the host named and than a wait that starts at a minute and doubles each time the read is refused again,
 up to an hour (`hostWaitAfter`,
 INF-16087),
@@ -3874,6 +3957,49 @@ Used above the app's count is what other programs spent, or what this app spent 
 A line is written at a window's first call, then on the first call five minutes or more after the last line, at once when the allowance is spent, and when the next window's first call closes it, so a quit loses the calls since the last line.
 The supervisor's hooks are named in `src/core/orchestrator/githubCallers.ts`; the sign-in's health read, the changes panel and the batch pass are named where they are built, and any other call reads `other`.
 A computer that runs work reads only its own sign-in's health there, and those calls are not counted.
+
+## Batched watch reads
+
+Each minute the watches due on the tick ask GitHub about everything they watch together, in place of two or three REST reads each (`WatchRound` in `src/core/orchestrator/watchRound.ts`, INF-18500).
+One GraphQL request a repository names every watched run (`Forge.watchedRuns`) and another every watched pushed version (`Forge.watchedChecks`),
+up to 50 runs and 30 versions a request (`src/core/forge/providers/github/watchReads.ts`);
+a run or version several tasks watch is asked about once.
+Tasks of one contribution project can publish to its fork or to the project it came from, and each run and version is asked where its own task publishes.
+A run that a contribution's fork hosts is not in that project, so it keeps its REST reads, which try the fork next.
+GraphQL has an hourly limit of its own, so a minute with nothing to say spends almost nothing of the REST limit.
+
+- **A batched reading only says that nothing needs a wake.**
+  It is taken while the run or a check still runs, no failure is news to the crewmate, and the watch is inside its bound.
+  Any other reading takes the ordinary REST reads, so every wake and its words come from the reads `check_change` and the merge gates make.
+- **What GraphQL cannot say as REST does** is read by REST once for each attempt and kept while the app runs (`GitHubWatchFacts`):
+  a run's name where its workflow sets `run-name`,
+  when a rerun started,
+  and the workflow runs listed at a version,
+  read again when a run,
+  an attempt or a linked pull request there changes.
+- **Falling back**:
+  an item GitHub leaves out or cuts short (over 100 checks in one run,
+  over 20 check suites at one version),
+  a query it refuses,
+  a version whose list of workflow runs it refuses,
+  and a host with no batched read (GitLab,
+  Bitbucket) leave each watch to its REST reads on the same tick.
+- **A rate limit refusal holds the round**:
+  when any of these reads is refused for GitHub's rate limit,
+  over GraphQL or REST,
+  no watch through the same sign-in reads before the time GitHub named.
+  GraphQL refuses with a 200 too: one with no data counts when no calls are left,
+  when it carries a retry-after or when it names the secondary limit,
+  as a 403 does ("Failures are typed" below),
+  and one with a `RATE_LIMITED` error always does (`graphqlDataOf`).
+  The hold is in memory; each refused watch also saves its own next read.
+  The read after a crewmate's turn still goes, by REST, since a merge card may wait on it.
+- **Not in the round**:
+  finding a branch's newest version and its open pull request,
+  the quiet refresh,
+  comments,
+  whether another run of the project runs,
+  and which newer run replaced a cancelled one stay conditional REST reads.
 
 ## Time limits
 
@@ -4148,7 +4274,12 @@ With no identical copy left, the refusal names the view and side the picture sho
 #### The one call to the merge card
 
 `show_merge_card` (`src/core/pi/forgeTools.ts`, INF-3717) takes a crewmate from its committed work to the saved-story merge card in one call, walking fixed steps in order (`src/core/orchestrator/mergeCardSteps.ts`): work committed, story words, branch pushed at that version, review and live proof at this version, pull request open, story published and read back, checks passed, no open waits, card shown.
-Its optional story refers to the full shape served on `prepare_change`, and both calls validate it through the same story parser before staging.
+Its optional story,
+as a tool,
+refers to the shape served on `prepare_change`,
+whose `risk` and `requiredActions` take `emit_card`'s shapes,
+and as a command carries the full shape itself (`docs/axi-commands/open-story-parts.md`);
+both calls validate it through the same story parser before staging.
 It resolves the change from the checkout.
 On direct pull-request delivery, a selected request pins its number: a different checkout or a request no longer open never opens a replacement, and a request that predates saved stories uses its explicit merge review instead.
 To return to the task’s own branch instead, select its change id with `check_change`.
@@ -4330,6 +4461,10 @@ The story's saved title, risk and required actions win on `emit_card presentatio
 
 A Careful builder names `github_write.validationEffect` when the write is a shared validation effect, rather than ordinary delivery.
 The effect request's `forgeWrite` binds the host, method, path and SHA-256 digest of the exact JSON body bytes (absent only for a bodyless call).
+Its path is kept as the gateway sends it,
+with one leading slash,
+and every comparison reads both paths that way (`sentForgePath`),
+so a write asked as `repos/...` matches the `/repos/...` that is sent.
 A validation effect cannot accompany a release `file`: JSON-bound permission does not authorize those file bytes, so the gateway refuses without sending or consuming it.
 The write gateway checks those facts at execution, also when sending a kept write, and marks its result unknown before sending so it cannot be repeated after a lost answer.
 A changed call needs fresh review and consent; a refused validation check sends nothing and returns its reason.

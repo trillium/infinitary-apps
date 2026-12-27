@@ -155,6 +155,12 @@ Inside the frame it exposes `window.inf` and nothing more:
 | `inf.expand(element, state)` / `inf.expanded(element)` | a `data-inf-expand` part of the body full screen in a live copy of the body, at its state, which comes back as an `inf-expanded` event on close; `expanded` reads the state in the copy and fixes the part to the window, a pinch reaching it as Ctrl-scroll | a mount that offers it (`keys.expand`); 4,096 bytes of state; the captain's own press |
 | `inf.picture(svg)` | one of the body's own drawings in the picture viewer, as a press on a diagram sends it, marked as asked; one-way, nothing comes back | a mount that opens pictures; the host's own gesture and focus rules, as for a press |
 
+A card's camera and microphone are no verb of `inf`:
+the bridge answers the web's own `navigator.mediaDevices` and `navigator.permissions` calls with its `capture` request,
+on a mount whose host offers it (`FrameMountSpec.capture`),
+which only an open card's is;
+a panel's own calls are refused as before (`docs/live-prototype-security.md`,
+"Camera and microphone").
 Every verb is request/response with a correlation id (`FrameRequest` / `HostMessage`), so a later verb is an addition to the same envelope.
 `resize` and `link` stay as one-way notifications, and `data-inf-action` clicks plus `window.infAction` stay for agent-authored card bodies.
 `draft` is the link's sibling for the message box (FI3-1164): a click on a `data-inf-draft` control posts its words, one line, which a card's host puts at the start of the message box only from the card on screen whose frame holds the window's focus (`FrameMountSpec.onDraft`, `docs/card-authoring.md` "Style"); a mount that takes none ignores it, and adding it moved `FRAME_BRIDGE_SHA256`.
@@ -201,10 +207,31 @@ An answer finished after the document that asked was replaced (`expectDocument`,
 
 `src/shared/reads.ts` - beside the protocol, never in a plugin-only namespace.
 Eight names, frozen: `observe.sessions`, `observe.session`, `observe.live`, `quota.snapshot`, `feed.recent`, `crew.counts`, `repos.list`, `update.status`.
-Task-system P3 (2026-09-09) added three, frozen the same way: `tasks.board` (re-reads on the `inf:tasks` push, never per task event), `tasks.detail` (re-reads on a `task_changed` / `task_event` for its own id, the whole-board push, a board delta that moves a row it names (`boardDeltaMovesRecord`), a model response of a task in its family (`responseMovesRecord`) and a card push, and repaints on presentation-only changes) and `projects.list` - over `inf:tasks:board`, `inf:tasks:detail`, `inf:projects:list` (`src/shared/tasks.ts` carries the shapes, contract 1.2.0).
+Task-system P3 (2026-09-09) added three,
+frozen the same way:
+`tasks.board` (re-reads on the `inf:tasks` push,
+never per task event),
+`tasks.detail` (re-reads on a `task_changed` / `task_event` for its own id,
+the whole-board push,
+a board delta that moves a row it names (`boardDeltaMovesRecord`),
+a model response of a task in its family (`responseMovesRecord`),
+a card push in which one of its own cards came,
+changed or left (`cardsMoveRecord`) and a line on one of its cards' threads (`threadMovesRecord`),
+and repaints on presentation-only changes) and `projects.list` - over `inf:tasks:board`,
+`inf:tasks:detail`,
+`inf:projects:list` (`src/shared/tasks.ts` carries the shapes,
+contract 1.2.0).
 Git integration PR 1.2 (contract 1.28.0) added `forge.changes` over `inf:forges:changes`: the captain's open proposed changes, read with the captain's in-app sign-in, re-read on the `inf:forges` push and every five minutes.
-The Batches panel added `batches.list` over `inf:batches:list`: each project on batched pull requests with its line, open batch and checks reading, changes left out and the batches that ended in the last day, re-read on `repo_batch`, `batch_checks` and a project's setup, configuration or removal, and every minute (`docs/forge.md`, "The Batches panel").
-The Cursorless cheatsheet added `cursorless.cheatsheet` over the host channel `inf:cursorless:spoken-forms`, the first read the window's own computer answers: Talon's spoken-forms file in its home folder, re-read every five seconds (`docs/hats.md`, "The cheatsheet").
+The Batches panel added `batches.list` over `inf:batches:list`:
+each project on batched pull requests with its line,
+open batch and checks reading,
+changes left out and the batches that ended in the last day,
+re-read on `repo_batch`,
+`batch_checks`,
+a project's setup,
+configuration or removal and a change to a task whose record says a next step it shows (`taskMovesBatches`),
+and every minute (`docs/forge.md`,
+"The Batches panel").
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.
@@ -215,6 +242,7 @@ Each entry maps a name onto a channel of `src/shared/ipc.ts` (`surface: "core"`,
 The one new read channel is `inf:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
 
 The `computers.resources` read serves shared live CPU,
+graphics,
 memory and disk space observations,
 with receiver-owned age and unknown reasons,
 through `inf:computers:resources` and its same-named value push (`docs/helper.md`,
@@ -474,7 +502,12 @@ The honesty the typed reads carried lives in the columns (B4 b): a count nobody 
 `v_feed_v1`'s lines are authored by the feed's own function (`taskFeedLine`, registered as the SQL functions `fm_feed_text` / `fm_feed_kind` on every connection that reads the views), so it says what `feed.recent` says (`views.test.ts` compares them), save one thing.
 A line in `v_feed_v1` or `v_task_events_v1` that names a Claude account by its sign-in email names it as `v_quota_windows_v1` does ("Account 2"), through the SQL function `fm_panel_names` and the latest quota reading's `panelSignInNames`, so no view hands a panel a Claude sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
 `feed.recent` and `tasks.detail` do the same for every frame that is not the app's own, the captain's and added panels and every card on the desktop and the phone, through the read's `panel` grant; the app's own Activity panel and a task's record keep the email.
-Migration 42 created them; every later migration drops them first and re-creates them last, and every open reconciles them against `views.ts`, so an edit there reaches an existing database.
+Every open that reaches migration 42 ends by building them if they are missing or differ from `views.ts` (`migrate`, `src/core/storage/db.ts`), so an edit there reaches an existing database.
+An upgrade drops them at its first pending migration after 42 and builds them once, after its last.
+Each migration commits on its own,
+so an upgrade cut short leaves no views until the next open builds them,
+and another connection reading a view during an upgrade fails with "no such table";
+the app reads them only once its open has ended.
 
 **Versioning** (B5 b): every name carries its version and a query names it exactly - there is no plain `v_usage` and no aliasing.
 `v_placements_v1` contains bounded historical start commitments without the private preparation origin, not live capacity; it requires its own declared and granted view like every other SQL read.
@@ -1036,6 +1069,7 @@ so nothing is compiled after it;
 a quit waits at most `QUIT_SEND_MS`.
 The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.infinitary.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
 The D-13 purge clears the store and the compiled cache; the workspace's files stay, like a repo's.
+A folder of either cache that refuses removal leaves the rest to go, and every panel loads again (`PersonalExtensions.purge`).
 
 Frozen surfaces: no new top-level `window.infinitary` key (`plugins` gained `personal`, `invoke`, and `db`), no new tool, three core invoke channels and two core pushes, `PROTOCOL_VERSION` 1.5.0.
 The word "extension" and the word "plugin" reach no user surface (`tests/e2e/personal-panels.spec.ts` asserts it the way `report-sort.spec.ts` does).
@@ -1146,7 +1180,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The words "extension" and "plugin" reach no user surface (`tests/e2e/personal-panels.spec.ts`).
 - The record, through SQL (plugin data surface, Phase B, captain's locked plan 2026-09-24; "The record, through SQL" in `docs/ui-plugins.md` is the one home): a plugin reads the app's record with one read-only query over the eleven published views `v_*_v1` - the `sql` read over `inf:sql:query`, the views a query may reach being the plugin's GRANT the host adds (`ReadGrant`), never the subscriber's args.
   `src/core/storage/views.ts` is the ONLY writer of view SQL; names carry their version and are queried exactly (no plain name, no aliasing - captain's B5 b); additive changes keep the name and bump `SQL_VIEWS_MINOR`, a break ships `_v<N+1>` and keeps the old view two releases; `views.test.ts` pins every column list.
-  Every migration after 42 runs with the views dropped and re-creates them last, and every open reconciles them, so a migration test that reverses a column a view reads must `dropViews` first.
+  An open builds the views once,
+  after its last pending migration ("The record,
+  through SQL" says when they are missing),
+  so a migration test that reverses a column a view reads must `dropViews` first.
   The engine (`src/core/sql/`) proves names by compiling the query on a scratch schema of the declared views before running it read-only - never trust the authorizer's "innermost view" argument, a query's own CTE can carry a published view's name - and runs in a PROCESS, never a worker thread: `Worker.terminate()` cannot stop one native SQLite step, and the 250 ms cap is a kill (`utilityProcess` via `HostCapabilities.sqlProcess` in the app, `forkChildProcess` in tests, where `tests/helpers/sqlProcessBundle.ts` builds the entry because Node cannot resolve `@shared` aliases).
   `v_feed_v1` is authored by `taskFeedLine` through SQL functions every reading connection registers (`registerViewFunctions`), and it and `v_task_events_v1` write each Claude sign-in email as its account's name (`fm_panel_names`).
   The authoring guide is the seeded `usage` skill; retiring the typed reads is a follow-up, one read at a time.
@@ -1179,7 +1216,13 @@ Every panel's place is one saved arrangement ("Preferences by talking"), and the
   A reset is the one first mate change that may move several panels at once, and only while it keeps every panel's visibility and collapse.
 
 **Removing a panel by hand.**
-While one of the captain's own or added panels is held on the rails, a remove zone shows above the message box, as wide as it (`removeZoneAbove`, `src/renderer/src/plugins/panelDrag.ts`); over it the zone names the panel and the ghost and line go, and letting go there puts the panel back and asks in the zone's place (`PanelRemoveBar.tsx`). ⌫ or Delete on the panel's chevron asks the same, and a Settings → Panels row asks in the row from its Remove button or ⌫.
+While one of the captain's own or added panels is held on the rails,
+a remove zone shows above the message box,
+as wide as it (`removeZoneAbove`,
+`src/renderer/src/plugins/panelDrag.ts`);
+over it the zone names the panel and the ghost and line go,
+and letting go there puts the panel back and asks in the zone's place (`PanelRemoveBar.tsx`). ⌫ or Delete on the panel's chevron asks the same,
+and a Settings → Panels row asks in the row from Remove in its ⋯ menu or ⌫.
 The question's Cancel has focus, Escape or a press outside it closes it, and only its Remove removes, through the one step every door takes (`stepRemove`, `panelRemoveFlow.ts`) and the core's one removal (`inf:plugins:remove`, `docs/personal-panels.md`, "Fix forward, remove").
 After a removal, focus goes to the next panel's chevron on that rail, or the row now in the removed row's place; the app's own panels and a runbook's offer no zone and no Remove, and their rows say why on ⌫ (the captain's pick: no zone for the app's own panels).
 

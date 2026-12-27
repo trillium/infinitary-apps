@@ -131,6 +131,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.thread`, Show or hide the card's thread | window, run by the shell page | ⌘\ (collapse, expand, chat, replies and messages find it too) |
 | `cards.thread-new`, Go to the thread's new messages | window, run by the shell page | none: chosen by name; the shown card's jump down, while the captain reads above the thread's foot (`docs/card-threads.md`, "Keeping your place") |
 | `cards.sound`, Play or pause the card's sound | window, run by the shell page | none: chosen by name (sound, audio, listen and narration find it too); the shown card's sound strip ("Sound clips" in `docs/card-authoring.md`) |
+| `cards.capture-allow`, Allow the card's camera and microphone; `cards.capture-not-now`, Refuse the card's camera and microphone; `cards.capture-stop`, Stop the card's camera and microphone | window, run by the shell page | none: chosen by name (camera, microphone, video and record find them too); the row above a card that uses them (`docs/live-prototype-security.md`, "Camera and microphone") |
 | `cards.show-info`, Show Info; `cards.show-timeline`, Show Timeline; `cards.show-cards`, Show Cards; `cards.show-files`, Show Files; `cards.show-activity`, Show Activity; `cards.show-crewmate`, Show Crewmate; `cards.show-browser`, Show Browser; `cards.next-tab`, Next tab; `cards.previous-tab`, Previous tab | window, run by the shell page | none: chosen by name (open and task record find Show Info too); on a card about a task, each Show command opens that task's tab in front of the card |
 | `browser.control`, Take or return browser control | window, run by the shell page | none: chosen by name; the shown browser uses the same control and shows an assigned key hint |
 | `browser.address`, Go to the browser's address | window, run by the shell page | ⌥⌘L: the shown browser's address field while you hold its page, with the address selected; ⌘L stays Go to the main message, so a browser's ⌘L, ⌘V, Enter never sends a link to the first mate (`docs/task-browser.md`, "Typing an address") |
@@ -439,6 +440,12 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses on a card that takes no reply or has no thread yet, and while a recording runs; a focused reply field keeps the focus, and otherwise focus lands, ringed, on what undoes it.
 - `cards.thread-new`, Go to the thread's new messages, presses the shown card's jump down in its thread (`docs/card-threads.md`, "Keeping your place"); it is refused while the thread shows its foot.
 - `cards.sound`, Play or pause the card's sound, presses the shown card's sound strip's Play, Pause or Replay; it is refused until a clip's Listen draws the strip ("This card is not playing a sound").
+- `cards.capture-allow` and `cards.capture-not-now` press Allow and Not now above the shown card,
+  and are refused while it asks for nothing;
+  `cards.capture-stop` stops whichever card has the camera or microphone,
+  from any view,
+  and is refused while none has.
+  Allow counts only from a key or press in the window, so nothing else that runs a window command can turn a device on.
 - `settings.open`, Open Settings, is the gear's own step; it refuses in Settings.
   The app menu's Settings… item shows its key and tells the page the same command when clicked.
 - `settings.keyboard`, Open Keyboard settings, opens Settings at its Keyboard tab, with the caret in the tab's search; it works from Settings too.
@@ -624,7 +631,16 @@ A list is one Tab stop, and the arrows move through it, as lists do on a Mac.
 - The phone panel's step row under Settings -> Devices' + A phone, Get the app then Join (`docs/ios.md`, "Joining and trust"), is one tablist and one Tab stop, the current step: ← and → (mirrored in a right-to-left language), ↑ and ↓, Home and End move to the other step and show it, with focus following (`PhoneSteps` in `src/renderer/src/settings/DevicesLinks.tsx`).
 - The computers nearby under the first launch's address fields, Join by its address and Another computer's "Set me up on another computer" (`docs/first-launch.md`, "Setting it up from here"), keep the same keys; the setup's seven steps are words, not stops; its key line puts focus on Cancel, so Enter never says yes to a key unread, and each other question and stop puts focus on its first button, so Enter answers it and Tab reaches Ask again, Set it up with commands and Back.
 - Settings → Panels' rows (`src/renderer/src/settings/PanelsTab.tsx`, INF-2344) are one stop, the row last focused or else the first: ↑ and ↓ move between rows across the four groups, Home and End to the ends (`rowStep`); ⌥ with an arrow moves the row's panel one place in the saved layout, ↑ and ↓ through its rail as one column and ← and → to the middle of the same group on the other rail, with focus staying on the row (`stepPanel`, `panelStepOf`); Space hides or shows the panel and Enter collapses or expands it.
-  The same ⌥ and an arrow on a panel's header chevron moves it on the rails, with focus staying on the chevron; the header's drag is the pointer's way to do it (`docs/ui-plugins.md`, "Arranging the panels"). ⌫ or Delete on a row asks in the row whether to remove its panel, as its Remove button does, when the panel is the captain's own or an added one; Cancel has focus, Escape puts the row back, and after a removal focus goes to the row now in its place (`isPanelRemoveKey`).
+  S on a row of the captain's own panel starts sharing it, as Share in its ⋯ menu does (`docs/listing-share.md`).
+  The same ⌥ and an arrow on a panel's header chevron moves it on the rails,
+  with focus staying on the chevron;
+  the header's drag is the pointer's way to do it (`docs/ui-plugins.md`,
+  "Arranging the panels"). ⌫ or Delete on a row asks in the row whether to remove its panel,
+  as Remove in its ⋯ menu does,
+  when the panel is the captain's own or an added one;
+  Cancel has focus,
+  Escape puts the row back,
+  and after a removal focus goes to the row now in its place (`isPanelRemoveKey`).
   On one of the app's own rows or a runbook's, it removes nothing and the row says why. ⌫ or Delete on the header chevron of the captain's own panel or an added one asks the same in a bar above the message box; after a removal focus goes to the next panel's chevron on that rail, else the main message.
   On the chevrons of the app's own panels and a runbook's it does nothing.
 - Settings → Projects' list is one line per project, each its own Tab stop; Enter or Space on a line opens that project's page with focus on Back (`ProjectsTab.tsx`, `ProjectPage.tsx`).

@@ -140,7 +140,7 @@ SwiftNIO SSH has no keyboard-interactive sign-in, so a computer that takes passw
 The session sends a view hello and its current in-memory epoch/sequence cursor, then reads cards, Activity, the task board and the last turn.
 The generated `PhoneRequest` limits the additional requests to the published view channels and derives their read/change distinction and message limits from the contract.
 Activity shows the newest line at the bottom, as on the Mac, and uses the Mac's feed wording, not a second event-to-words implementation.
-Each line is one row: its dot, its task key, its words cut with an ellipsis and its age (INF-1845).
+Each line is one row: its dot, its task key, its words on two lines at most and its age (INF-1845).
 Tapping a row opens the line's summary with the whole words and its exact time; tapping a key on the board opens that task's record.
 The list opens at the bottom and follows a new line while the reader is at the bottom, as a chat does; a reader scrolled up stays where they are.
 The native contract constants are generated from `docs/contract.json` with `node scripts/generate-phone-contract.ts`.
@@ -281,6 +281,41 @@ A change to either phone app keeps these rules, and Android keeps the same ones 
   A new card widens the pager by its "N new",
   so the workspace reads whether the pager and the message box share a row (`rowFits`),
   never the width that decides it.
+- **Keep a moving card's frames for it.**
+  From the touch that takes a card until the next card is in place the deck draws only that card's place:
+  `ReadOnlySession.cardsMove` holds what changes a card (`PhonePushHold`),
+  in order and for 0.9 s at most,
+  and shows it once the frame that brought the deck to rest was drawn.
+  An answer to the phone's own request never waits,
+  and a whole read of the cards or the board first takes in what waits before it.
+- **Prepare at rest, a part at a time.**
+  Once the deck has lain still for 450 ms (`keepDeckBodies`) it lets go of the bodies it no longer needs,
+  loads the next card's body behind its edge,
+  then builds that card's pane one part at a time, two frames apart (`PhoneCardDesk.built`),
+  in the shape the last card took, since a pane that changes its shape builds its choices again.
+  The card after that one loads its body last,
+  since a throw onto a card whose body has not drawn is refused and quick throws come sooner than one loads.
+  A swipe that comes sooner builds the pane at its touch.
+- **Land without handing the pane anything new.**
+  Each card's own desk says whether it is on top (`PhoneCardStands`),
+  so the card that comes up keeps its pane and draws again only what depends on being on top,
+  and the one that left does not draw again on its way out.
+- **Tell the page where its card came to rest.**
+  WebKit keeps the place it last took for the page's elements,
+  which VoiceOver and a tap by element read,
+  and a card that moves with its web view already in it changes nothing WebKit watches.
+  Once the deck rests, or a card arriving or closing moves it by an edge,
+  the shown card's body and fact strip take their place again (`CardWebHost.takePlace`), about 0.4 ms on a simulator.
+- **Tell the menus only what they may offer.**
+  A new `focusedSceneValue` makes the app build its menus and work out every window's traits again,
+  about 20 ms on a simulator,
+  and a value that holds a closure is new every time.
+  So a menu's value holds yes or no and the same few objects,
+  and a press looks up what it acts on then (`PhoneHomeMenus`).
+- **Lay a card out once.**
+  Home asks the stage's size only at the height it places it at,
+  and Home and each card in the deck answer no alignment asked from outside (`PhonePagesLayout`, `PhoneCardOwnLines`):
+  a layout's own default asks every view inside it.
 - **Wait for nothing.**
   The Keychain and iOS's widget service answer from other processes, so the widget's record is saved on a queue of its own ("The Home Screen widget").
 
@@ -291,14 +326,23 @@ a new card,
 with "N new" coming beside the pager,
 draws the stage and neither the workspace nor the shown card,
 and a message on the shown card or a change to it draws it, with what changed on screen.
-It also checks that the card stands at the height its loaded body gives it.
+It also checks that the card stands at the height its loaded body gives it,
+and that a swipe makes one pane and one web view,
+both once the deck rests,
+that a finger's step draws nothing around the card,
+that no card change is applied while a card moves,
+and that the computer closes the cards that were swiped and no other,
+with a card arriving mid-swipe,
+quick swipes in a row and Undo.
+`PhonePushHoldTests` runs every order of up to six steps through the hold.
 `PhoneFrameTests` checks that parts are joined off the main thread,
 that a pushed card's words are worked out once and none on the main thread,
 and that an unchanged card stays the one held;
 `PhoneBoardTests` checks that Tasks, on a record of 1,715 tasks, searches the body of each card put aside once,
 for its own task;
 `PhoneGlanceSavesTests` checks the widget's queue, a save the Keychain refuses included.
-No check fails on a time: a runner's speed says nothing about a phone's.
+No unit test fails on a time: a runner's speed says nothing about a phone's.
+One phone part does, with limits far above what a healthy screen takes ("The check on a home of real size").
 
 For a change that may touch these rules, take the timed run on request on the build before it and the build after it, back to back on the same quiet simulator:
 
@@ -306,18 +350,50 @@ For a change that may touch these rules, take the timed run on request on the bu
 node scripts/phone-holds.ts <Infinitary.app> <booted simulator> <output folder outside the project>
 ```
 
-It joins the Release build to a test home holding 46 open cards,
-14 of them put aside,
+It joins the Release build to a test home holding 47 open cards,
+15 of them put aside,
+the home's own one among them,
 0.93 MB in all (`tests/helpers/phoneFullList.ts`),
 sends five of each arrival,
-throws five cards toward their main choice and comes back from another app three times.
+swipes twelve cards toward their main choice,
+four of them with a card arriving under the finger and two begun before the next card is prepared,
+and comes back from another app three times.
+It reads each swipe in parts by the app's own marks (`PhoneDraws`): the touch, the move, the landing, the next card's preparation and the choice sent.
 For each it prints the longest unbroken hold of the main thread,
 in the thread's own processor time,
 which a busy Mac does not stretch,
 and how often the shown card drew;
-the bar is 16.7 ms for a new card at rest and for a sent choice.
+the bar is 8.3 ms while a finger or a card moves,
+and 16.7 ms for a landing, the next card's preparation, a new card at rest and a sent choice.
 The readings come from the app itself, in a simulator build started for the run only (`PhoneHoldProbe`).
 A simulator's times compare two builds, never a real phone's frame budget.
+
+### The check on a home of real size
+
+A freeze or a hot phone that only a long record shows passes every part run on a small home,
+so the `big-home` part (`testBigHome`,
+Android's `BigHomeJourney`) runs both apps on a made-up home of 1,715 tasks,
+25 open cards,
+11 long ones among them put aside (about 449,000 characters),
+and six panels (`tests/helpers/phoneBigHome.ts`).
+
+It opens Home,
+a card,
+Tasks,
+a task,
+Activity,
+Panels and Settings,
+and reads the longest stretch each held the main thread,
+in the thread's own processor time (`PhoneHoldProbe` on the iPhone,
+the looper's messages on Android).
+Then, with Panels opened once, it sends 70 task updates a minute and reads the processor time of the app and its web pages for 20 seconds with a card open and again on Tasks.
+It fails when one screen's opening holds the main thread for more than 1 second, app start not counted, or when the updates take more than 35% of one core.
+
+It runs on the iPhone and the iPad in the daily run on main and before each TestFlight,
+and on a branch only where the nearby-parts rule reaches it (`docs/testing/nearby-phone-parts.md`);
+it is not in the core set.
+The Android journey runs with the other Android journeys, which the daily run does not include.
+Its builds are Debug builds in a simulator or emulator, so its times compare builds with its limits, never a real phone's frame budget.
 
 ### Smooth while the crew works
 
@@ -376,7 +452,15 @@ Under Reduce Motion the row stays still: the shown card dims as the finger moves
 With **Swipe to decide** on under Settings → Appearance (INF-9611's approved plan, off by default, saved on this device alone in `PhoneSwipeToDecide`, never sent to the computer), Home draws the cards as a deck: up to two peeking card edges show 8 points apart above the shown card at 97% scale, and the chevrons, the count's menu and Shift-Command-[ and ] change cards.
 The deck has one order (`PhoneCardDeckOrder`, INF-11143): the cards drawn under the shown card are the ones after it in stack order, going round past the last, less the card held for Undo and the cards whose choice went to be sent, and when the shown card leaves by a throw, a menu pick, a tapped button, putting it aside or closing on the computer, the card drawn under it comes up; an unread card elsewhere waits for "N new", as the count and chevrons go (the captain's answer to INF-11143's next-card question).
 From the touch that starts a drag until the deck rests again, a finger, a throw in flight or the parked menu holds the deck: the cards underneath stay the ones drawn at the touch, nothing changes the shown card, and a card asked for meanwhile, a marked arrival, "N new", a notification's or notice's tap, the first mate pointing at a card or a Tasks row, waits and flies in over the card that came up once the deck rests, that card staying drawn under it until it lands.
-The card drawn underneath is then a real pane with the same view identity it keeps once it comes up (`PhoneCardDeckSlot`'s id leaves out its depth, and one modifier, `PhoneCardDeckPlace`, places it at either depth), so its body and anything opened from it stay; it is kept to the shown card's height until the shown card leaves, so a taller next card never shows its foot under a shorter card or its thread.
+The card drawn underneath is a real pane once the resting deck has built it,
+or from the touch when that comes sooner ("What may run on the main thread"),
+with the same view identity it keeps once it comes up (`PhoneCardDeckSlot`'s id leaves out its depth,
+and one modifier,
+`PhoneCardDeckPlace`,
+places it at either depth),
+so its body and anything opened from it stay;
+it is kept to the shown card's height until the shown card leaves,
+so a taller next card never shows its foot under a shorter card or its thread.
 A sideways throw on the shown card, its face or its thread on the back, uses the same gesture recognizer (`PhoneCardSwipe`) and leans the card up to 8 degrees about its foot, deciding past 40% of the card's width (160 points at most) or after a flick of 800 points a second with 10% travel; a bookmark shows the choice's label (`PhoneCardSwipeBookmark`, INF-10660): a tab behind the card's face and above the next card, 40 points below the card's top and 50 tall, on the edge the card moves away from.
 It slides out as the card travels, keeping 14 points under the card and its notched ribbon tail 10 points inside the stage measured through the lean (`PhoneSwipeBookmark.slide`), fades in over the first quarter of the way to the decide line, and is one shape with one fill and one border: outlined while dragging, filled at the decide line with one selection haptic tick; right-to-left layouts mirror both sides.
 In either layout direction the card moves and leans with the finger,
@@ -391,7 +475,17 @@ the parked menu and Undo's fly-in follow the same screen sides.
 `PhoneSwipeDecision` resolves each side from typed facts only, from the buttons the shown side offers (the thread's foot carries the face's choices but leaves out Save secret and Bring into Secrets, so a throw from the thread and its menu offer neither): toward the main button presses the `default` action or a note's one button; the other way puts a note aside, presses a lone non-danger other button, or opens a popover menu (`PhoneSwipeMenuPopover`) above the pager's centre when there are two or more other buttons or a lone `danger` button (danger rows first and set apart, others in footer order, the card's no last; rows wake 300 ms after let-go; outside tap, Escape, a changed card or a lost computer closes it and glides the card back).
 A throw alone never presses a `danger` choice, an `onMac` choice, a Secrets approval, save or bring, or a default with a required question unanswered: on the main side the card moves 30% as far as the finger, shows its reason in a dashed 48-point pill in the tab strip's place, the tabs fading under it, and returns (stepping to an unanswered required question), and on the other side opens the menu.
 A deciding let-go flies the card off from its first frame at the finger's speed on the row's release spring and frame driver, reading the card's answers in flight; a reading that fails glides the card back and its pane says why.
-A thrown choice or menu pick waits 4 seconds in `PhoneSwipeHold` with an Undo capsule (`arrow.uturn.backward`, choice label and draining ring, Command-Z) in the count's place; the next throw, a button tap, opening the menu, leaving the front or turning the switch off flushes it at once, and Undo, a changed or closed card, or losing reach drops it unsent and returns the card.
+A thrown choice or menu pick waits 4 seconds in `PhoneSwipeHold` with an Undo capsule (`arrow.uturn.backward`,
+choice label and draining ring,
+Command-Z;
+beside the message box the pill leaves the label to VoiceOver) in the count's place;
+the next throw,
+a button tap,
+opening the menu,
+leaving the front or turning the switch off flushes it at once,
+and Undo,
+a changed or closed card,
+or losing reach drops it unsent and returns the card.
 The host's Discard beside Merge is an exception: picking its menu row opens the same inline question as tapping its button instead of holding a choice for Undo.
 Cancel takes focus; Enter never confirms, and only a separate Discard press sends the choice.
 Undo flies the card back in from the side it was thrown to; a held card dropped because it changed, closed or lost reach comes back the same way once no finger or flight holds the deck, and the count's place says for 4 seconds that it was not sent and why.
@@ -481,6 +575,8 @@ The rule reads the face's own foot, never the blanks the face draws while the th
 The keyboard its reply raises never reshapes the frame (INF-1524), so the card stays inside the room the stage offers (INF-2568): a pinned card taller than that room rises inside it while its reply types, as far as shows its choices without the field's top leaving the room, and the top bar comes back as the keyboard closes.
 A reply inside the scroller of a card that scrolls whole keeps its last line in view as it grows.
 A text box inside the card's body that takes the keyboard stays in view: the body's web view keeps its page at its top when WebKit would slide it to reveal the box, and the card's scroller brings the box, with 16 points under it, into the room it shows (INF-3427, INF-3468).
+Only a text box that types moves the card, which stays still under a finger held on a choice (INF-17636, `PhoneTypingRevealTests`).
+That press selects the choice's words, for which UIKit posts a keyboard frame though no keyboard shows.
 A script in its own content world, injected into every frame of the card's page like `CardClaims`, reports the focused box's rectangle (`CardFocus`); where the room is shorter than the box and that margin, the caret's line comes into view with room around it instead.
 While a card's reply, on its face or its thread, a text box in its body or a text box in a panel's own card on Home holds the keyboard, on every device, upright or on its side, the pager, the last turn and the message box step aside, the message box keeping its draft and photos, and the card grows down to 8 points above the keyboard (INF-3468, INF-4350); they come back as the keyboard closes.
 On an iPhone on its side the keyboard and WebKit's form bar above it leave about 23 points under the bar, so while a text box in a card's body holds the keyboard there the card reaches the keyboard instead, and the caret's line comes into that room whole; a card's reply, a native field with no form bar, keeps the 8 points and still shows whole (INF-13746).
@@ -594,7 +690,7 @@ A lone or marked card stays; an ordinary reply with another card declares its de
 Settings and browser doors name the computer where they must be used and send no action, and so do a Secrets card's own choices, which need the computer's confirmation, except a bring's Don't bring and Read it, which hand nothing out and are sent like any other choice.
 A Secrets use's approval card instead shows the phone's own Only this time and Not now,
 and Allow for this task when the home's `formats` lists the task kind and every use on the card can take it;
-a card that gives a secret to a connection shows its one Allow instead of both;
+a card that gives a secret to a connection or a key field shows its one Allow instead of both;
 the phone signs each allow with Face ID and sends Not now itself (`docs/secrets.md`,
 "Remote decisions").
 An ask to keep a secret draws one masked field per secret above its buttons (`PhoneSecretAsk`,
@@ -626,6 +722,8 @@ The same read accepts older past-card ids and opens a closed card from a task re
 On a card's face the frame grows to its body's height and never scrolls itself (`scrolling="no"`), so a swipe moves only the card's own scroller, even after a revision in place that WebKit measured while it settled, and a cover's frame fills the cover and scrolls (INF-6865).
 The bundled parent uses the actual shared frame bridge, form readers, schemas, stylesheet and typefaces, generated by `node scripts/generate-phone-cards.ts`; no second form implementation exists in Swift.
 Each inline body script runs by its hash under `default-src 'none'`, opening with the frames' WebRTC guard as on the Mac (`docs/live-prototype-security.md`, "WebRTC"), with only local font and picture sources; event handlers, external scripts, fetch, forms, popups, navigation and WebRTC gain no permission.
+A card's code gets no camera or microphone on a phone:
+the page is loaded with no address, so WebKit gives the body no `navigator.mediaDevices` and there is no `getUserMedia` to call (`docs/card-authoring.md`).
 Native WebKit messages are admitted from the trusted main frame alone, never from the body’s child frame.
 The parent checks source identity, document identity, shared message schemas and declared action ids; native code checks effect-free action ids again and stamps every such request as `frame`, never `chrome`.
 A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the Mac's copy as text (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
@@ -694,11 +792,19 @@ A body's link leaves only on the captain's own press, when the parent's `isSafeC
 An address longer than the frame's link message can carry stays words, as on the computer.
 MP4 recordings use the native player, whose resource loader serves only bounded bytes read through the pinned connection and writes nothing to disk.
 The asset refuses all external references, and the player disables external playback and picture-in-picture.
+Before the player shows, the sound session is set for playback on the sound clips' queue, so a recording plays with the silent switch on (`MemoryCardRecording.readySound`).
+That holds whether the body's Play, Play again or the player's own button starts it.
+The session ends when the recording pauses, ends or closes (`CardRecordingSoundTests`).
+A recording with a sound track stops a sound clip still playing, as on the desktop.
+One without mixes with other apps' sound, so it never stops the person's music.
+While a call is on, a recording leaves the call's sound session alone.
+A simulator has no silent switch, so only an iPhone or iPad shows that the sound is heard.
 A card that can still be answered draws its sound clips' Listen buttons, as the Mac's shown card does (`docs/card-authoring.md`, "Sound clips"); a past card and a part's cover draw the caption alone.
 A press plays the clip in a native strip under the body (`CardSoundStrip`): the micro label and the caption, then Play, Pause or Replay, a seek slider and the time, at normal speed.
 The card's page passes on only a press on a clip its body names, and native code admits only a minted clip's name; the clip's bytes come through the pinned connection into memory, and the system player plays them from there, writing nothing to disk.
 One sound plays in the whole app (`CardSound`), so a new press replaces the one before.
 The press sets the sound session for playback, so the clip plays with the silent switch on, and the session ends when the clip pauses, ends or stops.
+While a call with the first mate is on, the call holds the session as play and record with its microphone, so the clip leaves it as it is and plays through it (`CardSoundCallTests`).
 The player and the session are used only on a queue of their own, never the main thread, because starting the sound can wait on the system's sound service (a test simulator held it for minutes); the strip's button stays held until the sound is playing.
 Leaving the app pauses the clip, and the strip goes, stopping it, when its card leaves the front: another card shows, it is answered, or it goes.
 Assets and drafts are memory-only and are cleared when their owner goes away; a draft is never written to the phone's saved connection file.
@@ -1040,6 +1146,12 @@ and so does a pill that would leave the box's capsule under 104 points,
 or 200 during a call,
 as at a large text size on a narrow phone,
 where the pager stays under the card above a whole-width box (`PhoneLayout.besideRowFits`).
+While Swipe to decide holds a choice for Undo,
+the pill shows Undo with its ring between the chevrons and keeps its width,
+without the choice's name and "N new",
+which would not fit beside the box and would move the pager under the card as each choice lands;
+VoiceOver still says the choice,
+and why a choice was not sent takes the chevrons' room as well.
 At rest that box shows no photo glyph,
 no last turn and one line,
 its placeholder the short "Ask first mate",
@@ -1427,9 +1539,17 @@ Rows follow the Mac's order: priority, then oldest first, with Done newest close
 Each row shows the Mac's status mark (`PhoneTaskMark`), the key, the title and the Mac's one dim word: starting, could not start, checks, waiting, blocked, held, first mate or found on another task.
 An urgent, high or low open or active task adds the Mac's priority mark between the status mark and the key (`PhoneTaskPriorityMark`, read by `PhoneTaskList.priority` as the Mac's `taskPriorityMarkOf` reads it), and its word ends the row's spoken label.
 Working lists last the tasks resting at its end, under the Mac's "waiting on others" and "put off by you" sub-lines, each row's word naming who holds it, and the Filter's counts leave them out (`PhoneTaskList.rest`, the Mac's `workingRestOf`).
-A title takes up to two lines on an iPhone, which has no pointer to show the rest, and one on an iPad, as on the Mac.
+A row shows the task's short name (`shortTitle`), or its title without one, and search finds either.
+It takes up to two lines on an iPhone, which has no pointer to show the rest, and one on an iPad, as on the Mac, where only a title with no short name takes a second.
 After the title a row names neither its project nor where the task runs, as on the Mac; only when that computer cannot take work does it end with out of reach, takes no new work or connecting, kept whole beside a long title, while its spoken label still names the project and the computer.
-A Queued row, and any row whose start failed, shows the home’s dated `queueWait` line below its title (the Mac's `rowWaitLine`), so a Backlog row says why its start failed, without deciding readiness on the phone; a wait the Mac saved with its fact (`said`) is worded in the phone’s language with its start time, and any other keeps the Mac’s line.
+A Queued row,
+and any row whose start failed,
+shows the home’s dated `queueWait` line below its title (the Mac's `rowWaitLine`),
+so a Backlog row says why its start failed,
+without deciding readiness on the phone;
+a wait for a set time (`starts`) says when the task starts in the phone’s language,
+a wait the Mac saved with its fact (`said`) is worded in it with when the wait began,
+and any other keeps the Mac’s line.
 The row words come from `src/panels/now/words.ts` through the generated `PhoneTaskRowWords`, and `PhoneTaskListTests` replays the desktop panel's own reading of one board, recorded by `scripts/generate-phone-scene.ts`.
 A card put aside on the Mac lists its task under Waiting on you by the Mac's `presentTask` rule, which `PhoneBoard.presenting` follows; a card with no task gets its own row titled by the card.
 A tap follows the Mac's order (`openTask`), which `PhoneBoard.opening` holds: a row whose task has cards put aside first brings them all back on every Mac.
@@ -1464,6 +1584,13 @@ While a start is in flight the record says Starting with no wait line under it, 
 Its tabs are the Mac's: Info, Timeline, Cards and Files with their counts, Activity and Crewmate, each shown only when the Mac shows it; a task with only Info shows none.
 Info follows the Mac's order: what needs attention, where a failed or interrupted task's newest problem names the computer where it says this computer, as a window on another computer does (`docs/i18n.md`, "On the phone"), a charted filing's Why, how a closed task closed, then Part of, Waits on, Holds up and Parts, each key opening that task's record in the same sheet, or in the panel's place on a foldable's pages.
 The goal follows with the captain's words folded under it, then Project, Tags, Now and Progress, the row of facts (Model, Reasoning, the pull request with its checks, Review, Delivery and Runs on) and a closed More with the crewmate, the branch and the task's policies.
+The labels beside those rows share one column, as the crew summary's do (`PhoneFactRow`, above).
+The open More's rows share one of their own, which may take half of its row,
+since several languages need nearly that for the longest label (`PhoneRecordMoreFacts`).
+There a policy's source sits beside its value, or under it where the two do not fit on one line.
+In the row of facts, one too wide for the screen, such as Delivery's or a long branch name,
+wraps inside the row on a line of its own, and the facts after it start a new line (`PhoneRecordFactStrip`).
+At the accessibility text sizes the age beside Now and beside a finished plan item goes under its words, which the wider labels leave no room for beside it.
 Cards lists every card the task showed, newest first: an open card shows on Home, one put aside comes back first, and a closed one shows as a past card.
 A closed card's row says how it ended in the phone's language, worded from the fact the Mac saved beside its English (`endingSaid`, read as `PhoneTask.CardRow` decodes it), or in that English from an older Mac.
 Timeline draws the detail read's `time` as the Mac's Timeline tab does (`docs/task-card-tabs.md`, "The Timeline tab"): the whole's length, the clock's two ends, then one row per lane in the Mac's order on one shared track with its total in mono, and the line saying lanes can overlap.
@@ -1830,7 +1957,15 @@ Turn on saves the draft through `inf:automation:save` with the save the review s
 Usage only shows: the period's total in tokens or estimated dollars, the tasks finished and the milestone, a bar a day, each model's share and where it went, for all work.
 Its period and unit are its only controls and change nothing on the computer; recent tasks and each model's detail stay in the computer's Usage.
 
-Projects lists each project with how it differs from a new one, in the computer's row words, and opens it to its four standing choices: where changes go, whether merging asks first, its rigor and its cost limit.
+Projects lists each project with how it differs from a new one,
+in the computer's row words,
+and opens it to its standing choices:
+where changes go,
+whether merging asks first,
+whether work that merges on its own leaves a note,
+who answers its decision cards,
+its rigor and its cost limit.
+What the merge note switch's on and off do waits behind the info mark beside its title, which opens it in a popover and is a keyboard stop of its own.
 The personal workspace sits in a list of its own under the projects, since the Settings row's count leaves it out: the count reads as the first list's rows.
 Each saves through the computer's project settings (`inf:repos:configure`) as it is chosen and reads back what the computer kept; a choice the project's setup fixes shows as fixed, with the computer's reason.
 Choosing an amount of its own for the cost limit uncovers the amount at the page's foot, and the page brings it into view, since a sheet shorter than the page, as an iPad's is, would uncover it out of sight.

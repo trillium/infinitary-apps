@@ -50,6 +50,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Calendar, Drive, Docs, Sheets (Google's products) | Agenda, Drive, Documentos, Planilhas | Google's own Brazilian names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | ligação | The Brazilian everyday word for a phone call, kept apart from "chamada", one request an integration sends. |
 | call (one request an integration action sends) | chamada | "O {place} parou a chamada". |
+| camera (a computer's own, which a card may ask for) | câmera | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Pode executar seu imediato; Executa seu imediato | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Cancelar mudança | The record's button while the move waits. |
 | captain | capitão | The usual word a ship's crew uses; masculine default form, see Register; lowercase in the middle of a sentence, also as a form of address. |
@@ -119,6 +120,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Full access | Acesso total | a Crew actions mode |
 | gate | crivo | What work passes before it merges: "passar por um crivo"; never "verificações", which are the checks. |
 | Got it / Done | Entendi / Concluído | |
+| Graphics chip | chip gráfico | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | Política de Grupo | Windows' own Brazilian word. |
 | guest (an anonymous viewer of a shared card) | convidado | "Convidado 3"; masculine default. |
 | guidance (words held for a crewmate) | orientação |  |
@@ -170,6 +172,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | merge queue (the host's own) | fila de mesclagem | |
 | Merges on its own / Asks first | Mescla por conta própria / Pergunta antes | |
 | message box / main message | caixa de mensagem / mensagem principal | |
+| microphone | microfone | Masculine. |
 | middle half (Usage, Cost per task) | metade central | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montagem | "limite de montagens" for FUSE's limit. |
@@ -248,6 +251,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Runbooks | Manuais | |
 | runner (a CI's machine that runs checks) | executor | GitHub's Portuguese docs say "executor". |
 | Runs on | Roda em | |
+| sample (a voice's, under Hear it) | amostra | "Ouvir" is Hear it. |
 | Save secret / Don't save (an ask for a secret) | Salvar segredo / Não salvar | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | redefinição salva | ChatGPT's saved resets for Codex; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
 | Secrets | Segredos | The Settings section's name. |
@@ -280,6 +284,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Take control / Return control (browser) | Assumir o controle / Devolver o controle | Matches the command "Assumir ou devolver o controle do navegador". |
 | task | tarefa | Feminine, so feed lines agree: "Iniciada", "Concluída", "Mesclada". |
 | task board / its lanes | quadro de tarefas / Aguardando você, Backlog, Na fila, Trabalhando, Concluídas · 7 d | |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Backlog / Na fila / Iniciando / Trabalhando / Ociosa / Interrompida / Aguardando você / Concluída / Abandonada | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | locatário | Microsoft's own Portuguese word ("restrições de locatário"); in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's) | ligação de teste | The one short call that checks a live voice model when it is picked. |
 | Text size; Text Size, Control Center (iOS's own names) | Tamanho do texto; Tamanho do Texto, Central de Controle | iOS's own Portuguese names for the control. |

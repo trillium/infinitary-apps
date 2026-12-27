@@ -17,6 +17,8 @@
   "refuseHatsInBrowserPage": "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary n’a pas pu confirmer comment cette copie a été installée",
   "refuseNoCallIsOn": "Aucun appel n’est en cours",
+  "refuseNoCaptureIsOn": "Aucune carte n’utilise la caméra ou le micro",
+  "refuseNoCardAsksForCapture": "Aucune carte ne demande la caméra ou le micro",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",
     "one": "Aucune carte de ce projet n’est mise de côté ; {count} est mise de côté dans un autre projet",

@@ -56,6 +56,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Calendar, Drive, Docs, Sheets (Google's products) | Lịch, Drive, Tài liệu, Trang tính | Google's own Vietnamese names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | cuộc gọi | Kept apart from "lệnh gọi", one request an integration sends. |
 | call (one request an integration action sends) | lệnh gọi | "{place} đã dừng lệnh gọi". |
+| camera (a computer's own, which a card may ask for) | camera | |
 | Can run your first mate, Runs your first mate (a computer's switches) | Có thể chạy thuyền phó của bạn; Chạy thuyền phó của bạn | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Hủy chuyển | The record's button while the move waits. |
 | captain | thuyền trưởng | The word a ship's crew uses; lowercase mid-sentence ("Chào mừng đến với Infinitary, thuyền trưởng."). |
@@ -131,6 +132,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | From your projects (Settings, Runbooks group) | Từ các dự án của bạn | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | Toàn quyền | a Crew actions mode |
 | gate (the checks work passes before it merges) | cổng kiểm duyệt | Kept apart from "các kiểm tra" (the checks). |
+| Graphics chip | chip đồ họa | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | Chính sách Nhóm | |
 | guest (an anonymous viewer of a shared card) | khách | "Khách 3". |
 | guidance (words held for a crewmate) | hướng dẫn |  |
@@ -185,6 +187,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | merge queue (the host's own) | hàng chờ gộp | |
 | Merges on its own | Tự động gộp | |
 | message box | ô tin nhắn | |
+| microphone | micro | |
 | middle half (Usage, Cost per task) | nửa giữa | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | mô hình | |
 | mount (a FUSE file system's, on Linux) | điểm gắn kết | |
@@ -269,6 +272,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | runbooks | quy trình | The Settings section "Quy trình". |
 | runner (a CI's machine that runs checks) | runner | Stays in English, as "workflow" does. |
 | Runs on | Chạy trên | |
+| sample (a voice's, under Hear it) | mẫu | "Nghe thử" is Hear it. |
 | Save secret / Don't save (an ask for a secret) | Lưu bí mật / Không lưu | The ask card's buttons. |
 | saved reset (a provider's, refills the allowance) | lượt đặt lại đã lưu | ChatGPT's saved resets for Codex. |
 | Secrets | Bí mật | The Settings section's name. |
@@ -304,6 +308,7 @@ Vietnamese does not inflect nouns for plural, so every plural message gives only
 | Take control / Return control (browser) | Tiếp quản / Trả lại quyền điều khiển | |
 | task | tác vụ | |
 | task board / its lanes | bảng tác vụ / Đang chờ bạn, Kho chờ, Đang xếp hàng, Đang làm, Xong · 7 ng | |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Kho chờ / Đang xếp hàng / Đang khởi chạy / Đang làm / Đang nghỉ / Bị gián đoạn / Đang chờ bạn / Xong / Đã bỏ qua | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | đối tượng thuê | Microsoft's own Vietnamese word ("hạn chế đối tượng thuê"); in the administrator guide's section on the crew's browser. |
 | terminal | cửa sổ dòng lệnh | "Terminal" stays as written when it names the macOS app. |
 | test call (a live voice model's) | cuộc gọi thử | The one short call that checks a live voice model when it is picked. |

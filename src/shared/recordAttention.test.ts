@@ -3,6 +3,8 @@
 // the body, above the goal"). These moved from the record's frame to the
 // window with the Info tab; each case is the frame test it was ported from.
 import { describe, expect, it } from "vitest";
+import { inLanguage } from "./i18n/current";
+import * as m from "./i18n/messages.generated";
 import {
   partsDoTheWork,
   partsStatusOf,
@@ -457,6 +459,71 @@ describe("the record's attention sentence", () => {
     expect(say(task({ status: "open", startPolicy: "on-request", waits }))?.title).toContain(
       "Waiting for Start",
     );
+  });
+
+  // INF-18136: the sentence read Task failed and Waiting for Start in English in every window.
+  it("words its titles, guidance and wait times in the window's language", () => {
+    const read = () => [
+      say(task({ status: "dropped", closedReason: "failed" })),
+      say(task({ blockedBy: ["DEMO-38"] })),
+      say(task({ status: "open", flags: { ...task().flags, blocked: true } })),
+      say(task({ activity: "idle", flags: { ...task().flags, needsYou: true } })),
+      say(task({ status: "open", children: { total: 3, closed: 1 } })),
+      say(
+        task({
+          status: "open",
+          startPolicy: "on-request",
+          waits: [{ id: "backlog", kind: "backlog", label: m.taskWaitBacklog() }],
+        }),
+      ),
+      say(
+        task({
+          status: "open",
+          waits: [
+            {
+              id: "start",
+              kind: "start",
+              label: m.taskWaitScheduledStart(),
+              next: { kind: "start", at: now - 60_000 },
+            },
+          ],
+        }),
+      ),
+    ];
+    const titles = (language: string) =>
+      inLanguage(language, read).map((said) => [said?.title, said?.guidance]);
+    const de = titles("de");
+    expect(de.slice(0, 6)).toEqual([
+      ["Aufgabe fehlgeschlagen", "Frag deinen ersten Offizier, wie es weitergehen soll."],
+      ["Wartet auf DEMO-38", "Diese Aufgabe wird von anderer Arbeit blockiert."],
+      [
+        "Eine Aufgabe, auf die sie wartet, wurde aufgegeben",
+        "Frag deinen ersten Offizier vor dem Start nach ihren Abhängigkeiten.",
+      ],
+      ["Die Arbeit ist pausiert", "Es wurde noch kein Grund gemeldet."],
+      ["Ihre 3 Teile erledigen die Arbeit", "1 geschlossen, 2 noch offen."],
+      ["Wartet auf Starten", ""],
+    ]);
+    expect(de[6]?.[0]).toMatch(/^Geplanter Start · Startzeit war fällig /);
+    expect(de[6]?.[1]).toBe(
+      "Die festgehaltene Startzeit verspricht nicht, dass die Arbeit wieder aufgenommen wurde.",
+    );
+    const ja = titles("ja");
+    expect(ja[0]?.[0]).toBe("タスクが失敗しました");
+    expect(ja[5]).toEqual(["開始待ち", ""]);
+    expect(ja[6]?.[0]).toMatch(/^開始予定 · 開始は .+ の予定でした$/);
+    expect(titles("ar")[5]).toEqual(["بانتظار «بدء»", ""]);
+    expect(titles("en").slice(0, 6)).toEqual([
+      ["Task failed", "Ask your first mate how to continue."],
+      ["Waiting on DEMO-38", "This task is blocked by other work."],
+      [
+        "A task it waits on was dropped",
+        "Ask your first mate about its dependencies before starting.",
+      ],
+      ["Work is paused", "No reason has been reported yet."],
+      ["Its 3 parts do the work", "1 closed, 2 still open."],
+      ["Waiting for Start", ""],
+    ]);
   });
 
   // INF-5578 finding 4: the tile named where a line of waits stops while the

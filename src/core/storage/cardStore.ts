@@ -30,6 +30,7 @@ import { type KeptPutOff, keptPutOffSchema } from "@shared/putOff";
 import type { TaskCardRow } from "@shared/tasks";
 import { type MarkedThrough, markedThroughOf } from "@shared/through";
 import { throughNow } from "../askedFromTheCommand";
+import { atOnce, type Parts } from "../turnParts";
 import {
   ACTION_OBSERVATIONS,
   type CaptainCardInput,
@@ -842,6 +843,15 @@ export class CardStore {
     extraIds: readonly string[] = [],
     evidence?: readonly CardObservation[],
   ): TaskCardRow[] {
+    return atOnce(this.forTaskParts(taskId, extraIds, evidence));
+  }
+
+  /** The same rows, resting between the cards. */
+  *forTaskParts(
+    taskId: string,
+    extraIds: readonly string[] = [],
+    evidence?: readonly CardObservation[],
+  ): Parts<TaskCardRow[]> {
     const byCard = new Map<string, CardObservation[]>();
     for (const observation of evidence ?? []) {
       const own = byCard.get(observation.cardId);
@@ -863,6 +873,7 @@ export class CardStore {
     for (const id of extraIds) ids.add(id);
     const rows: { row: TaskCardRow; created: number }[] = [];
     for (const id of ids) {
+      yield;
       const raw = this.row(id);
       const card = raw ? fromRow(raw) : undefined;
       if (!raw || !card) continue;
@@ -992,6 +1003,7 @@ export class CardStore {
     let actionId: string | undefined;
     let label: string | undefined;
     let by: PastCard["ending"]["by"];
+    let quietMerge = false;
     let answers: CardAnswer[] = [];
     let carried: PastCard["carried"];
     const parsedAnswers = row.answers_json
@@ -1025,6 +1037,7 @@ export class CardStore {
     } else if (closing?.kind === "exit") {
       how = closing.payload.reason;
       by = closing.actor;
+      quietMerge = closing.payload.quietMerge === true;
     } else if (row.chosen_action !== null) {
       // A card saved without its closing observation reads its ending off
       // the row (`rowEnding`), never off the spelling of its action alone.
@@ -1069,6 +1082,7 @@ export class CardStore {
         ...(label ? { label } : {}),
         ...(labelSaid ? { labelSaid } : {}),
         ...(by ? { by } : {}),
+        ...(quietMerge ? { quietMerge: true as const } : {}),
       },
       answers,
       ...(carried ? { carried } : {}),
@@ -1173,6 +1187,14 @@ export class CardStore {
 
   threadSummaries(since: number, limit = 8): ThreadSummary[] {
     return this.threads.threadSummaries(since, limit);
+  }
+
+  observationsForTaskParts(taskId: string, upTo?: number): Parts<CardObservation[]> {
+    return this.evidence.observationsForTaskParts(taskId, upTo);
+  }
+
+  observationsMark(taskId: string): string {
+    return this.evidence.observationsMark(taskId);
   }
 
   messagesForTask(taskId: string, upTo = Number.MAX_SAFE_INTEGER): CardMessage[] {
@@ -1319,6 +1341,11 @@ export class CardStore {
 
   seenCards(taskId: string): { cardId: string; at: number }[] {
     return this.evidence.seenCards(taskId);
+  }
+
+  /** The task's newest story note a quiet merge closed unshown (`CardRelease.closeUnshown`). */
+  quietNote(taskId: string): string | undefined {
+    return this.evidence.quietNote(taskId);
   }
 
   offer(

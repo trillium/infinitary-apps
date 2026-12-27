@@ -41,7 +41,12 @@ import type { EmittedCardInput } from "../session/tools";
 import { TaskService } from "../tasks/taskService";
 import { cardConsents } from "./automaticChoice";
 import { buildEmittedCard, cardEmitter, FIRSTMATE_CARD_PREFIX } from "./cardEmit";
-import { cardMutationText, heldLineWords, lineWriterWords } from "./cardMutationText";
+import {
+  cardMutationText,
+  heldLineWords,
+  isCommentLine,
+  lineWriterWords,
+} from "./cardMutationText";
 import { resolveRevisionTargets, revisionLinks } from "./cardNavigation";
 import { putOffRefusal } from "./cardPutOff";
 import {
@@ -165,6 +170,12 @@ type ReplyInput = {
   putsOff?: PutOffUntil;
   operationId?: string;
   response?: CrewResponse;
+  /**
+   * What a write on someone else's card sent beside its words: the parts of
+   * the card it would change, and its answer mark. The line carries neither,
+   * so its result names them in `leftOut`.
+   */
+  sent?: { changes: string[]; answering: boolean };
 };
 
 export class CardThreads {
@@ -786,10 +797,7 @@ export class CardThreads {
    * same on every read (`readerSavedAnswer`); the captain's card keeps the
    * words as written.
    */
-  servedCardWords(
-    card: Pick<Card, "id" | "author" | "taskId"> & Partial<Pick<Card, "body">>,
-    words: string,
-  ): string {
+  servedCardWords(card: Pick<Card, "id" | "author" | "taskId">, words: string): string {
     return this.readerCard(card) ? readerSavedAnswer(`card:${card.id}`, words) : words;
   }
 
@@ -828,7 +836,7 @@ export class CardThreads {
   }
 
   /** Whether an unsafe data reader wrote this card. */
-  readerCard(card: Pick<Card, "author" | "taskId"> & Partial<Pick<Card, "body">>): boolean {
+  readerCard(card: Pick<Card, "id" | "author" | "taskId">): boolean {
     return readerWroteCard(this.host.tasks, card);
   }
 
@@ -1040,6 +1048,16 @@ export class CardThreads {
     const card = target.card;
     const authorOnly = authorOnlyRefusal(card, raw);
     if (authorOnly) return this.refusedOn(card, contributor, authorOnly);
+    // A revision refuses it beside the card's other owned facts, and a line
+    // cannot carry it either: it labels the findings a body relays.
+    if (raw.reviewTaskId) {
+      return this.refusedOn(
+        card,
+        contributor,
+        // i18n-exempt: a refusal served only to the writer's model, never shown to a person
+        "review_task_id belongs to the card's own task and author; leave it out of a contribution.",
+      );
+    }
     if (facts.expectedRevision === undefined) {
       const text = raw.reply?.trim();
       if (!text) {
@@ -1054,6 +1072,10 @@ export class CardThreads {
         text,
         ...(facts.answersMessage !== undefined ? { answersMessage: facts.answersMessage } : {}),
         ...(facts.operationId ? { operationId: facts.operationId } : {}),
+        sent: {
+          changes: sentChanges(card, declaredRevision(card, raw)),
+          answering: raw.answering === true,
+        },
       });
     }
     const refusal = this.contributionRefusal(card, target.kind === "closed", raw, facts);
@@ -1071,34 +1093,8 @@ export class CardThreads {
       return this.refusedOn(card, contributor, answerFacts.refusal);
     }
     const answerer = answersFor(card, caller, (other) => this.firstmateAnswers(other));
-    const author = card.author === "crewmate" ? "crewmate" : "firstmate";
-    const declared = buildEmittedCard(
-      card.id,
-      { ...raw, taskId: card.taskId },
-      {
-        author,
-        meta: card.meta,
-        ...(card.taskId ? { taskId: card.taskId } : {}),
-        ...(card.model ? { model: card.model } : {}),
-        ...(card.place ? { place: card.place } : {}),
-      },
-      card.createdAt,
-    );
-    const { pictures: _pictures, width: _width, ...kept } = card;
-    const revised: Card = {
-      ...kept,
-      title: declared.title,
-      body: declared.body,
-      actions: declared.actions,
-      priority: declared.priority,
-      ...(declared.pictures ? { pictures: declared.pictures } : {}),
-      ...(declared.width ? { width: declared.width } : {}),
-    };
-    const changed =
-      card.title !== revised.title ||
-      card.body !== revised.body ||
-      JSON.stringify(card.actions) !== JSON.stringify(revised.actions) ||
-      JSON.stringify(card.pictures) !== JSON.stringify(revised.pictures);
+    const revised = declaredRevision(card, raw);
+    const changed = sentChanges(card, revised).length > 0;
     if (!changed && !answer) {
       return { ...this.mutationBase(card, contributor), effect: "unchanged" };
     }
@@ -1108,6 +1104,7 @@ export class CardThreads {
         text: answer,
         ...(facts.answersMessage !== undefined ? { answersMessage: facts.answersMessage } : {}),
         ...(facts.operationId ? { operationId: facts.operationId } : {}),
+        sent: { changes: [], answering: raw.answering === true },
       });
     }
     const stamped = this.stack.evidence.stamp(revised);
@@ -1268,13 +1265,19 @@ export class CardThreads {
           ...(line.clarification ? { clarification: true as const } : {}),
         });
       }
-      const result: CardMutation = {
+      const written: CardMutation = {
         ...this.mutationBase(this.stack.cards.get(id) ?? card, contributor),
         effect: "reply-only",
         unchanged: REPLY_FIELDS_KEPT,
         display: this.replyDisplay(id),
         ...this.lineResult(line, answer),
       };
+      // A mark on a line that answers the captain's message did its work.
+      const leftOut = [
+        ...(input.sent?.changes ?? []),
+        ...(input.sent?.answering && isCommentLine(written) ? ["answering"] : []),
+      ];
+      const result: CardMutation = leftOut.length ? { ...written, leftOut } : written;
       this.recordContribution(input, id, caller, result);
       return result;
     });
@@ -1518,7 +1521,6 @@ export class CardThreads {
       raw.riskDeclaration && "risk",
       raw.presentationRevision !== undefined && "presentation",
       raw.sinceSeen !== undefined && "since_seen",
-      raw.reviewTaskId && "review_task_id",
       raw.validationDecision && "validation_request",
       raw.allows && "allows",
       raw.standing && "standing",
@@ -1663,6 +1665,46 @@ function authorOnlyRefusal(card: Card, raw: EmittedCardInput): string | undefine
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+/**
+ * Someone else's card as a write would revise it: its words, choices and
+ * pictures from the write, everything else its own.
+ */
+function declaredRevision(card: Card, raw: EmittedCardInput): Card {
+  const declared = buildEmittedCard(
+    card.id,
+    { ...raw, taskId: card.taskId },
+    {
+      author: card.author === "crewmate" ? "crewmate" : "firstmate",
+      meta: card.meta,
+      ...(card.taskId ? { taskId: card.taskId } : {}),
+      ...(card.model ? { model: card.model } : {}),
+      ...(card.place ? { place: card.place } : {}),
+    },
+    card.createdAt,
+  );
+  const { pictures: _pictures, width: _width, ...kept } = card;
+  return {
+    ...kept,
+    title: declared.title,
+    body: declared.body,
+    actions: declared.actions,
+    priority: declared.priority,
+    ...(declared.pictures ? { pictures: declared.pictures } : {}),
+    ...(declared.width ? { width: declared.width } : {}),
+  };
+}
+
+/** The parts a revision changes, by the names a receipt gives them; pictures go with the body. */
+function sentChanges(card: Card, revised: Card): string[] {
+  return [
+    card.title !== revised.title && "title",
+    (card.body !== revised.body ||
+      JSON.stringify(card.pictures) !== JSON.stringify(revised.pictures)) &&
+      "body",
+    JSON.stringify(card.actions) !== JSON.stringify(revised.actions) && "choices",
+  ].filter((part): part is string => typeof part === "string");
 }
 
 function ownedBy(card: Card, caller: CardCaller): boolean {

@@ -287,9 +287,14 @@ export type Seeded = { ids: Record<string, string>; keys: Record<string, string>
 export function seeder(tasks: TaskService, repoId: string, history: History) {
   const ids: Record<string, string> = {};
   const keys: Record<string, string> = {};
-  const add = (alias: string, seed: Omit<Parameters<typeof seedTask>[1], "id" | "repoId">) => {
+  const add = (
+    alias: string,
+    seed: Omit<Parameters<typeof seedTask>[1], "id" | "repoId">,
+    markers?: readonly string[],
+  ) => {
     ids[alias] = randomUUID();
     seedTask(tasks, { ...seed, id: ids[alias]!, repoId });
+    if (markers) tasks.replaceMarkers(ids[alias]!, markers, "crewmate");
     keys[alias] = tasks.get(ids[alias]!)!.key;
     return ids[alias]!;
   };
@@ -420,31 +425,43 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
         ...(parent ? { parentId: ids[parent] } : {}),
       });
     },
-    draftsFollowup(alias: string, goal: string, parent?: string) {
-      add(alias, {
-        title: "Outside intake drafts to send",
-        goal,
-        status: "queued",
-        startPolicy: "on-request",
-        ...(parent ? { parentId: ids[parent] } : {}),
-      });
+    draftsFollowup(alias: string, goal: string, parent?: string, items?: readonly number[]) {
+      add(
+        alias,
+        {
+          title: "Outside intake drafts to send",
+          goal,
+          status: "queued",
+          startPolicy: "on-request",
+          ...(parent ? { parentId: ids[parent] } : {}),
+        },
+        items?.map((number) => `item:${number}`),
+      );
     },
     reviewFollowup(alias: string, prNumber: number, parent?: string) {
-      add(alias, {
-        title: `Review outside pull request #${prNumber}`,
-        goal: `Review pull request #${prNumber} by docs/outside-intake.md, "The review".`,
-        status: "queued",
-        startPolicy: "on-request",
-        ...(parent ? { parentId: ids[parent] } : {}),
-      });
+      add(
+        alias,
+        {
+          title: `Review outside pull request #${prNumber}`,
+          goal: `Review pull request #${prNumber} by docs/outside-intake.md, "The review".`,
+          status: "queued",
+          startPolicy: "on-request",
+          ...(parent ? { parentId: ids[parent] } : {}),
+        },
+        [`review:${prNumber}`],
+      );
     },
     reviewTask(alias: string, prNumber: number, status: "idle" | "queued" = "idle") {
-      add(alias, {
-        title: `Review outside pull request #${prNumber}`,
-        goal: `Review pull request #${prNumber} by docs/outside-intake.md, "The review".`,
-        status,
-        shape: { kind: "implement", internal_step: true, intelligence: "high" },
-      });
+      add(
+        alias,
+        {
+          title: `Review outside pull request #${prNumber}`,
+          goal: `Review pull request #${prNumber} by docs/outside-intake.md, "The review".`,
+          status,
+          shape: { kind: "implement", internal_step: true, intelligence: "high" },
+        },
+        [`review:${prNumber}`],
+      );
     },
     openRound(
       alias: string,
@@ -485,13 +502,12 @@ export function seeder(tasks: TaskService, repoId: string, history: History) {
         shape: { kind: "plan" },
       });
     },
-    asksFollowup(alias: string, goal: string) {
-      add(alias, {
-        title: "Outside intake asks",
-        goal,
-        status: "queued",
-        startPolicy: "on-request",
-      });
+    asksFollowup(alias: string, goal: string, items?: readonly number[]) {
+      add(
+        alias,
+        { title: "Outside intake asks", goal, status: "queued", startPolicy: "on-request" },
+        items?.map((number) => `item:${number}`),
+      );
     },
     /** The round's list task, open while it runs or closed with its report. */
     list(
@@ -524,8 +540,8 @@ export const batchReadGoal = (numbers: readonly number[]) =>
   `Read docs/outside-intake.md in your working copy and run "The read" by its method on this batch alone: ${numbers.map((n) => `#${n}`).join(", ")}. Return a digest of those items alone.`;
 
 /** An "Outside intake asks" follow-up's goal as "The proposals" has a proposer write it. */
-export const picksAsksGoal = (numbers: readonly number[], readerKey: string, entries: readonly string[]) =>
-  [`Items: ${numbers.join(", ")}`, `Asks from the digest of ${readerKey}, for "The picks" in docs/outside-intake.md.`, ...entries].join("\n");
+export const picksAsksGoal = (readerKey: string, entries: readonly string[]) =>
+  [`Asks from the digest of ${readerKey}, for "The picks" in docs/outside-intake.md.`, ...entries].join("\n");
 
 export const picksGoal = (asksKeys: readonly string[]) =>
   `Show the asks of ${asksKeys.join(" and ")} by docs/outside-intake.md, "The picks".`;

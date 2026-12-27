@@ -77,6 +77,9 @@ export const ANDROID_PARTS = [
   // The scene's renderer keeps drawing on its own thread through a stalled main thread: the device's Choreographer and
   // EGL are what it proves.
   { name: "scene-thread", test: "com.getinfinitary.app.scene.SceneRendererThreadTest", owns: ["android/app/src/main/kotlin/com/getinfinitary/app/scene/"] },
+  // Each web view the app draws, outside a frosted surface and with no layer of its own: an Android-only device check, as
+  // Android's OpenGL renderer is what ends the app there.
+  { name: "web-view-frost", test: "com.getinfinitary.app.WebViewUnderFrostTest" },
   // The iPhone's join parts (docs/android.md, "The parity ledger"): each joins its own disposable test home through the
   // shared harness `Journey` (android/app/src/androidTest/.../journeys/Journey.kt), so a change to the harness reaches
   // every part and a change to the app reaches them all.
@@ -155,6 +158,7 @@ export const ANDROID_PARTS = [
   { name: "project-filter", test: "com.getinfinitary.app.journeys.ProjectFilterJourney", iphone: "project-filter", devices: ["tablet"], why: "on a tablet Tasks narrow under the focus row beside the wide layout's sidebar" },
   { name: "project-filter-cards", test: "com.getinfinitary.app.journeys.ProjectFilterCardsJourney", iphone: "project-filter-cards" },
   { name: "tasks-rest", test: "com.getinfinitary.app.journeys.TasksRestJourney", iphone: "tasks-rest", devices: ["tablet"], why: "a tablet's wider Tasks list lays out each sub-line and its rows at its own width" },
+  { name: "big-home", test: "com.getinfinitary.app.journeys.BigHomeJourney", iphone: "big-home", owns: [TALK_JOURNEY, SETTINGS_SCRIPT], devices: ["tablet"], why: "a tablet's wide layout draws Tasks, a card and Panels at its own width, over more rows at once" },
   { name: "talk-drafts", test: "com.getinfinitary.app.journeys.TalkDraftsJourney", iphone: "talk-drafts" },
   { name: "scene-drift", test: "com.getinfinitary.app.journeys.SceneDriftJourney", iphone: "scene-drift" },
   { name: "languages", test: "com.getinfinitary.app.journeys.LanguagesJourney", iphone: "languages", owns: [TALK_JOURNEY, SETTINGS_SCRIPT] },

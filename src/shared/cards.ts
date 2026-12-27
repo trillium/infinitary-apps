@@ -1049,6 +1049,12 @@ export const cardMutationSchema = z.object({
   /** A closed card's dated note. */
   clarification: z.literal(true).optional(),
   unchanged: z.array(z.string()).optional(),
+  /**
+   * What a line on someone else's card was sent with and did not carry out,
+   * by its field name (title, body, choices, answering): such a write adds
+   * its words alone (`card-mutation-left-out.md`).
+   */
+  leftOut: z.array(z.string()).optional(),
   display: z.enum(["available", "held"]),
   responseId: z.string().optional(),
   refusal: z.string().optional(),
@@ -1157,6 +1163,11 @@ export const pastCardSchema = z.strictObject({
     label: z.string().optional(),
     labelSaid: saidPartSchema.optional(),
     by: z.enum(["captain", "firstmate", "crewmate", "host", "frame"]).optional(),
+    /**
+     * Beside `host-withdrawal`: a story note closed unshown, since its
+     * repository's merge notes were off as its work merged on its own.
+     */
+    quietMerge: z.literal(true).optional(),
   }),
   answers: cardAnswersSchema,
   /** What went with the closing choice besides its words; absent when it sent nothing else. */
@@ -1610,6 +1621,8 @@ export const cardExitPayloadSchema = z.strictObject({
     "duplicate",
   ]),
   note: z.string().max(CARD_OBSERVATION_NOTE_MAX).optional(),
+  /** The host closed a story note unshown (`PastCard.ending.quietMerge`). */
+  quietMerge: z.literal(true).optional(),
   duplicateOf: z.string().optional(),
   display: cardDisplaySchema.optional(),
 });

@@ -522,6 +522,8 @@ describe("electron-builder configuration", () => {
       "infinitary-client-copy-axi",
       // INF-6172's feedback command, which drafts a /feedback report for the captain's click.
       "infinitary-feedback-axi",
+      // The share command, which keeps a panel or runbook drafted for others for the captain's click.
+      "infinitary-share-axi",
       // INF-1214's inbox command, now infinitary-axi's old name for one release (INF-1894).
       "infinitary-inbox-axi",
       "infinitary-secrets-axi",
@@ -561,6 +563,7 @@ describe("electron-builder configuration", () => {
       "infinitary-load-axi",
       "infinitary-panel-axi",
       "infinitary-secrets-axi",
+      "infinitary-share-axi",
       "infinitary-stops-axi",
       "infinitary-task-axi",
     ]) {
@@ -623,10 +626,10 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
    * the one it `extends`, so the local app keeps the release's sentence
    * unless it names its own.
    */
-  it("asks for the microphone in our own words, naming dictation and calls, in the release and the local app", () => {
+  it("asks for the microphone in our own words, naming dictation, calls and cards, in the release and the local app", () => {
     const release = loadYamlFile("electron-builder.yml").mac as Record<string, unknown>;
     expect((release.extendInfo as Record<string, unknown>).NSMicrophoneUsageDescription).toBe(
-      "Infinitary hears you only while you dictate or are on a call with your first mate. Dictation turns what you say into text on this computer, and a call sends it to the live voice model you picked. Infinitary never keeps the sound.",
+      "Infinitary hears you only while you dictate, are on a call with your first mate, or let a card use the microphone. Dictation turns what you say into text on this computer, a call sends it to the live voice model you picked, and a card sends what it hears only when you press something in it. Infinitary never keeps the sound.",
     );
     expect(dev.extends).toBe("./electron-builder.yml");
     expect(mac.extendInfo as Record<string, unknown>).not.toHaveProperty(

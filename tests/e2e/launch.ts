@@ -561,6 +561,10 @@ export function hermeticEnv(input: {
     // A journey's call waits on the window and the first mate, so a quiet
     // close at the real 30 s could land between its steps; an hour never does.
     INFINITARY_LIVE_VOICE_QUIET_MS: "3600000",
+    // A routine report waits seconds, not two minutes, for the first mate's
+    // next turn (docs/inbox.md, "Routine reports ride along"). A spec that
+    // reads the shipped wait names an empty setting.
+    INFINITARY_REPORT_HOLD_MS: "3000",
     // Only an explicit Chrome trial may use an installed browser.
     INFINITARY_TASK_BROWSER_ENGINE:
       process.env.INFINITARY_TASK_BROWSER_ENGINE === "chrome" ? "chrome" : "built-in",

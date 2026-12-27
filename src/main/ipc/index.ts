@@ -1,5 +1,4 @@
 import { writeFile } from "node:fs/promises";
-import { isIP } from "node:net";
 import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { importChosenFile, inspectPath } from "@core/attachments";
@@ -30,7 +29,6 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
-import { screenSharingHost } from "@shared/thisMac";
 import { RecognizerError, type RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,
@@ -46,6 +44,7 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import { callShare, followCallPage } from "../callsShared";
+import { captorOf, captures } from "../capture";
 import type { CardOverlayHost } from "../cardOverlayWindow";
 import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
@@ -80,6 +79,7 @@ import { eventBatch } from "./eventBatch";
 import { pictureFile } from "./pictureSave";
 import { followInvokes, forwardInvoke, handleInvoke } from "./registry";
 import { SavedCardFileStore } from "./savedCardFiles";
+import { openScreenSharing } from "./screenSharing";
 import { AppTrail } from "./trail";
 import { ownTrailSelf } from "./trailSelf";
 
@@ -287,16 +287,14 @@ export function registerIpc(options: IpcOptions): void {
   // The person's own Talon words, from this computer's home folder whatever first mate
   // the window shows (docs/hats.md, "The cheatsheet").
   handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
-  // Never accept a URL from the page or widen the general external-link gate to VNC.
-  handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
-    const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");
-    if (!target) return false;
-    const ip = isIP(target);
-    if (!ip && !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+\.?$/i.test(target)) return false;
-    const address = ip === 6 ? `[${target}]` : target;
-    await host.openExternal(`vnc://${address}`);
-    return true;
-  });
+  handleInvoke("inf:devices:screen-sharing", rendererSource, (_event, computerId) =>
+    openScreenSharing(computerId, {
+      mac: hostPlatform() === "darwin",
+      thisMac: () => shell.thisMac(),
+      addressOf: async (id) => shell.dispatch("inf:devices:screen-address", [id]),
+      open: (url) => host.openExternal(url),
+    }),
+  );
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -885,6 +883,18 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:frames:alive", rendererSource, () => ({ ok: true as const }));
 
   handleInvoke("inf:frames:focused", rendererSource, (event) => focusedFrameName(event.sender));
+
+  // A card's camera and microphone, opened by the window whose Allow was pressed (../capture.ts).
+  handleInvoke("inf:capture:camera", rendererSource, () => ({
+    offered: captures.offersCamera(),
+  }));
+  handleInvoke("inf:capture:begin", rendererSource, (event, kinds) =>
+    captures.begin(event.sender, captorOf(event.sender), kinds),
+  );
+  handleInvoke("inf:capture:end", rendererSource, (event, id) => {
+    captures.end(event.sender, id);
+    return { ok: true as const };
+  });
 
   // Whether macOS lets this app use the microphone, for the line under the
   // input (docs/composer.md, "Voice"); reading it never asks. Only the

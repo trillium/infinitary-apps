@@ -11,9 +11,10 @@ more approved while a pass runs.
 It fails when any of the three counts grows faster than the line,
 and when a pass starts ahead of a crewmate's write asked behind those arrivals.
 
-Three waiting changes clash with a held change at both sizes:
+One waiting change in five clashes with a held change at both sizes:
 practice compares each clashing change with every change ahead of it,
-so a share of the line that clashes would make its git work grow with the line times that share.
+so it fails when those comparisons start a git process each,
+which would grow with the line times the share that clashes.
 
 It runs one order of events,
 so a fault that needs a rare order is outside it.

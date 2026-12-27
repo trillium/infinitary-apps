@@ -1,16 +1,26 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
 import { fenced } from "@shared/outsideData";
 import type { QuotaSnapshotView } from "@shared/quota";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, onTestFinished, vi } from "vitest";
 import { piStubRuntime } from "../../../tests/helpers/piStubRuntime";
 import type { PlacedHome } from "../../../tests/helpers/placedHome";
 import { row, snapshot } from "../../../tests/helpers/placedWorkRecord";
 import {
+  adoptHere,
   api,
   CODEX_MEDIUM_STARTER,
+  commit,
   computerAccount,
   gate,
+  gitProject,
   MODEL,
   model,
   OTHER_MODEL,
@@ -25,6 +35,7 @@ import { DeviceOutOfReachError } from "../connection/connection";
 import { CONTRACT_CHANGES } from "../connection/contractChanges";
 import { backlogLeftLine } from "../orchestrator/hostOps";
 import { restartStanding, rowsWithStanding } from "../orchestrator/restartStanding";
+import { Reviews } from "../orchestrator/reviews";
 import { renderWake } from "../orchestrator/wakes";
 import { crewmatePlacedDir, crewmateSessionsDir } from "../paths";
 import { PlacedLedger } from "./placedLedger";
@@ -42,6 +53,11 @@ vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
 );
 placedWorldHooks({ now: Date.now, reset: () => {} });
+
+/** What a computer from before it removed the Antigravity program's store lists. */
+const BEFORE_STORE_GOES = CONTRACT_CHANGES.names.filter(
+  (name) => name !== "antigravity-store-goes",
+);
 
 /** That computer signed in to two Codex accounts, one serving the starter and one GPT-6 Sol. */
 const SOL = { provider: "openai-codex", id: "gpt-6-sol" };
@@ -1162,6 +1178,96 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(said(api.requests.at(-1))).not.toContain(SECRET);
   });
 
+  // INF-17920: the Antigravity program's store there goes with its due words, on this
+  // Mac's word alone too, and the conversation is opened anew by the next words, never
+  // reopened under this Mac, which could not tell that it started over. A computer that
+  // cannot do that yet follows once it is updated.
+  it.each<{
+    computer: string;
+    changes?: readonly string[];
+    words: boolean;
+    cut?: "copy" | "write";
+  }>([
+    { computer: "current", words: true },
+    { computer: "current, on this Mac's word alone", words: false },
+    { computer: "older", changes: BEFORE_STORE_GOES, words: true },
+    { computer: "current, the copy home cut off,", words: true, cut: "copy" },
+    // Windows holds a folder with no permission bits to take away.
+    ...(process.platform === "win32"
+      ? []
+      : [
+          {
+            computer: "current, a file there refusing its change,",
+            words: true,
+            cut: "write" as const,
+          },
+        ]),
+  ])(
+    "removes the program's store on a $computer computer, or waits for its update",
+    async ({ changes, words, cut }) => {
+      const at = await world(undefined, changes ? { changes } : {});
+      const taskId = "t-store";
+      model([
+        { text: words ? `Read: ${fenced(SECRET, OLD_READ)}` : "Read it." },
+        { text: "It was answered." },
+      ]);
+      await at.start(taskId);
+      const home = at.home();
+      await expect.poll(() => home.tasks.get(taskId)?.activity).toBe("idle");
+      const stores = [at.folders(taskId).sessions, crewmateSessionsDir(home.paths, taskId)].map(
+        (sessions) => join(sessions, "antigravity/antigravity-cli/conversations/c1.db"),
+      );
+      for (const store of stores) {
+        mkdirSync(dirname(store), { recursive: true });
+        writeFileSync(store, SECRET);
+      }
+      const record = home.tasks.get(taskId);
+      if (!record) throw new Error("no task record");
+      let copyCut = cut === "copy";
+      const asked = recordAsks(home, async (channel) => {
+        if (channel === "inf:session:copy" && copyCut) throw new Error("The connection dropped.");
+      });
+      const due = { ...DUE, store: true };
+
+      if (changes) {
+        expect(await home.placed.deleteOutside(record, due)).toMatchObject({ until: "update" });
+        expect(stores.map((store) => existsSync(store))).toEqual([true, true]);
+        // The ended turn's working copy may still be on its way home meanwhile.
+        const channels = asked.map((ask) => ask.channel);
+        expect(channels).not.toContain("inf:session:delete-outside");
+        expect(channels).not.toContain("inf:session:open");
+        return;
+      }
+      if (cut) {
+        const refusing = join(at.folders(taskId).sessions, "outputs");
+        if (cut === "write") {
+          mkdirSync(refusing);
+          writeFileSync(join(refusing, "output.txt"), fenced(SECRET, OLD_READ));
+          chmodSync(refusing, 0o500);
+        }
+        try {
+          expect(await home.placed.deleteOutside(record, due)).toMatchObject({
+            visit: "waiting",
+            storeWent: true,
+          });
+        } finally {
+          copyCut = false;
+          if (cut === "write") chmodSync(refusing, 0o700);
+        }
+      }
+      // Told that the store went, this Mac asks for the rest of the clean-up alone.
+      expect(await home.placed.deleteOutside(record, cut ? { ...DUE, store: false } : due)).toEqual(
+        cut ? "changed" : { visit: "changed", stays: [], storeWent: true },
+      );
+      expect(filesHolding(at.folders(taskId).root, SECRET)).toEqual([]);
+      expect(filesHolding(crewmateSessionsDir(home.paths, taskId), SECRET)).toEqual([]);
+      expect(asked.map((ask) => ask.channel)).not.toContain("inf:session:open");
+
+      await home.supervisor.steer.steerCrewmate(taskId, "What did it say?", "captain");
+      await expect.poll(() => home.tasks.get(taskId)?.outcome).toBe("It was answered.");
+    },
+  );
+
   // INF-5438 round 14 findings 2 and 4: an open there still unanswered when a
   // cleanup comes due could give this Mac a conversation the cleanup lets go,
   // so the cleanup waits for it; the next pass lets go of the conversation
@@ -1578,6 +1684,132 @@ describe("reopening after a work computer restarts, when the task's model left e
     expect(said(api.requests[next])).toContain("And now?");
     expect(said(api.requests[next])).not.toContain(SECRET);
   });
+});
+
+// INF-18697: on Dec 25 a builder on a computer that runs work reported mid-turn, its reviewer
+// recorded findings, and the builder began fixing them. The home then updated and restarted,
+// replayed the report and returned it to the reviewer as the builder's answer to those findings,
+// because the replay took the verdict the builder knew at the replay, not at the report.
+describe("a report replayed after this Mac restarts", () => {
+  // About 12 s on GitHub's hosted Linux runner, and five times that (docs/test-cohorts.md, "Budgets").
+  it("keeps the verdict its builder knew when it reported, so the reviewer never reads it as an answer to later findings", async () => {
+    const project = await gitProject();
+    const at = await world(() => project.forge(Buffer.alloc(0)));
+    let home = at.home();
+    const { repo } = await adoptHere(home.repos, project.home);
+    home.repos.configure(repo.id, { delivery: "direct-pr" });
+    model([{ text: "Started on the footer." }]);
+    await at.start("t-built", "Make the footer blue.", repo.id);
+    await expect.poll(() => home.tasks.get("t-built")?.activity).toBe("idle");
+    const work = at.folders("t-built").work;
+    writeFileSync(join(work, "footer.html"), "<footer>blue</footer>\n");
+    await commit(work, "feat: a blue footer");
+    model([{ text: "Reading the footer change." }]);
+    const review = await home.supervisor.intake.commission({
+      title: "Review",
+      intent: { goal: "Review the footer.", userWords: "make the footer blue" },
+      shape: { review_of: "t-built" },
+    });
+    await review.started;
+    const reviewId = review.taskId;
+    await expect.poll(() => home.tasks.get(reviewId)?.activity).toBe("idle");
+
+    // The builder reports mid-turn, before any verdict, and its turn goes on.
+    const beforeVerdict = gate();
+    const afterRestart = gate();
+    const early = "The footer is blue; checking the dark theme next.";
+    model([
+      { tools: [{ name: "report", args: { text: early } }] },
+      {
+        held: beforeVerdict.held,
+        tools: [{ name: "note_progress", args: { text: "Dark theme." } }],
+      },
+    ]);
+    await home.supervisor.steer.steerCrewmate("t-built", "Say where the footer stands.");
+    const calls = join(crewmatePlacedDir(home.paths, "t-built"), "calls.jsonl");
+    await expect
+      .poll(() => existsSync(calls) && readFileSync(calls, "utf8").includes(early), {
+        timeout: 6_000,
+        message: "wait 0",
+      })
+      .toBe(true);
+    // Its next request waits at the gate, so the reviewer's steps below are the reviewer's alone.
+    await expect.poll(() => api.openRequests()).toBe(1);
+
+    // The reviewer records findings meanwhile, and the builder reads them before this Mac restarts.
+    const assigned = home.tasks.get(reviewId)?.delivery;
+    const finding = {
+      id: "F1",
+      severity: "warning",
+      file: "footer.html",
+      line: 1,
+      text: "The footer has no dark theme colour.",
+      action: "auto-fix",
+    };
+    model([
+      {
+        tools: [
+          {
+            name: "report",
+            args: {
+              text: "F1 needs a fix.",
+              validation: {
+                kind: "review",
+                head: assigned?.headSha,
+                revision: assigned?.validationAssignment?.revision,
+                coverage: "complete",
+                coverageReason: "A footer colour has no running surface here.",
+                effects: [],
+                omitted: [],
+                verdict: "no-surface",
+                reason: "Nothing runs a footer colour here.",
+                code: "findings",
+                findings: [finding],
+              },
+            },
+          },
+        ],
+      },
+      { text: "F1 needs a fix." },
+      { held: afterRestart.held, text: "Fixing F1." },
+    ]);
+    await home.supervisor.steer.steerCrewmate(reviewId, "Record your verdict.");
+    await expect.poll(() => home.tasks.get("t-built")?.delivery?.reviewedAt).toBeTypeOf("number");
+    await expect.poll(() => home.tasks.get(reviewId)?.activity).toBe("idle");
+    const reviewerRequests = () =>
+      api.requests.filter((request) => said(request).includes("Record your verdict.")).length;
+    const readByReviewer = reviewerRequests();
+    beforeVerdict.open();
+    await expect.poll(() => api.openRequests()).toBe(1);
+    expect(said(api.requests.at(-1))).toContain(finding.text);
+
+    const returned: string[] = [];
+    const returnToReview = Reviews.prototype.returnToReview;
+    const spy = vi.spyOn(Reviews.prototype, "returnToReview").mockImplementation(async function (
+      this: Reviews,
+      ...args
+    ) {
+      const answer = await returnToReview.apply(this, args);
+      returned.push(answer);
+      return answer;
+    });
+    onTestFinished(() => spy.mockRestore());
+    await at.restartHome();
+    home = at.home();
+    await expect.poll(() => home.placed.ready(at.deviceId, "t-built")).toBe(true);
+    afterRestart.open();
+    await expect.poll(() => home.tasks.get("t-built")?.activity).toBe("idle");
+
+    // The builder's turn end sorts the replayed report and asks its open review what to do with it.
+    await expect.poll(() => returned.length).toBe(1);
+    expect(returned).toEqual(["early"]);
+    expect(
+      home.inbox
+        .allFor(reviewId)
+        .filter((row) => row.facts?.kind === "review-handoff" && row.facts.stage === "reread"),
+    ).toEqual([]);
+    expect(reviewerRequests()).toBe(readByReviewer);
+  }, 60_000);
 });
 
 /** Words read from Gmail long ago, fenced as an integration answers them, and the pass that removes them. */

@@ -90,12 +90,12 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:usage-connection:save": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "The person's reporting connection carries header values typed into Settings and kept in Secrets; never a first mate operation, since no value may pass through an agent",
+    "The person's reporting connection carries header values typed into Settings and kept in Secrets, where no value passes through an agent; the first mate hands over a kept one by its reference with give_secret",
   ],
   "inf:settings:web-search:add": [
     "credential",
     // i18n-exempt: an inventory reason the channel parity test reads, never shown
-    "Adds a search service with the key the person typed into Settings, kept in Secrets; never a first mate operation, since no key may pass through an agent",
+    "Adds a search service with the key the person typed into Settings, kept in Secrets, where no key passes through an agent; the first mate hands over a kept one by its reference with give_secret",
   ],
   "inf:settings:claude-tokens:mint": [
     "credential",
@@ -369,6 +369,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "The status mark's Allow on a project panel whose newer version asks for more: it puts up the add card, whose click alone grants the new reads",
   ],
+  "inf:settings:share": [
+    "not-a-setting",
+    "The captain's Share on a panel's or runbook's row starts the task the first mate starts itself when asked to share one (the Share runbook)",
+  ],
   "inf:plugins:pressed": [
     "consent",
     "The captain's own press in a panel's page, as the window counts their gestures in a frame: it lets the panel start sound later, which only their press gives",
@@ -527,7 +531,14 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "consent",
     "Picks the model a call's speech goes to; only the person's own approval screen and test call keep a pick",
   ],
-  "inf:live-voice:key:set": ["credential", "Keeps the person's Gemini key in Secrets for calls"],
+  "inf:live-voice:sample": [
+    "window",
+    "Plays a voice reading the app's own line through this window's speakers, which only the person at it asks for",
+  ],
+  "inf:live-voice:key:set": [
+    "credential",
+    "Keeps the Gemini key the person typed in Secrets for calls; the first mate hands over a kept one by its reference with give_secret",
+  ],
   "inf:live-voice:key:remove": ["credential", "Forgets the Gemini key kept for calls"],
 };
 
@@ -940,6 +951,11 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "The system's picker for one file on the computer the person is at",
   ],
   "inf:files:choose": ["window", "The system's file picker on the computer the person is at"],
+  "inf:capture:begin": [
+    "window",
+    "Opens this computer's camera or microphone for the card whose Allow the person pressed here",
+  ],
+  "inf:capture:end": ["window", "Closes the camera or microphone this window opened for a card"],
   "inf:voice:mic-access": ["window", "Whether this computer lets the app use its microphone"],
   "inf:cards:take-notified": [
     "window",

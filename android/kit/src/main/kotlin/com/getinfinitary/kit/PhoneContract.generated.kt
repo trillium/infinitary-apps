@@ -97,6 +97,7 @@ object PhoneContract {
     const val cardWordsMark = "data-inf-card-words"
     const val saidList = "[list]"
     const val saidTally = "[tally]"
+    const val saidNoted = "[noted]"
     const val placeOn = "placeOn"
 }
 
@@ -892,10 +893,10 @@ enum class PhonePanelRequest(val raw: String) {
 
     companion object {
         /** The pushes the phone hears for its panels: what a page hears, and the panel list's own. */
-        val pushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pushes: Set<String> = setOf("inf:cards", "inf:cards:thread", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
         /** The pushes a panel's or card's page hears: what the reads it may declare re-read on, and its store's, cards' and feed's. */
-        val pagePushes: Set<String> = setOf("inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
+        val pagePushes: Set<String> = setOf("inf:cards", "inf:cards:thread", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:db", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta")
 
         /** The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work. */
         val cardReads: Set<PhonePanelRequest> by lazy { setOf(`automationKept`, `automationList`, `batchesList`, `cardsList`, `computersResources`, `feedRecent`, `forgesChanges`, `knowledgeCollections`, `knowledgeConcepts`, `knowledgeDirection`, `knowledgeDirections`, `knowledgeEntry`, `knowledgeFindings`, `knowledgeGraph`, `quotaSnapshot`, `settingsCurrent`, `sqlQuery`, `tasksAsks`, `tasksBoard`, `tasksDetail`, `tasksSearch`) }

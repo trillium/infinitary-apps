@@ -1403,6 +1403,32 @@ describe("a call's turns", () => {
     calls.end(started.callId);
   });
 
+  // The project's call replay, Grok Voice call 7: the voice's two responses read
+  // "Going to card four.No card is titled card four." on every window and phone.
+  it("spaces a second response's words from the first in one reply, in its turn and its words pushes", async () => {
+    pickGrok();
+    const started = await calls.start({}, turnsListener);
+    if (!started.started) throw new Error(`call did not start: ${started.reason}`);
+    standIn.say("Going to card four.", 2);
+    standIn.say("No card is titled card four.");
+    await until(
+      () =>
+        turnsHeard().find(
+          (turn) => turn.voice?.text.endsWith("card four.") && turn.voice.text.length > 20,
+        ),
+      "both responses in the turn",
+    );
+    expect(turnsHeard().at(-1)?.voice?.text).toBe(
+      "Going to card four. No card is titled card four.",
+    );
+    expect(
+      heard.flatMap((live) =>
+        live.kind === "words" && live.who === "first-mate" ? [live.text] : [],
+      ),
+    ).toEqual(["Going to card four.", " No card is titled card four."]);
+    calls.end(started.callId);
+  });
+
   it("holds a provider's taken item in its turn before its words arrive (rule 5)", async () => {
     pickGrok();
     const started = await calls.start({}, turnsListener);

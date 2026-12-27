@@ -429,6 +429,8 @@
   "accountsInstallFailed": "Infinitary はインストールを確認できませんでした。もう一度お試しください。",
   "accountsInstalling": "インストール中…",
   "accountsLocalNetworkOn": "{computer} でローカルネットワークへのアクセスが必要です。「システム設定」›「プライバシーとセキュリティ」›「ローカルネットワーク」で Infinitary を許可してください。",
+  "accountsMacAsks": "{computer} で macOS が、{program} のために Infinitary が{place}を読み取ってよいか尋ねています。",
+  "accountsMacAsksAny": "{computer} で macOS が、{program} のための許可を求めています。",
   "accountsMacPromptFailed": "{computer} の確認画面を見て、もう一度お試しください。",
   "accountsOpenCodeFreeLimit": "{model} の OpenCode の無料枠は、リセットされるまで使い切っています。",
   "accountsOpenCodeHelperSession": "OpenCode が、Infinitary ではモデルを確認できない補助セッションを開始したため、ターンを停止しました。",

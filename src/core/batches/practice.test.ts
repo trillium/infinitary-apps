@@ -29,6 +29,7 @@ import {
 import { combined, pruned, toldRebuild } from "./line";
 import { BatchPractice } from "./practice";
 import { BatchRebuilds } from "./rebuild";
+import { versionsClashEach } from "./stackReplay";
 import { BATCH_WORDS } from "./words";
 
 // This file chains real git and is not about the utility-QoS clamp, so what
@@ -42,6 +43,22 @@ vi.mock("./combine", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./combine")>();
   return { ...actual, versionsClash: vi.fn(actual.versionsClash) };
 });
+vi.mock("./stackReplay", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("./stackReplay")>();
+  return { ...actual, versionsClashEach: vi.fn(actual.versionsClashEach) };
+});
+
+/** Every whole-version clash read practice asked for, one at a time or many in one process. */
+function clashReads() {
+  return [
+    ...vi.mocked(versionsClash).mock.calls,
+    ...vi
+      .mocked(versionsClashEach)
+      .mock.calls.flatMap(([repoDir, pairs, regenerates]) =>
+        pairs.map(([ours, theirs]) => [repoDir, ours, theirs, undefined, regenerates ?? false]),
+      ),
+  ];
+}
 
 // Integration budget (docs/test-cohorts.md): real git against a bare host, as combine.test.ts.
 vi.setConfig({ testTimeout: 10_000 });
@@ -885,8 +902,11 @@ describe("a practice combine of the changes waiting in line", () => {
     const second = report(at, "task-second", "'fee'", 2_000);
     const third = report(at, "task-third", "'tip'", 3_000);
     const home = practiceAt(at, { line: [first, second, third] });
-    const asked = vi.mocked(versionsClash);
-    asked.mockClear();
+    const forget = () => {
+      vi.mocked(versionsClash).mockClear();
+      vi.mocked(versionsClashEach).mockClear();
+    };
+    forget();
 
     await home.run();
     // The third clashes with the second as well, so it waits for the second's rebuild.
@@ -897,7 +917,7 @@ describe("a practice combine of the changes waiting in line", () => {
       ahead: second.taskId,
     };
     expect(home.snapshot()?.entries).toContainEqual(waits);
-    expect(asked.mock.calls).toContainEqual([at.home, second.head, third.head, undefined, false]);
+    expect(clashReads()).toContainEqual([at.home, second.head, third.head, undefined, false]);
 
     run(at.work, "checkout", "--quiet", "-B", "main", "origin/main");
     write(at.work, "src/title.ts", "export const title = 'Meter';\n");
@@ -905,12 +925,12 @@ describe("a practice combine of the changes waiting in line", () => {
     run(at.work, "commit", "-qm", "feat(title): title the meter");
     run(at.work, "push", "--quiet", "origin", "HEAD:refs/heads/main");
     const moved = run(at.work, "rev-parse", "HEAD");
-    asked.mockClear();
+    forget();
     await home.run();
 
     expect(home.snapshot()?.entries).toContainEqual(waits);
     // Only the default branch moved: each change is read against its new version alone.
-    expect(new Set(asked.mock.calls.map(([, ours]) => ours))).toEqual(new Set([moved]));
+    expect(new Set(clashReads().map(([, ours]) => ours))).toEqual(new Set([moved]));
   });
 
   it("reads a version rebuilt on a practice version, after a retell on the open batch it was built over, as built on the practice version", async () => {

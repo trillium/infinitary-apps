@@ -1,7 +1,10 @@
 import type { GitHubReader } from "./github.mjs";
 import type { OwedItems, Saved, SavedItem } from "../owed-items.mjs";
 export const BATCHES_PER_RUN: number;
+export const FULL_BATCH: number;
 export const BATCHES_PER_DAY: number;
+export const START_ITEMS: number;
+export function batchShare(items: number): number;
 export const DAY_ZONE: string;
 export function dayOf(ms: number): string;
 export type Ledger = { day: string; batches: number; counted?: string[] };

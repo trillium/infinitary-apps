@@ -1,9 +1,12 @@
 import { basename, join, sep } from "node:path";
 import {
+  EARLIER_DELETED_NOTES,
   type KeptOutsideData,
   type OutsideDataDeleted,
   outsideDataDeletedNote,
 } from "@shared/savedOutsideData";
+import { removeStore } from "../antigravity/antigravityHomes";
+import { takeOwnTurn } from "../ownTurns";
 import {
   type AppPaths,
   crewmateSessionsDir,
@@ -25,8 +28,10 @@ import {
   conversationFiles,
   type DueKind,
   dueRule,
+  mayHold,
   removeSavedFiles,
   sessionIdsIn,
+  storeDue,
   textFilesUnder,
   writeDue,
 } from "./outsideDataFiles";
@@ -42,7 +47,9 @@ import { FIRSTMATE_READER, type OutsideReads } from "./outsideReads";
  * the files that conversation is saved in - the session the app keeps, its
  * copy of a Claude session, and the Claude client's own transcript with the
  * outputs it saved beside it - and in the rules' runs that carried them.
- * Every file and every other line stays; the captain's D2 keeps sessions,
+ * The Antigravity program's own store of a conversation goes whole instead,
+ * and that conversation starts over at its next turn (`storeDue`).
+ * Every other file and every other line stays; the captain's D2 keeps sessions,
  * and their answer on INF-952 chose replacing a passage over removing one.
  * A crewmate's conversation on a computer that runs work is replaced there,
  * through that computer, with this Mac's copy of its record (`placed`), and
@@ -66,7 +73,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * it is working, its computer is no longer on the list (`gone`, so this
  * Mac's copy is all there is), or it follows once its computer is back in
  * reach or updated. With `stays`, those of the named files are still in its
- * hand-over folder there.
+ * hand-over folder there. With `storeWent`, the Antigravity program's own
+ * store that held what it read until now is gone there, even when the rest
+ * of the visit is still to finish.
  */
 export type PlacedOutsideVisit =
   | "changed"
@@ -74,7 +83,11 @@ export type PlacedOutsideVisit =
   | "waiting"
   | "gone"
   | { computer: string; until: "reach" | "update" }
-  | { visit: "changed" | "unchanged" | "waiting"; stays: readonly string[] };
+  | {
+      visit: "changed" | "unchanged" | "waiting";
+      stays: readonly string[];
+      storeWent?: boolean;
+    };
 
 /** What is due in one pass, as data a computer that runs work can be sent. */
 export type OutsideDue = { kinds: readonly DueKind[]; legacy: readonly LegacyCalls[] };
@@ -100,6 +113,8 @@ export type SavedOutsideDataOptions = {
   /** The tasks with a copy of their folder on a computer they left (`LeftCopy`), by id; absent, none has one. */
   tasksWithLeftCopies?: () => readonly string[];
   tasks: () => readonly TaskRecord[];
+  /** The open tasks by id alone: a pass no click asked for reads no long record whole in one turn. */
+  openTasks: () => readonly string[];
   /** Each fenced kind and how long its words stay (`IntegrationBinding.kept`). */
   kept: () => readonly KeptOutsideData[];
   /** The names an unfenced call reached each kind by. */
@@ -127,11 +142,12 @@ export type SavedOutsideDataOptions = {
    * later one means that computer removed them, less those in its `stays`.
    * With `filesOnly`, none of the conversation's words is due. For a record
    * naming a computer its task no longer runs on, all of it is the copy the
-   * task left there, and nothing here changes.
+   * task left there, and nothing here changes. `store` says the ledger names
+   * words due in the Antigravity program's own store there.
    */
   placed: (
     record: TaskRecord,
-    due: OutsideDue,
+    due: OutsideDue & { store: boolean },
     files: readonly string[],
     filesOnly: boolean,
   ) => Promise<PlacedOutsideVisit>;
@@ -140,13 +156,14 @@ export type SavedOutsideDataOptions = {
   /** The first mate's messages no turn was handed yet, rewritten by their one writer. */
   inbox: { rewrite: (scrub: (payload: unknown) => Scrubbed<unknown>) => number };
   /**
-   * Panels' stores that hold words from outside (`PanelOutsideData`): each
-   * sweep drops their keys past the cutoff of a kind they read, and the
-   * captain's delete empties them. Absent, no panel reads a kept kind.
+   * Panels' stores and kept files that hold words from outside
+   * (`PanelOutsideData`): each sweep drops those past the cutoff of a kind
+   * their panel read, and the captain's delete drops them all. Absent, no
+   * panel reads a kept kind.
    */
   panels?: {
-    sweep: (cutoffs: ReadonlyMap<string, number>) => number;
-    deleteAll: () => number;
+    sweep: (cutoffs: ReadonlyMap<string, number>) => Promise<void>;
+    deleteAll: () => Promise<void>;
   };
   /** Absent, nothing was ever set aside. */
   setAside?: SetAsideOutside;
@@ -188,13 +205,14 @@ export class SavedOutsideData {
    * set-aside copy changed counts as one deleted from, once.
    */
   async deleteNow(label?: string): Promise<OutsideDataDeleted> {
-    const { readers, visits, aside } = await this.queue(async () => {
+    const { readers, visits, aside, panels } = await this.queue(async () => {
       this.options.reads.setDeleteBefore(this.options.now(), label);
-      this.panelsDo(() =>
+      const panels = this.panelsDo(async () =>
         label === undefined
           ? this.options.panels?.deleteAll()
           : this.options.panels?.sweep(this.cutoffs()),
       );
+      await this.oweStores();
       const due = this.due();
       // Beside the live conversations' queue, which a first read of every set-aside folder would hold up.
       const aside = due && this.options.setAside?.delete(due);
@@ -203,9 +221,14 @@ export class SavedOutsideData {
       // Listed after the tasks, so one a move left while they were visited is deleted from too.
       const left = this.followLeft();
       const copyVisits = await this.visitAll([...left.keys()], { full: true });
-      return { ...withCopyVisits({ readers, visits }, [...left.values()], copyVisits), aside };
+      return {
+        ...withCopyVisits({ readers, visits }, [...left.values()], copyVisits),
+        aside,
+        panels,
+      };
     });
     const changed = new Set(await aside);
+    await panels;
     const later = new Map<string, Later & { conversations: number }>();
     for (const [index, visit] of visits.entries()) {
       const reader = readers[index] ?? "";
@@ -229,24 +252,56 @@ export class SavedOutsideData {
   async sweep(): Promise<void> {
     const due = this.due();
     const aside = due && this.options.setAside?.sweep(due);
+    const panels = this.panelsDo(async () => this.options.panels?.sweep(this.cutoffs()));
     await this.queue(async () => {
       const cutoff = this.cutoff();
       if (cutoff === undefined) return;
       this.followLeft();
-      this.panelsDo(() => this.options.panels?.sweep(this.cutoffs()));
+      await this.oweStores();
       const readers = this.options.reads.due(cutoff, this.cutoffs());
       if (readers.length) await this.visitAll(readers, { full: false });
     });
     await aside;
+    await panels;
   }
 
-  /** A panel's store that could not be cleaned is said, and the conversations still go. */
-  private panelsDo(run: () => unknown): void {
+  /**
+   * Once: an earlier version put a note where an open conversation's words
+   * were and settled its hours, while the Antigravity program's store kept
+   * the words. Each open task whose text holds such a note is due again,
+   * wherever it runs: this computer may have no copy of its store.
+   */
+  private async oweStores(): Promise<void> {
+    const { reads, paths } = this.options;
+    if (reads.storesWereOwed()) return;
+    const notes = [
+      ...this.options.kept().map((kind) => outsideDataDeletedNote(kind.what)),
+      ...Object.values(EARLIER_DELETED_NOTES).flatMap((earlier) => earlier ?? []),
+    ];
+    const owed: string[] = [];
+    for (const id of this.options.openTasks()) {
+      // Listing a task's files is synchronous, and a long record has hundreds of open tasks.
+      await takeOwnTurn();
+      for (const file of textFilesUnder(crewmateSessionsDir(paths, id)))
+        if (await mayHold(file, notes)) {
+          owed.push(id);
+          break;
+        }
+    }
+    reads.oweStores(owed);
+  }
+
+  /**
+   * What a panel keeps that could not be cleaned is said, and the
+   * conversations still go: it runs beside their queue, since a kept file's
+   * removal waits for a copy its panel is making.
+   */
+  private async panelsDo(run: () => Promise<void>): Promise<void> {
     try {
-      run();
+      await run();
     } catch (error) {
       this.options.log(
-        `[outside] panels' stores not cleaned: ${error instanceof Error ? error.message : String(error)}`,
+        `[outside] panels' stores or kept files not cleaned: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
   }
@@ -262,7 +317,9 @@ export class SavedOutsideData {
       const due = this.due();
       const task = this.options.task(taskId);
       if (due && task) {
-        const answer = await this.options.placed({ ...task, deviceId: from }, due, [], false);
+        // The Antigravity program's store in a copy a task left goes only with that copy.
+        const left = { ...due, store: false };
+        const answer = await this.options.placed({ ...task, deviceId: from }, left, [], false);
         const visit = typeof answer === "object" && "visit" in answer ? answer.visit : answer;
         if (visit !== "changed" && visit !== "unchanged")
           throw new Error("its words from outside could not be deleted there yet");
@@ -442,13 +499,15 @@ export class SavedOutsideData {
       return { filesStay: staysHere.length > 0 };
     }
     // Its conversation is on the computer that runs it: that computer replaces it there.
-    const answer = await this.options.placed(record, due, files, !wordsDue);
+    const store = wordsDue && this.options.reads.mayBeInStore(reader, due.kinds);
+    const answer = await this.options.placed(record, { ...due, store }, files, !wordsDue);
     if (typeof answer === "object" && "until" in answer) return { there: answer, filesStay: false };
-    const { visit, stays } =
-      typeof answer === "object" ? answer : { visit: answer, stays: [] as readonly string[] };
+    const { visit, stays, storeWent } =
+      typeof answer === "object" ? answer : { visit: answer, stays: [], storeWent: false };
     // With that computer no longer on the list (`gone`), nothing can reach a file saved there, so
     // it leaves the ledger as a removed one does.
     removedBut(stays);
+    if (storeWent) this.options.reads.storeWent(reader);
     return { there: visit, filesStay: stays.length > 0 || staysHere.length > 0 };
   }
 
@@ -461,6 +520,8 @@ export class SavedOutsideData {
     const noWriter = task?.noWriter ?? false;
     const rule = dueRule(due.kinds);
     const legacy = due.legacy;
+    const { reads } = this.options;
+    const recordDir = record && crewmateSessionsDir(this.options.paths, record.id);
     let records = 0;
     if (!record) {
       // A rule's events reach the first mate: its runs, and its messages still waiting.
@@ -471,11 +532,11 @@ export class SavedOutsideData {
     // Asked before listing: a conversation still working is visited again on the next minute's sweep.
     if (this.options.conversations.busy(reader)) return "waiting";
     const listed = await claude();
-    const files = record
+    const files = recordDir
       ? conversationFiles(
           {
-            dir: crewmateSessionsDir(this.options.paths, record.id),
-            ...(record.sessionFile ? { token: record.sessionFile } : {}),
+            dir: recordDir,
+            ...(record?.sessionFile ? { token: record.sessionFile } : {}),
           },
           listed,
         )
@@ -483,20 +544,33 @@ export class SavedOutsideData {
     const since = full ? undefined : this.options.reads.earliestDue(reader, cutoff);
     const cleared = this.unfinished.get(reader) ?? new ClearedFiles();
     this.unfinished.set(reader, cleared);
-    const { due: dueFiles, unread } = await cleared.dueIn(files, { ...due, noWriter }, since);
+    const { due: found, unread } = await cleared.dueIn(files, { ...due, noWriter }, since);
+    const { store, due: dueFiles } = recordDir
+      ? await storeDue(recordDir, found, reads.mayBeInStore(reader, due.kinds))
+      : { due: found };
     let changed = records;
-    if (dueFiles.length > 0) {
+    if (store || dueFiles.length > 0) {
       // The first mate keeps every conversation it ever had, and words read
       // a month ago sit in ones it left long since. Letting go of the live
       // conversation for those makes its next turn open it again, read the
       // whole context again and wait for the client: only its own files need it.
       const live = reader === FIRSTMATE_READER ? this.firstmateLive() : () => true;
       const liveDue = dueFiles.filter((due) => live(due.file)).length;
-      if (liveDue > 0) {
+      if (store || liveDue > 0) {
         if (!(await this.options.conversations.release(reader))) return "waiting";
         this.options.log(
           `[outside-data] ${reader}: let go of its conversation to rewrite ${liveDue} of its files (${dueFiles.length} due)`,
         );
+      }
+      if (store) {
+        if (this.options.conversations.held(reader)) return "waiting";
+        // Before the text that says it is due: what cannot go now is found due again.
+        await removeStore(store, this.options.paths.worktreeTrashDir);
+        reads.storeWent(reader);
+        this.options.log(
+          `[outside-data] ${reader}: removed its Antigravity conversations, so its next turn starts a new one`,
+        );
+        changed += 1;
       }
       const written = await writeDue(
         dueFiles,
@@ -513,6 +587,8 @@ export class SavedOutsideData {
       changed += written.replaced;
     }
     if (unread.length > 0) throw new Error(unread.join("; "));
+    // Without a store now, one it begins later holds none of what is due.
+    if (reads.mayBeInStore(reader, due.kinds)) reads.storeWent(reader);
     return changed ? "changed" : "unchanged";
   }
 

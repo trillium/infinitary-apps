@@ -223,6 +223,7 @@ export class CrewSupervisor {
   private readonly storyNotes: StoryNoteReads;
   private readonly stopAllowedLinks: () => void;
   private readonly stopDirectionWatch: () => void;
+  private readonly stopReportsHeard: () => void;
   /** Takes a sign-in card where projects live down once nothing waits on it (#2089). */
   readonly forgeSignInWaits: ForgeSignInWaits;
   /** A rule's notes as a file: bound once the Scheduler exists, which is built after the crew. */
@@ -449,6 +450,7 @@ export class CrewSupervisor {
       mergeBehind: (card) => this.cardActions.merges.mergeBehind(card),
       mergeFellBehind: (cardId, behind) => this.cardActions.merges.mergeFellBehind(cardId, behind),
       holdsUntilMerge: (card) => this.storyNotes.holdsUntilMerge(card),
+      closesUnshown: (card) => this.storyNotes.closesUnshown(card),
       reworkHold: (card) =>
         reworkHold(card, {
           now: this.now,
@@ -523,6 +525,12 @@ export class CrewSupervisor {
       },
       (cardId) => options.cardStore.newestCaptainMessage(cardId)?.id,
       (askId) => this.hooks.commandOpen?.(askId) ?? false,
+      (taskId) => {
+        const at = this.storyNotes.quietMergeAt(taskId);
+        if (at === undefined) return undefined;
+        const cardId = this.cards.quietNote(taskId);
+        return { at, ...(cardId ? { cardId } : {}) };
+      },
     );
     this.placement = new TaskPlacement(options, {
       now: this.now,
@@ -562,7 +570,7 @@ export class CrewSupervisor {
       disposed: () => this.disposed,
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       stopForSwitch: (taskId) => this.steer.interruptFromCrewmateTab(taskId, { switching: true }),
-      carryOn: (task) => this.turns.carryOn(task),
+      carryOn: (task) => this.turns.carryOnUnlessHeld(task),
       tellFirstmate: (taskId, wake) => this.routeCrewEvent(taskId, wake, "agent"),
     });
     this.hoursEnd = options.hoursEnd && hoursEndOf(options.hoursEnd, options, this);
@@ -724,6 +732,18 @@ export class CrewSupervisor {
       },
       disposed: () => this.disposed,
     });
+    this.stopReportsHeard = options.inbox.onHandled((rows) => {
+      for (const { recipient, facts } of rows)
+        if (
+          recipient === FIRSTMATE_RECIPIENT &&
+          facts?.kind === "report" &&
+          facts.reportCall !== undefined
+        )
+          options.tasks.turns.reportHeard(facts.task.id, {
+            call: facts.reportCall,
+            ...(facts.endedHold ? { holdEndedAt: facts.endedHold.at } : {}),
+          });
+    });
     // A task that now carries on earlier work reads that work's yeses too (INF-3170 piece 2).
     // The notice writes, so it runs after the change notification, never inside it.
     this.stopAllowedLinks = options.tasks.onChange(({ events }) => {
@@ -818,6 +838,7 @@ export class CrewSupervisor {
       clientJobStart: (taskId) => this.starts.clientJobStart(taskId),
       broadcastCrewCounts: () => this.facts.broadcastCrewCounts(),
       relayedCaptainWords: (taskId, from) => this.overrides.relayedCaptainWords(taskId, from),
+      waitSorted: (task) => this.turns.waitSorted(task),
       relayWakesNow: (task) => this.turns.relayWakesNow(task),
       verdictHeard: (taskId) => this.reviews.verdictHeard(taskId),
       retirePages: (taskId, why) => this.integrationAsks.retirePages(taskId, why),
@@ -992,6 +1013,8 @@ export class CrewSupervisor {
       // up leaves that card down: it comes up now, and a card up is redrawn.
       for (const record of this.options.tasks.listLive())
         this.integrationAsks.showWaiting(record.id, true);
+      for (const record of this.options.tasks.listLive())
+        this.cardActions.writeAsks.tellCutShares(record.id);
       this.settling.settle.resumePendingSettles();
       this.settling.kept.resumeMergeAuthorizations();
       // A direction revised or retired while the app was closed ends the
@@ -1528,6 +1551,14 @@ export class CrewSupervisor {
     return this.placedSessions.appToolWordsOf(taskId);
   }
 
+  reportHeard(taskId: string): number | undefined {
+    return this.placedSessions.reportHeard(taskId);
+  }
+
+  reportReplayed(taskId: string, heard: number | undefined): void {
+    this.placedSessions.reportReplayed(taskId, heard);
+  }
+
   toolsNow(taskId: string): readonly string[] | undefined {
     return this.placedSessions.toolsNow(taskId);
   }
@@ -1681,6 +1712,7 @@ export class CrewSupervisor {
     this.disposed = true;
     this.cards.dispose();
     this.stopAllowedLinks();
+    this.stopReportsHeard();
     this.stopDirectionWatch();
     this.forgeSignInWaits.dispose();
     // Each program runs again from its record at the next start.

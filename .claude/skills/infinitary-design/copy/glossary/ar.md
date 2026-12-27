@@ -57,6 +57,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Calendar, Drive, Docs, Sheets (Google's products) | التقويم، Drive، المستندات، جداول البيانات | Google's own Arabic names, short in a list; Gmail stays Gmail. |
 | call (a voice call with the first mate) | مكالمة | Feminine, plural "مكالمات"; kept apart from "استدعاء", one request an integration sends. |
 | call (one request an integration action sends) | استدعاء | Plural "استدعاءات"; "أوقف {place} الاستدعاء". |
+| camera (a computer's own, which a card may ask for) | كاميرا | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | يمكنه تشغيل نائب القبطان؛ يشغّل نائب القبطان | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | إلغاء النقل | The record's button while the move waits. |
 | captain | القبطان | The word a ship's crew uses; masculine default, addressed as "أيها القبطان". |
@@ -131,6 +132,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | gate (the checks work passes before it merges) | بوابة | As in "بوابة الجودة", the usual Arabic for a quality gate. |
 | Got it (a note's button) | «فهمت» | |
 | graph | المخطط | |
+| Graphics chip | شريحة الرسومات | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | نهج المجموعة | Windows' own Arabic word; an organization's own policy stays سياسة. |
 | guest (an anonymous viewer of a shared card) | زائر | "الزائر 3"; masculine where grammar forces it. |
 | guidance (words held for a crewmate) | إرشادات |  |
@@ -189,6 +191,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | merge queue (the host's own) | قائمة انتظار الدمج | |
 | Merges on its own | يدمج تلقائيًا | |
 | message box | مربع الرسالة | |
+| microphone | ميكروفون | Masculine. |
 | middle half (Usage, Cost per task) | النصف الأوسط | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | نموذج | Plural "نماذج"; "نموذج أقوى" for a stronger model. |
 | Models board | جدول النماذج | Not "لوحة", which names a panel. |
@@ -264,6 +267,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Run over SSH | تشغيل عبر SSH | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | أدلة التشغيل | |
 | runner (a CI's machine that runs checks) | مشغّل | Plural "مشغّلات". |
+| sample (a voice's, under Hear it) | عيّنة | "استمع إليه" is Hear it. |
 | save point (never said) | إيداع | |
 | Save secret / Don't save (an ask for a secret) | حفظ السر / عدم الحفظ | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | إعادة تعيين محفوظة | ChatGPT's saved resets for Codex; plural "إعادات تعيين محفوظة"; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -300,6 +304,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | take over (another computer's first mate) | التولّي | |
 | task | مهمة | Feminine, plural "مهام"; feed lines about a task agree in the feminine. |
 | task key (a project's task numbering, "INF") | رمز المهام | "رمزه" for a project's own; kept apart from "مفتاح", which unlocks something. |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | المهام المؤجلة / في قائمة الانتظار / قيد البدء / يعمل / خامل / منقطعة / بانتظارك / اكتملت / أُسقطت | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | مستأجر | Microsoft's own Arabic word, plural "مستأجرون"; in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | مكالمة تجريبية | Feminine; "مكالمة تجريبية قصيرة". |
 | Text size; Text Size, Control Center (iOS's own names) | حجم النص; حجم النص, مركز التحكم | iOS's own Arabic names for the control. |

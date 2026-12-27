@@ -17,7 +17,7 @@ import { HANDOFF_LABELS, isRegistryItem, PR_WELCOME, REGISTRY_BRANCH } from "../
 import { readMethodTemplates } from "./draft-check.mjs";
 import { inFlightFrom, readTaskAnswers } from "./in-flight.mjs";
 import { isAutomation, isBotCrewReply, loginOf, WORKFLOW_BOT, WRITES } from "./outside.mjs";
-import { GITHUB_SENDS, LOCAL_AFTER, windowOf } from "./sending.mjs";
+import { GITHUB_HANDS_OVER, LOCAL_AFTER, windowOf } from "./sending.mjs";
 import { newestFirst } from "./shadow/newest-artifact.mjs";
 
 export const BATCH_SIZE = 20;
@@ -78,10 +78,11 @@ const issueOf = (comment) => Number(String(comment.issue_url ?? comment.issue ??
  *
  * A comment marked `crewReply` is a reply GitHub's side posted, and counts as the crew's. `local`
  * is given by a local round alone, which shares the open issues with GitHub's side: `now`; `sends`,
- * whether GitHub's side posts; `news`, items a finished step has something to say on, with when;
+ * whether GitHub's side hands over; `news`, items a finished step has something to say on, with when;
  * and `waiting`, items a live waiting task carries. Then an issue GitHub handed over is listed
- * until a waiting task carries it and again on news, and, while GitHub posts, an unlabeled one only
- * once GitHub left it for `LOCAL_AFTER`; one labeled `pr-welcome`, which GitHub never takes, at once.
+ * until a waiting task carries it and again on news, on `unanswered` news whatever the crew replied
+ * since, and, while GitHub hands over, an unlabeled one only once GitHub left it for `LOCAL_AFTER`;
+ * one labeled `pr-welcome`, which GitHub never takes, at once.
  */
 export function owedItems({
   since = null,
@@ -119,6 +120,7 @@ export function owedItems({
   const listingPulls = new Set(pulls.filter((pull) => (pull.base?.ref ?? pull.base_ref) === REGISTRY_BRANCH).map((pull) => pull.number));
   const news = new Map();
   for (const { number, at: time } of local?.news ?? []) news.set(number, Math.max(news.get(number) ?? -Infinity, at(time)));
+  const unanswered = new Set((local?.news ?? []).filter((item) => item.unanswered).map((item) => item.number));
   const waiting = new Set(local?.waiting ?? []);
   const skipped = { registry: 0, waitingOnAuthor: 0, canWrite: 0, automation: 0, inFlight: 0, unchanged: 0, ...(local ? { onGitHub: 0 } : {}) };
 
@@ -158,7 +160,7 @@ export function owedItems({
       const entry = { number: item.number, key: newestOutside ?? created, act: Math.max(created, newestOutside ?? -Infinity) };
       const hasNews = news.has(item.number) && (newestCrew === null || news.get(item.number) > newestCrew);
       if (handedOver) {
-        if (waiting.has(item.number) && !newAct && !hasNews) return skipped.unchanged++;
+        if (waiting.has(item.number) && !newAct && !hasNews && !unanswered.has(item.number)) return skipped.unchanged++;
         return newestCrew === null && wholeHistory ? fresh.push({ ...entry, key: created }) : follow.push(entry);
       }
       if (hasNews) return follow.push(entry);
@@ -310,10 +312,11 @@ export function readSaved(dir, refused) {
 }
 
 /**
- * A reproduction on GitHub is news on its issue as a finished local step is, so a waiting task does
- * not keep the issue off the list until the crew's next reply answers it.
+ * A reproduction on GitHub is news on its issue as a finished local step is. A first reply drafted
+ * before the lab finished can go out after it and says nothing of it, so the news is `unanswered`
+ * by any crew reply while the hand-off label, which only a marked reply takes off, is still on.
  */
-export const labNews = (index) => (index ?? []).filter((item) => item.reproducedAt).map((item) => ({ number: item.number, at: item.reproducedAt }));
+export const labNews = (index) => (index ?? []).filter((item) => item.reproducedAt).map((item) => ({ number: item.number, at: item.reproducedAt, unanswered: true }));
 
 const LAB_OFF = {
   paused: "Reproduction on GitHub is paused.",
@@ -433,7 +436,7 @@ const shellWord = (text) => (/^[\w@%+=:,./-]+$/.test(text) ? text : `'${text.rep
 const USAGE = [
   "Usage: owed-items.mjs reads --dir DIR --repo OWNER/REPO --since <ISO time|none today>",
   "       owed-items.mjs in-flight --dir DIR --since <ISO time|none today>",
-  "       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--in-flight 12,34] [--json]",
+  "       owed-items.mjs batches --dir DIR --since <ISO time|none today> [--json]",
   "       owed-items.mjs logins --dir DIR",
 ].join("\n");
 
@@ -492,7 +495,6 @@ function main() {
         dir: { type: "string" },
         repo: { type: "string" },
         since: { type: "string" },
-        "in-flight": { type: "string", default: "" },
         "batch-size": { type: "string", default: String(BATCH_SIZE) },
         json: { type: "boolean", default: false },
         help: { type: "boolean", short: "h", default: false },
@@ -521,7 +523,6 @@ function main() {
         return;
       }
       console.log(`In flight: ${flight.items.length} items from ${flight.tasks.length} live tasks; news on ${new Set(flight.news.map((entry) => entry.number)).size}.`);
-      if (flight.handCheck.length) console.log(`No Items line, read by hand: ${flight.handCheck.map((t) => t.key).join(", ")}`);
       if (flight.unnamed.length) console.log(`Waiting tasks whose title names no item, so an issue one carries may be listed: ${flight.unnamed.join(", ")}`);
       return;
     }
@@ -534,7 +535,7 @@ function main() {
       mkdirSync(values.dir, { recursive: true });
       const refused = [];
       const saved = readSaved(values.dir, refused);
-      const reads = readsToSave(saved, { repo: values.repo, since: windowOf(since), now, handoff: GITHUB_SENDS });
+      const reads = readsToSave(saved, { repo: values.repo, since: windowOf(since), now, handoff: GITHUB_HANDS_OVER });
       for (const { reason } of refused) console.log(`${reason.replace(/: read it again.*$/, "")}, so it counts as not saved.`);
       if (reads.length) {
         for (const read of reads) console.log(readCommand(read, values.dir));
@@ -551,7 +552,7 @@ function main() {
     }
     const since = sinceOf(values.since);
     const flight = inFlightFrom(readTaskAnswers(values.dir), recordScope(since, saved, now));
-    const unsaved = readsToSave(saved, { repo: "OWNER/REPO", since: windowOf(since), now, handoff: GITHUB_SENDS });
+    const unsaved = readsToSave(saved, { repo: "OWNER/REPO", since: windowOf(since), now, handoff: GITHUB_HANDS_OVER });
     const missing = [];
     if (flight.reads.length) {
       missing.push(
@@ -564,12 +565,10 @@ function main() {
       );
     }
     if (missing.length) throw new Error(missing.join("\n"));
-    const byHand = values["in-flight"].split(/[\s,#]+/).filter(Boolean).map(Number);
-    const inFlight = [...flight.items, ...byHand];
     const batchSize = Number(values["batch-size"]);
     const { run, artifact, index, lab } = saved.handoff;
-    const local = { now, sends: GITHUB_SENDS, news: [...flight.news, ...labNews(index)], waiting: flight.waiting };
-    const result = splitDigests(owedItems({ ...saved, since: windowOf(since), inFlight, local, batchSize }), index ? { run, artifact, items: index } : null, batchSize);
+    const local = { now, sends: GITHUB_HANDS_OVER, news: [...flight.news, ...labNews(index)], waiting: flight.waiting };
+    const result = splitDigests(owedItems({ ...saved, since: windowOf(since), inFlight: flight.items, local, batchSize }), index ? { run, artifact, items: index } : null, batchSize);
     if (values.json) {
       console.log(JSON.stringify(result));
       return;
@@ -581,9 +580,6 @@ function main() {
     for (const digest of result.digests) console.log(`Digest batch, run ${digest.run}, artifact ${digest.artifact}, file ${digest.file}: ${digest.items.join(", ")}`);
     for (const line of labLines(lab, { now, firstToday: since === null })) console.log(line);
     result.batches.forEach((batch, i) => console.log(`Batch ${i + 1}: ${batch.join(", ")}`));
-    if (flight.handCheck.length) {
-      console.log(`No Items line, read by hand for --in-flight: ${flight.handCheck.map((t) => t.key).join(", ")}`);
-    }
   } catch (error) {
     console.error(error.message);
     process.exit(2);

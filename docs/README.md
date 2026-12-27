@@ -84,9 +84,10 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `task-browser.md`: a task's own browser, which its crewmate drives.
 - `files.md`: files on another computer, the files command and how a copy travels.
 - `leftover-programs.md`: programs a task leaves running, registered stops and ending them at a task's close.
+- `worker-environments.md`: the draft standard for the places workers run, the app's driver host, the container driver and its check kit.
 - `fseventsd.md`: Mac file change service readings, consent to restart, the opt-in automatic restart and session recovery.
 - `heavy-runs.md`: declared heavy runs and the load line on the computer that runs them.
-- `macos-privacy.md`: macOS's question about other apps' data, the privacy watch, and stopping a crewmate's program that opens the microphone.
+- `macos-privacy.md`: the questions macOS asks about a crewmate's program on any Mac that runs work, the watch that shows them, and stopping a crewmate's program that opens the microphone.
 
 ## Tasks and cards
 
@@ -202,6 +203,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 ## Sharing and data
 
 - `sharing.md`: Diagnostics and contribution, and what leaves the computer.
+- `listing-share.md`: sharing a panel or runbook of one's own for others to add, from Share to the live listing.
 - `feedback.md`: `/feedback`, the issue a person reviews and publishes on Infinitary's own project.
 - `interaction-trail.md`: the trail of each press in the window, the requests it started and how it ended, its one id across the window, the app and the first mate, and its export.
 - `client-copy.md`: the client copy, one project's decisions and progress as a read-only page the captain can send a client.

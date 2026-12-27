@@ -121,6 +121,10 @@
   "uiTaskFactsBrowser": "브라우저",
   "uiTaskFactsBudget": "예산: {spent}",
   "uiTaskFactsChecks": "검사",
+  "uiTaskFactsChecksAfter": "{duration} 후 {checks}",
+  "uiTaskFactsChecksFor": "{duration}째 {checks}",
+  "uiTaskFactsChecksIn": "{duration} 만에 {checks}",
+  "uiTaskFactsChecksStarted": "{started} 시작",
   "uiTaskFactsDifficulty": "난이도",
   "uiTaskFactsFoldedDone": {
     "plural": "count",
@@ -165,6 +169,7 @@
   "uiTaskPriorityLow": "낮음",
   "uiTaskPriorityNormal": "보통",
   "uiTaskPriorityUrgent": "긴급",
+  "uiTaskResourceGraphics": "그래픽 칩 {percent}%",
   "uiTaskResourceMemoryGb": "메모리 {size}GB",
   "uiTaskResourceMemoryMb": "메모리 {size}MB",
   "uiTaskResourceRun": "실행",

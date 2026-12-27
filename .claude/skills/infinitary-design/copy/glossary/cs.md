@@ -70,6 +70,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalendář, Disk, Dokumenty, Tabulky | Google's own Czech names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | hovor | Masculine; kept apart from "volání", one request an integration sends. |
 | call (one request an integration action sends) | volání | Neuter; "{place} volání zastavil". |
+| camera (a computer's own, which a card may ask for) | kamera | Feminine. |
 | Can run your first mate, Runs your first mate (a computer's switches) | Může spouštět vašeho prvního důstojníka; Spouští vašeho prvního důstojníka | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | Zrušit přesun | The record's button while the move waits. |
 | captain | kapitán | Vocative "kapitáne"; masculine default, see the register. |
@@ -149,6 +150,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | frame (a frame inside a web page) | rámec | Masculine, plural "rámce"; in the administrator guide's section on the crew's browser. |
 | Full access (a Crew actions mode) | Plný přístup | |
 | gate (what work passes before it merges) | brána | Kept apart from "kontroly" and "posouzení". |
+| Graphics chip | grafický čip | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | Zásady skupiny | Windows' own Czech name; kept apart from a direction, "zásada", by „skupiny“. |
 | guest (an anonymous viewer of a shared card) | host | "Host 3"; kept apart from "hostitel", the project's host. |
 | guidance (words held for a crewmate) | usměrnění | Neuter; kept apart from "pokyny", a person's instructions. |
@@ -206,6 +208,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | merged locally | sloučeno lokálně | The "local merge" pill is "Lokálně sloučeno". |
 | Merges on its own | Slučuje sám | |
 | message box | pole pro zprávu | |
+| microphone | mikrofon | Masculine. |
 | middle half (Usage, Cost per task) | prostřední polovina | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | model | |
 | Models board | Tabule modelů | The board of models under Inteligence in the settings. |
@@ -289,6 +292,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Runbooks | Postupy | Plain word for a settings section a non-developer reads. |
 | runner (a CI's machine that runs checks) | runner | Masculine, plural "runnery", as Czech developers say it. |
 | Runs on | Běží na | |
+| sample (a voice's, under Hear it) | ukázka | "Poslechnout" is Hear it. |
 | Save secret / Don't save (an ask for a secret) | Uložit tajný údaj / Neukládat | The ask card's buttons. |
 | saved reset (a provider's, refills the allowance) | uložený reset | ChatGPT's saved resets for Codex; one is "uplatněn", by Infinitary only when the person chooses it, through Codex. |
 | Secrets | Tajné údaje | One of them is "tajný údaj", masculine. |
@@ -321,6 +325,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | task | úkol | Masculine. |
 | task board | nástěnka úkolů | "nástěnka" for the board itself. |
 | task key (a project's task numbering, "INF") | zkratka úkolu, zkratka | Kept apart from "klíč", which is a key that unlocks something. |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Backlog / Ve frontě / Spouští se / Pracuje / Nečinný / Přerušeno / Čeká na vás / Hotovo / Vzdáno | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | tenant | Masculine, as Microsoft's own Czech docs keep it; in the administrator guide's section on the crew's browser. |
 | test call (a live voice model's check) | zkušební hovor | Masculine, as "hovor". |
 | Text size; Text Size, Control Center (iOS's own names) | Velikost textu; Velikost textu, Ovládací centrum | iOS's own Czech names for the control. |

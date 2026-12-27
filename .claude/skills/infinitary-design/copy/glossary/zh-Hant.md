@@ -53,6 +53,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Calendar, Drive, Docs, Sheets (Google's products) | 日曆、雲端硬碟、文件、試算表 | Google's own Taiwan names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | 通話 | Kept apart from 呼叫, one request an integration sends. |
 | call (one request an integration action sends) | 呼叫 | 「停止了這次呼叫」. |
+| camera (a computer's own, which a card may ask for) | 攝影機 | |
 | Can run your first mate, Runs your first mate (a computer's switches) | 可以執行你的大副; 執行你的大副 | Same verb as the runner's fixed reason. |
 | Cancel move (a task's move that waits) | 取消移動 | The record's button while the move waits. |
 | captain | 船長 | The usual title a crew uses for a ship's captain; also the welcome's form of address. |
@@ -123,6 +124,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | From your projects (Settings, Runbooks group) | 來自你的專案 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完整存取 | a Crew actions mode |
 | gate (the checks work passes before it merges) | 把關 | As in 不經過把關; 閘門 and 關卡 are avoided. |
+| Graphics chip | 圖形晶片 | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | 群組原則 | Microsoft's own Taiwan name. |
 | guest (an anonymous viewer of a shared card) | 訪客 | 「訪客 3」. |
 | guidance (words held for a crewmate) | 引導訊息 |  |
@@ -179,6 +181,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Merges on its own | 自行合併 | Short label. |
 | message box / main message | 訊息框 / 主要訊息 | Taiwan writes 訊息, not 信息 or 消息. |
 | metric (a reported measure) | 指標 | A log record is 日誌紀錄, counted with 筆. |
+| microphone | 麥克風 | |
 | middle half (Usage, Cost per task) | 中間一半 | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |
@@ -258,6 +261,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | Run over SSH | 透過 SSH 執行 | Names the connection in the button that opens the review, unlike Run in Terminal. |
 | Runbooks | 作業手冊 | Plain word for the guidance folder. |
 | runner (a CI's machine that runs checks) | 執行器 | GitHub's Traditional Chinese docs. |
+| sample (a voice's, under Hear it) | 試聽 | "試聽" is Hear it. |
 | save point (never said) | 提交 | Never 存檔點. |
 | Save secret / Don't save (an ask for a secret) | 儲存機密 / 不儲存 | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | 已儲存的重設 | ChatGPT's saved resets for Codex, counted with 次; Infinitary uses one only when the person chooses Use a saved reset, through Codex. |
@@ -297,6 +301,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | task | 任務 | Counter 項, as in 另一項任務. |
 | task board | 任務看板 | 看板 alone for the Board view. |
 | task key | 任務編號前綴 | The letters tasks are numbered with, such as {key}-1; 鍵 alone would read as a keyboard key. |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | 待辦清單 / 排入佇列 / 啟動中 / 工作中 / 閒置 / 已中斷 / 等你處理 / 已完成 / 已放棄 | The word beside a task's status mark, on the desktop and the phone alike. |
 | tenant (a Microsoft Entra tenant) | 租用戶 | Microsoft Taiwan's word; in the administrator guide's section on the crew's browser. |
 | test call (when a live voice model is picked) | 測試通話 | One short call that sends fixed words, not the person's voice. |
 | Text size; Text Size, Control Center (iOS's own names) | 文字大小; 文字大小, 控制中心 | iOS's own Chinese names for the control. |

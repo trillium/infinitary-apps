@@ -429,6 +429,8 @@
   "accountsInstallFailed": "Infinitary 無法確認是否安裝成功。請再試一次。",
   "accountsInstalling": "正在安裝…",
   "accountsLocalNetworkOn": "{computer} 需要取用區域網路。請在「系統設定」›「隱私權與安全性」›「區域網路」中允許 Infinitary 取用。",
+  "accountsMacAsks": "macOS 正在 {computer} 上詢問 Infinitary 能否為 {program} 讀取{place}。",
+  "accountsMacAsksAny": "macOS 正在 {computer} 上為 {program} 要求一項權限。",
   "accountsMacPromptFailed": "請查看 {computer} 上的提示後再試一次。",
   "accountsOpenCodeFreeLimit": "{model} 的 OpenCode 免費額度已用完，要等到重設後才能再用。",
   "accountsOpenCodeHelperSession": "OpenCode 啟動了一個 Infinitary 無法核實模型的輔助工作階段，因此本回合已停止。",

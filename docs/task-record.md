@@ -227,7 +227,21 @@ They do not copy resume tokens or reconstruct older assignments from the changin
 ## A task's execution record
 
 A task's running work is its own record, one `task_execution` row per task beside the conversations in `task_sessions` (INF-1296 piece 3, migration 97).
-It holds the resume binding, the computer and account the crewmate runs on, the committed placement, the idle clock and recovery rung, a manual start that did not begin (`start_notice`), and what the current turn's report declared about whose turn follows it (`turn_json`: `captainWait`, `finishedAt`, `mergeCompletion`, `needsFirstmate`, `checkBack`).
+It holds the resume binding,
+the computer and account the crewmate runs on,
+the committed placement,
+the idle clock and recovery rung,
+a manual start that did not begin (`start_notice`),
+and what the current turn's report declared about whose turn follows it (`turn_json`:
+`captainWait`,
+`finishedAt`,
+`mergeCompletion`,
+`needsFirstmate`,
+`checkBack`),
+with what the first mate has yet to hear of its turns (`reportCalls`,
+`endedHold`;
+`docs/report-sort.md`,
+"Reports that woke nobody").
 The resume binding is the opaque token the backend resumes from (`session_file`) and, where `task_sessions` records the conversation that token belongs to, that conversation's key (`conversation`); a token from before conversations were recorded keeps none, and nothing makes one up for it.
 `TaskService.archive.sessions` marks current the conversation the binding names, or for a token with none the conversation its file is.
 `TaskStore` is the one writer, beneath `TaskService`, and a record still reads every one of these facts under the field it read before (`sessionFile`, `deviceId`, `accountId`, `placement`, `idleSince`, the `recovery*` fields, `startNotice`, and the turn's declarations on `delivery`), so no reader changed.
@@ -350,7 +364,7 @@ Other lanes may overlap: a review often runs beside the checks.
 Only the newest approval keeps its recorded end, so an older one ends at the merge or the next approval.
 A live heavy run counts only while its task is open, and an ended one counts once the home kept it (`docs/heavy-runs.md`, "A run that ended"); a run on a computer with an older app is never kept, so its stretch reads Nothing recorded.
 A run on a computer whose System resource scheduler is off starts at its first claim, so it reads Checks with no Waiting in line before it (`docs/heavy-runs.md`, "When the scheduler is off").
-The Timeline tab draws it (`docs/task-card-tabs.md`, "The Timeline tab"), and the crew's `tasks` key read carries the same read as `time`; a list read leaves it out.
+The Timeline tab draws it (`docs/task-card-tabs.md`, "The Timeline tab"), and the crew's `tasks` key read carries the same read as `time`; a list read and a read of the `timeline` field leave it out.
 
 ### What a by-key read reads ahead
 
@@ -370,7 +384,14 @@ reads the turns on its main thread instead,
 4 MB at a time with other work between the steps,
 and a failed read of the rows costs only that wait.
 The row reads the task's history once for all its fields.
-The record's Timeline tab and the totals kept at a close still read the sessions on the main thread, and find a file kept when either way read it as it stands.
+A read of the `timeline` field reads the crewmate's actions from the same sessions on the main thread first,
+a slice per turn (`TaskTimeline.ahead`),
+then its entries ("The unified timeline").
+A record a window or a phone opens,
+and the totals kept at a close,
+still read the sessions on the main thread,
+a slice per turn (`CrewTurnSpans.readAhead`),
+and find a file kept when either way read it as it stands.
 
 ### A finished task's time, kept
 
@@ -585,6 +606,16 @@ The order is stable: undated entries first, then by time, then by source (task e
 `read` pages that order behind a cursor holding the cut it was taken at, and an incomplete agent timeline field read retains its first cut until its final transport page, so later entries cannot shift or repeat a page; `expand` opens one entry's exact source record, or says it is gone or not this task's.
 A record read reads the task's card evidence once and gives the same rows to its timeline, its time and its Cards row (`docs/card-evidence.md`, "Reading it back").
 Activity reads `TaskDetail.timeline`; an agent explicitly requesting `field: "timeline"` receives the same normalized headers with their exact typed source records.
+That read runs over the main thread's turns as a record a window opens does (`timelineRead`,
+`src/core/tasks/taskQuery.ts`),
+since a task weeks old has thousands of entries:
+its answer is the timeline as it stood at one moment,
+read again when an event or a card observation arrives between its parts (`TaskTimeline.moment`,
+`atOneMoment`,
+`src/core/tasks/timelineRead.bounded.test.ts`).
+A session action that arrives once the session was read waits for the next read.
+Its row leaves out the card's words and the task's time,
+which that field's reader is not served and which took up to 55 ms of one turn.
 Ordinary by-key reads do not load or include timeline bodies.
 The query tool retains its most recent incomplete timeline read by offset under the task's canonical id, so its key and id share a captured cut.
 Completing that read releases it; starting another timeline read replaces it, and a superseded continuation explicitly asks to restart from the first offset rather than combining cuts.
@@ -634,6 +665,9 @@ A save whose commit is gone, a project no longer here and a folder git cannot re
 Git's cleanup deletes a commit no ref has named for two weeks, and a ref made midway through one may be left naming nothing, which fails every later cleanup there.
 So from before a launch's services start until the saves are named again, no git command the app runs starts one, neither the app's own after a fetch nor git's after a commit or a merge (`holdCleanups` in `src/core/workspace/git.ts`).
 The repair passes over a project where a cleanup that anything else started is under way.
+A version before the kept lines of `docs/task-retention.md` ("What is bounded") could fold a long task's save note away, though its ref stayed.
+So each launch also looks for the ref of every closed task whose history was folded and names no save (`lostSaves`, `findLostSaves`).
+It puts the note back, dated at the close, when the commit there was made at or after that close; an older commit is from before the task was opened again, so it stays unnamed.
 The repair runs in the background once the query indexes are built, reads the record in the record's read process (`savedWorkPage`), and does not run while a move of the first mate waits.
 `savedWorkRefs.bounded.test.ts` runs every state of a save, every pair of the main ones and every step of a cleanup under way, on real git, and `core.savedWork.test.ts` launches the core over projects moved without their saved refs, one of them due for a cleanup.
 
@@ -717,6 +751,12 @@ The standalone projects read uses the current board's project counts, so it does
 `tasks.detail` re-reads on the whole-board push and on a board delta that adds or changes a row it shows or names - its own, its parts and the rows directly under them, its parent, blockers, the tasks it blocks, its wait, its basis, its replacement, the build a review reads and each task that wrote a line of its Activity - that adds or removes one of its links, or that takes any row off the board (`boardDeltaMovesRecord`), as well as its own events; project readers refresh too.
 It re-reads on a model response - a turn's end, or a call carrying its own usage - of its own task or a part it lists, and of any task while open work sits under it, since its family spend counts it and every task under it (`responseMovesRecord`).
 A busy computer moves the board about once a second and ends a turn at each crewmate's model request, almost always for other tasks, and a long record takes tens of milliseconds of the home's main thread to build, so a change that touches none of its rows or its family leaves the record alone.
+It re-reads on a card push in which one of its own cards - filed under its task,
+or named by its timeline - came,
+changed or left since the push before (`cardsMoveRecord`),
+and on a line on one of its cards' threads (`threadMovesRecord`):
+a push carries the whole stack,
+almost always for another task's card.
 
 The renderer immediately overlays local card availability on board/detail and project waiting counts when it hides a reply, or restores a refused one.
 The read executor retains raw data as its delta base; local presentation does not change seq.
@@ -947,7 +987,10 @@ The task export carries each event's concerns on its line (`concerns`), and an i
 Every other task's key the record shows is a link to that task (FI3-1271; the design skill's core rule "Task keys"): resting on it opens that task's summary beside the record, and a click or Enter opens its record in front.
 That holds for the Waiting on box, the Info tab's Part of, Waits on and Holds up rows, the Now line, Activity's lines and the texts they open to, the goal, the captain's words and a refused drop; the record's own key keeps its number as text and links only its project part, whose rest opens the project's summary (`RecordTaskKey`); Cards tab titles, an Activity line's toggle and Drop task's question stay text.
 The window finds which keys name tasks from the record's own read (`recordWords` in `RecordCard.tsx`, then `useTaskLinks`), and the record's frame links them where its text writes them, as a card's body does (`docs/card-authoring.md`, "Task keys").
-Part of names the parent's key, never its id: the frame reads the parent's own record when the board does not list it.
+Part of names the parent's key,
+never its id:
+the part's own record carries it (`parentKey`),
+and the window reads the parent's record for it only from a home whose records do not (`useParentKey` in `RecordCard.tsx`).
 
 ## Pull requests in the record
 
@@ -1027,6 +1070,8 @@ graphics and compressed memory included ([Heavy runs](heavy-runs.md),
 "What a program holds"),
 and elsewhere resident memory,
 which it names;
+on a Mac with an Apple chip it also names the share of the graphics chip the task's programs use,
+and a share the computer did not read adds nothing;
 RSS can count shared pages more than once and is not unique physical memory.
 An unavailable, stale or older reading stays explicit as Use unavailable; no matching processes in sampled computers says No processes running for this task.
 The window words each figure and state in its own language (`taskResourceWords`,
@@ -1198,6 +1243,18 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   since an answer built and written on the turn of the work that ran before it was heard made one stall of the two (`docs/freeze-recorder.md`,
   `taskProtocol.push.test.ts`).
   A record's `tasks.detail` reads the same way: the record, the rows its concerning events, standing waits and gate's card name, its parts and every row beneath them, of which it views only the open work and the finished rows on the way to it, since a finished row at any depth passes up the open work under it (INF-13436), the rows at the other ends of their links, and one row on its own for any other task its Activity names, never the whole history, since each open of the Info tab reads it several times (INF-939).
+  A window's or a phone's read of a record (`inf:tasks:detail`,
+  `TaskProtocol.detailRead`) runs over the main thread's turns,
+  giving each back after about 8 ms (`src/core/turnParts.ts`),
+  since a long record's first read after a start took up to 1.5 seconds on one turn:
+  its session files are read first,
+  then the record.
+  A task that changes meanwhile leaves an answer part from before it and part from after,
+  so the record is read again,
+  and a third time that this happens it is read at once,
+  from what is by then in memory (`atOneMoment`,
+  which an agent's read of a timeline shares);
+  every answer is the record at one moment (`src/core/tasks/detailRead.bounded.test.ts`).
   Each of those reads runs through a statement compiled once per database (`prepared`, `src/core/storage/statements.ts`), as the ready sweep's open-work queries do (`TaskStore.listReady`, `listAwaitingApproval` and `listDeadBlocked`): every open record, panel and phone reads `tasks.detail` again at each board push that moves a row it names, and compiling its statements again took a fifth to three fifths of each read (outside issue #2091, `src/core/core.repeatReads.test.ts`).
   The one exception is the Tasks filter: typed text also asks `inf:tasks:search` / `tasks.search` (`TaskProtocol.search`) for closed work older than the window, for dropped work, and for questions, decisions and operations closed within the window (the panel never lists those), matched on key, title and goal only, newest closed first, at most 50, empty text finding nothing, with the graph read around the found rows alone; the panel paints them as an `earlier` group and a row opens the record through `tasks.detail` like any row.
   That search finds its matches in the read-only record process below (`selectClosedTasks`), which returns only their ids, and the main process composes views for those rows alone; a key a panel looks up is one such search, so a burst of lookups never walks the closed history on the main thread, where it would stall the window (`docs/freeze-recorder.md`).
@@ -1279,6 +1336,10 @@ An entry too long for a page keeps its short parts and names each long one with 
 Any other field, and a history read with an offset, is read from a 1-based character offset, oldest first.
 A history's `limit` beside offset 1 is the limit alone; beside a later offset it is refused, since the two count from opposite ends.
 The answer's nextOffset continues that field, and none ends it.
+A page of a list measures each entry once and writes only its own,
+over the main thread's turns,
+and reads character for character as the whole list's JSON would (`src/core/pi/listJson.ts`,
+`listJson.bounded.test.ts`).
 A list never pages by field:
 its rows carry only key,
 status,
@@ -1630,7 +1691,14 @@ A tag-moment task with nothing merged, with work merged in more than one project
 ## A task waiting to start
 
 Every open work row waiting to start carries `queueWait`, derived by `src/core/tasks/queueWait.ts` from its prerequisites, parts, gate, start policy and recorded placement wait.
-The desktop Tasks panel shows its dated line in Queued, and under any row whose start failed, so a Backlog row says why (`rowWaitLine`); otherwise Backlog stays compact, and board list rows and native lists keep reading the wait fact.
+The desktop Tasks panel shows its dated line in Queued,
+and under any row whose start failed,
+so a Backlog row says why (`rowWaitLine`);
+otherwise Backlog stays compact,
+and board list rows and native lists keep reading the wait fact,
+except a board row that only waits for Start,
+which says nothing its lane already does.
+A wait for a set time is the one undated line: it carries that time as `starts` and says only when the task starts, on the row, the board tile and both phones.
 Desktop kanban tiles and records reconcile the structured wait projection with their existing fields instead of repeating that line.
 The first mate reads the same line as `waiting` in `tasks` and `gate` in crew status.
 An on-request row waits for the first mate’s go, unless its start failed: then it names the failure's reason and, for a want of room, that it starts again by itself (docs/task-graph.md, "A start that found no room"); a ready row with no placement reading says it waits for a computer to start it, without claiming that a computer is busy.

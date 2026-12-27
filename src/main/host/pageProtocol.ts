@@ -748,7 +748,7 @@ const DRAG_STEP_MS = 16;
 const AIM_WAIT_MS = 1_000;
 
 /** Two frames: the one in flight, then one drawn with the document as it is now. */
-export function pageDrawn(send: ProtocolSend): Promise<unknown> {
+export function pageDrawn(send: ProtocolSend, bound = FRAME_WAIT_MS): Promise<unknown> {
   return Promise.race([
     send("Runtime.evaluate", {
       // i18n-exempt: a script the page runs
@@ -756,8 +756,46 @@ export function pageDrawn(send: ProtocolSend): Promise<unknown> {
         "new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))",
       awaitPromise: true,
     }).catch(() => undefined),
-    new Promise((resolve) => setTimeout(resolve, FRAME_WAIT_MS)),
+    new Promise((resolve) => setTimeout(resolve, bound)),
   ]);
+}
+
+/**
+ * How long a new document's first input waits for its first frame. A hidden
+ * window Chromium just made on Linux X11 draws nothing for several seconds,
+ * and every press it gets meanwhile is lost; a wait of `FRAME_WAIT_MS` ran
+ * out first there.
+ */
+const FIRST_FRAME_WAIT_MS = 10_000;
+
+/**
+ * A wait for each new document's first frame, which a page's pointer input
+ * takes before it is sent. Chromium drops a press that reaches a document
+ * before its first frame, though it answers it, while the pointer's moves
+ * still arrive. Moves are handed over at once (`Overlay.enable`), so nothing
+ * else keeps a click from arriving that early. Only a new document's first
+ * input waits, since a wait on every one would bring back the second-long
+ * waits of a page Chromium draws once a second. A wait that ran out counts
+ * too, so a page that never draws holds its input once.
+ */
+export function firstFrame(send: ProtocolSend): {
+  /** A new document replaced the page's last one. */
+  renewed: () => void;
+  wait: () => Promise<void>;
+} {
+  let document = 0;
+  let drawn = -1;
+  return {
+    renewed: () => {
+      document += 1;
+    },
+    wait: async () => {
+      const waited = document;
+      if (drawn === waited) return;
+      await pageDrawn(send, FIRST_FRAME_WAIT_MS);
+      if (waited === document) drawn = waited;
+    },
+  };
 }
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
@@ -870,8 +908,6 @@ export async function streamCapture(
       await pageDrawn(send);
       return answer(await streamPicture(send, state, signal));
     }
-    // A whole page waits for no drawing: it is scrolled before it takes the
-    // picture's size, and only a frame at that size is taken.
     return answer(await wholePage(send, state, signal));
   } finally {
     if (state.watcher) screencast(send, state);
@@ -900,6 +936,11 @@ async function wholePage(
     }
     state.size = whole;
     await layOut(send, state);
+    // Chrome can send a frame at the new size before it draws the page into
+    // it: the old screen's drawing at the top and white below. The page is
+    // scrolled before it takes the picture's size, so once it has drawn at
+    // that size the stream's first frame there is the whole page.
+    await pageDrawn(send);
     return await streamPicture(send, state, signal);
   } finally {
     // A resize the core asked for meanwhile is the page's size now.

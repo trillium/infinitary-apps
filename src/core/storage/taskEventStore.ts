@@ -1,7 +1,8 @@
+import type { Parts } from "../turnParts";
 import type { AppDatabase } from "./db";
 import { feedGroups } from "./feedProjection";
-import type { GuardNoteKey } from "./guardNotes";
 import { indexedBy, indexedByBuilt } from "./indexReadiness";
+import { type KeptKeyOf, type KeptNoteKey, type LastingKind, NEWEST_LINE } from "./keptLines";
 import { presentationRead } from "./presentationReads";
 import { RUN_EVENT, runTaskIds } from "./runTasks";
 import { prepared } from "./statements";
@@ -150,6 +151,13 @@ function attributionOf(row: AttributionRow): AskAttribution {
     requests: requestIdsOf(row.requests),
   };
 }
+
+/**
+ * How many events `listForParts` reads between two rests. A task's rows lie
+ * all over a file of gigabytes, so where the disk still holds them each is a
+ * read of its own: 200 of them took 203 ms on a busy computer.
+ */
+const EVENTS_PAGE = 32;
 
 function fromRow(row: Row): TaskEvent {
   let data: Record<string, unknown> | null = null;
@@ -696,11 +704,11 @@ export class TaskEventStore {
    * asks it of every reviewed build on every turn, and the longest builds'
    * timelines are the ones it reads (INF-2341's class).
    */
-  firstWithObject(
+  firstWithObject<K extends TaskEventKind>(
     taskId: string,
-    kind: TaskEventKind,
-    key: string,
-    textKey?: string,
+    kind: K,
+    key: KeptKeyOf<K>,
+    textKey?: KeptKeyOf<K>,
   ): TaskEvent | undefined {
     const row = prepared(
       this.db,
@@ -720,7 +728,7 @@ export class TaskEventStore {
    * that takes the newest one whose object it accepts. SQLite tests the data by the task's kind
    * index, so none of the task's other history is decoded.
    */
-  newestWithObject(taskId: string, kind: TaskEventKind, key: string): TaskEvent[] {
+  newestWithObject(taskId: string, kind: "note", key: KeptNoteKey): TaskEvent[] {
     const rows = prepared(
       this.db,
       // i18n-exempt: a SQL statement, read by the database and never by a person
@@ -732,7 +740,11 @@ export class TaskEventStore {
     return rows.map(fromRow);
   }
 
-  latestWithObject(taskId: string, kind: TaskEventKind, key: string): TaskEvent | undefined {
+  latestWithObject<K extends TaskEventKind>(
+    taskId: string,
+    kind: K,
+    key: KeptKeyOf<K>,
+  ): TaskEvent | undefined {
     const row = this.db
       .prepare(
         `SELECT * FROM task_events WHERE task_id = ? AND kind = ?
@@ -752,7 +764,7 @@ export class TaskEventStore {
    * second after a start (INF-5047). It takes only a key compaction keeps:
    * any other note may be folded away, and would read as never written.
    */
-  hasNoteWith(taskId: string, key: GuardNoteKey, value: string | number): boolean {
+  hasNoteWith(taskId: string, key: KeptNoteKey, value: string | number): boolean {
     return this.hasEventWith(taskId, "note", key, value);
   }
 
@@ -760,7 +772,12 @@ export class TaskEventStore {
    * `hasNoteWith` for an event of any kind. A JSON true reads back from
    * SQLite as 1, so a flag set true is asked for with the value 1.
    */
-  hasEventWith(taskId: string, kind: TaskEventKind, key: string, value: string | number): boolean {
+  hasEventWith<K extends TaskEventKind>(
+    taskId: string,
+    kind: K,
+    key: KeptKeyOf<K>,
+    value: string | number,
+  ): boolean {
     return (
       prepared(
         this.db,
@@ -782,7 +799,7 @@ export class TaskEventStore {
 
   /** The data of the newest event of one of `kinds` carrying `ref`, on any task. */
   latestDataForRef(
-    kinds: readonly TaskEventKind[],
+    kinds: readonly LastingKind[],
     ref: string,
   ): Record<string, unknown> | undefined {
     const row = prepared(
@@ -842,7 +859,7 @@ export class TaskEventStore {
     return row?.ref;
   }
 
-  latestOfKind(taskId: string, kind: TaskEventKind): TaskEvent | undefined {
+  latestOfKind(taskId: string, kind: LastingKind | "failed"): TaskEvent | undefined {
     const row = this.db
       .prepare(
         "SELECT * FROM task_events WHERE task_id = ? AND kind = ? ORDER BY at DESC, id DESC LIMIT 1",
@@ -1012,7 +1029,7 @@ export class TaskEventStore {
   }
 
   /** `latestAt` of each of these tasks in one read; a task with none is absent. */
-  latestAtEach(taskIds: readonly string[], kind: TaskEventKind): Map<string, number> {
+  latestAtEach(taskIds: readonly string[], kind: LastingKind | "failed"): Map<string, number> {
     const byTask = new Map<string, number>();
     if (taskIds.length === 0) return byTask;
     // The kind is a quoted literal for the reason `latestAt` gives.
@@ -1028,7 +1045,7 @@ export class TaskEventStore {
     return byTask;
   }
 
-  latestAt(taskId: string, kind: TaskEventKind): number | undefined {
+  latestAt(taskId: string, kind: LastingKind | "failed"): number | undefined {
     // The kind is written into the statement as a quoted literal, never
     // bound. Partial indexes on task_events name kinds, so SQLite plans a
     // statement that binds a kind again at every run: about 3 µs more a
@@ -1119,6 +1136,19 @@ export class TaskEventStore {
     return rows.map(fromRow);
   }
 
+  /**
+   * The lines compaction may fold of which only the newest of a fact is
+   * read back, in timeline order: it holds that one back itself.
+   */
+  compactableNewest(taskId: string): TaskEvent[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events WHERE task_id = ? AND ${COMPACTABLE} AND (${NEWEST_LINE}) ORDER BY at, id`,
+    ).all(taskId) as Row[];
+    return rows.map(fromRow);
+  }
+
   deleteIds(ids: readonly number[]): void {
     if (ids.length === 0) return;
     const marks = ids.map(() => "?").join(", ");
@@ -1203,6 +1233,26 @@ export class TaskEventStore {
       "SELECT * FROM task_events WHERE task_id = ? ORDER BY at, id",
     ).all(taskId) as Row[];
     return rows.map(fromRow);
+  }
+
+  /** `listFor` a page at a time, resting between pages: a task weeks old holds thousands of events. */
+  *listForParts(taskId: string): Parts<TaskEvent[]> {
+    const page = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events WHERE task_id = ? AND (at, id) > (?, ?) ORDER BY at, id LIMIT ${EVENTS_PAGE}`,
+    );
+    const events: TaskEvent[] = [];
+    let at = Number.MIN_SAFE_INTEGER;
+    let id = 0;
+    for (;;) {
+      const rows = page.all(taskId, at, id) as Row[];
+      for (const row of rows) events.push(fromRow(row));
+      const last = rows.at(-1);
+      if (!last || rows.length < EVENTS_PAGE) return events;
+      ({ at, id } = last);
+      yield;
+    }
   }
 
   /**

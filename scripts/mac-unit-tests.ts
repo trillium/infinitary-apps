@@ -16,6 +16,8 @@ export const MAC_UNIT_FILES = [
   "src/main/host/claudeKeychainAccess.integration.test.ts",
   // macOS's own sample tool reading the test's stuck main thread.
   "src/core/freeze/nativeSample.integration.test.ts",
+  // The same tool telling a real program held in open from one that goes on.
+  "src/core/privacy/heldInOpen.integration.test.ts",
   // The kernel's answer for whether the test's own main thread is ready to run.
   "src/core/freeze/readyTime.integration.test.ts",
   // The kernel's memory answers beside the vm_stat and sysctl they replace.
@@ -23,6 +25,8 @@ export const MAC_UNIT_FILES = [
   // The kernel's physical footprint of a real program, and a heavy run's peak read from it.
   "src/core/placed/processResources.integration.test.ts",
   "src/core/placed/loadPeak.integration.test.ts",
+  // The graphics driver's entries beside the ioreg that prints them.
+  "src/core/placed/macGraphics.integration.test.ts",
   // APFS cloning and macOS filesystem behavior.
   "src/core/folderMove/copy.test.ts",
   "src/core/folderMove/move.test.ts",

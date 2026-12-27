@@ -92,7 +92,7 @@ import {
   rigorReferenceSaid,
 } from "@shared/vocabulary";
 import { goesIntoOwnBranch } from "@shared/workingBranch";
-import { changeLineBatchBases } from "../batches/line";
+import { changeCountFrom } from "../batches/countFrom";
 import { recordSections } from "../forge/recordSections";
 import type { EmittedCardInput } from "../session/tools";
 import { currentChange, currentReceipt, mergingClose } from "../storage/changeProjection";
@@ -1197,20 +1197,31 @@ export class SettleFacts {
     void (async () => {
       const workspace = this.options.workspace;
       const batch = record.repoId ? this.options.repos.get(record.repoId)?.batch : undefined;
-      const batchBases = batch
-        ? changeLineBatchBases(batch, record.id, record.delivery?.headSha)
-        : [];
+      const { bases: batchBases, ownEarlier } = batch
+        ? changeCountFrom(batch, record.id, record.delivery?.headSha)
+        : { bases: [], ownEarlier: [] };
       const { deviceId } = record;
-      const there = deviceId
-        ? await this.options.machines
-            ?.revision(
-              deviceId,
+      const machines = this.options.machines;
+      const startedOn = this.options.tasks.graph.startedOn(record)?.head;
+      const offered = record.delivery?.headSha;
+      const ask = (machine: string) =>
+        ownEarlier.length
+          ? machines?.revision(
+              machine,
               record.id,
-              record.delivery?.headSha,
-              this.options.tasks.graph.startedOn(record)?.head,
-              ...(batchBases.length ? [batchBases] : []),
+              offered,
+              startedOn,
+              batchBases,
+              undefined,
+              undefined,
+              undefined,
+              ownEarlier,
             )
-            .then((reading) => ({ machine: deviceId, reading }))
+          : batchBases.length
+            ? machines?.revision(machine, record.id, offered, startedOn, batchBases)
+            : machines?.revision(machine, record.id, offered, startedOn);
+      const there = deviceId
+        ? await ask(deviceId)?.then((reading) => ({ machine: deviceId, reading }))
         : undefined;
       const head = record.deviceId
         ? there?.reading.headSha
@@ -1220,6 +1231,7 @@ export class SettleFacts {
       const reading = await ownChangeLines(this.options, record, {
         head,
         batchBases,
+        ownEarlier,
         ...(there
           ? { there }
           : {

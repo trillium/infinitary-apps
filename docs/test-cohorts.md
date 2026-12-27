@@ -14,31 +14,16 @@ Linux keeps every file, including every probe, in test groups that name only pro
 When adding a case that needs macOS, add its file to that list; the scratch Keychain probes retain their existing opt-in gates.
 `tests/release-workflows-verification.test.ts` uses real Vitest file discovery to check the Mac selection, its cohort assignments and its inclusion in the complete Linux suite.
 
-Requested runs (`ci.yml`) run the same projects on separate machines,
-and so does a push to `main`,
-once,
-in the full check's Linux test groups (`verify.yml`);
-PRs omit the full unit,
-integration and probe sweeps:
-`unit-tests` and `integration-tests` run `pure`,
-`unit`,
-`unit-isolated`,
-`browser` and `integration` in the full check's own groups below,
-one machine each,
-and `probe-tests` runs every file of `probe` on one ("Probes" below,
-`docs/testing.md`).
-One hosted machine took more than an hour over the in-memory and browser files,
-so those groups are the requested sweep's too,
-and its test steps end at the full check's 60 minutes (INF-11196);
-`tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
-The full check's `linux-tests` job splits them across nine machines with vitest's own `--shard`:
+Requested runs (`ci.yml`) run the same projects on separate machines, and so does a push to `main`, once, in the full check's Linux test groups (`verify.yml`); PRs omit the full unit, integration and probe sweeps: `unit-tests` and `integration-tests` run `pure`, `unit`, `unit-isolated`, `browser` and `integration` in the full check's own groups below, one machine each, and `probe-tests` runs every file of `probe` on one ("Probes" below, `docs/testing.md`).
+One hosted machine took more than an hour over the in-memory and browser files, so those groups are the requested sweep's too, and its test steps end at the full check's 60 minutes (INF-11196); `tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
+The full check's `linux-tests` job splits them across ten machines with vitest's own `--shard`:
 `pure`,
 `unit` and `unit-isolated` in three groups,
 `integration` in three,
-`probe` in two and `browser` in one,
+`probe` in two and `browser` in two,
 each a machine of its own (INF-2646).
 The three unit groups are balanced by measured time, not by file name: `tests/helpers/timeBalancedSequencer.ts` replaces vitest's path-hash split with a longest-first packing of `tests/helpers/shardTimings.json`, the seconds each unit file took (`scripts/shard-balance.ts`, INF-2674).
-A file missing from the record weighs a typical file; a run with no measured file (integration, probe, browser) keeps vitest's own split.
+A file missing from the record weighs a typical file; a run with no measured file (integration, probe) keeps vitest's own split.
 Each Linux test group uploads `vitest-timing-*` with its files' times (`INFINITARY_TEST_TIMING_FILE`); `node scripts/shard-timings.ts <report>...` rebuilds the record from the unit groups' reports, and a pull request that moves or adds many unit files refreshes it.
 `node scripts/shard-timings.ts --reach <report>...` rebuilds `tests/helpers/reachTimings.json` from the integration,
 browser and probe groups' reports:
@@ -389,7 +374,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/claude-token-remote.test.ts` | a real `sh` running the program the token command sends over ssh, in scratch homes (the ssh itself is a stand-in), so the checks it makes are the ones a far computer makes; the system's `ssh -G` reading back the options a send gives ssh | 5 s default |
 | `src/main/ownDisplay.integration.test.ts` | the system's Xvfb started as the work mode's own display, twice on one work folder as the run and the home's controller start, and once with another start's key written as it writes its own, with a scratch socket folder this user may not write or a link standing in for WSLg's read-only mount, reached through Linux's abstract socket as an X client, beside a stand-in for Hyprland's Xwayland holding the lowest free display by its lock and socket file alone, beside a lock naming a process that has ended, as this user's own or as another user's it may not remove, or one still running, and the same Xvfb with no keymap failing to start (Linux only) | 5 s default |
 | `tests/helpers/axiProcessBundle.test.ts` | the command process's Vite build in a Node process of its own, which Vitest's own process starts once per run for every file that forks the command process (`tests/helpers/axiProcessRunBundle.ts`) | 5 s default (Mac slowest case 2 ms; the build ends while the file loads) |
-| `tests/helpers/processTable.test.ts` | 32 real shells, each holding a 40 KiB argument and waiting on the test's pipe, and `ps` listing every process | 5 s default (Mac: the shells start in 0.02 s and `ps` lists 2,700 processes in 0.16 s) |
+| `tests/helpers/processTable.test.ts` | 56 real shells, each holding a 24 KiB argument and waiting on the test's pipe, and `ps` listing every process | 5 s default (Mac: the shells start in 0.02 s and `ps` lists 2,700 processes in 0.16 s) |
 | `tests/serviceManagerStandIn.test.ts` | the journeys' stand-in service manager running a real job under its detached supervisor, which dies before its run exits (Mac and Linux) | 15 s |
 | `src/core/claude/claudeModelProbe.test.ts` | the installed Claude client | 10 s |
 | `tests/replay-captain-session.test.ts` | the replay CLI, git | 60 to 240 s |
@@ -432,7 +417,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/intake-replay-set.test.ts` | real Git and closed-check scripts in disposable replay seats; the in-memory scorer runs separately in `tests/intake-replay-score.test.ts` | 15 s |
 | `tests/heartbeat-recovery.integration.test.ts` | the production Heartbeat over isolated task and card stores, including real disposable Git worktrees for an automation review | 30 s per host case |
 | `tests/intake-round-brief-eval.test.ts` | real git: the disposable project's history and tags the intake host writes, at the run's own priority | 10 s (Mac fastest of three 1.6 s) |
-| `tests/intake-senders-eval.test.ts` | real git: the four thank-you senders' disposable projects, their history and release tags, at the run's own priority | 20 s |
+| `tests/intake-senders-eval.test.ts` | real git: the four thank-you senders' and the replay thank-you's disposable projects, their history and release tags, at the run's own priority | 20 s |
 | `tests/split-homework-eval.test.ts` | real git: the disposable project each case registers, with a program filed through the crewmate's start_program | 15 s per case |
 | `tests/plan-fit-eval.test.ts` | real git: the disposable project each case registers, with the branch case's committed task branch read back, at the run's own priority | 10 s |
 | `tests/everyday-model-names-eval.test.ts` | real git: the disposable project each of the three cases registers, at the run's own priority, built twice in the turn fingerprint test | 15 s; 25 s on the turn fingerprint test |
@@ -603,7 +588,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.taskDetailEvidence.test.ts` | the whole core over a home seeded with a task's revised, answered and closed cards, its record read through dispatch | 60 s, including boot (Mac 4.3 s under load) |
 | `src/core/core.repeatReads.test.ts` | the whole core over a record written first, its task-detail reads and ready sweep read twice | 60 s on its boot |
 | `src/core/dispatcher.placement.test.ts` | the whole core, real git and a project placement change | 30 s (Mac slowest 3.683 s) |
-| `src/core/dispatcher.purge.test.ts` | the whole core and a purge through dispatch past a task folder the file system refuses to remove | 30 s, including boot |
+| `src/core/dispatcher.purge.test.ts` | the whole core and a purge through dispatch past every set of folders the file system refuses to remove | 30 s, including boot |
 | `src/core/core.contract.test.ts` | the whole core, its connection on loopback, the scripted client as its own process | 60 s on its boot |
 | `src/core/core.wiring.test.ts` | the whole core, a loopback GitHub and GitLab stand-in, the e2e mock provider, one minute sweep holding the main thread 240 ms on the real clock, one idle Node program as a heavy run | 120 s on its boot and its one first mate turn |
 | `tests/e2e-provider-addresses.bounded.test.ts` | the whole core, booted once per launch case on what the journey launcher prepares, with every request held in the test | 120 s on each boot |
@@ -713,7 +698,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/axi/secretTaskFolder.test.ts` | the command process, bundled and forked, and four task commands a real shell starts from a throwaway folder | 20 s (Linux check fastest 3.6 s, slowest 5.9 s, each beside other files that bundle or boot a core) |
 | `src/main/host/chrome/chromeEngine.integration.test.ts` | the installed Google Chrome, started on its private pipe against a local site and the real connection guard, and a local collector for the audit stream's case; skipped where Chrome is not installed, or on a Linux computer with no display (a probe) | 15 s (Mac slowest case 3.4 s, the rest about 1.1 s) |
 | `src/main/host/chrome/chromeEngine.ownBrowser.integration.test.ts` | the same Chrome, site and guard, and a second start of that Chrome on the same profile, as macOS hands it a link or a Dock click; skipped as the row above is (a probe) | 15 s; 30 s on the zoomed window's Dock case, which starts Chrome twice and watches the Dock for 3 s (virtual Mac 7.0 s to 7.6 s, 11.8 s on Chrome's first start) |
-| `src/main/host/chrome/chromeEngine.profiles.integration.test.ts` | the same Chrome, site and guard on fresh and kept profiles, and stand-in Chromes run by Node that are too old, end at their start or refuse to make a browser; the cases that start the installed Chrome are skipped as the rows above are (a probe) | 15 s |
+| `src/main/host/chrome/chromeEngine.profiles.integration.test.ts` | the same Chrome, site and guard on fresh and kept profiles, and stand-in Chromes run by Node that are too old, end at their start or refuse to make a browser; the cases that start the installed Chrome are skipped as the rows above are (a probe) | 15 s, also on the wait, once the disk cache cases end, for the clean-up a Mac's Chrome starts as it exits (0.1 s to 0.3 s on a hosted Mac) |
 | `src/main/host/chrome/installedBrowserPolicy.integration.test.ts` | the installed Google Chrome under a real managed policy file that `sudo` writes in `/etc/opt/chrome/policies/managed`, a packed extension served from a local site, and the real connection guard; acts only on a throwaway GitHub-hosted Linux runner with `INFINITARY_INSTALLED_BROWSER_POLICY=1` (`installed-browser-policy.yml`), skipped everywhere else (a probe) | 90 s (the forced extension's install and the 30 s extension wait) |
 | `src/main/host/keychainProcess.integration.test.ts` | bundled native-reader orchestration in real child processes, with blocked-call stand-ins | 5 s default |
 | `src/main/faultSignals.integration.test.ts` | two Node children that load proper-lockfile and stop on a real trap instruction; one that freezes instead is ended at 5 s (not on Windows) | 10 s per case (Mac case about 0.1 s) |

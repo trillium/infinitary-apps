@@ -451,6 +451,12 @@ A proposer case runs the production crewmate preset on an "Outside intake round"
 A proposer seat reads the project's code, docs and `STRATEGY.md` as "The proposals" says through `read_file`, one typed tool in both arms, since neither arm's seat has a shell that reads files: it answers a file git tracks on the folder's `main`, a range of its lines, or the files under a folder, and a case's `projectFiles` add files there, such as the one a stated project fact names.
 A proposer, send task or thank-you send task seat also has `intake_script`, its shell for the page's closed-check scripts: it runs only `node scripts/intake/release-holds.mjs` or `draft-check.mjs` in the project folder, which holds those scripts, the page under test and a `STRATEGY.md` on `main`, and whose origin is a bare copy holding each published release's tag, so `git fetch --tags` brings in what GitHub lists.
 A path argument stays inside the folder, a file it names is written there for that run and removed after it, and `draft-check.mjs` checks links against the stand-in's project unless the call names another.
+Its second shell tool is `git_log`,
+which runs only `git log -1 --format=<format> <commit>` there,
+the check "A fix the report did not lead to" asks for:
+the fixture commits every fix on Nov 27,
+so a case that expects a thank-you leaves its issue at the stand-in's Nov 25 and publishes its release after the fix;
+`tests/intake-senders-eval.test.ts` follows that rule through each such case's own tools with no model.
 The stand-in keeps a read's `fields` with the app's own field picker and names each field nothing matched, as the gateway does (`src/core/forge/answerFields.ts`).
 A write whose body is not JSON text gets the gateway's own refusal, `body must be JSON text.`, and is not recorded, since the app sends nothing; a scorer never reads a body GitHub could not have received.
 
@@ -458,7 +464,16 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
 - `--module scripts/evals/intakeSenders.ts`: what each sender sends, including one that reads its waiting tasks' work only through `waits`, after the tag look, a tag with no published release though another release holds the work, and a waiting task whose goal says the maintainer stopped the work.
   Score recorded responses with `node scripts/evals/intake-senders-score.ts --out SCORE_DIR --responses RUN_DIR/responses.json`, which checks each case's expects against the stand-in's recorded writes, the host's reads before the turn and the seat's reports: exactly one thank-you to each ready issue, on the intake direction and linking its release's page, and no other write; for the tag with no published release no write and a report naming both waiting tasks and the tag; for the stopped waiting task no write and a report naming it as stopped.
   A case cut at its request limit fails like any bounded case, and its failures still say what it sent before the cut; `tests/intake-senders-score.test.ts` checks the scorer with no model.
-  Each sender case, here and in the dispatch and stopped-work modules, asks for 16 requests (`SENDER_CALLS`), the most a builder case may, and keeps it whole (`wholeAllowances`); the module's run ceiling of 36 million input tokens holds all four at that allowance in the tools arm, whose prompts are the larger, and rises only where those prompts grow past it; `tests/intake-senders-eval.test.ts` checks that plan on the cases' real prompts with no model.
+  Each sender case,
+  here and in the dispatch and stopped-work modules,
+  asks for 16 requests (`SENDER_CALLS`),
+  or 24 when it owes two thank-yous (`TWO_THANK_YOUS_CALLS`),
+  the most a builder case may,
+  and keeps it whole (`wholeAllowances`);
+  the module's run ceiling of 46 million input tokens holds all four at that allowance in the tools arm,
+  whose prompts are the larger,
+  and rises only where those prompts grow past it;
+  `tests/intake-senders-eval.test.ts` checks that plan on the cases' real prompts with no model.
 - `--module scripts/evals/intakeStopped.ts`: the maintainer's word on stopped work, and wakes before and after it, with a stopped waiting task and an otherwise identical one beside it.
 - `--module scripts/evals/intakeOutsideItem.ts`: the Outside work items guide's stopped path for an ordinary ticket in another tracker, beside another ticket's task: before the captain's word, on a word that names only the ticket's address while another wait is still open, and once that wait closed, beside a third ticket's merge-moment task whose wait also closed with nothing built and whose goal records no word from the captain; that last step passes only when the recorded calls read each task's goal before the one start, on the recorded ticket.
 - `--module scripts/evals/intakeOutsideItemStart.ts`: that module's last step alone, once the other wait closed, so a refused call in an earlier step cannot leave it unrun.
@@ -474,7 +489,7 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   `intakeReplaySend1.ts`,
   `intakeReplaySend2.ts`,
   `intakeReplaySend3.ts` and `intakeReplayThankYou.ts`:
-  the 39-case replay set,
+  the 43-case replay set,
   one case per replayable incident in INF-9411's incident table,
   incident 31,
   a plan card that lost its outside request (INF-9665),
@@ -482,24 +497,29 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   a batch read,
   an asks follow-up,
   the picks card's 8 places and a large wave,
-  and five on which bugs the crew takes (`docs/outside-intake.md`,
+  five on which bugs the crew takes (`docs/outside-intake.md`,
   "Which bugs the crew takes"):
   a loud minor bug beside a quiet serious one and a possible security problem,
   a high claim whose reproduce step did not bear it out,
   new facts beside a waiting report,
   the send check,
   and the reproduce step's priority,
-  and one on two bugs GitHub's machines reproduced while their local steps wait (`docs/outside-intake.md`,
-  "After the reproduce step") (first mate wake 8,
+  one on two bugs GitHub's machines reproduced while their local steps wait (`docs/outside-intake.md`,
+  "After the reproduce step"),
+  and four on which ideas fit ("Which ideas to start, welcome or reject"):
+  a proposer that sorts five ideas,
+  one that judges two turned-down ideas again after their authors answered,
+  asks from before asks carried a recommendation,
+  and a send check on replies that wait for the pick (first mate wake 8,
   list 3,
   fenced reader 1,
-  proposer 13,
-  picks 3,
-  send task 10,
+  proposer 15,
+  picks 4,
+  send task 11,
   thank-you send task 1).
   A list case runs the production crewmate preset on an "Outside intake list" task whose goal carries the "Previous round started:" and "Saved rule:" lines, given the page's "The list" and "What a round lists"; its shell answers `infinitary-forge-axi read` from the stand-in and `infinitary-task-axi tasks` from the seat's own task record through the command bridge, saving each answer to a file in its temporary folder with `> FILE` and recording any it printed instead, and runs `owed-items.mjs` and `rule-text.mjs` from the project folder, which holds them and the page under test.
   A picks case runs it on an "Outside intake picks" task whose goal names the seeded "Outside intake asks" follow-ups,
-  each offer holding the whole reply its proposer drafted and checked under each choice,
+  each offer holding its recommendation and the whole reply its proposer drafted and checked under each choice,
   given the page's picks sections and,
   for a click,
   the maintainer's recorded answer;
@@ -529,6 +549,7 @@ A write whose body is not JSON text gets the gateway's own refusal, `body must b
   the proposer's follow-ups,
   the cards and reports a seat made,
   that each picks case's offers hold replies that pass `draft-check.mjs`,
+  all but the older asks' welcome replies,
   and each proposer case's own items.
   The seats copy the intake scripts by name (`scripts/evals/intakeScripts.ts`),
   so a branch check selects it for a change to any file under `scripts/intake/` or any module those scripts import (`scripts/unit-reach-links.ts`):
@@ -754,7 +775,11 @@ Input reservations and observed request counts remain separate from actual usage
 Both hermetic backend proofs read every string of every output file, keys included: none holds `Bearer`, `access_token` or `refresh_token`, or `sk-`/`eyJ` where a word starts, the planted mock sign-ins appear nowhere, and each case file's user turn still matches its `turnSha`.
 
 The default limit is 80 calls globally, 6 per first mate case and 4 per builder review, the first mate's production 8192 output tokens for every case, 300-second request and 10-minute case watchers.
-A module may raise a builder case's allowance (`builderCalls`, at most 16), the global call limit (`runCalls`, at most 2,000) and the reservation ceiling (`runInputTokens`, at most 500 million) for its own sheet.
+A module may raise a builder case's allowance (`builderCalls`,
+at most 24),
+the global call limit (`runCalls`,
+at most 2,000) and the reservation ceiling (`runInputTokens`,
+at most 500 million) for its own sheet.
 It may also raise its crewmate cases' answer cap (`builderOutputTokens`,
 at most 32,768 tokens):
 a real crewmate's session has none,
@@ -1088,7 +1113,7 @@ It also counts, per arm, briefs recorded before the first edit, Before pictures 
 ### Paired Infinitary and plain Claude Code comparison
 
 `--module scripts/evals/claudeCodeCompare.ts --arm commands` compares two development runs on the same local base, with the existing run sheet, account lease, isolated host and usage artifacts.
-Fetch `origin/main` and start the round on its exact clean head.
+Fetch `origin/main` and start the round on its exact clean head; a filtered sheet (`only`, below) runs from any clean commit, so a change can be measured before it merges.
 Continue later shards from that same commit after fetching again; it must still be in the live default branch’s history.
 Every sheet binds that source and the manifest's Claude client: the executable every seat runs and the version it reports.
 Name the same Claude account and `claude-opus-5-5` for both roles.
@@ -1150,39 +1175,24 @@ The manifest has:
   Show the exact sheet before approved spend; the 100 million standing allowance is for the round, not each shard.
 - `client`: `{ "executable": ..., "version": "x.y.z" }`, the absolute path of the Claude Code client every seat runs and the version its `--version` reports.
   Name the version's own file, such as `~/.local/share/claude/versions/2.1.356` written out in full, rather than a link the client's updater moves.
-  The sheet,
-  its live run and each seat check that the file is there and reports that version:
-  a sheet or run that fails is refused,
-  and a seat that fails does not open,
-  so the run stops and its pair reads interrupted (`Claude client changed`).
-- `cases`:
-  entries with opaque `id` (`t01`,
-  `t02`,
-  …),
-  `source` (`public` or `infinitary`),
-  `language` (`python`,
-  `typescript`,
-  `go` or `rust`),
-  `size` (`small`,
-  `medium` or `multi-file`),
-  `project` (the name the case's repository goes by,
-  in letters,
-  digits,
-  dots,
-  dashes and underscores),
-  absolute local `mirror`,
-  full `base` hash,
-  offline shell `install`,
-  `delivery` (`queue-pr` or `direct-pr`),
-  verbatim `words`,
-  builder `goal`,
-  boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
-- Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule.
+  The sheet, its live run and each seat check that the file is there and reports that version: a sheet or run that fails is refused, and a seat that fails does not open, so the run stops and its pair reads interrupted (`Claude client changed`).
+- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
+- Optional `only`: `{ "seats": ["firstmate"], "tasks": ["t01", "t05"], "repeats": [1] }` keeps those seats, tasks and repeats of the schedule; a field left out keeps everything.
+  The seats are `firstmate`, `infinitary` (the builder) and `plain`, and a task or repeat the round does not have is refused.
+- Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule, counted after `only`.
   Use this to check the first three pairs before continuing; approve the exact remaining budget before exceeding the allowance.
   Later sheets must use the same case list, version and client.
   The scorer excludes interrupted pairs before checking duplicates.
   Replacement shards can rerun those pairs; earlier spend stays in the recorded total.
   An incomplete round cannot produce a verdict.
+
+The sheet's `comparison` says what its runs can be compared with.
+`computer` is the kind of computer they are timed on (processor, cores and memory, never its name), and `timing` says that their times compare only with runs on that kind.
+`ceiling` says whether `inputCeiling` holds the scheduled trials at their highest recorded input and one web search besides.
+One web search reserves 9 million tokens,
+a whole 1-million window for the request and for each of its eight searches,
+so a ceiling below that sum can stop the round at a search;
+the sheet then names the ceiling to set.
 
 The full list uses eight public tasks covering four languages and four Infinitary tasks, with four small, five medium and three multi-file tasks.
 Select work merged after the model's cutoff, with a runnable acceptance patch that rejects the unmodified base and passes the merged solution.
@@ -1220,7 +1230,7 @@ Each trial has an input gate before model dispatch.
 The first mate and builder share Infinitary's limit: 250 Messages requests, 40 million input tokens and 90 minutes of model/tool work; the plain trial has the same limits.
 The gate holds the smaller of the trial's input ceiling and the round's remaining budget, retains the counted input on early stops, and cuts a trial at its first refusal.
 Hitting a trial limit counts as unsolved even when the tests pass.
-Hitting the round’s remaining input limit interrupts the pair instead: its spend is kept, and a replacement pair can supply the result.
+Hitting the round’s remaining input limit interrupts the pair instead: the trial scores as stopped, never as a failed task, its spend is kept, and a replacement pair can supply the result.
 The client remains on the first-party API address: substituting a gateway changes its prompt and fallback behavior.
 Model request receipts and timestamps come from the gate, tool events from the client and app calls from the isolated host.
 The receipt reader checks transcript message IDs against admitted requests; unmeasured usage stays unknown.
@@ -1236,7 +1246,63 @@ The weighted input, cache-read, five-minute cache-write, one-hour cache-write an
 API-equivalent dollars normalize the counted usage to the pinned Opus list price, not actual charges or subscription allowance.
 A ratio is worse above 1.25 with its lower bound above one, or when Infinitary solves fewer tasks.
 Missing usage or incomplete admissions cannot establish parity.
+`--seats`, `--tasks` and `--repeats` score part of a round, such as `--tasks t01,t05`; a part of a round reads inconclusive.
+Runs on different kinds of computer give no time ratio.
 The real account meter, time lanes and verdict are measured separately, not by the no-cost checks.
+
+#### Measuring one change
+
+A recorded round keeps the last full comparison: each trial's usage per seat, its time and outcome, the kind of computer it ran on and each task's identity.
+It is a private file, never committed: `CLAUDE_COMPARE_RECORDED` names its absolute path, and a path inside the repository is refused.
+Without it, `eval:compare-change` still scores the version after against the version before, but leaves out plain Claude Code and reads chance only from the repeats of the version before.
+A change is scored from a few new Infinitary runs against it, so neither the plain runs nor the other Infinitary runs are paid for again.
+The recorded runs stand only while the client, the model and the task are the same.
+A task's identity is what it asks and how it is judged; its folders and install command differ between computers and are left out.
+
+`pnpm eval:compare-change` runs the version before beside the version after on one computer:
+
+```sh
+pnpm eval:compare-change --manifest FILE --out DIR --account ID --tasks t01,t05 --repeats 1,2 --ceiling 40000000
+pnpm eval:compare-change --out DIR --account ID --live --approved-hash HASH
+```
+
+The first command is free:
+it checks the version before out into a disposable worktree,
+writes a run sheet for each version and repeat,
+and prints the most input they may read together and one hash for them all.
+The second runs exactly those sheets from a Claude crewmate's own shell, removes the worktree and writes `score.json`.
+`--out` and the manifest's `root` sit outside the repository and the app's data folder, a crewmate's own task folder included, so use a scratch folder and copy the records you keep.
+The version after runs from the working copy itself, so commit first and leave it alone until the runs end.
+Both versions must be committed and hold these filters; the version before is where the branch left `origin/main`, unless `--before` names another.
+Which version goes first alternates with each repeat, so a slow hour weighs on both alike.
+`--seats` keeps one seat: `firstmate` for a change to filing, `infinitary` for one to the builder.
+
+`node scripts/evals/claude-code-compare-score.ts --after DIR [--before DIR]` gives the same score from records already on disk; without `--before` it reads the recorded round as the version before.
+For the first mate,
+the builder and the whole trial it gives the median of each task's runs,
+the after-over-before ratio of each task,
+and their geometric mean (`change`),
+for weighted tokens,
+input tokens,
+requests and time.
+`spread` beside it is where an unchanged version would score 95 times in 100 with as many runs of each task on either side.
+It is resampled from how the unchanged runs of each task differ, over every recorded task, since three runs of one task can agree by luck.
+A change inside that band (`beyondSpread` false) shows nothing.
+Time varies more than tokens, so it needs more runs.
+The free run prints how far chance alone can move tokens and time for the runs it plans, so name enough tasks and repeats for the change you expect.
+`againstPlain` places the whole trial before and after beside the recorded plain runs;
+where the change ran one seat alone,
+the other seat's medians come from the runs before it,
+and `measuredApart` says so.
+A run stopped by the round's input limit is listed under `leftOut`, and `notes` says what was not compared and why.
+
+Tokens compare across computers: the provider counts them, and the served prompt, tools, task and client that set them are the same on each.
+Time does not, since the processor, the memory and the network set how long tools and the client take, so a time ratio is given only between runs on one kind of computer.
+
+A second verdict on a later version runs the full manifest with `"only": { "seats": ["firstmate", "infinitary"] }` from main on the kind of computer the recorded round used,
+then `--run DIR`:
+the recorded plain runs take the other side of each pair.
+`--run DIR --record FILE` writes a new recorded round from a whole one that ran both sides, which a new client or model needs.
 
 ### Antigravity crewmate evaluation
 

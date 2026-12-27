@@ -457,7 +457,11 @@ export function createApi(
       macPrompt: (taskId) =>
         taskId ? invoke("inf:devices:mac-prompt", taskId) : invoke("inf:devices:mac-prompt"),
       stopCommand: (taskId, token) => invoke("inf:devices:stop-command", taskId, token),
-      screenSharing: () => invoke("inf:devices:screen-sharing"),
+      macQuestions: () => invoke("inf:devices:mac-questions"),
+      screenSharing: (computerId) =>
+        computerId
+          ? invoke("inf:devices:screen-sharing", computerId)
+          : invoke("inf:devices:screen-sharing"),
       onAddresses: (listener) => subscribe("inf:devices:addresses", listener),
       tailscale: () => invoke("inf:devices:tailscale:get"),
       tailscaleDevices: () => invoke("inf:devices:tailscale:devices"),
@@ -758,6 +762,8 @@ export function createApi(
         readableRequest("inf:settings:runbooks:remove", () =>
           invoke("inf:settings:runbooks:remove", id),
         ),
+      share: (item) =>
+        readableRequest("inf:settings:share", () => invoke("inf:settings:share", item)),
       getPersonalResources: () => invoke("inf:settings:personal-resources:get"),
       setPersonalResources: (enabled) =>
         readableRequest("inf:settings:personal-resources:set", () =>
@@ -888,6 +894,7 @@ export function createApi(
       liveVoice: () => invoke("inf:settings:live-voice"),
       setLiveVoice: (sent) => invoke("inf:settings:live-voice:set", sent),
       setLiveVoiceStyle: (sent) => invoke("inf:settings:live-voice:style", sent),
+      hearLiveVoice: (pick) => invoke("inf:live-voice:sample", pick),
       setLiveVoiceKey: (key) => invoke("inf:live-voice:key:set", key),
       removeLiveVoiceKey: () => invoke("inf:live-voice:key:remove"),
     },
@@ -992,6 +999,12 @@ export function createApi(
     },
     knowledge: {
       enabled: () => invoke("inf:knowledge:enabled"),
+    },
+    capture: {
+      camera: () => invoke("inf:capture:camera"),
+      begin: (kinds) => invoke("inf:capture:begin", kinds),
+      end: (id) => invoke("inf:capture:end", id),
+      onEnded: (listener) => subscribe("inf:capture:ended", listener),
     },
     voice: {
       status: () => invoke("inf:voice:status"),

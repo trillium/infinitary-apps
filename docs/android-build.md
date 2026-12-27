@@ -114,7 +114,19 @@ Build 15 died at its start that way: glance-appwidget brings WorkManager 2.7.1 a
 The jar carries the Kotlin library and aapt2 that bundletool's Maven artifact leaves out, and needs no Gradle in the job.
 The app then starts, and the check presses Look around a sample, Home, the card pager's next card and Tasks by the tags the app publishes as resource names, waiting for each to show; the first screen draws before Home, the cards, Tasks and the sample's data are read.
 It then asks WorkManager for its diagnostics (`androidx.work.diagnostics.REQUEST_DIAGNOSTICS`), which runs one one-time work in the app's process, the way the widget's work runs.
-At least 30 seconds after the start it fails when the app's process died or was replaced, a step never showed, the crash buffer holds anything, an ANR names the app, or WorkManager gave no success for that work.
+At least 30 seconds after the start it fails when the app's process died or was replaced,
+a step never showed,
+the crash buffer holds anything but uiautomator's own crash,
+an ANR names the app,
+or WorkManager gave no success for that work.
+The check reads each window with `uiautomator dump`,
+and a run that has written its window can crash as it shuts down,
+when an accessibility event reaches the connection it just closed (`FATAL EXCEPTION: UiAutomation`,
+`Bad file descriptor`).
+It leaves out a crash of uiautomator only when the device log shows that same process starting uiautomator and the crash names no other process,
+and prints it when it passes;
+every other crash fails it,
+the app's web view's included.
 Its artifact keeps the screen and window after each step, the reading it judged and the device's log.
 
 The Android check runs it wherever it runs the journeys, on a bundle it builds unsigned (`android.yml`, the `release-launch` job).
@@ -143,7 +155,9 @@ It also starts with the app uninstalled (`adb uninstall com.getinfinitary.app`):
   0.93 MB,
   through the test home's `full-list` control (`tests/helpers/phoneFullList.ts`) and has a new card arrive while Home is still,
   and `choiceSent` throws the shown card toward its main choice on the same list and waits until the computer has the choice.
-  Both read the longest `Choreographer#doFrame` section, the UI thread's work in one frame, with `TraceSectionMetric` beside `FrameTimingMetric` (`docs/android/ui-thread.md`).
+- `cardSwiped` throws the shown card on that list and measures from the touch until the card after the next is prepared,
+  and `cardArrivesMidSwipe` does the same with a new card arriving while the finger holds the card.
+  These four read the longest `Choreographer#doFrame` section, the UI thread's work in one frame, with `TraceSectionMetric` beside `FrameTimingMetric` (`docs/android/ui-thread.md`).
 
 Macrobenchmark refuses emulators unless told otherwise, so the module passes `androidx.benchmark.suppressErrors=EMULATOR`.
 

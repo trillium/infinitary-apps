@@ -3,6 +3,7 @@
     "words": 40531,
     "scene-pen": 39571,
     "scene-thread": 32308,
+    "web-view-frost": 44623,
     "join-read": 75192,
     "join-activity": 83057,
     "join-away": 159979,
@@ -71,7 +72,8 @@
     "move-reach": 60000,
     "push-doze": 60000,
     "settings-pages": 116832,
-    "call": 94553
+    "call": 94553,
+    "big-home": 193320
   },
   "phone-low": {
     "scene-tier": 99000
@@ -111,6 +113,7 @@
     "keys": 110000,
     "stylus": 64000,
     "settings-pages": 118510,
-    "call": 86561
+    "call": 86561,
+    "big-home": 193353
   }
 }

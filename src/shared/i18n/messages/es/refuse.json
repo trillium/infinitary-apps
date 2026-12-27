@@ -17,6 +17,8 @@
   "refuseHatsInBrowserPage": "Los sombreros no se dibujan en una página del navegador, donde no llegan las teclas del modo sombrero",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary no pudo confirmar cómo se instaló esta copia",
   "refuseNoCallIsOn": "No hay ninguna llamada en curso",
+  "refuseNoCaptureIsOn": "Ninguna tarjeta tiene activados la cámara ni el micrófono",
+  "refuseNoCardAsksForCapture": "Ninguna tarjeta pide la cámara ni el micrófono",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",
     "one": "No hay ninguna tarjeta apartada en este proyecto; {count} está apartada en otro proyecto",

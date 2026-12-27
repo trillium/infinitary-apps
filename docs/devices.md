@@ -385,9 +385,25 @@ A Mac that joined with its window also runs its work in the background, and its 
 When it cannot, the window tells this Mac why (`inf:devices:work-setup`), and `Computers` keeps what each Mac's window last said while that window is connected (`heardWorkSetup`).
 The row of a Mac whose window is connected and whose work is not in reach carries `workSetup` (`deviceWorkSetupSchema`, `src/shared/workSetup.ts`):
 
-- `blocked` with the window's own reason: another first mate's work there (`other-home`), this first mate's work under another entry on the list (`other-entry`), an earlier removal there not finished (`removal-unfinished`), work there a newer Infinitary saved, which that window's version cannot read (`newer-work`), the app running from a disk image or a moved-aside copy (`app-place`), the system refusing the background (`background-off`), or no background the app can use (`no-background`);
+- `blocked` with the window's own reason:
+  another first mate's work there (`other-home`),
+  this first mate's work under another entry on the list (`other-entry`),
+  an earlier removal there not finished (`removal-unfinished`),
+  work there a newer Infinitary saved,
+  which that window's version cannot read (`newer-work`),
+  the app running from a disk image or a moved-aside copy (`app-place`),
+  the system refusing the background (`background-off`),
+  no background the app can use (`no-background`),
+  or a start Windows holds back (`not-started`,
+  `docs/helper/a-start-windows-holds-back.md`);
 - `starting` for `WORK_REACH_GRACE_MS` (30 seconds) after the window found a run or asked the background for one;
-- after that moment a run that has not reached this Mac is `blocked` with this Mac's own reading: `local-network` when its work's dial is held on the local network (below, "Held on the local network"), and `not-reached` otherwise;
+- after that moment a run that has not reached this Mac is `blocked` with this Mac's own reading:
+  `local-network` when its work's dial is held on the local network (below,
+  "Held on the local network"),
+  never of a Windows PC,
+  whose reading is `not-running` when its window found no run,
+  since a slow start may still come up and only that window can read that Windows holds it back,
+  and `not-reached` otherwise;
 - while this Mac updates or restarts that work (`updatingOf`), its work is out of reach on purpose and the row reads updating, so this Mac reads nothing of its reach, and a run the window found is neither `starting` nor `blocked` until that is over; a reason the window found itself still shows.
 
 Held on the local network is decided from the work's own contact alone: the window's connection never writes when that Mac was last seen (`viewContact`), so a connected window does not hide that its work's dial is held.
@@ -1549,8 +1565,8 @@ The files command refuses the entire set-aside folder (`docs/files.md`, "What is
 In what is set aside there,
 and in the Claude client's files the first mate and its crew left on that computer,
 words from outside still go once they are past their days or the captain deletes them,
-and the task folders' Antigravity sign-ins go at the next start (`docs/task-retention.md`,
-"Words from outside" and "A closed task's leftover files").
+and the Antigravity program's own folder goes at the next start (`docs/task-retention.md`,
+"Words from outside" and "The Antigravity program's own conversations").
 
 ### The computer it leaves
 
@@ -1596,6 +1612,20 @@ A step that fails takes every noted step back, starts the service again, and kee
 A start cut short part way takes the noted steps back at the next start, before anything else, and then holds until a later version as a failure does; a join cut short after its hand-over finished only stops a service its background started again meanwhile, sets the service's start aside and lets the kept copies go.
 A step the undo cannot take back yet stays noted, and the record does not open over it: the app says the first mate could not start, and the next start tries that step again; the failure is kept only once every step is back.
 
+### A copy left beside the first mate
+
+A computer whose work joined its first mate may still hold a copy of the record in `work/standby/` ("Keeping a copy on another computer"):
+after a move by a version before moves took work over,
+the new home sent its own computer a full copy again,
+and the join leaves that folder in place.
+The copy holds the first mate's own key, and no home orders it deleted once the service is gone.
+So each start of the first mate deletes it, in the background and whichever version left it (`dropLeftCopy`, `src/core/standby/leftCopy.ts`), and touches nothing of the first mate's own record.
+It stays while `work/home.json` is there,
+since the copy may then be kept for another home or a takeover may still start from it,
+while a join is noted and not settled,
+and while a run works from the folder;
+the next start looks again.
+
 ### What stays
 
 The Secrets go along, sealed to the new home's own lock, after one confirmation where the captain presses Move now (below, "Secrets in a move").
@@ -1630,6 +1660,7 @@ The named computers are kept in `devices/standbys.json`, part of the record, so 
 Turning it off ends that computer's copy at its next order, in the middle of a full copy too: the home asks it nothing more, and asks it to delete its copy (`inf:standby:drop`) only once every order already on its way has its answer, so nothing lands after the copy is gone.
 Until that computer answers, the home keeps it in the list's copies still to go (`dropping`) and asks again at its next start or when the computer comes back; a computer removed or moved to meanwhile is asked nothing.
 A removed computer's copy goes with the rest of what Infinitary set up there (`cleanUp`, `docs/helper.md`, "Removed"), and a computer the first mate moves to drops its own copy once the first mate starts there; either way the home takes it off the list without asking it anything.
+One an earlier version left beside the first mate goes at its next start (above, "A copy left beside the first mate").
 The home sends each copy (`StandbyStream`, `src/core/standby/stream.ts`) and the computer keeps it (`StandbyKeeper`, `src/core/standby/keeper.ts`), over the connection it already keeps, under the contract change `standby-copy` (`src/shared/contract-changes/standby-copy.md`).
 A computer from before is never asked; its row says to update it.
 The record still has one writer, the first mate on its home, and nothing here holds up a save.
@@ -3018,6 +3049,13 @@ A link that expires with nothing paired stops the listener.
   and its `.git` file put back by an undo;
   it runs only on Windows, in the Windows check's tests job (`.github/windows-tests/hand-over-copies.yml`).
 - `src/core/homeMove/handOverObjects.property.test.ts`: after every run of up to two pieces of work in a copy, each of a commit, an amend, a dropped commit, a staged edit, a file to add later and a rebase with a conflict, git's own whole check finds nothing missing in the project once the copy is re-linked, nor once the repair ran over what an earlier version left behind; `src/core/homeMove/handOverRepair.test.ts`: git's cleanup stopping in a project an earlier version left short, and finishing after the repair, which is taken again when the clone could not be read; `src/core/core.boot.test.ts`, "a project folder an earlier hand-over left short": the first mate's start runs it.
+- `src/core/standby/leftCopy.bounded.test.ts`:
+  across every pairing of a grant,
+  an unsettled join,
+  a run on the folder and a takeover's last answer,
+  a left copy goes only with no grant,
+  no unsettled join and no run,
+  and nothing beside it changes.
 - `src/core/homeMove/workTakeover.property.test.ts`: across every step a hand-over can be cut at, and once finished then refused, the arrive's own undo from the saved journal leaves every file of the work folder and data folder as before the arrive, for each way a working copy goes; across every step the arrive's undo can be ended at, and right after its last, the undo run again by the service's next start and the old home's next ask leaves them as before too, and so does a copy's own undo after its unpack anew fails, ended at any of its steps; and across 300 seeded pairs of account and host stores, no sign-in is lost or doubled.
 - `src/core/homeMove/workTakeover.test.ts`, "the hand-over inside the arrive": over a whole move, the service stopped before the first step, a first mate that does not start taking all of it back and resuming the service, the service let go once the first mate started and that last step taken again after a restart, a service starting again taking back, or holding, a hand-over a restart cut short before it loads any work, a step the undo could not take back kept with the placed record until it can, and a takeover laid out from a copy handing the service's work over the same way, the service ending only once that takeover started.
 - `src/core/homeMove/leavingSignIns.test.ts`: a computer the first mate left over real files: its accounts, hosts, kept profile and signed-in site taken into its work half keeping ids with the work half's kept where both held one and the rest set aside, taken once, left alone for work run for another home or while a first mate lives or arrives there, and taken back whole when a step fails; `src/core/homeMove/leavingSignIns.property.test.ts`: across generated stores on both sides, no sign-in lost or doubled, and a hand-over cut at any step by a failure leaves both folders as they were, and one cut by the run ending is taken back at the next start, which ends where an uncut one does; `tests/e2e/home-move-existing-work.spec.ts`: after the move, the old home's work run holds its Codex account under the same id and its GitHub sign-in, which the new home reads from it over the link.

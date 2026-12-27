@@ -123,7 +123,7 @@ export function taskWaitsOf(input: {
     waits.push({
       id: "job",
       kind: "job",
-      label: ownsBack && back ? back.waitingFor : "Background work",
+      label: ownsBack && back ? back.waitingFor : m.taskWaitBackgroundWork(),
       ...(ownsBack && back
         ? { since: back.at, next: { kind: "check-back" as const, at: back.until } }
         : facts?.jobSince !== undefined
@@ -165,8 +165,8 @@ export function taskWaitsOf(input: {
       // A started task's hold names what it waits for (INF-5145).
       label:
         record.status === "open"
-          ? "Scheduled start"
-          : gate.reason?.trim() || "Scheduled continuation",
+          ? m.taskWaitScheduledStart()
+          : gate.reason?.trim() || m.taskWaitScheduledContinuation(),
       ...(record.shape?.start_wait_since?.gate !== undefined
         ? { since: record.shape.start_wait_since.gate }
         : {}),
@@ -180,7 +180,7 @@ export function taskWaitsOf(input: {
     waits.push({
       id: "decision",
       kind: "decision",
-      label: "Waiting for your decision",
+      label: m.taskWaitDecision(),
       ...(delivery?.captainWait ? { since: delivery.captainWait.at } : {}),
     });
   // A parent's parts do its work and it has no Start, so it never waits for
@@ -200,7 +200,7 @@ export function taskWaitsOf(input: {
           : m.taskStatusStoppedByCrewmate({ why: stop.why })
         : filing
           ? crewFilingWaitWords(filing)
-          : "Waiting for Start",
+          : m.taskWaitBacklog(),
       ...(record.backlogSince != null
         ? { since: record.backlogSince }
         : record.shape?.start_wait_since?.policy !== undefined

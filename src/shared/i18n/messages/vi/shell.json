@@ -172,6 +172,7 @@
   "shellTopBarWrapped": "Wrapped {year}",
   "shellTranscribeFailed": "Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.",
   "shellTranscribeGraphicsMemory": "Tính năng đọc chính tả cần khoảng 2,5 GB bộ nhớ card đồ họa, nhiều hơn mức còn trống trên máy tính này. Bạn vẫn có thể gõ.",
+  "shellTranscribeGraphicsUnsupported": "Card đồ họa của máy tính này không chạy được tính năng đọc chính tả. Bạn vẫn có thể gõ.",
   "shellUpdateAlpha": "Cập nhật bản thử nghiệm",
   "shellUpdateAvailable": "Có bản cập nhật: {version}",
   "shellUpdateInstall": "Cài đặt",

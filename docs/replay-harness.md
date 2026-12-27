@@ -188,6 +188,12 @@ The other 24 are 15 `spawn-not-played` (the rain gauge crew was commissioned on 
 
 Recorded time drives `Date.now` during a run and advances in real time between events, never backwards.
 Dedupe windows, dismiss-within-60 s, and CI freshness behave as they did that night.
+The wait for routine reports is off (`reportHold: null`;
+`docs/inbox.md`,
+"Routine reports ride along"):
+each recorded report had a turn of its own,
+and a captain turn plays no answer to a report it carries.
+So the gate says nothing about that wait, which its own tests and journey check.
 
 ## Metrics
 

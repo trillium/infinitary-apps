@@ -19,6 +19,9 @@ Names, computer names, user names, a user name at a computer's local name (`sam@
   Words an author hides in the Share panel are found the same way (`writtenEitherWay`): with `O'Brien` typed, `O’Brien` is hidden too.
   Task search and the `/feedback` guard read apostrophes and quotes by the same rule (`plainQuotes`, `src/shared/searchText.ts`).
   The Share panel lists the name once however often and whichever way the card writes it, and showing it shows each place as written.
+  It reads three patterns run by run (`findRuns`): an email, a local network name and an IPv6 address written short.
+  Where one finds nothing, it goes on after the run of characters it read there,
+  so a long word of encoded text takes time that grows with its length, not with its square.
 - `onScreenDetails` finds what the screen hides, from `ON_SCREEN_PATTERNS`: keys, emails and numbered addresses.
   Finds that overlap are hidden as one that covers them all, named by the longest: `xai-team@example.com` is an email, though its name reads as a key.
   A shared card joins an email and a key the same way and calls the two a key, since its author can show an email again but never a key.
@@ -161,3 +164,7 @@ Nothing stored or sent to a model changes: the switch changes only what the scre
 - Selected text, which draws in the selection's own colors.
 - A list box (`select`) or an editable region (`contenteditable`) in a card's page or a panel, which draws neither bars nor dots; the window's own lists use stand-ins.
 - A PDF's pages in the file viewer, which draw on a canvas.
+- A long word read quickly on screen:
+  the screen's patterns read an email and an IPv6 address written short from every place,
+  so `onScreenDetails` takes seconds over a 200,000-character word that also holds a sign `ON_SCREEN_HINT` names,
+  such as a key's prefix.

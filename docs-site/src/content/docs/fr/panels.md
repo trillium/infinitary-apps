@@ -56,7 +56,7 @@ Le filtre de projet en haut de la fenêtre la centre sur un projet.
 Vous pouvez choisir les projets auxquels appartient chaque panneau, pour que le filtre écarte les autres panneaux.
 
 1. Ouvrez **Réglages**, puis **Panneaux**.
-2. Cliquez sur **Projets** dans la ligne d’un panneau, ou appuyez sur P dans la ligne.
+2. Ouvrez le menu **⋯** au bout de la ligne d’un panneau et choisissez **Projets**, ou appuyez sur P dans la ligne.
 3. Choisissez **Projets choisis** et cochez les projets du panneau.
    Cherchez par le nom ou la clé d’un projet, ou utilisez **Choisir tous ceux affichés**.
 4. Cliquez sur **Enregistrer**.
@@ -75,7 +75,7 @@ Vous pouvez retirer un panneau que vous avez demandé, ou un panneau que vous av
 - **Sur les colonnes.**
   Faites glisser l’en-tête du panneau sur la zone **Déposer ici pour retirer** qui apparaît au-dessus du champ de message, puis relâchez.
 - **Dans les réglages.**
-  Ouvrez **Réglages**, puis **Panneaux**, et cliquez sur le bouton corbeille au bout de la ligne du panneau.
+  Ouvrez **Réglages**, puis **Panneaux**, et choisissez **Retirer** dans le menu **⋯** au bout de la ligne du panneau.
 - **Au clavier.**
   Appuyez sur ⌫ sur la flèche de l’en-tête du panneau, ou sur sa ligne dans **Réglages**, **Panneaux**.
 
@@ -124,6 +124,7 @@ Tournez les pages et zoomez dans un PDF avec les flèches et + ou -, lisez une v
 **Enregistrer** copie le fichier dans votre dossier Téléchargements.
 Le panneau garde sa propre copie de chaque fichier, jusqu’à 2 Go, et laisse partir les plus anciennes en premier.
 Ses copies partent quand vous retirez le panneau.
+Si le panneau a lu votre contenu Google ou X, chaque copie part aussi 30 jours après que le panneau l’a gardée pour la dernière fois, ou dès que vous supprimez ce contenu dans Réglages → **Intégrations**.
 Sur votre iPhone ou iPad, le fichier s’ouvre plutôt dans le visualiseur de votre téléphone, comme [les fichiers d’une carte](/fr/iphone-and-ipad/#open-a-cards-files).
 
 ## Ce qu’un panneau peut lire {#what-a-panel-can-read}

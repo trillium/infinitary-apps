@@ -47,7 +47,7 @@ import {
   stackPracticeKey,
   stackStands,
 } from "./stackPractice";
-import { stackRefsStand } from "./stackReplay";
+import { stackRefsStand, versionsClashEach } from "./stackReplay";
 import { BATCH_WORDS } from "./words";
 
 /** Where a practice combine keeps the default branch it read and the version it wrote. */
@@ -61,6 +61,17 @@ const PRACTICE_HEAD_REF = "refs/infinitary/practice/head";
  * still finds the last pass's answers, while keys of about 300 bytes keep it near three megabytes.
  */
 const CLASH_ANSWERS_KEPT = 10_752;
+
+/** Where `BatchPractice` keeps a whole-version clash answer: every part but the folder is fixed. */
+function clashKey(
+  repoDir: string,
+  ours: string,
+  theirs: string,
+  from: string | undefined,
+  regenerates: boolean,
+): string {
+  return JSON.stringify([repoDir, ours, theirs, from ?? null, regenerates]);
+}
 
 /**
  * `waiting-base`: practice skipped it because of another change it is built on, named by
@@ -110,6 +121,7 @@ export type PracticeOwner = {
     | "merged"
     | "mergedBase"
     | "now"
+    | "parentVersions"
     | "readApprovals"
     | "approvalsRead"
     | "rebuild"
@@ -171,8 +183,31 @@ export class BatchPractice {
     from: string | undefined,
     regenerates: boolean,
   ): Promise<boolean> {
-    const key = JSON.stringify([repoDir, ours, theirs, from ?? null, regenerates]);
+    const key = clashKey(repoDir, ours, theirs, from, regenerates);
     return this.kept(key, () => versionsClash(repoDir, ours, theirs, from, regenerates));
+  }
+
+  /**
+   * Reads every pair of whole versions `clash` has no answer for in one git process, so comparing
+   * a clashing change with each change ahead of it starts one process, not one per change: with a
+   * steady share of a long line clashing, those would grow with the line times that share.
+   */
+  private async readClashes(
+    repoDir: string,
+    pairs: readonly (readonly [ours: string, theirs: string])[],
+    regenerates: boolean,
+  ): Promise<void> {
+    const unread = new Map<string, readonly [string, string]>();
+    for (const [ours, theirs] of pairs) {
+      const key = clashKey(repoDir, ours, theirs, undefined, regenerates);
+      if (this.clashes.get(key) === undefined) unread.set(key, [ours, theirs]);
+    }
+    if (unread.size < 2) return;
+    const answers = await versionsClashEach(repoDir, [...unread.values()], regenerates);
+    [...unread.keys()].forEach((key, i) => {
+      const answer = answers[i];
+      if (answer !== undefined) this.clashes.keep(key, answer);
+    });
   }
 
   private async kept(key: string, read: () => Promise<boolean>): Promise<boolean> {
@@ -446,6 +481,9 @@ export class BatchPractice {
       versions: recordedVersions(record),
       ...(this.host.options.unmergedBase ? { unmergedBase: this.host.options.unmergedBase } : {}),
       ...(this.host.options.mergedBase ? { mergedBase: this.host.options.mergedBase } : {}),
+      ...(this.host.options.parentVersions
+        ? { parentVersions: this.host.options.parentVersions }
+        : {}),
       mergedWith,
     });
     if (!batchStands() || !stacksStand(onMembers)) return;
@@ -605,7 +643,14 @@ export class BatchPractice {
       const bound = result.members.findIndex((m) => !free.some((one) => one.taskId === m.taskId));
       const fitting = bound < 0 ? result.members : result.members.slice(0, bound);
       const settles: string[] = [];
-      for (const member of trial ? [] : [...(open?.members ?? []), ...fitting])
+      const compared = trial ? [] : [...(open?.members ?? []), ...fitting];
+      if (from === undefined)
+        await this.readClashes(
+          repo.path,
+          compared.map((member) => [member.head, change.head]),
+          regenerates,
+        );
+      for (const member of compared)
         if (await editsClash({ change: member, carried: member.onBatch?.head }, entry, from))
           settles.push(member.taskId);
       // A change that clashes with the default branch and with no change that fits, with no batch
@@ -620,7 +665,14 @@ export class BatchPractice {
       // A change whose own edits also clash with those of an earlier one still to be rebuilt waits
       // for that rebuild, so its crewmate rebuilds once, on a version that carries both.
       let waitsOnEarlier: BatchChange | undefined;
-      for (const before of mainOnly ? [] : earlier)
+      const rebuildingAhead = mainOnly ? [] : earlier;
+      if (from === undefined)
+        await this.readClashes(
+          repo.path,
+          rebuildingAhead.map(({ change: one }) => [one.head, change.head]),
+          regenerates,
+        );
+      for (const before of rebuildingAhead)
         if (await editsClash(before, entry, from)) {
           waitsOnEarlier = before.change;
           break;

@@ -92,7 +92,7 @@ declare module "@infinitary/contracts" {
 
   /**
    * Physical-system observations, not task limits or available scheduling capacity.
-   * A panel sees installed memory, the one memory-used figure, Mac pressure and known disks.
+   * A panel sees installed memory, the one memory-used figure, Mac pressure, known disks and graphics use.
    * It does not see the raw counts, so it cannot compute its own RAM used.
    * Unknown never means zero usage. A missing figure is unknown, never zero.
    * Ages come from the home's receiver, not a computer's wall clock.
@@ -117,6 +117,11 @@ declare module "@infinitary/contracts" {
             /** Absent when this reading did not carry a Mac pressure level. */
             memoryPressure?: "normal" | "warning" | "critical";
           };
+          /**
+           * The share of the graphics chip in use, 0 to 1, which a Mac with an
+           * Apple chip reads. Absent means unknown, never zero.
+           */
+          graphics?: { busyFraction: number };
         };
       }
     | {
@@ -308,7 +313,7 @@ declare module "@infinitary/contracts" {
      */
     waitChain?: { on: string; end?: string; until?: number; update?: true };
     /** The home’s dated start-wait line, also read by the first mate. */
-    queueWait?: { line: string; since?: number };
+    queueWait?: { line: string; since?: number; starts?: number };
     /**
      * Started work that went back to the backlog: when it went. It waits for Start with its work
      * kept. Absent otherwise, and on an older home.

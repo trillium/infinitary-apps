@@ -292,15 +292,17 @@ A step is one pass the ticker runs (`src/core/orchestrator/ticker.ts`),
 named as it registered,
 such as `idle-ladder`,
 `gate-sweep` or `check-watch`,
-and four pieces of work the passes set off that run in turns of their own:
+and five pieces of work that run in turns of their own:
 `sweep-release`,
 which lets the held board and presentation updates go,
 `board-push`,
 which builds the task board's push,
 `board-send`,
 which writes and sends that board on a later turn,
-and `presentation-refresh`,
-each row's posture and place.
+`presentation-refresh`,
+each row's posture and place,
+and `task-detail`,
+each turn of a task record's read for a window or a phone (`TaskProtocol.detailRead`).
 A pass that starts async work returns its promise to the ticker, which awaits nothing; only the steps follow it, to see when it settles.
 With no recorder, which is every build but an alpha, a step only runs; with one, the step's result, its thrown error and a rejection left unhandled are the same as before.
 
@@ -409,6 +411,8 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
   a key read's row,
   built once the task was read ahead (`docs/task-record.md`,
   "What a by-key read reads ahead"),
+  each turn of a `timeline` field's read (`docs/task-record.md`,
+  "The unified timeline"),
   a list's rows,
   built once the record's thread answers its page,
   and a review window page's rows,

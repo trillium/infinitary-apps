@@ -386,6 +386,10 @@ Each steer rides the durable inbox under a name of its own, so it is queued once
 Where the host reads the part's version - its review commission, its merge card and its kept approval's repair, declared or accepted by an assessment - `followBase` moves `built_on.head` to the newest approved version under it once that version is in the part's version, through the one writer (`TaskPlacement.setBuiltOn`).
 Its review, line count and story then read its own difference against the moved version, and a re-review after a passed review lines up its own commits against that version.
 A merge card, whether shown with `show_merge_card` or `emit_card`, at a version that does not hold the newest approved version under it is refused in the batch line's own words (`LEFT_OUT_WORDS.behindBase`), since the batch would leave it out; a version this computer cannot read is left to the batch line.
+A contributor's pull request the part reviews (`checkTarget`) is refused only while its branch holds some version of the part under it:
+a branch that holds none was never built on it,
+and its click puts it in line with no part to go behind (docs/forge.md,
+"An outside pull request in a batch").
 A version rebuilt on a batch version that carries the part's newest approved version holds that version through the batch and is not refused (`versionsCarrying`, docs/forge.md, "A change rebuilt on an open batch"); a part whose current tell names such a batch version while that batch stands as told, open on its branch with the same changes at the same versions or, for a practice version, with those changes still ahead, or whose version in line is marked as rebuilt on one, is not also told that the part under it moved, while an earlier tell or one whose batch closed silences nothing (`rebuiltOnCarrier`).
 A kept approval's repair onto that version names it as `newBase`;
 whatever `newBase` a repair names,

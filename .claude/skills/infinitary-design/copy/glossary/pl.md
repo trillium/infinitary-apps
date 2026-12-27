@@ -61,6 +61,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Calendar, Drive, Docs, Sheets (Google's products) | Kalendarz, Dysk, Dokumenty, Arkusze | Google's own Polish names; Gmail stays Gmail. |
 | call (a voice call with the first mate) | połączenie | Neuter; kept apart from "wywołanie", one request an integration sends, and from "rozmowa", a conversation. |
 | call (one request an integration action sends) | wywołanie | Neuter; "{place} zatrzymało wywołanie" is avoided by putting the noun first: "wywołanie zatrzymane przez {place}". |
+| camera (a computer's own, which a card may ask for) | kamera | Feminine. |
 | Can control your first mate (a computer's switch in Settings → Devices) | Może sterować twoim pierwszym oficerem | Quoted „Może sterować twoim pierwszym oficerem” mid-sentence; a computer it is off for "nie może sterować". |
 | Can run your first mate, Runs your first mate (a computer's switches) | Może uruchamiać twojego pierwszego oficera; Uruchamia twojego pierwszego oficera | "Uruchamiać" for the capability and the switch; "działa na nim twój pierwszy oficer" in a sentence. |
 | Can take work (a computer's switch in Settings → Devices) | Może przyjmować pracę | Quoted „Może przyjmować pracę” mid-sentence; "przyjmuje pracę" for a computer that takes work. |
@@ -135,6 +136,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Full access | Pełny dostęp | a Crew actions mode |
 | gate (what work passes before it merges) | bramka | Kept apart from "kontrole" and "recenzja". |
 | General (Settings section) | Ogólne | As macOS Polish names its General settings. |
+| Graphics chip | układ graficzny | The part of a computer that draws and runs local models, apart from its processors; the word a task's Use line shows its share by. |
 | Group Policy (Windows) | zasady grupy | Windows' own Polish word. |
 | guest (an anonymous viewer of a shared card) | gość | "Gość 3". |
 | guidance (words held for a crewmate) | wskazówka |  |
@@ -190,6 +192,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | merged locally | scalono lokalnie | The "local merge" pill is "Scalono lokalnie". |
 | Merges on its own | Scala samodzielnie | |
 | message box | pole wiadomości | |
+| microphone | mikrofon | Masculine. |
 | middle half (Usage, Cost per task) | środkowa połowa | The band between the quarter and three-quarter marks of a week's tasks. |
 | model | model | |
 | Models (Settings section) | Modele | |
@@ -270,6 +273,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Runbooks | Procedury | A plain word for a settings section a non-developer reads. |
 | runner (a CI's machine that runs checks) | runner | Masculine, plural "runnery", as Polish developers say it. |
 | Runs on | Działa na | |
+| sample (a voice's, under Hear it) | próbka | "Posłuchaj" is Hear it. |
 | sandbox | piaskownica | Claude Code's and Codex's own; the key `sandbox` stays as written. |
 | Save secret / Don't save (an ask for a secret) | Zapisz sekret / Nie zapisuj | The ask card's buttons; never the word for keep. |
 | saved reset (a provider's, refills the allowance) | zapisany reset | ChatGPT's saved resets for Codex; one is "wykorzystany" only when the person chooses it, through Codex. |
@@ -305,6 +309,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | task board | tablica zadań | "Tablica" alone for the board itself. |
 | task key (a project's task numbering, "INF") | prefiks zadań | Kept apart from "klucz", which unlocks something. |
 | task key (a task's own, such as INF-12, on a crew label) | numer zadania | The project's numbering stays "prefiks zadań". |
+| task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Backlog / W kolejce / Uruchamianie / W toku / Bezczynne / Przerwane / Czeka na ciebie / Gotowe / Porzucone | The word beside a task's status mark, on the desktop and the phone alike. |
 | Text size; Text Size, Control Center (iOS's own names) | Rozmiar tekstu; Wielkość tekstu, Centrum sterowania | iOS's own Polish names for the control. |
 | the branch work goes into | gałąź, do której trafia praca |  |
 | the checks | kontrole | Plural of "kontrola", as GitHub's Polish pages name checks. |

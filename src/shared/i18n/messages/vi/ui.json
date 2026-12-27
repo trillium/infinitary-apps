@@ -121,6 +121,10 @@
   "uiTaskFactsBrowser": "Trình duyệt",
   "uiTaskFactsBudget": "Ngân sách: {spent}",
   "uiTaskFactsChecks": "Các kiểm tra",
+  "uiTaskFactsChecksAfter": "{checks} sau {duration}",
+  "uiTaskFactsChecksFor": "{checks} trong {duration}",
+  "uiTaskFactsChecksIn": "{checks} trong {duration}",
+  "uiTaskFactsChecksStarted": "Bắt đầu {started}",
   "uiTaskFactsDifficulty": "Độ khó",
   "uiTaskFactsFoldedDone": {
     "plural": "count",
@@ -165,6 +169,7 @@
   "uiTaskPriorityLow": "Thấp",
   "uiTaskPriorityNormal": "Bình thường",
   "uiTaskPriorityUrgent": "Khẩn cấp",
+  "uiTaskResourceGraphics": "{percent}% chip đồ họa",
   "uiTaskResourceMemoryGb": "{size} GB bộ nhớ",
   "uiTaskResourceMemoryMb": "{size} MB bộ nhớ",
   "uiTaskResourceRun": "Lượt chạy",

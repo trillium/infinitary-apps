@@ -728,7 +728,8 @@ The host never infers a stop from a wait on the captain and keeps no round count
    one made earlier,
    such as mid-turn before the verdict or before the running turn read the fix handoff,
    returns at that version to no one,
-   and the builder's next report does (`Reviews.verdictHeard`);
+   and the builder's next report does (`Reviews.verdictHeard`),
+   also when a home restart replays a report its builder on another computer made earlier (`docs/helper.md`, "This Mac restarts");
    a fix handoff the lane gave up on is the first mate's to pass on and holds no later answer back.
    A report handing over a version while the reviewer's turn still runs waits for that turn's end,
    and a findings verdict that read that very version takes it back,
@@ -1009,7 +1010,13 @@ A failed batch still needs a repair.
   An approval issued under a direction or under the project setting after the merge question is bound to its offered commit.
   A new commit needs a new merge offer after its checks pass, even if the repair leaves the work unchanged; `conflictRepair` cannot extend that approval.
   For an approval that can carry, any new version after the approved one is a repair - bringing the change up to date, a reworded commit, a fix for what refused the merge - and the crewmate declares it with `check_change conflictRepair` (`fromHead`, `toHead`, `newBase`, `impact`, `changedPaths`, `evidence`, `validation`).
-  The host checks the closed facts with git: the repair starts from the candidate head, `toHead` is a commit here, `newBase` - the default branch commit the repaired change sits on, newer or the one it already had - is in it, and every path that differs between the ORIGINAL approved change and the repaired one is named, so drift across several repairs adds up.
+  The host checks the closed facts with git:
+  the repair starts from the candidate head,
+  `toHead` is a commit here,
+  `newBase` - the commit the repaired change sits on,
+  newer or the one it already had - is in it and its work is approved (below),
+  and every path that differs between the ORIGINAL approved change and the repaired one is named,
+  so drift across several repairs adds up.
   A contributor review's update that is no commit here is first fetched from its pull request's head where the project lives (docs/forge.md, "A requested merge").
   Before those checks it writes each of `fromHead`, `toHead` and `newBase` given as a short commit id as the whole id of the one commit it names here, and refuses a short id that names more than one (`wholeRepairHeads`): the merge compares the branch head it reads with the recorded heads as whole ids.
   Generated files count among those paths, so the crewmate diffs the two heads before it declares.
@@ -1034,20 +1041,51 @@ A failed batch still needs a repair.
   and each keeps the tasks whose change it carried at a version that had not merged by then,
   since it is never that change's own base;
   a repair declared later reads the approved change from where the two meet.
-  They say only what an approved version was built on:
-  a repair's `newBase` is checked against the other versions alone (`changeBaseCandidates`),
-  so a repair that sits on an ended batch's version is refused.
-  On a Careful change, `newBase` is one of those versions,
-  the newest commit of the branch the change merges into,
-  or another task's version that no record of the change names (`CheckChangeTool.baseAtTarget`, INF-18671).
-  Such a version counts only where a merge approval of its task puts it into that same branch when the repair is declared:
-  the approval covers that version, stands or was spent by its merge, and names the project's address the repaired change goes to,
+  What a repair may sit on is the rule below.
+  At any rigor,
+  a repair keeps the approval only on a `newBase` whose work is approved for the branch the change merges into (`repairBaseRefusal`,
+  `src/core/orchestrator/repairBase.ts`,
+  INF-18671,
+  INF-18695),
+  since a repair is read from its new base and any other work under it would merge unnamed.
+  That base is one of three:
+  a commit of that branch,
+  its newest or an older one,
+  since the branch moves while a repair is checked;
+  a batch or practice version the record names (`batchBaseCarries`),
+  either one the app itself named to the change's crewmate,
+  to rebuild on or to build a held batch's fix on,
+  or one whose every other change still goes in at the version it had there,
+  an ended batch's version included;
+  or another task's version,
+  the part the change was built on included,
+  that a merge approval of its task puts into that same branch,
+  whether or not a record of the change names it.
+  Such an approval covers that version, stands or was spent by its merge, and names the project's address the repaired change goes to,
   its task is open or closed with its work merged (`TaskGraph.approvedBy`),
-  and the request the approval names merges there (`CheckChangeTool.approvedInto`), whatever request the task opened since.
-  Any other is refused, since a repair is read from its new base and the work under it would go in unnamed.
-  So is a version approved for an earlier request of its branch that the record never saw merge, unless the approval kept that request's review.
-  The app reads that approval once, at the declaration:
-  one withdrawn later, or already waiting on newer words or an undecided repair, does not end this change's own approval,
+  and the request it names merges into that branch, whatever request the task opened since.
+  So a version approved for an earlier request of its branch that the record never saw merge is refused, unless the approval kept that request's review.
+  A version recorded with no changes, as an ended batch's is once they all merged, stands for nobody:
+  the record cannot say whose work it holds.
+  From any batch version the combine takes the change's own difference or leaves the change out,
+  so what lies under a change that version carried is not asked about.
+  Under another task's version every other task's work must go in by the same rule (`stackGoesInto`),
+  since an approval covers its own task's work alone and the whole branch may merge from there:
+  the part that task's record names and the base its approval last moved onto, while the version still holds them and whatever became of them,
+  and any other version that goes in by itself (`otherVersionsUnder`), and so on down.
+  A git read that fails on the way refuses the repair, and its crewmate declares it again.
+  A task the change's own record puts it behind is not asked, nor is the work under its version,
+  since the line holds the change until that one merges.
+  Work no approval ever covered, or that a dropped task left and no record names, goes in with the approved version above it, as part of what was approved there.
+  The branch the change itself merges into is read from the approval being repaired in the same way, never from a request its task opened since;
+  once every row of its branch names another request, every repair is refused, since nothing says where the approved one goes.
+  A repair on any other base is refused with the bases that pass,
+  and so is one whose branch cannot be read where the project lives,
+  which its crewmate declares again;
+  a `changed-work` declaration names any base,
+  since it ends the approval.
+  The app reads the base once, at the declaration:
+  an approval withdrawn later, or already waiting on newer words or an undecided repair, does not end this change's own approval,
   so that work can still go in under this change.
   Another task's version under the approved head is read as the base too when no record of the change names it,
   since a crewmate may move its branch onto one by itself (`stackedOnVersions`,
@@ -1119,10 +1157,20 @@ A failed batch still needs a repair.
   The check watch's quiet read that finds the pull request clean at the version waiting on the branch rules runs the approval then ([the forge seam](forge.md), "The check watch").
   At the last look, an at-time gate whose end matches the task's reported check-back is only a reminder and does not hold an app-approved merge; a scheduled continuation, allowance gate, captain gate, open question or recorded captain wait still holds it.
   The refusal names the actual hold.
+  An open question about the task,
+  a recorded wait on the captain or a gate parking it on the captain holds it on `decisions`,
+  never as a refusal from GitHub:
+  the Activity line names the open question by its title,
+  or says its crewmate waits for the captain's answer,
+  and the first mate's wake says the approved change needs no fix.
+  The crewmate's idle boundary runs the merge again once it ends its turn, and the tick reads it again from ten minutes, backing off.
   A task's own close rules - a task it waits on, or its own open parts - hold it on `open-work` at either look, never as a refusal from GitHub (issue #2082): the timeline line names the open tasks by key, and the first mate's wake carries the refusal with them.
   The settle reads the task's checks at that version at the same time and records the reading, so the line and the wake name a failed or unfinished check too, rather than only once the work closes; a reading that fails leaves the one recorded before.
   Nothing announces a wait removed or a part closed, so the tick reads the close rules again from ten minutes, backing off; the crewmate's idle boundary runs the merge as soon as it ends its turn.
-  Another last-look refusal while the same approval and generation still stand records the existing refused wait, with one timeline line and first mate wake per head and a backed-off retry.
+  Another last-look refusal,
+  such as a scheduled continuation,
+  while the same approval and generation still stand records the existing refused wait,
+  with one timeline line and first mate wake per head and a backed-off retry.
   An ended or replaced approval leaves no new wait.
 - **Batches of your own (INF-3759).**
   On a batched project, the attempt that passed every gate above and the last look below puts the approved version in line for the person's next batch instead of merging, and waits on `queue`.

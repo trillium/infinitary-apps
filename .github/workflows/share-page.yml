@@ -22,7 +22,11 @@ on:
       - "src/shared/share/**"
       - "src/core/cardLinks/**"
       - "src/shared/plugins/**"
-      - "src/shared/i18n/**"
+      - "src/shared/i18n/*.ts"
+      - "src/shared/i18n/messages/*/card.json"
+      - "src/shared/i18n/messages/*/command.json"
+      - "src/shared/i18n/messages/*/share.json"
+      - "scripts/generate-messages.ts"
       - "src/shared/linkify.ts"
       - "src/renderer/src/design/tokens/**"
       - "src/renderer/src/design/assets/fonts/**"
@@ -41,10 +45,20 @@ concurrency:
 jobs:
   # Its name leads with what started it (scripts/ci-job-names.mjs).
   browsers:
-    name: ${{ format('{0} · Shared card page in three browsers (Linux)', inputs.trigger || 'Pull request') }}
+    name: ${{ format('{0} · Shared card page (Linux; {1})', inputs.trigger || 'Pull request', matrix.label) }}
     # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
     # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
     if: ${{ !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            label: Chromium
+          - browser: firefox
+            label: Firefox
+          - browser: webkit
+            label: WebKit
     # The browsers run in a container, which GitHub's hosted machines can
     # start; some of the project's own Linux machines are containers
     # themselves.
@@ -86,16 +100,18 @@ jobs:
       # home its user owns, and the tests' servers listen on localhost. Chromium
       # needs more shared memory than Docker's own 64 MiB.
       - name: Shared card page tests
+        env:
+          SHARE_PAGE_BROWSER: ${{ matrix.browser }}
         run: |
           docker run --rm --init --network host --ipc host \
-            --user "$(id -u):$(id -g)" --env CI --env HOME --env PATH \
+            --user "$(id -u):$(id -g)" --env CI --env HOME --env PATH --env SHARE_PAGE_BROWSER \
             --volume "$HOME:$HOME" --volume "$RUNNER_TOOL_CACHE:$RUNNER_TOOL_CACHE:ro" \
             --workdir "$GITHUB_WORKSPACE" "$BROWSERS_IMAGE" \
             node_modules/.bin/playwright test --config playwright.share-page.config.ts
       - if: ${{ failure() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: share-page-results
+          name: share-page-results-${{ matrix.browser }}
           path: |
             out/share-page-results/
             out/share-page-report/

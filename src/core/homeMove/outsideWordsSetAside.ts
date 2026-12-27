@@ -16,6 +16,7 @@ import {
   textFilesUnder,
   writeDueOutsideData,
 } from "../integrations";
+import { dropSetAsidePanelFiles, panelKeptFilesUnder } from "../personal/panelKeptFiles";
 import { PANEL_READS_FILE, setAsidePanelEntryDue } from "../personal/panelOutsideData";
 import { answersDir } from "../session/answerFiles";
 import { DATABASE_FILE, rewriteSetAsideRecord } from "../storage/setAsideRecordWords";
@@ -28,17 +29,13 @@ import {
   type ClaudeClient,
   LeftClaudeFiles,
   recordFiles,
+  recordPanelFiles,
   recordPanelReads,
   recordSessions,
   type SetAsideRecord,
   setAsideRecords,
 } from "./setAsideRecords";
-import {
-  foldersIn,
-  removeSetAsideSignIns,
-  type SetAsideTask,
-  setAsideTasks,
-} from "./setAsideTasks";
+import { foldersIn, removeLeftStores, type SetAsideTask, setAsideTasks } from "./setAsideTasks";
 
 /**
  * What the last pass read, under `moved-away/` beside the moves' folders and
@@ -47,10 +44,10 @@ import {
  */
 const READ_FILE = "outside-words.json";
 
-/** Read since: the Claude client's own files, and what panels saved, which a note kept before says nothing of. */
-const READ_SINCE = ["claude-client", "panels"];
+/** Read since: the Claude client's own files, what panels saved and the files they kept, which a note kept before says nothing of. */
+const READ_SINCE = ["claude-client", "panels", "panel-files"];
 
-/** A task folder or a first mate's record as a pass left it: its files' count, size and newest change, when the earliest words of each kind still in it were read, or a panel's entry that may hold them was written, and the Claude sessions it left to their own pass. */
+/** A task folder or a first mate's record as a pass left it: its files' count, size and newest change, when the earliest words of each kind still in it were read, or a panel's entry that may hold them was written or its file kept, and the Claude sessions it left to their own pass. */
 const folderReadSchema = z.object({
   files: z.number(),
   bytes: z.number(),
@@ -239,10 +236,16 @@ async function readFolder(
   const { dir, taskId } = folder;
   const database = taskId === undefined ? join(dir, DATABASE_FILE) : undefined;
   const panelReads = taskId === undefined ? await recordPanelReads(dir) : undefined;
+  const panelFiles = taskId === undefined ? await recordPanelFiles(dir) : undefined;
   const kept = taskId === undefined ? await recordFiles(dir) : await wordFiles(dir);
   // The log beside a database holds its newest rows until the database is next closed.
   const facts = async () =>
-    factsOf([...kept, ...(panelReads ? [panelReads] : []), ...(await standing(database))]);
+    factsOf([
+      ...kept,
+      ...(panelReads ? [panelReads] : []),
+      ...(panelFiles ? await panelKeptFilesUnder(panelFiles) : []),
+      ...(await standing(database)),
+    ]);
   const before = await facts();
   const until = new Map(due.kinds.map((kind) => [kind.label, kind.until]));
   if (
@@ -270,14 +273,19 @@ async function readFolder(
   const unread: string[] = [];
   const sessions = taskId === undefined ? recordSessions(dir) : sessionIdsIn(join(dir, "sessions"));
   let replaced = 0;
+  let entryDue: ReturnType<typeof setAsidePanelEntryDue> | undefined;
+  try {
+    if (panelReads)
+      entryDue = setAsidePanelEntryDue(await readFile(panelReads, "utf8"), noting.due);
+  } catch (error) {
+    unread.push(`${PANEL_READS_FILE}: ${said(error)}`);
+  }
+  try {
+    if (panelFiles && entryDue) await dropSetAsidePanelFiles(panelFiles, entryDue);
+  } catch (error) {
+    unread.push(`${basename(panelFiles ?? dir)}: ${said(error)}`);
+  }
   if (database && (await standing(database)).length > 0) {
-    let entryDue: ReturnType<typeof setAsidePanelEntryDue> | undefined;
-    try {
-      if (panelReads)
-        entryDue = setAsidePanelEntryDue(await readFile(panelReads, "utf8"), noting.due);
-    } catch (error) {
-      unread.push(`${PANEL_READS_FILE}: ${said(error)}`);
-    }
     try {
       const record = await keepingTimes(dir, () =>
         rewriteSetAsideRecord(database, noting, entryDue),
@@ -346,8 +354,8 @@ function cleansSetAside(workDir: string): boolean {
 
 /**
  * What is set aside on a computer that runs work, such as the one a first
- * mate left: the task folders' sign-ins go as its run starts, and their words from
- * outside when the home sends `inf:computer:set-aside-words`.
+ * mate left: the Antigravity program's folders go as its run starts, and the
+ * words from outside when the home sends `inf:computer:set-aside-words`.
  */
 export function setAsideWordsOnWork(
   workDir: string,
@@ -359,7 +367,7 @@ export function setAsideWordsOnWork(
     ...client,
     firstMateHere: () => !cleansSetAside(workDir),
   });
-  if (cleansSetAside(workDir)) void removeSetAsideSignIns(homeData);
+  if (cleansSetAside(workDir)) void removeLeftStores(homeData, log);
   return async (args) => {
     const [due] = setAsideWordsOrders[SET_ASIDE_WORDS_ORDER].request.parse(args);
     return { tasks: cleansSetAside(workDir) ? await words.delete(due) : [] };

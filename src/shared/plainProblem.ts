@@ -648,17 +648,26 @@ export function failureProblem(
   text: string,
   crewmate: boolean,
 ): string {
+  const line = failureProblemSaid(data, text, crewmate);
+  return typeof line === "string" ? line : englishOf(line);
+}
+
+/** `failureProblem` as a fact a reader words in its own language; a line no rule names stays as written. */
+export function failureProblemSaid(
+  data: Record<string, unknown> | null | undefined,
+  text: string,
+  crewmate: boolean,
+): string | SaidPart {
   const error = typeof data?.error === "string" ? data.error : text;
   const typed = typedFailureOf(data ?? {});
   const retry = failureRetryOf(data?.retry);
   if (retry) {
     const problem = withoutTryAgain(crewProblem(error, typed));
-    return englishOf(
-      saidPart(retry.stuck ? "feedProblemRetryStopped" : "feedProblemRetriedOnItsOwn", { problem }),
-    );
+    return saidPart(retry.stuck ? "feedProblemRetryStopped" : "feedProblemRetriedOnItsOwn", {
+      problem,
+    });
   }
-  const line = unretriedProblemSaid(error, typed, crewmate);
-  return typeof line === "string" ? line : englishOf(line);
+  return unretriedProblemSaid(error, typed, crewmate);
 }
 
 /**

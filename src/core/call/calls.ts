@@ -486,18 +486,18 @@ export class Calls {
         if (call.ended) return;
         this.turn(call, [{ at: this.clock(call), kind: "heard", text, item, interim: true }]);
       },
-      said: (text) => {
-        call.trace.words("said", text);
+      said: (piece, opens) => {
+        call.trace.words("said", piece);
         const arm = call.arm;
-        if (arm && arm.readBack === undefined && text.trim()) arm.readBack = ++call.tick;
+        if (arm && arm.readBack === undefined && piece.trim()) arm.readBack = ++call.tick;
         if (call.ended) return;
         const at = this.clock(call);
-        this.turn(call, call.replies.said(at, text));
+        this.turn(call, call.replies.said(at, piece, opens));
         call.listener.hear({
           kind: "words",
           callId: call.id,
           who: "first-mate",
-          text,
+          text: call.replies.words,
         });
       },
       speaking: (on) => {

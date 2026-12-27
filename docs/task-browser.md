@@ -1423,6 +1423,12 @@ The host makes each page (`src/main/host/taskBrowser.ts`, behind `HostTaskBrowse
 - A pointer move is answered as it comes, not on the page's next frame.
   Chromium keeps each move for that frame, and on Linux X11 and Windows it slows a window that is never shown to about one frame a second, so each move of a drag took a second there.
   `Overlay.enable`, sent to each page and each frame from another site as it is prepared (`prepareDocument`), has Chromium hand over every move at once; it draws nothing on the page.
+  Chromium drops a press that reaches a new document before its first frame, though it answers it, and a frame no longer comes between a move and the press after it.
+  So a new document's first click,
+  hover or drag waits for the page to draw, up to ten seconds, since a hidden window just made on Linux X11 draws nothing for several seconds,
+  and later ones go at once (`firstFrame`,
+  `src/main/host/pageProtocol.ts`);
+  a wait on every one would bring back the second-long waits of a page drawn once a second.
 - Its site data lives in a partition unique to that open, in memory only, cleared when it closes, its sign-ins with it, unless the task may use a signed-in site, when its pages open in the kept profile ("Signed-in sites"); its cookies are read and removed for the core alone (`HostBrowserCookies`), and so is its page's own storage (`HostPageStorage`).
 - It is sandboxed with context isolation and web security on, has no preload and so no app bridge, and refuses every permission and device permission but what the captain allowed once ("A site's asks"), and every new window but a second page the core lets in ("A second page"); a download goes only where the core says ("A download").
 - Navigation, redirects and frame navigation are checked against the same policy as requests; loopback is reached directly, and everything else through the browser's connection guard, its session's one proxy ("Where a page may go").
@@ -1504,7 +1510,13 @@ It uses its installed browser identity and does not suppress its automation indi
   so on both a picture comes from the page's picture stream instead and the window stays minimized (`streamCapture` in `src/main/host/pageProtocol.ts`);
   a Mac's Chrome answers its own screenshot.
   A picture of the visible page is one PNG frame of the stream, drawn after the page's last change, and a picture of an element is cut from one (`src/main/host/pngCrop.ts`).
-  A whole-page picture scrolls the page to its top, lays it out at the picture's size through the protocol for one frame, then puts the page back at its own size and scroll position; a page scrolled down sees a scroll to its top and back.
+  A whole-page picture scrolls the page to its top,
+  lays it out at the picture's size through the protocol,
+  waits for the page to draw at that size,
+  takes one frame,
+  then puts the page back at its own size and scroll position;
+  a page scrolled down sees a scroll to its top and back.
+  Without the wait, Chrome sometimes sends a first frame at the new size that holds only the old screen's drawing, white below it.
   Every frame belongs to the picture until its stream has stopped, and a watched page's stream starts again once the page is back at its own size, so the view never gets a picture's frame.
   A screenshot that the browser does not answer fails within a bound instead of holding the command queue.
   When an installed browser stops, its temporary download folder goes too.
@@ -1770,15 +1782,15 @@ in the machine's own Edge and in Chrome where it is installed,
 and each comes back at the page's size,
 the first showing the page's own colour.
 It first reads both browsers' program files once, since a hosted Windows machine reads them slowly the first time and a browser's first start there could pass the engine's 20 s bound.
-`pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine: the first PNG frame at the page's size is the picture, a watcher gets only JPEG frames at the page's own size, a whole page scrolls to its top before it takes its picture's size, and a size the core asked for meanwhile is kept; `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
-`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site,
-and of its worker,
-refused by the core,
-and websockets reaching only the port on this computer the browser opened,
-from a page there and from one off it.
-`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead,
-with stand-ins for a Chrome too old and one that does not start,
-and Chrome stopped after an open that failed.
+`pageProtocol.picture.test.ts` holds the picture stream's pictures against a stand-in engine:
+the first PNG frame at the page's size is the picture,
+a watcher gets only JPEG frames at the page's own size,
+a whole page scrolls to its top before it takes its picture's size and is a frame drawn at that size,
+never one still holding the old screen,
+and a size the core asked for meanwhile is kept;
+`pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
+`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.
+`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead, with stand-ins for a Chrome too old and one that does not start, and Chrome stopped after an open that failed.
 `pageFrameIds.test.ts` holds the frames a Chrome page owns for its downloads: every tree of up to three frames under the page, each in the page's process or its own, in every order Chrome tells of them, and each frame's removal.
 `chromeEngine.test.ts` holds the oldest version driven on each platform, where Chrome would keep a profile's cache outside it on a Mac, on Linux and on Windows, and the removal of those caches leaving the rest of the cache folder.
 `findChrome.test.ts`,

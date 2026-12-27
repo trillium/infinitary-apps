@@ -358,6 +358,11 @@ describe("ipc contract", () => {
       "inf:call:ask",
       "inf:call:share",
       "inf:call:shared",
+      // INF-17658's approved plan: a card's camera and microphone, opened by the window
+      // whose Allow was pressed (docs/live-prototype-security.md, "Camera and microphone").
+      "inf:capture:begin",
+      "inf:capture:camera",
+      "inf:capture:end",
       "inf:cards:open-saved-file",
       "inf:cards:open-task-folder",
       // A card's file saved into the Downloads of the computer whose window
@@ -529,6 +534,8 @@ describe("ipc contract", () => {
       "inf:composer:kept",
       "inf:window:state",
       "inf:window:presence",
+      // INF-17658's approved plan: a card's capture ended by the computer locking, sleeping or another window.
+      "inf:capture:ended",
       "inf:window:fence",
       // INF-10846's approved plan: the yes a work computer's own helper keeps, told to its window.
       "inf:local-yes:work",
@@ -716,6 +723,7 @@ describe("ipc contract", () => {
       "inf:devices:keep",
       "inf:devices:list",
       "inf:devices:mac-prompt",
+      "inf:devices:mac-questions",
       "inf:devices:nearby",
       "inf:devices:own-name",
       "inf:devices:phone-tailscale",
@@ -724,6 +732,7 @@ describe("ipc contract", () => {
       "inf:devices:rename",
       "inf:devices:restart",
       "inf:devices:runs-on",
+      "inf:devices:screen-address",
       "inf:devices:set-ability",
       "inf:devices:set-hours",
       "inf:devices:set-scheduler",
@@ -806,6 +815,7 @@ describe("ipc contract", () => {
       "inf:knowledge:uses",
       "inf:live-voice:key:remove",
       "inf:live-voice:key:set",
+      "inf:live-voice:sample",
       "inf:log-links:change",
       "inf:log-links:list",
       "inf:models:available",
@@ -938,6 +948,7 @@ describe("ipc contract", () => {
       "inf:settings:runbooks:get",
       "inf:settings:runbooks:remove",
       "inf:settings:runbooks:set",
+      "inf:settings:share",
       "inf:settings:sharing:ask",
       "inf:settings:sharing:get",
       "inf:settings:sharing:phone",

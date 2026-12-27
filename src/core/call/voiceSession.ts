@@ -36,8 +36,12 @@ export type VoiceEvents = {
    * correct. Only a realtime voice whose setup asks for them sends these.
    */
   hearing?(text: string, item: string): void;
-  /** Words the voice said. */
-  said(text: string): void;
+  /**
+   * Words the voice said. `opens` marks the first words of a new response:
+   * providers write those with no space before them, even when they follow
+   * the last response's sentence in the same reply.
+   */
+  said(text: string, opens?: true): void;
   /**
    * The voice asked for work: one request, in the captain's words.
    * `finishesLast` says it is the voice's last request with the captain's
@@ -138,6 +142,12 @@ export function providerError(value: unknown): ProviderError {
     if (typeof text === "string" && text) kept[field] = text;
   }
   return kept;
+}
+
+/** How a realtime reply says it ended: completed, or cancelled, failed or incomplete. */
+function replyStatus(response: unknown): { status?: string } {
+  const status = (response as { status?: unknown } | null | undefined)?.status;
+  return typeof status === "string" ? { status } : {};
 }
 
 /** One side's words on the call, as a new session is told them. */
@@ -299,7 +309,7 @@ export function toolCalled(
 /** What a session opens with: the instructions and tools, or `marking` alone. */
 export type VoiceSetup = {
   instructions: string;
-  /** Work first; a call whose window runs no move offers work alone. */
+  /** Work first; a call whose window runs no move offers work alone, and a sample offers none. */
   tools: readonly VoiceTool[];
   /** The instructions for a voice that calls no tool and marks when it needs work instead, as GPT-Live does. */
   marking: string;
@@ -604,6 +614,7 @@ export async function openRealtimeVoice(input: {
     throw error;
   });
   let responding = false;
+  let newResponse = false;
   let lastAudio = 0;
   let wantResponse = false;
   const queued: string[] = [];
@@ -648,10 +659,12 @@ export async function openRealtimeVoice(input: {
           ? { audioEndMs: count(message.audio_end_ms) }
           : {}),
         ...(message.type === "error" ? { error: providerError(message.error) } : {}),
+        ...(message.type === "response.done" ? replyStatus(message.response) : {}),
       });
     switch (message.type) {
       case "response.created":
         responding = true;
+        newResponse = true;
         break;
       case "response.output_audio.delta":
       case "response.audio.delta":
@@ -661,7 +674,10 @@ export async function openRealtimeVoice(input: {
         }
         break;
       case "response.output_audio_transcript.delta":
-        if (typeof message.delta === "string" && message.delta) input.events.said(message.delta);
+        if (typeof message.delta !== "string" || !message.delta) break;
+        if (newResponse) input.events.said(message.delta, true);
+        else input.events.said(message.delta);
+        newResponse = false;
         break;
       case "conversation.item.input_audio_transcription.delta":
       case "conversation.item.input_audio_transcription.updated": {
@@ -922,16 +938,20 @@ export async function openGeminiVoice(input: {
                 }
               : {}),
             systemInstruction: { parts: [{ text: instructions }] },
-            tools: [
-              {
-                functionDeclarations: input.setup.tools.map((tool) => ({
-                  name: tool.name,
-                  description: tool.geminiDescription ?? tool.description,
-                  parameters: toolParameters(tool, true),
-                  behavior: "NON_BLOCKING",
-                })),
-              },
-            ],
+            ...(input.setup.tools.length
+              ? {
+                  tools: [
+                    {
+                      functionDeclarations: input.setup.tools.map((tool) => ({
+                        name: tool.name,
+                        description: tool.geminiDescription ?? tool.description,
+                        parameters: toolParameters(tool, true),
+                        behavior: "NON_BLOCKING",
+                      })),
+                    },
+                  ],
+                }
+              : {}),
             inputAudioTranscription: {},
             outputAudioTranscription: {},
             // Google ends an audio session without compression at 15 minutes;
@@ -960,6 +980,7 @@ export async function openGeminiVoice(input: {
   // voice may send no voice activity, as Gemini 2.5 did, and only write the
   // words out before their call.
   const sinceHeard = new Map<string, { id: string; aloud: boolean }>();
+  let newResponse = false;
   const spokenResults = new Set<string>();
   const heardAgain = () => {
     sinceHeard.clear();
@@ -1008,8 +1029,13 @@ export async function openGeminiVoice(input: {
         input.events.heard(heard);
       }
       const said = (content.outputTranscription as { text?: unknown } | undefined)?.text;
-      if (typeof said === "string" && said) input.events.said(said);
+      if (typeof said === "string" && said) {
+        if (newResponse) input.events.said(said, true);
+        else input.events.said(said);
+        newResponse = false;
+      }
       if (content.interrupted) input.events.cut();
+      if (content.interrupted || content.turnComplete) newResponse = true;
     }
     const calls = (message.toolCall as { functionCalls?: unknown[] } | undefined)?.functionCalls;
     for (const call of calls ?? []) {

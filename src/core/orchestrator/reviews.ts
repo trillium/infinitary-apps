@@ -899,7 +899,7 @@ export class Reviews {
       return;
     }
     const builderTask = { id: builder.id, title: builder.title };
-    const unstated = (words = excerpt) =>
+    const unstated = (words = excerpt, afterVerdict = false) =>
       this.host.notifyOp(
         {
           facts: {
@@ -908,6 +908,7 @@ export class Reviews {
             builder: builderTask,
             crewmate: task.crewmate,
             excerpt: words,
+            ...(afterVerdict ? { afterVerdict: true } : {}),
           },
         },
         "crewmate-report",
@@ -942,7 +943,11 @@ export class Reviews {
           "crewmate-report",
           builder.id,
         );
-      else if (!this.reviewCardOpen(task.id) || !this.assignedAsRead(review, builder)) unstated();
+      else {
+        const asRead = this.assignedAsRead(review, builder);
+        if (!this.reviewCardOpen(task.id) || !asRead)
+          unstated(excerpt, asRead && this.keptVerdict(review, builder) !== undefined);
+      }
       return;
     }
     // A verdict belongs to the commit assigned before this turn, not a
@@ -1192,14 +1197,19 @@ export class Reviews {
     );
   }
 
+  /** This review's newest verdict as its builder's record keeps it, if it gave one. */
+  private keptVerdict(review: TaskRecord, builder: TaskRecord) {
+    return builder.delivery?.liveValidation?.reviews.findLast(
+      (entry) => entry.reviewer === review.id,
+    );
+  }
+
   /**
    * The head, evidence revision and state revision this review's last verdict
    * read, from its own kept entry; before its first verdict, its assignment.
    */
   private lastRead(review: TaskRecord, builder: TaskRecord) {
-    const kept = builder.delivery?.liveValidation?.reviews.findLast(
-      (entry) => entry.reviewer === review.id,
-    );
+    const kept = this.keptVerdict(review, builder);
     const assigned = review.delivery?.validationAssignment;
     return {
       head: kept ? kept.head : review.delivery?.headSha,

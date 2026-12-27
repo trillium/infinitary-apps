@@ -27,7 +27,7 @@ import { sha256OfFile } from "../tasks/handoverFiles";
 import { TaskService } from "../tasks/taskService";
 import { ArtifactFolderError, writeArtifact } from "../workspace/artifacts";
 import type { RepoRegistry } from "../workspace/repoRegistry";
-import { publicationRepo } from "./publicationRepo";
+import { publicationPlace, publicationRepo } from "./publicationRepo";
 import {
   failedRunJobs,
   RUN_WATCH_LIMIT,
@@ -38,6 +38,7 @@ import {
   runFinished,
   watchReadingOf,
 } from "./runWatch";
+import type { WatchedPlace } from "./watchRound";
 
 /**
  * Writes an artifact, or a selection of its files (`part`), into the
@@ -235,6 +236,16 @@ export class WorkflowEvidenceService {
   /** The newer run that took a cancelled run's place, through the same project and sign-in. */
   async newerRun(taskId: string, runId: number): Promise<WorkflowRun | undefined> {
     return this.context(taskId).workflows.newerRun(runId);
+  }
+
+  /** Where the task's runs are read (`WatchRound`); undefined when `readWatched` would refuse it. */
+  runPlace(taskId: string): WatchedPlace | undefined {
+    try {
+      const { forge, project, fork } = this.context(taskId);
+      return { forge, project, ...(fork ? { fork } : {}) };
+    } catch {
+      return undefined;
+    }
   }
 
   /** An accepted start has an exact run number; arm before the host queues its new attempt. */
@@ -525,6 +536,9 @@ export class WorkflowEvidenceService {
       forkSource,
       cwd: task.worktreeDir,
       deviceId,
+      forge,
+      project: publicationPlace(task, repo),
+      fork: forkSource ? fork?.origin : undefined,
     };
   }
 

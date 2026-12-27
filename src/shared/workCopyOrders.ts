@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { changeFileStatSchema } from "./changeFileStat";
+import { saidPartSchema } from "./i18n/said";
 import {
   PROJECT_FILE_CHANGES_KEPT,
   PROJECT_FILE_SETTING_KEYS,
@@ -13,6 +14,7 @@ import {
   checkedOutSchema,
   dispatchBaseSchema,
   keptWorkSchema,
+  ownEarlierAtSchema,
   readableRefSchema,
   sinceReadSchema,
   unpushedSchema,
@@ -242,6 +244,13 @@ export const workingCopyOrders = {
           .array(z.object({ version: commitSchema, merge: commitSchema }))
           .max(COMMITS_UNDER_READ)
           .optional(),
+        /**
+         * Each of `batchBases` that carried earlier versions of the change
+         * which did not merge there: the line count takes their files out of
+         * that version before counting from it, so they count as the change's
+         * own (`own-earlier-line-count.md`). An older computer never receives it.
+         */
+        ownEarlier: z.array(ownEarlierAtSchema).max(COMMITS_UNDER_READ).optional(),
         fileStats: z.literal(true).optional(),
       }),
     ]),
@@ -604,6 +613,8 @@ export const workingCopyOrders = {
         outcome: z.literal("refused"),
         kind: z.enum(LANDING_REFUSED_THERE),
         text: z.string().min(1).max(2000),
+        /** The fact `text` was worded from, for the home's windows; absent for a raw error's words. */
+        said: saidPartSchema.optional(),
       }),
       z.object({ outcome: z.literal("unread"), branch: taskBranchSchema, tip: commitSchema }),
     ]),

@@ -115,6 +115,7 @@ Each catalog line has a panel value or a ground from a closed set for having non
 It re-reads when the preferences are pushed or a catalog change leaves its `personalized` line.
 
 `computers.resources` reads current CPU,
+graphics,
 memory and disk space observations for the home and each paired work computer,
 including receiver-owned age or an explicit unavailable reason (`PanelComputerResources`,
 `docs/helper.md`,
@@ -124,6 +125,7 @@ All subscribing screens and panels use the same core source and cache, not one s
 A fresh reading gives a panel installed memory, the one memory-used figure, pressure on a Mac and an optional `disks` list with names and free and total bytes.
 Show the figure as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown, never zero and never a panel's own math.
+Its observation carries `graphics.busyFraction`, the share of the graphics chip in use, only from a Mac with an Apple chip; absent is unknown, never zero.
 Render unknown as unavailable, never zero usage or spare capacity.
 Each computer also carries `load`, its line of declared heavy runs (`PanelComputerLoad`, `src/shared/panelLoad.ts`, `docs/heavy-runs.md`): per run its task id, state, runs ahead (`ahead`), priority (absent means normal), declared demand, reason for waiting (`disk` when the line holds it for disk space), time waited (`ageMs`) and time running (`runningMs`).
 Run ids, process facts, launch commands and paths stay out.
@@ -270,7 +272,13 @@ The workspace's git writes - the seed's heal, a reconcile's stamps, a turn's com
 Once the commit lands, the report routes like any other report (`sortReport`, `docs/report-sort.md`); the host holds no close of its own and no exception for a personal task.
 Before that report the crewmate shows what it built on a note marked answering, with no actions, which answers the captain's message (`docs/task-capture.md`, "How a message ends").
 A note is not a decision, so the report wakes the first mate, which closes the verified build with `settle_task` done, why `finished` (`DoneClose`, the one close as done): the task closes `done`/`finished`, and the feed line is `built in place - <title>` (`taskFeed.ts`, keyed on `delivery.mode === "in-place"` - the task delivery's own mode, `taskDeliveryModeSchema`).
-A panel the captain's words asked for about one project or several shows only in those: the `personal-panel` skill has the crewmate name the panel's id, the projects and those words in its report's `needs_firstmate` once it placed the panel, and say on its note where the panel shows and that Projects on its row in Settings → Panels changes it; the first mate sets them with the `app_change` `panel` action's `projects` before it closes the build, and never takes projects from what a panel shows (`docs/project-focus.md`, "Panels and the focus").
+A panel the captain's words asked for about one project or several shows only in those:
+the `personal-panel` skill has the crewmate name the panel's id,
+the projects and those words in its report's `needs_firstmate` once it placed the panel,
+and say on its note where the panel shows and that Projects in its row's ⋯ menu in Settings → Panels changes it;
+the first mate sets them with the `app_change` `panel` action's `projects` before it closes the build,
+and never takes projects from what a panel shows (`docs/project-focus.md`,
+"Panels and the focus").
 The note stays on the captain's screen after the task closes; reading it acknowledges the already-completed build's message without ending work (`docs/card-authoring.md`, "Work that closed without the captain's click").
 A commit that fails closes nothing (`commitFailed`,
 `src/core/orchestrator/personalCommit.ts`):
@@ -287,16 +295,20 @@ Every other settle mode is refused on a personal task with the reason, and a cre
 **Fix forward, remove.**
 The first mate's context block lists "your surfaces" in the saved layout's order (id, title, rail, position, its place in its slot, and the window's own word on its state - drawn, collapsed, folded for room, in its rail's More row, loading, stopped, off, hidden or refused, with the reason, or "no word from the window"); a follow-up resolves to the surface's id, rides a second `personal_ui` spawn naming it, and produces a second commit on the same directory.
 "Remove it" is Tier A: Step 1's `personalize` tool (`src/core/pi/personalizeTool.ts`, action `remove`) has the host delete the directory and commit the removal (`PersonalExtensions.remove`), one feed line and no card.
-The captain removes a panel by hand too: its Remove button or ⌫ on its row in Settings → Panels, a drop on the remove zone above the message box while it is held, or ⌫ on its chevron on the rails, each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`, "Removing a panel", and `components/core/PanelsSettings.prompt.md`, "Removing a row").
-Every door runs the one removal,
-`removePanel` (`src/core/personal/panelRemoval.ts`),
-over `inf:plugins:remove` for the window:
-a panel of the captain's own leaves the workspace in one commit,
-an added one goes through its installer with its data,
-its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own,
-`docs/live-prototype-security.md` "Sound"),
-and the feed says which.
+The captain removes a panel by hand too:
+Remove in its row's ⋯ menu or ⌫ on its row in Settings → Panels,
+a drop on the remove zone above the message box while it is held,
+or ⌫ on its chevron on the rails,
+each after a question whose Cancel has focus (design skill `components/panel/Panel.prompt.md`,
+"Removing a panel",
+and `components/core/PanelsSettings.prompt.md`,
+"Removing a row").
+Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own, `docs/live-prototype-security.md` "Sound"), and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
+
+**Share.**
+A panel of the captain's own also offers Share in its row's ⋯ menu in Settings → Panels, or S on the focused row, which starts the task that gets it ready for anyone to add (`docs/listing-share.md`).
+
 A panel is not removed while a live turn is building it (`PersonalExtensions.buildingTask`): it has changes no turn committed yet and a live task's turn is underway, whose commit would take them; the answer names that task, and the window names it by its key.
 A task idle between turns, waiting on the captain, or done holds nothing, since every turn ends in a commit, so its panel removes at once; an edit no turn committed goes with the panel.
 `personalExtensions.test.ts` checks that rule over the building task's states, a second live task and uncommitted changes; `panelRemoveFlow.test.ts` checks every input sequence of up to six that a panel goes only after Remove in its question; `tests/e2e/panels-remove.spec.ts` walks the zone, the chevron and the row.
@@ -373,6 +385,8 @@ The process imports the module, keeps its module state between calls, answers ac
 `context.db` is the same slice as before, through the store's one writer (`PersonalStore`), but each call is a message the core answers, so it returns a promise (`ServerStore`, `src/shared/personal/contracts.ts`).
 One ask is in flight per process: the next waits in the panel's process until the core acknowledged the last, so a panel that fires a thousand writes queues them in its own memory, never in the app's.
 Its integration calls (`context.integrations`) wait the same way in a lane of their own, so a slow call to a place never holds a store write behind it; the core answers them through `IntegrationsService.forPanel`, and hands the events the manifest names to `context.integrations.on` as they arrive (`docs/integrations.md`, "How a panel reaches them").
+A background task starts as its module loads, before the core records the panel.
+An integration call or query that arrives during that load waits for it to end and is answered for that panel (`SliceLoads`).
 Every message is JSON and at most `PANEL_MESSAGE_MAX_BYTES` (`src/core/panels/panelProtocol.ts`), refused in words past it.
 A runtime that was stopped or replaced is answered nothing, so a late write never lands; a write the core acknowledged stays, whatever happens to the process after.
 A `server.ts` runs only when its manifest says `"api": 2`.
@@ -413,6 +427,15 @@ The viewer has Save, which copies the file into Downloads (`inf:plugins:save-kep
 
 **Letting go.**
 A panel's copies go when the captain removes it, with the Settings purge, and when a draft ends.
+Copies that refuse removal in a purge leave the other panels' to go, and the purge answers that refusal at its end.
+Once a panel has read words of a kind the app keeps only for a while,
+such as Google's 30 days,
+each file it kept goes that long after it was last kept,
+and every one goes with the captain's delete of those words,
+as its store's keys do (`docs/integrations.md`,
+"How a panel reaches them").
+When each file was last kept stands in `kept-at.json` beside the index, because a move gives the copies new times on disk (`docs/saved-data/kept-file-times.md`).
+A delete made while a file is still being copied takes that file too: a keep takes its time and its place in the panel's writes before it looks at the file.
 
 ## A paused panel
 

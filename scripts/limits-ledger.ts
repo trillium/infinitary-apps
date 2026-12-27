@@ -32,6 +32,13 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "a folder still being read is left out and named in the answer, which says macOS is most likely asking on that Mac's screen; someone answers there, on Screen Sharing or with Full Disk Access, and the first mate asks again",
     ),
   },
+  // Windows' process service can hang, and a run that let the work folder go
+  // waits for it (docs/helper/a-start-windows-holds-back.md).
+  "src/core/helper/windowsCopy.ts": {
+    OUTSIDE_TASK_LIMIT_MS: outside(
+      "the launcher is ended and the caller goes on: a run that ends does end, and the task's repeat starts the work within a minute; a start Windows holds back reads held, with Try again",
+    ),
+  },
   // A voice pass on a graphics card takes seconds; one on Microsoft's software
   // adapter outlasted 20 minutes, and one that never ended held every later
   // request behind it (#1517, #1686).
@@ -74,6 +81,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     SEARCH_LINE_MAX_CHARS: physical(
       "a matching line shows its first 200 characters; the first mate reads the file for the whole line",
+    ),
+  },
+  // Each picture and sound block crosses into a card's own process as it is
+  // taken (docs/live-prototype-security.md, "Camera and microphone").
+  "src/shared/plugins/capture.ts": {
+    CAPTURE_MAX: physical(
+      "a card asking for a larger or faster picture as its ideal gets 1280 by 720 at 30 a second, and one that says exact or min gets the web's OverconstrainedError; the card asks for less",
+    ),
+    ID_MAX: physical(
+      "a longer id, name or value in a card's ask is refused as the web's TypeError; every id the app gives a card is shorter",
     ),
   },
   "src/core/hooks/hookRunner.ts": {
@@ -432,6 +449,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "Automic Vault holds at most 1 MiB per secret; a larger value arrives unticked as too large and stays where it is",
     ),
   },
+  "src/core/secrets/keyPlaces.ts": {
+    SETTING_MAX: physical(
+      "a longer name, field or setting is refused as not valid; no service's address or client ID comes near it",
+    ),
+  },
   "src/core/secrets/bringJson.ts": {
     JSON_DEPTH_MAX: physical("invalid source; ask the tool for a flat object with the names to keep"),
   },
@@ -720,6 +742,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     DISCORD_MESSAGE_MAX: outside("the crew splits longer words into several messages"),
     DISCORD_READ_MAX: outside("the crew reads further with before, after or around"),
   },
+  "src/core/integrations/providers/mcp/ownAppPlace.ts": {
+    CLIENT_ID_MAX: physical("the saved sign-in holds no longer client ID; the refusal asks for the app's own"),
+  },
   "src/core/integrations/providers/mcp/store.ts": {
     SCOPE_MAX: outside(
       "an older build rejects a sign-ins file holding a longer scope; a longer granted scope is left out of the saved record, and the sign-in is kept and works",
@@ -922,6 +947,26 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     ),
     PROGRAM_NAME_MAX: physical(
       "a program's file name past 200 characters is cut on the task's line; the program is stopped the same way",
+    ),
+  },
+  // A program held behind another's question is told by its stack alone (docs/macos-privacy.md).
+  "src/core/privacy/heldInOpen.ts": {
+    LOOKS_MIN: physical(
+      "a stack read with under 10 looks says nothing, so a program not told yet stays untold and a told wait is looked at again",
+    ),
+    READ_LIMIT_MS: physical(
+      "a stack read past a minute is given up and says nothing: a program not told yet stays untold and a told wait is looked at again",
+    ),
+  },
+  "src/core/privacy/questionWatch.ts": {
+    PRIVACY_WAITS_MAX: physical(
+      "one reading carries 50 waits, those macOS still holds first; an ended one left out closes its line as no longer heard",
+    ),
+    PROGRAM_NAME_MAX: physical(
+      "a program's file name past 200 characters is cut on the task's line; the program is held and stopped the same way",
+    ),
+    STILL_HELD_CHECK_MAX_MS: physical(
+      "looks at a program held behind a question grow no further apart than two minutes, so its line closes within about that of its going on",
     ),
   },
   "src/core/program/programRunner.ts": {
@@ -1309,6 +1354,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     GITHUB_ISSUE_TITLE_MAX: outside("GitHub's issue title limit; refused in words: shorten the title"),
     GITHUB_ISSUE_BODY_MAX: outside(
       "GitHub's issue body limit; the earliest steps go first, then refused in words: shorten it",
+    ),
+  },
+  "src/core/listings/shareGitHub.ts": {
+    PAGES_MAX: physical(
+      "GitHub holds at most 2,500 comments on a pull request, and the only other list read is one listing branch's own pull requests; a list past 5,000 entries is read no further",
     ),
   },
   "src/shared/crewTranscript.ts": {

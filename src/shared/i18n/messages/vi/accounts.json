@@ -429,6 +429,8 @@
   "accountsInstallFailed": "Infinitary không thể xác nhận việc cài đặt. Hãy thử lại.",
   "accountsInstalling": "Đang cài đặt…",
   "accountsLocalNetworkOn": "{computer} cần quyền truy cập mạng cục bộ. Hãy cho phép Infinitary trong Cài đặt hệ thống › Quyền riêng tư & Bảo mật › Mạng cục bộ.",
+  "accountsMacAsks": "macOS trên {computer} hỏi Infinitary có được đọc {place} cho {program} không.",
+  "accountsMacAsksAny": "macOS trên {computer} xin một quyền cho {program}.",
   "accountsMacPromptFailed": "Kiểm tra yêu cầu trên {computer} rồi thử lại.",
   "accountsOpenCodeFreeLimit": "Hạn mức miễn phí của OpenCode cho {model} đã hết cho đến khi được đặt lại.",
   "accountsOpenCodeHelperSession": "OpenCode đã bắt đầu một phiên phụ có mô hình mà Infinitary không thể kiểm tra, nên lượt đã dừng.",

@@ -123,7 +123,10 @@ export type TaskMovesHost = {
   broadcastCrewCounts(): void;
   /** The record's Switch now: the Crewmate tab's Stop, keeping a kept merge approval. */
   stopForSwitch(taskId: string): Promise<{ ok: boolean; text?: string }>;
-  /** Hand a reopened crewmate what waits on its lane, or else a turn that carries on its work. */
+  /**
+   * Hand a reopened crewmate what waits on its lane, or else a turn that carries on its work.
+   * A held lane (a cost limit, an update, a computer out of reach) takes no new turn.
+   */
   carryOn(task: TaskRuntime): void;
   /** Wakes the first mate with a typed fact about the task (`FirstmateHooks.notifyOp`). */
   tellFirstmate(taskId: string, wake: TypedWake): void;
@@ -540,8 +543,7 @@ export class TaskMoves {
           const now = this.options.tasks.get(taskId)?.shape?.model_switch;
           if (now?.at === waitingAt) this.options.tasks.placement.setModelSwitch(taskId, null);
           const resumed = this.host.runtime(taskId);
-          if (carries && resumed && !this.host.laneHeld(taskId)) this.host.carryOn(resumed);
-          else if (carries && resumed && deliver) this.host.deliverPendingToTask(resumed);
+          if (carries && resumed) this.host.carryOn(resumed);
           return;
         }
       }
@@ -1026,8 +1028,7 @@ export class TaskMoves {
       this.host.clearSignInCard(taskId);
       this.options.inbox.movedProvider(taskId, { keepCrashHold: ask.keepCrashHold === true });
       const resumed = await this.host.resumeTask(taskId, "switch-reopen", prepared);
-      // A held lane (a cost limit, an update, a computer out of reach) takes no new turn.
-      if (this.carrying.has(taskId) && !this.host.laneHeld(taskId)) this.host.carryOn(resumed);
+      if (this.carrying.has(taskId)) this.host.carryOn(resumed);
       else if (deliver) this.host.deliverPendingToTask(resumed);
     } catch (caught) {
       // Its computer must be updated before it reopens: the task waits for

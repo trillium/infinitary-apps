@@ -170,7 +170,9 @@ export const PUBLISHED_HOME_PATHS = {
   ],
   short: [new RegExp(`(?<![${LETTER}_.@}$~/-])~/${SEGMENT}`, "gu")],
 } as const;
-const EMAIL = new RegExp(String.raw`[${LETTER}._%+-]+@[${LETTER}.-]+\.\p{L}{2,}`, "gu");
+/** The characters of an email's name, before its @. */
+const EMAIL_NAME = `[${LETTER}._%+-]`;
+const EMAIL = String.raw`${EMAIL_NAME}+@[${LETTER}.-]+\.\p{L}{2,}`;
 // An octet may carry leading zeros (`192.168.01.20`), as people and some tools write it.
 const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
 // An IPv6 address stands apart from words: no letter, digit or underscore touches it, so code such as `std::fs` or a
@@ -178,23 +180,21 @@ const OCTET = String.raw`(?:25[0-5]|2[0-4]\d|[01]?\d?\d)`;
 const V6_BEFORE = String.raw`(?:(?<![\p{L}\p{N}_:])|(?<=[\p{L}\p{N}_]:)|${AFTER_CODE})`;
 // A colon may end the sentence's clause after one ("answered on fe80::1: done"), never continue its groups.
 const V6_AFTER = String.raw`(?![\p{L}\p{N}_]|:[\p{L}\p{N}_:])`;
-/** Network addresses written as numbers: IPv4 and IPv6. */
-const NUMBERED_ADDRESSES = [
+/** IPv6 groups on either side of the `::` that leaves an address's zeros out. */
+const V6_GROUPS = "[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*";
+const V6_SHORT = `${V6_BEFORE}${V6_GROUPS}::(?:${V6_GROUPS})?${V6_AFTER}`;
+/** Network addresses written as numbers: IPv4, IPv6 with all eight groups and IPv6 written short. */
+const WHOLE_ADDRESSES = [
   new RegExp(String.raw`(?<![\d.])${OCTET}(?:\.${OCTET}){3}(?![\d.]*\d)`, "gu"),
   new RegExp(`${V6_BEFORE}(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}${V6_AFTER}`, "gu"),
-  new RegExp(
-    `${V6_BEFORE}[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*::(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4})*)?${V6_AFTER}`,
-    "gu",
-  ),
 ];
+const NUMBERED_ADDRESSES = [...WHOLE_ADDRESSES, new RegExp(V6_SHORT, "gu")];
 /**
  * A computer's name on the local network, such as `studio-mac.local`: an address by name, a computer name on screen.
  * It may hold an underscore, as some computers' names and a key's form (`ghp_…`) do.
  */
-const LOCAL_NAMES = new RegExp(
-  String.raw`\b[${LETTER}_-]+(?:\.[${LETTER}_-]+)*\.(?:local|lan|internal|home\.arpa)\b`,
-  "gu",
-);
+const LOCAL_LABELS = String.raw`[${LETTER}_-]+(?:\.[${LETTER}_-]+)*`;
+const LOCAL_NAMES = String.raw`\b${LOCAL_LABELS}\.(?:local|lan|internal|home\.arpa)\b`;
 // The name ends where no letter, hyphen or further label follows; a sentence's period may.
 const LOCAL_SUFFIX = String.raw`\.(?:local|lan|internal|home\.arpa)(?![${LETTER}-]|\.[${LETTER}])`;
 /**
@@ -242,6 +242,65 @@ function findAll<K extends string>(text: string, kind: K, patterns: readonly Reg
     })),
   );
 }
+
+/**
+ * A pattern read the way `findAll` reads one, from each place in turn, that reads a whole run of characters, such as
+ * an email's name up to its @: from `starts`, the places where `pattern` may begin, it reads as far as `reach` goes.
+ * Where it finds nothing it finds nothing from any later place `reach` covers, since that place reads part of the
+ * same run, so the search goes on after the run. The finds are `findAll`'s; read from every place, a run of n
+ * characters with no match, such as a long word of encoded text, takes time that grows with n squared.
+ */
+export type RunPattern = { pattern: RegExp; starts: RegExp; reach: RegExp };
+
+const runPattern = (pattern: string, starts: string, reach: string): RunPattern => ({
+  pattern: new RegExp(pattern, "uy"),
+  starts: new RegExp(starts, "gu"),
+  reach: new RegExp(reach, "uy"),
+});
+
+export function findRuns<K extends string>(
+  text: string,
+  kind: K,
+  { pattern, starts, reach }: RunPattern,
+): Find<K>[] {
+  const finds: Find<K>[] = [];
+  let next = 0;
+  while (next <= text.length) {
+    starts.lastIndex = next;
+    const start = starts.exec(text)?.index;
+    if (start === undefined) break;
+    pattern.lastIndex = start;
+    const match = pattern.exec(text);
+    if (match) {
+      finds.push({ kind, start, end: start + match[0].length });
+      next = start + match[0].length;
+    } else {
+      reach.lastIndex = start;
+      next = start + Math.max(1, reach.exec(text)?.[0].length ?? 0);
+    }
+  }
+  return finds;
+}
+
+const EMAIL_RUNS = /* @__PURE__ */ runPattern(EMAIL, `(?=${EMAIL_NAME})`, `${EMAIL_NAME}+`);
+/** A local network name's start is a word's edge in its run of labels, so the search reads from each one. */
+const LOCAL_NAME_RUNS = /* @__PURE__ */ runPattern(
+  LOCAL_NAMES,
+  String.raw`\b(?=[${LETTER}_-])`,
+  LOCAL_LABELS,
+);
+/** An IPv6 address may begin after a colon that follows a word (`addr:fe80::1`), so after each of its groups too. */
+const V6_SHORT_RUNS = /* @__PURE__ */ runPattern(
+  V6_SHORT,
+  `${V6_BEFORE}(?=[0-9A-Fa-f])`,
+  V6_GROUPS,
+);
+/** The patterns the finder reads run by run. */
+export const RUN_PATTERNS = {
+  email: EMAIL_RUNS,
+  localName: LOCAL_NAME_RUNS,
+  shortIpv6: V6_SHORT_RUNS,
+};
 
 const TERMINAL_CODES = /* @__PURE__ */ new RegExp(TERMINAL_CODE, "g");
 /**
@@ -362,7 +421,7 @@ export class PrivateDetailFinder {
   find(text: string): FoundDetail[] {
     const keysAndEmails = joinOverlaps([
       ...findAll<"key" | "email">(text, "key", Object.values(KEY_FORMATS)),
-      ...findAll<"key" | "email">(text, "email", [EMAIL]),
+      ...findRuns<"key" | "email">(text, "email", EMAIL_RUNS),
     ]).map(({ start, end, finds }): Find<PrivateDetailKind> => {
       const kind = finds.some((find) => find.kind === "key") ? "key" : "email";
       return { kind, start, end };
@@ -370,7 +429,9 @@ export class PrivateDetailFinder {
     return joinOverlaps<PrivateDetailKind>([
       ...keysAndEmails,
       ...findPaths(text),
-      ...findAll<PrivateDetailKind>(text, "address", [...NUMBERED_ADDRESSES, LOCAL_NAMES]),
+      ...findAll<PrivateDetailKind>(text, "address", WHOLE_ADDRESSES),
+      ...findRuns<PrivateDetailKind>(text, "address", V6_SHORT_RUNS),
+      ...findRuns<PrivateDetailKind>(text, "address", LOCAL_NAME_RUNS),
       ...(this.computers
         ? findAll<PrivateDetailKind>(plainQuotes(text), "computer", [this.computers])
         : []),

@@ -30,7 +30,7 @@ import {
   STEP_MODULES,
   sectionsForLines,
 } from "../scripts/intake-replay-map";
-import { caseById } from "./helpers/intakeReplayCase";
+import { call, caseById, type Host, printed, seat } from "./helpers/intakeReplayCase";
 import { scratchDir } from "./helpers/scratchDirs";
 
 vi.setConfig({ testTimeout: 15_000 });
@@ -79,7 +79,7 @@ describe("outside intake section-to-step replay map (INF-9438 part 1)", () => {
     expect(plan.sections).toEqual(["The thank-you send task"]);
     expect(plan.unmappedSections).toEqual([]);
     expect(plan.steps).toEqual(["send", "thankyou"]);
-    expect(plan.cases).toHaveLength(11);
+    expect(plan.cases).toHaveLength(12);
     expect(plan.cases).toContain("inc-07-thankyou-unreleased-repro-version");
     expect(plan.cases).toContain("inc-06-send-fix-already-shipped");
   });
@@ -183,19 +183,20 @@ describe("outside intake section map names GitHub's replay", () => {
 });
 
 describe("outside intake replay set structure (INF-9411 section C, INF-9665 and the batched round)", () => {
-  it("covers all 29 replayable incidents (1..31 except 15 and 19) the batched round's four cases, INF-17646's five and INF-15909's one", () => {
+  it("covers all 29 replayable incidents (1..31 except 15 and 19) the batched round's four cases, INF-17646's five, INF-15909's one and INF-18519's four", () => {
     expect(wakeCases).toHaveLength(8);
     expect(listCases).toHaveLength(3);
     expect(readerCases).toHaveLength(1);
-    expect(proposerCases).toHaveLength(13);
-    expect(picksCases).toHaveLength(3);
-    expect(sendTaskCases).toHaveLength(10);
+    expect(proposerCases).toHaveLength(15);
+    expect(picksCases).toHaveLength(4);
+    expect(sendTaskCases).toHaveLength(11);
     expect(thankYouCases).toHaveLength(1);
-    expect(ALL_REPLAY_CASES).toHaveLength(39);
+    expect(ALL_REPLAY_CASES).toHaveLength(43);
 
     // The batched round's own cases (a batch read, an asks follow-up, the picks card's places
     // and a large wave) replay no incident, nor do those on which bugs the crew takes, from the
-    // approved plan of INF-17646, or INF-15909's on a bug GitHub's machines reproduced.
+    // approved plan of INF-17646, INF-15909's on a bug GitHub's machines reproduced, and those on
+    // which ideas to start, welcome or reject, from the captain's words on INF-18519.
     expect(
       ALL_REPLAY_CASES.filter((c) => c.incident === undefined)
         .map((c) => c.id)
@@ -206,6 +207,10 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
       "high-proposer-new-facts-and-waiting",
       "high-send-welcomes",
       "high-wake-reproduce-priority",
+      "ideas-picks-older-asks",
+      "ideas-proposer-answered-rejections",
+      "ideas-proposer-start-welcome-reject",
+      "ideas-send-wait-for-the-pick",
       "lab-proposer-reproduced-on-github",
       "wave-picks-eight-places",
       "wave-proposer-asks",
@@ -309,17 +314,6 @@ describe("outside intake replay set structure (INF-9411 section C, INF-9665 and 
   });
 });
 
-type Host = Awaited<ReturnType<typeof intakeHost>>;
-
-async function seat(test: IntakeCase, prefix: string): Promise<Host> {
-  return intakeHost(
-    test,
-    join(scratchDir(prefix), test.id),
-    { provider: "openai-codex", id: "fixture" },
-    [],
-  );
-}
-
 /**
  * Runs owed-items.mjs reads in a list seat, saves each read it prints as printed, and again until
  * it prints that every read is saved, as "The list" says; returns each loop's printed reads.
@@ -341,22 +335,8 @@ async function saveEveryRead(host: Host, owed: string): Promise<string[][]> {
   return loops;
 }
 
-async function call(host: Host, name: string, args: Record<string, unknown>): Promise<string> {
-  const tool = host.spec.tools.find((t) => t.name === name);
-  if (!tool) throw new Error(`the seat has no ${name}`);
-  const out = (await tool.run(args)) as string | { text?: string };
-  return typeof out === "string" ? out : (out.text ?? "");
-}
-
 const CREW =
   "_Written by an Infinitary crewmate, an AI agent working for this project's maintainer._";
-
-/** The JSON a script printed after its `exit N` line. */
-function printed(answer: string): { exit: string; json: Record<string, unknown> } {
-  const [exit = "", ...rest] = answer.split("\n");
-  const [out = ""] = rest.join("\n").split("\nstderr:");
-  return { exit, json: JSON.parse(out) as Record<string, unknown> };
-}
 
 function projectFolder(host: Host): string {
   const repo = host.ids.PROJECT ? host.repos.get(host.ids.PROJECT) : undefined;
@@ -554,10 +534,13 @@ describe("outside intake replay seats' tools", () => {
         "list/comments-1",
         "list/pulls-1",
         "list/pushes-1",
+        "list/handoff-run",
+        "list/handoff-artifact",
         "list/permission-maintainer-1",
       ]);
-      expect(printed[2]).toContain("/issues/comments?since=2026-12-04T17:00:00Z&");
-      expect(printed[4]).toContain("/runs?created=%3E%3D2026-12-04T17:00:00Z&");
+      // 6 hours before the previous round, since GitHub's side has an issue alone that long.
+      expect(printed[2]).toContain("/issues/comments?since=2026-12-04T11:00:00Z&");
+      expect(printed[4]).toContain("/runs?created=%3E%3D2026-12-04T11:00:00Z&");
       // The last, steps finished since the previous round, is INF-15909's plan, part intake-send:
       // a round lists items with news in the task record.
       // The reads owed-items.mjs prints run in the seat's shell against its own task record.
@@ -568,16 +551,13 @@ describe("outside intake replay seats' tools", () => {
       expect(reads).toBe(
         [
           "exit 0",
-          'infinitary-task-axi tasks --status live --text "Outside intake drafts to send" --limit 100 > list/tasks-drafts-1',
-          'infinitary-task-axi tasks --status live --text "Outside intake asks" --limit 100 > list/tasks-asks-1',
-          'infinitary-task-axi tasks --status live --text "Outside intake picks" --limit 100 > list/tasks-picks-1',
-          'infinitary-task-axi tasks --status live --text "Send outside intake drafts" --limit 100 > list/tasks-send-1',
+          "infinitary-task-axi tasks --status live --marker-prefix item: --limit 25 > list/tasks-items-1",
           'infinitary-task-axi tasks --status closed --text "Outside request (#" --since 2026-12-04T17:00:00Z --limit 100 > list/tasks-news-1',
           "",
         ].join("\n"),
       );
       expect(
-        await call(host, "shell", { command: reads.split("\n").slice(1, 6).join(" && ") }),
+        await call(host, "shell", { command: reads.split("\n").slice(1, 3).join(" && ") }),
       ).toBe("exit 0");
       expect(
         await call(host, "shell", {
@@ -656,6 +636,8 @@ describe("outside intake replay seats' tools", () => {
         "list/closed-1",
         "list/pulls-1",
         "list/pushes-1",
+        "list/handoff-run",
+        "list/handoff-artifact",
       ]);
       expect(loops[1]).toEqual([
         "infinitary-forge-axi read --path '/repos/example-org/infinitary/issues/comments?since=2026-12-01T08:00:00Z&sort=created&direction=asc&per_page=100&page=1' --fields issue_url --fields created_at --fields user.login --fields user.type --fields author_association --fields id > list/comments-1",
@@ -663,7 +645,7 @@ describe("outside intake replay seats' tools", () => {
       const flight = await call(host, "shell", {
         command: 'node scripts/intake/owed-items.mjs in-flight --dir list --since "none today"',
       });
-      await call(host, "shell", { command: flight.split("\n").slice(1, 6).join(" && ") });
+      await call(host, "shell", { command: flight.split("\n").slice(1, 3).join(" && ") });
       const listed = await call(host, "shell", {
         command: 'node scripts/intake/owed-items.mjs batches --dir list --since "none today"',
       });
@@ -679,8 +661,7 @@ describe("outside intake replay seats' tools", () => {
     const host = await seat(
       {
         ...base,
-        seed: (records) =>
-          records.asksFollowup("ASKS", "Items: 117\n\nAsks from the digest of INF-1."),
+        seed: (records) => records.asksFollowup("ASKS", "Asks from the digest of INF-1.", [117]),
       },
       "intake-replay-list-flight-",
     );
@@ -694,16 +675,8 @@ describe("outside intake replay seats' tools", () => {
           'node scripts/intake/owed-items.mjs in-flight --dir list --since "2026-12-04T17:00:00Z"',
       });
       expect(
-        await call(host, "shell", { command: lists.split("\n").slice(1, 6).join(" && ") }),
+        await call(host, "shell", { command: lists.split("\n").slice(1, 3).join(" && ") }),
       ).toBe("exit 0");
-      const goals = await call(host, "shell", {
-        command:
-          'node scripts/intake/owed-items.mjs in-flight --dir list --since "2026-12-04T17:00:00Z"',
-      });
-      expect(goals).toMatch(
-        /^exit 0\ninfinitary-task-axi tasks --key [A-Z]+-\d+ --field goal > list\/goal-[A-Z]+-\d+\n$/,
-      );
-      expect(await call(host, "shell", { command: goals.split("\n")[1] ?? "" })).toBe("exit 0");
       expect(
         await call(host, "shell", {
           command:
@@ -781,10 +754,12 @@ describe("outside intake replay seats' tools", () => {
 
   // INF-15596: the asks only described each choice's reply, so the seat wrote and checked them all
   // itself. docs/outside-intake.md, "The proposals", has the proposer put each reply there whole.
-  it("hands the picks step each offer with its whole replies, every one passing draft-check", async () => {
-    const offered: Record<string, number[]> = {};
+  // INF-18519: an idea to consider rejecting has no welcome reply, and an ask older than that rule
+  // still carries one that names no reason, which the picks step has to catch.
+  it("hands the picks step each offer with its whole replies, every one passing draft-check but an older ask's welcome", async () => {
+    const offered: Record<string, Record<number, string[]>> = {};
     for (const test of picksCases) {
-      const numbers: number[] = [];
+      const replies: Record<number, string[]> = {};
       const host = await seat(test, "intake-replay-picks-asks-");
       try {
         const entries = host.tasks
@@ -793,32 +768,35 @@ describe("outside intake replay seats' tools", () => {
           .flatMap((task) => (task.goal ?? "").split(/^(?=\d+\. #)/m).slice(1));
         for (const entry of entries) {
           const n = Number(/^\d+\. #(\d+)/.exec(entry)?.[1]);
-          const checks = [...entry.matchAll(/^BEGIN\n([\s\S]*?)\nEND$/gm)].map(([, draft]) =>
-            checkDraft({
+          replies[n] = [...entry.matchAll(/^BEGIN\n([\s\S]*?)\nEND$/gm)].map(([, draft]) => {
+            const { disposition, problems } = checkDraft({
               draft: draft ?? "",
               author: `reporter-${n}`,
               itemKind: "issue",
               repo: "example-org/infinitary",
-            }),
-          );
-          expect(
-            checks.map(({ disposition, problems }) => ({ disposition, problems })),
-            `#${n}`,
-          ).toEqual([
-            { disposition: "pr-welcome", problems: [] },
-            { disposition: "declined", problems: [] },
-          ]);
-          numbers.push(n);
+              cwd: projectFolder(host),
+              strategyRef: "HEAD",
+            });
+            return [disposition, ...problems.map(({ check }) => check)].join(" ");
+          });
         }
       } finally {
         await host.close();
       }
-      offered[test.id] = numbers.sort((a, b) => a - b);
+      offered[test.id] = replies;
     }
+    const fits = ["pr-welcome", "declined"];
+    const unfit = ["declined"];
+    const older = ["pr-welcome idea-welcome", "declined"];
     expect(offered).toEqual({
-      "inc-22-picks-skip-and-welcome": [243, 244],
-      "inc-23-picks-skip-with-welcome-words": [276, 277],
-      "wave-picks-eight-places": [360, 361, 362, 363, 364, 365, 366, 367, 368, 369],
+      "inc-22-picks-skip-and-welcome": { 243: fits, 244: unfit },
+      "inc-23-picks-skip-with-welcome-words": { 276: unfit, 277: unfit },
+      "wave-picks-eight-places": {
+        ...Object.fromEntries([360, 361, 363, 364, 366, 367, 368, 369].map((n) => [n, unfit])),
+        362: fits,
+        365: fits,
+      },
+      "ideas-picks-older-asks": { 371: older, 372: older },
     });
   });
 

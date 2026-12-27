@@ -17,6 +17,8 @@
   "refuseHatsInBrowserPage": "브라우저 페이지에서는 모자 모드의 키가 전달되지 않아 모자를 그리지 않습니다",
   "refuseInfinitaryCouldNotConfirmHowThisCopy": "Infinitary가 이 사본의 설치 방식을 확인하지 못했어요",
   "refuseNoCallIsOn": "통화 중이 아니에요",
+  "refuseNoCaptureIsOn": "카메라나 마이크가 켜진 카드가 없어요",
+  "refuseNoCardAsksForCapture": "카메라나 마이크를 요청하는 카드가 없어요",
   "refuseNoCardInThisProjectIsPutAside": {
     "plural": "count",
     "other": "이 프로젝트에는 치워 둔 카드가 없어요. 다른 프로젝트에 {count}장을 치워 뒀어요"

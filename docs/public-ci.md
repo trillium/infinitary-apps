@@ -21,7 +21,14 @@ Only the project's own batch branches reach it, never an outside fork's.
 An outside contributor's pull request takes hosted Ubuntu before any variable, so no variable can send it to the project's own machines ("Outside contributors").
 The existing private project keeps its variables until it is archived, since GitHub bills its hosted minutes.
 The Windows installer's unsigned build runs on hosted `windows-2025` whenever `WINDOWS_RUNNER` is unset (`docs/windows.md`, "The checks"); leave it unset.
-The batch and the alpha run the Mac lanes (the Mac's unit tests, replay and package, seven parallel journeys groups and nine of ten desktop journeys groups) on GitHub's `macos-15` Macs; the tenth desktop group, the journeys GitHub's Mac runs too close to a fixed line, runs on the project's own Mac (`docs/testing.md`, "Each Mac job's kind and size"), and crew requests keep the `native` kind there.
+The batch and the alpha run the Mac lanes (the Mac's unit tests,
+replay and package,
+seven parallel journeys groups and twelve of thirteen desktop journey groups) on GitHub's `macos-15` Macs;
+the thirteenth desktop group,
+the journeys GitHub's Mac runs too close to a fixed line,
+runs on the project's own Mac (`docs/testing.md`,
+"Each Mac job's kind and size"),
+and crew requests keep the `native` kind there.
 A journey request's Mac part (`journeys.yml`) runs on GitHub's `macos-15` too, unless it holds one of those journeys (`docs/testing.md`, "Journeys on the pull request").
 GitHub runs up to 50 of the organization's Mac jobs at once, so a batch's 18 hosted Mac jobs, crew requests and outside contributor Mac lanes run side by side, and the project's own Macs are left to phone checks and that one group.
 The other Mac jobs, the fresh Windows 11 check, signing and TestFlight keep their runner variables and stay on the project's own machines.
@@ -34,7 +41,11 @@ Do not share reusable runner workspaces, dependency stores, caches or deployment
 An outside contributor's pull request runs only on GitHub's hosted machines, whatever the routing variables say (`docs/testing.md`, "An outside contributor's pull request"):
 
 - the branch check and the docs site's check on hosted Ubuntu;
-- the tests the swept batch runs: the code checks, every Linux test group and journey and the Linux startup fixtures on hosted Ubuntu, and the three Mac lanes on hosted macOS with every journey but the tenth desktop group's, which only the project's Mac grades and the batch runs after the click;
+- the tests the swept batch runs:
+  the code checks,
+  every Linux test group and journey and the Linux startup fixtures on hosted Ubuntu,
+  and the three Mac lanes on hosted macOS with every journey but the thirteenth desktop group's,
+  which only the project's Mac grades and the batch runs after the click;
 - each journey file the change edits three rounds and then by itself on hosted Ubuntu, and once on hosted macOS;
 - the Windows installer's build on hosted Windows, when the change reaches it;
 - the Android app's build, JVM tests, pictures and emulator journeys on hosted Ubuntu, when the change reaches it.
@@ -76,6 +87,7 @@ So from the click on, the batch's checks run it on the project's own machines wi
 6. **The captain approves it into the next batch.**
    Only the captain's click approves the contributor's pull request; no standing rule that lets a change merge on its own covers an outside one.
    The click sends one approving review under the captain's sign-in and puts the approved version in line; the batch carries it unchanged, and its pull request reads merged when the batch merges.
+   Once a published release holds the merge, its author gets one reply naming that release, with no click ("When the work ends" in `docs/outside-intake.md`).
    A batch its code fails sends it back, and the captain chooses whether the crew's reply asking its author for changes goes out.
    An author's later push needs a new review and a new click; the crew's own update after the click keeps it, once the crew declares that the update changed nothing reviewed.
 
@@ -197,6 +209,9 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   | `released` | adds `released` | as completed, if still open |
   | `pr-welcome` (issues only) | adds `pr-welcome` and takes `accepted` off | no |
 
+  A disposition that closes nothing opens an issue closed as not planned again,
+  such as a declined idea whose author said what the answer missed (`docs/outside-intake.md`,
+  "The reply that turns an idea down").
   Every disposition also takes `needs reproduce` and `needs maintainer` off, the labels that hand an issue to the maintainers' own rounds (`docs/outside-intake.md`, "The hand-off").
   Every disposition but the two that wait on the author takes `waiting on author` off too, and a pull request closes with no reason, which GitHub keeps for issues.
   The same mark from anyone else changes nothing, and a name off the list is no mark.
@@ -208,7 +223,7 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
 - **Intake on GitHub.**
   `intake-shadow.yml` runs outside intake's reading,
   drafting and checking on GitHub,
-  and posts nothing while `GITHUB_SENDS` in `scripts/intake/sending.mjs` is false (`docs/outside-intake.md`,
+  and writes nothing while `GITHUB_HANDS_OVER` in `scripts/intake/sending.mjs` is false (`docs/outside-intake.md`,
   "On GitHub").
   It starts on a new issue, a new comment, every 30 minutes and by hand, never on a pull request event, and checks out only the default branch.
   A list with no model reads metadata;
@@ -224,18 +239,24 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   and a batch whose read failed is neither drafted,
   judged nor checked,
   and is read once more by a later run that day.
-  While `GITHUB_SENDS` is true,
-  a job with no model on `main` posts each first reply the gate passed,
-  as the workflow's bot,
-  applies its mark itself,
-  since a bot's comment starts no workflow,
-  and labels the other issues `needs reproduce` or `needs maintainer`,
+  While `GITHUB_HANDS_OVER` is true,
+  a job with no model on `main` labels the issues the local rounds answer `needs reproduce` or `needs maintainer`,
   except one labeled `pr-welcome`,
-  which it leaves alone;
-  another job then starts `intake-handoff.yml`,
+  which it leaves alone.
+  While `GITHUB_REPLIES` is true too,
+  it first posts each bug reply the gate passed that leaves the issue open,
+  as the workflow's bot,
+  and applies its mark itself,
+  since a bot's comment starts no workflow.
+  It reads both settings on `main` just before its first write.
+  Another job then starts `intake-handoff.yml`,
   which lists the labeled issues in one artifact.
   The posting job alone holds an issue write and only the two jobs that start the hand-off an Actions write; none of them holds the plan's token, and every other job's token only reads.
-  Every job runs on GitHub's hosted Ubuntu with no cache, and a run starts at most 25 batches of 20, and a day 60 (`tests/intake-shadow-workflow.test.ts`).
+  Every job runs on GitHub's hosted Ubuntu with no cache,
+  a run starts at most 25 batches,
+  and a day uses no more of the plan than 60 full batches of 20 would,
+  a smaller one counting as its share (`docs/outside-intake.md`,
+  "On GitHub").
 - **Bugs reproduced on GitHub.**
   A public repository of its own,
   `infinitary-labs/reproduce-lab`,
@@ -270,8 +291,13 @@ An outside pull request merges only once its author accepted the Contributor Lic
 
 - a pull request from one of the project's own branches, a task's or a batch's, passes at once;
 - an outside one passes when its author's numeric GitHub id accepted the version named on `CLA.md`'s "Version" line;
-- otherwise the author's reply with the agreement's sentence writes one entry to the record and passes, while anyone else's reply changes nothing;
+- otherwise the author's reply with the agreement's sentence writes one entry to the record and passes, while anyone else's reply accepts nothing;
 - until then it fails and leaves one comment saying how to accept.
+
+GitHub keeps one waiting run for each pull request and drops it when a newer one arrives,
+so every run reads all of the pull request's comments for the author's reply,
+not only the comment that started it.
+A reply found that way counts only when it was written or last edited since `CLA.md` last changed on the default branch, so a reply to an older version never accepts a newer one.
 
 The record is a locked issue of the project titled "Contributor License Agreement record", opened by a maintainer; each entry is a comment the Actions token writes there, naming the login, numeric id, pull request, the box or reply, the version and the time, and the check reads back only those comments.
 A maintainer is an account with write or admin permission on the project, which the check reads through GitHub's collaborator permission API.

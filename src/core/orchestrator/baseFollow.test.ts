@@ -188,6 +188,40 @@ describe("following the part under it", () => {
     ).toBe(LEFT_OUT_WORDS.behindBase(facts.newer));
   });
 
+  // INF-18674: a review of another contributor's pull request, started in a working copy built
+  // on an earlier review's approved version, offers that pull request at its own version: the
+  // contributor's branch never held the earlier version, so nothing waits on it. One whose
+  // branch does hold an earlier version of that part is still behind it.
+  it("offers a contributor's pull request that holds no version of the part it started on", async () => {
+    const facts = chain();
+    const { tasks, later } = setup(facts);
+    run(facts.repo, "checkout", "-b", "contributor", "main");
+    const outside = commit(facts.repo, "pager.ts", "export const next = 1;\n", "feat: open next");
+    seedDelivery(tasks, later.id, {
+      checkTarget: {
+        id: "review-1",
+        kind: "github",
+        host: "github.com",
+        owner: "example",
+        name: "meter",
+        number: 1419,
+        headSha: outside,
+        headRepo: "contributor/meter",
+        base: "main",
+        branch: "new-badge",
+        method: "squash",
+        at: 1,
+        title: "feat: open the next new card",
+      },
+    });
+    expect(await followBase(tasks, later.id, outside)).toBeUndefined();
+    expect(tasks.get(later.id)?.shape?.built_on?.head).toBe(facts.first);
+    // Its branch holding the part's version it started on, but not the newer one, is behind.
+    expect(await followBase(tasks, later.id, facts.second)).toBe(
+      LEFT_OUT_WORDS.behindBase(facts.newer),
+    );
+  });
+
   it("moves the recorded base once the part's version holds the newer approved version", async () => {
     const facts = chain();
     const { tasks, later } = setup(facts);
@@ -281,6 +315,7 @@ describe("a repair of a change approved on another task's version no record name
     const repaired = run(repo, "rev-parse", "HEAD");
     const more = commit(repo, "legend.ts", "export const legend = 1;\n", "feat: add a legend");
     const at = home({ dir: repo, head: approved });
+    at.forge.mainHead = base;
     insertTask(at.tasks, { id: "export01", repoId: REPO, branch: "inf/csv-export" });
     const { target } = standingApproval();
     const kept = (branch: string, head: string) =>

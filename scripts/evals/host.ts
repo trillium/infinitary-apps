@@ -623,6 +623,7 @@ export async function approvalHost(
       ...(knowledge ? { knowledge } : {}),
       seats: { pi: seatFactory },
       coalesceMs: 0,
+      reportHold: null,
       ...(scheduler ? { scheduler } : {}),
     },
   );

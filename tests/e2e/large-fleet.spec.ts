@@ -150,6 +150,7 @@ test("each formation becomes a web past 96 crew on its own count, and home glide
       await input.click();
       await input.fill(`${SPAWN_PROMPT_MARKER} ${title}`);
       await input.press("Enter");
+      await leaveConversation(page);
       await taskKey(page, title);
       await expect
         .poll(() => webs(page), { timeout: 60_000 })

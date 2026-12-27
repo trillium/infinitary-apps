@@ -6,6 +6,7 @@ import { CARD_PICTURE_HOST } from "../../src/shared/cardPictures";
 import { APP_FRAME_SCHEME } from "../../src/shared/csp";
 import { DEMO_POSTER, DEMO_RECORDING } from "./demoFixtures";
 import { cardBody } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
@@ -66,6 +67,7 @@ async function send(page: Page, words: string): Promise<void> {
   await input.click();
   await input.fill(words);
   await input.press("Enter");
+  await leaveConversation(page);
 }
 
 test.beforeAll(async () => {

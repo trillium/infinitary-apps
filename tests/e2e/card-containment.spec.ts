@@ -366,6 +366,7 @@ test("a card's scripts start no sound as it arrives, in its frame or one they ma
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${SOUND_CARD_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(() => showCard(page, SOUND_CARD_TITLE)).toPass({ timeout: 60_000 });
   const body = cardBody(page, SOUND_CARD_TITLE);
   // The line names each way that made sound and what it did, so a failure says which.

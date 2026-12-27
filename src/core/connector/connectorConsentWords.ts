@@ -58,6 +58,6 @@ export function heldBack(allowed: Allowed): string {
         ? `, so a button needing ${lacked.map((kind) => CONSENT_GLOSS[kind]).join(", ")} ${refused}`
         : ""
     }.`,
-    "A button marked window_only needs the person at a computer, so no grant opens it: one that goes to Secrets with what is typed or ticked in the window's own fields, or one that asks for an administrator's password there.",
+    "A button marked window_only needs the person at a computer, so no grant opens it: one that goes to Secrets with what is typed or ticked in the window's own fields, or one that asks for an administrator's password there, or one that changes a setting, which only the captain's own press does.",
   ].join(" ");
 }

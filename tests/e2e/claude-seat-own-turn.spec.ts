@@ -2,7 +2,7 @@ import { test as base, type ElectronApplication, expect, type Page } from "@play
 import { parseServedInput } from "../../src/shared/servedFrame";
 import { claudeQueued, launchClaudeSeat, say } from "./claudeSeat";
 import { waitForFirstmateIdle } from "./crew";
-import { mateBubble } from "./lastTurn";
+import { leaveConversation, mateBubble } from "./lastTurn";
 import type { LaunchedApp } from "./launch";
 import { resizeWindow } from "./layout";
 import {
@@ -112,6 +112,7 @@ test("a message sent as a turn closes shows the first mate working until it is a
   await closingTurn(seat);
   const asked = `how is everyone doing? ${FM_SEAT_HOLD_MARKER}`;
   await say(page, asked);
+  await leaveConversation(page);
   // The client took it in a turn of its own, whose next step waits on the model.
   await expect.poll(() => mockProvider.heldFirstmate(), { timeout: 45_000 }).toBe(1);
   await windowShot(page, testInfo.outputPath("own-turn-working.png"));

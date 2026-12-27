@@ -35,8 +35,29 @@ function handler() {
       usage: { input: 10, output: 5 },
       at,
     });
-  const signIns: Record<string, { accounts: AccountNow[]; allowance: null }> = {
-    home: { accounts: [claude(MBCURTIN, "mbcurtin@gmail.com")], allowance: null },
+  const signIns: Record<string, { accounts: AccountNow[]; allowance: unknown }> = {
+    home: {
+      accounts: [claude(MBCURTIN, "mbcurtin@gmail.com")],
+      // The newest reading of the home's allowance: 76% of the session and 87% of the week remain.
+      allowance: {
+        generatedAt: "",
+        fetchedAt: Date.now() - 600_000,
+        providers: [
+          {
+            provider: "claude",
+            label: "Claude",
+            accountId: MBCURTIN,
+            status: "ok",
+            stale: false,
+            measuredAt: Date.now() - 600_000,
+            windows: [
+              { id: "five_hour", label: "Session", percentRemaining: 76 },
+              { id: "seven_day", label: "Weekly", percentRemaining: 87 },
+            ],
+          },
+        ],
+      },
+    },
     "dev-mini0": { accounts: [claude(MBCURTIN_MINI0, "MBCurtin@gmail.com")], allowance: null },
   };
   const working = [
@@ -61,7 +82,11 @@ function handler() {
       boundAccount: () => `${MBCURTIN_MINI0}@dev-mini0`,
     },
     // A computer with Can take work off still has sign-ins to read.
-    computers: { list: () => [{ id: "dev-mini0", name: "mini0", kind: "mac", takesWork: false }] },
+    computers: {
+      list: () => [
+        { id: "dev-mini0", name: "mini0", kind: "mac", abilities: { work: { on: false } } },
+      ],
+    },
     computerPort: {
       at: (id: string | null) => ({ signIns: { now: () => signIns[id ?? "home"] ?? null } }),
     },
@@ -83,6 +108,13 @@ describe("inf:usage:now as the app answers it", () => {
       calls_24h: 2,
       working_now: 1,
     });
+  });
+
+  it("gives percent used from the newest allowance reading of any of the login's accounts", async () => {
+    const read = await handler();
+    expect(read.accounts.find((one) => one.account === "mbcurtin@gmail.com")?.percent_used).toEqual(
+      { Session: 24, Weekly: 13 },
+    );
   });
 
   it("gives a crewmate on another computer its bound account, the bare model and its computer", async () => {

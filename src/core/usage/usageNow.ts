@@ -5,6 +5,7 @@ import { type KnownLogin, sameLogin } from "../claude/tokenLogin";
 import { accountOnKey } from "../placed/accountKeys";
 import type { AppDatabase } from "../storage/db";
 import { taskReadTable } from "../storage/taskRecordFields";
+import { FIRSTMATE_USAGE_TASK_ID } from "../storage/usageStore";
 
 /**
  * The crew and account use read (docs/usage-now.md): how many crewmates work
@@ -14,8 +15,6 @@ import { taskReadTable } from "../storage/taskRecordFields";
  * it the live ones.
  */
 
-/** The ledger's id for the first mate's own turns (`views.ts`). */
-const FIRSTMATE_TASK_ID = "firstmate";
 const DAY_MS = 86_400_000;
 /** An account no sign-in holds is listed only while it called this recently. */
 const RECENT_MS = 30 * DAY_MS;
@@ -94,7 +93,7 @@ type LedgerRow = { at: number; provider: string | null; model: string | null; ta
 type Last = LedgerRow & { key: string | null; device_id: string | null };
 
 /** ISO 8601 with this process's own UTC offset, as the home reads its clock. */
-export function isoWithOffset(ms: number): string {
+function isoWithOffset(ms: number): string {
   const date = new Date(ms);
   const offset = -date.getTimezoneOffset();
   const sign = offset < 0 ? "-" : "+";
@@ -221,7 +220,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
   });
   accounts.sort((a, b) => b.sort - a.sort || a.account.localeCompare(b.account));
 
-  const mate = db.prepare(FIRST_MATE_CALL).get(FIRSTMATE_TASK_ID) as
+  const mate = db.prepare(FIRST_MATE_CALL).get(FIRSTMATE_USAGE_TASK_ID) as
     | (LedgerRow & { account_id: string | null })
     | undefined;
 
@@ -255,14 +254,10 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
 }
 
 function taskNameOf(last: Last): string | null {
-  if (last.task_id === FIRSTMATE_TASK_ID) return FIRST_MATE_NAME;
+  if (last.task_id === FIRSTMATE_USAGE_TASK_ID) return FIRST_MATE_NAME;
   return last.key ?? null;
 }
 
-/**
- * One row per Claude login: accounts whose logins `sameLogin` calls one, the
- * newest call among them. Every other account is its own row.
- */
 /** One login and organization; two organizations of one email are two buckets, as `tokenElsewhere` keeps them. */
 function sameAccount(left: KnownLogin, right: KnownLogin | undefined): boolean {
   if (!right) return false;
@@ -271,6 +266,10 @@ function sameAccount(left: KnownLogin, right: KnownLogin | undefined): boolean {
   return sameLogin(left, right) === true;
 }
 
+/**
+ * One row per Claude login: accounts whose logins `sameLogin` calls one, the
+ * newest call among them. Every other account is its own row.
+ */
 function mergeLogins(entries: Entry[]): Entry[] {
   const merged: Entry[] = [];
   for (const entry of entries) {
@@ -285,6 +284,9 @@ function mergeLogins(entries: Entry[]): Entry[] {
       continue;
     }
     twin.ids.push(...entry.ids);
+    // A row that named no organization takes the one a joining row names, so a later row of another organization stays apart.
+    if (twin.login && !twin.login.organization && entry.login?.organization)
+      twin.login = { ...twin.login, organization: entry.login.organization };
     if (entry.last && (!twin.last || entry.last.at > twin.last.at)) twin.last = entry.last;
   }
   return merged;

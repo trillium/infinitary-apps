@@ -301,4 +301,40 @@ describe("readUsageNow", () => {
     );
     expect(now.first_mate.running).toBe(true);
   });
+
+  it("keeps two organizations of one email apart even when the first row names none", () => {
+    const { db } = seededLedger();
+    const now = readUsageNow({
+      db,
+      now: NOW,
+      counts: { working: 0, idle: 0, queued: 0 },
+      working: [],
+      known: [
+        {
+          id: MBCURTIN,
+          provider: "claude",
+          name: "mbcurtin@gmail.com",
+          login: { email: "mbcurtin@gmail.com" },
+        },
+        {
+          id: MBCURTIN_SECOND,
+          provider: "claude",
+          name: "mbcurtin@gmail.com",
+          login: { email: "mbcurtin@gmail.com", organization: "Acme" },
+        },
+        {
+          id: OTHER_CLAUDE,
+          provider: "claude",
+          name: "mbcurtin@gmail.com",
+          login: { email: "mbcurtin@gmail.com", organization: "Personal" },
+        },
+      ],
+      computerName,
+    });
+    const rows = now.accounts.filter((one) => one.account === "mbcurtin@gmail.com");
+    expect(rows.map((one) => one.account_ids.sort())).toEqual(
+      expect.arrayContaining([[MBCURTIN, MBCURTIN_SECOND].sort(), [OTHER_CLAUDE]]),
+    );
+    expect(rows).toHaveLength(2);
+  });
 });

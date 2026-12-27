@@ -75,7 +75,13 @@ function seededLedger() {
   call("firstmate", OTHER_CLAUDE, "anthropic", "claude-opus-5-5", NOW - 4 * 60_000);
   call("rot-148", GROK, "xai", "grok-4.7", NOW - 5 * 24 * HOUR);
   // The app's reply checks name no account.
-  call("firstmate", undefined, "typesafe", "jev-1.14.0", NOW - 90_000);
+  usage.record({
+    taskId: "firstmate",
+    model: { provider: "typesafe", id: "jev-1.14.0" },
+    usage: { input: 3, output: 1 },
+    question: "reply-check",
+    at: NOW - 90_000,
+  });
   // Heard of only here, and called last month: left out of the list.
   call("rot-135", "acct_00000000", "xai", "grok-4.7", NOW - 40 * 24 * HOUR);
   return { db, tasks };
@@ -219,11 +225,13 @@ describe("readUsageNow", () => {
       known,
       computerName,
     });
+    // The app's own reply check at 90 s carries a question, so it is not the first mate's call.
     expect(now.first_mate).toMatchObject({
-      model: "jev-1.14.0",
-      age_min: 1,
+      model: "claude-opus-5-5",
+      age_min: 4,
       computer: "ultra",
-      account: null,
+      account: OTHER_CLAUDE,
+      running: false,
     });
   });
 
@@ -255,5 +263,42 @@ describe("readUsageNow", () => {
     const row = now.accounts.find((one) => one.account === "mbcurtin@gmail.com");
     expect(row?.percent_used).toEqual({ Session: 24, Weekly: 13 });
     expect(row?.percent_measured_at).toMatch(/^2026-12-2\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/);
+  });
+
+  it("keeps one email in two organizations as two rows, since each organization has its own allowance", () => {
+    const { db } = seededLedger();
+    const now = readUsageNow({
+      db,
+      now: NOW,
+      counts: { working: 0, idle: 0, queued: 0 },
+      working: [],
+      known: [
+        { ...known[0], login: { email: "mbcurtin@gmail.com", organization: "Acme" } },
+        { ...known[1], login: { email: "mbcurtin@gmail.com", organization: "Personal" } },
+      ] as KnownAccount[],
+      computerName,
+    });
+    expect(now.accounts.filter((one) => one.account_ids.includes(MBCURTIN))).toHaveLength(1);
+    expect(now.accounts.filter((one) => one.account_ids.includes(MBCURTIN_SECOND))).toHaveLength(1);
+    expect(now.accounts.find((one) => one.account_ids.includes(MBCURTIN))?.account_ids).toEqual([
+      MBCURTIN,
+    ]);
+  });
+
+  it("names the provider by its allowance id and says whether the first mate's turn runs", () => {
+    const { db } = seededLedger();
+    const now = readUsageNow({
+      db,
+      now: NOW,
+      counts: { working: 0, idle: 0, queued: 0 },
+      working: [],
+      known: [{ id: OTHER_CLAUDE, provider: "anthropic-claude", name: OTHER_CLAUDE }],
+      firstMateRunning: true,
+      computerName,
+    });
+    expect(now.accounts.find((one) => one.account_ids.includes(OTHER_CLAUDE))?.provider).toBe(
+      "claude",
+    );
+    expect(now.first_mate.running).toBe(true);
   });
 });

@@ -164924,6 +164924,9 @@
                     "type": "null"
                   }
                 ]
+              },
+              "running": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -164932,7 +164935,8 @@
               "model",
               "task",
               "computer",
-              "account"
+              "account",
+              "running"
             ]
           },
           "accounts": {

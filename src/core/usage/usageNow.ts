@@ -1,4 +1,5 @@
 import type { CrewCounts } from "@shared/events";
+import { allowanceProviderOf } from "@shared/quota";
 import type { UsageAccount, UsageNow } from "@shared/usageNow";
 import { type KnownLogin, sameLogin } from "../claude/tokenLogin";
 import { accountOnKey } from "../placed/accountKeys";
@@ -18,7 +19,6 @@ const FIRSTMATE_TASK_ID = "firstmate";
 const DAY_MS = 86_400_000;
 /** An account no sign-in holds is listed only while it called this recently. */
 const RECENT_MS = 30 * DAY_MS;
-const CLAUDE = "claude";
 
 /** An account some sign-in holds, named as Settings shows it. */
 export type KnownAccount = {
@@ -50,6 +50,8 @@ export type UsageNowInput = {
   db: Pick<AppDatabase, "prepare">;
   now: number;
   counts: CrewCounts;
+  /** Whether the first mate's own turn is running now. */
+  firstMateRunning?: boolean;
   working: readonly WorkingTask[];
   known: readonly KnownAccount[];
   /** The allowance as the newest readings say it; left out, no account shows percent used. */
@@ -82,7 +84,7 @@ const CALLS_WITH_NO_ACCOUNT =
   "SELECT COUNT(*) AS calls FROM usage_events WHERE account_id IS NULL AND at >= ? AND provider = ?";
 // i18n-exempt: SQL, never shown to a person
 const FIRST_MATE_CALL = `SELECT at, provider, model, task_id, account_id FROM usage_events
-  WHERE task_id = ? ORDER BY at DESC, id DESC LIMIT 1`;
+  WHERE task_id = ? AND question IS NULL ORDER BY at DESC, id DESC LIMIT 1`;
 // i18n-exempt: read by a program as a name, in the project's own language
 const FIRST_MATE_NAME = "first mate";
 // i18n-exempt: read by a program as a name, in the project's own language
@@ -123,7 +125,6 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
   const lastOf = (id: string): Last | undefined =>
     withTask(newestFor.get(id) as LedgerRow | undefined);
 
-  const knownById = new Map(input.known.map((account) => [account.id, account]));
   const entries: Entry[] = [];
   const entryOfId = new Map<string, Entry>();
   const add = (entry: Entry) => {
@@ -147,7 +148,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
     // A turn placed on a computer may name its account by the home's key for it (`accountKeyOn`).
     const held = entryOfId.get(id) ?? entryOfId.get(accountOnKey(id).accountId);
     if (held) {
-      held.ids.push(...(held.ids.includes(id) ? [] : [id]));
+      if (!held.ids.includes(id)) held.ids.push(id);
       entryOfId.set(id, held);
       if (!held.last || last.at > held.last.at) held.last = last;
       continue;
@@ -177,8 +178,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
     if (!held || held.measuredAt < reading.measuredAt) readings.set(reading.accountId, reading);
   }
 
-  const nameOf = (id: string | null | undefined) =>
-    id ? (entryOfId.get(id)?.name ?? knownById.get(id)?.name ?? id) : null;
+  const nameOf = (id: string | null | undefined) => (id ? (entryOfId.get(id)?.name ?? id) : null);
 
   const accounts: (UsageAccount & { sort: number })[] = rows.map((entry) => {
     const ids = [...entry.ids].sort();
@@ -202,7 +202,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
       ),
     );
     return {
-      provider: entry.provider,
+      provider: allowanceProviderOf(entry.provider) ?? entry.provider,
       account: entry.name,
       account_ids: ids,
       last_call: newest ? isoWithOffset(newest.at) : null,
@@ -243,6 +243,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
     },
     first_mate: {
       account: nameOf(mate?.account_id),
+      running: input.firstMateRunning === true,
       last_call: mate ? isoWithOffset(mate.at) : null,
       age_min: mate ? Math.max(0, Math.floor((now - mate.at) / 60_000)) : null,
       model: mate?.model ?? null,
@@ -262,18 +263,23 @@ function taskNameOf(last: Last): string | null {
  * One row per Claude login: accounts whose logins `sameLogin` calls one, the
  * newest call among them. Every other account is its own row.
  */
+/** One login and organization; two organizations of one email are two buckets, as `tokenElsewhere` keeps them. */
+function sameAccount(left: KnownLogin, right: KnownLogin | undefined): boolean {
+  if (!right) return false;
+  const orgs = [left.organization, right.organization].map((one) => one?.trim().toLowerCase());
+  if (orgs[0] && orgs[1] && orgs[0] !== orgs[1]) return false;
+  return sameLogin(left, right) === true;
+}
+
 function mergeLogins(entries: Entry[]): Entry[] {
   const merged: Entry[] = [];
   for (const entry of entries) {
     const twin =
-      entry.provider === CLAUDE && entry.login
-        ? merged.find(
-            (other) =>
-              other.provider === CLAUDE &&
-              other.login !== undefined &&
-              sameLogin(other.login, entry.login as KnownLogin) === true,
-          )
-        : undefined;
+      entry.login === undefined
+        ? undefined
+        : merged.find(
+            (other) => other.login !== undefined && sameAccount(other.login, entry.login),
+          );
     if (!twin) {
       merged.push({ ...entry, ids: [...entry.ids] });
       continue;

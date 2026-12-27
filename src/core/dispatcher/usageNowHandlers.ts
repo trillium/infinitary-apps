@@ -1,10 +1,12 @@
-import { deviceLabel, deviceTakesWork } from "@shared/devices";
+import { deviceLabel, deviceRunsWork } from "@shared/devices";
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
+import { parseOfferingKey } from "@shared/modelSlots";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { USAGE_SWITCH_OFF } from "@shared/usageNow";
 import type { AccountNow } from "../computers/computers";
 import type { CoreServices } from "../coreServices";
+import { accountOnKey } from "../placed/accountKeys";
 import {
   type AllowanceReading,
   type KnownAccount,
@@ -28,6 +30,7 @@ export function usageNowHandlers(
     CoreServices,
     | "recordDatabase"
     | "supervisor"
+    | "firstmate"
     | "computers"
     | "computerPort"
     | "connector"
@@ -83,7 +86,7 @@ export function usageNowHandlers(
       };
       const places: (string | null)[] = [
         null,
-        ...devices.filter((device) => deviceTakesWork(device)).map((device) => device.id),
+        ...devices.filter((device) => deviceRunsWork(device.kind)).map((device) => device.id),
       ];
       for (const place of places) {
         let now: ReturnType<ReturnType<typeof services.computerPort.at>["signIns"]["now"]>;
@@ -96,18 +99,25 @@ export function usageNowHandlers(
         hold(now.accounts);
         read(now.allowance);
       }
+      // A task on another computer keeps no account on its record after a switch there; the app reads the one it is bound to.
+      const accountOf = (taskId: string, recorded: string | null | undefined) => {
+        const bound = services.supervisor.boundAccount(taskId);
+        const id = bound ? accountOnKey(bound).accountId : (recorded ?? undefined);
+        return id ? { accountId: id } : {};
+      };
       const working: WorkingTask[] = services.supervisor.facts.workingTasks().map((record) => ({
         key: record.key,
         title: record.title,
         deviceId: record.deviceId ?? null,
-        ...(record.accountId ? { accountId: record.accountId } : {}),
-        ...(record.model ? { model: record.model } : {}),
+        ...accountOf(record.id, record.accountId),
+        ...(record.model ? { model: parseOfferingKey(record.model).id } : {}),
         ...(record.startedAt ? { startedAt: record.startedAt } : {}),
       }));
       return readUsageNow({
         db: services.recordDatabase,
         now: Date.now(),
         counts: services.supervisor.facts.crewCounts(),
+        firstMateRunning: services.firstmate.isBusy(),
         working,
         known,
         allowance,

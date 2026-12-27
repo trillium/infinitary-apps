@@ -646,7 +646,9 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
    * The crew and account use read, to the captain's own untagged tailnet
    * devices alone, with no key: the keyless hello's own check (`keylessPeer`,
    * which also reads the Open with no link switch). Loopback, any other peer
-   * and any request carrying an Origin are refused, so no page can ask it.
+   * and any request carrying an Origin are refused; a browser sends no Origin on
+   * a plain same-origin or no-cors GET, but another site's page cannot read that
+   * answer, and a cross-site request it can read carries an Origin.
    */
   async function serveUsage(
     read: () => Promise<unknown>,

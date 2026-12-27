@@ -58,6 +58,8 @@ export const usageNowSchema = z.object({
   }),
   first_mate: callSchema.extend({
     account: z.string().nullable(),
+    /** Whether its turn is running now. */
+    running: z.boolean(),
   }),
   accounts: z.array(usageAccountSchema),
 });

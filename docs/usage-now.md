@@ -10,7 +10,7 @@ It is fork code: `src/core/usage/usageNow.ts` builds the answer, `src/core/dispa
 
 - `crew`: `working`, `idle` and `queued` are `crewCounts()`, so they match the window's crew pill.
   `working_now` lists the tasks that tally counts as working (`CrewFacts.workingTasks`): key, title, computer, account (as Settings names it), account id, model and when the task started.
-- `first_mate`: its newest call from the ledger, with its account, model and `age_min`.
+- `first_mate`: whether its turn is running now (`running`), and its newest own call from the ledger, with its account, model and `age_min`; the app's own reply checks, which carry a question, are not its call.
 - `accounts`: one row per inference account, newest call first, never-used accounts last.
   Each row has `provider`, `account` (the name), `account_ids`, `last_call`, `age_min`, `model`, `task`, `computer`, `calls_24h`, `working_now`, and `percent_used` with `percent_measured_at` where an allowance reading names the account.
 

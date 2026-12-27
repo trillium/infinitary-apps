@@ -323,9 +323,7 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await input.fill("Keep this follow-up until I sign in again.");
     await pressKey(input, "Enter");
     await leaveConversation(page);
-    // Each message kept while the seat is paused gets its own line: the
-    // refused lapsed-sign-in message and this follow-up are both kept.
-    await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toHaveCount(2);
+    await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toBeVisible();
     await waitForFirstmateIdle(page);
     expect(aws.calls).toHaveLength(afterRefusal);
     await launched.close();

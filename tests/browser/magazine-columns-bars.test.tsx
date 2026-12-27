@@ -7,9 +7,9 @@ import { bodyDrawn, inCardBody, showCard, stageAtRest } from "./stack";
 import { openWindow } from "./window";
 
 /**
- * Intent (FORK-1519's approved plan, part 1): "Change bars sit beside their part in its column".
- * A revised card maximized in two columns draws each new part's bar in the gap, to the left of
- * the part, also when the part lands in the right column.
+ * Intent (FORK-1519's approved plan, part 1): "Change bars sit beside their part in whichever
+ * column it lands in." A revised card maximized in two columns draws each new part's bar in the
+ * gap, to the left of the part, also when the part lands in the right column.
  */
 
 const READING = "Compare the two release plans";

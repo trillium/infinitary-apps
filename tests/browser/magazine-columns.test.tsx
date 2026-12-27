@@ -216,7 +216,6 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
   const chart = await inCardBody(READING, async () => {
     const spacer = document.createElement("div");
     spacer.setAttribute("data-inf-inset", "");
-    spacer.style.float = "right";
     document.body.prepend(spacer);
     const root = document.documentElement.style;
     const measure = async (width: number) => {

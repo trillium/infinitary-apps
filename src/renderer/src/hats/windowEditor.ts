@@ -803,9 +803,6 @@ export class WindowEditor extends WindowEditorBase {
     let reachable = false;
     for (let at = start.line; at <= end.line; at++) if (!this.lines[at]?.inFrame) reachable = true;
     const whole = this.wholeFile(first);
-    // A range between two places in cards names the cards' words, so the window's lines drawn between them are not
-    // its words. The whole file is the window's own, whatever lines are its first and last.
-    if (!whole && this.cardLine(start.line) && this.cardLine(end.line)) reachable = false;
     if (!reachable) {
       // A take, pre or post (SetSelection passes highlightWord) goes to the card's own cursor (`cardTake.ts`).
       const setting = opts?.focusEditor === true && opts.highlightWord !== undefined;

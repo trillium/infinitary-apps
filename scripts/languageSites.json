@@ -324,7 +324,6 @@
           "pl home/work-notice-folds",
           "ar-XB home/call-turns-beside-cards",
           "pl home/call-turns-beside-cards",
-          "ar-XB home/card-footer-whole-words",
           "pl home/card-footer-whole-words",
           "ar-XB home/card-hats-note-box",
           "pl home/card-hats-note-box",
@@ -1941,7 +1940,6 @@
       },
       {
         "on": [
-          "en-XA home/card-list-column",
           "en-XA home/card-list-groups"
         ],
         "issues": [
@@ -2022,6 +2020,41 @@
           "div horizontal overflow",
           "div horizontal overflow",
           "span horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-footer-whole-words"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "span horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-list-column"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "data-pf-count vertical overflow",
+          "data-task-key-part text: WEB",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "span text: ⇧⌘L",
           "textarea vertical overflow"
         ]
       }

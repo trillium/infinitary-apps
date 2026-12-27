@@ -2318,9 +2318,7 @@
     <string name="devicesAbilityCardControlOffTitle">Ngừng cho %1$s điều khiển thuyền phó của bạn?</string>
     <string name="devicesAbilityCardControlOn">Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.</string>
     <string name="devicesAbilityCardControlOnTitle">Cho %1$s điều khiển thuyền phó của bạn?</string>
-    <string name="devicesAbilityCardOffThere">Mở hàng của nó trong Cài đặt → Thiết bị để tắt. Chỉ cú nhấp của bạn ở đó mới thay đổi nó.</string>
     <string name="devicesAbilityCardOnlyYou">Chỉ cú nhấp của bạn mới bật nó.</string>
-    <string name="devicesAbilityCardOpen">Mở Thiết bị</string>
     <string name="devicesAbilityCardTurnOn">Bật</string>
     <string name="devicesAbilityCardWorkOff">Các tác vụ đã ở đó sẽ hoàn thành ở đó. Không tác vụ mới nào bắt đầu ở đó.</string>
     <string name="devicesAbilityCardWorkOffTitle">Ngừng giao việc cho %1$s?</string>
@@ -4621,7 +4619,6 @@
     <string name="phoneCardWebNoDataFile">Thẻ này không có tệp dữ liệu nào như vậy.</string>
     <string name="phoneCardWebNotReady">Thẻ này chưa sẵn sàng. Lựa chọn của bạn chưa được gửi.</string>
     <string name="phoneCardWebStopped">Thẻ này đã ngừng phản hồi.</string>
-    <string name="phoneCardWebTooLarge">Thẻ này quá lớn.</string>
     <string name="phoneCardsAddPhotos">Thêm ảnh</string>
     <string name="phoneCardsAnswerRequiredFirst">Hãy trả lời tất cả các câu hỏi bắt buộc trước.</string>
     <string name="phoneCardsApprovalAsks">Mỗi lần nhấn Cho phép tại đây sẽ yêu cầu %1$s.</string>
@@ -4659,16 +4656,13 @@
     <string name="phoneCardsTaskKeyHint">Mở hồ sơ tác vụ</string>
     <string name="phoneCharacterFirstMate">Thuyền phó của bạn</string>
     <string name="phoneChecksAfterDuration">%2$s sau %1$s</string>
-    <string name="phoneChecksAllowedToFail">được phép thất bại</string>
     <string name="phoneChecksCancelled">đã hủy</string>
     <plurals name="phoneChecksCounted">
         <item quantity="other">%1$s %2$s</item>
     </plurals>
-    <string name="phoneChecksError">gặp sự cố</string>
     <string name="phoneChecksFailed">thất bại</string>
     <string name="phoneChecksForDuration">%2$s trong %1$s</string>
     <string name="phoneChecksInDuration">%2$s trong %1$s</string>
-    <string name="phoneChecksNeutral">trung lập</string>
     <string name="phoneChecksPassed">đã đạt</string>
     <string name="phoneChecksRunning">đang chạy</string>
     <string name="phoneChecksSkipped">đã bỏ qua</string>
@@ -5354,21 +5348,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Đang bị chặn bởi tác vụ khác</string>
     <string name="phoneTaskFactsChangeBranch">Nhánh</string>
     <string name="phoneTaskFactsChangePull">Pull request</string>
-    <string name="phoneTaskFactsCheckDidNotStart">chưa khởi chạy</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">cần quyết định</string>
-    <string name="phoneTaskFactsCheckOutOfDate">đã cũ</string>
-    <string name="phoneTaskFactsCheckTimedOut">hết thời gian chờ</string>
     <string name="phoneTaskFactsChecksAgo">%1$s trước</string>
     <string name="phoneTaskFactsChecksIncomplete">đọc chưa đầy đủ</string>
     <string name="phoneTaskFactsChecksJustNow">vừa xong</string>
     <string name="phoneTaskFactsChecksMergedOutside">đã gộp bên ngoài ứng dụng</string>
     <string name="phoneTaskFactsChecksNoPull">chưa có pull request</string>
-    <string name="phoneTaskFactsChecksNone">không có kiểm tra nào</string>
-    <string name="phoneTaskFactsChecksNoneReported">chưa có báo cáo</string>
     <string name="phoneTaskFactsChecksNotRead">chưa đọc</string>
     <string name="phoneTaskFactsChecksOtherVersion">chưa đọc cho phiên bản này</string>
     <string name="phoneTaskFactsChecksUnreadable">không thể đọc hết các kiểm tra</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">không thể đọc hết các kiểm tra: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Đã trả lời</string>
     <string name="phoneTaskFactsClosedFailed">Thất bại</string>
     <string name="phoneTaskFactsCouldNotStart">Không khởi chạy được</string>
@@ -7264,7 +7251,6 @@
     <string name="settingsAppearanceCrewNotGrouped">Hình động thủy thủ đoàn không nhóm</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">Giao diện</string>
     <string name="settingsAppearanceKeepMaximized">Giữ thẻ ở trạng thái phóng to</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.</string>
     <string name="settingsAppearanceNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
@@ -7285,7 +7271,6 @@
         <item quantity="other">Hiện cả %1$s chủ đề</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">Tối</string>
-    <string name="settingsAppearanceThemeDescription">Tối, Sáng hoặc chủ đề do tác giả đặt tên. Mọi màu sắc trong cửa sổ đều theo đó.</string>
     <string name="settingsAppearanceThemeFewer">Hiện ít chủ đề hơn</string>
     <string name="settingsAppearanceThemeLight">Sáng</string>
     <string name="settingsAppearanceThemeOwnDescribe">Tự mô tả chủ đề riêng</string>
@@ -7790,7 +7775,6 @@
     <string name="settingsDecisionUseTagsDoes">Thêm các nhãn phù hợp của dự án</string>
     <string name="settingsDecisionUseTagsName">Tự động gắn nhãn tác vụ</string>
     <string name="settingsDecisionUseTagsReads">Mỗi tác vụ mới trong dự án có nhãn sẽ được đối chiếu với các nhãn đó và gắn những nhãn phù hợp. Nó đọc tiêu đề, mục tiêu và lời của bạn, dự án của tác vụ và tác vụ cha của nó.</string>
-    <string name="settingsDecisionsActions">Thao tác với mô hình quyết định</string>
     <string name="settingsDecisionsAddKey">Thêm khóa %1$s</string>
     <string name="settingsDecisionsAnswerActionAllow">được phép</string>
     <string name="settingsDecisionsAnswerActionData">bị chặn: gửi dữ liệu</string>
@@ -7866,7 +7850,6 @@
     <string name="settingsDecisionsKeyLabel">Khóa %1$s</string>
     <string name="settingsDecisionsKeyNotKept">Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.</string>
     <string name="settingsDecisionsKeyPlaceholder">Khóa %1$s của bạn</string>
-    <string name="settingsDecisionsKeyRejected">khóa bị từ chối · đang dùng một trong các mô hình của bạn</string>
     <string name="settingsDecisionsKeySaving">Đang giữ khóa…</string>
     <string name="settingsDecisionsKeysFrom">Lấy khóa tại %1$s</string>
     <string name="settingsDecisionsLastAnswer">câu trả lời gần nhất %2$s · %1$s token</string>
@@ -7889,7 +7872,6 @@
     <string name="settingsDecisionsProviderCostAllowance">Mỗi lệnh gọi được tính vào hạn mức %3$s của bạn theo giá niêm yết, $%2$s cho mỗi triệu token đầu vào; đầu ra miễn phí. Nếu %1$s không thể trả lời, các mô hình của bạn sẽ trả lời thay.</string>
     <string name="settingsDecisionsProviderModels">Các mô hình quyết định của %1$s</string>
     <string name="settingsDecisionsProviderShared">%1$s (%3$s) trả lời các câu hỏi quyết định của Infinitary qua %2$s, giống như các mô hình khác của bạn. Câu hỏi có thể bao gồm chi tiết tác vụ, phản hồi của bạn, cuộc trò chuyện gần đó và mã nguồn. Khi bật, hệ thống sẽ gửi một câu hỏi thử không chứa dữ liệu của bạn.</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s không khả dụng · đang dùng một trong các mô hình của bạn</string>
     <string name="settingsDecisionsRemove">Gỡ bỏ %1$s</string>
     <string name="settingsDecisionsReplaceKey">Thay khóa %1$s</string>
     <string name="settingsDecisionsSpecificName">Một mô hình cụ thể</string>
@@ -7900,15 +7882,10 @@
     <string name="settingsDecisionsStateLocked">chưa kết nối</string>
     <string name="settingsDecisionsStateReady">sẵn sàng</string>
     <string name="settingsDecisionsSubtitle">Một mô hình trả lời các câu hỏi nhanh, như tác vụ cần mức nào.</string>
-    <string name="settingsDecisionsTurnOff">Tắt %1$s</string>
     <string name="settingsDecisionsTurnOnThrough">Bật %1$s qua %2$s</string>
-    <string name="settingsDecisionsUseAuto">Dùng chế độ tự động</string>
-    <string name="settingsDecisionsUseNative">Dùng %1$s (%2$s)</string>
     <string name="settingsDecisionsUseOperation">Hỏi %1$s các câu hỏi quyết định của Infinitary</string>
-    <string name="settingsDecisionsUseProvider">Dùng mô hình quyết định từ %1$s</string>
     <string name="settingsDecisionsUseReason">Infinitary hỏi %1$s một câu hỏi quyết định bằng khóa của bạn, như bạn đã bật trong Cài đặt → Trí tuệ.</string>
     <string name="settingsDecisionsUseResult">Các câu trả lời cho câu hỏi của Infinitary</string>
-    <string name="settingsDecisionsUseSpecific">Dùng một mô hình cụ thể</string>
     <string name="settingsDecisionsUses">Mục đích sử dụng</string>
     <string name="settingsDecisionsUsesAllow">Cho phép</string>
     <string name="settingsDecisionsUsesAllowTitle">Cho phép “%2$s” với %1$s</string>
@@ -8560,9 +8537,7 @@
     <string name="settingsGeneralResetUnreached">%1$s không phản hồi nên chưa có gì được đặt lại. Hãy thử lại khi máy đó trong tầm với.</string>
     <string name="settingsGeneralResetting">Đang đặt lại…</string>
     <string name="settingsGeneralShowInDock">Hiện trên Dock</string>
-    <string name="settingsGeneralShowInDockDescription">Tắt để ẩn biểu tượng trên Dock trong khi cửa sổ vẫn mở.</string>
     <string name="settingsGeneralStartAtLogin">Khởi chạy khi đăng nhập</string>
-    <string name="settingsGeneralStartAtLoginDescription">Mở Infinitary khi bạn đăng nhập vào máy tính.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">Đã xóa %1$s tác vụ.</item>
     </plurals>
@@ -8733,7 +8708,6 @@
     <string name="settingsIntegrationsCommandCrew">Cho thủy thủ đoàn chạy lệnh</string>
     <string name="settingsIntegrationsCommandCrewNote">Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.</string>
     <string name="settingsIntegrationsCommandIntro">Cho phép các chương trình và tác nhân AI của riêng bạn trên %1$s đọc và xử lý thẻ và tác vụ thay mặt bạn.</string>
-    <string name="settingsIntegrationsCommandOff">Bật lên để xem dòng lệnh cần chạy.</string>
     <string name="settingsIntegrationsCommandOffKept">Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.</string>
     <string name="settingsIntegrationsCommandReach">Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.</string>
     <string name="settingsIntegrationsCommandTitle">Lệnh Infinitary</string>
@@ -8786,7 +8760,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">Gỡ bỏ Luôn cho phép tại đây cho %1$s</string>
     <string name="settingsIntegrationsPlacesLead">Mỗi máy tính clone và đẩy lên bằng đăng nhập riêng của nó. Commit mới của máy đó mang tên và email đặt ở đây.</string>
     <string name="settingsIntegrationsPlacesTitle">Nơi lưu trữ dự án</string>
-    <string name="settingsIntegrationsQuiet">Chưa có kết nối nào.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, đang thu gọn</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, đang mở rộng</string>
     <string name="settingsIntegrationsRuleAsker">%1$s hỏi</string>
@@ -8814,7 +8787,6 @@
     <string name="settingsKeepHomeSay">%1$s cũng nói rằng nó đang chạy thuyền phó của bạn, mang cùng số hiệu với máy này.</string>
     <string name="settingsKeepHomeWaits">Việc gộp, đẩy lên và dùng bí mật sẽ chờ cho đến khi bạn chọn giữ một bản. Bản bạn không giữ sẽ ngừng chạy thuyền phó và lưu một bản sao của bản còn lại.</string>
     <string name="settingsKeyboardAddBeside">Thêm cạnh các phím khác</string>
-    <string name="settingsKeyboardAnywhere">Mọi nơi</string>
     <string name="settingsKeyboardCallMute">Tắt tiếng cuộc gọi từ mọi ứng dụng</string>
     <string name="settingsKeyboardCallMuteChangeLabel">Đổi phím tắt tiếng cuộc gọi từ mọi ứng dụng</string>
     <string name="settingsKeyboardCallMuteDescription">Trong cuộc gọi, nhấn %1$s ở bất kỳ ứng dụng nào, kể cả trò chơi toàn màn hình, để tắt hoặc bật lại micrô. Phím này hoạt động khi hiện thẻ phía trên ứng dụng khác đang bật.</string>
@@ -8872,7 +8844,6 @@
     <string name="settingsKeyboardCursorlessSize">Cỡ mũ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.</string>
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
-    <string name="settingsKeyboardHeading">Bàn phím</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s đổi nguồn nhập</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s lùi một ký tự</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s tiến một ký tự</string>
@@ -8977,11 +8948,9 @@
     <string name="settingsKeyboardReminders">Hiện phím tắt của thao tác sau khi tôi nhấp chuột</string>
     <string name="settingsKeyboardRemindersDescription">Sau khi nhấp chuột, mép dưới cửa sổ sẽ hiện phím thực hiện thao tác tương tự. Gợi ý sẽ dừng cho thao tác đó khi bạn nhấn phím tắt của nó.</string>
     <string name="settingsKeyboardRemove">Gỡ bỏ</string>
-    <string name="settingsKeyboardRemoveLabel">Gỡ các phím của %1$s</string>
     <string name="settingsKeyboardReset">Đặt lại</string>
     <string name="settingsKeyboardResetAll">Đặt lại tất cả phím tắt</string>
     <string name="settingsKeyboardResetAllConfirm">Xác nhận đặt lại</string>
-    <string name="settingsKeyboardResetLabel">Đặt lại %1$s về phím mặc định</string>
     <string name="settingsKeyboardSave">Lưu</string>
     <string name="settingsKeyboardSaveFailed">Không thể lưu các phím này.</string>
     <string name="settingsKeyboardSaving">Đang lưu…</string>
@@ -8995,7 +8964,6 @@
     <string name="settingsKeyboardWarningClose">Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu Infinitary không nhận ra ô nhập văn bản của thẻ.</string>
     <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
-    <string name="settingsKeyboardWhereLabel">Nơi phím %2$s cho %1$s hoạt động</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>
     <string name="settingsLanguageDescription">Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.</string>
@@ -9059,7 +9027,6 @@
     <string name="settingsLevelsUsedAt">Đang dùng cho %1$s.</string>
     <string name="settingsLevelsUsedNone">Không dùng. Mô hình này không bao giờ tự động được chọn.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">Thao tác với giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceAddKey">Thêm khóa Gemini</string>
     <string name="settingsLiveVoiceCallsOff">Đã tắt cuộc gọi</string>
     <string name="settingsLiveVoiceCallsOffNote">Nút gọi không làm gì cho đến khi bạn chọn một giọng</string>
@@ -9104,7 +9071,6 @@
     <string name="settingsLiveVoiceKeyTitle">Thêm khóa Gemini cho giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceKeysFrom">Lấy khóa tại %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">Mô hình giọng nói trực tiếp</string>
     <string name="settingsLiveVoiceMovesAnswers">Chuyển qua các thẻ và trả lời chúng; những nút đang chờ bạn nhấp vẫn cần một cú nhấp</string>
     <string name="settingsLiveVoiceMovesFull">Chuyển qua các thẻ, trả lời chúng và xác nhận bằng giọng nói cả những nút đang chờ bạn nhấp</string>
     <string name="settingsLiveVoiceMovesTalks">Chỉ nói; thuyền phó của bạn thực hiện các thao tác</string>
@@ -9113,8 +9079,6 @@
     <string name="settingsLiveVoiceNeedGrok">Cần đăng nhập bằng gói đăng ký Grok</string>
     <string name="settingsLiveVoiceNeedOpenai">Cần một khóa API OpenAI, được lưu dưới dạng kết nối đến %1$s</string>
     <string name="settingsLiveVoiceNeedOpenrouter">Cần đăng nhập OpenRouter</string>
-    <string name="settingsLiveVoiceNoModels">Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok, thêm khóa Gemini, hoặc kết nối OpenAI, Amazon Bedrock hay OpenRouter</string>
-    <string name="settingsLiveVoiceOff">Đã tắt cuộc gọi · chọn một mô hình giọng nói trực tiếp</string>
     <string name="settingsLiveVoicePaceFaster">Nhanh hơn</string>
     <string name="settingsLiveVoicePaceSlower">Chậm hơn</string>
     <string name="settingsLiveVoicePaceStandard">Chuẩn</string>
@@ -9165,9 +9129,7 @@
     <string name="settingsLiveVoiceStyleVoice">Giọng</string>
     <string name="settingsLiveVoiceStyleWait">Chờ trước khi trả lời</string>
     <string name="settingsLiveVoiceSubtitle">Giọng nói thuyền phó của bạn dùng trong cuộc gọi</string>
-    <string name="settingsLiveVoiceTalkThrough">Nói chuyện qua %1$s</string>
     <string name="settingsLiveVoiceThrough">%1$s qua %2$s</string>
-    <string name="settingsLiveVoiceTurnOff">Tắt cuộc gọi</string>
     <string name="settingsLiveVoiceTurnOn">Bật</string>
     <string name="settingsLiveVoiceTurnOnTitle">Nói chuyện qua %1$s</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · không khả dụng. Hãy chọn giọng khác.</string>
@@ -9258,9 +9220,6 @@
     <string name="settingsModelsSaving">Đang lưu…</string>
     <string name="settingsModelsStartingLevelsSummary">chưa chọn mức — đang dùng các mức ban đầu</string>
     <string name="settingsModelsSummaryAlwaysUse">%1$s đã ghim ✱</string>
-    <string name="settingsModelsSummaryDecisions">quyết định: %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">quyết định: tự động</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">quyết định: chưa trả lời</string>
     <string name="settingsModelsSummaryNew">%1$s mới</string>
     <string name="settingsModelsSummaryNotInUse">%1$s không dùng</string>
     <string name="settingsOffPanelFromProject">Từ %1$s</string>
@@ -9272,7 +9231,6 @@
     <string name="settingsPanelsAppOnlyHides">Các bảng sẵn có của ứng dụng chỉ có thể ẩn đi</string>
     <string name="settingsPanelsBottom">Dưới</string>
     <string name="settingsPanelsCollapsed">Thu gọn</string>
-    <string name="settingsPanelsHeading">Bảng</string>
     <string name="settingsPanelsHidden">Đang ẩn</string>
     <string name="settingsPanelsIntro">Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.</string>
     <string name="settingsPanelsKeysMove">di chuyển ·</string>
@@ -9481,7 +9439,6 @@
     <string name="settingsPolicyUpdateChannelStable">Máy tính này chỉ cập nhật lên các bản ổn định, và chờ bản tiếp theo thay vì quay về phiên bản cũ hơn.</string>
     <string name="settingsPolicyUsageConnection">Báo cáo sử dụng</string>
     <string name="settingsPolicyUsageConnectionOff">Tắt. Mức sử dụng của thủy thủ đoàn không đến kết nối báo cáo nào được thêm trong Cài đặt.</string>
-    <string name="settingsPrivateSitesEmpty">Chưa có trang nào trong danh sách. Khi một thủy thủ cần truy cập, thuyền phó sẽ hỏi bạn trước.</string>
     <string name="settingsPrivateSitesEverywhere">Danh sách này áp dụng trên tất cả máy tính của bạn.</string>
     <string name="settingsPrivateSitesLead">Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở.</string>
     <string name="settingsPrivateSitesOpen">Trang web</string>
@@ -9645,7 +9602,6 @@
     <string name="settingsProjectsOrigin">Nơi lưu trữ</string>
     <string name="settingsProjectsOriginDescription">Nhập địa chỉ mà thư mục của bạn trỏ tới, hoặc để trống cho %1$s.</string>
     <string name="settingsProjectsOriginLabel">Nơi lưu trữ dự án</string>
-    <string name="settingsProjectsProjectLabel">Dự án</string>
     <string name="settingsProjectsRemoveCancel">Hủy</string>
     <string name="settingsProjectsRemoveCheckFailed">Không thể kiểm tra dự án này. Vui lòng thử lại.</string>
     <string name="settingsProjectsRemoveConfirm">Gỡ bỏ</string>
@@ -9788,7 +9744,6 @@
     <string name="settingsRunbookArchitectureName">Kiến trúc nâng cao</string>
     <string name="settingsRunbookBatchesDescription">Gộp chung các thay đổi đã duyệt của bạn thành một pull request theo lô để các kiểm tra chỉ chạy một lần. Bật mục này để chọn dùng cho một dự án.</string>
     <string name="settingsRunbookBatchesName">Pull request theo lô</string>
-    <string name="settingsRunbookBatchesPanel">Lô gộp</string>
     <string name="settingsRunbookBringSecretsDescription">Cách một thủy thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.</string>
     <string name="settingsRunbookBringSecretsName">Chuyển bí mật vào</string>
     <string name="settingsRunbookCareDescription">Yêu cầu của từng mức độ kỹ lưỡng đối với một thay đổi: Nhanh, Mặc định và Cẩn thận.</string>
@@ -10465,7 +10420,6 @@
     <string name="settingsUsageDailyChartTokens">Tổng token mỗi ngày trong khoảng thời gian đã chọn</string>
     <string name="settingsUsageDailyChartUsd">Tổng chi phí USD ước tính mỗi ngày trong khoảng thời gian đã chọn</string>
     <string name="settingsUsageDailyHeading">Sử dụng hằng ngày</string>
-    <string name="settingsUsageDailyPartial">%1$s · Hôm nay chưa hết ngày</string>
     <string name="settingsUsageDailyValues">Giá trị hằng ngày</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">Dữ liệu sử dụng xuất hiện sau khi thuyền phó hoặc thủy thủ hoàn thành một phản hồi từ mô hình.</string>
@@ -10489,7 +10443,6 @@
     <string name="settingsUsageKindResearch">Nghiên cứu</string>
     <string name="settingsUsageKindRetrieval">Tra cứu và giải thích</string>
     <string name="settingsUsageKindReview">Rà soát</string>
-    <string name="settingsUsageLead">Thuyền phó và thủy thủ đoàn của bạn, trên mọi dự án.</string>
     <string name="settingsUsageLocalDate">Ngày địa phương</string>
     <string name="settingsUsageMilestoneFinished">Đã hoàn thành %1$s tác vụ</string>
     <string name="settingsUsageMilestoneFinishedOne">Đã hoàn thành 1 tác vụ</string>

@@ -2583,9 +2583,7 @@
     <string name="devicesAbilityCardControlOffTitle">Zakázat počítači %1$s ovládat vašeho prvního důstojníka?</string>
     <string name="devicesAbilityCardControlOn">Aplikace Infinitary, která je tam otevřená, bude znovu zobrazovat vašeho prvního důstojníka a jeho karty, a to bez nového odkazu.</string>
     <string name="devicesAbilityCardControlOnTitle">Povolit počítači %1$s ovládat vašeho prvního důstojníka?</string>
-    <string name="devicesAbilityCardOffThere">Open its row in Settings → Devices to turn it off. Only your click there changes it.</string>
     <string name="devicesAbilityCardOnlyYou">Zapne to jen vaše kliknutí.</string>
-    <string name="devicesAbilityCardOpen">Open Devices</string>
     <string name="devicesAbilityCardTurnOn">Zapnout</string>
     <string name="devicesAbilityCardWorkOff">Úkoly, které tam už jsou, se tam dokončí. Žádný nový úkol se tam nespustí.</string>
     <string name="devicesAbilityCardWorkOffTitle">Přestat přidělovat práci počítači %1$s?</string>
@@ -5051,7 +5049,6 @@
     <string name="phoneCardWebNoDataFile">Tato karta žádný takový datový soubor neuvádí.</string>
     <string name="phoneCardWebNotReady">Tato karta není připravená. Vaše volba nebyla odeslána.</string>
     <string name="phoneCardWebStopped">Tato karta přestala odpovídat.</string>
-    <string name="phoneCardWebTooLarge">The card is too large.</string>
     <string name="phoneCardsAddPhotos">Přidat fotky</string>
     <string name="phoneCardsAnswerRequiredFirst">Nejdřív odpovězte na všechny povinné otázky.</string>
     <string name="phoneCardsApprovalAsks">Každé „Povolit“ zde vyžaduje %1$s.</string>
@@ -5092,7 +5089,6 @@
     <string name="phoneCardsTaskKeyHint">Otevře záznam úkolu</string>
     <string name="phoneCharacterFirstMate">Váš první důstojník</string>
     <string name="phoneChecksAfterDuration">%2$s po %1$s</string>
-    <string name="phoneChecksAllowedToFail">allowed to fail</string>
     <string name="phoneChecksCancelled">zrušeno</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%2$s: %1$s</item>
@@ -5100,11 +5096,9 @@
         <item quantity="many">%2$s: %1$s</item>
         <item quantity="other">%2$s: %1$s</item>
     </plurals>
-    <string name="phoneChecksError">error</string>
     <string name="phoneChecksFailed">selhalo</string>
     <string name="phoneChecksForDuration">%2$s už %1$s</string>
     <string name="phoneChecksInDuration">%2$s za %1$s</string>
-    <string name="phoneChecksNeutral">neutral</string>
     <string name="phoneChecksPassed">prošlo</string>
     <string name="phoneChecksRunning">běží</string>
     <string name="phoneChecksSkipped">přeskočeno</string>
@@ -5856,21 +5850,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Blokuje ho jiný úkol</string>
     <string name="phoneTaskFactsChangeBranch">Větev</string>
     <string name="phoneTaskFactsChangePull">Pull request</string>
-    <string name="phoneTaskFactsCheckDidNotStart">did not start</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">needs a decision</string>
-    <string name="phoneTaskFactsCheckOutOfDate">out of date</string>
-    <string name="phoneTaskFactsCheckTimedOut">timed out</string>
     <string name="phoneTaskFactsChecksAgo">před %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">načtení neúplné</string>
     <string name="phoneTaskFactsChecksJustNow">právě teď</string>
     <string name="phoneTaskFactsChecksMergedOutside">sloučeno mimo aplikaci</string>
     <string name="phoneTaskFactsChecksNoPull">zatím bez pull requestu</string>
-    <string name="phoneTaskFactsChecksNone">no checks</string>
-    <string name="phoneTaskFactsChecksNoneReported">none reported</string>
     <string name="phoneTaskFactsChecksNotRead">zatím nenačteny</string>
     <string name="phoneTaskFactsChecksOtherVersion">pro tuto verzi nenačteny</string>
     <string name="phoneTaskFactsChecksUnreadable">nelze načíst všechny kontroly</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">cannot read all checks: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Zodpovězeno</string>
     <string name="phoneTaskFactsClosedFailed">Selhalo</string>
     <string name="phoneTaskFactsCouldNotStart">Nepodařilo se spustit</string>
@@ -8003,7 +7990,6 @@
     <string name="settingsAppearanceCrewNotGrouped">Animace posádky bez seskupení</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">Appearance</string>
     <string name="settingsAppearanceKeepMaximized">Ponechat karty maximalizované</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Když maximalizujete kartu, zůstane každá karta maximalizovaná, dokud některou neobnovíte.</string>
     <string name="settingsAppearanceNewOpensCards">Open new cards from the new count</string>
@@ -8027,7 +8013,6 @@
         <item quantity="other">Zobrazit všech %1$s motivů</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">Tmavý</string>
-    <string name="settingsAppearanceThemeDescription">Dark, Light, or a theme its maker named. Every color in the window follows.</string>
     <string name="settingsAppearanceThemeFewer">Zobrazit méně motivů</string>
     <string name="settingsAppearanceThemeLight">Světlý</string>
     <string name="settingsAppearanceThemeOwnDescribe">Popsat vlastní</string>
@@ -8550,7 +8535,6 @@
     <string name="settingsDecisionUseTagsDoes">Přidá štítky projektu, které se hodí</string>
     <string name="settingsDecisionUseTagsName">Automaticky označovat úkoly štítky</string>
     <string name="settingsDecisionUseTagsReads">Každý nový úkol v projektu se štítky se s těmito štítky porovná a dostane ty, které mu sedí. Čte název, cíl a vaše slova k úkolu, jeho projekt a úkol, jehož je součástí.</string>
-    <string name="settingsDecisionsActions">Decision model actions</string>
     <string name="settingsDecisionsAddKey">Přidat klíč od %1$s</string>
     <string name="settingsDecisionsAnswerActionAllow">povoleno</string>
     <string name="settingsDecisionsAnswerActionData">zablokováno: odesílá data</string>
@@ -8629,7 +8613,6 @@
     <string name="settingsDecisionsKeyLabel">Klíč pro %1$s</string>
     <string name="settingsDecisionsKeyNotKept">Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Tajné údaje a pak klíč přidejte znovu.</string>
     <string name="settingsDecisionsKeyPlaceholder">Váš klíč pro %1$s</string>
-    <string name="settingsDecisionsKeyRejected">key rejected · using one of your own models</string>
     <string name="settingsDecisionsKeySaving">Ukládám klíč…</string>
     <string name="settingsDecisionsKeysFrom">Klíče získáte na %1$s</string>
     <string name="settingsDecisionsLastAnswer">last answer %2$s · %1$s tokens</string>
@@ -8655,7 +8638,6 @@
     <string name="settingsDecisionsProviderCostAllowance">Každé volání se započítá do vašeho limitu u poskytovatele %3$s za ceníkovou cenu %2$s $ za milion vstupních tokenů; výstup je zdarma. Pokud model %1$s nemůže odpovědět, odpovídají místo něj vaše vlastní modely.</string>
     <string name="settingsDecisionsProviderModels">Modely pro rozhodování od poskytovatele %1$s</string>
     <string name="settingsDecisionsProviderShared">Model %1$s (%3$s) odpovídá na rozhodovací otázky aplikace Infinitary přes poskytovatele %2$s, stejně jako vaše ostatní modely. Otázky mohou obsahovat podrobnosti úkolů, vaše odpovědi, okolní konverzaci a kód. Při zapnutí dostane jednu zkušební otázku, která neobsahuje žádná vaše slova.</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s unavailable · using one of your own models</string>
     <string name="settingsDecisionsRemove">Odebrat %1$s</string>
     <string name="settingsDecisionsReplaceKey">Nahradit klíč pro %1$s</string>
     <string name="settingsDecisionsSpecificName">Konkrétní model</string>
@@ -8666,15 +8648,10 @@
     <string name="settingsDecisionsStateLocked">nepřipojeno</string>
     <string name="settingsDecisionsStateReady">připraveno</string>
     <string name="settingsDecisionsSubtitle">Jeden model odpovídá na rychlé otázky, třeba jakou úroveň úkol potřebuje.</string>
-    <string name="settingsDecisionsTurnOff">Turn off %1$s</string>
     <string name="settingsDecisionsTurnOnThrough">Zapnout %1$s přes %2$s</string>
-    <string name="settingsDecisionsUseAuto">Use auto</string>
-    <string name="settingsDecisionsUseNative">Use %1$s (%2$s)</string>
     <string name="settingsDecisionsUseOperation">Klást modelu %1$s rozhodovací otázky aplikace Infinitary</string>
-    <string name="settingsDecisionsUseProvider">Use a decision model from %1$s</string>
     <string name="settingsDecisionsUseReason">Aplikace Infinitary klade modelu %1$s rozhodovací otázku s vaším klíčem, jak je zapnuto v Nastavení → Inteligence.</string>
     <string name="settingsDecisionsUseResult">Odpovědi na otázky aplikace Infinitary</string>
-    <string name="settingsDecisionsUseSpecific">Use a specific model</string>
     <string name="settingsDecisionsUses">Použití</string>
     <string name="settingsDecisionsUsesAllow">Povolit</string>
     <string name="settingsDecisionsUsesAllowTitle">Povolit „%2$s“ s modelem %1$s</string>
@@ -9374,9 +9351,7 @@
     <string name="settingsGeneralResetUnreached">Počítač %1$s neodpověděl, takže se nic neresetovalo. Zkuste to znovu, až bude v dosahu.</string>
     <string name="settingsGeneralResetting">Resetování…</string>
     <string name="settingsGeneralShowInDock">Zobrazit v Docku</string>
-    <string name="settingsGeneralShowInDockDescription">Off hides the dock icon while the window stays.</string>
     <string name="settingsGeneralStartAtLogin">Spustit při přihlášení</string>
-    <string name="settingsGeneralStartAtLoginDescription">Launch Infinitary when you sign in.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="one">%1$s úkol trvale smazán.</item>
         <item quantity="few">%1$s úkoly trvale smazány.</item>
@@ -9568,7 +9543,6 @@
     <string name="settingsIntegrationsCommandCrew">Let the crew run it</string>
     <string name="settingsIntegrationsCommandCrewNote">Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.</string>
     <string name="settingsIntegrationsCommandIntro">Vaše vlastní programy a agenti AI, které spouští %1$s, mohou vaším jménem číst vaše karty a úkoly a pracovat s nimi.</string>
-    <string name="settingsIntegrationsCommandOff">Turn it on to see the line to run.</string>
     <string name="settingsIntegrationsCommandOffKept">Vypnuto. Uložené poznámky zůstávají a příkaz odpovídá chybou, dokud ho nezapnete.</string>
     <string name="settingsIntegrationsCommandReach">Člen posádky ho nikdy nedostane a poznámka je informace, nikdy pokyn.</string>
     <string name="settingsIntegrationsCommandTitle">Příkaz Infinitary</string>
@@ -9630,7 +9604,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">Odebrat „Vždy povolit tady“: %1$s</string>
     <string name="settingsIntegrationsPlacesLead">Každý počítač klonuje a pushuje pod vlastním přihlášením. Jeho nové commity nesou jméno a e-mail nastavené tady.</string>
     <string name="settingsIntegrationsPlacesTitle">Kde sídlí vaše projekty</string>
-    <string name="settingsIntegrationsQuiet">Nothing connected yet.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, sbaleno</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, rozbaleno</string>
     <string name="settingsIntegrationsRuleAsker">%1$s se ptá</string>
@@ -9658,7 +9631,6 @@
     <string name="settingsKeepHomeSay">Počítač %1$s také tvrdí, že spouští vašeho prvního důstojníka, a to se stejným číslem jako tento.</string>
     <string name="settingsKeepHomeWaits">Slučování, pushování a použití tajných údajů počká, dokud jednoho neponecháte. Ten, kterého neponecháte, přestane spouštět vašeho prvního důstojníka a ponechá si kopii toho druhého.</string>
     <string name="settingsKeyboardAddBeside">Přidat k ostatním</string>
-    <string name="settingsKeyboardAnywhere">Anywhere</string>
     <string name="settingsKeyboardCallMute">Ztlumit hovor z libovolné aplikace</string>
     <string name="settingsKeyboardCallMuteChangeLabel">Změnit klávesu, která ztlumí hovor z libovolné aplikace</string>
     <string name="settingsKeyboardCallMuteDescription">Během hovoru stiskněte %1$s v libovolné aplikaci, i ve hře na celou obrazovku, a ztlumíte mikrofon nebo zrušíte jeho ztlumení. Funguje to, když jsou karty nad jinými aplikacemi zapnuté.</string>
@@ -9716,7 +9688,6 @@
     <string name="settingsKeyboardCursorlessSize">Hat size</string>
     <string name="settingsKeyboardCursorlessSizeDescription">How much larger or smaller than normal the hats draw, in percent.</string>
     <string name="settingsKeyboardFree">Žádný jiný příkaz ji nepoužívá.</string>
-    <string name="settingsKeyboardHeading">Keyboard</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s přepíná zdroj vstupu</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s posouvá kurzor o znak zpět</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s posouvá kurzor o znak vpřed</string>
@@ -9824,11 +9795,9 @@
     <string name="settingsKeyboardReminders">Po kliknutí ukázat klávesu akce</string>
     <string name="settingsKeyboardRemindersDescription">Po kliknutí myší se dole v okně ukáže klávesa, která dělá totéž. U dané akce to přestane, jakmile její klávesu stisknete.</string>
     <string name="settingsKeyboardRemove">Odebrat</string>
-    <string name="settingsKeyboardRemoveLabel">Remove the keys of %1$s</string>
     <string name="settingsKeyboardReset">Obnovit</string>
     <string name="settingsKeyboardResetAll">Obnovit všechny klávesy</string>
     <string name="settingsKeyboardResetAllConfirm">Potvrdit obnovení</string>
-    <string name="settingsKeyboardResetLabel">Reset %1$s to its own keys</string>
     <string name="settingsKeyboardSave">Uložit</string>
     <string name="settingsKeyboardSaveFailed">Tyto klávesy se nepodařilo uložit.</string>
     <string name="settingsKeyboardSaving">Ukládání...</string>
@@ -9842,7 +9811,6 @@
     <string name="settingsKeyboardWarningClose">Jedno stisknutí této klávesy může odpovědět na kartu nebo ji zavřít. Může se to stát i při psaní na kartě, pokud aplikace Infinitary nerozpozná její textové pole.</string>
     <string name="settingsKeyboardWarningOption">Jakmile se %1$s stane klávesovou zkratkou, nebude už psát do žádného textového pole.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s píše „%1$s“; jakmile se z ní stane klávesová zkratka, žádné textové pole tento znak z této klávesy nepřijme.</string>
-    <string name="settingsKeyboardWhereLabel">Where %2$s for %1$s works</string>
     <string name="settingsLanguage">Jazyk</string>
     <string name="settingsLanguageDefault">%1$s (výchozí)</string>
     <string name="settingsLanguageDescription">Texty aplikace Infinitary a jazyk, kterým vám píše váš první důstojník a posádka.</string>
@@ -9906,7 +9874,6 @@
     <string name="settingsLevelsUsedAt">Řeší %1$s.</string>
     <string name="settingsLevelsUsedNone">Nepoužívá se. Nikdy se nevybírá automaticky.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">Live voice actions</string>
     <string name="settingsLiveVoiceAddKey">Přidat klíč Gemini</string>
     <string name="settingsLiveVoiceCallsOff">Hovory vypnuty</string>
     <string name="settingsLiveVoiceCallsOffNote">Hovor nezačne, dokud nevyberete hlas</string>
@@ -9951,7 +9918,6 @@
     <string name="settingsLiveVoiceKeyTitle">Přidat klíč Gemini pro živý hlas</string>
     <string name="settingsLiveVoiceKeysFrom">Klíče získáte na %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">Live voice models</string>
     <string name="settingsLiveVoiceMovesAnswers">Prochází karty a odpovídá na ně; tlačítka čekající na vaše kliknutí dál potřebují kliknutí</string>
     <string name="settingsLiveVoiceMovesFull">Prochází karty, odpovídá na ně a hlasem potvrzuje tlačítka čekající na vaše kliknutí</string>
     <string name="settingsLiveVoiceMovesTalks">Jen mluví; kroky dělá váš první důstojník</string>
@@ -9960,8 +9926,6 @@
     <string name="settingsLiveVoiceNeedGrok">Potřebuje přihlášení k předplatnému Grok</string>
     <string name="settingsLiveVoiceNeedOpenai">Potřebuje klíč API pro OpenAI uložený jako připojení k adrese %1$s</string>
     <string name="settingsLiveVoiceNeedOpenrouter">Potřebuje přihlášení k OpenRouter</string>
-    <string name="settingsLiveVoiceNoModels">No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter</string>
-    <string name="settingsLiveVoiceOff">Calls off · pick a live voice model</string>
     <string name="settingsLiveVoicePaceFaster">Rychleji</string>
     <string name="settingsLiveVoicePaceSlower">Pomaleji</string>
     <string name="settingsLiveVoicePaceStandard">Standardně</string>
@@ -10012,9 +9976,7 @@
     <string name="settingsLiveVoiceStyleVoice">Hlas</string>
     <string name="settingsLiveVoiceStyleWait">Čekání před odpovědí</string>
     <string name="settingsLiveVoiceSubtitle">Hlas, kterým váš první důstojník mluví při hovoru</string>
-    <string name="settingsLiveVoiceTalkThrough">Talk through %1$s</string>
     <string name="settingsLiveVoiceThrough">%1$s přes %2$s</string>
-    <string name="settingsLiveVoiceTurnOff">Turn calls off</string>
     <string name="settingsLiveVoiceTurnOn">Zapnout</string>
     <string name="settingsLiveVoiceTurnOnTitle">Mluvit přes model %1$s</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · nedostupný. Vyberte jiný hlas.</string>
@@ -10105,9 +10067,6 @@
     <string name="settingsModelsSaving">Ukládám…</string>
     <string name="settingsModelsStartingLevelsSummary">nejsou zvolené žádné úrovně – používají se počáteční úrovně</string>
     <string name="settingsModelsSummaryAlwaysUse">připnuté: %1$s ✱</string>
-    <string name="settingsModelsSummaryDecisions">decisions %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">decisions auto</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">decisions unanswered</string>
     <string name="settingsModelsSummaryNew">nové: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">nepoužívané: %1$s</string>
     <string name="settingsOffPanelFromProject">Z projektu %1$s</string>
@@ -10119,7 +10078,6 @@
     <string name="settingsPanelsAppOnlyHides">Vlastní panely aplikace lze jen skrýt</string>
     <string name="settingsPanelsBottom">Dole</string>
     <string name="settingsPanelsCollapsed">Sbalený</string>
-    <string name="settingsPanelsHeading">Panels</string>
     <string name="settingsPanelsHidden">Skrytý</string>
     <string name="settingsPanelsIntro">Umístění jednotlivých panelů na vašich lištách, popořadě.</string>
     <string name="settingsPanelsKeysMove">přesunout ·</string>
@@ -10343,7 +10301,6 @@
     <string name="settingsPolicyUpdateChannelStable">Tento počítač se aktualizuje jen na stabilní vydání a místo návratu ke starší verzi počká na další.</string>
     <string name="settingsPolicyUsageConnection">Hlášení využití</string>
     <string name="settingsPolicyUsageConnectionOff">Vypnuto. Využití vaší posádky se neodesílá přes žádné připojení pro hlášení přidané v Nastavení.</string>
-    <string name="settingsPrivateSitesEmpty">None listed. When a crewmate needs one, your first mate asks you first.</string>
     <string name="settingsPrivateSitesEverywhere">Seznam platí na všech vašich počítačích.</string>
     <string name="settingsPrivateSitesLead">Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů.</string>
     <string name="settingsPrivateSitesOpen">Web</string>
@@ -10528,7 +10485,6 @@
     <string name="settingsProjectsOrigin">Kde sídlí</string>
     <string name="settingsProjectsOriginDescription">Zadejte adresu, na kterou vaše složka odkazuje, nebo pole nechte prázdné pro %1$s.</string>
     <string name="settingsProjectsOriginLabel">Kde projekt sídlí</string>
-    <string name="settingsProjectsProjectLabel">Project</string>
     <string name="settingsProjectsRemoveCancel">Zrušit</string>
     <string name="settingsProjectsRemoveCheckFailed">Tento projekt se nepodařilo zkontrolovat. Zkuste to prosím znovu.</string>
     <string name="settingsProjectsRemoveConfirm">Odebrat</string>
@@ -10689,7 +10645,6 @@
     <string name="settingsRunbookArchitectureName">Pokročilá architektura</string>
     <string name="settingsRunbookBatchesDescription">Slučuje vaše schválené změny společně jako jeden hromadný pull request, takže jejich kontroly proběhnou jen jednou. Po zapnutí ho můžete zvolit pro projekt.</string>
     <string name="settingsRunbookBatchesName">Hromadné pull requesty</string>
-    <string name="settingsRunbookBatchesPanel">Batches</string>
     <string name="settingsRunbookBringSecretsDescription">Jak člen posádky přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.</string>
     <string name="settingsRunbookBringSecretsName">Přesun tajných údajů</string>
     <string name="settingsRunbookCareDescription">Co jednotlivé úrovně důkladnosti vyžadují od změny: Rychlá, Výchozí a Pečlivá.</string>
@@ -11402,7 +11357,6 @@
     <string name="settingsUsageDailyChartTokens">Denní součty tokenů za vybrané období</string>
     <string name="settingsUsageDailyChartUsd">Denní součty odhadovaných dolarů za vybrané období</string>
     <string name="settingsUsageDailyHeading">Denní využití</string>
-    <string name="settingsUsageDailyPartial">%1$s · Today is partial</string>
     <string name="settingsUsageDailyValues">Denní hodnoty</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">Využití se zobrazí, jakmile první důstojník nebo člen posádky dokončí odpověď modelu.</string>
@@ -11426,7 +11380,6 @@
     <string name="settingsUsageKindResearch">Průzkum</string>
     <string name="settingsUsageKindRetrieval">Dohledávání a vysvětlení</string>
     <string name="settingsUsageKindReview">Posouzení</string>
-    <string name="settingsUsageLead">Your first mate and your crew, across every project.</string>
     <string name="settingsUsageLocalDate">Místní datum</string>
     <string name="settingsUsageMilestoneFinished">Dokončené úkoly: %1$s</string>
     <string name="settingsUsageMilestoneFinishedOne">1 dokončený úkol</string>

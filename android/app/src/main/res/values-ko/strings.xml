@@ -2318,9 +2318,7 @@
     <string name="devicesAbilityCardControlOffTitle">%1$s 컴퓨터에서 일등항해사를 조작하지 못하게 할까요?</string>
     <string name="devicesAbilityCardControlOn">그곳에서 연 Infinitary에 새 링크 없이 일등항해사와 카드가 다시 보여요.</string>
     <string name="devicesAbilityCardControlOnTitle">%1$s 컴퓨터에서 일등항해사를 조작할 수 있게 할까요?</string>
-    <string name="devicesAbilityCardOffThere">끄려면 설정 → 기기에서 그 행을 여세요. 그곳에서 직접 클릭해야만 바뀌어요.</string>
     <string name="devicesAbilityCardOnlyYou">직접 클릭해야만 켜져요.</string>
-    <string name="devicesAbilityCardOpen">기기 열기</string>
     <string name="devicesAbilityCardTurnOn">켜기</string>
     <string name="devicesAbilityCardWorkOff">이미 그곳에 있는 작업은 그곳에서 끝나요. 새 작업은 그곳에서 시작되지 않아요.</string>
     <string name="devicesAbilityCardWorkOffTitle">%1$s 컴퓨터에 작업을 그만 맡길까요?</string>
@@ -4621,7 +4619,6 @@
     <string name="phoneCardWebNoDataFile">이 카드가 가리키는 데이터 파일이 없어요.</string>
     <string name="phoneCardWebNotReady">이 카드가 아직 준비되지 않았어요. 선택은 보내지 않았어요.</string>
     <string name="phoneCardWebStopped">이 카드가 응답을 멈췄어요.</string>
-    <string name="phoneCardWebTooLarge">카드가 너무 커요.</string>
     <string name="phoneCardsAddPhotos">사진 추가</string>
     <string name="phoneCardsAnswerRequiredFirst">필수 질문에 먼저 모두 답하세요.</string>
     <string name="phoneCardsApprovalAsks">여기에서 허용할 때마다 %1$s을(를) 요청해요.</string>
@@ -4659,16 +4656,13 @@
     <string name="phoneCardsTaskKeyHint">작업 기록을 열어요</string>
     <string name="phoneCharacterFirstMate">일등항해사</string>
     <string name="phoneChecksAfterDuration">%1$s 후 %2$s</string>
-    <string name="phoneChecksAllowedToFail">실패 허용</string>
     <string name="phoneChecksCancelled">취소됨</string>
     <plurals name="phoneChecksCounted">
         <item quantity="other">%2$s %1$s개</item>
     </plurals>
-    <string name="phoneChecksError">오류</string>
     <string name="phoneChecksFailed">실패</string>
     <string name="phoneChecksForDuration">%1$s째 %2$s</string>
     <string name="phoneChecksInDuration">%1$s 만에 %2$s</string>
-    <string name="phoneChecksNeutral">중립</string>
     <string name="phoneChecksPassed">통과</string>
     <string name="phoneChecksRunning">실행 중</string>
     <string name="phoneChecksSkipped">건너뜀</string>
@@ -5354,21 +5348,14 @@
     <string name="phoneTaskFactsBlockedByAnother">다른 작업에 막혀 있음</string>
     <string name="phoneTaskFactsChangeBranch">분기</string>
     <string name="phoneTaskFactsChangePull">끌어오기 요청</string>
-    <string name="phoneTaskFactsCheckDidNotStart">시작 안 됨</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">결정 필요</string>
-    <string name="phoneTaskFactsCheckOutOfDate">최신 아님</string>
-    <string name="phoneTaskFactsCheckTimedOut">시간 초과</string>
     <string name="phoneTaskFactsChecksAgo">%1$s 전</string>
     <string name="phoneTaskFactsChecksIncomplete">읽기 불완전</string>
     <string name="phoneTaskFactsChecksJustNow">방금</string>
     <string name="phoneTaskFactsChecksMergedOutside">앱 밖에서 병합됨</string>
     <string name="phoneTaskFactsChecksNoPull">아직 끌어오기 요청 없음</string>
-    <string name="phoneTaskFactsChecksNone">검사 없음</string>
-    <string name="phoneTaskFactsChecksNoneReported">보고된 검사 없음</string>
     <string name="phoneTaskFactsChecksNotRead">아직 읽지 않음</string>
     <string name="phoneTaskFactsChecksOtherVersion">이 버전에서는 읽지 않음</string>
     <string name="phoneTaskFactsChecksUnreadable">모든 검사를 읽을 수 없음</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">모든 검사를 읽을 수 없음: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">답변함</string>
     <string name="phoneTaskFactsClosedFailed">실패함</string>
     <string name="phoneTaskFactsCouldNotStart">시작하지 못했어요</string>
@@ -7264,7 +7251,6 @@
     <string name="settingsAppearanceCrewNotGrouped">선원 애니메이션을 묶지 않았어요</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">모양</string>
     <string name="settingsAppearanceKeepMaximized">카드 최대화 유지</string>
     <string name="settingsAppearanceKeepMaximizedDescription">카드를 최대화하면, 카드 하나를 원래 크기로 되돌릴 때까지 모든 카드가 최대화된 채로 있어요.</string>
     <string name="settingsAppearanceNewOpensCards">새 카드 수에서 새 카드 열기</string>
@@ -7285,7 +7271,6 @@
         <item quantity="other">테마 %1$s개 모두 보기</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">다크</string>
-    <string name="settingsAppearanceThemeDescription">다크, 라이트, 또는 제작자가 이름 붙인 테마. 창의 모든 색이 따라 바뀝니다.</string>
     <string name="settingsAppearanceThemeFewer">테마 적게 보기</string>
     <string name="settingsAppearanceThemeLight">라이트</string>
     <string name="settingsAppearanceThemeOwnDescribe">직접 설명하기</string>
@@ -7790,7 +7775,6 @@
     <string name="settingsDecisionUseTagsDoes">프로젝트 태그 중 맞는 것을 달아요</string>
     <string name="settingsDecisionUseTagsName">작업에 자동으로 태그 달기</string>
     <string name="settingsDecisionUseTagsReads">태그가 있는 프로젝트의 새 작업을 각 태그와 비교해 맞는 태그를 답니다. 작업의 제목, 목표, 내 말, 프로젝트, 상위 작업을 읽습니다.</string>
-    <string name="settingsDecisionsActions">결정 모델 동작</string>
     <string name="settingsDecisionsAddKey">%1$s 키 추가</string>
     <string name="settingsDecisionsAnswerActionAllow">허용됨</string>
     <string name="settingsDecisionsAnswerActionData">멈춤: 데이터를 보냄</string>
@@ -7866,7 +7850,6 @@
     <string name="settingsDecisionsKeyLabel">%1$s 키</string>
     <string name="settingsDecisionsKeyNotKept">비밀 정보가 지금 키를 보관하지 못했어요. 설정 → 비밀 정보를 연 다음 키를 다시 추가하세요.</string>
     <string name="settingsDecisionsKeyPlaceholder">%1$s 키</string>
-    <string name="settingsDecisionsKeyRejected">키 거부됨 · 선장님의 모델 중 하나 사용 중</string>
     <string name="settingsDecisionsKeySaving">키를 보관하는 중…</string>
     <string name="settingsDecisionsKeysFrom">키는 %1$s에서 받아요</string>
     <string name="settingsDecisionsLastAnswer">마지막 답 %2$s · 토큰 %1$s개</string>
@@ -7889,7 +7872,6 @@
     <string name="settingsDecisionsProviderCostAllowance">호출할 때마다 %3$s 사용 한도에서 정가로 차감돼요. 입력 토큰 100만 개당 $%2$s이고 출력은 무료예요. %1$s이 답하지 못하면 선장님의 모델이 대신 답해요.</string>
     <string name="settingsDecisionsProviderModels">%1$s 결정 모델</string>
     <string name="settingsDecisionsProviderShared">%1$s(%3$s)은 다른 모델처럼 %2$s를 통해 Infinitary의 결정 질문에 답해요. 질문에는 작업 세부 사항, 선장님의 답장, 주변 대화와 코드가 들어갈 수 있어요. 켜면 선장님의 말은 전혀 담기지 않은 테스트 질문 하나를 보내요.</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s 사용 불가 · 선장님의 모델 중 하나 사용 중</string>
     <string name="settingsDecisionsRemove">%1$s 제거</string>
     <string name="settingsDecisionsReplaceKey">%1$s 키 바꾸기</string>
     <string name="settingsDecisionsSpecificName">특정 모델</string>
@@ -7900,15 +7882,10 @@
     <string name="settingsDecisionsStateLocked">연결 안 됨</string>
     <string name="settingsDecisionsStateReady">준비됨</string>
     <string name="settingsDecisionsSubtitle">작업에 어떤 수준이 필요한지 같은 간단한 질문에 모델 하나가 답해요.</string>
-    <string name="settingsDecisionsTurnOff">%1$s 끄기</string>
     <string name="settingsDecisionsTurnOnThrough">%2$s로 %1$s 켜기</string>
-    <string name="settingsDecisionsUseAuto">자동 사용</string>
-    <string name="settingsDecisionsUseNative">%1$s 사용(%2$s)</string>
     <string name="settingsDecisionsUseOperation">%1$s에 Infinitary의 결정 질문하기</string>
-    <string name="settingsDecisionsUseProvider">%1$s 결정 모델 사용</string>
     <string name="settingsDecisionsUseReason">설정 → 지능에서 켠 대로 Infinitary가 내 키로 %1$s에 결정 질문을 해요.</string>
     <string name="settingsDecisionsUseResult">Infinitary의 질문에 대한 답</string>
-    <string name="settingsDecisionsUseSpecific">특정 모델 사용</string>
     <string name="settingsDecisionsUses">용도</string>
     <string name="settingsDecisionsUsesAllow">허용</string>
     <string name="settingsDecisionsUsesAllowTitle">%1$s에 “%2$s” 허용</string>
@@ -8560,9 +8537,7 @@
     <string name="settingsGeneralResetUnreached">%1$s에서 응답이 없어서 아무것도 재설정하지 않았어요. 연결되면 다시 시도하세요.</string>
     <string name="settingsGeneralResetting">재설정하는 중…</string>
     <string name="settingsGeneralShowInDock">Dock에 표시</string>
-    <string name="settingsGeneralShowInDockDescription">끄면 창은 그대로 두고 Dock 아이콘만 숨겨요.</string>
     <string name="settingsGeneralStartAtLogin">로그인 시 시작</string>
-    <string name="settingsGeneralStartAtLoginDescription">로그인하면 Infinitary를 실행해요.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">작업 %1$s개를 완전히 삭제했어요.</item>
     </plurals>
@@ -8733,7 +8708,6 @@
     <string name="settingsIntegrationsCommandCrew">선원들도 실행하게 하기</string>
     <string name="settingsIntegrationsCommandCrewNote">선원이 실행하는 프로그램(예: 설치 단계)이 이 명령으로 읽고, 지켜보고, 메모를 남길 수 있어요. 내 이름으로 카드를 누르거나 답하거나 일등항해사와 대화하지는 않아요.</string>
     <string name="settingsIntegrationsCommandIntro">%1$s에 있는 내 프로그램과 AI 에이전트가 내 이름으로 카드와 작업을 읽고 처리할 수 있어요.</string>
-    <string name="settingsIntegrationsCommandOff">켜면 실행할 줄이 보여요.</string>
     <string name="settingsIntegrationsCommandOffKept">꺼져 있어요. 저장된 메모는 남고, 켤 때까지 명령은 오류로 답해요.</string>
     <string name="settingsIntegrationsCommandReach">선원은 절대 이걸 받지 않고, 메모는 정보일 뿐 지시가 아니에요.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary 명령</string>
@@ -8786,7 +8760,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">%1$s에 대한 ‘여기서 항상 허용’ 제거</string>
     <string name="settingsIntegrationsPlacesLead">각 컴퓨터는 자기 로그인으로 복제하고 푸시해요. 새 커밋에는 여기서 정한 이름과 이메일이 들어가요.</string>
     <string name="settingsIntegrationsPlacesTitle">프로젝트가 있는 곳</string>
-    <string name="settingsIntegrationsQuiet">아직 연결된 것이 없어요.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, 접힘</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, 펼쳐짐</string>
     <string name="settingsIntegrationsRuleAsker">%1$s에서 물어봄</string>
@@ -8814,7 +8787,6 @@
     <string name="settingsKeepHomeSay">%1$s도 이 컴퓨터와 같은 번호로 일등항해사를 실행한다고 말해요.</string>
     <string name="settingsKeepHomeWaits">하나를 남길 때까지 병합, 푸시, 비밀 정보 사용은 기다려요. 남기지 않은 쪽은 일등항해사 실행을 멈추고 다른 쪽의 사본을 둬요.</string>
     <string name="settingsKeyboardAddBeside">다른 키 옆에 추가</string>
-    <string name="settingsKeyboardAnywhere">어디서나</string>
     <string name="settingsKeyboardCallMute">어느 앱에서나 통화 음소거</string>
     <string name="settingsKeyboardCallMuteChangeLabel">어느 앱에서나 통화를 음소거하는 키 바꾸기</string>
     <string name="settingsKeyboardCallMuteDescription">통화 중에 어느 앱에서나, 전체 화면 게임에서도 %1$s를 누르면 마이크를 음소거하거나 다시 켤 수 있어요. 다른 앱 위에 카드 보이기가 켜져 있을 때 동작해요.</string>
@@ -8872,7 +8844,6 @@
     <string name="settingsKeyboardCursorlessSize">모자 크기</string>
     <string name="settingsKeyboardCursorlessSizeDescription">모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.</string>
     <string name="settingsKeyboardFree">다른 명령이 쓰지 않는 키예요.</string>
-    <string name="settingsKeyboardHeading">키보드</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s은(는) 입력 소스를 바꿔요</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s은(는) 한 글자 뒤로 이동해요</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s은(는) 한 글자 앞으로 이동해요</string>
@@ -8977,11 +8948,9 @@
     <string name="settingsKeyboardReminders">클릭한 동작의 키 보여 주기</string>
     <string name="settingsKeyboardRemindersDescription">마우스로 클릭하면 같은 일을 하는 키를 창 아래쪽에 보여 줘요. 그 동작의 키를 한 번 누르면 더 이상 보이지 않아요.</string>
     <string name="settingsKeyboardRemove">제거</string>
-    <string name="settingsKeyboardRemoveLabel">%1$s의 키 제거</string>
     <string name="settingsKeyboardReset">재설정</string>
     <string name="settingsKeyboardResetAll">모든 키 재설정</string>
     <string name="settingsKeyboardResetAllConfirm">재설정 확인</string>
-    <string name="settingsKeyboardResetLabel">%1$s의 키를 원래 키로 재설정</string>
     <string name="settingsKeyboardSave">저장</string>
     <string name="settingsKeyboardSaveFailed">이 키를 저장할 수 없었어요.</string>
     <string name="settingsKeyboardSaving">저장 중...</string>
@@ -8995,7 +8964,6 @@
     <string name="settingsKeyboardWarningClose">이 키를 한 번만 눌러도 카드에 답하거나 카드를 닫을 수 있어요. Infinitary가 카드의 입력란을 알아보지 못하면 카드 안에서 입력하는 중에도 그럴 수 있어요.</string>
     <string name="settingsKeyboardWarningOption">단축키로 정하면 어떤 입력란에서도 %1$s 키로 입력할 수 없게 돼요.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 키를 누르면 “%1$s” 글자가 입력되지만, 단축키로 정하면 어떤 입력란에서도 이 키로 그 글자를 입력할 수 없게 돼요.</string>
-    <string name="settingsKeyboardWhereLabel">%1$s의 %2$s 키가 작동하는 곳</string>
     <string name="settingsLanguage">언어</string>
     <string name="settingsLanguageDefault">%1$s(기본)</string>
     <string name="settingsLanguageDescription">Infinitary가 보여 주는 말, 그리고 일등항해사와 선원들이 여러분에게 쓰는 언어예요.</string>
@@ -9059,7 +9027,6 @@
     <string name="settingsLevelsUsedAt">%1$s을 담당합니다.</string>
     <string name="settingsLevelsUsedNone">사용 안 함. 저절로 선택되는 일은 없어요.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">실시간 음성 동작</string>
     <string name="settingsLiveVoiceAddKey">Gemini 키 추가</string>
     <string name="settingsLiveVoiceCallsOff">통화 꺼짐</string>
     <string name="settingsLiveVoiceCallsOffNote">목소리를 고를 때까지 통화 버튼은 아무것도 하지 않아요</string>
@@ -9104,7 +9071,6 @@
     <string name="settingsLiveVoiceKeyTitle">실시간 음성용 Gemini 키 추가</string>
     <string name="settingsLiveVoiceKeysFrom">키는 %1$s에서 받아요</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">실시간 음성 모델</string>
     <string name="settingsLiveVoiceMovesAnswers">카드를 넘기며 답해요. 클릭을 기다리는 버튼은 그대로 클릭해야 해요</string>
     <string name="settingsLiveVoiceMovesFull">카드를 넘기며 답하고, 클릭을 기다리는 버튼도 음성으로 확인해요</string>
     <string name="settingsLiveVoiceMovesTalks">말만 해요. 조작은 일등항해사가 해요</string>
@@ -9113,8 +9079,6 @@
     <string name="settingsLiveVoiceNeedGrok">Grok 구독 로그인이 필요해요</string>
     <string name="settingsLiveVoiceNeedOpenai">%1$s 연결로 저장한 OpenAI API 키가 필요해요</string>
     <string name="settingsLiveVoiceNeedOpenrouter">OpenRouter 로그인이 필요해요</string>
-    <string name="settingsLiveVoiceNoModels">아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나, Gemini 키를 추가하거나, OpenAI, Amazon Bedrock, OpenRouter 중 하나를 연결하세요</string>
-    <string name="settingsLiveVoiceOff">통화 꺼짐 · 실시간 음성 모델을 고르세요</string>
     <string name="settingsLiveVoicePaceFaster">빠르게</string>
     <string name="settingsLiveVoicePaceSlower">느리게</string>
     <string name="settingsLiveVoicePaceStandard">기본</string>
@@ -9165,9 +9129,7 @@
     <string name="settingsLiveVoiceStyleVoice">목소리</string>
     <string name="settingsLiveVoiceStyleWait">응답 전 대기</string>
     <string name="settingsLiveVoiceSubtitle">통화에서 일등항해사가 말하는 목소리</string>
-    <string name="settingsLiveVoiceTalkThrough">%1$s(으)로 대화하기</string>
     <string name="settingsLiveVoiceThrough">%2$s 경유 %1$s</string>
-    <string name="settingsLiveVoiceTurnOff">통화 끄기</string>
     <string name="settingsLiveVoiceTurnOn">켜기</string>
     <string name="settingsLiveVoiceTurnOnTitle">%1$s(으)로 대화하기</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · 사용할 수 없어요. 다른 목소리를 고르세요.</string>
@@ -9258,9 +9220,6 @@
     <string name="settingsModelsSaving">저장하는 중…</string>
     <string name="settingsModelsStartingLevelsSummary">고른 수준 없음 - 처음 수준 사용 중</string>
     <string name="settingsModelsSummaryAlwaysUse">%1$s개 고정 ✱</string>
-    <string name="settingsModelsSummaryDecisions">결정: %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">결정: 자동</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">결정: 답 없음</string>
     <string name="settingsModelsSummaryNew">%1$s개 새로 추가됨</string>
     <string name="settingsModelsSummaryNotInUse">%1$s개 사용 안 함</string>
     <string name="settingsOffPanelFromProject">%1$s에서</string>
@@ -9272,7 +9231,6 @@
     <string name="settingsPanelsAppOnlyHides">앱 자체 패널은 숨기기만 할 수 있습니다</string>
     <string name="settingsPanelsBottom">아래</string>
     <string name="settingsPanelsCollapsed">접힘</string>
-    <string name="settingsPanelsHeading">패널</string>
     <string name="settingsPanelsHidden">숨겨짐</string>
     <string name="settingsPanelsIntro">각 패널이 레일의 어디에 어떤 순서로 놓이는지예요.</string>
     <string name="settingsPanelsKeysMove">이동 ·</string>
@@ -9481,7 +9439,6 @@
     <string name="settingsPolicyUpdateChannelStable">이 컴퓨터는 안정 버전으로만 업데이트하고, 이전 버전으로 돌아가지 않고 다음 안정 버전을 기다려요.</string>
     <string name="settingsPolicyUsageConnection">사용량 보고</string>
     <string name="settingsPolicyUsageConnectionOff">꺼짐. 선원들의 사용량은 설정에서 추가한 보고 연결로 가지 않아요.</string>
-    <string name="settingsPrivateSitesEmpty">아직 없어요. 선원에게 필요하면 일등항해사가 먼저 물어봐요.</string>
     <string name="settingsPrivateSitesEverywhere">이 목록은 내 모든 컴퓨터에 적용돼요.</string>
     <string name="settingsPrivateSitesLead">작업 브라우저가 열 수 있는 사무실, 집, VPN 네트워크의 사이트예요.</string>
     <string name="settingsPrivateSitesOpen">사이트</string>
@@ -9645,7 +9602,6 @@
     <string name="settingsProjectsOrigin">있는 곳</string>
     <string name="settingsProjectsOriginDescription">폴더가 가리키는 주소를 입력하거나, %1$s(으)로 두려면 비워 두세요.</string>
     <string name="settingsProjectsOriginLabel">프로젝트가 있는 곳</string>
-    <string name="settingsProjectsProjectLabel">프로젝트</string>
     <string name="settingsProjectsRemoveCancel">취소</string>
     <string name="settingsProjectsRemoveCheckFailed">이 프로젝트를 확인할 수 없어요. 다시 시도해 주세요.</string>
     <string name="settingsProjectsRemoveConfirm">제거</string>
@@ -9788,7 +9744,6 @@
     <string name="settingsRunbookArchitectureName">고급 아키텍처</string>
     <string name="settingsRunbookBatchesDescription">승인한 변경을 하나의 일괄 끌어오기 요청으로 함께 병합해서 검사를 한 번만 실행해요. 켜면 프로젝트에서 이 방식을 고를 수 있어요.</string>
     <string name="settingsRunbookBatchesName">일괄 끌어오기 요청</string>
-    <string name="settingsRunbookBatchesPanel">일괄 끌어오기 요청</string>
     <string name="settingsRunbookBringSecretsDescription">선원이 어떤 에이전트에게도 값을 보이지 않고 다른 도구(Automic Vault, .env 파일, macOS 키체인 등)에서 비밀 정보로 옮기는 방법. 옮기는 동안에만 읽어요.</string>
     <string name="settingsRunbookBringSecretsName">비밀 정보 옮겨 오기</string>
     <string name="settingsRunbookCareDescription">주의 수준마다 변경에 요구하는 것: 빠르게, 기본, 신중하게.</string>
@@ -10465,7 +10420,6 @@
     <string name="settingsUsageDailyChartTokens">선택한 기간의 일별 토큰 합계</string>
     <string name="settingsUsageDailyChartUsd">선택한 기간의 일별 추정 달러 합계</string>
     <string name="settingsUsageDailyHeading">일별 사용량</string>
-    <string name="settingsUsageDailyPartial">%1$s · 오늘은 아직 진행 중</string>
     <string name="settingsUsageDailyValues">일별 값</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">일등항해사나 선원이 모델 응답을 하나 끝내면 사용량이 나타나요.</string>
@@ -10489,7 +10443,6 @@
     <string name="settingsUsageKindResearch">조사</string>
     <string name="settingsUsageKindRetrieval">찾아보기와 설명</string>
     <string name="settingsUsageKindReview">검토</string>
-    <string name="settingsUsageLead">모든 프로젝트에 걸친 일등항해사와 선원들의 사용량이에요.</string>
     <string name="settingsUsageLocalDate">현지 날짜</string>
     <string name="settingsUsageMilestoneFinished">작업 %1$s개 완료</string>
     <string name="settingsUsageMilestoneFinishedOne">작업 1개 완료</string>

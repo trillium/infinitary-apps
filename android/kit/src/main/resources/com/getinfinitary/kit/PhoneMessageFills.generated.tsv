@@ -2133,9 +2133,7 @@ devicesAbilityCardControlOff
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
 devicesAbilityCardControlOnTitle	device	
-devicesAbilityCardOffThere		
 devicesAbilityCardOnlyYou		
-devicesAbilityCardOpen		
 devicesAbilityCardTurnOn		
 devicesAbilityCardWorkOff		
 devicesAbilityCardWorkOffTitle	device	
@@ -4326,7 +4324,6 @@ phoneCardWebNoAnswer
 phoneCardWebNoDataFile		
 phoneCardWebNotReady		
 phoneCardWebStopped		
-phoneCardWebTooLarge		
 phoneCardsAddPhotos		
 phoneCardsAnswerRequiredFirst		
 phoneCardsApprovalAsks	confirmation	
@@ -4362,14 +4359,11 @@ phoneCardsTakePhoto
 phoneCardsTaskKeyHint		
 phoneCharacterFirstMate		
 phoneChecksAfterDuration	duration,words	
-phoneChecksAllowedToFail		
 phoneChecksCancelled		
 phoneChecksCounted	count,word	count
-phoneChecksError		
 phoneChecksFailed		
 phoneChecksForDuration	duration,words	
 phoneChecksInDuration	duration,words	
-phoneChecksNeutral		
 phoneChecksPassed		
 phoneChecksRunning		
 phoneChecksSkipped		
@@ -5011,21 +5005,14 @@ phoneTaskFactsAwayUpdating	computer
 phoneTaskFactsBlockedByAnother		
 phoneTaskFactsChangeBranch		
 phoneTaskFactsChangePull		
-phoneTaskFactsCheckDidNotStart		
-phoneTaskFactsCheckNeedsDecision		
-phoneTaskFactsCheckOutOfDate		
-phoneTaskFactsCheckTimedOut		
 phoneTaskFactsChecksAgo	age	
 phoneTaskFactsChecksIncomplete		
 phoneTaskFactsChecksJustNow		
 phoneTaskFactsChecksMergedOutside		
 phoneTaskFactsChecksNoPull		
-phoneTaskFactsChecksNone		
-phoneTaskFactsChecksNoneReported		
 phoneTaskFactsChecksNotRead		
 phoneTaskFactsChecksOtherVersion		
 phoneTaskFactsChecksUnreadable		
-phoneTaskFactsChecksUnreadableWhy	problem	
 phoneTaskFactsClosedAnswered		
 phoneTaskFactsClosedFailed		
 phoneTaskFactsCouldNotStart		
@@ -6759,7 +6746,6 @@ settingsAppearanceCrewModelNamesDescription
 settingsAppearanceCrewNotGrouped		
 settingsAppearanceFastPathPresses		
 settingsAppearanceFastPathPressesDescription		
-settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
 settingsAppearanceNewOpensCards		
@@ -6778,7 +6764,6 @@ settingsAppearanceTaskKeyNamesDescription
 settingsAppearanceTheme		
 settingsAppearanceThemeAll	count	count
 settingsAppearanceThemeDark		
-settingsAppearanceThemeDescription		
 settingsAppearanceThemeFewer		
 settingsAppearanceThemeLight		
 settingsAppearanceThemeOwnDescribe		
@@ -7268,7 +7253,6 @@ settingsDecisionUseSavedResetReads
 settingsDecisionUseTagsDoes		
 settingsDecisionUseTagsName		
 settingsDecisionUseTagsReads		
-settingsDecisionsActions		
 settingsDecisionsAddKey	vendor	
 settingsDecisionsAnswerActionAllow		
 settingsDecisionsAnswerActionData		
@@ -7342,7 +7326,6 @@ settingsDecisionsKeyActions	vendor
 settingsDecisionsKeyLabel	model	
 settingsDecisionsKeyNotKept		
 settingsDecisionsKeyPlaceholder	vendor	
-settingsDecisionsKeyRejected		
 settingsDecisionsKeySaving		
 settingsDecisionsKeysFrom	url	
 settingsDecisionsLastAnswer	tokens,value	
@@ -7363,7 +7346,6 @@ settingsDecisionsProviderCostAccount	model,price,provider
 settingsDecisionsProviderCostAllowance	model,price,provider	
 settingsDecisionsProviderModels	provider	
 settingsDecisionsProviderShared	model,provider,vendor	
-settingsDecisionsProviderUnavailable	provider	
 settingsDecisionsRemove	model	
 settingsDecisionsReplaceKey	model	
 settingsDecisionsSpecificName		
@@ -7374,15 +7356,10 @@ settingsDecisionsStateKeyRejected
 settingsDecisionsStateLocked		
 settingsDecisionsStateReady		
 settingsDecisionsSubtitle		
-settingsDecisionsTurnOff	model	
 settingsDecisionsTurnOnThrough	model,provider	
-settingsDecisionsUseAuto		
-settingsDecisionsUseNative	model,vendor	
 settingsDecisionsUseOperation	model	
-settingsDecisionsUseProvider	provider	
 settingsDecisionsUseReason	model	
 settingsDecisionsUseResult		
-settingsDecisionsUseSpecific		
 settingsDecisionsUses		
 settingsDecisionsUsesAllow		
 settingsDecisionsUsesAllowTitle	model,use	
@@ -8002,9 +7979,7 @@ settingsGeneralResetQuestionBoth	home
 settingsGeneralResetUnreached	home	
 settingsGeneralResetting		
 settingsGeneralShowInDock		
-settingsGeneralShowInDockDescription		
 settingsGeneralStartAtLogin		
-settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
 settingsGeneralWebView		
 settingsGeneralWebViewBeside		
@@ -8161,7 +8136,6 @@ settingsIntegrationsCliCrewReach
 settingsIntegrationsCommandCrew		
 settingsIntegrationsCommandCrewNote		
 settingsIntegrationsCommandIntro	computer	
-settingsIntegrationsCommandOff		
 settingsIntegrationsCommandOffKept		
 settingsIntegrationsCommandReach		
 settingsIntegrationsCommandTitle		
@@ -8208,7 +8182,6 @@ settingsIntegrationsPlaceRemove
 settingsIntegrationsPlaceRemoveLabel	place	
 settingsIntegrationsPlacesLead		
 settingsIntegrationsPlacesTitle		
-settingsIntegrationsQuiet		
 settingsIntegrationsRowCollapsed	name	
 settingsIntegrationsRowExpanded	name	
 settingsIntegrationsRuleAsker	asker	
@@ -8236,7 +8209,6 @@ settingsKeepHomeOther	other
 settingsKeepHomeSay	other	
 settingsKeepHomeWaits		
 settingsKeyboardAddBeside		
-settingsKeyboardAnywhere		
 settingsKeyboardCallMute		
 settingsKeyboardCallMuteChangeLabel		
 settingsKeyboardCallMuteDescription	key	
@@ -8294,7 +8266,6 @@ settingsKeyboardCursorlessShowOnStartDescription
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
 settingsKeyboardFree		
-settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	
 settingsKeyboardJobCharacterBack	key	
 settingsKeyboardJobCharacterForward	key	
@@ -8397,11 +8368,9 @@ settingsKeyboardRefusalTwoKeysWindow
 settingsKeyboardReminders		
 settingsKeyboardRemindersDescription		
 settingsKeyboardRemove		
-settingsKeyboardRemoveLabel	command	
 settingsKeyboardReset		
 settingsKeyboardResetAll		
 settingsKeyboardResetAllConfirm		
-settingsKeyboardResetLabel	command	
 settingsKeyboardSave		
 settingsKeyboardSaveFailed		
 settingsKeyboardSaving		
@@ -8415,7 +8384,6 @@ settingsKeyboardUnreadable
 settingsKeyboardWarningClose		
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
-settingsKeyboardWhereLabel	command,key	
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		
@@ -8479,7 +8447,6 @@ settingsLevelsTurnOffLabel	model
 settingsLevelsUsedAt	levels	
 settingsLevelsUsedNone		
 settingsLiveVoiceAbout	moves,price	
-settingsLiveVoiceActions		
 settingsLiveVoiceAddKey		
 settingsLiveVoiceCallsOff		
 settingsLiveVoiceCallsOffNote		
@@ -8524,7 +8491,6 @@ settingsLiveVoiceKeySave
 settingsLiveVoiceKeyTitle		
 settingsLiveVoiceKeysFrom	url	
 settingsLiveVoiceLine	model,provider	
-settingsLiveVoiceModels		
 settingsLiveVoiceMovesAnswers		
 settingsLiveVoiceMovesFull		
 settingsLiveVoiceMovesTalks		
@@ -8533,8 +8499,6 @@ settingsLiveVoiceNeedGemini
 settingsLiveVoiceNeedGrok		
 settingsLiveVoiceNeedOpenai	address	
 settingsLiveVoiceNeedOpenrouter		
-settingsLiveVoiceNoModels		
-settingsLiveVoiceOff		
 settingsLiveVoicePaceFaster		
 settingsLiveVoicePaceSlower		
 settingsLiveVoicePaceStandard		
@@ -8585,9 +8549,7 @@ settingsLiveVoiceStyleRefused	model,provider,settings
 settingsLiveVoiceStyleVoice		
 settingsLiveVoiceStyleWait		
 settingsLiveVoiceSubtitle		
-settingsLiveVoiceTalkThrough	model	
 settingsLiveVoiceThrough	model,provider	
-settingsLiveVoiceTurnOff		
 settingsLiveVoiceTurnOn		
 settingsLiveVoiceTurnOnTitle	model	
 settingsLiveVoiceUnavailable	model	
@@ -8678,9 +8640,6 @@ settingsModelsRestorePins
 settingsModelsSaving		
 settingsModelsStartingLevelsSummary		
 settingsModelsSummaryAlwaysUse	count	
-settingsModelsSummaryDecisions	model	
-settingsModelsSummaryDecisionsAuto		
-settingsModelsSummaryDecisionsUnanswered		
 settingsModelsSummaryNew	count	
 settingsModelsSummaryNotInUse	count	
 settingsOffPanelFromProject	project	
@@ -8692,7 +8651,6 @@ settingsOutsideDataXContent
 settingsPanelsAppOnlyHides		
 settingsPanelsBottom		
 settingsPanelsCollapsed		
-settingsPanelsHeading		
 settingsPanelsHidden		
 settingsPanelsIntro		
 settingsPanelsKeysMove		
@@ -8891,7 +8849,6 @@ settingsPolicyUpdateChannelAlpha
 settingsPolicyUpdateChannelStable		
 settingsPolicyUsageConnection		
 settingsPolicyUsageConnectionOff		
-settingsPrivateSitesEmpty		
 settingsPrivateSitesEverywhere		
 settingsPrivateSitesLead		
 settingsPrivateSitesOpen		
@@ -9041,7 +8998,6 @@ settingsProjectsNone
 settingsProjectsOrigin		
 settingsProjectsOriginDescription	place	
 settingsProjectsOriginLabel		
-settingsProjectsProjectLabel		
 settingsProjectsRemoveCancel		
 settingsProjectsRemoveCheckFailed		
 settingsProjectsRemoveConfirm		
@@ -9172,7 +9128,6 @@ settingsRunbookArchitectureDescription
 settingsRunbookArchitectureName		
 settingsRunbookBatchesDescription		
 settingsRunbookBatchesName		
-settingsRunbookBatchesPanel		
 settingsRunbookBringSecretsDescription		
 settingsRunbookBringSecretsName		
 settingsRunbookCareDescription		
@@ -9825,7 +9780,6 @@ settingsUsageCreated	when
 settingsUsageDailyChartTokens		
 settingsUsageDailyChartUsd		
 settingsUsageDailyHeading		
-settingsUsageDailyPartial	unit	
 settingsUsageDailyValues		
 settingsUsageDayValue	date,value	
 settingsUsageEmptyLead		
@@ -9849,7 +9803,6 @@ settingsUsageKindReproduce
 settingsUsageKindResearch		
 settingsUsageKindRetrieval		
 settingsUsageKindReview		
-settingsUsageLead		
 settingsUsageLocalDate		
 settingsUsageMilestoneFinished	count	
 settingsUsageMilestoneFinishedOne		

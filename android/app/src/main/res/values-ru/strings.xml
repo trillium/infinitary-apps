@@ -2585,9 +2585,7 @@
     <string name="devicesAbilityCardControlOffTitle">Запретить компьютеру %1$s управлять вашим старпомом?</string>
     <string name="devicesAbilityCardControlOn">Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.</string>
     <string name="devicesAbilityCardControlOnTitle">Разрешить компьютеру %1$s управлять вашим старпомом?</string>
-    <string name="devicesAbilityCardOffThere">Откройте его строку в разделе Настройки → Устройства, чтобы выключить это. Изменить это может только ваш щелчок там.</string>
     <string name="devicesAbilityCardOnlyYou">Включить это может только ваш щелчок.</string>
-    <string name="devicesAbilityCardOpen">Открыть «Устройства»</string>
     <string name="devicesAbilityCardTurnOn">Включить</string>
     <string name="devicesAbilityCardWorkOff">Задачи, которые уже там, там и завершатся. Новые задачи там не начнутся.</string>
     <string name="devicesAbilityCardWorkOffTitle">Больше не давать задачи компьютеру %1$s?</string>
@@ -5053,7 +5051,6 @@
     <string name="phoneCardWebNoDataFile">В этой карточке нет такого файла данных.</string>
     <string name="phoneCardWebNotReady">Карточка ещё не готова. Ваш выбор не отправлен.</string>
     <string name="phoneCardWebStopped">Карточка перестала отвечать.</string>
-    <string name="phoneCardWebTooLarge">Карточка слишком большая.</string>
     <string name="phoneCardsAddPhotos">Добавить фото</string>
     <string name="phoneCardsAnswerRequiredFirst">Сначала ответьте на все обязательные вопросы.</string>
     <string name="phoneCardsApprovalAsks">Каждое нажатие «Разрешить» здесь запрашивает %1$s.</string>
@@ -5094,7 +5091,6 @@
     <string name="phoneCardsTaskKeyHint">Открывает журнал задачи</string>
     <string name="phoneCharacterFirstMate">Ваш старпом</string>
     <string name="phoneChecksAfterDuration">%2$s через %1$s</string>
-    <string name="phoneChecksAllowedToFail">необязательно</string>
     <string name="phoneChecksCancelled">отменены</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%1$s %2$s</item>
@@ -5102,11 +5098,9 @@
         <item quantity="many">%1$s %2$s</item>
         <item quantity="other">%1$s %2$s</item>
     </plurals>
-    <string name="phoneChecksError">с ошибкой</string>
     <string name="phoneChecksFailed">не пройдены</string>
     <string name="phoneChecksForDuration">%2$s уже %1$s</string>
     <string name="phoneChecksInDuration">%2$s за %1$s</string>
-    <string name="phoneChecksNeutral">нейтрально</string>
     <string name="phoneChecksPassed">пройдены</string>
     <string name="phoneChecksRunning">выполняются</string>
     <string name="phoneChecksSkipped">пропущены</string>
@@ -5858,21 +5852,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Заблокирована другой задачей</string>
     <string name="phoneTaskFactsChangeBranch">Ветка</string>
     <string name="phoneTaskFactsChangePull">Пул-реквест</string>
-    <string name="phoneTaskFactsCheckDidNotStart">не запустилось</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">ждёт решения</string>
-    <string name="phoneTaskFactsCheckOutOfDate">устарело</string>
-    <string name="phoneTaskFactsCheckTimedOut">прервано по времени</string>
     <string name="phoneTaskFactsChecksAgo">%1$s назад</string>
     <string name="phoneTaskFactsChecksIncomplete">данные неполные</string>
     <string name="phoneTaskFactsChecksJustNow">только что</string>
     <string name="phoneTaskFactsChecksMergedOutside">слито вне приложения</string>
     <string name="phoneTaskFactsChecksNoPull">пул-реквеста пока нет</string>
-    <string name="phoneTaskFactsChecksNone">проверок нет</string>
-    <string name="phoneTaskFactsChecksNoneReported">сведений нет</string>
     <string name="phoneTaskFactsChecksNotRead">ещё не прочитаны</string>
     <string name="phoneTaskFactsChecksOtherVersion">не прочитаны для этой версии</string>
     <string name="phoneTaskFactsChecksUnreadable">не удаётся прочитать все проверки</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">не удаётся прочитать все проверки: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Ответ дан</string>
     <string name="phoneTaskFactsClosedFailed">Не удалась</string>
     <string name="phoneTaskFactsCouldNotStart">Не удалось запустить</string>
@@ -8011,7 +7998,6 @@
     <string name="settingsAppearanceCrewNotGrouped">Анимация экипажа без групп</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">Оформление</string>
     <string name="settingsAppearanceKeepMaximized">Оставлять карточки развёрнутыми</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.</string>
     <string name="settingsAppearanceNewOpensCards">Открывать новые карточки по их числу</string>
@@ -8035,7 +8021,6 @@
         <item quantity="other">Показать все %1$s темы</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">Тёмная</string>
-    <string name="settingsAppearanceThemeDescription">Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.</string>
     <string name="settingsAppearanceThemeFewer">Показать меньше тем</string>
     <string name="settingsAppearanceThemeLight">Светлая</string>
     <string name="settingsAppearanceThemeOwnDescribe">Описать свою</string>
@@ -8558,7 +8543,6 @@
     <string name="settingsDecisionUseTagsDoes">Добавляет подходящие метки проекта</string>
     <string name="settingsDecisionUseTagsName">Помечать задачи метками автоматически</string>
     <string name="settingsDecisionUseTagsReads">Каждая новая задача в проекте с метками сверяется с ними и получает подходящие. Читает название и цель задачи, ваши слова, её проект и задачу, частью которой она является.</string>
-    <string name="settingsDecisionsActions">Действия модели решений</string>
     <string name="settingsDecisionsAddKey">Добавить ключ %1$s</string>
     <string name="settingsDecisionsAnswerActionAllow">разрешено</string>
     <string name="settingsDecisionsAnswerActionData">остановлено: отправляет данные</string>
@@ -8637,7 +8621,6 @@
     <string name="settingsDecisionsKeyLabel">Ключ для %1$s</string>
     <string name="settingsDecisionsKeyNotKept">Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.</string>
     <string name="settingsDecisionsKeyPlaceholder">Ваш ключ %1$s</string>
-    <string name="settingsDecisionsKeyRejected">ключ отклонён · используется одна из ваших моделей</string>
     <string name="settingsDecisionsKeySaving">Сохраняю ключ…</string>
     <string name="settingsDecisionsKeysFrom">Ключи можно получить на %1$s</string>
     <string name="settingsDecisionsLastAnswer">последний ответ: %2$s · токенов: %1$s</string>
@@ -8663,7 +8646,6 @@
     <string name="settingsDecisionsProviderCostAllowance">Каждый вызов расходует ваш лимит %3$s по прейскурантной цене — $%2$s за миллион входных токенов; выходные токены бесплатны. Если модель %1$s не может ответить, вместо неё отвечают ваши модели.</string>
     <string name="settingsDecisionsProviderModels">Модели решений от %1$s</string>
     <string name="settingsDecisionsProviderShared">Модель %1$s (%3$s) отвечает на вопросы решений Infinitary через %2$s, как и другие ваши модели. В вопросах могут быть подробности задачи, ваши ответы, ближайшая часть разговора и код. При включении ей задаётся один тестовый вопрос без ваших слов.</string>
-    <string name="settingsDecisionsProviderUnavailable">провайдер %1$s недоступен · используется одна из ваших моделей</string>
     <string name="settingsDecisionsRemove">Удалить %1$s</string>
     <string name="settingsDecisionsReplaceKey">Заменить ключ для %1$s</string>
     <string name="settingsDecisionsSpecificName">Определённая модель</string>
@@ -8674,15 +8656,10 @@
     <string name="settingsDecisionsStateLocked">не подключён</string>
     <string name="settingsDecisionsStateReady">готов</string>
     <string name="settingsDecisionsSubtitle">Одна модель отвечает на быстрые вопросы, например какой уровень нужен задаче.</string>
-    <string name="settingsDecisionsTurnOff">Выключить %1$s</string>
     <string name="settingsDecisionsTurnOnThrough">Включить %1$s через %2$s</string>
-    <string name="settingsDecisionsUseAuto">Выбирать автоматически</string>
-    <string name="settingsDecisionsUseNative">Использовать %1$s (%2$s)</string>
     <string name="settingsDecisionsUseOperation">Задать модели %1$s вопросы решений Infinitary</string>
-    <string name="settingsDecisionsUseProvider">Использовать модель решений от %1$s</string>
     <string name="settingsDecisionsUseReason">Infinitary задаёт модели %1$s вопрос решения с вашим ключом, как вы включили в разделе Настройки → Интеллект.</string>
     <string name="settingsDecisionsUseResult">Ответы на вопросы Infinitary</string>
-    <string name="settingsDecisionsUseSpecific">Использовать определённую модель</string>
     <string name="settingsDecisionsUses">Применения</string>
     <string name="settingsDecisionsUsesAllow">Разрешить</string>
     <string name="settingsDecisionsUsesAllowTitle">Разрешить «%2$s» с моделью %1$s</string>
@@ -9382,9 +9359,7 @@
     <string name="settingsGeneralResetUnreached">Компьютер %1$s не ответил, поэтому ничего не сброшено. Попробуйте снова, когда он будет доступен.</string>
     <string name="settingsGeneralResetting">Сброс…</string>
     <string name="settingsGeneralShowInDock">Показывать в Dock</string>
-    <string name="settingsGeneralShowInDockDescription">Если выключено, значок в Dock скрыт, а окно остаётся.</string>
     <string name="settingsGeneralStartAtLogin">Запускать при входе в систему</string>
-    <string name="settingsGeneralStartAtLoginDescription">Запускать Infinitary при входе в систему.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="one">%1$s задача удалена безвозвратно.</item>
         <item quantity="few">%1$s задачи удалены безвозвратно.</item>
@@ -9576,7 +9551,6 @@
     <string name="settingsIntegrationsCommandCrew">Разрешить экипажу запускать её</string>
     <string name="settingsIntegrationsCommandCrewNote">Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.</string>
     <string name="settingsIntegrationsCommandIntro">Позволяет вашим собственным программам и ИИ-агентам, которые запускает %1$s, читать ваши карточки и задачи и работать с ними от вашего имени.</string>
-    <string name="settingsIntegrationsCommandOff">Включите её, чтобы увидеть строку для запуска.</string>
     <string name="settingsIntegrationsCommandOffKept">Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.</string>
     <string name="settingsIntegrationsCommandReach">Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.</string>
     <string name="settingsIntegrationsCommandTitle">Команда Infinitary</string>
@@ -9638,7 +9612,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">Убрать «Разрешать всегда здесь» — %1$s</string>
     <string name="settingsIntegrationsPlacesLead">Каждый компьютер клонирует и отправляет со своим входом. Его новые коммиты несут имя и почту, заданные здесь.</string>
     <string name="settingsIntegrationsPlacesTitle">Где размещены ваши проекты</string>
-    <string name="settingsIntegrationsQuiet">Пока ничего не подключено.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, свёрнуто</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, развёрнуто</string>
     <string name="settingsIntegrationsRuleAsker">Спрашивает %1$s</string>
@@ -9666,7 +9639,6 @@
     <string name="settingsKeepHomeSay">Компьютер %1$s тоже сообщает, что запускает вашего старпома, — с номером этого компьютера.</string>
     <string name="settingsKeepHomeWaits">Слияния, отправки и использование секретов ждут, пока вы не выберете, какой оставить. Тот, что вы не оставите, перестанет запускать вашего старпома и сохранит копию другого.</string>
     <string name="settingsKeyboardAddBeside">Добавить к остальным</string>
-    <string name="settingsKeyboardAnywhere">Везде</string>
     <string name="settingsKeyboardCallMute">Выключать микрофон в звонке из любого приложения</string>
     <string name="settingsKeyboardCallMuteChangeLabel">Изменить клавишу, которая выключает микрофон в звонке из любого приложения</string>
     <string name="settingsKeyboardCallMuteDescription">Во время звонка нажмите %1$s в любом приложении, даже в полноэкранной игре, чтобы выключить или включить микрофон. Работает, пока включён показ карточек поверх других приложений.</string>
@@ -9724,7 +9696,6 @@
     <string name="settingsKeyboardCursorlessSize">Размер шляп</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Насколько шляпы крупнее или мельче обычного, в процентах.</string>
     <string name="settingsKeyboardFree">Другие команды это сочетание не используют.</string>
-    <string name="settingsKeyboardHeading">Клавиатура</string>
     <string name="settingsKeyboardJobChangesInputSource">Сочетание %1$s меняет источник ввода</string>
     <string name="settingsKeyboardJobCharacterBack">Сочетание %1$s сдвигает на символ назад</string>
     <string name="settingsKeyboardJobCharacterForward">Сочетание %1$s сдвигает на символ вперёд</string>
@@ -9832,11 +9803,9 @@
     <string name="settingsKeyboardReminders">Подсказывать клавишу действия после щелчка мышью</string>
     <string name="settingsKeyboardRemindersDescription">После щелчка мышью внизу окна появляется клавиша, которая делает то же самое. Для действия подсказка перестаёт появляться, как только вы нажмёте его клавишу.</string>
     <string name="settingsKeyboardRemove">Удалить</string>
-    <string name="settingsKeyboardRemoveLabel">Удалить клавиши команды «%1$s»</string>
     <string name="settingsKeyboardReset">Сбросить</string>
     <string name="settingsKeyboardResetAll">Сбросить все клавиши</string>
     <string name="settingsKeyboardResetAllConfirm">Подтвердить сброс</string>
-    <string name="settingsKeyboardResetLabel">Вернуть команде «%1$s» исходные клавиши</string>
     <string name="settingsKeyboardSave">Сохранить</string>
     <string name="settingsKeyboardSaveFailed">Не удалось сохранить эти клавиши.</string>
     <string name="settingsKeyboardSaving">Сохранение…</string>
@@ -9850,7 +9819,6 @@
     <string name="settingsKeyboardWarningClose">Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если Infinitary не распознает её текстовое поле.</string>
     <string name="settingsKeyboardWarningOption">Как только %1$s станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s печатает «%1$s»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.</string>
-    <string name="settingsKeyboardWhereLabel">Где работает %2$s для команды «%1$s»</string>
     <string name="settingsLanguage">Язык</string>
     <string name="settingsLanguageDefault">%1$s (по умолчанию)</string>
     <string name="settingsLanguageDescription">Язык надписей Infinitary и язык, на котором вам пишут старпом и экипаж.</string>
@@ -9914,7 +9882,6 @@
     <string name="settingsLevelsUsedAt">Берёт %1$s.</string>
     <string name="settingsLevelsUsedNone">Не используется. Сама никогда не выбирается.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">Действия живого голоса</string>
     <string name="settingsLiveVoiceAddKey">Добавить ключ Gemini</string>
     <string name="settingsLiveVoiceCallsOff">Звонки выключены</string>
     <string name="settingsLiveVoiceCallsOffNote">Звонок ничего не делает, пока вы не выберете голос</string>
@@ -9959,7 +9926,6 @@
     <string name="settingsLiveVoiceKeyTitle">Добавить ключ Gemini для живого голоса</string>
     <string name="settingsLiveVoiceKeysFrom">Ключи можно получить на %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">Модели живого голоса</string>
     <string name="settingsLiveVoiceMovesAnswers">Переходит по карточкам и отвечает на них; кнопки, которые ждут вашего нажатия, по-прежнему нажимаются вручную</string>
     <string name="settingsLiveVoiceMovesFull">Переходит по карточкам, отвечает на них и голосом подтверждает кнопки, которые ждут вашего нажатия</string>
     <string name="settingsLiveVoiceMovesTalks">Только говорит; действия выполняет ваш старпом</string>
@@ -9968,8 +9934,6 @@
     <string name="settingsLiveVoiceNeedGrok">Нужен вход с подпиской Grok</string>
     <string name="settingsLiveVoiceNeedOpenai">Нужен ключ API OpenAI, сохранённый как подключение к адресу %1$s</string>
     <string name="settingsLiveVoiceNeedOpenrouter">Нужен вход в OpenRouter</string>
-    <string name="settingsLiveVoiceNoModels">Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter</string>
-    <string name="settingsLiveVoiceOff">Звонки выключены · выберите модель живого голоса</string>
     <string name="settingsLiveVoicePaceFaster">Быстрее</string>
     <string name="settingsLiveVoicePaceSlower">Медленнее</string>
     <string name="settingsLiveVoicePaceStandard">Стандартно</string>
@@ -10020,9 +9984,7 @@
     <string name="settingsLiveVoiceStyleVoice">Голос</string>
     <string name="settingsLiveVoiceStyleWait">Пауза перед ответом</string>
     <string name="settingsLiveVoiceSubtitle">Голос, которым ваш старпом говорит во время звонка</string>
-    <string name="settingsLiveVoiceTalkThrough">Говорить через модель %1$s</string>
     <string name="settingsLiveVoiceThrough">Модель %1$s через провайдера %2$s</string>
-    <string name="settingsLiveVoiceTurnOff">Выключить звонки</string>
     <string name="settingsLiveVoiceTurnOn">Включить</string>
     <string name="settingsLiveVoiceTurnOnTitle">Говорить через модель %1$s</string>
     <string name="settingsLiveVoiceUnavailable">Модель %1$s · недоступна. Выберите другой голос.</string>
@@ -10113,9 +10075,6 @@
     <string name="settingsModelsSaving">Сохраняю…</string>
     <string name="settingsModelsStartingLevelsSummary">уровни не выбраны — используются начальные</string>
     <string name="settingsModelsSummaryAlwaysUse">закреплено: %1$s ✱</string>
-    <string name="settingsModelsSummaryDecisions">решения: %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">решения: авто</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">решения: без ответа</string>
     <string name="settingsModelsSummaryNew">новых: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">не используется: %1$s</string>
     <string name="settingsOffPanelFromProject">Из %1$s</string>
@@ -10127,7 +10086,6 @@
     <string name="settingsPanelsAppOnlyHides">Собственные панели приложения можно только скрыть</string>
     <string name="settingsPanelsBottom">Внизу</string>
     <string name="settingsPanelsCollapsed">Свёрнута</string>
-    <string name="settingsPanelsHeading">Панели</string>
     <string name="settingsPanelsHidden">Скрыта</string>
     <string name="settingsPanelsIntro">Где расположена каждая панель в ваших колонках, по порядку.</string>
     <string name="settingsPanelsKeysMove">переместить ·</string>
@@ -10351,7 +10309,6 @@
     <string name="settingsPolicyUpdateChannelStable">Этот компьютер обновляется только до стабильных версий и ждёт следующую, а не возвращается к более старой.</string>
     <string name="settingsPolicyUsageConnection">Отчёты об использовании</string>
     <string name="settingsPolicyUsageConnectionOff">Отключены. Использование вашего экипажа не уходит ни в одно подключение для отчётов, добавленное в настройках.</string>
-    <string name="settingsPrivateSitesEmpty">Список пуст. Когда члену экипажа понадобится такой сайт, ваш старпом сначала спросит вас.</string>
     <string name="settingsPrivateSitesEverywhere">Список действует на всех ваших компьютерах.</string>
     <string name="settingsPrivateSitesLead">Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач.</string>
     <string name="settingsPrivateSitesOpen">Сайт</string>
@@ -10536,7 +10493,6 @@
     <string name="settingsProjectsOrigin">Где размещён</string>
     <string name="settingsProjectsOriginDescription">Введите адрес, на который указывает ваша папка, или оставьте поле пустым, если проект хранится только локально (%1$s).</string>
     <string name="settingsProjectsOriginLabel">Где размещён проект</string>
-    <string name="settingsProjectsProjectLabel">Проект</string>
     <string name="settingsProjectsRemoveCancel">Отменить</string>
     <string name="settingsProjectsRemoveCheckFailed">Не удалось проверить этот проект. Попробуйте снова.</string>
     <string name="settingsProjectsRemoveConfirm">Удалить</string>
@@ -10697,7 +10653,6 @@
     <string name="settingsRunbookArchitectureName">Расширенная архитектура</string>
     <string name="settingsRunbookBatchesDescription">Сливайте одобренные изменения вместе одним пакетным пул-реквестом, чтобы их проверки выполнялись один раз. Включите руководство, чтобы выбрать это для проекта.</string>
     <string name="settingsRunbookBatchesName">Пакетные пул-реквесты</string>
-    <string name="settingsRunbookBatchesPanel">Пакеты</string>
     <string name="settingsRunbookBringSecretsDescription">Как член экипажа переносит секреты из другого инструмента, например Automic Vault, файла .env или связки ключей macOS, в Секреты так, что ни один агент не видит их значений. Читается только во время переноса.</string>
     <string name="settingsRunbookBringSecretsName">Перенос секретов</string>
     <string name="settingsRunbookCareDescription">Чего каждый уровень тщательности требует от изменения: Быстро, Стандартно и Тщательно.</string>
@@ -11410,7 +11365,6 @@
     <string name="settingsUsageDailyChartTokens">Токены по дням за выбранный период</string>
     <string name="settingsUsageDailyChartUsd">Оценка в долларах по дням за выбранный период</string>
     <string name="settingsUsageDailyHeading">Использование по дням</string>
-    <string name="settingsUsageDailyPartial">%1$s · Сегодняшний день неполный</string>
     <string name="settingsUsageDailyValues">Значения по дням</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">Данные об использовании появятся, когда старпом или член экипажа получит ответ модели.</string>
@@ -11434,7 +11388,6 @@
     <string name="settingsUsageKindResearch">Исследования</string>
     <string name="settingsUsageKindRetrieval">Справки и пояснения</string>
     <string name="settingsUsageKindReview">Ревью</string>
-    <string name="settingsUsageLead">Ваш старпом и ваш экипаж во всех проектах.</string>
     <string name="settingsUsageLocalDate">Местная дата</string>
     <string name="settingsUsageMilestoneFinished">Завершено задач: %1$s</string>
     <string name="settingsUsageMilestoneFinishedOne">Завершена 1 задача</string>

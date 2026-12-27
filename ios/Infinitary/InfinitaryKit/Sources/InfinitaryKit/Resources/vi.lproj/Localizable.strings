@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";
 "devicesAbilityCardControlOn" = "Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.";
 "devicesAbilityCardControlOnTitle" = "Cho %1$@ điều khiển thuyền phó của bạn?";
-"devicesAbilityCardOffThere" = "Mở hàng của nó trong Cài đặt → Thiết bị để tắt. Chỉ cú nhấp của bạn ở đó mới thay đổi nó.";
 "devicesAbilityCardOnlyYou" = "Chỉ cú nhấp của bạn mới bật nó.";
-"devicesAbilityCardOpen" = "Mở Thiết bị";
 "devicesAbilityCardTurnOn" = "Bật";
 "devicesAbilityCardWorkOff" = "Các tác vụ đã ở đó sẽ hoàn thành ở đó. Không tác vụ mới nào bắt đầu ở đó.";
 "devicesAbilityCardWorkOffTitle" = "Ngừng giao việc cho %1$@?";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "Thẻ này không có tệp dữ liệu nào như vậy.";
 "phoneCardWebNotReady" = "Thẻ này chưa sẵn sàng. Lựa chọn của bạn chưa được gửi.";
 "phoneCardWebStopped" = "Thẻ này đã ngừng phản hồi.";
-"phoneCardWebTooLarge" = "Thẻ này quá lớn.";
 "phoneCardsAddPhotos" = "Thêm ảnh";
 "phoneCardsAnswerRequiredFirst" = "Hãy trả lời tất cả các câu hỏi bắt buộc trước.";
 "phoneCardsApprovalAsks" = "Mỗi lần nhấn Cho phép tại đây sẽ yêu cầu %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "Mở hồ sơ tác vụ";
 "phoneCharacterFirstMate" = "Thuyền phó của bạn";
 "phoneChecksAfterDuration" = "%2$@ sau %1$@";
-"phoneChecksAllowedToFail" = "được phép thất bại";
 "phoneChecksCancelled" = "đã hủy";
-"phoneChecksError" = "gặp sự cố";
 "phoneChecksFailed" = "thất bại";
 "phoneChecksForDuration" = "%2$@ trong %1$@";
 "phoneChecksInDuration" = "%2$@ trong %1$@";
-"phoneChecksNeutral" = "trung lập";
 "phoneChecksPassed" = "đã đạt";
 "phoneChecksRunning" = "đang chạy";
 "phoneChecksSkipped" = "đã bỏ qua";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "Đang bị chặn bởi tác vụ khác";
 "phoneTaskFactsChangeBranch" = "Nhánh";
 "phoneTaskFactsChangePull" = "Pull request";
-"phoneTaskFactsCheckDidNotStart" = "chưa khởi chạy";
-"phoneTaskFactsCheckNeedsDecision" = "cần quyết định";
-"phoneTaskFactsCheckOutOfDate" = "đã cũ";
-"phoneTaskFactsCheckTimedOut" = "hết thời gian chờ";
 "phoneTaskFactsChecksAgo" = "%1$@ trước";
 "phoneTaskFactsChecksIncomplete" = "đọc chưa đầy đủ";
 "phoneTaskFactsChecksJustNow" = "vừa xong";
 "phoneTaskFactsChecksMergedOutside" = "đã gộp bên ngoài ứng dụng";
 "phoneTaskFactsChecksNoPull" = "chưa có pull request";
-"phoneTaskFactsChecksNone" = "không có kiểm tra nào";
-"phoneTaskFactsChecksNoneReported" = "chưa có báo cáo";
 "phoneTaskFactsChecksNotRead" = "chưa đọc";
 "phoneTaskFactsChecksOtherVersion" = "chưa đọc cho phiên bản này";
 "phoneTaskFactsChecksUnreadable" = "không thể đọc hết các kiểm tra";
-"phoneTaskFactsChecksUnreadableWhy" = "không thể đọc hết các kiểm tra: %1$@";
 "phoneTaskFactsClosedAnswered" = "Đã trả lời";
 "phoneTaskFactsClosedFailed" = "Thất bại";
 "phoneTaskFactsCouldNotStart" = "Không khởi chạy được";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "Hình động thủy thủ đoàn không nhóm";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "Giao diện";
 "settingsAppearanceKeepMaximized" = "Giữ thẻ ở trạng thái phóng to";
 "settingsAppearanceKeepMaximizedDescription" = "Sau khi bạn phóng to một thẻ, mọi thẻ đều giữ nguyên trạng thái phóng to cho đến khi bạn thu nhỏ lại một thẻ.";
 "settingsAppearanceNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "Mã nhiệm vụ hiện là lighthouse-4 thay vì LIGH-4. Chỉ cách viết thay đổi.";
 "settingsAppearanceTheme" = "Chủ đề";
 "settingsAppearanceThemeDark" = "Tối";
-"settingsAppearanceThemeDescription" = "Tối, Sáng hoặc chủ đề do tác giả đặt tên. Mọi màu sắc trong cửa sổ đều theo đó.";
 "settingsAppearanceThemeFewer" = "Hiện ít chủ đề hơn";
 "settingsAppearanceThemeLight" = "Sáng";
 "settingsAppearanceThemeOwnDescribe" = "Tự mô tả chủ đề riêng";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "Thêm các nhãn phù hợp của dự án";
 "settingsDecisionUseTagsName" = "Tự động gắn nhãn tác vụ";
 "settingsDecisionUseTagsReads" = "Mỗi tác vụ mới trong dự án có nhãn sẽ được đối chiếu với các nhãn đó và gắn những nhãn phù hợp. Nó đọc tiêu đề, mục tiêu và lời của bạn, dự án của tác vụ và tác vụ cha của nó.";
-"settingsDecisionsActions" = "Thao tác với mô hình quyết định";
 "settingsDecisionsAddKey" = "Thêm khóa %1$@";
 "settingsDecisionsAnswerActionAllow" = "được phép";
 "settingsDecisionsAnswerActionData" = "bị chặn: gửi dữ liệu";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "Khóa %1$@";
 "settingsDecisionsKeyNotKept" = "Bí mật hiện không thể lưu khóa. Mở Cài đặt → Bí mật, rồi thêm lại khóa.";
 "settingsDecisionsKeyPlaceholder" = "Khóa %1$@ của bạn";
-"settingsDecisionsKeyRejected" = "khóa bị từ chối · đang dùng một trong các mô hình của bạn";
 "settingsDecisionsKeySaving" = "Đang giữ khóa…";
 "settingsDecisionsKeysFrom" = "Lấy khóa tại %1$@";
 "settingsDecisionsLastAnswer" = "câu trả lời gần nhất %2$@ · %1$@ token";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "Mỗi lệnh gọi được tính vào hạn mức %3$@ của bạn theo giá niêm yết, $%2$@ cho mỗi triệu token đầu vào; đầu ra miễn phí. Nếu %1$@ không thể trả lời, các mô hình của bạn sẽ trả lời thay.";
 "settingsDecisionsProviderModels" = "Các mô hình quyết định của %1$@";
 "settingsDecisionsProviderShared" = "%1$@ (%3$@) trả lời các câu hỏi quyết định của Infinitary qua %2$@, giống như các mô hình khác của bạn. Câu hỏi có thể bao gồm chi tiết tác vụ, phản hồi của bạn, cuộc trò chuyện gần đó và mã nguồn. Khi bật, hệ thống sẽ gửi một câu hỏi thử không chứa dữ liệu của bạn.";
-"settingsDecisionsProviderUnavailable" = "%1$@ không khả dụng · đang dùng một trong các mô hình của bạn";
 "settingsDecisionsRemove" = "Gỡ bỏ %1$@";
 "settingsDecisionsReplaceKey" = "Thay khóa %1$@";
 "settingsDecisionsSpecificName" = "Một mô hình cụ thể";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "chưa kết nối";
 "settingsDecisionsStateReady" = "sẵn sàng";
 "settingsDecisionsSubtitle" = "Một mô hình trả lời các câu hỏi nhanh, như tác vụ cần mức nào.";
-"settingsDecisionsTurnOff" = "Tắt %1$@";
 "settingsDecisionsTurnOnThrough" = "Bật %1$@ qua %2$@";
-"settingsDecisionsUseAuto" = "Dùng chế độ tự động";
-"settingsDecisionsUseNative" = "Dùng %1$@ (%2$@)";
 "settingsDecisionsUseOperation" = "Hỏi %1$@ các câu hỏi quyết định của Infinitary";
-"settingsDecisionsUseProvider" = "Dùng mô hình quyết định từ %1$@";
 "settingsDecisionsUseReason" = "Infinitary hỏi %1$@ một câu hỏi quyết định bằng khóa của bạn, như bạn đã bật trong Cài đặt → Trí tuệ.";
 "settingsDecisionsUseResult" = "Các câu trả lời cho câu hỏi của Infinitary";
-"settingsDecisionsUseSpecific" = "Dùng một mô hình cụ thể";
 "settingsDecisionsUses" = "Mục đích sử dụng";
 "settingsDecisionsUsesAllow" = "Cho phép";
 "settingsDecisionsUsesAllowTitle" = "Cho phép “%2$@” với %1$@";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "%1$@ không phản hồi nên chưa có gì được đặt lại. Hãy thử lại khi máy đó trong tầm với.";
 "settingsGeneralResetting" = "Đang đặt lại…";
 "settingsGeneralShowInDock" = "Hiện trên Dock";
-"settingsGeneralShowInDockDescription" = "Tắt để ẩn biểu tượng trên Dock trong khi cửa sổ vẫn mở.";
 "settingsGeneralStartAtLogin" = "Khởi chạy khi đăng nhập";
-"settingsGeneralStartAtLoginDescription" = "Mở Infinitary khi bạn đăng nhập vào máy tính.";
 "settingsGeneralWebView" = "Chế độ xem web";
 "settingsGeneralWebViewBeside" = "Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.";
 "settingsGeneralWebViewCode" = "Mã của liên kết chế độ xem web, để mở bằng camera điện thoại";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "Cho thủy thủ đoàn chạy lệnh";
 "settingsIntegrationsCommandCrewNote" = "Các chương trình do thủy thủ chạy, như một bước cài đặt, có thể dùng lệnh này để đọc, theo dõi và để lại ghi chú. Chúng không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.";
 "settingsIntegrationsCommandIntro" = "Cho phép các chương trình và tác nhân AI của riêng bạn trên %1$@ đọc và xử lý thẻ và tác vụ thay mặt bạn.";
-"settingsIntegrationsCommandOff" = "Bật lên để xem dòng lệnh cần chạy.";
 "settingsIntegrationsCommandOffKept" = "Đang tắt. Các ghi chú đã lưu vẫn còn, và lệnh sẽ báo lỗi cho đến khi bạn bật lại.";
 "settingsIntegrationsCommandReach" = "Thủy thủ không bao giờ được cấp lệnh này, và ghi chú chỉ là thông tin chứ không phải chỉ dẫn.";
 "settingsIntegrationsCommandTitle" = "Lệnh Infinitary";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "Gỡ bỏ Luôn cho phép tại đây cho %1$@";
 "settingsIntegrationsPlacesLead" = "Mỗi máy tính clone và đẩy lên bằng đăng nhập riêng của nó. Commit mới của máy đó mang tên và email đặt ở đây.";
 "settingsIntegrationsPlacesTitle" = "Nơi lưu trữ dự án";
-"settingsIntegrationsQuiet" = "Chưa có kết nối nào.";
 "settingsIntegrationsRowCollapsed" = "%1$@, đang thu gọn";
 "settingsIntegrationsRowExpanded" = "%1$@, đang mở rộng";
 "settingsIntegrationsRuleAsker" = "%1$@ hỏi";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "%1$@ cũng nói rằng nó đang chạy thuyền phó của bạn, mang cùng số hiệu với máy này.";
 "settingsKeepHomeWaits" = "Việc gộp, đẩy lên và dùng bí mật sẽ chờ cho đến khi bạn chọn giữ một bản. Bản bạn không giữ sẽ ngừng chạy thuyền phó và lưu một bản sao của bản còn lại.";
 "settingsKeyboardAddBeside" = "Thêm cạnh các phím khác";
-"settingsKeyboardAnywhere" = "Mọi nơi";
 "settingsKeyboardCallMute" = "Tắt tiếng cuộc gọi từ mọi ứng dụng";
 "settingsKeyboardCallMuteChangeLabel" = "Đổi phím tắt tiếng cuộc gọi từ mọi ứng dụng";
 "settingsKeyboardCallMuteDescription" = "Trong cuộc gọi, nhấn %1$@ ở bất kỳ ứng dụng nào, kể cả trò chơi toàn màn hình, để tắt hoặc bật lại micrô. Phím này hoạt động khi hiện thẻ phía trên ứng dụng khác đang bật.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "Cỡ mũ";
 "settingsKeyboardCursorlessSizeDescription" = "Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
-"settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";
 "settingsKeyboardJobCharacterBack" = "%1$@ lùi một ký tự";
 "settingsKeyboardJobCharacterForward" = "%1$@ tiến một ký tự";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "Hiện phím tắt của thao tác sau khi tôi nhấp chuột";
 "settingsKeyboardRemindersDescription" = "Sau khi nhấp chuột, mép dưới cửa sổ sẽ hiện phím thực hiện thao tác tương tự. Gợi ý sẽ dừng cho thao tác đó khi bạn nhấn phím tắt của nó.";
 "settingsKeyboardRemove" = "Gỡ bỏ";
-"settingsKeyboardRemoveLabel" = "Gỡ các phím của %1$@";
 "settingsKeyboardReset" = "Đặt lại";
 "settingsKeyboardResetAll" = "Đặt lại tất cả phím tắt";
 "settingsKeyboardResetAllConfirm" = "Xác nhận đặt lại";
-"settingsKeyboardResetLabel" = "Đặt lại %1$@ về phím mặc định";
 "settingsKeyboardSave" = "Lưu";
 "settingsKeyboardSaveFailed" = "Không thể lưu các phím này.";
 "settingsKeyboardSaving" = "Đang lưu…";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "Chỉ một lần nhấn phím này có thể trả lời hoặc đóng một thẻ. Điều này cũng có thể xảy ra khi bạn đang gõ trong thẻ nếu Infinitary không nhận ra ô nhập văn bản của thẻ.";
 "settingsKeyboardWarningOption" = "Khi đã thành phím tắt, %1$@ sẽ không còn gõ được vào ô nhập văn bản nào nữa.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ gõ ra “%1$@”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.";
-"settingsKeyboardWhereLabel" = "Nơi phím %2$@ cho %1$@ hoạt động";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "Đang dùng cho %1$@.";
 "settingsLevelsUsedNone" = "Không dùng. Mô hình này không bao giờ tự động được chọn.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "Thao tác với giọng nói trực tiếp";
 "settingsLiveVoiceAddKey" = "Thêm khóa Gemini";
 "settingsLiveVoiceCallsOff" = "Đã tắt cuộc gọi";
 "settingsLiveVoiceCallsOffNote" = "Nút gọi không làm gì cho đến khi bạn chọn một giọng";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "Thêm khóa Gemini cho giọng nói trực tiếp";
 "settingsLiveVoiceKeysFrom" = "Lấy khóa tại %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "Mô hình giọng nói trực tiếp";
 "settingsLiveVoiceMovesAnswers" = "Chuyển qua các thẻ và trả lời chúng; những nút đang chờ bạn nhấp vẫn cần một cú nhấp";
 "settingsLiveVoiceMovesFull" = "Chuyển qua các thẻ, trả lời chúng và xác nhận bằng giọng nói cả những nút đang chờ bạn nhấp";
 "settingsLiveVoiceMovesTalks" = "Chỉ nói; thuyền phó của bạn thực hiện các thao tác";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "Cần đăng nhập bằng gói đăng ký Grok";
 "settingsLiveVoiceNeedOpenai" = "Cần một khóa API OpenAI, được lưu dưới dạng kết nối đến %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "Cần đăng nhập OpenRouter";
-"settingsLiveVoiceNoModels" = "Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok, thêm khóa Gemini, hoặc kết nối OpenAI, Amazon Bedrock hay OpenRouter";
-"settingsLiveVoiceOff" = "Đã tắt cuộc gọi · chọn một mô hình giọng nói trực tiếp";
 "settingsLiveVoicePaceFaster" = "Nhanh hơn";
 "settingsLiveVoicePaceSlower" = "Chậm hơn";
 "settingsLiveVoicePaceStandard" = "Chuẩn";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "Giọng";
 "settingsLiveVoiceStyleWait" = "Chờ trước khi trả lời";
 "settingsLiveVoiceSubtitle" = "Giọng nói thuyền phó của bạn dùng trong cuộc gọi";
-"settingsLiveVoiceTalkThrough" = "Nói chuyện qua %1$@";
 "settingsLiveVoiceThrough" = "%1$@ qua %2$@";
-"settingsLiveVoiceTurnOff" = "Tắt cuộc gọi";
 "settingsLiveVoiceTurnOn" = "Bật";
 "settingsLiveVoiceTurnOnTitle" = "Nói chuyện qua %1$@";
 "settingsLiveVoiceUnavailable" = "%1$@ · không khả dụng. Hãy chọn giọng khác.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "Đang lưu…";
 "settingsModelsStartingLevelsSummary" = "chưa chọn mức — đang dùng các mức ban đầu";
 "settingsModelsSummaryAlwaysUse" = "%1$@ đã ghim ✱";
-"settingsModelsSummaryDecisions" = "quyết định: %1$@";
-"settingsModelsSummaryDecisionsAuto" = "quyết định: tự động";
-"settingsModelsSummaryDecisionsUnanswered" = "quyết định: chưa trả lời";
 "settingsModelsSummaryNew" = "%1$@ mới";
 "settingsModelsSummaryNotInUse" = "%1$@ không dùng";
 "settingsOffPanelFromProject" = "Từ %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "Các bảng sẵn có của ứng dụng chỉ có thể ẩn đi";
 "settingsPanelsBottom" = "Dưới";
 "settingsPanelsCollapsed" = "Thu gọn";
-"settingsPanelsHeading" = "Bảng";
 "settingsPanelsHidden" = "Đang ẩn";
 "settingsPanelsIntro" = "Vị trí theo thứ tự của từng bảng trên các thanh bên của bạn.";
 "settingsPanelsKeysMove" = "di chuyển ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "Máy tính này chỉ cập nhật lên các bản ổn định, và chờ bản tiếp theo thay vì quay về phiên bản cũ hơn.";
 "settingsPolicyUsageConnection" = "Báo cáo sử dụng";
 "settingsPolicyUsageConnectionOff" = "Tắt. Mức sử dụng của thủy thủ đoàn không đến kết nối báo cáo nào được thêm trong Cài đặt.";
-"settingsPrivateSitesEmpty" = "Chưa có trang nào trong danh sách. Khi một thủy thủ cần truy cập, thuyền phó sẽ hỏi bạn trước.";
 "settingsPrivateSitesEverywhere" = "Danh sách này áp dụng trên tất cả máy tính của bạn.";
 "settingsPrivateSitesLead" = "Các trang trong mạng văn phòng, gia đình hoặc VPN mà trình duyệt tác vụ được phép mở.";
 "settingsPrivateSitesOpen" = "Trang web";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "Nơi lưu trữ";
 "settingsProjectsOriginDescription" = "Nhập địa chỉ mà thư mục của bạn trỏ tới, hoặc để trống cho %1$@.";
 "settingsProjectsOriginLabel" = "Nơi lưu trữ dự án";
-"settingsProjectsProjectLabel" = "Dự án";
 "settingsProjectsRemoveCancel" = "Hủy";
 "settingsProjectsRemoveCheckFailed" = "Không thể kiểm tra dự án này. Vui lòng thử lại.";
 "settingsProjectsRemoveConfirm" = "Gỡ bỏ";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "Kiến trúc nâng cao";
 "settingsRunbookBatchesDescription" = "Gộp chung các thay đổi đã duyệt của bạn thành một pull request theo lô để các kiểm tra chỉ chạy một lần. Bật mục này để chọn dùng cho một dự án.";
 "settingsRunbookBatchesName" = "Pull request theo lô";
-"settingsRunbookBatchesPanel" = "Lô gộp";
 "settingsRunbookBringSecretsDescription" = "Cách một thủy thủ chuyển bí mật từ công cụ khác, chẳng hạn Automic Vault, tệp .env hoặc macOS Keychain, vào mục Bí mật mà không tác nhân nào nhìn thấy giá trị. Chỉ đọc trong lúc chuyển.";
 "settingsRunbookBringSecretsName" = "Chuyển bí mật vào";
 "settingsRunbookCareDescription" = "Yêu cầu của từng mức độ kỹ lưỡng đối với một thay đổi: Nhanh, Mặc định và Cẩn thận.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "Tổng token mỗi ngày trong khoảng thời gian đã chọn";
 "settingsUsageDailyChartUsd" = "Tổng chi phí USD ước tính mỗi ngày trong khoảng thời gian đã chọn";
 "settingsUsageDailyHeading" = "Sử dụng hằng ngày";
-"settingsUsageDailyPartial" = "%1$@ · Hôm nay chưa hết ngày";
 "settingsUsageDailyValues" = "Giá trị hằng ngày";
 "settingsUsageDayValue" = "%1$@: %2$@";
 "settingsUsageEmptyLead" = "Dữ liệu sử dụng xuất hiện sau khi thuyền phó hoặc thủy thủ hoàn thành một phản hồi từ mô hình.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "Nghiên cứu";
 "settingsUsageKindRetrieval" = "Tra cứu và giải thích";
 "settingsUsageKindReview" = "Rà soát";
-"settingsUsageLead" = "Thuyền phó và thủy thủ đoàn của bạn, trên mọi dự án.";
 "settingsUsageLocalDate" = "Ngày địa phương";
 "settingsUsageMilestoneFinished" = "Đã hoàn thành %1$@ tác vụ";
 "settingsUsageMilestoneFinishedOne" = "Đã hoàn thành 1 tác vụ";

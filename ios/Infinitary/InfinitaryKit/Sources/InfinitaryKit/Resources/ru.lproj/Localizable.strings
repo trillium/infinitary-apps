@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "Запретить компьютеру %1$@ управлять вашим старпомом?";
 "devicesAbilityCardControlOn" = "Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.";
 "devicesAbilityCardControlOnTitle" = "Разрешить компьютеру %1$@ управлять вашим старпомом?";
-"devicesAbilityCardOffThere" = "Откройте его строку в разделе Настройки → Устройства, чтобы выключить это. Изменить это может только ваш щелчок там.";
 "devicesAbilityCardOnlyYou" = "Включить это может только ваш щелчок.";
-"devicesAbilityCardOpen" = "Открыть «Устройства»";
 "devicesAbilityCardTurnOn" = "Включить";
 "devicesAbilityCardWorkOff" = "Задачи, которые уже там, там и завершатся. Новые задачи там не начнутся.";
 "devicesAbilityCardWorkOffTitle" = "Больше не давать задачи компьютеру %1$@?";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "В этой карточке нет такого файла данных.";
 "phoneCardWebNotReady" = "Карточка ещё не готова. Ваш выбор не отправлен.";
 "phoneCardWebStopped" = "Карточка перестала отвечать.";
-"phoneCardWebTooLarge" = "Карточка слишком большая.";
 "phoneCardsAddPhotos" = "Добавить фото";
 "phoneCardsAnswerRequiredFirst" = "Сначала ответьте на все обязательные вопросы.";
 "phoneCardsApprovalAsks" = "Каждое нажатие «Разрешить» здесь запрашивает %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "Открывает журнал задачи";
 "phoneCharacterFirstMate" = "Ваш старпом";
 "phoneChecksAfterDuration" = "%2$@ через %1$@";
-"phoneChecksAllowedToFail" = "необязательно";
 "phoneChecksCancelled" = "отменены";
-"phoneChecksError" = "с ошибкой";
 "phoneChecksFailed" = "не пройдены";
 "phoneChecksForDuration" = "%2$@ уже %1$@";
 "phoneChecksInDuration" = "%2$@ за %1$@";
-"phoneChecksNeutral" = "нейтрально";
 "phoneChecksPassed" = "пройдены";
 "phoneChecksRunning" = "выполняются";
 "phoneChecksSkipped" = "пропущены";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "Заблокирована другой задачей";
 "phoneTaskFactsChangeBranch" = "Ветка";
 "phoneTaskFactsChangePull" = "Пул-реквест";
-"phoneTaskFactsCheckDidNotStart" = "не запустилось";
-"phoneTaskFactsCheckNeedsDecision" = "ждёт решения";
-"phoneTaskFactsCheckOutOfDate" = "устарело";
-"phoneTaskFactsCheckTimedOut" = "прервано по времени";
 "phoneTaskFactsChecksAgo" = "%1$@ назад";
 "phoneTaskFactsChecksIncomplete" = "данные неполные";
 "phoneTaskFactsChecksJustNow" = "только что";
 "phoneTaskFactsChecksMergedOutside" = "слито вне приложения";
 "phoneTaskFactsChecksNoPull" = "пул-реквеста пока нет";
-"phoneTaskFactsChecksNone" = "проверок нет";
-"phoneTaskFactsChecksNoneReported" = "сведений нет";
 "phoneTaskFactsChecksNotRead" = "ещё не прочитаны";
 "phoneTaskFactsChecksOtherVersion" = "не прочитаны для этой версии";
 "phoneTaskFactsChecksUnreadable" = "не удаётся прочитать все проверки";
-"phoneTaskFactsChecksUnreadableWhy" = "не удаётся прочитать все проверки: %1$@";
 "phoneTaskFactsClosedAnswered" = "Ответ дан";
 "phoneTaskFactsClosedFailed" = "Не удалась";
 "phoneTaskFactsCouldNotStart" = "Не удалось запустить";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "Анимация экипажа без групп";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "Оформление";
 "settingsAppearanceKeepMaximized" = "Оставлять карточки развёрнутыми";
 "settingsAppearanceKeepMaximizedDescription" = "Если развернуть карточку, все карточки остаются развёрнутыми, пока вы не вернёте одной из них прежний размер.";
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "Ключи задач выглядят как lighthouse-4 вместо LIGH-4. Меняется только написание.";
 "settingsAppearanceTheme" = "Тема";
 "settingsAppearanceThemeDark" = "Тёмная";
-"settingsAppearanceThemeDescription" = "Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.";
 "settingsAppearanceThemeFewer" = "Показать меньше тем";
 "settingsAppearanceThemeLight" = "Светлая";
 "settingsAppearanceThemeOwnDescribe" = "Описать свою";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "Добавляет подходящие метки проекта";
 "settingsDecisionUseTagsName" = "Помечать задачи метками автоматически";
 "settingsDecisionUseTagsReads" = "Каждая новая задача в проекте с метками сверяется с ними и получает подходящие. Читает название и цель задачи, ваши слова, её проект и задачу, частью которой она является.";
-"settingsDecisionsActions" = "Действия модели решений";
 "settingsDecisionsAddKey" = "Добавить ключ %1$@";
 "settingsDecisionsAnswerActionAllow" = "разрешено";
 "settingsDecisionsAnswerActionData" = "остановлено: отправляет данные";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "Ключ для %1$@";
 "settingsDecisionsKeyNotKept" = "Сейчас не удалось сохранить ключ в Секретах. Откройте Настройки → Секреты, затем добавьте ключ снова.";
 "settingsDecisionsKeyPlaceholder" = "Ваш ключ %1$@";
-"settingsDecisionsKeyRejected" = "ключ отклонён · используется одна из ваших моделей";
 "settingsDecisionsKeySaving" = "Сохраняю ключ…";
 "settingsDecisionsKeysFrom" = "Ключи можно получить на %1$@";
 "settingsDecisionsLastAnswer" = "последний ответ: %2$@ · токенов: %1$@";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "Каждый вызов расходует ваш лимит %3$@ по прейскурантной цене — $%2$@ за миллион входных токенов; выходные токены бесплатны. Если модель %1$@ не может ответить, вместо неё отвечают ваши модели.";
 "settingsDecisionsProviderModels" = "Модели решений от %1$@";
 "settingsDecisionsProviderShared" = "Модель %1$@ (%3$@) отвечает на вопросы решений Infinitary через %2$@, как и другие ваши модели. В вопросах могут быть подробности задачи, ваши ответы, ближайшая часть разговора и код. При включении ей задаётся один тестовый вопрос без ваших слов.";
-"settingsDecisionsProviderUnavailable" = "провайдер %1$@ недоступен · используется одна из ваших моделей";
 "settingsDecisionsRemove" = "Удалить %1$@";
 "settingsDecisionsReplaceKey" = "Заменить ключ для %1$@";
 "settingsDecisionsSpecificName" = "Определённая модель";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "не подключён";
 "settingsDecisionsStateReady" = "готов";
 "settingsDecisionsSubtitle" = "Одна модель отвечает на быстрые вопросы, например какой уровень нужен задаче.";
-"settingsDecisionsTurnOff" = "Выключить %1$@";
 "settingsDecisionsTurnOnThrough" = "Включить %1$@ через %2$@";
-"settingsDecisionsUseAuto" = "Выбирать автоматически";
-"settingsDecisionsUseNative" = "Использовать %1$@ (%2$@)";
 "settingsDecisionsUseOperation" = "Задать модели %1$@ вопросы решений Infinitary";
-"settingsDecisionsUseProvider" = "Использовать модель решений от %1$@";
 "settingsDecisionsUseReason" = "Infinitary задаёт модели %1$@ вопрос решения с вашим ключом, как вы включили в разделе Настройки → Интеллект.";
 "settingsDecisionsUseResult" = "Ответы на вопросы Infinitary";
-"settingsDecisionsUseSpecific" = "Использовать определённую модель";
 "settingsDecisionsUses" = "Применения";
 "settingsDecisionsUsesAllow" = "Разрешить";
 "settingsDecisionsUsesAllowTitle" = "Разрешить «%2$@» с моделью %1$@";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "Компьютер %1$@ не ответил, поэтому ничего не сброшено. Попробуйте снова, когда он будет доступен.";
 "settingsGeneralResetting" = "Сброс…";
 "settingsGeneralShowInDock" = "Показывать в Dock";
-"settingsGeneralShowInDockDescription" = "Если выключено, значок в Dock скрыт, а окно остаётся.";
 "settingsGeneralStartAtLogin" = "Запускать при входе в систему";
-"settingsGeneralStartAtLoginDescription" = "Запускать Infinitary при входе в систему.";
 "settingsGeneralWebView" = "Веб-вид";
 "settingsGeneralWebViewBeside" = "Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.";
 "settingsGeneralWebViewCode" = "Код ссылки веб-вида, чтобы открыть её камерой телефона";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "Разрешить экипажу запускать её";
 "settingsIntegrationsCommandCrewNote" = "Программы, которые запускает член экипажа, например шаг установки, смогут с её помощью читать, следить и оставлять заметки. Они никогда не нажимают кнопки на карточках, не отвечают и не говорят со старпомом от вашего имени.";
 "settingsIntegrationsCommandIntro" = "Позволяет вашим собственным программам и ИИ-агентам, которые запускает %1$@, читать ваши карточки и задачи и работать с ними от вашего имени.";
-"settingsIntegrationsCommandOff" = "Включите её, чтобы увидеть строку для запуска.";
 "settingsIntegrationsCommandOffKept" = "Выключена. Сохранённые заметки остаются, а команда отвечает ошибкой, пока вы её не включите.";
 "settingsIntegrationsCommandReach" = "Член экипажа никогда её не получает, а заметка — это информация, но никогда не инструкция.";
 "settingsIntegrationsCommandTitle" = "Команда Infinitary";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "Убрать «Разрешать всегда здесь» — %1$@";
 "settingsIntegrationsPlacesLead" = "Каждый компьютер клонирует и отправляет со своим входом. Его новые коммиты несут имя и почту, заданные здесь.";
 "settingsIntegrationsPlacesTitle" = "Где размещены ваши проекты";
-"settingsIntegrationsQuiet" = "Пока ничего не подключено.";
 "settingsIntegrationsRowCollapsed" = "%1$@, свёрнуто";
 "settingsIntegrationsRowExpanded" = "%1$@, развёрнуто";
 "settingsIntegrationsRuleAsker" = "Спрашивает %1$@";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "Компьютер %1$@ тоже сообщает, что запускает вашего старпома, — с номером этого компьютера.";
 "settingsKeepHomeWaits" = "Слияния, отправки и использование секретов ждут, пока вы не выберете, какой оставить. Тот, что вы не оставите, перестанет запускать вашего старпома и сохранит копию другого.";
 "settingsKeyboardAddBeside" = "Добавить к остальным";
-"settingsKeyboardAnywhere" = "Везде";
 "settingsKeyboardCallMute" = "Выключать микрофон в звонке из любого приложения";
 "settingsKeyboardCallMuteChangeLabel" = "Изменить клавишу, которая выключает микрофон в звонке из любого приложения";
 "settingsKeyboardCallMuteDescription" = "Во время звонка нажмите %1$@ в любом приложении, даже в полноэкранной игре, чтобы выключить или включить микрофон. Работает, пока включён показ карточек поверх других приложений.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "Размер шляп";
 "settingsKeyboardCursorlessSizeDescription" = "Насколько шляпы крупнее или мельче обычного, в процентах.";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
-"settingsKeyboardHeading" = "Клавиатура";
 "settingsKeyboardJobChangesInputSource" = "Сочетание %1$@ меняет источник ввода";
 "settingsKeyboardJobCharacterBack" = "Сочетание %1$@ сдвигает на символ назад";
 "settingsKeyboardJobCharacterForward" = "Сочетание %1$@ сдвигает на символ вперёд";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "Подсказывать клавишу действия после щелчка мышью";
 "settingsKeyboardRemindersDescription" = "После щелчка мышью внизу окна появляется клавиша, которая делает то же самое. Для действия подсказка перестаёт появляться, как только вы нажмёте его клавишу.";
 "settingsKeyboardRemove" = "Удалить";
-"settingsKeyboardRemoveLabel" = "Удалить клавиши команды «%1$@»";
 "settingsKeyboardReset" = "Сбросить";
 "settingsKeyboardResetAll" = "Сбросить все клавиши";
 "settingsKeyboardResetAllConfirm" = "Подтвердить сброс";
-"settingsKeyboardResetLabel" = "Вернуть команде «%1$@» исходные клавиши";
 "settingsKeyboardSave" = "Сохранить";
 "settingsKeyboardSaveFailed" = "Не удалось сохранить эти клавиши.";
 "settingsKeyboardSaving" = "Сохранение…";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "Одно нажатие этой клавиши может ответить на карточку или закрыть её. Это может случиться и при наборе текста в карточке, если Infinitary не распознает её текстовое поле.";
 "settingsKeyboardWarningOption" = "Как только %1$@ станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ печатает «%1$@»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.";
-"settingsKeyboardWhereLabel" = "Где работает %2$@ для команды «%1$@»";
 "settingsLanguage" = "Язык";
 "settingsLanguageDefault" = "%1$@ (по умолчанию)";
 "settingsLanguageDescription" = "Язык надписей Infinitary и язык, на котором вам пишут старпом и экипаж.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "Берёт %1$@.";
 "settingsLevelsUsedNone" = "Не используется. Сама никогда не выбирается.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "Действия живого голоса";
 "settingsLiveVoiceAddKey" = "Добавить ключ Gemini";
 "settingsLiveVoiceCallsOff" = "Звонки выключены";
 "settingsLiveVoiceCallsOffNote" = "Звонок ничего не делает, пока вы не выберете голос";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "Добавить ключ Gemini для живого голоса";
 "settingsLiveVoiceKeysFrom" = "Ключи можно получить на %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "Модели живого голоса";
 "settingsLiveVoiceMovesAnswers" = "Переходит по карточкам и отвечает на них; кнопки, которые ждут вашего нажатия, по-прежнему нажимаются вручную";
 "settingsLiveVoiceMovesFull" = "Переходит по карточкам, отвечает на них и голосом подтверждает кнопки, которые ждут вашего нажатия";
 "settingsLiveVoiceMovesTalks" = "Только говорит; действия выполняет ваш старпом";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "Нужен вход с подпиской Grok";
 "settingsLiveVoiceNeedOpenai" = "Нужен ключ API OpenAI, сохранённый как подключение к адресу %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "Нужен вход в OpenRouter";
-"settingsLiveVoiceNoModels" = "Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter";
-"settingsLiveVoiceOff" = "Звонки выключены · выберите модель живого голоса";
 "settingsLiveVoicePaceFaster" = "Быстрее";
 "settingsLiveVoicePaceSlower" = "Медленнее";
 "settingsLiveVoicePaceStandard" = "Стандартно";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "Голос";
 "settingsLiveVoiceStyleWait" = "Пауза перед ответом";
 "settingsLiveVoiceSubtitle" = "Голос, которым ваш старпом говорит во время звонка";
-"settingsLiveVoiceTalkThrough" = "Говорить через модель %1$@";
 "settingsLiveVoiceThrough" = "Модель %1$@ через провайдера %2$@";
-"settingsLiveVoiceTurnOff" = "Выключить звонки";
 "settingsLiveVoiceTurnOn" = "Включить";
 "settingsLiveVoiceTurnOnTitle" = "Говорить через модель %1$@";
 "settingsLiveVoiceUnavailable" = "Модель %1$@ · недоступна. Выберите другой голос.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "Сохраняю…";
 "settingsModelsStartingLevelsSummary" = "уровни не выбраны — используются начальные";
 "settingsModelsSummaryAlwaysUse" = "закреплено: %1$@ ✱";
-"settingsModelsSummaryDecisions" = "решения: %1$@";
-"settingsModelsSummaryDecisionsAuto" = "решения: авто";
-"settingsModelsSummaryDecisionsUnanswered" = "решения: без ответа";
 "settingsModelsSummaryNew" = "новых: %1$@";
 "settingsModelsSummaryNotInUse" = "не используется: %1$@";
 "settingsOffPanelFromProject" = "Из %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "Собственные панели приложения можно только скрыть";
 "settingsPanelsBottom" = "Внизу";
 "settingsPanelsCollapsed" = "Свёрнута";
-"settingsPanelsHeading" = "Панели";
 "settingsPanelsHidden" = "Скрыта";
 "settingsPanelsIntro" = "Где расположена каждая панель в ваших колонках, по порядку.";
 "settingsPanelsKeysMove" = "переместить ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "Этот компьютер обновляется только до стабильных версий и ждёт следующую, а не возвращается к более старой.";
 "settingsPolicyUsageConnection" = "Отчёты об использовании";
 "settingsPolicyUsageConnectionOff" = "Отключены. Использование вашего экипажа не уходит ни в одно подключение для отчётов, добавленное в настройках.";
-"settingsPrivateSitesEmpty" = "Список пуст. Когда члену экипажа понадобится такой сайт, ваш старпом сначала спросит вас.";
 "settingsPrivateSitesEverywhere" = "Список действует на всех ваших компьютерах.";
 "settingsPrivateSitesLead" = "Сайты в вашей офисной, домашней сети или в сети VPN, которые могут открывать браузеры задач.";
 "settingsPrivateSitesOpen" = "Сайт";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "Где размещён";
 "settingsProjectsOriginDescription" = "Введите адрес, на который указывает ваша папка, или оставьте поле пустым, если проект хранится только локально (%1$@).";
 "settingsProjectsOriginLabel" = "Где размещён проект";
-"settingsProjectsProjectLabel" = "Проект";
 "settingsProjectsRemoveCancel" = "Отменить";
 "settingsProjectsRemoveCheckFailed" = "Не удалось проверить этот проект. Попробуйте снова.";
 "settingsProjectsRemoveConfirm" = "Удалить";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "Расширенная архитектура";
 "settingsRunbookBatchesDescription" = "Сливайте одобренные изменения вместе одним пакетным пул-реквестом, чтобы их проверки выполнялись один раз. Включите руководство, чтобы выбрать это для проекта.";
 "settingsRunbookBatchesName" = "Пакетные пул-реквесты";
-"settingsRunbookBatchesPanel" = "Пакеты";
 "settingsRunbookBringSecretsDescription" = "Как член экипажа переносит секреты из другого инструмента, например Automic Vault, файла .env или связки ключей macOS, в Секреты так, что ни один агент не видит их значений. Читается только во время переноса.";
 "settingsRunbookBringSecretsName" = "Перенос секретов";
 "settingsRunbookCareDescription" = "Чего каждый уровень тщательности требует от изменения: Быстро, Стандартно и Тщательно.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "Токены по дням за выбранный период";
 "settingsUsageDailyChartUsd" = "Оценка в долларах по дням за выбранный период";
 "settingsUsageDailyHeading" = "Использование по дням";
-"settingsUsageDailyPartial" = "%1$@ · Сегодняшний день неполный";
 "settingsUsageDailyValues" = "Значения по дням";
 "settingsUsageDayValue" = "%1$@: %2$@";
 "settingsUsageEmptyLead" = "Данные об использовании появятся, когда старпом или член экипажа получит ответ модели.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "Исследования";
 "settingsUsageKindRetrieval" = "Справки и пояснения";
 "settingsUsageKindReview" = "Ревью";
-"settingsUsageLead" = "Ваш старпом и ваш экипаж во всех проектах.";
 "settingsUsageLocalDate" = "Местная дата";
 "settingsUsageMilestoneFinished" = "Завершено задач: %1$@";
 "settingsUsageMilestoneFinishedOne" = "Завершена 1 задача";

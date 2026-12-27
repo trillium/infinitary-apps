@@ -2763,9 +2763,7 @@
     <string name="devicesAbilityCardControlOffTitle">هل تمنع %1$s من التحكم في نائب القبطان؟</string>
     <string name="devicesAbilityCardControlOn">يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.</string>
     <string name="devicesAbilityCardControlOnTitle">هل تسمح لـ %1$s بالتحكم في نائب القبطان؟</string>
-    <string name="devicesAbilityCardOffThere">افتح صفه في الإعدادات ← الأجهزة لإيقافه. لا يتغير إلا بنقرتك هناك.</string>
     <string name="devicesAbilityCardOnlyYou">لا يُفعَّل إلا بنقرتك.</string>
-    <string name="devicesAbilityCardOpen">فتح الأجهزة</string>
     <string name="devicesAbilityCardTurnOn">تفعيل</string>
     <string name="devicesAbilityCardWorkOff">المهام الموجودة هناك تنتهي هناك. لا تبدأ أي مهمة جديدة هناك.</string>
     <string name="devicesAbilityCardWorkOffTitle">هل تتوقف عن إعطاء %1$s عملًا؟</string>
@@ -5341,7 +5339,6 @@
     <string name="phoneCardWebNoDataFile">لا تذكر هذه البطاقة ملف بيانات بهذا الاسم.</string>
     <string name="phoneCardWebNotReady">هذه البطاقة ليست جاهزة. لم يُرسَل اختيارك.</string>
     <string name="phoneCardWebStopped">توقفت هذه البطاقة عن الاستجابة.</string>
-    <string name="phoneCardWebTooLarge">البطاقة كبيرة جدًا.</string>
     <string name="phoneCardsAddPhotos">إضافة صور</string>
     <string name="phoneCardsAnswerRequiredFirst">أجب عن كل سؤال مطلوب أولًا.</string>
     <string name="phoneCardsApprovalAsks">كل «سماح» هنا يطلب %1$s.</string>
@@ -5384,7 +5381,6 @@
     <string name="phoneCardsTaskKeyHint">يفتح سجلها</string>
     <string name="phoneCharacterFirstMate">نائب القبطان</string>
     <string name="phoneChecksAfterDuration">%2$s بعد %1$s</string>
-    <string name="phoneChecksAllowedToFail">مسموح بفشلها</string>
     <string name="phoneChecksCancelled">أُلغيت</string>
     <plurals name="phoneChecksCounted">
         <item quantity="zero">%2$s: %1$s</item>
@@ -5394,11 +5390,9 @@
         <item quantity="many">%2$s: %1$s</item>
         <item quantity="other">%2$s: %1$s</item>
     </plurals>
-    <string name="phoneChecksError">خطأ</string>
     <string name="phoneChecksFailed">فشلت</string>
     <string name="phoneChecksForDuration">%2$s منذ %1$s</string>
     <string name="phoneChecksInDuration">%2$s خلال %1$s</string>
-    <string name="phoneChecksNeutral">محايد</string>
     <string name="phoneChecksPassed">نجحت</string>
     <string name="phoneChecksRunning">قيد التشغيل</string>
     <string name="phoneChecksSkipped">متخطّاة</string>
@@ -6194,21 +6188,14 @@
     <string name="phoneTaskFactsBlockedByAnother">تعيقها مهمة أخرى</string>
     <string name="phoneTaskFactsChangeBranch">فرع</string>
     <string name="phoneTaskFactsChangePull">طلب سحب</string>
-    <string name="phoneTaskFactsCheckDidNotStart">لم يبدأ</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">يحتاج إلى قرار</string>
-    <string name="phoneTaskFactsCheckOutOfDate">قديم</string>
-    <string name="phoneTaskFactsCheckTimedOut">انتهت مهلته</string>
     <string name="phoneTaskFactsChecksAgo">قبل %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">القراءة غير مكتملة</string>
     <string name="phoneTaskFactsChecksJustNow">قبل قليل</string>
     <string name="phoneTaskFactsChecksMergedOutside">دُمج خارج التطبيق</string>
     <string name="phoneTaskFactsChecksNoPull">لا يوجد طلب سحب بعد</string>
-    <string name="phoneTaskFactsChecksNone">لا فحوصات</string>
-    <string name="phoneTaskFactsChecksNoneReported">لم يُبلَّغ عن شيء</string>
     <string name="phoneTaskFactsChecksNotRead">لم تُقرأ بعد</string>
     <string name="phoneTaskFactsChecksOtherVersion">لم تُقرأ لهذه النسخة</string>
     <string name="phoneTaskFactsChecksUnreadable">تعذّرت قراءة كل الفحوصات</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">تعذّرت قراءة كل الفحوصات: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">تمت الإجابة</string>
     <string name="phoneTaskFactsClosedFailed">فشلت</string>
     <string name="phoneTaskFactsCouldNotStart">تعذّر البدء</string>
@@ -8509,7 +8496,6 @@
     <string name="settingsAppearanceCrewNotGrouped">رسوم الطاقم المتحركة بلا تجميع</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">المظهر</string>
     <string name="settingsAppearanceKeepMaximized">إبقاء البطاقات مكبّرة</string>
     <string name="settingsAppearanceKeepMaximizedDescription">بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.</string>
     <string name="settingsAppearanceNewOpensCards">فتح البطاقات الجديدة من عددها</string>
@@ -8535,7 +8521,6 @@
         <item quantity="other">عرض كل %1$s سمة</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">داكنة</string>
-    <string name="settingsAppearanceThemeDescription">داكنة أو فاتحة أو سمة باسم صانعيها. تتبعها كل ألوان النافذة.</string>
     <string name="settingsAppearanceThemeFewer">عرض سمات أقل</string>
     <string name="settingsAppearanceThemeLight">فاتحة</string>
     <string name="settingsAppearanceThemeOwnDescribe">صف سمتك</string>
@@ -9070,7 +9055,6 @@
     <string name="settingsDecisionUseTagsDoes">يضيف وسوم المشروع المناسبة</string>
     <string name="settingsDecisionUseTagsName">وسم المهام تلقائيًا</string>
     <string name="settingsDecisionUseTagsReads">تُقارن كل مهمة جديدة في مشروع له وسوم بهذه الوسوم، وتحصل على الوسوم التي تناسبها. يقرأ عنوان المهمة وهدفها وكلماتك، ومشروعها والمهمة التي هي جزء منها.</string>
-    <string name="settingsDecisionsActions">إجراءات نموذج القرارات</string>
     <string name="settingsDecisionsAddKey">إضافة مفتاح %1$s</string>
     <string name="settingsDecisionsAnswerActionAllow">مسموح</string>
     <string name="settingsDecisionsAnswerActionData">أُوقف: يرسل بيانات</string>
@@ -9151,7 +9135,6 @@
     <string name="settingsDecisionsKeyLabel">مفتاح %1$s</string>
     <string name="settingsDecisionsKeyNotKept">تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.</string>
     <string name="settingsDecisionsKeyPlaceholder">مفتاحك من %1$s</string>
-    <string name="settingsDecisionsKeyRejected">رُفض المفتاح · يُستخدم أحد نماذجك</string>
     <string name="settingsDecisionsKeySaving">جارٍ حفظ المفتاح…</string>
     <string name="settingsDecisionsKeysFrom">تأتي المفاتيح من %1$s</string>
     <string name="settingsDecisionsLastAnswer">آخر إجابة %2$s · %1$s رمز</string>
@@ -9179,7 +9162,6 @@
     <string name="settingsDecisionsProviderCostAllowance">كل استدعاء يُحتسب من رصيدك في %3$s بسعر القائمة، $%2$s لكل مليون رمز إدخال؛ والإخراج مجاني. إذا لم يستطع %1$s الإجابة، تجيب نماذجك بدلًا منه.</string>
     <string name="settingsDecisionsProviderModels">نماذج القرارات من %1$s</string>
     <string name="settingsDecisionsProviderShared">يجيب %1$s (%3$s) عن أسئلة القرارات في Infinitary عبر %2$s، مثل نماذجك الأخرى. قد تتضمن الأسئلة تفاصيل المهام وردودك والمحادثة المجاورة والشيفرة. عند تشغيله يُطرح عليه سؤال اختبار واحد لا يتضمن أيًّا من كلماتك.</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s غير متاح · يُستخدم أحد نماذجك</string>
     <string name="settingsDecisionsRemove">إزالة %1$s</string>
     <string name="settingsDecisionsReplaceKey">استبدال مفتاح %1$s</string>
     <string name="settingsDecisionsSpecificName">نموذج محدد</string>
@@ -9190,15 +9172,10 @@
     <string name="settingsDecisionsStateLocked">غير متصل</string>
     <string name="settingsDecisionsStateReady">جاهز</string>
     <string name="settingsDecisionsSubtitle">نموذج واحد يجيب عن الأسئلة السريعة، مثل المستوى الذي تحتاج إليه المهمة.</string>
-    <string name="settingsDecisionsTurnOff">إيقاف %1$s</string>
     <string name="settingsDecisionsTurnOnThrough">تفعيل %1$s عبر %2$s</string>
-    <string name="settingsDecisionsUseAuto">استخدام الاختيار التلقائي</string>
-    <string name="settingsDecisionsUseNative">استخدام %1$s (%2$s)</string>
     <string name="settingsDecisionsUseOperation">طرح أسئلة القرارات من Infinitary على %1$s</string>
-    <string name="settingsDecisionsUseProvider">استخدام نموذج قرارات من %1$s</string>
     <string name="settingsDecisionsUseReason">يطرح Infinitary سؤال قرار على %1$s بمفتاحك، كما شغّلته في الإعدادات ← الذكاء.</string>
     <string name="settingsDecisionsUseResult">الإجابات عن أسئلة Infinitary</string>
-    <string name="settingsDecisionsUseSpecific">استخدام نموذج محدد</string>
     <string name="settingsDecisionsUses">الاستخدامات</string>
     <string name="settingsDecisionsUsesAllow">سماح</string>
     <string name="settingsDecisionsUsesAllowTitle">السماح بـ «%2$s» مع %1$s</string>
@@ -9930,9 +9907,7 @@
     <string name="settingsGeneralResetUnreached">لم يستجب %1$s، لذا لم يُعَد تعيين أي شيء. أعد المحاولة عندما يصبح في المتناول.</string>
     <string name="settingsGeneralResetting">جارٍ إعادة التعيين…</string>
     <string name="settingsGeneralShowInDock">الإظهار في Dock</string>
-    <string name="settingsGeneralShowInDockDescription">الإيقاف يخفي أيقونة Dock مع بقاء النافذة.</string>
     <string name="settingsGeneralStartAtLogin">البدء عند تسجيل الدخول</string>
-    <string name="settingsGeneralStartAtLoginDescription">تشغيل Infinitary عند تسجيل دخولك.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="zero">مُحيت %1$s مهمة.</item>
         <item quantity="one">مُحيت %1$s مهمة.</item>
@@ -10138,7 +10113,6 @@
     <string name="settingsIntegrationsCommandCrew">السماح للطاقم بتشغيله</string>
     <string name="settingsIntegrationsCommandCrewNote">يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.</string>
     <string name="settingsIntegrationsCommandIntro">يتيح لبرامجك ووكلاء الذكاء الاصطناعي الخاصين بك على %1$s قراءة بطاقاتك ومهامك والتصرف فيها باسمك.</string>
-    <string name="settingsIntegrationsCommandOff">فعّله لترى السطر الذي تشغّله.</string>
     <string name="settingsIntegrationsCommandOffKept">متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.</string>
     <string name="settingsIntegrationsCommandReach">لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.</string>
     <string name="settingsIntegrationsCommandTitle">أمر Infinitary</string>
@@ -10206,7 +10180,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">إزالة «السماح دائمًا هنا» لـ %1$s</string>
     <string name="settingsIntegrationsPlacesLead">يستنسخ كل حاسوب ويدفع بتسجيل دخوله الخاص. تحمل إيداعاته الجديدة الاسم والبريد المحددين هنا.</string>
     <string name="settingsIntegrationsPlacesTitle">حيث تُستضاف مشاريعك</string>
-    <string name="settingsIntegrationsQuiet">لا شيء متصل بعد.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s، مطوي</string>
     <string name="settingsIntegrationsRowExpanded">%1$s، موسَّع</string>
     <string name="settingsIntegrationsRuleAsker">يسأل %1$s</string>
@@ -10234,7 +10207,6 @@
     <string name="settingsKeepHomeSay">يقول %1$s أيضًا إنه يشغّل نائب القبطان، برقم هذا الحاسوب نفسه.</string>
     <string name="settingsKeepHomeWaits">ينتظر الدمج والدفع واستخدام الأسرار حتى تُبقي على واحد. الذي لا تُبقي عليه يتوقف عن تشغيل نائب القبطان ويحتفظ بنسخة من الآخر.</string>
     <string name="settingsKeyboardAddBeside">إضافة بجانب المفاتيح الأخرى</string>
-    <string name="settingsKeyboardAnywhere">في أي مكان</string>
     <string name="settingsKeyboardCallMute">كتم صوت المكالمة من أي تطبيق</string>
     <string name="settingsKeyboardCallMuteChangeLabel">تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق</string>
     <string name="settingsKeyboardCallMuteDescription">أثناء المكالمة، اضغط %1$s في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.</string>
@@ -10292,7 +10264,6 @@
     <string name="settingsKeyboardCursorlessSize">حجم القبعة</string>
     <string name="settingsKeyboardCursorlessSizeDescription">مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.</string>
     <string name="settingsKeyboardFree">لا يستخدمه أي أمر آخر.</string>
-    <string name="settingsKeyboardHeading">لوحة المفاتيح</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s يغيّر مصدر الإدخال</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s يرجع حرفًا واحدًا</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s يتقدم حرفًا واحدًا</string>
@@ -10402,11 +10373,9 @@
     <string name="settingsKeyboardReminders">إظهار مفتاح الإجراء بعد النقر عليه</string>
     <string name="settingsKeyboardRemindersDescription">بعد النقر بالماوس، يُظهر أسفل النافذة المفتاح الذي يفعل الشيء نفسه. يتوقف ذلك لأي إجراء بمجرد أن تضغط مفتاحه.</string>
     <string name="settingsKeyboardRemove">إزالة</string>
-    <string name="settingsKeyboardRemoveLabel">إزالة مفاتيح %1$s</string>
     <string name="settingsKeyboardReset">إعادة تعيين</string>
     <string name="settingsKeyboardResetAll">إعادة تعيين كل المفاتيح</string>
     <string name="settingsKeyboardResetAllConfirm">تأكيد إعادة التعيين</string>
-    <string name="settingsKeyboardResetLabel">إعادة %1$s إلى مفاتيحه الأصلية</string>
     <string name="settingsKeyboardSave">حفظ</string>
     <string name="settingsKeyboardSaveFailed">تعذّر حفظ هذه المفاتيح.</string>
     <string name="settingsKeyboardSaving">جارٍ الحفظ...</string>
@@ -10420,7 +10389,6 @@
     <string name="settingsKeyboardWarningClose">ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف Infinitary على حقل النص فيها.</string>
     <string name="settingsKeyboardWarningOption">لن يكتب %1$s في أي حقل نص بعد أن يصبح اختصارًا.</string>
     <string name="settingsKeyboardWarningOptionTypes">يكتب %2$s «%1$s»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.</string>
-    <string name="settingsKeyboardWhereLabel">أين يعمل %2$s لـ %1$s</string>
     <string name="settingsLanguage">اللغة</string>
     <string name="settingsLanguageDefault">%1$s (الافتراضية)</string>
     <string name="settingsLanguageDescription">الكلمات التي يعرضها Infinitary، واللغة التي يكتب بها إليك نائب القبطان والطاقم.</string>
@@ -10484,7 +10452,6 @@
     <string name="settingsLevelsUsedAt">يتولى %1$s.</string>
     <string name="settingsLevelsUsedNone">غير مستخدم. لا يُختار أبدًا من تلقاء نفسه.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">إجراءات الصوت المباشر</string>
     <string name="settingsLiveVoiceAddKey">إضافة مفتاح Gemini</string>
     <string name="settingsLiveVoiceCallsOff">المكالمات متوقفة</string>
     <string name="settingsLiveVoiceCallsOffNote">لا يفعل الاتصال شيئًا حتى تختار صوتًا</string>
@@ -10529,7 +10496,6 @@
     <string name="settingsLiveVoiceKeyTitle">إضافة مفتاح Gemini للصوت المباشر</string>
     <string name="settingsLiveVoiceKeysFrom">تأتي المفاتيح من %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">نماذج الصوت المباشر</string>
     <string name="settingsLiveVoiceMovesAnswers">يتنقل بين البطاقات ويجيب عنها؛ وتبقى الأزرار التي تنتظر نقرتك بحاجة إلى نقرة</string>
     <string name="settingsLiveVoiceMovesFull">يتنقل بين البطاقات ويجيب عنها ويؤكد بالصوت الأزرار التي تنتظر نقرتك</string>
     <string name="settingsLiveVoiceMovesTalks">يتحدث فقط؛ ونائب القبطان هو من ينفّذ الخطوات</string>
@@ -10538,8 +10504,6 @@
     <string name="settingsLiveVoiceNeedGrok">يحتاج إلى تسجيل الدخول باشتراك Grok</string>
     <string name="settingsLiveVoiceNeedOpenai">يحتاج إلى مفتاح API لـ OpenAI محفوظ كاتصال بـ %1$s</string>
     <string name="settingsLiveVoiceNeedOpenrouter">يحتاج إلى تسجيل الدخول إلى OpenRouter</string>
-    <string name="settingsLiveVoiceNoModels">لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter</string>
-    <string name="settingsLiveVoiceOff">المكالمات متوقفة · اختر نموذج صوت مباشر</string>
     <string name="settingsLiveVoicePaceFaster">أسرع</string>
     <string name="settingsLiveVoicePaceSlower">أبطأ</string>
     <string name="settingsLiveVoicePaceStandard">قياسي</string>
@@ -10590,9 +10554,7 @@
     <string name="settingsLiveVoiceStyleVoice">الصوت</string>
     <string name="settingsLiveVoiceStyleWait">الانتظار قبل الرد</string>
     <string name="settingsLiveVoiceSubtitle">الصوت الذي يتحدث به نائب القبطان في المكالمة</string>
-    <string name="settingsLiveVoiceTalkThrough">التحدث عبر %1$s</string>
     <string name="settingsLiveVoiceThrough">%1$s عبر %2$s</string>
-    <string name="settingsLiveVoiceTurnOff">إيقاف المكالمات</string>
     <string name="settingsLiveVoiceTurnOn">تشغيل</string>
     <string name="settingsLiveVoiceTurnOnTitle">التحدث عبر %1$s</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · غير متاح. اختر صوتًا آخر.</string>
@@ -10683,9 +10645,6 @@
     <string name="settingsModelsSaving">جارٍ الحفظ…</string>
     <string name="settingsModelsStartingLevelsSummary">لم تُختر مستويات - تُستخدم المستويات الأولية</string>
     <string name="settingsModelsSummaryAlwaysUse">%1$s مثبّتة ✱</string>
-    <string name="settingsModelsSummaryDecisions">القرارات: %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">القرارات: تلقائي</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">القرارات: بلا إجابة</string>
     <string name="settingsModelsSummaryNew">جديدة: %1$s</string>
     <string name="settingsModelsSummaryNotInUse">غير مستخدمة: %1$s</string>
     <string name="settingsOffPanelFromProject">من %1$s</string>
@@ -10697,7 +10656,6 @@
     <string name="settingsPanelsAppOnlyHides">لوحات التطبيق نفسه يمكن إخفاؤها فقط</string>
     <string name="settingsPanelsBottom">أسفل</string>
     <string name="settingsPanelsCollapsed">مطوية</string>
-    <string name="settingsPanelsHeading">اللوحات</string>
     <string name="settingsPanelsHidden">مخفية</string>
     <string name="settingsPanelsIntro">موضع كل لوحة على أشرطتك، بالترتيب.</string>
     <string name="settingsPanelsKeysMove">نقل ·</string>
@@ -10931,7 +10889,6 @@
     <string name="settingsPolicyUpdateChannelStable">لا يُحدَّث هذا الحاسوب إلا إلى الإصدارات المستقرة، وينتظر الإصدار التالي بدل العودة إلى إصدار أقدم.</string>
     <string name="settingsPolicyUsageConnection">تقارير الاستخدام</string>
     <string name="settingsPolicyUsageConnectionOff">متوقفة. لا يذهب استخدام طاقمك إلى أي اتصال تقارير مضاف في الإعدادات.</string>
-    <string name="settingsPrivateSitesEmpty">لا شيء مدرج. حين يحتاج فرد من الطاقم إلى موقع، يسألك نائب القبطان أولًا.</string>
     <string name="settingsPrivateSitesEverywhere">تنطبق القائمة على كل حواسيبك.</string>
     <string name="settingsPrivateSitesLead">مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها.</string>
     <string name="settingsPrivateSitesOpen">موقع</string>
@@ -11130,7 +11087,6 @@
     <string name="settingsProjectsOrigin">حيث يُستضاف</string>
     <string name="settingsProjectsOriginDescription">أدخل العنوان الذي يشير إليه مجلدك، أو اتركه فارغًا لـ%1$s.</string>
     <string name="settingsProjectsOriginLabel">حيث يُستضاف المشروع</string>
-    <string name="settingsProjectsProjectLabel">المشروع</string>
     <string name="settingsProjectsRemoveCancel">إلغاء</string>
     <string name="settingsProjectsRemoveCheckFailed">تعذّر فحص هذا المشروع. يُرجى المحاولة مجددًا.</string>
     <string name="settingsProjectsRemoveConfirm">إزالة</string>
@@ -11303,7 +11259,6 @@
     <string name="settingsRunbookArchitectureName">البنية المتقدمة</string>
     <string name="settingsRunbookBatchesDescription">ادمج تغييراتك الموافق عليها معًا في طلب سحب مجمّع واحد، فتعمل فحوصها مرة واحدة. فعّله لتختاره لمشروع.</string>
     <string name="settingsRunbookBatchesName">طلبات السحب المجمّعة</string>
-    <string name="settingsRunbookBatchesPanel">الدفعات</string>
     <string name="settingsRunbookBringSecretsDescription">كيف ينقل فرد من الطاقم الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.</string>
     <string name="settingsRunbookBringSecretsName">نقل الأسرار</string>
     <string name="settingsRunbookCareDescription">ما يطلبه كل مستوى عناية من التغيير: سريع وافتراضي ومتأنٍّ.</string>
@@ -12040,7 +11995,6 @@
     <string name="settingsUsageDailyChartTokens">مجاميع الرموز اليومية للمدة المحددة</string>
     <string name="settingsUsageDailyChartUsd">مجاميع الدولارات التقديرية اليومية للمدة المحددة</string>
     <string name="settingsUsageDailyHeading">الاستخدام اليومي</string>
-    <string name="settingsUsageDailyPartial">%1$s · اليوم غير مكتمل</string>
     <string name="settingsUsageDailyValues">القيم اليومية</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">يظهر الاستخدام بعد أن يُنهي نائب القبطان أو فرد من الطاقم ردًّا من نموذج.</string>
@@ -12064,7 +12018,6 @@
     <string name="settingsUsageKindResearch">البحث</string>
     <string name="settingsUsageKindRetrieval">الاستعلامات والشروح</string>
     <string name="settingsUsageKindReview">المراجعات</string>
-    <string name="settingsUsageLead">نائب القبطان وطاقمك، عبر كل المشاريع.</string>
     <string name="settingsUsageLocalDate">التاريخ المحلي</string>
     <string name="settingsUsageMilestoneFinished">المهام المنتهية: %1$s</string>
     <string name="settingsUsageMilestoneFinishedOne">انتهت مهمة واحدة</string>

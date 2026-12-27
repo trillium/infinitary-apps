@@ -2318,9 +2318,7 @@
     <string name="devicesAbilityCardControlOffTitle">不再允许 %1$s 控制你的大副？</string>
     <string name="devicesAbilityCardControlOn">在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。</string>
     <string name="devicesAbilityCardControlOnTitle">允许 %1$s 控制你的大副？</string>
-    <string name="devicesAbilityCardOffThere">要关闭它，请在设置 → 设备中打开它那一行。只有你在那里点击才会更改。</string>
     <string name="devicesAbilityCardOnlyYou">只有你点击才会打开它。</string>
-    <string name="devicesAbilityCardOpen">打开设备</string>
     <string name="devicesAbilityCardTurnOn">打开</string>
     <string name="devicesAbilityCardWorkOff">已在那里的任务会在那里完成。不会有新任务在那里开始。</string>
     <string name="devicesAbilityCardWorkOffTitle">不再给 %1$s 派工作？</string>
@@ -4621,7 +4619,6 @@
     <string name="phoneCardWebNoDataFile">这张卡片没有这样的数据文件。</string>
     <string name="phoneCardWebNotReady">这张卡片还没有准备好。你的选择没有发送。</string>
     <string name="phoneCardWebStopped">这张卡片停止响应了。</string>
-    <string name="phoneCardWebTooLarge">这张卡片太大了。</string>
     <string name="phoneCardsAddPhotos">添加照片</string>
     <string name="phoneCardsAnswerRequiredFirst">请先回答每个必答问题。</string>
     <string name="phoneCardsApprovalAsks">这里的每次“允许”都需要 %1$s。</string>
@@ -4659,16 +4656,13 @@
     <string name="phoneCardsTaskKeyHint">打开它的记录</string>
     <string name="phoneCharacterFirstMate">你的大副</string>
     <string name="phoneChecksAfterDuration">%2$s，历时 %1$s</string>
-    <string name="phoneChecksAllowedToFail">允许失败</string>
     <string name="phoneChecksCancelled">已取消</string>
     <plurals name="phoneChecksCounted">
         <item quantity="other">%1$s 项%2$s</item>
     </plurals>
-    <string name="phoneChecksError">出错</string>
     <string name="phoneChecksFailed">未通过</string>
     <string name="phoneChecksForDuration">%2$s，已持续 %1$s</string>
     <string name="phoneChecksInDuration">%2$s，用时 %1$s</string>
-    <string name="phoneChecksNeutral">中性</string>
     <string name="phoneChecksPassed">已通过</string>
     <string name="phoneChecksRunning">运行中</string>
     <string name="phoneChecksSkipped">已跳过</string>
@@ -5354,21 +5348,14 @@
     <string name="phoneTaskFactsBlockedByAnother">被另一个任务阻挡</string>
     <string name="phoneTaskFactsChangeBranch">分支</string>
     <string name="phoneTaskFactsChangePull">拉取请求</string>
-    <string name="phoneTaskFactsCheckDidNotStart">未开始</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">需要决定</string>
-    <string name="phoneTaskFactsCheckOutOfDate">已过时</string>
-    <string name="phoneTaskFactsCheckTimedOut">已超时</string>
     <string name="phoneTaskFactsChecksAgo">%1$s前</string>
     <string name="phoneTaskFactsChecksIncomplete">读取不完整</string>
     <string name="phoneTaskFactsChecksJustNow">刚刚</string>
     <string name="phoneTaskFactsChecksMergedOutside">已在应用之外合并</string>
     <string name="phoneTaskFactsChecksNoPull">还没有拉取请求</string>
-    <string name="phoneTaskFactsChecksNone">没有检查</string>
-    <string name="phoneTaskFactsChecksNoneReported">未报告任何检查</string>
     <string name="phoneTaskFactsChecksNotRead">尚未读取</string>
     <string name="phoneTaskFactsChecksOtherVersion">未针对这个版本读取</string>
     <string name="phoneTaskFactsChecksUnreadable">无法读取全部检查</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">无法读取全部检查：%1$s</string>
     <string name="phoneTaskFactsClosedAnswered">已回答</string>
     <string name="phoneTaskFactsClosedFailed">失败</string>
     <string name="phoneTaskFactsCouldNotStart">无法开始</string>
@@ -7264,7 +7251,6 @@
     <string name="settingsAppearanceCrewNotGrouped">船员动画未分组</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">外观</string>
     <string name="settingsAppearanceKeepMaximized">保持卡片最大化</string>
     <string name="settingsAppearanceKeepMaximizedDescription">最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。</string>
     <string name="settingsAppearanceNewOpensCards">从新卡片数打开新卡片</string>
@@ -7285,7 +7271,6 @@
         <item quantity="other">显示全部 %1$s 个主题</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">深色</string>
-    <string name="settingsAppearanceThemeDescription">深色、浅色，或由作者命名的主题。窗口中的所有颜色都会随之改变。</string>
     <string name="settingsAppearanceThemeFewer">显示较少主题</string>
     <string name="settingsAppearanceThemeLight">浅色</string>
     <string name="settingsAppearanceThemeOwnDescribe">描述你自己的</string>
@@ -7790,7 +7775,6 @@
     <string name="settingsDecisionUseTagsDoes">添加合适的项目标签</string>
     <string name="settingsDecisionUseTagsName">自动为任务添加标签</string>
     <string name="settingsDecisionUseTagsReads">有标签的项目中的每个新任务都会与这些标签对照，并获得符合的标签。它读取任务的标题、目标和你的原话、所属项目以及它所属的任务。</string>
-    <string name="settingsDecisionsActions">决定模型操作</string>
     <string name="settingsDecisionsAddKey">添加 %1$s 密钥</string>
     <string name="settingsDecisionsAnswerActionAllow">已允许</string>
     <string name="settingsDecisionsAnswerActionData">已拦下：发送数据</string>
@@ -7866,7 +7850,6 @@
     <string name="settingsDecisionsKeyLabel">%1$s 密钥</string>
     <string name="settingsDecisionsKeyNotKept">机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加密钥。</string>
     <string name="settingsDecisionsKeyPlaceholder">你的 %1$s 密钥</string>
-    <string name="settingsDecisionsKeyRejected">密钥被拒绝 · 正在使用你自己的一个模型</string>
     <string name="settingsDecisionsKeySaving">正在保存密钥…</string>
     <string name="settingsDecisionsKeysFrom">密钥可在 %1$s 获取</string>
     <string name="settingsDecisionsLastAnswer">上次回答 %2$s · %1$s 个 token</string>
@@ -7889,7 +7872,6 @@
     <string name="settingsDecisionsProviderCostAllowance">每次调用按标价计入你的 %3$s 额度，每百万输入 token $%2$s；输出免费。如果 %1$s 无法回答，由你自己的模型回答。</string>
     <string name="settingsDecisionsProviderModels">%1$s 决定模型</string>
     <string name="settingsDecisionsProviderShared">%1$s（%3$s）像你的其他模型一样，通过 %2$s 回答 Infinitary 的决定问题。问题可能包含任务详情、你的回复、附近的对话和代码。开启时会向它发送一个测试问题，不含你的任何话语。</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s 不可用 · 正在使用你自己的一个模型</string>
     <string name="settingsDecisionsRemove">移除 %1$s</string>
     <string name="settingsDecisionsReplaceKey">替换 %1$s 密钥</string>
     <string name="settingsDecisionsSpecificName">指定模型</string>
@@ -7900,15 +7882,10 @@
     <string name="settingsDecisionsStateLocked">未连接</string>
     <string name="settingsDecisionsStateReady">就绪</string>
     <string name="settingsDecisionsSubtitle">由一个模型回答简短问题，例如任务需要哪个级别。</string>
-    <string name="settingsDecisionsTurnOff">关闭 %1$s</string>
     <string name="settingsDecisionsTurnOnThrough">通过 %2$s 打开 %1$s</string>
-    <string name="settingsDecisionsUseAuto">使用自动</string>
-    <string name="settingsDecisionsUseNative">使用 %1$s（%2$s）</string>
     <string name="settingsDecisionsUseOperation">向 %1$s 提出 Infinitary 的决定问题</string>
-    <string name="settingsDecisionsUseProvider">使用 %1$s 决定模型</string>
     <string name="settingsDecisionsUseReason">按你在设置 → 智能中开启的，Infinitary 用你的密钥向 %1$s 提出一个决定问题。</string>
     <string name="settingsDecisionsUseResult">对 Infinitary 问题的回答</string>
-    <string name="settingsDecisionsUseSpecific">使用指定模型</string>
     <string name="settingsDecisionsUses">用途</string>
     <string name="settingsDecisionsUsesAllow">允许</string>
     <string name="settingsDecisionsUsesAllowTitle">允许 %1$s 用于“%2$s”</string>
@@ -8560,9 +8537,7 @@
     <string name="settingsGeneralResetUnreached">%1$s 没有回应，所以没有重置任何内容。等它能连上后再试一次。</string>
     <string name="settingsGeneralResetting">正在重置…</string>
     <string name="settingsGeneralShowInDock">在程序坞中显示</string>
-    <string name="settingsGeneralShowInDockDescription">关闭后会隐藏程序坞图标，窗口仍会保留。</string>
     <string name="settingsGeneralStartAtLogin">登录时启动</string>
-    <string name="settingsGeneralStartAtLoginDescription">登录时启动 Infinitary。</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="other">已清除 %1$s 个任务。</item>
     </plurals>
@@ -8733,7 +8708,6 @@
     <string name="settingsIntegrationsCommandCrew">允许船员运行</string>
     <string name="settingsIntegrationsCommandCrewNote">船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。</string>
     <string name="settingsIntegrationsCommandIntro">让 %1$s 上你自己的程序和 AI 智能体以你的身份读取和处理你的卡片与任务。</string>
-    <string name="settingsIntegrationsCommandOff">开启后即可看到要运行的命令行。</string>
     <string name="settingsIntegrationsCommandOffKept">已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。</string>
     <string name="settingsIntegrationsCommandReach">船员永远拿不到它，而且便条只是信息，从来不是指令。</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary 命令</string>
@@ -8786,7 +8760,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">移除 %1$s 的“在这里始终允许”</string>
     <string name="settingsIntegrationsPlacesLead">每台电脑用自己的登录克隆和推送。它的新提交使用这里设置的姓名和邮箱。</string>
     <string name="settingsIntegrationsPlacesTitle">项目托管处</string>
-    <string name="settingsIntegrationsQuiet">还没有连接任何内容。</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s，已折叠</string>
     <string name="settingsIntegrationsRowExpanded">%1$s，已展开</string>
     <string name="settingsIntegrationsRuleAsker">%1$s 询问</string>
@@ -8814,7 +8787,6 @@
     <string name="settingsKeepHomeSay">%1$s 也以这台的编号说它在运行你的大副。</string>
     <string name="settingsKeepHomeWaits">在你保留其中一个之前，合并、推送和使用机密都会等待。没有保留的那个会停止运行你的大副，并改为保留另一个的副本。</string>
     <string name="settingsKeyboardAddBeside">添加到其他按键旁</string>
-    <string name="settingsKeyboardAnywhere">任何地方</string>
     <string name="settingsKeyboardCallMute">在任何应用中静音通话</string>
     <string name="settingsKeyboardCallMuteChangeLabel">更改在任何应用中静音通话的按键</string>
     <string name="settingsKeyboardCallMuteDescription">通话时在任何应用中按 %1$s，即使在全屏游戏中，也能静音或取消静音麦克风。在其他应用上方显示卡片开启时可用。</string>
@@ -8872,7 +8844,6 @@
     <string name="settingsKeyboardCursorlessSize">帽子大小</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子比正常大小放大或缩小多少，以百分比计。</string>
     <string name="settingsKeyboardFree">没有其他命令使用它。</string>
-    <string name="settingsKeyboardHeading">键盘</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s 用于切换输入法</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s 用于后退一个字符</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s 用于前进一个字符</string>
@@ -8977,11 +8948,9 @@
     <string name="settingsKeyboardReminders">点击后显示该操作的按键</string>
     <string name="settingsKeyboardRemindersDescription">用鼠标点击后，窗口底部会显示能做同样事情的按键。按过一次该操作的按键后，就不再显示。</string>
     <string name="settingsKeyboardRemove">移除</string>
-    <string name="settingsKeyboardRemoveLabel">移除 %1$s 的按键</string>
     <string name="settingsKeyboardReset">重置</string>
     <string name="settingsKeyboardResetAll">重置所有按键</string>
     <string name="settingsKeyboardResetAllConfirm">确认重置</string>
-    <string name="settingsKeyboardResetLabel">将 %1$s 恢复为它自己的按键</string>
     <string name="settingsKeyboardSave">保存</string>
     <string name="settingsKeyboardSaveFailed">无法保存这些按键。</string>
     <string name="settingsKeyboardSaving">正在保存...</string>
@@ -8995,7 +8964,6 @@
     <string name="settingsKeyboardWarningClose">按一下这个键就可能回答或关闭卡片。如果 Infinitary 无法识别卡片里的文本框，在卡片中打字时也可能发生这种情况。</string>
     <string name="settingsKeyboardWarningOption">设为快捷键后，%1$s 将无法再在任何文本框中输入。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 会输入“%1$s”，设为快捷键后，任何文本框都无法再通过这个键输入它。</string>
-    <string name="settingsKeyboardWhereLabel">%1$s 的 %2$s 在哪里生效</string>
     <string name="settingsLanguage">语言</string>
     <string name="settingsLanguageDefault">%1$s（默认）</string>
     <string name="settingsLanguageDescription">Infinitary 显示的文字，以及你的大副和船员给你写信时使用的语言。</string>
@@ -9059,7 +9027,6 @@
     <string name="settingsLevelsUsedAt">处理%1$s。</string>
     <string name="settingsLevelsUsedNone">未使用。它不会被单独选中。</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">实时语音操作</string>
     <string name="settingsLiveVoiceAddKey">添加 Gemini 密钥</string>
     <string name="settingsLiveVoiceCallsOff">通话已关闭</string>
     <string name="settingsLiveVoiceCallsOffNote">选择声音之前，通话按钮不会有任何反应</string>
@@ -9104,7 +9071,6 @@
     <string name="settingsLiveVoiceKeyTitle">添加用于实时语音的 Gemini 密钥</string>
     <string name="settingsLiveVoiceKeysFrom">密钥可在 %1$s 获取</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">实时语音模型</string>
     <string name="settingsLiveVoiceMovesAnswers">在卡片间移动并回答卡片；等待你点击的按钮仍需点击</string>
     <string name="settingsLiveVoiceMovesFull">在卡片间移动、回答卡片，并用语音确认等待你点击的按钮</string>
     <string name="settingsLiveVoiceMovesTalks">只负责说话；操作由你的大副完成</string>
@@ -9113,8 +9079,6 @@
     <string name="settingsLiveVoiceNeedGrok">需要用 Grok 订阅登录</string>
     <string name="settingsLiveVoiceNeedOpenai">需要一个 OpenAI API 密钥，并保存为指向 %1$s 的连接</string>
     <string name="settingsLiveVoiceNeedOpenrouter">需要 OpenRouter 登录</string>
-    <string name="settingsLiveVoiceNoModels">还没有实时语音模型 · 登录 Grok 订阅、添加 Gemini 密钥，或连接 OpenAI、Amazon Bedrock 或 OpenRouter</string>
-    <string name="settingsLiveVoiceOff">通话已关闭 · 选择一个实时语音模型</string>
     <string name="settingsLiveVoicePaceFaster">较快</string>
     <string name="settingsLiveVoicePaceSlower">较慢</string>
     <string name="settingsLiveVoicePaceStandard">标准</string>
@@ -9165,9 +9129,7 @@
     <string name="settingsLiveVoiceStyleVoice">声音</string>
     <string name="settingsLiveVoiceStyleWait">回答前等待</string>
     <string name="settingsLiveVoiceSubtitle">大副在通话中使用的声音</string>
-    <string name="settingsLiveVoiceTalkThrough">通过 %1$s 通话</string>
     <string name="settingsLiveVoiceThrough">通过 %2$s 使用 %1$s</string>
-    <string name="settingsLiveVoiceTurnOff">关闭通话</string>
     <string name="settingsLiveVoiceTurnOn">打开</string>
     <string name="settingsLiveVoiceTurnOnTitle">通过 %1$s 通话</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · 不可用。请选择其他声音。</string>
@@ -9258,9 +9220,6 @@
     <string name="settingsModelsSaving">正在保存…</string>
     <string name="settingsModelsStartingLevelsSummary">未选择级别 - 使用初始级别</string>
     <string name="settingsModelsSummaryAlwaysUse">已固定 %1$s 个 ✱</string>
-    <string name="settingsModelsSummaryDecisions">决定：%1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">决定：自动</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">决定：无人作答</string>
     <string name="settingsModelsSummaryNew">%1$s 个新模型</string>
     <string name="settingsModelsSummaryNotInUse">%1$s 个未使用</string>
     <string name="settingsOffPanelFromProject">来自 %1$s</string>
@@ -9272,7 +9231,6 @@
     <string name="settingsPanelsAppOnlyHides">应用自带的面板只能隐藏</string>
     <string name="settingsPanelsBottom">底部</string>
     <string name="settingsPanelsCollapsed">已折叠</string>
-    <string name="settingsPanelsHeading">面板</string>
     <string name="settingsPanelsHidden">已隐藏</string>
     <string name="settingsPanelsIntro">每个面板在侧栏上的位置，按顺序排列。</string>
     <string name="settingsPanelsKeysMove">移动 ·</string>
@@ -9481,7 +9439,6 @@
     <string name="settingsPolicyUpdateChannelStable">这台电脑只更新到稳定版，并等待下一个稳定版，而不会退回到更旧的版本。</string>
     <string name="settingsPolicyUsageConnection">用量报告</string>
     <string name="settingsPolicyUsageConnectionOff">已关闭。船员的用量不会发往在设置中添加的任何报告连接。</string>
-    <string name="settingsPrivateSitesEmpty">还没有列出任何网站。船员需要某个网站时，你的大副会先问你。</string>
     <string name="settingsPrivateSitesEverywhere">此列表适用于你的所有电脑。</string>
     <string name="settingsPrivateSitesLead">任务浏览器可以打开的、位于你的办公室、家庭或 VPN 网络上的网站。</string>
     <string name="settingsPrivateSitesOpen">网站</string>
@@ -9645,7 +9602,6 @@
     <string name="settingsProjectsOrigin">项目托管处</string>
     <string name="settingsProjectsOriginDescription">输入你的文件夹指向的地址，或留空以使用 %1$s。</string>
     <string name="settingsProjectsOriginLabel">项目托管处</string>
-    <string name="settingsProjectsProjectLabel">项目</string>
     <string name="settingsProjectsRemoveCancel">取消</string>
     <string name="settingsProjectsRemoveCheckFailed">无法检查这个项目。请重试。</string>
     <string name="settingsProjectsRemoveConfirm">移除</string>
@@ -9788,7 +9744,6 @@
     <string name="settingsRunbookArchitectureName">高级架构</string>
     <string name="settingsRunbookBatchesDescription">把你批准的改动合在一个批量拉取请求里一起合并，这样它们的检查只运行一次。开启后可以为项目选择它。</string>
     <string name="settingsRunbookBatchesName">批量拉取请求</string>
-    <string name="settingsRunbookBatchesPanel">批量拉取请求</string>
     <string name="settingsRunbookBringSecretsDescription">船员如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。</string>
     <string name="settingsRunbookBringSecretsName">迁入机密</string>
     <string name="settingsRunbookCareDescription">每个把关级别对改动的要求：快速、默认和谨慎。</string>
@@ -10465,7 +10420,6 @@
     <string name="settingsUsageDailyChartTokens">所选时段内每日的 token 总计</string>
     <string name="settingsUsageDailyChartUsd">所选时段内每日的估算美元总计</string>
     <string name="settingsUsageDailyHeading">每日用量</string>
-    <string name="settingsUsageDailyPartial">%1$s · 今天尚未结束</string>
     <string name="settingsUsageDailyValues">每日数值</string>
     <string name="settingsUsageDayValue">%1$s：%2$s</string>
     <string name="settingsUsageEmptyLead">大副或船员完成一次模型回复后，这里会显示用量。</string>
@@ -10489,7 +10443,6 @@
     <string name="settingsUsageKindResearch">调研</string>
     <string name="settingsUsageKindRetrieval">查询与解释</string>
     <string name="settingsUsageKindReview">审查</string>
-    <string name="settingsUsageLead">你的大副和船员们，涵盖所有项目。</string>
     <string name="settingsUsageLocalDate">本地日期</string>
     <string name="settingsUsageMilestoneFinished">已完成 %1$s 个任务</string>
     <string name="settingsUsageMilestoneFinishedOne">已完成 1 个任务</string>

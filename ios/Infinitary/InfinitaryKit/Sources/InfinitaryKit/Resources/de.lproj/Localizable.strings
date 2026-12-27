@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "Soll %1$@ deinen ersten Offizier nicht mehr steuern?";
 "devicesAbilityCardControlOn" = "Dort geöffnetes Infinitary zeigt deinen ersten Offizier und seine Karten wieder, ohne neuen Link.";
 "devicesAbilityCardControlOnTitle" = "Darf %1$@ deinen ersten Offizier steuern?";
-"devicesAbilityCardOffThere" = "Öffne seine Zeile unter Einstellungen → Geräte, um es auszuschalten. Nur dein Klick dort ändert es.";
 "devicesAbilityCardOnlyYou" = "Nur dein Klick schaltet es ein.";
-"devicesAbilityCardOpen" = "Geräte öffnen";
 "devicesAbilityCardTurnOn" = "Einschalten";
 "devicesAbilityCardWorkOff" = "Aufgaben, die schon dort laufen, enden dort. Keine neue Aufgabe startet dort.";
 "devicesAbilityCardWorkOffTitle" = "%1$@ keine Arbeit mehr geben?";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "Diese Karte nennt keine solche Datendatei.";
 "phoneCardWebNotReady" = "Diese Karte ist nicht bereit. Deine Wahl wurde nicht gesendet.";
 "phoneCardWebStopped" = "Diese Karte reagiert nicht mehr.";
-"phoneCardWebTooLarge" = "Die Karte ist zu groß.";
 "phoneCardsAddPhotos" = "Fotos hinzufügen";
 "phoneCardsAnswerRequiredFirst" = "Beantworte zuerst jede Pflichtfrage.";
 "phoneCardsApprovalAsks" = "Jedes „Erlauben“ hier fragt nach %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "Öffnet ihr Protokoll";
 "phoneCharacterFirstMate" = "Dein erster Offizier";
 "phoneChecksAfterDuration" = "%2$@ nach %1$@";
-"phoneChecksAllowedToFail" = "Fehlschlag erlaubt";
 "phoneChecksCancelled" = "abgebrochen";
-"phoneChecksError" = "Fehler";
 "phoneChecksFailed" = "fehlgeschlagen";
 "phoneChecksForDuration" = "%2$@ seit %1$@";
 "phoneChecksInDuration" = "%2$@ in %1$@";
-"phoneChecksNeutral" = "neutral";
 "phoneChecksPassed" = "erfolgreich";
 "phoneChecksRunning" = "laufend";
 "phoneChecksSkipped" = "übersprungen";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "Von einer anderen Aufgabe blockiert";
 "phoneTaskFactsChangeBranch" = "Branch";
 "phoneTaskFactsChangePull" = "Pull Request";
-"phoneTaskFactsCheckDidNotStart" = "nicht gestartet";
-"phoneTaskFactsCheckNeedsDecision" = "braucht eine Entscheidung";
-"phoneTaskFactsCheckOutOfDate" = "veraltet";
-"phoneTaskFactsCheckTimedOut" = "Zeit überschritten";
 "phoneTaskFactsChecksAgo" = "vor %1$@";
 "phoneTaskFactsChecksIncomplete" = "unvollständig gelesen";
 "phoneTaskFactsChecksJustNow" = "gerade eben";
 "phoneTaskFactsChecksMergedOutside" = "außerhalb der App zusammengeführt";
 "phoneTaskFactsChecksNoPull" = "noch kein Pull Request";
-"phoneTaskFactsChecksNone" = "keine Überprüfungen";
-"phoneTaskFactsChecksNoneReported" = "keine gemeldet";
 "phoneTaskFactsChecksNotRead" = "noch nicht gelesen";
 "phoneTaskFactsChecksOtherVersion" = "für diese Version nicht gelesen";
 "phoneTaskFactsChecksUnreadable" = "nicht alle Überprüfungen lesbar";
-"phoneTaskFactsChecksUnreadableWhy" = "nicht alle Überprüfungen lesbar: %1$@";
 "phoneTaskFactsClosedAnswered" = "Beantwortet";
 "phoneTaskFactsClosedFailed" = "Fehlgeschlagen";
 "phoneTaskFactsCouldNotStart" = "Konnte nicht starten";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "Crew-Animation nicht gruppiert";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "Erscheinungsbild";
 "settingsAppearanceKeepMaximized" = "Karten maximiert lassen";
 "settingsAppearanceKeepMaximizedDescription" = "Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.";
 "settingsAppearanceNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "Aufgabenschlüssel lauten lighthouse-4 statt LIGH-4. Nur die Schreibweise ändert sich.";
 "settingsAppearanceTheme" = "Design";
 "settingsAppearanceThemeDark" = "Dunkel";
-"settingsAppearanceThemeDescription" = "Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.";
 "settingsAppearanceThemeFewer" = "Weniger Designs zeigen";
 "settingsAppearanceThemeLight" = "Hell";
 "settingsAppearanceThemeOwnDescribe" = "Eigenes beschreiben";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "Fügt die passenden Tags des Projekts hinzu";
 "settingsDecisionUseTagsName" = "Aufgaben automatisch taggen";
 "settingsDecisionUseTagsReads" = "Jede neue Aufgabe in einem Projekt mit Tags wird mit diesen Tags abgeglichen und bekommt die passenden. Gelesen werden Titel, Ziel und deine Worte zur Aufgabe, ihr Projekt und die Aufgabe, zu der sie gehört.";
-"settingsDecisionsActions" = "Aktionen für das Entscheidungsmodell";
 "settingsDecisionsAddKey" = "%1$@-Schlüssel hinzufügen";
 "settingsDecisionsAnswerActionAllow" = "erlaubt";
 "settingsDecisionsAnswerActionData" = "gestoppt: sendet Daten";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "Schlüssel für %1$@";
 "settingsDecisionsKeyNotKept" = "Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.";
 "settingsDecisionsKeyPlaceholder" = "Dein %1$@-Schlüssel";
-"settingsDecisionsKeyRejected" = "Schlüssel abgelehnt · eines deiner eigenen Modelle wird verwendet";
 "settingsDecisionsKeySaving" = "Schlüssel wird aufbewahrt…";
 "settingsDecisionsKeysFrom" = "Schlüssel bekommst du unter %1$@";
 "settingsDecisionsLastAnswer" = "letzte Antwort %2$@ · %1$@ Tokens";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "Jeder Aufruf zählt zum Listenpreis gegen dein %3$@-Kontingent, $%2$@ pro Million Eingabe-Tokens; die Ausgabe ist kostenlos. Wenn %1$@ nicht antworten kann, antworten stattdessen deine eigenen Modelle.";
 "settingsDecisionsProviderModels" = "Entscheidungsmodelle von %1$@";
 "settingsDecisionsProviderShared" = "%1$@ (%3$@) beantwortet die Entscheidungsfragen von Infinitary über %2$@, wie deine anderen Modelle. Fragen können Aufgabendetails, deine Antworten, das Gespräch drumherum und Code enthalten. Beim Einschalten bekommt es eine Testfrage, die keines deiner Worte enthält.";
-"settingsDecisionsProviderUnavailable" = "%1$@ nicht verfügbar · eines deiner eigenen Modelle wird verwendet";
 "settingsDecisionsRemove" = "%1$@ entfernen";
 "settingsDecisionsReplaceKey" = "Schlüssel für %1$@ ersetzen";
 "settingsDecisionsSpecificName" = "Ein bestimmtes Modell";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "nicht verbunden";
 "settingsDecisionsStateReady" = "bereit";
 "settingsDecisionsSubtitle" = "Ein Modell beantwortet schnelle Fragen, etwa welche Stufe eine Aufgabe braucht.";
-"settingsDecisionsTurnOff" = "%1$@ ausschalten";
 "settingsDecisionsTurnOnThrough" = "%1$@ über %2$@ einschalten";
-"settingsDecisionsUseAuto" = "Automatisch";
-"settingsDecisionsUseNative" = "%1$@ verwenden (%2$@)";
 "settingsDecisionsUseOperation" = "%1$@ die Entscheidungsfragen von Infinitary stellen";
-"settingsDecisionsUseProvider" = "Ein Entscheidungsmodell von %1$@ verwenden";
 "settingsDecisionsUseReason" = "Infinitary stellt %1$@ mit deinem Schlüssel eine Entscheidungsfrage, wie du es in Einstellungen → Intelligenz eingeschaltet hast.";
 "settingsDecisionsUseResult" = "Die Antworten auf die Fragen von Infinitary";
-"settingsDecisionsUseSpecific" = "Ein bestimmtes Modell verwenden";
 "settingsDecisionsUses" = "Verwendungen";
 "settingsDecisionsUsesAllow" = "Erlauben";
 "settingsDecisionsUsesAllowTitle" = "„%2$@“ mit %1$@ erlauben";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "%1$@ hat nicht geantwortet, also wurde nichts zurückgesetzt. Versuche es erneut, sobald er erreichbar ist.";
 "settingsGeneralResetting" = "Wird zurückgesetzt …";
 "settingsGeneralShowInDock" = "Im Dock anzeigen";
-"settingsGeneralShowInDockDescription" = "Aus blendet das Dock-Symbol aus, das Fenster bleibt.";
 "settingsGeneralStartAtLogin" = "Bei Anmeldung starten";
-"settingsGeneralStartAtLoginDescription" = "Infinitary öffnen, wenn du dich anmeldest.";
 "settingsGeneralWebView" = "Webansicht";
 "settingsGeneralWebViewBeside" = "Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.";
 "settingsGeneralWebViewCode" = "Code für den Link der Webansicht, zum Öffnen mit der Kamera eines Telefons";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "Die Crew ihn ausführen lassen";
 "settingsIntegrationsCommandCrewNote" = "Programme, die ein Crewmitglied startet, etwa ein Installationsschritt, können damit dann lesen, beobachten und Notizen hinterlassen. Sie drücken nie eine Karte, antworten nie und sprechen nie in deinem Namen mit deinem ersten Offizier.";
 "settingsIntegrationsCommandIntro" = "Lässt deine eigenen Programme und KI-Agenten auf %1$@ in deinem Namen deine Karten und Aufgaben lesen und bearbeiten.";
-"settingsIntegrationsCommandOff" = "Schalte ihn ein, um die Zeile zu sehen, die du ausführst.";
 "settingsIntegrationsCommandOffKept" = "Aus. Die gespeicherten Notizen bleiben, und der Befehl antwortet mit einem Fehler, bis du ihn einschaltest.";
 "settingsIntegrationsCommandReach" = "Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.";
 "settingsIntegrationsCommandTitle" = "Infinitary-Befehl";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "„Hier immer erlauben“ für %1$@ entfernen";
 "settingsIntegrationsPlacesLead" = "Jeder Computer klont und pusht mit seiner eigenen Anmeldung. Seine neuen Commits tragen den Namen und die E-Mail, die hier stehen.";
 "settingsIntegrationsPlacesTitle" = "Wo deine Projekte liegen";
-"settingsIntegrationsQuiet" = "Noch nichts verbunden.";
 "settingsIntegrationsRowCollapsed" = "%1$@, eingeklappt";
 "settingsIntegrationsRowExpanded" = "%1$@, ausgeklappt";
 "settingsIntegrationsRuleAsker" = "%1$@ fragt";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "%1$@ sagt ebenfalls, dass er deinen ersten Offizier ausführt, mit der Nummer von diesem.";
 "settingsKeepHomeWaits" = "Zusammenführungen, Pushes und die Nutzung von Geheimnissen warten, bis du einen behältst. Der, den du nicht behältst, führt deinen ersten Offizier nicht mehr aus und behält eine Kopie des anderen.";
 "settingsKeyboardAddBeside" = "Neben den anderen hinzufügen";
-"settingsKeyboardAnywhere" = "Überall";
 "settingsKeyboardCallMute" = "Anruf aus jeder App stumm schalten";
 "settingsKeyboardCallMuteChangeLabel" = "Taste ändern, die einen Anruf aus jeder App stumm schaltet";
 "settingsKeyboardCallMuteDescription" = "Drück während eines Anrufs %1$@ in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "Hutgröße";
 "settingsKeyboardCursorlessSizeDescription" = "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
-"settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";
 "settingsKeyboardJobCharacterBack" = "%1$@ geht ein Zeichen zurück";
 "settingsKeyboardJobCharacterForward" = "%1$@ geht ein Zeichen vor";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "Nach einem Klick die Taste der Aktion zeigen";
 "settingsKeyboardRemindersDescription" = "Nach einem Mausklick nennt der untere Fensterrand die Taste, die dasselbe tut. Für eine Aktion endet das, sobald du ihre Taste drückst.";
 "settingsKeyboardRemove" = "Entfernen";
-"settingsKeyboardRemoveLabel" = "Die Tasten von %1$@ entfernen";
 "settingsKeyboardReset" = "Zurücksetzen";
 "settingsKeyboardResetAll" = "Alle Tasten zurücksetzen";
 "settingsKeyboardResetAllConfirm" = "Zurücksetzen bestätigen";
-"settingsKeyboardResetLabel" = "%1$@ auf seine eigenen Tasten zurücksetzen";
 "settingsKeyboardSave" = "Speichern";
 "settingsKeyboardSaveFailed" = "Diese Tasten konnten nicht gespeichert werden.";
 "settingsKeyboardSaving" = "Wird gespeichert ...";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn Infinitary ihr Textfeld nicht erkennt.";
 "settingsKeyboardWarningOption" = "%1$@ tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ tippt „%1$@“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.";
-"settingsKeyboardWhereLabel" = "Wo %2$@ für %1$@ wirkt";
 "settingsLanguage" = "Sprache";
 "settingsLanguageDefault" = "%1$@ (Standard)";
 "settingsLanguageDescription" = "Die Wörter, die Infinitary anzeigt, und die Sprache, in der dein erster Offizier und deine Crew dir schreiben.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "Übernimmt %1$@.";
 "settingsLevelsUsedNone" = "Nicht in Gebrauch. Es wird nie von selbst gewählt.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "Aktionen für die Live-Sprache";
 "settingsLiveVoiceAddKey" = "Gemini-Schlüssel hinzufügen";
 "settingsLiveVoiceCallsOff" = "Anrufe aus";
 "settingsLiveVoiceCallsOffNote" = "Anrufen geht erst, wenn du eine Stimme wählst";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "Gemini-Schlüssel für Live-Sprache hinzufügen";
 "settingsLiveVoiceKeysFrom" = "Schlüssel bekommst du unter %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "Live-Sprachmodelle";
 "settingsLiveVoiceMovesAnswers" = "Geht durch Karten und beantwortet sie; Schaltflächen, die auf deinen Klick warten, brauchen weiter einen Klick";
 "settingsLiveVoiceMovesFull" = "Geht durch Karten, beantwortet sie und bestätigt per Stimme Schaltflächen, die auf deinen Klick warten";
 "settingsLiveVoiceMovesTalks" = "Spricht nur; die Schritte macht dein erster Offizier";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "Braucht eine Anmeldung mit einem Grok-Abo";
 "settingsLiveVoiceNeedOpenai" = "Braucht einen OpenAI-API-Schlüssel, gespeichert als Verbindung zu %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "Braucht eine OpenRouter-Anmeldung";
-"settingsLiveVoiceNoModels" = "Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an, füge einen Gemini-Schlüssel hinzu oder verbinde OpenAI, Amazon Bedrock oder OpenRouter";
-"settingsLiveVoiceOff" = "Anrufe aus · wähl ein Live-Sprachmodell";
 "settingsLiveVoicePaceFaster" = "Schneller";
 "settingsLiveVoicePaceSlower" = "Langsamer";
 "settingsLiveVoicePaceStandard" = "Standard";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "Stimme";
 "settingsLiveVoiceStyleWait" = "Warten vor der Antwort";
 "settingsLiveVoiceSubtitle" = "Die Stimme, mit der dein erster Offizier bei einem Anruf spricht";
-"settingsLiveVoiceTalkThrough" = "Über %1$@ sprechen";
 "settingsLiveVoiceThrough" = "%1$@ über %2$@";
-"settingsLiveVoiceTurnOff" = "Anrufe ausschalten";
 "settingsLiveVoiceTurnOn" = "Einschalten";
 "settingsLiveVoiceTurnOnTitle" = "Über %1$@ sprechen";
 "settingsLiveVoiceUnavailable" = "%1$@ · nicht verfügbar. Wähl eine andere Stimme.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "Wird gespeichert…";
 "settingsModelsStartingLevelsSummary" = "keine Stufen gewählt – die Anfangsstufen werden verwendet";
 "settingsModelsSummaryAlwaysUse" = "%1$@ angeheftet ✱";
-"settingsModelsSummaryDecisions" = "Entscheidungen %1$@";
-"settingsModelsSummaryDecisionsAuto" = "Entscheidungen automatisch";
-"settingsModelsSummaryDecisionsUnanswered" = "Entscheidungen unbeantwortet";
 "settingsModelsSummaryNew" = "%1$@ neu";
 "settingsModelsSummaryNotInUse" = "%1$@ nicht in Gebrauch";
 "settingsOffPanelFromProject" = "Aus %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "Die eigenen Panels der App lassen sich nur ausblenden";
 "settingsPanelsBottom" = "Unten";
 "settingsPanelsCollapsed" = "Eingeklappt";
-"settingsPanelsHeading" = "Panels";
 "settingsPanelsHidden" = "Ausgeblendet";
 "settingsPanelsIntro" = "Wo jedes Panel auf deinen Leisten sitzt, der Reihe nach.";
 "settingsPanelsKeysMove" = "verschieben ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "Dieser Computer aktualisiert nur auf stabile Versionen und wartet auf die nächste, statt zu einer älteren Version zurückzukehren.";
 "settingsPolicyUsageConnection" = "Nutzungsberichte";
 "settingsPolicyUsageConnectionOff" = "Aus. Die Nutzung deiner Crew geht an keine Berichtsverbindung, die in den Einstellungen hinzugefügt wurde.";
-"settingsPrivateSitesEmpty" = "Keine eingetragen. Wenn ein Crewmitglied eine braucht, fragt dein erster Offizier dich zuerst.";
 "settingsPrivateSitesEverywhere" = "Die Liste gilt auf all deinen Computern.";
 "settingsPrivateSitesLead" = "Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser öffnen dürfen.";
 "settingsPrivateSitesOpen" = "Website";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "Wo es liegt";
 "settingsProjectsOriginDescription" = "Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer für %1$@.";
 "settingsProjectsOriginLabel" = "Wo das Projekt liegt";
-"settingsProjectsProjectLabel" = "Projekt";
 "settingsProjectsRemoveCancel" = "Abbrechen";
 "settingsProjectsRemoveCheckFailed" = "Dieses Projekt konnte nicht geprüft werden. Bitte versuch es erneut.";
 "settingsProjectsRemoveConfirm" = "Entfernen";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "Erweiterte Architektur";
 "settingsRunbookBatchesDescription" = "Merge deine freigegebenen Änderungen zusammen als einen gebündelten Pull Request, damit ihre Prüfungen einmal laufen. Schalte es ein, um es für ein Projekt zu wählen.";
 "settingsRunbookBatchesName" = "Gebündelte Pull Requests";
-"settingsRunbookBatchesPanel" = "Bündel";
 "settingsRunbookBringSecretsDescription" = "Wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.";
 "settingsRunbookBringSecretsName" = "Geheimnisse übernehmen";
 "settingsRunbookCareDescription" = "Was jede Sorgfaltsstufe von einer Änderung verlangt: Schnell, Standard und Sorgfältig.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "Tägliche Token-Summen für den gewählten Zeitraum";
 "settingsUsageDailyChartUsd" = "Tägliche geschätzte Dollar-Summen für den gewählten Zeitraum";
 "settingsUsageDailyHeading" = "Tägliche Nutzung";
-"settingsUsageDailyPartial" = "%1$@ · Heute ist unvollständig";
 "settingsUsageDailyValues" = "Tageswerte";
 "settingsUsageDayValue" = "%1$@: %2$@";
 "settingsUsageEmptyLead" = "Die Nutzung erscheint, sobald dein erster Offizier oder ein Crewmitglied eine Modellantwort abschließt.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "Recherche";
 "settingsUsageKindRetrieval" = "Nachschlagen und Erklärungen";
 "settingsUsageKindReview" = "Reviews";
-"settingsUsageLead" = "Dein erster Offizier und deine Crew, über alle Projekte hinweg.";
 "settingsUsageLocalDate" = "Lokales Datum";
 "settingsUsageMilestoneFinished" = "%1$@ Aufgaben erledigt";
 "settingsUsageMilestoneFinishedOne" = "1 Aufgabe erledigt";

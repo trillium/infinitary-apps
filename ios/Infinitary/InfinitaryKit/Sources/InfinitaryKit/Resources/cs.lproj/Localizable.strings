@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "Zakázat počítači %1$@ ovládat vašeho prvního důstojníka?";
 "devicesAbilityCardControlOn" = "Aplikace Infinitary, která je tam otevřená, bude znovu zobrazovat vašeho prvního důstojníka a jeho karty, a to bez nového odkazu.";
 "devicesAbilityCardControlOnTitle" = "Povolit počítači %1$@ ovládat vašeho prvního důstojníka?";
-"devicesAbilityCardOffThere" = "Open its row in Settings → Devices to turn it off. Only your click there changes it.";
 "devicesAbilityCardOnlyYou" = "Zapne to jen vaše kliknutí.";
-"devicesAbilityCardOpen" = "Open Devices";
 "devicesAbilityCardTurnOn" = "Zapnout";
 "devicesAbilityCardWorkOff" = "Úkoly, které tam už jsou, se tam dokončí. Žádný nový úkol se tam nespustí.";
 "devicesAbilityCardWorkOffTitle" = "Přestat přidělovat práci počítači %1$@?";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "Tato karta žádný takový datový soubor neuvádí.";
 "phoneCardWebNotReady" = "Tato karta není připravená. Vaše volba nebyla odeslána.";
 "phoneCardWebStopped" = "Tato karta přestala odpovídat.";
-"phoneCardWebTooLarge" = "The card is too large.";
 "phoneCardsAddPhotos" = "Přidat fotky";
 "phoneCardsAnswerRequiredFirst" = "Nejdřív odpovězte na všechny povinné otázky.";
 "phoneCardsApprovalAsks" = "Každé „Povolit“ zde vyžaduje %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "Otevře záznam úkolu";
 "phoneCharacterFirstMate" = "Váš první důstojník";
 "phoneChecksAfterDuration" = "%2$@ po %1$@";
-"phoneChecksAllowedToFail" = "allowed to fail";
 "phoneChecksCancelled" = "zrušeno";
-"phoneChecksError" = "error";
 "phoneChecksFailed" = "selhalo";
 "phoneChecksForDuration" = "%2$@ už %1$@";
 "phoneChecksInDuration" = "%2$@ za %1$@";
-"phoneChecksNeutral" = "neutral";
 "phoneChecksPassed" = "prošlo";
 "phoneChecksRunning" = "běží";
 "phoneChecksSkipped" = "přeskočeno";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "Blokuje ho jiný úkol";
 "phoneTaskFactsChangeBranch" = "Větev";
 "phoneTaskFactsChangePull" = "Pull request";
-"phoneTaskFactsCheckDidNotStart" = "did not start";
-"phoneTaskFactsCheckNeedsDecision" = "needs a decision";
-"phoneTaskFactsCheckOutOfDate" = "out of date";
-"phoneTaskFactsCheckTimedOut" = "timed out";
 "phoneTaskFactsChecksAgo" = "před %1$@";
 "phoneTaskFactsChecksIncomplete" = "načtení neúplné";
 "phoneTaskFactsChecksJustNow" = "právě teď";
 "phoneTaskFactsChecksMergedOutside" = "sloučeno mimo aplikaci";
 "phoneTaskFactsChecksNoPull" = "zatím bez pull requestu";
-"phoneTaskFactsChecksNone" = "no checks";
-"phoneTaskFactsChecksNoneReported" = "none reported";
 "phoneTaskFactsChecksNotRead" = "zatím nenačteny";
 "phoneTaskFactsChecksOtherVersion" = "pro tuto verzi nenačteny";
 "phoneTaskFactsChecksUnreadable" = "nelze načíst všechny kontroly";
-"phoneTaskFactsChecksUnreadableWhy" = "cannot read all checks: %1$@";
 "phoneTaskFactsClosedAnswered" = "Zodpovězeno";
 "phoneTaskFactsClosedFailed" = "Selhalo";
 "phoneTaskFactsCouldNotStart" = "Nepodařilo se spustit";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "Animace posádky bez seskupení";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "Appearance";
 "settingsAppearanceKeepMaximized" = "Ponechat karty maximalizované";
 "settingsAppearanceKeepMaximizedDescription" = "Když maximalizujete kartu, zůstane každá karta maximalizovaná, dokud některou neobnovíte.";
 "settingsAppearanceNewOpensCards" = "Open new cards from the new count";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.";
 "settingsAppearanceTheme" = "Motiv";
 "settingsAppearanceThemeDark" = "Tmavý";
-"settingsAppearanceThemeDescription" = "Dark, Light, or a theme its maker named. Every color in the window follows.";
 "settingsAppearanceThemeFewer" = "Zobrazit méně motivů";
 "settingsAppearanceThemeLight" = "Světlý";
 "settingsAppearanceThemeOwnDescribe" = "Popsat vlastní";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "Přidá štítky projektu, které se hodí";
 "settingsDecisionUseTagsName" = "Automaticky označovat úkoly štítky";
 "settingsDecisionUseTagsReads" = "Každý nový úkol v projektu se štítky se s těmito štítky porovná a dostane ty, které mu sedí. Čte název, cíl a vaše slova k úkolu, jeho projekt a úkol, jehož je součástí.";
-"settingsDecisionsActions" = "Decision model actions";
 "settingsDecisionsAddKey" = "Přidat klíč od %1$@";
 "settingsDecisionsAnswerActionAllow" = "povoleno";
 "settingsDecisionsAnswerActionData" = "zablokováno: odesílá data";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "Klíč pro %1$@";
 "settingsDecisionsKeyNotKept" = "Tajné údaje teď klíč nedokázaly uložit. Otevřete Nastavení → Tajné údaje a pak klíč přidejte znovu.";
 "settingsDecisionsKeyPlaceholder" = "Váš klíč pro %1$@";
-"settingsDecisionsKeyRejected" = "key rejected · using one of your own models";
 "settingsDecisionsKeySaving" = "Ukládám klíč…";
 "settingsDecisionsKeysFrom" = "Klíče získáte na %1$@";
 "settingsDecisionsLastAnswer" = "last answer %2$@ · %1$@ tokens";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "Každé volání se započítá do vašeho limitu u poskytovatele %3$@ za ceníkovou cenu %2$@ $ za milion vstupních tokenů; výstup je zdarma. Pokud model %1$@ nemůže odpovědět, odpovídají místo něj vaše vlastní modely.";
 "settingsDecisionsProviderModels" = "Modely pro rozhodování od poskytovatele %1$@";
 "settingsDecisionsProviderShared" = "Model %1$@ (%3$@) odpovídá na rozhodovací otázky aplikace Infinitary přes poskytovatele %2$@, stejně jako vaše ostatní modely. Otázky mohou obsahovat podrobnosti úkolů, vaše odpovědi, okolní konverzaci a kód. Při zapnutí dostane jednu zkušební otázku, která neobsahuje žádná vaše slova.";
-"settingsDecisionsProviderUnavailable" = "%1$@ unavailable · using one of your own models";
 "settingsDecisionsRemove" = "Odebrat %1$@";
 "settingsDecisionsReplaceKey" = "Nahradit klíč pro %1$@";
 "settingsDecisionsSpecificName" = "Konkrétní model";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "nepřipojeno";
 "settingsDecisionsStateReady" = "připraveno";
 "settingsDecisionsSubtitle" = "Jeden model odpovídá na rychlé otázky, třeba jakou úroveň úkol potřebuje.";
-"settingsDecisionsTurnOff" = "Turn off %1$@";
 "settingsDecisionsTurnOnThrough" = "Zapnout %1$@ přes %2$@";
-"settingsDecisionsUseAuto" = "Use auto";
-"settingsDecisionsUseNative" = "Use %1$@ (%2$@)";
 "settingsDecisionsUseOperation" = "Klást modelu %1$@ rozhodovací otázky aplikace Infinitary";
-"settingsDecisionsUseProvider" = "Use a decision model from %1$@";
 "settingsDecisionsUseReason" = "Aplikace Infinitary klade modelu %1$@ rozhodovací otázku s vaším klíčem, jak je zapnuto v Nastavení → Inteligence.";
 "settingsDecisionsUseResult" = "Odpovědi na otázky aplikace Infinitary";
-"settingsDecisionsUseSpecific" = "Use a specific model";
 "settingsDecisionsUses" = "Použití";
 "settingsDecisionsUsesAllow" = "Povolit";
 "settingsDecisionsUsesAllowTitle" = "Povolit „%2$@“ s modelem %1$@";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "Počítač %1$@ neodpověděl, takže se nic neresetovalo. Zkuste to znovu, až bude v dosahu.";
 "settingsGeneralResetting" = "Resetování…";
 "settingsGeneralShowInDock" = "Zobrazit v Docku";
-"settingsGeneralShowInDockDescription" = "Off hides the dock icon while the window stays.";
 "settingsGeneralStartAtLogin" = "Spustit při přihlášení";
-"settingsGeneralStartAtLoginDescription" = "Launch Infinitary when you sign in.";
 "settingsGeneralWebView" = "Web view";
 "settingsGeneralWebViewBeside" = "Your first mate runs in the background on this computer, so this window shows that run's web view and links.";
 "settingsGeneralWebViewCode" = "Code for the web view link, to open it from a phone's camera";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "Let the crew run it";
 "settingsIntegrationsCommandCrewNote" = "Programs a crewmate runs, such as an install step, can then read, watch and leave notes with it. They never press a card, reply or talk to your first mate as you.";
 "settingsIntegrationsCommandIntro" = "Vaše vlastní programy a agenti AI, které spouští %1$@, mohou vaším jménem číst vaše karty a úkoly a pracovat s nimi.";
-"settingsIntegrationsCommandOff" = "Turn it on to see the line to run.";
 "settingsIntegrationsCommandOffKept" = "Vypnuto. Uložené poznámky zůstávají a příkaz odpovídá chybou, dokud ho nezapnete.";
 "settingsIntegrationsCommandReach" = "Člen posádky ho nikdy nedostane a poznámka je informace, nikdy pokyn.";
 "settingsIntegrationsCommandTitle" = "Příkaz Infinitary";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "Odebrat „Vždy povolit tady“: %1$@";
 "settingsIntegrationsPlacesLead" = "Každý počítač klonuje a pushuje pod vlastním přihlášením. Jeho nové commity nesou jméno a e-mail nastavené tady.";
 "settingsIntegrationsPlacesTitle" = "Kde sídlí vaše projekty";
-"settingsIntegrationsQuiet" = "Nothing connected yet.";
 "settingsIntegrationsRowCollapsed" = "%1$@, sbaleno";
 "settingsIntegrationsRowExpanded" = "%1$@, rozbaleno";
 "settingsIntegrationsRuleAsker" = "%1$@ se ptá";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "Počítač %1$@ také tvrdí, že spouští vašeho prvního důstojníka, a to se stejným číslem jako tento.";
 "settingsKeepHomeWaits" = "Slučování, pushování a použití tajných údajů počká, dokud jednoho neponecháte. Ten, kterého neponecháte, přestane spouštět vašeho prvního důstojníka a ponechá si kopii toho druhého.";
 "settingsKeyboardAddBeside" = "Přidat k ostatním";
-"settingsKeyboardAnywhere" = "Anywhere";
 "settingsKeyboardCallMute" = "Ztlumit hovor z libovolné aplikace";
 "settingsKeyboardCallMuteChangeLabel" = "Změnit klávesu, která ztlumí hovor z libovolné aplikace";
 "settingsKeyboardCallMuteDescription" = "Během hovoru stiskněte %1$@ v libovolné aplikaci, i ve hře na celou obrazovku, a ztlumíte mikrofon nebo zrušíte jeho ztlumení. Funguje to, když jsou karty nad jinými aplikacemi zapnuté.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "Hat size";
 "settingsKeyboardCursorlessSizeDescription" = "How much larger or smaller than normal the hats draw, in percent.";
 "settingsKeyboardFree" = "Žádný jiný příkaz ji nepoužívá.";
-"settingsKeyboardHeading" = "Keyboard";
 "settingsKeyboardJobChangesInputSource" = "%1$@ přepíná zdroj vstupu";
 "settingsKeyboardJobCharacterBack" = "%1$@ posouvá kurzor o znak zpět";
 "settingsKeyboardJobCharacterForward" = "%1$@ posouvá kurzor o znak vpřed";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "Po kliknutí ukázat klávesu akce";
 "settingsKeyboardRemindersDescription" = "Po kliknutí myší se dole v okně ukáže klávesa, která dělá totéž. U dané akce to přestane, jakmile její klávesu stisknete.";
 "settingsKeyboardRemove" = "Odebrat";
-"settingsKeyboardRemoveLabel" = "Remove the keys of %1$@";
 "settingsKeyboardReset" = "Obnovit";
 "settingsKeyboardResetAll" = "Obnovit všechny klávesy";
 "settingsKeyboardResetAllConfirm" = "Potvrdit obnovení";
-"settingsKeyboardResetLabel" = "Reset %1$@ to its own keys";
 "settingsKeyboardSave" = "Uložit";
 "settingsKeyboardSaveFailed" = "Tyto klávesy se nepodařilo uložit.";
 "settingsKeyboardSaving" = "Ukládání...";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "Jedno stisknutí této klávesy může odpovědět na kartu nebo ji zavřít. Může se to stát i při psaní na kartě, pokud aplikace Infinitary nerozpozná její textové pole.";
 "settingsKeyboardWarningOption" = "Jakmile se %1$@ stane klávesovou zkratkou, nebude už psát do žádného textového pole.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ píše „%1$@“; jakmile se z ní stane klávesová zkratka, žádné textové pole tento znak z této klávesy nepřijme.";
-"settingsKeyboardWhereLabel" = "Where %2$@ for %1$@ works";
 "settingsLanguage" = "Jazyk";
 "settingsLanguageDefault" = "%1$@ (výchozí)";
 "settingsLanguageDescription" = "Texty aplikace Infinitary a jazyk, kterým vám píše váš první důstojník a posádka.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "Řeší %1$@.";
 "settingsLevelsUsedNone" = "Nepoužívá se. Nikdy se nevybírá automaticky.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "Live voice actions";
 "settingsLiveVoiceAddKey" = "Přidat klíč Gemini";
 "settingsLiveVoiceCallsOff" = "Hovory vypnuty";
 "settingsLiveVoiceCallsOffNote" = "Hovor nezačne, dokud nevyberete hlas";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "Přidat klíč Gemini pro živý hlas";
 "settingsLiveVoiceKeysFrom" = "Klíče získáte na %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "Live voice models";
 "settingsLiveVoiceMovesAnswers" = "Prochází karty a odpovídá na ně; tlačítka čekající na vaše kliknutí dál potřebují kliknutí";
 "settingsLiveVoiceMovesFull" = "Prochází karty, odpovídá na ně a hlasem potvrzuje tlačítka čekající na vaše kliknutí";
 "settingsLiveVoiceMovesTalks" = "Jen mluví; kroky dělá váš první důstojník";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "Potřebuje přihlášení k předplatnému Grok";
 "settingsLiveVoiceNeedOpenai" = "Potřebuje klíč API pro OpenAI uložený jako připojení k adrese %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "Potřebuje přihlášení k OpenRouter";
-"settingsLiveVoiceNoModels" = "No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter";
-"settingsLiveVoiceOff" = "Calls off · pick a live voice model";
 "settingsLiveVoicePaceFaster" = "Rychleji";
 "settingsLiveVoicePaceSlower" = "Pomaleji";
 "settingsLiveVoicePaceStandard" = "Standardně";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "Hlas";
 "settingsLiveVoiceStyleWait" = "Čekání před odpovědí";
 "settingsLiveVoiceSubtitle" = "Hlas, kterým váš první důstojník mluví při hovoru";
-"settingsLiveVoiceTalkThrough" = "Talk through %1$@";
 "settingsLiveVoiceThrough" = "%1$@ přes %2$@";
-"settingsLiveVoiceTurnOff" = "Turn calls off";
 "settingsLiveVoiceTurnOn" = "Zapnout";
 "settingsLiveVoiceTurnOnTitle" = "Mluvit přes model %1$@";
 "settingsLiveVoiceUnavailable" = "%1$@ · nedostupný. Vyberte jiný hlas.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "Ukládám…";
 "settingsModelsStartingLevelsSummary" = "nejsou zvolené žádné úrovně – používají se počáteční úrovně";
 "settingsModelsSummaryAlwaysUse" = "připnuté: %1$@ ✱";
-"settingsModelsSummaryDecisions" = "decisions %1$@";
-"settingsModelsSummaryDecisionsAuto" = "decisions auto";
-"settingsModelsSummaryDecisionsUnanswered" = "decisions unanswered";
 "settingsModelsSummaryNew" = "nové: %1$@";
 "settingsModelsSummaryNotInUse" = "nepoužívané: %1$@";
 "settingsOffPanelFromProject" = "Z projektu %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "Vlastní panely aplikace lze jen skrýt";
 "settingsPanelsBottom" = "Dole";
 "settingsPanelsCollapsed" = "Sbalený";
-"settingsPanelsHeading" = "Panels";
 "settingsPanelsHidden" = "Skrytý";
 "settingsPanelsIntro" = "Umístění jednotlivých panelů na vašich lištách, popořadě.";
 "settingsPanelsKeysMove" = "přesunout ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "Tento počítač se aktualizuje jen na stabilní vydání a místo návratu ke starší verzi počká na další.";
 "settingsPolicyUsageConnection" = "Hlášení využití";
 "settingsPolicyUsageConnectionOff" = "Vypnuto. Využití vaší posádky se neodesílá přes žádné připojení pro hlášení přidané v Nastavení.";
-"settingsPrivateSitesEmpty" = "None listed. When a crewmate needs one, your first mate asks you first.";
 "settingsPrivateSitesEverywhere" = "Seznam platí na všech vašich počítačích.";
 "settingsPrivateSitesLead" = "Weby ve vaší kancelářské, domácí nebo VPN síti, které smějí otevírat prohlížeče úkolů.";
 "settingsPrivateSitesOpen" = "Web";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "Kde sídlí";
 "settingsProjectsOriginDescription" = "Zadejte adresu, na kterou vaše složka odkazuje, nebo pole nechte prázdné pro %1$@.";
 "settingsProjectsOriginLabel" = "Kde projekt sídlí";
-"settingsProjectsProjectLabel" = "Project";
 "settingsProjectsRemoveCancel" = "Zrušit";
 "settingsProjectsRemoveCheckFailed" = "Tento projekt se nepodařilo zkontrolovat. Zkuste to prosím znovu.";
 "settingsProjectsRemoveConfirm" = "Odebrat";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "Pokročilá architektura";
 "settingsRunbookBatchesDescription" = "Slučuje vaše schválené změny společně jako jeden hromadný pull request, takže jejich kontroly proběhnou jen jednou. Po zapnutí ho můžete zvolit pro projekt.";
 "settingsRunbookBatchesName" = "Hromadné pull requesty";
-"settingsRunbookBatchesPanel" = "Batches";
 "settingsRunbookBringSecretsDescription" = "Jak člen posádky přesune tajné údaje z jiného nástroje, například z Automic Vault, ze souboru .env nebo z Klíčenky v macOS, do Tajných údajů tak, aby žádný agent neviděl hodnotu. Čte se jen během přesunu.";
 "settingsRunbookBringSecretsName" = "Přesun tajných údajů";
 "settingsRunbookCareDescription" = "Co jednotlivé úrovně důkladnosti vyžadují od změny: Rychlá, Výchozí a Pečlivá.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "Denní součty tokenů za vybrané období";
 "settingsUsageDailyChartUsd" = "Denní součty odhadovaných dolarů za vybrané období";
 "settingsUsageDailyHeading" = "Denní využití";
-"settingsUsageDailyPartial" = "%1$@ · Today is partial";
 "settingsUsageDailyValues" = "Denní hodnoty";
 "settingsUsageDayValue" = "%1$@: %2$@";
 "settingsUsageEmptyLead" = "Využití se zobrazí, jakmile první důstojník nebo člen posádky dokončí odpověď modelu.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "Průzkum";
 "settingsUsageKindRetrieval" = "Dohledávání a vysvětlení";
 "settingsUsageKindReview" = "Posouzení";
-"settingsUsageLead" = "Your first mate and your crew, across every project.";
 "settingsUsageLocalDate" = "Místní datum";
 "settingsUsageMilestoneFinished" = "Dokončené úkoly: %1$@";
 "settingsUsageMilestoneFinishedOne" = "1 dokončený úkol";

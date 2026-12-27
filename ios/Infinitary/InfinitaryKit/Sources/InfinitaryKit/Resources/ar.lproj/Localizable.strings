@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "هل تمنع %1$@ من التحكم في نائب القبطان؟";
 "devicesAbilityCardControlOn" = "يعرض Infinitary المفتوح هناك نائب القبطان وبطاقاته مجددًا، دون رابط جديد.";
 "devicesAbilityCardControlOnTitle" = "هل تسمح لـ %1$@ بالتحكم في نائب القبطان؟";
-"devicesAbilityCardOffThere" = "افتح صفه في الإعدادات ← الأجهزة لإيقافه. لا يتغير إلا بنقرتك هناك.";
 "devicesAbilityCardOnlyYou" = "لا يُفعَّل إلا بنقرتك.";
-"devicesAbilityCardOpen" = "فتح الأجهزة";
 "devicesAbilityCardTurnOn" = "تفعيل";
 "devicesAbilityCardWorkOff" = "المهام الموجودة هناك تنتهي هناك. لا تبدأ أي مهمة جديدة هناك.";
 "devicesAbilityCardWorkOffTitle" = "هل تتوقف عن إعطاء %1$@ عملًا؟";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "لا تذكر هذه البطاقة ملف بيانات بهذا الاسم.";
 "phoneCardWebNotReady" = "هذه البطاقة ليست جاهزة. لم يُرسَل اختيارك.";
 "phoneCardWebStopped" = "توقفت هذه البطاقة عن الاستجابة.";
-"phoneCardWebTooLarge" = "البطاقة كبيرة جدًا.";
 "phoneCardsAddPhotos" = "إضافة صور";
 "phoneCardsAnswerRequiredFirst" = "أجب عن كل سؤال مطلوب أولًا.";
 "phoneCardsApprovalAsks" = "كل «سماح» هنا يطلب %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "يفتح سجلها";
 "phoneCharacterFirstMate" = "نائب القبطان";
 "phoneChecksAfterDuration" = "%2$@ بعد %1$@";
-"phoneChecksAllowedToFail" = "مسموح بفشلها";
 "phoneChecksCancelled" = "أُلغيت";
-"phoneChecksError" = "خطأ";
 "phoneChecksFailed" = "فشلت";
 "phoneChecksForDuration" = "%2$@ منذ %1$@";
 "phoneChecksInDuration" = "%2$@ خلال %1$@";
-"phoneChecksNeutral" = "محايد";
 "phoneChecksPassed" = "نجحت";
 "phoneChecksRunning" = "قيد التشغيل";
 "phoneChecksSkipped" = "متخطّاة";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "تعيقها مهمة أخرى";
 "phoneTaskFactsChangeBranch" = "فرع";
 "phoneTaskFactsChangePull" = "طلب سحب";
-"phoneTaskFactsCheckDidNotStart" = "لم يبدأ";
-"phoneTaskFactsCheckNeedsDecision" = "يحتاج إلى قرار";
-"phoneTaskFactsCheckOutOfDate" = "قديم";
-"phoneTaskFactsCheckTimedOut" = "انتهت مهلته";
 "phoneTaskFactsChecksAgo" = "قبل %1$@";
 "phoneTaskFactsChecksIncomplete" = "القراءة غير مكتملة";
 "phoneTaskFactsChecksJustNow" = "قبل قليل";
 "phoneTaskFactsChecksMergedOutside" = "دُمج خارج التطبيق";
 "phoneTaskFactsChecksNoPull" = "لا يوجد طلب سحب بعد";
-"phoneTaskFactsChecksNone" = "لا فحوصات";
-"phoneTaskFactsChecksNoneReported" = "لم يُبلَّغ عن شيء";
 "phoneTaskFactsChecksNotRead" = "لم تُقرأ بعد";
 "phoneTaskFactsChecksOtherVersion" = "لم تُقرأ لهذه النسخة";
 "phoneTaskFactsChecksUnreadable" = "تعذّرت قراءة كل الفحوصات";
-"phoneTaskFactsChecksUnreadableWhy" = "تعذّرت قراءة كل الفحوصات: %1$@";
 "phoneTaskFactsClosedAnswered" = "تمت الإجابة";
 "phoneTaskFactsClosedFailed" = "فشلت";
 "phoneTaskFactsCouldNotStart" = "تعذّر البدء";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "رسوم الطاقم المتحركة بلا تجميع";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "المظهر";
 "settingsAppearanceKeepMaximized" = "إبقاء البطاقات مكبّرة";
 "settingsAppearanceKeepMaximizedDescription" = "بعد تكبير بطاقة، تبقى كل البطاقات مكبّرة حتى تعيد إحداها إلى حجمها.";
 "settingsAppearanceNewOpensCards" = "فتح البطاقات الجديدة من عددها";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "تظهر مفاتيح المهام هكذا lighthouse-4 بدلًا من LIGH-4. تتغير طريقة الكتابة فقط.";
 "settingsAppearanceTheme" = "السمة";
 "settingsAppearanceThemeDark" = "داكنة";
-"settingsAppearanceThemeDescription" = "داكنة أو فاتحة أو سمة باسم صانعيها. تتبعها كل ألوان النافذة.";
 "settingsAppearanceThemeFewer" = "عرض سمات أقل";
 "settingsAppearanceThemeLight" = "فاتحة";
 "settingsAppearanceThemeOwnDescribe" = "صف سمتك";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "يضيف وسوم المشروع المناسبة";
 "settingsDecisionUseTagsName" = "وسم المهام تلقائيًا";
 "settingsDecisionUseTagsReads" = "تُقارن كل مهمة جديدة في مشروع له وسوم بهذه الوسوم، وتحصل على الوسوم التي تناسبها. يقرأ عنوان المهمة وهدفها وكلماتك، ومشروعها والمهمة التي هي جزء منها.";
-"settingsDecisionsActions" = "إجراءات نموذج القرارات";
 "settingsDecisionsAddKey" = "إضافة مفتاح %1$@";
 "settingsDecisionsAnswerActionAllow" = "مسموح";
 "settingsDecisionsAnswerActionData" = "أُوقف: يرسل بيانات";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "مفتاح %1$@";
 "settingsDecisionsKeyNotKept" = "تعذّر على الأسرار حفظ المفتاح الآن. افتح الإعدادات ← الأسرار، ثم أضف المفتاح مرة أخرى.";
 "settingsDecisionsKeyPlaceholder" = "مفتاحك من %1$@";
-"settingsDecisionsKeyRejected" = "رُفض المفتاح · يُستخدم أحد نماذجك";
 "settingsDecisionsKeySaving" = "جارٍ حفظ المفتاح…";
 "settingsDecisionsKeysFrom" = "تأتي المفاتيح من %1$@";
 "settingsDecisionsLastAnswer" = "آخر إجابة %2$@ · %1$@ رمز";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "كل استدعاء يُحتسب من رصيدك في %3$@ بسعر القائمة، $%2$@ لكل مليون رمز إدخال؛ والإخراج مجاني. إذا لم يستطع %1$@ الإجابة، تجيب نماذجك بدلًا منه.";
 "settingsDecisionsProviderModels" = "نماذج القرارات من %1$@";
 "settingsDecisionsProviderShared" = "يجيب %1$@ (%3$@) عن أسئلة القرارات في Infinitary عبر %2$@، مثل نماذجك الأخرى. قد تتضمن الأسئلة تفاصيل المهام وردودك والمحادثة المجاورة والشيفرة. عند تشغيله يُطرح عليه سؤال اختبار واحد لا يتضمن أيًّا من كلماتك.";
-"settingsDecisionsProviderUnavailable" = "%1$@ غير متاح · يُستخدم أحد نماذجك";
 "settingsDecisionsRemove" = "إزالة %1$@";
 "settingsDecisionsReplaceKey" = "استبدال مفتاح %1$@";
 "settingsDecisionsSpecificName" = "نموذج محدد";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "غير متصل";
 "settingsDecisionsStateReady" = "جاهز";
 "settingsDecisionsSubtitle" = "نموذج واحد يجيب عن الأسئلة السريعة، مثل المستوى الذي تحتاج إليه المهمة.";
-"settingsDecisionsTurnOff" = "إيقاف %1$@";
 "settingsDecisionsTurnOnThrough" = "تفعيل %1$@ عبر %2$@";
-"settingsDecisionsUseAuto" = "استخدام الاختيار التلقائي";
-"settingsDecisionsUseNative" = "استخدام %1$@ (%2$@)";
 "settingsDecisionsUseOperation" = "طرح أسئلة القرارات من Infinitary على %1$@";
-"settingsDecisionsUseProvider" = "استخدام نموذج قرارات من %1$@";
 "settingsDecisionsUseReason" = "يطرح Infinitary سؤال قرار على %1$@ بمفتاحك، كما شغّلته في الإعدادات ← الذكاء.";
 "settingsDecisionsUseResult" = "الإجابات عن أسئلة Infinitary";
-"settingsDecisionsUseSpecific" = "استخدام نموذج محدد";
 "settingsDecisionsUses" = "الاستخدامات";
 "settingsDecisionsUsesAllow" = "سماح";
 "settingsDecisionsUsesAllowTitle" = "السماح بـ «%2$@» مع %1$@";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "لم يستجب %1$@، لذا لم يُعَد تعيين أي شيء. أعد المحاولة عندما يصبح في المتناول.";
 "settingsGeneralResetting" = "جارٍ إعادة التعيين…";
 "settingsGeneralShowInDock" = "الإظهار في Dock";
-"settingsGeneralShowInDockDescription" = "الإيقاف يخفي أيقونة Dock مع بقاء النافذة.";
 "settingsGeneralStartAtLogin" = "البدء عند تسجيل الدخول";
-"settingsGeneralStartAtLoginDescription" = "تشغيل Infinitary عند تسجيل دخولك.";
 "settingsGeneralWebView" = "عرض الويب";
 "settingsGeneralWebViewBeside" = "نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.";
 "settingsGeneralWebViewCode" = "رمز رابط عرض الويب، لفتحه بكاميرا الهاتف";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "السماح للطاقم بتشغيله";
 "settingsIntegrationsCommandCrewNote" = "يمكن عندها للبرامج التي يشغّلها فرد الطاقم، مثل خطوة تثبيت، أن تقرأ وتراقب وتترك ملاحظات به. ولا تضغط أبدًا على بطاقة أو ترد أو تتحدث إلى نائب القبطان باسمك.";
 "settingsIntegrationsCommandIntro" = "يتيح لبرامجك ووكلاء الذكاء الاصطناعي الخاصين بك على %1$@ قراءة بطاقاتك ومهامك والتصرف فيها باسمك.";
-"settingsIntegrationsCommandOff" = "فعّله لترى السطر الذي تشغّله.";
 "settingsIntegrationsCommandOffKept" = "متوقف. تبقى الملاحظات المحفوظة، ويجيب الأمر بخطأ إلى أن تفعّله.";
 "settingsIntegrationsCommandReach" = "لا يحصل عليه فرد الطاقم أبدًا، والملاحظة معلومة وليست تعليمات أبدًا.";
 "settingsIntegrationsCommandTitle" = "أمر Infinitary";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "إزالة «السماح دائمًا هنا» لـ %1$@";
 "settingsIntegrationsPlacesLead" = "يستنسخ كل حاسوب ويدفع بتسجيل دخوله الخاص. تحمل إيداعاته الجديدة الاسم والبريد المحددين هنا.";
 "settingsIntegrationsPlacesTitle" = "حيث تُستضاف مشاريعك";
-"settingsIntegrationsQuiet" = "لا شيء متصل بعد.";
 "settingsIntegrationsRowCollapsed" = "%1$@، مطوي";
 "settingsIntegrationsRowExpanded" = "%1$@، موسَّع";
 "settingsIntegrationsRuleAsker" = "يسأل %1$@";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "يقول %1$@ أيضًا إنه يشغّل نائب القبطان، برقم هذا الحاسوب نفسه.";
 "settingsKeepHomeWaits" = "ينتظر الدمج والدفع واستخدام الأسرار حتى تُبقي على واحد. الذي لا تُبقي عليه يتوقف عن تشغيل نائب القبطان ويحتفظ بنسخة من الآخر.";
 "settingsKeyboardAddBeside" = "إضافة بجانب المفاتيح الأخرى";
-"settingsKeyboardAnywhere" = "في أي مكان";
 "settingsKeyboardCallMute" = "كتم صوت المكالمة من أي تطبيق";
 "settingsKeyboardCallMuteChangeLabel" = "تغيير المفتاح الذي يكتم صوت المكالمة من أي تطبيق";
 "settingsKeyboardCallMuteDescription" = "أثناء المكالمة، اضغط %1$@ في أي تطبيق، حتى في لعبة بملء الشاشة، لكتم الميكروفون أو إعادة تشغيله. يعمل ما دام إظهار البطاقات فوق التطبيقات الأخرى مفعّلًا.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "حجم القبعة";
 "settingsKeyboardCursorlessSizeDescription" = "مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.";
 "settingsKeyboardFree" = "لا يستخدمه أي أمر آخر.";
-"settingsKeyboardHeading" = "لوحة المفاتيح";
 "settingsKeyboardJobChangesInputSource" = "%1$@ يغيّر مصدر الإدخال";
 "settingsKeyboardJobCharacterBack" = "%1$@ يرجع حرفًا واحدًا";
 "settingsKeyboardJobCharacterForward" = "%1$@ يتقدم حرفًا واحدًا";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "إظهار مفتاح الإجراء بعد النقر عليه";
 "settingsKeyboardRemindersDescription" = "بعد النقر بالماوس، يُظهر أسفل النافذة المفتاح الذي يفعل الشيء نفسه. يتوقف ذلك لأي إجراء بمجرد أن تضغط مفتاحه.";
 "settingsKeyboardRemove" = "إزالة";
-"settingsKeyboardRemoveLabel" = "إزالة مفاتيح %1$@";
 "settingsKeyboardReset" = "إعادة تعيين";
 "settingsKeyboardResetAll" = "إعادة تعيين كل المفاتيح";
 "settingsKeyboardResetAllConfirm" = "تأكيد إعادة التعيين";
-"settingsKeyboardResetLabel" = "إعادة %1$@ إلى مفاتيحه الأصلية";
 "settingsKeyboardSave" = "حفظ";
 "settingsKeyboardSaveFailed" = "تعذّر حفظ هذه المفاتيح.";
 "settingsKeyboardSaving" = "جارٍ الحفظ...";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "ضغطة واحدة على هذا المفتاح قد ترد على بطاقة أو تغلقها. وقد يحدث هذا أيضًا أثناء الكتابة داخل بطاقة إذا لم يتعرّف Infinitary على حقل النص فيها.";
 "settingsKeyboardWarningOption" = "لن يكتب %1$@ في أي حقل نص بعد أن يصبح اختصارًا.";
 "settingsKeyboardWarningOptionTypes" = "يكتب %2$@ «%1$@»، ولن يقبله أي حقل نص من هذا المفتاح بعد أن يصبح اختصارًا.";
-"settingsKeyboardWhereLabel" = "أين يعمل %2$@ لـ %1$@";
 "settingsLanguage" = "اللغة";
 "settingsLanguageDefault" = "%1$@ (الافتراضية)";
 "settingsLanguageDescription" = "الكلمات التي يعرضها Infinitary، واللغة التي يكتب بها إليك نائب القبطان والطاقم.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "يتولى %1$@.";
 "settingsLevelsUsedNone" = "غير مستخدم. لا يُختار أبدًا من تلقاء نفسه.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "إجراءات الصوت المباشر";
 "settingsLiveVoiceAddKey" = "إضافة مفتاح Gemini";
 "settingsLiveVoiceCallsOff" = "المكالمات متوقفة";
 "settingsLiveVoiceCallsOffNote" = "لا يفعل الاتصال شيئًا حتى تختار صوتًا";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "إضافة مفتاح Gemini للصوت المباشر";
 "settingsLiveVoiceKeysFrom" = "تأتي المفاتيح من %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "نماذج الصوت المباشر";
 "settingsLiveVoiceMovesAnswers" = "يتنقل بين البطاقات ويجيب عنها؛ وتبقى الأزرار التي تنتظر نقرتك بحاجة إلى نقرة";
 "settingsLiveVoiceMovesFull" = "يتنقل بين البطاقات ويجيب عنها ويؤكد بالصوت الأزرار التي تنتظر نقرتك";
 "settingsLiveVoiceMovesTalks" = "يتحدث فقط؛ ونائب القبطان هو من ينفّذ الخطوات";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "يحتاج إلى تسجيل الدخول باشتراك Grok";
 "settingsLiveVoiceNeedOpenai" = "يحتاج إلى مفتاح API لـ OpenAI محفوظ كاتصال بـ %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "يحتاج إلى تسجيل الدخول إلى OpenRouter";
-"settingsLiveVoiceNoModels" = "لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter";
-"settingsLiveVoiceOff" = "المكالمات متوقفة · اختر نموذج صوت مباشر";
 "settingsLiveVoicePaceFaster" = "أسرع";
 "settingsLiveVoicePaceSlower" = "أبطأ";
 "settingsLiveVoicePaceStandard" = "قياسي";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "الصوت";
 "settingsLiveVoiceStyleWait" = "الانتظار قبل الرد";
 "settingsLiveVoiceSubtitle" = "الصوت الذي يتحدث به نائب القبطان في المكالمة";
-"settingsLiveVoiceTalkThrough" = "التحدث عبر %1$@";
 "settingsLiveVoiceThrough" = "%1$@ عبر %2$@";
-"settingsLiveVoiceTurnOff" = "إيقاف المكالمات";
 "settingsLiveVoiceTurnOn" = "تشغيل";
 "settingsLiveVoiceTurnOnTitle" = "التحدث عبر %1$@";
 "settingsLiveVoiceUnavailable" = "%1$@ · غير متاح. اختر صوتًا آخر.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "جارٍ الحفظ…";
 "settingsModelsStartingLevelsSummary" = "لم تُختر مستويات - تُستخدم المستويات الأولية";
 "settingsModelsSummaryAlwaysUse" = "%1$@ مثبّتة ✱";
-"settingsModelsSummaryDecisions" = "القرارات: %1$@";
-"settingsModelsSummaryDecisionsAuto" = "القرارات: تلقائي";
-"settingsModelsSummaryDecisionsUnanswered" = "القرارات: بلا إجابة";
 "settingsModelsSummaryNew" = "جديدة: %1$@";
 "settingsModelsSummaryNotInUse" = "غير مستخدمة: %1$@";
 "settingsOffPanelFromProject" = "من %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "لوحات التطبيق نفسه يمكن إخفاؤها فقط";
 "settingsPanelsBottom" = "أسفل";
 "settingsPanelsCollapsed" = "مطوية";
-"settingsPanelsHeading" = "اللوحات";
 "settingsPanelsHidden" = "مخفية";
 "settingsPanelsIntro" = "موضع كل لوحة على أشرطتك، بالترتيب.";
 "settingsPanelsKeysMove" = "نقل ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "لا يُحدَّث هذا الحاسوب إلا إلى الإصدارات المستقرة، وينتظر الإصدار التالي بدل العودة إلى إصدار أقدم.";
 "settingsPolicyUsageConnection" = "تقارير الاستخدام";
 "settingsPolicyUsageConnectionOff" = "متوقفة. لا يذهب استخدام طاقمك إلى أي اتصال تقارير مضاف في الإعدادات.";
-"settingsPrivateSitesEmpty" = "لا شيء مدرج. حين يحتاج فرد من الطاقم إلى موقع، يسألك نائب القبطان أولًا.";
 "settingsPrivateSitesEverywhere" = "تنطبق القائمة على كل حواسيبك.";
 "settingsPrivateSitesLead" = "مواقع على شبكة مكتبك أو منزلك أو شبكتك الافتراضية الخاصة يجوز لمتصفحات المهام فتحها.";
 "settingsPrivateSitesOpen" = "موقع";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "حيث يُستضاف";
 "settingsProjectsOriginDescription" = "أدخل العنوان الذي يشير إليه مجلدك، أو اتركه فارغًا لـ%1$@.";
 "settingsProjectsOriginLabel" = "حيث يُستضاف المشروع";
-"settingsProjectsProjectLabel" = "المشروع";
 "settingsProjectsRemoveCancel" = "إلغاء";
 "settingsProjectsRemoveCheckFailed" = "تعذّر فحص هذا المشروع. يُرجى المحاولة مجددًا.";
 "settingsProjectsRemoveConfirm" = "إزالة";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "البنية المتقدمة";
 "settingsRunbookBatchesDescription" = "ادمج تغييراتك الموافق عليها معًا في طلب سحب مجمّع واحد، فتعمل فحوصها مرة واحدة. فعّله لتختاره لمشروع.";
 "settingsRunbookBatchesName" = "طلبات السحب المجمّعة";
-"settingsRunbookBatchesPanel" = "الدفعات";
 "settingsRunbookBringSecretsDescription" = "كيف ينقل فرد من الطاقم الأسرار من أداة أخرى، مثل Automic Vault أو ملف .env أو سلسلة مفاتيح macOS، إلى الأسرار دون أن يرى أي وكيل قيمة. يُقرأ أثناء النقل فقط.";
 "settingsRunbookBringSecretsName" = "نقل الأسرار";
 "settingsRunbookCareDescription" = "ما يطلبه كل مستوى عناية من التغيير: سريع وافتراضي ومتأنٍّ.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "مجاميع الرموز اليومية للمدة المحددة";
 "settingsUsageDailyChartUsd" = "مجاميع الدولارات التقديرية اليومية للمدة المحددة";
 "settingsUsageDailyHeading" = "الاستخدام اليومي";
-"settingsUsageDailyPartial" = "%1$@ · اليوم غير مكتمل";
 "settingsUsageDailyValues" = "القيم اليومية";
 "settingsUsageDayValue" = "%1$@: %2$@";
 "settingsUsageEmptyLead" = "يظهر الاستخدام بعد أن يُنهي نائب القبطان أو فرد من الطاقم ردًّا من نموذج.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "البحث";
 "settingsUsageKindRetrieval" = "الاستعلامات والشروح";
 "settingsUsageKindReview" = "المراجعات";
-"settingsUsageLead" = "نائب القبطان وطاقمك، عبر كل المشاريع.";
 "settingsUsageLocalDate" = "التاريخ المحلي";
 "settingsUsageMilestoneFinished" = "المهام المنتهية: %1$@";
 "settingsUsageMilestoneFinishedOne" = "انتهت مهمة واحدة";

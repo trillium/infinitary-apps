@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "不再允許 %1$@ 控制你的大副？";
 "devicesAbilityCardControlOn" = "在那裡開啟的 Infinitary 會重新顯示你的大副和它的卡片，不需要新連結。";
 "devicesAbilityCardControlOnTitle" = "允許 %1$@ 控制你的大副？";
-"devicesAbilityCardOffThere" = "要關閉它，請在設定 → 裝置中開啟它那一列。只有你在那裡點擊才會變更。";
 "devicesAbilityCardOnlyYou" = "只有你點擊才會開啟它。";
-"devicesAbilityCardOpen" = "開啟裝置";
 "devicesAbilityCardTurnOn" = "開啟";
 "devicesAbilityCardWorkOff" = "已在那裡的任務會在那裡完成。不會有新任務在那裡開始。";
 "devicesAbilityCardWorkOffTitle" = "不再給 %1$@ 派工作？";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "這張卡片沒有指定這個資料檔案。";
 "phoneCardWebNotReady" = "這張卡片還沒準備好。你的選擇沒有送出。";
 "phoneCardWebStopped" = "這張卡片停止回應了。";
-"phoneCardWebTooLarge" = "這張卡片太大了。";
 "phoneCardsAddPhotos" = "加入照片";
 "phoneCardsAnswerRequiredFirst" = "請先回答每個必答問題。";
 "phoneCardsApprovalAsks" = "在這裡每次按「允許」都會要求%1$@。";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "開啟它的紀錄";
 "phoneCharacterFirstMate" = "你的大副";
 "phoneChecksAfterDuration" = "%1$@後%2$@";
-"phoneChecksAllowedToFail" = "允許失敗";
 "phoneChecksCancelled" = "已取消";
-"phoneChecksError" = "錯誤";
 "phoneChecksFailed" = "未通過";
 "phoneChecksForDuration" = "%2$@，持續 %1$@";
 "phoneChecksInDuration" = "%2$@，耗時 %1$@";
-"phoneChecksNeutral" = "中性";
 "phoneChecksPassed" = "已通過";
 "phoneChecksRunning" = "執行中";
 "phoneChecksSkipped" = "已略過";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "被另一項任務擋住";
 "phoneTaskFactsChangeBranch" = "分支";
 "phoneTaskFactsChangePull" = "Pull request";
-"phoneTaskFactsCheckDidNotStart" = "未開始";
-"phoneTaskFactsCheckNeedsDecision" = "需要決定";
-"phoneTaskFactsCheckOutOfDate" = "已過時";
-"phoneTaskFactsCheckTimedOut" = "已逾時";
 "phoneTaskFactsChecksAgo" = "%1$@前";
 "phoneTaskFactsChecksIncomplete" = "讀取不完整";
 "phoneTaskFactsChecksJustNow" = "剛剛";
 "phoneTaskFactsChecksMergedOutside" = "已在 Infinitary 之外合併";
 "phoneTaskFactsChecksNoPull" = "還沒有 pull request";
-"phoneTaskFactsChecksNone" = "沒有檢查";
-"phoneTaskFactsChecksNoneReported" = "沒有回報任何檢查";
 "phoneTaskFactsChecksNotRead" = "尚未讀取";
 "phoneTaskFactsChecksOtherVersion" = "尚未針對這個版本讀取";
 "phoneTaskFactsChecksUnreadable" = "無法讀取所有檢查";
-"phoneTaskFactsChecksUnreadableWhy" = "無法讀取所有檢查：%1$@";
 "phoneTaskFactsClosedAnswered" = "已回答";
 "phoneTaskFactsClosedFailed" = "已失敗";
 "phoneTaskFactsCouldNotStart" = "無法開始";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "船員動畫未分組";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "外觀";
 "settingsAppearanceKeepMaximized" = "讓卡片保持最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一張卡片後，所有卡片都會保持最大化，直到你還原其中一張。";
 "settingsAppearanceNewOpensCards" = "從新卡片數打開新卡片";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "工作鍵顯示為 lighthouse-4,而不是 LIGH-4。只改變寫法。";
 "settingsAppearanceTheme" = "主題";
 "settingsAppearanceThemeDark" = "深色";
-"settingsAppearanceThemeDescription" = "深色、淺色，或由作者命名的主題。視窗中的所有顏色都會隨之改變。";
 "settingsAppearanceThemeFewer" = "顯示較少主題";
 "settingsAppearanceThemeLight" = "淺色";
 "settingsAppearanceThemeOwnDescribe" = "描述你自己的";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "加上合適的專案標籤";
 "settingsDecisionUseTagsName" = "自動為任務加上標籤";
 "settingsDecisionUseTagsReads" = "有標籤的專案中的每個新任務都會與這些標籤對照，並獲得符合的標籤。它讀取任務的標題、目標和你的原話、所屬專案以及它所屬的任務。";
-"settingsDecisionsActions" = "決定模型動作";
 "settingsDecisionsAddKey" = "新增 %1$@ 金鑰";
 "settingsDecisionsAnswerActionAllow" = "已允許";
 "settingsDecisionsAnswerActionData" = "已攔下：傳送資料";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "%1$@ 金鑰";
 "settingsDecisionsKeyNotKept" = "機密暫時無法保存金鑰。請開啟設定 → 機密，然後重新新增金鑰。";
 "settingsDecisionsKeyPlaceholder" = "你的 %1$@ 金鑰";
-"settingsDecisionsKeyRejected" = "金鑰被拒 · 正在使用你自己的一個模型";
 "settingsDecisionsKeySaving" = "正在保存金鑰…";
 "settingsDecisionsKeysFrom" = "金鑰可在 %1$@ 取得";
 "settingsDecisionsLastAnswer" = "上次回覆 %2$@ · %1$@ 個 token";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "每次呼叫按定價計入你的 %3$@ 額度，每百萬輸入 token $%2$@；輸出免費。如果 %1$@ 無法回答，由你自己的模型回答。";
 "settingsDecisionsProviderModels" = "%1$@ 決定模型";
 "settingsDecisionsProviderShared" = "%1$@（%3$@）像你的其他模型一樣，透過 %2$@ 回答 Infinitary 的決定問題。問題可能包含任務詳情、你的回覆、附近的對話和程式碼。開啟時會向它傳送一個測試問題，不含你的任何話語。";
-"settingsDecisionsProviderUnavailable" = "無法使用 %1$@ · 正在使用你自己的一個模型";
 "settingsDecisionsRemove" = "移除 %1$@";
 "settingsDecisionsReplaceKey" = "更換 %1$@ 金鑰";
 "settingsDecisionsSpecificName" = "指定模型";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "未連線";
 "settingsDecisionsStateReady" = "就緒";
 "settingsDecisionsSubtitle" = "由一個模型回答簡短的問題，例如任務需要哪個等級。";
-"settingsDecisionsTurnOff" = "關閉 %1$@";
 "settingsDecisionsTurnOnThrough" = "透過 %2$@ 開啟 %1$@";
-"settingsDecisionsUseAuto" = "使用自動";
-"settingsDecisionsUseNative" = "使用 %1$@（%2$@）";
 "settingsDecisionsUseOperation" = "向 %1$@ 提出 Infinitary 的決定問題";
-"settingsDecisionsUseProvider" = "使用 %1$@ 決定模型";
 "settingsDecisionsUseReason" = "依你在設定 → 智慧等級 中開啟的，Infinitary 用你的金鑰向 %1$@ 提出一個決定問題。";
 "settingsDecisionsUseResult" = "對 Infinitary 問題的回覆";
-"settingsDecisionsUseSpecific" = "使用指定模型";
 "settingsDecisionsUses" = "用途";
 "settingsDecisionsUsesAllow" = "允許";
 "settingsDecisionsUsesAllowTitle" = "允許 %1$@ 用於「%2$@」";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "%1$@ 沒有回應，所以沒有重設任何內容。等它能連上後再試一次。";
 "settingsGeneralResetting" = "正在重設…";
 "settingsGeneralShowInDock" = "在 Dock 中顯示";
-"settingsGeneralShowInDockDescription" = "關閉後會隱藏 Dock 圖像，視窗仍會保留。";
 "settingsGeneralStartAtLogin" = "登入時啟動";
-"settingsGeneralStartAtLoginDescription" = "登入時啟動 Infinitary。";
 "settingsGeneralWebView" = "網頁檢視";
 "settingsGeneralWebViewBeside" = "你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。";
 "settingsGeneralWebViewCode" = "網頁檢視連結的 QR 碼，用手機相機開啟";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "允許船員執行";
 "settingsIntegrationsCommandCrewNote" = "船員執行的程式（例如安裝步驟）可以用它讀取、關注和留下便條。它們從不以你的身分按卡片按鈕、回覆或和你的大副對話。";
 "settingsIntegrationsCommandIntro" = "讓 %1$@ 上你自己的程式和 AI 代理程式以你的身分讀取和處理你的卡片與任務。";
-"settingsIntegrationsCommandOff" = "開啟後即可看到要執行的指令列。";
 "settingsIntegrationsCommandOffKept" = "已關閉。已儲存的便條會保留，在你開啟之前，這條指令會回傳錯誤。";
 "settingsIntegrationsCommandReach" = "船員永遠拿不到它，而且便條只是資訊，從來不是指令。";
 "settingsIntegrationsCommandTitle" = "Infinitary 指令";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "移除 %1$@ 的「在這裡一律允許」";
 "settingsIntegrationsPlacesLead" = "每台電腦用自己的登入複製和推送。它的新提交會使用這裡設定的姓名和電子郵件。";
 "settingsIntegrationsPlacesTitle" = "專案所在處";
-"settingsIntegrationsQuiet" = "還沒有連線任何內容。";
 "settingsIntegrationsRowCollapsed" = "%1$@，已收合";
 "settingsIntegrationsRowExpanded" = "%1$@，已展開";
 "settingsIntegrationsRuleAsker" = "%1$@ 詢問";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "%1$@ 也以這台的編號說它在執行你的大副。";
 "settingsKeepHomeWaits" = "在你保留其中一個之前，合併、推送和使用機密都會等待。沒有保留的那個會停止執行你的大副，並改為保留另一個的副本。";
 "settingsKeyboardAddBeside" = "加在其他按鍵旁";
-"settingsKeyboardAnywhere" = "任何地方";
 "settingsKeyboardCallMute" = "在任何 App 中將通話靜音";
 "settingsKeyboardCallMuteChangeLabel" = "更改在任何 App 中將通話靜音的按鍵";
 "settingsKeyboardCallMuteDescription" = "通話時在任何 App 中按 %1$@，即使在全螢幕遊戲中，也能將麥克風靜音或取消靜音。在其他 App 上方顯示卡片開啟時可用。";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或縮小多少，以百分比計。";
 "settingsKeyboardFree" = "沒有其他指令使用它。";
-"settingsKeyboardHeading" = "鍵盤";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用於切換輸入方式";
 "settingsKeyboardJobCharacterBack" = "%1$@ 用於後退一個字元";
 "settingsKeyboardJobCharacterForward" = "%1$@ 用於前進一個字元";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "點按後顯示該動作的按鍵";
 "settingsKeyboardRemindersDescription" = "用滑鼠點按後，視窗底部會顯示能做同樣事情的按鍵。按過一次該動作的按鍵後，就不再顯示。";
 "settingsKeyboardRemove" = "移除";
-"settingsKeyboardRemoveLabel" = "移除 %1$@ 的按鍵";
 "settingsKeyboardReset" = "重設";
 "settingsKeyboardResetAll" = "重設所有按鍵";
 "settingsKeyboardResetAllConfirm" = "確認重設";
-"settingsKeyboardResetLabel" = "將 %1$@ 恢復為它自己的按鍵";
 "settingsKeyboardSave" = "儲存";
 "settingsKeyboardSaveFailed" = "無法儲存這些按鍵。";
 "settingsKeyboardSaving" = "儲存中…";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "按一下這個鍵就可能回答或關閉卡片。如果 Infinitary 無法辨識卡片裡的文字欄位，在卡片中打字時也可能發生這種情況。";
 "settingsKeyboardWarningOption" = "設為快速鍵後，%1$@ 將無法再在任何文字欄位中輸入。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 會輸入「%1$@」，設為快速鍵後，任何文字欄位都無法再透過這個鍵輸入它。";
-"settingsKeyboardWhereLabel" = "%1$@ 的 %2$@ 在哪裡有效";
 "settingsLanguage" = "語言";
 "settingsLanguageDefault" = "%1$@（預設）";
 "settingsLanguageDescription" = "Infinitary 顯示的文字，以及你的大副和船員寫給你時使用的語言。";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "處理%1$@。";
 "settingsLevelsUsedNone" = "未使用。它不會單獨被選中。";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "即時語音動作";
 "settingsLiveVoiceAddKey" = "新增 Gemini 金鑰";
 "settingsLiveVoiceCallsOff" = "通話已關閉";
 "settingsLiveVoiceCallsOffNote" = "選擇聲音之前，通話按鈕不會有任何作用";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "新增用於即時語音的 Gemini 金鑰";
 "settingsLiveVoiceKeysFrom" = "金鑰可在 %1$@ 取得";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "即時語音模型";
 "settingsLiveVoiceMovesAnswers" = "在卡片間移動並回答卡片；等待你點按的按鈕仍需點按";
 "settingsLiveVoiceMovesFull" = "在卡片間移動、回答卡片，並用語音確認等待你點按的按鈕";
 "settingsLiveVoiceMovesTalks" = "只負責說話；操作由你的大副完成";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "需要以 Grok 訂閱方案登入";
 "settingsLiveVoiceNeedOpenai" = "需要一組 OpenAI API 金鑰，並儲存為指向 %1$@ 的連線";
 "settingsLiveVoiceNeedOpenrouter" = "需要 OpenRouter 登入";
-"settingsLiveVoiceNoModels" = "還沒有即時語音模型 · 登入 Grok 訂閱方案、新增 Gemini 金鑰，或連接 OpenAI、Amazon Bedrock 或 OpenRouter";
-"settingsLiveVoiceOff" = "通話已關閉 · 選擇一個即時語音模型";
 "settingsLiveVoicePaceFaster" = "較快";
 "settingsLiveVoicePaceSlower" = "較慢";
 "settingsLiveVoicePaceStandard" = "標準";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "聲音";
 "settingsLiveVoiceStyleWait" = "回答前等待";
 "settingsLiveVoiceSubtitle" = "你的大副在通話中使用的聲音";
-"settingsLiveVoiceTalkThrough" = "透過 %1$@ 通話";
 "settingsLiveVoiceThrough" = "透過 %2$@ 使用 %1$@";
-"settingsLiveVoiceTurnOff" = "關閉通話";
 "settingsLiveVoiceTurnOn" = "開啟";
 "settingsLiveVoiceTurnOnTitle" = "透過 %1$@ 通話";
 "settingsLiveVoiceUnavailable" = "%1$@ · 無法使用。請選擇其他聲音。";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "正在儲存…";
 "settingsModelsStartingLevelsSummary" = "未選擇等級 - 使用初始等級";
 "settingsModelsSummaryAlwaysUse" = "已釘選 %1$@ 個 ✱";
-"settingsModelsSummaryDecisions" = "決定：%1$@";
-"settingsModelsSummaryDecisionsAuto" = "決定：自動";
-"settingsModelsSummaryDecisionsUnanswered" = "決定：無人回覆";
 "settingsModelsSummaryNew" = "%1$@ 個新模型";
 "settingsModelsSummaryNotInUse" = "%1$@ 個未使用";
 "settingsOffPanelFromProject" = "來自 %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "應用程式內建的面板只能隱藏";
 "settingsPanelsBottom" = "下方";
 "settingsPanelsCollapsed" = "已收合";
-"settingsPanelsHeading" = "面板";
 "settingsPanelsHidden" = "已隱藏";
 "settingsPanelsIntro" = "每個面板在側欄上的位置，依順序排列。";
 "settingsPanelsKeysMove" = "移動 ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "這台電腦只更新到穩定版，並等待下一個穩定版，而不會退回到更舊的版本。";
 "settingsPolicyUsageConnection" = "用量回報";
 "settingsPolicyUsageConnectionOff" = "已關閉。船員的用量不會傳到在設定中新增的任何回報連線。";
-"settingsPrivateSitesEmpty" = "還沒有列出任何網站。船員需要某個網站時，你的大副會先問你。";
 "settingsPrivateSitesEverywhere" = "此清單適用於你的所有電腦。";
 "settingsPrivateSitesLead" = "任務瀏覽器可以開啟的、位於你的辦公室、家庭或 VPN 網路上的網站。";
 "settingsPrivateSitesOpen" = "網站";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "專案所在處";
 "settingsProjectsOriginDescription" = "輸入你的資料夾指向的位址，或留白以使用 %1$@。";
 "settingsProjectsOriginLabel" = "專案所在處";
-"settingsProjectsProjectLabel" = "專案";
 "settingsProjectsRemoveCancel" = "取消";
 "settingsProjectsRemoveCheckFailed" = "無法檢查這個專案。請再試一次。";
 "settingsProjectsRemoveConfirm" = "移除";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "進階架構";
 "settingsRunbookBatchesDescription" = "把你核准的變更合在一個批次 pull request 裡一起合併，這樣它們的檢查只執行一次。開啟後可以為專案選擇它。";
 "settingsRunbookBatchesName" = "批次 pull request";
-"settingsRunbookBatchesPanel" = "批次";
 "settingsRunbookBringSecretsDescription" = "船員如何把機密從其他工具（例如 Automic Vault、.env 檔案或 macOS 鑰匙圈）移入機密，而不讓任何代理程式看到值。只在移入期間讀取。";
 "settingsRunbookBringSecretsName" = "移入機密";
 "settingsRunbookCareDescription" = "每個謹慎度等級對變更的要求：快速、預設和謹慎。";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "所選期間內每日的 token 總計";
 "settingsUsageDailyChartUsd" = "所選期間內每日的估計美元總計";
 "settingsUsageDailyHeading" = "每日用量";
-"settingsUsageDailyPartial" = "%1$@ · 今天尚未結束";
 "settingsUsageDailyValues" = "每日數值";
 "settingsUsageDayValue" = "%1$@：%2$@";
 "settingsUsageEmptyLead" = "大副或船員完成一次模型回應後，這裡就會顯示用量。";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "研究";
 "settingsUsageKindRetrieval" = "查詢與說明";
 "settingsUsageKindReview" = "審查";
-"settingsUsageLead" = "你的大副和船員，涵蓋所有專案。";
 "settingsUsageLocalDate" = "當地日期";
 "settingsUsageMilestoneFinished" = "已完成 %1$@ 項任務";
 "settingsUsageMilestoneFinishedOne" = "已完成 1 項任務";

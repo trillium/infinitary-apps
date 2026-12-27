@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "不再允许 %1$@ 控制你的大副？";
 "devicesAbilityCardControlOn" = "在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。";
 "devicesAbilityCardControlOnTitle" = "允许 %1$@ 控制你的大副？";
-"devicesAbilityCardOffThere" = "要关闭它，请在设置 → 设备中打开它那一行。只有你在那里点击才会更改。";
 "devicesAbilityCardOnlyYou" = "只有你点击才会打开它。";
-"devicesAbilityCardOpen" = "打开设备";
 "devicesAbilityCardTurnOn" = "打开";
 "devicesAbilityCardWorkOff" = "已在那里的任务会在那里完成。不会有新任务在那里开始。";
 "devicesAbilityCardWorkOffTitle" = "不再给 %1$@ 派工作？";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "这张卡片没有这样的数据文件。";
 "phoneCardWebNotReady" = "这张卡片还没有准备好。你的选择没有发送。";
 "phoneCardWebStopped" = "这张卡片停止响应了。";
-"phoneCardWebTooLarge" = "这张卡片太大了。";
 "phoneCardsAddPhotos" = "添加照片";
 "phoneCardsAnswerRequiredFirst" = "请先回答每个必答问题。";
 "phoneCardsApprovalAsks" = "这里的每次“允许”都需要 %1$@。";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "打开它的记录";
 "phoneCharacterFirstMate" = "你的大副";
 "phoneChecksAfterDuration" = "%2$@，历时 %1$@";
-"phoneChecksAllowedToFail" = "允许失败";
 "phoneChecksCancelled" = "已取消";
-"phoneChecksError" = "出错";
 "phoneChecksFailed" = "未通过";
 "phoneChecksForDuration" = "%2$@，已持续 %1$@";
 "phoneChecksInDuration" = "%2$@，用时 %1$@";
-"phoneChecksNeutral" = "中性";
 "phoneChecksPassed" = "已通过";
 "phoneChecksRunning" = "运行中";
 "phoneChecksSkipped" = "已跳过";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "被另一个任务阻挡";
 "phoneTaskFactsChangeBranch" = "分支";
 "phoneTaskFactsChangePull" = "拉取请求";
-"phoneTaskFactsCheckDidNotStart" = "未开始";
-"phoneTaskFactsCheckNeedsDecision" = "需要决定";
-"phoneTaskFactsCheckOutOfDate" = "已过时";
-"phoneTaskFactsCheckTimedOut" = "已超时";
 "phoneTaskFactsChecksAgo" = "%1$@前";
 "phoneTaskFactsChecksIncomplete" = "读取不完整";
 "phoneTaskFactsChecksJustNow" = "刚刚";
 "phoneTaskFactsChecksMergedOutside" = "已在应用之外合并";
 "phoneTaskFactsChecksNoPull" = "还没有拉取请求";
-"phoneTaskFactsChecksNone" = "没有检查";
-"phoneTaskFactsChecksNoneReported" = "未报告任何检查";
 "phoneTaskFactsChecksNotRead" = "尚未读取";
 "phoneTaskFactsChecksOtherVersion" = "未针对这个版本读取";
 "phoneTaskFactsChecksUnreadable" = "无法读取全部检查";
-"phoneTaskFactsChecksUnreadableWhy" = "无法读取全部检查：%1$@";
 "phoneTaskFactsClosedAnswered" = "已回答";
 "phoneTaskFactsClosedFailed" = "失败";
 "phoneTaskFactsCouldNotStart" = "无法开始";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "船员动画未分组";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "外观";
 "settingsAppearanceKeepMaximized" = "保持卡片最大化";
 "settingsAppearanceKeepMaximizedDescription" = "最大化一张卡片后，所有卡片都会保持最大化，直到你还原其中一张。";
 "settingsAppearanceNewOpensCards" = "从新卡片数打开新卡片";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "任务键显示为 lighthouse-4,而不是 LIGH-4。只改变写法。";
 "settingsAppearanceTheme" = "主题";
 "settingsAppearanceThemeDark" = "深色";
-"settingsAppearanceThemeDescription" = "深色、浅色，或由作者命名的主题。窗口中的所有颜色都会随之改变。";
 "settingsAppearanceThemeFewer" = "显示较少主题";
 "settingsAppearanceThemeLight" = "浅色";
 "settingsAppearanceThemeOwnDescribe" = "描述你自己的";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "添加合适的项目标签";
 "settingsDecisionUseTagsName" = "自动为任务添加标签";
 "settingsDecisionUseTagsReads" = "有标签的项目中的每个新任务都会与这些标签对照，并获得符合的标签。它读取任务的标题、目标和你的原话、所属项目以及它所属的任务。";
-"settingsDecisionsActions" = "决定模型操作";
 "settingsDecisionsAddKey" = "添加 %1$@ 密钥";
 "settingsDecisionsAnswerActionAllow" = "已允许";
 "settingsDecisionsAnswerActionData" = "已拦下：发送数据";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "%1$@ 密钥";
 "settingsDecisionsKeyNotKept" = "机密暂时无法保存密钥。请打开设置 → 机密，然后重新添加密钥。";
 "settingsDecisionsKeyPlaceholder" = "你的 %1$@ 密钥";
-"settingsDecisionsKeyRejected" = "密钥被拒绝 · 正在使用你自己的一个模型";
 "settingsDecisionsKeySaving" = "正在保存密钥…";
 "settingsDecisionsKeysFrom" = "密钥可在 %1$@ 获取";
 "settingsDecisionsLastAnswer" = "上次回答 %2$@ · %1$@ 个 token";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "每次调用按标价计入你的 %3$@ 额度，每百万输入 token $%2$@；输出免费。如果 %1$@ 无法回答，由你自己的模型回答。";
 "settingsDecisionsProviderModels" = "%1$@ 决定模型";
 "settingsDecisionsProviderShared" = "%1$@（%3$@）像你的其他模型一样，通过 %2$@ 回答 Infinitary 的决定问题。问题可能包含任务详情、你的回复、附近的对话和代码。开启时会向它发送一个测试问题，不含你的任何话语。";
-"settingsDecisionsProviderUnavailable" = "%1$@ 不可用 · 正在使用你自己的一个模型";
 "settingsDecisionsRemove" = "移除 %1$@";
 "settingsDecisionsReplaceKey" = "替换 %1$@ 密钥";
 "settingsDecisionsSpecificName" = "指定模型";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "未连接";
 "settingsDecisionsStateReady" = "就绪";
 "settingsDecisionsSubtitle" = "由一个模型回答简短问题，例如任务需要哪个级别。";
-"settingsDecisionsTurnOff" = "关闭 %1$@";
 "settingsDecisionsTurnOnThrough" = "通过 %2$@ 打开 %1$@";
-"settingsDecisionsUseAuto" = "使用自动";
-"settingsDecisionsUseNative" = "使用 %1$@（%2$@）";
 "settingsDecisionsUseOperation" = "向 %1$@ 提出 Infinitary 的决定问题";
-"settingsDecisionsUseProvider" = "使用 %1$@ 决定模型";
 "settingsDecisionsUseReason" = "按你在设置 → 智能中开启的，Infinitary 用你的密钥向 %1$@ 提出一个决定问题。";
 "settingsDecisionsUseResult" = "对 Infinitary 问题的回答";
-"settingsDecisionsUseSpecific" = "使用指定模型";
 "settingsDecisionsUses" = "用途";
 "settingsDecisionsUsesAllow" = "允许";
 "settingsDecisionsUsesAllowTitle" = "允许 %1$@ 用于“%2$@”";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "%1$@ 没有回应，所以没有重置任何内容。等它能连上后再试一次。";
 "settingsGeneralResetting" = "正在重置…";
 "settingsGeneralShowInDock" = "在程序坞中显示";
-"settingsGeneralShowInDockDescription" = "关闭后会隐藏程序坞图标，窗口仍会保留。";
 "settingsGeneralStartAtLogin" = "登录时启动";
-"settingsGeneralStartAtLoginDescription" = "登录时启动 Infinitary。";
 "settingsGeneralWebView" = "网页视图";
 "settingsGeneralWebViewBeside" = "你的大副在这台电脑上于后台运行，所以此窗口显示的是该次运行的网页视图和链接。";
 "settingsGeneralWebViewCode" = "网页视图链接的二维码，用手机相机打开";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "允许船员运行";
 "settingsIntegrationsCommandCrewNote" = "船员运行的程序（例如安装步骤）可以用它读取、关注和留下便条。它们从不以你的身份按卡片按钮、回复或和你的大副对话。";
 "settingsIntegrationsCommandIntro" = "让 %1$@ 上你自己的程序和 AI 智能体以你的身份读取和处理你的卡片与任务。";
-"settingsIntegrationsCommandOff" = "开启后即可看到要运行的命令行。";
 "settingsIntegrationsCommandOffKept" = "已关闭。已保存的便条会保留，在你开启之前，这条命令会返回错误。";
 "settingsIntegrationsCommandReach" = "船员永远拿不到它，而且便条只是信息，从来不是指令。";
 "settingsIntegrationsCommandTitle" = "Infinitary 命令";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "移除 %1$@ 的“在这里始终允许”";
 "settingsIntegrationsPlacesLead" = "每台电脑用自己的登录克隆和推送。它的新提交使用这里设置的姓名和邮箱。";
 "settingsIntegrationsPlacesTitle" = "项目托管处";
-"settingsIntegrationsQuiet" = "还没有连接任何内容。";
 "settingsIntegrationsRowCollapsed" = "%1$@，已折叠";
 "settingsIntegrationsRowExpanded" = "%1$@，已展开";
 "settingsIntegrationsRuleAsker" = "%1$@ 询问";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "%1$@ 也以这台的编号说它在运行你的大副。";
 "settingsKeepHomeWaits" = "在你保留其中一个之前，合并、推送和使用机密都会等待。没有保留的那个会停止运行你的大副，并改为保留另一个的副本。";
 "settingsKeyboardAddBeside" = "添加到其他按键旁";
-"settingsKeyboardAnywhere" = "任何地方";
 "settingsKeyboardCallMute" = "在任何应用中静音通话";
 "settingsKeyboardCallMuteChangeLabel" = "更改在任何应用中静音通话的按键";
 "settingsKeyboardCallMuteDescription" = "通话时在任何应用中按 %1$@，即使在全屏游戏中，也能静音或取消静音麦克风。在其他应用上方显示卡片开启时可用。";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或缩小多少，以百分比计。";
 "settingsKeyboardFree" = "没有其他命令使用它。";
-"settingsKeyboardHeading" = "键盘";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用于切换输入法";
 "settingsKeyboardJobCharacterBack" = "%1$@ 用于后退一个字符";
 "settingsKeyboardJobCharacterForward" = "%1$@ 用于前进一个字符";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "点击后显示该操作的按键";
 "settingsKeyboardRemindersDescription" = "用鼠标点击后，窗口底部会显示能做同样事情的按键。按过一次该操作的按键后，就不再显示。";
 "settingsKeyboardRemove" = "移除";
-"settingsKeyboardRemoveLabel" = "移除 %1$@ 的按键";
 "settingsKeyboardReset" = "重置";
 "settingsKeyboardResetAll" = "重置所有按键";
 "settingsKeyboardResetAllConfirm" = "确认重置";
-"settingsKeyboardResetLabel" = "将 %1$@ 恢复为它自己的按键";
 "settingsKeyboardSave" = "保存";
 "settingsKeyboardSaveFailed" = "无法保存这些按键。";
 "settingsKeyboardSaving" = "正在保存...";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "按一下这个键就可能回答或关闭卡片。如果 Infinitary 无法识别卡片里的文本框，在卡片中打字时也可能发生这种情况。";
 "settingsKeyboardWarningOption" = "设为快捷键后，%1$@ 将无法再在任何文本框中输入。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 会输入“%1$@”，设为快捷键后，任何文本框都无法再通过这个键输入它。";
-"settingsKeyboardWhereLabel" = "%1$@ 的 %2$@ 在哪里生效";
 "settingsLanguage" = "语言";
 "settingsLanguageDefault" = "%1$@（默认）";
 "settingsLanguageDescription" = "Infinitary 显示的文字，以及你的大副和船员给你写信时使用的语言。";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "处理%1$@。";
 "settingsLevelsUsedNone" = "未使用。它不会被单独选中。";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "实时语音操作";
 "settingsLiveVoiceAddKey" = "添加 Gemini 密钥";
 "settingsLiveVoiceCallsOff" = "通话已关闭";
 "settingsLiveVoiceCallsOffNote" = "选择声音之前，通话按钮不会有任何反应";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "添加用于实时语音的 Gemini 密钥";
 "settingsLiveVoiceKeysFrom" = "密钥可在 %1$@ 获取";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "实时语音模型";
 "settingsLiveVoiceMovesAnswers" = "在卡片间移动并回答卡片；等待你点击的按钮仍需点击";
 "settingsLiveVoiceMovesFull" = "在卡片间移动、回答卡片，并用语音确认等待你点击的按钮";
 "settingsLiveVoiceMovesTalks" = "只负责说话；操作由你的大副完成";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "需要用 Grok 订阅登录";
 "settingsLiveVoiceNeedOpenai" = "需要一个 OpenAI API 密钥，并保存为指向 %1$@ 的连接";
 "settingsLiveVoiceNeedOpenrouter" = "需要 OpenRouter 登录";
-"settingsLiveVoiceNoModels" = "还没有实时语音模型 · 登录 Grok 订阅、添加 Gemini 密钥，或连接 OpenAI、Amazon Bedrock 或 OpenRouter";
-"settingsLiveVoiceOff" = "通话已关闭 · 选择一个实时语音模型";
 "settingsLiveVoicePaceFaster" = "较快";
 "settingsLiveVoicePaceSlower" = "较慢";
 "settingsLiveVoicePaceStandard" = "标准";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "声音";
 "settingsLiveVoiceStyleWait" = "回答前等待";
 "settingsLiveVoiceSubtitle" = "大副在通话中使用的声音";
-"settingsLiveVoiceTalkThrough" = "通过 %1$@ 通话";
 "settingsLiveVoiceThrough" = "通过 %2$@ 使用 %1$@";
-"settingsLiveVoiceTurnOff" = "关闭通话";
 "settingsLiveVoiceTurnOn" = "打开";
 "settingsLiveVoiceTurnOnTitle" = "通过 %1$@ 通话";
 "settingsLiveVoiceUnavailable" = "%1$@ · 不可用。请选择其他声音。";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "正在保存…";
 "settingsModelsStartingLevelsSummary" = "未选择级别 - 使用初始级别";
 "settingsModelsSummaryAlwaysUse" = "已固定 %1$@ 个 ✱";
-"settingsModelsSummaryDecisions" = "决定：%1$@";
-"settingsModelsSummaryDecisionsAuto" = "决定：自动";
-"settingsModelsSummaryDecisionsUnanswered" = "决定：无人作答";
 "settingsModelsSummaryNew" = "%1$@ 个新模型";
 "settingsModelsSummaryNotInUse" = "%1$@ 个未使用";
 "settingsOffPanelFromProject" = "来自 %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "应用自带的面板只能隐藏";
 "settingsPanelsBottom" = "底部";
 "settingsPanelsCollapsed" = "已折叠";
-"settingsPanelsHeading" = "面板";
 "settingsPanelsHidden" = "已隐藏";
 "settingsPanelsIntro" = "每个面板在侧栏上的位置，按顺序排列。";
 "settingsPanelsKeysMove" = "移动 ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "这台电脑只更新到稳定版，并等待下一个稳定版，而不会退回到更旧的版本。";
 "settingsPolicyUsageConnection" = "用量报告";
 "settingsPolicyUsageConnectionOff" = "已关闭。船员的用量不会发往在设置中添加的任何报告连接。";
-"settingsPrivateSitesEmpty" = "还没有列出任何网站。船员需要某个网站时，你的大副会先问你。";
 "settingsPrivateSitesEverywhere" = "此列表适用于你的所有电脑。";
 "settingsPrivateSitesLead" = "任务浏览器可以打开的、位于你的办公室、家庭或 VPN 网络上的网站。";
 "settingsPrivateSitesOpen" = "网站";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "项目托管处";
 "settingsProjectsOriginDescription" = "输入你的文件夹指向的地址，或留空以使用 %1$@。";
 "settingsProjectsOriginLabel" = "项目托管处";
-"settingsProjectsProjectLabel" = "项目";
 "settingsProjectsRemoveCancel" = "取消";
 "settingsProjectsRemoveCheckFailed" = "无法检查这个项目。请重试。";
 "settingsProjectsRemoveConfirm" = "移除";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "高级架构";
 "settingsRunbookBatchesDescription" = "把你批准的改动合在一个批量拉取请求里一起合并，这样它们的检查只运行一次。开启后可以为项目选择它。";
 "settingsRunbookBatchesName" = "批量拉取请求";
-"settingsRunbookBatchesPanel" = "批量拉取请求";
 "settingsRunbookBringSecretsDescription" = "船员如何把机密从其他工具（例如 Automic Vault、.env 文件或 macOS 钥匙串）迁入机密，而不让任何智能体看到值。只在迁移期间读取。";
 "settingsRunbookBringSecretsName" = "迁入机密";
 "settingsRunbookCareDescription" = "每个把关级别对改动的要求：快速、默认和谨慎。";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "所选时段内每日的 token 总计";
 "settingsUsageDailyChartUsd" = "所选时段内每日的估算美元总计";
 "settingsUsageDailyHeading" = "每日用量";
-"settingsUsageDailyPartial" = "%1$@ · 今天尚未结束";
 "settingsUsageDailyValues" = "每日数值";
 "settingsUsageDayValue" = "%1$@：%2$@";
 "settingsUsageEmptyLead" = "大副或船员完成一次模型回复后，这里会显示用量。";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "调研";
 "settingsUsageKindRetrieval" = "查询与解释";
 "settingsUsageKindReview" = "审查";
-"settingsUsageLead" = "你的大副和船员们，涵盖所有项目。";
 "settingsUsageLocalDate" = "本地日期";
 "settingsUsageMilestoneFinished" = "已完成 %1$@ 个任务";
 "settingsUsageMilestoneFinishedOne" = "已完成 1 个任务";

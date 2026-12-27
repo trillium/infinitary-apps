@@ -2044,9 +2044,7 @@
 "devicesAbilityCardControlOffTitle" = "Empêcher %1$@ de contrôler votre second ?";
 "devicesAbilityCardControlOn" = "Infinitary ouvert là-bas affiche de nouveau votre second et ses cartes, sans nouveau lien.";
 "devicesAbilityCardControlOnTitle" = "Autoriser %1$@ à contrôler votre second ?";
-"devicesAbilityCardOffThere" = "Ouvrez sa ligne dans Réglages → Appareils pour le désactiver. Seul votre clic là-bas le change.";
 "devicesAbilityCardOnlyYou" = "Seul votre clic l'active.";
-"devicesAbilityCardOpen" = "Ouvrir Appareils";
 "devicesAbilityCardTurnOn" = "Activer";
 "devicesAbilityCardWorkOff" = "Les tâches déjà là-bas s'y terminent. Aucune nouvelle tâche n'y démarre.";
 "devicesAbilityCardWorkOffTitle" = "Ne plus donner de travail à %1$@ ?";
@@ -4182,7 +4180,6 @@
 "phoneCardWebNoDataFile" = "Cette carte ne nomme aucun fichier de données de ce nom.";
 "phoneCardWebNotReady" = "Cette carte n’est pas prête. Votre choix n’a pas été envoyé.";
 "phoneCardWebStopped" = "Cette carte ne répond plus.";
-"phoneCardWebTooLarge" = "La carte est trop grande.";
 "phoneCardsAddPhotos" = "Ajouter des photos";
 "phoneCardsAnswerRequiredFirst" = "Répondez d’abord à chaque question obligatoire.";
 "phoneCardsApprovalAsks" = "Ici, chaque « Autoriser » demande %1$@.";
@@ -4217,13 +4214,10 @@
 "phoneCardsTaskKeyHint" = "Ouvre sa fiche";
 "phoneCharacterFirstMate" = "Votre second";
 "phoneChecksAfterDuration" = "%2$@ après %1$@";
-"phoneChecksAllowedToFail" = "échec autorisé";
 "phoneChecksCancelled" = "annulées";
-"phoneChecksError" = "anomalie";
 "phoneChecksFailed" = "échouées";
 "phoneChecksForDuration" = "%2$@ depuis %1$@";
 "phoneChecksInDuration" = "%2$@ en %1$@";
-"phoneChecksNeutral" = "neutre";
 "phoneChecksPassed" = "réussies";
 "phoneChecksRunning" = "en cours";
 "phoneChecksSkipped" = "ignorées";
@@ -4843,21 +4837,14 @@
 "phoneTaskFactsBlockedByAnother" = "Bloquée par une autre tâche";
 "phoneTaskFactsChangeBranch" = "Branche";
 "phoneTaskFactsChangePull" = "Demande de tirage";
-"phoneTaskFactsCheckDidNotStart" = "non démarrée";
-"phoneTaskFactsCheckNeedsDecision" = "décision requise";
-"phoneTaskFactsCheckOutOfDate" = "obsolète";
-"phoneTaskFactsCheckTimedOut" = "délai dépassé";
 "phoneTaskFactsChecksAgo" = "il y a %1$@";
 "phoneTaskFactsChecksIncomplete" = "lecture incomplète";
 "phoneTaskFactsChecksJustNow" = "à l’instant";
 "phoneTaskFactsChecksMergedOutside" = "fusionnée en dehors de l’app";
 "phoneTaskFactsChecksNoPull" = "pas encore de demande de tirage";
-"phoneTaskFactsChecksNone" = "aucune vérification";
-"phoneTaskFactsChecksNoneReported" = "aucune signalée";
 "phoneTaskFactsChecksNotRead" = "pas encore lues";
 "phoneTaskFactsChecksOtherVersion" = "pas lues pour cette version";
 "phoneTaskFactsChecksUnreadable" = "impossible de lire toutes les vérifications";
-"phoneTaskFactsChecksUnreadableWhy" = "impossible de lire toutes les vérifications : %1$@";
 "phoneTaskFactsClosedAnswered" = "Réponse donnée";
 "phoneTaskFactsClosedFailed" = "Échouée";
 "phoneTaskFactsCouldNotStart" = "Démarrage impossible";
@@ -6510,7 +6497,6 @@
 "settingsAppearanceCrewNotGrouped" = "Animation de l’équipage sans groupes";
 "settingsAppearanceFastPathPresses" = "Fast path buttons";
 "settingsAppearanceFastPathPressesDescription" = "Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.";
-"settingsAppearanceHeading" = "Apparence";
 "settingsAppearanceKeepMaximized" = "Garder les cartes agrandies";
 "settingsAppearanceKeepMaximizedDescription" = "Après avoir agrandi une carte, toutes les cartes restent agrandies jusqu’à ce que vous en restauriez une.";
 "settingsAppearanceNewOpensCards" = "Ouvrir les nouvelles cartes depuis leur nombre";
@@ -6528,7 +6514,6 @@
 "settingsAppearanceTaskKeyNamesDescription" = "Les clés de tâche s'écrivent lighthouse-4 au lieu de LIGH-4. Seule leur écriture change.";
 "settingsAppearanceTheme" = "Thème";
 "settingsAppearanceThemeDark" = "Sombre";
-"settingsAppearanceThemeDescription" = "Sombre, Clair ou un thème sous le nom donné par ses auteurs. Toutes les couleurs de la fenêtre suivent.";
 "settingsAppearanceThemeFewer" = "Afficher moins de thèmes";
 "settingsAppearanceThemeLight" = "Clair";
 "settingsAppearanceThemeOwnDescribe" = "Décrire le vôtre";
@@ -7011,7 +6996,6 @@
 "settingsDecisionUseTagsDoes" = "Ajoute les étiquettes du projet qui conviennent";
 "settingsDecisionUseTagsName" = "Étiqueter les tâches automatiquement";
 "settingsDecisionUseTagsReads" = "Chaque nouvelle tâche d'un projet doté d'étiquettes est comparée à ces étiquettes et reçoit celles qui lui correspondent. Elle lit le titre, l'objectif et vos mots de la tâche, son projet et la tâche dont elle fait partie.";
-"settingsDecisionsActions" = "Actions du modèle de décision";
 "settingsDecisionsAddKey" = "Ajouter une clé %1$@";
 "settingsDecisionsAnswerActionAllow" = "autorisée";
 "settingsDecisionsAnswerActionData" = "arrêtée : envoie des données";
@@ -7084,7 +7068,6 @@
 "settingsDecisionsKeyLabel" = "Clé %1$@";
 "settingsDecisionsKeyNotKept" = "Secrets n’a pas pu garder la clé pour l’instant. Ouvrez Réglages → Secrets, puis ajoutez de nouveau la clé.";
 "settingsDecisionsKeyPlaceholder" = "Votre clé %1$@";
-"settingsDecisionsKeyRejected" = "clé refusée · un de vos propres modèles est utilisé";
 "settingsDecisionsKeySaving" = "Enregistrement de la clé…";
 "settingsDecisionsKeysFrom" = "Les clés s’obtiennent sur %1$@";
 "settingsDecisionsLastAnswer" = "dernière réponse %2$@ · %1$@ jetons";
@@ -7104,7 +7087,6 @@
 "settingsDecisionsProviderCostAllowance" = "Chaque appel est décompté de votre allocation %3$@ au prix catalogue, $%2$@ par million de jetons en entrée ; la sortie est gratuite. Si %1$@ ne peut pas répondre, vos propres modèles répondent à sa place.";
 "settingsDecisionsProviderModels" = "Modèles de décision %1$@";
 "settingsDecisionsProviderShared" = "%1$@ (%3$@) répond aux questions de décision d’Infinitary via %2$@, comme vos autres modèles. Les questions peuvent inclure les détails des tâches, vos réponses, la conversation autour et du code. L’activer lui pose une question de test qui ne contient aucun de vos mots.";
-"settingsDecisionsProviderUnavailable" = "%1$@ indisponible · un de vos propres modèles est utilisé";
 "settingsDecisionsRemove" = "Retirer %1$@";
 "settingsDecisionsReplaceKey" = "Remplacer la clé %1$@";
 "settingsDecisionsSpecificName" = "Un modèle précis";
@@ -7115,15 +7097,10 @@
 "settingsDecisionsStateLocked" = "non connecté";
 "settingsDecisionsStateReady" = "prêt";
 "settingsDecisionsSubtitle" = "Un modèle répond aux questions rapides, comme le niveau dont une tâche a besoin.";
-"settingsDecisionsTurnOff" = "Désactiver %1$@";
 "settingsDecisionsTurnOnThrough" = "Activer %1$@ via %2$@";
-"settingsDecisionsUseAuto" = "Utiliser le mode automatique";
-"settingsDecisionsUseNative" = "Utiliser %1$@ (%2$@)";
 "settingsDecisionsUseOperation" = "Poser à %1$@ les questions de décision d’Infinitary";
-"settingsDecisionsUseProvider" = "Utiliser un modèle de décision %1$@";
 "settingsDecisionsUseReason" = "Infinitary pose à %1$@ une question de décision avec votre clé, comme vous l’avez activé dans Réglages → Intelligence.";
 "settingsDecisionsUseResult" = "Les réponses aux questions d’Infinitary";
-"settingsDecisionsUseSpecific" = "Utiliser un modèle précis";
 "settingsDecisionsUses" = "Usages";
 "settingsDecisionsUsesAllow" = "Autoriser";
 "settingsDecisionsUsesAllowTitle" = "Autoriser « %2$@ » avec %1$@";
@@ -7727,9 +7704,7 @@
 "settingsGeneralResetUnreached" = "%1$@ n’a pas répondu, rien n’a donc été réinitialisé. Réessayez quand il sera joignable.";
 "settingsGeneralResetting" = "Réinitialisation…";
 "settingsGeneralShowInDock" = "Afficher dans le Dock";
-"settingsGeneralShowInDockDescription" = "Désactivé, l’icône du Dock est masquée et la fenêtre reste.";
 "settingsGeneralStartAtLogin" = "Ouvrir à la connexion";
-"settingsGeneralStartAtLoginDescription" = "Lancer Infinitary quand vous vous connectez.";
 "settingsGeneralWebView" = "Vue web";
 "settingsGeneralWebViewBeside" = "Votre second tourne en arrière-plan sur cet ordinateur ; cette fenêtre montre donc la vue web de cette exécution et ses liens.";
 "settingsGeneralWebViewCode" = "Code du lien de la vue web, à ouvrir avec l’appareil photo d’un téléphone";
@@ -7879,7 +7854,6 @@
 "settingsIntegrationsCommandCrew" = "Laisser l’équipage l’exécuter";
 "settingsIntegrationsCommandCrewNote" = "Les programmes qu’un équipier lance, comme une étape d’installation, peuvent alors lire, suivre et laisser des notes avec elle. Ils n’appuient jamais sur une carte, ne répondent jamais et ne parlent jamais à votre second en votre nom.";
 "settingsIntegrationsCommandIntro" = "Permet à vos propres programmes et agents d’IA sur %1$@ de lire vos cartes et vos tâches et d’agir dessus en votre nom.";
-"settingsIntegrationsCommandOff" = "Activez-la pour voir la ligne à exécuter.";
 "settingsIntegrationsCommandOffKept" = "Désactivée. Les notes enregistrées restent, et la commande répond par une erreur jusqu’à ce que vous l’activiez.";
 "settingsIntegrationsCommandReach" = "Un équipier ne la reçoit jamais, et une note est une information, jamais une instruction.";
 "settingsIntegrationsCommandTitle" = "Commande Infinitary";
@@ -7923,7 +7897,6 @@
 "settingsIntegrationsPlaceRemoveLabel" = "Retirer « Toujours autoriser ici » pour %1$@";
 "settingsIntegrationsPlacesLead" = "Chaque ordinateur clone et pousse avec sa propre connexion. Ses nouveaux commits portent le nom et l’e-mail définis ici.";
 "settingsIntegrationsPlacesTitle" = "Là où vos projets sont hébergés";
-"settingsIntegrationsQuiet" = "Rien n’est encore connecté.";
 "settingsIntegrationsRowCollapsed" = "%1$@, replié";
 "settingsIntegrationsRowExpanded" = "%1$@, développé";
 "settingsIntegrationsRuleAsker" = "%1$@ demande";
@@ -7951,7 +7924,6 @@
 "settingsKeepHomeSay" = "%1$@ dit aussi faire tourner votre second, avec le numéro de celui-ci.";
 "settingsKeepHomeWaits" = "Les fusions, les poussées et les usages de secrets attendent que vous en gardiez un. Celui que vous ne gardez pas cesse de faire tourner votre second et garde une copie de l’autre.";
 "settingsKeyboardAddBeside" = "Ajouter à côté des autres";
-"settingsKeyboardAnywhere" = "Partout";
 "settingsKeyboardCallMute" = "Couper le micro d’un appel depuis n’importe quelle app";
 "settingsKeyboardCallMuteChangeLabel" = "Changer le raccourci qui coupe le micro d’un appel depuis n’importe quelle app";
 "settingsKeyboardCallMuteDescription" = "Pendant un appel, appuyez sur %1$@ dans n’importe quelle app, même un jeu en plein écran, pour couper ou rétablir votre micro. Cela marche tant que les cartes par-dessus les autres apps sont activées.";
@@ -8009,7 +7981,6 @@
 "settingsKeyboardCursorlessSize" = "Taille des chapeaux";
 "settingsKeyboardCursorlessSizeDescription" = "De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.";
 "settingsKeyboardFree" = "Aucune autre commande ne l’utilise.";
-"settingsKeyboardHeading" = "Clavier";
 "settingsKeyboardJobChangesInputSource" = "%1$@ change de source de saisie";
 "settingsKeyboardJobCharacterBack" = "%1$@ recule d’un caractère";
 "settingsKeyboardJobCharacterForward" = "%1$@ avance d’un caractère";
@@ -8111,11 +8082,9 @@
 "settingsKeyboardReminders" = "Montrer le raccourci d’une action après un clic";
 "settingsKeyboardRemindersDescription" = "Après un clic de souris, le bas de la fenêtre indique le raccourci qui fait la même chose. Il s’arrête pour une action dès que vous appuyez sur son raccourci.";
 "settingsKeyboardRemove" = "Retirer";
-"settingsKeyboardRemoveLabel" = "Retirer les raccourcis de %1$@";
 "settingsKeyboardReset" = "Réinitialiser";
 "settingsKeyboardResetAll" = "Réinitialiser tous les raccourcis";
 "settingsKeyboardResetAllConfirm" = "Confirmer la réinitialisation";
-"settingsKeyboardResetLabel" = "Rétablir les raccourcis d’origine de %1$@";
 "settingsKeyboardSave" = "Enregistrer";
 "settingsKeyboardSaveFailed" = "Impossible d’enregistrer ces raccourcis.";
 "settingsKeyboardSaving" = "Enregistrement...";
@@ -8129,7 +8098,6 @@
 "settingsKeyboardWarningClose" = "Une seule pression sur cette touche peut répondre à une carte ou la fermer. Cela peut aussi arriver pendant la saisie dans une carte si Infinitary ne reconnaît pas son champ de texte.";
 "settingsKeyboardWarningOption" = "%1$@ ne saisira plus rien dans les champs de texte une fois cette touche devenue un raccourci.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ saisit « %1$@ » ; une fois cette touche devenue un raccourci, aucun champ de texte ne l’acceptera plus.";
-"settingsKeyboardWhereLabel" = "Où %2$@ fonctionne pour %1$@";
 "settingsLanguage" = "Langue";
 "settingsLanguageDefault" = "%1$@ (par défaut)";
 "settingsLanguageDescription" = "Les mots affichés par Infinitary, et la langue dans laquelle votre second et l’équipage vous écrivent.";
@@ -8193,7 +8161,6 @@
 "settingsLevelsUsedAt" = "Prend en charge %1$@.";
 "settingsLevelsUsedNone" = "Inutilisé. Il n’est jamais choisi de lui-même.";
 "settingsLiveVoiceAbout" = "%1$@ · %2$@";
-"settingsLiveVoiceActions" = "Actions de la voix en direct";
 "settingsLiveVoiceAddKey" = "Ajouter une clé Gemini";
 "settingsLiveVoiceCallsOff" = "Appels désactivés";
 "settingsLiveVoiceCallsOffNote" = "Appeler ne fait rien tant que vous n’avez pas choisi de voix";
@@ -8238,7 +8205,6 @@
 "settingsLiveVoiceKeyTitle" = "Ajouter une clé Gemini pour la voix en direct";
 "settingsLiveVoiceKeysFrom" = "Les clés s’obtiennent sur %1$@";
 "settingsLiveVoiceLine" = "%1$@ · %2$@";
-"settingsLiveVoiceModels" = "Modèles de voix en direct";
 "settingsLiveVoiceMovesAnswers" = "Parcourt les cartes et y répond ; les boutons qui attendent votre clic demandent toujours un clic";
 "settingsLiveVoiceMovesFull" = "Parcourt les cartes, y répond et confirme à la voix les boutons qui attendent votre clic";
 "settingsLiveVoiceMovesTalks" = "Parle seulement ; votre second fait les gestes";
@@ -8247,8 +8213,6 @@
 "settingsLiveVoiceNeedGrok" = "Nécessite une connexion à un abonnement Grok";
 "settingsLiveVoiceNeedOpenai" = "Nécessite une clé API OpenAI, enregistrée comme connexion à %1$@";
 "settingsLiveVoiceNeedOpenrouter" = "Nécessite une connexion OpenRouter";
-"settingsLiveVoiceNoModels" = "Aucun modèle de voix en direct pour l’instant · connectez un abonnement Grok, ajoutez une clé Gemini, ou connectez OpenAI, Amazon Bedrock ou OpenRouter";
-"settingsLiveVoiceOff" = "Appels désactivés · choisissez un modèle de voix en direct";
 "settingsLiveVoicePaceFaster" = "Plus rapide";
 "settingsLiveVoicePaceSlower" = "Plus lent";
 "settingsLiveVoicePaceStandard" = "Standard";
@@ -8299,9 +8263,7 @@
 "settingsLiveVoiceStyleVoice" = "Voix";
 "settingsLiveVoiceStyleWait" = "Attente avant de répondre";
 "settingsLiveVoiceSubtitle" = "La voix de votre second pendant un appel";
-"settingsLiveVoiceTalkThrough" = "Parler via %1$@";
 "settingsLiveVoiceThrough" = "%1$@ via %2$@";
-"settingsLiveVoiceTurnOff" = "Désactiver les appels";
 "settingsLiveVoiceTurnOn" = "Activer";
 "settingsLiveVoiceTurnOnTitle" = "Parler via %1$@";
 "settingsLiveVoiceUnavailable" = "%1$@ · indisponible. Choisissez une autre voix.";
@@ -8392,9 +8354,6 @@
 "settingsModelsSaving" = "Enregistrement…";
 "settingsModelsStartingLevelsSummary" = "aucun niveau choisi – niveaux de départ utilisés";
 "settingsModelsSummaryAlwaysUse" = "%1$@ épinglés ✱";
-"settingsModelsSummaryDecisions" = "décisions : %1$@";
-"settingsModelsSummaryDecisionsAuto" = "décisions : automatique";
-"settingsModelsSummaryDecisionsUnanswered" = "décisions sans réponse";
 "settingsModelsSummaryNew" = "nouveaux : %1$@";
 "settingsModelsSummaryNotInUse" = "inutilisés : %1$@";
 "settingsOffPanelFromProject" = "De %1$@";
@@ -8406,7 +8365,6 @@
 "settingsPanelsAppOnlyHides" = "Les panneaux de l’app ne peuvent qu’être masqués";
 "settingsPanelsBottom" = "Bas";
 "settingsPanelsCollapsed" = "Replié";
-"settingsPanelsHeading" = "Panneaux";
 "settingsPanelsHidden" = "Masqué";
 "settingsPanelsIntro" = "L’emplacement de chaque panneau dans vos colonnes, dans l’ordre.";
 "settingsPanelsKeysMove" = "déplacer ·";
@@ -8600,7 +8558,6 @@
 "settingsPolicyUpdateChannelStable" = "Cet ordinateur ne se met à jour que vers des versions stables, et attend la suivante plutôt que de revenir à une version plus ancienne.";
 "settingsPolicyUsageConnection" = "Rapports d’utilisation";
 "settingsPolicyUsageConnectionOff" = "Désactivés. L’utilisation de votre équipage ne va vers aucune connexion de rapport ajoutée dans les Réglages.";
-"settingsPrivateSitesEmpty" = "Aucun pour l’instant. Quand un équipier en a besoin d’un, votre second vous demande d’abord.";
 "settingsPrivateSitesEverywhere" = "La liste s’applique à tous vos ordinateurs.";
 "settingsPrivateSitesLead" = "Les sites du réseau de votre bureau, de votre domicile ou de votre VPN que les navigateurs des tâches peuvent ouvrir.";
 "settingsPrivateSitesOpen" = "Site";
@@ -8743,7 +8700,6 @@
 "settingsProjectsOrigin" = "Où il est hébergé";
 "settingsProjectsOriginDescription" = "Saisissez l’adresse vers laquelle pointe votre dossier, ou laissez vide pour %1$@.";
 "settingsProjectsOriginLabel" = "Là où le projet est hébergé";
-"settingsProjectsProjectLabel" = "Projet";
 "settingsProjectsRemoveCancel" = "Annuler";
 "settingsProjectsRemoveCheckFailed" = "Impossible de vérifier ce projet. Veuillez réessayer.";
 "settingsProjectsRemoveConfirm" = "Retirer";
@@ -8868,7 +8824,6 @@
 "settingsRunbookArchitectureName" = "Architecture avancée";
 "settingsRunbookBatchesDescription" = "Fusionnez vos changements approuvés ensemble dans une seule demande de tirage groupée, pour que leurs vérifications ne s’exécutent qu’une fois. Activez-le pour le choisir pour un projet.";
 "settingsRunbookBatchesName" = "Demandes de tirage groupées";
-"settingsRunbookBatchesPanel" = "Lots";
 "settingsRunbookBringSecretsDescription" = "Comment un équipier importe des secrets d’un autre outil, comme Automic Vault, un fichier .env ou le trousseau macOS, dans Secrets sans qu’aucun agent voie une valeur. Lu seulement pendant une importation.";
 "settingsRunbookBringSecretsName" = "Importer des secrets";
 "settingsRunbookCareDescription" = "Ce que chaque niveau de soin demande à un changement : Rapide, Par défaut et Minutieux.";
@@ -9509,7 +9464,6 @@
 "settingsUsageDailyChartTokens" = "Totaux quotidiens de jetons pour la période sélectionnée";
 "settingsUsageDailyChartUsd" = "Totaux quotidiens estimés en dollars pour la période sélectionnée";
 "settingsUsageDailyHeading" = "Utilisation quotidienne";
-"settingsUsageDailyPartial" = "%1$@ · Aujourd’hui est incomplet";
 "settingsUsageDailyValues" = "Valeurs quotidiennes";
 "settingsUsageDayValue" = "%1$@ : %2$@";
 "settingsUsageEmptyLead" = "L’utilisation apparaît dès que le second ou un équipier termine une réponse d’un modèle.";
@@ -9533,7 +9487,6 @@
 "settingsUsageKindResearch" = "Recherche";
 "settingsUsageKindRetrieval" = "Consultations et explications";
 "settingsUsageKindReview" = "Revues";
-"settingsUsageLead" = "Votre second et votre équipage, sur tous vos projets.";
 "settingsUsageLocalDate" = "Date locale";
 "settingsUsageMilestoneFinished" = "%1$@ tâches terminées";
 "settingsUsageMilestoneFinishedOne" = "1 tâche terminée";

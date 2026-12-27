@@ -80982,39 +80982,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Let ${device} control your first mate?`;
   }
-  function devicesAbilityCardOffThere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `افتح صفه في الإعدادات ← الأجهزة لإيقافه. لا يتغير إلا بنقرتك هناك.`;
-      case "de":
-        return `Öffne seine Zeile unter Einstellungen → Geräte, um es auszuschalten. Nur dein Klick dort ändert es.`;
-      case "es":
-        return `Abre su fila en Configuración → Dispositivos para desactivarlo. Solo tu clic allí lo cambia.`;
-      case "fr":
-        return `Ouvrez sa ligne dans Réglages → Appareils pour le désactiver. Seul votre clic là-bas le change.`;
-      case "ja":
-        return `オフにするには「設定 → デバイス」でその行を開いてください。そこでのあなたのクリックでのみ変わります。`;
-      case "ko":
-        return `끄려면 설정 → 기기에서 그 행을 여세요. 그곳에서 직접 클릭해야만 바뀌어요.`;
-      case "pl":
-        return `Aby to wyłączyć, otwórz jego wiersz w sekcji Ustawienia → Urządzenia. Zmienia to tylko twoje kliknięcie w tym miejscu.`;
-      case "pt-BR":
-        return `Abra a linha dele em Ajustes → Dispositivos para desativar. Só o seu clique lá muda isso.`;
-      case "ru":
-        return `Откройте его строку в разделе Настройки → Устройства, чтобы выключить это. Изменить это может только ваш щелчок там.`;
-      case "vi":
-        return `Mở hàng của nó trong Cài đặt → Thiết bị để tắt. Chỉ cú nhấp của bạn ở đó mới thay đổi nó.`;
-      case "zh-Hans":
-        return `要关闭它，请在设置 → 设备中打开它那一行。只有你在那里点击才会更改。`;
-      case "zh-Hant":
-        return `要關閉它，請在設定 → 裝置中開啟它那一列。只有你在那裡點擊才會變更。`;
-      case "en-XA":
-        return `[Öþéñ îţš ŕöŵ îñ Šéţţîñĝš → Ðéṽîçéš ţö ţûŕñ îţ öƒƒ. Öñļý ýöûŕ çļîçķ ţĥéŕé çĥáñĝéš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Open its row in Settings → Devices to turn it off. Only your click there changes it.‬`;
-    }
-    return `Open its row in Settings → Devices to turn it off. Only your click there changes it.`;
-  }
   function devicesAbilityCardOnlyYou() {
     switch (currentLanguage()) {
       case "ar":
@@ -81049,39 +81016,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Only your click turns it on.‬`;
     }
     return `Only your click turns it on.`;
-  }
-  function devicesAbilityCardOpen() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `فتح الأجهزة`;
-      case "de":
-        return `Geräte öffnen`;
-      case "es":
-        return `Abrir Dispositivos`;
-      case "fr":
-        return `Ouvrir Appareils`;
-      case "ja":
-        return `デバイスを開く`;
-      case "ko":
-        return `기기 열기`;
-      case "pl":
-        return `Otwórz Urządzenia`;
-      case "pt-BR":
-        return `Abrir Dispositivos`;
-      case "ru":
-        return `Открыть «Устройства»`;
-      case "vi":
-        return `Mở Thiết bị`;
-      case "zh-Hans":
-        return `打开设备`;
-      case "zh-Hant":
-        return `開啟裝置`;
-      case "en-XA":
-        return `[Öþéñ Ðéṽîçéš ~~~~]`;
-      case "ar-XB":
-        return `‮Open Devices‬`;
-    }
-    return `Open Devices`;
   }
   function devicesAbilityCardTurnOn() {
     switch (currentLanguage()) {
@@ -206804,39 +206738,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.`;
   }
-  function settingsAppearanceHeading() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المظهر`;
-      case "de":
-        return `Erscheinungsbild`;
-      case "es":
-        return `Apariencia`;
-      case "fr":
-        return `Apparence`;
-      case "ja":
-        return `外観`;
-      case "ko":
-        return `모양`;
-      case "pl":
-        return `Wygląd`;
-      case "pt-BR":
-        return `Aparência`;
-      case "ru":
-        return `Оформление`;
-      case "vi":
-        return `Giao diện`;
-      case "zh-Hans":
-        return `外观`;
-      case "zh-Hant":
-        return `外觀`;
-      case "en-XA":
-        return `[Åþþéáŕáñçé ~~~~]`;
-      case "ar-XB":
-        return `‮Appearance‬`;
-    }
-    return `Appearance`;
-  }
   function settingsAppearanceKeepMaximized() {
     switch (currentLanguage()) {
       case "ar":
@@ -207544,39 +207445,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Dark‬`;
     }
     return `Dark`;
-  }
-  function settingsAppearanceThemeDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `داكنة أو فاتحة أو سمة باسم صانعيها. تتبعها كل ألوان النافذة.`;
-      case "de":
-        return `Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.`;
-      case "es":
-        return `Oscuro, Claro o un tema con el nombre que le dio su autor. Todos los colores de la ventana lo siguen.`;
-      case "fr":
-        return `Sombre, Clair ou un thème sous le nom donné par ses auteurs. Toutes les couleurs de la fenêtre suivent.`;
-      case "ja":
-        return `ダーク、ライト、または作者が名付けたテーマ。ウィンドウのすべての色が切り替わります。`;
-      case "ko":
-        return `다크, 라이트, 또는 제작자가 이름 붙인 테마. 창의 모든 색이 따라 바뀝니다.`;
-      case "pl":
-        return `Ciemny, Jasny albo motyw nazwany przez jego autora. Dostosowuje się do niego każdy kolor w oknie.`;
-      case "pt-BR":
-        return `Escuro, Claro ou um tema com o nome dado por quem o criou. Todas as cores da janela acompanham.`;
-      case "ru":
-        return `Тёмная, светлая или тема, которой автор дал своё название. Ей следуют все цвета в окне.`;
-      case "vi":
-        return `Tối, Sáng hoặc chủ đề do tác giả đặt tên. Mọi màu sắc trong cửa sổ đều theo đó.`;
-      case "zh-Hans":
-        return `深色、浅色，或由作者命名的主题。窗口中的所有颜色都会随之改变。`;
-      case "zh-Hant":
-        return `深色、淺色，或由作者命名的主題。視窗中的所有顏色都會隨之改變。`;
-      case "en-XA":
-        return `[Ðáŕķ, Ļîĝĥţ, öŕ á ţĥéɱé îţš ɱáķéŕ ñáɱéð. Éṽéŕý çöļöŕ îñ ţĥé ŵîñðöŵ ƒöļļöŵš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Dark, Light, or a theme its maker named. Every color in the window follows.‬`;
-    }
-    return `Dark, Light, or a theme its maker named. Every color in the window follows.`;
   }
   function settingsAppearanceThemeFewer() {
     switch (currentLanguage()) {
@@ -224687,39 +224555,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Each new task in a project with tags is checked against those tags, and gets the tags it fits. It reads the task's title, goal and your words, its project and the task it is part of.`;
   }
-  function settingsDecisionsActions() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إجراءات نموذج القرارات`;
-      case "de":
-        return `Aktionen für das Entscheidungsmodell`;
-      case "es":
-        return `Acciones del modelo de decisiones`;
-      case "fr":
-        return `Actions du modèle de décision`;
-      case "ja":
-        return `判断用モデルの操作`;
-      case "ko":
-        return `결정 모델 동작`;
-      case "pl":
-        return `Działania modelu decyzji`;
-      case "pt-BR":
-        return `Ações do modelo de decisão`;
-      case "ru":
-        return `Действия модели решений`;
-      case "vi":
-        return `Thao tác với mô hình quyết định`;
-      case "zh-Hans":
-        return `决定模型操作`;
-      case "zh-Hant":
-        return `決定模型動作`;
-      case "en-XA":
-        return `[Ðéçîšîöñ ɱöðéļ áçţîöñš ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Decision model actions‬`;
-    }
-    return `Decision model actions`;
-  }
   function settingsDecisionsAddKey(input2) {
     const vendor = input2.vendor;
     switch (currentLanguage()) {
@@ -227340,39 +227175,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your ${vendor} key`;
   }
-  function settingsDecisionsKeyRejected() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `رُفض المفتاح · يُستخدم أحد نماذجك`;
-      case "de":
-        return `Schlüssel abgelehnt · eines deiner eigenen Modelle wird verwendet`;
-      case "es":
-        return `clave rechazada · se usa uno de tus propios modelos`;
-      case "fr":
-        return `clé refusée · un de vos propres modèles est utilisé`;
-      case "ja":
-        return `キーが拒否されました · 自分のモデルの1つを使用中`;
-      case "ko":
-        return `키 거부됨 · 선장님의 모델 중 하나 사용 중`;
-      case "pl":
-        return `klucz odrzucony · używany jest jeden z twoich własnych modeli`;
-      case "pt-BR":
-        return `chave recusada · usando um dos seus próprios modelos`;
-      case "ru":
-        return `ключ отклонён · используется одна из ваших моделей`;
-      case "vi":
-        return `khóa bị từ chối · đang dùng một trong các mô hình của bạn`;
-      case "zh-Hans":
-        return `密钥被拒绝 · 正在使用你自己的一个模型`;
-      case "zh-Hant":
-        return `金鑰被拒 · 正在使用你自己的一個模型`;
-      case "en-XA":
-        return `[ķéý ŕéĵéçţéð · ûšîñĝ öñé öƒ ýöûŕ öŵñ ɱöðéļš ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮key rejected · using one of your own models‬`;
-    }
-    return `key rejected · using one of your own models`;
-  }
   function settingsDecisionsKeySaving() {
     switch (currentLanguage()) {
       case "ar":
@@ -228192,40 +227994,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} (${vendor}) answers Infinitary's decision questions through ${provider}, like your other models. Questions can include task details, your replies, nearby conversation and code. Turning it on asks it one test question with none of your words.`;
   }
-  function settingsDecisionsProviderUnavailable(input2) {
-    const provider = input2.provider;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${provider} غير متاح · يُستخدم أحد نماذجك`;
-      case "de":
-        return `${provider} nicht verfügbar · eines deiner eigenen Modelle wird verwendet`;
-      case "es":
-        return `${provider} no disponible · se usa uno de tus propios modelos`;
-      case "fr":
-        return `${provider} indisponible · un de vos propres modèles est utilisé`;
-      case "ja":
-        return `${provider} を利用できません · 自分のモデルの1つを使用中`;
-      case "ko":
-        return `${provider} 사용 불가 · 선장님의 모델 중 하나 사용 중`;
-      case "pl":
-        return `dostawca ${provider} niedostępny · używany jest jeden z twoich własnych modeli`;
-      case "pt-BR":
-        return `${provider} indisponível · usando um dos seus próprios modelos`;
-      case "ru":
-        return `провайдер ${provider} недоступен · используется одна из ваших моделей`;
-      case "vi":
-        return `${provider} không khả dụng · đang dùng một trong các mô hình của bạn`;
-      case "zh-Hans":
-        return `${provider} 不可用 · 正在使用你自己的一个模型`;
-      case "zh-Hant":
-        return `無法使用 ${provider} · 正在使用你自己的一個模型`;
-      case "en-XA":
-        return `[${provider} ûñáṽáîļáƀļé · ûšîñĝ öñé öƒ ýöûŕ öŵñ ɱöðéļš ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `${provider}‮ unavailable · using one of your own models‬`;
-    }
-    return `${provider} unavailable · using one of your own models`;
-  }
   function settingsDecisionsRemove(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -228579,40 +228347,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `One model answers quick questions, such as which level a task needs.`;
   }
-  function settingsDecisionsTurnOff(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف ${model}`;
-      case "de":
-        return `${model} ausschalten`;
-      case "es":
-        return `Desactivar ${model}`;
-      case "fr":
-        return `Désactiver ${model}`;
-      case "ja":
-        return `${model} をオフにする`;
-      case "ko":
-        return `${model} 끄기`;
-      case "pl":
-        return `Wyłącz model ${model}`;
-      case "pt-BR":
-        return `Desativar ${model}`;
-      case "ru":
-        return `Выключить ${model}`;
-      case "vi":
-        return `Tắt ${model}`;
-      case "zh-Hans":
-        return `关闭 ${model}`;
-      case "zh-Hant":
-        return `關閉 ${model}`;
-      case "en-XA":
-        return `[Ţûŕñ öƒƒ ${model} ~~~]`;
-      case "ar-XB":
-        return `‮Turn off ‬${model}`;
-    }
-    return `Turn off ${model}`;
-  }
   function settingsDecisionsTurnOnThrough(input2) {
     const model = input2.model;
     const provider = input2.provider;
@@ -228650,74 +228384,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Turn on ${model} through ${provider}`;
   }
-  function settingsDecisionsUseAuto() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام الاختيار التلقائي`;
-      case "de":
-        return `Automatisch`;
-      case "es":
-        return `Usar automático`;
-      case "fr":
-        return `Utiliser le mode automatique`;
-      case "ja":
-        return `自動を使う`;
-      case "ko":
-        return `자동 사용`;
-      case "pl":
-        return `Wybieraj automatycznie`;
-      case "pt-BR":
-        return `Usar automático`;
-      case "ru":
-        return `Выбирать автоматически`;
-      case "vi":
-        return `Dùng chế độ tự động`;
-      case "zh-Hans":
-        return `使用自动`;
-      case "zh-Hant":
-        return `使用自動`;
-      case "en-XA":
-        return `[Ûšé áûţö ~~~]`;
-      case "ar-XB":
-        return `‮Use auto‬`;
-    }
-    return `Use auto`;
-  }
-  function settingsDecisionsUseNative(input2) {
-    const model = input2.model;
-    const vendor = input2.vendor;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام ${model} (${vendor})`;
-      case "de":
-        return `${model} verwenden (${vendor})`;
-      case "es":
-        return `Usar ${model} (${vendor})`;
-      case "fr":
-        return `Utiliser ${model} (${vendor})`;
-      case "ja":
-        return `${model}（${vendor}）を使う`;
-      case "ko":
-        return `${model} 사용(${vendor})`;
-      case "pl":
-        return `Używaj modelu ${model} (${vendor})`;
-      case "pt-BR":
-        return `Usar ${model} (${vendor})`;
-      case "ru":
-        return `Использовать ${model} (${vendor})`;
-      case "vi":
-        return `Dùng ${model} (${vendor})`;
-      case "zh-Hans":
-        return `使用 ${model}（${vendor}）`;
-      case "zh-Hant":
-        return `使用 ${model}（${vendor}）`;
-      case "en-XA":
-        return `[Ûšé ${model} (${vendor}) ~~~]`;
-      case "ar-XB":
-        return `‮Use ‬${model}‮ (‬${vendor}‮)‬`;
-    }
-    return `Use ${model} (${vendor})`;
-  }
   function settingsDecisionsUseOperation(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -228753,40 +228419,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Ask ‬${model}‮ Infinitary's decision questions‬`;
     }
     return `Ask ${model} Infinitary's decision questions`;
-  }
-  function settingsDecisionsUseProvider(input2) {
-    const provider = input2.provider;
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام نموذج قرارات من ${provider}`;
-      case "de":
-        return `Ein Entscheidungsmodell von ${provider} verwenden`;
-      case "es":
-        return `Usar un modelo de decisiones de ${provider}`;
-      case "fr":
-        return `Utiliser un modèle de décision ${provider}`;
-      case "ja":
-        return `${provider} の判断用モデルを使う`;
-      case "ko":
-        return `${provider} 결정 모델 사용`;
-      case "pl":
-        return `Używaj modelu decyzji od dostawcy ${provider}`;
-      case "pt-BR":
-        return `Usar um modelo de decisão do ${provider}`;
-      case "ru":
-        return `Использовать модель решений от ${provider}`;
-      case "vi":
-        return `Dùng mô hình quyết định từ ${provider}`;
-      case "zh-Hans":
-        return `使用 ${provider} 决定模型`;
-      case "zh-Hant":
-        return `使用 ${provider} 決定模型`;
-      case "en-XA":
-        return `[Ûšé á ðéçîšîöñ ɱöðéļ ƒŕöɱ ${provider} ~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Use a decision model from ‬${provider}`;
-    }
-    return `Use a decision model from ${provider}`;
   }
   function settingsDecisionsUseReason(input2) {
     const model = input2.model;
@@ -228858,39 +228490,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The answers to Infinitary's questions‬`;
     }
     return `The answers to Infinitary's questions`;
-  }
-  function settingsDecisionsUseSpecific() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `استخدام نموذج محدد`;
-      case "de":
-        return `Ein bestimmtes Modell verwenden`;
-      case "es":
-        return `Usar un modelo específico`;
-      case "fr":
-        return `Utiliser un modèle précis`;
-      case "ja":
-        return `特定のモデルを使う`;
-      case "ko":
-        return `특정 모델 사용`;
-      case "pl":
-        return `Używaj konkretnego modelu`;
-      case "pt-BR":
-        return `Usar um modelo específico`;
-      case "ru":
-        return `Использовать определённую модель`;
-      case "vi":
-        return `Dùng một mô hình cụ thể`;
-      case "zh-Hans":
-        return `使用指定模型`;
-      case "zh-Hant":
-        return `使用指定模型`;
-      case "en-XA":
-        return `[Ûšé á šþéçîƒîç ɱöðéļ ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Use a specific model‬`;
-    }
-    return `Use a specific model`;
   }
   function settingsDecisionsUses() {
     switch (currentLanguage()) {
@@ -252340,39 +251939,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show in dock`;
   }
-  function settingsGeneralShowInDockDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الإيقاف يخفي أيقونة Dock مع بقاء النافذة.`;
-      case "de":
-        return `Aus blendet das Dock-Symbol aus, das Fenster bleibt.`;
-      case "es":
-        return `Desactivado oculta el icono del Dock y la ventana sigue abierta.`;
-      case "fr":
-        return `Désactivé, l’icône du Dock est masquée et la fenêtre reste.`;
-      case "ja":
-        return `オフにすると、ウインドウはそのままで Dock のアイコンが非表示になります。`;
-      case "ko":
-        return `끄면 창은 그대로 두고 Dock 아이콘만 숨겨요.`;
-      case "pl":
-        return `Po wyłączeniu ikona w Docku znika, a okno zostaje.`;
-      case "pt-BR":
-        return `Desligado oculta o ícone do Dock, e a janela continua.`;
-      case "ru":
-        return `Если выключено, значок в Dock скрыт, а окно остаётся.`;
-      case "vi":
-        return `Tắt để ẩn biểu tượng trên Dock trong khi cửa sổ vẫn mở.`;
-      case "zh-Hans":
-        return `关闭后会隐藏程序坞图标，窗口仍会保留。`;
-      case "zh-Hant":
-        return `關閉後會隱藏 Dock 圖像，視窗仍會保留。`;
-      case "en-XA":
-        return `[Öƒƒ ĥîðéš ţĥé ðöçķ îçöñ ŵĥîļé ţĥé ŵîñðöŵ šţáýš. ~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Off hides the dock icon while the window stays.‬`;
-    }
-    return `Off hides the dock icon while the window stays.`;
-  }
   function settingsGeneralStartAtLogin() {
     switch (currentLanguage()) {
       case "ar":
@@ -252407,39 +251973,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Start at login‬`;
     }
     return `Start at login`;
-  }
-  function settingsGeneralStartAtLoginDescription() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `تشغيل Infinitary عند تسجيل دخولك.`;
-      case "de":
-        return `Infinitary öffnen, wenn du dich anmeldest.`;
-      case "es":
-        return `Abre Infinitary cuando inicias sesión.`;
-      case "fr":
-        return `Lancer Infinitary quand vous vous connectez.`;
-      case "ja":
-        return `サインインしたときに Infinitary を起動します。`;
-      case "ko":
-        return `로그인하면 Infinitary를 실행해요.`;
-      case "pl":
-        return `Uruchamiaj Infinitary po zalogowaniu się na komputerze.`;
-      case "pt-BR":
-        return `Abre o Infinitary quando você faz login.`;
-      case "ru":
-        return `Запускать Infinitary при входе в систему.`;
-      case "vi":
-        return `Mở Infinitary khi bạn đăng nhập vào máy tính.`;
-      case "zh-Hans":
-        return `登录时启动 Infinitary。`;
-      case "zh-Hant":
-        return `登入時啟動 Infinitary。`;
-      case "en-XA":
-        return `[Ļáûñçĥ Îñƒîñîţáŕý ŵĥéñ ýöû šîĝñ îñ. ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Launch Infinitary when you sign in.‬`;
-    }
-    return `Launch Infinitary when you sign in.`;
   }
   function settingsGeneralTasksPurged(input2) {
     const count = formatNumber(input2.count);
@@ -258448,39 +257981,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Lets your own programs and AI agents on ${computer} read and act on your cards and tasks as you.`;
   }
-  function settingsIntegrationsCommandOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `فعّله لترى السطر الذي تشغّله.`;
-      case "de":
-        return `Schalte ihn ein, um die Zeile zu sehen, die du ausführst.`;
-      case "es":
-        return `Actívalo para ver la línea que hay que ejecutar.`;
-      case "fr":
-        return `Activez-la pour voir la ligne à exécuter.`;
-      case "ja":
-        return `オンにすると、実行する行が表示されます。`;
-      case "ko":
-        return `켜면 실행할 줄이 보여요.`;
-      case "pl":
-        return `Włącz, aby zobaczyć wiersz do uruchomienia.`;
-      case "pt-BR":
-        return `Ative para ver a linha a executar.`;
-      case "ru":
-        return `Включите её, чтобы увидеть строку для запуска.`;
-      case "vi":
-        return `Bật lên để xem dòng lệnh cần chạy.`;
-      case "zh-Hans":
-        return `开启后即可看到要运行的命令行。`;
-      case "zh-Hant":
-        return `開啟後即可看到要執行的指令列。`;
-      case "en-XA":
-        return `[Ţûŕñ îţ öñ ţö šéé ţĥé ļîñé ţö ŕûñ. ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Turn it on to see the line to run.‬`;
-    }
-    return `Turn it on to see the line to run.`;
-  }
   function settingsIntegrationsCommandOffKept() {
     switch (currentLanguage()) {
       case "ar":
@@ -260402,39 +259902,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Where your projects live`;
   }
-  function settingsIntegrationsQuiet() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا شيء متصل بعد.`;
-      case "de":
-        return `Noch nichts verbunden.`;
-      case "es":
-        return `Todavía no hay nada conectado.`;
-      case "fr":
-        return `Rien n’est encore connecté.`;
-      case "ja":
-        return `まだ何も接続されていません。`;
-      case "ko":
-        return `아직 연결된 것이 없어요.`;
-      case "pl":
-        return `Nic jeszcze nie jest połączone.`;
-      case "pt-BR":
-        return `Nada conectado ainda.`;
-      case "ru":
-        return `Пока ничего не подключено.`;
-      case "vi":
-        return `Chưa có kết nối nào.`;
-      case "zh-Hans":
-        return `还没有连接任何内容。`;
-      case "zh-Hant":
-        return `還沒有連線任何內容。`;
-      case "en-XA":
-        return `[Ñöţĥîñĝ çöññéçţéð ýéţ. ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Nothing connected yet.‬`;
-    }
-    return `Nothing connected yet.`;
-  }
   function settingsIntegrationsRowCollapsed(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -261390,39 +260857,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Add beside the others‬`;
     }
     return `Add beside the others`;
-  }
-  function settingsKeyboardAnywhere() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `في أي مكان`;
-      case "de":
-        return `Überall`;
-      case "es":
-        return `En cualquier lugar`;
-      case "fr":
-        return `Partout`;
-      case "ja":
-        return `どこでも`;
-      case "ko":
-        return `어디서나`;
-      case "pl":
-        return `Wszędzie`;
-      case "pt-BR":
-        return `Em qualquer lugar`;
-      case "ru":
-        return `Везде`;
-      case "vi":
-        return `Mọi nơi`;
-      case "zh-Hans":
-        return `任何地方`;
-      case "zh-Hant":
-        return `任何地方`;
-      case "en-XA":
-        return `[Åñýŵĥéŕé ~~~]`;
-      case "ar-XB":
-        return `‮Anywhere‬`;
-    }
-    return `Anywhere`;
   }
   function settingsKeyboardCallMute() {
     switch (currentLanguage()) {
@@ -263204,39 +262638,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮No other command uses it.‬`;
     }
     return `No other command uses it.`;
-  }
-  function settingsKeyboardHeading() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لوحة المفاتيح`;
-      case "de":
-        return `Tastatur`;
-      case "es":
-        return `Teclado`;
-      case "fr":
-        return `Clavier`;
-      case "ja":
-        return `キーボード`;
-      case "ko":
-        return `키보드`;
-      case "pl":
-        return `Klawiatura`;
-      case "pt-BR":
-        return `Teclado`;
-      case "ru":
-        return `Клавиатура`;
-      case "vi":
-        return `Bàn phím`;
-      case "zh-Hans":
-        return `键盘`;
-      case "zh-Hant":
-        return `鍵盤`;
-      case "en-XA":
-        return `[Ķéýƀöáŕð ~~~]`;
-      case "ar-XB":
-        return `‮Keyboard‬`;
-    }
-    return `Keyboard`;
   }
   function settingsKeyboardJobChangesInputSource(input2) {
     const key = input2.key;
@@ -266860,40 +266261,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Remove`;
   }
-  function settingsKeyboardRemoveLabel(input2) {
-    const command = input2.command;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إزالة مفاتيح ${command}`;
-      case "de":
-        return `Die Tasten von ${command} entfernen`;
-      case "es":
-        return `Quitar las teclas de ${command}`;
-      case "fr":
-        return `Retirer les raccourcis de ${command}`;
-      case "ja":
-        return `${command} のキーを削除`;
-      case "ko":
-        return `${command}의 키 제거`;
-      case "pl":
-        return `Usuń skróty polecenia ${command}`;
-      case "pt-BR":
-        return `Remover as teclas de ${command}`;
-      case "ru":
-        return `Удалить клавиши команды «${command}»`;
-      case "vi":
-        return `Gỡ các phím của ${command}`;
-      case "zh-Hans":
-        return `移除 ${command} 的按键`;
-      case "zh-Hant":
-        return `移除 ${command} 的按鍵`;
-      case "en-XA":
-        return `[Ŕéɱöṽé ţĥé ķéýš öƒ ${command} ~~~~~~~]`;
-      case "ar-XB":
-        return `‮Remove the keys of ‬${command}`;
-    }
-    return `Remove the keys of ${command}`;
-  }
   function settingsKeyboardReset() {
     switch (currentLanguage()) {
       case "ar":
@@ -266998,40 +266365,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Confirm reset‬`;
     }
     return `Confirm reset`;
-  }
-  function settingsKeyboardResetLabel(input2) {
-    const command = input2.command;
-    switch (currentLanguage()) {
-      case "ar":
-        return `إعادة ${command} إلى مفاتيحه الأصلية`;
-      case "de":
-        return `${command} auf seine eigenen Tasten zurücksetzen`;
-      case "es":
-        return `Restablecer las teclas propias de ${command}`;
-      case "fr":
-        return `Rétablir les raccourcis d’origine de ${command}`;
-      case "ja":
-        return `${command} を元のキーに戻す`;
-      case "ko":
-        return `${command}의 키를 원래 키로 재설정`;
-      case "pl":
-        return `Przywróć poleceniu ${command} jego własne skróty`;
-      case "pt-BR":
-        return `Redefinir ${command} para as próprias teclas`;
-      case "ru":
-        return `Вернуть команде «${command}» исходные клавиши`;
-      case "vi":
-        return `Đặt lại ${command} về phím mặc định`;
-      case "zh-Hans":
-        return `将 ${command} 恢复为它自己的按键`;
-      case "zh-Hant":
-        return `將 ${command} 恢復為它自己的按鍵`;
-      case "en-XA":
-        return `[Ŕéšéţ ${command} ţö îţš öŵñ ķéýš ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Reset ‬${command}‮ to its own keys‬`;
-    }
-    return `Reset ${command} to its own keys`;
   }
   function settingsKeyboardSave() {
     switch (currentLanguage()) {
@@ -267490,41 +266823,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${key}‮ types “‬${character}‮”, which no text field will take from this key once it is a shortcut.‬`;
     }
     return `${key} types “${character}”, which no text field will take from this key once it is a shortcut.`;
-  }
-  function settingsKeyboardWhereLabel(input2) {
-    const command = input2.command;
-    const key = input2.key;
-    switch (currentLanguage()) {
-      case "ar":
-        return `أين يعمل ${key} لـ ${command}`;
-      case "de":
-        return `Wo ${key} für ${command} wirkt`;
-      case "es":
-        return `Dónde funciona ${key} para ${command}`;
-      case "fr":
-        return `Où ${key} fonctionne pour ${command}`;
-      case "ja":
-        return `${command} の ${key} が使える場所`;
-      case "ko":
-        return `${command}의 ${key} 키가 작동하는 곳`;
-      case "pl":
-        return `Gdzie działa skrót ${key} polecenia ${command}`;
-      case "pt-BR":
-        return `Onde ${key} funciona para ${command}`;
-      case "ru":
-        return `Где работает ${key} для команды «${command}»`;
-      case "vi":
-        return `Nơi phím ${key} cho ${command} hoạt động`;
-      case "zh-Hans":
-        return `${command} 的 ${key} 在哪里生效`;
-      case "zh-Hant":
-        return `${command} 的 ${key} 在哪裡有效`;
-      case "en-XA":
-        return `[Ŵĥéŕé ${key} ƒöŕ ${command} ŵöŕķš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Where ‬${key}‮ for ‬${command}‮ works‬`;
-    }
-    return `Where ${key} for ${command} works`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -269751,39 +269049,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${moves} · ${price}`;
   }
-  function settingsLiveVoiceActions() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إجراءات الصوت المباشر`;
-      case "de":
-        return `Aktionen für die Live-Sprache`;
-      case "es":
-        return `Acciones de voz en vivo`;
-      case "fr":
-        return `Actions de la voix en direct`;
-      case "ja":
-        return `ライブ音声の操作`;
-      case "ko":
-        return `실시간 음성 동작`;
-      case "pl":
-        return `Działania głosu na żywo`;
-      case "pt-BR":
-        return `Ações da voz ao vivo`;
-      case "ru":
-        return `Действия живого голоса`;
-      case "vi":
-        return `Thao tác với giọng nói trực tiếp`;
-      case "zh-Hans":
-        return `实时语音操作`;
-      case "zh-Hant":
-        return `即時語音動作`;
-      case "en-XA":
-        return `[Ļîṽé ṽöîçé áçţîöñš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Live voice actions‬`;
-    }
-    return `Live voice actions`;
-  }
   function settingsLiveVoiceAddKey() {
     switch (currentLanguage()) {
       case "ar":
@@ -271343,39 +270608,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${model} · ${provider}`;
   }
-  function settingsLiveVoiceModels() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `نماذج الصوت المباشر`;
-      case "de":
-        return `Live-Sprachmodelle`;
-      case "es":
-        return `Modelos de voz en vivo`;
-      case "fr":
-        return `Modèles de voix en direct`;
-      case "ja":
-        return `ライブ音声モデル`;
-      case "ko":
-        return `실시간 음성 모델`;
-      case "pl":
-        return `Modele głosu na żywo`;
-      case "pt-BR":
-        return `Modelos de voz ao vivo`;
-      case "ru":
-        return `Модели живого голоса`;
-      case "vi":
-        return `Mô hình giọng nói trực tiếp`;
-      case "zh-Hans":
-        return `实时语音模型`;
-      case "zh-Hant":
-        return `即時語音模型`;
-      case "en-XA":
-        return `[Ļîṽé ṽöîçé ɱöðéļš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Live voice models‬`;
-    }
-    return `Live voice models`;
-  }
   function settingsLiveVoiceMovesAnswers() {
     switch (currentLanguage()) {
       case "ar":
@@ -271657,72 +270889,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Needs an OpenRouter sign-in‬`;
     }
     return `Needs an OpenRouter sign-in`;
-  }
-  function settingsLiveVoiceNoModels() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا يوجد نموذج صوت مباشر بعد · سجّل الدخول إلى اشتراك Grok أو أضف مفتاح Gemini أو اربط OpenAI أو Amazon Bedrock أو OpenRouter`;
-      case "de":
-        return `Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an, füge einen Gemini-Schlüssel hinzu oder verbinde OpenAI, Amazon Bedrock oder OpenRouter`;
-      case "es":
-        return `Aún no hay modelo de voz en vivo · inicia sesión en una suscripción de Grok, agrega una clave de Gemini o conecta OpenAI, Amazon Bedrock u OpenRouter`;
-      case "fr":
-        return `Aucun modèle de voix en direct pour l’instant · connectez un abonnement Grok, ajoutez une clé Gemini, ou connectez OpenAI, Amazon Bedrock ou OpenRouter`;
-      case "ja":
-        return `ライブ音声モデルはまだありません · Grok サブスクリプションにサインインするか、Gemini キーを追加するか、OpenAI、Amazon Bedrock、OpenRouter のいずれかを接続してください`;
-      case "ko":
-        return `아직 실시간 음성 모델이 없어요 · Grok 구독에 로그인하거나, Gemini 키를 추가하거나, OpenAI, Amazon Bedrock, OpenRouter 중 하나를 연결하세요`;
-      case "pl":
-        return `Nie ma jeszcze modelu głosu na żywo · zaloguj się do subskrypcji Grok, dodaj klucz Gemini albo połącz OpenAI, Amazon Bedrock lub OpenRouter`;
-      case "pt-BR":
-        return `Nenhum modelo de voz ao vivo ainda · faça login em uma assinatura do Grok, adicione uma chave do Gemini ou conecte OpenAI, Amazon Bedrock ou OpenRouter`;
-      case "ru":
-        return `Модели живого голоса пока нет · войдите в подписку Grok, добавьте ключ Gemini или подключите OpenAI, Amazon Bedrock или OpenRouter`;
-      case "vi":
-        return `Chưa có mô hình giọng nói trực tiếp · đăng nhập gói đăng ký Grok, thêm khóa Gemini, hoặc kết nối OpenAI, Amazon Bedrock hay OpenRouter`;
-      case "zh-Hans":
-        return `还没有实时语音模型 · 登录 Grok 订阅、添加 Gemini 密钥，或连接 OpenAI、Amazon Bedrock 或 OpenRouter`;
-      case "zh-Hant":
-        return `還沒有即時語音模型 · 登入 Grok 訂閱方案、新增 Gemini 金鑰，或連接 OpenAI、Amazon Bedrock 或 OpenRouter`;
-      case "en-XA":
-        return `[Ñö ļîṽé ṽöîçé ɱöðéļ ýéţ · šîĝñ îñ ţö á Ĝŕöķ šûƀšçŕîþţîöñ, áðð á Ĝéɱîñî ķéý, öŕ çöññéçţ ÖþéñÅÎ, Åɱážöñ Ɓéðŕöçķ öŕ ÖþéñŔöûţéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter‬`;
-    }
-    return `No live voice model yet · sign in to a Grok subscription, add a Gemini key, or connect OpenAI, Amazon Bedrock or OpenRouter`;
-  }
-  function settingsLiveVoiceOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المكالمات متوقفة · اختر نموذج صوت مباشر`;
-      case "de":
-        return `Anrufe aus · wähl ein Live-Sprachmodell`;
-      case "es":
-        return `Llamadas desactivadas · elige un modelo de voz en vivo`;
-      case "fr":
-        return `Appels désactivés · choisissez un modèle de voix en direct`;
-      case "ja":
-        return `通話オフ · ライブ音声モデルを選んでください`;
-      case "ko":
-        return `통화 꺼짐 · 실시간 음성 모델을 고르세요`;
-      case "pl":
-        return `Połączenia wyłączone · wybierz model głosu na żywo`;
-      case "pt-BR":
-        return `Ligações desativadas · escolha um modelo de voz ao vivo`;
-      case "ru":
-        return `Звонки выключены · выберите модель живого голоса`;
-      case "vi":
-        return `Đã tắt cuộc gọi · chọn một mô hình giọng nói trực tiếp`;
-      case "zh-Hans":
-        return `通话已关闭 · 选择一个实时语音模型`;
-      case "zh-Hant":
-        return `通話已關閉 · 選擇一個即時語音模型`;
-      case "en-XA":
-        return `[Çáļļš öƒƒ · þîçķ á ļîṽé ṽöîçé ɱöðéļ ~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Calls off · pick a live voice model‬`;
-    }
-    return `Calls off · pick a live voice model`;
   }
   function settingsLiveVoicePaceFaster() {
     switch (currentLanguage()) {
@@ -273487,40 +272653,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The voice your first mate talks in on a call`;
   }
-  function settingsLiveVoiceTalkThrough(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `التحدث عبر ${model}`;
-      case "de":
-        return `Über ${model} sprechen`;
-      case "es":
-        return `Hablar mediante ${model}`;
-      case "fr":
-        return `Parler via ${model}`;
-      case "ja":
-        return `${model} で話す`;
-      case "ko":
-        return `${model}(으)로 대화하기`;
-      case "pl":
-        return `Mów przez model ${model}`;
-      case "pt-BR":
-        return `Falar pelo ${model}`;
-      case "ru":
-        return `Говорить через модель ${model}`;
-      case "vi":
-        return `Nói chuyện qua ${model}`;
-      case "zh-Hans":
-        return `通过 ${model} 通话`;
-      case "zh-Hant":
-        return `透過 ${model} 通話`;
-      case "en-XA":
-        return `[Ţáļķ ţĥŕöûĝĥ ${model} ~~~~~]`;
-      case "ar-XB":
-        return `‮Talk through ‬${model}`;
-    }
-    return `Talk through ${model}`;
-  }
   function settingsLiveVoiceThrough(input2) {
     const model = input2.model;
     const provider = input2.provider;
@@ -273557,39 +272689,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${model}‮ through ‬${provider}`;
     }
     return `${model} through ${provider}`;
-  }
-  function settingsLiveVoiceTurnOff() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `إيقاف المكالمات`;
-      case "de":
-        return `Anrufe ausschalten`;
-      case "es":
-        return `Desactivar las llamadas`;
-      case "fr":
-        return `Désactiver les appels`;
-      case "ja":
-        return `通話をオフにする`;
-      case "ko":
-        return `통화 끄기`;
-      case "pl":
-        return `Wyłącz połączenia`;
-      case "pt-BR":
-        return `Desativar as ligações`;
-      case "ru":
-        return `Выключить звонки`;
-      case "vi":
-        return `Tắt cuộc gọi`;
-      case "zh-Hans":
-        return `关闭通话`;
-      case "zh-Hant":
-        return `關閉通話`;
-      case "en-XA":
-        return `[Ţûŕñ çáļļš öƒƒ ~~~~~]`;
-      case "ar-XB":
-        return `‮Turn calls off‬`;
-    }
-    return `Turn calls off`;
   }
   function settingsLiveVoiceTurnOn() {
     switch (currentLanguage()) {
@@ -276585,106 +275684,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${count} pinned ✱`;
   }
-  function settingsModelsSummaryDecisions(input2) {
-    const model = input2.model;
-    switch (currentLanguage()) {
-      case "ar":
-        return `القرارات: ${model}`;
-      case "de":
-        return `Entscheidungen ${model}`;
-      case "es":
-        return `decisiones: ${model}`;
-      case "fr":
-        return `décisions : ${model}`;
-      case "ja":
-        return `判断：${model}`;
-      case "ko":
-        return `결정: ${model}`;
-      case "pl":
-        return `decyzje: ${model}`;
-      case "pt-BR":
-        return `decisões: ${model}`;
-      case "ru":
-        return `решения: ${model}`;
-      case "vi":
-        return `quyết định: ${model}`;
-      case "zh-Hans":
-        return `决定：${model}`;
-      case "zh-Hant":
-        return `決定：${model}`;
-      case "en-XA":
-        return `[ðéçîšîöñš ${model} ~~~~]`;
-      case "ar-XB":
-        return `‮decisions ‬${model}`;
-    }
-    return `decisions ${model}`;
-  }
-  function settingsModelsSummaryDecisionsAuto() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `القرارات: تلقائي`;
-      case "de":
-        return `Entscheidungen automatisch`;
-      case "es":
-        return `decisiones: automático`;
-      case "fr":
-        return `décisions : automatique`;
-      case "ja":
-        return `判断：自動`;
-      case "ko":
-        return `결정: 자동`;
-      case "pl":
-        return `decyzje: auto`;
-      case "pt-BR":
-        return `decisões: automático`;
-      case "ru":
-        return `решения: авто`;
-      case "vi":
-        return `quyết định: tự động`;
-      case "zh-Hans":
-        return `决定：自动`;
-      case "zh-Hant":
-        return `決定：自動`;
-      case "en-XA":
-        return `[ðéçîšîöñš áûţö ~~~~~]`;
-      case "ar-XB":
-        return `‮decisions auto‬`;
-    }
-    return `decisions auto`;
-  }
-  function settingsModelsSummaryDecisionsUnanswered() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `القرارات: بلا إجابة`;
-      case "de":
-        return `Entscheidungen unbeantwortet`;
-      case "es":
-        return `decisiones sin responder`;
-      case "fr":
-        return `décisions sans réponse`;
-      case "ja":
-        return `判断：応答なし`;
-      case "ko":
-        return `결정: 답 없음`;
-      case "pl":
-        return `decyzje: bez odpowiedzi`;
-      case "pt-BR":
-        return `decisões sem resposta`;
-      case "ru":
-        return `решения: без ответа`;
-      case "vi":
-        return `quyết định: chưa trả lời`;
-      case "zh-Hans":
-        return `决定：无人作答`;
-      case "zh-Hant":
-        return `決定：無人回覆`;
-      case "en-XA":
-        return `[ðéçîšîöñš ûñáñšŵéŕéð ~~~~~~~]`;
-      case "ar-XB":
-        return `‮decisions unanswered‬`;
-    }
-    return `decisions unanswered`;
-  }
   function settingsModelsSummaryNew(input2) {
     const count = input2.count;
     switch (currentLanguage()) {
@@ -277076,39 +276075,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Collapsed‬`;
     }
     return `Collapsed`;
-  }
-  function settingsPanelsHeading() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `اللوحات`;
-      case "de":
-        return `Panels`;
-      case "es":
-        return `Paneles`;
-      case "fr":
-        return `Panneaux`;
-      case "ja":
-        return `パネル`;
-      case "ko":
-        return `패널`;
-      case "pl":
-        return `Panele`;
-      case "pt-BR":
-        return `Painéis`;
-      case "ru":
-        return `Панели`;
-      case "vi":
-        return `Bảng`;
-      case "zh-Hans":
-        return `面板`;
-      case "zh-Hant":
-        return `面板`;
-      case "en-XA":
-        return `[Þáñéļš ~~]`;
-      case "ar-XB":
-        return `‮Panels‬`;
-    }
-    return `Panels`;
   }
   function settingsPanelsHidden() {
     switch (currentLanguage()) {
@@ -284584,39 +283550,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Off. Your crew’s usage goes to no reporting connection added in Settings.`;
   }
-  function settingsPrivateSitesEmpty() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `لا شيء مدرج. حين يحتاج فرد من الطاقم إلى موقع، يسألك نائب القبطان أولًا.`;
-      case "de":
-        return `Keine eingetragen. Wenn ein Crewmitglied eine braucht, fragt dein erster Offizier dich zuerst.`;
-      case "es":
-        return `No hay ninguno. Cuando un tripulante necesite uno, tu primer oficial te preguntará primero.`;
-      case "fr":
-        return `Aucun pour l’instant. Quand un équipier en a besoin d’un, votre second vous demande d’abord.`;
-      case "ja":
-        return `まだ登録はありません。乗組員が必要とするときは、一等航海士が先にあなたに尋ねます。`;
-      case "ko":
-        return `아직 없어요. 선원에게 필요하면 일등항해사가 먼저 물어봐요.`;
-      case "pl":
-        return `Brak pozycji. Gdy członek załogi będzie potrzebować takiej strony, twój pierwszy oficer najpierw cię zapyta.`;
-      case "pt-BR":
-        return `Nenhum listado. Quando um tripulante precisar de um, seu imediato pergunta a você primeiro.`;
-      case "ru":
-        return `Список пуст. Когда члену экипажа понадобится такой сайт, ваш старпом сначала спросит вас.`;
-      case "vi":
-        return `Chưa có trang nào trong danh sách. Khi một thủy thủ cần truy cập, thuyền phó sẽ hỏi bạn trước.`;
-      case "zh-Hans":
-        return `还没有列出任何网站。船员需要某个网站时，你的大副会先问你。`;
-      case "zh-Hant":
-        return `還沒有列出任何網站。船員需要某個網站時，你的大副會先問你。`;
-      case "en-XA":
-        return `[Ñöñé ļîšţéð. Ŵĥéñ á çŕéŵɱáţé ñééðš öñé, ýöûŕ ƒîŕšţ ɱáţé ášķš ýöû ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮None listed. When a crewmate needs one, your first mate asks you first.‬`;
-    }
-    return `None listed. When a crewmate needs one, your first mate asks you first.`;
-  }
   function settingsPrivateSitesEverywhere() {
     switch (currentLanguage()) {
       case "ar":
@@ -290551,39 +289484,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Where the project lives`;
   }
-  function settingsProjectsProjectLabel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `المشروع`;
-      case "de":
-        return `Projekt`;
-      case "es":
-        return `Proyecto`;
-      case "fr":
-        return `Projet`;
-      case "ja":
-        return `プロジェクト`;
-      case "ko":
-        return `프로젝트`;
-      case "pl":
-        return `Projekt`;
-      case "pt-BR":
-        return `Projeto`;
-      case "ru":
-        return `Проект`;
-      case "vi":
-        return `Dự án`;
-      case "zh-Hans":
-        return `项目`;
-      case "zh-Hant":
-        return `專案`;
-      case "en-XA":
-        return `[Þŕöĵéçţ ~~~]`;
-      case "ar-XB":
-        return `‮Project‬`;
-    }
-    return `Project`;
-  }
   function settingsProjectsRemoveCancel() {
     switch (currentLanguage()) {
       case "ar":
@@ -295690,39 +294590,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Batched pull requests‬`;
     }
     return `Batched pull requests`;
-  }
-  function settingsRunbookBatchesPanel() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الدفعات`;
-      case "de":
-        return `Bündel`;
-      case "es":
-        return `Lotes`;
-      case "fr":
-        return `Lots`;
-      case "ja":
-        return `一括プルリクエスト`;
-      case "ko":
-        return `일괄 끌어오기 요청`;
-      case "pl":
-        return `Pakiety`;
-      case "pt-BR":
-        return `Lotes`;
-      case "ru":
-        return `Пакеты`;
-      case "vi":
-        return `Lô gộp`;
-      case "zh-Hans":
-        return `批量拉取请求`;
-      case "zh-Hant":
-        return `批次`;
-      case "en-XA":
-        return `[Ɓáţçĥéš ~~~]`;
-      case "ar-XB":
-        return `‮Batches‬`;
-    }
-    return `Batches`;
   }
   function settingsRunbookBringSecretsDescription() {
     switch (currentLanguage()) {
@@ -319263,40 +318130,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Daily usage`;
   }
-  function settingsUsageDailyPartial(input2) {
-    const unit = input2.unit;
-    switch (currentLanguage()) {
-      case "ar":
-        return `${unit} · اليوم غير مكتمل`;
-      case "de":
-        return `${unit} · Heute ist unvollständig`;
-      case "es":
-        return `${unit} · Hoy está incompleto`;
-      case "fr":
-        return `${unit} · Aujourd’hui est incomplet`;
-      case "ja":
-        return `${unit} · 今日はまだ途中です`;
-      case "ko":
-        return `${unit} · 오늘은 아직 진행 중`;
-      case "pl":
-        return `${unit} · Dzisiejszy dzień jest niepełny`;
-      case "pt-BR":
-        return `${unit} · Hoje está incompleto`;
-      case "ru":
-        return `${unit} · Сегодняшний день неполный`;
-      case "vi":
-        return `${unit} · Hôm nay chưa hết ngày`;
-      case "zh-Hans":
-        return `${unit} · 今天尚未结束`;
-      case "zh-Hant":
-        return `${unit} · 今天尚未結束`;
-      case "en-XA":
-        return `[${unit} · Ţöðáý îš þáŕţîáļ ~~~~~~~]`;
-      case "ar-XB":
-        return `${unit}‮ · Today is partial‬`;
-    }
-    return `${unit} · Today is partial`;
-  }
   function settingsUsageDailyValues() {
     switch (currentLanguage()) {
       case "ar":
@@ -320103,39 +318936,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Reviews‬`;
     }
     return `Reviews`;
-  }
-  function settingsUsageLead() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `نائب القبطان وطاقمك، عبر كل المشاريع.`;
-      case "de":
-        return `Dein erster Offizier und deine Crew, über alle Projekte hinweg.`;
-      case "es":
-        return `Tu primer oficial y tu tripulación, en todos los proyectos.`;
-      case "fr":
-        return `Votre second et votre équipage, sur tous vos projets.`;
-      case "ja":
-        return `一等航海士と乗組員の、すべてのプロジェクトにわたる使用量です。`;
-      case "ko":
-        return `모든 프로젝트에 걸친 일등항해사와 선원들의 사용량이에요.`;
-      case "pl":
-        return `Twój pierwszy oficer i twoja załoga, we wszystkich projektach.`;
-      case "pt-BR":
-        return `Seu imediato e sua tripulação, em todos os projetos.`;
-      case "ru":
-        return `Ваш старпом и ваш экипаж во всех проектах.`;
-      case "vi":
-        return `Thuyền phó và thủy thủ đoàn của bạn, trên mọi dự án.`;
-      case "zh-Hans":
-        return `你的大副和船员们，涵盖所有项目。`;
-      case "zh-Hant":
-        return `你的大副和船員，涵蓋所有專案。`;
-      case "en-XA":
-        return `[Ýöûŕ ƒîŕšţ ɱáţé áñð ýöûŕ çŕéŵ, áçŕöšš éṽéŕý þŕöĵéçţ. ~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Your first mate and your crew, across every project.‬`;
-    }
-    return `Your first mate and your crew, across every project.`;
   }
   function settingsUsageLocalDate() {
     switch (currentLanguage()) {
@@ -379607,9 +378407,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     devicesAbilityCardControlOffTitle,
     devicesAbilityCardControlOn,
     devicesAbilityCardControlOnTitle,
-    devicesAbilityCardOffThere,
     devicesAbilityCardOnlyYou,
-    devicesAbilityCardOpen,
     devicesAbilityCardTurnOn,
     devicesAbilityCardWorkOff,
     devicesAbilityCardWorkOffTitle,
@@ -382964,7 +381762,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewNotGrouped,
     settingsAppearanceFastPathPresses,
     settingsAppearanceFastPathPressesDescription,
-    settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
     settingsAppearanceNewOpensCards,
@@ -382983,7 +381780,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceTheme,
     settingsAppearanceThemeAll,
     settingsAppearanceThemeDark,
-    settingsAppearanceThemeDescription,
     settingsAppearanceThemeFewer,
     settingsAppearanceThemeLight,
     settingsAppearanceThemeOwnDescribe,
@@ -383473,7 +382269,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseTagsDoes,
     settingsDecisionUseTagsName,
     settingsDecisionUseTagsReads,
-    settingsDecisionsActions,
     settingsDecisionsAddKey,
     settingsDecisionsAnswerActionAllow,
     settingsDecisionsAnswerActionData,
@@ -383547,7 +382342,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsKeyLabel,
     settingsDecisionsKeyNotKept,
     settingsDecisionsKeyPlaceholder,
-    settingsDecisionsKeyRejected,
     settingsDecisionsKeySaving,
     settingsDecisionsKeysFrom,
     settingsDecisionsLastAnswer,
@@ -383568,7 +382362,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsProviderCostAllowance,
     settingsDecisionsProviderModels,
     settingsDecisionsProviderShared,
-    settingsDecisionsProviderUnavailable,
     settingsDecisionsRemove,
     settingsDecisionsReplaceKey,
     settingsDecisionsSpecificName,
@@ -383579,15 +382372,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsStateLocked,
     settingsDecisionsStateReady,
     settingsDecisionsSubtitle,
-    settingsDecisionsTurnOff,
     settingsDecisionsTurnOnThrough,
-    settingsDecisionsUseAuto,
-    settingsDecisionsUseNative,
     settingsDecisionsUseOperation,
-    settingsDecisionsUseProvider,
     settingsDecisionsUseReason,
     settingsDecisionsUseResult,
-    settingsDecisionsUseSpecific,
     settingsDecisionsUses,
     settingsDecisionsUsesAllow,
     settingsDecisionsUsesAllowTitle,
@@ -384207,9 +382995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralResetUnreached,
     settingsGeneralResetting,
     settingsGeneralShowInDock,
-    settingsGeneralShowInDockDescription,
     settingsGeneralStartAtLogin,
-    settingsGeneralStartAtLoginDescription,
     settingsGeneralTasksPurged,
     settingsGeneralWebView,
     settingsGeneralWebViewBeside,
@@ -384366,7 +383152,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsCommandCrew,
     settingsIntegrationsCommandCrewNote,
     settingsIntegrationsCommandIntro,
-    settingsIntegrationsCommandOff,
     settingsIntegrationsCommandOffKept,
     settingsIntegrationsCommandReach,
     settingsIntegrationsCommandTitle,
@@ -384413,7 +383198,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsIntegrationsPlaceRemoveLabel,
     settingsIntegrationsPlacesLead,
     settingsIntegrationsPlacesTitle,
-    settingsIntegrationsQuiet,
     settingsIntegrationsRowCollapsed,
     settingsIntegrationsRowExpanded,
     settingsIntegrationsRuleAsker,
@@ -384441,7 +383225,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeepHomeSay,
     settingsKeepHomeWaits,
     settingsKeyboardAddBeside,
-    settingsKeyboardAnywhere,
     settingsKeyboardCallMute,
     settingsKeyboardCallMuteChangeLabel,
     settingsKeyboardCallMuteDescription,
@@ -384499,7 +383282,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
     settingsKeyboardFree,
-    settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
     settingsKeyboardJobCharacterBack,
     settingsKeyboardJobCharacterForward,
@@ -384602,11 +383384,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardReminders,
     settingsKeyboardRemindersDescription,
     settingsKeyboardRemove,
-    settingsKeyboardRemoveLabel,
     settingsKeyboardReset,
     settingsKeyboardResetAll,
     settingsKeyboardResetAllConfirm,
-    settingsKeyboardResetLabel,
     settingsKeyboardSave,
     settingsKeyboardSaveFailed,
     settingsKeyboardSaving,
@@ -384620,7 +383400,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningClose,
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
-    settingsKeyboardWhereLabel,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -384684,7 +383463,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLevelsUsedAt,
     settingsLevelsUsedNone,
     settingsLiveVoiceAbout,
-    settingsLiveVoiceActions,
     settingsLiveVoiceAddKey,
     settingsLiveVoiceCallsOff,
     settingsLiveVoiceCallsOffNote,
@@ -384729,7 +383507,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceKeyTitle,
     settingsLiveVoiceKeysFrom,
     settingsLiveVoiceLine,
-    settingsLiveVoiceModels,
     settingsLiveVoiceMovesAnswers,
     settingsLiveVoiceMovesFull,
     settingsLiveVoiceMovesTalks,
@@ -384738,8 +383515,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceNeedGrok,
     settingsLiveVoiceNeedOpenai,
     settingsLiveVoiceNeedOpenrouter,
-    settingsLiveVoiceNoModels,
-    settingsLiveVoiceOff,
     settingsLiveVoicePaceFaster,
     settingsLiveVoicePaceSlower,
     settingsLiveVoicePaceStandard,
@@ -384790,9 +383565,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceStyleVoice,
     settingsLiveVoiceStyleWait,
     settingsLiveVoiceSubtitle,
-    settingsLiveVoiceTalkThrough,
     settingsLiveVoiceThrough,
-    settingsLiveVoiceTurnOff,
     settingsLiveVoiceTurnOn,
     settingsLiveVoiceTurnOnTitle,
     settingsLiveVoiceUnavailable,
@@ -384883,9 +383656,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsModelsSaving,
     settingsModelsStartingLevelsSummary,
     settingsModelsSummaryAlwaysUse,
-    settingsModelsSummaryDecisions,
-    settingsModelsSummaryDecisionsAuto,
-    settingsModelsSummaryDecisionsUnanswered,
     settingsModelsSummaryNew,
     settingsModelsSummaryNotInUse,
     settingsOffPanelFromProject,
@@ -384897,7 +383667,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPanelsAppOnlyHides,
     settingsPanelsBottom,
     settingsPanelsCollapsed,
-    settingsPanelsHeading,
     settingsPanelsHidden,
     settingsPanelsIntro,
     settingsPanelsKeysMove,
@@ -385096,7 +383865,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPolicyUpdateChannelStable,
     settingsPolicyUsageConnection,
     settingsPolicyUsageConnectionOff,
-    settingsPrivateSitesEmpty,
     settingsPrivateSitesEverywhere,
     settingsPrivateSitesLead,
     settingsPrivateSitesOpen,
@@ -385246,7 +384014,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsProjectsOrigin,
     settingsProjectsOriginDescription,
     settingsProjectsOriginLabel,
-    settingsProjectsProjectLabel,
     settingsProjectsRemoveCancel,
     settingsProjectsRemoveCheckFailed,
     settingsProjectsRemoveConfirm,
@@ -385377,7 +384144,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsRunbookArchitectureName,
     settingsRunbookBatchesDescription,
     settingsRunbookBatchesName,
-    settingsRunbookBatchesPanel,
     settingsRunbookBringSecretsDescription,
     settingsRunbookBringSecretsName,
     settingsRunbookCareDescription,
@@ -386030,7 +384796,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageDailyChartTokens,
     settingsUsageDailyChartUsd,
     settingsUsageDailyHeading,
-    settingsUsageDailyPartial,
     settingsUsageDailyValues,
     settingsUsageDayValue,
     settingsUsageEmptyLead,
@@ -386054,7 +384819,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsUsageKindResearch,
     settingsUsageKindRetrieval,
     settingsUsageKindReview,
-    settingsUsageLead,
     settingsUsageLocalDate,
     settingsUsageMilestoneFinished,
     settingsUsageMilestoneFinishedOne,
@@ -389482,9 +388246,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "devicesAbilityCardControlOffTitle": ["device"],
     "devicesAbilityCardControlOn": [],
     "devicesAbilityCardControlOnTitle": ["device"],
-    "devicesAbilityCardOffThere": [],
     "devicesAbilityCardOnlyYou": [],
-    "devicesAbilityCardOpen": [],
     "devicesAbilityCardTurnOn": [],
     "devicesAbilityCardWorkOff": [],
     "devicesAbilityCardWorkOffTitle": ["device"],
@@ -392839,7 +391601,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewNotGrouped": [],
     "settingsAppearanceFastPathPresses": [],
     "settingsAppearanceFastPathPressesDescription": [],
-    "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
     "settingsAppearanceNewOpensCards": [],
@@ -392858,7 +391619,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceTheme": [],
     "settingsAppearanceThemeAll": ["count"],
     "settingsAppearanceThemeDark": [],
-    "settingsAppearanceThemeDescription": [],
     "settingsAppearanceThemeFewer": [],
     "settingsAppearanceThemeLight": [],
     "settingsAppearanceThemeOwnDescribe": [],
@@ -393348,7 +392108,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseTagsDoes": [],
     "settingsDecisionUseTagsName": [],
     "settingsDecisionUseTagsReads": [],
-    "settingsDecisionsActions": [],
     "settingsDecisionsAddKey": ["vendor"],
     "settingsDecisionsAnswerActionAllow": [],
     "settingsDecisionsAnswerActionData": [],
@@ -393422,7 +392181,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsKeyLabel": ["model"],
     "settingsDecisionsKeyNotKept": [],
     "settingsDecisionsKeyPlaceholder": ["vendor"],
-    "settingsDecisionsKeyRejected": [],
     "settingsDecisionsKeySaving": [],
     "settingsDecisionsKeysFrom": ["url"],
     "settingsDecisionsLastAnswer": ["tokens", "value"],
@@ -393443,7 +392201,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsProviderCostAllowance": ["model", "price", "provider"],
     "settingsDecisionsProviderModels": ["provider"],
     "settingsDecisionsProviderShared": ["model", "provider", "vendor"],
-    "settingsDecisionsProviderUnavailable": ["provider"],
     "settingsDecisionsRemove": ["model"],
     "settingsDecisionsReplaceKey": ["model"],
     "settingsDecisionsSpecificName": [],
@@ -393454,15 +392211,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsStateLocked": [],
     "settingsDecisionsStateReady": [],
     "settingsDecisionsSubtitle": [],
-    "settingsDecisionsTurnOff": ["model"],
     "settingsDecisionsTurnOnThrough": ["model", "provider"],
-    "settingsDecisionsUseAuto": [],
-    "settingsDecisionsUseNative": ["model", "vendor"],
     "settingsDecisionsUseOperation": ["model"],
-    "settingsDecisionsUseProvider": ["provider"],
     "settingsDecisionsUseReason": ["model"],
     "settingsDecisionsUseResult": [],
-    "settingsDecisionsUseSpecific": [],
     "settingsDecisionsUses": [],
     "settingsDecisionsUsesAllow": [],
     "settingsDecisionsUsesAllowTitle": ["model", "use"],
@@ -394082,9 +392834,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralResetUnreached": ["home"],
     "settingsGeneralResetting": [],
     "settingsGeneralShowInDock": [],
-    "settingsGeneralShowInDockDescription": [],
     "settingsGeneralStartAtLogin": [],
-    "settingsGeneralStartAtLoginDescription": [],
     "settingsGeneralTasksPurged": ["count"],
     "settingsGeneralWebView": [],
     "settingsGeneralWebViewBeside": [],
@@ -394241,7 +392991,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsCommandCrew": [],
     "settingsIntegrationsCommandCrewNote": [],
     "settingsIntegrationsCommandIntro": ["computer"],
-    "settingsIntegrationsCommandOff": [],
     "settingsIntegrationsCommandOffKept": [],
     "settingsIntegrationsCommandReach": [],
     "settingsIntegrationsCommandTitle": [],
@@ -394288,7 +393037,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsIntegrationsPlaceRemoveLabel": ["place"],
     "settingsIntegrationsPlacesLead": [],
     "settingsIntegrationsPlacesTitle": [],
-    "settingsIntegrationsQuiet": [],
     "settingsIntegrationsRowCollapsed": ["name"],
     "settingsIntegrationsRowExpanded": ["name"],
     "settingsIntegrationsRuleAsker": ["asker"],
@@ -394316,7 +393064,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeepHomeSay": ["other"],
     "settingsKeepHomeWaits": [],
     "settingsKeyboardAddBeside": [],
-    "settingsKeyboardAnywhere": [],
     "settingsKeyboardCallMute": [],
     "settingsKeyboardCallMuteChangeLabel": [],
     "settingsKeyboardCallMuteDescription": ["key"],
@@ -394374,7 +393121,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
     "settingsKeyboardFree": [],
-    "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
     "settingsKeyboardJobCharacterBack": ["key"],
     "settingsKeyboardJobCharacterForward": ["key"],
@@ -394477,11 +393223,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardReminders": [],
     "settingsKeyboardRemindersDescription": [],
     "settingsKeyboardRemove": [],
-    "settingsKeyboardRemoveLabel": ["command"],
     "settingsKeyboardReset": [],
     "settingsKeyboardResetAll": [],
     "settingsKeyboardResetAllConfirm": [],
-    "settingsKeyboardResetLabel": ["command"],
     "settingsKeyboardSave": [],
     "settingsKeyboardSaveFailed": [],
     "settingsKeyboardSaving": [],
@@ -394495,7 +393239,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningClose": [],
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
-    "settingsKeyboardWhereLabel": ["command", "key"],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],
@@ -394559,7 +393302,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLevelsUsedAt": ["levels"],
     "settingsLevelsUsedNone": [],
     "settingsLiveVoiceAbout": ["moves", "price"],
-    "settingsLiveVoiceActions": [],
     "settingsLiveVoiceAddKey": [],
     "settingsLiveVoiceCallsOff": [],
     "settingsLiveVoiceCallsOffNote": [],
@@ -394604,7 +393346,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceKeyTitle": [],
     "settingsLiveVoiceKeysFrom": ["url"],
     "settingsLiveVoiceLine": ["model", "provider"],
-    "settingsLiveVoiceModels": [],
     "settingsLiveVoiceMovesAnswers": [],
     "settingsLiveVoiceMovesFull": [],
     "settingsLiveVoiceMovesTalks": [],
@@ -394613,8 +393354,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceNeedGrok": [],
     "settingsLiveVoiceNeedOpenai": ["address"],
     "settingsLiveVoiceNeedOpenrouter": [],
-    "settingsLiveVoiceNoModels": [],
-    "settingsLiveVoiceOff": [],
     "settingsLiveVoicePaceFaster": [],
     "settingsLiveVoicePaceSlower": [],
     "settingsLiveVoicePaceStandard": [],
@@ -394665,9 +393404,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceStyleVoice": [],
     "settingsLiveVoiceStyleWait": [],
     "settingsLiveVoiceSubtitle": [],
-    "settingsLiveVoiceTalkThrough": ["model"],
     "settingsLiveVoiceThrough": ["model", "provider"],
-    "settingsLiveVoiceTurnOff": [],
     "settingsLiveVoiceTurnOn": [],
     "settingsLiveVoiceTurnOnTitle": ["model"],
     "settingsLiveVoiceUnavailable": ["model"],
@@ -394758,9 +393495,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsModelsSaving": [],
     "settingsModelsStartingLevelsSummary": [],
     "settingsModelsSummaryAlwaysUse": ["count"],
-    "settingsModelsSummaryDecisions": ["model"],
-    "settingsModelsSummaryDecisionsAuto": [],
-    "settingsModelsSummaryDecisionsUnanswered": [],
     "settingsModelsSummaryNew": ["count"],
     "settingsModelsSummaryNotInUse": ["count"],
     "settingsOffPanelFromProject": ["project"],
@@ -394772,7 +393506,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPanelsAppOnlyHides": [],
     "settingsPanelsBottom": [],
     "settingsPanelsCollapsed": [],
-    "settingsPanelsHeading": [],
     "settingsPanelsHidden": [],
     "settingsPanelsIntro": [],
     "settingsPanelsKeysMove": [],
@@ -394971,7 +393704,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPolicyUpdateChannelStable": [],
     "settingsPolicyUsageConnection": [],
     "settingsPolicyUsageConnectionOff": [],
-    "settingsPrivateSitesEmpty": [],
     "settingsPrivateSitesEverywhere": [],
     "settingsPrivateSitesLead": [],
     "settingsPrivateSitesOpen": [],
@@ -395121,7 +393853,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsProjectsOrigin": [],
     "settingsProjectsOriginDescription": ["place"],
     "settingsProjectsOriginLabel": [],
-    "settingsProjectsProjectLabel": [],
     "settingsProjectsRemoveCancel": [],
     "settingsProjectsRemoveCheckFailed": [],
     "settingsProjectsRemoveConfirm": [],
@@ -395252,7 +393983,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsRunbookArchitectureName": [],
     "settingsRunbookBatchesDescription": [],
     "settingsRunbookBatchesName": [],
-    "settingsRunbookBatchesPanel": [],
     "settingsRunbookBringSecretsDescription": [],
     "settingsRunbookBringSecretsName": [],
     "settingsRunbookCareDescription": [],
@@ -395905,7 +394635,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageDailyChartTokens": [],
     "settingsUsageDailyChartUsd": [],
     "settingsUsageDailyHeading": [],
-    "settingsUsageDailyPartial": ["unit"],
     "settingsUsageDailyValues": [],
     "settingsUsageDayValue": ["date", "value"],
     "settingsUsageEmptyLead": [],
@@ -395929,7 +394658,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsUsageKindResearch": [],
     "settingsUsageKindRetrieval": [],
     "settingsUsageKindReview": [],
-    "settingsUsageLead": [],
     "settingsUsageLocalDate": [],
     "settingsUsageMilestoneFinished": ["count"],
     "settingsUsageMilestoneFinishedOne": [],

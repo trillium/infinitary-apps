@@ -2407,9 +2407,7 @@
     <string name="devicesAbilityCardControlOffTitle">Soll %1$s deinen ersten Offizier nicht mehr steuern?</string>
     <string name="devicesAbilityCardControlOn">Dort geöffnetes Infinitary zeigt deinen ersten Offizier und seine Karten wieder, ohne neuen Link.</string>
     <string name="devicesAbilityCardControlOnTitle">Darf %1$s deinen ersten Offizier steuern?</string>
-    <string name="devicesAbilityCardOffThere">Öffne seine Zeile unter Einstellungen → Geräte, um es auszuschalten. Nur dein Klick dort ändert es.</string>
     <string name="devicesAbilityCardOnlyYou">Nur dein Klick schaltet es ein.</string>
-    <string name="devicesAbilityCardOpen">Geräte öffnen</string>
     <string name="devicesAbilityCardTurnOn">Einschalten</string>
     <string name="devicesAbilityCardWorkOff">Aufgaben, die schon dort laufen, enden dort. Keine neue Aufgabe startet dort.</string>
     <string name="devicesAbilityCardWorkOffTitle">%1$s keine Arbeit mehr geben?</string>
@@ -4765,7 +4763,6 @@
     <string name="phoneCardWebNoDataFile">Diese Karte nennt keine solche Datendatei.</string>
     <string name="phoneCardWebNotReady">Diese Karte ist nicht bereit. Deine Wahl wurde nicht gesendet.</string>
     <string name="phoneCardWebStopped">Diese Karte reagiert nicht mehr.</string>
-    <string name="phoneCardWebTooLarge">Die Karte ist zu groß.</string>
     <string name="phoneCardsAddPhotos">Fotos hinzufügen</string>
     <string name="phoneCardsAnswerRequiredFirst">Beantworte zuerst jede Pflichtfrage.</string>
     <string name="phoneCardsApprovalAsks">Jedes „Erlauben“ hier fragt nach %1$s.</string>
@@ -4804,17 +4801,14 @@
     <string name="phoneCardsTaskKeyHint">Öffnet ihr Protokoll</string>
     <string name="phoneCharacterFirstMate">Dein erster Offizier</string>
     <string name="phoneChecksAfterDuration">%2$s nach %1$s</string>
-    <string name="phoneChecksAllowedToFail">Fehlschlag erlaubt</string>
     <string name="phoneChecksCancelled">abgebrochen</string>
     <plurals name="phoneChecksCounted">
         <item quantity="one">%1$s %2$s</item>
         <item quantity="other">%1$s %2$s</item>
     </plurals>
-    <string name="phoneChecksError">Fehler</string>
     <string name="phoneChecksFailed">fehlgeschlagen</string>
     <string name="phoneChecksForDuration">%2$s seit %1$s</string>
     <string name="phoneChecksInDuration">%2$s in %1$s</string>
-    <string name="phoneChecksNeutral">neutral</string>
     <string name="phoneChecksPassed">erfolgreich</string>
     <string name="phoneChecksRunning">laufend</string>
     <string name="phoneChecksSkipped">übersprungen</string>
@@ -5522,21 +5516,14 @@
     <string name="phoneTaskFactsBlockedByAnother">Von einer anderen Aufgabe blockiert</string>
     <string name="phoneTaskFactsChangeBranch">Branch</string>
     <string name="phoneTaskFactsChangePull">Pull Request</string>
-    <string name="phoneTaskFactsCheckDidNotStart">nicht gestartet</string>
-    <string name="phoneTaskFactsCheckNeedsDecision">braucht eine Entscheidung</string>
-    <string name="phoneTaskFactsCheckOutOfDate">veraltet</string>
-    <string name="phoneTaskFactsCheckTimedOut">Zeit überschritten</string>
     <string name="phoneTaskFactsChecksAgo">vor %1$s</string>
     <string name="phoneTaskFactsChecksIncomplete">unvollständig gelesen</string>
     <string name="phoneTaskFactsChecksJustNow">gerade eben</string>
     <string name="phoneTaskFactsChecksMergedOutside">außerhalb der App zusammengeführt</string>
     <string name="phoneTaskFactsChecksNoPull">noch kein Pull Request</string>
-    <string name="phoneTaskFactsChecksNone">keine Überprüfungen</string>
-    <string name="phoneTaskFactsChecksNoneReported">keine gemeldet</string>
     <string name="phoneTaskFactsChecksNotRead">noch nicht gelesen</string>
     <string name="phoneTaskFactsChecksOtherVersion">für diese Version nicht gelesen</string>
     <string name="phoneTaskFactsChecksUnreadable">nicht alle Überprüfungen lesbar</string>
-    <string name="phoneTaskFactsChecksUnreadableWhy">nicht alle Überprüfungen lesbar: %1$s</string>
     <string name="phoneTaskFactsClosedAnswered">Beantwortet</string>
     <string name="phoneTaskFactsClosedFailed">Fehlgeschlagen</string>
     <string name="phoneTaskFactsCouldNotStart">Konnte nicht starten</string>
@@ -7513,7 +7500,6 @@
     <string name="settingsAppearanceCrewNotGrouped">Crew-Animation nicht gruppiert</string>
     <string name="settingsAppearanceFastPathPresses">Fast path buttons</string>
     <string name="settingsAppearanceFastPathPressesDescription">Show Fast path on a task\'s record, its Tasks row and its board tile. It starts the task\'s waiting heavy runs first in each computer\'s line.</string>
-    <string name="settingsAppearanceHeading">Erscheinungsbild</string>
     <string name="settingsAppearanceKeepMaximized">Karten maximiert lassen</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Nachdem du eine Karte maximiert hast, bleibt jede Karte maximiert, bis du eine wiederherstellst.</string>
     <string name="settingsAppearanceNewOpensCards">Neue Karten über die Anzahl neuer Karten öffnen</string>
@@ -7535,7 +7521,6 @@
         <item quantity="other">Alle %1$s Designs zeigen</item>
     </plurals>
     <string name="settingsAppearanceThemeDark">Dunkel</string>
-    <string name="settingsAppearanceThemeDescription">Dunkel, Hell oder ein Design unter dem Namen seiner Macher. Jede Farbe im Fenster folgt.</string>
     <string name="settingsAppearanceThemeFewer">Weniger Designs zeigen</string>
     <string name="settingsAppearanceThemeLight">Hell</string>
     <string name="settingsAppearanceThemeOwnDescribe">Eigenes beschreiben</string>
@@ -8046,7 +8031,6 @@
     <string name="settingsDecisionUseTagsDoes">Fügt die passenden Tags des Projekts hinzu</string>
     <string name="settingsDecisionUseTagsName">Aufgaben automatisch taggen</string>
     <string name="settingsDecisionUseTagsReads">Jede neue Aufgabe in einem Projekt mit Tags wird mit diesen Tags abgeglichen und bekommt die passenden. Gelesen werden Titel, Ziel und deine Worte zur Aufgabe, ihr Projekt und die Aufgabe, zu der sie gehört.</string>
-    <string name="settingsDecisionsActions">Aktionen für das Entscheidungsmodell</string>
     <string name="settingsDecisionsAddKey">%1$s-Schlüssel hinzufügen</string>
     <string name="settingsDecisionsAnswerActionAllow">erlaubt</string>
     <string name="settingsDecisionsAnswerActionData">gestoppt: sendet Daten</string>
@@ -8123,7 +8107,6 @@
     <string name="settingsDecisionsKeyLabel">Schlüssel für %1$s</string>
     <string name="settingsDecisionsKeyNotKept">Geheimnisse konnte den Schlüssel gerade nicht aufbewahren. Öffne Einstellungen → Geheimnisse und füge den Schlüssel dann erneut hinzu.</string>
     <string name="settingsDecisionsKeyPlaceholder">Dein %1$s-Schlüssel</string>
-    <string name="settingsDecisionsKeyRejected">Schlüssel abgelehnt · eines deiner eigenen Modelle wird verwendet</string>
     <string name="settingsDecisionsKeySaving">Schlüssel wird aufbewahrt…</string>
     <string name="settingsDecisionsKeysFrom">Schlüssel bekommst du unter %1$s</string>
     <string name="settingsDecisionsLastAnswer">letzte Antwort %2$s · %1$s Tokens</string>
@@ -8147,7 +8130,6 @@
     <string name="settingsDecisionsProviderCostAllowance">Jeder Aufruf zählt zum Listenpreis gegen dein %3$s-Kontingent, $%2$s pro Million Eingabe-Tokens; die Ausgabe ist kostenlos. Wenn %1$s nicht antworten kann, antworten stattdessen deine eigenen Modelle.</string>
     <string name="settingsDecisionsProviderModels">Entscheidungsmodelle von %1$s</string>
     <string name="settingsDecisionsProviderShared">%1$s (%3$s) beantwortet die Entscheidungsfragen von Infinitary über %2$s, wie deine anderen Modelle. Fragen können Aufgabendetails, deine Antworten, das Gespräch drumherum und Code enthalten. Beim Einschalten bekommt es eine Testfrage, die keines deiner Worte enthält.</string>
-    <string name="settingsDecisionsProviderUnavailable">%1$s nicht verfügbar · eines deiner eigenen Modelle wird verwendet</string>
     <string name="settingsDecisionsRemove">%1$s entfernen</string>
     <string name="settingsDecisionsReplaceKey">Schlüssel für %1$s ersetzen</string>
     <string name="settingsDecisionsSpecificName">Ein bestimmtes Modell</string>
@@ -8158,15 +8140,10 @@
     <string name="settingsDecisionsStateLocked">nicht verbunden</string>
     <string name="settingsDecisionsStateReady">bereit</string>
     <string name="settingsDecisionsSubtitle">Ein Modell beantwortet schnelle Fragen, etwa welche Stufe eine Aufgabe braucht.</string>
-    <string name="settingsDecisionsTurnOff">%1$s ausschalten</string>
     <string name="settingsDecisionsTurnOnThrough">%1$s über %2$s einschalten</string>
-    <string name="settingsDecisionsUseAuto">Automatisch</string>
-    <string name="settingsDecisionsUseNative">%1$s verwenden (%2$s)</string>
     <string name="settingsDecisionsUseOperation">%1$s die Entscheidungsfragen von Infinitary stellen</string>
-    <string name="settingsDecisionsUseProvider">Ein Entscheidungsmodell von %1$s verwenden</string>
     <string name="settingsDecisionsUseReason">Infinitary stellt %1$s mit deinem Schlüssel eine Entscheidungsfrage, wie du es in Einstellungen → Intelligenz eingeschaltet hast.</string>
     <string name="settingsDecisionsUseResult">Die Antworten auf die Fragen von Infinitary</string>
-    <string name="settingsDecisionsUseSpecific">Ein bestimmtes Modell verwenden</string>
     <string name="settingsDecisionsUses">Verwendungen</string>
     <string name="settingsDecisionsUsesAllow">Erlauben</string>
     <string name="settingsDecisionsUsesAllowTitle">„%2$s“ mit %1$s erlauben</string>
@@ -8834,9 +8811,7 @@
     <string name="settingsGeneralResetUnreached">%1$s hat nicht geantwortet, also wurde nichts zurückgesetzt. Versuche es erneut, sobald er erreichbar ist.</string>
     <string name="settingsGeneralResetting">Wird zurückgesetzt …</string>
     <string name="settingsGeneralShowInDock">Im Dock anzeigen</string>
-    <string name="settingsGeneralShowInDockDescription">Aus blendet das Dock-Symbol aus, das Fenster bleibt.</string>
     <string name="settingsGeneralStartAtLogin">Bei Anmeldung starten</string>
-    <string name="settingsGeneralStartAtLoginDescription">Infinitary öffnen, wenn du dich anmeldest.</string>
     <plurals name="settingsGeneralTasksPurged">
         <item quantity="one">%1$s Aufgabe endgültig gelöscht.</item>
         <item quantity="other">%1$s Aufgaben endgültig gelöscht.</item>
@@ -9014,7 +8989,6 @@
     <string name="settingsIntegrationsCommandCrew">Die Crew ihn ausführen lassen</string>
     <string name="settingsIntegrationsCommandCrewNote">Programme, die ein Crewmitglied startet, etwa ein Installationsschritt, können damit dann lesen, beobachten und Notizen hinterlassen. Sie drücken nie eine Karte, antworten nie und sprechen nie in deinem Namen mit deinem ersten Offizier.</string>
     <string name="settingsIntegrationsCommandIntro">Lässt deine eigenen Programme und KI-Agenten auf %1$s in deinem Namen deine Karten und Aufgaben lesen und bearbeiten.</string>
-    <string name="settingsIntegrationsCommandOff">Schalte ihn ein, um die Zeile zu sehen, die du ausführst.</string>
     <string name="settingsIntegrationsCommandOffKept">Aus. Die gespeicherten Notizen bleiben, und der Befehl antwortet mit einem Fehler, bis du ihn einschaltest.</string>
     <string name="settingsIntegrationsCommandReach">Ein Crewmitglied bekommt ihn nie, und eine Notiz ist eine Information, nie eine Anweisung.</string>
     <string name="settingsIntegrationsCommandTitle">Infinitary-Befehl</string>
@@ -9070,7 +9044,6 @@
     <string name="settingsIntegrationsPlaceRemoveLabel">„Hier immer erlauben“ für %1$s entfernen</string>
     <string name="settingsIntegrationsPlacesLead">Jeder Computer klont und pusht mit seiner eigenen Anmeldung. Seine neuen Commits tragen den Namen und die E-Mail, die hier stehen.</string>
     <string name="settingsIntegrationsPlacesTitle">Wo deine Projekte liegen</string>
-    <string name="settingsIntegrationsQuiet">Noch nichts verbunden.</string>
     <string name="settingsIntegrationsRowCollapsed">%1$s, eingeklappt</string>
     <string name="settingsIntegrationsRowExpanded">%1$s, ausgeklappt</string>
     <string name="settingsIntegrationsRuleAsker">%1$s fragt</string>
@@ -9098,7 +9071,6 @@
     <string name="settingsKeepHomeSay">%1$s sagt ebenfalls, dass er deinen ersten Offizier ausführt, mit der Nummer von diesem.</string>
     <string name="settingsKeepHomeWaits">Zusammenführungen, Pushes und die Nutzung von Geheimnissen warten, bis du einen behältst. Der, den du nicht behältst, führt deinen ersten Offizier nicht mehr aus und behält eine Kopie des anderen.</string>
     <string name="settingsKeyboardAddBeside">Neben den anderen hinzufügen</string>
-    <string name="settingsKeyboardAnywhere">Überall</string>
     <string name="settingsKeyboardCallMute">Anruf aus jeder App stumm schalten</string>
     <string name="settingsKeyboardCallMuteChangeLabel">Taste ändern, die einen Anruf aus jeder App stumm schaltet</string>
     <string name="settingsKeyboardCallMuteDescription">Drück während eines Anrufs %1$s in jeder App, auch in einem Spiel im Vollbild, um dein Mikrofon stumm oder wieder laut zu schalten. Das geht, solange Karten über anderen Apps an sind.</string>
@@ -9156,7 +9128,6 @@
     <string name="settingsKeyboardCursorlessSize">Hutgröße</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.</string>
     <string name="settingsKeyboardFree">Kein anderer Befehl nutzt sie.</string>
-    <string name="settingsKeyboardHeading">Tastatur</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s wechselt die Eingabequelle</string>
     <string name="settingsKeyboardJobCharacterBack">%1$s geht ein Zeichen zurück</string>
     <string name="settingsKeyboardJobCharacterForward">%1$s geht ein Zeichen vor</string>
@@ -9262,11 +9233,9 @@
     <string name="settingsKeyboardReminders">Nach einem Klick die Taste der Aktion zeigen</string>
     <string name="settingsKeyboardRemindersDescription">Nach einem Mausklick nennt der untere Fensterrand die Taste, die dasselbe tut. Für eine Aktion endet das, sobald du ihre Taste drückst.</string>
     <string name="settingsKeyboardRemove">Entfernen</string>
-    <string name="settingsKeyboardRemoveLabel">Die Tasten von %1$s entfernen</string>
     <string name="settingsKeyboardReset">Zurücksetzen</string>
     <string name="settingsKeyboardResetAll">Alle Tasten zurücksetzen</string>
     <string name="settingsKeyboardResetAllConfirm">Zurücksetzen bestätigen</string>
-    <string name="settingsKeyboardResetLabel">%1$s auf seine eigenen Tasten zurücksetzen</string>
     <string name="settingsKeyboardSave">Speichern</string>
     <string name="settingsKeyboardSaveFailed">Diese Tasten konnten nicht gespeichert werden.</string>
     <string name="settingsKeyboardSaving">Wird gespeichert ...</string>
@@ -9280,7 +9249,6 @@
     <string name="settingsKeyboardWarningClose">Ein Druck auf diese Taste kann eine Karte beantworten oder schließen. Das kann auch beim Tippen in einer Karte passieren, wenn Infinitary ihr Textfeld nicht erkennt.</string>
     <string name="settingsKeyboardWarningOption">%1$s tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s tippt „%1$s“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.</string>
-    <string name="settingsKeyboardWhereLabel">Wo %2$s für %1$s wirkt</string>
     <string name="settingsLanguage">Sprache</string>
     <string name="settingsLanguageDefault">%1$s (Standard)</string>
     <string name="settingsLanguageDescription">Die Wörter, die Infinitary anzeigt, und die Sprache, in der dein erster Offizier und deine Crew dir schreiben.</string>
@@ -9344,7 +9312,6 @@
     <string name="settingsLevelsUsedAt">Übernimmt %1$s.</string>
     <string name="settingsLevelsUsedNone">Nicht in Gebrauch. Es wird nie von selbst gewählt.</string>
     <string name="settingsLiveVoiceAbout">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceActions">Aktionen für die Live-Sprache</string>
     <string name="settingsLiveVoiceAddKey">Gemini-Schlüssel hinzufügen</string>
     <string name="settingsLiveVoiceCallsOff">Anrufe aus</string>
     <string name="settingsLiveVoiceCallsOffNote">Anrufen geht erst, wenn du eine Stimme wählst</string>
@@ -9389,7 +9356,6 @@
     <string name="settingsLiveVoiceKeyTitle">Gemini-Schlüssel für Live-Sprache hinzufügen</string>
     <string name="settingsLiveVoiceKeysFrom">Schlüssel bekommst du unter %1$s</string>
     <string name="settingsLiveVoiceLine">%1$s · %2$s</string>
-    <string name="settingsLiveVoiceModels">Live-Sprachmodelle</string>
     <string name="settingsLiveVoiceMovesAnswers">Geht durch Karten und beantwortet sie; Schaltflächen, die auf deinen Klick warten, brauchen weiter einen Klick</string>
     <string name="settingsLiveVoiceMovesFull">Geht durch Karten, beantwortet sie und bestätigt per Stimme Schaltflächen, die auf deinen Klick warten</string>
     <string name="settingsLiveVoiceMovesTalks">Spricht nur; die Schritte macht dein erster Offizier</string>
@@ -9398,8 +9364,6 @@
     <string name="settingsLiveVoiceNeedGrok">Braucht eine Anmeldung mit einem Grok-Abo</string>
     <string name="settingsLiveVoiceNeedOpenai">Braucht einen OpenAI-API-Schlüssel, gespeichert als Verbindung zu %1$s</string>
     <string name="settingsLiveVoiceNeedOpenrouter">Braucht eine OpenRouter-Anmeldung</string>
-    <string name="settingsLiveVoiceNoModels">Noch kein Live-Sprachmodell · melde dich bei einem Grok-Abo an, füge einen Gemini-Schlüssel hinzu oder verbinde OpenAI, Amazon Bedrock oder OpenRouter</string>
-    <string name="settingsLiveVoiceOff">Anrufe aus · wähl ein Live-Sprachmodell</string>
     <string name="settingsLiveVoicePaceFaster">Schneller</string>
     <string name="settingsLiveVoicePaceSlower">Langsamer</string>
     <string name="settingsLiveVoicePaceStandard">Standard</string>
@@ -9450,9 +9414,7 @@
     <string name="settingsLiveVoiceStyleVoice">Stimme</string>
     <string name="settingsLiveVoiceStyleWait">Warten vor der Antwort</string>
     <string name="settingsLiveVoiceSubtitle">Die Stimme, mit der dein erster Offizier bei einem Anruf spricht</string>
-    <string name="settingsLiveVoiceTalkThrough">Über %1$s sprechen</string>
     <string name="settingsLiveVoiceThrough">%1$s über %2$s</string>
-    <string name="settingsLiveVoiceTurnOff">Anrufe ausschalten</string>
     <string name="settingsLiveVoiceTurnOn">Einschalten</string>
     <string name="settingsLiveVoiceTurnOnTitle">Über %1$s sprechen</string>
     <string name="settingsLiveVoiceUnavailable">%1$s · nicht verfügbar. Wähl eine andere Stimme.</string>
@@ -9543,9 +9505,6 @@
     <string name="settingsModelsSaving">Wird gespeichert…</string>
     <string name="settingsModelsStartingLevelsSummary">keine Stufen gewählt – die Anfangsstufen werden verwendet</string>
     <string name="settingsModelsSummaryAlwaysUse">%1$s angeheftet ✱</string>
-    <string name="settingsModelsSummaryDecisions">Entscheidungen %1$s</string>
-    <string name="settingsModelsSummaryDecisionsAuto">Entscheidungen automatisch</string>
-    <string name="settingsModelsSummaryDecisionsUnanswered">Entscheidungen unbeantwortet</string>
     <string name="settingsModelsSummaryNew">%1$s neu</string>
     <string name="settingsModelsSummaryNotInUse">%1$s nicht in Gebrauch</string>
     <string name="settingsOffPanelFromProject">Aus %1$s</string>
@@ -9557,7 +9516,6 @@
     <string name="settingsPanelsAppOnlyHides">Die eigenen Panels der App lassen sich nur ausblenden</string>
     <string name="settingsPanelsBottom">Unten</string>
     <string name="settingsPanelsCollapsed">Eingeklappt</string>
-    <string name="settingsPanelsHeading">Panels</string>
     <string name="settingsPanelsHidden">Ausgeblendet</string>
     <string name="settingsPanelsIntro">Wo jedes Panel auf deinen Leisten sitzt, der Reihe nach.</string>
     <string name="settingsPanelsKeysMove">verschieben ·</string>
@@ -9771,7 +9729,6 @@
     <string name="settingsPolicyUpdateChannelStable">Dieser Computer aktualisiert nur auf stabile Versionen und wartet auf die nächste, statt zu einer älteren Version zurückzukehren.</string>
     <string name="settingsPolicyUsageConnection">Nutzungsberichte</string>
     <string name="settingsPolicyUsageConnectionOff">Aus. Die Nutzung deiner Crew geht an keine Berichtsverbindung, die in den Einstellungen hinzugefügt wurde.</string>
-    <string name="settingsPrivateSitesEmpty">Keine eingetragen. Wenn ein Crewmitglied eine braucht, fragt dein erster Offizier dich zuerst.</string>
     <string name="settingsPrivateSitesEverywhere">Die Liste gilt auf all deinen Computern.</string>
     <string name="settingsPrivateSitesLead">Websites im Netz deines Büros, deines Zuhauses oder deines VPN, die Aufgabenbrowser öffnen dürfen.</string>
     <string name="settingsPrivateSitesOpen">Website</string>
@@ -9942,7 +9899,6 @@
     <string name="settingsProjectsOrigin">Wo es liegt</string>
     <string name="settingsProjectsOriginDescription">Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer für %1$s.</string>
     <string name="settingsProjectsOriginLabel">Wo das Projekt liegt</string>
-    <string name="settingsProjectsProjectLabel">Projekt</string>
     <string name="settingsProjectsRemoveCancel">Abbrechen</string>
     <string name="settingsProjectsRemoveCheckFailed">Dieses Projekt konnte nicht geprüft werden. Bitte versuch es erneut.</string>
     <string name="settingsProjectsRemoveConfirm">Entfernen</string>
@@ -10091,7 +10047,6 @@
     <string name="settingsRunbookArchitectureName">Erweiterte Architektur</string>
     <string name="settingsRunbookBatchesDescription">Merge deine freigegebenen Änderungen zusammen als einen gebündelten Pull Request, damit ihre Prüfungen einmal laufen. Schalte es ein, um es für ein Projekt zu wählen.</string>
     <string name="settingsRunbookBatchesName">Gebündelte Pull Requests</string>
-    <string name="settingsRunbookBatchesPanel">Bündel</string>
     <string name="settingsRunbookBringSecretsDescription">Wie ein Crewmitglied Geheimnisse aus einem anderen Werkzeug, etwa Automic Vault, einer .env-Datei oder dem macOS-Schlüsselbund, in Geheimnisse übernimmt, ohne dass ein Agent einen Wert sieht. Wird nur während einer Übernahme gelesen.</string>
     <string name="settingsRunbookBringSecretsName">Geheimnisse übernehmen</string>
     <string name="settingsRunbookCareDescription">Was jede Sorgfaltsstufe von einer Änderung verlangt: Schnell, Standard und Sorgfältig.</string>
@@ -10780,7 +10735,6 @@
     <string name="settingsUsageDailyChartTokens">Tägliche Token-Summen für den gewählten Zeitraum</string>
     <string name="settingsUsageDailyChartUsd">Tägliche geschätzte Dollar-Summen für den gewählten Zeitraum</string>
     <string name="settingsUsageDailyHeading">Tägliche Nutzung</string>
-    <string name="settingsUsageDailyPartial">%1$s · Heute ist unvollständig</string>
     <string name="settingsUsageDailyValues">Tageswerte</string>
     <string name="settingsUsageDayValue">%1$s: %2$s</string>
     <string name="settingsUsageEmptyLead">Die Nutzung erscheint, sobald dein erster Offizier oder ein Crewmitglied eine Modellantwort abschließt.</string>
@@ -10804,7 +10758,6 @@
     <string name="settingsUsageKindResearch">Recherche</string>
     <string name="settingsUsageKindRetrieval">Nachschlagen und Erklärungen</string>
     <string name="settingsUsageKindReview">Reviews</string>
-    <string name="settingsUsageLead">Dein erster Offizier und deine Crew, über alle Projekte hinweg.</string>
     <string name="settingsUsageLocalDate">Lokales Datum</string>
     <string name="settingsUsageMilestoneFinished">%1$s Aufgaben erledigt</string>
     <string name="settingsUsageMilestoneFinishedOne">1 Aufgabe erledigt</string>

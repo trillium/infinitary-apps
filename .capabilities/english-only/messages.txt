@@ -304,6 +304,7 @@ panelChangeCrewFinishesDeclared
 panelChangeCrewSimpleOnly
 panelChangeCursorlessCardCursor
 panelChangeCursorlessEngine
+panelChangeEarlyReset
 panelChangeFastPathPresses
 panelChangeHats
 panelChangeHatsLineHeight
@@ -540,6 +541,8 @@ settingsDevicesTokenProvider
 settingsDevicesTokenTitle
 settingsDevicesTokenUnavailable
 settingsDevicesTokenUpdate
+settingsEarlyResetDescription
+settingsEarlyResetTitle
 settingsForgeCommitIdentitySummary
 settingsGeneralWebView
 settingsGeneralWebViewBeside

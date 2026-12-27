@@ -4448,6 +4448,7 @@
     <string name="panelChangeDeviceRename">إعادة تسمية جهاز</string>
     <string name="panelChangeDeviceTryAgain">إعادة محاولة حاسوب</string>
     <string name="panelChangeDictation">الإملاء</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">حساب نائب القبطان</string>
     <string name="panelChangeFirstmateModel">نموذج نائب القبطان</string>
@@ -7903,6 +7904,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">لا يمكن أن يبدأ عمله بعد: لم تنتهِ إزالة سابقة على %1$s.</string>
     <string name="settingsDevicesWorkStarting">عمله على %1$s يبدأ الآن.</string>
     <string name="settingsDevicesWorksOnce">يعمل مرة واحدة · متبقٍّ %1$s</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">نواب القبطان لديك</string>
     <string name="settingsFirstMatesListedAsWork">يُدرج %1$s هذا الكمبيوتر كجهاز يشغّل العمل، لكن لا عمل يعمل هنا</string>
     <string name="settingsFirstMatesRunsWork">يأخذ هذا الحاسوب العمل له</string>

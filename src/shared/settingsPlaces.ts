@@ -354,6 +354,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
+  { section: "subscriptions", item: "early-reset", title: m.settingsEarlyResetTitle },
   { section: "general", item: "web-view", title: m.settingsGeneralWebView },
   { section: "general", item: "web-view-reach", title: m.settingsGeneralWebViewReach },
   { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },

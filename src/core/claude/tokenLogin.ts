@@ -1,5 +1,6 @@
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import type { AccountView } from "@shared/accounts";
 import { setupTokenDigest } from "./claudeSetupToken";
 
 /**
@@ -119,6 +120,17 @@ export function sameLogin(left: KnownLogin, right: KnownLogin): boolean | undefi
   }
   if (left.email && right.email) return left.email.toLowerCase() === right.email.toLowerCase();
   return undefined;
+}
+
+/**
+ * The ids an account row carries of its login: both or none, since an
+ * account's id alone cannot tell the plans of its two organizations apart.
+ */
+export function loginIdsOf(
+  login: { [id in "account" | "organization"]?: string | undefined } | undefined,
+): Pick<AccountView, "loginIds"> {
+  if (!login?.account || !login.organization) return {};
+  return { loginIds: { account: login.account, organization: login.organization } };
 }
 
 /** Whether a name that holds an email is not the email its token's login is known to be. */

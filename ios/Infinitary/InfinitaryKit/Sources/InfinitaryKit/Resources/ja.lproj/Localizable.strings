@@ -3417,6 +3417,7 @@
 "panelChangeDeviceRename" = "デバイスの名前を変更";
 "panelChangeDeviceTryAgain" = "コンピュータを再試行";
 "panelChangeDictation" = "音声入力";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "一等航海士のアカウント";
 "panelChangeFirstmateModel" = "一等航海士のモデル";
@@ -6084,6 +6085,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "まだ作業を開始できません。%1$@ で以前の削除が完了していません。";
 "settingsDevicesWorkStarting" = "%1$@ の作業を開始しています。";
 "settingsDevicesWorksOnce" = "1回だけ有効 · 残り %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "一等航海士";
 "settingsFirstMatesListedAsWork" = "%1$@ はこのコンピュータを作業を実行するものとして記載していますが、ここでは何も実行されません";
 "settingsFirstMatesRunsWork" = "このコンピューターがその作業を引き受けています";

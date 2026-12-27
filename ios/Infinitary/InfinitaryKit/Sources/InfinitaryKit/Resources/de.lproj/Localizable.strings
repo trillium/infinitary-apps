@@ -3417,6 +3417,7 @@
 "panelChangeDeviceRename" = "Ein Gerät umbenennen";
 "panelChangeDeviceTryAgain" = "Computer erneut versuchen";
 "panelChangeDictation" = "Diktat";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Konto des Ersten Offiziers";
 "panelChangeFirstmateModel" = "Modell des Ersten Offiziers";
@@ -6084,6 +6085,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "Seine Arbeit kann noch nicht starten: Eine frühere Entfernung auf %1$@ ist nicht abgeschlossen.";
 "settingsDevicesWorkStarting" = "Seine Arbeit auf %1$@ startet.";
 "settingsDevicesWorksOnce" = "funktioniert einmal · noch %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Deine ersten Offiziere";
 "settingsFirstMatesListedAsWork" = "%1$@ führt diesen Computer als einen, der Arbeit ausführt; hier läuft keine";
 "settingsFirstMatesRunsWork" = "Dieser Computer übernimmt Arbeit für ihn";

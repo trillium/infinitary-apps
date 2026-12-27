@@ -6546,6 +6546,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "project-batch-control": true,
     "cost-limit": true,
     "summary-point": true,
+    "early-reset": true,
     "crew-actions": [
       "consent",
       "Crew actions is the captain's choice of how much the crew does without a yes"
@@ -110750,6 +110751,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeEarlyReset() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
   function panelChangeFastPathPresses() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -178622,6 +178632,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮works once · ‬${left}‮ left‬`;
     }
     return `works once · ${left} left`;
+  }
+  function settingsEarlyResetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ áñöţĥéŕ áççöûñţ öƒ ţĥé šáɱé ļöĝîñ šĥöŵš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, öñļý ţĥé šţöþþéð áççöûñţ'š öŵñ ŕéáðîñĝ çáñ ŕéšţáŕţ îţš ŵöŕķ ƀéƒöŕé ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.‬`;
+    }
+    return `When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.`;
+  }
+  function settingsEarlyResetTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
   }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
@@ -285399,6 +285427,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeEarlyReset,
     panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
@@ -287299,6 +287328,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsEarlyResetDescription,
+    settingsEarlyResetTitle,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -293244,6 +293275,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeEarlyReset": [],
     "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
@@ -295144,6 +295176,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsEarlyResetDescription": [],
+    "settingsEarlyResetTitle": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -310467,6 +310501,12 @@ ${FRAME_KEYBOARD_SCRIPT}
       warning: boolean().optional()
     }).optional(),
     /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -313519,6 +313559,15 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
+    /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
     },
     /**
      * Check now in the allowance reader's sheet for one of that computer's

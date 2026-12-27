@@ -114,7 +114,7 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 
 - **Settings is a list, then a page.**
   Below 640 px Settings opens on one list, each row a section's name with a chevron at least 44 px tall: General, Appearance, Projects, Intelligence, Runbooks, Usage, Automation, Integrations and Devices, in the desktop's order, as the iPhone app lists them.
-  The panels' arrangement (the rails draw no panels there), Secrets (a secret typed over plain http) and Observe stay off the list, and so does Keyboard on a device with no keyboard.
+  The panels' arrangement (the rails draw no panels there), Secrets (a secret typed over plain http), Observe and Community (the desktop's own links page, which the iPhone app has no page for) stay off the list, and so does Keyboard on a device with no keyboard.
   A row opens that section's page at the full width, and Back, the top bar's button and Escape, returns to the list before it leaves Settings (`settingsBack`, `settingsPage` in the shell store).
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.

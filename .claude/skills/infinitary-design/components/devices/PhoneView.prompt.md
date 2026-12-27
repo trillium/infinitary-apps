@@ -313,7 +313,7 @@ The one soft haptic is Android's confirm feedback (`HapticFeedbackConstants.CONF
 ## In a browser
 
 The web view draws the window's own page in a phone's browser (`docs/web-view.md`, "A phone's width"), so it follows this page's rules for what the app shows and adds none of its own features.
-Below 640 px, narrower than any Mac window, Settings is the list above, without Your computer, Panels, Secrets and Observe, and with a Keyboard row only where a fine pointer or hover exists (the iPhone list has no Keyboard row); a row opens its page at the full width and Back, in the top bar and on Esc, returns to the list.
+Below 640 px, narrower than any Mac window, Settings is the list above, without Your computer, Panels, Secrets, Observe and Community (the desktop's own links page, which the iPhone app has no page for), and with a Keyboard row only where a fine pointer or hover exists (the iPhone list has no Keyboard row); a row opens its page at the full width and Back, in the top bar and on Esc, returns to the list.
 The top bar keeps 16 points at its start and the panel rails take no room.
 A device with no fine pointer and no hover draws no key hint, key reminder or dictation key, and the message box says "message your first mate" and draws no key hint in its foot row.
 There the card view switch rests open, every view's segment shown with its track (`components/cards/CardStack`, "The view switch").

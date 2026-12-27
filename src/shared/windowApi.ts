@@ -235,6 +235,7 @@ import type {
   SecretsView,
 } from "./secrets";
 import type { SharingAskAnswer, SharingChannel, SharingPreview, SharingView } from "./sharing";
+import type { ShortReloadSettings } from "./shortReload";
 import type { DeviceSignInEvent, DeviceSignIns, SetupTokenMint } from "./signIns";
 import type { StandbyReady, StandbyViews } from "./standby";
 import type { SummaryPoint, SummaryPointView } from "./summaryPoint";
@@ -1163,6 +1164,8 @@ export type FirstmateApi = {
     setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
+    getShortReload: () => Promise<ShortReloadSettings>;
+    setShortReload: (setting: ShortReloadSettings) => Promise<ShortReloadSettings>;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
     setCursorlessCheatsheet: (setting: CheatsheetSettings) => Promise<CheatsheetSettings>;
     /** Word separators of the same group, pushed whole after every write (docs/hats.md, "The setting"). */

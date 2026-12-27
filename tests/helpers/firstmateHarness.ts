@@ -389,6 +389,12 @@ export function setup(
      * test about another behavior never meets the answer-delivery retry.
      */
     silent?: boolean;
+    /**
+     * The short reload after a condense (FORK-1158): off here unless a test
+     * names it, since the tests of a complete context read its full rows;
+     * `foldIndex.test.ts` owns the index.
+     */
+    shortReload?: boolean;
     /** Knowledge (docs/knowledge.md), in memory for this fixture. */
     knowledge?: boolean;
     /**
@@ -418,6 +424,7 @@ export function setup(
   const paths = appPathsFor(scratchDir("infinitary-agent-"));
   const db: HarnessDatabase = options.db ?? openInMemoryDatabase();
   const settings = new SettingsStore(db);
+  if (options.shortReload !== true) settings.setShortReload({ enabled: false });
   const repos = new RepoRegistry(db, paths.fleetDir);
   const events: FmEvent[] = [];
   let cards: Card[] = [];

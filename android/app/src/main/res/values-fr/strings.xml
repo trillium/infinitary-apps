@@ -4103,6 +4103,7 @@
     <string name="panelChangeRunbook">Les procédures activées</string>
     <string name="panelChangeRunbookCopy">Faire votre copie d’une procédure</string>
     <string name="panelChangeSendOpensConversation">Ouvrir la conversation à l’envoi d’un message</string>
+    <string name="panelChangeShortReload">Short reload after a condense</string>
     <string name="panelChangeShowInDock">Afficher dans le Dock</string>
     <string name="panelChangeShowWhatsNew">Afficher les nouveautés</string>
     <string name="panelChangeSideBySideViews">Afficher les vues côte à côte dans les fenêtres larges</string>
@@ -8781,6 +8782,8 @@
     <string name="settingsSharingTerms">Les conditions</string>
     <string name="settingsSharingUpdateCheck">Quel que soit le réglage de Diagnostics, la recherche de mises à jour indique aussi à Infinitary Labs si Infinitary sur cet ordinateur a déjà vérifié aujourd’hui et ce mois-ci, pour compter combien d’ordinateurs utilisent l’application. Elle ne contient aucun identifiant.</string>
     <string name="settingsSharingWhatWouldLeave">Ce qui quitterait %1$s</string>
+    <string name="settingsShortReload">Short reload after a condense</string>
+    <string name="settingsShortReloadDescription">After a long conversation is condensed, and in a new one, your first mate gets a short index of your tasks, cards and messages instead of every row. It reads a row whole when it needs one. Turn it off to send the full state again.</string>
     <string name="settingsSoundAmbientMusic">Musique d’ambiance</string>
     <string name="settingsSoundAmbientMusicDescription">Une musique apaisante, générée de façon procédurale sur votre ordinateur au fil de l’écoute, si bien qu’elle ne tourne jamais en boucle. La musique suit l’équipage et sonne un carillon quand quelque chose vous attend.</string>
     <string name="settingsSoundHeading">Son</string>

@@ -78,7 +78,9 @@ function ownBatchMove(body: string, firstmate: boolean): ScenarioAnswer | undefi
   if (firstmate) {
     if (!user.includes(SPAWN_PROMPT_MARKER)) return undefined;
     if (results.length) return { text: "Opened." };
-    const asked = user.slice(user.indexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
+    // The short reload's index repeats the typed message cut at 80 characters
+    // ahead of it, so the last marker starts the whole prompt.
+    const asked = user.slice(user.lastIndexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
     const [project = "", rest = ""] = asked.trim().split(` ${OWN_BATCH_MARKER} `);
     const repoId = contextRepos(body).find(([name]) => name === project)?.[1];
     return {

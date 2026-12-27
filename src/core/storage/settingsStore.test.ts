@@ -1081,3 +1081,29 @@ describe("SettingsStore Cursorless word separators", () => {
     expect(settings.getHats()).toEqual(hats);
   });
 });
+
+/**
+ * Intent (FORK-1158 part short-reload): the Short reload after a condense
+ * switch is on in every home, and its row exists only while it is off, so
+ * no migration is needed.
+ */
+describe("SettingsStore short reload switch", () => {
+  it("is on without a row, holds a row only while off, and reads an unreadable row as on", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const rows = () => db.prepare("SELECT key FROM settings WHERE key = 'shortReload'").all();
+    expect(settings.getShortReload()).toEqual({ enabled: true });
+    expect(rows()).toHaveLength(0);
+    settings.setShortReload({ enabled: false });
+    expect(new SettingsStore(db).getShortReload()).toEqual({ enabled: false });
+    expect(rows()).toHaveLength(1);
+    settings.setShortReload({ enabled: true });
+    expect(rows()).toHaveLength(0);
+    db.prepare("INSERT INTO settings (key, value) VALUES (?, ?)").run(
+      "shortReload",
+      '{"enabled":"later"}',
+    );
+    expect(new SettingsStore(db).getShortReload()).toEqual({ enabled: true });
+    db.close();
+  });
+});

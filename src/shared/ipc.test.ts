@@ -899,6 +899,8 @@ describe("ipc contract", () => {
       "inf:settings:sharing:report-preview",
       "inf:settings:sharing:set",
       "inf:settings:sharing:viewed",
+      "inf:settings:short-reload:get",
+      "inf:settings:short-reload:set",
       "inf:settings:summary-point:get",
       "inf:settings:summary-point:set",
       "inf:settings:tool-activity:get",

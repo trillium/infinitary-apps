@@ -697,6 +697,31 @@ describe("newestOpenAsk names the message the served turn carries", () => {
     );
   });
 
+  describe("from the short reload's index", () => {
+    const index = (...rows: [string, string][]) => ({
+      delivery: DELIVERY_COMPLETE,
+      open_asks_index: {
+        note: "The captain's messages not yet ended.",
+        first: rows.map(([ask_id, state]) => ({ ask_id, state, words: "manage my folder at /x" })),
+      },
+    });
+
+    it("names the message in the turn", () => {
+      expect(newestOpenAsk(served(index(["5ca3c26b", IN_TURN])))).toBe("5ca3c26b");
+    });
+
+    it("names a newer in-turn message a later context brings over one the index still lists", () => {
+      expect(
+        newestOpenAsk(
+          served(
+            index(["63871d90", IN_TURN]),
+            changes({ changed: [{ ...inTurn, sent: "2026-12-10T21:16:35.896Z" }] }),
+          ),
+        ),
+      ).toBe("5ca3c26b");
+    });
+  });
+
   it("names none when no message is in the turn, or the in-turn one was removed", () => {
     expect(newestOpenAsk(served(complete([earlier])))).toBeUndefined();
     expect(

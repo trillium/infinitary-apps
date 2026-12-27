@@ -122,6 +122,7 @@ export const PANEL_CHANGES = {
   ],
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
+  "short-reload": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,

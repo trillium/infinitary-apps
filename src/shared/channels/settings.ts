@@ -49,6 +49,7 @@ import {
   sharingPreviewSchema,
   sharingViewSchema,
 } from "../sharing";
+import { shortReloadSettingsSchema } from "../shortReload";
 import { settingsShowSchema } from "../showActions";
 import { summaryPointSchema, summaryPointViewSchema } from "../summaryPoint";
 import { tagCheckChangeSchema, tagCheckReadSchema, tagCheckViewSchema } from "../tagCheck";
@@ -426,6 +427,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([lineEnderSettingsSchema]),
     response: lineEnderSettingsSchema,
+  },
+  // The short reload switch (docs/orchestrator-contract.md, "The short reload"): a row only while off.
+  "inf:settings:short-reload:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: shortReloadSettingsSchema,
+  },
+  "inf:settings:short-reload:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([shortReloadSettingsSchema]),
+    response: shortReloadSettingsSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",

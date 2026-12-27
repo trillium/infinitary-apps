@@ -296,7 +296,7 @@ function followSteps(
 
 function firstmateMove(body: string, user: string, results: string[]): ScenarioAnswer | undefined {
   if (!user.includes(SPAWN_PROMPT_MARKER)) return undefined;
-  const asked = user.slice(user.indexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
+  const asked = user.slice(user.lastIndexOf(SPAWN_PROMPT_MARKER) + SPAWN_PROMPT_MARKER.length);
   const project = asked.trim().split(` ${FOLLOW_BASE_MARKER}`)[0] ?? "";
   const repoId = contextRepos(body).find(([name]) => name === project)?.[1];
   const intent = (part: ChainPart) => ({

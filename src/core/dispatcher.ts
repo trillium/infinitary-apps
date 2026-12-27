@@ -1212,6 +1212,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:line-enders", services.settings.getLineEnders());
       return services.settings.getLineEnders();
     },
+    "inf:settings:short-reload:get": () => services.settings.getShortReload(),
+    "inf:settings:short-reload:set": (setting) => {
+      services.settings.setShortReload(setting);
+      return services.settings.getShortReload();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
     "inf:settings:words-act:set": (enabled) => {

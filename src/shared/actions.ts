@@ -85,6 +85,7 @@ import { savedResetLines } from "./savedResetActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
 import type { SharingView } from "./sharing";
+import { shortReloadLines } from "./shortReloadActions";
 import { showLines } from "./showActions";
 import { type DeviceSignIns, signInPlace } from "./signIns";
 import { spentStartLines } from "./spentStartAnswer";
@@ -1498,6 +1499,7 @@ const actionLines = {
   ...cardMoveLines,
   ...summaryPointLines,
   ...crewActionsLines,
+  ...shortReloadLines,
   ...crewSimpleOnlyLines,
   ...keptFilesLines,
   ...settingsActs,

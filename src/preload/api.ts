@@ -690,6 +690,8 @@ export function createApi(
         readableRequest("inf:settings:cursorless-engine:set", () =>
           invoke("inf:settings:cursorless-engine:set", setting),
         ),
+      getShortReload: () => invoke("inf:settings:short-reload:get"),
+      setShortReload: (setting) => invoke("inf:settings:short-reload:set", setting),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
       openRunbooksFolder: () => invoke("inf:app:open-runbook-folder", { kind: "personal" }),

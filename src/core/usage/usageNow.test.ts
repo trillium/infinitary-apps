@@ -41,7 +41,12 @@ function seededLedger() {
   const db = freshDatabase();
   const tasks = new TaskService({ db });
   const usage = new UsageStore(db);
-  seedTask(tasks, { id: "rot-148", title: "Row tracker 148", status: "running", worktreeDir: "/w" });
+  seedTask(tasks, {
+    id: "rot-148",
+    title: "Row tracker 148",
+    status: "running",
+    worktreeDir: "/w",
+  });
   seedTask(tasks, {
     id: "rot-135",
     title: "Row tracker 135",
@@ -239,7 +244,11 @@ describe("readUsageNow", () => {
             { label: "Weekly", percentRemaining: 87 },
           ],
         },
-        { accountId: MBCURTIN, measuredAt: NOW - 9_000_000, windows: [{ label: "Session", percentRemaining: 10 }] },
+        {
+          accountId: MBCURTIN,
+          measuredAt: NOW - 9_000_000,
+          windows: [{ label: "Session", percentRemaining: 10 }],
+        },
       ],
       computerName,
     });

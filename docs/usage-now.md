@@ -8,9 +8,11 @@ It is fork code: `src/core/usage/usageNow.ts` builds the answer, `src/core/dispa
 
 `at` is the time of the read, ISO 8601 with the home's own offset; every time in the answer is written that way.
 
-- `crew`: `working`, `idle` and `queued` are `crewCounts()`, so they match the window's crew pill. `working_now` lists the tasks that tally counts as working (`CrewFacts.workingTasks`): key, title, computer, account (as Settings names it), account id, model and when the task started.
+- `crew`: `working`, `idle` and `queued` are `crewCounts()`, so they match the window's crew pill.
+  `working_now` lists the tasks that tally counts as working (`CrewFacts.workingTasks`): key, title, computer, account (as Settings names it), account id, model and when the task started.
 - `first_mate`: its newest call from the ledger, with its account, model and `age_min`.
-- `accounts`: one row per inference account, newest call first, never-used accounts last. Each row has `provider`, `account` (the name), `account_ids`, `last_call`, `age_min`, `model`, `task`, `computer`, `calls_24h`, `working_now`, and `percent_used` with `percent_measured_at` where an allowance reading names the account.
+- `accounts`: one row per inference account, newest call first, never-used accounts last.
+  Each row has `provider`, `account` (the name), `account_ids`, `last_call`, `age_min`, `model`, `task`, `computer`, `calls_24h`, `working_now`, and `percent_used` with `percent_measured_at` where an allowance reading names the account.
 
 A row's last call is the newest `usage_events` row for the account's id, read through the `usage_events_account_at` index; its task and computer come from the task that made the call, and a blank computer is the home's own, as the first mate's and the app's own calls are.
 A crewmate's turn is booked when it ends, so a row's `last_call` can trail a turn still running; `working_now` shows the account is in use.
@@ -33,7 +35,8 @@ It is as old as that reading, which `percent_measured_at` says.
 
 Every door answers from the one read, so they agree.
 
-- The connector tool `usage` (ability `read`, `src/core/connector/usageTool.ts`): a program limited to one project is not served it, because it names every project's tasks. The tool is hidden from `tools/list` while the switch is off.
+- The connector tool `usage` (ability `read`, `src/core/connector/usageTool.ts`): a program limited to one project is not served it, because it names every project's tasks.
+  The tool is hidden from `tools/list` while the switch is off.
 - `infinitary-axi usage`: the terminal's encoding, or `--json` for the read as it is (`src/core/axi/usageCommand.ts`).
 - The local door's `POST /command`, which answers any core request of `reach: "views"`.
 - `GET /usage.json` on the web view's tailnet address (`docs/web-view.md`, "Usage on the tailnet").

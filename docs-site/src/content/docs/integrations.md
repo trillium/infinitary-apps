@@ -443,9 +443,6 @@ It names the computer, and asks for 80, 90, 100, 110, 125 or 150%, or one step l
 An iPhone or iPad keeps its own Text Size, so no program zooms it.
 A program allowed to read your cards can read up to 50 of them in one request, and a program allowed to answer can press Got it or Done on up to 50 notes in one request, so it needs no request for each card.
 **Let programs read and finish many cards at once**, in **Connected services**, stops both; it is on until you turn it off.
-A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.
-The `infinitary-axi usage` command prints the same, and a device signed in to Tailscale as you can open `usage.json` on your computer's tailnet address with no link.
-**Serve crew and account use**, in **Connected services**, stops all three; it is on until you turn it off.
 When a program presses a choice on a card a screen shows, that button is drawn pressed there before the card leaves, and the card's other buttons wait.
 A program allowed to see your screens and read your cards can also take a picture of one window as it looks right now, on this computer or on a Mac that controls your first mate from elsewhere.
 The program looks at the picture itself, or sends it with its words to your first mate or to a task's crewmate.
@@ -461,6 +458,12 @@ Choose **No limit** to lift it.
 In the **Answer page** row of a client, press **Make link** to put its page online and copy its address; type a public address first if a proxy fronts this computer.
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
+
+## Read crew and account use
+
+A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.
+The `infinitary-axi usage` command prints the same, and a device signed in to Tailscale as you can open `usage.json` on your computer's tailnet address with no link.
+**Serve crew and account use**, in **Connected services**, stops all three; it is on until you turn it off.
 
 ## Log links
 

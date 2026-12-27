@@ -667,6 +667,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     try {
       body = `${JSON.stringify(await read(), null, 2)}\n`;
     } catch (error) {
+      // i18n-exempt: an HTTP body a tool gets, not the app's own window
       return plain(403, error instanceof Error ? error.message : "Not served.");
     }
     response.writeHead(200, {

@@ -58,6 +58,34 @@ export type UsageNowInput = {
   computerName: (deviceId: string | null) => string;
 };
 
+/** The newest ledger row matching a condition, with its task's key and computer. */
+// i18n-exempt: SQL, never shown to a person
+const newestCall = (tasks: string, where: string) =>
+  `SELECT u.at, u.provider, u.model, u.task_id, t.key AS key, t.device_id AS device_id
+   FROM usage_events u LEFT JOIN ${tasks} t ON t.id = u.task_id
+   WHERE ${where}
+   ORDER BY u.at DESC, u.id DESC LIMIT 1`;
+// i18n-exempt: SQL, never shown to a person
+const NO_ACCOUNT_WHERE = "u.account_id IS NULL AND u.provider = ?";
+// i18n-exempt: SQL, never shown to a person
+const LEDGER_IDS =
+  "SELECT DISTINCT account_id AS id FROM usage_events WHERE account_id IS NOT NULL";
+// i18n-exempt: SQL, never shown to a person
+const UNNAMED_PROVIDERS =
+  "SELECT DISTINCT provider FROM usage_events WHERE account_id IS NULL AND at >= ? AND provider IS NOT NULL";
+// i18n-exempt: SQL, never shown to a person
+const CALLS_OF = "SELECT COUNT(*) AS calls FROM usage_events WHERE account_id = ? AND at >= ?";
+// i18n-exempt: SQL, never shown to a person
+const CALLS_WITH_NO_ACCOUNT =
+  "SELECT COUNT(*) AS calls FROM usage_events WHERE account_id IS NULL AND at >= ? AND provider = ?";
+// i18n-exempt: SQL, never shown to a person
+const FIRST_MATE_CALL = `SELECT at, provider, model, task_id, account_id FROM usage_events
+  WHERE task_id = ? ORDER BY at DESC, id DESC LIMIT 1`;
+// i18n-exempt: read by a program as a name, in the project's own language
+const FIRST_MATE_NAME = "first mate";
+// i18n-exempt: read by a program as a name, in the project's own language
+const noAccountName = (provider: string) => `${provider}, no account`;
+
 type LedgerRow = { at: number; provider: string | null; model: string | null; task_id: string };
 type Last = LedgerRow & { key: string | null; device_id: string | null };
 
@@ -83,12 +111,7 @@ type Entry = {
 export function readUsageNow(input: UsageNowInput): UsageNow {
   const { db, now } = input;
   const tasks = taskReadTable(db as AppDatabase);
-  const newestFor = db.prepare(
-    `SELECT u.at, u.provider, u.model, u.task_id, t.key AS key, t.device_id AS device_id
-     FROM usage_events u LEFT JOIN ${tasks} t ON t.id = u.task_id
-     WHERE u.account_id = ?
-     ORDER BY u.at DESC, u.id DESC LIMIT 1`,
-  );
+  const newestFor = db.prepare(newestCall(tasks, "u.account_id = ?"));
   const lastOf = (id: string): Last | undefined => newestFor.get(id) as Last | undefined;
 
   const knownById = new Map(input.known.map((account) => [account.id, account]));
@@ -108,9 +131,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
     });
 
   // The index serves each account's newest call by its own lookup (`usage_events_account_at`).
-  const ledgerIds = db
-    .prepare("SELECT DISTINCT account_id AS id FROM usage_events WHERE account_id IS NOT NULL")
-    .all() as { id: string }[];
+  const ledgerIds = db.prepare(LEDGER_IDS).all() as { id: string }[];
   for (const { id } of ledgerIds) {
     const last = lastOf(id);
     if (!last) continue;
@@ -125,21 +146,10 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
     if (last.at < now - RECENT_MS) continue;
     add({ provider: last.provider ?? "unknown", ids: [id], name: id, last });
   }
-  const unnamed = db
-    .prepare(
-      "SELECT DISTINCT provider FROM usage_events WHERE account_id IS NULL AND at >= ? AND provider IS NOT NULL",
-    )
-    .all(now - RECENT_MS) as { provider: string }[];
+  const unnamed = db.prepare(UNNAMED_PROVIDERS).all(now - RECENT_MS) as { provider: string }[];
   for (const { provider } of unnamed) {
-    const last = db
-      .prepare(
-        `SELECT u.at, u.provider, u.model, u.task_id, t.key AS key, t.device_id AS device_id
-         FROM usage_events u LEFT JOIN ${tasks} t ON t.id = u.task_id
-         WHERE u.account_id IS NULL AND u.provider = ?
-         ORDER BY u.at DESC, u.id DESC LIMIT 1`,
-      )
-      .get(provider) as Last | undefined;
-    if (last) add({ provider, ids: [], name: `${provider}, no account`, last });
+    const last = db.prepare(newestCall(tasks, NO_ACCOUNT_WHERE)).get(provider) as Last | undefined;
+    if (last) add({ provider, ids: [], name: noAccountName(provider), last });
   }
 
   const rows = mergeLogins(entries);
@@ -147,12 +157,8 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
   for (const entry of rows) for (const id of entry.ids) entryOfId.set(id, entry);
 
   // One index range per account (`usage_events_account_at`): a grouped count would walk the whole day.
-  const callsOf = db.prepare(
-    "SELECT COUNT(*) AS calls FROM usage_events WHERE account_id = ? AND at >= ?",
-  );
-  const callsWithNoAccount = db.prepare(
-    "SELECT COUNT(*) AS calls FROM usage_events WHERE account_id IS NULL AND at >= ? AND provider = ?",
-  );
+  const callsOf = db.prepare(CALLS_OF);
+  const callsWithNoAccount = db.prepare(CALLS_WITH_NO_ACCOUNT);
 
   const readings = new Map<string, AllowanceReading>();
   for (const reading of input.allowance ?? []) {
@@ -204,12 +210,9 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
   });
   accounts.sort((a, b) => b.sort - a.sort || a.account.localeCompare(b.account));
 
-  const mate = db
-    .prepare(
-      `SELECT at, provider, model, task_id, account_id FROM usage_events
-       WHERE task_id = ? ORDER BY at DESC, id DESC LIMIT 1`,
-    )
-    .get(FIRSTMATE_TASK_ID) as (LedgerRow & { account_id: string | null }) | undefined;
+  const mate = db.prepare(FIRST_MATE_CALL).get(FIRSTMATE_TASK_ID) as
+    | (LedgerRow & { account_id: string | null })
+    | undefined;
 
   return {
     at: isoWithOffset(now),
@@ -240,7 +243,7 @@ export function readUsageNow(input: UsageNowInput): UsageNow {
 }
 
 function taskNameOf(last: Last): string | null {
-  if (last.task_id === FIRSTMATE_TASK_ID) return "first mate";
+  if (last.task_id === FIRSTMATE_TASK_ID) return FIRST_MATE_NAME;
   return last.key ?? null;
 }
 

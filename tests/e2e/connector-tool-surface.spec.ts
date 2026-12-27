@@ -187,8 +187,12 @@ test("a connected program reads cards and tasks, presses a button and is refused
   };
   const answererNames = answererTools.tools.map((one) => one.name);
   const readerNames = readerTools.tools.map((one) => one.name);
-  expect(answererNames).toEqual(expect.arrayContaining(["cards", "card", "read_cards", "tasks", "chat_send", "choose"]));
-  expect(readerNames).toEqual(expect.arrayContaining(["cards", "card", "read_cards", "tasks", "chat_send"]));
+  expect(answererNames).toEqual(
+    expect.arrayContaining(["cards", "card", "read_cards", "tasks", "chat_send", "choose"]),
+  );
+  expect(readerNames).toEqual(
+    expect.arrayContaining(["cards", "card", "read_cards", "tasks", "chat_send"]),
+  );
   expect(readerNames).not.toContain("choose");
 
   // cards lists both decisions; card reads one with its buttons and version.

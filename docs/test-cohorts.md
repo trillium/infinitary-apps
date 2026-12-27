@@ -56,6 +56,7 @@ it keeps them as its `test-times` artifact and fails,
 and an Automation rule on GitHub's "A workflow run fails",
 filtered to workflow `test-times`,
 starts one task that commits them unless one is already open.
+The fork lands no merge batches, so its daily run skips the job and only a run by hand looks for one.
 `tests/release-workflows-pr-checks.test.ts` holds both layouts to every project, each in one job or in shards of one count that cover it, and the alpha's proof requires every group's complete set (`scripts/main-alpha-proof.mjs`).
 
 | Project | Files | Rule |

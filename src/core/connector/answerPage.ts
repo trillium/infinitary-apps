@@ -7,7 +7,8 @@ import { APP_FRAME_SCHEME } from "@shared/csp";
 import { currentLanguage } from "@shared/i18n/current";
 import { textDirection } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
-import { type Card, versionOf } from "./connectorTools";
+import { versionOf } from "./connectorCardViews";
+import type { Card } from "./connectorTools";
 import { consentKindsOf, windowOnlyReason } from "./grants";
 import { askedOf } from "./windowAnswers";
 

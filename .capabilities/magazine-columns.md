@@ -1,7 +1,7 @@
 # A maximized card's prose body in two balanced columns
 
 - Status: kept (no upstream column layout; upstream issues 1205, 1893 and 1708 ask for wider maximized text and are still in triage)
-- Commits: filled in when this lands
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 
 ## What

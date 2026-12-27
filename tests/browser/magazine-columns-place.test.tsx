@@ -14,34 +14,51 @@ import { openWindow } from "./window";
 
 const READING = "Compare the two launch plans";
 const PARTS = 24;
-const BODY = Array.from(
-  { length: PARTS },
-  (_, n) =>
-    `<p data-part="${n + 1}">Part ${n + 1}. The first plan ships the login fix on Tuesday, and the second waits a week for the billing review so both land together.</p>`,
-).join("");
+const sentence = (n: number): string =>
+  `Part ${n}. The first plan ships the login fix on Tuesday, and the second waits a week for the billing review so both land together.`;
+// Parts 9 to 16 are the items of one list, a single flow part of the body.
+const BODY = [
+  ...Array.from({ length: 8 }, (_, n) => `<p data-part="${n + 1}">${sentence(n + 1)}</p>`),
+  `<ul>${Array.from({ length: 8 }, (_, n) => `<li data-part="${n + 9}">${sentence(n + 9)}</li>`).join("")}</ul>`,
+  ...Array.from({ length: 8 }, (_, n) => `<p data-part="${n + 17}">${sentence(n + 17)}</p>`),
+].join("");
 
 const scroller = (): HTMLElement =>
   document.querySelector('[data-stage-entry="shown"] [data-card-body]') as HTMLElement;
 
-/** The first part whose top lies in the card body's visible band, in the window's own coordinates. */
-async function partsInView(): Promise<number[]> {
+/** Each part's top and bottom in the window's own coordinates, with the card body's visible band. */
+async function placed(): Promise<{ at: number; top: number; bottom: number }[]> {
   const frame = document.querySelector(`iframe[title="${READING} body"]`) as HTMLElement;
-  const tops = await inCardBody(
+  const rects = await inCardBody(
     READING,
     (count: number) =>
-      Array.from(
-        { length: count },
-        (_, at) =>
-          (document.querySelector(`[data-part="${at + 1}"]`) as Element).getBoundingClientRect()
-            .top,
-      ),
+      Array.from({ length: count }, (_, at) => {
+        const rect = (
+          document.querySelector(`[data-part="${at + 1}"]`) as Element
+        ).getBoundingClientRect();
+        return { at: at + 1, top: rect.top, bottom: rect.bottom };
+      }),
     PARTS,
   );
-  const band = scroller().getBoundingClientRect();
   const origin = frame.getBoundingClientRect().top;
-  return tops.flatMap((top, at) =>
-    origin + top >= band.top - 1 && origin + top <= band.bottom ? [at + 1] : [],
-  );
+  return rects.map((rect) => ({
+    at: rect.at,
+    top: origin + rect.top,
+    bottom: origin + rect.bottom,
+  }));
+}
+
+/** The part a person is reading: the first one with any of itself in the card body's visible band. */
+async function readingPart(): Promise<number> {
+  const band = scroller().getBoundingClientRect();
+  return (await placed()).find((part) => part.bottom > band.top && part.top < band.bottom)?.at ?? 0;
+}
+
+/** Whether a part starts inside the card body's visible band. */
+async function startsInView(at: number): Promise<boolean> {
+  const band = scroller().getBoundingClientRect();
+  const part = (await placed()).find((each) => each.at === at);
+  return part !== undefined && part.top >= band.top - 1 && part.top <= band.bottom;
 }
 
 async function press(label: string): Promise<void> {
@@ -57,24 +74,35 @@ test("the part being read stays in view when a card maximizes into two columns a
   await openWindow(bridge);
   await showCard(READING);
   await bodyDrawn(READING);
-  const middle = (scroller().scrollHeight - scroller().clientHeight) / 2;
-  scroller().scrollTop = middle;
-  await new Promise((done) => setTimeout(done, 300));
-  const reading = (await partsInView())[0] as number;
-  expect(reading, "a part in the middle of the body is the reading place").toBeGreaterThan(1);
 
-  await press(MAXIMIZE_LABEL);
-  await expect
-    .poll(async () =>
-      inCardBody(READING, () => document.documentElement.getAttribute("data-inf-columns")),
-    )
-    .toBe("");
-  await expect
-    .poll(async () => (await partsInView()).includes(reading), { message: "maximized" })
-    .toBe(true);
+  // Read from the middle (inside the list) and from near the end, where a restore that
+  // scrolls before the frame has grown back is clamped short.
+  for (const [where, share] of [
+    ["the middle", 0.5],
+    ["near the end", 0.92],
+  ] as const) {
+    scroller().scrollTop = (scroller().scrollHeight - scroller().clientHeight) * share;
+    await new Promise((done) => setTimeout(done, 300));
+    const reading = await readingPart();
+    expect(reading, `a part ${where} of the body is the reading place`).toBeGreaterThan(1);
 
-  await press(RESTORE_LABEL);
-  await expect
-    .poll(async () => (await partsInView()).includes(reading), { message: "restored" })
-    .toBe(true);
+    await press(MAXIMIZE_LABEL);
+    await expect
+      .poll(async () =>
+        inCardBody(READING, () => document.documentElement.getAttribute("data-inf-columns")),
+      )
+      .toBe("");
+    await expect
+      .poll(async () => await startsInView(reading), {
+        message: `maximized, read from ${where}`,
+      })
+      .toBe(true);
+
+    await press(RESTORE_LABEL);
+    await expect
+      .poll(async () => await startsInView(reading), {
+        message: `restored, read from ${where}`,
+      })
+      .toBe(true);
+  }
 });

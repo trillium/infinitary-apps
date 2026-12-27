@@ -513,10 +513,10 @@ A part taller than a screen on its own is never cut.
 Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
 
 `holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/magazineReadingAnchor.ts`).
-The frame keeps the place instead: while the switch is on it watches which parts of the flow are in view (`IntersectionObserver`), keeps the part being read through a width change (the first one seen when the old part has left), and for 1.5 seconds after the change posts `magazine-place` with that part's top; the host scrolls the card's body to it (`keepMagazinePlace`).
-`tests/browser/magazine-columns-place.test.tsx` maximizes and restores a long body read from its middle.
+The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
+`tests/browser/magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
 `tests/browser/magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
-The iPhone, iPad and Android apps send no maximized mark, so they never receive `columns`; their card hosts carry the bridge text and are regenerated with it.
+The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
 
 ## Whole-window size (FI3-489)
 

@@ -17,7 +17,8 @@
  * of the document.
  *
  * The reading place across a change of layout: while the switch is on, an
- * observer tracks which flow parts are in view. When the columns turn on or off
+ * observer tracks which leaf blocks of the flow are in view (a long list or an
+ * open folded section is one flow part, but its items are the places). When the columns turn on or off
  * the first part in view is remembered, and for a moment after each relayout the
  * bridge posts where it now starts (`magazine-place`), for the host to scroll it
  * back into view: a fraction of the height is no place once columns and cuts move text.
@@ -37,6 +38,17 @@ export const FRAME_MAGAZINE_SCRIPT = `
       else into.push(node);
     }
     return into;
+  }
+  var magazineLeafSelector = "p,li,h1,h2,h3,h4,h5,h6,tr,pre,figure,blockquote,img";
+  function magazineLeaves() {
+    var leaves = [];
+    magazineFlow(document.body, []).forEach(function (node) {
+      var inside = Array.prototype.filter.call(node.querySelectorAll(magazineLeafSelector), function (leaf) { return !leaf.querySelector(magazineLeafSelector); });
+      if (node.matches(magazineLeafSelector) && !inside.length) inside = [node];
+      if (!inside.length) inside = [node];
+      inside.forEach(function (leaf) { leaves.push(leaf); });
+    });
+    return leaves;
   }
   function magazineHeight(node) {
     var style = getComputedStyle(node);
@@ -96,11 +108,11 @@ export const FRAME_MAGAZINE_SCRIPT = `
     // The switch is on: keep track of which parts are in view, so a change of layout can keep the reading place.
     if (data.columns === true && document.body) {
       magazine.watching = true;
-      magazineFlow(document.body, []).forEach(function (node) { magazineWatcher.observe(node); });
+      magazineLeaves().forEach(function (node) { magazineWatcher.observe(node); });
     }
     if (on !== magazine.on && magazine.watching && document.body) {
       // The part last kept stays the one while it is still in view: two columns show the text above it beside it.
-      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineFlow(document.body, []).filter(function (node) { return magazineSeen.has(node); })[0] || null;
+      if (!magazine.part || !magazineSeen.has(magazine.part)) magazine.part = magazineLeaves().filter(function (node) { return magazineSeen.has(node); })[0] || null;
       magazine.until = Date.now() + 1500;
     }
     if (on) document.documentElement.setAttribute("data-inf-columns", "");
@@ -112,4 +124,6 @@ export const FRAME_MAGAZINE_SCRIPT = `
   document.addEventListener("toggle", function () { if (magazine.on) magazineQueue(); }, true);
   document.addEventListener("load", function () { if (magazine.on) magazineQueue(); }, true);
   new ResizeObserver(function () { if (magazine.on) magazineQueue(); }).observe(document.documentElement);
+  // The host sizes the frame after it has the part's top: leaving two columns makes the frame taller later, so the top is posted again then.
+  window.addEventListener("resize", magazinePlace);
 `;

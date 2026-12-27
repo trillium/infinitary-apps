@@ -1,5 +1,6 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+import { leaveConversation } from "./lastTurn";
 import { networkInterfaces } from "node:os";
 import { expect, test } from "@playwright/test";
 import * as m from "@shared/i18n/messages.generated";
@@ -216,6 +217,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
       await test.step("the captain takes a task's browser on the sign-in page", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
+        await leaveConversation(page);
         await expect
           .poll(async () => (await detail().catch(() => null))?.browser, { timeout: 60_000 })
           .toMatchObject({ state: "open" });

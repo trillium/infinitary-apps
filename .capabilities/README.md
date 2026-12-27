@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. Every entry's Present in the tree paths were checked against the alpha.280 tree; the entries whose status changed in this merge are the Snooze key move, the card camera and microphone, the merge notes setting and the graphics use reading.
+Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync and web-view. No entry's status changed; every entry's Present in the tree paths exist in the alpha.280 tree.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 

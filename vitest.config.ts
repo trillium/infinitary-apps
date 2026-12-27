@@ -395,6 +395,9 @@ const isolatedUnit = [
   "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
   "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
   "src/core/orchestrator/firstmateOwnTurns.bounded.test.ts",
+  // Each mocks electron or ../utilityQos with vi.mock, which the guard in pureProject.ts refuses in the shared worker.
+  "src/main/capture.test.ts",
+  "src/core/personal/personalExtensions.startAsk.test.ts",
   // Each of these mocks a module the shared unit worker may already hold
   // (utilityQos, node:fs, node:timers, electron), so the guard in pureProject.ts refuses it there.
   "src/core/integrations/groupRules.test.ts",

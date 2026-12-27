@@ -339,6 +339,8 @@ export class FirstmateAgent {
   private readonly takeBacks: TakeBacks;
   /** The steers into the running turn, and the captain's words parked on the lane. */
   private readonly steers: FirstmateSteers;
+  /** The kept-message receipts already written, by message and pause class: one feed line per message. */
+  private readonly keptReceipts = new Set<string>();
   private get acceptedSteers(): readonly AcceptedSteer[] {
     return this.steers.accepted;
   }
@@ -1093,6 +1095,10 @@ export class FirstmateAgent {
     if (!paused || !flagship) return;
     const pause = flagship.pause(paused.accountId);
     if (!pause) return;
+    // Both callers (the attach and the admission check) can meet the same parked message, so one key keeps one line.
+    const receiptKey = `${askId}:${pause.class}`;
+    if (this.keptReceipts.has(receiptKey)) return;
+    this.keptReceipts.add(receiptKey);
     const providerId =
       flagship.providerOf(paused.accountId) ?? this.options.settings.getFirstmateModel()?.provider;
     const providerName = providerId ? flagship.providerNameOf(providerId) : "its provider";

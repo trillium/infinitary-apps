@@ -288,6 +288,8 @@ describe("the fork's on-by-default switches, turned by the first mate through th
       words,
     });
     expect(on.lines).toEqual(["line enders on"]);
+  });
+
   // FORK-1519's plan, part 1, under the same standing rule: the first mate reads Two columns on
   // wide cards on and turns it off and on.
   it("reads Two columns on wide cards on, and turns it off and on as its Settings switch does", async () => {

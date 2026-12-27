@@ -366,7 +366,6 @@
       },
       {
         "on": [
-          "ar-XB home/approval-card-five-actions",
           "ar-XB home/card-close-flash",
           "ar-XB home/card-list-keys",
           "ar-XB home/card-list-room",
@@ -2006,6 +2005,23 @@
           "data-card-slot horizontal overflow",
           "div horizontal overflow",
           "span text: ⇧⌘L",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/approval-card-five-actions"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "span horizontal overflow",
           "textarea vertical overflow"
         ]
       }

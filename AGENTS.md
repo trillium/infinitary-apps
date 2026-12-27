@@ -11,7 +11,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 ## Principles (captain; the record is `docs/principles.md`)
 
 - **Hide the machinery.** Expose as few concepts as possible beyond the first mate and settings.
-- **Subscriptions run through Pi**; Claude, Antigravity and Cursor (through Grok Build, crew only) are the three exceptions (`docs/principles.md`, `docs/antigravity-client.md`), and OpenCode's free models run on the person's installed OpenCode program (`docs/opencode-client.md`).
+- **Subscriptions run through Pi**; Claude, Antigravity and Cursor (through Grok Build, crew only) are the three exceptions (`docs/principles.md`, `docs/antigravity-client.md`).
 - **Phone-only features need the captain’s prior approval; phone accessibility work waits for the captain’s ask** (`docs/principles.md`).
 - **Phone changes edit both apps together**, or the story names which needs no edit and why (`docs/principles.md`).
 - **Change the center crew animation together on desktop, iOS and Android** (`docs/principles.md`).
@@ -28,9 +28,8 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 
 ## Rules no check will stop you from breaking
 
-- **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and a packaging run with `electron-builder.fork.yml` to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
-- **Replacing the running app.** Never `mv`, `ditto` or `cp` a bundle in a home's app folder by hand, which crashed the run agent (FORK-168): install and switch only through `scripts/app-switch.sh`, outside the app's own process tree (`docs/rebuild.md`, "Switching between two builds").
-- **A fix for a live outage** reaches the Mac through `scripts/app-hotfix.sh`, built from the running commit, never by waiting for main; its packaging run signs only where the captain's standing direction for that Mac covers it (`docs/rebuild.md`, "The hotfix lane").
+- **Signing.** Never package with release `electron-builder.yml`; leave `pnpm dev`, `pnpm codesign:local`, `pnpm package:mac` and `electron-builder.fork.yml` packaging to the person (`docs/local-code-signing.md`, "In a crewmate's working copy").
+- **Replacing the running app.** Only through `scripts/app-switch.sh`, never by hand; a live outage's fix through `scripts/app-hotfix.sh`, never waiting for main, signing only under the captain's standing direction for that Mac (`docs/rebuild.md`).
 - **Sign-ins.** No real Claude sign-in or home folders in tests or probes; use `tests/e2e/launch.ts` (`docs/e2e-contracts.md`, `docs/claude-client.md`) and follow the [lab-copy safeguards](docs/testing.md#copying-a-real-record-for-a-lab-run).
 - **Tests.** Get the captain’s approval before weakening, skipping or deleting existing tests; never run the full journey suite locally or call an edited test a flake.
 - **Pictures.** Photograph changed views before the first edit and after; show old and new rule wording side by side (`docs/testing.md`, "Capturing pictures of a change").
@@ -46,7 +45,7 @@ Vision and interaction: `.claude/skills/infinitary-design/readme.md`.
 ## Every change
 
 1. Use `infinitary-design` tokens and extend the skill before inventing rules.
-2. Put every user-facing word in the catalog in all languages, following the vocabulary, except a fork-only message or docs section, which stays English and goes on `.capabilities/english-only/` (`docs/i18n.md`, "Translating"). Text served to a model stays English.
+2. Put every user-facing word in the catalog in all languages, following the vocabulary; the fork's own words are English only (`docs/i18n.md`, "Translating"). Text served to a model stays English.
 3. Add a release note for visible work or a reasoned exclusion for internal work in `release-notes/changes/`; follow the docs-site coverage rules (`docs/release-notes.md`, "The ledger").
 4. Use the generator, never hand-edit generated files (`docs/testing.md`).
 5. Run `pnpm check:changed` bare (it takes its own load place) after the final file change and before every push; any later change makes that proof stale, and after a rebase that brings in only others' changes it re-checks only what the rebase changed, which is the push's proof (`docs/testing.md`, "After a rebase"); a declared conflict repair runs focused tests on the clashing files and its branch checks instead (`docs/testing.md`, "A conflict repair's gate").

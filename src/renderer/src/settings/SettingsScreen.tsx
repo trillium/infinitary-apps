@@ -103,9 +103,10 @@ export function sectionsFor<T extends Pick<SettingsSectionContribution, "onAView
  * Usage, Automation, Integrations and Devices (design skill
  * `components/devices/PhoneView.prompt.md`), in the desktop's order. The
  * panels' arrangement has no panels to arrange at that width, Secrets takes a
- * secret typed where the link is plain http, and Observe is for a developer.
+ * secret typed where the link is plain http, Observe is for a developer, and
+ * Community's links are the desktop's own page, which the phone does not list.
  */
-const NOT_ON_A_PHONE: readonly string[] = ["panels", "secrets", "observe"];
+const NOT_ON_A_PHONE: readonly string[] = ["panels", "secrets", "observe", "community"];
 /** The keys' own page needs a keyboard, which a device with no fine pointer and no hover lacks. */
 const NEEDS_A_KEYBOARD = "keyboard";
 

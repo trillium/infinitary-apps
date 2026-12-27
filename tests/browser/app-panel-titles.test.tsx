@@ -52,23 +52,16 @@ const TITLES: Record<"de" | "ja" | "en", Record<Panel, string>> = {
   },
 };
 
-/**
- * Each panel's header title and its section's name, as the rails draw them.
- * Only the panels this test names: the fork's Cursorless cheatsheet panel also
- * draws on a rail when its settings are on, and its title is the product's
- * name, which no language translates, so it is not a title this test checks.
- */
+/** Each panel's header title and its section's name, as the rails draw them. */
 function railTitles(): Record<string, { header: string; name: string }> {
   return Object.fromEntries(
-    [...document.querySelectorAll<HTMLElement>("[data-rail] [data-side-panel]")]
-      .filter((section) => (PANELS as readonly string[]).includes(section.dataset.sidePanel ?? ""))
-      .map((section) => [
-        section.dataset.sidePanel,
-        {
-          header: section.querySelector(":scope > header > span")?.textContent ?? "",
-          name: section.getAttribute("aria-label") ?? "",
-        },
-      ]),
+    [...document.querySelectorAll<HTMLElement>("[data-rail] [data-side-panel]")].map((section) => [
+      section.dataset.sidePanel,
+      {
+        header: section.querySelector(":scope > header > span")?.textContent ?? "",
+        name: section.getAttribute("aria-label") ?? "",
+      },
+    ]),
   );
 }
 
@@ -84,8 +77,18 @@ const SAVED_RULE = automationRuleSchema.parse({
   captainRequested: true,
 });
 
-const drawn = (titles: Record<Panel, string>) =>
-  Object.fromEntries(PANELS.map((id) => [id, { header: titles[id], name: titles[id] }]));
+/**
+ * The fork's Cursorless cheatsheet panel draws on a rail whenever its setting
+ * is on, in every language: the product's name is not translated, so its
+ * header and section name read "Cursorless" in each language. It is kept out
+ * of PANELS, whose titles the Japanese check reads as translated.
+ */
+const CURSORLESS = { header: "Cursorless", name: "Cursorless" };
+
+const drawn = (titles: Record<Panel, string>) => ({
+  ...Object.fromEntries(PANELS.map((id) => [id, { header: titles[id], name: titles[id] }])),
+  cursorless: CURSORLESS,
+});
 
 test("the app's own panels' titles read in the window's language, and follow a language change", async () => {
   await openSize();

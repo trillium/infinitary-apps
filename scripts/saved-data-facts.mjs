@@ -32,10 +32,15 @@ const LEDGERS = {
   database: { path: "src/core/storage/migrations.ts", name: "MIGRATIONS" },
   knowledge: { path: "src/core/storage/knowledgeStore.ts", name: "MIGRATIONS" },
 };
+// The database ledger ends with the steps of src/core/storage/migration-steps/, spread in from their generated order.
+const STEP_ORDER = { path: "src/core/storage/migrationOrder.generated.ts", name: "MIGRATION_STEPS" };
 const FORMAT_PATH = "src/core/storage/savedDataCompatibility.ts";
 
-/** The number of entries in the array literal `name` is set to; null when it cannot be counted. */
-export function countLedger(source, name) {
+/**
+ * The number of entries in the array literal `name` is set to; null when it cannot be counted.
+ * `spreadCount` answers the length of a list spread into it, by that list's name, or null.
+ */
+export function countLedger(source, name, spreadCount = () => null) {
   const file = ts.createSourceFile("ledger.ts", source, ts.ScriptTarget.Latest, true);
   let count = null;
   const visit = (node) => {
@@ -45,10 +50,11 @@ export function countLedger(source, name) {
       node.initializer &&
       ts.isArrayLiteralExpression(node.initializer)
     ) {
-      // A spread's length is not readable here; saying so beats a wrong number.
-      count = node.initializer.elements.some(ts.isSpreadElement)
-        ? null
-        : node.initializer.elements.length;
+      // A spread of a list nothing can count leaves no count; saying so beats a wrong number.
+      count = node.initializer.elements.reduce((sum, element) => {
+        const entries = ts.isSpreadElement(element) ? spreadCount(element.expression.getText(file)) : 1;
+        return sum === null || entries === null ? null : sum + entries;
+      }, 0);
     }
     ts.forEachChild(node, visit);
   };
@@ -75,7 +81,9 @@ export function buildFacts(repo, commit) {
   try {
     const facts = {
       commit,
-      database: countLedger(read(LEDGERS.database.path), LEDGERS.database.name),
+      database: countLedger(read(LEDGERS.database.path), LEDGERS.database.name, (list) =>
+        list === STEP_ORDER.name ? countLedger(read(STEP_ORDER.path), STEP_ORDER.name) : null,
+      ),
       knowledge: countLedger(read(LEDGERS.knowledge.path), LEDGERS.knowledge.name),
       format: formatRevision(read(FORMAT_PATH)),
     };

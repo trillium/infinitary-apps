@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync, web-view, phone-card-fits-iphone-stack and phone-read-a-card-aloud. One entry's status changed: phone-card-fits-iphone-stack is now partly superseded by upstream ae4ad29afe, which replaced its two AnyView calls; no other entry's status changed. Every entry's Present in the tree paths exists in the alpha.280 tree.
+Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync, web-view, card-list-column-titles, phone-card-fits-iphone-stack and phone-read-a-card-aloud. One entry's status changed: phone-card-fits-iphone-stack is now partly superseded by upstream ae4ad29afe, which replaced its two AnyView calls; no other entry's status changed. Every entry's Present in the tree paths exists in the alpha.280 tree.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -99,7 +99,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
 | ["N new" beside the count of cards opens the new cards](new-opens-cards.md) | kept | none |
-| [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | none |
+| [The card list beside a card shows every card's title](card-list-column-titles.md) | kept | `f46ce16f5b` |
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [A command goes back to the last card you used](card-back.md) | kept | none |

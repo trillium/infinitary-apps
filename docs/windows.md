@@ -225,7 +225,11 @@ With more than one round each job's name ends `; round N of M` and each round ke
 `check` runs on a fresh Windows 11 virtual machine for each check, the captain's pick on the Windows plan.
 Its label says which queue the job waits in on the PC's Windows 11 places, from the caller's `queue` input: `shell-pc-win11-release` for a publishing release (`release.yml`), `shell-pc-win11-batch` for a merge batch (`batch-checks.yml`), and `shell-pc-win11` for every other run, a request and a release rehearsal included, as a rehearsal's Mac jobs keep their ordinary kinds (`docs/testing.md`, "Each Mac job's kind and size").
 A request that names an urgent, high or low `priority` waits in that priority's own queue instead, such as `shell-pc-win11-urgent` (`docs/testing.md`, "A check's place in line").
-The PC's placement service starts a waiting release job first, then a batch's, then the rest by priority, and each queue has a label of its own because among jobs that share a label GitHub gives a new runner the oldest one, whichever job the service started it for.
+The PC's placement service starts a waiting release job first,
+then a batch's,
+then the rest by priority,
+and each queue has a label of its own because among jobs that share a label GitHub gives a new runner the oldest one,
+whichever job the service started it for.
 After a requested installer is ready, a GitHub-hosted Ubuntu job looks for active merge batches before the request's fresh Windows 11 jobs enter their usual queues.
 It waits until each batch's two Windows 11 jobs have runners or no longer need them, including when a batch is cancelled, stops its Windows jobs or skips the installer.
 The wait adds up to about 35 minutes on the hosted runner, not counting GitHub's ordinary queue time; it takes no Windows 11 or Mac place.

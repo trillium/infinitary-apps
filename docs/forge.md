@@ -2729,8 +2729,15 @@ Once its base merged:
 That practice version is published only then, at a ref that is no branch or tag (`refs/infinitary/practice/…`, `PRACTICE_REF_PREFIX`), the captain's choice: a host's push triggers watch branches and tags alone, so it starts no check run on any project and shows in no branch list.
 The crewmate fetches it by that ref; a host that refuses the push tells nothing, and the change is left out as the batch forms.
 The record keeps each published ref (`BatchRecord.practiced`), and a pass deletes it with a push once no told rebuild names it, a ref already gone counting as deleted, so a task that closes or is told again leaves none behind.
-A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet: it waits for that rebuild, so its crewmate rebuilds once, on a version that carries both.
-Own edits are what a version changed since the newest commit it shares with the branch work goes into, or since the batch or practice version it was rebuilt on (`OwnEdits`, `src/core/batches/ownEdits.ts`), and they clash where both changed the same lines, in a file batches do not write again ("A clash only in generated files").
+A change whose own edits also clash with those of an earlier change in line still to be rebuilt is not told yet:
+it waits for that rebuild,
+so its crewmate rebuilds once,
+on a version that carries both.
+Own edits are what a version changed since the newest commit it shares with the branch work goes into,
+or since the batch or practice version it was rebuilt on (`OwnEdits`,
+`src/core/batches/ownEdits.ts`),
+and they clash where both changed the same lines,
+in a file batches do not write again ("A clash only in generated files").
 Practice reads every pair of whole versions it has not read yet for one clashing change,
 against the changes ahead of it or the earlier changes still to be rebuilt,
 in one git process (`versionsClashEach`,
@@ -2738,7 +2745,9 @@ in one git process (`versionsClashEach`,
 so a line where a steady share clashes starts git processes in proportion to the line;
 a pair git cannot read that way,
 a clash where batches regenerate and a change tried as its own difference from a merged base are each read alone.
-Their whole versions clashing is not enough (INF-17168): an old change that clashes with newer work on the default branch does so with every later change that carries that work, and one waiting on it would hold them all back.
+Their whole versions clashing is not enough (INF-17168):
+an old change that clashes with newer work on the default branch does so with every later change that carries that work,
+and one waiting on it would hold them all back.
 A change that settled a clash between the version it was rebuilt on and newer work edited those lines itself.
 Git marks a whole stretch of lines where an old change meets newer work, so an edit of another change's inside that stretch still reads as a clash and waits.
 The told rebuild is kept as any other,
@@ -3556,8 +3565,19 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   asked together with the other watches ("Batched watch reads" below),
   up to the two-hour bound,
   which leaves out time held in its CI's queue ("Waiting in its CI's queue" below).
-- **Waiting in its CI's queue**: a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`, `checkItemSchema`), a typed host fact: on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created, so a waiting one carries no start); on GitLab a pipeline or job that is `created`, `pending` or `waiting_for_resource`; on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
-  GitHub's readings were confirmed on a test repository: a run held by a `concurrency` group reads `pending`, and one waiting for a missing runner reads `queued`; GitLab's and Bitbucket's follow their documentation.
+- **Waiting in its CI's queue**:
+  a check the host reports as not started carries `queued` and `queuedAt` (`ForgeCheck`,
+  `checkItemSchema`),
+  a typed host fact:
+  on GitHub a workflow run that is `pending` or `queued` and a check run that is `queued` or `pending` (GitHub sets a check run's `started_at` when it is created,
+  so a waiting one carries no start);
+  on GitLab a pipeline or job that is `created`,
+  `pending` or `waiting_for_resource`;
+  on Bitbucket Pipelines a pipeline none of whose steps has started (`Workflows.waiting`).
+  GitHub's readings were confirmed on a test repository:
+  a run held by a `concurrency` group reads `pending`,
+  and one waiting for a missing runner reads `queued`;
+  GitLab's and Bitbucket's follow their documentation.
   A GitHub run's `waiting` (an environment's approval) and `requested` wait for a person or GitHub, not a machine, and read as running.
   The queued time comes from a run's `run_started_at`,
   which a re-run resets;

@@ -399,7 +399,13 @@ A fresh reading can include `disks` with a name, free bytes and total bytes per 
 The published startup entry also carries `startup: true` and a name in the home’s language.
 Viewers use the marker to translate that name locally, leaving other disk names unchanged.
 A sampled observation may carry `graphics.busyFraction`, the share of the graphics chip in use, which only a Mac with an Apple chip reads; absent is unknown (`graphics-use.md`).
-The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure, known disks, graphics use and each computer's line of declared runs (`load`), never the raw memory counts.
+The published reading keeps every raw count,
+and a panel is handed installed memory,
+the memory-used figure,
+Mac pressure,
+known disks,
+graphics use and each computer's line of declared runs (`load`),
+never the raw memory counts.
 
 ### Files
 

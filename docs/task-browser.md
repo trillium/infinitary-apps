@@ -1789,8 +1789,14 @@ a whole page scrolls to its top before it takes its picture's size and is a fram
 never one still holding the old screen,
 and a size the core asked for meanwhile is kept;
 `pngCrop.test.ts` holds the cut against a real Chrome frame and a picture whose rows use every PNG filter.
-`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site, and of its worker, refused by the core, and websockets reaching only the port on this computer the browser opened, from a page there and from one off it.
-`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead, with stand-ins for a Chrome too old and one that does not start, and Chrome stopped after an open that failed.
+`chromeEngine.integration.test.ts` also holds the requests of a frame inside a frame from another site,
+and of its worker,
+refused by the core,
+and websockets reaching only the port on this computer the browser opened,
+from a page there and from one off it.
+`chromeEngine.profiles.integration.test.ts` also holds the three reasons the built-in engine opens instead,
+with stand-ins for a Chrome too old and one that does not start,
+and Chrome stopped after an open that failed.
 `pageFrameIds.test.ts` holds the frames a Chrome page owns for its downloads: every tree of up to three frames under the page, each in the page's process or its own, in every order Chrome tells of them, and each frame's removal.
 `chromeEngine.test.ts` holds the oldest version driven on each platform, where Chrome would keep a profile's cache outside it on a Mac, on Linux and on Windows, and the removal of those caches leaving the rest of the cache folder.
 `findChrome.test.ts`,

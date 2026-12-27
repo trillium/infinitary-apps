@@ -1175,8 +1175,33 @@ The manifest has:
   Show the exact sheet before approved spend; the 100 million standing allowance is for the round, not each shard.
 - `client`: `{ "executable": ..., "version": "x.y.z" }`, the absolute path of the Claude Code client every seat runs and the version its `--version` reports.
   Name the version's own file, such as `~/.local/share/claude/versions/2.1.356` written out in full, rather than a link the client's updater moves.
-  The sheet, its live run and each seat check that the file is there and reports that version: a sheet or run that fails is refused, and a seat that fails does not open, so the run stops and its pair reads interrupted (`Claude client changed`).
-- `cases`: entries with opaque `id` (`t01`, `t02`, …), `source` (`public` or `infinitary`), `language` (`python`, `typescript`, `go` or `rust`), `size` (`small`, `medium` or `multi-file`), `project` (the name the case's repository goes by, in letters, digits, dots, dashes and underscores), absolute local `mirror`, full `base` hash, offline shell `install`, `delivery` (`queue-pr` or `direct-pr`), verbatim `words`, builder `goal`, boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
+  The sheet,
+  its live run and each seat check that the file is there and reports that version:
+  a sheet or run that fails is refused,
+  and a seat that fails does not open,
+  so the run stops and its pair reads interrupted (`Claude client changed`).
+- `cases`:
+  entries with opaque `id` (`t01`,
+  `t02`,
+  …),
+  `source` (`public` or `infinitary`),
+  `language` (`python`,
+  `typescript`,
+  `go` or `rust`),
+  `size` (`small`,
+  `medium` or `multi-file`),
+  `project` (the name the case's repository goes by,
+  in letters,
+  digits,
+  dots,
+  dashes and underscores),
+  absolute local `mirror`,
+  full `base` hash,
+  offline shell `install`,
+  `delivery` (`queue-pr` or `direct-pr`),
+  verbatim `words`,
+  builder `goal`,
+  boolean `seen` and `acceptance` with absolute test-only `patch` and `command` as an argv array.
 - Optional `only`: `{ "seats": ["firstmate"], "tasks": ["t01", "t05"], "repeats": [1] }` keeps those seats, tasks and repeats of the schedule; a field left out keeps everything.
   The seats are `firstmate`, `infinitary` (the builder) and `plain`, and a task or repeat the round does not have is refused.
 - Optional `pairs`: `{ "skip": 0, "take": 3 }` selects a contiguous portion of the run-major schedule, counted after `only`.

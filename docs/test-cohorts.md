@@ -14,8 +14,23 @@ Linux keeps every file, including every probe, in test groups that name only pro
 When adding a case that needs macOS, add its file to that list; the scratch Keychain probes retain their existing opt-in gates.
 `tests/release-workflows-verification.test.ts` uses real Vitest file discovery to check the Mac selection, its cohort assignments and its inclusion in the complete Linux suite.
 
-Requested runs (`ci.yml`) run the same projects on separate machines, and so does a push to `main`, once, in the full check's Linux test groups (`verify.yml`); PRs omit the full unit, integration and probe sweeps: `unit-tests` and `integration-tests` run `pure`, `unit`, `unit-isolated`, `browser` and `integration` in the full check's own groups below, one machine each, and `probe-tests` runs every file of `probe` on one ("Probes" below, `docs/testing.md`).
-One hosted machine took more than an hour over the in-memory and browser files, so those groups are the requested sweep's too, and its test steps end at the full check's 60 minutes (INF-11196); `tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
+Requested runs (`ci.yml`) run the same projects on separate machines,
+and so does a push to `main`,
+once,
+in the full check's Linux test groups (`verify.yml`);
+PRs omit the full unit,
+integration and probe sweeps:
+`unit-tests` and `integration-tests` run `pure`,
+`unit`,
+`unit-isolated`,
+`browser` and `integration` in the full check's own groups below,
+one machine each,
+and `probe-tests` runs every file of `probe` on one ("Probes" below,
+`docs/testing.md`).
+One hosted machine took more than an hour over the in-memory and browser files,
+so those groups are the requested sweep's too,
+and its test steps end at the full check's 60 minutes (INF-11196);
+`tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
 The full check's `linux-tests` job splits them across ten machines with vitest's own `--shard`:
 `pure`,
 `unit` and `unit-isolated` in three groups,

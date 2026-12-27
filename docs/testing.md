@@ -1596,8 +1596,23 @@ The Mac lanes (the two native jobs,
 seven parallel journeys groups and the first twelve desktop groups) run on GitHub's `macos-15`,
 which runs up to 50 of the organization's Mac jobs at once,
 so the project's compute Macs are left to phone checks and the thirteenth desktop group ("E2E scheduling and launch diagnostics").
-The sweep's Mac unit lane runs the live pi.dev catalog probe (`src/core/pi/piCatalogProbe.test.ts`, `docs/model-lists.md`) in a step of its own, `Live pi.dev catalog probe (warns, never holds the batch)`, which leaves a warning and a summary line when the probe fails and never fails the lane, since pi.dev serving a newer model fails it with no change at fault (the captain's pick in the daily velocity review of 2026-12-22, after the probe held seven approved changes for 49.6 minutes; `verify.yml`'s `live_catalog: warn`); an outside contributor's pull request, which runs the batch's selection, runs it the same way.
-The alpha keeps it as a gate: an alpha that reuses a batch's or main's checks runs the probe alone in its `live-catalog` job (`live_catalog: only`), whose pass its zip job waits for, and with it the update check, the upload and publication; an alpha that runs every lane gates on it in its own Mac unit lane, as main's full check does.
+The sweep's Mac unit lane runs the live pi.dev catalog probe (`src/core/pi/piCatalogProbe.test.ts`,
+`docs/model-lists.md`) in a step of its own,
+`Live pi.dev catalog probe (warns, never holds the batch)`,
+which leaves a warning and a summary line when the probe fails and never fails the lane,
+since pi.dev serving a newer model fails it with no change at fault (the captain's pick in the daily velocity review of 2026-12-22,
+after the probe held seven approved changes for 49.6 minutes;
+`verify.yml`'s `live_catalog: warn`);
+an outside contributor's pull request,
+which runs the batch's selection,
+runs it the same way.
+The alpha keeps it as a gate:
+an alpha that reuses a batch's or main's checks runs the probe alone in its `live-catalog` job (`live_catalog: only`),
+whose pass its zip job waits for,
+and with it the update check,
+the upload and publication;
+an alpha that runs every lane gates on it in its own Mac unit lane,
+as main's full check does.
 Beside it, the `critical-path` job runs the critical path on the same version on GitHub's hosted Linux ("The critical path"), so the batch's check runs it whatever part of the full check the sweep runs (the captain, on INF-2508: "the e2e journey + browser tests should all run during the sweep batch").
 The `startup` job runs the Linux automatic startup fixtures, `linux-startup.yml`, on the same version on GitHub's hosted Ubuntu, so they run before a merge (the captain's pick on INF-3052, "In the batch check, beside the critical-path journey").
 The `notes` job runs the release notes check,
@@ -2168,7 +2183,15 @@ Its `journeys` jobs run the emulator journeys, instrumented test classes under `
 `scripts/android-journeys.ts` first builds once with `:app:fetchJourneyInputs` and the app's two APKs,
 installs the instrumented test APK,
 pushes a copy of it for the loopback bridge and stops the emulator's keyboard correcting typed keys (`docs/testing/typed-keys.md`).
-It runs each class on the emulator itself, detached from the adb link, so an adb drop leaves the class running (`scripts/android-instrument.ts`): the app is installed fresh, a script started in a session of its own runs `am instrument -r` into a file, and the runner asks each second whether it is done, waiting through a drop for the emulator to come back within three minutes, then writes the class's JUnit report from the raw output, which it keeps beside the report as `instrument.txt`.
+It runs each class on the emulator itself,
+detached from the adb link,
+so an adb drop leaves the class running (`scripts/android-instrument.ts`):
+the app is installed fresh,
+a script started in a session of its own runs `am instrument -r` into a file,
+and the runner asks each second whether it is done,
+waiting through a drop for the emulator to come back within three minutes,
+then writes the class's JUnit report from the raw output,
+which it keeps beside the report as `instrument.txt`.
 No class runs twice: a drop only fails the runner's own question or step, and a step the watch saw a drop under is sent again once the emulator is back, each one being safe to send twice.
 It gives each class its own test home,
 and the class reaches it over the emulator's network,
@@ -2356,7 +2379,21 @@ since one job took a median 8.4 minutes and ended 11 of the 28 sampled checks it
 the captain's pick "Split the browser tests into three jobs beside the others");
 the sweep uses the same balance across two groups.
 A change whose tests fill more than one part runs its later parts a machine each ("Notes", INF-5493): `reached-tests-parts` starts parts 2 to 4 beside the other jobs on every change, and each ends after its install when the change needs fewer, as a change whose tests hold under 240 measured seconds and no file that takes its own part does; `reached-tests-wide-parts` runs any part past the fourth once `code-checks` has counted them.
-On a pushed branch, `windows-tests` runs the Windows-only tests the change reaches, the files `windows.yml`'s `tests` job runs, one entry each in `.github/windows-tests/` (`scripts/windows-paths.ts`, `windowsOnlyTests`), since their Windows cases skip on Linux: `journeys-list` lists them (`node scripts/unit-repeats.ts --reach --windows`) and the job calls `windows.yml` with `tests`, which runs only those files on the Windows the batch runs them on and builds no installer; on the fork, `trillium/infinitary-apps`, the job skips whatever the change reaches (`.capabilities/fork-skips-upstream-ci.md`); a change that reaches none skips it (INF-16142's fix 3: a change broke `src/core/policy/readPolicy.registry.integration.test.ts`, passed its branch check with every Windows case skipped, and held its batch 34.6 minutes).
+On a pushed branch,
+`windows-tests` runs the Windows-only tests the change reaches,
+the files `windows.yml`'s `tests` job runs,
+one entry each in `.github/windows-tests/` (`scripts/windows-paths.ts`,
+`windowsOnlyTests`),
+since their Windows cases skip on Linux:
+`journeys-list` lists them (`node scripts/unit-repeats.ts --reach --windows`) and the job calls `windows.yml` with `tests`,
+which runs only those files on the Windows the batch runs them on and builds no installer;
+on the fork,
+`trillium/infinitary-apps`,
+the job skips whatever the change reaches (`.capabilities/fork-skips-upstream-ci.md`);
+a change that reaches none skips it (INF-16142's fix 3:
+a change broke `src/core/policy/readPolicy.registry.integration.test.ts`,
+passed its branch check with every Windows case skipped,
+and held its batch 34.6 minutes).
 All four run on GitHub's hosted `ubuntu-24.04`, since `LINUX_QUEUES` names no `typecheck` queue ("Each Linux job's kind", INF-6330's plan); an outside contributor's pull request takes hosted Ubuntu whatever the variables say (`docs/public-ci.md`, "Outside contributors").
 Its steps keep what caught problems on pull requests and leave the rest to the swept batch, which runs everything on each approved change before it reaches `main` ("The swept batch").
 Every version runs the release notes check,
@@ -3177,8 +3214,20 @@ The helper asks the test process's python3, under the test's own HOME, which int
 
 ## Every process's command
 
-A test, helper or script that reads every running process with its command, the Android journeys job's emulator stop (`scripts/android-emulator-stop.ts`) included, reads it through `processTable()` (`tests/helpers/processTable.ts`), which keeps each command whole and reads past the 1 MiB that `execFileSync` and `spawnSync` hold by default.
-A busy computer's list outgrows that default: a Mac mini running about 2,650 processes printed 1.4 MB, and every read held to it threw `ENOBUFS`, or, where the read ignored its error, kept only the first rows: `ps` lists processes by process id, so such a read missed those with the highest ids, mostly the newest.
+A test,
+helper or script that reads every running process with its command,
+the Android journeys job's emulator stop (`scripts/android-emulator-stop.ts`) included,
+reads it through `processTable()` (`tests/helpers/processTable.ts`),
+which keeps each command whole and reads past the 1 MiB that `execFileSync` and `spawnSync` hold by default.
+A busy computer's list outgrows that default:
+a Mac mini running about 2,650 processes printed 1.4 MB,
+and every read held to it threw `ENOBUFS`,
+or,
+where the read ignored its error,
+kept only the first rows:
+`ps` lists processes by process id,
+so such a read missed those with the highest ids,
+mostly the newest.
 `longProcessList()` (`tests/helpers/longProcessList.ts`) makes any computer's list longer than 1 MiB with shells holding long arguments:
 `tests/helpers/processTable.test.ts` holds the reader to listing each of them with its parent,
 group and whole command,

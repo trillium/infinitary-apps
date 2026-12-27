@@ -1270,7 +1270,9 @@ so its row says Infinitary keeps it for a decision model and offers Manage in In
 which opens Decisions on the first kept key's menu,
 and the broker's `keeps` names the entries the saved `decision-keys` setting still uses.
 The Gemini key a person adds for calls in Settings → Intelligence → Models → Live voice is the same consent: its `live-voice` broker declares `signIn` and sends only to Google, for the live model list and a one-session token for each session of a call, and Remove the Gemini key forgets the entry ([Live voice](live-voice.md#the-gemini-key)).
-Its hidden entry carries the typed `consumer` `live-voice`, so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence, which opens the menu on Google's row in Live voice.
+Its hidden entry carries the typed `consumer` `live-voice`,
+so its row says Infinitary keeps it for Gemini live voice models and offers Manage in Intelligence,
+which opens the menu on Google's row in Live voice.
 A key or secret header given to a custom API from Secrets is the same consent.
 Its `custom-api` broker declares `signIn`, and the connection sends the value only to its own address.
 Removing the connection, or typing another value there, forgets the entry.

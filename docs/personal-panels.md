@@ -303,7 +303,14 @@ each after a question whose Cancel has focus (design skill `components/panel/Pan
 "Removing a panel",
 and `components/core/PanelsSettings.prompt.md`,
 "Removing a row").
-Every door runs the one removal, `removePanel` (`src/core/personal/panelRemoval.ts`), over `inf:plugins:remove` for the window: a panel of the captain's own leaves the workspace in one commit, an added one goes through its installer with its data, its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own, `docs/live-prototype-security.md` "Sound"), and the feed says which.
+Every door runs the one removal,
+`removePanel` (`src/core/personal/panelRemoval.ts`),
+over `inf:plugins:remove` for the window:
+a panel of the captain's own leaves the workspace in one commit,
+an added one goes through its installer with its data,
+its place in the arrangement and the captain's press in it are forgotten (so a new panel under its name starts no sound before a press of its own,
+`docs/live-prototype-security.md` "Sound"),
+and the feed says which.
 The app's own panels are only hidden and a runbook's panel goes with its runbook, so neither offers a Remove.
 
 **Share.**

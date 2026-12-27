@@ -246,7 +246,11 @@ While that word is null,
 Create link holds no count and no first week,
 so a link may last up to 30 days from the start,
 and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
-A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
+A number,
+an answer without the field or a refusal for too many open links puts the app's own 10 back;
+any other refusal,
+or a service that cannot be reached,
+says nothing about the count and changes nothing.
 Because only a new link's answer lifts the count,
 a first mate the service has not told yet sees the free allowance,
 its first week included,

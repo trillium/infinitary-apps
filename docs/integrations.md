@@ -671,10 +671,22 @@ it opens Discord's setup in the MCP form's place (`DiscordSetup.tsx`):
 
 1. Open the Developer Portal, sign in to Discord, press New Application and name it.
 2. On the application's Bot page, turn on Message Content Intent and turn Public Bot off.
-3. Press Reset Token and paste the token; it goes only to the home, which keeps it in Secrets as "<bot name> bot token", leaving out a final "bot" the name already has, and never answers it back (`inf:integrations:discord`).
-4. Connect checks the token with `GET /users/@me` and `GET /applications/@me`, which answer the bot's name, the application's id and its owner, and `GET /users/@me/guilds` for its servers; Discord refusing the token adds nothing and says so.
+3. Press Reset Token and paste the token;
+   it goes only to the home,
+   which keeps it in Secrets as "<bot name> bot token",
+   leaving out a final "bot" the name already has,
+   and never answers it back (`inf:integrations:discord`).
+4. Connect checks the token with `GET /users/@me` and `GET /applications/@me`,
+   which answer the bot's name,
+   the application's id and its owner,
+   and `GET /users/@me/guilds` for its servers;
+   Discord refusing the token adds nothing and says so.
    A token already kept in Secrets is given with one Allow instead of steps 3 and 4 (`docs/secrets.md`, "The other places a key goes").
-5. The setup then offers Add to a server, the invite link `https://discord.com/oauth2/authorize?client_id=<application>&scope=bot&permissions=309237763136`, saying that adding a bot needs the Manage Server permission there, and Check now, which lists the servers it is in.
+5. The setup then offers Add to a server,
+   the invite link `https://discord.com/oauth2/authorize?client_id=<application>&scope=bot&permissions=309237763136`,
+   saying that adding a bot needs the Manage Server permission there,
+   and Check now,
+   which lists the servers it is in.
 
 The invite asks for eight permissions alone (`DISCORD_PERMISSION_BITS`):
 View Channels,

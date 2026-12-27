@@ -1,5 +1,4 @@
 import { FILES_COMMAND, type FilesAnswer } from "@shared/files";
-import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 import { renderReply } from "./keptReply";

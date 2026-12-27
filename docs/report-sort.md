@@ -575,7 +575,11 @@ set at every idle boundary (a turn ending clean or failed,
 a resume that went idle),
 cleared when a turn other than a quiet look or a priority notice's starts.
 Beside it `recovery_rung` (0 none, 1 nudged, 2 woken, 3 card raised), `recovery_count` (wakes sent) and `recovery_at` (when the ladder last acted).
-A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started, which is the ladder acting (the steer is recorded as the supervisor's, and `onlyLadderSteers` reads that off the timeline), and a quiet look or a turn that reads only a priority notice, which leave the task as it was ("The quiet look" and "The priority notice" above).
+A new turn starts a new episode and resets all of it - except the turn the ladder's own nudge started,
+which is the ladder acting (the steer is recorded as the supervisor's,
+and `onlyLadderSteers` reads that off the timeline),
+and a quiet look or a turn that reads only a priority notice,
+which leave the task as it was ("The quiet look" and "The priority notice" above).
 That turn stays the ladder's when it also carries a row that moves nothing by being read,
 such as a priority notice,
 a policy,

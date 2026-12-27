@@ -37,6 +37,9 @@ export const KEPT_KEYS = {
   note: [
     // A reworked merge card held for its new version's checks (`CardRelease`).
     "reworkHeld",
+    // The priority a fast-path press restores, and the press's own mark (`taskFastPath.ts`).
+    "fastPath",
+    "from",
     // What became of a closed task's temporary folder (`TaskTempFiles`).
     "tempRemoved",
     "tempKept",

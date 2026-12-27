@@ -16,6 +16,7 @@ import * as m from "../../src/shared/i18n/messages.generated";
 import { englishOf, said } from "../../src/shared/i18n/said";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
+import { leaveConversation } from "./lastTurn";
 import { promptInput } from "./prompt";
 import { feedLine } from "./rails";
 import { readSavedData } from "./savedData";
@@ -120,6 +121,7 @@ test("a project follows its moved folder with its open tasks, one of them mid-tu
     };
 
     await say(`${START_WORK}${repo.name}`);
+    await leaveConversation(page);
     // The copy's own turn is held open, and the folder's has ended.
     await expect.poll(() => mockProvider.heldThreadAnswers(), { timeout: 60_000 }).toBe(1);
     await expect

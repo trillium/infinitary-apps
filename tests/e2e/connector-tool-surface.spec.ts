@@ -10,6 +10,7 @@ import { INBOX_WORDS } from "../../src/shared/integrations";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type LaunchedApp, launchApp } from "./launch";
 import { settingsSection } from "./settings";
+import { shownCard } from "./stack";
 import { focusOn, pressKey, runFromSearch } from "./windowKeys";
 
 /**
@@ -159,7 +160,7 @@ async function connectedHome(): Promise<{ home: LaunchedApp; line: string }> {
   });
   opened.push(home);
   const { app, page } = home;
-  await expect(page.getByText(RELEASE.title).first()).toBeVisible();
+  await expect(shownCard(page, RELEASE.title).or(shownCard(page, DEPLOY.title))).toBeVisible();
 
   await runFromSearch(app, page, "settings.integrations");
   const integrations = settingsSection(page, "integrations");

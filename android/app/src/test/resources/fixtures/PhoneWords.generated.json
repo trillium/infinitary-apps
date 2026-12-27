@@ -757,6 +757,7 @@
   {"said":{"m":"cardClaudeOwnFolderSignIn"},"words":"Sign in"},
   {"said":{"m":"cardClaudeOwnFolderTitle","a":{"account":"‹account›"}},"words":"Sign in to ‹account› once more"},
   {"said":{"m":"cardClaudeOwnFolderTitleThere","a":{"account":"‹account›","where":"‹where›"}},"words":"Sign in to ‹account› ‹where› once more"},
+  {"said":{"m":"cardClaudeOwnFolderTryingToken"},"words":"A saved setup token is being tried first"},
   {"said":{"m":"cardClaudeOwnFolderUseToken"},"words":"Use a setup token"},
   {"said":{"m":"cardClaudeOwnFolderUseTokenFrom","a":{"who":"‹who›"}},"words":"Use the setup token from ‹who›"},
   {"said":{"m":"cardClaudeOwnFolderWho","a":{"account":"‹account›","organization":"‹organization›"}},"words":"Sign in as ‹account› in ‹organization›, so the account keeps the same login."},

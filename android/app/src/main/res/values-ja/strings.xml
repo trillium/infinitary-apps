@@ -940,6 +940,7 @@
     <string name="cardClaudeOwnFolderSignIn">サインイン</string>
     <string name="cardClaudeOwnFolderTitle">%1$s にもう一度サインインしてください</string>
     <string name="cardClaudeOwnFolderTitleThere">%2$s の %1$s にもう一度サインインしてください</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">セットアップトークンを使う</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">%1$s のセットアップトークンを使う</string>
     <string name="cardClaudeOwnFolderWho">同じログインのままにするため、%2$s の %1$s としてサインインしてください。</string>

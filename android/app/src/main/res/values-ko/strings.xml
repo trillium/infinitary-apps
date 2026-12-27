@@ -940,6 +940,7 @@
     <string name="cardClaudeOwnFolderSignIn">로그인</string>
     <string name="cardClaudeOwnFolderTitle">%1$s에 한 번 더 로그인하세요</string>
     <string name="cardClaudeOwnFolderTitleThere">%2$s %1$s에 한 번 더 로그인하세요</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">설정 토큰 사용</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">%1$s의 설정 토큰 사용</string>
     <string name="cardClaudeOwnFolderWho">계정이 같은 로그인을 유지하도록 %2$s의 %1$s(으)로 로그인하세요.</string>

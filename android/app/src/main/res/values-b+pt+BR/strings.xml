@@ -1024,6 +1024,7 @@
     <string name="cardClaudeOwnFolderSignIn">Entrar</string>
     <string name="cardClaudeOwnFolderTitle">Entre em %1$s mais uma vez</string>
     <string name="cardClaudeOwnFolderTitleThere">Entre em %1$s %2$s mais uma vez</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Usar um token de configuração</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Usar o token de configuração de %1$s</string>
     <string name="cardClaudeOwnFolderWho">Entre como %1$s em %2$s, para que a conta mantenha o mesmo login.</string>

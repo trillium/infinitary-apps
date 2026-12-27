@@ -29480,6 +29480,33 @@ ${events}` : prompt;
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
+     * Places a saved setup token for one account into this computer's token
+     * folder and adopts it (`try-saved-setup-token`). The token rides once,
+     * as a secret order, and is never logged. An older computer is not asked.
+     */
+    "inf:sign-ins:try-saved-setup-token": {
+      request: tuple([
+        object({
+          accountId: string().min(1).max(256),
+          name: string().min(1).max(128),
+          token: string().min(20).max(2048)
+        })
+      ]),
+      response: union([okSchema, object({ refused: literal(true) })])
+    },
+    /**
+     * The saved setup token for one of this computer's accounts, so the home
+     * can try it on another computer. A secret order: the value is not logged.
+     * An older computer is not asked.
+     */
+    "inf:sign-ins:read-saved-setup-token": {
+      request: tuple([object({ accountId: string().min(1).max(256) })]),
+      response: union([
+        object({ token: string().min(20).max(2048) }),
+        object({ refused: literal(true) })
+      ])
+    },
+    /**
      * Ends the spent allowance held since `since` on one of that computer's
      * own accounts before its named reset (`AccountVault.endSpentHold`), from
      * the contract change `early-limit-reset`: the home read the same login

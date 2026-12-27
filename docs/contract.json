@@ -228135,6 +228135,123 @@
           ]
         }
       },
+      "inf:sign-ins:try-saved-setup-token": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "token": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "accountId",
+                "name",
+                "token"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "ok"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "refused": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "refused"
+              ]
+            }
+          ]
+        }
+      },
+      "inf:sign-ins:read-saved-setup-token": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "accountId"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "string",
+                  "minLength": 20,
+                  "maxLength": 2048
+                }
+              },
+              "required": [
+                "token"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "refused": {
+                  "type": "boolean",
+                  "const": true
+                }
+              },
+              "required": [
+                "refused"
+              ]
+            }
+          ]
+        }
+      },
       "inf:sign-ins:limit-reset": {
         "effect": "change",
         "request": {

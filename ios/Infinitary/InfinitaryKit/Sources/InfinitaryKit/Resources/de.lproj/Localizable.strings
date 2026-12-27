@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Anmelden";
 "cardClaudeOwnFolderTitle" = "Melde dich noch einmal bei %1$@ an";
 "cardClaudeOwnFolderTitleThere" = "Melde dich %2$@ noch einmal bei %1$@ an";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Setup-Token verwenden";
 "cardClaudeOwnFolderUseTokenFrom" = "Setup-Token von %1$@ verwenden";
 "cardClaudeOwnFolderWho" = "Melde dich als %1$@ in %2$@ an, damit das Konto dieselbe Anmeldung behält.";

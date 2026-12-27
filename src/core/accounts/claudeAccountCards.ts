@@ -76,6 +76,17 @@ export type ClaudeAccountCardsOptions = {
   tokenElsewhere?: (accountId: string) => string | undefined;
   /** Whether the account's computer can make a setup token itself; its card's button then makes one where no other computer holds one. */
   mintsSetupTokens?: () => boolean;
+  /**
+   * A saved setup token for this account is still to try, or a try has not
+   * yet shown in the view. The once-more card stays down (`fork_savedSetupTokenFirst`).
+   */
+  holdsSignInCardOff?: (accountId: string) => boolean;
+  /** The first saved setup token that has not been refused, when the card is held off. */
+  nextSavedToken?: (accountId: string) => string | undefined;
+  /** Try that saved token. A token value never reaches this layer. */
+  trySavedToken?: (accountId: string, tokenId: string) => void;
+  /** The account left the Terminal's login, so a later missing sign-in tries saved tokens again. */
+  savedTokenEpisodeEnded?: (accountId: string) => void;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -194,7 +205,19 @@ export class ClaudeAccountCards {
         );
       }
       const legacy = this.asksToMove(account);
-      if (legacy && !this.askedToMove.has(account.id)) {
+      if (!legacy) this.options.savedTokenEpisodeEnded?.(account.id);
+      // A saved token is tried before the card, and the card is raised only
+      // once every saved token is refused.
+      if (!isAntigravity && legacy && this.options.holdsSignInCardOff?.(account.id)) {
+        if (this.askedToMove.delete(account.id)) {
+          this.options.cards.withdrawHostCard(
+            claudeOwnFolderCardId(account.id),
+            m.cardClaudeOwnFolderTryingToken(),
+          );
+        }
+        const next = this.options.nextSavedToken?.(account.id);
+        if (next !== undefined) this.options.trySavedToken?.(account.id, next);
+      } else if (legacy && !this.askedToMove.has(account.id)) {
         this.askedToMove.set(account.id, account.providerId ?? "");
         if (isAntigravity) {
           this.options.cards.raiseHostCard(

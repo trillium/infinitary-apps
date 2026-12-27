@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Zaloguj się";
 "cardClaudeOwnFolderTitle" = "Zaloguj się jeszcze raz na konto %1$@";
 "cardClaudeOwnFolderTitleThere" = "Zaloguj się jeszcze raz na konto %1$@ %2$@";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Use a setup token";
 "cardClaudeOwnFolderUseTokenFrom" = "Use the setup token from %1$@";
 "cardClaudeOwnFolderWho" = "Zaloguj się jako %1$@ w organizacji %2$@, aby konto zachowało to samo logowanie.";

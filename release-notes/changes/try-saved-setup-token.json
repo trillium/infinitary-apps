@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "try-saved-setup-token",
+      "kind": "fix",
+      "area": "cards",
+      "title": "A saved Claude setup token is tried before asking you to sign in again",
+      "body": "When Claude is not signed in for an account on a computer, and Infinitary has already saved a setup token for that account, it tries the saved token first. The sign-in card appears only when every saved token is refused. Sign in stays the default on that card.",
+      "noPicture": "The sign-in card no longer appears when a saved setup token can be tried, so there is no new view to show.",
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

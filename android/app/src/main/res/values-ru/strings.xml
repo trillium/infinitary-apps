@@ -1066,6 +1066,7 @@
     <string name="cardClaudeOwnFolderSignIn">Войти</string>
     <string name="cardClaudeOwnFolderTitle">Войдите в аккаунт %1$s ещё раз</string>
     <string name="cardClaudeOwnFolderTitleThere">Войдите в аккаунт %1$s %2$s ещё раз</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Использовать токен настройки</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Использовать токен настройки с %1$s</string>
     <string name="cardClaudeOwnFolderWho">Войдите в аккаунт %1$s в организации %2$s, чтобы у аккаунта остался тот же вход.</string>

@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Đăng nhập";
 "cardClaudeOwnFolderTitle" = "Đăng nhập vào %1$@ một lần nữa";
 "cardClaudeOwnFolderTitleThere" = "Đăng nhập vào %1$@ %2$@ một lần nữa";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Dùng mã thiết lập";
 "cardClaudeOwnFolderUseTokenFrom" = "Dùng mã thiết lập từ %1$@";
 "cardClaudeOwnFolderWho" = "Đăng nhập bằng %1$@ trong %2$@, để tài khoản giữ nguyên thông tin đăng nhập cũ.";

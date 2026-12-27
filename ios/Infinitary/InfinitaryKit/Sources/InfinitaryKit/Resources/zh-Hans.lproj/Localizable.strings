@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "登录";
 "cardClaudeOwnFolderTitle" = "再登录一次 %1$@";
 "cardClaudeOwnFolderTitleThere" = "再次登录%2$@的 %1$@";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "使用设置令牌";
 "cardClaudeOwnFolderUseTokenFrom" = "使用 %1$@ 上的设置令牌";
 "cardClaudeOwnFolderWho" = "请以 %2$@ 中的 %1$@ 登录，让该账户保持同一登录。";

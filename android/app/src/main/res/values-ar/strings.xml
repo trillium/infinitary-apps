@@ -1150,6 +1150,7 @@
     <string name="cardClaudeOwnFolderSignIn">تسجيل الدخول</string>
     <string name="cardClaudeOwnFolderTitle">سجّل الدخول إلى %1$s مرة أخرى</string>
     <string name="cardClaudeOwnFolderTitleThere">سجّل الدخول إلى %1$s %2$s مرة أخرى</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">استخدام رمز إعداد</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">استخدام رمز الإعداد من %1$s</string>
     <string name="cardClaudeOwnFolderWho">سجّل الدخول باسم %1$s في %2$s، ليبقى الحساب على تسجيل الدخول نفسه.</string>

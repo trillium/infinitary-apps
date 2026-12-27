@@ -62,6 +62,12 @@ See [A computer that runs work](/your-other-computers/#a-computer-that-runs-work
 Each Claude account must be your own subscription.
 Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordinary, individual use.
 
+## A saved setup token
+
+When Claude is not signed in for an account on a computer, and Infinitary has already saved a setup token for that account, it tries the saved token before asking you to sign in again.
+The sign-in card appears only when every saved token is refused.
+**Sign in** stays the button the card offers first.
+
 ## Your Google AI plan through Antigravity
 
 Antigravity runs your crewmates only, never your first mate.

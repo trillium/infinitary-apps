@@ -940,6 +940,7 @@
     <string name="cardClaudeOwnFolderSignIn">登录</string>
     <string name="cardClaudeOwnFolderTitle">再登录一次 %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">再次登录%2$s的 %1$s</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">使用设置令牌</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">使用 %1$s 上的设置令牌</string>
     <string name="cardClaudeOwnFolderWho">请以 %2$s 中的 %1$s 登录，让该账户保持同一登录。</string>

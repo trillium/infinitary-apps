@@ -1064,6 +1064,7 @@
     <string name="cardClaudeOwnFolderSignIn">Zaloguj się</string>
     <string name="cardClaudeOwnFolderTitle">Zaloguj się jeszcze raz na konto %1$s</string>
     <string name="cardClaudeOwnFolderTitleThere">Zaloguj się jeszcze raz na konto %1$s %2$s</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Use the setup token from %1$s</string>
     <string name="cardClaudeOwnFolderWho">Zaloguj się jako %1$s w organizacji %2$s, aby konto zachowało to samo logowanie.</string>

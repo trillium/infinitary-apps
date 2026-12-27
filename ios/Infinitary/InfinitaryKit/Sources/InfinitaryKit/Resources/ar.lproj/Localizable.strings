@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "تسجيل الدخول";
 "cardClaudeOwnFolderTitle" = "سجّل الدخول إلى %1$@ مرة أخرى";
 "cardClaudeOwnFolderTitleThere" = "سجّل الدخول إلى %1$@ %2$@ مرة أخرى";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "استخدام رمز إعداد";
 "cardClaudeOwnFolderUseTokenFrom" = "استخدام رمز الإعداد من %1$@";
 "cardClaudeOwnFolderWho" = "سجّل الدخول باسم %1$@ في %2$@، ليبقى الحساب على تسجيل الدخول نفسه.";

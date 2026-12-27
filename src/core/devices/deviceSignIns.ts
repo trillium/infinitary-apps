@@ -98,6 +98,8 @@ const SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 
 /** A computer that makes a setup token from a pasted code (`setup-token-mint-on-work.md`). */
 const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
+/** A computer that tries a saved setup token before the once-more card (`try-saved-setup-token.md`). */
+const TRY_SAVED_SETUP_TOKEN = contractChange("try-saved-setup-token");
 
 type Running = DeviceSignInFlow & {
   /** The person's word for a project host ("GitHub"). */
@@ -1062,6 +1064,67 @@ export class DeviceSignIns {
    * (`computer-account-refusal.md`). Resolves once that computer's rows
    * came back.
    */
+  /**
+   * Tries a saved setup token on that computer. The token rides in a secret
+   * order. A refusal, including an older computer, is `refused`, and the
+   * error's words are not logged: they can echo the order.
+   */
+  async trySavedSetupToken(
+    deviceId: string,
+    accountId: string,
+    name: string,
+    token: string,
+  ): Promise<"placed" | "refused"> {
+    if (!this.options.work.inReach(deviceId)) return "refused";
+    if (!listsChange(this.options.work.version(deviceId)?.changes, TRY_SAVED_SETUP_TOKEN))
+      return "refused";
+    try {
+      const answer = signInOrders["inf:sign-ins:try-saved-setup-token"].response.safeParse(
+        await this.options.work.ask(
+          deviceId,
+          "inf:sign-ins:try-saved-setup-token",
+          [{ accountId, name, token }],
+          { secret: true },
+        ),
+      );
+      if (!answer.success || !("ok" in answer.data)) return "refused";
+      await this.refresh(deviceId);
+      return "placed";
+    } catch (error) {
+      console.warn(
+        `[sign-ins] a saved setup token was not tried: ${error instanceof Error ? error.name : typeof error}`,
+      );
+      return "refused";
+    }
+  }
+
+  /**
+   * One saved setup token from that computer, to try on another. The value
+   * is not logged. An older computer, or a row with no token, is refused.
+   */
+  async readSavedSetupToken(deviceId: string, accountId: string): Promise<string | undefined> {
+    if (!this.options.work.inReach(deviceId)) return undefined;
+    if (!listsChange(this.options.work.version(deviceId)?.changes, TRY_SAVED_SETUP_TOKEN))
+      return undefined;
+    try {
+      const answer = signInOrders["inf:sign-ins:read-saved-setup-token"].response.safeParse(
+        await this.options.work.ask(
+          deviceId,
+          "inf:sign-ins:read-saved-setup-token",
+          [{ accountId }],
+          { secret: true },
+        ),
+      );
+      if (!answer.success || !("token" in answer.data)) return undefined;
+      return answer.data.token;
+    } catch (error) {
+      console.warn(
+        `[sign-ins] a saved setup token could not be read: ${error instanceof Error ? error.name : typeof error}`,
+      );
+      return undefined;
+    }
+  }
+
   async setRefusal(deviceId: string, accountId: string, refused: boolean): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);

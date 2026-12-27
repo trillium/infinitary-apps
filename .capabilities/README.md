@@ -84,6 +84,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17, excep
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
 | [Make a setup token on any computer with a pasted code](setup-token-on-any-computer.md) | kept | none |
+| [Try a saved Claude setup token before the sign-in card](try-saved-setup-token.md) | kept | none |
 | [Snooze a card until a time](card-snooze.md) | kept | none |
 | [Answer a Secrets ask by dropping a credentials file](secrets-answer-by-dropped-file.md) | kept | none |
 | [The window asks to update an older Mac in its own language](update-there-in-the-window-language.md) | kept | none |

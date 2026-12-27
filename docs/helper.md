@@ -1853,6 +1853,8 @@ The sign-ins a first mate kept on this same computer before it moved away become
   A sign-in the first mate kept in Secrets on this computer before it moved away cannot be opened here, so it reads as needing a sign-in again (`docs/forge.md`, "Where a sign-in is kept").
 - **A setup token made here.**
   A computer that adopts token files lists `canAddToken` and, from `setup-token-mint-on-work`, runs `inf:sign-ins:start` with `setupToken` as a guided mint of its own (`SignInHost.mint`, over `TokenMints`): its link goes home as a notice, the pasted code returns once in the answer, and the token goes from the client to `<name>.token`, mode 600, in this computer's token folder and nowhere else (`docs/claude-client.md`, "A token made on any computer").
+  From `try-saved-setup-token`, the home can also place a setup token it has already saved into that folder, or read one saved here, before it asks the person to sign in again (`docs/claude-client.md`, "Accounts connected before the update").
+  The token rides once in a secret order and is not logged.
 - **The flow runs here, and is drawn at the home.**
   The home asks the orders in `src/shared/signIns.ts`: `inf:sign-ins:list`, `start`, `answer`, `cancel` and `remove`, and for GitHub `forge` and `forge-out`, from `computer-forge-servers` `forge-key` and `forge-browser`, and from `CUSTOM_API_SIGN_INS_SINCE` the `custom-*` orders (`SignInHost`, `src/core/helper/signIns.ts`).
   A custom API connection is typed at the home and kept here: this computer reads the address, fetches the model list, checks each model and saves, so a localhost address is this computer.

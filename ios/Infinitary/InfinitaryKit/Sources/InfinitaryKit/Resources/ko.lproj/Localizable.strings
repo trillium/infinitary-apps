@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "로그인";
 "cardClaudeOwnFolderTitle" = "%1$@에 한 번 더 로그인하세요";
 "cardClaudeOwnFolderTitleThere" = "%2$@ %1$@에 한 번 더 로그인하세요";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "설정 토큰 사용";
 "cardClaudeOwnFolderUseTokenFrom" = "%1$@의 설정 토큰 사용";
 "cardClaudeOwnFolderWho" = "계정이 같은 로그인을 유지하도록 %2$@의 %1$@(으)로 로그인하세요.";

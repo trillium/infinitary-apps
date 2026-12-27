@@ -982,6 +982,7 @@
     <string name="cardClaudeOwnFolderSignIn">Anmelden</string>
     <string name="cardClaudeOwnFolderTitle">Melde dich noch einmal bei %1$s an</string>
     <string name="cardClaudeOwnFolderTitleThere">Melde dich %2$s noch einmal bei %1$s an</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Setup-Token verwenden</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Setup-Token von %1$s verwenden</string>
     <string name="cardClaudeOwnFolderWho">Melde dich als %1$s in %2$s an, damit das Konto dieselbe Anmeldung behält.</string>

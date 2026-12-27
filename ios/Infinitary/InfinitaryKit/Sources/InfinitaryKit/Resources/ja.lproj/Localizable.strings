@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "サインイン";
 "cardClaudeOwnFolderTitle" = "%1$@ にもう一度サインインしてください";
 "cardClaudeOwnFolderTitleThere" = "%2$@ の %1$@ にもう一度サインインしてください";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "セットアップトークンを使う";
 "cardClaudeOwnFolderUseTokenFrom" = "%1$@ のセットアップトークンを使う";
 "cardClaudeOwnFolderWho" = "同じログインのままにするため、%2$@ の %1$@ としてサインインしてください。";

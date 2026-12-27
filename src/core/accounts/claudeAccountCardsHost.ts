@@ -13,6 +13,11 @@ import {
   type WaitingTask,
 } from "./claudeAccountCards";
 import { ClaudeRunoutMoves } from "./claudeRunoutMoves";
+import {
+  SavedSetupTokenTries,
+  type SavedTokenRef,
+  savedSetupTokenRefs,
+} from "./fork_savedSetupTokenFirst";
 
 /** What the Claude account rules read of one computer through the port (`ComputerPort.at`). */
 export type ClaudeComputer = Pick<Computer, "id" | "place"> & {
@@ -41,6 +46,16 @@ function claudeAccountsAt(computers: ClaudeComputers, computer: string | null) {
     cardAccountsAt(computers, computer)?.filter(
       (account) => account.providerId === CLAUDE_PROVIDER_ID,
     ) ?? null
+  );
+}
+
+/** Claude rows by their id on that computer, before `accountKeyOn` renames them. */
+function rawClaudeAccounts(computers: ClaudeComputers, computer: string | null) {
+  return (
+    computers
+      .at(computer)
+      .signIns.now()
+      ?.accounts.filter((account) => account.providerId === CLAUDE_PROVIDER_ID) ?? []
   );
 }
 
@@ -120,6 +135,14 @@ export function startClaudeAccountCards(deps: {
   adoptsSetupTokens?: (computer: string | null) => boolean;
   /** Whether a computer (null for the home) can make a setup token itself, so its card offers to. */
   mintsSetupTokens?: (computer: string | null) => boolean;
+  /**
+   * Reads and places a saved setup token so the once-more card waits until
+   * every one is refused. Absent, the card is raised as before.
+   */
+  savedSetupTokens?: {
+    read: (ref: SavedTokenRef) => Promise<string | undefined>;
+    place: (accountKey: string, token: string) => Promise<"placed" | "refused">;
+  };
   /** The home's own name in a card's words ("Mac studio"), for a token row it holds. */
   homeWho?: () => string | undefined;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
@@ -190,6 +213,36 @@ export function startClaudeAccountCards(deps: {
     }
     return undefined;
   };
+  let sync = () => {};
+  const tries = deps.savedSetupTokens
+    ? new SavedSetupTokenTries({
+        saved: (key) => {
+          const { deviceId, accountId } = accountOnKey(key);
+          const mine = rawClaudeAccounts(computers(), deviceId).find((row) => row.id === accountId);
+          if (!mine) return [];
+          return savedSetupTokenRefs(
+            { identity: mine.identity, label: mine.label, organization: mine.organization },
+            [null, ...deps.computerIds()].map((id) => ({
+              computer: id,
+              accounts: rawClaudeAccounts(computers(), id),
+            })),
+          );
+        },
+        read: deps.savedSetupTokens.read,
+        place: deps.savedSetupTokens.place,
+        movedOff: (key) => {
+          const { deviceId, accountId } = accountOnKey(key);
+          const row = rawClaudeAccounts(computers(), deviceId).find(
+            (entry) => entry.id === accountId,
+          );
+          // The card's own condition: still on the Terminal's login, and not
+          // already on a setup token or other access.
+          return row === undefined || !row.onTerminalLogin || row.onAccess;
+        },
+        onDone: () => sync(),
+        now: () => deps.ticker.now(),
+      })
+    : undefined;
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
     const claudeAccounts = () => claudeAccountsAt(computers(), computer) ?? [];
@@ -221,6 +274,14 @@ export function startClaudeAccountCards(deps: {
       onAccess: (key) => account(key)?.onAccess === true,
       adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
       mintsSetupTokens: () => deps.mintsSetupTokens?.(computer) === true,
+      ...(tries
+        ? {
+            holdsSignInCardOff: (key: string) => tries.holdsOff(key),
+            nextSavedToken: (key: string) => tries.next(key),
+            trySavedToken: (key: string, tokenId: string) => tries.tryNext(key, tokenId),
+            savedTokenEpisodeEnded: (key: string) => tries.episodeEnded(key),
+          }
+        : {}),
       now: () => deps.ticker.now(),
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
@@ -327,7 +388,7 @@ export function startClaudeAccountCards(deps: {
       if (outer) reading = undefined;
     }
   };
-  const sync = () =>
+  sync = () =>
     guarded(() => {
       for (const computer of said()) {
         computer.moves.sync();

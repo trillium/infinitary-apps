@@ -940,6 +940,7 @@
     <string name="cardClaudeOwnFolderSignIn">Đăng nhập</string>
     <string name="cardClaudeOwnFolderTitle">Đăng nhập vào %1$s một lần nữa</string>
     <string name="cardClaudeOwnFolderTitleThere">Đăng nhập vào %1$s %2$s một lần nữa</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Dùng mã thiết lập</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Dùng mã thiết lập từ %1$s</string>
     <string name="cardClaudeOwnFolderWho">Đăng nhập bằng %1$s trong %2$s, để tài khoản giữ nguyên thông tin đăng nhập cũ.</string>

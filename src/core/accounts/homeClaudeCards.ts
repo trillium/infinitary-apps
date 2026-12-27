@@ -28,6 +28,7 @@ export function startHomeClaudeCards({
   offerAnswers,
   adoptsSetupTokens,
   mintsSetupTokens,
+  savedSetupTokens,
   homeWho,
 }: {
   computerIds: Deps["computerIds"];
@@ -43,6 +44,7 @@ export function startHomeClaudeCards({
   offerAnswers?: Deps["offerAnswers"];
   adoptsSetupTokens?: Deps["adoptsSetupTokens"];
   mintsSetupTokens?: Deps["mintsSetupTokens"];
+  savedSetupTokens?: Deps["savedSetupTokens"];
   homeWho?: Deps["homeWho"];
 }) {
   const cards = startClaudeAccountCards({
@@ -70,6 +72,7 @@ export function startHomeClaudeCards({
     offerAnswers,
     ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
     ...(mintsSetupTokens ? { mintsSetupTokens } : {}),
+    ...(savedSetupTokens ? { savedSetupTokens } : {}),
     ...(homeWho ? { homeWho } : {}),
     ticker,
     readFacts: (read) => tasks.readProjection(read),

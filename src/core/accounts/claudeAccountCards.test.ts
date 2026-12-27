@@ -15,6 +15,9 @@ function world(
     tokens?: boolean;
     tokenElsewhere?: (id: string) => string | undefined;
     mints?: boolean;
+    /** Saved setup tokens still to try, by account id. A stand-in id, never a token. */
+    saved?: Record<string, { id: string; refused: boolean }[]>;
+    tried?: string[];
   } = {},
 ) {
   const clock = { now: 1_000_000 };
@@ -41,6 +44,17 @@ function world(
     ...(options.tokens ? { adoptsSetupTokens: () => true } : {}),
     ...(options.mints ? { mintsSetupTokens: () => true } : {}),
     ...(options.tokenElsewhere ? { tokenElsewhere: options.tokenElsewhere } : {}),
+    ...(options.saved
+      ? {
+          holdsSignInCardOff: (id: string) =>
+            (options.saved?.[id] ?? []).some((token) => !token.refused),
+          nextSavedToken: (id: string) =>
+            (options.saved?.[id] ?? []).find((token) => !token.refused)?.id,
+          trySavedToken: (id: string, tokenId: string) => {
+            options.tried?.push(`${id}:${tokenId}`);
+          },
+        }
+      : {}),
     now: () => clock.now,
     spent: (id) => state.spent.has(id),
     waitingOn: (id) => state.waiting.get(id) ?? [],
@@ -216,6 +230,49 @@ describe("the card asking an older Claude account to sign in once more", () => {
     state.terminal.delete("acct_max");
     cards.tokenPathEnded("acct_max");
     expect(state.up.size).toBe(0);
+  });
+
+  // The captain's words (setup-token-first): try a saved setup token before
+  // the once-more card, and raise the card only when every saved token is refused.
+  it("tries a saved setup token before the sign-in card, and asks only when every one is refused", () => {
+    const tried: string[] = [];
+    const saved = {
+      acct_max: [
+        { id: "home:ada", refused: false },
+        { id: "mini:other", refused: false },
+      ],
+    };
+    const held = world({ saved, tried });
+    held.state.terminal.add("acct_max");
+    held.cards.sync();
+    expect(held.state.up.has("card-claude-own-folder-acct_max")).toBe(false);
+    expect(tried).toEqual(["acct_max:home:ada"]);
+
+    for (const token of saved.acct_max?.slice(0, 1) ?? []) token.refused = true;
+    held.cards.signInEnded("acct_max");
+    expect(held.state.up.has("card-claude-own-folder-acct_max")).toBe(false);
+    expect(tried).toEqual(["acct_max:home:ada", "acct_max:mini:other"]);
+
+    for (const token of saved.acct_max?.slice(1, 2) ?? []) token.refused = true;
+    held.cards.signInEnded("acct_max");
+    expect(held.state.up.get("card-claude-own-folder-acct_max")?.title).toBe(
+      "Sign in to alex@example.com once more",
+    );
+    expect(held.state.up.get("card-claude-own-folder-acct_max")?.actions?.[0]?.default).toBe(true);
+  });
+
+  it("does not try a saved token that belongs to another account", () => {
+    const tried: string[] = [];
+    const { state, cards } = world({
+      saved: { acct_seat: [{ id: "home:seat", refused: false }] },
+      tried,
+    });
+    state.terminal.add("acct_max");
+    cards.sync();
+    expect(tried).toEqual([]);
+    expect(state.up.get("card-claude-own-folder-acct_max")?.title).toBe(
+      "Sign in to alex@example.com once more",
+    );
   });
 
   it("never asks an account that runs on access set up for Claude Code", () => {

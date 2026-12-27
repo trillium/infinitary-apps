@@ -566,6 +566,35 @@ export const signInOrders = {
     response: okSchema,
   },
   /**
+   * Places a saved setup token for one account into this computer's token
+   * folder and adopts it (`try-saved-setup-token`). The token rides once,
+   * as a secret order, and is never logged. An older computer is not asked.
+   */
+  "inf:sign-ins:try-saved-setup-token": {
+    effect: "change",
+    request: z.tuple([
+      z.object({
+        accountId: z.string().min(1).max(256),
+        name: z.string().min(1).max(128),
+        token: z.string().min(20).max(2048),
+      }),
+    ]),
+    response: z.union([okSchema, z.object({ refused: z.literal(true) })]),
+  },
+  /**
+   * The saved setup token for one of this computer's accounts, so the home
+   * can try it on another computer. A secret order: the value is not logged.
+   * An older computer is not asked.
+   */
+  "inf:sign-ins:read-saved-setup-token": {
+    effect: "change",
+    request: z.tuple([z.object({ accountId: z.string().min(1).max(256) })]),
+    response: z.union([
+      z.object({ token: z.string().min(20).max(2048) }),
+      z.object({ refused: z.literal(true) }),
+    ]),
+  },
+  /**
    * Ends the spent allowance held since `since` on one of that computer's
    * own accounts before its named reset (`AccountVault.endSpentHold`), from
    * the contract change `early-limit-reset`: the home read the same login

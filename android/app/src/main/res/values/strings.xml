@@ -982,6 +982,7 @@
     <string name="cardClaudeOwnFolderSignIn">Sign in</string>
     <string name="cardClaudeOwnFolderTitle">Sign in to %1$s once more</string>
     <string name="cardClaudeOwnFolderTitleThere">Sign in to %1$s %2$s once more</string>
+    <string name="cardClaudeOwnFolderTryingToken">A saved setup token is being tried first</string>
     <string name="cardClaudeOwnFolderUseToken">Use a setup token</string>
     <string name="cardClaudeOwnFolderUseTokenFrom">Use the setup token from %1$s</string>
     <string name="cardClaudeOwnFolderWho">Sign in as %1$s in %2$s, so the account keeps the same login.</string>

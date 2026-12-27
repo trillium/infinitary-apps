@@ -852,6 +852,7 @@ cardClaudeOwnFolderMoved
 cardClaudeOwnFolderSignIn		
 cardClaudeOwnFolderTitle	account	
 cardClaudeOwnFolderTitleThere	account,where	
+cardClaudeOwnFolderTryingToken		
 cardClaudeOwnFolderUseToken		
 cardClaudeOwnFolderUseTokenFrom	who	
 cardClaudeOwnFolderWho	account,organization	

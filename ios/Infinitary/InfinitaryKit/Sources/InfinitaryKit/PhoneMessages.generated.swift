@@ -858,6 +858,7 @@ public enum PhoneMessages {
     public static func `cardClaudeOwnFolderSignIn`() -> String { PhoneWords.format("cardClaudeOwnFolderSignIn", []) }
     public static func `cardClaudeOwnFolderTitle`(`account`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitle", [`account`]) }
     public static func `cardClaudeOwnFolderTitleThere`(`account`: String, `where`: String) -> String { PhoneWords.format("cardClaudeOwnFolderTitleThere", [`account`, `where`]) }
+    public static func `cardClaudeOwnFolderTryingToken`() -> String { PhoneWords.format("cardClaudeOwnFolderTryingToken", []) }
     public static func `cardClaudeOwnFolderUseToken`() -> String { PhoneWords.format("cardClaudeOwnFolderUseToken", []) }
     public static func `cardClaudeOwnFolderUseTokenFrom`(`who`: String) -> String { PhoneWords.format("cardClaudeOwnFolderUseTokenFrom", [`who`]) }
     public static func `cardClaudeOwnFolderWho`(`account`: String, `organization`: String) -> String { PhoneWords.format("cardClaudeOwnFolderWho", [`account`, `organization`]) }
@@ -10273,6 +10274,7 @@ extension PhoneWords {
         "cardClaudeOwnFolderSignIn": [],
         "cardClaudeOwnFolderTitle": ["account"],
         "cardClaudeOwnFolderTitleThere": ["account", "where"],
+        "cardClaudeOwnFolderTryingToken": [],
         "cardClaudeOwnFolderUseToken": [],
         "cardClaudeOwnFolderUseTokenFrom": ["who"],
         "cardClaudeOwnFolderWho": ["account", "organization"],

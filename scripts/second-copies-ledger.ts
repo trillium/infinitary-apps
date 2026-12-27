@@ -35,6 +35,7 @@ const JOIN_HERE = "a first mate started beside its own computer's work service t
 export const LEDGER: Ledger = {
   branches: {
     "src/core/dispatcher/usageNowHandlers.ts": [stands("one record", NULL_IS_HOME, 1)],
+    "src/core/accounts/homeAccountCards.ts": [stands("owns", "a saved setup token is placed in the home's own folder, or sent in a secret order to the computer that needs it", 1)],
     "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/homeMove/joinHere.ts": [stands("link", JOIN_HERE, 1)],

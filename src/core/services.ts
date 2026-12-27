@@ -1534,6 +1534,7 @@ export async function createServices(
           devices.list().some((device) => device.id === id && device.system === "macos"),
       }),
     vault,
+    ...(tokenDir ? { tokenDir, adoptTokens: adoptTokenAccounts } : {}),
     homeQuota,
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),

@@ -811,6 +811,7 @@
 "cardClaudeOwnFolderSignIn" = "Iniciar sesión";
 "cardClaudeOwnFolderTitle" = "Inicia sesión en %1$@ una vez más";
 "cardClaudeOwnFolderTitleThere" = "Vuelve a iniciar sesión en %1$@ %2$@";
+"cardClaudeOwnFolderTryingToken" = "A saved setup token is being tried first";
 "cardClaudeOwnFolderUseToken" = "Usar un token de configuración";
 "cardClaudeOwnFolderUseTokenFrom" = "Usar el token de configuración de %1$@";
 "cardClaudeOwnFolderWho" = "Inicia sesión como %1$@ en %2$@, para que la cuenta conserve el mismo inicio de sesión.";

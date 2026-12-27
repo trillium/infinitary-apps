@@ -86,9 +86,11 @@ test("copy curly over several lines of a card's code that names no language copi
   });
 });
 
-test("copy curly in the window's block of code that names no language copies and flashes the block alone, not the column beside it", async () => {
+// Another block drawn beside it puts its own braces at the heights between the block's lines, where a search of one
+// text over both would pair the second block's "{" with the first block's "}".
+test("copy curly in the window's block of code that names no language reads, copies and flashes the block alone, not the block beside it", async () => {
   mount(
-    `<div style="display: flex; line-height: 20px"><pre style="width: 300px; margin: 0">function add(first) {\n  return first;\n}</pre><div><div data-row>Other row one</div><div data-row>Other row two</div><div data-row>Other row three</div></div></div>`,
+    `<div style="display: flex; line-height: 20px"><pre style="width: 300px; margin: 0">function add(first) {\n  return first;\n}</pre><pre data-row style="margin: 0">if (ready) {\n  start();\n}</pre></div>`,
   );
   const { copied, flashed } = await copyAndFlash(curlyAround(hatOn("return")));
   expect(copied).toEqual(["{\n  return first;\n}"]);

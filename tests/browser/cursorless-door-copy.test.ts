@@ -126,18 +126,21 @@ test("a copy over the window's lines copies and flashes none of a card page's wo
 test.each([
   ["names its language", '<pre class="language-ts" style="margin: 0">'],
   ["names no language", '<pre style="margin: 0">'],
-])("a copy from prose above a fenced block that %s to prose below it copies and flashes every line of the block", async (_, open) => {
-  const root = mount(blockAmidProse(open));
-  const { copied, flashed } = await copyAndFlash(rangeOf(hatOn("Before"), hatOn("stop")));
-  expect(copied).toEqual([
-    "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
-  ]);
-  const block = root.querySelector("pre") as Element;
-  const rows = new Set(
-    flashed.filter((box) => lights(box, block)).map((box) => Math.round(box.top)),
-  );
-  expect(rows.size).toBe(3);
-});
+])(
+  "a copy from prose above a fenced block that %s to prose below it copies and flashes every line of the block",
+  async (_, open) => {
+    const root = mount(blockAmidProse(open));
+    const { copied, flashed } = await copyAndFlash(rangeOf(hatOn("Before"), hatOn("stop")));
+    expect(copied).toEqual([
+      "Before the block, read this.\nfunction add(first) {\n  return first;\n}\nAfter the block, stop",
+    ]);
+    const block = root.querySelector("pre") as Element;
+    const rows = new Set(
+      flashed.filter((box) => lights(box, block)).map((box) => Math.round(box.top)),
+    );
+    expect(rows.size).toBe(3);
+  },
+);
 
 /** Intent (the review of FORK-1667): a scope over several lines inside one block reads the take's words too, which are the block's own lines. */
 test("copy funk on a fenced block copies the whole function", async () => {

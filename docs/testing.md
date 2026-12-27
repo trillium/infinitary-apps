@@ -2430,7 +2430,7 @@ so it never fails a check.
 
 ### A pushed branch
 
-A project whose repository variable `CI_PULL_REQUEST_ONLY` is `true` starts only `journeys-list` (and the journeys it lists, with their "Journeys the change requests" status) on a push of a task branch, so a change that gets a pull request runs the rest of the check once, from the pull request, which is also the run a merge reads; a branch read before its pull request opens shows the push run's skipped jobs as finished, not blocking (`.capabilities/ci-pull-request-only.md`).
+A project whose repository variable `CI_PULL_REQUEST_ONLY` is `true` starts only `journeys-list` (and the journeys it lists, with their "Journeys the change requests" status) on a push of a task branch, and no `worker-environments` job, so a change that gets a pull request runs the rest of the check once, from the pull request, which is also the run a merge reads; a branch read before its pull request opens shows the push run's skipped jobs as finished, not blocking (`.capabilities/ci-pull-request-only.md`).
 The same variable also skips a push's shared card page browsers job (`share-page.yml`) and the docs site's build and check (`docs-site.yml`), which the pull request runs too (`.capabilities/ci-pull-request-only.md`).
 The same jobs run for a pushed branch as for its pull request,
 named `Branch push · Code checks (Linux)`,

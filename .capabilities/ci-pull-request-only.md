@@ -17,7 +17,7 @@ A push runs under `refs/heads/...` and its pull request under `refs/pull/N/merge
 
 ## For the merge
 
-The edit is one clause on five upstream `if:` lines in `ci.yml` (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) and on the three jobs a push calls for its own files (`linux-secrets`, `share-page`, `docs-site`), plus a comment above the `push:` trigger, and one job-level `if:` each on `browsers` in `share-page.yml` and `build-and-check` in `docs-site.yml`. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on, unset and set to another value, and for a pull request, and fails when one is lost.
+The edit is one clause on five upstream `if:` lines in `ci.yml` (`code-checks`, `reached-tests`, `browser-tests`, `reached-tests-parts`, `build`) and on the four jobs a push calls for its own files (`linux-secrets`, `share-page`, `docs-site`, and `worker-environments`, which upstream's alpha.280 added without the clause), plus a comment above the `push:` trigger, and one job-level `if:` each on `browsers` in `share-page.yml` and `build-and-check` in `docs-site.yml`. A merge of upstream that rewrites those lines must keep the clause; `tests/unit-repeats-workflow.test.ts` evaluates the jobs' conditions for a push with the variable on, unset and set to another value, and for a pull request, and fails when one is lost.
 
 With the variable on, a push skips `code-checks`, so `cancel-journeys` never cancels a branch's journeys and `hold-for-journeys` no longer waits on the push's code checks; the pull request's run holds those.
 

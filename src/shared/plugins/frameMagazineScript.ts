@@ -44,7 +44,6 @@ export const FRAME_MAGAZINE_SCRIPT = `
     var leaves = [];
     magazineFlow(document.body, []).forEach(function (node) {
       var inside = Array.prototype.filter.call(node.querySelectorAll(magazineLeafSelector), function (leaf) { return !leaf.querySelector(magazineLeafSelector); });
-      if (node.matches(magazineLeafSelector) && !inside.length) inside = [node];
       if (!inside.length) inside = [node];
       inside.forEach(function (leaf) { leaves.push(leaf); });
     });

@@ -16,11 +16,11 @@ const READING = "Compare the two launch plans";
 const PARTS = 24;
 const sentence = (n: number): string =>
   `Part ${n}. The first plan ships the login fix on Tuesday, and the second waits a week for the billing review so both land together.`;
-// Parts 9 to 16 are the items of one list, a single flow part of the body.
+// Parts 5 to 20 are the items of one list, a single flow part of the body and taller than the card's visible band.
 const BODY = [
-  ...Array.from({ length: 8 }, (_, n) => `<p data-part="${n + 1}">${sentence(n + 1)}</p>`),
-  `<ul>${Array.from({ length: 8 }, (_, n) => `<li data-part="${n + 9}">${sentence(n + 9)}</li>`).join("")}</ul>`,
-  ...Array.from({ length: 8 }, (_, n) => `<p data-part="${n + 17}">${sentence(n + 17)}</p>`),
+  ...Array.from({ length: 4 }, (_, n) => `<p data-part="${n + 1}">${sentence(n + 1)}</p>`),
+  `<ul>${Array.from({ length: 16 }, (_, n) => `<li data-part="${n + 5}">${sentence(n + 5)}</li>`).join("")}</ul>`,
+  ...Array.from({ length: 4 }, (_, n) => `<p data-part="${n + 21}">${sentence(n + 21)}</p>`),
 ].join("");
 
 const scroller = (): HTMLElement =>

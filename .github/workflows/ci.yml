@@ -1235,7 +1235,7 @@ jobs:
 
   worker-environments:
     needs: journeys-list
-    if: ${{ !cancelled() && github.event_name == 'push' && needs.journeys-list.outputs.worker-environments != 'false' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY != 'true' && needs.journeys-list.outputs.worker-environments != 'false' }}
     name: Branch push · Worker environments
     permissions:
       contents: read

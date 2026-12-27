@@ -74,7 +74,7 @@ test("a card wears a hat on every word, and Settings only on what can be pressed
   const topBar = document.querySelector("[data-topbar-start]") as Element;
   expect(hatWordsOver(textOf(topBar, m.shellTopBarSettings()))).toEqual([]);
 
-  // Each theme tile's name wears a hat; the row's own title and description wear none.
+  // Each theme tile's name wears a hat; the row's own title wears none.
   const theme = setting("theme");
   theme.scrollIntoView({ block: "center" });
   const tile = (value: string) => document.querySelector(`[data-theme-tile="${value}"]`);

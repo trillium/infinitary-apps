@@ -2093,7 +2093,8 @@
       {
         "platform": "linux",
         "on": [
-          "en-XA home/hats-line-height"
+          "en-XA home/hats-line-height",
+          "en-XA home/hats-line-height-cards"
         ],
         "issues": [
           "data-card-title vertical overflow"

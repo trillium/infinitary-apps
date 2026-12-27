@@ -42,8 +42,7 @@ const asideRow = () => document.querySelector<HTMLElement>("[data-list-aside-row
 /**
  * A row's parts, a waiting card's and a put-aside card's alike: its kind chip,
  * first in its second cell, and its fourth cell, which holds the card's title
- * alone (upstream's list rows no longer draw the task's title); `lines` counts
- * the lines the card's title takes.
+ * alone; `lines` counts the lines the card's title takes.
  */
 function partsOf(row: HTMLElement) {
   const chip = row.children[1]?.firstElementChild;

@@ -2452,18 +2452,8 @@
         ]
       },
       {
-        "platform": "mac",
         "on": [
-          "ar-XB settings/panels"
-        ],
-        "issues": [
-          "data-panels-state-words horizontal overflow",
-          "span horizontal overflow"
-        ]
-      },
-      {
-        "platform": "mac",
-        "on": [
+          "ar-XB settings/panels",
           "pl settings/panels"
         ],
         "issues": [
@@ -2580,22 +2570,8 @@
         ]
       },
       {
-        "platform": "mac",
         "on": [
-          "ar-XB settings/subscriptions"
-        ],
-        "issues": [
-          "data-computer-tabs horizontal overflow",
-          "data-connect-chips horizontal overflow",
-          "data-subscriptions-list horizontal overflow",
-          "div horizontal overflow",
-          "fm-computer-panel horizontal overflow",
-          "fm-subs-add horizontal overflow"
-        ]
-      },
-      {
-        "platform": "mac",
-        "on": [
+          "ar-XB settings/subscriptions",
           "pl settings/subscriptions"
         ],
         "issues": [

@@ -2049,6 +2049,46 @@
         "issues": [
           "span horizontal overflow"
         ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-action-feedback-accounts",
+          "pl home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-first-run-gate horizontal overflow",
+          "fm-gate-inner horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-connect-install text: Install OpenCode",
+          "data-first-run-gate horizontal overflow",
+          "fm-connect-chip-note text: install OpenCode first",
+          "fm-gate-inner horizontal overflow",
+          "span text: OpenCode free models"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-list-groups"
+        ],
+        "issues": [
+          "data-task-key-part text: WEB"
+        ]
+      },
+      {
+        "platform": "mac",
+        "on": [
+          "en-XA home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
       }
     ],
     "cards/record": [
@@ -2342,7 +2382,14 @@
           "span text: Linear",
           "span text: Notion",
           "span text: Slack",
-          "span text: X",
+          "span text: X"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/integrations"
+        ],
+        "issues": [
           "data-tool-activity-section horizontal overflow",
           "div horizontal overflow",
           "fm-integrations-door-lead horizontal overflow",
@@ -2392,7 +2439,14 @@
           "kbd text: Space",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span horizontal overflow",
+          "span horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/panels"
+        ],
+        "issues": [
           "data-panels-state-words horizontal overflow",
           "span horizontal overflow"
         ]
@@ -2486,16 +2540,7 @@
           "span text: Grok",
           "span text: Kimi Code",
           "span text: OpenCode Go",
-          "span text: OpenRouter",
-          "data-computer-tabs horizontal overflow",
-          "data-connect-chips horizontal overflow",
-          "data-connect-install text: Install OpenCode",
-          "data-subscriptions-list horizontal overflow",
-          "div horizontal overflow",
-          "fm-computer-panel horizontal overflow",
-          "fm-connect-chip-note text: install OpenCode first",
-          "fm-subs-add horizontal overflow",
-          "span text: OpenCode free models"
+          "span text: OpenRouter"
         ]
       },
       {
@@ -2506,6 +2551,22 @@
         "issues": [
           "data-connect-install text: Install Antigravity CLI",
           "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/subscriptions"
+        ],
+        "issues": [
+          "data-computer-tabs horizontal overflow",
+          "data-connect-chips horizontal overflow",
+          "data-connect-install text: Install OpenCode",
+          "data-subscriptions-list horizontal overflow",
+          "div horizontal overflow",
+          "fm-computer-panel horizontal overflow",
+          "fm-connect-chip-note text: install OpenCode first",
+          "fm-subs-add horizontal overflow",
+          "span text: OpenCode free models"
         ]
       },
       {

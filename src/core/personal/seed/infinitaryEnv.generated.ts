@@ -142,8 +142,6 @@ declare module "@infinitary/contracts" {
       computerId: string | null;
       label: string;
       reading: PanelComputerResourceReading;
-      /** Absent from an older window: unknown, never an empty line. */
-      load?: PanelComputerLoad;
     }[];
   };
 
@@ -171,6 +169,14 @@ declare module "@infinitary/contracts" {
     ageMs?: number;
     /** Milliseconds since admission; absent when none was saved. */
     runningMs?: number;
+  };
+
+  /** What computers.resources delivers: each computer's reading beside its line of heavy runs. */
+  export type PanelComputerResourcesWithLoad = {
+    computers: (PanelComputerResources["computers"][number] & {
+      /** Absent from an older window: unknown, never an empty line. */
+      load?: PanelComputerLoad;
+    })[];
   };
 
   /** One window of one account's quota, as the app's own sensor reads it. */
@@ -1197,7 +1203,7 @@ declare module "@infinitary/contracts" {
 
   /** The value each read delivers. */
   export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
-    ? PanelComputerResources
+    ? PanelComputerResourcesWithLoad
     : N extends "quota.snapshot"
       ? PanelQuotaSnapshot
       : N extends "tasks.board"

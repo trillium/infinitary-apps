@@ -2,7 +2,7 @@
 
 One file per feature the fork changed, with what it does, why, the fork commits that carry it and whether upstream now replaces it.
 
-Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync and web-view. No entry's status changed; every entry's Present in the tree paths exist in the alpha.280 tree.
+Basis: upstream release v0.8.23-alpha.280 (b4af8dca67), merged into the fork's main on the FORK-1804 branch. Before it, upstream v0.8.23-alpha.277 (0fca0ae523) was the basis, and before that v0.8.20 (205dcebba) with the nightly merge of upstream main c6b49504a5. This merge edited these entries: card-snooze, ci-pull-request-only, first-mate-goes-on-past-thrash, fork-skips-upstream-ci, panel-computer-load, quiet-job-and-line-waits, reopen-unused-conversation, runbook-viewer, send-opens-conversation, size-check-leaves-upstream-files, upstream-catch-up-fixups, upstream-sync, web-view, phone-card-fits-iphone-stack and phone-read-a-card-aloud. One entry's status changed: phone-card-fits-iphone-stack is now partly superseded by upstream ae4ad29afe, which replaced its two AnyView calls; no other entry's status changed. Every entry's Present in the tree paths exists in the alpha.280 tree.
 
 Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307f93 already carries about 160 upstream changes since it, so compare content, not the base: each entry says whether upstream's change is already in the fork.
 
@@ -112,7 +112,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
 | [A sent message opens the conversation](send-opens-conversation.md) | kept | none |
 | [The phone reads a card aloud in the phone's own voice](phone-read-a-card-aloud.md) | kept | none |
-| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | kept | none |
+| [A phone card draws within an iPhone's main-thread stack](phone-card-fits-iphone-stack.md) | partly superseded | ae4ad29afe |
 | [A task's record on the phone has the Mac record's pin](phone-record-pin.md) | kept | none |
 | [A busy connection keeps up, and a cut send says it may have arrived](busy-link-keeps-up.md) | partly superseded | `fd5fcf102` `7485b56d6` |
 | [The size check leaves upstream's files alone and holds the fork's own](size-check-leaves-upstream-files.md) | kept | none |

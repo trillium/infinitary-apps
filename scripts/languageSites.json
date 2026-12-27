@@ -431,7 +431,8 @@
           "ar-XB home/card-list-touch",
           "pl home/card-list-touch",
           "ar-XB home/line-ender-overlay",
-          "pl home/line-ender-overlay"
+          "pl home/line-ender-overlay",
+          "ar-XB home/approval-card-five-actions"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -2008,23 +2009,6 @@
       },
       {
         "on": [
-          "ar-XB home/approval-card-five-actions"
-        ],
-        "issues": [
-          "data-card-envelope horizontal overflow",
-          "data-card-envelope vertical overflow",
-          "data-card-layer horizontal overflow",
-          "data-card-layer vertical overflow",
-          "data-card-slot horizontal overflow",
-          "data-card-title vertical overflow",
-          "div horizontal overflow",
-          "div horizontal overflow",
-          "span horizontal overflow",
-          "textarea vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "ar-XB home/card-footer-whole-words"
         ],
         "issues": [
@@ -2056,6 +2040,14 @@
           "div horizontal overflow",
           "span text: ⇧⌘L",
           "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/approval-card-five-actions"
+        ],
+        "issues": [
+          "span horizontal overflow"
         ]
       }
     ],
@@ -2350,15 +2342,7 @@
           "span text: Linear",
           "span text: Notion",
           "span text: Slack",
-          "span text: X"
-        ]
-      },
-      {
-        "platform": "mac",
-        "on": [
-          "en-XA settings/integrations"
-        ],
-        "issues": [
+          "span text: X",
           "data-tool-activity-section horizontal overflow",
           "div horizontal overflow",
           "fm-integrations-door-lead horizontal overflow",
@@ -2408,15 +2392,7 @@
           "kbd text: Space",
           "span horizontal overflow",
           "span horizontal overflow",
-          "span horizontal overflow"
-        ]
-      },
-      {
-        "platform": "mac",
-        "on": [
-          "en-XA settings/panels"
-        ],
-        "issues": [
+          "span horizontal overflow",
           "data-panels-state-words horizontal overflow",
           "span horizontal overflow"
         ]
@@ -2510,7 +2486,16 @@
           "span text: Grok",
           "span text: Kimi Code",
           "span text: OpenCode Go",
-          "span text: OpenRouter"
+          "span text: OpenRouter",
+          "data-computer-tabs horizontal overflow",
+          "data-connect-chips horizontal overflow",
+          "data-connect-install text: Install OpenCode",
+          "data-subscriptions-list horizontal overflow",
+          "div horizontal overflow",
+          "fm-computer-panel horizontal overflow",
+          "fm-connect-chip-note text: install OpenCode first",
+          "fm-subs-add horizontal overflow",
+          "span text: OpenCode free models"
         ]
       },
       {
@@ -2529,17 +2514,8 @@
           "en-XA settings/subscriptions"
         ],
         "issues": [
-          "data-computer-tabs horizontal overflow",
-          "data-connect-chips horizontal overflow",
           "data-connect-install text: Install Antigravity CLI",
-          "data-connect-install text: Install OpenCode",
-          "data-subscriptions-list horizontal overflow",
-          "div horizontal overflow",
-          "fm-computer-panel horizontal overflow",
-          "fm-connect-chip-note text: install Antigravity CLI first",
-          "fm-connect-chip-note text: install OpenCode first",
-          "fm-subs-add horizontal overflow",
-          "span text: OpenCode free models"
+          "fm-connect-chip-note text: install Antigravity CLI first"
         ]
       },
       {

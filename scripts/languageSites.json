@@ -2089,6 +2089,15 @@
           "data-connect-install text: Install Antigravity CLI",
           "fm-connect-chip-note text: install Antigravity CLI first"
         ]
+      },
+      {
+        "platform": "linux",
+        "on": [
+          "en-XA home/hats-line-height"
+        ],
+        "issues": [
+          "data-card-title vertical overflow"
+        ]
       }
     ],
     "cards/record": [

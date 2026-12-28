@@ -74,7 +74,7 @@ function seedCards(userDataDir: string): void {
       body: LINES_BODY.map((line) => `<p>${line}</p>`).join(""),
       priority: 4,
     });
-    // The thread opens beside the card, and its lines are drawn as high as the card's.
+    // The thread opens beside the card level with its title, so its later lines are drawn as high as the card's.
     for (const [who, text] of [
       ["captain", "Read me the lines."],
       ["firstmate", "Here they are, as written."],
@@ -146,6 +146,27 @@ const copiesSince = (page: Page) =>
     };
     return read;
   });
+
+/**
+ * Waits until a card that just opened stops moving. Each move makes the window read the card's page again, and a
+ * flash measured against the read before it draws nothing, so a copy right after the card opens can flash nothing
+ * though it copies its words (`cardRectsNow` in `frameActs.ts`). The page tells the window 150 ms after a move.
+ */
+async function cardAtRest(page: Page, card: Locator, word: string) {
+  let last = "";
+  await expect
+    .poll(
+      async () => {
+        const box = await card.boundingBox();
+        const now = JSON.stringify([box?.y, box?.height, await topOfHat(page, word)]);
+        const still = now === last;
+        last = now;
+        return still;
+      },
+      { timeout: 15_000, intervals: [400] },
+    )
+    .toBe(true);
+}
 
 /** Holds that every flash box lies on `card` and none on `beside`. */
 async function flashedOnlyOn(
@@ -264,9 +285,10 @@ test("pairs, items and ranges select and copy only what they name in the window,
       const lines = cardBodyElement(page, LINES);
       const beside = cardThread(page, "card-pairs-lines");
       await hatInside(page, lines, "Lemon");
-      await hatInside(page, beside, "written");
-      expect(await topOfHat(page, "written")).toBeGreaterThan(await topOfHat(page, "Berry"));
-      expect(await topOfHat(page, "written")).toBeLessThan(await topOfHat(page, "Lemon"));
+      await hatInside(page, beside, "Eight");
+      expect(await topOfHat(page, "Eight")).toBeGreaterThan(await topOfHat(page, "Berry"));
+      expect(await topOfHat(page, "Eight")).toBeLessThan(await topOfHat(page, "Lemon"));
+      await cardAtRest(page, lines, "Lemon");
       await talon.copy(
         pastOf(await hatInside(page, lines, "Berry"), await hatInside(page, lines, "Lemon")),
       );

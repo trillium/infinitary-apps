@@ -833,6 +833,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "intake-shadow.yml:post",
     "intake-shadow.yml:hand-off",
     "intake-handoff.yml:hand-off",
+    // The fork's wait for a pull request's ci run (.capabilities/fork-ci-listed.md):
+    // it may hold its machine for minutes, so it stays off the fleet's few places.
+    "fork_ci-listed.yml:wait",
   ];
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.

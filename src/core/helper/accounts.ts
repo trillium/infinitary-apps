@@ -117,6 +117,14 @@ export type ComputerAccounts = {
    * account (`signInsReport`).
    */
   accountList?: (accountId: string) => readonly string[] | undefined;
+  /**
+   * The folder of setup-token files this computer adopts accounts from, or
+   * undefined where it adopts none (`installedTokenFolder`): a token is made
+   * here only when this is set.
+   */
+  tokenDir?: string | undefined;
+  /** Adopts the token folder now, so a token just made is an account without waiting for the minute's tick. */
+  adoptTokens?: () => Promise<void>;
   /** Whether an account's list here is one a departure may read (`listRead`), said in its served row. */
   listRead?: (accountId: string, providerId: string) => boolean;
   /**

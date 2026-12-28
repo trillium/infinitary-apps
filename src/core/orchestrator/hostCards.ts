@@ -963,6 +963,22 @@ export function claudeOwnFolderCard(input: {
    * Terminal login it still uses; absent for this Mac's own.
    */
   where?: string;
+  /**
+   * Whether the computer adopts setup-token files (`readsTokenFiles`): the card
+   * then also offers Use a setup token, whose host operation wakes the first
+   * mate, naming the account and the computer. Fork only
+   * (docs/claude-client.md, "When the setup-token pool is retired").
+   */
+  setupToken?: boolean;
+  /**
+   * The computer whose setup-token row already signs in as this account's
+   * login: the card then copies that token here (Use the setup token from it);
+   * absent, its click opens this computer's own Add a token with the mint
+   * started (`setup-token-mint-on-work`).
+   */
+  tokenFrom?: string;
+  /** This computer can make a token itself, so with no `tokenFrom` the click opens its mint. */
+  mint?: boolean;
 }): HostCard {
   const account = input.label;
   const organization = input.organization;

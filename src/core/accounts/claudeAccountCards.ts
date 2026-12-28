@@ -62,6 +62,20 @@ export type ClaudeAccountCardsOptions = {
   organization: (accountId: string) => string | undefined;
   /** Whether the account still runs on the Terminal's login (`AccountBinding` `default-login`). */
   onTerminalLogin: (accountId: string) => boolean;
+  /**
+   * Whether this computer adopts setup-token files, so a Terminal-login
+   * Claude account's card also offers Use a setup token. Fork only.
+   */
+  adoptsSetupTokens?: () => boolean;
+  /**
+   * The name of another computer whose setup-token row signs in as the same
+   * Claude login as this account (the email, and the organization when both
+   * name one); absent when none does. The card then offers to copy that token
+   * here, and otherwise to make one on this computer.
+   */
+  tokenElsewhere?: (accountId: string) => string | undefined;
+  /** Whether the account's computer can make a setup token itself; its card's button then makes one where no other computer holds one. */
+  mintsSetupTokens?: () => boolean;
   /** Whether the account runs on access set up for Claude Code rather than a sign-in. */
   onAccess: (accountId: string) => boolean;
   /** Whether a spent allowance cut the account off (`AccountVault.cutOff` `no_headroom`). */
@@ -198,6 +212,13 @@ export class ClaudeAccountCards {
               label: account.label,
               ...(organization ? { organization } : {}),
               ...(where !== undefined ? { where } : {}),
+              ...(this.options.adoptsSetupTokens?.() ? { setupToken: true } : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.tokenElsewhere?.(account.id)
+                ? { tokenFrom: this.options.tokenElsewhere(account.id) as string }
+                : {}),
+              ...(this.options.adoptsSetupTokens?.() && this.options.mintsSetupTokens?.()
+                ? { mint: true }
+                : {}),
             }),
           );
         }

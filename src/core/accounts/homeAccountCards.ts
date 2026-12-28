@@ -81,6 +81,11 @@ export function startHomeAccountCards({
     ticker,
     broadcastEvent,
     offerAnswers,
+    ...(adoptsSetupTokens ? { adoptsSetupTokens } : {}),
+    // The home mints where it adopts files; a computer, once it says it can (`setup-token-mint-on-work`).
+    mintsSetupTokens: (computer: string | null) =>
+      computer === null ? adoptsSetupTokens?.(null) === true : deviceSignIns.canMintToken(computer),
+    ...(homeWho ? { homeWho } : {}),
   });
   const syncClaudeCards = claudeCards.sync;
   // The sign-in-again card, only from proof, on every computer (needsReauth.ts).

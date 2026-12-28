@@ -2310,6 +2310,8 @@ The sign-ins a first mate kept on this same computer before it moved away become
   A computer with no native store, and a run on an isolated data folder, keep the token in the file as before.
   On Linux and Windows a program running as the same user that reads the key from the store and the sealed files can still reach a sign-in, as for every Secrets value (`docs/secrets.md`, "Threat model and the accepted boundary"); only a shell fenced off from the store would close that, and crew shells are not fenced today.
   A sign-in the first mate kept in Secrets on this computer before it moved away cannot be opened here, so it reads as needing a sign-in again (`docs/forge.md`, "Where a sign-in is kept").
+- **A setup token made here.**
+  A computer that adopts token files lists `canAddToken` and, from `setup-token-mint-on-work`, runs `inf:sign-ins:start` with `setupToken` as a guided mint of its own (`SignInHost.mint`, over `TokenMints`): its link goes home as a notice, the pasted code returns once in the answer, and the token goes from the client to `<name>.token`, mode 600, in this computer's token folder and nowhere else (`docs/claude-client.md`, "A token made on any computer").
 - **The flow runs here, and is drawn at the home.**
   The home asks the orders in `src/shared/signIns.ts`: `inf:sign-ins:list`, `start`, `answer`, `cancel` and `remove`, and for GitHub `forge` and `forge-out`, from `computer-forge-servers` `forge-key` and `forge-browser`, and from `CUSTOM_API_SIGN_INS_SINCE` the `custom-*` orders (`SignInHost`, `src/core/helper/signIns.ts`).
   A custom API connection is typed at the home and kept here: this computer reads the address, fetches the model list, checks each model and saves, so a localhost address is this computer.
@@ -2322,7 +2324,11 @@ The sign-ins a first mate kept on this same computer before it moved away become
   The safety rail protects the models the captain kept, which only the home's record holds, so the home judges a Codex or Grok account's own list there: this computer reports Pi's catalog for the account with the ids its own list named (`accountList`), and the home narrows that catalog by the same rail and protected ids as its own accounts (`narrowServedThere`, `src/core/models/piAccountLists.ts`), wherever it reads what this computer serves.
   A model the captain pins or places in a level stays listed there whenever the account's own list leaves it out, as it does here.
   Each account's own list is read when this computer first holds the account, after a sign-in, and once a day after its last try, whether that try succeeded or failed; the home also reads its own on each catalog pass and when Settings opens (`docs/model-lists.md`, "Where "served" comes from").
-  Every account's list is also read on each catalog pass, as at the home: a Codex or Grok account's right after pi.dev is asked again, and a Claude account's client list beside any work on that account (`docs/model-lists.md`, "Where "served" comes from").
+  Every account's list is also read on each catalog pass,
+  as at the home:
+  a Codex or Grok account's right after pi.dev is asked again,
+  and a Claude account's client list beside any work on that account (`docs/model-lists.md`,
+  "Where "served" comes from").
   An allowance read starts a list read only when the account has never been tried or its last try is a day old, since Claude's read starts a client of its own.
   A read that could not start, or that a sign-in or sign-out ended, while that login's store was being rewritten is not a try, so the next allowance read starts it again.
   An allowance reading that names a different plan than the account's previous reading did (Claude's saved `subscriptionType`, Codex's `plan_type`) starts that account's list read once, as at the home (`PlanWatch`).

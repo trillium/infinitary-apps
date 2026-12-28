@@ -1,6 +1,5 @@
 import { KEEP_BOTH } from "@shared/firstMateRoles";
 import {
-  type CoreInvokeChannel,
   type InvokeChannel,
   type InvokeRequest,
   type InvokeResponse,
@@ -19,10 +18,13 @@ import {
   readCatalog,
 } from "@shared/reads";
 import { RESOURCE_TASK_USE_DEMAND } from "@shared/resources";
+import type { SetupTokenMint } from "@shared/signIns";
 import type { FirstmateApi } from "@shared/windowApi";
 import type { z } from "zod";
+import { forkApi } from "./fork_api";
 import { createPushHub } from "./pushHub";
 import { readableRequest } from "./readableRequest";
+import { createTrail } from "./trail";
 
 function optionalTail<T>(value: T | undefined): [T] | [] {
   return value === undefined ? [] : [value];
@@ -1013,7 +1015,7 @@ export function createApi(
       add: ((
         providerId: string,
         type: "oauth" | "api_key",
-        options?: { enterpriseHost?: string; deviceId?: string },
+        options?: { enterpriseHost?: string; deviceId?: string; setupToken?: SetupTokenMint },
       ) =>
         readableRequest("inf:accounts:add", () =>
           options

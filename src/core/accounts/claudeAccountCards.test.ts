@@ -10,7 +10,14 @@ type Card = {
   actions?: { id: string; label?: string; default?: boolean; effect?: unknown }[];
 };
 
-function world() {
+function world(
+  options: {
+    tokens?: boolean;
+    tokenElsewhere?: (id: string) => string | undefined;
+    mints?: boolean;
+  } = {},
+) {
+  const clock = { now: 1_000_000 };
   const state = {
     accounts: [
       { id: "acct_max", label: "alex@example.com", enabled: true },

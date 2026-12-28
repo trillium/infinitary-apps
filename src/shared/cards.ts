@@ -1261,6 +1261,10 @@ export const shellEffectSchema = z.object({
   /** `browser`: the task's browser view to open. */
   browser: shellBrowserSchema.optional(),
   restoreAccountId: z.string().optional(),
+  /** Opens Add a token with the mint started (`setup-token-mint-on-work`); `computer` is absent for this Mac's own. */
+  mintToken: z
+    .object({ name: z.string().min(1).max(200), computer: z.string().optional() })
+    .optional(),
   /**
    * Settings -> Intelligence uses one saved Codex reset of this account on
    * arrival, by its key (`accountKey`), with Codex signing in on its row

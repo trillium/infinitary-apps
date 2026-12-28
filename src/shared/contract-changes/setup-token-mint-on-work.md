@@ -1,0 +1,5 @@
+Adds the optional `setupToken` field to the order `inf:sign-ins:start`, which makes a Claude setup token on a computer that runs work from a code pasted back, instead of signing an account in.
+The link comes to the home as an `inf:work:sign-in` notice step and the paste-back prompt as a step after it, the code goes back once in `inf:sign-ins:answer`, and the token goes from that computer's client straight to its own token folder and is never sent anywhere.
+Adds the optional `canAddToken` field to a computer's `inf:work:sign-ins`, saying it can make a token here, and the optional `setupTokenMint` field to each computer of `inf:devices:sign-ins`.
+Adds the optional `setupToken` field to the `inf:accounts:add` options a window sends with a `deviceId`, and the optional `mintToken` field to the shell effect of a card's click.
+A computer without the change is never sent `setupToken`, since it would sign an account in instead, so the home refuses in words to ask it and offers no Add a token there.

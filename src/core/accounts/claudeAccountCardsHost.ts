@@ -3,7 +3,7 @@ import type { Said } from "@shared/i18n/said";
 import { CLAUDE_PROVIDER_ID, isOneActiveProvider } from "@shared/providers";
 import { wordedPlace } from "@shared/signIns";
 import type { AccountSelectors } from "../computers/accountChoice";
-import type { Computer, SignInsNow } from "../computers/computers";
+import type { AccountNow, Computer, SignInsNow } from "../computers/computers";
 import type { SwitchMove } from "../orchestrator/accountSwitch";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import { accountKeyOn, accountOnKey } from "../placed/placedAccounts";
@@ -140,6 +140,12 @@ export function startClaudeAccountCards(deps: {
   /** A move that threw, said on the task with the account it could not leave. */
   couldNotMove: (taskId: string, fromLabel: string, error: unknown) => void;
   cards: ClaudeAccountCardsOptions["cards"];
+  /** Whether a computer (null for the home) adopts setup-token files, so its sign-in card offers them. */
+  adoptsSetupTokens?: (computer: string | null) => boolean;
+  /** Whether a computer (null for the home) can make a setup token itself, so its card offers to. */
+  mintsSetupTokens?: (computer: string | null) => boolean;
+  /** The home's own name in a card's words ("Mac studio"), for a token row it holds. */
+  homeWho?: () => string | undefined;
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
   ticker: Pick<Ticker, "register" | "now">;
   /**
@@ -152,6 +158,10 @@ export function startClaudeAccountCards(deps: {
   disconnect: ClaudeAccountsAt["disconnect"];
   sync: () => void;
   signInEnded: (accountKey: string) => void;
+  mintFor: (accountKey: string) => { name: string; computer?: string } | undefined;
+  mintEnded: (computer: string | null, name: string, outcome?: string) => void;
+  /** Use a setup token was chosen on the account's card, by the account's key. */
+  tokenChosen: (accountKey: string) => void;
   tasksChanged: () => void;
 } {
   // One sync reads each computer's sign-ins once. The rules look an account
@@ -180,6 +190,31 @@ export function startClaudeAccountCards(deps: {
     };
   };
   const target = claudeRunOutTarget({ ...deps, computers });
+  /**
+   * The name of another computer whose enabled setup-token row signs in as
+   * the card's account: the login's email (the account's own identity, its
+   * label when none), compared without case, and the organization when both
+   * rows name one. Or undefined. A token row says its login in words, so an
+   * unread one ("Claude account" and digits) matches nothing.
+   */
+  const tokenElsewhere = (computer: string | null, mine: AccountNow | undefined) => {
+    const wanted = (mine?.identity ?? mine?.label)?.trim().toLowerCase();
+    if (!wanted?.includes("@")) return undefined;
+    const org = mine?.organization?.trim().toLowerCase();
+    for (const other of [null, ...deps.computerIds()]) {
+      if (other === computer) continue;
+      const holds = claudeAccountsAt(computers(), other)?.some((row) => {
+        if (!row.enabled || row.tokenLogin?.trim().toLowerCase() !== wanted) return false;
+        const theirs = row.organization?.trim().toLowerCase();
+        return !org || !theirs || org === theirs;
+      });
+      if (!holds) continue;
+      const place = computers().at(other).place;
+      const who = other === null ? deps.homeWho?.() : place ? wordedPlace(place).who : undefined;
+      if (who) return who;
+    }
+    return undefined;
+  };
   const kept = new Map<string | null, ClaudeAccountsAt>();
   const open = (computer: string | null): ClaudeAccountsAt => {
     const claudeAccounts = () => claudeAccountsAt(computers(), computer) ?? [];
@@ -205,6 +240,7 @@ export function startClaudeAccountCards(deps: {
         return place ? wordedPlace(place).where : undefined;
       },
       organization: (key) => account(key)?.organization,
+      tokenElsewhere: (key) => tokenElsewhere(computer, account(key)),
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
       adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
@@ -385,14 +421,32 @@ export function startClaudeAccountCards(deps: {
     sync,
     disconnect: (key, noteDisconnect) =>
       at(accountOnKey(key).deviceId).disconnect(key, noteDisconnect),
-    signInEnded: (key) =>
-      guarded(() => {
-        const computer = accountOnKey(key).deviceId;
-        if (!listed().includes(computer)) return;
-        // A computer that has said nothing keeps what it had, as on the tick.
-        if (computers().at(computer).signIns.now() === null) return;
-        at(computer).cards.signInEnded(key);
-      }),
+    /**
+     * The name a token file for the card's account takes, and the computer
+     * that makes it (absent for the home): the account's login email, or its label when none is known.
+     */
+    mintFor: (key: string) => {
+      const { deviceId } = accountOnKey(key);
+      const row = cardAccountsAt(computers(), deviceId)?.find((entry) => entry.id === key);
+      if (!row) return undefined;
+      return { name: row.identity ?? row.label, computer: deviceId ?? undefined };
+    },
+    /**
+     * A setup-token mint for `name` on a computer ended with no token kept:
+     * the account it was for, still on the Terminal's login, is asked again.
+     */
+    mintEnded: (computer: string | null, name: string, outcome = "failed") => {
+      if (outcome !== "failed" && outcome !== "cancelled") return;
+      const wanted = name.trim().toLowerCase();
+      const row = cardAccountsAt(computers(), computer)?.find(
+        (entry) =>
+          entry.providerId === CLAUDE_PROVIDER_ID &&
+          (entry.identity ?? entry.label).trim().toLowerCase() === wanted,
+      );
+      if (row) ended(row.id, (cards) => cards.tokenPathEnded(row.id));
+    },
+    signInEnded: (key) => ended(key, (cards) => cards.signInEnded(key)),
+    tokenChosen: (key) => ended(key, (cards) => cards.tokenChosen(key)),
     tasksChanged,
   };
 }

@@ -781,6 +781,37 @@ describe("a computer's sign-ins view", () => {
       signIns.dispose();
     }
   });
+  // INA-445 (setup-token-mint-on-work): an older computer would drop `setupToken` and sign an account in.
+  it("starts a setup token only on a computer that lists the change and keeps a token folder, and refuses in words otherwise", async () => {
+    const changes: string[] = [];
+    const ask = vi.fn(async () => ({ ok: true }));
+    const signIns = new DeviceSignIns({
+      devices: () => [MINI],
+      work: {
+        ask,
+        onWorkDevice: () => () => {},
+        inReach: () => true,
+        version: () => ({ contract: PROTOCOL_VERSION, takesWork: true, changes: [...changes] }),
+      },
+      emit: () => {},
+      broadcastEvent: () => {},
+    });
+    try {
+      await expect(signIns.startSetupToken(MINI.id, { name: "alex@example.com" })).rejects.toThrow(
+        m.settingsDevicesTokenUpdate({ who: "Mac mini" }),
+      );
+      changes.push("setup-token-mint-on-work");
+      // Listed, but it has not said it keeps a folder of tokens.
+      await expect(signIns.startSetupToken(MINI.id, { name: "alex@example.com" })).rejects.toThrow(
+        m.settingsDevicesTokenUnavailable({ who: "Mac mini" }),
+      );
+      expect(ask).not.toHaveBeenCalled();
+      expect(signIns.view()[0]?.setupTokenMint).toBeUndefined();
+    } finally {
+      signIns.dispose();
+    }
+  });
+
   it("says connecting only for a computer out of reach whose connection is being made", () => {
     expect(view(false, { state: "connecting" })).toMatchObject({
       reach: "connecting",

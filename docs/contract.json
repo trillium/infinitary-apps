@@ -36142,6 +36142,9 @@
                         ]
                       }
                     },
+                    "canAddToken": {
+                      "type": "boolean"
+                    },
                     "limitRefused": {
                       "maxItems": 64,
                       "type": "array",
@@ -36237,6 +36240,9 @@
               "type": "boolean"
             },
             "allowNewProject": {
+              "type": "boolean"
+            },
+            "setupTokenMint": {
               "type": "boolean"
             },
             "flows": {
@@ -211699,6 +211705,9 @@
                   ]
                 }
               },
+              "canAddToken": {
+                "type": "boolean"
+              },
               "limitRefused": {
                 "maxItems": 64,
                 "type": "array",
@@ -235710,6 +235719,9 @@
                         ]
                       }
                     },
+                    "canAddToken": {
+                      "type": "boolean"
+                    },
                     "limitRefused": {
                       "maxItems": 64,
                       "type": "array",
@@ -235805,6 +235817,9 @@
               "type": "boolean"
             },
             "allowNewProject": {
+              "type": "boolean"
+            },
+            "setupTokenMint": {
               "type": "boolean"
             },
             "flows": {
@@ -238976,6 +238991,9 @@
                           "models"
                         ]
                       }
+                    },
+                    "canAddToken": {
+                      "type": "boolean"
                     },
                     "limitRefused": {
                       "maxItems": 64,
@@ -245484,6 +245502,9 @@
                   "models"
                 ]
               }
+            },
+            "canAddToken": {
+              "type": "boolean"
             },
             "limitRefused": {
               "maxItems": 64,

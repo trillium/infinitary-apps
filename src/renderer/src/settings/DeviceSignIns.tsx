@@ -29,6 +29,7 @@ import { useReaderSheet } from "./AllowanceReaderSheet";
 import { type AccountArrival, type ArrivalReach, HOME_GROUP } from "./accountArrival";
 import { awayNote, computerTabWhy, DEVICE_SIGN_INS_WORDS, groupRowView } from "./accountRows";
 import { DeviceSignInWait, deviceSignInWaitLine } from "./DeviceSignInWait";
+import { DeviceTokenAdd } from "./DeviceTokenAdd";
 import { useDeviceSignIns } from "./useDeviceSignIns";
 
 /**
@@ -98,9 +99,14 @@ function computerActions(
     cancel: stop,
     close: stop,
     newCode: (flow) =>
-      flow.accountId
-        ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
-        : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
+      flow.setupToken
+        ? window.infinitary.accounts.add(flow.providerId, "oauth", {
+            deviceId,
+            setupToken: flow.setupToken,
+          })
+        : flow.accountId
+          ? window.infinitary.accounts.signIn(flow.accountId, { deviceId })
+          : window.infinitary.accounts.add(flow.providerId, "oauth", { deviceId }),
     rename: (account, label) => window.infinitary.accounts.rename(account.id, label, deviceId),
     setEnabled: (account, enabled) =>
       window.infinitary.accounts.setEnabled(account.id, enabled, deviceId),
@@ -192,6 +198,8 @@ export function ComputerAccountGroups({ home }: { home?: HomeComputerTab }) {
 
   // A card's sign-in for a computer that has not reported yet waits above its group, which takes it once it does.
   const arrival = useShellStore((s) => s.accountArrival);
+  // A sign-in card's Use a setup token lands on the computer that makes the token (`DeviceTokenAdd`).
+  const pendingMint = useShellStore((s) => s.pendingMintToken);
 
   // The pick is kept in the shell store while Settings stays open.
   const [chosen, setChosen] = useState<string | null>(
@@ -217,6 +225,7 @@ export function ComputerAccountGroups({ home }: { home?: HomeComputerTab }) {
       arrival,
       pendingUse,
       pendingAuto,
+      pendingMint,
       named,
       reader: reader ? groupOfAccount(reader, groups, home !== undefined) : undefined,
     },
@@ -313,6 +322,7 @@ function landingOf(
     arrival: AccountArrival | null;
     pendingUse: string | null;
     pendingAuto: string | null;
+    pendingMint: { computer?: string } | null;
     named: string | undefined;
     reader: string | undefined;
   },
@@ -329,6 +339,9 @@ function landingOf(
     const group = listed(at > 0 ? key.slice(at + 1) : HOME_GROUP);
     if (group) return { token: key, group };
   }
+  // A mint with no computer is the first mate's own, drawn outside the tabs.
+  const mint = pending.pendingMint?.computer && listed(pending.pendingMint.computer);
+  if (mint) return { token: pending.pendingMint, group: mint };
   const named = pending.named && listed(pending.named);
   if (named) return { token: `computer:${named}`, group: named };
   const reader = pending.reader && listed(pending.reader);
@@ -375,6 +388,7 @@ function ComputerGroup({
   });
   const flowOf = (step: SignInView) => drawn.find((entry) => entry.step.key === step.key)?.flow;
   const busy = own.find((entry) => !entry.ended);
+  const minting = own.some((entry) => entry.setupToken !== undefined);
   const accounts = device.signIns?.accounts ?? [];
   const providers = device.signIns?.providers ?? [];
   const placeWords = { who: place.who, on: place.where };
@@ -496,6 +510,22 @@ function ComputerGroup({
           )}
         </AccountGroup>
       ) : null}
+      <div
+        style={{
+          paddingInline: "var(--space-4)",
+          paddingBlockEnd:
+            device.setupTokenMint && device.reach === "in-reach" && !minting
+              ? "var(--space-3)"
+              : undefined,
+        }}
+      >
+        <DeviceTokenAdd
+          device={device}
+          minting={minting}
+          who={place.who}
+          waitReach={reachOf(device)}
+        />
+      </div>
       {device.signIns && !device.flows && <SignInNeedsUpdate />}
       {customOpen && (
         <CustomApiDialog

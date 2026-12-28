@@ -7267,6 +7267,7 @@ object PhoneMessages {
     fun `settingsDecisionUseSavedResetDoes`(): String = PhoneWords.format("settingsDecisionUseSavedResetDoes", listOf())
     fun `settingsDecisionUseSavedResetName`(): String = PhoneWords.format("settingsDecisionUseSavedResetName", listOf())
     fun `settingsDecisionUseSavedResetReads`(): String = PhoneWords.format("settingsDecisionUseSavedResetReads", listOf())
+    fun `settingsDecisionUseStaleCardsDoes`(): String = PhoneWords.format("settingsDecisionUseStaleCardsDoes", listOf())
     fun `settingsDecisionUseStaleCardsName`(): String = PhoneWords.format("settingsDecisionUseStaleCardsName", listOf())
     fun `settingsDecisionUseStaleCardsReads`(): String = PhoneWords.format("settingsDecisionUseStaleCardsReads", listOf())
     fun `settingsDecisionUseTagsDoes`(): String = PhoneWords.format("settingsDecisionUseTagsDoes", listOf())

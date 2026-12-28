@@ -7261,6 +7261,7 @@ settingsDecisionUseReviewerReads
 settingsDecisionUseSavedResetDoes		
 settingsDecisionUseSavedResetName		
 settingsDecisionUseSavedResetReads		
+settingsDecisionUseStaleCardsDoes		
 settingsDecisionUseStaleCardsName		
 settingsDecisionUseStaleCardsReads		
 settingsDecisionUseTagsDoes		

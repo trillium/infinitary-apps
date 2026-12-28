@@ -224566,6 +224566,32 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   function settingsDecisionUseStaleCardsDoes() {
     switch (currentLanguage()) {
+      case "ar":
+        return `ينهي بطاقة مفتوحة لم تعد تنطبق أو يضع لها علامة`;
+      case "cs":
+        return `Ukončí nebo označí otevřenou kartu, která už neplatí`;
+      case "de":
+        return `Beendet oder markiert eine offene Karte, die nicht mehr zutrifft`;
+      case "es":
+        return `Termina o marca una tarjeta abierta que ya no aplica`;
+      case "fr":
+        return `Termine ou marque une carte ouverte qui ne s'applique plus`;
+      case "ja":
+        return `もう当てはまらない開いているカードを終了またはマークします`;
+      case "ko":
+        return `더 이상 해당하지 않는 열린 카드를 끝내거나 표시합니다`;
+      case "pl":
+        return `Kończy lub oznacza otwartą kartę, która już nie ma zastosowania`;
+      case "pt-BR":
+        return `Encerra ou marca um cartão aberto que não se aplica mais`;
+      case "ru":
+        return `Завершает или помечает открытую карточку, которая больше не применима`;
+      case "vi":
+        return `Kết thúc hoặc đánh dấu một thẻ đang mở không còn áp dụng nữa`;
+      case "zh-Hans":
+        return `结束或标记不再适用的未结卡片`;
+      case "zh-Hant":
+        return `結束或標記不再適用的未結卡片`;
       case "en-XA":
         return `[Éñðš öŕ ɱáŕķš áñ öþéñ çáŕð ţĥáţ ñö ļöñĝéŕ áþþļîéš ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":

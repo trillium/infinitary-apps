@@ -7267,6 +7267,7 @@ public enum PhoneMessages {
     public static func `settingsDecisionUseSavedResetDoes`() -> String { PhoneWords.format("settingsDecisionUseSavedResetDoes", []) }
     public static func `settingsDecisionUseSavedResetName`() -> String { PhoneWords.format("settingsDecisionUseSavedResetName", []) }
     public static func `settingsDecisionUseSavedResetReads`() -> String { PhoneWords.format("settingsDecisionUseSavedResetReads", []) }
+    public static func `settingsDecisionUseStaleCardsDoes`() -> String { PhoneWords.format("settingsDecisionUseStaleCardsDoes", []) }
     public static func `settingsDecisionUseStaleCardsName`() -> String { PhoneWords.format("settingsDecisionUseStaleCardsName", []) }
     public static func `settingsDecisionUseStaleCardsReads`() -> String { PhoneWords.format("settingsDecisionUseStaleCardsReads", []) }
     public static func `settingsDecisionUseTagsDoes`() -> String { PhoneWords.format("settingsDecisionUseTagsDoes", []) }
@@ -18591,6 +18592,7 @@ extension PhoneWords {
         "settingsDecisionUseSavedResetDoes": [],
         "settingsDecisionUseSavedResetName": [],
         "settingsDecisionUseSavedResetReads": [],
+        "settingsDecisionUseStaleCardsDoes": [],
         "settingsDecisionUseStaleCardsName": [],
         "settingsDecisionUseStaleCardsReads": [],
         "settingsDecisionUseTagsDoes": [],

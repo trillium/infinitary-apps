@@ -907,10 +907,9 @@ export class SettingsStore {
    * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
    * of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
-   * `crew-finishes-declared`, the screen steps tag and command `screen-steps`, a sent message opening the conversation
+   * `crew-finishes-declared`, the screen steps tag and command
+   * `screen-steps`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
-   * `crew-finishes-declared`, a sent message opening the conversation
-   * `send-opens-conversation`, the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
    * `cursorless-card-cursor`, the window title naming the view
    * `window-title-names-view`, Next tab following the view

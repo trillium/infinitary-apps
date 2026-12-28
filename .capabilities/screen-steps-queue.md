@@ -23,4 +23,4 @@ Upstream main's cards carry no step marking, no `screen_step` filter and no queu
 
 ## For the merge
 
-Keep. Upstream files hold small hooks: `CardEvidence.stamp` calls `withScreenStep`, `ResponseCard` takes a `screenStep` prop, `StackedCard` draws the tag and strip, `stackActions.holdOf` and `applyCards` call `screenSteps.ts`, and `inf:app:open-external` also lets a System Settings pane through on a Mac.
+Keep. Upstream files hold small hooks: `CardEvidence.stamp` calls `withScreenStep`, `ResponseCard` takes a `screenStep` prop, `StackedCard` draws the tag and strip, `stackActions.holdOf` and `applyCards` call `fork_screenSteps.ts`, and `inf:app:open-external` also lets a System Settings pane through on a Mac.

@@ -59,7 +59,7 @@ function olderRepo(repo: RepoView): RepoView {
 /**
  * A repository, or a task's Decision cards fact, as a view from before Just
  * handle it reads it: that view reads the value as a closed set, so `handle`
- * shows as Ask me, which is what the crewmate's cards do for it too.
+ * shows as Ask me. A phone reads the value as text, so it is never mapped.
  */
 function withoutHandle(repo: RepoView): RepoView {
   return (repo as { decisionCards?: string })?.decisionCards === "handle"
@@ -72,18 +72,19 @@ export function reposFor(
   channel: string,
   value: unknown,
   changes: readonly string[] | null | undefined,
+  phone = false,
 ): unknown {
   const shape = REPO_ANSWERS[channel];
   if (value == null) return value;
   if (channel === "inf:tasks:detail") {
     const cards = (value as { decisionCards?: { value?: string } }).decisionCards;
-    return listsChange(changes, JUST_HANDLE_IT) || cards?.value !== "handle"
+    return phone || listsChange(changes, JUST_HANDLE_IT) || cards?.value !== "handle"
       ? value
       : { ...(value as object), decisionCards: { ...cards, value: "ask" } };
   }
   if (!shape) return value;
   const older = !listsChange(changes, PROJECT_FILE_WORKING_BRANCH);
-  const noHandle = !listsChange(changes, JUST_HANDLE_IT);
+  const noHandle = !phone && !listsChange(changes, JUST_HANDLE_IT);
   if (!older && !noHandle) return value;
   return shape(value, (repo) => {
     const kept = noHandle ? withoutHandle(repo) : repo;

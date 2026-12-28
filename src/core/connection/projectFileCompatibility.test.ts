@@ -136,4 +136,32 @@ it("shows Just handle it as Ask me to a view that does not list just-handle-it",
     decisionCards: { value: "ask", source: "task" },
   });
   expect(reposFor("inf:tasks:detail", detail, ["just-handle-it"])).toEqual(detail);
+  // The iPhone's hello never lists the change, yet it reads the value as text.
+  expect(reposFor("inf:repos:list", [on], ["project-file-working-branch"], true)).toEqual([on]);
+  expect(reposFor("inf:tasks:detail", detail, [], true)).toEqual(detail);
+});
+
+// Review of Just handle it: the iPhone's hello never lists the change, but it reads the value as text.
+it("shows a project on Just handle it as Ask me to an older desktop and as itself to the iPhone", async () => {
+  const on = { ...harbour, decisionCards: "handle" as const };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:repos:list") return [on];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const older = await connectClient(grant, { changes: [] });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+  const current = await connectClient(grant, { changes: ["just-handle-it"] });
+  expect(((await older.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe("ask");
+  expect(((await phone.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe(
+    "handle",
+  );
+  expect(((await current.invoke("inf:repos:list", [])) as RepoView[])[0]?.decisionCards).toBe(
+    "handle",
+  );
+  await older.close();
+  await phone.close();
+  await current.close();
 });

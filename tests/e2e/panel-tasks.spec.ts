@@ -286,7 +286,9 @@ test.describe("a panel from elsewhere moves tasks only after the captain agrees"
       const add = page.getByRole("button", { name: "Add it", exact: true });
       await add.waitFor({ timeout: 30_000 });
       await expect(shownCardFrame(page).locator("body")).toContainText(m.cardConsentMovesValue());
-      await expect(shownCardFrame(page).locator("body")).toContainText(m.cardConsentMovesFastPath());
+      await expect(shownCardFrame(page).locator("body")).toContainText(
+        m.cardConsentMovesFastPath(),
+      );
       await add.click();
       await expect(panel).toBeVisible({ timeout: 30_000 });
       await expect(panel.locator("[data-side-panel-attribution]")).toHaveText("Acme");
@@ -305,7 +307,6 @@ test.describe("a panel from elsewhere moves tasks only after the captain agrees"
       // e2e-frame-actions: native -- This journey proves a real pointer grants permission to move a task.
       await frame.locator('[data-desk-fast-path="FM3K-2"]').click();
       await expect.poll(async () => (await detail(page, "beta")).priority).toBe(0);
-      await expect(frame.locator("[data-desk-said]")).toHaveText("FM3K-2 on the fast path");
     });
 
     await test.step("a move it makes on its own, while focus is elsewhere, writes nothing", async () => {

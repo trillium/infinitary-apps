@@ -80,7 +80,9 @@ export default function Panel({ id, reads, rail, point, view, tasks, store }: Pa
               onClick={() =>
                 void tasks
                   ?.fastPath?.(task.id, true)
-                  .then((result) => setSaid(result.ok ? `${task.key} on the fast path` : result.text))
+                  .then((result) =>
+                    setSaid(result.ok ? `${task.key} on the fast path` : result.text),
+                  )
               }
             >
               Fast path

@@ -1638,8 +1638,9 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     const stop = ci.jobs["cancel-run"];
     expect(stop?.needs).toBeUndefined();
     expect(stop?.permissions).toEqual({ actions: "write" });
-    expect(stop?.["runs-on"]).toBe("ubuntu-24.04");
-    expect(stop?.["continue-on-error"]).toBeUndefined();
+    const stopJob: Record<string, unknown> = { ...stop };
+    expect(stopJob["runs-on"]).toBe("ubuntu-24.04");
+    expect(stopJob["continue-on-error"]).toBeUndefined();
     const stopOn = new RegExp(String(stop?.env?.STOP_ON));
     for (const name of [
       "Branch push · Tests a change reaches (Linux)",

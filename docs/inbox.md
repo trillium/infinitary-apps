@@ -368,7 +368,19 @@ Start delivers what waited, with one line that the task left the backlog, in the
 
 An approved change whose kept approval waits at the task's current version on something that moves without its builder ends the builder's conversation (`docs/report-sort.md`, "The idle ladder"; `docs/forge.md`, "A requested merge").
 While no conversation is open, `CrewFacts.keepRestingQuiet` runs before every read of what the lane delivers (`deliverableRows`), before a host steer opens the conversation (`CrewSteer.steerInWords`) and before a job's result does (`CrewWatch.deliverJobResult`): each row still due whose kind asks nothing of a resting builder (`quietWhileResting`, `src/core/orchestrator/restingBuilder.ts`) gets one timeline line naming what it said and is acknowledged, never delivered.
-A row already in a turn's hands, words with no kind, and every other kind stay on the lane and open a conversation: a host row a fresh repair (one answering the rested conversation's own work, or a priority notice, reopens it, `OWN_WORK_ROWS`; `docs/forge.md`), the captain's words the builder's own and the first mate's the one that worked last (`docs/forge.md`, "A repair of an approved change"); while a conversation is open, or once the version moves or the approval ends, nothing is kept back.
+A row already in a turn's hands,
+words with no kind,
+and every other kind stay on the lane and open a conversation:
+a host row a fresh repair (one answering the rested conversation's own work,
+or a priority notice,
+reopens it,
+`OWN_WORK_ROWS`;
+`docs/forge.md`),
+the captain's words the builder's own and the first mate's the one that worked last (`docs/forge.md`,
+"A repair of an approved change");
+while a conversation is open,
+or once the version moves or the approval ends,
+nothing is kept back.
 A background job's end is such a row, reopening the conversation the record names: its end can come after the rest, told at the next start after an app quit or crash, or sent by a computer that runs work after it reported the job count at zero.
 A kind the list does not name is delivered, so a new wake never stalls an approved change in silence.
 A kept row says its news in the catalog's words for its kind, never the wake's own text, which is written for the model (`restingNotedLine`).
@@ -396,7 +408,7 @@ While any hand-over holds the lane, every steer to the task is recorded behind i
 The cut-off contract on crew lanes (W1 S8; `docs/quota.md`, "Typed cut-offs"): a typed cut-off is a fact on the account, and a crewmate on a cut-off login waits without spending model turns until a fact changes.
 
 - **Held before delivery, on one predicate.**
-  A task lane is held while a typed cut-off stands on its account (`AccountHolds.cutOffHolds` in `src/core/orchestrator/idleAccountHolds.ts`, over `AccountVault.cutOff`): a refusal, a lost sign-in, or a spent allowance until the vault clears it at its reset.
+  A task lane is held while a typed cut-off stands on its account (`AccountHolds.cutOffHolds` in `src/core/orchestrator/idleAccountHolds.ts`, over `AccountVault.cutOff`): a refusal, a lost sign-in, or a spent allowance until the vault clears it at its reset, or earlier when a reading shows the limit reset early (`docs/quota.md`, "A limit that resets early").
   The wakes below read the same predicate, so a lane is held exactly when the first mate has been told.
   A held lane is not attempted at all - no attempt spent, no backoff advanced, no session resumed.
   Every path that delivers a lane checks it: the idle boundary, the tick's sweep, a steer (which answers `recorded-held`: kept, goes out when the account answers again, and the first mate will hear it; a captain reply's card thread says so in its waiting line, `docs/card-threads.md`), a job's result, and a resume.

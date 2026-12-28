@@ -1121,6 +1121,10 @@ export class ClaudeAuthBackend implements AccountBackend {
         ...(read.identity.label ? { label: read.identity.label } : {}),
         ...(read.identity.organization ? { organization: read.identity.organization } : {}),
         ...(read.auth.subscriptionType ? { plan: planLabel(read.auth.subscriptionType) } : {}),
+        ...loginIdsOf({
+          account: read.identity.accountUuid,
+          organization: read.identity.organizationUuid,
+        }),
       };
       return {
         state: "healthy",

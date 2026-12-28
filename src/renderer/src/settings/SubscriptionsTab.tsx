@@ -37,6 +37,7 @@ import { ClaudeTokenFolderSection } from "./ClaudeTokenFolderSection";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { DECISIONS_ITEM } from "./decisionsLanding";
+import { EarlyResetRow } from "./EarlyResetRow";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";

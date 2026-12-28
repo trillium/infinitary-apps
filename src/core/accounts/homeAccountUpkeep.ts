@@ -115,6 +115,14 @@ export function startHomeAccountUpkeep({
       providerName: (providerId) => flagship.providerNameOf(providerId),
       note: (text) => broadcastEvent({ type: "firstmate_note", text }),
     });
+  // A limit a newer reading shows has reset ends its hold, on whichever
+  // computer holds it (docs/quota.md, "A limit that resets early").
+  const early = earlyResets({
+    computers: { ids: () => deviceSignIns.deviceIds(), at: (id) => computerPort.at(id) },
+    on: () => settings.getEarlyReset(),
+    now: ticker.now,
+    log: (line) => console.warn(`[quota] ${line}`),
+  });
   homeDevices.attachSignIns(
     computerReported({
       lastSaid: (deviceId) => deviceSignIns.lastSaid(deviceId),
@@ -128,6 +136,7 @@ export function startHomeAccountUpkeep({
       syncCards: () => {
         syncClaudeCards();
         syncSignInAgain();
+        void early.read();
       },
       sweepGates: (now) => supervisor.watch.sweepGates(now),
       modelNews: reconcileActivation,
@@ -162,6 +171,7 @@ export function startHomeAccountUpkeep({
         // A refresh may clear a quota-reset gate (R1).
         void supervisor.watch.sweepGates(ticker.now());
         void reconcileActivation();
+        void early.read();
       };
       void reconcileActivation();
       // The token files the start left: new ones, and those with an unread login. Never awaited.

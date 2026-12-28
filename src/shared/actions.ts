@@ -35,6 +35,7 @@ import {
 } from "./devices";
 import { offerParts, packageRouteSaid } from "./deviceUpdateNudge";
 import { type DictationKey, type DictationSettings, dictationKeySchema } from "./dictation";
+import { earlyResetLines } from "./earlyResetActions";
 import { FONT_SLOTS, type FontChoices, type FontSlot, fontFamilySchema } from "./fonts";
 import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
@@ -1401,6 +1402,7 @@ const actionLines = {
     done: (v) => `new projects now go in ${v.path}`,
   },
   ...batchLines,
+  ...earlyResetLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",

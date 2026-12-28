@@ -212,13 +212,13 @@ describe("live reads compatibility", () => {
   // Review of Just handle it: a desktop from before the change decodes a card strictly, so one reason would make its card list unreadable.
   it("leaves a decision card's reason out for a view that does not list just-handle-it", () => {
     const reasoned = { ...card, reason: "outside" };
-    const older = legacyCardSnapshot([reasoned], { ...reads, handle: false }) as {
+    const older = legacyCardSnapshot([reasoned], { ...reads, liveReads: false, handle: false }) as {
       reason?: string;
     }[];
     expect(older[0]?.reason).toBeUndefined();
-    const kept = legacyCardSnapshot([card], { ...reads, handle: false });
+    const kept = legacyCardSnapshot([card], { ...reads, liveReads: false, handle: false });
     expect(older).toEqual(kept);
-    const readsIt = legacyCardSnapshot([reasoned], { ...reads, handle: true });
+    const readsIt = legacyCardSnapshot([reasoned], { ...reads, liveReads: false, handle: true });
     expect(readsIt).toEqual([{ ...(kept as object[])[0], reason: "outside" }]);
   });
 

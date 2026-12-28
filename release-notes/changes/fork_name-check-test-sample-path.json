@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "name-check-test-sample-path",
+      "reason": "The fork's name check tests stop writing out a path whose readers another test pins, so the project's own test selection check passes again; only how the project is checked changes."
+    }
+  ]
+}

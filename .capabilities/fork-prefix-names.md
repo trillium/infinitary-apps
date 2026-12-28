@@ -15,6 +15,8 @@ It leaves release notes, contract changes, prompt revisions, generated files and
 
 `node scripts/fork_name_check.ts` runs in `pnpm check`, `pnpm check:changed` and the branch check. A file a branch adds that upstream's tree at the commit `upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a fixed name (a loader's `index.ts`, a manifest, a file inside an `.xcassets` folder); upstream's tree is read only when such a file is added, and a clone that lacks the commit fetches its trees into a throwaway repository, never its own; its message names the `fork_` name and the one command that renames it.
 
+The check's tests write `src/core/orchestrator/cardService.ts` as their sample upstream file, never `src/core/services.ts`: the test chooser counts every path a test writes out as a file it reads, and `tests/unit-reach.test.ts` holds the tests a change to `services.ts` selects to those a change to each owner split out of it selects.
+
 ## Why
 
 The captain's words: "I think that we should make a code change to all of our fork additions that we should name them explicitly with the fork prefix". This change builds the tool and the check; it renames no existing file. The parts that rename the fork's 845 existing files follow it, each after the one before merges.

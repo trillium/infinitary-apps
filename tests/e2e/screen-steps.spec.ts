@@ -32,7 +32,7 @@ function seeded() {
   try {
     const cards = new CardStore(db);
     const base = {
-      author: "firstmate",
+      author: "firstmate" as const,
       meta: "firstmate",
       priority: 25,
       status: "ready" as const,

@@ -331,7 +331,7 @@ A round is one thing the captain did and what came back: a message and the reply
   A view whose home does not list the change takes no message in parts, so the main message box keeps such a message whole and says it is too long for the other computer at once (`too-large-for-home`), and says the same when the link refuses one it measured as fitting (`FRAME_REFUSAL`).
   Every text paste over 20 lines or 2,000 characters becomes a file chip (`file · N lines · N KB`), not inline text.
   Short pastes remain inline with normalized line endings.
-- Files hold the exact clipboard text, including line endings, in memory until send.
+- Files hold the exact clipboard text, including line endings, in memory until send; only a closing line ender is taken out ("Line enders").
   Up to four files, 5 MB UTF-8 each; refusals are spoken beside the field without changing held files.
   A chip shows no path and cannot put text back inline.
   Its icon and words are one button that opens its whole text read-only over the window ("Text waiting to be sent" under "Files").
@@ -560,10 +560,87 @@ It differs from the prompt only where a card needs it to:
 
 Thread messages render with `white-space: pre-wrap`, so a multi-line reply keeps its lines.
 
+## Line enders
+
+A line ender is a word that, last in a message box, sends what stands before it (`src/shared/lineEnders.ts`).
+It works on Mac and Linux desktop and in the web view; the phone apps have none.
+
+The boxes that take one are the first mate's message box, the card layer's message box, a card's reply row and the Crewmate tab's box.
+A card body's fields, a picture's notes and command search never do.
+
+- **Match.**
+  The last word only, whole and in any case, with any punctuation after it ignored; a word joined to what precedes it by a hyphen, slash, dot or underscore, or wrapped in quotes, is no ender.
+- **What goes.**
+  The word and the joiner that led into it: "status, bravely." sends "status.".
+- **The wait.**
+  The box is tinted for one second, then the word goes and the rest is sent exactly as Enter would send it.
+  The tint adds no words and moves nothing, and focus stays in the field.
+- **What starts it.**
+  Only an edit made in that box, typed, pasted, dictated or deleted back to the word, at the end of its draft.
+  A restored, recalled or synced draft, undo and redo, an input method's composition, a recording and a send under way start nothing, and neither does text inside an open code block.
+- **What ends it.**
+  Any further edit, Escape, or the message passing between the window and the card layer.
+  After Escape the same word in the same place does not start another wait.
+  Enter during the wait sends at once.
+- **The word alone.**
+  The field clears, and sends only when files or pictures wait with it.
+- **A send that fails** keeps the text, without the word.
+- **A long paste** that becomes a chip loses the word first, then sends.
+
+Settings → Keyboard → Line enders holds the switch and the words, saved with the first mate as the `lineEnders` settings row (`docs/saved-data-compatibility.md`, "Line enders").
+It starts on with bravely, beverly, gravely, briefly and lap; the first mate changes it through the `line-enders` action.
+
 ## Tests
 
 - Files: `src/shared/attachments.test.ts` (classes, paths), `src/core/attachments.test.ts` (copies, picker import, symlinks), `attachments/intake.test.ts` (drops, batches, cancel, late results), and `tests/e2e/file-drop.spec.ts` (real disk-backed Files through the preload bridge, the picker handler, a card reply).
-- The last turn: `src/core/orchestrator/replyLine.test.ts` (the closing words first, a words-only turn's words included, the typed fallbacks, no line when the turn closed with no words and nothing took effect), `firstmateAgent.reply.test.ts` ("FirstmateAgent reply line": the closing words of the turn's last request, never ones written before the newest message was read, an own card's thread answer on the line too, a words-only turn's words with the answer check still retrying, sent before busy falls, kept beside the message, a failure's words, an operational wake leaves it alone), `settingsMigrations.test.ts` (migration 68), `store.test.ts` ("the last turn above the input", an undo line beside the message it names), `LastTurn.test.tsx` (what each bubble says, the revert icon with no words, a taken-back message's marks), `firstmateAgent.takeBack.test.ts` (the undo turn's line on the message taken back), `conversationRead.test.ts` (a taken-back message and a replacement's earlier words), `composer.test.ts` ("replacing the last message": Up inside the minute marks the draft, Enter sends the replacement, Esc keeps the words, no mark past the minute or for a refused send), `tests/e2e/take-back.spec.ts` (the revert icon, Up then Enter, the command and the conversation's marks, with a scripted first mate), `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it, both lines end on a whole word with the bubble hugging its words), `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run, a card coming up during the leave included), and `tests/e2e/last-turn.spec.ts` (renderer lane: your message at once, the working bubble, the reply in its place, the input never moving, the keyboard reaching the reply, the closing words as the reply, a card's title, `Started:` and `Filed` when a turn closes with no words, the pair back after a relaunch, a whole turn under reduced motion with the character standing still, a mid-turn message receiving its own reply, and both bubbles reachable below a tallest card at the minimum window).
+- The last turn:
+  `src/core/orchestrator/replyLine.test.ts` (the closing words first,
+  a words-only turn's words included,
+  the typed fallbacks,
+  no line when the turn closed with no words and nothing took effect),
+  `firstmateAgent.reply.test.ts` ("FirstmateAgent reply line":
+  the closing words of the turn's last request,
+  never ones written before the newest message was read,
+  an own card's thread answer on the line too,
+  a words-only turn's words with the answer check still retrying,
+  sent before busy falls,
+  kept beside the message,
+  a failure's words,
+  an operational wake leaves it alone),
+  `settingsMigrations.test.ts` (migration 68),
+  `store.test.ts` ("the last turn above the input",
+  an undo line beside the message it names),
+  `LastTurn.test.tsx` (what each bubble says,
+  the revert icon with no words,
+  a taken-back message's marks),
+  `firstmateAgent.takeBack.test.ts` (the undo turn's line on the message taken back),
+  `conversationRead.test.ts` (a taken-back message and a replacement's earlier words),
+  `composer.test.ts` ("replacing the last message":
+  Up inside the minute marks the draft,
+  Enter sends the replacement,
+  Esc keeps the words,
+  no mark past the minute or for a refused send),
+  `tests/e2e/take-back.spec.ts` (the revert icon,
+  Up then Enter,
+  the command and the conversation's marks,
+  with a scripted first mate),
+  `tests/browser/last-turn-whole-words.test.tsx` (at every width from the default window down to a third of it,
+  both lines end on a whole word with the bubble hugging its words),
+  `tests/browser/last-turn-leave.test.tsx` (the round a new message pushes out is gone once its leave has run,
+  a card coming up during the leave included),
+  and `tests/e2e/last-turn.spec.ts` (renderer lane:
+  your message at once,
+  the working bubble,
+  the reply in its place,
+  the input never moving,
+  the keyboard reaching the reply,
+  the closing words as the reply,
+  a card's title,
+  `Started:` and `Filed` when a turn closes with no words,
+  the pair back after a relaunch,
+  a whole turn under reduced motion with the character standing still,
+  a mid-turn message receiving its own reply,
+  and both bubbles reachable below a tallest card at the minimum window).
 - Unit: `composerKeys.test.ts` (the whole Enter table, composing with every modifier; the shell keys, their ranges and joined kills; fence edge cases; the undo keys), `composerHistory.test.ts` (runs, lines, steps, redo, the smallest change), `src/shared/composer.test.ts` (trim, chip boundaries, line endings, the limit band at both limits, words, the hint form that fits), `dictation.test.ts` (each hint's forms), `voiceInput.test.ts` (transcript at the caret; chips inside the shell), `composer.test.ts` ("the multi-line composer") and `stackActions.test.ts` (a reply's lines and its limit), `CardThread.test.tsx` (a message keeps its line breaks), `promptGeometry.test.ts`.
 - E2E: `tests/e2e/multiline-composer.spec.ts` (application lane: the long paste's chip and its file, and the shell keys with undo and Ctrl+P), `tests/browser/waiting-pastes.test.tsx` (a long paste's and a text file's chip open whole, what Remove from message takes, and the exact text sent, in the main box, a card's reply and the Crewmate tab), `tests/e2e/waiting-pastes-keys.spec.ts` (the same reader by keys in the real window), `tests/browser/multiline-composer.test.tsx` (keys, fence, a short paste inline, recall, and undo and redo by the run and by the line while something else leaves the page, read from the turns the window sends), `tests/browser/multiline-composer-smallest.test.tsx` (at the smallest window a tall draft stays in view and clear of the card, as order between measured boxes), `tests/browser/voice-prompt-focus.test.tsx` (a click on send leaves the prompt focused for the next turn), `tests/browser/composer-safety.test.tsx` (PR 1's never-lose-a-draft, and an input method's Enter that never sends, read from the turns the window sends), `tests/e2e/now-panel.spec.ts` (at the narrowest stage the empty hint stays on its one line), `tests/browser/return-hint-narrow.test.tsx` (at the narrowest box, every language's return hint names Emacs's Ctrl+X m whole on its one line), `tests/e2e/card-threads.spec.ts` (a reply past the limit sends nothing; the reply field keeps its empty height on the first character and grows one line at a time; a reply typed over two lines with Shift+Enter keeps them in the thread; a reply's typing undoes and redoes as one run), `tests/browser/card-threads.test.tsx` (a reply takes a whole set of pictures and refuses one past the shared size with the shared notice, and a reply typed over two lines with Shift+Enter shows both), the desktop lane's `voice-prompt-focus.spec.ts` (a transcript at the caret mid-draft, the draft visible while recording), the desktop lane's `voice-fields.spec.ts` (the dictation key writes into a card's reply by a hold and a note's comment by taps, at their caret with the focus kept, and Esc while the reply records abandons it and keeps the draft; both voice journeys supply their speech through `tests/e2e/speech.ts`), `src/renderer/src/app/store.voice.test.ts` (a recording into the focused field never touches the main message, and a field that leaves first hands its words to the main message), `tests/browser/stage-reveals-reply-focus.test.tsx` (after a reply by Enter or by Chat, the next reply is typed straight into the field), `tests/browser/waiting-pictures.test.tsx` (a waiting picture's thumbnail at its shape, its peek on a mouse rest and on Tab and gone on leaving and Esc, the second of two opening at 2 / 2, Esc back to the thumbnail, Remove from message, and the same chip in a card's reply and the Crewmate tab), `tests/e2e/waiting-pictures-keys.spec.ts` (Tab, Enter, the arrows, Esc and Space on a waiting picture in the real window), and `tests/browser/crewmate-tab-files.test.tsx` (the Crewmate tab's box sends chosen pictures and files with nothing typed, keeps them on a refusal, and takes a whole set of pictures beside marked ones, or, on a view of a home that takes no whole set, only the pictures the marks leave room for).
 - Not automated: a real input method.

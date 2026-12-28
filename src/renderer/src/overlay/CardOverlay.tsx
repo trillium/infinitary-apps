@@ -17,6 +17,7 @@ import { useShellStore } from "../app/store";
 import { anyCallOn, endOwnCall } from "../call/callController";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
+import { endLineEnderWaits } from "../design/core/useLineEnder";
 import { focusWithRing } from "../design/focus";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
 import { giveHandedFocusBack, guardFrameFocus } from "../plugins/frames/frameFocus";
@@ -113,6 +114,7 @@ export function CardOverlay() {
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
+    endLineEnderWaits();
     endOwnCall();
     void settleOverlayDrafts()
       .catch(() => {})

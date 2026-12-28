@@ -68,6 +68,7 @@ import {
   savedAfterRecording,
   takesSecondKey,
 } from "./keyRecorder";
+import { LineEnderRows } from "./LineEnderRows";
 import { ROW_GAP, SettingError, SettingRow } from "./settingRows";
 import { ViewFollowRows } from "./ViewFollowRows";
 
@@ -403,6 +404,9 @@ export function KeyboardTab() {
         <TypingMarkRow />
         <CardButtonWordsRow />
       </div>
+      <LineEnderRows />
+      <ViewFollowRows />
+      <CursorlessRows />
       <CardOverlayRow
         recording={overlayRecording}
         pressTo={overlayPress}

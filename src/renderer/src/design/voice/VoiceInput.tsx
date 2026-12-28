@@ -222,8 +222,8 @@ export type VoiceInputProps = {
   onPaste?: (e: React.ClipboardEvent<HTMLTextAreaElement>) => void;
   /** Long pastes held as chips (`shouldChip`); their preview and file pointer ride the turn. */
   pastes?: PastedText[];
-  /** A paste long enough to become a chip, exact clipboard text. */
-  onPasteText?: (text: string) => void;
+  /** A paste long enough to become a chip (`ComposerFieldProps.onPasteText`). */
+  onPasteText?: (text: string) => boolean | undefined;
   onRemovePaste?: (id: string) => void;
   /** Non-text or >5 MB files held as chips until send. */
   attachedFiles?: AttachedFile[];

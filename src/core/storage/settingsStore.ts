@@ -67,6 +67,11 @@ import {
 } from "@shared/keptFiles";
 import { readSavedKeymap, type SavedKeymap, type SavedKeymapRead } from "@shared/keymap";
 import {
+  DEFAULT_LINE_ENDERS,
+  type LineEnderSettings,
+  lineEnderSettingsSchema,
+} from "@shared/lineEnders";
+import {
   DEFAULT_LIVE_VOICE,
   EARLIER_GPT_LIVE_MODEL,
   GPT_LIVE_MODEL,

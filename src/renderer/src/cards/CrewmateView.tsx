@@ -497,6 +497,7 @@ const Composer = memo(function Composer({
             frameMaxHeight={footRoom}
             canSend={canSend}
             onSend={() => void send()}
+            draftKey={pageNotes}
             onChange={(event) => change(event.target.value)}
             {...(destination
               ? {

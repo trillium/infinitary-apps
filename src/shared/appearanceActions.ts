@@ -5,6 +5,7 @@ import * as m from "./i18n/messages.generated";
 import { said, saidPart } from "./i18n/said";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
+import { lineEnderLines } from "./lineEnders";
 import {
   type Appearance,
   type CrewLabels,

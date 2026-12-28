@@ -934,6 +934,7 @@ export class Scheduler {
         cards: record.disposition.cards,
         ...(found ? { found } : {}),
       });
+      this.pace(run.scheduleId, record.endedAt);
       const spec = this.options.store.get(run.scheduleId)?.spec;
       const carried = (run.events ?? []).filter((event) => !event.screened);
       if (spec?.kind === "event" && carried.length)
@@ -944,6 +945,16 @@ export class Scheduler {
         );
     }
     this.retire();
+  }
+
+  /** A paced rule's new interval once one of its runs settled (`pacedChange`). */
+  pace(id: string, now = this.now()): ScheduleRecord | undefined {
+    const change = pacedChangeOf(this.options.store, id, now, label);
+    if (!change) return undefined;
+    this.recall(id, "edited");
+    this.options.store.save(change.next);
+    this.options.broadcastEvent({ type: "firstmate_note", ...change.line });
+    return change.next;
   }
 
   /**
@@ -1214,6 +1225,7 @@ export class Scheduler {
       ...(name ? { name } : {}),
       ...(projectId ? { projectId } : {}),
       ...standingStartsKept(changes.standingStarts ?? record.standingStarts),
+      ...(paced ? { paced: true as const } : {}),
       state,
       revision: edited ? record.revision + 1 : record.revision,
       // An event rule keeps its place while it runs on as it was; turned
@@ -1230,13 +1242,16 @@ export class Scheduler {
     };
     const recalled = edited ? this.recall(id, "edited") : 0;
     this.options.store.save(next);
+    if (repaced) this.options.store.setPaced(id, paced);
     this.announce(
-      automationWords.saved(
-        state === "enabled" && record.state !== "enabled",
-        spec,
-        prompt,
-        recalled,
-      ),
+      repaced && !edited && state === record.state
+        ? pacedWords(label(next), paced)
+        : automationWords.saved(
+            state === "enabled" && record.state !== "enabled",
+            spec,
+            prompt,
+            recalled,
+          ),
       options,
     );
     if (next.cursor === undefined) this.placeAtOnce(next);

@@ -193,6 +193,21 @@ a scheduled turn with no news in it that carries a bounded handoff audit with st
   For a `passed-over` row it trusts the host's reading over a report's summary, steers a rerun or a fix of a red check that is not the change's own, and otherwise brings the captain the way past that exists: Merge anyway where offered, or a question on that task's own card whose answer `update_task` override can cite.
   A part the app already asked about on its own card, such as the last-part card (`card-last-part-<task>`, `docs/report-sort.md`, "The last part the captain stopped"), counts as asked, so a beat never asks about it again.
 
+## A paced rule
+
+An every-N-minutes rule saved in the app may pace itself on the captain's standing direction: it slows while its runs find nothing and goes back to its fastest as soon as one finds news (`src/core/orchestrator/quietPace.ts`).
+`paced` is the rule's typed setting beside its schedule, kept in the `paced` column of its row (`ScheduleStore.setPaced` is its one writer, so `insert` and `save` keep the statements an older profile takes); the first mate turns it on or off through `automation-edit`'s `paced` when the captain asks, a save without it keeps it, and turning it on or off makes no new revision and says one Activity line ("Automation now paces itself, slower while its runs are quiet - Heartbeat").
+`automation-edit` refuses `paced` for a rule on any other schedule or one from a project's files (`PACED_RULE_REFUSAL`), and a save that moves a paced rule off every N minutes stops its pacing.
+
+- Whether a run found news is the first mate's call: the rule's runs end their turn with one line that starts "Found: quiet -" when nothing needed the first mate or the captain, and "Found: news -" otherwise, as `automation-edit`'s line says.
+  The host reads only the first word after the last "Found:" of what the run found, as History keeps it; no such line, or any word but `quiet`, is not quiet.
+- Once a turn handled one of its runs (`Scheduler.noteDecision`), `Scheduler.pace` (`pacedChange`) counts its quiet runs in a row from the newest back, skipping a run still waiting and stopping at any other, and sets the interval from that count alone: 15 minutes (`PACE_FLOOR_MINUTES`), doubled once for every 3 quiet runs in a row (`QUIET_RUNS_PER_STEP`), never past 4 hours (`PACE_CEILING_MINUTES`).
+  So the third quiet run in a row moves 15 to 30 minutes, the sixth to 60, the ninth to 120 and the twelfth to 240, where it stays; a run that is not quiet puts it back to 15 minutes in the same turn.
+- The interval is a function of the count and never a step from where it is, so a change the app missed, or one the captain made by hand, is made right by the next run, and no change leaves the floor or the ceiling.
+- A change of interval is an edit to the schedule: it counts from the turn's end, as any edited interval does, makes a new revision so History tells the intervals apart, and says one Activity line naming the old and new interval and why ("Automation now runs every 30 minutes instead of every 15, after 3 quiet runs in a row - Heartbeat", "Automation back to every 15 minutes from every 60: its last run was not quiet - Heartbeat"), saved as a fact in the catalog's words (`pacedChange`, `src/core/orchestrator/quietPace.ts`).
+  A run that keeps the interval changes nothing and says nothing.
+- A paused rule keeps its interval; a run taken back by the pause ends the count, so a resumed rule's next handled run sets it again.
+
 ## A rule from the project file
 
 A repository may declare rules in its own `.infinitary` folder, read from its default branch (`docs/project-files.md`).
@@ -229,14 +244,40 @@ Settings → Automation lists the rules on the left, with New automation at the 
 
 - **The header**: the rule's name as the title, then its state with its dot (Failing in red), its schedule, its next run and who set it up, and Pause or Resume, which acts at once.
   One note under it says why a failing rule gets nothing new, that a stopped rule waits for its integration, that a rule comes with a runbook ("Rules a runbook brings"), or that a draft never runs.
-- **Setup**: Name and Project in one row; one When group holding the kind, its time, the time zone, the weekdays, and an event with its filters and Only if, under one caption that says what is missing, else the next three runs, else how often the app looks, and a clock rule's first mate turns under it ("What a rule costs"); the prompt with one button per schedule detail; Preview, which opens what the rule will do in place; and a foot with Save, lit once something changed, and Discard changes, or a draft's Turn on… and Save draft, with Delete at the far end asking once as Delete for good.
+- **Setup**:
+  Name and Project in one row;
+  one When group holding the kind,
+  its time,
+  the time zone,
+  the weekdays,
+  and an event with its filters and Only if,
+  under one caption that says what is missing,
+  else the next three runs,
+  else how often the app looks,
+  and a clock rule's first mate turns under it ("What a rule costs");
+  the prompt with one button per schedule detail;
+  Preview,
+  which opens what the rule will do in place;
+  and a foot with Save,
+  lit once something changed,
+  and Discard changes,
+  or a draft's Turn on… and Save draft,
+  with Delete at the far end asking once as Delete for good.
 - **History** and **Notes**, each its own tab beside Setup, one Tab stop moved between with the arrow keys.
   Every tab stays drawn while another is shown, so unsaved edits survive a switch; a new automation, not saved yet, has Setup alone.
 
 ## Drafts
 
 - A rule made in Settings is saved as a draft with Save draft, or turned on with Turn on….
-- Turn on… replaces Setup with a review before anything runs: the schedule, the time zone and what it means, the project, the prompt exactly as the first mate gets it the first time, the next dates, what the rule costs in first mate turns ("What a rule costs"), what it sends (the prompt and its schedule details reach the AI subscription and stay in the first mate's conversation, and nothing else gets new access) and what happens to a missed time.
+- Turn on… replaces Setup with a review before anything runs:
+  the schedule,
+  the time zone and what it means,
+  the project,
+  the prompt exactly as the first mate gets it the first time,
+  the next dates,
+  what the rule costs in first mate turns ("What a rule costs"),
+  what it sends (the prompt and its schedule details reach the AI subscription and stay in the first mate's conversation,
+  and nothing else gets new access) and what happens to a missed time.
   Preview shows the same facts while the rule is edited.
   Turn on saves the rule and runs it (`automationSaveSchema`'s `enable`); Back returns to Setup with nothing changed.
   A draft turned on runs from that moment, so an interval's anchor is when it was turned on.
@@ -247,13 +288,24 @@ Settings → Automation lists the rules on the left, with New automation at the 
 
 ## What a rule costs
 
-Setup's When caption and the Turn on review say what a rule costs in first mate turns, from its schedule alone (`automationCostWords` in `src/renderer/src/settings/automationWords.ts`; INF-11295's part 2).
+Setup's When caption and the Turn on review say what a rule costs in first mate turns,
+from its schedule alone (`automationCostWords` in `src/renderer/src/settings/automationWords.ts`;
+INF-11295's part 2).
 
 - A clock rule: every run is a first mate turn, even when nothing changed.
-  An every-N-minutes rule runs about 1,440 ÷ N times a day ("Runs about 96 times a day" at 15), a daily rule as many times as it has times of day, and a weekly rule its days times its times a week; a rule rarer than once a day is counted by the week, and one rarer than once a week says nothing.
+  An every-N-minutes rule runs about 1,440 ÷ N times a day ("Runs about 96 times a day" at 15),
+  a daily rule as many times as it has times of day,
+  and a weekly rule its days times its times a week;
+  a rule rarer than once a day is counted by the week,
+  and one rarer than once a week says nothing.
   A one-time rule runs once, as one turn.
   In Setup it is a second line under the next runs (`data-automation-when-cost`), and in the review the Cost line under Next runs.
-- A watch ("Watches"): its looks are the app's own and cost nothing from the person's plan, and each change is one turn; under `wait-15` at most 4 an hour, and under `every` at most one per look, 60 an hour at one look a minute.
+- A watch ("Watches"):
+  its looks are the app's own and cost nothing from the person's plan,
+  and each change is one turn;
+  under `wait-15` at most 4 an hour,
+  and under `every` at most one per look,
+  60 an hour at one look a minute.
   It is the When caption and the review's Runs line, in place of how often the app looks.
 - Any other event rule keeps its words: each time new events arrive, and how often the app looks.
 

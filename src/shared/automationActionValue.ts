@@ -16,6 +16,7 @@ function whole(rule: AutomationRule) {
     prompt: rule.prompt,
     projectId: rule.projectId,
     ...(rule.standingStarts ? { standingStarts: rule.standingStarts } : {}),
+    ...(rule.paced ? { paced: true } : {}),
     nextFire: rule.nextFire,
     lastFired: rule.lastFired,
     captainRequested: rule.captainRequested,

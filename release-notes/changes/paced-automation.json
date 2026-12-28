@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "paced-automation",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "A repeating automation can slow down while nothing happens",
+      "body": "Ask your first mate to let an automation that repeats every few minutes pace itself. After 3 runs in a row that find nothing, it runs half as often, and again after every 3 more, never less often than every 4 hours. The first run that finds news puts it back to every 15 minutes. Activity says each time it slows down or speeds back up.",
+      "noPicture": "Nothing new appears on screen beyond the Activity lines that say when an automation slows down or speeds back up.",
+      "noDocsSite": "Pacing is turned on by asking your first mate rather than from a control on the Automation page, and the Activity line names each change where it happens.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

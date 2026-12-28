@@ -178897,6 +178897,9 @@
                   "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
                 }
               },
+              "paced": {
+                "type": "boolean"
+              },
               "enable": {
                 "type": "boolean"
               },

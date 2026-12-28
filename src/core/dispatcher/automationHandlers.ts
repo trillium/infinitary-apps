@@ -86,6 +86,7 @@ export function automationHandlers(
               projectId: rule.projectId ?? null,
               ...(rule.reconnect === true ? { reconnect: true } : {}),
               ...(rule.standingStarts ? { standingStarts: rule.standingStarts } : {}),
+              ...(rule.paced !== undefined ? { paced: rule.paced } : {}),
             },
             { enable: rule.enable === true, say },
           )

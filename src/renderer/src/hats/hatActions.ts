@@ -4,7 +4,7 @@ import { copyText } from "../clipboard";
 import { controllerOf, giveFocusBack } from "../plugins/frames/frameFocus";
 import { markCardWords } from "./cardTake";
 import { pressControlAround } from "./doorPress";
-import { editAnyBox } from "./editBox";
+import { editAnyBox } from "./fork_editBox";
 import { actOnCardLine } from "./frameActs";
 import type { PlacedHat } from "./hatAllocator";
 import { hatReturnFrame } from "./hatsState";

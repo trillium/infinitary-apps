@@ -22,7 +22,7 @@ import { FRAME_HATS_EDIT_MAX, FRAME_HATS_LINE_MAX, FRAME_HATS_LINES_MAX } from "
  * hatTargets.ts); keep the two together. A text box whose value is secret
  * (a password or a one-time code) is never read, placed or edited; it and every
  * empty box get one line that names the box itself (its hint, its name or a
- * tag, as `emptyBoxes.ts` words them), whose hat only takes the cursor there,
+ * tag, as `fork_emptyBoxes.ts` words them), whose hat only takes the cursor there,
  * and a secret box's line is never written to.
  */
 export const FRAME_HATS_SCRIPT = `

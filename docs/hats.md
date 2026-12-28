@@ -110,7 +110,7 @@ The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `i
 
 ## Empty boxes
 
-Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`emptyBoxes.ts`, `hatTargets.ts`).
+Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`fork_emptyBoxes.ts`, `hatTargets.ts`).
 Settings → Keyboard's "Hats on empty boxes" (`emptyBoxes`, on by default, and the first mate's `hats-empty-boxes` line) turns these hats off in the window and in cards; a scan then reads no empty box at all (`emptyBoxMode` in `src/shared/hats.ts`, `off` to a page's bridge).
 The hat sits over a letter of the first word of the box's hint (its placeholder), placed by the same allocator among the other hats: the scan hands the allocator the hint as the box's text, and afterwards the hat's token is the box's empty spot, offset 0 of its `BoxEditor` (`nameEmptyBoxes` in `hatAllocator.ts`).
 Hint words are never text, so copy gives nothing, and a hint hat is dropped once the box holds text, whose own words wear hats; `take file` and `post file` already name the whole box.
@@ -445,7 +445,7 @@ Both journeys ask Talon's recompute (`hatsDrawnAgain` in `tests/e2e/talonRequest
 `tests/browser/frame-hats.test.ts` runs the real bridge in a sandboxed frame: line grouping, secret fields, take, follow, chuck and its refusals, crown, center and bottom in a list of the page, the cursor a read reports, placement, in a one-line box scrolled sideways too, a card's empty boxes named by hint or name, a secret box never read and take putting the caret in a box, and the rectangles of a text box's words however far the box is scrolled.
 `tests/browser/cursorless-door-cards.test.ts` also holds the ranking from a focused card's cursor, in its prose and in a block of its code, and a text box's caret.
 `tests/browser/hats-focused-box.test.ts` holds that a focused text box ranks first, from a caret at the end of its text, though a button's corner is nearer its middle than its own lines, so its words keep their hats when more of the window's words join, and that a focused empty box does not outrank a draft nearer the cursor.
-`tests/browser/hats-own-mutation.test.ts` holds which changes to the page are the hats' own, a scan's measuring copies and the overlay's drawing, which wake no new read, and that an attribute change on the body is not.
+`tests/browser/fork_hats-own-mutation.test.ts` holds which changes to the page are the hats' own, a scan's measuring copies and the overlay's drawing, which wake no new read, and that an attribute change on the body is not.
 `tests/browser/hats-sideways-box.test.ts` scrolls a one-line box of the window sideways, read from the left and from the right, and holds each hat, flash and highlight against the character Chromium itself puts a caret at.
 `tests/browser/hats-stability-setting.test.tsx` holds the Hat stability row: Greedy by default, and a pick saved to the hats row.
 `tests/browser/hats-overlay-pages.test.tsx` runs the overlay over a stand-in page: a refused command's words show in the status line with hats showing and hidden, a page that never answers costs only its own hats, a card's hat keeps its letter across a rescan, a closed card's hats go, hat mode holds its keys until the fresh read lands, Escape leaves at once, and Talon's recompute answers only once the read it started has landed.

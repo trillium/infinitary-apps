@@ -1,4 +1,4 @@
-import { isHatsOwnMutation } from "../hats/ownMutation";
+import { isHatsOwnMutation } from "../hats/fork_ownMutation";
 
 /** A live control must still be visible and usable, including through its ancestors. */
 export function available(element: Element): element is HTMLElement {

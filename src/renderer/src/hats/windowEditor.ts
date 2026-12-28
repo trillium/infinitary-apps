@@ -26,9 +26,9 @@ import { giveFocusBack } from "../plugins/frames/frameFocus";
 import { cursorCharacter, markCardWords } from "./cardTake";
 import { NOT_IN_WINDOW, ONE_SELECTION_WORDS } from "./cursorlessSupport";
 import { pressControlAround } from "./doorPress";
+import { editAnyBox } from "./fork_editBox";
+import { isEntryBox, isSecretBox } from "./fork_emptyBoxes";
 import { ownRefusalOf } from "./fork_ownRefusal";
-import { editAnyBox } from "./editBox";
-import { isEntryBox, isSecretBox } from "./emptyBoxes";
 import {
   actOnCardLine,
   type CardActResult,

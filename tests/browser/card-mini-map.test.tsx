@@ -177,7 +177,7 @@ async function scrollBodyTo(top: number): Promise<void> {
   await nextFrame();
 }
 
-test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the conversation with the rounds it does not draw", async () => {
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the whole conversation", async () => {
   const home = subscribed(
     await seededHome({
       notes: [

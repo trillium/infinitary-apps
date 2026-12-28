@@ -81,7 +81,7 @@ No renderer protocol, prompt contract, account binding, crew routing or packaged
 
 ## Reading the result
 
-Observe (Settings → Observe, development and alpha builds) lists the first mate's session with `local/<model>` as its model, and the transcript is the same rolling session JSONL every first mate turn writes.
+Observe (Settings → Observe, development, alpha and fork builds) lists the first mate's session with `local/<model>` as its model, and the transcript is the same rolling session JSONL every first mate turn writes.
 The qualitative read the plan asks for - how the local model classifies, dispatches, sorts reports and answers with a default - is read there and off the cards it authors, against the same card contract every seat is held to (`docs/card-authoring.md`).
 
 ## Evidence

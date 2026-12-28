@@ -154,6 +154,7 @@ import type { CallLive, CallMoved, CallStarted, LiveVoiceSet, LiveVoiceView } fr
 import type { SchedulerAnswer } from "./loadScheduler";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
+import type { LogLinkChange, LogLinkChangeResult, LogLinksView } from "./logLinks";
 import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";

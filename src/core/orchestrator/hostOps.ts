@@ -1,3 +1,4 @@
+import { type GatherCardsInput, OPEN_CARD_PAGE_OP } from "@shared/cardPages";
 import type {
   CardAction,
   CardAnswer,
@@ -16,6 +17,7 @@ import {
 } from "@shared/hostOps";
 import * as m from "@shared/i18n/messages.generated";
 import { type SaidPart, said, saidLine, saidPart } from "@shared/i18n/said";
+import { LOG_PAGE_CARD_ARG } from "@shared/logLinks";
 import { slotSchema } from "@shared/modelSlots";
 import { TASK_CARD_VIA } from "@shared/provenance";
 import {

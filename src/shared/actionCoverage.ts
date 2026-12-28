@@ -173,10 +173,9 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
   ],
-  "inf:integrations:sign-in-cancel": ["credential", "Sign-in cancellation"],
-  "inf:integrations:forget-place": [
-    "consent",
-    "The captain's Remove on a place their Always allow here kept, in Settings; it takes back their own yes",
+  "inf:log-links:change": [
+    "credential",
+    "The captain's press in Settings makes or ends a device's log link; a link is a credential that opens the first mate's conversation and the host log, so the first mate never holds one: its open-log has the device's own browser take a link",
   ],
   "inf:integrations:sign-in-page": [
     "credential",
@@ -199,11 +198,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "other-computer",
     "A Mac's own window folds its second row into the one its work keeps, proved by that row's key; never a first mate operation",
   ],
-  "inf:devices:carry-on": [
-    "consent",
-    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    "The captain's own Carry its tasks on in Settings -> Devices, after its one question; the first mate moves a task off a computer out of reach with move_task's leave_behind on the captain's yes",
-  ],
   "inf:devices:add": [
     "credential",
     `Adds a ${COMPUTER.one} over Remote Login on the captain's click in Settings; device-invite only offers the card, and the feed says each step`,
@@ -215,10 +209,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:devices:home-at": [
     "credential",
     `Sets the first mate up on another ${COMPUTER.one} over the person's own SSH from the welcome screen, on their click, with their password once`,
-  ],
-  "inf:devices:home-at-cancel": [
-    "consent",
-    "The person's own Cancel on the welcome screen's setup on another computer",
   ],
   "inf:admin-step:home": [
     "consent",

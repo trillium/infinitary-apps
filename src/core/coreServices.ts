@@ -66,6 +66,7 @@ import type { Inbox, IntegrationsService, SavedOutsideData } from "./integration
 import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
+import type { HomeLog } from "./logLinks/openLog";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
 import type { AskBoard } from "./orchestrator/askBoard";
@@ -245,6 +246,8 @@ export type CoreServices = {
   /** The dev-only local seat (roadmap 1.7): boot, Settings reads and writes; refused packaged. */
   localOrchestrator: LocalOrchestratorService;
   observe: ObserveService;
+  /** The log page's links, and the one-time passes a device's browser swaps for its own (docs/web-view.md, "The log page"). */
+  logs: HomeLog;
   /** What each crewmate is writing in its running turn, for its Crewmate tab. */
   crewLive: CrewLiveText;
   /** Settings → Usage (docs/usage.md): the ledger summed by period, work, day, model and place, and its recent tasks. */

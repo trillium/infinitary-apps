@@ -18,6 +18,7 @@ import {
   knowledgeBinding,
   RECORD_KNOWLEDGE_TOOL,
 } from "../knowledge/knowledgeTools";
+import { openLogCard, openLogOnWords } from "../logLinks/openLog";
 import { crewmateCardPicturesDir, crewmateEvidenceDir } from "../paths";
 import { createAppTools } from "../pi/appTools";
 import { createSayOnCallTool } from "../pi/callTool";
@@ -65,6 +66,7 @@ import {
   excerptOf,
 } from "./answerDelivery";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
+import { arriveOnWords, spokenFrom } from "./arriveOnWords";
 import { callSource, type HeldSources, withAskAttribution } from "./askAttribution";
 import type { AskCapture } from "./askCapture";
 import {
@@ -1069,6 +1071,19 @@ export function buildFirstmateTools(
       // Firstmate, so its button does what its words say (docs/devices.md,
       // "Asking the first mate").
       handover: (target, offer) => {
+        if (offer.opensLog) {
+          // The host's own card, since only its press asks this computer for the pressing device's address.
+          supervisor.cards.hostCards.raiseHostCard(openLogCard(offer));
+          const row = host.options.tasks.capture.openCardTaskFor(offer.cardId);
+          if (row) host.asks.attach(row.id, "app_change");
+          host.noteDelivery({
+            outcome: "action",
+            kind: "card",
+            tool: "app_change",
+            ref: offer.cardId,
+          });
+          return `Open the log offered on ${offer.cardId}: it opens on the device that presses it.`;
+        }
         // The app's own card for a computer behind is the one card.
         const standing = deviceUpdateCardOfOffer(offer.cardId);
         if (standing && supervisor.cards.has(standing))

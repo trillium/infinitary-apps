@@ -80,6 +80,7 @@ import {
 import { homeMoveHandlers } from "./homeMove/handlers";
 import type { OutgoingHomeMove } from "./homeMove/outgoing";
 import type { HostCapabilities } from "./host";
+import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
@@ -1340,6 +1341,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...homeMoveHandlers(options.homeMove, () => refusalUnless(policyNow(), ["work-computers"])),
     ...standbyHandlers(options.standbys, () => refusalUnless(policyNow(), ["work-computers"])),
     ...integrationHandlers(services, options.signInReturns, say),
+    ...connectorHandlers(services),
+
+    "inf:log-links:list": () => services.logs.links.view(host.webViewPage?.() ?? null),
+    "inf:log-links:change": (change) =>
+      changeLogLinks(services.logs.links, host.webViewPage?.() ?? null, change),
+
     "inf:settings:firstmate-account:get": () => services.settings.getFirstmateAccount(),
 
     "inf:settings:firstmate-account:set": async (accountId) => {

@@ -332,7 +332,7 @@ The first mate's off line points to the list.
 A mount is not a session - it has no transcript and no turns - so it is a group of its own in Observe's list ("Panels"), rows rather than selectable sessions, each carrying its state, its compiled version, what its `server.ts` exported, and the refusal that kept it off a rail.
 With the switch off the group says so instead of showing nothing, which would read the same as having no panels at all.
 It rides one new read (`personal.mounts` over the existing `inf:plugins:personal:list`, its value the snapshot the core already pushes) plus `shell.preferences`; no new IPC channel.
-Development and alpha builds only, like the rest of Observe.
+Development, alpha and fork builds only, like the rest of Observe.
 
 The switch uses one core channel (`inf:settings:panels:set`); the off list reads its separate inventory (`inf:plugins:off-panels`).
 Both reach a paired controlling window as the captain, even when the first mate started by command and safe mode left the active panel list empty.

@@ -756,7 +756,7 @@ Observe's session **detail** (not the list) carries `threads`: open cards on tha
 The first mate session lists first-mate-authored cards; a crewmate session lists that task's.
 Empty threads stay off the pane.
 `CardService.observeThreads` is the source; the frame paints one header line per thread (`[data-observe-threads]`, `"Title: N · last who"`).
-Observe stays in development and alpha builds only (`docs/dev-observe.md`).
+Observe stays in development, alpha and fork builds only (`docs/dev-observe.md`).
 
 ## The settle hand-off, with no classifier
 
@@ -781,7 +781,11 @@ The window links the key as it links every key it draws (`KeyedText`), and on an
 
 When the first mate cancels an effect the captain chose on a card, the app writes the first mate's own why in that card's thread as its reply (`writeCancelledLine`, `src/core/orchestrator/cancelledOnCard.ts`, through `CardService.replyAs`, so a closed card's line is a dated clarification).
 The line is the first mate's words, not the app's, so it reads in the language the first mate writes in, and the thread's author label says who cancelled it.
-A why that is already the card's newest line, in the first mate's same words, is not written again: one turn that cancels several moves asked on one card with one why leaves one line, and the tool's answer for each later cancel says the why already stands there.
+A why that is already the card's newest line,
+in the first mate's same words,
+is not written again:
+one turn that cancels several moves asked on one card with one why leaves one line,
+and the tool's answer for each later cancel says the why already stands there.
 The same why after any other line is written again.
 It covers every way the first mate ends a captain's choice on a card:
 

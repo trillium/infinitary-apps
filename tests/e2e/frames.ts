@@ -116,7 +116,7 @@ export function frameSelectorIn(scope: string): string {
   return `${scope} iframe`;
 }
 
-/** The iframe element of the Observe panel (a development or alpha build's). */
+/** The iframe element of the Observe panel (a development, alpha or fork build's). */
 export function observeElement(page: Page): Locator {
   return frameElement(page, 'iframe[title="Observe"]');
 }

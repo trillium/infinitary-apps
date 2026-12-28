@@ -63,6 +63,7 @@ import {
   integrationSignInTargetSchema,
   integrationsViewSchema,
 } from "../integrations";
+import { logLinkChangeResultSchema, logLinkChangeSchema, logLinksViewSchema } from "../logLinks";
 import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
 import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";

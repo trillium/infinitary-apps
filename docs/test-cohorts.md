@@ -530,6 +530,8 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/journey-groups.test.ts` | node running the journey groups command with a stand-in pnpm, and playwright --list over one spec | 5 s default; 95 s on the listing (Linux fastest 18.1 s) |
 | `tests/checks-mode.test.ts` | git with a scratch home's settings, the `test:phone` and `replay:gate` package scripts, the real Playwright runner over one spec, each refusing before setup | 5 s default, 10 s on the changed-files case (Linux fastest 1.2 s), 665 s on the case that runs the whole quick check in CI mode (Linux fastest 132.2 s), 30 s on the runner |
 | `tests/file-sizes-tree.test.ts` | real git: `git ls-files` over the project's own tree, whose tracked paths pass 1 MiB | 5 s default (Mac fastest 0.4 s) |
+| `tests/fork_rename.test.ts` | real git in scratch repositories, and node running `scripts/fork_rename.ts` with a list file | 5 s default (Mac slowest case 0.5 s) |
+| `tests/fork_name_check.test.ts` | real git: a scratch clone that lacks upstream's commit, fetching its trees from a scratch upstream | 5 s default (Mac slowest case 0.3 s) |
 | `tests/rebase-recheck.test.ts` | real git in scratch repositories: a pass kept, main moved on, and the branch rebased onto it | 5 s default (Mac slowest case 0.7 s) |
 | `tests/unit-repeats-pass.test.ts` | real git in scratch repositories: a `test:repeats` pass kept in the git folder and the difference since it read between two trees | 5 s default |
 | `tests/e2e-contract-lint.test.ts` | Biome, with the repository's plugins, over a fixture spec | 10 s (Linux fastest 1.2 s for its slowest case) |

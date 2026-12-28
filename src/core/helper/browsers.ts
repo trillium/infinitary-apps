@@ -113,6 +113,8 @@ export type ComputerBrowsersOptions = {
   ask: (channel: WorkInvokeChannel, args: unknown) => Promise<unknown>;
   /** How a guard resolves a name; the system's resolver when absent. */
   lookup?: GuardLookup;
+  /** Starts each guard's loopback relay (`src/main/host/loopbackRelayProcess.ts`); absent, guards dial loopback themselves. */
+  relay?: HostChildSpawner;
   /** Where this computer keeps its list of signed-in sites; with none, it keeps none. */
   signInsDir?: string;
   /**
@@ -211,6 +213,7 @@ export class ComputerBrowsers {
       evidenceDir: options.evidenceDir,
       ...(options.workingCopy ? { workingCopy: options.workingCopy } : {}),
       ...(options.lookup ? { lookup: options.lookup } : {}),
+      ...(options.relay ? { relay: options.relay } : {}),
       // What happens to a task's browser is news on its record at the home,
       // which hears its English: the event carries words alone.
       note: (task, line) =>

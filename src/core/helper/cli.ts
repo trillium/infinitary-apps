@@ -126,11 +126,17 @@ export type CliContext = Pick<
     /** This computer's own way to stay awake while work runs there (`StartHelperOptions.awake`). */
     awake?: AwakePort;
     /**
-     * This computer's browser engine, the process a task's command runs in
-     * and the launcher's folder: its tasks' own browsers run here
-     * (docs/task-browser.md, "On another computer"). Absent, it keeps none.
+     * This computer's browser engine, the process a task's command runs in,
+     * the launcher's folder and the process each guard's loopback dials run
+     * in: its tasks' own browsers run here (docs/task-browser.md, "On
+     * another computer"). Absent, it keeps none.
      */
-    browser?: { host: HostTaskBrowser; spawner: HostChildSpawner; binDir: string };
+    browser?: {
+      host: HostTaskBrowser;
+      spawner: HostChildSpawner;
+      binDir: string;
+      relay?: HostChildSpawner;
+    };
     /** How this app starts itself, which the background starts again at each login. */
     launcher: Launcher;
     /**

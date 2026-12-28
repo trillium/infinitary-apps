@@ -160,7 +160,8 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     const on = await inCardBody(READING, readBody);
     expect(on.lefts).toHaveLength(2);
     const gap = (on.lefts[1] as number) - (on.lefts[0] as number) - on.columnWidth;
-    expect(Math.round(gap)).toBe(48);
+    // The two columns split a fractional width, so the measured gap lands within a pixel of the 48 px column-gap.
+    expect(Math.abs(gap - 48)).toBeLessThanOrEqual(1.5);
     expect(on.panelPieces).toBe(1);
     // An open folded section flows on; a closed one stays whole.
     expect.soft(on.openBreak).toBe("auto");

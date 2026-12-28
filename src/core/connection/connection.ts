@@ -63,7 +63,7 @@ import { createKeyIdentity } from "../devices/identity";
 import type { CoreActor } from "../dispatcher";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
 import { LocalYesRefusal } from "../policy/localYes";
-import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
+import { cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { isLoopback, listenAddresses, listenOn } from "./addresses";
 import { callLiveAbout } from "./callFrames";
 import { CARD_DRAFTS_CHANGE, cardPushFor, SCREENS_CHANGE } from "./cardCompatibility";

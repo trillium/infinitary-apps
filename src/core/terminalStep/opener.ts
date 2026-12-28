@@ -9,8 +9,8 @@ import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
-import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./cardTerminals";
-import { type DirectOptions, directWatch, dropKeptRun, keepRun, keptRun } from "./directRun";
+import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./fork_cardTerminals";
+import { type DirectOptions, directWatch, dropKeptRun, keepRun, keptRun } from "./fork_directRun";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
 /** The words the wrapper prints, from this computer's catalog. */

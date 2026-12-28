@@ -315,9 +315,9 @@ A wait the first mate puts on the step while its run is out, such as work it nee
 ### Run on a computer from any window
 
 A step with a `terminal` shows one button, Run on <computer>, in every window, the web view and both phone apps that list the `card-commands-anywhere` contract change (`src/shared/contract-changes/card-commands-anywhere.md`), and the captain's typed words can press it (`cardPress.ts`); a connected program and a voice call stay refused.
-The computer is the window's own when the step names it, else the first named one that is connected and lists the change (`pickComputer`, `src/shared/cardCommands.ts`); the button names the same one.
+The computer is the window's own when the step names it, else the first named one that is connected and lists the change (`pickComputer`, `src/shared/fork_cardCommands.ts`); the button names the same one.
 Open step cards are drawn again when a computer connects or leaves, or the switch changes, so the label keeps naming the computer a press would use (`redrawOpenSteps`, `src/core/terminalStep/startTerminalSteps.ts`).
-A press runs the exact command at once in the terminal Settings, Devices, Card commands picks for that computer, with no Return: Herdr where installed (a new tab in its running session, whose pane runs the wrapper and leaves on exit 0), then WezTerm, otherwise the system's own, with WezTerm and iTerm offered where installed (`terminalOpenCommand`, `src/core/terminalStep/cardTerminals.ts`).
+A press runs the exact command at once in the terminal Settings, Devices, Card commands picks for that computer, with no Return: Herdr where installed (a new tab in its running session, whose pane runs the wrapper and leaves on exit 0), then WezTerm, otherwise the system's own, with WezTerm and iTerm offered where installed (`terminalOpenCommand`, `src/core/terminalStep/fork_cardTerminals.ts`).
 A press from another computer opens it in the background (`open -g -n -a WezTerm`); one on that computer comes to the front.
 The window closes when the command exits 0 and stays open on any other end.
 The card comes back, with the output so far, when a password prompt waits (`directWatch` reads the terminal's `icanon` and `-echo` twice in a row), after two minutes still running, and on any failure; the run's end is heard by a second order by run id (`inf:computer:terminal-step-end`).

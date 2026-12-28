@@ -1,7 +1,7 @@
-import type { CardTerminal } from "@shared/cardCommands";
+import type { CardTerminal } from "@shared/fork_cardCommands";
 import { getWorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
-import { installedTerminals } from "./cardTerminals";
+import { installedTerminals } from "./fork_cardTerminals";
 import { onPath, openCommand, terminalEnv } from "./opener";
 
 /** The terminals this computer has, as `inf:computer:terminals` answers and Settings lists them. */

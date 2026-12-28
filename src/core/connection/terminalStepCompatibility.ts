@@ -1,5 +1,5 @@
-import { type CardComputerState, type CardTerminal, pickComputer } from "@shared/cardCommands";
 import { channelIn, type Spelling } from "@shared/codeNames";
+import { type CardComputerState, type CardTerminal, pickComputer } from "@shared/fork_cardCommands";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
 import { TERMINAL_STEP_OP, terminalStepPressSchema } from "@shared/terminalStep";

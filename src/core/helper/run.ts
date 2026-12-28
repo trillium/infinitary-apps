@@ -141,7 +141,7 @@ import {
 import { keptRoots, runKeptJobHere } from "../tasks/keptRunning";
 import { FIRST_MATE_LEFT_DIR } from "../tasks/leftBehind";
 import { leftBehindHere } from "../tasks/leftoverPrograms";
-import { localTerminals } from "../terminalStep/localTerminals";
+import { localTerminals } from "../terminalStep/fork_localTerminals";
 import { endOfDirectRun, runInTerminal } from "../terminalStep/opener";
 import { keepWorkBelowUi } from "../workPriority";
 import { deleteTree } from "../workspace/deleteTree";

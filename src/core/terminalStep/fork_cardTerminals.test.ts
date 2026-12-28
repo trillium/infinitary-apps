@@ -1,6 +1,6 @@
-import { defaultTerminal } from "@shared/cardCommands";
+import { defaultTerminal } from "@shared/fork_cardCommands";
 import { describe, expect, it } from "vitest";
-import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./cardTerminals";
+import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./fork_cardTerminals";
 
 // Captain, by voice: steps that open terminal windows run in Herdr instead of
 // the standard macOS Terminal; the fork's default terminal is Herdr where installed.

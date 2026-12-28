@@ -63,7 +63,7 @@ import { type BoundTool, bindTool } from "../session/tools";
 import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { SettleRefusal } from "../tasks/taskGraph";
 import { TaskService } from "../tasks/taskService";
-import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
+import { cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { locateProject, renderLocated } from "../workspace/projectLocator";
 import {
   ANSWER_ONLY_REFUSAL,

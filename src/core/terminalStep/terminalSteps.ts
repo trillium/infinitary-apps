@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { AdminSource } from "@shared/adminStep";
 import { formatNumber } from "@shared/i18n/format";
-import { type CardTerminal, pickComputer } from "@shared/cardCommands";
+import { type CardTerminal, pickComputer } from "@shared/fork_cardCommands";
 import * as m from "@shared/i18n/messages.generated";
 import type { CaptainAction, StepReceipt } from "@shared/requiredActions";
 import {

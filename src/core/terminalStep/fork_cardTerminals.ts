@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import { type CardTerminal, defaultTerminal } from "@shared/cardCommands";
+import { type CardTerminal, defaultTerminal } from "@shared/fork_cardCommands";
 import type { OpenCommand } from "./opener";
 import { shellQuote } from "./wrapper";
 

@@ -54,7 +54,6 @@ import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
 import { batchNameFiles, saveWithBatchName } from "./dispatcher/batchNameSave";
 import { browserHandlers, NO_TASK_BROWSERS } from "./dispatcher/browserHandlers";
-import { cardCommandsHandlers } from "./dispatcher/cardCommandsHandlers";
 import { cardMediaHandlers } from "./dispatcher/cardMedia";
 import {
   type CoreHandlers,
@@ -67,6 +66,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { cardCommandsHandlers } from "./dispatcher/fork_cardCommandsHandlers";
 import { forkHandlers } from "./dispatcher/fork_handlers";
 import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";

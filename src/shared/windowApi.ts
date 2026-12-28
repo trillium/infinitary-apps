@@ -58,7 +58,7 @@ import type {
   WindowState,
 } from "./channels/shell";
 import type { ClaudeCrewMode } from "./claudeCrewMode";
-import type { CardCommandsChange, CardCommandsView } from "./cardCommands";
+import type { CardCommandsChange, CardCommandsView } from "./fork_cardCommands";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";

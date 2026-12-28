@@ -1,7 +1,7 @@
 import { said, saidMark } from "@shared/i18n/said";
 import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { afterEach, describe, expect, it } from "vitest";
-import { CardCommandsHome, setCardCommandsHome } from "../terminalStep/cardCommandsHome";
+import { CardCommandsHome, setCardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 import { terminalReadsOf } from "./connection";
 import { CARD_COMMANDS_ANYWHERE, terminalStepFor } from "./terminalStepCompatibility";
 

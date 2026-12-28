@@ -1,5 +1,5 @@
 import type { CoreInvokeChannel, InvokeRequest, InvokeResponse } from "@shared/ipc";
-import { cardCommandsHome } from "../terminalStep/cardCommandsHome";
+import { cardCommandsHome } from "../terminalStep/fork_cardCommandsHome";
 
 type CardCommandsHandlers = {
   [C in Extract<CoreInvokeChannel, `inf:card-commands:${string}`>]: (

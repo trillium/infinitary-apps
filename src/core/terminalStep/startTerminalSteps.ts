@@ -16,8 +16,8 @@ import { hostPlatform } from "../platform";
 import type { StandIns } from "../standIns";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { TaskService } from "../tasks/taskService";
-import { CardCommandsHome, setCardCommandsHome } from "./cardCommandsHome";
-import { localTerminals } from "./localTerminals";
+import { CardCommandsHome, setCardCommandsHome } from "./fork_cardCommandsHome";
+import { localTerminals } from "./fork_localTerminals";
 import { endOfDirectRun, runInTerminal } from "./opener";
 import { type TerminalStepComputer, TerminalSteps } from "./terminalSteps";
 

@@ -19,7 +19,7 @@ import {
   type CardCommandsSaved,
   cardCommandsSavedSchema,
   DEFAULT_CARD_COMMANDS,
-} from "@shared/cardCommands";
+} from "@shared/fork_cardCommands";
 import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
 import { accountBudgetSchema } from "@shared/budget";
 import {

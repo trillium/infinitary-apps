@@ -6,7 +6,7 @@ import {
   type CardTerminal,
   cardTerminalSchema,
   defaultTerminal,
-} from "@shared/cardCommands";
+} from "@shared/fork_cardCommands";
 import { TERMINAL_LIST_ORDER } from "@shared/terminalStep";
 import type { TerminalStepComputer } from "./terminalSteps";
 

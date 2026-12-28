@@ -1,6 +1,6 @@
-import type { CardCommandsSaved, CardTerminal } from "@shared/cardCommands";
+import type { CardCommandsSaved, CardTerminal } from "@shared/fork_cardCommands";
 import { describe, expect, it } from "vitest";
-import { CardCommandsHome } from "./cardCommandsHome";
+import { CardCommandsHome } from "./fork_cardCommandsHome";
 
 // FORK-1305 review: a words line naming a computer the home does not know is
 // refused with the ids it does know, never saved and reported as set.

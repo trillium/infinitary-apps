@@ -19,7 +19,7 @@ import { missingClientsSchema, setupClient } from "../clientSetup";
 import { integrationCloudRequestSchema } from "../cloudSandboxes";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
 import { connectorBatchSchema } from "../connectorBatch";
-import { cardCommandsChangeSchema, cardCommandsViewSchema } from "../cardCommands";
+import { cardCommandsChangeSchema, cardCommandsViewSchema } from "../fork_cardCommands";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
 import { connectorZoomSchema } from "../connectorZoom";
 import {
@@ -46,6 +46,7 @@ import {
   forgeSignInFlowSchema,
   forgesViewSchema,
 } from "../forges";
+import { cardCommandsChangeSchema, cardCommandsViewSchema } from "../fork_cardCommands";
 import { connectorMovesSchema } from "../fork_screenMoves";
 import { integrationActionNameSchema } from "../integrationActionName";
 import {

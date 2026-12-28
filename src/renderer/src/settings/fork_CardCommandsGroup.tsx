@@ -1,4 +1,4 @@
-import type { CardCommandsView, CardTerminal } from "@shared/cardCommands";
+import type { CardCommandsView, CardTerminal } from "@shared/fork_cardCommands";
 import * as m from "@shared/i18n/messages.generated";
 import { useEffect, useState } from "react";
 import { GroupedPills, Switch } from "../design";

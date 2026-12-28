@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { removeLater } from "../../../tests/helpers/scratchDirs";
-import { directWatch, keepRun, keptRun, wantsHiddenLine } from "./directRun";
+import { directWatch, keepRun, keptRun, wantsHiddenLine } from "./fork_directRun";
 
 // FORK-1293's plan, item 7: the card comes back at a password prompt (stty
 // shows icanon with -echo) and after 2 minutes still running with the output

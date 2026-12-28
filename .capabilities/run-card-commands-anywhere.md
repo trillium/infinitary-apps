@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main a5f3b9c006)
 - Commits: filled in when landed
 - Upstream change: none
-- Present in the tree: `src/shared/cardCommands.ts` `src/core/terminalStep/cardTerminals.ts` `src/core/terminalStep/directRun.ts` `src/core/terminalStep/cardCommandsHome.ts` `src/core/dispatcher/cardCommandsHandlers.ts` `src/renderer/src/settings/CardCommandsGroup.tsx` `src/shared/contract-changes/card-commands-anywhere.md`
+- Present in the tree: `src/shared/fork_cardCommands.ts` `src/core/terminalStep/fork_cardTerminals.ts` `src/core/terminalStep/fork_directRun.ts` `src/core/terminalStep/fork_cardCommandsHome.ts` `src/core/dispatcher/fork_cardCommandsHandlers.ts` `src/renderer/src/settings/fork_CardCommandsGroup.tsx` `src/shared/contract-changes/card-commands-anywhere.md`
 
 ## What
 

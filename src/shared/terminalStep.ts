@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { cardTerminalSchema } from "./cardCommands.ts";
+import { cardTerminalSchema } from "./fork_cardCommands.ts";
 import { commitSchema } from "./workIdentity.ts";
 
 /**

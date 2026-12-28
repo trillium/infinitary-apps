@@ -5,7 +5,7 @@ import { fakeCrewmate, fakeCrewTimersEachTest, setup } from "../../../tests/help
 import { CARD_COMMANDS_ANYWHERE } from "../connection/terminalStepCompatibility";
 import { REQUIRED_ACTION_TERMINAL } from "../orchestrator/requiredActionCard";
 import { seedTask } from "../tasks/seedTask";
-import { cardCommandsHome } from "./cardCommandsHome";
+import { cardCommandsHome } from "./fork_cardCommandsHome";
 import { startTerminalSteps } from "./startTerminalSteps";
 
 // FORK-1305, the captain's choice on the review's label question: "Redraw open

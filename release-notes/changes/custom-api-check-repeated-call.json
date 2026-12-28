@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "custom-api-check-repeated-call",
+      "kind": "fix",
+      "area": "subscriptions",
+      "title": "A local model that repeats the check's tool call now passes the connection check",
+      "body": "Some local models, such as qwen3-coder on Ollama, answer the connection check with the same tool call twice. The check used to call that incompatible; it now accepts it and goes on.",
+      "noPicture": "This changes whether a connection check passes, not how any view looks.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

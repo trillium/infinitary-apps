@@ -57,4 +57,6 @@ A single text in a card's or a panel's page longer than about four million chara
 
 The look carries `anonMode`; the `anon-mode` settings row is written only while it is off (`docs/saved-data-compatibility.md`, "Anon mode").
 A view is sent the field only when its hello lists the `anon-mode` change, since an older view's strict look refuses a field it does not know.
-A journey's launch saves the row off before the app starts and a journey about anon mode names `anon: true` (`tests/e2e/fork_anonOff.ts`). So does a journey that starts a first mate by command and has a window join it, since the window takes that home's look: the command launcher (`tests/e2e/commandRun.ts`), `run-control.spec.ts` and `web-view-sign-in.spec.ts` save it off beside the daily lock. Each browser test's home saves it off too (`tests/helpers/browserFreshHome.ts`).
+A journey's launch saves the row off before the app starts and a journey about anon mode names `anon: true` (`tests/e2e/fork_anonOff.ts`).
+So does a journey that starts a first mate by command and has a window join it, since the window takes that home's look: the command launcher (`tests/e2e/commandRun.ts`), `run-control.spec.ts` and `web-view-sign-in.spec.ts` save it off beside the daily lock.
+Each browser test's home saves it off too (`tests/helpers/browserFreshHome.ts`).

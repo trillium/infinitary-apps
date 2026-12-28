@@ -10,12 +10,13 @@
  *   node scripts/fork_rename.ts ... --no-fix         skip Biome's safe fixes and the generators
  *
  * A file becomes `<dir>/fork_<name>`; a name that already carries a separate
- * fork word swaps it (`fork-release.mjs` becomes `fork_release.mjs`). A path
+ * fork word drops it, wherever it sits (`fork-gadget.mjs` becomes
+ * `fork_gadget.mjs`, `gadget-fork.ts` becomes `fork_gadget.ts`). A path
  * ending in `/` is a folder: it becomes `fork_<folder>` and keeps the names
  * inside. Every move is appended to .capabilities/fork-renames.txt, which
  * `--repair` reads to fix a branch that still names an old path.
  *
- * What it rewrites, in every tracked text file: import and require
+ * What it rewrites, in every tracked file without a NUL byte: import and require
  * specifiers (recomputed from the importer's new place), full repo paths,
  * relative paths, regex-escaped paths, and a bare file name when no other
  * tracked file has that name or the name sits beside its own file. What it
@@ -26,7 +27,7 @@
  * Plain Node type stripping, no install, so it runs before dependencies do.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, lstatSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, normalize, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,11 +39,6 @@ const MAP_HEADER =
 const RECORDS = ["release-notes/", "src/shared/contract-changes/", "src/core/prompts/contract-revisions/"];
 const NEVER_REWRITTEN = [RENAME_MAP, ".capabilities/upstream-code-files.txt", "android/", "node_modules/"];
 const CODE = [".ts", ".tsx", ".mts", ".mjs", ".js", ".cts", ".cjs"];
-const TEXT = [
-  ...CODE,
-  ...[".md", ".json", ".yml", ".yaml", ".sh", ".swift", ".kt", ".html", ".css", ".py", ".talon"],
-  ...[".txt", ".xcconfig", ".pbxproj", ".grit", ".mdx", ".plist", ".cmd", ".astro", ".scm"],
-];
 const ALIAS: Record<string, string> = { "@core/": "src/core/", "@shared/": "src/shared/" };
 const EXTENSIONS = ["", ".ts", ".tsx", ".mts", ".js", ".mjs", ".d.mts", "/index.ts", "/index.tsx", "/index.js"];
 const SPECIFIER =
@@ -52,10 +48,11 @@ const TOKEN = /[A-Za-z0-9_@+\-/.]*[A-Za-z0-9_]/g;
 const git = (cwd: string, ...args: string[]): string =>
   execFileSync("git", args, { cwd, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
 
-/** The name a fork file takes: `fork_` before it, or in place of a leading `fork-` or `fork.`. */
+/** The name a fork file takes: `fork_` before it, less a separate fork word (`fork-x.mjs`, `x-fork.ts`, `x.fork.yml`). */
 export function forkName(name: string): string {
   if (name.startsWith("fork_")) return name;
-  return /^fork[-.]/.test(name) ? `fork_${name.slice(5)}` : `fork_${name}`;
+  const bare = name.replace(/^fork[-.](?=.*\.)|[-.]fork(?=[-.]|$)/, "");
+  return `fork_${bare}`;
 }
 
 /** The path a fork file or folder takes. */
@@ -79,10 +76,14 @@ export interface Moves {
   dirs: Map<string, string>;
 }
 
-/** What each path in `paths` moves to, over the tracked `files`; a path on the left-alone list is skipped. */
-export function planMoves(paths: readonly string[], files: readonly string[]): { moves: Moves; skipped: string[] } {
+/** What each path in `paths` moves to, over the tracked `files`; a path on the left-alone list is skipped, one nothing tracked matches is missing. */
+export function planMoves(
+  paths: readonly string[],
+  files: readonly string[],
+): { moves: Moves; skipped: string[]; missing: string[] } {
   const moves: Moves = { files: new Map(), dirs: new Map() };
   const skipped: string[] = [];
+  const missing: string[] = [];
   for (const raw of paths) {
     const path = raw.trim();
     if (!path || path.startsWith("#")) continue;
@@ -92,13 +93,17 @@ export function planMoves(paths: readonly string[], files: readonly string[]): {
       const dir = path.slice(0, -1);
       const target = forkPath(path).slice(0, -1);
       moves.dirs.set(dir, target);
-      for (const file of files) if (file.startsWith(`${dir}/`)) moves.files.set(file, target + file.slice(dir.length));
+      const inside = files.filter((file) => file.startsWith(`${dir}/`));
+      if (!inside.length) missing.push(path);
+      for (const file of inside) moves.files.set(file, target + file.slice(dir.length));
     } else if (files.includes(path)) {
       const target = forkPath(path);
       if (target !== path) moves.files.set(path, target);
+    } else {
+      missing.push(path);
     }
   }
-  return { moves, skipped };
+  return { moves, skipped, missing };
 }
 
 /** The moves the map file holds, for `--repair`. */
@@ -285,14 +290,16 @@ export function rewriteText(file: string, placed: string, text: string, moves: M
   return out;
 }
 
-/** The upstream commit whose content the fork carries, and its files. */
-function upstreamTree(root: string): { commit: string; files: Set<string> } | undefined {
+/** The upstream commit whose content the fork carries, and its files; stops when the clone cannot read them, since the rewrite would then edit upstream's own lines. */
+function upstreamTree(root: string): { commit: string; files: Set<string> } {
   const commit = /Upstream commit: `([0-9a-f]{40})`/.exec(readFileSync(join(root, UPSTREAM_SYNC), "utf8"))?.[1];
-  if (!commit) return undefined;
+  if (!commit) throw new Error(`${UPSTREAM_SYNC} names no upstream commit`);
   try {
     return { commit, files: new Set(git(root, "ls-tree", "-r", "--name-only", commit).split("\n").filter(Boolean)) };
   } catch {
-    return undefined;
+    throw new Error(
+      `upstream commit ${commit} is not in this clone, so lines upstream has could not be kept as written; fetch it first: git fetch <upstream remote> ${commit}`,
+    );
   }
 }
 
@@ -311,10 +318,13 @@ export interface RenameOptions {
  */
 function tidy(root: string, touched: readonly string[]): void {
   const run = (command: string, args: string[]) => spawnSync(command, args, { cwd: root, stdio: "inherit" });
+  const said = (what: string, status: number | null) => {
+    if (status !== 0) console.error(`fork_rename: ${what} failed (exit ${status}); run it again by hand`);
+  };
   // The generators load the app through the compiled catalogs, which a fresh checkout lacks.
-  run("node", ["scripts/generate-messages.ts", "--compiled"]);
+  said("generate-messages --compiled", run("node", ["scripts/generate-messages.ts", "--compiled"]).status);
   const biome = ["exec", "biome", "check", "--write", "--no-errors-on-unmatched", "--files-ignore-unknown=true"];
-  for (let i = 0; i < touched.length; i += 200) run("pnpm", [...biome, ...touched.slice(i, i + 200)]);
+  for (let i = 0; i < touched.length; i += 200) said("Biome's safe fixes", run("pnpm", [...biome, ...touched.slice(i, i + 200)]).status);
   const check = (JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts.check as string).split("&&");
   const seen = new Set<string>();
   for (const command of check.flatMap((c) => c.split(" , "))) {
@@ -324,25 +334,31 @@ function tidy(root: string, touched: readonly string[]): void {
     if (seen.has(args.join(" "))) continue;
     seen.add(args.join(" "));
     const result = run("node", args);
-    if (result.status !== 0) console.error(`fork_rename: ${args.join(" ")} failed; run it again by hand`);
+    said(args.join(" "), result.status);
   }
 }
 
 /** Renames, or repairs, in the working copy at `options.root`; returns what it did, one line. */
 export function forkRename(options: RenameOptions): string {
   const { root, paths, repair = false, fix = true } = options;
+  // A path that exists but is not tracked yet is staged, so the check's command works on a new file.
+  for (const path of repair ? [] : paths.map((p) => p.trim()).filter((p) => p && !p.startsWith("#")))
+    if (existsSync(join(root, path)) && !git(root, "ls-files", "--", path).trim()) git(root, "add", "--", path);
   const files = git(root, "ls-files").split("\n").filter(Boolean);
-  const { moves, skipped } = repair ? { moves: readMap(root), skipped: [] } : planMoves(paths, files);
-  if (!moves.files.size) return repair ? `nothing to repair: ${RENAME_MAP} names no move` : "no file to move";
+  const { moves, skipped, missing } = repair
+    ? { moves: readMap(root), skipped: [], missing: [] }
+    : planMoves(paths, files);
+  const absent = missing.length ? `; not found: ${missing.join(", ")}` : "";
+  if (!moves.files.size) return repair ? `nothing to repair: ${RENAME_MAP} names no move` : `no file to move${absent}`;
   const upstream = upstreamTree(root);
   const lineCache = new Map<string, Set<string>>();
   const tree: Tree = {
     known: new Set(repair ? [...files, ...moves.files.keys()] : files),
-    upstream: upstream?.files ?? new Set(),
+    upstream: upstream.files,
     upstreamLines: (path) => {
       let lines = lineCache.get(path);
       if (!lines) {
-        lines = new Set(git(root, "show", `${upstream?.commit}:${path}`).split("\n"));
+        lines = new Set(git(root, "show", `${upstream.commit}:${path}`).split("\n"));
         lineCache.set(path, lines);
       }
       return lines;
@@ -351,8 +367,10 @@ export function forkRename(options: RenameOptions): string {
   const tally: Tally = {};
   const changed: string[] = [];
   for (const file of files) {
-    if (!TEXT.some((e) => file.endsWith(e)) || !existsSync(join(root, file))) continue;
-    const text = readFileSync(join(root, file), "utf8");
+    if (!existsSync(join(root, file)) || !lstatSync(join(root, file)).isFile()) continue;
+    const bytes = readFileSync(join(root, file));
+    if (bytes.includes(0)) continue;
+    const text = bytes.toString("utf8");
     if (isLeftAlone(file, text) || text.includes("\uFFFD")) continue;
     const placed = repair ? file : (moves.files.get(file) ?? file);
     const next = rewriteText(file, placed, text, moves, tree, tally);
@@ -383,7 +401,7 @@ export function forkRename(options: RenameOptions): string {
   if (fix) tidy(root, changed.filter((f) => existsSync(join(root, moves.files.get(f) ?? f))).map((f) => moves.files.get(f) ?? f));
   const kind = repair ? "repaired" : `moved ${moves.files.size} files (${moves.dirs.size} folders);`;
   const left = skipped.length ? `; left alone: ${skipped.join(", ")}` : "";
-  return `${kind} rewrote ${changed.length} files: ${JSON.stringify(tally)}${left}`;
+  return `${kind} rewrote ${changed.length} files: ${JSON.stringify(tally)}${left}${absent}`;
 }
 
 /** The paths on the command line, and `--list`'s file. */

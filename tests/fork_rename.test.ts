@@ -44,38 +44,38 @@ function forkRepo(): string {
   git(root, "commit", "-q", "-m", "upstream");
   const upstream = git(root, "rev-parse", "HEAD");
   write(root, ".capabilities/upstream-sync.md", `Upstream commit: \`${upstream}\`\n`);
-  write(root, "src/core/connectorTools.ts", "export const tools = 1;\n");
+  write(root, "src/core/gadgetTools.ts", "export const tools = 1;\n");
   write(
     root,
-    "src/core/connectorTools.test.ts",
-    'import { tools } from "./connectorTools";\nvi.mock("./connectorTools");\n',
+    "src/core/gadgetTools.test.ts",
+    'import { tools } from "./gadgetTools";\nvi.mock("./gadgetTools");\n',
   );
   write(
     root,
     "src/core/shared.ts",
-    'import { a } from "./other";\nimport { tools } from "./connectorTools";\nexport const shared = a + tools;\n',
+    'import { a } from "./other";\nimport { tools } from "./gadgetTools";\nexport const shared = a + tools;\n',
   );
   write(root, "src/core/other.ts", "export const a = 1;\n");
   write(
     root,
     "src/main/uses.ts",
-    'import { tools } from "@core/connectorTools";\nexport { tools };\n',
+    'import { tools } from "@core/gadgetTools";\nexport { tools };\n',
   );
-  write(root, "scripts/fork-release.mjs", "export const release = 1;\n");
+  write(root, "scripts/fork-gadget.mjs", "export const release = 1;\n");
   write(
     root,
     "scripts/run.mjs",
-    'import { release } from "./fork-release.mjs";\nconsole.log(release);\n',
+    'import { release } from "./fork-gadget.mjs";\nconsole.log(release);\n',
   );
   write(
     root,
     "docs/tools.md",
-    "See `src/core/connectorTools.ts`, and fork-release.mjs beside scripts/run.mjs.\n",
+    "See `src/core/gadgetTools.ts`, and fork-gadget.mjs beside scripts/run.mjs.\n",
   );
-  write(root, "tests/pattern.test.ts", "const re = /src\\/core\\/connectorTools\\.ts/;\n");
-  write(root, "release-notes/changes/note.json", '{"path":"src/core/connectorTools.ts"}\n');
-  write(root, "android/app/Notes.kt", "// src/core/connectorTools.ts\n");
-  write(root, "src/shared/Gen.generated.ts", "// src/core/connectorTools.ts\n");
+  write(root, "tests/pattern.test.ts", "const re = /src\\/core\\/gadgetTools\\.ts/;\n");
+  write(root, "release-notes/changes/note.json", '{"path":"src/core/gadgetTools.ts"}\n');
+  write(root, "android/app/Notes.kt", "// src/core/gadgetTools.ts\n");
+  write(root, "src/shared/Gen.generated.ts", "// src/core/gadgetTools.ts\n");
   write(root, "vendor/engine/a.ts", "export const a = 1;\n");
   write(root, "vendor/engine/b.ts", 'import { a } from "./a";\nexport const b = a;\n');
   write(
@@ -94,11 +94,15 @@ afterEach(() => {
 
 describe("the names a fork file takes", () => {
   it("puts fork_ before a name and swaps a separate fork word for it", () => {
-    expect(forkName("connectorTools.ts")).toBe("fork_connectorTools.ts");
-    expect(forkName("fork-release.mjs")).toBe("fork_release.mjs");
+    expect(forkName("gadgetTools.ts")).toBe("fork_gadgetTools.ts");
+    expect(forkName("fork-gadget.mjs")).toBe("fork_gadget.mjs");
     expect(forkName("fork.config.ts")).toBe("fork_config.ts");
+    expect(forkName("gadget-fork.ts")).toBe("fork_gadget.ts");
+    expect(forkName("builder.fork.yml")).toBe("fork_builder.yml");
+    expect(forkName("sign-fork-mac.mjs")).toBe("fork_sign-mac.mjs");
+    expect(forkName("forklift.ts")).toBe("fork_forklift.ts");
     expect(forkName("fork_done.ts")).toBe("fork_done.ts");
-    expect(forkPath("src/core/connectorTools.ts")).toBe("src/core/fork_connectorTools.ts");
+    expect(forkPath("src/core/gadgetTools.ts")).toBe("src/core/fork_gadgetTools.ts");
     expect(forkPath("vendor/engine/")).toBe("vendor/fork_engine/");
   });
 });
@@ -109,32 +113,32 @@ describe("renaming files and a folder", () => {
     const said = forkRename({
       root,
       paths: [
-        "src/core/connectorTools.ts",
-        "src/core/connectorTools.test.ts",
-        "scripts/fork-release.mjs",
+        "src/core/gadgetTools.ts",
+        "src/core/gadgetTools.test.ts",
+        "scripts/fork-gadget.mjs",
         "vendor/engine/",
       ],
       fix: false,
     });
     expect(said).toContain("moved 5 files (1 folders)");
-    expect(existsSync(join(root, "src/core/fork_connectorTools.ts"))).toBe(true);
-    expect(existsSync(join(root, "src/core/connectorTools.ts"))).toBe(false);
-    expect(existsSync(join(root, "scripts/fork_release.mjs"))).toBe(true);
+    expect(existsSync(join(root, "src/core/fork_gadgetTools.ts"))).toBe(true);
+    expect(existsSync(join(root, "src/core/gadgetTools.ts"))).toBe(false);
+    expect(existsSync(join(root, "scripts/fork_gadget.mjs"))).toBe(true);
     expect(existsSync(join(root, "vendor/fork_engine/a.ts"))).toBe(true);
-    expect(read(root, "src/core/fork_connectorTools.test.ts")).toBe(
-      'import { tools } from "./fork_connectorTools";\nvi.mock("./fork_connectorTools");\n',
+    expect(read(root, "src/core/fork_gadgetTools.test.ts")).toBe(
+      'import { tools } from "./fork_gadgetTools";\nvi.mock("./fork_gadgetTools");\n',
     );
-    expect(read(root, "src/main/uses.ts")).toContain('"@core/fork_connectorTools"');
-    expect(read(root, "scripts/run.mjs")).toContain('"./fork_release.mjs"');
+    expect(read(root, "src/main/uses.ts")).toContain('"@core/fork_gadgetTools"');
+    expect(read(root, "scripts/run.mjs")).toContain('"./fork_gadget.mjs"');
     expect(read(root, "src/core/usesEngine.ts")).toContain('"../../vendor/fork_engine/b"');
     expect(read(root, "vendor/fork_engine/b.ts")).toContain('"./a"');
     expect(read(root, "docs/tools.md")).toBe(
-      "See `src/core/fork_connectorTools.ts`, and fork_release.mjs beside scripts/run.mjs.\n",
+      "See `src/core/fork_gadgetTools.ts`, and fork_gadget.mjs beside scripts/run.mjs.\n",
     );
-    expect(read(root, "tests/pattern.test.ts")).toContain("src\\/core\\/fork_connectorTools\\.ts");
-    expect(read(root, "release-notes/changes/note.json")).toContain("src/core/connectorTools.ts");
-    expect(read(root, "android/app/Notes.kt")).toContain("src/core/connectorTools.ts");
-    expect(read(root, "src/shared/Gen.generated.ts")).toContain("src/core/connectorTools.ts");
+    expect(read(root, "tests/pattern.test.ts")).toContain("src\\/core\\/fork_gadgetTools\\.ts");
+    expect(read(root, "release-notes/changes/note.json")).toContain("src/core/gadgetTools.ts");
+    expect(read(root, "android/app/Notes.kt")).toContain("src/core/gadgetTools.ts");
+    expect(read(root, "src/shared/Gen.generated.ts")).toContain("src/core/gadgetTools.ts");
   });
 
   it("leaves a line upstream's own copy of the file has", () => {
@@ -142,7 +146,7 @@ describe("renaming files and a folder", () => {
     write(
       root,
       "src/core/shared.ts",
-      'import { a } from "./other";\nimport { tools } from "./connectorTools";\nexport const shared = a + tools;\n',
+      'import { a } from "./other";\nimport { tools } from "./gadgetTools";\nexport const shared = a + tools;\n',
     );
     forkRename({ root, paths: ["src/core/other.ts"], fix: false });
     expect(read(root, "src/core/shared.ts")).toContain('import { a } from "./other";');
@@ -151,13 +155,13 @@ describe("renaming files and a folder", () => {
 
   it("appends each move to the map and records a folder as one line", () => {
     const root = forkRepo();
-    forkRename({ root, paths: ["scripts/fork-release.mjs", "vendor/engine/"], fix: false });
+    forkRename({ root, paths: ["scripts/fork-gadget.mjs", "vendor/engine/"], fix: false });
     const map = read(root, RENAME_MAP)
       .split("\n")
       .filter((line) => line && !line.startsWith("#"));
     expect(map).toEqual([
       "vendor/engine/\tvendor/fork_engine/",
-      "scripts/fork-release.mjs\tscripts/fork_release.mjs",
+      "scripts/fork-gadget.mjs\tscripts/fork_gadget.mjs",
     ]);
   });
 
@@ -176,34 +180,63 @@ describe("renaming files and a folder", () => {
     expect(existsSync(join(root, "android/app/Notes.kt"))).toBe(true);
   });
 
+  it("rewrites an extensionless text file and leaves a binary file alone", () => {
+    const root = forkRepo();
+    write(root, "NOTICE", "Derived from src/core/gadgetTools.ts\n");
+    writeFileSync(join(root, "blob.dat"), Buffer.from([0, 1, 2, ...Buffer.from("src/core/gadgetTools.ts")]));
+    git(root, "add", "-A");
+    forkRename({ root, paths: ["src/core/gadgetTools.ts"], fix: false });
+    expect(read(root, "NOTICE")).toBe("Derived from src/core/fork_gadgetTools.ts\n");
+    expect(readFileSync(join(root, "blob.dat")).includes("fork_")).toBe(false);
+  });
+
+  it("names a path nothing tracked matches, and moves a file not yet staged", () => {
+    const root = forkRepo();
+    write(root, "src/core/fresh.ts", "export const fresh = 1;\n");
+    const said = forkRename({ root, paths: ["src/core/fresh.ts", "src/core/gone.ts"], fix: false });
+    expect(said).toContain("moved 1 files");
+    expect(said).toContain("not found: src/core/gone.ts");
+    expect(existsSync(join(root, "src/core/fork_fresh.ts"))).toBe(true);
+    expect(forkRename({ root, paths: ["src/core/gone.ts"], fix: false })).toBe("no file to move; not found: src/core/gone.ts");
+  });
+
+  it("stops, naming the commit, when upstream's tree cannot be read", () => {
+    const root = forkRepo();
+    write(root, ".capabilities/upstream-sync.md", `Upstream commit: \`${"a".repeat(40)}\`\n`);
+    expect(() => forkRename({ root, paths: ["src/core/gadgetTools.ts"], fix: false })).toThrow(
+      `upstream commit ${"a".repeat(40)} is not in this clone`,
+    );
+    expect(existsSync(join(root, "src/core/gadgetTools.ts"))).toBe(true);
+  });
+
   it("runs from the command line with a list file", () => {
     const root = forkRepo();
-    write(root, "list.txt", "# part\nsrc/core/connectorTools.ts\n");
+    write(root, "list.txt", "# part\nsrc/core/gadgetTools.ts\n");
     const out = execFileSync("node", [SCRIPT, "--list", "list.txt", "--no-fix"], {
       cwd: root,
       encoding: "utf8",
     });
     expect(out).toContain("moved 1 files");
-    expect(existsSync(join(root, "src/core/fork_connectorTools.ts"))).toBe(true);
+    expect(existsSync(join(root, "src/core/fork_gadgetTools.ts"))).toBe(true);
   });
 });
 
 describe("repairing a branch that still names an old file", () => {
   it("rewrites a leftover old import from the map, and a second run changes nothing", () => {
     const root = forkRepo();
-    forkRename({ root, paths: ["src/core/connectorTools.ts"], fix: false });
+    forkRename({ root, paths: ["src/core/gadgetTools.ts"], fix: false });
     git(root, "add", "-A");
     git(root, "commit", "-q", "-m", "rename");
     write(
       root,
       "src/main/late.ts",
-      'import { tools } from "../core/connectorTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
+      'import { tools } from "../core/gadgetTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
     );
     git(root, "add", "-A");
     const first = forkRename({ root, paths: [], repair: true, fix: false });
     expect(first).toContain("rewrote 1 files");
     expect(read(root, "src/main/late.ts")).toBe(
-      'import { tools } from "../core/fork_connectorTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
+      'import { tools } from "../core/fork_gadgetTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
     );
     expect(forkRename({ root, paths: [], repair: true, fix: false })).toContain("rewrote 0 files");
   });

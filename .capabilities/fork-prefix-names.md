@@ -7,13 +7,13 @@
 
 ## What
 
-Every file the fork adds is named with a `fork_` prefix (`fork_connectorTools.ts`), so the fork's own files are plain at a glance and never collide with a file upstream later adds under the same name. A name that carries a separate fork word drops it: `fork-release.mjs` becomes `fork_release.mjs`. A copied folder takes the prefix and keeps the names inside it.
+Every file the fork adds is named with a `fork_` prefix (`fork_gadgetTools.ts`), so the fork's own files are plain at a glance and never collide with a file upstream later adds under the same name. A name that carries a separate fork word drops it, wherever it sits: `fork-gadget.mjs` and `gadget-fork.mjs` both become `fork_gadget.mjs`. A copied folder takes the prefix and keeps the names inside it.
 
-`node scripts/fork_rename.ts <path>...` (or `--list <file>`) renames those files and folders, rewrites every import specifier from the importer's new place, every full, relative and regex-escaped path and each file name that sits beside its own file, then runs Biome's safe fixes and every generator, and appends each move to `.capabilities/fork-renames.txt`. `node scripts/fork_rename.ts --repair` reads that map and rewrites a branch's leftover old names after a rebase onto a rename.
+`node scripts/fork_rename.ts <path>...` (or `--list <file>`) renames those files and folders, rewrites, in every tracked file without a NUL byte, every import specifier from the importer's new place, every full, relative and regex-escaped path and each file name that sits beside its own file, then runs Biome's safe fixes (printing a line when a batch fails) and every generator, and appends each move to `.capabilities/fork-renames.txt`. `node scripts/fork_rename.ts --repair` reads that map and rewrites a branch's leftover old names after a rebase onto a rename.
 
 It leaves release notes, contract changes, prompt revisions, generated files and every Android file as written, and every line upstream's own copy of a file has, so the rename adds no conflict there.
 
-`node scripts/fork_name_check.ts` runs in `pnpm check`, `pnpm check:changed` and the branch check. A file a branch adds that upstream's tree at the commit `upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a fixed name; its message names the `fork_` name and the one command that renames it.
+`node scripts/fork_name_check.ts` runs in `pnpm check`, `pnpm check:changed` and the branch check. A file a branch adds that upstream's tree at the commit `upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a fixed name (a loader's `index.ts`, a manifest, a file inside an `.xcassets` folder); upstream's tree is read only when such a file is added, and a clone that lacks the commit fetches its trees into a throwaway repository, never its own; its message names the `fork_` name and the one command that renames it.
 
 ## Why
 
@@ -29,4 +29,4 @@ Upstream main has no file with a `fork_` name and neither tool.
 
 ## For the merge
 
-None: both scripts are new files, and the only edit to a file upstream has is one added step in the `check` command in package.json.
+None for the two scripts and their tests, which are new files. Four upstream files take one small edit each: the `check` command in package.json gains one step, biome.json lists the tool's test in the unit-cohort exclusions, and docs/testing.md and docs/test-cohorts.md each gain a section or a table row.

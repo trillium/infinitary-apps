@@ -91,7 +91,7 @@ The check files are what decide which checks run, where they run and what instal
 `check-file-flag.yml` marks such a pull request before anyone approves a run: it labels it `edits checks` and names its check files in one comment, and removes the label once a later version edits none (`scripts/check-file-flag.mjs`).
 It also labels a pull request whose changed files GitHub lists only in part, since GitHub lists at most 3,000, and says so in that comment.
 It marks and never fails or blocks a pull request, and leaves the project's own pull requests alone.
-Like the agreement check below, it runs from the default branch on `pull_request_target`, checks out only its script and `scripts/intake-labels.mjs`, never the pull request's code, uses no secret beyond its own token, holds only issue and pull request writes (GitHub refuses a label on a pull request without pull request writes), and runs on GitHub's hosted Ubuntu (`tests/check-file-flag.test.ts`).
+Like the agreement check below, it runs from the default branch on `pull_request_target`, checks out only its script and `scripts/intake-labels.mjs`, never the pull request's code, uses no secret beyond its own token, holds only issue and pull request writes (GitHub refuses a label on a pull request without pull request writes), and runs an outside pull request on GitHub's hosted Ubuntu (`tests/check-file-flag.test.ts`).
 Started by hand with a pull request number, it reads any pull request of the project, its own included, so the flag can be proved before an outside copy exists.
 Keep fork workflow write tokens and secrets restricted at the host: an outside pull request gets a read-only token and no secrets.
 
@@ -102,7 +102,11 @@ It starts when `ci`, `contributors` or `docs-site` finishes a run for a pull req
 
 - It reads every job of that version's newest run of each of the three workflows and keeps the failed and timed-out ones; a run GitHub marked failed without starting a job, such as an unapproved run of a closed pull request, names nothing.
 - A run cancelled after one of its jobs failed is read as a failed run: `contributor-stop.yml` cancels the rest of a `contributors` attempt once a job fails, so such a run usually ends cancelled.
-  A cancelled run with no failed job, such as a rerun stopped before any job ended, checked nothing and writes nothing, so it leaves an earlier run's comment and label as they were; main's reading below passes over such a run by the same rule.
+  A cancelled run with no failed job,
+  such as a rerun stopped before any job ended,
+  checked nothing and writes nothing,
+  so it leaves an earlier run's comment and label as they were;
+  main's reading below passes over such a run by the same rule.
 - It leaves out a job whose check also failed in main's newest finished run of `main.yml` that checked something, matching the check by the innermost level of the job's name without its trigger (`scripts/ci-job-names.mjs`), so the contributor's `Integration tests (Linux; group 1/2)` and main's are one check.
   A cancelled run with no failed job, such as a paused run or one that left an outside merge to the next batch, checked nothing and is passed over; a run cancelled after a job failed, so a newer run could start, still counts.
   Only the jobs `contributors` runs through `verify.yml` and `linux-startup.yml` have a counterpart on main; main runs none of the jobs `ci` and `docs-site` run on a pull request, so those are never left out.
@@ -114,8 +118,18 @@ It starts when `ci`, `contributors` or `docs-site` finishes a run for a pull req
 - A run of the same version, such as a maintainer's rerun, reads the version again; once nothing the comment names is left for the pull request to fix, it edits the comment to say so, and when the note put the label on and both required checks pass, it takes the label off and adds `needs triage`, as the author's push does.
   The note's label comes off this way even after a maintainer's reply asking for changes; only a label already on before the note's first comment stays.
   A later failure at that version names the checks again and puts the label back, as it puts it on after a comment that named none.
-- A version the maintainer's crew pushed as an update, the `to` of a crew-update mark from an account that can write ("The Careful review check"), is no event of the author's, so the required checks leave the label on ("Intake").
-  Once every run of `ci`, `contributors` and `docs-site` at that version finished passing and both required checks pass, the note takes off the label its comment put on a version the crew's updates lead from, while that comment still names a check, and adds `needs triage`, as the author's push does; it writes no comment, since the crew's update comment already said what changed.
+- A version the maintainer's crew pushed as an update,
+  the `to` of a crew-update mark from an account that can write ("The Careful review check"),
+  is no event of the author's,
+  so the required checks leave the label on ("Intake").
+  Once every run of `ci`,
+  `contributors` and `docs-site` at that version finished passing and both required checks pass,
+  the note takes off the label its comment put on a version the crew's updates lead from,
+  while that comment still names a check,
+  and adds `needs triage`,
+  as the author's push does;
+  it writes no comment,
+  since the crew's update comment already said what changed.
 - A rerun checks the same merge with `main` as the run's first attempt, since GitHub reruns a run at its first commit: it settles a failure main shared by chance, such as a flaky test or a machine fault, but a check that main's own code fix made pass fails again, and the note names it, so the author's next push checks the version against the fixed `main`.
 - A run of an older version, once a newer push replaced it, or of a closed pull request writes nothing.
 
@@ -247,7 +261,7 @@ The Actions token comments on a locked issue with its issue write access, and no
 Without the issue the check fails on every outside pull request and names what is missing.
 
 It writes on an outside pull request, as the check-file flag does, so it runs from the default branch on `pull_request_target` and `issue_comment` rather than from the pull request's own files, and needs no run approval.
-It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the default branch, never the pull request's code, reads the contributor's words as data, uses no secret beyond its own token, holds only issue, pull request and status writes (GitHub refuses its comment on a pull request without pull request writes), and runs on GitHub's hosted Ubuntu.
+It checks out only its script, `scripts/intake-labels.mjs` and `CLA.md` from the default branch, never the pull request's code, reads the contributor's words as data, uses no secret beyond its own token, holds only issue, pull request and status writes (GitHub refuses its comment on a pull request without pull request writes), and runs an outside pull request and every comment on GitHub's hosted Ubuntu.
 `tests/contributor-agreement.test.ts` holds each of these.
 
 ### The Careful review check
@@ -270,7 +284,7 @@ The record is words in the description, and the author can type it by hand, so t
 It never stands in for reading the change, or any edit to check files before approving a run; the guards stay GitHub's approval of each outside run and the fork guard on the project's own runners.
 
 It writes on an outside pull request, as the agreement check does, so it runs from the default branch on `pull_request_target` (opened, reopened, a push or an edit of the description) rather than from the pull request's own files, and needs no run approval.
-It checks out only its script and `scripts/intake-labels.mjs` from the default branch, never the pull request's code, reads the description as data, uses no secret beyond its own token, holds only issue, pull request and status writes, and runs on GitHub's hosted Ubuntu.
+It checks out only its script and `scripts/intake-labels.mjs` from the default branch, never the pull request's code, reads the description as data, uses no secret beyond its own token, holds only issue, pull request and status writes, and runs an outside pull request on GitHub's hosted Ubuntu.
 Started by hand with a pull request number, it reads any pull request of the project; on one of the project's own it writes its verdict to the job summary alone, so the reading can be proved without changing that pull request's status.
 `tests/careful-review-check.test.ts` holds each of these.
 
@@ -293,6 +307,11 @@ and allowing only the events they start on,
 `issue_comment` and `workflow_dispatch`.
 A policy is an allowlist: a workflow it targets starts only on an event it names, and every other start fails at GitHub with nothing in the workflow file to show why.
 So a new trigger on one of those files, or a new workflow on `pull_request_target`, changes the file and the policy on GitHub in the same change; `tests/actions-event-policy.test.ts` holds the file to the workflows.
+In the fork,
+`trillium/infinitary-apps`,
+the file also lists `fork_ci-listed.yml` (`.capabilities/fork-ci-listed.md`),
+and the fork's own policy on GitHub allows every event on every workflow,
+so the policy there needs no change for it.
 Update the policy from the file with `PUT /repos/{owner}/{repo}/actions/policies/{policy_id}`, or under Settings, Actions, Policies, and read it back with `GET /repos/{owner}/{repo}/actions/policies`, which also lists any policy set above the project.
 GitHub's evaluate mode, which only records what a policy would block, is for Enterprise plans alone, so the policy is active from its creation.
 Workflows the policy does not target stay unrestricted, and none of them starts on `pull_request_target`.

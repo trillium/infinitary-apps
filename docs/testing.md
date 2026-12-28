@@ -3277,6 +3277,8 @@ The fresh-start sweep runs alone only the later tests of a file that shares one 
 | `checks` | `verify.yml`'s `linux-checks` lane and its Linux test groups (`linux-tests`) | `LINUX_RUNNER` |
 | `journeys` | `source-journeys.yml`'s `source-desktop`, the app journeys a request, an alpha or the swept batch runs on Linux, unless the caller asks for hosted or a request's part or a full sweep's group holds a journey whose far computer is this one: a queue whose places are the PC's Linux places first and then each compute Mac's arm64 Linux guest, which takes the job only while no PC place can | `LINUX_RUNNER` |
 | `typecheck` | `ci.yml`'s `code-checks`, `reached-tests`, `reached-tests-parts`, `reached-tests-wide-parts`, `browser-tests` and `build`, the branch check, and its `edited-rounds-list` and `edited-rounds`; the project's own home names no queue for it, so it runs on hosted Ubuntu like the other Linux jobs: on hosted four-processor Ubuntu its steps take about as long as on the project's own Linux places (INF-6330's plan) | `LINUX_RUNNER` |
+| `intake` | The fork's own kind (`.capabilities/intake-checks-on-the-fork-runner.md`): `contributor-agreement.yml`'s `check`, `careful-review-check.yml`'s `check`, `check-file-flag.yml`'s `flag` and `fork-ledger.yml`'s `entry`, which install nothing, for this project's own pull requests and the two hand starts; an outside pull request and every comment take hosted `ubuntu-24.04` whatever the variable says, and `LINUX_RUNNER` never moves them; `tests/fork-intake-runners.test.ts` holds this and that naming `intake` moves no other job | `ubuntu-24.04` |
+| `browsers` | `share-page.yml`'s `browsers`, the shared card page's three-browser tests, which need root for the browsers' system libraries: a container with root inside takes it, since the project's own Linux places have no sudo; an outside pull request takes hosted Ubuntu whatever the variable says, and an unset kind keeps hosted Ubuntu too (`tests/share-page-browsers-runner.test.ts`) | `ubuntu-24.04` |
 
 ### Each Mac job's kind and size
 
@@ -3285,7 +3287,11 @@ The Mac mini's placement service gives each queue a size in cores and memory and
 GitHub picks which of a queue's waiting jobs a new runner takes, so one queue holds one kind and one size.
 Except for the required `phone` kind, a missing kind or unset variable keeps the label the job asked for before.
 Name a kind only once the placement service serves its queue, so no job waits on a label nothing serves.
-Other jobs read `fromJSON(vars.MAC_QUEUES || '{}').<kind>` before their old label; phone jobs read only `fromJSON(vars.MAC_QUEUES).phone`, after `release_phone` for the phone release's call, a request's priority's own kind, and `phone_small` for a small phone check.
+Other jobs read `fromJSON(vars.MAC_QUEUES || '{}').<kind>` before their old label;
+phone jobs read only `fromJSON(vars.MAC_QUEUES).phone`,
+after `release_phone` for the phone release's call,
+a request's priority's own kind,
+and `phone_small` for a small phone check.
 
 | Kind | Jobs | Its queue places it |
 | --- | --- | --- |
@@ -3321,7 +3327,13 @@ The placement service starts `release_build` before `release_sign`, so a publish
 `tests/release-workflows-runners.test.ts` ("each Mac job's kind") evaluates every Mac job with the variable set, unset and for a publishing release, and refuses a Mac job without a kind.
 The `phone` mapping remains `mini-mac-phone`, `phone_small` maps to `mini-mac-phone-small` and `release_phone` to `mini-mac-release-phone`; all three are served from every phone place the placement service runs, one on each compute Mac.
 The request job prints `small` when it dealt a check into at most `SMALL_PHONE_CHECK_JOBS` jobs, two (`scripts/affected-phone.ts`), and those jobs ask for `phone_small`, then `phone` until `MAC_QUEUES` names it.
-The placement service starts a waiting `phone_small` job before a bigger check's `phone` jobs of the same priority, after a release's, the merge batch's, a branch's and `main`'s other Mac jobs, so a quick check does not wait behind every job of a bigger one (INF-7079's fix 1, after the captain's "When the phone places are full, start phone checks of one or two jobs before bigger ones").
+The placement service starts a waiting `phone_small` job before a bigger check's `phone` jobs of the same priority,
+after a release's,
+the merge batch's,
+a branch's and `main`'s other Mac jobs,
+so a quick check does not wait behind every job of a bigger one (INF-7079's fix 1,
+after the captain's "When the phone places are full,
+start phone checks of one or two jobs before bigger ones").
 The phone release's call passes `release: true`, so each of its jobs asks for `release_phone` before `phone_small`, however many jobs it was dealt; the placement service starts a waiting `release_phone` job ahead of the merge batch's, `main`'s and every branch's phone jobs, so a TestFlight upload does not wait behind branch phone checks (INF-7079's fix 4, after the captain's "Give TestFlight's phone check a release queue that your machines start before branch phone checks"); until `MAC_QUEUES` names it, the call asks for `phone`.
 A wait-clock or tool request asks for `phone`.
 Those places also take other queues, such as `main`'s and crew requests' desktop journeys (`split`), so phone checks and those lanes wait for the same places (INF-3726).

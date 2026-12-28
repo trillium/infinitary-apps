@@ -13,6 +13,7 @@ import {
 } from "./mockProvider";
 import { windowShot } from "./pictures";
 import { CONTEXT_OVERFLOW_PROMPT_MARKER, contextOverflow } from "./scenarios/contextOverflow";
+import { CONTEXT_THRASH_PROMPT_MARKER, contextThrash } from "./scenarios/contextThrash";
 import { closeOpenCards, shownCard } from "./stack";
 
 /** INF-447: hello must answer after a service length refusal, even with the person's compaction switches off.

@@ -11,6 +11,7 @@ import {
   type StubRequest,
   writeAnthropicError,
   writeAnthropicText,
+  writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
 import { claudeSeatBox, seatBoxesFlushed } from "../../../tests/helpers/claudeSeatHarness";
 import { firstmateTools } from "../../../tests/helpers/firstmateTools";

@@ -375,9 +375,37 @@ Each input the first mate is served opens with one context, and a context carrie
   such as after an account change, a model change or Retry, keeps the view:
   that conversation still holds what it read (`ContextDelivery.attach`;
   `contextDelivery.bounded.test.ts` runs every order of six such events).
+  Only that one is complete: an input built after it went out, while the same turn runs, carries only what changed since it, since a session reads its inputs in the order they went.
+  Once the session refuses an input that rests on it, or the turn ends with it unread, the next input is complete again; a turn Claude Code runs on its own counts too (`continuation_ended`).
   An input sent before the reset and read after that complete context still counts, in read order, so a stale fact it puts back goes again in the next input.
 - **The saved sections.**
-  `project_scopes`, `repos` (by repo id), `crew` (by task id), `computers`, `computer_versions`, `secrets_locked`, `backlog_note`, `backlog` (by project), `firstmate_tasks` (by task id), `open_cards_note`, `open_cards` (by card id), `open_asks_note`, `open_asks_unlisted`, `open_asks` (by ask id), `introduction`, `schedules` (by id), `recent_fleet_outcomes` (by outcome, rolling), `directions`, `saved_knowledge`, `surfaces`, `integrations`, `models_by_intelligence_bucket`, `quota`, `project_filter`, `captain_time_zone`, `captain_language` and `self_source`.
+  `project_scopes`,
+  `repos` (by repo id),
+  `crew` (by task id),
+  `computers`,
+  `computer_versions`,
+  `secrets_locked`,
+  `backlog_note`,
+  `backlog` (by project),
+  `firstmate_tasks` (by task id),
+  `open_cards_note`,
+  `open_cards` (by card id),
+  `open_asks_note`,
+  `open_asks_unlisted`,
+  `open_asks` (by ask id),
+  `introduction`,
+  `schedules` (by id),
+  `recent_fleet_outcomes` (by outcome,
+  rolling),
+  `directions`,
+  `saved_knowledge`,
+  `surfaces`,
+  `integrations`,
+  `models_by_intelligence_bucket`,
+  `quota`,
+  `project_filter`,
+  `captain_time_zone`,
+  `captain_language` and `self_source`.
   After a fold, `crew_lines` (by task key), `open_card_lines` (by card id) and `open_ask_lines` (by ask id) hold rows of `crew`, `open_cards` and `open_asks` as lines.
   `secrets_locked` points the first mate to the unlock card only while Secrets remains locked after a Linux start.
   A row carries the time a fact runs from, never an elapsed time, so it changes when its fact does and never with the clock; `as_of` says when the input was read.
@@ -389,20 +417,47 @@ Each input the first mate is served opens with one context, and a context carrie
 - **The facts of one input.**
   `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.
 - **Its long reads come first.**
-  In the app, the `crew` rows are read on main-thread turns of their own just before the turn that builds and sends the input (`ContextReadAhead`, `src/core/orchestrator/contextReadAhead.ts`), so building a context and starting its turn never hold the thread together.
+  In the app,
+  the `crew` rows are read on main-thread turns of their own just before the turn that builds and sends the input (`ContextReadAhead`,
+  `src/core/orchestrator/contextReadAhead.ts`),
+  so building a context and starting its turn never hold the thread together.
   After a fold every open message is listed, so those rows are read ahead beside the crew's, on a turn of their own.
   Rows read for the context after a fold carry their lines, and rows read before the fold are never served after it.
-  An input is of one moment, so those rows are used only while nothing has been written to the saved record since they were read, and for a second at most; otherwise they are read again, up to three times, and then in the turn that builds the input.
+  An input is of one moment,
+  so those rows are used only while nothing has been written to the saved record since they were read,
+  and for a second at most;
+  otherwise they are read again,
+  up to three times,
+  and then in the turn that builds the input.
   The first context after the app starts also makes its other long reads once ahead, each on a turn of its own, since each is slow the first time.
   The input that follows a fold inside a running turn is built whole at once, because the turn's next request must read it.
 - **The crew lists started work.**
   `crew` lists every active task: running, idle, paused, held, and work on a computer that cannot be reached.
-  `crew_status` without a task id answers one short line per crewmate that is running, flagged or waiting and counts the rest; started work back in the backlog keeps its line where a fact flags it, such as the stop its crew declared, and queued work is only counted; with a task id it answers that task's full state (`src/core/pi/crewStatusLines.ts`).
-  Unstarted work is the `backlog` section's count per project, one row per project beside the note `backlog_note`, so a count that moves sends that project's row alone; the `tasks` query reads it, a page at a time: a list that stops short names the `next` that alone reads its later pages from the one cut its first page took, under that page's filters, and a `next` whose cut is no longer kept, or was taken by an earlier session's tool, is refused.
+  `crew_status` without a task id answers one short line per crewmate that is running,
+  flagged or waiting and counts the rest;
+  started work back in the backlog keeps its line where a fact flags it,
+  such as the stop its crew declared,
+  and queued work is only counted;
+  with a task id it answers that task's full state (`src/core/pi/crewStatusLines.ts`).
+  Unstarted work is the `backlog` section's count per project,
+  one row per project beside the note `backlog_note`,
+  so a count that moves sends that project's row alone;
+  the `tasks` query reads it,
+  a page at a time:
+  a list that stops short names the `next` that alone reads its later pages from the one cut its first page took,
+  under that page's filters,
+  and a `next` whose cut is no longer kept,
+  or was taken by an earlier session's tool,
+  is refused.
   The same query takes `since` and `until` for a review window, as a crewmate's does (`docs/axi-commands.md`, "Reading a review window").
   A list that stops short keeps the one cut its owner took in the same read as the first page - every matching task id, in order - and its later pages read those ids, so work started or updated between pages neither drops nor repeats a row; a page with no kept first page reads the live list.
   A list row is the task's key, status, title, waiting line and closing reason; everything else, its goal and policies among them, is a by-key read away, so the default page of 30 rows stays short enough that no runtime cuts its middle (INF-9156); a page of 100 may not.
-  A by-key read of `timeline` or `reports` answers whole entries, newest first: `limit` of them, or without one those that fit 8,000 characters, and names the `next` that reads the older ones from the same copy (`docs/task-record.md`; `src/core/pi/taskEntryPages.ts`).
+  A by-key read of `timeline` or `reports` answers whole entries,
+  newest first:
+  `limit` of them,
+  or without one those that fit 8,000 characters,
+  and names the `next` that reads the older ones from the same copy (`docs/task-record.md`;
+  `src/core/pi/taskEntryPages.ts`).
   A closed task's overview keeps the choice, the answers and the closing card's words; the card's markup is in `field: resolution` (`src/core/pi/taskClosingWords.ts`).
   `side_effect` true lists only side-effect tasks, such as the ones waiting to act when work ends, and false leaves them out, so finding every waiting task needs no text search over long goals.
   `marker` lists the tasks a whole marker finds and `marker_prefix` those any marker starting with the prefix finds,

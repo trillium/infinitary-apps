@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "first-mate-goes-on-past-thrash",
+      "kind": "fix",
+      "area": "firstmate",
+      "title": "Your first mate goes on when Claude's summaries cannot keep up",
+      "body": "When Claude Code summarized your first mate's conversation three times in a row and stopped, your first mate stopped too, with \"the conversation grew too long for the model - try again\" and a Retry card. It now carries on in a new conversation with its recent turns and answers on its own, and its line says the app tries again on its own. A crewmate on Claude also goes on in a new conversation. After a summary it also sends what it knows once, not twice.",
+      "picture": {
+        "dark": "first-mate-goes-on-past-thrash-dark.webp",
+        "light": "first-mate-goes-on-past-thrash-light.webp",
+        "alt": "Activity says the conversation grew too long and the app tries again on its own, then that the first mate continues in a new conversation"
+      },
+      "noDocsSite": "The docs site's Long conversations section says a conversation summarizes and carries on, which stays true; no page names this failure.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

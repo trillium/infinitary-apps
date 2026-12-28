@@ -492,7 +492,7 @@ export type ScenarioAnswer = (
   | { held: true }
   | { threadHeld: ScriptedCall[] }
   | { trickle: Trickle }
-) & { afterMs?: number };
+) & { afterMs?: number; inputTokens?: number };
 
 /**
  * Words written a piece at a time, one piece every `everyMs`, the way a
@@ -959,6 +959,10 @@ export async function startMockProvider(
         };
 
         const send = (answer: ScenarioAnswer) => {
+          if (answer.inputTokens !== undefined) {
+            usage.prompt_tokens = answer.inputTokens;
+            usage.total_tokens = answer.inputTokens + usage.completion_tokens;
+          }
           const now = () => {
             if ("calls" in answer) streamToolCalls(answer.calls);
             else if ("text" in answer) streamText(answer.text);

@@ -1638,7 +1638,11 @@ export class FirstmateAgent {
       failed
         ? plainProblem(
             end.failure?.error,
-            cutOff ? { cutOff, ...(access ? { access } : {}) } : undefined,
+            cutOff
+              ? { cutOff, ...(access ? { access } : {}) }
+              : end.failure?.contextOverflow
+                ? { contextOverflow: true }
+                : undefined,
           )
         : undefined,
     );
@@ -1667,6 +1671,7 @@ export class FirstmateAgent {
     this.turn.pendingReads = [];
     this.turn.read.clear();
     this.sourceRead.turnEnded();
+    this.context.delivery.turnEnded();
     // A cut-off pauses the seat now, not when the next row falls due.
     if (pausing) void this.admitAfterCutOff();
     else void this.drainInbox();

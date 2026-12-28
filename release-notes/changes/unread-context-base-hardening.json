@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "unread-context-base-hardening",
+      "reason": "Hardens the first-mate-goes-on-past-thrash fix before it ships: a context the session refused, or one a turn Claude Code ran on its own left unread, no longer serves as the base for the next input, which goes out complete again; that note already says what a person sees, and the other parts are a test and an unreachable branch removed."
+    }
+  ]
+}

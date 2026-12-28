@@ -702,6 +702,7 @@ settingsBuildContentsFix
 settingsBuildContentsImprovement
 settingsBuildContentsTitle
 settingsCardCommands
+settingsCardCommandsHerdr
 settingsCardCommandsIterm
 settingsCardCommandsNote
 settingsCardCommandsOffline

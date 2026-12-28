@@ -847,7 +847,7 @@ export const wordsSettingsLines = {
   "card-commands": wordsLine("inf:card-commands:set", {
     area: "general",
     current: "inf:card-commands:get",
-    line: 'Turn Run card commands from any window on or off, or pick the terminal a computer opens a card\'s command in, as Settings, Devices, Card commands does. args is [{"on": true | false}] or [{"computer": <device id or this-mac>, "terminal": "wezterm" | "iterm" | "system"}]; a computer lists the terminals it has under installed. On, a step card that declares a command shows Run on a computer in every window and phone and the press runs it at once, with no Return.',
+    line: 'Turn Run card commands from any window on or off, or pick the terminal a computer opens a card\'s command in, as Settings, Devices, Card commands does. args is [{"on": true | false}] or [{"computer": <device id or this-mac>, "terminal": "herdr" | "wezterm" | "iterm" | "system"}]; a computer lists the terminals it has under installed. On, a step card that declares a command shows Run on a computer in every window and phone and the press runs it at once, with no Return.',
     readValue: (current) => {
       const view = current as { on?: boolean; computers?: { id: string; terminal?: string }[] };
       return {

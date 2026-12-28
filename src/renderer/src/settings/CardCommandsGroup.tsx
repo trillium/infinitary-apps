@@ -5,6 +5,7 @@ import { GroupedPills, Switch } from "../design";
 import { SectionLabel, SettingRow } from "./settingRows";
 
 const TERMINAL_WORDS: Record<CardTerminal, () => string> = {
+  herdr: () => m.settingsCardCommandsHerdr(),
   wezterm: () => m.settingsCardCommandsWezterm(),
   iterm: () => m.settingsCardCommandsIterm(),
   system: () => m.settingsCardCommandsSystem(),

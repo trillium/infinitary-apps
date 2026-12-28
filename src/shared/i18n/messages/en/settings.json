@@ -452,6 +452,7 @@
   "settingsBuildContentsImprovement": "improvement",
   "settingsBuildContentsTitle": "What's in this build",
   "settingsCardCommands": "Card commands",
+  "settingsCardCommandsHerdr": "Herdr",
   "settingsCardCommandsIterm": "iTerm",
   "settingsCardCommandsNote": "A step card that declares a command shows Run on a computer in every window and on your phones, and the press runs the command at once, with no Return. Off, Run in Terminal shows only in a window in front of the computer and waits for Return.",
   "settingsCardCommandsOffline": "Not connected",

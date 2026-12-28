@@ -83,7 +83,12 @@ function runsAtOnce(body: string, computer: { name: string; terminal: CardTermin
       computer.terminal === "system"
         ? said("cardRequiredActionTerminalWhereAtOnceSystem", { computer: computer.name })
         : said("cardRequiredActionTerminalWhereAtOnce", {
-            terminal: computer.terminal === "iterm" ? "iTerm" : "WezTerm",
+            terminal:
+              computer.terminal === "iterm"
+                ? "iTerm"
+                : computer.terminal === "herdr"
+                  ? "Herdr"
+                  : "WezTerm",
             computer: computer.name,
           });
     return saidMark(words, "p", attributes.trim());

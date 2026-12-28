@@ -5,7 +5,7 @@ import { z } from "zod";
  * computer from any window"): the switch Settings, Devices keeps, the
  * terminal each computer opens it in, and which computer a press uses.
  */
-export const CARD_TERMINALS = ["wezterm", "iterm", "system"] as const;
+export const CARD_TERMINALS = ["herdr", "wezterm", "iterm", "system"] as const;
 export const cardTerminalSchema = z.enum(CARD_TERMINALS);
 export type CardTerminal = z.infer<typeof cardTerminalSchema>;
 
@@ -40,8 +40,9 @@ export const cardCommandsChangeSchema = z.union([
 ]);
 export type CardCommandsChange = z.infer<typeof cardCommandsChangeSchema>;
 
-/** WezTerm when the computer has it, else the system's own. */
+/** Herdr when the computer has it (the fork's default), else WezTerm, else the system's own. */
 export function defaultTerminal(installed: readonly CardTerminal[]): CardTerminal {
+  if (installed.includes("herdr")) return "herdr";
   return installed.includes("wezterm") ? "wezterm" : "system";
 }
 

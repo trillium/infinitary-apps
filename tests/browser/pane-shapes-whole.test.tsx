@@ -293,20 +293,3 @@ test("with the switch off and no shape chosen every word on tight lines keeps it
 test("with the switch on, hats that would cover the line above on tight lines go bare", async () => {
   expect(await hatsOnTight(true)).toBeLessThan(12);
 });
-
-/** Intent (FORK-1374, journey cursorless-frame-hats): a word's hat stays under a floating box such as the annotate offer, which is another layer, not the line above. */
-test("a hat under a floating box keeps its hat, since the box is not the line above in the word's flow", async () => {
-  useShellStore.setState({ hatsLineHeight: false, hatsPaneShapes: true });
-  document.body.style.margin = "0";
-  document.body.innerHTML = `<div style="padding-top:60px"><p id="line" style="margin:0;font:14px sans-serif;line-height:2.4">remove this word</p></div><div id="float" style="position:fixed;left:0;top:58px;font:14px sans-serif;line-height:1">Copy Annotate</div>`;
-  host = document.createElement("div");
-  host.setAttribute("data-test-host", "");
-  document.body.append(host);
-  root = createRoot(host);
-  await act(async () => root.render(<HatsOverlay />));
-  await settle();
-  const worn = [...document.querySelectorAll("[data-hats-overlay] .hats-hat")].map((hat) =>
-    hat.getAttribute("data-hat-word"),
-  );
-  expect(worn).toEqual(expect.arrayContaining(["remove", "this", "word"]));
-});

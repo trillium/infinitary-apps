@@ -408,6 +408,46 @@ it("sends the word separators' requests only to a first mate there that lists cu
   ]);
 });
 
+// The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`): a first mate without
+// `cursorless-cheatsheet-switch` is sent nothing, and one that lists it answers both requests.
+it("sends the Cheatsheet switch's requests only to a first mate there that lists cursorless-cheatsheet-switch", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
+  const cheatsheet = { enabled: false };
+  const invoke = vi.fn(async () => cheatsheet);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const [channel, args] of [
+    ["inf:settings:cursorless-cheatsheet:get", []],
+    ["inf:settings:cursorless-cheatsheet:set", [cheatsheet]],
+  ] as const)
+    await expect(view.dispatch(channel, args as never)).rejects.toThrow(
+      m.viewCheatsheetUpdateThere({ mac: "MacBook Pro" }),
+    );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["cursorless-cheatsheet-switch"];
+  await expect(view.dispatch("inf:settings:cursorless-cheatsheet:get", [])).resolves.toEqual(
+    cheatsheet,
+  );
+  await expect(
+    view.dispatch("inf:settings:cursorless-cheatsheet:set", [cheatsheet]),
+  ).resolves.toEqual(cheatsheet);
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:cursorless-cheatsheet:get", []],
+    ["inf:settings:cursorless-cheatsheet:set", [cheatsheet]],
+  ]);
+});
+
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the
 // window's crewmate transcript and Observe read them as events, as they did numbered. INF-3851's piece 3 sends the
 // computers' readings live too, and the window's computer screens and panels read them as they did numbered.

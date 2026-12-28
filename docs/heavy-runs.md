@@ -198,24 +198,63 @@ Windows starts no supervisor and sends no receipt; the line takes a run's launch
 
 ## When the scheduler is off
 
-Each computer that runs work has a switch, System resource scheduler, on its row in Settings → Devices ([Devices](devices.md), "While it works"), and the line waits runs their turn only while it is on.
+Each computer that runs work has a switch,
+System resource scheduler,
+on its row in Settings → Devices ([Devices](devices.md),
+"While it works"),
+and the line waits runs their turn only while it is on.
 It is off unless someone turned it on: many people found a line that held their crew's runs, on by default, confusing.
-The first mate's computer keeps every computer's switch, its own included, in `load/scheduler.json` beside its saved holds (`SchedulerSwitches`, `src/core/placed/schedulerSwitches.ts`), and sends a work computer's in each `inf:computer:load` order as `scheduler`; a work computer whose home sends none keeps its line on.
-With it off, the line admits every claim at its first claim, journals the admission with the basis `scheduler-off`, and runs no capacity, pressure, disk-floor or too-big check, so no run waits, no claim is refused as too big and no large-ask warning comes; the line's answer and a task's read say `scheduler: "off"`.
-A run still keeps its id, its cancel, its peak line, its release entry and its kept record, so the task's Timeline still counts it as Checks, and a quiet run's or a waiting run's wake never comes, since none waits.
+The first mate's computer keeps every computer's switch,
+its own included,
+in `load/scheduler.json` beside its saved holds (`SchedulerSwitches`,
+`src/core/placed/schedulerSwitches.ts`),
+and sends a work computer's in each `inf:computer:load` order as `scheduler`;
+a work computer whose home sends none keeps its line on.
+With it off,
+the line admits every claim at its first claim,
+journals the admission with the basis `scheduler-off`,
+and runs no capacity,
+pressure,
+disk-floor or too-big check,
+so no run waits,
+no claim is refused as too big and no large-ask warning comes;
+the line's answer and a task's read say `scheduler: "off"`.
+A run still keeps its id,
+its cancel,
+its peak line,
+its release entry and its kept record,
+so the task's Timeline still counts it as Checks,
+and a quiet run's or a waiting run's wake never comes,
+since none waits.
 The crew's memory warnings, the Mac's disk-floor pause of a whole computer's work, Linux and Windows crew memory ceilings and placement are not the line, and stay as they are.
 Turning it off while runs wait there asks first, naming how many ([Devices](devices.md), "While it works"); each waiting run then starts at its next claim, and every running run keeps going.
 The first mate's card for it says the same count, and its press answers the question (`device-scheduler`).
 Turning it on is immediate: the runs already going count against the room, and the next claim waits its turn as before.
 Neither ever stops, pauses or re-queues a running run.
-A crewmate is served the line's instruction (`CREWMATE_LOAD_LINE`) and the load wrapper's words in the secrets line only where the switch is on, read when its conversation starts; the load command stays in every shell, so a background job keeps its cancel line, and its bare help says when that computer's scheduler is off.
+A crewmate is served the line's instruction (`CREWMATE_LOAD_LINE`) and the load wrapper's words in the secrets line only where the switch is on,
+read when its conversation starts;
+the load command stays in every shell,
+so a background job keeps its cancel line,
+and its bare help says when that computer's scheduler is off.
 A work computer whose Infinitary does not read the switch (`load-scheduler.md`) keeps its line on, so while its switch reads off the home grants its tasks no load command.
 
-The update that brought the switch turned it off on every computer whose line held nothing then, and kept it on, recorded as set, on one that held a run (the captain's pick, "Off at the update, except a computer whose line holds runs then").
-The first mate's computer decides its own at its first open of that version from its saved holds and restart places (`LoadLine.holdsRun`), and each work computer's from that computer's first answer to the updated home's load order, which says `holds` when that line holds a run or a restart place.
+The update that brought the switch turned it off on every computer whose line held nothing then,
+and kept it on,
+recorded as set,
+on one that held a run (the captain's pick,
+"Off at the update,
+except a computer whose line holds runs then").
+The first mate's computer decides its own at its first open of that version from its saved holds and restart places (`LoadLine.holdsRun`),
+and each work computer's from that computer's first answer to the updated home's load order,
+which says `holds` when that line holds a run or a restart place.
 Until it decides, the home sends that computer no `scheduler`, so its line stays as it was.
 A computer added later starts off.
 
+## The captain's fast path
+A task at priority 0 (Urgent) starts its waiting runs before any other waiting run, in the home's line and, through the home's order, in each work computer's line.
+The captain's Fast path press writes that priority (`docs/task-graph.md`, "The captain's fast path"), and Leave fast path puts back the one it had.
+The fast path never stops or pauses a running run, and never skips the room or memory-pressure checks below: a fast-path run still waits for room and for pressure to ease.
+While a fast-path run waits for room, normal runs stop passing it once its passing window ends.
 ## Capacity and pressure
 
 Admission consumes the existing completed resource sample, not another CPU sampling loop.

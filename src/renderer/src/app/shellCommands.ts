@@ -234,6 +234,9 @@ const moveComputerButton = (entryId: string) =>
 /** The shown record's Model value, a button where its model menu may switch the task. */
 const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
 
+/** The shown record's Fast path or Leave fast path, drawn while the press is on and the work is open. */
+const fastPathButton = (entryId: string) => shownPart(entryId, "[data-record-fast-path]");
+
 /** The shown card's review button's model menu chevron (`ReviewModelSplit`), while its press can wait. */
 const reviewModelChevron = (entryId: string) =>
   shownPart(entryId, `[${REVIEW_MODEL_CHEVRON}]:enabled`);
@@ -644,6 +647,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
+  "task.fast-path": () => toShownPart(fastPathButton, (button) => button.click()),
   "cards.show-browser": () => toTab("cards.show-browser"),
   "cards.next-tab": () =>
     (areaTabStep(useShellStore.getState(), 1) ?? (() => toTab("cards.next-tab")))(),
@@ -995,6 +999,11 @@ function windowFacts(s: ShellState): WindowFacts {
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
+    })(),
+    fastPathPressesOff: useShellStore.getState().fastPathPresses === false,
+    taskFastPath: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && fastPathButton(id) !== null;
     })(),
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;

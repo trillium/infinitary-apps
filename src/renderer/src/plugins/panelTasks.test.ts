@@ -3,6 +3,7 @@ import {
   frameTasksAction,
   MOVE_NOT_ASKED,
   panelTasks,
+  type TaskFastPather,
   type TaskPinner,
   type TaskRunner,
 } from "./panelTasks";
@@ -91,5 +92,38 @@ describe("tasks.pin", () => {
     const own = panelTasks({ id: "now", title: "Tasks", own: true }, async () => true, run, pin);
     await own.pin("t1", true);
     expect(pin).toHaveBeenLastCalledWith("t1", true, undefined);
+  });
+});
+
+// The captain's reach for the fast path (FORK-1268): a panel presses it as it pins, only from his click or key.
+describe("tasks.fastPath", () => {
+  it("writes through the task's own path, naming the panel, only from the captain's click or key", async () => {
+    const run = vi.fn<TaskRunner>(async () => ({ ok: true }));
+    const fast = vi.fn<TaskFastPather>(async () => ({ ok: true }));
+    const unasked = panelTasks(desk, async () => false, run, undefined, fast);
+    await expect(unasked.fastPath?.("t1", true)).resolves.toEqual({
+      ok: false,
+      text: MOVE_NOT_ASKED,
+    });
+    expect(fast).not.toHaveBeenCalled();
+    const act = frameTasksAction(panelTasks(desk, async () => true, run, undefined, fast));
+    await expect(act("tasks.fastPath", { taskId: "t1", on: true })).resolves.toEqual({
+      ok: true,
+    });
+    expect(fast).toHaveBeenCalledWith("t1", true, { panel: "Task desk" });
+    await act("tasks.fastPath", { taskId: "t1", on: false });
+    expect(fast).toHaveBeenLastCalledWith("t1", false, { panel: "Task desk" });
+    await expect(act("tasks.fastPath", { taskId: "t1", on: "yes" })).rejects.toThrow(
+      "tasks.fastPath",
+    );
+    const own = panelTasks(
+      { id: "now", title: "Tasks", own: true },
+      async () => true,
+      run,
+      undefined,
+      fast,
+    );
+    await own.fastPath?.("t1", true);
+    expect(fast).toHaveBeenLastCalledWith("t1", true, undefined);
   });
 });

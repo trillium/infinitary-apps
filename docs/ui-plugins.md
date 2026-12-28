@@ -806,7 +806,7 @@ A panel that reads `tasks.board` gets `PanelProps.point` (`src/renderer/src/plug
 
 The host checks every id against the board it presented (`boardOnScreen`): a task or a card the board does not list does nothing - except a closed task the panel's own `tasks.search` found, which it may open and point at, so a board's Find reaches done and dropped work.
 Opening, bringing forward, aiming, focusing a project and drafting move the captain's focus or the captain's words, so they count only from the captain's own click or key in that page - the window's own gesture for a panel of the captain's own (`windowGesture`), the frame holding the window's focus for one from elsewhere - and answer false otherwise; resting, and letting go of an aim with `aim(null)`, need no click.
-`PanelProps.view` is what the captain has open, pushed in for a panel that reads the board: `openTaskIds` (the records on the stack), `shownTaskId` (the task of the shown entry - a record, a task's browser, the board's selected tile, or a card's aim), `litTaskId` (the task a rest anywhere in the window lights, or null; `plugins/point/litTask.ts`, `docs/crew-orbits.md` "The lit task") and `focusedProjectId` (the project the window is focused on, or null for every project; `docs/project-focus.md`).
+`PanelProps.view` is what the captain has open, pushed in for a panel that reads the board: `openTaskIds` (the records on the stack), `shownTaskId` (the task of the shown entry - a record, a task's browser, the board's selected tile, or a card's aim), `litTaskId` (the task a rest anywhere in the window lights, or null; `plugins/point/litTask.ts`, `docs/crew-orbits.md` "The lit task") and `fastPath` (whether Settings, Appearance, Fast path buttons is on), `focusedProjectId` (the project the window is focused on, or null for every project; `docs/project-focus.md`).
 A panel draws `litTaskId` as its own rest, without the summary: the Tasks panel marks the row `data-now-lit` and lights its blocker edges, the board marks the tile `data-board-lit`, and `PanelTaskKeyText` takes `litTaskId` and lights its keys of that task (`litTaskIn` lets a memoized row hand it on only where it writes that key).
 A card body's and a record's frame hears the same through the bridge's host-to-frame `lit` message, the key of the lit task or null, pushed only to a mount whose `taskKeys` name that key and again to every new document: the bridge sets `data-inf-lit` on each `[data-inf-key]` it split for that key, and on a lone `a[data-inf-task]` an author wrote, and the frame stylesheet draws it as the hover surface on the key's number part, or on that lone link.
 A panel that does not read the board gets an empty view, and its `point` throws at the call - every call but `draft`.
@@ -825,6 +825,7 @@ A move counts only from the captain's click or key, gated as pointing is; one ma
 Nothing was written."
 It lands on the task's record as the captain's, naming the panel: `inf:task:run` carries `{ panel: <title> }`, every history entry the move writes records it (`data.panel`), the record's Activity line says so ("From the Task desk panel.", `condenseActivity`), and the first mate's context names it ("from the Task desk panel").
 The app's own panels name none, as they carry no maker's name: their moves read as the record's own buttons' do (`panelTasks`'s `own`).
+The same grant gives a desktop window `PanelProps.tasks.fastPath(taskId, on)`, set while Settings, Appearance, Fast path buttons is on (`PanelView.fastPath`): it writes priority 0 as the captain, or restores the priority the task had, through `inf:task:fast-path`, gated like `tasks.pin` and naming the panel on the task's timeline line; a phone's panel has neither.
 The same grant gives `PanelProps.tasks.pin(taskId, pinned)` (INF-3127): it pins or unpins the task at the top of the Tasks panel through `inf:task:pin`, a fact on the task rather than a move, gated as a move is and naming the panel on the task's timeline line (`data.panel`) the same way.
 `tasks.detail` joins the panel reads with its `{ id }` argument (`reads.subscribe("tasks.detail", { id }, listener)`), so a never-started Drop task can send the `review` its `dropEffects` list.
 `tasks.search` joins them too, with its `{ query }` argument: the app's own search over every task, closed ones included, so a panel's Find lists done and dropped work the board no longer carries.
@@ -841,7 +842,14 @@ A line that both saves and removes, as your own ambient styles do, keeps only it
 Some lines it covers widen how far the app goes on its own, and a panel granted them may change them on the captain's click: a project's `autonomy` (merging without asking) and `requireChecks`, the cost limit (including lifting it), and an automation's prompt, which runs as the captain's scheduled words.
 The approval card names each such setting, as it names every other.
 The consent card of a panel from elsewhere names each setting as its own value in a Changes row, worded in the captain's language, with the catalog names and the click qualifier under Full details; a runbook's add card gives each setting one line under its panel's name (`consentWords.ts`), and an update that adds one asks again, because the canonical block differs.
-An app panel, one a runbook ships with the app, holds the grant its own manifest's `actions` names with no consent card, since it ships with the app (`appPanelChangeGrant`, `src/core/personal/appPanelsServed.ts`); the core reads it while the runbook is on and the panel open, and the feed names the panel in its reader's language (docs/i18n.md, "Saved facts").
+An app panel,
+one a runbook ships with the app,
+holds the grant its own manifest's `actions` names with no consent card,
+since it ships with the app (`appPanelChangeGrant`,
+`src/core/personal/appPanelsServed.ts`);
+the core reads it while the runbook is on and the panel open,
+and the feed names the panel in its reader's language (docs/i18n.md,
+"Saved facts").
 The Batches panel is the first: it names `project-batch-control` and `project-batch-answer` (`docs/forge.md`, "Batch controls").
 A panel with the grant gets `PanelProps.settings.change(action, value)` (`panelSettings.ts`), whose value is the line's own value, as the first mate's `app_change` takes it.
 A change counts only while the captain's click or key is in the page: the panel's frame holds the window's focus, the same gate as a task move.

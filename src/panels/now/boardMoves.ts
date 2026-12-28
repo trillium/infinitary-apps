@@ -11,12 +11,13 @@ import {
   dropReviewKeys,
   dropUnderwayLine,
   dropWaitingLine,
+  FAST_PATH_WORDS,
   PIN_WORDS,
   taskStatusOf,
 } from "@infinitary/ui";
 import type { BoardColumn, BoardLane } from "./boardTiles";
 import * as m from "./messages.generated";
-import { isCardOnly } from "./rows";
+import { isCardOnly, isOnFastPath } from "./rows";
 
 type DropEffects = NonNullable<PanelTaskDetail["dropEffects"]>;
 
@@ -356,6 +357,11 @@ export function dropAskOf(
   };
 }
 
+/** What Fast path or Leave fast path did, for the live line. */
+export function boardFastPathText(key: string, on: boolean): string {
+  return on ? m.nowPanelBoardDoneFastPath({ key }) : m.nowPanelBoardDoneLeftFastPath({ key });
+}
+
 /** What Pin or Unpin did, for the live line. */
 export function boardPinText(key: string, pinned: boolean): string {
   return pinned ? m.nowPanelBoardDonePinned({ key }) : m.nowPanelBoardDoneUnpinned({ key });
@@ -385,7 +391,16 @@ export function boardDoneText(key: string, op: PanelTaskMove): string {
 
 export type BoardMenuEntry =
   | {
-      id: "open" | "card" | "pin" | "continue" | "queue" | "unqueue" | "start" | "drop";
+      id:
+        | "open"
+        | "card"
+        | "pin"
+        | "fast-path"
+        | "continue"
+        | "queue"
+        | "unqueue"
+        | "start"
+        | "drop";
       label: string;
       /** The sub-line under the label: what it does, or why it cannot. */
       detail?: string;
@@ -409,6 +424,8 @@ export function boardMenuOf(
   task: PanelTaskRow,
   lane: BoardLane,
   context: BoardMoveContext,
+  /** Whether the panel offers the captain's fast path: set by the window while its presses are on. */
+  fastPath = false,
 ): BoardMenuEntry[] {
   if (isCardOnly(task)) return [{ id: "card", label: m.nowPanelBoardMenuShowCard() }];
   if (!boardMovable(lane)) return [];
@@ -465,6 +482,18 @@ export function boardMenuOf(
       disabled: start.kind === "refused",
       target: "working",
     });
+  }
+  // Open or active work only: a closed task has no heavy run to put first.
+  if (fastPath && isOnFastPath(task) !== null) {
+    entries.push(
+      isOnFastPath(task)
+        ? {
+            id: "fast-path",
+            label: FAST_PATH_WORDS.off,
+            detail: m.nowPanelBoardLeaveFastPathDetail(),
+          }
+        : { id: "fast-path", label: FAST_PATH_WORDS.on, detail: m.nowPanelBoardFastPathDetail() },
+    );
   }
   // After the moves, so the keys and the hand that walk a menu to a move find it where it was.
   entries.push(

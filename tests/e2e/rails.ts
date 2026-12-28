@@ -218,9 +218,9 @@ export async function rowAtRest(page: Page, key: string): Promise<void> {
 
 /**
  * Rests the pointer on a Tasks row once the list under it has stopped
- * moving. It rests on the row's left part: a row's controls, its Start and
- * its pin (INF-3127), show over its right end while the pointer is on the
- * row, and on a narrow panel they reach past its middle.
+ * moving. It rests on the row's left part: a row's controls, its Start, its
+ * Fast path bolt and its pin (INF-3127), show over its right end while the
+ * pointer is on the row, and on a narrow panel they reach past its middle.
  */
 export async function restOnRow(page: Page, key: string): Promise<void> {
   await restOnStill(page, nowRow(page, key), (box) => ({

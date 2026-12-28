@@ -93,6 +93,7 @@ import { TaskArchive } from "./taskArchive";
 import { TaskCapture } from "./taskCapture";
 import { type TaskCardClick, taskCardClicksSince } from "./taskCardClicks";
 import { TaskDeliveries } from "./taskDeliveries";
+import { type FastPathResult, setTaskFastPath } from "./taskFastPath";
 import { recordReference, updateTaskFields } from "./taskFieldEdits";
 import { TaskGraph, TaskGraphRefusal } from "./taskGraph";
 import { liveBlocker } from "./taskHolds";
@@ -1449,6 +1450,15 @@ export class TaskService {
       },
     );
     return run();
+  }
+
+  /** The captain's fast path: priority 0, or its prior priority back (`taskFastPath.ts`). */
+  setFastPath(
+    id: string,
+    on: boolean,
+    input: { actor: "captain"; panel?: string | undefined },
+  ): FastPathResult {
+    return setTaskFastPath(this.writer, id, on, input);
   }
 
   /** The tags a task carries, alphabetical, each with who set it (docs/task-tags.md). */

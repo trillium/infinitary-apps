@@ -290,6 +290,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "The captain's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",
   ],
+  "inf:task:fast-path": [
+    "window",
+    "The captain's own Fast path press on a task's record, row or board tile; a task's priority, which the first mate sets with update_task, never an app setting",
+  ],
   "inf:task:tags": [
     "window",
     "The captain's own Edit tags on a task's record; the first mate sets a task's tags with update_task, never an app setting",
@@ -301,10 +305,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "Stops only the command waiting on the task's live macOS question",
   ],
   "inf:browser:take": ["window", "The captain's click in a task's browser view; nothing is set"],
-  "inf:browser:ask": [
-    "consent",
-    "The captain's Allow once, Use passkey, Not now or Show Chrome window in a task's browser view, for that page until they return control; nothing is set",
-  ],
   "inf:browser:return": ["window", "The captain's click in a task's browser view; nothing is set"],
   "inf:browser:size": [
     "window",
@@ -313,38 +313,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:browser:input": [
     "window",
     "The captain's own presses and typing in a task's browser while they have control; nothing is set",
-  ],
-  "inf:update:install": [
-    "consent",
-    "The captain's own update-and-restart consent in the update panel; a model cannot grant it",
-  ],
-  "inf:update:password-free-off": [
-    "consent",
-    "The captain's own Turn off of updates with no password on the Version row; a model cannot choose it",
-  ],
-  "inf:update:later": [
-    "consent",
-    "The captain's own Update later in the update panel, which lets an update go; a model cannot choose it",
-  ],
-  "inf:home-update:install": [
-    "consent",
-    "The captain's own Update of the first mate's computer from a paired phone or Mac, after its confirmation; a model cannot grant it",
-  ],
-  "inf:home-update:later": [
-    "consent",
-    "The captain's own Update later of the first mate's computer from a paired phone or Mac; a model cannot choose it",
-  ],
-  "inf:home-update:check": [
-    "consent",
-    "The captain's own Check for updates of the first mate's computer from another computer, the first step of its Update; a model cannot press it",
-  ],
-  "inf:home-update:channel": [
-    "consent",
-    "The captain's own Update channel choice for the first mate's computer from another computer, which every computer then follows; a model cannot choose it",
-  ],
-  "inf:browser:sign-ins:automatic": [
-    "consent",
-    "The captain's separate grant or revocation of saved website account access; the first mate never changes it",
   ],
   "inf:browser:sign-ins:remove": [
     "credential",

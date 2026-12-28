@@ -7,7 +7,8 @@ import { findOnPath, isExecutable } from "@core/userBin";
 /**
  * Whether a tailnet device is one the captain signs in to Tailscale as: the
  * same Tailscale user as this Mac, and no tags (docs/web-view.md, "Who gets
- * in"). The web view lets such a device open its page with no key.
+ * in"). The web view lets such a device open its page with no key, except
+ * this Mac itself, whose own tailnet addresses any program on it can reach.
  *
  * It asks Tailscale's own command line, through a child process with
  * `hostEnv()`. Every doubt refuses: no command, a command that fails or runs
@@ -72,6 +73,10 @@ export const runTailscale: TailscaleRun = (cli, args) =>
 // i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
 const SELF_USER = ["Self", "UserID"];
 // i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
+const SELF_NODE = ["Self", "ID"];
+// i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
+const DEVICE_NODE = ["Node", "StableID"];
+// i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
 const DEVICE_USER = ["Node", "User"];
 // i18n-exempt: the field path in Tailscale's JSON answer, not words a person reads
 const DEVICE_TAGS = ["Node", "Tags"];
@@ -79,14 +84,21 @@ const DEVICE_TAGS = ["Node", "Tags"];
 /**
  * Whether a device the Tailscale app names is the captain's own and untagged:
  * `whois` names its user and its tags, `status` names this Mac's user. A
- * tagged device, another user's, or an answer that does not name both users
- * is a no. Pure, so the comparison is tested without a command.
+ * tagged device, another user's, this Mac itself, or an answer that does not
+ * name both users and both device ids is a no. This Mac is refused because a
+ * program on it reaches its own tailnet address, and any program there could
+ * otherwise act as the captain; `Self.ID` equal to `Node.StableID` names it
+ * for both address families with no address text to compare. Pure, so the comparison is tested without a command.
  */
 export function ownedAsYou(status: unknown, whois: unknown): boolean {
   const selfUser = readField(status, SELF_USER);
   const deviceUser = readField(whois, DEVICE_USER);
   if (typeof selfUser !== "number" || !Number.isFinite(selfUser)) return false;
   if (deviceUser !== selfUser) return false;
+  const selfNode = readField(status, SELF_NODE);
+  const deviceNode = readField(whois, DEVICE_NODE);
+  if (typeof selfNode !== "string" || selfNode === "") return false;
+  if (typeof deviceNode !== "string" || deviceNode === "" || deviceNode === selfNode) return false;
   const tags = readField(whois, DEVICE_TAGS);
   // A device with no tags leaves the field out; a tagged one names them.
   return tags === undefined || (Array.isArray(tags) && tags.length === 0);

@@ -325,8 +325,9 @@ function rowOfControl(control: HTMLElement): HTMLElement | null {
 
 /**
  * A row's controls, drawn over its right end while the pointer or the
- * keyboard rests on the row: a backlog row's Start, then the pin. The row's
- * title fades out under them, as wide as they are (`--now-start-w`).
+ * keyboard rests on the row: a backlog row's Start, the Fast path bolt on
+ * open or active work, then the pin. The row's title fades out under them,
+ * as wide as they are (`--now-start-w`).
  */
 function RowControls({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement | null>(null);

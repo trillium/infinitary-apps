@@ -32,13 +32,16 @@ const TEXT = FRAME_MAP_KINDS.indexOf("text");
 /** A body holds its own rows and several frames, each up to a frame's cap. */
 const BODY_SHAPES_MAX = FRAME_MAP_SHAPES_MAX * 3;
 const SKIP = "script,style,noscript,template,iframe,[data-inf-hats-mirror]";
+const REPLACED = "img,canvas,video,object,embed";
 /**
- * Drawn as one block: a replaced element, whose inside the map cannot read,
- * and the space a long list stands in place of the rows it does not draw
- * (docs/renderer.md, "Long lists"), so the map shows where those rows sit.
+ * The space a long list stands in place of the rows it does not draw
+ * (docs/renderer.md, "Long lists"), drawn as one faint block so the map
+ * shows where those rows sit.
  */
-const BLOCKS = "img,canvas,video,object,embed,[data-card-mini-map-undrawn]";
-const HOLDS = `${BLOCKS},input,select,textarea,meter,progress`;
+const UNDRAWN = "[data-card-mini-map-undrawn]";
+/** The undrawn rows' block's alpha against a picture's: they stand for lines of words, not one solid thing. */
+const UNDRAWN_SHARE = 0.4;
+const HOLDS = `${REPLACED},${UNDRAWN},input,select,textarea,meter,progress`;
 const SHAPED = "rect,circle,ellipse,path,polygon,polyline,line";
 const LEVELS: Record<string, number> = { h1: 1, h2: 2, h3: 3, h4: 4, summary: 5 };
 const SVG = "http://www.w3.org/2000/svg";
@@ -69,6 +72,13 @@ function colorOf(value: string): string | null {
   }
   hexes.set(value, hex);
   return hex;
+}
+
+/** An eight-digit color with its alpha times `share`. */
+function fainter(hex: string | null, share: number): string | null {
+  if (!hex) return null;
+  const alpha = Math.round(Number.parseInt(hex.slice(7, 9), 16) * share);
+  return alpha > 0 ? `${hex.slice(0, 7)}${alpha.toString(16).padStart(2, "0")}` : null;
 }
 
 /** Where the body's content starts in the window, and the window's pixels per body pixel. */
@@ -157,8 +167,12 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
           place(node.getBoundingClientRect(), EDGE, colorOf(style.stroke));
         continue;
       }
-      if (node.matches(BLOCKS)) {
+      if (node.matches(REPLACED)) {
         place(node.getBoundingClientRect(), MEDIA, colorOf(style.color));
+        continue;
+      }
+      if (node.matches(UNDRAWN)) {
+        place(node.getBoundingClientRect(), MEDIA, fainter(colorOf(style.color), UNDRAWN_SHARE));
         continue;
       }
       const background = colorOf(style.backgroundColor);

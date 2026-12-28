@@ -562,6 +562,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
 | `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
 | `tests/fork-publish-release.test.ts` | node, real git against a scratch bare remote, with a stand-in forge command answering GitHub's reads and release | 5 s default |
+| `tests/fork-settle-fixes.test.ts` | node, bash, real git against a scratch bare remote and the real `app-switch.sh fix`, with a stand-in forge command answering a pull request read | 60 s (slowest 2 s) |
 | `tests/phone-alpha.test.ts` | node, bash and git on a scratch repository, with a stand-in Xcode, a stand-in `security` and a stand-in phone | 60 s |
 | `tests/fork-home-install.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build and switch | 60 s |
 | `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |

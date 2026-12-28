@@ -68,7 +68,7 @@ export function settle({ repo, remote, branch, fork, forge, appSwitch, folders, 
 
   const waiting = [];
   for (const fix of kept) {
-    const via = fix.pr === null ? "no pull request is kept with it" : `pull request ${fix.pr}`;
+    let why = `keeps no pull request: record it with app-switch.sh fix add ${fix.name} <hotfix commit> --pr <number>, or add its merge commit by hand`;
     if (fix.pr !== null && !carried(fix.commits)) {
       const read = spawnSync(forge, ["read", "--path", `/repos/${fork}/pulls/${fix.pr}`, "--fields", "merged", "--fields", "merge_commit_sha", "--fields", "state"], { encoding: "utf8" });
       if (read.error) throw new Refusal(`the forge tool ${forge} could not run: ${read.error.message}`);
@@ -76,7 +76,13 @@ export function settle({ repo, remote, branch, fork, forge, appSwitch, folders, 
       const answer = parseAnswer(read.stdout);
       if (answer.status !== 200) throw new Refusal(`reading pull request ${fix.pr} of ${fork} answered ${answer.status}`);
       const sha = answer.field("merge_commit_sha");
-      if (answer.field("merged") === "true" && /^[0-9a-f]{40}$/.test(sha ?? "")) {
+      const merged = answer.field("merged") === "true";
+      why = merged
+        ? `pull request ${fix.pr} merged, but its merge commit is not on ${remote}/${branch}: it merged into another branch`
+        : answer.field("state") === "closed"
+          ? `pull request ${fix.pr} was closed without merging: open a new pull request and record it with fix add --pr, or retire the fix with fix remove ${fix.name}`
+          : `pull request ${fix.pr} has not merged: it must merge first`;
+      if (merged && /^[0-9a-f]{40}$/.test(sha ?? "")) {
         run(appSwitch, ["fix", "add", fix.name, sha, ...folders]);
         log(`pull request ${fix.pr} of the fix ${fix.name} merged; added its merge commit ${sha}`);
         fix.commits.push(sha);
@@ -85,8 +91,8 @@ export function settle({ repo, remote, branch, fork, forge, appSwitch, folders, 
     if (carried(fix.commits)) {
       log(`the fix ${fix.name} is carried by ${remote}/${branch}`);
     } else {
-      waiting.push({ name: fix.name, pr: fix.pr });
-      log(`waiting: ${remote}/${branch} lacks the kept fix ${fix.name} (${via}${fix.pr === null ? "" : " has not merged"})`);
+      waiting.push({ name: fix.name, why });
+      log(`waiting: ${remote}/${branch} lacks the kept fix ${fix.name}: ${why}`);
     }
   }
   return { waiting };
@@ -121,8 +127,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       log: (line) => console.log(`fork-settle-fixes: ${line}`),
     });
     if (waiting.length > 0) {
-      const names = waiting.map((w) => (w.pr === null ? `${w.name} (no pull request kept)` : `${w.name} (pull request ${w.pr})`)).join(", ");
-      console.log(`fork-settle-fixes: the release builds nothing: ${names} must merge first; the first mate carries it`);
+      console.log(`fork-settle-fixes: the release builds nothing while main lacks a kept fix, for the first mate to carry:`);
+      for (const w of waiting) console.log(`fork-settle-fixes:   ${w.name}: ${w.why}`);
       process.exit(10);
     }
   } catch (error) {

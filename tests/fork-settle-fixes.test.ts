@@ -1,13 +1,19 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { waitCap } from "./helpers/loadClock.ts";
 import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // Intent: the captain's ask for FORK-1337's kept-fix-clears part - the release job's settle step
 // reads, for each kept fix with a pull request, whether it merged, adds its merge commit with
 // app-switch.sh fix add, and while fork main still lacks a kept fix it builds nothing (exit 10)
 // and names the fix and its pull request.
+
+const BUDGET_MS = 60_000;
+vi.setConfig({ testTimeout: BUDGET_MS });
+// spawnSync holds the event loop, so the script carries the wall cap the budget gets (docs/test-cohorts.md, "Budgets").
+const SCRIPT_MS = waitCap(BUDGET_MS);
 
 const SETTLE = join(import.meta.dirname, "..", "scripts", "fork-settle-fixes.mjs");
 const SWITCH = join(import.meta.dirname, "..", "scripts", "app-switch.sh");
@@ -76,7 +82,7 @@ function world() {
     spawnSync(
       process.execPath,
       [SETTLE, "--repo", repo, "--forge", join(stand, "forge"), "--app-switch", SWITCH, "--app-dir", apps, "--side-dir", join(root, "side"), "--data-dir", join(root, "data")],
-      { encoding: "utf8", env: { ...GIT_ENV, STAND_IN_DIR: stand }, timeout: 60_000 },
+      { encoding: "utf8", env: { ...GIT_ENV, STAND_IN_DIR: stand }, timeout: SCRIPT_MS, killSignal: "SIGKILL" },
     );
   const reads = () => (existsSync(join(stand, "reads.log")) ? readFileSync(join(stand, "reads.log"), "utf8").trim().split("\n") : []);
   const kept = () => readFileSync(join(apps, ".switch/fixes"), "utf8");
@@ -105,17 +111,18 @@ describe("scripts/fork-settle-fixes.mjs", () => {
     w.pulls({ "322": { merged: false, state: "open", sha: null } });
     const r = w.run();
     expect(r.status, r.stderr + r.stdout).toBe(10);
-    expect(r.stdout).toContain("the release builds nothing: freeze (pull request 322) must merge first");
+    expect(r.stdout).toContain("freeze: pull request 322 has not merged: it must merge first");
     expect(w.kept()).toBe(line);
   });
 
-  it("builds nothing for a pull request closed without merging, or a fix that keeps no pull request", () => {
+  it("builds nothing, and names each case's own remedy, for a pull request closed without merging or a fix that keeps no pull request", () => {
     const w = world();
     w.fixes(`closed-one: ${w.hotfix} pr=7\nlone: ${w.hotfix}\n`);
     w.pulls({ "7": { merged: false, state: "closed", sha: null } });
     const r = w.run();
     expect(r.status, r.stderr + r.stdout).toBe(10);
-    expect(r.stdout).toContain("closed-one (pull request 7), lone (no pull request kept)");
+    expect(r.stdout).toContain("closed-one: pull request 7 was closed without merging: open a new pull request");
+    expect(r.stdout).toContain("lone: keeps no pull request: record it with app-switch.sh fix add lone <hotfix commit> --pr <number>");
   });
 
   it("stops with a failure, not a wait, when the pull request cannot be read", () => {

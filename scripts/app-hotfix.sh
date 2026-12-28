@@ -23,7 +23,7 @@
 #   6. adds the fix to the Mac's kept list (app-switch.sh fix add) under --name, with the
 #      hotfix tree's last commit, which is what a bundle must descend from, and the fix's pull
 #      request (--pr; the pull request may open after this runs, so it is optional and a later
-#      fix add --pr records it), which scripts/fork-settle-fixes.mjs reads to add the merge commit once it merges;
+#      fix add --pr records it), which scripts/fork-settle-fixes.mjs reads to add the merge commit once it merges (the script prints the command);
 #   7. prints the switch command, with --detach, --wait-idle, --wait-hold and --force, and the step
 #      for a rejected live proof (fix remove) so the kept list never names a build that was not used.
 # The build is heavy: run the whole script under infinitary-load-axi run.
@@ -205,5 +205,6 @@ app-hotfix: after the live proof is accepted, switch with:
   $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force $FOLDERS
 app-hotfix: if the live proof rejects this build, take its fix off the kept list before building again under the same name:
   $(q "$APP_SWITCH") fix remove $(q "$NAME") $FOLDERS
-$(if [[ -n "$PR" ]]; then echo "app-hotfix: pull request $PR is kept with the fix; the release job's settle step (scripts/fork-settle-fixes.mjs) adds its merge commit once it merges."; else echo "app-hotfix: no pull request is kept with the fix, so nothing adds its merge commit; once the pull request opens, record it: $(q "$APP_SWITCH") fix add $(q "$NAME") $HOTFIX_COMMIT --pr <number> $FOLDERS"; fi)
+app-hotfix: once the pull request merges, add its merge commit to the kept fix: $(q "$SCRIPT_DIR/fork-settle-fixes.mjs") --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")
+$(if [[ "$PR_GIVEN" -eq 1 ]]; then echo "app-hotfix: pull request $PR is kept with the fix, so that command reads it and adds the merge commit once it merged."; else echo "app-hotfix: no pull request is kept with the fix, so that command cannot add its merge commit; once the pull request opens, record it: $(q "$APP_SWITCH") fix add $(q "$NAME") $HOTFIX_COMMIT --pr <number> $FOLDERS"; fi)
 EOF

@@ -205,6 +205,6 @@ app-hotfix: after the live proof is accepted, switch with:
   $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force $FOLDERS
 app-hotfix: if the live proof rejects this build, take its fix off the kept list before building again under the same name:
   $(q "$APP_SWITCH") fix remove $(q "$NAME") $FOLDERS
-app-hotfix: once the pull request merges, add its merge commit to the kept fix: $(q "$SCRIPT_DIR/fork-settle-fixes.mjs") --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")
+app-hotfix: once the pull request merges, add its merge commit to the kept fix: $(q "$SCRIPT_DIR/fork_settle-fixes.mjs") --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")
 $(if [[ "$PR_GIVEN" -eq 1 ]]; then echo "app-hotfix: pull request $PR is kept with the fix, so that command reads it and adds the merge commit once it merged."; else echo "app-hotfix: no pull request is kept with the fix, so that command cannot add its merge commit; once the pull request opens, record it: $(q "$APP_SWITCH") fix add $(q "$NAME") $HOTFIX_COMMIT --pr <number> $FOLDERS"; fi)
 EOF

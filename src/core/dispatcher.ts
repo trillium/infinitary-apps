@@ -83,6 +83,7 @@ import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
 import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import type { OwnWindow } from "./ownWindow";
+import { pageRunsHere } from "./pageRuns";
 import {
   appPanelChangeGrant,
   appPanelGatesOf,
@@ -956,6 +957,11 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...windowRunChannels(viewWindows, {
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,
+      known: (screen) => {
+        const found = services.screens.reach(screen);
+        return found && { kind: found.view.kind, on: found.view.on, device: found.device };
+      },
+      pages: pageRunsHere,
     }),
     "inf:own-window:focused": () => {
       services.quota.onWindowFocus();

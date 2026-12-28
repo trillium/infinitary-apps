@@ -77,7 +77,10 @@ describe("a picture of one of this app's screens", () => {
     });
     await office.app.said(shown("window-a", "card-release"), windowOf("release window", 200));
     await office.app.said(shown("window-b", "card-deploy"), windowOf("deploy window", 90));
-    await office.app.said(shown("page-c", "card-survey"), page());
+    await office.app.said(
+      [{ screen: "page-c", card: "card-survey", visible: true, kind: "browser" }],
+      { ...page(), page: { reach: "full" } },
+    );
 
     await expect(office.app.picture(["window-b"])).resolves.toEqual({
       ...solidPng(90, 0, 0),
@@ -92,5 +95,31 @@ describe("a picture of one of this app's screens", () => {
       "No Infinitary window on this computer shows screen window-z now",
     );
     expect(taken).toEqual(["deploy window"]);
+  });
+});
+
+// Source: FORK-1806 part page-screens: a page may claim only a page- id, never a window's.
+describe("a page's report over the app's one connection", () => {
+  it("is kept as a browser screen with the reach the host serves, and a window may not claim a page's id", async () => {
+    const office = firstMate();
+    const viewer = { ...page(), page: { reach: "watch" as const } };
+    await office.app.said(
+      [{ screen: "page-a", card: null, visible: true, kind: "browser" }],
+      viewer,
+    );
+    expect(office.kept.list()[0]).toMatchObject({
+      screen: "page-a",
+      kind: "browser",
+      reach: "watch",
+    });
+    expect(() =>
+      office.app.said([{ screen: "window-x", card: null, visible: true }], viewer),
+    ).toThrow();
+    expect(() =>
+      office.app.said([{ screen: "page-z", card: null, visible: true, kind: "browser" }], page()),
+    ).toThrow();
+    viewer.go();
+    await Promise.resolve();
+    expect(office.screens()).toEqual([]);
   });
 });

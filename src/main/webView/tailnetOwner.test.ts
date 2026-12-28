@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import {
   keylessPeerFor,
+  machineNameOf,
+  machineNamer,
   OWNER_ANSWER_MS,
   OWNER_COMMAND_MS,
   ownedAsYou,
@@ -229,5 +231,38 @@ describe("finding the command under a launch agent", () => {
         else process.env[key] = value;
       }
     }
+  });
+});
+
+// Source: FORK-1806 part page-screens: a page's screen names the computer its tailnet address belongs to.
+describe("the machine name of a page's computer", () => {
+  it("reads Tailscale's computed name, else the first label of its DNS name, and none from an answer that names neither", () => {
+    expect(machineNameOf({ Node: { ComputedName: "MacBook", Name: "x.ts.net." } })).toBe("MacBook");
+    expect(machineNameOf(ownDevice)).toBe("laptop");
+    expect(machineNameOf({ Node: {} })).toBeUndefined();
+    expect(machineNameOf("nonsense")).toBeUndefined();
+  });
+
+  it("asks whois once a minute per address, never for loopback, and says none when the command fails", async () => {
+    const run = vi.fn<TailscaleRun>(async () => JSON.stringify(ownDevice));
+    let at = 0;
+    const name = machineNamer({ cli: () => "tailscale", run, now: () => at });
+    expect(await name("127.0.0.1")).toBeUndefined();
+    expect(run).not.toHaveBeenCalled();
+    expect(await name("100.64.0.9")).toBe("laptop");
+    expect(await name("100.64.0.9")).toBe("laptop");
+    expect(run).toHaveBeenCalledTimes(1);
+    at = OWNER_ANSWER_MS;
+    await name("100.64.0.9");
+    expect(run).toHaveBeenCalledTimes(2);
+
+    const failing = machineNamer({
+      cli: () => "tailscale",
+      run: async () => {
+        throw new Error("exited 1");
+      },
+    });
+    expect(await failing("100.64.0.10")).toBeUndefined();
+    expect(await machineNamer({ cli: () => null })("100.64.0.11")).toBeUndefined();
   });
 });

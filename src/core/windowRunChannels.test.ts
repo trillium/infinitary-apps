@@ -3,6 +3,7 @@ import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
+import type { PageRuns } from "./pageRuns";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 import { openHere, openWindowOn, resolveScreen, windowRunChannels } from "./windowRunChannels";
 
@@ -264,5 +265,85 @@ describe("opening an arrival on the captain's words", () => {
       why: "closed",
       message: WINDOW_RUN_WORDS.notReached("Mini"),
     });
+  });
+});
+
+// Source: FORK-1806 part page-screens: a run names a page or a window by its screen id; a page is
+// answered in the process that serves the web view, a window by id goes to its own window alone.
+describe("running a command on a screen by its id", () => {
+  const screens = new Map<
+    string,
+    { kind: "window" | "browser"; on: string; device: string | undefined }
+  >([
+    ["page-abc", { kind: "browser", on: "Studio", device: undefined }],
+    ["window-mini", { kind: "window", on: "Mini", device: "mini" }],
+    ["window-own", { kind: "window", on: "Studio", device: undefined }],
+  ]);
+  const known = (id: string) => screens.get(id);
+
+  function withPages(served: PageRuns | null) {
+    const asked: Asked[] = [];
+    const windows = {
+      ask: async (window: Asked["window"], channel: string, args: unknown[]) => {
+        asked.push({ window, channel, args });
+        return { result: { ran: true, message: "ran" } };
+      },
+    } as unknown as ViewWindows;
+    return {
+      asked,
+      ...windowRunChannels(windows, {
+        devices: () => devices,
+        ownName: () => "Studio",
+        known,
+        pages: () => served,
+      }),
+    };
+  }
+
+  it("answers a page's run where the web view is served, asking no window", async () => {
+    const seen: unknown[] = [];
+    const core = withPages(async (ask) => {
+      seen.push(ask);
+      return ask.kind === "list" ? { commands: [] } : { ran: true, message: "ran" };
+    });
+    expect(await core["inf:window:run"]("cards.go-to", false, "page-abc", "card-1")).toEqual({
+      ran: true,
+      message: "ran",
+    });
+    expect(seen).toEqual([
+      { kind: "run", command: "cards.go-to", screen: "page-abc", target: "card-1" },
+    ]);
+    expect(await core["inf:window:commands"]("page-abc")).toEqual({ commands: [] });
+    expect(core.asked).toEqual([]);
+  });
+
+  it("sends the browser to this computer's window when this process serves no web view, as before", async () => {
+    const core = withPages(null);
+    await core["inf:window:run"]("cards.next", false, "browser");
+    expect(core.asked[0]?.args).toEqual(["cards.next", false, "browser"]);
+  });
+
+  it("sends a window's run to that window's computer with its id, and its own computer's to this one", async () => {
+    const core = withPages(null);
+    await core["inf:window:run"]("cards.next", false, "window-mini");
+    await core["inf:window:run"]("cards.next", false, "window-own");
+    expect(core.asked).toMatchObject([
+      { window: { deviceId: "mini" }, args: ["cards.next", false, "window-mini"] },
+      { window: { deviceId: LOCAL_CLIENT }, args: ["cards.next", false, "window-own"] },
+    ]);
+  });
+
+  it("says an id no screen has, or a page's id used for a window, is the caller's mistake", async () => {
+    const core = withPages(null);
+    expect(await core["inf:window:run"]("cards.next", false, "page-gone")).toEqual({
+      ran: false,
+      why: "unknown",
+      message: WINDOW_RUN_WORDS.noScreen("page-gone"),
+    });
+    expect(await core["inf:window:commands"]("window-abc")).toEqual({
+      commands: [],
+      unknownScreen: WINDOW_RUN_WORDS.noScreen("window-abc"),
+    });
+    expect(core.asked).toEqual([]);
   });
 });

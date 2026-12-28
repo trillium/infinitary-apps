@@ -1,4 +1,5 @@
 import { controlWindow } from "./windowControls";
+import { windowPages } from "./windowPages";
 import { WindowRuns } from "./windowRuns";
 import { openMainWindows } from "./windows";
 
@@ -10,10 +11,10 @@ function askedWindow() {
 }
 
 type BrowserPage = ReturnType<NonNullable<ConstructorParameters<typeof WindowRuns>[0]["browser"]>>;
-let browserPage: () => BrowserPage = () => undefined;
+let browserPage: (page?: string) => BrowserPage = () => undefined;
 
 /** Names where an ask for the browser goes: the web view's page the person used last (`webView/start.ts`). */
-export function serveBrowserRuns(page: () => BrowserPage): void {
+export function serveBrowserRuns(page: (id?: string) => BrowserPage): void {
   browserPage = page;
 }
 
@@ -23,7 +24,8 @@ export function serveBrowserRuns(page: () => BrowserPage): void {
  */
 export const windowRuns = new WindowRuns({
   page: () => askedWindow()?.webContents,
-  browser: () => browserPage(),
+  browser: (page) => browserPage(page),
+  windowPage: (screen) => windowPages.get(screen),
   front: () => {
     const win = askedWindow();
     if (win) controlWindow(win, "front");

@@ -147,6 +147,8 @@ export async function screensAnswer<C extends { id: string }>(
         screen: one.screen,
         on: one.on,
         kind: one.kind,
+        ...(one.reach ? { reach: one.reach } : {}),
+        ...(one.record ? { record: one.record } : {}),
         visible: one.visible,
         since: new Date(one.since).toISOString(),
         card: card ? reach.cardRow(card) : one.card,

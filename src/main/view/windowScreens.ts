@@ -1,6 +1,8 @@
 import type { BrowserViewer } from "@core/browser/browserViews";
 import type { ScreenPicture } from "@shared/channels/ownWindow";
 import { parseInvokeRequest } from "@shared/ipc";
+import { pageReport, windowReport } from "@shared/screens";
+import { windowPages } from "../windowPages";
 
 // i18n-exempt: answered to a connected program, served to a model, never shown
 export const WINDOW_PICTURE_WORDS = {
@@ -28,13 +30,23 @@ export class WindowScreens {
     private readonly invoke: (channel: "inf:screens:shown", args: unknown[]) => Promise<unknown>,
   ) {}
 
-  /** A window's `inf:screens:shown`, sent on and kept as that window's. */
+  /**
+   * A window's or web view page's `inf:screens:shown`, sent on and kept as
+   * that viewer's. A page's id and fields are stamped from its connection
+   * and a window may claim none of them (`pageReport`, `windowReport`).
+   */
   said(rawArgs: unknown[], viewer: BrowserViewer): Promise<unknown> {
-    const [shown] = parseInvokeRequest("inf:screens:shown", rawArgs);
+    const [reported] = parseInvokeRequest("inf:screens:shown", rawArgs);
+    const shown = viewer.page ? pageReport(reported, viewer.page) : windowReport(reported);
     const mine = this.of(viewer);
-    if (shown.closed) mine.delete(shown.screen);
-    else mine.add(shown.screen);
-    return this.invoke("inf:screens:shown", rawArgs);
+    if (shown.closed) {
+      mine.delete(shown.screen);
+      windowPages.drop(shown.screen, viewer.runPage);
+    } else {
+      mine.add(shown.screen);
+      if (viewer.runPage) windowPages.set(shown.screen, viewer.runPage);
+    }
+    return this.invoke("inf:screens:shown", [shown]);
   }
 
   /**
@@ -72,6 +84,7 @@ export class WindowScreens {
     if (this.screens.get(viewer) !== screens) return;
     this.screens.delete(viewer);
     // Out of reach, the first mate there drops the connection's screens with it.
+    for (const screen of screens) windowPages.drop(screen, viewer.runPage);
     for (const screen of screens)
       void this.invoke("inf:screens:shown", [
         { screen, card: null, visible: false, closed: true },

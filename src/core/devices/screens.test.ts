@@ -1,4 +1,4 @@
-import type { ScreenShow } from "@shared/screens";
+import { PAGE_REPORT_WORDS, type ScreenShow, type ScreenShown } from "@shared/screens";
 import { describe, expect, it } from "vitest";
 import type { BrowserViewer } from "../browser/browserViews";
 import { Screens } from "./screens";
@@ -156,5 +156,86 @@ describe("the screens a program reads", () => {
       { card: "card-release", release: "morning" },
       { card: "card-deploy", screen: "window-a" },
     ]);
+  });
+});
+
+// Source: FORK-1806 part page-screens: a web view page is a screen of kind browser, named by the
+// computer its address belongs to, and only a page may use a page- id.
+describe("a web view page as a screen", () => {
+  const page = (screen: string, extra: Partial<ScreenShown> = {}): ScreenShown => ({
+    screen,
+    card: null,
+    visible: true,
+    ...extra,
+  });
+
+  it("lists a loopback page on the first mate's computer, with the reach its connection has and the task record in front", () => {
+    const { kept } = screens();
+    const viewer = { ...connection(), page: { reach: "watch" as const } };
+    kept.said(
+      viewer,
+      { kind: "captain" },
+      page("page-a", { kind: "browser", record: { task: "FORK-1873", tab: "timeline" } }),
+    );
+    expect(kept.list()).toEqual([
+      {
+        screen: "page-a",
+        on: "Office Mac mini",
+        kind: "browser",
+        reach: "watch",
+        record: { task: "FORK-1873", tab: "timeline" },
+        card: null,
+        visible: true,
+        since: 1_797_000_000_000,
+      },
+    ]);
+  });
+
+  it("names a paired device by the machine name its address gave, else that machine name", () => {
+    const { kept } = screens();
+    const viewer = { ...connection(), page: { reach: "full" as const, computer: "studio mac" } };
+    kept.said(viewer, { kind: "captain" }, page("page-a", { kind: "browser" }));
+    const stranger = { ...connection(), page: { reach: "full" as const, computer: "kitchen-pc" } };
+    kept.said(stranger, { kind: "captain" }, page("page-b", { kind: "browser" }));
+    expect(kept.list().map((one) => [one.screen, one.on])).toEqual([
+      ["page-a", "Studio Mac"],
+      ["page-b", "kitchen-pc"],
+    ]);
+  });
+
+  it("takes reach and computer from the connection, never from what the page sent", () => {
+    const { kept } = screens();
+    const viewer = { ...connection(), page: { reach: "watch" as const } };
+    kept.said(
+      viewer,
+      { kind: "captain" },
+      page("page-a", { kind: "browser", reach: "full", computer: "Studio Mac" }),
+    );
+    expect(kept.list()[0]).toMatchObject({ on: "Office Mac mini", reach: "watch" });
+  });
+
+  it("refuses a page that claims a window's id, and a window or phone that claims a page's", () => {
+    const { kept } = screens();
+    const asPage = { ...connection(), page: { reach: "full" as const } };
+    expect(() => kept.said(asPage, { kind: "captain" }, page("window-a"))).toThrow(
+      PAGE_REPORT_WORDS.notPageId,
+    );
+    const app = connection();
+    expect(() => kept.said(app, { kind: "captain" }, page("page-a"))).toThrow(
+      PAGE_REPORT_WORDS.windowClaim,
+    );
+    const phone = { ...connection(), phone: true };
+    expect(() =>
+      kept.said(phone, { kind: "captain", view: "dev-phone" }, page("page-a", { kind: "browser" })),
+    ).toThrow(PAGE_REPORT_WORDS.windowClaim);
+    expect(kept.list()).toEqual([]);
+  });
+
+  it("drops the page when its connection goes", () => {
+    const { kept } = screens();
+    const viewer = { ...connection(), page: { reach: "full" as const } };
+    kept.said(viewer, { kind: "captain" }, page("page-a", { kind: "browser" }));
+    viewer.drop();
+    expect(kept.list()).toEqual([]);
   });
 });

@@ -25,6 +25,7 @@ import {
   type LogPassAnswer,
 } from "@shared/logLinks";
 import { phoneCodeModules } from "@shared/phoneCode";
+import { isPageScreenId } from "@shared/screens";
 import {
   redactLogText,
   WEB_VIEW_KEY_HEADER,
@@ -202,6 +203,12 @@ export type WebViewOptions = {
    */
   keylessPeer?: (address: string) => Promise<boolean>;
   /**
+   * The computer a page's address belongs to, named for its screen (docs/screens.md, "Reading
+   * the screens"); undefined for loopback, which is the computer serving the page, and for an
+   * address nothing names. A reject is the same as undefined.
+   */
+  pageComputer?: (address: string) => Promise<string | undefined>;
+  /**
    * The crew and account use read `GET /usage.json` answers (docs/usage-now.md);
    * it throws while its Settings switch is off. Without it the route is not served.
    */
@@ -238,7 +245,7 @@ export type WebView = {
    * The page the person used last, for a window command asked for the browser
    * (`window run --on browser`); undefined while no page is connected.
    */
-  activePage(): { page: WebViewRunPage; reach: WebViewReach } | undefined;
+  activePage(screen?: string): { page: WebViewRunPage; reach: WebViewReach } | undefined;
   close(): Promise<void>;
 };
 
@@ -353,8 +360,19 @@ export function webViewReach(setting: string | undefined): WebViewReach {
 
 /** Whether a page of this reach may ask a core channel: a watching page reads alone. */
 export function reachAllows(reach: WebViewReach, channel: CoreInvokeChannel): boolean {
-  return reach === "full" || invokeContract[channel].effect === "read";
+  return (
+    reach === "full" ||
+    channel === WATCHING_PAGE_MAY_REPORT ||
+    invokeContract[channel].effect === "read"
+  );
 }
+
+/**
+ * The one change a page that only watches may send: which card or record it shows
+ * (`inf:screens:shown`), which changes nothing the person made and is how a program finds the
+ * page to point (docs/web-view.md, "What a page may ask").
+ */
+export const WATCHING_PAGE_MAY_REPORT = "inf:screens:shown" satisfies CoreInvokeChannel;
 
 /** Whether a setting asks for the web view at all. */
 export function webViewAsked(setting: string | undefined): setting is string {
@@ -451,7 +469,10 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
   // Set once the web view closes: no socket is welcomed after that.
   let stopping = false;
   // Each connected page's send, and when the person last used it (a key, a press or focus there): the newest is the one a browser run goes to.
-  const pages = new Map<WebSocket, { push: (c: PushChannel, p: unknown) => void; spoke: number }>();
+  const pages = new Map<
+    WebSocket,
+    { push: (c: PushChannel, p: unknown) => void; spoke: number; screen?: string }
+  >();
   /** The bytes of the pushes each page's socket has not yet taken. */
   const waiting = new WeakMap<WebSocket, number>();
   const kept: ClientLogLine[] = [];
@@ -907,6 +928,8 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     const viewer: BrowserViewer = {
       show: (frame) => client.push("inf:browser:frame", frame),
       onGone: (listener) => gone.push(listener),
+      // The connection says what the page may do and where it is, never the page (`pageReport`).
+      page: { reach, computer: undefined },
     };
     // i18n-exempt: a close reason on the wire, read by the page's code
     const hello = setTimeout(() => ws.close(4401, "No hello."), HELLO_MS);
@@ -1008,6 +1031,19 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
       log(`web view client [${from} page=${safePage}] ${level}: ${text}`);
     }
 
+    /** Names the computer this page is on, and the screen it claims, before its report is kept. */
+    async function namePage(args: unknown[]): Promise<void> {
+      const claimed = (args[0] as { screen?: unknown } | undefined)?.screen;
+      const page = pages.get(ws);
+      if (page && typeof claimed === "string" && isPageScreenId(claimed)) page.screen = claimed;
+      if (viewer.page && viewer.page.computer === undefined)
+        viewer.page.computer = peerIsLoopback(from)
+          ? undefined
+          : await Promise.resolve(options.pageComputer?.(plainAddress(from))).catch(
+              () => undefined,
+            );
+    }
+
     async function answer(id: number, channel: string, args: unknown[]): Promise<void> {
       try {
         const local = options.local[channel];
@@ -1017,6 +1053,7 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
           value = await local(args, client);
         } else if (reaches.has(channel)) {
           if (!reachAllows(reach, channel as CoreInvokeChannel)) throw new Error(WATCH_ONLY);
+          if (channel === WATCHING_PAGE_MAY_REPORT) await namePage(args);
           value = await options.dispatch(channel as CoreInvokeChannel, args, viewer);
         } else throw new Error(NOT_IN_A_BROWSER);
         send(ws, { kind: "answer", id, ok: true, value: value === undefined ? null : value });
@@ -1058,9 +1095,12 @@ export async function startWebView(options: WebViewOptions): Promise<WebView> {
     token,
     reach,
     clientLogs,
-    activePage() {
+    activePage(screen) {
       let newest: { push: (c: PushChannel, p: unknown) => void; spoke: number } | undefined;
-      for (const page of pages.values()) if (!newest || page.spoke >= newest.spoke) newest = page;
+      for (const page of pages.values()) {
+        if (screen !== undefined && page.screen !== screen) continue;
+        if (!newest || page.spoke >= newest.spoke) newest = page;
+      }
       const chosen = newest;
       if (!chosen) return undefined;
       return {

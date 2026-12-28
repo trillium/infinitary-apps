@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { request as httpRequest } from "node:http";
 import { networkInterfaces } from "node:os";
 import { join } from "node:path";
+import type { BrowserViewer } from "@core/browser/browserViews";
 import { readHostLog } from "@core/logLinks/hostLog";
 import { LogPasses } from "@core/logLinks/passes";
 import { LogLinkStore } from "@core/logLinks/store";
@@ -661,6 +662,54 @@ describe("watch unless the run asks for full reach", () => {
     ws.send(JSON.stringify({ kind: "invoke", id: 1, channel: "inf:converse", args: [] }));
     expect(await next(ws)).toMatchObject({ id: 1, ok: true });
     expect(dispatched.map(([channel]) => channel)).toEqual(["inf:converse"]);
+    ws.close();
+  });
+});
+
+// Source: FORK-1806 part page-screens: a page that only watches may send the one report that
+// names it as a screen, and its connection, never the page, says its reach and its computer.
+describe("a watching page as a screen", () => {
+  const report = (id: number, screen: string) =>
+    JSON.stringify({
+      kind: "invoke",
+      id,
+      channel: "inf:screens:shown",
+      args: [{ screen, card: null, visible: true, reach: "full", computer: "forged" }],
+    });
+
+  it("may send its screen report while every other change stays refused", async () => {
+    const { web, dispatched } = await serve({}, { reach: "watch" });
+    expect(reachAllows("watch", "inf:screens:shown")).toBe(true);
+    expect(reachAllows("watch", "inf:cards:draft")).toBe(false);
+    const ws = await welcomed(web);
+    ws.send(report(1, "page-abc"));
+    expect(await next(ws)).toMatchObject({ id: 1, ok: true });
+    ws.send(JSON.stringify({ kind: "invoke", id: 2, channel: "inf:converse", args: [] }));
+    expect(await next(ws)).toMatchObject({ id: 2, ok: false });
+    expect(dispatched.map(([channel]) => channel)).toEqual(["inf:screens:shown"]);
+    ws.close();
+  });
+
+  it("hands its viewer the reach the host serves and the computer the host names, and finds the page by the id it reported", async () => {
+    const viewers: BrowserViewer[] = [];
+    const { web } = await serve(
+      {},
+      {
+        reach: "watch",
+        pageComputer: async () => "Studio",
+        dispatch: async (_channel, _args, viewer) => {
+          viewers.push(viewer);
+          return { ok: true };
+        },
+      },
+    );
+    const ws = await welcomed(web);
+    ws.send(report(1, "page-abc"));
+    await next(ws);
+    // Loopback is the computer serving the page, which the first mate names itself.
+    expect(viewers[0]?.page).toEqual({ reach: "watch", computer: undefined });
+    expect(web.activePage("page-abc")?.reach).toBe("watch");
+    expect(web.activePage("page-other")).toBeUndefined();
     ws.close();
   });
 });

@@ -1,6 +1,12 @@
 import { HOME } from "@shared/deviceNames";
-import { type DeviceView, isPhone } from "@shared/devices";
-import type { ScreenShow, ScreenShown } from "@shared/screens";
+import { type DeviceView, deviceNamed, isPhone } from "@shared/devices";
+import {
+  isPageScreenId,
+  PAGE_REPORT_WORDS,
+  pageReport,
+  type ScreenShow,
+  type ScreenShown,
+} from "@shared/screens";
 import type { BrowserViewer } from "../browser/browserViews";
 
 /** Where a program's press was drawn (`Screens.press`). */
@@ -13,8 +19,12 @@ export type ScreenView = {
   on: string;
   /** Its own name, only while the person chose another (`on`): either word names it (`deviceNamed`). */
   ownName?: string;
-  /** A desktop window, or the phone and iPad app. */
-  kind: "window" | "phone";
+  /** A desktop window, the phone and iPad app, or a page of the web view in a browser. */
+  kind: "window" | "phone" | "browser";
+  /** What a web view page may do: `watch` takes navigate and view moves alone. Only a `browser` has one. */
+  reach?: "watch" | "full";
+  /** The task record a page shows instead of a card, and which of its tabs. */
+  record?: { task: string; tab: string };
   /** The open card it draws in front; null when it draws none. */
   card: string | null;
   /** Whether the screen itself is on view: a window in front and not hidden, a phone app in the foreground. */
@@ -82,10 +92,22 @@ export class Screens {
   said(
     viewer: BrowserViewer,
     actor: { kind: string; view?: string } | undefined,
-    shown: ScreenShown,
+    reported: ScreenShown,
   ) {
+    // A page's own connection says its reach and computer; a window's report that
+    // reached here over its app's connection was stamped by that app (`WindowScreens`).
+    const shown = viewer.page ? pageReport(reported, viewer.page) : this.accepted(viewer, reported);
     this.shown(viewer, actor?.kind === "captain" ? actor.view : undefined, shown);
     return { ok: true as const };
+  }
+
+  /** A report from a connection that is no page: a page's id and fields only with each other, and never from a phone. */
+  private accepted(viewer: BrowserViewer, shown: ScreenShown): ScreenShown {
+    if (shown.closed) return shown;
+    const page = isPageScreenId(shown.screen);
+    if (page !== (shown.kind === "browser") || (page && viewer.phone))
+      throw new Error(PAGE_REPORT_WORDS.windowClaim);
+    return shown;
   }
 
   /** A screen's word, from the connection or window `viewer` on `device` (undefined for this computer's own). */
@@ -111,6 +133,10 @@ export class Screens {
     if (
       before?.shown.card !== shown.card ||
       before.shown.visible !== shown.visible ||
+      before.shown.reach !== shown.reach ||
+      before.shown.computer !== shown.computer ||
+      before.shown.record?.task !== shown.record?.task ||
+      before.shown.record?.tab !== shown.record?.tab ||
       before.device !== device
     )
       this.changed();
@@ -125,13 +151,31 @@ export class Screens {
         entry.device === undefined ? undefined : devices.find((one) => one.id === entry.device);
       // A device removed since is no screen to name.
       if (entry.device !== undefined && !device) continue;
-      const on = device?.name ?? this.options.homeName?.() ?? HOME.the;
-      const ownName = device ? device.ownName : this.options.ownName;
+      const page = entry.shown.kind === "browser";
+      // A page is on the computer its address names: a paired device of that name, else the
+      // name Tailscale gave, else (a loopback page) the computer that serves it.
+      const named =
+        page && entry.shown.computer !== undefined
+          ? devices.find((one) => deviceNamed(one, entry.shown.computer as string))
+          : undefined;
+      const place = named ?? device;
+      const on =
+        place?.name ??
+        (page ? entry.shown.computer : undefined) ??
+        this.options.homeName?.() ??
+        HOME.the;
+      const ownName = place
+        ? place.ownName
+        : page && entry.shown.computer
+          ? undefined
+          : this.options.ownName;
       views.push({
         screen: entry.shown.screen,
         on,
         ...(ownName !== undefined && ownName !== on ? { ownName } : {}),
-        kind: device && isPhone(device) ? "phone" : "window",
+        kind: page ? "browser" : device && isPhone(device) ? "phone" : "window",
+        ...(page && entry.shown.reach ? { reach: entry.shown.reach } : {}),
+        ...(entry.shown.record ? { record: entry.shown.record } : {}),
         card: entry.shown.card,
         visible: entry.shown.visible,
         since: entry.at,

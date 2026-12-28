@@ -1,8 +1,8 @@
 import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
-import { SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
+import { PAGE_SCREENS, SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { followScreenShow, frontCardOf, startScreenReport } from "./screenReport";
+import { followScreenShow, frontCardOf, frontRecordOf, startScreenReport } from "./screenReport";
 import { useShellStore } from "./store";
 import { card, resetShell, settle } from "./storeTestKit";
 
@@ -103,10 +103,21 @@ describe("a window's report of its front card", () => {
   });
 
   /** This window over a first mate whose computer lists `changes`, its screen kept as `window-kept`. */
-  function windowOver(changes: string[]) {
+  function windowOver(changes: string[], asPage = false) {
+    if (asPage) {
+      vi.stubGlobal("HTMLElement", class {});
+      vi.stubGlobal("document", {
+        documentElement: { hasAttribute: () => true },
+        visibilityState: "visible",
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        activeElement: null,
+      });
+    }
     const reported: ScreenShown[] = [];
     let hear: (show: ScreenShow) => void = () => {};
     const kept = new Map([["infinitary.screenId", "window-kept"]]);
+    if (asPage) kept.set("infinitary.pageScreenId", "page-kept");
     vi.stubGlobal("sessionStorage", {
       getItem: (key: string) => kept.get(key) ?? null,
       setItem: (key: string, value: string) => kept.set(key, value),
@@ -173,5 +184,42 @@ describe("a window's report of its front card", () => {
     state().focusCard("card-deploy");
     await settle();
     expect(reported).toEqual([]);
+  });
+
+  it("reports under its own page- id as a browser with the record in front, once the first mate lists page-screens", async () => {
+    const { reported } = windowOver([SCREENS, PAGE_SCREENS], true);
+    await settle();
+    expect(reported).toEqual([
+      { screen: "page-kept", card: "card-release", visible: true, kind: "browser" },
+    ]);
+    state().openRecord("task-1");
+    expect(reported.at(-1)).toEqual({
+      screen: "page-kept",
+      card: null,
+      visible: true,
+      kind: "browser",
+      record: { task: "task-1", tab: "info" },
+    });
+  });
+
+  it("tells a first mate that lists screens but not page-screens nothing", async () => {
+    const { reported } = windowOver([SCREENS], true);
+    await settle();
+    expect(reported).toEqual([]);
+  });
+});
+
+// Source: FORK-1806 part page-screens: a web view page is a screen of its own, `page-<id>`, that
+// reports the task record in front with its tab, only to a first mate that lists `page-screens`.
+describe("a web view page's screen", () => {
+  it("names the task record in front and its tab, and none for a card or Settings", () => {
+    state().applyCards([RELEASE]);
+    expect(frontRecordOf(state())).toBeNull();
+    state().openRecord("task-1");
+    expect(frontRecordOf(state())).toEqual({ task: "task-1", tab: "info" });
+    expect(frontCardOf(state())).toBeNull();
+    state().closeTaskRecord("task-1");
+    state().setView("settings");
+    expect(frontRecordOf(state())).toBeNull();
   });
 });

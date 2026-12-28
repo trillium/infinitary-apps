@@ -104,6 +104,7 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
 - **What a page may ask.**
   A page watches unless its reach is full, which is the default where the web view is on by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
   Reach `full`, from `INFINITARY_WEB_VIEW_REACH=full` or the saved Page reach, lifts that, so the page acts as the captain.
+  A watching page may send one change, its screen report (`inf:screens:shown`, `WATCHING_PAGE_MAY_REPORT`), which only says what it shows ("docs/screens.md", "A web view page").
   A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
@@ -246,7 +247,8 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
 
 ## Commands
 
-A command run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") goes to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
+A command run for one page by its id (`--on page-<id>`, from `screens`; `docs/screens.md`, "A web view page") goes to that page alone, and one run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
+The core hands the run to the process that serves the web view (`servePageRuns`, `src/core/pageRuns.ts`), so it works on a home whose first mate runs in the background beside its window.
 With no page connected the answer is `Infinitary is not open on a browser.` at once.
 A page that only watches takes the commands that navigate or view and a panel's, which only move what it already shows, and says `window run` cannot press or change from it for any other; a page with full reach runs them as the window does.
 

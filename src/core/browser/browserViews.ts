@@ -30,6 +30,17 @@ export type BrowserViewer = {
    * connection or a page in a browser.
    */
   picture?(): Promise<ScreenPicture>;
+  /**
+   * Set on a web view page's viewer: what its connection says of it, which
+   * the page cannot (docs/screens.md, "Reading the screens"). `computer` is
+   * filled in once the host has named the page's address.
+   */
+  page?: { reach: "watch" | "full"; computer?: string | undefined };
+  /**
+   * Where a window command asked of this window's own screen goes
+   * (docs/screens.md, "A run on a screen"); only a desktop window's own viewer has one.
+   */
+  runPage?: { isDestroyed(): boolean; send(channel: string, payload: unknown): void };
 };
 
 /** The browsers a viewer watches: this computer's and those of tasks on other computers. */

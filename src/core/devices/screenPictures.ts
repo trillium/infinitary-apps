@@ -21,6 +21,8 @@ export const SCREEN_PICTURE_WORDS = {
   notUp: (screen: string) => `No screen ${screen}; screens lists the screens up now`,
   phone: (on: string) =>
     `The Infinitary app on ${on} does not take pictures of its screen yet; only a desktop window does`,
+  page: (screen: string) =>
+    `Screen ${screen} is a page in a browser, which Infinitary cannot take a picture of yet`,
   older: (on: string) =>
     `Infinitary's window on ${on} runs a build from before screen pictures, so it cannot take one; update Infinitary there, then ask again`,
   noAnswer: (on: string) =>
@@ -49,6 +51,7 @@ export function screenPictures(
     const reach = screens.reach(screen);
     if (!reach) throw new Error(SCREEN_PICTURE_WORDS.notUp(screen));
     const { view } = reach;
+    if (view.kind === "browser") throw new Error(SCREEN_PICTURE_WORDS.page(screen));
     if (reach.viewer.picture) return { picture: await reach.viewer.picture(), view };
     const device = { deviceId: reach.device ?? LOCAL_CLIENT, name: view.on };
     try {

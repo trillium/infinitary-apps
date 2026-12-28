@@ -4,6 +4,7 @@ import { asAWebPage } from "@core/askedFromAView";
 import { runLogFile } from "@core/helper/runAgent";
 import { readConversation } from "@core/logLinks/conversation";
 import { readHostLog } from "@core/logLinks/hostLog";
+import { servePageRuns } from "@core/pageRuns";
 import { runLabelOf } from "@shared/codeNames";
 import { settingFrom } from "@shared/envSettings";
 import { WEB_VIEW_DEFAULT_PORT } from "@shared/webView";
@@ -18,7 +19,7 @@ import { ownRunFlavor } from "../workContext";
 import { besideWebViewControl } from "./beside";
 import { createWebViewControl, type WebViewControl, type WebViewSwitch } from "./control";
 import { TailnetName } from "./tailnetName";
-import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
+import { keylessPeerFor, machineNamer, ownerCheck } from "./tailnetOwner";
 import {
   startWebView,
   type WebView,
@@ -117,6 +118,7 @@ async function begin(
     linkKeyFile: join(options.dataDir, "web-view", "key"),
     // A page with no key is let in only from the captain's own untagged tailnet devices, while the Settings switch is on.
     keylessPeer: keylessPeerFor(keyless, ownerCheck()),
+    pageComputer: machineNamer(),
     usage: async () => {
       const core = shell.core();
       if (!core) throw new Error("Infinitary is starting.");
@@ -125,7 +127,10 @@ async function begin(
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });
-  serveBrowserRuns(() => web.activePage());
+  serveBrowserRuns((screen) => web.activePage(screen));
+  // The first mate's core answers a run for a page here, in the process that serves the page
+  // (docs/screens.md, "A run on a screen"), never by asking a window that may sit in another.
+  servePageRuns((ask) => windowRuns.ask(ask));
   return web;
 }
 

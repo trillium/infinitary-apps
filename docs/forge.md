@@ -3359,7 +3359,17 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
 - **A local-only change** (#483), once a merge card offered it (`readsLocal`), has nothing where a project lives to read: on the same ticks as a branch-only change, the watch reads the commit its working copy has checked out (`recordLocalTip`) and records it with the time of the reading as `TaskDelivery.localTip`, writing nothing when that commit is unchanged.
   A failed read holds nothing; what the reading holds back or takes off a merge card is in `docs/card-threads.md`, "A reworked merge card", and `docs/delivery-rigor.md`, "A card behind its change".
 - **Never stuck on one read** (INF-7527 part B): a read of a task that has not settled after five minutes (`REQUEST_QUIET_MS`) is let go and counts as a failed read, so a later pass reads the task again; its GitHub fetches that join the request signal are aborted then, and its late end clears no newer read's mark.
-- **A conflict** (#544, #1757): a reading of finished checks also reads the pull request, and so does one where no check started, on the watch's slow reads and after a crew turn (the same pacing as a draft's read, never every fast tick); when the host reads it as conflicting with its base at the watched version, the watch ends at once with a `conflict` wake naming the checks read, that GitHub starts no `pull_request` workflow while it conflicts, and that the crewmate brings the branch up to date and pushes, rather than waiting out the two-hour bound or reporting the checks finished.
+- **A conflict** (#544,
+  #1757):
+  a reading of finished checks also reads the pull request,
+  and so does one where no check started,
+  on the watch's slow reads and after a crew turn (the same pacing as a draft's read,
+  never every fast tick);
+  when the host reads it as conflicting with its base at the watched version,
+  the watch ends at once with a `conflict` wake naming the checks read,
+  that GitHub starts no `pull_request` workflow while it conflicts,
+  and that the crewmate brings the branch up to date and pushes,
+  rather than waiting out the two-hour bound or reporting the checks finished.
   At a version a kept approval covers, that wake carries the approval's line, as any wake that is not a pass does.
 - **Bound to the head**: a new head where the project lives re-arms the watch for it, and only the head it last saw is woken about.
   A reading the crewmate takes itself that finds the checks finished ends the watch (it already knows); the merge card gate's does not, so the crewmate still hears.
@@ -3368,10 +3378,37 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
   A read that first sees a failure and also sees the checks finished sends only the end wake.
   At a version the captain's standing approval covers, a finish with every check passed sends no wake and runs the approval instead, and any other wake carries the approval's line (INF-4018, `docs/delivery-rigor.md` "No second card for an approved version").
   A `gone` wake after the pull request read merged outside the app carries no approval line, since nothing is left for the approval to merge or repair (INF-4161).
-  The end wake carries the finished check states without a passing verdict; `timed-out`, still running after `CHECK_WATCH_BOUND_MS` (two hours, not counting time held in its CI's queue) or 24 hours after it began, waiting in its CI's queue with nothing else running (`notStarted`, with `queuedMs`), or with no check started in that time (`noneStarted`), when it names the absence declaration instead; `gone` (no open change for the branch); `unreadable` (a sign-in, permission or other refusal; a transient failure reads again inside the bound).
-  A pushed branch with no pull request ends as `gone` only when the host says on two reads, with no found branch between them, that the branch does not exist (`ForgeBranchMissing`, which every host's `branchHead` throws for that answer alone); any other failed read of the branch, a refusal included, reads again inside the bound, and only a refused sign-in ends the watch at once (INF-17480).
+  The end wake carries the finished check states without a passing verdict;
+  `timed-out`,
+  still running after `CHECK_WATCH_BOUND_MS` (two hours,
+  not counting time held in its CI's queue) or 24 hours after it began,
+  waiting in its CI's queue with nothing else running (`notStarted`,
+  with `queuedMs`),
+  or with no check started in that time (`noneStarted`),
+  when it names the absence declaration instead;
+  `gone` (no open change for the branch);
+  `unreadable` (a sign-in,
+  permission or other refusal;
+  a transient failure reads again inside the bound).
+  A pushed branch with no pull request ends as `gone` only when the host says on two reads,
+  with no found branch between them,
+  that the branch does not exist (`ForgeBranchMissing`,
+  which every host's `branchHead` throws for that answer alone);
+  any other failed read of the branch,
+  a refusal included,
+  reads again inside the bound,
+  and only a refused sign-in ends the watch at once (INF-17480).
   Its `gone` and `unreadable` wakes name the pushed branch, never a pull request.
-  A refusal for GitHub's rate limit, a spent hourly allowance or its secondary limit, is not a refusal of the read: the watch keeps standing, wakes nobody, and reads again at the time GitHub named, or a minute on when it named none (`ForgeAllowanceSpent.resetAt`, INF-2149, INF-16087); the quiet refresh and the merge read wait the same.
+  A refusal for GitHub's rate limit,
+  a spent hourly allowance or its secondary limit,
+  is not a refusal of the read:
+  the watch keeps standing,
+  wakes nobody,
+  and reads again at the time GitHub named,
+  or a minute on when it named none (`ForgeAllowanceSpent.resetAt`,
+  INF-2149,
+  INF-16087);
+  the quiet refresh and the merge read wait the same.
   Each wake is named by the watch and the event (`check-watch:<head>:<since>:failure` or `:end`), and the inbox records the name with the row it queues (`InboxStore.enqueueSteerOnce`), so a restart between the wake and the clear never sends it again.
   A wake recorded before the early wake existed, named `check-watch:<head>:<since>`, still counts as the end wake.
   The watch relays failure states without deciding readiness; the fact reader retains any explicit allowed-to-fail metadata.
@@ -3381,7 +3418,7 @@ The design follows the firstmate repo's PR poll: a watcher that is not a model, 
 
 ## Comments on a pull request
 
-While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn (`src/core/orchestrator/pullComments.ts`).
+While an enabled runbook asks for the `pull-request-comments` wake (`docs/runbooks.md`, "Built-ins"; Pull request comments starts off), the host reads new comments on a followed pull request and wakes its crewmate, with plain forge calls and no model turn of the crewmate's own; the only model call is the one question the bot comment screen asks per bot comment (`src/core/orchestrator/pullComments.ts`).
 
 - **Which pull requests**: each live task's current change, when its crewmate's conversation was served guidance that asks for the wake, read on the quiet refresh (`CheckWatcher`'s `readComments`, after the merge read): its own pull request, or one it was pointed at with `check_change` `pull` (`currentChange`).
   The host records which wakes that guidance asks for when the conversation opens, and when a policy notice adds guidance (`servedWakes`, `Runbooks.crew`), so a crewmate whose conversation opened while the runbook was off is never woken about guidance it does not hold.
@@ -3394,10 +3431,14 @@ While an enabled runbook asks for the `pull-request-comments` wake (`docs/runboo
   The forge is handed `seen` too, so a comment already read asks for no account or permission again, and a reading with nothing new costs the comment list alone.
   The first reading of a pull request reads every comment already on it.
   For a crewmate told of the wake, a pull request's last-changed time alone no longer sends the contribution-updated wake; a state change still does, and an untold crewmate still hears every activity.
+- **Bot comments**: while the `bot-comments` decision use is on (`docs/decision-models.md`, "The uses"), each new comment by a bot is asked about before the wake, one question each, and a comment answered `nothing`, such as a skipped-review notice, is left out of the wake and still counted in the cursor's `seen`, so it never wakes later.
+  `work`, `unclear`, a failed call, a use that is off and a comment whose words the forge reader did not give all wake the crewmate as before; a person's comment always wakes, and a quiet bot comment beside it is left out of that wake.
+  Check news is its own wake and still arrives.
+  Only a bot's words are carried from the reader to the screen (`words`, `readPullComments`), never into the wake's facts, and only GitHub's reader gives them.
 - **Whose comments**: the crewmate's own replies are left out by id, since they share the captain's sign-in: the gateway keeps the id of each comment, line comment or review a crewmate's `github_write` sent, on whichever project it went to (`sentComments`), and a line comment inside such a review is left out by its review.
   The kept ids are read after GitHub answers the reading, so a reply sent during it is the crewmate's own too.
   The app's story comment and its comments that carry a batch's stories, by the story marker in them, and a review with no words are left out too.
-  Every other comment wakes, the captain's own included.
+  Every other comment wakes, the captain's own included, except a bot's comment the screen answered needs nothing ("Bot comments").
 - **The wake** names each new comment's id, kind, author, the author's relation and its file and line, never its words, which the crewmate reads itself with `github_read` as outside data.
   The relation comes from GitHub's facts: `bot` for a bot account, `you` for the signed-in person, `can-write` for an owner, or for a member or collaborator whose permission on the project GitHub names as admin or write, which folds every role, a custom one included (`GET /collaborators/{login}/permission`, once per author per reading), `cannot-write` for anyone else.
   When GitHub refuses that lookup, a member or collaborator counts as `can-write`.
@@ -3406,7 +3447,7 @@ While an enabled runbook asks for the `pull-request-comments` wake (`docs/runboo
   One wake per reading, named by the comments it carries (`pull-comments:<number>:<digest>`), so a restart between the wake and the saved reading never sends it again (`InboxStore.enqueueSteerOnce`).
 - **A batch's comments** go to the changes they are about: a line comment to each change whose commit changes its file (`Forge.commitFiles`), any other comment, or one whose file no commit changed, to every change; the wake names the change's commit and how many changes the batch carries.
   The batch's cursor is kept on each of its changes' tasks.
-- Every judgment about a comment - fix it, ask the captain, answer or let it be - is the runbook's crew section, never the host's.
+- Every judgment about what to do with a comment - fix it, ask the captain, answer or let it be - is the runbook's crew section, never the host's; the host's only judgment is the bot comment screen's, whether a bot's comment plainly needs nothing, which a decision model answers.
 
 ## A main failure's wake
 
@@ -3435,7 +3476,11 @@ The crew summary says the checks as one state with that time beside the pull req
 A reading of an earlier version of the change says `not read for this version` there, as the task record does, never that version's result (`currentCheckState`, INF-2538).
 Checks that have not started, not read yet or merged outside the app show no time.
 The first mate's own facts keep the reading's age (`ciFact.ts`), because it judges a reading's freshness by it; Activity and the Now line keep each reading's own time.
-Those facts, in `crew_status` and at the end of a crewmate's report wake, word the reading in English whatever the captain's language, while the task record, the crew summary and the merge card word it in the person's.
+Those facts,
+in `crew_status` and at the end of a crewmate's report wake,
+word the reading in English whatever the captain's language,
+while the task record,
+the crew summary and the merge card word it in the person's.
 
 A task with no change yet shows the run it started by hand instead, when the app watches one (INF-594, "The run watch" below).
 The run reader keeps the host's times (`WorkflowRun.startedAt`, `finishedAt`): a GitHub run's `run_started_at`, the latest attempt's start, and once completed its `updated_at`, because a run has no `completed_at`; a GitLab pipeline's `started_at` and `finished_at`.
@@ -3456,7 +3501,11 @@ A crewmate's short `read_workflow({ runId })` of a run still going saves a watch
 The short read says the app is watching and tells the crewmate to end its turn, never sleep or loop on reads.
 The run and its latest jobs are read on the supervisor's shared 60-second tick, through the project's forge and app-owned sign-in, with no model turn and outside the gateway's 200-call budget.
 Each task watches up to five runs, each for three hours from its first read; another read preserves that start, and an over-cap read explicitly says no wake will come for that run.
-A read that finds the run queued while another run of the project runs leaves that time out of the three hours, as the check watch does ("The check watch", "Waiting in its CI's queue"), and the run watch too ends 24 hours after its first read; its timed-out wake names the wait apart from the run.
+A read that finds the run queued while another run of the project runs leaves that time out of the three hours,
+as the check watch does ("The check watch",
+"Waiting in its CI's queue"),
+and the run watch too ends 24 hours after its first read;
+its timed-out wake names the wait apart from the run.
 A latest-attempt reading follows a GitHub rerun without starting another three-hour bound or adding wakes.
 GitLab has no attempt counter: its pipeline stays the same number, and its jobs list omits retried jobs.
 
@@ -3465,9 +3514,19 @@ Each names the run and attempt, and failures name job numbers, names and the fai
 If the first failure reading also sees the run ended, only the end wake goes.
 GitLab jobs marked `allow_failure` do not send an early wake; GitHub exposes no such flag in its jobs API, and a continue-on-error job reported successful is not a failure.
 The watch never guesses allowed failure from a job's name.
-The end names passed, failed or cancelled; a run still going at three hours (not counting time held in its CI's queue) or 24 hours after its first read, a gone run or an unreadable run sends an end wake too.
+The end names passed,
+failed or cancelled;
+a run still going at three hours (not counting time held in its CI's queue) or 24 hours after its first read,
+a gone run or an unreadable run sends an end wake too.
 A typed transient host failure reads again within the bound; a sign-in or other permission refusal ends the watch immediately.
-A refusal for the host's rate limit, a spent hourly allowance or GitHub's secondary limit, is a wait within the bound, never an unreadable run: the next read goes no sooner than the time the host named and than a wait that starts at a minute and doubles each time the read is refused again, up to an hour (`hostWaitAfter`, INF-16087), as GitHub's rate-limit page asks.
+A refusal for the host's rate limit,
+a spent hourly allowance or GitHub's secondary limit,
+is a wait within the bound,
+never an unreadable run:
+the next read goes no sooner than the time the host named and than a wait that starts at a minute and doubles each time the read is refused again,
+up to an hour (`hostWaitAfter`,
+INF-16087),
+as GitHub's rate-limit page asks.
 Each watch keeps its own doubling while the app runs, and a read that answers ends it; a restart starts again at a minute, and the saved next read still keeps the time the host named.
 An incomplete jobs list is named on a failure wake rather than claiming every failed job was seen.
 A run of the open batch's branch, read by a task that is not one of the batch's changes, carries the batch on its failure and end wakes (`runBatchFacts`, `src/core/orchestrator/ownBatches.ts`; INF-4574).
@@ -3488,7 +3547,11 @@ The run watch never writes pull request check readings, diagnoses, repair counts
 `check_change` remains the pull request fact reader and declaration seam; `github_read`, job log reads and downloads keep their existing contracts.
 An accepted own-project `github_write` dispatch with `workflow_run_id` arms the run watch immediately and says so.
 The crewmate sends `"return_run_details": true` itself; the app never adds it, because older GitHub Enterprise servers may refuse it.
-A GitHub dispatch that does not send `"return_run_details": true` gets no run number back, so the app lists that workflow's dispatched runs before sending it and again after, up to three times while GitHub queues the run (one budgeted call each, `SentWrites.dispatchBaseline` in `src/core/orchestrator/sentWrites.ts`, INF-1428).
+A GitHub dispatch that does not send `"return_run_details": true` gets no run number back,
+so the app lists that workflow's dispatched runs before sending it and again after,
+up to three times while GitHub queues the run (one budgeted call each,
+`SentWrites.dispatchBaseline` in `src/core/orchestrator/sentWrites.ts`,
+INF-1428).
 The one new dispatched run on the dispatch's ref is its run, and the answer names it beside the watch's own words.
 Two new runs are someone else's race and the app never guesses between them; then, as when the listing cannot be read, the answer says to find the run through `github_read` and take the short `read_workflow` read.
 Never repeat an accepted write to obtain its number.

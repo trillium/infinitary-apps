@@ -86,7 +86,12 @@ function fixture() {
     } as ForgePull,
     comments: [] as ForgePullComment[],
     files: {} as Record<string, string[]>,
+    quiet: undefined as ((ids: number[]) => number[]) | undefined,
   };
+  const screened = vi.fn(async (comments: { id: number }[]) => {
+    const ids = comments.map((comment) => comment.id);
+    return new Set(state.quiet ? state.quiet(ids) : []);
+  });
   const pulls = vi.fn(async () => state.pull);
   const reads = vi.fn(async (_number: number, _since?: string) => state.comments);
   const forge = {
@@ -113,11 +118,138 @@ function fixture() {
       forgeFor: () => forge,
       steer,
       commentsWatched: () => state.on,
+      ...(state.quiet ? { screenBotComments: screened } : {}),
     });
   const wakes = (taskId = "invite") =>
     inbox.allFor(taskId).flatMap((row) => (row.facts?.kind === "pull-comments" ? [row.facts] : []));
-  return { db, tasks, state, pulls, reads, delivery, wakes, forge };
+  return { db, tasks, state, pulls, reads, delivery, wakes, forge, screened };
 }
+
+// Intent: FORK-996's bot comment screen - a bot comment the decision model
+// answered needs nothing is left out of the comment wake and still counted
+// as read; every other answer, and a person's comment, wakes as before.
+describe("the bot comment screen on a pull request's comments", () => {
+  const SKIP_NOTICE: ForgePullComment = {
+    id: 2201,
+    kind: "comment",
+    author: "coderabbitai[bot]",
+    relation: "bot",
+    words: "Review skipped: fewer than 10 stars.",
+  };
+  const FINDING: ForgePullComment = {
+    id: 2202,
+    kind: "line",
+    author: "coderabbitai[bot]",
+    relation: "bot",
+    path: "src/invite.ts",
+    line: 7,
+    words: "Potential issue: expires is read before it is set.",
+  };
+
+  it("wakes nobody for a bot comment answered nothing, and never about it later", async () => {
+    const h = fixture();
+    h.state.quiet = (ids) => ids;
+    h.state.comments = [SKIP_NOTICE];
+    await h.delivery().comments.readTask("invite");
+    expect(h.screened).toHaveBeenCalledWith([
+      {
+        id: 2201,
+        bot: "coderabbitai[bot]",
+        kind: "comment",
+        body: "Review skipped: fewer than 10 stars.",
+      },
+    ]);
+    expect(h.wakes()).toEqual([]);
+    h.state.comments = [SKIP_NOTICE, FINDING];
+    h.state.pull = { ...h.state.pull, updatedAt: "2026-11-15T17:05:00Z" };
+    h.state.quiet = () => [];
+    await h.delivery().comments.readTask("invite");
+    expect(h.wakes().map((wake) => wake.comments.map((comment) => comment.id))).toEqual([[2202]]);
+  });
+
+  it("keeps a person's comment and a bot's finding, and never puts a bot's words in the wake", async () => {
+    const h = fixture();
+    h.state.quiet = (ids) => ids.filter((id) => id === 2201);
+    h.state.comments = [SKIP_NOTICE, FINDING, TEAMMATE];
+    await h.delivery().comments.readTask("invite");
+    expect(h.screened.mock.calls[0]?.[0].map((comment) => comment.id)).toEqual([2201, 2202]);
+    const [wake] = h.wakes();
+    expect(wake?.comments.map((comment) => comment.id)).toEqual([2202, 2101]);
+    expect(JSON.stringify(wake)).not.toContain("Potential issue");
+  });
+
+  it("wakes for a bot comment whose words could not be read or when the screen fails", async () => {
+    const h = fixture();
+    h.state.quiet = (ids) => ids;
+    const { words: _words, ...unread } = SKIP_NOTICE;
+    h.state.comments = [unread];
+    await h.delivery().comments.readTask("invite");
+    expect(h.screened).not.toHaveBeenCalled();
+    expect(h.wakes()).toHaveLength(1);
+    const failing = fixture();
+    failing.state.quiet = () => {
+      throw new Error("model down");
+    };
+    failing.state.comments = [SKIP_NOTICE];
+    await failing.delivery().comments.readTask("invite");
+    expect(failing.wakes()).toHaveLength(1);
+  });
+
+  it("counts a quiet bot comment as read beside a person's", async () => {
+    const h = fixture();
+    h.state.quiet = (ids) => ids.filter((id) => id === 2201);
+    h.state.comments = [SKIP_NOTICE, TEAMMATE];
+    await h.delivery().comments.readTask("invite");
+    expect(h.wakes().flatMap((wake) => wake.comments.map((comment) => comment.id))).toEqual([2101]);
+    expect(h.tasks.get("invite")?.delivery?.commentCursor?.seen).toContain(2201);
+  });
+
+  it("leaves a quiet bot comment out of every member's wake on a batch's pull request", async () => {
+    const h = fixture();
+    for (const id of ["first", "second"]) {
+      seedTask(h.tasks, {
+        id,
+        title: `Change ${id}`,
+        status: "idle",
+        repoId: "project",
+        branch: `inf/${id}`,
+      });
+      seedDelivery(h.tasks, id, { servedWakes: [PULL_REQUEST_COMMENTS_WAKE] });
+    }
+    h.state.quiet = (ids) => ids.filter((id) => id === 2201);
+    h.state.pull = { ...h.state.pull, number: 41 };
+    h.state.comments = [SKIP_NOTICE, PASSERBY];
+    const member = (taskId: string, commit: string) => ({
+      taskId,
+      branch: `inf/${taskId}`,
+      head: commit,
+      title: taskId,
+      body: "",
+      at: 1,
+      commit,
+    });
+    const open = {
+      branch: "infinitary-batch/cd34",
+      head: "c2",
+      base: "b0",
+      number: 41,
+      members: [member("first", "c1"), member("second", "c2")],
+      since: 1,
+    };
+    await h.delivery().comments.readBatch({
+      repo: { id: "project" } as never,
+      open,
+      pull: h.state.pull,
+      forge: h.forge,
+    });
+    for (const id of ["first", "second"]) {
+      expect(h.wakes(id).flatMap((wake) => wake.comments.map((comment) => comment.id))).toEqual([
+        2102,
+      ]);
+      expect(h.tasks.get(id)?.delivery?.commentCursor?.seen).toContain(2201);
+    }
+  });
+});
 
 describe("comments on a pull request", () => {
   it("wakes the crewmate once for a round of others' comments, naming who and where without their words", async () => {

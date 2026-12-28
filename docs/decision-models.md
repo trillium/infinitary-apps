@@ -335,8 +335,19 @@ The listed uses are:
   It is on by default for the same reason as the computer question.
 - `event-screen`, Screen automation events: a new event of an automation that says what it waits for is asked `match`, `unrelated` or `unclear`, and only `unrelated` keeps it from the first mate (`docs/automation.md`, "The event screen").
   Its disclosure names what leaves: each event's summary, such as an email's sender and subject, which anyone who can email the person writes.
-- `card-reader`, Reader check on cards: three readings of a crewmate's card once it is up (short sentences, an opening that says what the card is about and where it stands, and the next step), told to its author as facts (`docs/card-authoring.md`, "The reader check").
-  It needs the person's OK because it asks three questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
+- `bot-comments`, Screen bot comments: before a pull request comment wake, each new comment a bot wrote is asked `work`, `nothing` or `unclear` from the bot's name, the comment's kind, its file and line and its words with HTML comments and images taken out, kept to 10,000 characters with both ends (`src/core/decisions/botCommentScreen.ts`), and only `nothing` keeps it out of the wake (`docs/forge.md`, "Comments on a pull request").
+  The fork ships it on, as it does every feature it adds, and a failed or doubtful answer changes nothing, because only `nothing` leaves a comment out.
+- `stale-cards`,
+  Cards that no longer apply:
+  when a typed fact behind an open crewmate or first mate card moves,
+  one question asks `current`,
+  `overtaken` or `unclear` from the card's title,
+  buttons,
+  clipped words and the facts with their times,
+  and an answered `overtaken` ends the card in place while the abstention marks it (`docs/stale-cards.md`).
+  The fork ships it on, as it does every feature it adds.
+- `card-reader`, Reader check on cards: two readings of a crewmate's card once it is up, told to its author as facts (`docs/card-authoring.md`, "The reader check").
+  It needs the person's OK because it asks four questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").
   It is asked once per spent allowance and only for an account whose switch the person turned on, and its facts are allowance numbers, so it is on by default like the reviewer question.
 - `tags`, Tag tasks automatically: each new task in a project with tags is asked, one request per task, which of the project's tags fit it, reading its project, title, goal, the person's words and its parent's title, and Check existing tasks asks older tasks the same way (`docs/task-tags.md`, "Automatic tagging").

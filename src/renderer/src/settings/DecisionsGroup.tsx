@@ -1023,6 +1023,17 @@ const USE_WORDS: Record<
       m.settingsDecisionUseEventScreenCost(),
     ],
   },
+  "bot-comments": {
+    name: m.settingsDecisionUseBotCommentsName,
+    // The catalog has no short sentence for the fork's use, so its row says the whole one.
+    does: m.settingsDecisionUseBotCommentsReads,
+    reads: m.settingsDecisionUseBotCommentsReads,
+  },
+  "stale-cards": {
+    name: m.settingsDecisionUseStaleCardsName,
+    does: m.settingsDecisionUseStaleCardsReads,
+    reads: m.settingsDecisionUseStaleCardsReads,
+  },
   "card-reader": {
     name: m.settingsDecisionUseCardReaderName,
     does: m.settingsDecisionUseCardReaderDoes,

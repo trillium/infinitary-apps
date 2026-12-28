@@ -45,6 +45,7 @@ export const DECISION_USE_IDS = [
   "awake",
   "reviewer",
   "event-screen",
+  "bot-comments",
   "card-reader",
   "saved-reset",
   "tags",
@@ -129,6 +130,16 @@ export const DECISION_USES: readonly DecisionUse[] = [
     },
   },
   {
+    id: "bot-comments",
+    name: englishOf(said("settingsDecisionUseBotCommentsName")),
+    reads: englishOf(said("settingsDecisionUseBotCommentsReads")),
+    // The fork ships it on, as its direction for fork features asks. Only an
+    // answered "nothing" leaves a comment out of a wake, so a model that is
+    // off, fails or doubts changes nothing for the crewmate.
+    kind: "default-on",
+    approval: DECISION_APPROVAL_VERSION,
+  },
+  {
     id: "card-reader",
     name: englishOf(said("settingsDecisionUseCardReaderName")),
     reads: englishOf(said("settingsDecisionUseCardReaderReads")),
@@ -162,7 +173,8 @@ export const DECISION_USES: readonly DecisionUse[] = [
     reads: englishOf(said("settingsDecisionUseTagsReads")),
     // On like task classification's facts, which it reads under the same
     // limits: one request per new task, and none while no project has tags
-    // (docs/task-tags.md, "Automatic tagging").
+    // (docs/task-tags.md, "Automatic tagging"). The project map's task links
+    // ask under this switch too, for a project with a goal (docs/project-stages.md, "Tasks").
     kind: "default-on",
     approval: DECISION_APPROVAL_VERSION,
   },

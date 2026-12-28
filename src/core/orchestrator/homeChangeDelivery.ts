@@ -55,6 +55,7 @@ export function startHomeChangeDelivery({
   step,
   holdUpdates,
   boardRows,
+  screenBotComments,
 }: {
   tasks: TaskService;
   repos: RepoRegistry;
@@ -77,6 +78,8 @@ export function startHomeChangeDelivery({
   /** One board push and presentation refresh for writes spread over turns (`ChangeDeliveryOptions.holdUpdates`). */
   holdUpdates: () => () => void;
   broadcastEvent: (event: FmEvent) => void;
+  /** The bot comment screen, bound once the decision models exist (`botCommentScreen`). */
+  screenBotComments: NonNullable<ChangeDeliveryOptions["screenBotComments"]>;
   beforeAct: () => Promise<void>;
   /** The board's rows, which the stuck rule reads of a held batch's repair (`batchHoldFactsOf`); null before the board is built. */
   boardRows: () => readonly BatchHoldRow[] | null;
@@ -165,6 +168,7 @@ export function startHomeChangeDelivery({
         inbox.enqueueSteerOnce(taskId, { ...wake, once: wake.once });
     },
     commentsWatched: () => runbooks.wakes().has(PULL_REQUEST_COMMENTS_WAKE),
+    screenBotComments,
     bringBranchHome: (taskId, strict, branch) => placed.bringBranchHome(taskId, strict, branch),
     checkedOut: (taskId) => placed.checkedOut(taskId),
     unpushed: (taskId, pushed) => placed.unpushed(taskId, pushed),

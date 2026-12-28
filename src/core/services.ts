@@ -30,6 +30,7 @@ import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
 import { startHomeConnector } from "./connector/homeConnector";
 import type { CoreServiceOptions, CoreServices } from "./coreServices";
+import { botCommentScreen } from "./decisions/botCommentScreen";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
 import { startTaskTagger } from "./decisions/taskTagger";
@@ -672,6 +673,7 @@ async function buildServices(
     inbox,
     broadcastEvent,
     beforeAct,
+    screenBotComments: (comments) => botCommentScreen(decisions)(comments),
     boardRows: () => taskProtocol.builtBoard()?.tasks ?? null,
     later: {
       supervisor: () => supervisor,

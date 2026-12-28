@@ -2552,6 +2552,9 @@ A saved story can give a squash subject different from the pull request title; a
 
 Every new branch-based change and its merge card read one immutable `ChangePresentation` revision (`src/shared/changePresentation.ts`), including GitHub Enterprise, self-hosted GitLab, plain Git and local-only delivery.
 `prepare_change` validates the crewmate's publishable prose and selected inspected files without displaying a card, uploading bytes or opening a PR.
+As a typed tool, its `story` leaves `risk` and `requiredActions` open and says they take `emit_card`'s shapes: a session on tools holds both tools' schemas every turn, so it reads each shape once, and the story's own words add the one key `emit_card`'s leave out, that a step's `completion` names its `kind`.
+As a command, `prepare` and `merge-card` keep the whole shape, because a command's schema reaches the crewmate only as its own help.
+Either way the host parses the whole draft and names the field it refuses (`stageChangePresentation`, `src/core/pi/changePresentation.ts`).
 A hosted story is read by everyone who can see the project, and by anyone when the project is public, so the crewmate writes it for a stranger (INF-2142).
 `PUBLIC_WRITING` (`src/core/prompts/publicWriting.ts`) is that rule's one home in the crewmate core, served once on Pi and on Claude, and covers everything sent where the project lives: stories, descriptions, commit messages, comments and releases.
 It keeps out the captain's own setup by name, keys and what they reach, addresses, paths, clock times, time zones, other projects, task keys and the captain's words; a local-only project's story, shown only on its merge card, is exempt.
@@ -2728,7 +2731,7 @@ With no identical copy left, the refusal names the view and side the picture sho
 #### The one call to the merge card
 
 `show_merge_card` (`src/core/pi/forgeTools.ts`, INF-3717) takes a crewmate from its committed work to the saved-story merge card in one call, walking fixed steps in order (`src/core/orchestrator/mergeCardSteps.ts`): work committed, story words, branch pushed at that version, review and live proof at this version, pull request open, story published and read back, checks passed, no open waits, card shown.
-Its optional story refers to the full shape served on `prepare_change`, and both calls validate it through the same story parser before staging.
+Its optional story, as a tool, refers to the shape served on `prepare_change`, whose `risk` and `requiredActions` take `emit_card`'s shapes, and as a command carries the full shape itself ("Saved change stories"); both calls validate it through the same story parser before staging.
 It resolves the change from the checkout.
 On direct pull-request delivery, a selected request pins its number: a different checkout or a request no longer open never opens a replacement, and a request that predates saved stories uses its explicit merge review instead.
 To return to the task’s own branch instead, select its change id with `check_change`.

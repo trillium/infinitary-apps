@@ -23,7 +23,7 @@ export const PROJECT_GATES_TOOL = crewmateTool({
   name: "project_gates",
   label: "Project gates",
   description:
-    "Read a project's release gates, or record what a check of one found. read lists the project's stage, goal and each gate with how it is checked and its latest result. record adds one result to a gate's history: gate id, status (passes, partly, fails or unchecked), one line of evidence, and the commit the check ran on. Record only what you checked yourself, never a guess; the app works the stage out of results. The project defaults to your task's.",
+    "Read a project's release gates, or record what a check of one found. read lists the project's stage, goal and each gate with how it is checked and its latest result. record adds one result to a gate's history. Record only what you checked yourself, never a guess.",
   parameters: Type.Object({
     action: stringEnum(["read", "record"] as const),
     project: Type.Optional(

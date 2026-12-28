@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fast-path-press-a49133a67",
+      "reason": "Names a landed commit in the fork's .capabilities/fast-path-press.md; it changes no code a person runs."
+    }
+  ]
+}

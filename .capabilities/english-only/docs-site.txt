@@ -3,10 +3,12 @@
 # A change that adds a page or section only this fork has adds it here.
 cards-and-decisions.md#going-back-to-a-card
 cards-and-decisions.md#snoozing-a-card
+cards-and-decisions.md#when-the-app-ends-a-card
 get-help.md#show-what-a-press-did
 integrations.md#ask-for-the-log
 integrations.md#connect-a-program-as-a-service
 integrations.md#log-links
+integrations.md#read-crew-and-account-use
 integrations.md#tool-calls-on-a-display
 iphone-and-ipad.md#pin-a-task-from-its-record
 iphone-and-ipad.md#read-a-card-aloud
@@ -15,6 +17,7 @@ settings.md#fast-path-buttons
 settings.md#let-the-app-finish-what-a-crewmate-declared
 settings.md#whats-in-this-build
 settings.md#your-words-act-like-your-clicks
+subscriptions-and-quota.md#a-limit-that-resets-early
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#use-when-on-a-model

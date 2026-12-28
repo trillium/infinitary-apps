@@ -1291,6 +1291,16 @@ cardSpentStartWait	provider
 cardSpentStartWaitLine	provider,time	
 cardSpentStartWaitUnread	provider	
 cardSpentTryOnce	provider	
+cardStaleEndedLine	fact	
+cardStaleFactChose	task,time	
+cardStaleFactDay	time	
+cardStaleFactNamedClosed	task,time	
+cardStaleFactNamedStarted	task,time	
+cardStaleFactNewerCard	time	
+cardStaleFactTaskClosed	time	
+cardStaleFactWrote	time	
+cardStaleFactWroteTask	task,time	
+cardStaleMarkLine	fact	
 cardStallCrashHeld		
 cardStallPullRequest	pullRequest	
 cardStandingStripLead	button	
@@ -3546,6 +3556,7 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeEarlyReset		
 panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
@@ -4276,6 +4287,8 @@ phoneSceneSelected	words
 phoneSceneWaitingBatchCheck		
 phoneSceneWaitingChecks		
 phoneSceneWorking		
+phoneSecretsAskFileICloud		
+phoneSecretsAskFileUnread		
 phoneSecretsAskNoteMany		
 phoneSecretsAskNoteOne		
 phoneSecretsAskPlace	place	
@@ -4602,6 +4615,7 @@ placeUseWhenWaitModelsDays	count,time	count
 placeUseWhenWaitModelsLater		
 placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
+placeUseWhenWaitSpent		
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	
@@ -5749,6 +5763,8 @@ settingsConnectorRefused
 settingsConnectorRemove		
 settingsConnectorResume		
 settingsConnectorTitle		
+settingsConnectorUsage		
+settingsConnectorUsageNote		
 settingsConnectorWaiting		
 settingsConnectorZoom		
 settingsConnectorZoomNote		
@@ -5823,6 +5839,8 @@ settingsDecisionUseReviewerName
 settingsDecisionUseReviewerReads		
 settingsDecisionUseSavedResetName		
 settingsDecisionUseSavedResetReads		
+settingsDecisionUseStaleCardsName		
+settingsDecisionUseStaleCardsReads		
 settingsDecisionUseTagsName		
 settingsDecisionUseTagsReads		
 settingsDecisionsActions		
@@ -5860,6 +5878,8 @@ settingsDecisionsAnswerReviewerWait
 settingsDecisionsAnswerSentencesLong		
 settingsDecisionsAnswerSentencesShort		
 settingsDecisionsAnswerSentencesUnsure		
+settingsDecisionsAnswerStaleCurrent		
+settingsDecisionsAnswerStaleOvertaken		
 settingsDecisionsAnswerTagsFit	count	count
 settingsDecisionsAnswerTagsNone		
 settingsDecisionsAnswerUnsure		
@@ -6314,6 +6334,8 @@ settingsDevicesWorkOtherHome	device
 settingsDevicesWorkRemovalUnfinished	device	
 settingsDevicesWorkStarting	device	
 settingsDevicesWorksOnce	left	
+settingsEarlyResetDescription		
+settingsEarlyResetTitle		
 settingsFirstMatesLabel		
 settingsFirstMatesListedAsWork	name	
 settingsFirstMatesRunsWork		

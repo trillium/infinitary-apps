@@ -16,6 +16,7 @@ import type { QuotaSnapshotView, RoutingSettings } from "@shared/quota";
 import type { AntigravityMoved, LimitRefusal } from "@shared/signIns";
 import type { AccountVault } from "../pi/accountVault";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
+import { spentHoldOf } from "../quota/earlyReset";
 import { customTokenConnectionsWithoutReader } from "../quota/readerless";
 import type { AccountChange, Computer, SignInBridge, SignInsNow } from "./computers";
 import type { ComputerCopiesSide } from "./copies";
@@ -77,6 +78,8 @@ export type HomeComputerOptions = {
     checkReader: (command: string) => Promise<AllowanceReaderCheck>;
     /** Each of its accounts refused for its limit while this run lasts (`OwnAllowance.refusedForLimit`). */
     refusedForLimit: () => readonly LimitRefusal[];
+    /** Ends a spent allowance held here with what its refusal left on the row (`earlyResets`). */
+    endSpentHold: (accountId: string, since: number) => void;
   };
   upkeep: HomeUpkeep;
   /** Read at each change: the first-run gate starts after the port does. */
@@ -165,6 +168,7 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
       const tokenLogin = claude
         ? vault.setupTokens.rowFacts(account.id).tokenLogin?.login
         : undefined;
+      const loginIds = claude ? vault.loginIdsSync(account.id) : undefined;
       return {
         id: account.id,
         providerId: account.providerId,
@@ -181,9 +185,11 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
           claude &&
           (vault.accessSync(account.id) !== undefined || vault.setupTokens.has(account.id)),
         spent: vault.heldSpent(account.id),
+        ...spentHoldOf(vault.cutOff(account.id)),
         ...(organization ? { organization } : {}),
         ...(identity ? { identity } : {}),
         ...(tokenLogin ? { tokenLogin } : {}),
+        ...(loginIds ? { loginIds } : {}),
       };
     }),
     allowance: options.homeQuota.quota.latest() ?? null,
@@ -313,6 +319,9 @@ async function setHere(options: HomeComputerOptions, change: AccountChange): Pro
     case "refusal":
       if (change.refused) vault.noteCutOff(change.accountId, { class: "refused" });
       else vault.tryAgain(change.accountId);
+      return;
+    case "limit-reset":
+      options.homeQuota.endSpentHold(change.accountId, change.since);
       return;
     case "remove":
       return removeHere(options, change.accountId);

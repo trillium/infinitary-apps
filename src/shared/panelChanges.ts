@@ -160,6 +160,7 @@ export const PANEL_CHANGES = {
   "project-batch-control": true,
   "cost-limit": true,
   "summary-point": true,
+  "early-reset": true,
   "crew-actions": [
     "consent",
     "Crew actions is the captain's choice of how much the crew does without a yes",
@@ -348,6 +349,10 @@ export const PANEL_CHANGES = {
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],
   "connector-batch": [
+    "consent",
+    "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
+  ],
+  "connector-usage": [
     "consent",
     "Answers a consent or runs an act the captain's click or typed words give; never a panel's",
   ],

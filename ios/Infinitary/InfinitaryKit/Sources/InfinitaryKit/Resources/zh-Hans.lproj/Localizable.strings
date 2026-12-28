@@ -1219,6 +1219,16 @@
 "cardSpentStartWaitLine" = "选择“等待 %1$@”后，它们会保持停止，直到额度在 %2$@ 重置，然后由你的大副启动。";
 "cardSpentStartWaitUnread" = "选择“等待 %1$@”后，它们会保持停止，直到读数显示额度恢复，然后由你的大副启动。";
 "cardSpentTryOnce" = "如果你的大副通过另一个登录（例如你自己的设置传入的令牌）连接 %1$@，再试一次会把你的消息发送一次；如果额度仍已用完，它会再次暂停。";
+"cardStaleEndedLine" = "No longer applies: %1$@. Nothing on it waits on you.";
+"cardStaleFactChose" = "you chose on another card of %1$@ at %2$@";
+"cardStaleFactDay" = "its last revision, at %1$@, was over a day ago";
+"cardStaleFactNamedClosed" = "%1$@, which it names, closed at %2$@";
+"cardStaleFactNamedStarted" = "%1$@, which it names, started at %2$@";
+"cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
+"cardStaleFactTaskClosed" = "its task closed at %1$@";
+"cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleFactWroteTask" = "you wrote about %1$@ at %2$@";
+"cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "应用在它的回合中意外停止了两次，所以没有“催促”：由你的大副决定是引导它、重新开始还是移走它。";
 "cardStallPullRequest" = "它的拉取请求是 %1$@。";
 "cardStandingStripLead" = "%1$@还会请你的大副把这句话保存为此项目的长期指引";
@@ -3418,6 +3428,7 @@
 "panelChangeDeviceRename" = "重命名设备";
 "panelChangeDeviceTryAgain" = "重试电脑";
 "panelChangeDictation" = "听写";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "大副的账号";
 "panelChangeFirstmateModel" = "大副的模型";
@@ -4126,6 +4137,8 @@
 "phoneSceneWaitingBatchCheck" = "正在等待批量检查";
 "phoneSceneWaitingChecks" = "正在等待检查";
 "phoneSceneWorking" = "工作中";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "每个都会直接存入机密，之后不再显示。大副和船员们只拿到名称，拿不到值，每次使用仍会问你。";
 "phoneSecretsAskNoteOne" = "它会直接存入机密，之后不再显示。大副和船员们只拿到它的名称，拿不到值，每次使用仍会问你。";
 "phoneSecretsAskPlace" = "位置：%1$@";
@@ -4439,6 +4452,7 @@
 "placeUseWhenWaitModelsLater" = "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
 "placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@到来";
 "planNeedPartApproved" = "第 %1$@ 部分获准合并";
 "planNeedPartDone" = "第 %1$@ 部分完成";
@@ -5532,6 +5546,8 @@
 "settingsConnectorRemove" = "移除";
 "settingsConnectorResume" = "继续";
 "settingsConnectorTitle" = "已连接的服务";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
@@ -5606,6 +5622,8 @@
 "settingsDecisionUseReviewerReads" = "独立审查开始时，它会在你的长期指引要求的模型上运行，否则用通常的选择。它会读取任务的标题和目标、你的长期指引以及你放置的模型。";
 "settingsDecisionUseSavedResetName" = "使用已保存的重置还是等待";
 "settingsDecisionUseSavedResetReads" = "当工作在等待一个开启了“自动使用已保存的重置”的 Codex 账户时，它权衡是使用一次已保存的重置，还是等待额度恢复。它读取该账户的套餐、每项额度的剩余量和恢复时间、持有的已保存的重置次数，以及等待中的工作。";
+"settingsDecisionUseStaleCardsName" = "Cards that no longer apply";
+"settingsDecisionUseStaleCardsReads" = "When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.";
 "settingsDecisionUseTagsName" = "自动为任务添加标签";
 "settingsDecisionUseTagsReads" = "有标签的项目中的每个新任务都会与这些标签对照，并获得符合的标签。它读取任务的标题、目标和你的原话、所属项目以及它所属的任务。";
 "settingsDecisionsActions" = "决定模型操作";
@@ -5643,6 +5661,8 @@
 "settingsDecisionsAnswerSentencesLong" = "句子太长";
 "settingsDecisionsAnswerSentencesShort" = "句子简短";
 "settingsDecisionsAnswerSentencesUnsure" = "句子：无法判断";
+"settingsDecisionsAnswerStaleCurrent" = "still applies";
+"settingsDecisionsAnswerStaleOvertaken" = "no longer applies";
 "settingsDecisionsAnswerTagsNone" = "没有符合的标签";
 "settingsDecisionsAnswerUnsure" = "无法判断";
 "settingsDecisionsAnswerUsualPick" = "通常的选择";
@@ -6087,6 +6107,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "它的工作暂时无法开始：%1$@ 上之前的一次移除还没有完成。";
 "settingsDevicesWorkStarting" = "%1$@ 上的工作正在启动。";
 "settingsDevicesWorksOnce" = "仅可使用一次 · 剩余 %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "你的大副";
 "settingsFirstMatesListedAsWork" = "%1$@ 将这台电脑列为运行工作的电脑，但这里没有运行任何工作";
 "settingsFirstMatesRunsWork" = "这台电脑为它接工作";
@@ -6216,7 +6238,7 @@
 "settingsGeneralWebViewCopy" = "复制链接";
 "settingsGeneralWebViewDescription" = "在这台电脑或 Tailscale 网络中的其他设备上，用浏览器打开 Infinitary。应用保持运行，在这里即可开启或关闭。";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
-"settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
+"settingsGeneralWebViewKeylessDescription" = "Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "本次运行是用 INFINITARY_WEB_VIEW 启动的，因此每次启动 Infinitary 时网页视图也会启动。";
 "settingsGeneralWebViewLinkFor" = "%1$@ 的链接";
 "settingsGeneralWebViewLinksNote" = "每次启动都会生成新链接。任何拿到链接的人都能打开网页视图，请只分享给你自己的设备。";

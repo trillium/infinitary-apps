@@ -1,7 +1,7 @@
 # Cursorless hats over the window's words
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` `8bdf0c796` `e3b2ae19c`
+- Commits: `9887c66f5` `885b8c99d` `81818cfbd` `7f5eb43bf` `09ce670eb` `5eb8b550c` `dd4b59059` `fe3790650` `2d300261c` `8bdf0c796` `e3b2ae19c` `e555b216f`
 - Upstream change: none
 - Present in the tree: `src/shared/hats.ts` `src/renderer/src/hats/` `docs/hats.md` `tests/e2e/cursorless-hats.spec.ts` `tests/e2e/hats-view.spec.ts` `src/shared/plugins/frameHatsScript.ts` `tests/e2e/cursorless-frame-hats.spec.ts`
 
@@ -38,3 +38,5 @@ Hats rank from the text box that holds focus while it shows text, as Cursorless 
 Cursorless's actions also run Infinitary's: follow, scout all, reference, define, type deaf, inspect, quick fix, hover, fold and unfold run window commands on the card or task under the hat, comment opens Annotate with the caret in the note box (refused in words where Annotate cannot reach), every action has a command id (`src/shared/uiActions.ts`, checked against the contract by `uiActions.test.ts`), and refusals show in the hat status line (`docs/talon-door.md`, `docs/hats.md`).
 
 In a one-line text box scrolled sideways, the window's or a card's, each hat, flash and highlight sits on the word it names, since the hidden copy that measures a box's words is placed as the box is scrolled (`tests/browser/hats-sideways-box.test.ts`).
+
+The window's lines, with a card page's lines among them, run in reading order a row at a time: lines whose first words' middles sit less than half the smaller font size apart share a row, read along the window's direction, so a card thread's speaker mark comes before its message in a take, a copy or a highlight (`inReadingOrder` in src/renderer/src/hats/hatTargets.ts, `tests/browser/cursorless-door-thread.test.tsx`).

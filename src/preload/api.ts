@@ -745,6 +745,11 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getEarlyReset: () => invoke("inf:settings:early-reset:get"),
+      setEarlyReset: (enabled) =>
+        readableRequest("inf:settings:early-reset:set", () =>
+          invoke("inf:settings:early-reset:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>
@@ -1232,6 +1237,8 @@ export function createApi(
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorUsage: () => invoke("inf:connector:usage:get"),
+      setConnectorUsage: (on) => invoke("inf:connector:usage:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>

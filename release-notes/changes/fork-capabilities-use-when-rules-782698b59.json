@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-use-when-rules-782698b59",
+      "reason": "Names a landed commit in the fork's .capabilities/use-when-rules.md; it changes no code a person runs."
+    }
+  ]
+}

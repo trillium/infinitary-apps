@@ -1,4 +1,4 @@
-import type { MachineLoginOutcome } from "@shared/accounts";
+import type { AccountView, MachineLoginOutcome } from "@shared/accounts";
 import type { ClaudeAccessSource, ClaudeGatewaySource } from "@shared/claudeAccess";
 import { REFRESH_TOKEN_LAPSED } from "@shared/credentialHealth";
 import type { BackendId, ProviderUnavailable } from "@shared/providers";
@@ -54,7 +54,12 @@ export type AccountStatus = {
    * Pi reports a Copilot account's GitHub username, read when it signs in.
    */
   /** `organization`: which organization the login signs in under, when the backend can say (Claude). */
-  identity?: { label?: string; plan?: string; organization?: string };
+  identity?: {
+    label?: string;
+    plan?: string;
+    organization?: string;
+    loginIds?: AccountView["loginIds"];
+  };
   /** Where a Claude account's access comes from, when not a subscription (CredentialHealth). */
   access?: ClaudeAccessSource;
   /** Who set the address a Claude subscription's requests go to (CredentialHealth). */
@@ -218,6 +223,7 @@ export function accountViewStatusFields(status: AccountStatus) {
     ...(status.identity?.label ? { identity: status.identity.label } : {}),
     ...(status.identity?.plan ? { plan: status.identity.plan } : {}),
     ...(status.identity?.organization ? { organization: status.identity.organization } : {}),
+    ...(status.identity?.loginIds ? { loginIds: status.identity.loginIds } : {}),
     ...(status.claudeLogin ? { claudeLogin: status.claudeLogin } : {}),
     ...(status.antigravityLogin ? { antigravityLogin: status.antigravityLogin } : {}),
     ...(status.access ? { access: status.access } : {}),

@@ -7,11 +7,11 @@ import { CONTROLS } from "./doorPress";
  * hat"): a line is the unit Annotate lights, a paragraph, a bullet or a table
  * row, across the bold words and links inside it; a text box's value and a
  * preformatted block are cut at their newlines. The lines come in reading
- * order, and the part of each that shows is its visible range. The engine
- * allocates hats over that document; the measuring here turns a hat's place in
- * it back into a place in the window. A card's page is another document, read
- * by its own bridge (`hatFrames.ts`); keep its grouping, `FRAME_HATS_SCRIPT`,
- * and this one together.
+ * order (`inReadingOrder`), and the part of each that shows is its visible
+ * range. The engine allocates hats over that document; the measuring here
+ * turns a hat's place in it back into a place in the window. A card's page is
+ * another document, read by its own bridge (`hatFrames.ts`); keep its
+ * grouping, `FRAME_HATS_SCRIPT`, and this one together.
  */
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
@@ -610,13 +610,43 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     addLines(out, range, one, (start) =>
       ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
     );
-  out.sort((left, right) => left.top - right.top || left.left - right.left);
   return {
-    lines: out,
+    lines: inReadingOrder(out),
     release: () => {
       for (const mirror of mirrors) mirror.remove();
     },
   };
+}
+
+/** About halfway down a line's first word: its top and half its font size. */
+const middleOf = (line: Pick<HatLine, "top" | "fontPx">) => line.top + line.fontPx / 2;
+
+/**
+ * Lines in reading order: down the window a row at a time, and along each row
+ * in the window's direction. Lines share a row when their first words'
+ * middles are less than half the smaller font size apart, so a thread's
+ * speaker mark, set a pixel lower in a smaller font beside its message, reads
+ * before it. A row is measured from its first line, never from the line
+ * before, so lines a few pixels apart each never chain into one long row.
+ */
+export function inReadingOrder<Line extends Pick<HatLine, "top" | "left" | "fontPx">>(
+  lines: readonly Line[],
+): Line[] {
+  const rightToLeft = document.documentElement.dir === "rtl";
+  const along = (a: Line, b: Line) => (rightToLeft ? b.left - a.left : a.left - b.left);
+  const down = [...lines].sort((a, b) => middleOf(a) - middleOf(b) || along(a, b));
+  const out: Line[] = [];
+  let row: Line[] = [];
+  for (const line of down) {
+    const first = row[0];
+    if (first && middleOf(line) - middleOf(first) >= Math.min(first.fontPx, line.fontPx) / 2) {
+      out.push(...row.sort(along));
+      row = [];
+    }
+    row.push(line);
+  }
+  out.push(...row.sort(along));
+  return out;
 }
 
 /**

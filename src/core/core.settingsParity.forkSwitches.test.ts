@@ -213,6 +213,26 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     expect(on.lines).toEqual(["line height for hats on"]);
   });
 
+  // The December 2026 ask that work a limit stopped goes on by itself once a reading shows the
+  // limit reset early, behind the fork's rule that a feature asked for ships behind a setting on
+  // by default: the first mate reads and turns the switch in Settings, Intelligence.
+  it("reads work going on after an early reset on, and turns it off and on as its Settings switch does", async () => {
+    const saved = () => core.dispatch("inf:settings:early-reset:get", []);
+    const line = async () =>
+      JSON.parse((await tool("app_state").run({ area: "intelligence" })).text).find(
+        (each: { action: string }) => each.action === "early-reset",
+      ).current;
+    expect(await saved()).toBe(true);
+    expect(await line()).toEqual({ enabled: true });
+    const off = await asked("early-reset", { enabled: false });
+    expect(await saved()).toBe(false);
+    expect(off.lines).toEqual(["do not restart work when a limit resets early"]);
+    expect(await line()).toEqual({ enabled: false });
+    const on = await asked("early-reset", { enabled: true });
+    expect(await saved()).toBe(true);
+    expect(on.lines).toEqual(["restart work when a limit resets early"]);
+  });
+
   // FORK-1321's plan, under the standing rule that a fork feature sits behind a setting on by
   // default: the first mate reads Cursorless using the card cursor on and turns it off and on.
   it("reads Cursorless using the card cursor on, and turns it off and on as its Settings switch does", async () => {
@@ -249,6 +269,21 @@ describe("the fork's on-by-default switches, turned by the first mate through th
       words,
     });
     expect(on.lines).toEqual(["line enders on"]);
+  });
+
+  // FORK-1812: the crew and account use read is a Settings, Integrations switch on by default;
+  // every door's read is refused while it is off, and served again when it is on.
+  it("serves the usage read in a fresh home, and refuses it, naming the switch, while the row is off", async () => {
+    expect(await core.dispatch("inf:connector:usage:get", [])).toEqual({ on: true });
+    const read = await core.dispatch("inf:usage:now", []);
+    expect(read.crew).toMatchObject({ working: 0, idle: 0, queued: 0, working_now: [] });
+    expect(read.accounts).toEqual(expect.any(Array));
+    expect(await core.dispatch("inf:connector:usage:set", [false])).toEqual({ on: false });
+    await expect(core.dispatch("inf:usage:now", [])).rejects.toThrow(
+      "turned off in Settings, Integrations",
+    );
+    expect(await core.dispatch("inf:connector:usage:set", [true])).toEqual({ on: true });
+    expect(await core.dispatch("inf:usage:now", [])).toMatchObject({ crew: { working: 0 } });
   });
 
   // FORK-712 under the captain's standing rule that the fork puts each feature asked for behind

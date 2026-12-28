@@ -1219,6 +1219,16 @@
 "cardSpentStartWaitLine" = "Esperar a %1$@ las mantiene detenidas hasta que se restablezca a las %2$@; luego tu primer oficial las inicia.";
 "cardSpentStartWaitUnread" = "Esperar a %1$@ las mantiene detenidas hasta que una lectura muestre que volvió su asignación; luego tu primer oficial las inicia.";
 "cardSpentTryOnce" = "Si tu primer oficial llega a %1$@ con otro inicio de sesión, como un token que pasa tu propia configuración, volver a intentarlo envía tus mensajes una vez; si la asignación sigue agotada, vuelve a pausarse.";
+"cardStaleEndedLine" = "No longer applies: %1$@. Nothing on it waits on you.";
+"cardStaleFactChose" = "you chose on another card of %1$@ at %2$@";
+"cardStaleFactDay" = "its last revision, at %1$@, was over a day ago";
+"cardStaleFactNamedClosed" = "%1$@, which it names, closed at %2$@";
+"cardStaleFactNamedStarted" = "%1$@, which it names, started at %2$@";
+"cardStaleFactNewerCard" = "its author showed a newer card on the same task at %1$@";
+"cardStaleFactTaskClosed" = "its task closed at %1$@";
+"cardStaleFactWrote" = "you wrote about the same work at %1$@";
+"cardStaleFactWroteTask" = "you wrote about %1$@ at %2$@";
+"cardStaleMarkLine" = "This card may no longer apply: %1$@. Its buttons still work; read it with that in mind.";
 "cardStallCrashHeld" = "La app se cerró de forma inesperada dos veces durante su turno, así que no hay Empujar: tu primer oficial decide si la guía, la reinicia o la mueve.";
 "cardStallPullRequest" = "Su solicitud de incorporación de cambios es %1$@.";
 "cardStandingStripLead" = "%1$@ también pide a tu primer oficial que guarde esto como una directriz permanente para este proyecto";
@@ -3418,6 +3428,7 @@
 "panelChangeDeviceRename" = "Cambiar el nombre de un dispositivo";
 "panelChangeDeviceTryAgain" = "Volver a intentar con una computadora";
 "panelChangeDictation" = "Dictado";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "La cuenta del primer oficial";
 "panelChangeFirstmateModel" = "El modelo del primer oficial";
@@ -4126,6 +4137,8 @@
 "phoneSceneWaitingBatchCheck" = "Esperando la comprobación del lote";
 "phoneSceneWaitingChecks" = "Esperando las comprobaciones";
 "phoneSceneWorking" = "Trabajando";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Cada uno va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben sus nombres, nunca los valores, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskNoteOne" = "Va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben su nombre, nunca el valor, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskPlace" = "Lugar: %1$@";
@@ -4439,6 +4452,7 @@
 "placeUseWhenWaitModelsLater" = "Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
 "placeUseWhenWaitModelsOpen" = "Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.";
 "placeUseWhenWaitOpen" = "Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "llegue %1$@";
 "planNeedPartApproved" = "la parte %1$@ se apruebe para fusionar";
 "planNeedPartDone" = "la parte %1$@ esté terminada";
@@ -5532,6 +5546,8 @@
 "settingsConnectorRemove" = "Quitar";
 "settingsConnectorResume" = "Reanudar";
 "settingsConnectorTitle" = "Servicios conectados";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";
@@ -5606,6 +5622,8 @@
 "settingsDecisionUseReviewerReads" = "Cuando empieza una revisión independiente, se ejecuta con el modelo que piden tus directrices permanentes, o con la elección habitual. Para ello, lee el título y el objetivo de la tarea, tus directrices permanentes y los modelos que colocaste.";
 "settingsDecisionUseSavedResetName" = "Usar un restablecimiento guardado o esperar";
 "settingsDecisionUseSavedResetReads" = "Cuando hay trabajo esperando una cuenta de Codex con «Usar restablecimientos guardados por sí solo» activado, sopesa usar uno de sus restablecimientos guardados frente a esperar a que se renueve la asignación. Lee el plan de la cuenta, cuánto queda de cada asignación y cuándo se renueva, cuántos restablecimientos guardados tiene y qué trabajo espera.";
+"settingsDecisionUseStaleCardsName" = "Cards that no longer apply";
+"settingsDecisionUseStaleCardsReads" = "When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.";
 "settingsDecisionUseTagsName" = "Etiquetar tareas automáticamente";
 "settingsDecisionUseTagsReads" = "Cada tarea nueva de un proyecto con etiquetas se compara con esas etiquetas y recibe las que le corresponden. Lee el título, el objetivo y tus palabras de la tarea, su proyecto y la tarea de la que forma parte.";
 "settingsDecisionsActions" = "Acciones del modelo de decisiones";
@@ -5643,6 +5661,8 @@
 "settingsDecisionsAnswerSentencesLong" = "frases demasiado largas";
 "settingsDecisionsAnswerSentencesShort" = "frases cortas";
 "settingsDecisionsAnswerSentencesUnsure" = "frases: no se puede saber";
+"settingsDecisionsAnswerStaleCurrent" = "still applies";
+"settingsDecisionsAnswerStaleOvertaken" = "no longer applies";
 "settingsDecisionsAnswerTagsNone" = "ninguna etiqueta encaja";
 "settingsDecisionsAnswerUnsure" = "no se puede saber";
 "settingsDecisionsAnswerUsualPick" = "la elección habitual";
@@ -6087,6 +6107,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "Su trabajo todavía no puede empezar: una eliminación anterior en %1$@ no ha terminado.";
 "settingsDevicesWorkStarting" = "Su trabajo en %1$@ está empezando.";
 "settingsDevicesWorksOnce" = "funciona una vez · quedan %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Tus primeros oficiales";
 "settingsFirstMatesListedAsWork" = "%1$@ indica que este ordenador ejecuta trabajo, pero aquí no se ejecuta ninguno";
 "settingsFirstMatesRunsWork" = "Esta computadora acepta trabajo para él";
@@ -6216,7 +6238,7 @@
 "settingsGeneralWebViewCopy" = "Copiar enlace";
 "settingsGeneralWebViewDescription" = "Abre Infinitary en un navegador de este ordenador o de otro dispositivo de tu red de Tailscale. Se inicia y se detiene aquí mientras la app sigue en marcha.";
 "settingsGeneralWebViewKeyless" = "Open with no link from your own devices";
-"settingsGeneralWebViewKeylessDescription" = "A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.";
+"settingsGeneralWebViewKeylessDescription" = "Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.";
 "settingsGeneralWebViewLaunch" = "Esta ejecución se inició con INFINITARY_WEB_VIEW, así que la vista web también se inicia cada vez que arranca Infinitary.";
 "settingsGeneralWebViewLinkFor" = "Enlace de %1$@";
 "settingsGeneralWebViewLinksNote" = "Cada inicio crea enlaces nuevos. Quien tenga un enlace puede abrir la vista web, así que compártelo solo con tus propios dispositivos.";

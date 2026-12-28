@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-upstream-releases-credit-their-own-notes-987068a3c",
+      "reason": "Names a landed commit in the fork's .capabilities/upstream-releases-credit-their-own-notes.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1441,6 +1441,16 @@
     <string name="cardSpentStartWaitLine">「%1$s を待つ」を選ぶと、%2$s にリセットされるまで止めたままにし、そのあと一等航海士が始めます。</string>
     <string name="cardSpentStartWaitUnread">「%1$s を待つ」を選ぶと、利用枠が戻ったと読み取れるまで止めたままにし、そのあと一等航海士が始めます。</string>
     <string name="cardSpentTryOnce">一等航海士が別のサインイン（ご自身の設定が渡すトークンなど）で %1$s に届く場合は、もう一度試すとメッセージを一度だけ送ります。利用枠がまだ使い切られていれば、再び一時停止します。</string>
+    <string name="cardStaleEndedLine">No longer applies: %1$s. Nothing on it waits on you.</string>
+    <string name="cardStaleFactChose">you chose on another card of %1$s at %2$s</string>
+    <string name="cardStaleFactDay">its last revision, at %1$s, was over a day ago</string>
+    <string name="cardStaleFactNamedClosed">%1$s, which it names, closed at %2$s</string>
+    <string name="cardStaleFactNamedStarted">%1$s, which it names, started at %2$s</string>
+    <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
+    <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
+    <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
+    <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">このタスクのターン中にアプリが予期せず2回停止したため、促す操作はありません。指示する、再開する、移すのどれにするかは一等航海士が選びます。</string>
     <string name="cardStallPullRequest">このタスクのプルリクエストは %1$s です。</string>
     <string name="cardStandingStripLead">%1$sを押すと、この内容をこのプロジェクトの方針として保持するよう一等航海士にも依頼します</string>
@@ -3809,6 +3819,7 @@
     <string name="panelChangeDeviceRename">デバイスの名前を変更</string>
     <string name="panelChangeDeviceTryAgain">コンピュータを再試行</string>
     <string name="panelChangeDictation">音声入力</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">一等航海士のアカウント</string>
     <string name="panelChangeFirstmateModel">一等航海士のモデル</string>
@@ -4583,6 +4594,8 @@
     <string name="phoneSceneWaitingBatchCheck">一括チェックを待っています</string>
     <string name="phoneSceneWaitingChecks">チェックを待っています</string>
     <string name="phoneSceneWorking">作業中</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">各値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。</string>
     <string name="phoneSecretsAskNoteOne">値はそのままシークレットに保存され、二度と表示されません。一等航海士と乗組員には名前だけが渡り、値は渡りません。使うたびに、引き続きあなたに確認します。</string>
     <string name="phoneSecretsAskPlace">場所: %1$s</string>
@@ -4935,6 +4948,7 @@
     <string name="placeUseWhenWaitModelsLater">待機中: 後日になるまで、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。その日になると自動で始まります。</string>
     <string name="placeUseWhenWaitModelsOpen">待機中: 現在、使えるモデルはどれも「使用条件」のルールでこの作業を実行できません。実行できるモデルが出たら自動で始まります。</string>
     <string name="placeUseWhenWaitOpen">待機中: 現在、使えるアカウントはどれも「使用条件」のルールでこの作業を実行できません。実行できるアカウントが出たら自動で始まります。</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">%1$sが届く</string>
     <string name="planNeedPartApproved">パート%1$sのマージが承認される</string>
     <string name="planNeedPartDone">パート%1$sが完了する</string>
@@ -6191,6 +6205,8 @@
     <string name="settingsConnectorRemove">削除</string>
     <string name="settingsConnectorResume">再開</string>
     <string name="settingsConnectorTitle">接続済みのサービス</string>
+    <string name="settingsConnectorUsage">Serve crew and account use</string>
+    <string name="settingsConnectorUsageNote">A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.</string>
     <string name="settingsConnectorWaiting">カードでのあなたの返答を待っています</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>
     <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>
@@ -6265,6 +6281,8 @@
     <string name="settingsDecisionUseReviewerReads">独立したレビューが始まるとき、方針が求めるモデル、またはいつもの選択で実行します。タスクのタイトルとゴール、あなたの方針、配置したモデルを読み取ります。</string>
     <string name="settingsDecisionUseSavedResetName">保存済みのリセットを使うか待つか</string>
     <string name="settingsDecisionUseSavedResetReads">「保存済みのリセットを自動で使う」がオンの Codex アカウントで作業が待っているとき、保存済みのリセットを使うか、利用枠の回復を待つかを判断します。アカウントのプラン、各利用枠の残りと回復までの時間、保存済みのリセットの数、待っている作業を読み取ります。</string>
+    <string name="settingsDecisionUseStaleCardsName">Cards that no longer apply</string>
+    <string name="settingsDecisionUseStaleCardsReads">When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card\'s title, its words, its buttons\' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card\'s title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.</string>
     <string name="settingsDecisionUseTagsName">タスクに自動でタグを付ける</string>
     <string name="settingsDecisionUseTagsReads">タグのあるプロジェクトの新しいタスクをそれぞれのタグと照らし合わせ、当てはまるタグを付けます。タスクのタイトル、目標、あなたの言葉、プロジェクト、親タスクを読みます。</string>
     <string name="settingsDecisionsActions">判断用モデルの操作</string>
@@ -6302,6 +6320,8 @@
     <string name="settingsDecisionsAnswerSentencesLong">文が長すぎる</string>
     <string name="settingsDecisionsAnswerSentencesShort">文が短い</string>
     <string name="settingsDecisionsAnswerSentencesUnsure">文：判断できず</string>
+    <string name="settingsDecisionsAnswerStaleCurrent">still applies</string>
+    <string name="settingsDecisionsAnswerStaleOvertaken">no longer applies</string>
     <plurals name="settingsDecisionsAnswerTagsFit">
         <item quantity="other">%1$s個のタグが当てはまる</item>
     </plurals>
@@ -6776,6 +6796,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">まだ作業を開始できません。%1$s で以前の削除が完了していません。</string>
     <string name="settingsDevicesWorkStarting">%1$s の作業を開始しています。</string>
     <string name="settingsDevicesWorksOnce">1回だけ有効 · 残り %1$s</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">一等航海士</string>
     <string name="settingsFirstMatesListedAsWork">%1$s はこのコンピュータを作業を実行するものとして記載していますが、ここでは何も実行されません</string>
     <string name="settingsFirstMatesRunsWork">このコンピューターがその作業を引き受けています</string>
@@ -6923,7 +6945,7 @@
     <string name="settingsGeneralWebViewCopy">リンクをコピー</string>
     <string name="settingsGeneralWebViewDescription">このコンピュータ、またはTailscaleネットワーク上の別のデバイスのブラウザでInfinitaryを開きます。アプリを動かしたまま、ここで開始・停止できます。</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
-    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
+    <string name="settingsGeneralWebViewKeylessDescription">Another device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. This computer\'s own address and other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">この実行はINFINITARY_WEB_VIEWで起動したため、Infinitaryの起動時にWebビューも毎回起動します。</string>
     <string name="settingsGeneralWebViewLinkFor">%1$sのリンク</string>
     <string name="settingsGeneralWebViewLinksNote">起動のたびに新しいリンクになります。リンクを持つ人は誰でもWebビューを開けるので、自分のデバイスだけで共有してください。</string>

@@ -15,6 +15,8 @@ public enum PhoneContract {
     public static let cardAnnotations = "card-annotations"
     public static let boardWithoutClosed = "board-without-closed"
     public static let secretsAsk = "secrets-ask"
+    public static let secretsAskFile = "secrets-ask-file"
+    public static let secretFileMaxBytes = 8388608
     public static let secretsBring = "secrets-bring"
     public static let secretBringCardPrefix = "card-secrets-bring-"
     public static let cardAnswerSkipped = "card-answer-skipped"
@@ -155,6 +157,7 @@ public enum PhoneRequest: String, Sendable {
     case secretEnroll = "inf:secrets:enroll"
     case secretDecide = "inf:secrets:decide"
     case secretKeep = "inf:secrets:keep"
+    case secretKeepFile = "inf:secrets:keep-file"
     case secretBring = "inf:secrets:bring"
     case integrations = "inf:integrations:list"
     case signIn = "inf:integrations:sign-in"
@@ -218,7 +221,7 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretKeepFile, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
     }
 }
 
@@ -657,7 +660,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     public static let appPanelsChange = "app-panels-on-the-phone"
     public static let settingsChange = "panel-settings-from-a-view"
     /// The settings a panel may be granted that a phone may change: those that live with the first mate.
-    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "account-use-when", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-simple-only", "crew-slots", "crew-slots-reset", "crew-speed", "cursorless-engine", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "hats", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "model-use-when", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
+    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "account-use-when", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-simple-only", "crew-slots", "crew-slots-reset", "crew-speed", "cursorless-engine", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "early-reset", "firstmate-account", "firstmate-model", "hats", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "model-use-when", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
 }
 
 public enum PhonePanelWords {

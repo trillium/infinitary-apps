@@ -48822,6 +48822,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `If your first mate reaches ${provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.`;
   }
+  function cardStaleEndedLine(input2) {
+    const fact = input2.fact;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö ļöñĝéŕ áþþļîéš: ${fact}. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No longer applies: ‬${fact}‮. Nothing on it waits on you.‬`;
+    }
+    return `No longer applies: ${fact}. Nothing on it waits on you.`;
+  }
+  function cardStaleFactChose(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû çĥöšé öñ áñöţĥéŕ çáŕð öƒ ${task} áţ ${time2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you chose on another card of ‬${task}‮ at ‬${time2}`;
+    }
+    return `you chose on another card of ${task} at ${time2}`;
+  }
+  function cardStaleFactDay(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš ļášţ ŕéṽîšîöñ, áţ ${time2}, ŵáš öṽéŕ á ðáý áĝö ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its last revision, at ‬${time2}‮, was over a day ago‬`;
+    }
+    return `its last revision, at ${time2}, was over a day ago`;
+  }
+  function cardStaleFactNamedClosed(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${task}, ŵĥîçĥ îţ ñáɱéš, çļöšéð áţ ${time2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮, which it names, closed at ‬${time2}`;
+    }
+    return `${task}, which it names, closed at ${time2}`;
+  }
+  function cardStaleFactNamedStarted(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${task}, ŵĥîçĥ îţ ñáɱéš, šţáŕţéð áţ ${time2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮, which it names, started at ‬${time2}`;
+    }
+    return `${task}, which it names, started at ${time2}`;
+  }
+  function cardStaleFactNewerCard(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš áûţĥöŕ šĥöŵéð á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ áţ ${time2} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its author showed a newer card on the same task at ‬${time2}`;
+    }
+    return `its author showed a newer card on the same task at ${time2}`;
+  }
+  function cardStaleFactTaskClosed(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš ţášķ çļöšéð áţ ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its task closed at ‬${time2}`;
+    }
+    return `its task closed at ${time2}`;
+  }
+  function cardStaleFactWrote(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ŵŕöţé áƀöûţ ţĥé šáɱé ŵöŕķ áţ ${time2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you wrote about the same work at ‬${time2}`;
+    }
+    return `you wrote about the same work at ${time2}`;
+  }
+  function cardStaleFactWroteTask(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ŵŕöţé áƀöûţ ${task} áţ ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮you wrote about ‬${task}‮ at ‬${time2}`;
+    }
+    return `you wrote about ${task} at ${time2}`;
+  }
+  function cardStaleMarkLine(input2) {
+    const fact = input2.fact;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð ɱáý ñö ļöñĝéŕ áþþļý: ${fact}. Îţš ƀûţţöñš šţîļļ ŵöŕķ; ŕéáð îţ ŵîţĥ ţĥáţ îñ ɱîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card may no longer apply: ‬${fact}‮. Its buttons still work; read it with that in mind.‬`;
+    }
+    return `This card may no longer apply: ${fact}. Its buttons still work; read it with that in mind.`;
+  }
   function cardStallCrashHeld() {
     switch (currentLanguage()) {
       case "ar":
@@ -110280,6 +110384,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeEarlyReset() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
   function panelChangeFastPathPresses() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -116968,6 +117081,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
+  }
+  function placeUseWhenWaitSpent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ: éṽéŕý áççöûñţ îţ çöûļð ûšé îš ĥéļð ƀý îţš Ûšé ŵĥéñ ŕûļé öŕ ĥáš ñö áļļöŵáñçé ļéƒţ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé çáñ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.‬`;
+    }
+    return `Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.`;
   }
   function planNeedEvent(input2) {
     const event = input2.event;
@@ -158566,6 +158688,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connected services`;
   }
+  function settingsConnectorUsage() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéŕṽé çŕéŵ áñð áççöûñţ ûšé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Serve crew and account use‬`;
+    }
+    return `Serve crew and account use`;
+  }
+  function settingsConnectorUsageNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ, ţĥé ûšáĝé çöɱɱáñð áñð á ƀŕöŵšéŕ öñ ýöûŕ öŵñ ţáîļñéţ ðéṽîçéš ɱáý ŕéáð ĥöŵ ɱáñý çŕéŵɱáţéš áŕé ŵöŕķîñĝ ñöŵ áñð ŵĥéñ éáçĥ áççöûñţ ļášţ ɱáðé á çáļļ, ŵîţĥ îţš ɱöðéļ. Ţûŕñ îţ öƒƒ ţö šéŕṽé ñöñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.‬`;
+    }
+    return `A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.`;
+  }
   function settingsConnectorWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -160935,6 +161075,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.`;
   }
+  function settingsDecisionUseStaleCardsName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕðš ţĥáţ ñö ļöñĝéŕ áþþļý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards that no longer apply‬`;
+    }
+    return `Cards that no longer apply`;
+  }
+  function settingsDecisionUseStaleCardsReads() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ šöɱéţĥîñĝ ƀéĥîñð áñ öþéñ çáŕð ƒŕöɱ á çŕéŵɱáţé öŕ ýöûŕ ƒîŕšţ ɱáţé ɱöṽéš, šûçĥ áš îţš ţášķ çļöšîñĝ, á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ, ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ öŕ á ðáý þáššîñĝ, öñé ǫûéšţîöñ ášķš ŵĥéţĥéŕ ţĥé çáŕð šţîļļ áþþļîéš. Îţ šéñðš ţĥé çáŕð'š ţîţļé, îţš ŵöŕðš, îţš ƀûţţöñš' ļáƀéļš, ŵĥéţĥéŕ á çŕéŵɱáţé öŕ ţĥé ƒîŕšţ ɱáţé ŵŕöţé îţ, áñð ŵĥáţ ɱöṽéð, ŵîţĥ ŵĥéñ. Ŵĥáţ ɱöṽéð îñçļûðéš ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ ƒŕöɱ ûþ ţö šîẋ ĥöûŕš ƀéƒöŕé ţĥé çáŕð ŵáš ŵŕîţţéñ, ţĥé ţîţļé áñð ƀûţţöñ öƒ áñöţĥéŕ çáŕð ýöû çĥöšé öñ, áñð á ñéŵéŕ çáŕð'š ţîţļé, éáçĥ çûţ ţö 300 çĥáŕáçţéŕš; ûšé áñ áñšŵéŕîñĝ ɱöðéļ ýöû ŵöûļð ţŕûšţ ŵîţĥ ţĥéɱ. Å çáŕð îţ ƒîñðš öṽéŕţáķéñ éñðš îñ þļáçé ŵîţĥ ţĥé ŕéášöñ áñð îţš áûţĥöŕ îš ţöļð öñçé; öñé îţ çáññöţ ĵûðĝé ĝéţš á ļîñé áţ îţš ţöþ šáýîñĝ ŵĥáţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.‬`;
+    }
+    return `When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.`;
+  }
   function settingsDecisionUseTagsName() {
     switch (currentLanguage()) {
       case "ar":
@@ -162107,6 +162265,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮sentences: can't tell‬`;
     }
     return `sentences: can't tell`;
+  }
+  function settingsDecisionsAnswerStaleCurrent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šţîļļ áþþļîéš ~~~~~]`;
+      case "ar-XB":
+        return `‮still applies‬`;
+    }
+    return `still applies`;
+  }
+  function settingsDecisionsAnswerStaleOvertaken() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñö ļöñĝéŕ áþþļîéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer applies‬`;
+    }
+    return `no longer applies`;
   }
   function settingsDecisionsAnswerTagsFit(input2) {
     const count = formatNumber(input2.count);
@@ -178171,6 +178347,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
+  function settingsEarlyResetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ áñöţĥéŕ áççöûñţ öƒ ţĥé šáɱé ļöĝîñ šĥöŵš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, öñļý ţĥé šţöþþéð áççöûñţ'š öŵñ ŕéáðîñĝ çáñ ŕéšţáŕţ îţš ŵöŕķ ƀéƒöŕé ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.‬`;
+    }
+    return `When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.`;
+  }
+  function settingsEarlyResetTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -183166,11 +183360,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewKeylessDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Ţĥîš çöɱþûţéŕ'š öŵñ áððŕéšš áñð öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.‬`;
+        return `‮Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.‬`;
     }
-    return `A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.`;
+    return `Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.`;
   }
   function settingsGeneralWebViewLaunch() {
     switch (currentLanguage()) {
@@ -283112,6 +283306,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSpentStartWaitLine,
     cardSpentStartWaitUnread,
     cardSpentTryOnce,
+    cardStaleEndedLine,
+    cardStaleFactChose,
+    cardStaleFactDay,
+    cardStaleFactNamedClosed,
+    cardStaleFactNamedStarted,
+    cardStaleFactNewerCard,
+    cardStaleFactTaskClosed,
+    cardStaleFactWrote,
+    cardStaleFactWroteTask,
+    cardStaleMarkLine,
     cardStallCrashHeld,
     cardStallPullRequest,
     cardStandingStripLead,
@@ -284948,6 +285152,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeEarlyReset,
     panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
@@ -285138,6 +285343,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseWhenWaitModelsLater,
     placeUseWhenWaitModelsOpen,
     placeUseWhenWaitOpen,
+    placeUseWhenWaitSpent,
     planNeedEvent,
     planNeedPartApproved,
     planNeedPartDone,
@@ -286285,6 +286491,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRemove,
     settingsConnectorResume,
     settingsConnectorTitle,
+    settingsConnectorUsage,
+    settingsConnectorUsageNote,
     settingsConnectorWaiting,
     settingsConnectorZoom,
     settingsConnectorZoomNote,
@@ -286359,6 +286567,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseReviewerReads,
     settingsDecisionUseSavedResetName,
     settingsDecisionUseSavedResetReads,
+    settingsDecisionUseStaleCardsName,
+    settingsDecisionUseStaleCardsReads,
     settingsDecisionUseTagsName,
     settingsDecisionUseTagsReads,
     settingsDecisionsActions,
@@ -286396,6 +286606,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerSentencesLong,
     settingsDecisionsAnswerSentencesShort,
     settingsDecisionsAnswerSentencesUnsure,
+    settingsDecisionsAnswerStaleCurrent,
+    settingsDecisionsAnswerStaleOvertaken,
     settingsDecisionsAnswerTagsFit,
     settingsDecisionsAnswerTagsNone,
     settingsDecisionsAnswerUnsure,
@@ -286850,6 +287062,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsEarlyResetDescription,
+    settingsEarlyResetTitle,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -290960,6 +291174,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSpentStartWaitLine": ["provider", "time"],
     "cardSpentStartWaitUnread": ["provider"],
     "cardSpentTryOnce": ["provider"],
+    "cardStaleEndedLine": ["fact"],
+    "cardStaleFactChose": ["task", "time"],
+    "cardStaleFactDay": ["time"],
+    "cardStaleFactNamedClosed": ["task", "time"],
+    "cardStaleFactNamedStarted": ["task", "time"],
+    "cardStaleFactNewerCard": ["time"],
+    "cardStaleFactTaskClosed": ["time"],
+    "cardStaleFactWrote": ["time"],
+    "cardStaleFactWroteTask": ["task", "time"],
+    "cardStaleMarkLine": ["fact"],
     "cardStallCrashHeld": [],
     "cardStallPullRequest": ["pullRequest"],
     "cardStandingStripLead": ["button"],
@@ -292796,6 +293020,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeEarlyReset": [],
     "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
@@ -292986,6 +293211,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseWhenWaitModelsLater": [],
     "placeUseWhenWaitModelsOpen": [],
     "placeUseWhenWaitOpen": [],
+    "placeUseWhenWaitSpent": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
     "planNeedPartDone": ["part"],
@@ -294133,6 +294359,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
+    "settingsConnectorUsage": [],
+    "settingsConnectorUsageNote": [],
     "settingsConnectorWaiting": [],
     "settingsConnectorZoom": [],
     "settingsConnectorZoomNote": [],
@@ -294207,6 +294435,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseReviewerReads": [],
     "settingsDecisionUseSavedResetName": [],
     "settingsDecisionUseSavedResetReads": [],
+    "settingsDecisionUseStaleCardsName": [],
+    "settingsDecisionUseStaleCardsReads": [],
     "settingsDecisionUseTagsName": [],
     "settingsDecisionUseTagsReads": [],
     "settingsDecisionsActions": [],
@@ -294244,6 +294474,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerSentencesLong": [],
     "settingsDecisionsAnswerSentencesShort": [],
     "settingsDecisionsAnswerSentencesUnsure": [],
+    "settingsDecisionsAnswerStaleCurrent": [],
+    "settingsDecisionsAnswerStaleOvertaken": [],
     "settingsDecisionsAnswerTagsFit": ["count"],
     "settingsDecisionsAnswerTagsNone": [],
     "settingsDecisionsAnswerUnsure": [],
@@ -294698,6 +294930,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsEarlyResetDescription": [],
+    "settingsEarlyResetTitle": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -308414,6 +308648,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "project-batch-control": true,
     "cost-limit": true,
     "summary-point": true,
+    "early-reset": true,
     "crew-actions": [
       "consent",
       "Crew actions is the captain's choice of how much the crew does without a yes"
@@ -308602,6 +308837,10 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-batch": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-usage": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
@@ -315482,6 +315721,12 @@ ${startersHtml()}`;
       warning: boolean().optional()
     }).optional(),
     /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -318534,6 +318779,15 @@ ${startersHtml()}`;
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
+    /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
     },
     /**
      * Check now in the allowance reader's sheet for one of that computer's

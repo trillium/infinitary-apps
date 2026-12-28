@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-thread-copy-speaker-order",
+      "kind": "fix",
+      "title": "A spoken copy of a card's thread names each speaker before their message",
+      "body": "With Cursorless on, \"copy air past bat\" over several messages of a card's thread lists each speaker, you or mate, right before the message they wrote, in the order \"take air past bat\" selects, and ends at the range's last word. A take or highlight that starts on a message's first word no longer reaches back to that message's speaker. Words drawn side by side on one row anywhere in the window are read along the row, left to right, or right to left in a right-to-left language.",
+      "area": "settings",
+      "picture": {
+        "dark": "cursorless-thread-copy-speaker-order-dark.webp",
+        "light": "cursorless-thread-copy-speaker-order-light.webp",
+        "alt": "A card's thread of five messages with the highlight from \"Alpha\" to \"Echo\": the speaker marks of the second to fifth messages are lit, Echo's \"you\" among them, and the first message's \"you\" is not"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

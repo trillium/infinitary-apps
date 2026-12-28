@@ -117,6 +117,11 @@ async function begin(
     linkKeyFile: join(options.dataDir, "web-view", "key"),
     // A page with no key is let in only from the captain's own untagged tailnet devices, while the Settings switch is on.
     keylessPeer: keylessPeerFor(keyless, ownerCheck()),
+    usage: async () => {
+      const core = shell.core();
+      if (!core) throw new Error("Infinitary is starting.");
+      return core.dispatch("inf:usage:now", []);
+    },
     port,
     log: (line) => console.info(`[infinitary] ${line}`),
   });

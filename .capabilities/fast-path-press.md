@@ -1,7 +1,7 @@
 # A Fast path press puts a task's waiting heavy runs first
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `14ef1c73f`
+- Commits: `14ef1c73f` `a49133a67`
 - Upstream change: none
 - Present in the tree: `src/core/tasks/taskFastPath.ts` `src/shared/taskFastPath.ts` `src/core/placed/fastPath.test.ts` `src/core/prompts/contract-revisions/fast-path-priority-words.md` `src/shared/contract-changes/fast-path-presses.md`
 

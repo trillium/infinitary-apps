@@ -114,6 +114,12 @@ It is on by default, and your words can turn it off.
 When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
 Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
 
+## Daily lock
+
+**Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.
+Press **I did it** or Return, or say "visualized" with Talon.
+A new day starts at 4:00 AM, your crew keeps working behind the cover, and the switch is on until you turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.
@@ -144,6 +150,33 @@ Turned off, your first mate and the crewmate are woken as before and ask for the
 - **Open the conversation when you send a message** is on by default.
   A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
   Turned off, your last two messages and the replies show only above the message box.
+- **Link your computers' addresses in cards** is on by default.
+  One of your computers written in a card by its name and a port, such as `macbook:8300`, opens that page in your browser when you click it.
+  Turned off, those names stay plain words.
+
+### Fast path buttons
+
+**Fast path buttons** is on by default.
+It shows **Fast path** beside Pin on a task's record, on its row in Tasks and in its board tile's menu, for work that is open or running.
+Fast path sets the task to Urgent, so its waiting heavy runs start ahead of every other run in each computer's line; a run that is already going is never stopped, and a run still waits for room and for memory pressure to ease.
+**Leave fast path** puts back the priority the task had.
+Turned off, the buttons are hidden and every task's priority stays as it is.
+
+### Tradeoff charts
+
+When a card asks you to choose between options that differ in more than one way, such as reliability and how fast they ship, it draws a chart that compares them.
+**Tradeoff charts** chooses how that chart looks.
+**Bars**, the default, lists each option once, its words beside one bar for each quality, filled one, two or three steps from low to high, with the recommended option's bars in the accent color.
+**Radar** draws two qualities as one plane with each option placed on it, and three or more as a small radar shape on each option.
+Either way you pick an option by pressing its words, and the table the chart comes from stays folded under it.
+It is set on this computer only; phones and shared pages draw bars.
+### Zen mode
+
+**Zen mode** is on by default.
+It takes this computer's window to the whole screen, hides the top bar until the pointer rests on the top edge of the screen, and folds the side panels away; their keys still open them.
+Press **Option+Command+Z** (**Ctrl+Alt+Z** on Linux and Windows), the Zen button before Settings in the top bar, **View → Enter Zen Mode** or **Leave Zen Mode**, or say "zen mode" to your first mate or to command search.
+A window left in Zen mode opens in it again, and on Linux and Windows leaving full screen the system's way leaves Zen mode too.
+Turned off in **Appearance**, the button, the key and the words go, and the window leaves Zen mode.
 
 ### Fonts
 
@@ -183,6 +216,12 @@ A sound button sits just before **Settings** at the top of the window, whether t
 Press it to turn the music on or off; the **Ambient music** switch turns with it.
 Rest the pointer on it and it names the music that is playing; rest on the name, or press it, to pick another style from the list below it.
 Command search has **Play or stop ambient music** and **Choose ambient music** too.
+
+### Read cards aloud
+
+**Read cards aloud** puts a speaker button on each card, which reads the card in your computer's own voice ([Reading a card aloud](/cards-and-decisions/#reading-a-card-aloud)).
+It is on until you turn it off, and turning it off stops a card being read.
+Your iPhone and iPad keep a switch of their own.
 
 ## Runbooks
 

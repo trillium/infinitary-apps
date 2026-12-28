@@ -138,6 +138,69 @@ describe("a look sent to a view that may not know the line height for hats", () 
   });
 });
 
+// FORK-1286's Tradeoff charts choice joins the look; an older Mac's view reads the look strictly,
+// so a view whose hello does not list `tradeoff-chart` is sent the look without it
+// (docs/saved-data-compatibility.md, "Tradeoff charts").
+describe("a look sent to a view that may not know how tradeoff charts are drawn", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["task-key-names"] };
+  const newer = { ...older, changes: ["task-key-names", "tradeoff-chart"] };
+  const look = { theme: "dark", size: 100, tradeoffChart: "radar" };
+
+  it("leaves the field out for an older view and keeps it for a view that lists the change", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
+// The window title naming the view and Next tab following it join the look; an older Mac's view
+// reads the look strictly, so a view whose hello does not list a change is sent the look without
+// its field.
+describe("a look sent to a view that may not know the switches that follow the view", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["hats-line-height"] };
+  const look = { theme: "dark", size: 100, windowTitleNamesView: false, nextTabFollowsView: false };
+
+  it("leaves out each field the view's hello does not list", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      size: 100,
+    });
+    const titleOnly = { ...older, changes: ["hats-line-height", "window-title-names-view"] };
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(titleOnly))).toEqual({
+      theme: "dark",
+      size: 100,
+      windowTitleNamesView: false,
+    });
+    const both = { ...titleOnly, changes: [...titleOnly.changes, "next-tab-follows-view"] };
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(both))).toEqual(look);
+  });
+});
+
+// FORK-905's approved plan: a view's look carries Zen mode's switch and this
+// computer's Zen state only when its hello lists `zen-mode`, as an older
+// view's strict look refuses a field it does not know.
+describe("a look sent to a view that may not know Zen mode", () => {
+  const older = { protocolVersion: "16.0.0", system: "macos", changes: ["side-by-side-views"] };
+  const newer = { ...older, changes: ["side-by-side-views", "zen-mode"] };
+  const look = { theme: "dark", zenOffered: false, zen: true, sideBySideViews: false };
+
+  it("leaves both fields out for an older view and keeps the rest of the look", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(older))).toEqual({
+      theme: "dark",
+      sideBySideViews: false,
+    });
+    expect(
+      lookFor("inf:shell:preferences", { appearance: look, layout: {} }, unreadLook(older)),
+    ).toEqual({ appearance: { theme: "dark", sideBySideViews: false }, layout: {} });
+  });
+
+  it("sends a view that lists zen-mode both fields", () => {
+    expect(lookFor("inf:settings:appearance:get", look, unreadLook(newer))).toEqual(look);
+  });
+});
+
 describe("a look sent to a view that may not know hat shapes for panes", () => {
   const older = { protocolVersion: "16.0.0", system: "macos", changes: ["side-by-side-views"] };
   const newer = { ...older, changes: ["side-by-side-views", "hats-pane-shapes"] };

@@ -98,6 +98,7 @@ import {
   startAtLoginFor,
 } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
+import { homeCopyFor } from "./host/homeCopyFor";
 import {
   approverCustodyForMoves,
   nativeApproverForView,
@@ -148,6 +149,7 @@ import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
 import { windowRuns } from "./shellWindowRuns";
 import { ownStartEntry } from "./startAtBootContext";
+import { startToolActivityFeed, toolActivityFeedPlace } from "./toolActivity/feedServer";
 import { showTrayIcon } from "./trayIcon";
 import {
   chooseUserDataDir,
@@ -1375,6 +1377,22 @@ export async function startApp(
           // (docs/managed-policy.md, "The update channel").
           policy: channelPolicyOf(policy),
         }),
+        // A fork build follows its home from the home's own copy; never beside a run,
+        // whose bundle the run itself is started from (AGENTS.md, scripts/app-switch.sh).
+        ...(() => {
+          const homeCopy = besideRun
+            ? undefined
+            : homeCopyFor({
+                env: process.env,
+                packaged: app.isPackaged,
+                updatesOff: host.app.updatesOff === true,
+                platform: hostPlatform(),
+                executable: process.execPath,
+                dataDir,
+                quit: () => app.quit(),
+              });
+          return homeCopy ? { homeCopy } : {};
+        })(),
       });
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));
@@ -1558,6 +1576,15 @@ export async function startApp(
         .open()
         .catch((caught) => console.warn("[infinitary] web view did not start:", caught));
       app.once("will-quit", () => void webView.close());
+      // Each tool call and command, for a sidecar display (docs/tool-activity.md): it listens while
+      // its setting is on where the core runs, and on loopback alone where the organization leaves
+      // no network kind open, as the rest of the home does (docs/managed-policy.md).
+      const feedPlace = toolActivityFeedPlace(process.env);
+      const toolActivityFeed = startToolActivityFeed({
+        ...feedPlace,
+        tailnet: feedPlace.tailnet && networkOpen,
+      });
+      app.once("will-quit", () => void toolActivityFeed.stop());
       handleVoiceModelProtocol(voiceModel);
       handleFrameProtocol({
         mounts: frameMounts,

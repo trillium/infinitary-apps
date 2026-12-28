@@ -80,6 +80,7 @@ export const SPLIT_OWNER_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/axi/secretTaskFolder.test.ts",
       "src/core/browser/homeTaskBrowsers.test.ts",
       "src/core/core.capture.test.ts",
+      "src/core/core.dailyLock.test.ts",
       "src/core/core.wordsAuthority.test.ts",
       "src/core/notifications.test.ts",
       "src/core/orchestrator/attachedFiles.test.ts",

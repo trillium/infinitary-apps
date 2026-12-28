@@ -10,9 +10,11 @@ import { formatRefusalList } from "./refusalList";
  * plan, piece 2): a question's options weighed under a few headings, which the
  * author writes as a plain table marked `data-inf-tradeoff` and every reader -
  * the window, a view of another computer and the phone - draws when it builds
- * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). Two
- * headings draw as one scatter; three or more draw a small radar on each
- * option. Up, right and outward are always more of a heading, so High is the
+ * the body's markup (`withTradeoffCharts`, from `cardBodyMarkup`). It draws
+ * bars unless a window's look chose Radar (`TradeoffDrawing`,
+ * `src/shared/tradeoffBars.ts`). Under Radar two headings draw as one
+ * scatter and three or more a small radar on each option.
+ * Up, right and outward are always more of a heading, so High is the
  * outer ring. Each option appears once on the chart, and a press on it picks
  * the question's own option, which stays the keyboard's way to pick. The
  * table the author wrote stays under the chart, folded.
@@ -357,11 +359,11 @@ function rank(level: TradeoffLevel): number {
 }
 
 /** The marks the frame stylesheet and the form's own script read on an option's place on the chart. */
-function pickAttributes(row: TradeoffRow): string {
+export function pickAttributes(row: TradeoffRow): string {
   return ` data-inf-tradeoff-pick="${escapeHtml(row.option)}"${row.current ? " data-inf-tradeoff-current" : ""}${row.recommended ? " data-inf-tradeoff-recommended" : ""}`;
 }
 
-function optionWords(row: TradeoffRow, own: boolean): string {
+export function optionWords(row: TradeoffRow, own: boolean): string {
   const shown = own && row.placed ? row.placed.words : escapeHtml(row.words);
   return `<i data-inf-tradeoff-ring${row.multiple ? '="box"' : ""}></i><span data-inf-tradeoff-words>${shown}</span>`;
 }
@@ -475,6 +477,13 @@ function scatterChart(table: TradeoffTable, own: boolean): string {
   return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
 }
 
+/**
+ * Draws one sound table's chart; `own` is whether every option shows in its
+ * label's own words. A window may choose another drawing than the plane and
+ * radar (`src/shared/tradeoffBars.ts`).
+ */
+export type TradeoffDrawing = (table: TradeoffTable, own: boolean) => string;
+
 /** The mark that takes a charted option's label and control out of view. */
 const CHARTED = " data-inf-tradeoff-charted";
 
@@ -484,15 +493,20 @@ const CHARTED = " data-inf-tradeoff-charted";
  * label stood, in the labels' own words, and the labels and controls leave
  * view but stay in the form, the keyboard's way to each option. The table as
  * written stays in its place, in a fold. A table the card checks would refuse stays as
- * written, so an older card still reads.
+ * written, so an older card still reads. `draw` draws each chart in place of
+ * the plane and radar.
  */
-export function withTradeoffCharts(html: string): string {
+export function withTradeoffCharts(html: string, draw?: TradeoffDrawing): string {
   const tables = tradeoffTables(html);
   if (tables.length === 0) return html;
   const edits: { at: number; end: number; put: string }[] = [];
   for (const table of tables) {
     const own = table.rows.every((row) => row.placed);
-    const chart = table.headings.length === 2 ? scatterChart(table, own) : radarChart(table, own);
+    const chart = draw
+      ? draw(table, own)
+      : table.headings.length === 2
+        ? scatterChart(table, own)
+        : radarChart(table, own);
     const written = html.slice(table.start, table.end);
     // i18n-exempt: markup around the catalog's words, not shown as typed
     const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(m.cardTradeoffTable())}</summary>${written}</details>`;

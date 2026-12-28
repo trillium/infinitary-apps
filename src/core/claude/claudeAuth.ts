@@ -64,6 +64,7 @@ import {
   SetupTokenMissing,
   setupTokenRefusalText,
 } from "./setupTokens";
+import { loginIdsOf } from "./tokenLogin";
 
 /**
  * The Claude account backend (account-broker phase 7). Each Claude account
@@ -265,8 +266,8 @@ export type ClaudeAuthBackendOptions = {
    */
   setupToken?: () => Promise<string | undefined>;
   /**
-   * The folder of setup-token files already on this computer. Set on macOS
-   * when the app is installed. Absent, a marker is unsigned rather than a
+   * The folder of setup-token files this computer adopts accounts from
+   * (`installedTokenFolder`). Absent, a marker is unsigned rather than a
    * subscription the client would read.
    */
   setupTokenDir?: string;
@@ -1105,6 +1106,10 @@ export class ClaudeAuthBackend implements AccountBackend {
         ...(read.identity.label ? { label: read.identity.label } : {}),
         ...(read.identity.organization ? { organization: read.identity.organization } : {}),
         ...(read.auth.subscriptionType ? { plan: planLabel(read.auth.subscriptionType) } : {}),
+        ...loginIdsOf({
+          account: read.identity.accountUuid,
+          organization: read.identity.organizationUuid,
+        }),
       };
       return {
         state: "healthy",

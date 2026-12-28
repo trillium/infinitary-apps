@@ -26,6 +26,7 @@ import { FIRSTMATE_CONTRACT_VERSION, firstmatePromptSha } from "../pi/piResource
 import type { ModelSession } from "../session/session";
 import { type AskRecord, askReceipt, FEEDBACK_FROM_APP_VIA } from "../storage/askStore";
 import { FIRSTMATE_RECIPIENT, INBOX_ATTEMPT_MAX } from "../storage/inboxStore";
+import { FIRST_MATE_CALLER, watchTools } from "../toolActivity/toolActivity";
 import type { OpenWindow } from "../windowRunChannels";
 import type { DeliveryNote } from "./answerDelivery";
 import { AnswerDeliveryCheck, cardLookups } from "./answerDeliveryCheck";
@@ -329,7 +330,10 @@ export class FirstmateAgent {
     this.seat = new FirstmateSeat(options, {
       running: () => this.running,
       tools: (answerWhole, writingModel, commands) =>
-        buildFirstmateTools(this.toolHost(), answerWhole, writingModel, commands),
+        watchTools(
+          buildFirstmateTools(this.toolHost(), answerWhole, writingModel, commands),
+          FIRST_MATE_CALLER,
+        ),
       sequences: () => this.inWords(() => this.context.servedSequences()),
       contextChanged: () => this.context.delivery.reset(),
       onSessionEvent: (event) => this.inWords(() => this.events.onSessionEvent(event)),

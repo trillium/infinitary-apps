@@ -36,9 +36,15 @@ import { carryOnWords, RESTART_RESUMED_WORDS } from "../tasks/recordActivity";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import type { WorkspaceService } from "../workspace/workspaceService";
-import { type CrewmateSpec, crewmateRenewedNote, crewmateRestartText } from "./crewSession";
+import {
+  type CrewmateRestart,
+  type CrewmateSpec,
+  crewmateRenewedNote,
+  crewmateRestartText,
+} from "./crewSession";
 import type { AccountAttachment } from "./crewSupervisorOptions";
 import { type SaveThere, updatePauseLine } from "./crewUpdates";
+import { conversationRestartWake } from "./turnWakes";
 import { RESTART_REPLAY_NOTE, renderWake } from "./wakes";
 
 fakeCrewTimersEachTest();
@@ -1504,6 +1510,199 @@ describe("CrewSupervisor", () => {
       expect(crewmate.promptCalls[0]).toMatch(/carry on$/);
     },
   );
+
+  // FORK-1634: a task's next turn gets one restart message with one copy of its
+  // brief. The waiting rows are as a parked task stacked them, one per reopen.
+  const stackedTask = (session: string, restarts: readonly CrewmateRestart[], served = 0) => {
+    const crewmate = fakeCrewmate({
+      sessionId: session,
+      resume: { backend: "claude", sessionId: session },
+    });
+    const harness = setup(crewmate, {
+      alsoServes: ["claude"],
+      bind: async (accountId) => ({ backend: "claude", accountId: accountId ?? "" }),
+    });
+    const { tasks, inbox } = harness;
+    seedTask(tasks, {
+      id: "t-parked",
+      title: "Old task",
+      prompt: "old work",
+      repoId: null,
+      repoDir: "/tmp/repo",
+      worktreeDir: "/tmp/wt",
+      branch: "fm/task-t-parked",
+      sessionFile: OLD_CLAUDE,
+      accountId: "acct_signed_in",
+      status: "idle",
+      createdAt: Date.now(),
+    });
+    tasks.recordBrief("t-parked", ["Goal: count the rivets."]);
+    for (const restart of restarts)
+      inbox.enqueueWake(
+        "t-parked",
+        conversationRestartWake({
+          restart,
+          taskKey: tasks.get("t-parked")?.key ?? "",
+          brief: "Goal: count the rivets.",
+          earlier: `/saved/${restart.from}.jsonl`,
+        }),
+        "agent",
+        "t-parked",
+      );
+    // Handed to a turn that did not end clean, as a context overflow leaves it.
+    const handed = inbox
+      .allFor("t-parked")
+      .slice(0, served)
+      .map((row) => row.id);
+    inbox.markDelivered(handed);
+    inbox.release(handed);
+    return { ...harness, crewmate };
+  };
+
+  const expectToldOnce = async (
+    { crewmate, inbox }: ReturnType<typeof stackedTask>,
+    path: string,
+  ) => {
+    await tick();
+    const prompt = crewmate.promptCalls[0] ?? "";
+    const count = (words: string) => prompt.split(words).length - 1;
+    expect(count("Your conversation has restarted")).toBe(1);
+    expect(count("Goal: count the rivets.")).toBe(1);
+    expect(prompt).toContain(`/saved/${path}.jsonl`);
+    expect(count("/saved/")).toBe(1);
+    crewmate.finishPrompt();
+    await tick();
+    expect(
+      [...inbox.allFor("t-parked"), ...inbox.inFlight("t-parked")].filter(
+        (row) => row.facts?.kind === "conversation-restart",
+      ),
+    ).toEqual([]);
+    return prompt;
+  };
+
+  const empty = (from: string) => ({ from, changed: "unopenable" }) as const;
+  const repair = { from: "c0", changed: "repair", level: "normal", at: 1 } as const;
+
+  it.each([
+    // Every later conversation took no turn, so the oldest transcript is the real one.
+    { name: "empty reopens", oldest: empty("c0"), session: NEW_CLAUDE, served: 0, path: "c0" },
+    // The conversation the first row opened took a turn: its transcript is the newer work.
+    { name: "a turn between", oldest: empty("c0"), session: NEW_CLAUDE, served: 1, path: "c1" },
+    // A parked task that keeps its id queues no new row, so serving alone folds them.
+    { name: "a kept id", oldest: empty("c0"), session: OLD_CLAUDE, served: 0, path: "c0" },
+    // A repair's rules are told nowhere else, so a later failed reopen keeps them.
+    { name: "a repair", oldest: repair, session: NEW_CLAUDE, served: 0, path: "c0" },
+  ])("tells the next turn once of waiting restarts: $name", async (each) => {
+    const parked = stackedTask(each.session, [each.oldest, empty("c1")], each.served);
+    await parked.supervisor.steer.steerCrewmate("t-parked", "carry on");
+    const prompt = await expectToldOnce(parked, each.path);
+    expect(prompt.includes("merge approval covers")).toBe(each.oldest === repair);
+    expect(prompt).toMatch(/carry on$/);
+  });
+
+  // The newer reason is the one the host matches to open fresh, and what an
+  // older one alone said rides beside it.
+  it.each([
+    {
+      older: {
+        from: "c0",
+        changed: "computer",
+        to: "studio",
+        leftBehind: { on: "laptop", head: "abcdef1234" },
+      },
+      kept: "was out of reach",
+    },
+    { older: { from: "c0", changed: "crashed" }, kept: "check what it ran" },
+    { older: repair, kept: "merge approval covers" },
+  ] as const)(
+    "keeps a newer context restart over an older $older.changed one, on the lane's own delivery",
+    async ({ older, kept }) => {
+      const parked = stackedTask(NEW_CLAUDE, [older, { from: OLD_CLAUDE, changed: "context" }]);
+      await parked.supervisor.watch.sweepTaskLane("t-parked", Date.now());
+      const prompt = await expectToldOnce(parked, "c0");
+      expect(prompt).toContain("restarted: your earlier conversation reached the model's context");
+      expect(prompt).toContain(kept);
+    },
+  );
+
+  const offOf = (on: string, head: string) =>
+    ({
+      from: `c-${on}`,
+      changed: "computer",
+      to: "studio",
+      leftBehind: { on, head },
+    }) as const;
+
+  // A second move before any turn still left the first one's work behind.
+  it.each([
+    { second: offOf("desktop", "fedcba9876"), from: "desktop" },
+    { second: { from: "c1", changed: "computer", to: "studio" } as const, from: undefined },
+  ])("keeps what a move left behind over a second move off $from", async ({ second, from }) => {
+    const parked = stackedTask(OLD_CLAUDE, [offOf("laptop", "abcdef1234"), second]);
+    await parked.supervisor.steer.steerCrewmate("t-parked", "carry on");
+    const prompt = await expectToldOnce(parked, "c-laptop");
+    expect(prompt).toContain("nothing came from laptop");
+    if (from) expect(prompt).toContain(`nothing came from ${from}`);
+  });
+
+  // A saved switch to another provider runs as the lane opens the task, after
+  // the lane read its rows, and queues the restart that folds them away.
+  it("tells once of a restart queued while the lane opens the task", async () => {
+    const sol = { provider: "openai-codex", id: "gpt-6.1-sol" };
+    const moved = fakeCrewmate({
+      model: sol,
+      sessionId: "s-moved",
+      resume: { backend: "pi", sessionFile: "/tmp/s-moved.jsonl" },
+    });
+    const { supervisor, tasks, inbox } = setup(moved, {
+      routedModel: sol,
+      movePick: () => sol,
+      alsoServes: ["claude"],
+    });
+    seedTask(tasks, {
+      id: "t-switching",
+      title: "Old task",
+      prompt: "old work",
+      repoId: null,
+      repoDir: "/tmp/repo",
+      worktreeDir: "/tmp/wt",
+      branch: "fm/task-t-switching",
+      sessionFile: OLD_CLAUDE,
+      accountId: "acct_signed_in",
+      status: "idle",
+      createdAt: Date.now(),
+    });
+    tasks.recordBrief("t-switching", ["Goal: count the rivets."]);
+    const model = `${sol.provider}/${sol.id}`;
+    tasks.placement.setModelSwitch("t-switching", {
+      by: "captain",
+      model,
+      to: model,
+      at: Date.now(),
+    });
+    inbox.enqueueWake(
+      "t-switching",
+      conversationRestartWake({
+        restart: { from: OLD_CLAUDE, changed: "context" },
+        taskKey: tasks.get("t-switching")?.key ?? "",
+        brief: "Goal: count the rivets.",
+      }),
+      "agent",
+      "t-switching",
+    );
+    await supervisor.watch.sweepTaskLane("t-switching", Date.now());
+    await tick();
+    const prompt = moved.promptCalls[0] ?? "";
+    expect(prompt.split("Your conversation has restarted").length - 1).toBe(1);
+    expect(prompt.split("Goal: count the rivets.").length - 1).toBe(1);
+  });
+
+  it("tells once of waiting restarts on a reopened crewmate's own carry-on turn", async () => {
+    const parked = stackedTask(OLD_CLAUDE, [empty("c0"), empty("c1")]);
+    const task = await parked.supervisor.sessions.resumeTask("t-parked");
+    parked.supervisor.turns.carryOn(task);
+    await expectToldOnce(parked, "c0");
+  });
 
   it("carries a crewmate whose conversation renewed under changed instructions into its new one", async () => {
     // The earlier conversation's saved transcript, which the crewmate is pointed at.

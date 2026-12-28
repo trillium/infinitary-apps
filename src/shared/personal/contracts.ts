@@ -88,7 +88,8 @@ export type PanelReadName =
   | "knowledge.entry"
   | "knowledge.directions"
   | "knowledge.direction"
-  | "settings.current";
+  | "settings.current"
+  | "cursorless.cheatsheet";
 
 /**
  * Physical-system observations, not task limits or available scheduling capacity.
@@ -765,6 +766,47 @@ export type PanelSettings<N extends PanelSettingName = PanelSettingName> = {
   [K in N]: PanelSettingValues[K];
 };
 
+/** One spoken form of the Cursorless cheatsheet and what it does. */
+export type PanelCheatsheetVariation = { spokenForm: string; description: string };
+export type PanelCheatsheetItem = {
+  id: string;
+  type?: string;
+  variations: PanelCheatsheetVariation[];
+};
+export type PanelCheatsheetSection = { id: string; name: string; items: PanelCheatsheetItem[] };
+
+/** One hat mode key and what it does, by the name of its action. */
+export type PanelCheatsheetHatKey = { keys: string; action: string };
+
+/** The Cursorless cheatsheet's data, in the words of the person's Talon file or Cursorless's own. */
+export type PanelCheatsheetData = {
+  /** Cursorless's sections, kept to what the window answers, in Cursorless's order. */
+  sections: PanelCheatsheetSection[];
+  /** Actions that need a message box, listed after the ones that work on any word. */
+  boxActions: PanelCheatsheetItem[];
+  /** The count of actions that work, anywhere and in a message box. */
+  working: { any: number; box: number; refused: number };
+  /** Hat colors and shapes by Cursorless's own id, with the spoken form each has. */
+  colors: PanelCheatsheetItem[];
+  shapes: PanelCheatsheetItem[];
+  hatModeKeys: PanelCheatsheetHatKey[];
+  /**
+   * Each action's spoken form by Cursorless's action id, the first one as the rows show it,
+   * for a note that names an action the page does not list; an action with no words is absent.
+   */
+  actionWords: Record<string, string>;
+};
+
+/**
+ * `cursorless.cheatsheet`: the person's own Talon words as the cheatsheet's data,
+ * read on the computer whose window shows the panel; or, when that computer has
+ * no readable `~/.cursorless/state.json`, that it has none, and the panel keeps
+ * Cursorless's own words.
+ */
+export type PanelCursorlessCheatsheet =
+  | { words: "own"; data: PanelCheatsheetData }
+  | { words: "default"; reason: "missing" | "unreadable" };
+
 /** The value each read delivers. */
 export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
   ? PanelComputerResources
@@ -800,7 +842,9 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
                                 ? PanelKnowledgeDirectionRead
                                 : N extends "settings.current"
                                   ? PanelSettings
-                                  : PanelFeedLine[];
+                                  : N extends "cursorless.cheatsheet"
+                                    ? PanelCursorlessCheatsheet
+                                    : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 
@@ -1179,6 +1223,11 @@ export type PanelView = {
    * null for every project. A panel that lists tasks narrows to it.
    */
   focusedProjectId: string | null;
+  /**
+   * Whether the window draws the Fast path presses (Settings, Appearance):
+   * set only on a desktop window while they are on, never on a phone.
+   */
+  fastPath?: boolean;
 };
 
 /**
@@ -1228,6 +1277,14 @@ export type PanelTasks = {
    * like a move. A refusal comes back as the app's words.
    */
   pin: (taskId: string, pinned: boolean) => Promise<PanelMoveResult>;
+  /**
+   * The captain's fast path (`on` false leaves it): priority 0, which every
+   * computer's heavy-run line starts first, or the priority the press found
+   * back. Written on the captain's own click or key in this page, like a
+   * move; a refusal comes back as the app's words. Set only on a desktop
+   * window, never on a phone.
+   */
+  fastPath?: (taskId: string, on: boolean) => Promise<PanelMoveResult>;
 };
 
 /** An app setting a panel may change (`manifest.json` `"actions"`): a line of the app's action catalog, the same one the first mate changes it through. */
@@ -1244,8 +1301,10 @@ export type PanelChangeSetting =
   | "automation-pause-all"
   | "automation-state"
   | "build-contents"
+  | "card-back"
   | "card-size"
   | "choice-leaves-at-once"
+  | "computer-links"
   | "copy-stop"
   | "cost-limit"
   | "crew-finishes-declared"
@@ -1267,6 +1326,7 @@ export type PanelChangeSetting =
   | "device-rename"
   | "device-try-again"
   | "dictation"
+  | "early-reset"
   | "firstmate-account"
   | "firstmate-model"
   | "font"
@@ -1274,6 +1334,7 @@ export type PanelChangeSetting =
   | "hats-line-height"
   | "cursorless-card-cursor"
   | "hats-pane-shapes"
+  | "hats-type-at-cursor"
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"
@@ -1283,6 +1344,7 @@ export type PanelChangeSetting =
   | "model-pins"
   | "models-check"
   | "new-opens-cards"
+  | "next-tab-follows-view"
   | "notifications"
   | "panel"
   | "panel-collapse"
@@ -1295,10 +1357,12 @@ export type PanelChangeSetting =
   | "project-runs-on"
   | "project-settings"
   | "projects-folder"
+  | "read-cards-aloud"
   | "refresh-usage"
   | "release-page"
   | "runbook"
   | "runbook-copy"
+  | "fast-path-presses"
   | "send-opens-conversation"
   | "show-in-dock"
   | "show-whats-new"
@@ -1307,12 +1371,16 @@ export type PanelChangeSetting =
   | "summary-point"
   | "task-key-names"
   | "theme"
+  | "tradeoff-chart"
   | "update-channel"
   | "update-check"
   | "usage-unit"
   | "voice-model"
   | "window-size"
-  | "window-wash";
+  | "window-title-names-view"
+  | "window-wash"
+  | "zen-mode"
+  | "zen-mode-offered";
 
 /**
  * The settings a panel that names them (`manifest.json` `"actions"`) changes,

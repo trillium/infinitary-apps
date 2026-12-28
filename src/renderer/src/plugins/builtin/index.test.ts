@@ -218,6 +218,7 @@ describe("the built-in plugin", () => {
     expect(panel?.commands?.map((command) => [command.id, command.key])).toEqual([["open", "⌃⌥/"]]);
     expect([...open.declaredReads(gatedPluginId("cursorless-cheatsheet"))]).toEqual([
       "settings.current",
+      "cursorless.cheatsheet",
     ]);
   });
 });

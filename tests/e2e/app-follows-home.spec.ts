@@ -278,6 +278,65 @@ test("an app on another computer whose download stopped tries again by itself an
   }
 });
 
+// FORK-159's part view-follows-home: "when the view is a fork build and its home runs a newer
+// fork version, fetch the home's own copy over the connection, check that its code signature
+// names the same signing identity as the running copy, and install it through the existing
+// follow steps ... A signature mismatch refuses and reports failed with its words."
+// The home's copy, its signature and the replacing are stood in (src/main/host/homeCopyFor.ts),
+// so the real follow, the wait for nobody to use the app and every request run as they do.
+for (const signed of ["the same identity", "another identity"] as const) {
+  test(`a fork build's app follows the home's own copy when it is signed by ${signed}`, async () => {
+    test.setTimeout(240_000);
+    const opened: LaunchedApp[] = [];
+    try {
+      const home = await launchApp({
+        userDataDir: scratchDir("infinitary-app-follows-fork-"),
+        env: { INFINITARY_DEVICE_NAME: HOME },
+      });
+      opened.push(home);
+      const version = await home.page.evaluate(
+        async () => (await window.infinitary.update.status()).currentVersion,
+      );
+      const installs = join(scratchDir("infinitary-app-follows-fork-installs-"), "installs");
+      const same = signed === "the same identity";
+      const view = await viewJoining(home, null, 0, {
+        INFINITARY_DEVICE_NAME: VIEW,
+        INFINITARY_UPDATE_CURRENT_VERSION: OLDER,
+        INFINITARY_HOME_COPY_STAND_IN: installs,
+        INFINITARY_HOME_COPY_STAND_IN_VERSION: version,
+        INFINITARY_HOME_COPY_STAND_IN_IDENTITY: same
+          ? "Stand-in identity"
+          : "Another signing identity",
+      });
+      opened.push(view);
+      const row = await viewRow(home);
+      const kept = evidence();
+      if (same) {
+        // It follows the home's copy and starts again on it by itself.
+        await step(row, "restarting", m.devicesAppRestarting({ version }));
+        await installing(installs, version, 1);
+        if (kept) await regionShot(row, join(kept, "fork-copy-restarting-row.png"));
+        return;
+      }
+      // Refused, and the row says it failed with the app's own words after the home's.
+      const notice = row.locator("[data-device-app-follow]");
+      await expect(notice).toHaveAttribute("data-device-app-follow", "failed", {
+        timeout: 60_000,
+      });
+      await expect(notice).toContainText(
+        m.updateHomeCopyOtherIdentity({
+          theirs: "Another signing identity",
+          mine: "Stand-in identity",
+        }),
+      );
+      expect(installed(installs)).toEqual([]);
+      if (kept) await regionShot(row, join(kept, "fork-copy-refused-row.png"));
+    } finally {
+      for (const app of opened.reverse()) await app.close().catch(() => {});
+    }
+  });
+}
+
 // INF-14651's plan, the captain's pick "A row for every computer, with its version and progress":
 // "you watch each one catch up without leaving General", on the first mate's own window and on a
 // window that controls it.

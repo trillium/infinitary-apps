@@ -45,6 +45,8 @@ let boardSeen = false;
 let stopBoard: (() => void) | null = null;
 const earlier = new Map<string, TaskView>();
 const asked = new Set<string>();
+/** Keys whose exact read has answered, with a task or none, so a caller need not wait on them. */
+const answered = new Set<string>();
 const wanted = new Map<string, number>();
 /** How many readers hold the board for its rows alone (`hold`), naming no key. */
 let holds = 0;
@@ -82,20 +84,26 @@ function flushLookups(): void {
   for (let at = 0; at < keys.length; at += TASK_KEYS_PER_READ) {
     void window.infinitary.plugins
       .read("tasks.keys", { keys: keys.slice(at, at + TASK_KEYS_PER_READ) })
-      .then(found)
+      .then((rows) => found(rows, keys.slice(at, at + TASK_KEYS_PER_READ)))
       .catch(() => {
         // A home built before this read answers each key's search of earlier work.
         for (const key of keys.slice(at, at + TASK_KEYS_PER_READ)) {
           void window.infinitary.plugins
             .read("tasks.search", { query: key })
-            .then((rows) => found(rows.filter((row) => row.key === key)))
+            .then((rows) =>
+              found(
+                rows.filter((row) => row.key === key),
+                [key],
+              ),
+            )
             .catch(() => {});
         }
       });
   }
 }
 
-function found(rows: readonly TaskView[]): void {
+function found(rows: readonly TaskView[], read: readonly string[] = []): void {
+  for (const key of read) answered.add(key);
   if (rows.length === 0) return;
   for (const task of rows) earlier.set(task.key, task);
   changed();
@@ -161,6 +169,10 @@ export const taskKeyIndex = {
   /** The recorded task with exactly this key, as last read, or undefined. */
   task(key: string): TaskView | undefined {
     return boardRows.get(key) ?? earlier.get(key);
+  },
+  /** Whether this key's exact read has answered, so a key with no task there is known to name none. */
+  answered(key: string): boolean {
+    return answered.has(key);
   },
   /** The tasks of the board as last read, while a reader holds it. */
   rows(): TaskView[] {

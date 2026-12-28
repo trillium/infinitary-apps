@@ -188,6 +188,16 @@ The card leaves your stack and waits in the list's put-aside group and under Wai
 When the time comes it returns on top as a new card, and opening it early ends the snooze.
 In a terminal, `infinitary-axi card act <card id> snooze --until tomorrow` does the same, and with no `--until` it snoozes for 1 hour.
 
+## Going back to a card
+
+Press ⌥⌘B (Ctrl+Alt+B on Linux and Windows) to see the last card you used: one you pressed, filled in, replied on or opened in this window.
+Press it again for the card you used before that one.
+In command search it is **Go back to the last card you used**.
+A card you already answered opens read-only with the choice you made, and closing it returns you to the card you came from.
+A card you put aside comes back to the stack.
+With [Talon](https://talonvoice.com), copy `talon/infinitary_app.py` and `talon/infinitary_card_back.talon` from the project's repository into your Talon user folder and say "card back".
+To turn it off, use **Go back to the last card you used** in Settings, Appearance.
+
 ## Maximizing a card
 
 **Maximize card**, the arrows just before the minus in a card's corner, gives the card the window's full height for a long read; press **Restore card** or Esc to give it its usual size.
@@ -206,6 +216,13 @@ Each reason you want a card gone has one way:
 - **Talk it over**: type your words and press **Chat**. The card stays open while its author answers, revises or withdraws it.
 - **Seen and done with**: press **Close** on an ended card, or **Got it** on a note. The card leaves your screen and the record stays unchanged.
 
+## When the app ends a card
+
+A card whose task closed, or that your own words or a newer card from its author settled, can end by itself.
+It shows **Ended** with one **Close** and a line saying what changed and when, and its author is told.
+A card the app cannot judge gets one line at its top saying what changed, and keeps its buttons.
+Turn this off in **Settings**, **Intelligence**, **Decisions**, **Cards that no longer apply**.
+
 ## Finding words in a card
 
 Press ⌘F (Ctrl+F on Linux and Windows), or pick **Find in this card** in the **⋯** menu at the card's top, to find words in the card on screen.
@@ -223,14 +240,32 @@ It looks through the whole card: its title, its body, its folded sections and it
 A folded section opens when the match is inside it.
 It works the same in a past card, in [the whole conversation](/the-first-mate/#the-whole-conversation) and on a task's card, except on its Browser tab.
 
+## Reading a card aloud
+
+With **Read cards aloud** on, as it is until you turn it off in [Settings → Appearance](/settings/#read-cards-aloud), each card has a speaker button at its top.
+Press it, or ⌥⌘R (Ctrl+Alt+R on Linux and Windows), to hear the card in your computer's own voice: its title, then its body as drawn, then its choices, naming the default.
+With the card's thread open, it reads each message in the thread, with who wrote it, instead of the body.
+
+- A strip under the card shows the line it is on, **Pause** or **Play**, **Stop**, the previous and the next line, and the speed: 1×, 1.25×, 1.5× or 2×.
+- While it reads, click a paragraph in the card to jump there; the click still does what it does.
+- The speed you pick stays for the next card.
+
+Reading stops when you press **Stop** or the speaker again, reach the end, press one of the card's choices, close the card or put it aside, bring another card to the front, play a sound clip, or when the card is revised.
+It keeps reading while the window is hidden, and ambient music goes quiet while a card is read.
+
 ## Links in a card
 
 A web address in a card opens in your default browser when you click it, tap it or press Enter on it.
 That includes an address a crewmate wrote as plain words, such as a step that says to open a sign-in page, on your computer and on your iPhone or iPad.
 It takes addresses that start with https://, and http:// addresses on your own computer.
+On your computer, one of your computers written by its short name and a port, such as `macbook:8300`, opens too, as an http:// address.
+A name that is not one of your computers stays plain words, and your iPhone or iPad leaves these names as words.
+**Link your computers' addresses in cards** in [Settings](/settings/#appearance) turns these links off.
 A long address wraps inside the card.
 An address the app cannot open stays as words, in the card and in its thread, so it never looks like a link that does nothing.
 An address in a card's thread, in your replies and in the crew's, opens the same way.
+
+A card's id in a card's thread, such as `card-fm-165-fe1b84`, is a link too while your computer keeps that card: click it or press Enter to open that card.
 
 ## Copying text from a card
 

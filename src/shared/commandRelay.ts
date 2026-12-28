@@ -4,8 +4,9 @@ import { z } from "zod";
  * What `infinitary-axi` on a computer whose window controls a first mate
  * elsewhere asks that first mate (`command-relay.md`, docs/connection.md,
  * "The window's own door"): one operation of the command's table, asked as
- * the captain at this computer. The window answers `window` verbs for its
- * own screen and the contract's listing itself.
+ * the captain at this computer. The window answers every window run and
+ * window command list for its own screen, whichever verb sent it, and the
+ * contract's listing itself.
  */
 export const COMMAND_RELAY_CHANGE = "command-relay";
 

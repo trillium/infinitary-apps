@@ -160,6 +160,8 @@ export type ShellOptions = {
   relaunch: (how?: { startHere?: boolean; letGoJob?: boolean }) => void;
   /** This Mac's own installed app's update checker, which a view answers its update notice from. */
   updates: UpdateChecker;
+  /** How a fork build open as a view follows its home from the home's own copy (`ViewBackendOptions.homeCopy`). */
+  homeCopy?: ViewBackendOptions["homeCopy"];
   /**
    * Opens a page in this computer's browser, for a view of a first mate
    * (`ViewBackendOptions.openPage`).

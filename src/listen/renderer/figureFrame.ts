@@ -5,6 +5,7 @@ import fontsCss from "../../renderer/src/design/tokens/fonts.css?raw";
 import spacingCss from "../../renderer/src/design/tokens/spacing.css?raw";
 import typographyCss from "../../renderer/src/design/tokens/typography.css?raw";
 import { FRAME_BASE_STYLE } from "../../renderer/src/plugins/frames/frameStylesheet";
+import { TRADEOFF_BARS_STYLE } from "../../renderer/src/plugins/frames/tradeoffBarsStyle";
 import type { ListenTheme } from "../shared/view";
 
 /**
@@ -54,6 +55,7 @@ function frameStyles(): string {
     revealsCss,
     fontFaces(),
     FRAME_BASE_STYLE,
+    TRADEOFF_BARS_STYLE,
     FIGURE_STYLE,
   ].join("\n");
   return stylesheet;

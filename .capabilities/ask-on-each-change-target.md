@@ -1,7 +1,7 @@
 # Ask on each change as a fork project's Target project
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `124c01bab` `a163afc74`
+- Commits: `124c01bab` `a163afc74` `f512b8274`
 - Upstream change: none
 
 ## What
@@ -18,7 +18,7 @@ A fork's change may belong in the fork or upstream, and the captain decides each
 
 src/core/orchestrator (starts.ts, hostOps.ts, firstmateContext.ts), src/core/pi/taskTools.ts, docs/forge.md
 
-The buttons' rows: src/renderer/src/app/stage/StackedCard.tsx (`pairLast`, `withChat`), src/renderer/src/cards/footerLift.ts (`useWholeWordGroups`), tests/browser/card-footer-whole-words.test.tsx, tests/browser/approval-card-five-actions.test.tsx
+The buttons' rows: src/renderer/src/app/stage/StackedCard.tsx (`pairLast`, `withChat`), src/renderer/src/cards/footerLift.ts (`useWholeWordGroups`), which finds the pending word by the `data-button-pending` mark in src/renderer/src/design/core/Button.tsx, tests/browser/brokenWords.ts, tests/browser/card-footer-whole-words.test.tsx, tests/browser/approval-card-five-actions.test.tsx
 
 ## Checked against upstream
 

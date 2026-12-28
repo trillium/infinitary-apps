@@ -49,6 +49,15 @@ export interface TextEditor {
    * @return `true` if the this text editor is equal to `other`.
    */
   isEqual(other: TextEditor): boolean;
+
+  /**
+   * Infinitary: the words a take of `range` selects, which the host can lay
+   * out other than as the document's lines between its two ends; a copy and a
+   * bring read them in place of the document's text (`takenText` in
+   * `lib-engine/util/targetUtils.ts`). Undefined where the document's text
+   * stands for the range.
+   */
+  takenText?(range: Range): string | undefined;
 }
 
 export interface SetSelectionsOpts {

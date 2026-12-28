@@ -459,6 +459,12 @@ In the **Answer page** row of a client, press **Make link** to put its page onli
 Anyone with the link sees that project's open cards and can press their buttons, each marked **From** the client's name; a button that needs one of your consents stays yours to press.
 **Copy link** copies the same address again, **New link** replaces it and ends the old one, and **End link** closes the page.
 
+## Read crew and account use
+
+A program allowed to read can also read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer.
+The `infinitary-axi usage` command prints the same, and a device signed in to Tailscale as you can open `usage.json` on your computer's tailnet address with no link.
+**Serve crew and account use**, in **Connected services**, stops all three; it is on until you turn it off.
+
 ## Log links
 
 **Log links**, in the same list, let another device read your first mate's log in a browser.
@@ -473,6 +479,18 @@ Ask your first mate for its log, such as "open your log on my MacBook", and it o
 On a phone, press **Open the log** on the card your first mate puts up; the same card comes up when no window is open on the computer you named.
 That browser keeps a link of its own, listed under **Log links**, which replaces the one that computer or phone had.
 The device is on your tailnet, and the web view is turned on.
+
+## Tool calls on a display
+
+**Tool calls on a display**, in the same list, puts each tool call your first mate, your crew and connected programs make, and each Infinitary command, on a live page with what ran and what came back.
+Open `http://<computer>:47625/live` in a browser, where `<computer>` is the Tailscale name of the computer your first mate runs on, or show that address as one half of a split app on a Sidecar display panel.
+This computer and your own devices on your tailnet can open it; other devices and other sites' pages cannot.
+The newest call shows large, and pressing another in the list of recent calls below it shows that one.
+Keys, tokens and passwords in a call are hidden, but your own words, paths and what came back are shown.
+A command that can carry a key, such as one that adds a custom API or signs in to a code host with a key, shows its name without what you gave it or what came back.
+It is on by default; turn the switch off and nothing is kept and the page stops answering.
+Calls a crewmate makes while it works on another of your computers, and commands you run on a computer whose window controls your first mate, show there too, with that computer's name beside who made them; the same switch decides.
+Programs run under `infinitary-load-axi run` do not show.
 
 ## Private sites
 

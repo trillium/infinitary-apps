@@ -34,6 +34,7 @@ import SwiftUI
             PhoneView(model: model)
                 // This device's own Theme (PhoneAppearance), set on the window so every sheet and the keyboard follow it.
                 .background(PhoneWindowLook(look: appearance.look, ownThemes: appearance.ownThemes))
+                .modifier(PhoneDailyLockCover(model: model, appearance: appearance))
                 .environment(appearance)
                 .font(PhoneFont.body)
                 .tint(PhoneTheme.accent)
@@ -123,7 +124,7 @@ struct PhoneView: View {
                     ToolbarItem(placement: .topBarLeading) {
                         // INF-2820 piece 2: with the computer button gone, Settings' value gives the computer shown and
                         // the reach line's words, which keep the time it went out of reach that the button gave VoiceOver.
-                        Button { openSettings() } label: { PhoneSymbol.settings.image }
+                        Button { openSettings() } label: { PhoneSymbol.settings.image.phoneHatIcon() }
                             .accessibilityLabel(PhoneMessages.phoneCommonSettings())
                             .accessibilityValue(model.shown.map { PhoneMessages.phoneSettingsComputerSummary(computer: $0.mac.name, reach: $0.reachLine) } ?? "")
                             .accessibilityIdentifier("phone-settings")

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-kept-journey-history-e6e5f682d",
+      "reason": "Names a landed commit in the fork's .capabilities/kept-journey-history.md; it changes no code a person runs."
+    }
+  ]
+}

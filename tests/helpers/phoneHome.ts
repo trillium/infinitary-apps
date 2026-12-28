@@ -44,6 +44,7 @@ import { letterBox } from "../../src/core/phoneLetters";
 import { REQUIRED_ACTIONS_LEAD } from "../../src/renderer/src/cards/requiredActionsWords";
 import { contributorWords, THREAD_WHO_LABELS } from "../../src/renderer/src/cards/threadWords";
 import { CLAUDE_STEER_MARKER, MOCK_CLAUDE_STEERED_REPORT } from "../e2e/crewScripts";
+import { seedDailyLockOff } from "../e2e/hatsOff";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "../e2e/mockModels";
 import {
   ANSWER_PROMPT_MARKER,
@@ -70,6 +71,7 @@ import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import { controlBody } from "./phoneControlBody";
 import { clearPhoneCards, phoneCrewCardCommand, raiseGoogleQuestionCard } from "./phoneCrewCards";
 import { phoneGoogleControls, startPhoneGoogle } from "./phoneGoogle";
+import { phoneHatsControls, saveHatsOff } from "./phoneHats";
 import { phoneHeavyCards } from "./phoneHeavyCards";
 import { setPhoneHomeEnv } from "./phoneHomeEnv";
 import { phoneHomeUpdateStandIn } from "./phoneHomeUpdate";
@@ -117,7 +119,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
+import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -167,7 +169,13 @@ export async function startPhoneHome(
   },
   // INF-3563: the Settings pages part's computer starts with accounts, projects, usage and automations to show.
   // INF-5265: a second computer beside it names itself (tests/helpers/phoneSecondHome.ts); `call` picks a voice (phoneCall.ts).
-  options: { settings?: boolean; name?: string; launch?: boolean; call?: boolean } = {},
+  options: {
+    settings?: boolean;
+    name?: string;
+    launch?: boolean;
+    call?: boolean;
+    hats?: boolean;
+  } = {},
 ) {
   const homeName = options.name ?? (options.launch ? LAUNCH_HOME_NAME : "Test Mac mini");
   // The move-reach part opens the connection again at another port (`reach-another-start`).
@@ -207,6 +215,8 @@ export async function startPhoneHome(
   );
   if (options.settings) seedPhoneSettings(root, userData);
   seedCheatsheetOff(userData);
+  // The daily lock ships on and would cover the phone app.
+  seedDailyLockOff(userData);
   const call = options.call ? await startPhoneCall(userData) : undefined;
   let secretConfirms = 0;
   /** INF-5265: the cards `homes-card` made on this home. */
@@ -262,6 +272,7 @@ export async function startPhoneHome(
       },
     },
   });
+  if (!options.hats) saveHatsOff(core);
   const scene = phoneSceneFixture(core, userData, () => connection.settled());
   const driftCard = phoneSceneDrift(core);
   const google = phoneGoogleControls(core, googleStandIn);
@@ -701,14 +712,19 @@ export async function startPhoneHome(
     return connection;
   };
   let connection = connect();
+  const reconnect = async (...welcome: Parameters<typeof connect>) => {
+    await connection.close();
+    connection = connect(...welcome);
+    await connection.settled();
+  };
+  const hats = phoneHatsControls(core, until, (without) =>
+    reconnect(PROTOCOL_VERSION, true, undefined, without),
+  );
   const secondHome = phoneSecondHome();
   takeOver = phoneTakeOverControls({
     ...{ devicesDir: paths.devicesDir, name: homeName, userData },
     ...{ offline: () => connection.close(), routes: () => connection.routes() },
-    online: async () => {
-      connection = connect();
-      await connection.settled();
-    },
+    online: () => reconnect(),
   });
   const moveReach = phoneMoveReachControls({
     services: core.services,
@@ -1950,9 +1966,7 @@ export async function startPhoneHome(
           break;
         // A computer from before both changes: this build's home whose welcome leaves choice-attachments and calls out.
         case "POST carried-older-home":
-          await connection.close();
-          connection = connect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
-          await connection.settled();
+          await reconnect(PROTOCOL_VERSION, true, undefined, BEFORE_CALLS);
           result = { ok: true };
           break;
         case "GET note-thread":
@@ -2158,6 +2172,7 @@ export async function startPhoneHome(
         case "POST conversation-waiting":
         case "POST conversation-crew-card":
         case "POST conversation-mate-card":
+        case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
@@ -2585,16 +2600,15 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing
-          // words before it left that reply open.
-          const { cards } = core.services.supervisor;
+          const { cards } = core.services.supervisor,
+            words = threadWordsFor(cardIDs.note, core);
           const harbourReply = cards
             .thread(cardIDs.conversation)
             .messages.findLast((line) => line.who === "captain")?.id;
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            THREAD_WORDS.threadAnswer,
+            words.threadAnswer,
             undefined,
             undefined,
             undefined,
@@ -2602,7 +2616,7 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...THREAD_WORDS };
+          result = { ok: true, ...words };
           break;
         }
         case "POST show-past":
@@ -2880,21 +2894,17 @@ export async function startPhoneHome(
         // A future home whose major broke views: its floor is its own major, so the phone reads only.
         case "POST read-only": {
           const future = Number(PROTOCOL_VERSION.split(".")[0]) + 2;
-          await connection.close();
-          connection = connect(`${future}.0.0`, true, future);
-          await connection.settled();
+          await reconnect(`${future}.0.0`, true, future);
           result = { ok: true };
           break;
         }
         // INF-1649: a newer home whose major kept views, its floor at the phone's own major.
         case "POST within-floor":
-          await connection.close();
-          connection = connect(
+          await reconnect(
             `${Number(PROTOCOL_VERSION.split(".")[0]) + 1}.0.0`,
             true,
             Number(PROTOCOL_VERSION.split(".")[0]),
           );
-          await connection.settled();
           result = { ok: true };
           break;
         // INF-1649 review R8: an older home, which this phone's floor (its build's VIEW_FLOOR) does
@@ -2902,9 +2912,7 @@ export async function startPhoneHome(
         case "POST older-home":
         case "POST older-home-within": {
           const major = command === "older-home" ? VIEW_FLOOR - 1 : VIEW_FLOOR;
-          await connection.close();
-          connection = connect(`${major}.0.0`, true, major);
-          await connection.settled();
+          await reconnect(`${major}.0.0`, true, major);
           result = { ok: true };
           break;
         }
@@ -3179,6 +3187,7 @@ export async function startPhoneHome(
           result ??= await panels.command(key);
           result ??= await screens.command(key, () => controlBody(request));
           result ??= await newCards.command(key, await controlBody(request));
+          result ??= await hats.command(key);
           if (result === undefined) {
             response.writeHead(404).end();
             return;

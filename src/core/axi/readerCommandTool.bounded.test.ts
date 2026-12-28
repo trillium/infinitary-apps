@@ -128,8 +128,8 @@ describe("an unsafe data reader's command tool", () => {
         .filter((verb) => !READER_HOLDS.includes(verb.tool))
         .map((verb) => `${def.command} ${verb.verb} --text 'x' --id 'x' --name 'x'`),
     );
-    // Upstream's fifteen and the fork's `card gather` (.capabilities/agents-gather-cards-one-page.md).
-    expect(others).toHaveLength(16);
+    // Upstream's fifteen, the fork's `card gather` (.capabilities/agents-gather-cards-one-page.md) and `task gates` (.capabilities/project-stages.md).
+    expect(others).toHaveLength(17);
     for (const line of others) {
       const answer = await run(tool, line);
       expect(calls, `${line}: ${answer}`).toEqual([]);

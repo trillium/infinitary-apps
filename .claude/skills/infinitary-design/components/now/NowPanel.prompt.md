@@ -49,7 +49,7 @@ Newest means when the card was put up, not revised; off-stage and ended cards do
 A card already in front stays there, and a held card comes forward without a task lookup.
 One entry per task can remain open; each row reads selected while its record is open, even when paged away (FI3-309, replacing the gutter pane).
 Open task board in its header shows every task at once on the stage (`TaskBoard.prompt.md`).
-The panel's buttons that change a task are a backlog row's Start and every row's pin (below); it has no drag, no inline editing and no manual create - the record's action bar carries Drop task and the one next step (`TaskRecord`), and every other write happens by talking to the first mate.
+The panel's buttons that change a task are a backlog row's Start, an open or active row's Fast path (below) and every row's pin (below); it has no drag, no inline editing and no manual create - the record's action bar carries Drop task and the one next step (`TaskRecord`), and every other write happens by talking to the first mate.
 The filter (a key/title search, then a row of project chips starting with All projects, then a row of tag chips; Tags, below) sits behind the search icon; its words are the panel's own state, and its project chip is the window's project focus, the same as the top bar's project pill (`components/core/ProjectFocus`).
 While the window is focused on a project the panel lists only that project's tasks, the filter closed or open, and its collapsed summary counts only them.
 Close search sits 6px right of the field: a 24px icon button with Lucide `x` at 14px in `--fg-3`, the next stop after the field, labelled "Close search" with the key Esc.
@@ -74,7 +74,7 @@ It counts its whole tree, the parts of its parts at every depth included (INF-13
 A row with rows listed under it in its group adds the host panel expand chevron after the count, the same 14px stroke as a folding group's header, in `--fg-2`, pointing down while expanded and up while collapsed.
 The count and the chevron are one button, 2px in from the row's right end, with a `--bg-2` surface on hover; a press collapses or expands the task, and its accessible name and rest label say what a press does, `Collapse FI3-12's parts` or `Expand FI3-12's parts`, with its state as expanded or not.
 A row with a count and nothing listed under it shows the count alone, with no button.
-The row's words keep clear of it, and the row's Start and pin show to its left on rest.
+The row's words keep clear of it, and the row's Start, Fast path and pin show to its left on rest.
 The row's accessible label adds the count in words, `3 of 7 parts finished`, and `parts collapsed` while it is collapsed.
 
 Collapsing hides every row listed under the task in its group, at any depth, except a part that waits on you, which is never hidden: it keeps its row and its indentation under the collapsed task (in Pinned, where parts list under their parent whatever their state).
@@ -174,6 +174,10 @@ A part pinned itself lists once, under its pinned parent, and at the top level o
 The top-level rows keep that order, each reading as every other row does: the mark, the key, the title, the one dim word and the trailing words.
 A pinned task that waits for a free crewmate keeps its dated wait line, and a pinned backlog task keeps its Start.
 A search narrows Pinned like any group; a part whose parent the search hides moves up in its place.
+
+An open or active task's row carries a Fast path button, shown on rest or focus between the Start and the pin, the same 22px square hairline button, with the bolt icon (`FastPathGlyph`) and no text: an outline while the task is not Urgent, filled while it is (`docs/task-graph.md`, "Priority").
+Its accessible name says what a press does, `Fast path FI3-12` or `Leave fast path FI3-12`; one press writes at once (`tasks.fastPath`), and it shows only while Settings, Appearance, Fast path buttons is on.
+The task board's tile menu and the record's header offer it too, and a phone's row has none (`docs/ios.md`, `docs/android.md`).
 
 Every task row carries a pin button that shows on the row's rest or focus, the same 22px square hairline button as the Start, 4px in from the row's right end and after the Start where a row has both.
 It is the Lucide pin icon (`PinGlyph`), 14px at stroke 1.5 in `--fg-2`, with no text: an outline while the task is unpinned, and filled in `--fg-1` while it is pinned.

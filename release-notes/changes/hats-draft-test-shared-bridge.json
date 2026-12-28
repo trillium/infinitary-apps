@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "hats-draft-test-shared-bridge",
+      "reason": "Internal: the draft spacing browser test draws against the shared fake bridge over a fresh home, so the message box's line enders read no longer throws and the file exits clean; nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 import { KEEP_BOTH } from "@shared/firstMateRoles";
 import {
-  type CoreInvokeChannel,
   type InvokeChannel,
   type InvokeRequest,
   type InvokeResponse,
@@ -118,7 +117,7 @@ export function createApi(
     grant: ReadGrant = {},
     held?: string,
   ): Promise<unknown> {
-    const entry: ReadEntry<CoreInvokeChannel, z.ZodType> = readCatalog[name];
+    const entry: ReadEntry<InvokeChannel, z.ZodType> = readCatalog[name];
     const request = entry.toRequest(entry.args.parse(args) as never, grant, held) as unknown[];
     const raw = await ipc.invoke(entry.channel, ...request);
     return readAnswer(invokeContract[entry.channel].response, raw);
@@ -232,6 +231,10 @@ export function createApi(
         from
           ? invoke("inf:task:pin", taskId, pinned, from)
           : invoke("inf:task:pin", taskId, pinned),
+      fastPath: (taskId, on, from) =>
+        from
+          ? invoke("inf:task:fast-path", taskId, on, from)
+          : invoke("inf:task:fast-path", taskId, on),
       tags: (taskId, tagIds) => invoke("inf:task:tags", taskId, tagIds),
       moveOptions: (taskId) => invoke("inf:task:move-options", taskId),
       move: (taskId, to, options) =>
@@ -305,6 +308,7 @@ export function createApi(
       onCommand: (listener) => subscribe("inf:keyboard:command", listener),
       onRunAsked: (listener) => subscribe("inf:keyboard:run-asked", listener),
       answerRun: (id, answer) => invoke("inf:keyboard:run-answer", id, answer),
+      reportTalonState: (state) => invoke("inf:keyboard:talon-state", state),
       onMove: (listener) => subscribe("inf:keyboard:move", listener),
       onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
       run: (command) => invoke("inf:keyboard:run", command),
@@ -505,6 +509,7 @@ export function createApi(
       draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
       screenShown: (shown) => invoke("inf:screens:shown", shown),
       past: (cardId) => invoke("inf:cards:past", cardId),
+      named: (ids) => invoke("inf:cards:named", [...ids]),
       showPast: (cardId) => invoke("inf:cards:show-past", cardId),
       openPage: (cardId) => invoke("inf:cards:open-page", cardId),
       data: (name) => invoke("inf:cards:data", name),
@@ -659,6 +664,20 @@ export function createApi(
         readableRequest("inf:settings:hats:get", () => invoke("inf:settings:hats:get")),
       setHats: (setting) =>
         readableRequest("inf:settings:hats:set", () => invoke("inf:settings:hats:set", setting)),
+      onLineEnders: (listener) => subscribe("inf:settings:line-enders", listener),
+      getLineEnders: () =>
+        readableRequest("inf:settings:line-enders:get", () =>
+          invoke("inf:settings:line-enders:get"),
+        ),
+      setLineEnders: (setting) =>
+        readableRequest("inf:settings:line-enders:set", () =>
+          invoke("inf:settings:line-enders:set", setting),
+        ),
+      getTypeAtCursor: () => invoke("inf:settings:type-at-cursor:get"),
+      setTypeAtCursor: (on) =>
+        readableRequest("inf:settings:type-at-cursor:set", () =>
+          invoke("inf:settings:type-at-cursor:set", on),
+        ),
       onCursorlessCheatsheet: (listener) =>
         subscribe("inf:settings:cursorless-cheatsheet", listener),
       getCursorlessCheatsheet: () =>
@@ -677,6 +696,15 @@ export function createApi(
       setCursorlessEngine: (setting) =>
         readableRequest("inf:settings:cursorless-engine:set", () =>
           invoke("inf:settings:cursorless-engine:set", setting),
+        ),
+      onCardButtonWords: (listener) => subscribe("inf:settings:card-button-words", listener),
+      getCardButtonWords: () =>
+        readableRequest("inf:settings:card-button-words:get", () =>
+          invoke("inf:settings:card-button-words:get"),
+        ),
+      setCardButtonWords: (setting) =>
+        readableRequest("inf:settings:card-button-words:set", () =>
+          invoke("inf:settings:card-button-words:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
@@ -733,10 +761,22 @@ export function createApi(
       getUsageConnection: () => invoke("inf:settings:usage-connection:get"),
       saveUsageConnection: (input) => invoke("inf:settings:usage-connection:save", input),
       removeUsageConnection: () => invoke("inf:settings:usage-connection:remove"),
+      getEarlyReset: () => invoke("inf:settings:early-reset:get"),
+      setEarlyReset: (enabled) =>
+        readableRequest("inf:settings:early-reset:set", () =>
+          invoke("inf:settings:early-reset:set", enabled),
+        ),
+      getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
+      setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>
           invoke("inf:settings:words-act:set", enabled),
+        ),
+      getToolActivity: () => invoke("inf:settings:tool-activity:get"),
+      setToolActivity: (enabled) =>
+        readableRequest("inf:settings:tool-activity:set", () =>
+          invoke("inf:settings:tool-activity:set", enabled),
         ),
       getNotifications: () => invoke("inf:settings:notifications:get"),
       setNotifications: (enabled) =>
@@ -845,6 +885,13 @@ export function createApi(
             invoke("inf:home-update:channel", channel),
           ),
       },
+    },
+    dailyLock: {
+      get: () => invoke("inf:daily-lock:get"),
+      confirm: () =>
+        readableRequest("inf:daily-lock:confirm", () => invoke("inf:daily-lock:confirm")),
+      set: (on) => readableRequest("inf:daily-lock:set", () => invoke("inf:daily-lock:set", on)),
+      onChange: (listener) => subscribe("inf:daily-lock:changed", listener),
     },
     releaseNotes: {
       list: () => invoke("inf:release-notes:list"),
@@ -1215,6 +1262,8 @@ export function createApi(
       removeConnector: (name) => invoke("inf:connector:remove", name),
       connectorZoom: () => invoke("inf:connector:zoom:get"),
       setConnectorZoom: (on) => invoke("inf:connector:zoom:set", on),
+      connectorUsage: () => invoke("inf:connector:usage:get"),
+      setConnectorUsage: (on) => invoke("inf:connector:usage:set", on),
       connectorBatch: () => invoke("inf:connector:batch:get"),
       setConnectorBatch: (on) => invoke("inf:connector:batch:set", on),
       connectorAnswerLink: (name, how, base) =>

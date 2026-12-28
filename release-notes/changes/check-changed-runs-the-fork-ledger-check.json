@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "check-changed-runs-the-fork-ledger-check",
+      "reason": "The project's own pre-push check now also says when a change edits no entry in the fork's ledger, which only the pull request's check said before; it changes nothing in the app."
+    }
+  ]
+}

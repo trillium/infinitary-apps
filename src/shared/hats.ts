@@ -75,12 +75,24 @@ const shapeSwitches = z.object({
 });
 
 /**
+ * VS Code's `cursorless.experimental.hatStability`: how readily a word gives
+ * its hat up for a better one as the cursor moves and the view changes.
+ * Greedy gives the words nearest the cursor the best hats every time, balanced
+ * keeps a hat unless a much better one is free, and stable keeps every hat it can.
+ */
+export const HAT_STABILITY_CHOICES = ["greedy", "balanced", "stable"] as const;
+export type HatStabilityChoice = (typeof HAT_STABILITY_CHOICES)[number];
+
+/** Greedy, which differs from VS Code's own default of balanced: hats follow the cursor. */
+export const DEFAULT_HAT_STABILITY: HatStabilityChoice = "greedy";
+
+/**
  * Settings → Keyboard's Cursorless group. The switch is Infinitary's own and
  * starts on; a person who turns it off runs no hat work at all, and the
  * rows under it are VS Code's settings under their own names:
  * `cursorless.showOnStart`, `cursorless.hatEnablement.colors`,
- * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment` and
- * `cursorless.hatVerticalOffset`.
+ * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment`,
+ * `cursorless.hatVerticalOffset` and `cursorless.experimental.hatStability`.
  */
 export const hatsSettingsSchema = z.strictObject({
   enabled: z.boolean(),
@@ -91,6 +103,8 @@ export const hatsSettingsSchema = z.strictObject({
   sizeAdjustment: z.number().int().min(-90).max(300),
   /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
   verticalOffset: z.number().int().min(-100).max(100),
+  /** Absent is `DEFAULT_HAT_STABILITY`; saved apart from the rest of the row (`settingsStore.ts`). */
+  stability: z.enum(HAT_STABILITY_CHOICES).optional(),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
@@ -407,4 +421,45 @@ export function hatKeyOf(press: {
       ? { kind: "char", char: press.shift ? physical.toUpperCase() : physical }
       : null;
   return { kind: "char", char: press.key };
+}
+
+/** Hat mode as the keys left it: the action they chose and the hat keys typed so far. */
+export type HatTaking = { action: HatAction; typed: string };
+
+/** What one press does in hat mode (docs/hats.md, "Hat mode"). */
+export type HatModeStep<Hat extends NamedHat> =
+  | { kind: "leave" }
+  | { kind: "wait"; taking: HatTaking }
+  | { kind: "none"; keys: string; taking: HatTaking }
+  | { kind: "hat"; hat: Hat; action: HatAction }
+  | { kind: "ignore" };
+
+/**
+ * One press in hat mode, on any screen: Escape leaves, Backspace takes back a
+ * key, ⌃ with an action's letter before any hat key chooses the action, and
+ * the hat keys name a hat, wait for more, or name none and start again.
+ */
+export function hatModeStep<Hat extends NamedHat>(
+  taking: HatTaking,
+  press: Parameters<typeof hatKeyOf>[0],
+  hats: readonly Hat[],
+): HatModeStep<Hat> {
+  if (press.key === "Escape") return { kind: "leave" };
+  if (press.key === "Backspace")
+    return { kind: "wait", taking: { ...taking, typed: [...taking.typed].slice(0, -1).join("") } };
+  const key = hatKeyOf(press);
+  if (!key) return { kind: "ignore" };
+  if (key.kind === "action") {
+    const action = HAT_ACTIONS.find(
+      (named) => HAT_ACTION_KEYS[named] !== "" && HAT_ACTION_KEYS[named] === key.letter,
+    );
+    return action && taking.typed === ""
+      ? { kind: "wait", taking: { action, typed: "" } }
+      : { kind: "ignore" };
+  }
+  const typed = taking.typed + key.char;
+  const found = resolveHatKeys(typed, hats);
+  if (found.kind === "more") return { kind: "wait", taking: { ...taking, typed } };
+  if (found.kind === "none") return { kind: "none", keys: typed, taking: { ...taking, typed: "" } };
+  return { kind: "hat", hat: found.hat, action: taking.action };
 }

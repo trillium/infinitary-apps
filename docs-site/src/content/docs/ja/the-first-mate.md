@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "fb91b4ea095a405d"
+    "344f7b5ab7c5fffb"
   "#choosing-its-model":
     "1c170c380fa1cb10"
   "#keep-its-computer-on":
@@ -165,6 +165,9 @@ iPhone、iPad、Android のアプリも、コンピューターを経由して�
 返事がカードを伴うときは、そのカードが会話の手前に表示され、カードで Esc を押すと会話に戻ります。
 Escape で会話が閉じ、カードがまた表示されます。
 会話を開いて読んでも、一等航海士には何も伝わりません。
+
+一等航海士の返信では、`card-fm-165-fe1b84` のようなカードID、ウェブアドレス、タスクのキーもリンクになります。クリックするか Enter を押すと開きます。
+コンピュータが保持していないIDは、ふつうの文字のままです。
 
 ## モデルを選ぶ {#choosing-its-model}
 

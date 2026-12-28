@@ -458,6 +458,7 @@
   inset-inline-end: calc(8px + var(--now-fold-w, 0px));
 }
 [data-now] [data-now-start],
+[data-now] [data-now-fast-path],
 [data-now] [data-now-pin] {
   display: inline-flex;
   align-items: center;
@@ -478,20 +479,22 @@
     border-color var(--dur-fast) var(--ease-out);
 }
 /* The pin is a square of the Start's height, the glyph alone. */
-[data-now] [data-now-pin] {
+[data-now] [data-now-pin],
+[data-now] [data-now-fast-path] {
   width: 22px;
   padding: 0;
   color: var(--fg-2);
 }
-[data-now] [data-now-pin][data-now-pinned] {
+[data-now] [data-now-pin][data-now-pinned],
+[data-now] [data-now-fast-path][data-now-fast-path-on] {
   color: var(--fg-1);
 }
 :is([data-now-item]:hover, [data-now-item]:has(:focus-visible))
-  :is([data-now-start], [data-now-pin]) {
+  :is([data-now-start], [data-now-fast-path], [data-now-pin]) {
   opacity: 1;
   pointer-events: auto;
 }
-[data-now] :is([data-now-start], [data-now-pin]):hover {
+[data-now] :is([data-now-start], [data-now-fast-path], [data-now-pin]):hover {
   background: transparent;
   border-color: var(--fg-3);
 }

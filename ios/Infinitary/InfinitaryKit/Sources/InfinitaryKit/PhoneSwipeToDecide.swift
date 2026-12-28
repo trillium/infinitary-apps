@@ -24,6 +24,7 @@ public enum PhoneSwipeDecideMotion {
     public static let undoHoldSeconds: Double = 4
     public static let heldMovesPercent: Double = 0.30
     public static let flySeconds: Double = 0.30
+    /// How far apart the cards behind peek above the shown card while More room for cards is off (`PhoneCardsRoom`).
     public static let peekPt: Double = 8
     public static let peekScale: Double = 0.97
     public static let startPt: Double = 10

@@ -10,6 +10,7 @@ import type { WorkTool } from "@shared/workTools";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";
 import { KNOWLEDGE_TOOL, RECORD_KNOWLEDGE_TOOL } from "../knowledge/knowledgeTools";
+import { PROJECT_GATES_TOOL } from "../projectStages/projectGatesTool";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import {
   type CrewmateTool,
@@ -422,7 +423,7 @@ export function reportToolFor(mode?: AppToolWordsMode) {
       ready_for_review: Type.Optional(
         Type.Boolean({
           description:
-            "True when your committed version is ready for its independent review and you name no stop, wait, check_back or open question: the app starts the review as the captain's Review carefully does, and the first mate is not woken for it. Without it the first mate is woken as before.",
+            "True when your committed version is ready for its independent review and you name no stop, wait, check_back or open question: the app starts the review without waking the first mate.",
         }),
       ),
       captain_words_from: Type.Optional(
@@ -728,6 +729,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
+    PROJECT_GATES_TOOL,
     LINT_PANEL_TOOL,
     placePanelToolFor(mode),
     capturePanelToolFor(mode),

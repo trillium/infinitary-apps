@@ -4,7 +4,7 @@
       "id": "cursorless-cheatsheet",
       "kind": "feature",
       "title": "See what Cursorless supports in Infinitary on a cheatsheet",
-      "body": "A new Cursorless panel on the right has a Find field and short lists of actions, scopes and hat mode keys. Open cheatsheet, from its header or with ⌃⌥/ on a Mac, puts up a full page in Cursorless's own cheatsheet layout, listing only what works in the window, with the hat colors and shapes you turned on. Turn the panel off with the new Cheatsheet panel row in Settings → Keyboard → Cursorless. Cursorless-talon's \"cursorless cheat sheet\" action opens the same page.",
+      "body": "A new Cursorless panel on the right has a Find field and short lists of actions, scopes and hat mode keys. Open cheatsheet, from its header or with ⌃⌥/ on a Mac, puts up a full page in Cursorless's own layout, listing only what works in the window, with the hat colors and shapes you turned on. Turn the panel off with the Cheatsheet panel row in Settings → Keyboard → Cursorless. Cursorless-talon's \"cursorless cheat sheet\" action opens the same page.",
       "area": "settings",
       "provenance": {
         "origin": "change"

@@ -916,6 +916,12 @@ export class CardStore {
       .run(cardId);
   }
 
+  /** The id, title and whether it is closed, for a card this store holds; undefined for an unknown id. */
+  ref(cardId: string): DuplicateCardRef | undefined {
+    const row = this.row(cardId);
+    return row ? refOf(row) : undefined;
+  }
+
   /**
    * A closed card as the captain last saw it (FI3-579 piece 2): the version
    * the stage showed him - the newest `seen` offer on the card's lifecycle,

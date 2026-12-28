@@ -17,11 +17,14 @@ import {
   type Theme,
   type UiSize,
 } from "@shared/preferences";
+import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "@shared/tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, type UsageUnit } from "@shared/usage";
 import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
+import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
+import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
 import type { ShellGet, ShellSet, ShellState } from "./store";
@@ -78,6 +81,13 @@ export type AppearanceSlice = {
    * up while it is sent (docs/card-threads.md, "A choice leaves at once").
    */
   choiceLeavesAtOnce: boolean;
+  /** Whether Go back to the last card you used works (docs/keyboard.md, "Going back to a card"). */
+  cardBack: boolean;
+  /**
+   * Whether a card offers Read aloud, read in this computer's own voice
+   * (docs/card-authoring.md, "Reading a card aloud").
+   */
+  readCardsAloud: boolean;
   /** Whether Settings lists what this build adds (docs/alpha.md, "Fork versions"). */
   buildContents: boolean;
   /** Whether the app finishes what a crewmate declared (docs/delivery-rigor.md). */
@@ -87,6 +97,7 @@ export type AppearanceSlice = {
    * (docs/composer.md, "The conversation").
    */
   sendOpensConversation: boolean;
+  fastPathPresses: boolean;
   /**
    * Whether the window spaces its lines apart while Cursorless hats show
    * (docs/hats.md, "Line height for hats").
@@ -99,8 +110,33 @@ export type AppearanceSlice = {
   cursorlessCardCursor: boolean;
   /** Whether each paired side panel wears one hat shape (docs/hats.md, "Pane shapes"). */
   hatsPaneShapes: boolean;
+  /**
+   * Whether the window's title names the view and tab the keyboard is in
+   * (docs/view-follow.md, "The window title").
+   */
+  windowTitleNamesView: boolean;
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in (docs/view-follow.md, "Next tab and Previous tab").
+   */
+  nextTabFollowsView: boolean;
+  /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words is a link (docs/card-authoring.md, "Style").
+   */
+  computerLinks: boolean;
+  /** Whether Zen mode is offered at all (docs/renderer.md, "Zen mode"). */
+  zenOffered: boolean;
+  /**
+   * Whether this window is in Zen mode: what the core keeps for this
+   * computer's window, or, in a browser's page, only what the page itself is
+   * in, since a page never moves the computer's own window.
+   */
+  zen: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;
+  /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
+  tradeoffChart: TradeoffChart;
   /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
@@ -151,13 +187,22 @@ export type AppearanceSlice = {
   setSideBySideViews: (on: boolean) => void;
   setNewOpensCards: (on: boolean) => void;
   setChoiceLeavesAtOnce: (on: boolean) => void;
+  setCardBack: (on: boolean) => void;
   setCrewFinishesDeclared: (on: boolean) => void;
+  setReadCardsAloud: (on: boolean) => void;
   setBuildContents: (on: boolean) => void;
   setSendOpensConversation: (on: boolean) => void;
+  setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
   setHatsPaneShapes: (on: boolean) => void;
+  setWindowTitleNamesView: (on: boolean) => void;
+  setNextTabFollowsView: (on: boolean) => void;
+  setComputerLinks: (on: boolean) => void;
+  setZenOffered: (on: boolean) => void;
+  setZen: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
+  setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
   setAmbientVolume: (volume: number) => void;
@@ -191,13 +236,25 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
     newOpensCards: appearance.newOpensCards ?? true,
     choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
+    cardBack: appearance.cardBack ?? true,
+    readCardsAloud: appearance.readCardsAloud ?? true,
     buildContents: appearance.buildContents ?? true,
     crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
     sendOpensConversation: appearance.sendOpensConversation ?? true,
+    fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
     hatsPaneShapes: appearance.hatsPaneShapes ?? true,
+    windowTitleNamesView: appearance.windowTitleNamesView ?? true,
+    nextTabFollowsView: appearance.nextTabFollowsView ?? true,
+    computerLinks: appearance.computerLinks ?? true,
+    zenOffered: appearance.zenOffered ?? true,
+    // A browser's page is in Zen only by its own press, never by the computer's window being in it.
+    zen: isWebViewPage()
+      ? (appearance.zenOffered ?? true) && s.zen
+      : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     taskKeyNames: appearance.taskKeyNames ?? false,
+    tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -293,13 +350,22 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         sideBySideViews: s.sideBySideViews,
         newOpensCards: s.newOpensCards,
         choiceLeavesAtOnce: s.choiceLeavesAtOnce,
+        cardBack: s.cardBack,
+        readCardsAloud: s.readCardsAloud,
         buildContents: s.buildContents,
         crewFinishesDeclared: s.crewFinishesDeclared,
         sendOpensConversation: s.sendOpensConversation,
+        fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
         hatsPaneShapes: s.hatsPaneShapes,
+        windowTitleNamesView: s.windowTitleNamesView,
+        nextTabFollowsView: s.nextTabFollowsView,
+        computerLinks: s.computerLinks,
+        zenOffered: s.zenOffered,
+        ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         taskKeyNames: s.taskKeyNames,
+        tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -332,13 +398,22 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     sideBySideViews: true,
     newOpensCards: true,
     choiceLeavesAtOnce: true,
+    cardBack: true,
+    readCardsAloud: true,
     buildContents: true,
     crewFinishesDeclared: true,
     sendOpensConversation: true,
+    fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
     hatsPaneShapes: true,
+    windowTitleNamesView: true,
+    nextTabFollowsView: true,
+    computerLinks: true,
+    zenOffered: true,
+    zen: false,
     taskKeyNames: false,
+    tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,
@@ -431,6 +506,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ taskKeyNames });
       saveAppearance("taskKeyNames", { taskKeyNames });
     },
+    setTradeoffChart: (tradeoffChart) => {
+      set({ tradeoffChart });
+      saveAppearance("tradeoffChart", { tradeoffChart });
+    },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });
@@ -443,13 +522,25 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ choiceLeavesAtOnce });
       saveAppearance("choiceLeavesAtOnce", { choiceLeavesAtOnce });
     },
+    setCardBack: (cardBack) => {
+      set({ cardBack });
+      saveAppearance("cardBack", { cardBack });
+    },
     setCrewFinishesDeclared: (crewFinishesDeclared) => {
       set({ crewFinishesDeclared });
       saveAppearance("crewFinishesDeclared", { crewFinishesDeclared });
     },
+    setReadCardsAloud: (readCardsAloud) => {
+      set({ readCardsAloud });
+      saveAppearance("readCardsAloud", { readCardsAloud });
+    },
     setBuildContents: (buildContents) => {
       set({ buildContents });
       saveAppearance("buildContents", { buildContents });
+    },
+    setFastPathPresses: (fastPathPresses) => {
+      set({ fastPathPresses });
+      saveAppearance("fastPathPresses", { fastPathPresses });
     },
     setSendOpensConversation: (sendOpensConversation) => {
       set({ sendOpensConversation });
@@ -466,6 +557,33 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setHatsPaneShapes: (hatsPaneShapes) => {
       set({ hatsPaneShapes });
       saveAppearance("hatsPaneShapes", { hatsPaneShapes });
+    },
+    setWindowTitleNamesView: (windowTitleNamesView) => {
+      set({ windowTitleNamesView });
+      saveAppearance("windowTitleNamesView", { windowTitleNamesView });
+    },
+    setNextTabFollowsView: (nextTabFollowsView) => {
+      set({ nextTabFollowsView });
+      saveAppearance("nextTabFollowsView", { nextTabFollowsView });
+    },
+    setComputerLinks: (computerLinks) => {
+      set({ computerLinks });
+      saveAppearance("computerLinks", { computerLinks });
+    },
+
+    // Off leaves Zen in the same save, so the window never keeps a mode it has no way out of.
+    setZenOffered: (zenOffered) => {
+      set(zenOffered ? { zenOffered } : { zenOffered, zen: false });
+      saveAppearance("zenOffered", zenOffered ? { zenOffered } : { zenOffered, zen: false });
+    },
+    setZen: (zen) => {
+      const s = get();
+      const now = zen && s.zenOffered;
+      if (now === s.zen) return;
+      set({ zen: now });
+      // The page asks its own full screen here, inside the press or key that came, which a browser requires.
+      if (isWebViewPage()) setPageFullScreen(now);
+      else saveAppearance("zen", { zen: now });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

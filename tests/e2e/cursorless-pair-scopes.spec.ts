@@ -106,37 +106,49 @@ test("take round, curly, quad and item select what they name in the window, a ca
   try {
     await talon.ready();
     await showCard(page, SIZES);
+    const card = cardBodyElement(page, SIZES);
+    // The card's page answers after its title shows, and its words then join the ranking and can take the title's hats.
+    await hatInside(page, card, "south");
 
     await test.step("on the window's own page", async () => {
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(SIZES), "medium"), ROUND);
       await expect.poll(() => windowSelection(page)).toBe("(small, very medium, large)");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(SIZES), "medium"), ITEM);
       await expect.poll(() => windowSelection(page)).toBe("very medium");
     });
 
-    const card = cardBodyElement(page, SIZES);
     await test.step("on a card's words", async () => {
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "south"), ROUND);
       await expect.poll(() => cardSelection(page)).toBe("(north, far south, east)");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "south"), ITEM);
       await expect.poll(() => cardSelection(page)).toBe("far south");
     });
 
     await test.step("on a block of code", async () => {
       await hatInside(page, card, "}");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "return"), CURLY);
       await expect.poll(() => cardSelection(page)).toBe(BODY);
       // The buttons a selection in a card shows cover the line below it, whose words wear no hats until they go.
       await page.keyboard.press("Escape");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "words"), QUAD);
       await expect.poll(() => cardSelection(page)).toBe('"two words"');
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, card, "third"), ITEM);
       await expect.poll(() => cardSelection(page)).toBe("third");
     });
 
     await test.step("on another card's title, after the one an earlier command read", async () => {
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(SIZES), "small"), ROUND);
       await showCard(page, COLORS);
+      await hatInside(page, cardBodyElement(page, COLORS), "Plain");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, title(COLORS), "violet"), ROUND);
       await expect.poll(() => windowSelection(page)).toBe("(amber, violet)");
     });
@@ -146,6 +158,7 @@ test("take round, curly, quad and item select what they name in the window, a ca
       const code = cardBodyElement(page, PLAIN);
       await hatInside(page, code, "}");
       await hatInside(page, cardThread(page, "card-pairs-plain"), "alongside");
+      await talon.hatsDrawnAgain();
       const hat = await hatInside(page, code, "return");
       expect(await topOfHat(page, "alongside")).toBeGreaterThan(await topOfHat(page, "plain"));
       expect(await topOfHat(page, "alongside")).toBeLessThan(await topOfHat(page, "return"));
@@ -157,9 +170,11 @@ test("take round, curly, quad and item select what they name in the window, a ca
 
     await test.step("in the message box, typed in between two commands", async () => {
       await promptInput(page).fill("send (alpha, beta) now");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, promptInput(page), "beta"), ROUND);
       await expect.poll(() => promptSelection(page)).toBe("(alpha, beta)");
       await promptInput(page).fill("please send (gamma, delta) later");
+      await talon.hatsDrawnAgain();
       await talon.take(await hatInside(page, promptInput(page), "delta"), ROUND);
       await expect.poll(() => promptSelection(page)).toBe("(gamma, delta)");
     });

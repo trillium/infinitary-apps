@@ -20,6 +20,7 @@ import {
   type DeviceInviteRequest,
   type DeviceSystem,
   type DeviceView,
+  deviceControls,
   deviceLabel,
   deviceRunsWork,
   isPhone,
@@ -1093,7 +1094,9 @@ export class DevicePairing implements PairedDevices {
    * code is spent by `/pair` alone. With no code, a computer that runs work
    * already on the list gets it to update itself (docs/devices.md,
    * "Updating over the connection"): null when the key its TLS socket showed
-   * is that computer's.
+   * is that computer's. Asked as a view (`view`), the key of a computer that
+   * controls this one opens it instead (docs/view.md, "A fork build follows
+   * the home's own copy").
    */
   opened(body: unknown, on?: IncomingMessage): FetchAppRefusal | null {
     const request = fetchAppRequestSchema.safeParse(body);
@@ -1104,6 +1107,7 @@ export class DevicePairing implements PairedDevices {
         ? this.entries.find((candidate) => candidate.keyPin === devicePin)
         : undefined;
       if (!entry || this.unreadable) return "unknown";
+      if (request.data.view) return deviceControls(entry.kind) ? null : "kind";
       return deviceRunsWork(entry.kind) ? null : "kind";
     }
     const link = this.links.get(hash(request.data.code));

@@ -40,6 +40,7 @@ import { costCardId } from "./costLimits";
 import type { CrewCore } from "./crewCore";
 import type { LaneHold } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { foldRestarts } from "./foldRestarts";
 import { premiumRetryPossible } from "./holds";
 import type { AccountServeability } from "./idleLadder";
 import { blockedText, gateText } from "./intake";
@@ -218,6 +219,7 @@ export class CrewFacts {
     // crew stopped hears no review handoff until a recorded start, whatever a send let through (#357).
     const stopped = this.crewStopped(taskId);
     const stopHeld = (row: InboxRow) => stopped && reviewHandoff(row.facts);
+    foldRestarts(this.core.options.inbox, taskId);
     const pending = this.core.options.inbox
       .pending(taskId, now, { maxAttempts: INBOX_ATTEMPT_MAX })
       .filter((row) => row.id <= through && !stopHeld(row));
@@ -1166,6 +1168,23 @@ export class CrewFacts {
       for (const record of active) tally.see(record, () => this.core.postures.workPosture(record));
       return tally.counts(tasks);
     }, active);
+  }
+
+  /** The active work rows `crewCounts` counts as working, newest start first (docs/usage-now.md). */
+  workingTasks(): TaskRecord[] {
+    const active = this.core.options.tasks.listActive();
+    return this.core.options.tasks
+      .readProjection(
+        () =>
+          active.filter(
+            (record) =>
+              record.kind === "work" &&
+              record.status === "active" &&
+              this.core.postures.workPosture(record)?.state === "active",
+          ),
+        active,
+      )
+      .sort((a, b) => (b.startedAt ?? 0) - (a.startedAt ?? 0));
   }
 
   /** The crew changed: the presentation's pass announces the counts when the home has one. */

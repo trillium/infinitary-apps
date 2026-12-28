@@ -35,6 +35,7 @@ import { paneSwapRefusal } from "../hats/paneSwapRun";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
 import { isWebViewPage } from "../webView/webViewPage";
+import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
@@ -97,6 +98,10 @@ export type RefusalState = Pick<
       | "listOpen"
       | "viewBand"
       | "newOpensCards"
+      | "cardBack"
+      | "nextTabFollowsView"
+      | "readCardsAloud"
+      | "zenOffered"
     >
   >;
 
@@ -111,6 +116,8 @@ export type WindowFacts = {
   viewerOpen?: boolean;
   /** This window keeps an interaction trail to export: the app's own windows do, a browser page does not. */
   trailKept?: boolean;
+  /** A card was used before the one on screen (./cardBack.ts). */
+  cardBack?: boolean;
   /** The selection is not the stage entry that finished appearing. */
   cardArriving?: boolean;
   /** The shown Browser tab offers Point at over its page. */
@@ -132,6 +139,8 @@ export type WindowFacts = {
   threadJump?: boolean;
   /** The shown card draws its sound strip: the captain pressed one of its clips' Listen. */
   soundStrip?: boolean;
+  /** The shown card draws its speaker, Read aloud or Stop reading (docs/card-authoring.md, "Reading a card aloud"). */
+  readAloud?: boolean;
   /** The shown task record offers Move to a computer. */
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
@@ -143,6 +152,10 @@ export type WindowFacts = {
    * whose project has tags or that carries tags.
    */
   taskEditTags?: boolean;
+  /** The shown record draws its Fast path press: open or active work, with the presses on. */
+  taskFastPath?: boolean;
+  /** Settings, Appearance has the Fast path buttons off, so no record draws one. */
+  fastPathPressesOff?: boolean;
   answerDoneReady?: boolean;
   /** The shown card offers Share in its menu (docs/card-links.md). */
   shareReady?: boolean;
@@ -454,6 +467,11 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
+  // From anywhere, Settings included, as Go to a card is.
+  "cards.back": (s, facts) => {
+    if (s.cardBack === false) return m.refuseCardBackIsOff();
+    return facts.cardBack ? null : m.refuseNoCardToGoBackTo();
+  },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,
   "views.left": () => null,
@@ -564,11 +582,17 @@ const REFUSALS: Readonly<
     facts.taskSwitchModel ? null : m.refuseShowAStartedTaskThatCanSwitchModel(),
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
+  "task.fast-path": (_s, facts) =>
+    facts.taskFastPath
+      ? null
+      : facts.fastPathPressesOff
+        ? m.refuseFastPathButtonsAreOff()
+        : m.refuseShowAnOpenTasksRecordFirst(),
   "task.edit-tags": (_s, facts) =>
     facts.taskEditTags ? null : m.refuseShowATaggableTasksRecordFirst(),
   "cards.show-browser": (s) => tabRefusal(s, "cards.show-browser"),
-  "cards.next-tab": (s) => tabRefusal(s, "cards.next-tab"),
-  "cards.previous-tab": (s) => tabRefusal(s, "cards.previous-tab"),
+  "cards.next-tab": (s) => (areaTabStep(s, 1) ? null : tabRefusal(s, "cards.next-tab")),
+  "cards.previous-tab": (s) => (areaTabStep(s, -1) ? null : tabRefusal(s, "cards.previous-tab")),
   "cards.point-at": (s, facts) => {
     if (facts.viewerPointAt) return null;
     const refused = cardRefusal(s);
@@ -602,6 +626,12 @@ const REFUSALS: Readonly<
   },
   "cards.sound": (s, facts) =>
     cardRefusal(s) ?? (facts.soundStrip ? null : m.refuseThisCardIsPlayingNoSound()),
+  "cards.read-aloud": (s, facts) => {
+    const refused = cardRefusal(s);
+    if (refused) return refused;
+    if (s.readCardsAloud === false) return m.refuseReadCardsAloudIsOff();
+    return facts.readAloud ? null : m.refuseThisCardCannotBeReadAloud();
+  },
   "settings.open": (s) => (s.view === "settings" ? m.refuseSettingsIsAlreadyOpen() : null),
   // From anywhere, Settings included: it goes to the Keyboard tab.
   "settings.keyboard": () => null,
@@ -682,6 +712,8 @@ const REFUSALS: Readonly<
   "crew-grouping.computer": () => null,
   "crew-grouping.project": () => null,
   "crew-grouping.none": () => null,
+  // This computer's own window, wherever the first mate lives; gone while the switch is off.
+  "window.zen": (s) => (s.zenOffered === false ? m.refuseZenModeIsOff() : null),
   "usage.unit": refusedUntilUpdate,
   // Wrapped reads the first mate's record, which an older first mate cannot answer.
   "usage.wrapped": refusedUntilUpdate,

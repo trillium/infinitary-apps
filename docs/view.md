@@ -314,7 +314,7 @@ It reads the door's address, pin and key from the door's folder at each dial, as
 ## The command door on a controlling Mac
 
 A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
-Its `window` verbs for this computer run in this window's main process; every other verb goes to the first mate over the connection as the captain at this computer.
+Its window runs for this computer, `window` verbs' and `card open --newest`'s, run in this window's main process; every other request goes to the first mate over the connection as the captain at this computer.
 
 ## What the window asks
 
@@ -342,7 +342,9 @@ Design every captain control to work from a view without waiting for a prompt or
   That is what stays with the first mate's computer (`reach: "home"`): a Secrets use's rehearsal (`docs/secrets.md`, "Remote decisions"), and what is only ever that computer's own - its look, dictation, voice model, Observe, release notes, Dock and update, and what only the window on that computer may ask (`docs/run.md`, "The window opened beside it").
   Its computers and phones, the addresses they find it at, and its Knowledge are asked there (`reach: "views"`, the `devices-from-a-view` contract change), as the captain at another computer, and so is Settings → Secrets (`secrets-from-a-view`, "Settings on a view", below), answered only to a computer's window whose hello lists that change, never to a phone.
   The Cursorless hats row (`inf:settings:hats:get` and `:set`, and its push `inf:settings:hats`) is asked there too (`hats-settings`), of a first mate that lists the change; of one without it the window says to update it there and sends nothing (`docs/hats.md`).
+  So are the requests of its type-at-cursor switch (`inf:settings:type-at-cursor:get` and `:set`, `hats-type-at-cursor`), with the same answer from a first mate without the change.
   So are Cursorless's word separators (`inf:settings:cursorless-engine:get` and `:set`, and its push), of a first mate that lists `cursorless-engine-settings`, with the same words to update there.
+  So is Settings → Keyboard → Line enders (`inf:settings:line-enders:get` and `:set`, and its push), of a first mate that lists `line-enders-settings`; a window on one without it sends on no line ender (`docs/composer.md`, "Line enders").
   Whatever started the first mate, a view asks every other request (`docs/connection.md`, "Requests").
 
 Only the pushes a view shows reach the window (`VIEW_PUSHES`): the feed's events, the cards and their threads, quota, model names, the task board, a sign-in's steps, the sign-ins where projects live, integrations, Diagnostics, and the first mate's computers and phones with their addresses, nearby computers, sign-ins, presence and resources.
@@ -616,6 +618,26 @@ Update app on the home's Devices row sends the live frame `inf:devices:update-ap
 The press holds for that catching up and the version it got while that waits, so one that ends short of installing leaves the next one to wait for nobody to use the app.
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change or speaks a later major: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
 A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, its update with `INFINITARY_MAC_UPDATE_STAND_IN`, and downloads that stop partway before one finishes with `INFINITARY_MAC_UPDATE_STAND_IN_FAILS`, how many (`tests/e2e/app-follows-home.spec.ts`).
+
+### A fork build follows the home's own copy
+
+A fork build's updates are off and the release feed never holds a fork version, so such an app on a Mac follows its home from the home's own copy instead (`followHomeCopy`, `src/core/update/homeCopyFollow.ts`; the fork's `.capabilities/view-follows-fork-home.md`).
+`follow` fetches the home's bundle at `/firstmate` as a view (`view: true`, the `app-fetch-as-view` contract change; a home without it makes the app say `installation`, since it cannot ask), the same archive a work computer takes (`packApp`, `answerApp`), and unpacks it under `followed-copy/<version>.<n>` in this app's data folder, a folder of that first mate's route alone, held from the start of the fetch.
+The home sends it to a computer on its list that controls it, proven by the key its connection shows.
+It refuses the copy unless `codesign --verify --deep --strict` passes, its designated requirement (`codesign -d -r-`) names the same leaf certificate as this running copy (every Mac's self-signed certificate has the same name, so only the leaf hash differs, and the refusal names both requirements), and the version in its `Contents/Resources/self-map.json` (`Info.plist` holds only the numeric core) is the version the home said (`bundleSigning`, `bundleVersion`, `src/core/update/homeCopyMac.ts`).
+A refusal answers `failed` with the app's own words and `final`, which `AppFollowsHome` tells the home at once, never after the tries it makes again for a cut copy; a copy ad-hoc signed or from an unsigned home is refused the same way.
+`installFollowed` then asks the steps every follow asks: the crew's work is saved, `stillWanted` is asked again (`holdsUnsentWords` and a window in front hold it as before), and the app tells the home it is `restarting`.
+It never copies onto the running bundle: a detached shell waits for this app's process to end, renames the running bundle to `followed-copy/previous/<version>-<time>.app`, renames the unpacked one into its place and opens it, and puts the old one back and opens it should the second rename fail (`startSwap`).
+The replaced bundles are never deleted.
+A copy that is refused, cut off or no longer wanted is removed, except one that another first mate's view on this computer holds unpacked or has started to swap in: every kept first mate's view has its own route over the one folder, and each route's copy is kept per folder, and no route unpacks over another route's copy.
+A swap whose unpacked copy is gone is not started.
+A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again.
+A swap that waits a minute for the app to quit opens it again and stops.
+An app whose bundle or folder does not let it be renamed answers `cannot` with `installation`.
+There is no route beside a run, whose own bundle the run starts from (`scripts/app-switch.sh` alone replaces that).
+The setting is on by default and is switched off by `INFINITARY_FOLLOW_HOME_COPY=off` or a file named `follow-home-copy-off` in the app's data folder; off, the app follows as an app with updates off always did.
+A development or end-to-end run stands the copy, its signature and the replacing in with `INFINITARY_HOME_COPY_STAND_IN` (`homeCopyFor`, `src/main/host/homeCopyFor.ts`), which `tests/e2e/app-follows-home.spec.ts` uses.
+A Mac that already runs an upstream-numbered copy cannot follow a fork home this way: its updates are on, so it asks the release feed, which holds no fork version; it takes the home's build by hand once.
 
 ## Notifications
 

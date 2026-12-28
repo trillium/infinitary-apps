@@ -1,13 +1,12 @@
 import { createOwnAccounts, type OwnAccountsOptions } from "./accounts/ownAccounts";
 import { defaultClaudeConfigDir } from "./claude/claudeQuota";
-import { adoptedTokenFolder } from "./claude/claudeTokenFolder";
+import { installedTokenFolder } from "./claude/claudeTokenFolder";
 import { clientProbe } from "./claude/claudeTokenLoginClient";
 import { startHomeClaude } from "./claude/homeClaude";
 import { signOutCodexHome } from "./codex/savedResets";
 import type { HostCapabilities } from "./host";
 import type { AppPaths } from "./paths";
 import { appPiAccountBackend } from "./pi/appPiAccountBackend";
-import { hostPlatform } from "./platform";
 import type { ModelSlots } from "./routing/modelSlots";
 import type { StandIns } from "./standIns";
 
@@ -37,9 +36,7 @@ export function startHomeAccounts({
   // read it races, moves what an account serves just as a settled read does.
   const piBackend = appPiAccountBackend(paths.modelsPath, standIns, onCatalogSettled);
   const renewalRecord = paths.claudeRenewalRecordPath;
-  // The Claude setup-token folder only the installed app on a Mac adopts (docs/claude-client.md).
-  const tokenDir =
-    host.app.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined;
+  const tokenDir = installedTokenFolder(host.app.packaged);
   const claudeBackend = startHomeClaude({
     loginPath,
     keychain: host.keychain,

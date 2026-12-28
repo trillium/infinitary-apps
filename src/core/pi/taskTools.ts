@@ -220,7 +220,8 @@ const PRIORITY = Type.Optional(
   Type.Integer({
     minimum: 0,
     maximum: 3,
-    description: "0 urgent, 1 high, 2 normal (default), 3 low; P0 to P3 name 0 to 3",
+    description:
+      "0 urgent, 1 high, 2 normal (default), 3 low; P0 to P3 name 0 to 3. 0 is the captain's fast path: the task's waiting heavy runs go ahead of every other run in each computer's line; a running run is never stopped, and room and memory pressure are still checked",
   }),
 );
 
@@ -303,7 +304,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       doer: Type.Optional(
         stringEnum(["firstmate"], {
           description:
-            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start (start_now, the captain's Start, or blocked_by closing for when-ready) hands it to you and no crewmate starts on it. Omit for crew work.",
+            "firstmate assigns it to you, for work only you can do with your own tools, such as a change in the app: its start hands it to you and no crewmate starts on it. Omit for crew work.",
         }),
       ),
       // Their rule is said once, in the served sequences guide (INF-799).
@@ -340,7 +341,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
           type: "object",
           additionalProperties: true,
           description:
-            "A side_effect task's outside event instead of a moment, such as a deploy run: {integration, event, filter?, why}, as a plan part's waits_for.",
+            "A side_effect task's outside event instead of a moment: {integration, event, filter?, why}.",
         }),
       ),
       moment_tag: Type.Optional(
@@ -356,16 +357,10 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
       target: Type.Optional(
         stringEnum(["original", "fork"], {
-          description:
-            "A change in a project asking on each change: where it belongs, from the project's own directions. The captain's card then defaults to it; leave it out and the card defaults to the fork.",
+          description: "As the project's target_project says.",
         }),
       ),
-      target_reason: Type.Optional(
-        Type.String({
-          description:
-            "With target: one line the card quotes, such as which part of the change only this fork's workflow needs.",
-        }),
-      ),
+      target_reason: Type.Optional(Type.String()),
       tags: Type.Optional(TAGS_PARAM),
     }),
     run: async (params) => {
@@ -459,7 +454,6 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       "Only captain-requested start_again replaces dropped work, keeping saved work/waits and returning a new key.",
       "Drop with drop true and reason; confirm true also supersedes open children. Use replaced_by for replacement, including a required action another task already does; settle_task for started work.",
       "start_now applies edits first, stops on refusals, and starts queued work on an available model despite allowance waits.",
-      "A rejected result is the escalation guide's.",
       "Explicit captain requests alone authorize delivery/autonomy/rigor/decision_cards edits; don't re-ask. Project resets overrides, omission keeps them. Policy edits never start/restart work.",
       "Local Careful = Default; keep request. No silent PR close or fallback without access. Ask only unclear task/scope/consent; refusals name blockers.",
     ].join(" "),
@@ -564,7 +558,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       unstick: Type.Optional(
         stringEnum(["restart", "move"], {
           description:
-            "Provider-stuck or crash-held tasks, or restart for one whose conversation is full: restart continues in a fresh conversation; move takes the app's pick on another provider.",
+            "Provider-stuck or crash-held tasks, or restart for one whose conversation is full: the way its wake names.",
         }),
       ),
       refusal: Type.Optional(
@@ -613,13 +607,13 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       direction: Type.Optional(
         Type.String({
-          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, and only from a direction heard from the captain that lets a kind of work merge on its own, when this task is that kind from the start, such as a fix for a broken main or a held batch, or a file split. Leave a kind only the finished change can show, such as tests only, to the merge offer. ${START_DIRECTION_HOLDS}`,
+          description: `Record the standing direction id (d:...) behind this edit. While the merge decision use is on, autonomy on from a direction is taken only before the task starts, from a direction heard from the captain that lets this task's kind merge on its own, such as a held batch's fix. A kind only the finished change shows, such as tests only, is the merge offer's. ${START_DIRECTION_HOLDS}`,
         }),
       ),
       direction_item: Type.Optional(
         Type.String({
           maxLength: 20,
-          description: "With direction: the number of its item naming this task's kind, such as 1.",
+          description: "The number of direction's item naming this task's kind.",
         }),
       ),
       // What start_again and start_now do is said once, in the description above.
@@ -653,8 +647,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
             careful: Type.Optional(Type.Array(Type.String())),
           },
           {
-            description:
-              "On an approved plan's key: files every part and step its card declared, as the start-plan guide says.",
+            description: "On an approved plan's key, as the start-plan guide says.",
           },
         ),
       ),
@@ -704,7 +697,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         Type.Unsafe<HoldParam | null>({
           anyOf: [{ type: "object", additionalProperties: true }, { type: "null" }],
           description:
-            "Hold started idle work for time, an outside event or an app update no message can speed. Fields, wake rules and when a wait is a link instead: the delivery guide. null lifts it.",
+            "Hold started idle work for time, an outside event or an app update no message can speed. Fields, wake rules and when a wait is a link instead: the delivery guide.",
         }),
       ),
       take_back_yes: Type.Optional(
@@ -1077,8 +1070,6 @@ export const TASKS_QUERY_TOOL_DESCRIPTION = [
   "Key reads: reports with their whole asks, cards, choices, brief, checks/reviews, sessions, earlier attempt. Timeline and exact sources only with field: timeline.",
   "Resolution is facts; HANDOFF governs authorization.",
   "A key read is an overview: long fields are named with their length, one field read away; card_words is the newest card's words, card its markup.",
-  "Identical card bodies appear once.",
-  "card alone reads one card.",
 ].join(" ");
 
 /**

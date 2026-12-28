@@ -238,10 +238,14 @@ export const REQUEST_COPY = {
   },
   "inf:settings:hats:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:hats:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:line-enders:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:line-enders:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-cheatsheet:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:cursorless-engine:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
   "inf:settings:cursorless-engine:set": { fallback: m.settingsSaveFailed(), prefix: "" },
+  "inf:settings:card-button-words:get": { fallback: m.settingsSaveLoadFailed(), prefix: "" },
+  "inf:settings:card-button-words:set": { fallback: m.settingsSaveFailed(), prefix: "" },
   "inf:settings:runbooks:set": {
     fallback: "Could not save this runbook. Please try again.",
     prefix: "",
@@ -259,9 +263,34 @@ export const REQUEST_COPY = {
     prefix: "",
   },
   // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:early-reset:set": {
+    fallback: "Could not save the early reset setting. Please try again.",
+    prefix: "Could not save the early reset setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
   "inf:settings:words-act:set": {
     fallback: "Could not save your words setting. Please try again.",
     prefix: "Could not save your words setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:daily-lock:confirm": {
+    fallback: "Could not confirm today. Please try again.",
+    prefix: "Could not confirm today: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:daily-lock:set": {
+    fallback: "Could not save the daily lock setting. Please try again.",
+    prefix: "Could not save the daily lock setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:tool-activity:set": {
+    fallback: "Could not save the tool calls setting. Please try again.",
+    prefix: "Could not save the tool calls setting: ",
+  },
+  // i18n-exempt: fork-only words stay English (docs/i18n.md, "Translating")
+  "inf:settings:type-at-cursor:set": {
+    fallback: "Could not save the type at the cursor setting. Please try again.",
+    prefix: "Could not save the type at the cursor setting: ",
   },
   "inf:settings:notifications:set": {
     fallback: "Could not save notifications. Please try again.",

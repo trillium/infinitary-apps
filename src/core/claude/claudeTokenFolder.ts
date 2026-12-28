@@ -6,11 +6,12 @@ import type {
   ClaudeTokenRoute,
   TokenPassReason,
 } from "@shared/claudeTokenFolder";
+import { hostPlatform } from "../platform";
 import { parseSetupToken, setupTokenDigest, setupTokenRoute } from "./claudeSetupToken";
 import type { PoolToken } from "./claudeTokenPool";
 
 /**
- * Claude setup tokens a person already keeps in one folder on this Mac
+ * Claude setup tokens a person already keeps in one folder on this computer
  * (docs/claude-client.md, "A folder of setup tokens"). Each file there named
  * `<account>.token`, owned by the person and readable by nobody else, is its
  * own Claude account (`setupTokenAccounts.ts`), so nothing here picks one.
@@ -99,6 +100,19 @@ export function configureClaudeTokenFolder(folder: string | undefined): void {
 /** The folder accounts come from: a run's named folder, or the default beside the person's tool configuration. */
 export function adoptedTokenFolder(): string {
   return configured ?? defaultTokenFolder();
+}
+
+/**
+ * The folder this computer adopts accounts from, the home and a computer that
+ * runs work alike, or undefined where it adopts none: a run from source, which
+ * must not take the person's own tokens, and Windows, where Claude Code never
+ * receives the descriptor a token file is handed on.
+ */
+export function installedTokenFolder(
+  packaged: boolean,
+  platform: NodeJS.Platform = hostPlatform(),
+): string | undefined {
+  return packaged && platform !== "win32" ? adoptedTokenFolder() : undefined;
 }
 
 /** What `describeTokenFolder` reads besides the folder; stand-ins for tests. */

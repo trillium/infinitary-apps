@@ -104,6 +104,16 @@ function saveHatsLineHeightOff(home: string): void {
   }
 }
 
+/** The daily lock ships on and would cover the window a test draws, so each home saves it off. */
+function saveDailyLockOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    new SettingsStore(db).setDailyLockOn(false);
+  } finally {
+    db.close();
+  }
+}
+
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */
 let booting: Promise<unknown> = Promise.resolve();
 
@@ -169,6 +179,7 @@ async function bootAndRead<T>(
       { recursive: true },
     );
     saveHatsLineHeightOff(home);
+    saveDailyLockOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

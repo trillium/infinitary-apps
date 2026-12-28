@@ -304,8 +304,14 @@ export class PlacedOpens {
     // Follow a turn from the roster only if it belongs to the conversation the computer just
     // opened, with the open's state: a replacement resuming the same record keeps its id.
     const there = device.roster?.tasks.get(task);
-    if (there?.state?.sessionId === state.sessionId)
-      session.adopt({ ...there, state }, there.seq >= placed.through);
+    if (there?.state?.sessionId === state.sessionId) {
+      const { running, ...row } = there;
+      const current = there.seq >= placed.through;
+      // Events taken since the row was read may have ended its turn, which this new session has not
+      // seen: past the row, only the open's own answer says whether one still runs.
+      const runs = running && (current || state.streaming);
+      session.adopt({ ...row, state, ...(runs ? { running } : {}) }, current);
+    }
     // A report its turn already gave before this Mac restarted, once its owner listens.
     const replays = placed.replays.filter((replay) => replay.after <= placed.through);
     placed.replays = placed.replays.filter((replay) => replay.after > placed.through);

@@ -10,6 +10,7 @@ import {
   failedStartCount,
   foldedRowsOf,
   isGatheredGroup,
+  isOnFastPath,
   isPriorityGroup,
   isTagGroup,
   type ListGroup,
@@ -58,6 +59,7 @@ export function Group({
   onStart,
   onFocusStart,
   onPin,
+  onFastPath,
 }: {
   group: ListGroup;
   /** A gathered group's name: its tag's or No tag, or its priority's word. */
@@ -108,6 +110,8 @@ export function Group({
   onFocusStart?: (start: HTMLElement, row: HTMLElement, task: PanelTaskRow) => void;
   /** Set where the panel pins tasks: every row offers its pin, and a press pins or unpins it. */
   onPin?: ((task: PanelTaskRow) => void) | undefined;
+  /** Set where the panel offers the captain's fast path: open or active rows offer it. */
+  onFastPath?: ((task: PanelTaskRow) => void) | undefined;
 }) {
   const tagGroup = isTagGroup(group) ? group : undefined;
   const gathered = isGatheredGroup(group);
@@ -159,6 +163,7 @@ export function Group({
           onStart={onStart}
           onFocusStart={onFocusStart}
           onPin={controls.pin ? onPin : undefined}
+          onFastPath={isOnFastPath(task) !== null ? onFastPath : undefined}
           parts={count ? `${count.closed}/${count.total}` : undefined}
           folds={folds}
           shut={shut}
@@ -190,6 +195,7 @@ export function Group({
     onStart,
     onFocusStart,
     onPin,
+    onFastPath,
     tagGroup,
     gathered,
     group,

@@ -35,6 +35,16 @@ describe("command search's list", () => {
     expect(rows.map((row) => [row.id, row.label])).toEqual([["computers.next", "Next projects"]]);
   });
 
+  // FORK-905's approved plan: Zen's command is offered only while its switch is on.
+  it("lists Zen's command by its words while the switch is on, and not at all while it is off", () => {
+    const ids = (query: string, zenOffered: boolean) =>
+      commandRows(query, () => null, DEFAULT_BINDINGS, { zenOffered }).map((row) => row.id);
+    for (const words of ["zen", "distraction", "fill"])
+      expect(ids(words, true)).toContain("window.zen");
+    for (const words of ["zen", "distraction", "fill"])
+      expect(ids(words, false)).not.toContain("window.zen");
+  });
+
   it("finds the thread's command by the words a person might use for it", () => {
     expect(commandRows("collapse", () => null, DEFAULT_BINDINGS).map((row) => row.id)).toEqual([
       "cards.thread",
@@ -159,6 +169,8 @@ describe("command search's list", () => {
       },
       { id: "cards.next", label: "Show the next card", keys: "⇧⌘]", refusal: null },
       { id: "cards.next-new", label: "Show the next new card", keys: "⌥⇧⌘]", refusal: null },
+      // The captain's ask for a "card back" command: found by the words "card" and "back".
+      { id: "cards.back", label: "Go back to the last card you used", keys: "⌥⌘B", refusal: null },
       // INF-8704's approved plan: one command switches the card stack to its list and back.
       {
         id: "cards.view",
@@ -245,6 +257,8 @@ describe("command search's list", () => {
         keys: undefined,
         refusal: null,
       },
+      // INA-167's approved plan, the Mac part: reading the shown card aloud has its command and key.
+      { id: "cards.read-aloud", label: "Read the shown card aloud", keys: "⌥⌘R", refusal: null },
       // INF-2261: a task card's Cards tab is a command too ("tab_order: Info, Cards, ...").
       { id: "cards.show-cards", label: "Show Cards", keys: undefined, refusal: null },
       // INF-4578's direction A: a card docked beside its browser page goes back to the card.
@@ -271,6 +285,7 @@ describe("command search's list", () => {
       ["cards.previous", "⇧⌘["],
       ["cards.next", "⌘J"],
       ["cards.next-new", "⌥⇧⌘]"],
+      ["cards.back", "⌥⌘B"],
       ["cards.view", "⇧⌘U"],
       ["cards.minimize", "⇧⌘M"],
       ["cards.minimize-all", "⌥⇧⌘M"],
@@ -289,6 +304,7 @@ describe("command search's list", () => {
       ["cards.point-at", keyHint("cards.point-at", bindings)],
       ["cards.thread", "⌘\\"],
       ["cards.sound", undefined],
+      ["cards.read-aloud", "⌥⌘R"],
       ["cards.show-cards", undefined],
       ["browser.card", undefined],
       ["firstmate.reply", undefined],

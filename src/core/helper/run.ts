@@ -684,7 +684,7 @@ export function startHelper(options: StartHelperOptions): StartHelperOutcome {
           leftBehind,
           shellGroups,
           ask: (channel, args, signal) => link.ask(channel, args, signal),
-          // A browser's fact and pictures go once, while the home is in reach.
+          // A browser's fact and pictures, and the tool-call feed's calls, go once, while the home is in reach.
           tell: (channel, args) => link.invoke(channel, args),
           ...(options.browser
             ? {

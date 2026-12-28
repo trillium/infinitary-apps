@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-open-newest-c780ed8bf",
+      "reason": "Names a landed commit in the fork's .capabilities/card-open-newest.md; it changes no code a person runs."
+    }
+  ]
+}

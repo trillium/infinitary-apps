@@ -7,11 +7,11 @@ import { CONTROLS } from "./doorPress";
  * hat"): a line is the unit Annotate lights, a paragraph, a bullet or a table
  * row, across the bold words and links inside it; a text box's value and a
  * preformatted block are cut at their newlines. The lines come in reading
- * order, and the part of each that shows is its visible range. The engine
- * allocates hats over that document; the measuring here turns a hat's place in
- * it back into a place in the window. A card's page is another document, read
- * by its own bridge (`hatFrames.ts`); keep its grouping, `FRAME_HATS_SCRIPT`,
- * and this one together.
+ * order (`inReadingOrder`), and the part of each that shows is its visible
+ * range. The engine allocates hats over that document; the measuring here
+ * turns a hat's place in it back into a place in the window. A card's page is
+ * another document, read by its own bridge (`hatFrames.ts`); keep its
+ * grouping, `FRAME_HATS_SCRIPT`, and this one together.
  */
 type Field = HTMLTextAreaElement | HTMLInputElement;
 
@@ -37,6 +37,8 @@ export type HatFrameLine = {
   index: number;
   /** The frame's scale in the window, which maps the page's pixels to the window's. */
   scale: number;
+  /** Where the page's cursor sits in this line, when it does (`hats-lines`). */
+  cursor?: number;
 };
 
 /** The block of code a line belongs to, whose words are one file for the language scopes (docs/hats.md, "Code scopes"). */
@@ -214,12 +216,32 @@ function hitsWord(element: Element, x: number, y: number): boolean {
 }
 
 /**
+ * Words that never wear a hat (docs/hats.md, "Where hats are left out"). A
+ * card's first four choices carry `data-card-choice`, the index ⌘1 to ⌘4
+ * press by, so a hat over them only repeats a command; a fifth or later
+ * choice has no such key and no mark, so it keeps its hats. The Working
+ * words say the first mate, a call or a crewmate is busy, which nothing acts on;
+ * a pressed button reads Working… while its press is in flight, and Button marks
+ * only that state both busy and disabled, so the hat could press nothing.
+ */
+const BARE_WORDS = [
+  "[data-card-choice]",
+  '[data-last-turn-bubble="firstmate"][data-state="working"]',
+  '[data-conversation-words][data-state="working"]',
+  '[data-call-chip="working"] .call-words',
+  '[data-crew-state-word="working"]',
+  'button[aria-busy="true"]:disabled',
+].join(", ");
+
+/**
  * Whether words in this element wear hats. In a region marked
  * `data-hats-only-controls`, such as Settings, only a control's words do:
  * a static label there gives a hat nothing to do, while a card is read and
- * annotated word by word, so everywhere else every word wears one.
+ * annotated word by word, so everywhere else every word wears one, except
+ * the `BARE_WORDS`.
  */
 function wearsHats(element: Element): boolean {
+  if (element.closest(BARE_WORDS) !== null) return false;
   const region = element.closest("[data-hats-only-controls]");
   if (region === null) return true;
   const control = element.closest(CONTROLS);
@@ -610,13 +632,43 @@ export function scanHatLines(root: HTMLElement = document.body): HatScan {
     addLines(out, range, one, (start) =>
       ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
     );
-  out.sort((left, right) => left.top - right.top || left.left - right.left);
   return {
-    lines: out,
+    lines: inReadingOrder(out),
     release: () => {
       for (const mirror of mirrors) mirror.remove();
     },
   };
+}
+
+/** About halfway down a line's first word: its top and half its font size. */
+const middleOf = (line: Pick<HatLine, "top" | "fontPx">) => line.top + line.fontPx / 2;
+
+/**
+ * Lines in reading order: down the window a row at a time, and along each row
+ * in the window's direction. Lines share a row when their first words'
+ * middles are less than half the smaller font size apart, so a thread's
+ * speaker mark, set a pixel lower in a smaller font beside its message, reads
+ * before it. A row is measured from its first line, never from the line
+ * before, so lines a few pixels apart each never chain into one long row.
+ */
+export function inReadingOrder<Line extends Pick<HatLine, "top" | "left" | "fontPx">>(
+  lines: readonly Line[],
+): Line[] {
+  const rightToLeft = document.documentElement.dir === "rtl";
+  const along = (a: Line, b: Line) => (rightToLeft ? b.left - a.left : a.left - b.left);
+  const down = [...lines].sort((a, b) => middleOf(a) - middleOf(b) || along(a, b));
+  const out: Line[] = [];
+  let row: Line[] = [];
+  for (const line of down) {
+    const first = row[0];
+    if (first && middleOf(line) - middleOf(first) >= Math.min(first.fontPx, line.fontPx) / 2) {
+      out.push(...row.sort(along));
+      row = [];
+    }
+    row.push(line);
+  }
+  out.push(...row.sort(along));
+  return out;
 }
 
 /**

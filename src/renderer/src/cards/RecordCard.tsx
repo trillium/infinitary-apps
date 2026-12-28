@@ -9,6 +9,7 @@ import { recordProofDemo, recordProofPictures } from "@shared/recordProof";
 import { recordStartOf } from "@shared/recordStart";
 import { browserDriverOf } from "@shared/taskBrowser";
 import { taskFactsOf, taskPriorityWords } from "@shared/taskFacts";
+import { FAST_PATH_PRIORITY } from "@shared/taskFastPath";
 import type { TaskDetail } from "@shared/tasks";
 import { presentTask } from "@shared/taskWaiting";
 import { taskWaitStatus } from "@shared/taskWaits";
@@ -37,6 +38,7 @@ import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { CardRefusedLink } from "./CardRefusedLink";
 import { closeCardFindFrom } from "./cardFind";
 import { recordOpenSections, recordReadingPlaceId, useCardReadingPlace } from "./cardReadingPlace";
+import { computerNames } from "./computerNames";
 import type { HtmlCardBody } from "./PrototypeBody";
 import { RecordCost } from "./RecordCost";
 import { RecordAttention, RecordDelivered, RecordGoal, RecordRelations } from "./RecordHead";
@@ -321,6 +323,7 @@ export function RecordCard({
     if (op === "start-task" || op === "start-again" || op === "drop-task" || op === "stop-task")
       useShellStore.getState().closeTaskRecord(taskId);
   };
+  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const shown = useMemo(() => {
     if (!detail || !optimisticStart || detail.startAttempt || detail.status === "active") {
       return detail;
@@ -361,7 +364,7 @@ export function RecordCard({
   const [refusedState, setRefusedState] = useState<{ taskId: string; href: string } | null>(null);
   const refusedLink = refusedState?.taskId === taskId ? refusedState.href : null;
   const openLink = (href: string) => {
-    if (!isSafeCardHref(href)) {
+    if (!isSafeCardHref(href, computerNames())) {
       setRefusedState({ taskId, href });
       return;
     }
@@ -427,6 +430,17 @@ export function RecordCard({
                   onToggle: () =>
                     void window.infinitary.task
                       .pin(taskId, shown.pinnedAt === undefined)
+                      .catch(() => {}),
+                }
+              : undefined
+          }
+          fastPath={
+            shown?.key && fastPathPresses && (shown.status === "open" || shown.status === "active")
+              ? {
+                  on: shown.priority === FAST_PATH_PRIORITY,
+                  onToggle: () =>
+                    void window.infinitary.task
+                      .fastPath(taskId, shown.priority !== FAST_PATH_PRIORITY)
                       .catch(() => {}),
                 }
               : undefined

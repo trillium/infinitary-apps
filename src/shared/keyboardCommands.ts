@@ -465,6 +465,21 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+  // the quote it types, which no chord matches, while a letter falls back to its physical key.
+  "cards.back": {
+    get label() {
+      return m.commandCardsBack();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsBackWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "b", meta: true, alt: true }],
+  },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.
   "cards.view": {
@@ -873,6 +888,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsSoundWords());
     },
   },
+  // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
+  // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+  // key the phone reads on.
+  "cards.read-aloud": {
+    get label() {
+      return m.commandCardsReadAloud();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "r", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandCardsReadAloudWords());
+    },
+  },
   // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
   // Activity (INF-2261), the crewmate's session and the browser's pages,
   // and on a card about a task its way to them (INF-358). No key of their
@@ -1074,6 +1105,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandTaskEditTagsWords());
+    },
+  },
+  // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+  // "Priority"): presses the record's own button, so a task at Urgent goes
+  // back to the priority it had.
+  "task.fast-path": {
+    get label() {
+      return m.commandTaskFastPath();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "edit",
+    keys: [{ key: "f", meta: true, alt: true, shift: true }],
+    get searchWords() {
+      return searchWords(m.commandTaskFastPathWords());
     },
   },
   "cards.show-browser": {
@@ -1478,6 +1525,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandAmbientStyleWords());
+    },
+  },
+  // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes
+  // the whole screen, hides the top bar and folds the side panels, or goes back.
+  // Offered only while Settings → Appearance's Zen mode switch is on.
+  "window.zen": {
+    get label() {
+      return m.commandWindowZen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "z", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandWindowZenWords());
     },
   },
   // Settings → Appearance's Group crew animation, one command for each of its

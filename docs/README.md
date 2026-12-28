@@ -13,6 +13,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
+- `daily-lock.md`: the cover every screen shows until the day's money visualization is confirmed, its switch, its day and how it is confirmed.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
@@ -47,7 +48,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
-- `connector.md`: programs that connect through `infinitary-axi mcp`, their 31 tools, named consents, admins and chat relay.
+- `connector.md`: programs that connect through `infinitary-axi mcp`, their 32 tools, named consents, admins and chat relay.
 - `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, its press drawn there, and its zoom of a computer's window.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
@@ -66,6 +67,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `reset.md`: Reset Infinitary, which takes this computer's Infinitary back to how it was just installed.
 - `card-authoring.md`: the card body contract between agents and the card surface.
 - `card-threads.md`: cards as threads between the captain and the card's author.
+- `stale-cards.md`: the check that ends or marks an open card that no longer applies.
 - `card-evidence.md`: the record of what each card offered and what the captain chose.
 - `card-links.md`: the web page a card shared as a link opens: the card in its frame, votes, notes and the page's bundle.
 - `live-prototype-security.md`: the sandbox review of agent-written HTML.
@@ -79,8 +81,10 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `renderer.md`: renderer hot paths and the character.
 - `crew-orbits.md`: the crew's orbital formation around the first mate.
 - `composer.md`: the composer's keys, growth, paste and recall.
+- `project-stages.md`: the shared release ladder, each project's goal and gate results, the computed stage and the Project map setting.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
 - `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
+- `view-follow.md`: the window title naming the view, and Next tab and Previous tab stepping the tabs of the area the keyboard is in.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `card-pages.md`: the curated page of cards an agent gathers for the captain, its key, its note and when it ends.
@@ -95,6 +99,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `use-when.md`: each account's Use when rule, which the one account pick reads right after Use on, and Prefer for crew work's end.
 - `agent-authentication.md`: how an agent mints a Claude setup token for the pool (`scripts/mint-setup-token.ts`) while the person signs in in the browser, and the runbook for it.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
+- `usage-now.md`: the crew working now and each inference account's last call and model, as one read for programs, the command and the tailnet.
 - `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
 - `freeze-recorder.md`: the freeze recorder, its watchdog thread and the freeze journey.
@@ -121,6 +126,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `view.md`: the app as a view of another Mac.
 - `web-view.md`: the window served to a browser by the first mate's computer.
 - `listen.md`: Infinitary Listen, a second app on the same first mate that shows a card's charts and speaks its points and choices.
+- `tool-activity.md`: the live page of every tool call and Infinitary command for a display, its setting, routes and who reads it.
 - `helper.md`: running work for another computer with no window, and the one writer of each store under `userData/work/`.
 - `harness-policies.md`: Infinitary as the harness, each control it provides beside Claude Code's and Codex's, what Claude Code and Antigravity still enforce, and the Claude permission mode chosen from a Claude Code policy.
 - `managed-policy.md`: the administrator policy an organization sets on a computer, its sources, the strictest-wins merge and its Settings rows.
@@ -149,7 +155,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `release-notes.md`: the release notes ledger, version tracking and the startup note.
 - `alpha.md`: alpha, stable and public downloads, cutting an alpha and promoting one.
 - `local-code-signing.md`: local code signing on macOS.
-- `rebuild.md`: the one command that rebuilds and installs the local app, snapshots the profile first and checks its config survived; the script that installs a second build beside the running one and switches between them, the hotfix lane that builds a reviewed outage fix onto the running commit, and the script that upgrades every Mac of a fleet to the newest fork build.
+- `rebuild.md`: the one command that rebuilds and installs the local app, snapshots the profile first and checks its config survived; the script that installs a second build beside the running one and switches between them, the hotfix lane that builds a reviewed outage fix onto the running commit, the nightly script that brings the home to fork main, and the script that upgrades every Mac of a fleet to the newest fork build.
 - `mac-installation.md`: installing and updating Infinitary on a Mac.
 - `windows.md`: the Windows installer and its checks.
 - `windows-private-files.md`: private files on Windows.

@@ -6,12 +6,14 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -35,7 +37,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -80,6 +82,13 @@ Si la cámara no está permitida, pega el enlace.
 Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la misma red privada cuando estás fuera.
 Únete solo a tu propia computadora.
 
+## Los id de tarjeta son enlaces {#card-ids-are-links}
+
+Cuando el primer oficial nombra una tarjeta por su id en la conversación o en el hilo de una tarjeta, como `card-fm-165-fe1b84`, el id es un enlace mientras tu computadora siga guardando esa tarjeta.
+Toca el id para traer una tarjeta al frente, recuperar una que dejaste a un lado o abrir una que ya terminó.
+Un id que tu computadora no guarda sigue siendo texto sin enlace.
+La clave de una tarea en esas palabras, como `FORK-26`, también es un enlace: tócala para abrir el registro de esa tarea.
+
 ## Ver un ejemplo {#look-around-a-sample}
 
 Si aún no tienes una computadora a la que unirte, toca **Ver un ejemplo** debajo de las tres formas de entrar.
@@ -113,6 +122,10 @@ Cuando tus paneles están activados, una cuarta pestaña, **Paneles**, los muest
 Los botones de un panel también funcionan ahí, como **Empezar ahora** y **Pausar** en el panel **Lotes**, o el botón de un panel que inicia o pone en cola una tarea: tócalo y ocurre en tu computadora.
 Desde tu teléfono, un panel no puede cambiar el aspecto propio de tu computadora, como su tema.
 Mientras **Filtro** centra tu teléfono en un proyecto, un panel que configuraste para mostrarse solo en otros proyectos sale de **Paneles**, y **Todos los proyectos** lo devuelve al mismo lugar; consulta [Mostrar un panel solo en algunos proyectos](/es/panels/#show-a-panel-only-in-some-projects).
+
+En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas bajo la tarjeta y el cuadro de mensaje, para que la tarjeta ocupe la pantalla.
+Desplázate un poco hacia arriba, o tira hacia abajo desde el principio de la tarjeta, para que vuelvan.
+Para que se queden en su sitio, desactiva **Más espacio para las tarjetas** en Configuración → **Apariencia**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 
@@ -243,7 +256,7 @@ Ninguna acción responde una tarjeta ni cambia tu trabajo.
 ## Configuración en el teléfono {#settings-on-the-phone}
 
 La Configuración del teléfono tiene dos lados, que se eligen en su parte superior.
-**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización** e **Integraciones**, con las propias palabras de tu computadora.
+**Primer oficial** reúne los ajustes de tu computadora: su fila, luego **Teclado**, **Proyectos**, **Inteligencia**, **Manuales**, **Uso**, **Automatización** e **Integraciones**, con las propias palabras de tu computadora.
 La página de tu computadora también dice lo que este teléfono puede hacer allí, muestra Infinitary en esa computadora y contiene **Tailscale en esta app**.
 **Este teléfono** (**Este iPad** en un iPad) reúne los del propio dispositivo: **Notificaciones**, **Apariencia**, **Aprobaciones de Secretos** y **Acerca de**, con la versión de la app y nuestra política de privacidad.
 Cuando tu teléfono se ha unido a una computadora, las palabras del propio teléfono la nombran, como en «Studio Mac mini está fuera de alcance», en lugar de decir «tu computadora».

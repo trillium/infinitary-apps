@@ -26,5 +26,5 @@ test("with the switch off a take leaves the page selection and pre refuses, as b
   expect(await caretDrawn()).toBe(false);
   await expect(
     page.setSelections([new Selection(line, from, line, from)], { ...SET, highlightWord: true }),
-  ).rejects.toThrow(NO_CARET_WORDS);
+  ).rejects.toThrow(NO_CARET_WORDS());
 });

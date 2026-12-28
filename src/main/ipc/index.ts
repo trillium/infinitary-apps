@@ -11,7 +11,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { isAllowedWindowOpenUrl, linkedComputerNames } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
@@ -43,6 +43,8 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { reportTalonState } from "../commandServer/talonState";
+import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
 import {
@@ -267,6 +269,9 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+  // The person's own Talon words, from this computer's home folder whatever first mate
+  // the window shows (docs/hats.md, "The cheatsheet").
+  handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -407,6 +412,10 @@ export function registerIpc(options: IpcOptions): void {
     windowRuns.answered(id, answer);
     return { ok: true as const };
   });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
+    return { ok: true as const };
+  });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({
     sent: sendQuestionKey(event.sender, press, frame, asked),
   }));
@@ -423,7 +432,15 @@ export function registerIpc(options: IpcOptions): void {
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
+    // The person's computer names come from the first mate this window
+    // shows, as the window's own link gate read them.
+    const computers = () =>
+      linkedComputerNames({
+        look: () => shell.dispatch("inf:settings:appearance:get", []),
+        devices: () => shell.dispatch("inf:devices:list", []),
+        own: () => shell.dispatch("inf:devices:own-name", []),
+      });
+    if (!(await isAllowedWindowOpenUrl(url, computers))) {
       // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
       console.warn(
         `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,

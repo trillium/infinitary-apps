@@ -20,6 +20,7 @@ import type {
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
 import type { BuildContents } from "./buildContents";
+import type { CardButtonWordsSettings, TalonState } from "./cardButtonWords";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -40,6 +41,7 @@ import type {
   SharePreviewResult,
 } from "./cardLinks";
 import type { CardNote } from "./cardNotes";
+import type { NamedCard } from "./cardRefs";
 import type {
   Card,
   CardActionSource,
@@ -87,6 +89,7 @@ import type {
   CustomListedModel,
 } from "./customApi";
 import type { CustomApiFileView } from "./customApiFile";
+import type { DailyLockState } from "./dailyLock";
 import type { DecisionModelId, DecisionsSettings, DecisionsView } from "./decisions";
 import type { DecisionUseRequest } from "./decisionUses";
 import type { AbilityAnswer, DeviceAbility } from "./deviceAbilities";
@@ -147,6 +150,7 @@ import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
+import type { LineEnderSettings } from "./lineEnders";
 import type { CallLive, CallMoved, CallStarted, LiveVoiceSet, LiveVoiceView } from "./liveVoice";
 import type { LocalOrchestratorSetting, LocalOrchestratorView } from "./localOrchestrator";
 import type { LocalYesAnswer, LocalYesState, LocalYesWorkState } from "./localYes";
@@ -275,6 +279,7 @@ import type {
   UsageConnectionSaved,
   UsageConnectionView,
 } from "./usageConnection";
+import type { ConnectorUsage } from "./usageNow";
 import type { MicAccess, RecognizerPlace, VoiceDownloadProgress, VoiceStatus } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
 import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
@@ -441,6 +446,17 @@ export type FirstmateApi = {
       /** The panel whose page the captain pinned it from, by its title. */
       from?: TaskMoveFrom,
     ) => Promise<{ ok: true } | { ok: false; text: string }>;
+    /**
+     * The captain's fast path: priority 0 with `on`, the priority it had
+     * before (normal when none) with `on` false; the record's head, the
+     * Tasks rows and the board tiles.
+     */
+    fastPath: (
+      taskId: string,
+      on: boolean,
+      /** The panel whose page the captain pressed it in, by its title. */
+      from?: TaskMoveFrom,
+    ) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** The record's Edit tags: the task's tags become exactly these of its project's, by id. */
     tags: (taskId: string, tagIds: string[]) => Promise<{ ok: true } | { ok: false; text: string }>;
     /** Where a started task could move: Move to a computer's choices. */
@@ -546,6 +562,8 @@ export type FirstmateApi = {
     /** A window command asked from outside the window (`infinitary-axi window`), which the page answers by its id. */
     onRunAsked: (listener: (asked: WindowRunAsked) => void) => () => void;
     answerRun: (id: string, answer: WindowRunAnswer) => Promise<{ ok: true }>;
+    /** What Talon may say of the shown card, told whenever it changes (docs/talon-door.md). */
+    reportTalonState: (state: TalonState) => Promise<unknown>;
     /** A movement command's key for the frame named, which the page hands to it while it holds focus. */
     onMove: (
       listener: (heard: { key: import("./keyboard").MoveKey; frame: string }) => void,
@@ -926,6 +944,8 @@ export type FirstmateApi = {
     onNotified: (listener: () => void) => () => void;
     /** A closed card as the captain last saw it; null while it is open or unknown. */
     past: (cardId: string) => Promise<PastCard | null>;
+    /** Which of these card ids (at most `CARD_IDS_PER_READ`) this computer keeps a card for, and where; an id with no card is left out. */
+    named: (ids: readonly string[]) => Promise<NamedCard[]>;
     /** Bring a closed card forward as the read-only past card (the shared show-card door). */
     showPast: (cardId: string) => Promise<PastCard>;
     /**
@@ -1145,6 +1165,13 @@ export type FirstmateApi = {
     onHats: (listener: (setting: HatsSettings) => void) => () => void;
     getHats: () => Promise<HatsSettings>;
     setHats: (setting: HatsSettings) => Promise<HatsSettings>;
+    /** Settings → Keyboard → Line enders, pushed whole after every write (docs/composer.md, "Line enders"). */
+    onLineEnders: (listener: (setting: LineEnderSettings) => void) => () => void;
+    getLineEnders: () => Promise<LineEnderSettings>;
+    setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
+    /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
+    getTypeAtCursor: () => Promise<boolean>;
+    setTypeAtCursor: (on: boolean) => Promise<boolean>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
@@ -1153,6 +1180,10 @@ export type FirstmateApi = {
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
+    /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
+    onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
+    getCardButtonWords: () => Promise<CardButtonWordsSettings>;
+    setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;
@@ -1198,8 +1229,14 @@ export type FirstmateApi = {
     /** Keeps the key in Secrets and adds the service to the Web search list. */
     addWebSearchService: (service: SearchService, key: string) => Promise<WebSearchAdded>;
     removeWebSearchService: (service: SearchService) => Promise<WebSearchView>;
+    getEarlyReset: () => Promise<boolean>;
+    setEarlyReset: (enabled: boolean) => Promise<boolean>;
+    getProjectMap: () => Promise<boolean>;
+    setProjectMap: (on: boolean) => Promise<boolean>;
     getWordsAct: () => Promise<boolean>;
     setWordsAct: (enabled: boolean) => Promise<boolean>;
+    getToolActivity: () => Promise<boolean>;
+    setToolActivity: (enabled: boolean) => Promise<boolean>;
     getNotifications: () => Promise<boolean>;
     setNotifications: (enabled: boolean) => Promise<boolean>;
     getAppearance: () => Promise<Appearance>;
@@ -1308,6 +1345,13 @@ export type FirstmateApi = {
       /** Sets the first mate's computer's update channel, which every computer follows. */
       setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
+  };
+  /** The daily lock (docs/daily-lock.md): the first mate's computer's, on every screen. */
+  dailyLock: {
+    get: () => Promise<DailyLockState>;
+    confirm: () => Promise<DailyLockState>;
+    set: (on: boolean) => Promise<DailyLockState>;
+    onChange: (listener: (state: DailyLockState) => void) => () => void;
   };
   /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
   releaseNotes: {
@@ -1667,6 +1711,8 @@ export type FirstmateApi = {
     /** Whether connected programs may zoom Infinitary's windows (Let programs zoom your windows). */
     connectorZoom: () => Promise<ConnectorZoom>;
     setConnectorZoom: (on: boolean) => Promise<ConnectorZoom>;
+    connectorUsage: () => Promise<ConnectorUsage>;
+    setConnectorUsage: (on: boolean) => Promise<ConnectorUsage>;
     connectorBatch: () => Promise<ConnectorBatch>;
     setConnectorBatch: (on: boolean) => Promise<ConnectorBatch>;
     /** Makes (or replaces), reads or ends a client's answer page address; null when it has none. */

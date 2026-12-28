@@ -54,6 +54,13 @@ import Observation
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }
     public private(set) var firstRun: PhoneFirstRun?
+    /// The computer's daily lock, nil before its first read and from a computer without one (docs/daily-lock.md).
+    public private(set) var dailyLock: PhoneDailyLock? { didSet { awaitDayStart() } }
+    /// Why the last press of the lock's button did not open it.
+    public private(set) var dailyLockRefusal: String?
+    /// The welcome listed `daily-lock`.
+    @ObservationIgnored private var homeLocksDaily = false
+    @ObservationIgnored private var dayStart: Task<Void, Never>?
     /// INF-6366: the conversation's newest rounds for the strip, nil before the first read and while the computer
     /// cannot answer it; the strip then shows the last turn alone (`stripRounds`).
     public private(set) var stripPage: [PhoneConversationRound]?
@@ -176,8 +183,17 @@ import Observation
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
     /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
     public private(set) var crewGrouping: String?
+    /// The computer answers `inf:cards:named` (`card-id-links`), so a card id in the Conversation and in a thread may link.
+    public private(set) var homeNamesCards = false
+    /// The cards the computer keeps among the ids the phone's words wrote, by id, as it last answered. An id it keeps no
+    /// card for is not here, so words such as `card-in-front` stay plain.
+    public private(set) var namedCards: [String: PhoneNamedCard] = [:]
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
+    /// The computer's Cursorless row (ReadOnlySession+Hats.swift); nil until read and while the computer does not
+    /// list `hats-settings`, which `homeKeepsHats` says.
+    public internal(set) var hats: PhoneJSON?
+    public private(set) var homeKeepsHats = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
     /// the rule beside its schedule (`automation-preview-rule`); a computer without it refuses the rule's id.
     public private(set) var homePreviewsRule = false
@@ -433,6 +449,8 @@ import Observation
     private var reachReads: [String] {
         [PhoneContract.cards, PhoneContract.feed, PhoneRequest.lastTurn.rawValue, PhoneRequest.firstRun.rawValue]
             + (sceneObservations ? [PhoneRequest.conversationState.rawValue, PhoneRequest.computers.rawValue] : [])
+            // Read before In reach, so a locked computer's cards never show first.
+            + (homeLocksDaily ? [PhoneRequest.dailyLock.rawValue] : [])
     }
     /// Every first read, the board last; a replaying welcome needs none of them only once all have answered.
     private var initialReads: [String] { reachReads + [PhoneRequest.board.rawValue] }
@@ -457,7 +475,9 @@ import Observation
     private func invoke(_ channel: String, changes: Bool, args: [Any], waits: Bool = true) async throws -> Data {
         guard !Task.isCancelled, contact == "in-reach", let socket, !removed else { throw PhoneError.unavailable }
         if changes, let reason = changeRefusal, !(messagesWhileReading && Self.plainWords(channel, args)),
-           !(homeUpdates && Self.homeUpdateAsk(channel, args)) {
+           !(homeUpdates && Self.homeUpdateAsk(channel, args)),
+           // Confirming the day is asked across a split too (`daily-lock.md`), or the cover would never open.
+           channel != PhoneRequest.dailyLockConfirm.rawValue {
             throw PhoneError.refused(reason)
         }
         nextID += 1
@@ -478,6 +498,35 @@ import Observation
         } onCancel: {
             guard !changes else { return }
             Task { @MainActor in self.abandonRead(id) }
+        }
+    }
+
+    /// The lock's one button: the cover leaves at the press and returns with the computer's words if it refuses
+    /// (docs/daily-lock.md).
+    public func confirmDailyLock() async {
+        guard let before = dailyLock, before.locked else { return }
+        dailyLockRefusal = nil
+        var drawn = before
+        drawn.locked = false
+        dailyLock = drawn
+        do { dailyLock = try await request(.dailyLockConfirm, as: PhoneDailyLock.self) }
+        catch {
+            // A push that arrived meanwhile is newer than what the press covered.
+            if dailyLock == drawn { dailyLock = before }
+            dailyLockRefusal = error.localizedDescription
+        }
+    }
+
+    /// Reads the lock again as the next day starts, whether or not the computer's push arrives then.
+    private func awaitDayStart() {
+        dayStart?.cancel()
+        guard let next = dailyLock?.nextChangeAt else { return }
+        let wait = max(1, next / 1000 - Date().timeIntervalSince1970)
+        dayStart = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(wait))
+            guard !Task.isCancelled, let self, self.contact == "in-reach",
+                  let answer = try? await self.request(.dailyLock, as: PhoneDailyLock.self) else { return }
+            self.dailyLock = answer
         }
     }
 
@@ -687,6 +736,19 @@ import Observation
         if conversationFocus != stripFocus { readStrip() }
     }
 
+    /// Asks the computer which of `ids` it keeps a card for and where, and keeps its answer: an id it no longer keeps
+    /// leaves `namedCards`. A computer that does not answer, or one without the change, names none.
+    public func nameCards(_ ids: [String]) async {
+        let wanted = Array(ids.prefix(PhoneCardIdRule.perRead))
+        guard homeNamesCards, !wanted.isEmpty,
+              let answer = try? await ask(.named, [.array(wanted.map { .string($0) })]) else { return }
+        var kept = namedCards.filter { !wanted.contains($0.key) }
+        for card in answer.list {
+            if let named = PhoneNamedCard(card), wanted.contains(named.id) { kept[named.id] = named }
+        }
+        if kept != namedCards { namedCards = kept }
+    }
+
     private func failCall(_ id: Int) {
         waitingSince.removeValue(forKey: id)
         guard let (changes, continuation) = calls.removeValue(forKey: id) else { return }
@@ -700,7 +762,7 @@ import Observation
     }
 
     private func clearContent() {
-        computers = []
+        computers = []; dailyLock = nil; dailyLockRefusal = nil
         held = nil; boardAwaitsRead = false
         syncedCards = []; activity = []; syncedBoard = nil; syncedTurn = nil; notice = nil; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
         syncedThreads = [:]; pastCards = []; showCardID = nil; frontWaiting = nil; threadRevisions = [:]; seenCards = []
@@ -850,17 +912,17 @@ import Observation
     /// The contract changes this phone understands, which the computer reads in its hello.
     nonisolated static let helloChanges: [String] = [
         PhoneContract.frameParts, PhoneContract.cardAnnotations, PhoneGoogleWords.signInReturn, PhoneGoogleWords.accounts,
-        PhoneContract.secretsAsk, PhoneContract.secretsBring,
+        PhoneContract.secretsAsk, PhoneContract.secretsAskFile, PhoneContract.secretsBring,
         PhoneContract.cardAnswerSkipped, PhoneContract.cardDrafts, PhoneContract.settingsCurrent,
         PhoneContract.choiceAttachments, PhoneContract.cardAnsweredByCrewmate, PhoneContract.catchUpShown,
         PhoneContract.removalNotice,
-        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
+        PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.hatsSettings, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
         PhoneContract.integrationUseOn,
         PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
         PhoneContract.homeMoveReachPhone,
         PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses, PhoneContract.screens,
-        PhoneContract.cardPages,
+        PhoneContract.cardPages, PhoneContract.dailyLock, PhoneContract.cardIdLinks,
     ]
 
     /// INF-2668: the captain's patience, two missed heartbeats. In reach may stay this long on a quiet connection.
@@ -1328,6 +1390,8 @@ import Observation
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
+            homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
+            if !homeNamesCards { namedCards = [:] }
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)
@@ -1337,8 +1401,12 @@ import Observation
             homeSaysCalls = homeChanges.contains(PhoneContract.callsOffered)
             if !homeSaysCalls { homeOffersCalls = false }
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
+            homeLocksDaily = homeChanges.contains(PhoneContract.dailyLock)
+            if !homeLocksDaily { dailyLock = nil }
             homePreviewsRule = homeChanges.contains(PhoneContract.automationPreviewRule)
             if !homeGroupsCrew { crewGrouping = nil }
+            homeKeepsHats = homeChanges.contains(PhoneContract.hatsSettings)
+            if !homeKeepsHats { hats = nil }
             homeWorksOutOwnThemes = homeChanges.contains(PhoneContract.ownThemesWorked)
             homeTakesPushes = homeChanges.contains(PhoneContract.phonePush)
             homeTakesReports = homeChanges.contains(PhoneContract.outputReport)
@@ -1374,6 +1442,8 @@ import Observation
             if catchUp == "replay", caughtUp, !lost {
                 catchingUp = named && seq > sequence ? "replay" : nil
                 let again = owed.union(sceneObservations ? [PhoneRequest.conversationState.rawValue, PhoneRequest.computers.rawValue] : [])
+                    // A day can turn with nothing pushed while the phone was away.
+                    .union(homeLocksDaily ? [PhoneRequest.dailyLock.rawValue] : [])
                 ready.formUnion(initialReads); markReady(PhoneContract.cards)
                 for channel in again.sorted() {
                     guard self.socket === socket, !Task.isCancelled else { return }
@@ -1480,11 +1550,13 @@ import Observation
                 for page in readPages.values { page.push(channel, value) }
             }
             if frame["channel"] as? String == "inf:secrets:changed" { onSecretsChanged?() }
+            if frame["channel"] as? String == "inf:daily-lock:changed" { dailyLock = try decoded.dailyLock() }
             // The look, pushed whole whenever a screen changes it; a computer that lists the change always names its grouping's absence.
             if homeGroupsCrew, frame["channel"] as? String == "inf:shell:preferences",
                let look = (frame["payload"] as? [String: Any])?["appearance"] as? [String: Any] {
                 crewGrouping = look["crewGrouping"] as? String ?? "computer"
             }
+            if homeKeepsHats, frame["channel"] as? String == "inf:settings:hats" { heardHats(frame["payload"]) }
             // Saving, changing or removing an own theme changes the look; a replay ends in the welcome's own read.
             if !replayed, homeWorksOutOwnThemes, frame["channel"] as? String == "inf:shell:preferences" {
                 Task { [weak self] in try? await self?.readOwnThemes() }
@@ -1555,6 +1627,7 @@ import Observation
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
             case PhoneRequest.lastTurn.rawValue: syncedTurn = try decoded.lastTurn(); saw(.turn(syncedTurn))
             case PhoneRequest.firstRun.rawValue: firstRun = try decoded.firstRun()
+            case PhoneRequest.dailyLock.rawValue: dailyLock = try decoded.dailyLock()
             default: break
             }
             markReady(channel)
@@ -1619,7 +1692,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); screens.welcome()
+        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readHats(); screens.welcome()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }

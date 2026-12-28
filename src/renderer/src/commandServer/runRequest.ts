@@ -1,3 +1,5 @@
+import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
+import * as m from "@shared/i18n/messages.generated";
 import { PANE_SWAP_REQUEST } from "@shared/paneShapes";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
@@ -14,9 +16,17 @@ import {
   textsOf,
   windowIde,
 } from "../hats/hatAllocator";
-import { hatsActive, hatsView, releaseRescan, rescanHats, toggleHats } from "../hats/hatsState";
+import {
+  hatsActive,
+  hatsView,
+  releaseRescan,
+  rescanHats,
+  showHatNotice,
+  toggleHats,
+} from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
 import { paneOfRequest, paneSwapRefusal, runPaneSwap } from "../hats/paneSwapRun";
+import type { RunWindowCommand } from "../hats/uiActionRun";
 import {
   actionNameOf,
   BoxEditor,
@@ -26,20 +36,11 @@ import {
   editsOfCommand,
   endCommand,
 } from "../hats/windowEditor";
-import type { CommandRunner } from "../hats/windowIde";
 import { isWebViewPage } from "../webView/webViewPage";
 import { cursorlessEngine, loadCodeLanguages, nameHats, setPrePhraseVersion } from "./engineHost";
 
-// i18n-exempt: the answers of a Talon command, read where Talon prints them
-const WORDS = {
-  off: CURSORLESS_OFF_WORDS,
-  webView: "Cursorless does not run in a browser's page",
-  unknown: (id: string) => `Infinitary does not answer ${id}`,
-  done: "Done",
-  noHats: "Infinitary had drawn no hats when you began speaking; say it again",
-  noPane: (shape: string) => `No pane of Infinitary wears the ${shape} hat shape`,
-  cheatsheetOff: "The Cursorless cheatsheet is off in Settings, Keyboard",
-};
+// i18n-exempt: Talon's own word for a command that ran
+const DONE = "Done";
 
 /** The window command the cheatsheet panel's one command runs (`src/panels/cursorless/manifest.json`). */
 export const CHEATSHEET_COMMAND = "panel:cursorless/open";
@@ -47,13 +48,15 @@ export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 /**
  * The commands of Talon's command client that Infinitary answers
  * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
- * run unchanged, and Infinitary's own `infinitary.swapPaneHats`.
+ * run unchanged, the daily lock's own (docs/daily-lock.md) and Infinitary's own `infinitary.swapPaneHats`.
  */
 export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
   "cursorless.toggleDecorations",
   "cursorless.recomputeDecorations",
   "cursorless.showCheatsheet",
+  // Answered before the Cursorless engine loads (app/shellCommands.ts).
+  CONFIRM_DAILY_LOCK_COMMAND,
   // Infinitary's own: Talon's file for pane shapes sends the shape said alone (docs/hats.md, "Pane shapes").
   PANE_SWAP_REQUEST,
 ] as const;
@@ -129,7 +132,7 @@ async function placeNow(wantsPhraseStart: boolean, signal: string | null): Promi
   if (phrase) {
     if (phraseHeld?.signal !== signal) {
       const placement = hatsActive(view) ? placementAt(Number(signal)) : null;
-      if (hatsActive(view) && !placement) throw new Error(WORDS.noHats);
+      if (hatsActive(view) && !placement) throw new Error(m.hatsAnswerNoHats());
       phraseHeld = { signal, placement, carried: null };
     }
     measureEditors();
@@ -175,40 +178,58 @@ function asksForPhraseStart(args: readonly unknown[]): boolean {
   );
 }
 
-/** One request of Talon's command client, run in this window. */
+/**
+ * One request of Talon's command client, run in this window. A refusal is
+ * said in the hat status line as well, so it is seen where the words were
+ * spoken, not only where Talon prints them.
+ */
 export async function runCommandServerRequest(
   commandId: string,
   args: readonly unknown[],
-  runWindowCommand: CommandRunner,
+  runWindowCommand: RunWindowCommand,
+  context: RequestContext = { clipboard: "", prePhrase: null },
+): Promise<WindowRunResult> {
+  const result = await answerRequest(commandId, args, runWindowCommand, context);
+  if (!result.ran) showHatNotice(result.message);
+  return result;
+}
+
+async function answerRequest(
+  commandId: string,
+  args: readonly unknown[],
+  runWindowCommand: RunWindowCommand,
   context: RequestContext = { clipboard: "", prePhrase: null },
 ): Promise<WindowRunResult> {
   windowIde.setCommandRunner(runWindowCommand);
   windowIde.setClipboard(context.clipboard);
-  if (!hatsView().settings.enabled) return { ran: false, message: WORDS.off };
-  if (isWebViewPage()) return { ran: false, message: WORDS.webView };
+  if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
+  if (isWebViewPage()) return { ran: false, message: m.hatsAnswerWebView() };
   switch (commandId) {
     case "cursorless.toggleDecorations": {
       const [show] = args;
       toggleHats(typeof show === "boolean" ? show : undefined);
-      return { ran: true, message: WORDS.done };
+      return { ran: true, message: DONE };
     }
     case "cursorless.showCheatsheet": {
       // Talon's "cursorless cheat sheet" asks the window to draw the page itself, so no browser tab opens.
-      if (!cheatsheetView().settings.enabled) return { ran: false, message: WORDS.cheatsheetOff };
+      if (!cheatsheetView().settings.enabled)
+        return { ran: false, message: m.hatsAnswerCheatsheetOff() };
       const answer = await runWindowCommand(CHEATSHEET_COMMAND);
-      return answer.ran ? { ran: true, message: WORDS.done } : answer;
+      return answer.ran ? { ran: true, message: DONE } : answer;
     }
     case PANE_SWAP_REQUEST: {
       const pane = paneOfRequest(args[0]);
-      if (!pane) return { ran: false, message: WORDS.noPane(String(args[0])) };
+      if (!pane) return { ran: false, message: m.hatsAnswerNoPane({ shape: String(args[0]) }) };
       const refused = paneSwapRefusal(pane);
       if (refused) return { ran: false, message: refused };
       await runPaneSwap(pane);
-      return { ran: true, message: WORDS.done };
+      return { ran: true, message: DONE };
     }
     case "cursorless.recomputeDecorations":
-      void rescanHats(false);
-      return { ran: true, message: WORDS.done };
+      // It answers once the hats are drawn again, so a hat read after it is the one a command
+      // names: hats rank from the cursor, and a move the last round did not see changes them.
+      await rescanHats(false);
+      return { ran: true, message: DONE };
     case "cursorless.command": {
       const action = actionNameOf(args[0]);
       // An action the support table says the window has no answer to is refused by name, before any text is read.
@@ -217,7 +238,7 @@ export async function runCommandServerRequest(
       beginCommand(action);
       try {
         if (cursorNamedAnotherWay(args[0])) {
-          throw new Error(CURSOR_NAMED_ANOTHER_WAY);
+          throw new Error(CURSOR_NAMED_ANOTHER_WAY());
         }
         await placeNow(asksForPhraseStart(args), context.prePhrase);
         const engine = await cursorlessEngine();
@@ -228,7 +249,7 @@ export async function runCommandServerRequest(
         const value = await engine.commandApi.runCommandSafe(...args);
         return {
           ran: true,
-          message: WORDS.done,
+          message: DONE,
           ...(value === undefined ? {} : { value: JSON.parse(JSON.stringify(value)) }),
         };
       } catch (error) {
@@ -244,6 +265,6 @@ export async function runCommandServerRequest(
       }
     }
     default:
-      return { ran: false, message: WORDS.unknown(commandId) };
+      return { ran: false, message: m.hatsAnswerUnknownCommand({ id: commandId }) };
   }
 }

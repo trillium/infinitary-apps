@@ -71,12 +71,15 @@ export const MAC_UNIT_FILES = [
   "tests/local-codesign.test.ts",
   // The fork's Apple-team signing scripts against the same stand-ins, with the Mac's own openssl and codesign.
   "tests/team-codesign.test.ts",
+  // The desktop's signing lease, a BSD lock taken as the file opens, beside the phone alpha's job.
+  "tests/phone-alpha.test.ts",
   // plutil, a compiled stand-in app and process control for the side-by-side switch.
   "tests/app-switch.test.ts",
   // plutil, git worktrees and bash as the target of the ssh fleet upgrade, on scratch homes.
   "tests/fleet-upgrade.test.ts",
   // plutil and the real app-switch.sh install, on a scratch repository and home.
   "tests/app-hotfix.test.ts",
+  "tests/fork-home-install.test.ts",
   // PlistBuddy, xattr and sw_vers on this Mac as the target of the ssh setup script.
   "tests/setup-remote.test.ts",
   "tests/release-contract.test.ts",

@@ -71,6 +71,7 @@
 
 .fm-cheatsheet-subtitle {
   margin: 0;
+  text-align: center;
   color: var(--fg-3);
 }
 

@@ -208,6 +208,7 @@ describe("the command catalog", () => {
       "cards.previous",
       "cards.next",
       "cards.next-new",
+      "cards.back", // The captain's ask for a "card back" command, 2026-12-23.
       "cards.view",
       // INF-10197's approved plan: the conversation is the center's third view, stepped to by ⌥⌘← and ⌥⌘→.
       "views.left",
@@ -253,6 +254,8 @@ describe("the command catalog", () => {
       "cards.thread-new",
       // INF-4543's plan: the shown card's sound strip.
       "cards.sound",
+      // FORK-225's follow-up, INA-167's approved plan: the shown card read aloud, on ⌥⌘R since Snooze card holds ⌥⌘S.
+      "cards.read-aloud",
       "cards.show-info",
       // The plan for outside request #457: a Show Timeline command reaches the record's Timeline tab.
       "cards.show-timeline",
@@ -270,6 +273,7 @@ describe("the command catalog", () => {
       "task.switch-model", // INF-11647's plan, the model menu: chosen by name.
       "task.close-done",
       "task.edit-tags",
+      "task.fast-path",
       "cards.show-browser",
       "cards.next-tab",
       "cards.previous-tab",
@@ -299,6 +303,7 @@ describe("the command catalog", () => {
       "automation.pause-all",
       "ambient.toggle",
       "ambient.style",
+      "window.zen",
       "crew-grouping.computer",
       "crew-grouping.project",
       "crew-grouping.none",

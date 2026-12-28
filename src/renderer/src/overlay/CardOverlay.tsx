@@ -2,6 +2,8 @@ import * as m from "@shared/i18n/messages.generated";
 import { holdsWords } from "@shared/overlayDraft";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cardReadyForCommands, cardStage } from "../app/cardStage";
+import { DailyLockCover } from "../app/DailyLockCover";
+import { useDailyLock } from "../app/dailyLockState";
 import { focusLanding } from "../app/focusLanding";
 import { guardLostFocus } from "../app/focusRecovery";
 import { guardHeldPresses } from "../app/heldKeys";
@@ -14,6 +16,7 @@ import { cardMaximized, followCardMaximized } from "../app/stage/cardMaximized";
 import { useShellStore } from "../app/store";
 import { closeCardFind, useCardFind } from "../cards/cardFind";
 import { thisDesktop } from "../design/core/desktop";
+import { endLineEnderWaits } from "../design/core/useLineEnder";
 import { focusWithRing } from "../design/focus";
 import { guardFrameActivation } from "../plugins/frames/frameActivation";
 import { giveHandedFocusBack, guardFrameFocus } from "../plugins/frames/frameFocus";
@@ -59,6 +62,7 @@ export function CardOverlay() {
   const [phase, setPhase] = useState<Phase>("starting");
   const [revealed, setRevealed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const locked = useDailyLock()?.locked === true;
   useLayoutEffect(() => {
     useShellStore.setState({ cardOverlayArriving: true });
     return () => useShellStore.setState({ cardOverlayArriving: false });
@@ -105,6 +109,7 @@ export function CardOverlay() {
   const leave = useCallback(() => {
     if (leaving.current) return;
     leaving.current = true;
+    endLineEnderWaits();
     void settleOverlayDrafts()
       .catch(() => {})
       .finally(() => void window.infinitary.cardOverlay.hide());
@@ -143,11 +148,15 @@ export function CardOverlay() {
     };
     const check = () => {
       // With no card, the box alone is ready once drawn.
-      const entry = useShellStore.getState().cardsSnapshotLoaded
-        ? stackOf(useShellStore.getState()).length === 0
-          ? document.querySelector<HTMLElement>("[data-overlay-message]")
-          : document.querySelector<HTMLElement>('[data-stage-entry="shown"]')
-        : null;
+      // Under the daily lock neither a card nor the box is drawn: the cover is what is ready.
+      const cover = document.querySelector<HTMLElement>("[data-daily-lock]");
+      const entry =
+        cover ??
+        (useShellStore.getState().cardsSnapshotLoaded
+          ? stackOf(useShellStore.getState()).length === 0
+            ? document.querySelector<HTMLElement>("[data-overlay-message]")
+            : document.querySelector<HTMLElement>('[data-stage-entry="shown"]')
+          : null);
       if (entry && !entry.inert) requestAnimationFrame(() => requestAnimationFrame(tell));
     };
     const observer = new MutationObserver(check);
@@ -241,6 +250,14 @@ export function CardOverlay() {
       document.documentElement.removeEventListener("mouseleave", out);
     };
   }, []);
+
+  // The daily lock covers the overlay too: no card shows until today is confirmed (docs/daily-lock.md).
+  if (locked)
+    return (
+      <div ref={root} data-card-overlay-root="" data-revealed="">
+        <DailyLockCover />
+      </div>
+    );
 
   return (
     <div ref={root} data-card-overlay-root="" data-revealed={revealed ? "" : undefined}>

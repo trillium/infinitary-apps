@@ -36,8 +36,17 @@ type ReferenceKind = "action" | "modifier" | "scope";
 /** Construct the stock cheatsheet directly from the canonical references. */
 export function getDefaultCheatsheetInfo(): CheatsheetInfo {
   return constructCheatsheetInfo(
-    getDefaultSpokenFormEntries(defaultSpokenFormMapCore),
+    getDefaultSpokenFormEntriesOf(defaultSpokenFormMapCore),
   );
+}
+
+/**
+ * Cursorless's own entries, one per id and type. A Talon file that lacks a
+ * type (older cursorless-talon writes no modifiers or hat colors) is laid over
+ * these, so a row is never lost for want of an entry.
+ */
+export function getDefaultSpokenFormEntries(): SpokenFormEntry[] {
+  return getDefaultSpokenFormEntriesOf(defaultSpokenFormMapCore) as SpokenFormEntry[];
 }
 
 /** Construct a cheatsheet using optional customized Talon spoken forms. */
@@ -221,7 +230,7 @@ interface SpokenFormResolverEntry {
   spokenForms: readonly string[];
 }
 
-function getDefaultSpokenFormEntries(
+function getDefaultSpokenFormEntriesOf(
   spokenFormMap: DefaultSpokenFormMapDefinition,
 ): SpokenFormResolverEntry[] {
   return Object.entries(spokenFormMap).flatMap(([type, entries]) =>

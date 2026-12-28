@@ -7,7 +7,7 @@ This is a repo rule (how we work here), not an app change: the app reads the poo
 ## How accounts and tokens arrive
 
 - **The app's folder of token files.**
-  Each `<account>.token` in `~/.config/claude-tokens/`, or in the folder a run names with `claudeTokenFolder`, is its own Claude account within a minute while the installed Mac app runs; an account with no file signs in through Claude in the browser (`docs/claude-client.md`, "A folder of setup tokens").
+  Each `<account>.token` in `~/.config/claude-tokens/`, or in the folder a run names with `claudeTokenFolder`, is its own Claude account within a minute while the installed app runs on macOS or Linux; an account with no file signs in through Claude in the browser (`docs/claude-client.md`, "A folder of setup tokens").
   Settings → Intelligence lists that folder, makes a file open to others private, and adds a token through a guided browser sign-in (`docs/claude-client.md`, "The Settings section").
   Settings takes no pasted token, and the app's protected secrets keep none (`docs/claude-client.md`, "A Claude setup token").
 - **A run's settings file.**

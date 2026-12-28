@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "usage-now",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Read how many crewmates work and when each account was last used",
+      "body": "A program you connected through infinitary-axi mcp, the new infinitary-axi usage command and a browser on your own Tailscale devices can now read how many crewmates are working and, for each inference account, when it last made a call, with its model, the task and the computer. Serve crew and account use, in Settings, Integrations, Connected services, stops all of it; it is on until you turn it off.",
+      "noPicture": "The new switch is one row beside the existing connected-service switches, and the rest of the change is a read for programs, a command and a web address, not a view.",
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

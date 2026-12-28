@@ -1,5 +1,6 @@
 import type { DictationSettings } from "@shared/dictation";
 import * as m from "@shared/i18n/messages.generated";
+import { sayDictated } from "../design/core/dictated";
 import { type DictationField, focusedDictationField } from "../voice/dictationFields";
 import { type MicLine, readMicAccess, settledMicLine } from "../voice/micAccess";
 import { RECORDING_LIMIT_SECONDS } from "../voice/recordingPieces";
@@ -229,6 +230,7 @@ function insertWords(set: ShellSet, get: ShellGet, text: string): void {
   }
   set((s) => {
     const next = insertVoiceTranscript(s.inputText, s.inputCaret, text);
+    sayDictated(next.text);
     return {
       inputText: next.text,
       inputCaret: next.caret,

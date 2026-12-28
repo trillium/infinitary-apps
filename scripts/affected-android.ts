@@ -11,6 +11,7 @@ import {
   journeyReach,
   readAndroidPartTimes,
 } from "./android-test-plan.ts";
+import { withoutGeneratedPhoneFiles } from "./fork-phone-scope.ts";
 
 /**
  * The Android check's chooser (docs/testing.md, "The Android check on request"), plain Node with no install.
@@ -82,7 +83,8 @@ function main(): void {
     parts = namedParts(values.parts);
     summary.push(`The request names ${parts.join(", ")}.`);
   } else if (values.affected) {
-    const reach = journeyReach(changedSince(values.base));
+    // The fork's phone scope (scripts/fork-phone-scope.ts): generated phone files select no journey part.
+    const reach = journeyReach(withoutGeneratedPhoneFiles(changedSince(values.base)));
     parts = reach.parts;
     summary.push(parts.length ? `The change reaches ${parts.join(", ")}.` : "The change reaches no journey part.", ...reach.why);
   } else {

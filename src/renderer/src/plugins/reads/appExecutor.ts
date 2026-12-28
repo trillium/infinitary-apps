@@ -1,3 +1,4 @@
+import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
 import { computerPresenceOf } from "@shared/devices";
 import type { FeedLine } from "@shared/feed";
 import { currentLanguage } from "@shared/i18n/current";
@@ -17,6 +18,7 @@ import {
 } from "@shared/tasks";
 import { presentBoard, presentProjects, presentTask } from "@shared/taskWaiting";
 import { useShellStore } from "../../app/store";
+import { presentCheatsheet } from "../../hats/cheatsheetWords";
 import { type ReadApi, ReadExecutor } from "./executor";
 import { onResync, onRetryFailed } from "./resync";
 import { sharedSubscription } from "./sharedPush";
@@ -118,10 +120,16 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
     window.infinitary.settings.onDictation(listener),
   // Settings → Keyboard's Cursorless rows: the hats follower subscribes directly.
   "inf:settings:hats": (_channel, listener) => window.infinitary.settings.onHats(listener),
+  "inf:settings:line-enders": (_channel, listener) =>
+    window.infinitary.settings.onLineEnders(listener),
+  "inf:daily-lock:changed": (_channel, listener) => window.infinitary.dailyLock.onChange(listener),
   "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
     window.infinitary.settings.onCursorlessCheatsheet(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>
     window.infinitary.settings.onCursorlessEngine(listener),
+  // The switch for saying a card's button: no read names it; its own state follows it.
+  "inf:settings:card-button-words": (_channel, listener) =>
+    window.infinitary.settings.onCardButtonWords(listener),
   "inf:sharing": (_channel, listener) => window.infinitary.settings.onSharing(listener),
   // Cards shared as links: no read names it; Settings and the Share panel subscribe directly.
   "inf:card-links": (_channel, listener) => window.infinitary.cardLinks.onChange(listener),
@@ -287,6 +295,7 @@ export function firstmateReadApi(): ReadApi {
         else presentedFeed = lines;
         return lines;
       }
+      if (name === "cursorless.cheatsheet") return presentCheatsheet(value as SpokenFormsAnswer);
       if (name === "tasks.detail")
         return presentTask(wordedCardEndings(wordedActivity(value as TaskDetail)), cards);
       if (name === "tasks.search") rememberFound(value as TaskView[]);

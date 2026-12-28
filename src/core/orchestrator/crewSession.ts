@@ -49,6 +49,7 @@ import {
   type ThinkingLevel,
 } from "../session/session";
 import { type BoundTool, bindTools, type CrewmateToolDelegate } from "../session/tools";
+import { watchTools } from "../toolActivity/toolActivity";
 import { approvalOwner, type MergeIssuer, mergeApprover } from "./mergeIssuerWords";
 import { type RestartStanding, restartStandingWords } from "./restartStanding";
 
@@ -392,6 +393,8 @@ function promptChangeWords(parts: RenewalParts | undefined): string {
  */
 export function crewmateRestartText(input: {
   restart: CrewmateRestart;
+  /** Earlier restarts no turn was told of (`foldRestarts.ts`). */
+  also?: readonly CrewmateRestart[];
   /** The task's key, which `tasks` reads its record by. */
   taskKey: string;
   /** The brief its first turn served, when the record holds it. */
@@ -403,11 +406,12 @@ export function crewmateRestartText(input: {
   /** The task's list and policies as the turn serving this is composed; none for a review. */
   now?: RestartStanding;
 }): string {
-  const { restart } = input;
+  const { restart, also = [] } = input;
+  const repair = [restart, ...also].find((each) => each.changed === "repair");
   const standing = input.now ? restartStandingWords(input.now, input.brief) : "";
   const kept =
     "A reopened conversation would have kept the old ones, so you continue in a new conversation on the current ones.";
-  const why =
+  const why = (restart: CrewmateRestart) =>
     restart.changed === "unopenable"
       ? "your earlier conversation could not be reopened, so you continue in a new one."
       : restart.changed === "context"
@@ -434,10 +438,12 @@ export function crewmateRestartText(input: {
                           `${promptChangeWords(restart.parts)}. ${kept}`
                         : `${HERE.this}'s own instructions and skills changed since your earlier conversation began. ${kept}`;
   return [
-    `Your conversation has restarted: ${why} Your earlier conversation is not in this one.`,
+    `Your conversation has restarted: ${why(restart)} Your earlier conversation is not in this one.`,
+    // i18n-exempt: served to the crewmate, never shown to a person
+    ...also.map((each) => `An earlier restart you have not been told of: ${why(each)}`),
     `You are continuing your task, not starting it. What you committed and changed is in your working copy, and your reports, your last card and your brief are on your task's record: read it with ${appTool("tasks")} (key ${input.taskKey}) before you act, and do not redo work it shows done.${input.earlier ? ` If you need more, the transcript of your earlier conversation is saved at ${input.earlier}; read only the parts you need.` : ""}`,
-    ...(restart.changed === "repair"
-      ? [repairRules(restart.head, restart.issuer, restart.exactOffer)]
+    ...(repair?.changed === "repair"
+      ? [repairRules(repair.head, repair.issuer, repair.exactOffer)]
       : []),
     ...(input.brief
       ? [
@@ -544,7 +550,10 @@ function servedCrewmateSpec(
       : held
         ? [held]
         : [];
-  const tools = split ? [...split.kept, ...carried] : answered;
+  // Each call shows on the live feed under the task's key (docs/tool-activity.md).
+  // A bridged command shows there once, as the line it ran: recorded by the task
+  // channel, or as the held command tool's call, whose tools sit outside this wrap.
+  const tools = watchTools(split ? [...split.kept, ...carried] : answered, { task: spec.taskId });
   const commandsNote = split
     ? appCommandsNote(
         split.commands,

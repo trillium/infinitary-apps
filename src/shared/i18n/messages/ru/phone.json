@@ -758,6 +758,8 @@
   "phoneSettingsBackTo": "Назад: {place}",
   "phoneSettingsCapabilityFull": "Отвечает на карточки, отправляет сообщения и управляет задачами на компьютере {computer}.",
   "phoneSettingsCapabilityRead": "Читает карточки, Активность и задачи. {update}",
+  "phoneSettingsCardsRoom": "Больше места для карточек",
+  "phoneSettingsCardsRoomScope": "На iPhone при прокрутке карточки вниз верхняя панель, стрелки и поле сообщения скрываются, пока вы не прокрутите обратно вверх, а в режиме «Смахивание для выбора» над карточкой не видны края других карточек. Действует только на этом {device}.",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "Разговор остаётся на компьютере {computer}.",
   "phoneSettingsCrewGrouping": "Группировать анимацию экипажа",

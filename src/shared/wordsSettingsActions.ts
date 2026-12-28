@@ -625,6 +625,18 @@ export const wordsSettingsLines = {
         : // i18n-exempt: an Activity line, written in the project's own language
           `${args[0] === true ? "let" : "stopped"} connected programs read and finish many cards in one call`,
   }),
+  "connector-usage": wordsLine("inf:connector:usage:set", {
+    area: "integrations",
+    current: "inf:connector:usage:get",
+    line: "Serve the crew and account use read (the usage tool, the usage command and usage.json), or stop it, as Crew and account use does. args is [true | false]. Words that came through a connected program never run this.",
+    readValue: (current) => ({ on: (current as { on?: boolean }).on !== false }),
+    reverse: (_value, before) => (typeof before.on === "boolean" ? { args: [before.on] } : null),
+    did: (args, _result, before) =>
+      (before as { on?: boolean } | null)?.on === args[0]
+        ? null
+        : // i18n-exempt: an Activity line, written in the project's own language
+          `${args[0] === true ? "served" : "stopped serving"} the crew and account use read`,
+  }),
   "connector-answer-link": wordsLine("inf:connector:answer-link", {
     area: "integrations",
     current: "inf:integrations:list",

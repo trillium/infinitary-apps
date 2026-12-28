@@ -81,6 +81,7 @@ export type ToolCallbackOptions = {
 const FOLLOWUP_BUILD_ROWS = contractChange("followup-build-rows");
 /** A reader's follow-up names a runbook offer by its id (`followup-offer.md`). */
 const FOLLOWUP_OFFER = contractChange("followup-offer");
+const PROJECT_STAGES = contractChange("project-stages");
 /** A report's waits on other tasks reach a home only once it keeps them. */
 const REPORT_WAITS_ON = contractChange("report-waits-on");
 /** A report with ready_for_review reaches a home only once it starts the review itself. */
@@ -386,6 +387,14 @@ function homeCallbacks(
         );
       return words("inf:work:followup", [input], signal);
     },
+    onProjectGates: (input, toolSignal) =>
+      // An older home has no project map to read or record in.
+      !listsChange(options.homeChanges?.() ?? null, PROJECT_STAGES)
+        ? Promise.resolve(
+            // i18n-exempt: served to the crewmate as a tool answer
+            `Refused: ${HOME.the} runs an older Infinitary without the project map. Nothing was recorded; report the gap to the first mate.`,
+          )
+        : words("inf:work:project-gates", [input], toolSignal),
     onReport: (report, summary, declared, toolSignal) =>
       // An older home drops the waits and would take the report with none
       // recorded, so nothing is sent, proof and handed files included.

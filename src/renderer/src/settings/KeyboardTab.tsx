@@ -47,6 +47,7 @@ import { commandMatches, commandOffered } from "../app/commandRows";
 import { setKeyReminders, useKeyReminders } from "../app/keyReminderState";
 import { useShellStore } from "../app/store";
 import { markWindowKeys } from "../app/windowKeysMark";
+import { saveCardButtonWords, useCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { Badge, Button, GroupedPills, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
 import { setInstalledKeymap, useInstalledKeymap } from "../design/core/installedKeys";
@@ -58,7 +59,9 @@ import {
   savedAfterRecording,
   takesSecondKey,
 } from "./keyRecorder";
+import { LineEnderRows } from "./LineEnderRows";
 import { ROW_GAP, SectionLabel, SettingError, SettingRow } from "./settingRows";
+import { ViewFollowRows } from "./ViewFollowRows";
 
 /**
  * Settings → Keyboard (docs/keyboard.md, "Changing keys"; design
@@ -114,6 +117,7 @@ export function KeyboardTab() {
     secretsTab: useShellStore((s) => s.secretsShown || s.secretsSitesOnly),
     calls: useShellStore((s) => s.callsShown),
     browserDisabled: useShellStore((s) => s.browserDisabled),
+    zenOffered: useShellStore((s) => s.zenOffered),
   };
   const [query, setQuery] = useState("");
   const [recording, setRecordingState] = useState<Recording | null>(null);
@@ -320,7 +324,10 @@ export function KeyboardTab() {
       <div style={{ marginBottom: ROW_GAP }}>
         <KeyReminderRow />
         <TypingMarkRow />
+        <CardButtonWordsRow />
       </div>
+      <LineEnderRows />
+      <ViewFollowRows />
       <CursorlessRows />
       <CardOverlayRow
         recording={overlayRecording}
@@ -969,6 +976,32 @@ function TypingMarkRow() {
           aria-label={m.settingsKeyboardTypingMark()}
           onChange={(next) => {
             void setKeyReminders({ typingMark: next }).catch(() => {});
+          }}
+        />
+      }
+    />
+  );
+}
+
+/** Saying a card button's label to Talon (docs/talon-door.md). */
+function CardButtonWordsRow() {
+  const { settings, read, refused } = useCardButtonWords();
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <SettingRow
+      id="card-button-words"
+      title={m.settingsKeyboardCardButtonWords()}
+      description={error ?? refused ?? m.settingsKeyboardCardButtonWordsDescription()}
+      control={
+        <Switch
+          checked={settings.enabled}
+          disabled={!read}
+          aria-label={m.settingsKeyboardCardButtonWords()}
+          onChange={(enabled) => {
+            setError(null);
+            void saveCardButtonWords({ enabled }).catch((failed: unknown) =>
+              setError(failed instanceof Error ? failed.message : String(failed)),
+            );
           }}
         />
       }

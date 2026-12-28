@@ -18,6 +18,7 @@ import { type AppCostLimitView, costLimitSchema, formatUsd } from "./costLimit";
 import { crewActionsLines } from "./crewActionsActions";
 import { crewSimpleOnlyLines } from "./crewSimpleOnlyActions";
 import { crewSpeedSchema, SPEED_NAMES } from "./crewSpeed";
+import { dailyLockLines } from "./dailyLockActions";
 import { type DecisionsView, decisionAnswererSchema, decisionModelDone } from "./decisions";
 import { deviceAbilitySchema } from "./deviceAbilities";
 import { abilityFormOffer, addressFormOffer, addressOffer, deviceInviteLine } from "./deviceInvite";
@@ -34,6 +35,7 @@ import {
 } from "./devices";
 import { offerParts, packageRouteSaid } from "./deviceUpdateNudge";
 import { type DictationKey, type DictationSettings, dictationKeySchema } from "./dictation";
+import { earlyResetLines } from "./earlyResetActions";
 import { FONT_SLOTS, type FontChoices, type FontSlot, fontFamilySchema } from "./fonts";
 import { hostOfAddress, kindByName } from "./forge";
 import { signInHost } from "./forgeKinds";
@@ -69,6 +71,7 @@ import { normalizePrivateSite, type PrivateSitesView } from "./privateSites";
 import { projectMoveLines } from "./projectMoveActions";
 import { projectSettingsRead } from "./projectSettingsRead";
 import { projectSetupProposalSchema } from "./projectSetup";
+import { projectStageLines } from "./projectStageActions";
 import { catalogEntry, speedOffersLine } from "./providers";
 import { reasoningWordInEnglish } from "./reasoning";
 import type { ReleaseNotesView } from "./releaseTracking";
@@ -92,6 +95,7 @@ import { summaryPointLines } from "./summaryPointActions";
 import { tagLines } from "./tagActions";
 import type { ProjectView } from "./tasks";
 import { themeLines } from "./themeActions";
+import { toolActivityLines } from "./toolActivityActions";
 import { withOptional } from "./withOptional";
 import { wordsActLines } from "./wordsActions";
 import { WORDS_ARRIVAL_ONLY, WORDS_STAY_YOURS, type WordsPassed } from "./wordsAuthority";
@@ -242,6 +246,8 @@ const actionLines = {
   ...projectMoveLines,
   ...modelPinLines,
   ...wordsActLines,
+  ...toolActivityLines,
+  ...dailyLockLines,
   ...cardPressLines,
   "project-setup": {
     area: "projects",
@@ -338,6 +344,7 @@ const actionLines = {
     done: (v) => `Renamed project ${v.was as string} to ${v.name as string}`,
   },
   ...tagLines,
+  ...projectStageLines,
   // Where a project's next task starts (docs/helper.md, "Runs on"): asked,
   // like the project's other settings. A task already started finishes
   // where it started.
@@ -1380,6 +1387,7 @@ const actionLines = {
     done: (v) => `new projects now go in ${v.path}`,
   },
   ...batchLines,
+  ...earlyResetLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",

@@ -111,6 +111,25 @@ export function keptShellGroups(open: (owner: string) => boolean, path: string):
 }
 
 /**
+ * Adds each shell's group to every one of `kept`, which each forget it by
+ * their own rule: a work run's window door drops a group once its task
+ * closes, while its yes door refuses what that shell left running until the
+ * run ends (`startWorkLocalYes`), so the two never share one `ShellGroups`.
+ */
+export function toEachShellGroups(
+  ...kept: readonly Pick<ShellGroups, "add">[]
+): Pick<ShellGroups, "add"> {
+  return {
+    add: (group, owner, started) => {
+      const ended = kept.map((groups) => groups.add(group, owner, started));
+      return () => {
+        for (const end of ended) end();
+      };
+    },
+  };
+}
+
+/**
  * A crewmate's shell told the task channel its process number
  * (`resources/axi-bin/infinitary-crew-shell`, which Claude's client and the
  * Windows `.cmd` task command launchers run through): keep its shell's group

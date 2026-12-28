@@ -15,7 +15,8 @@ import { openSize, openWindow } from "./window";
  * instead, each the chart's width at the size of the question's other rows,
  * with each heading's level under its words, and a press anywhere on a row
  * picks it; a Mac window's regular card keeps the plane. The seed
- * (tests/helpers/browserHomes/card-tradeoff-narrow.ts) shows this decision.
+ * (tests/helpers/browserHomes/card-tradeoff-narrow.ts) shows this decision in
+ * a window whose look chose Radar, the drawing with a plane.
  */
 const TITLE = "How to test the status agent before merge";
 const ACTIONS: CardAction[] = [

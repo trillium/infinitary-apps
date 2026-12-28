@@ -25,6 +25,8 @@
   "commandCallToggleWords": "voice, talk, phone, speak, hang up",
   "commandCancel": "Cancel",
   "commandCancelWords": "escape, esc, close, back",
+  "commandCardsBack": "Go back to the last card you used",
+  "commandCardsBackWords": "back, previous, last, history, return, undo",
   "commandCardsChoice1": "Press the recommended choice",
   "commandCardsChoice1Words": "card, button, default, first",
   "commandCardsChoice2": "Press the second choice",
@@ -68,6 +70,8 @@
   "commandCardsPreviousTab": "Previous tab",
   "commandCardsPreviousTabWords": "task, tab",
   "commandCardsQuestionWords": "decision, pick, option, answer, jump",
+  "commandCardsReadAloud": "Read the shown card aloud",
+  "commandCardsReadAloudWords": "card, read, aloud, speak, voice, speech, stop reading",
   "commandCardsSelectWords": "Select words in the card",
   "commandCardsSelectWordsWords": "visual, vim, select, highlight, copy, annotate",
   "commandCardsShare": "Share card as a link",
@@ -263,6 +267,8 @@
   "commandTaskCloseDoneWords": "done, finish, finished, complete, close, record, task",
   "commandTaskEditTags": "Edit the task's tags",
   "commandTaskEditTagsWords": "tags, tag, label, labels, category, kind, record, task",
+  "commandTaskFastPath": "Fast path or leave fast path for the task",
+  "commandTaskFastPathWords": "fast path, urgent, priority, first, queue, line, heavy run, task",
   "commandTaskMoveComputer": "Move the task to another computer",
   "commandTaskMoveComputerWords": "computer, mac, machine, move, device, record",
   "commandTaskSwitchModel": "Switch the task's model",
@@ -288,5 +294,7 @@
   "commandViewsRight": "Show the view on the right",
   "commandViewsRightWords": "list, stack, conversation, view, right",
   "commandWhatsNewShow": "Show what's new",
-  "commandWhatsNewShowWords": "release, notes, changes, version"
+  "commandWhatsNewShowWords": "release, notes, changes, version",
+  "commandWindowZen": "Enter or leave Zen mode",
+  "commandWindowZenWords": "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels"
 }

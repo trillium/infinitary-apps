@@ -55,38 +55,15 @@ export async function hatInside(page: Page, within: Locator, word: string): Prom
 export function talonClient(app: ElectronApplication, temp: string) {
   const folder = communicationDir({ TMPDIR: temp });
   let sent = 0;
-  /** Says "take" with a scope around a hat's word, as one phrase, and returns the error of the answer, or null. */
-  async function answerTo(
-    hat: SpokenHat,
-    scopeType: Record<string, unknown>,
-  ): Promise<string | null> {
+  /** Sends one request as Talon's client does and returns the error of the answer, or null. */
+  async function errorOf(commandId: string, args: unknown[]): Promise<string | null> {
     const response = join(folder, "response.json");
     rmSync(response, { force: true });
     writeFileSync(join(folder, "signals", "prePhrase"), "");
     const uuid = `00000000-0000-4000-8000-${String(++sent).padStart(12, "0")}`;
     writeFileSync(
       join(folder, "request.json"),
-      JSON.stringify({
-        uuid,
-        commandId: "cursorless.command",
-        args: [
-          {
-            version: 7,
-            spokenForm: "",
-            usePrePhraseSnapshot: true,
-            action: {
-              name: "setSelection",
-              target: {
-                type: "primitive",
-                mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
-                modifiers: [{ type: "containingScope", scopeType }],
-              },
-            },
-          },
-        ],
-        returnCommandOutput: false,
-        waitForFinish: true,
-      }),
+      JSON.stringify({ uuid, commandId, args, returnCommandOutput: false, waitForFinish: true }),
     );
     await pressWindowKey(app, "F17", ["meta", "shift"]);
     await expect
@@ -101,10 +78,36 @@ export function talonClient(app: ElectronApplication, temp: string) {
     expect(answer.uuid).toBe(uuid);
     return answer.error;
   }
+  /** Says "take" with a scope around a hat's word, as one phrase, and returns the error of the answer, or null. */
+  function answerTo(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<string | null> {
+    return errorOf("cursorless.command", [
+      {
+        version: 7,
+        spokenForm: "",
+        usePrePhraseSnapshot: true,
+        action: {
+          name: "setSelection",
+          target: {
+            type: "primitive",
+            mark: { type: "decoratedSymbol", symbolColor: hat.style, character: hat.char },
+            modifiers: [{ type: "containingScope", scopeType }],
+          },
+        },
+      },
+    ]);
+  }
   return {
     /** Returns once the app has made the folder; Talon's client writes nothing before that. */
     async ready(): Promise<void> {
       await expect.poll(() => existsSync(folder), { timeout: 30_000 }).toBe(true);
+    },
+    /**
+     * Hats rank greedily from the cursor, so a take, a card shown, a key or typed words give words new
+     * hats a moment later, and a hat read before then can name another word. Talon's recompute
+     * answers once the hats are drawn again, as a person reads the hats drawn after the move.
+     */
+    async hatsDrawnAgain(): Promise<void> {
+      expect(await errorOf("cursorless.recomputeDecorations", [])).toBeNull();
     },
     /** Says the take and holds that the app answered it with no error. */
     async take(hat: SpokenHat, scopeType: Record<string, unknown>): Promise<void> {

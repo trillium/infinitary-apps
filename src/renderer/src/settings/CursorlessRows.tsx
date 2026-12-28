@@ -4,19 +4,21 @@ import {
   separatorsText,
 } from "@shared/cursorlessEngine";
 import {
+  DEFAULT_HAT_STABILITY,
   HAT_COLORS,
   HAT_SHAPES,
-  type HatColor,
-  type HatShape,
+  HAT_STABILITY_CHOICES,
+  type HatStabilityChoice,
   type HatsSettings,
 } from "@shared/hats";
+import { HAT_COLOR_WORDS, HAT_SHAPE_WORDS } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
-import { saveHats, useHats } from "../hats/hatsState";
+import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
 
 /**
@@ -26,29 +28,10 @@ import { ROW_GAP, SettingRow } from "./settingRows";
  * hats' settings. While the switch is off no hat is measured or drawn.
  */
 
-const COLOR_WORDS: Record<HatColor, () => string> = {
-  blue: m.hatsColorBlue,
-  green: m.hatsColorGreen,
-  red: m.hatsColorRed,
-  pink: m.hatsColorPink,
-  yellow: m.hatsColorYellow,
-  userColor1: m.hatsColorUserColor1,
-  userColor2: m.hatsColorUserColor2,
-  userColor3: m.hatsColorUserColor3,
-  userColor4: m.hatsColorUserColor4,
-};
-
-const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
-  bolt: m.hatsShapeBolt,
-  curve: m.hatsShapeCurve,
-  fox: m.hatsShapeFox,
-  frame: m.hatsShapeFrame,
-  play: m.hatsShapePlay,
-  wing: m.hatsShapeWing,
-  hole: m.hatsShapeHole,
-  ex: m.hatsShapeEx,
-  crosshairs: m.hatsShapeCrosshairs,
-  eye: m.hatsShapeEye,
+const STABILITY_WORDS: Record<HatStabilityChoice, () => string> = {
+  greedy: m.settingsKeyboardCursorlessStabilityGreedy,
+  balanced: m.settingsKeyboardCursorlessStabilityBalanced,
+  stable: m.settingsKeyboardCursorlessStabilityStable,
 };
 
 function Checks<K extends string>({
@@ -203,7 +186,7 @@ function SeparatorsRow({
 }
 
 export function CursorlessRows() {
-  const { settings, read, refused } = useHats();
+  const { settings, read, refused, typeAtCursor } = useHats();
   const cheatsheet = useCheatsheet();
   const [saveError, setSaveError] = useState<string | null>(null);
   const [cheatsheetError, setCheatsheetError] = useState<string | null>(null);
@@ -290,6 +273,26 @@ export function CursorlessRows() {
           />
         }
       />
+      {typeAtCursor !== null && (
+        <SettingRow
+          id="cursorless-type-at-cursor"
+          title={m.settingsKeyboardCursorlessTypeAtCursor()}
+          description={m.settingsKeyboardCursorlessTypeAtCursorDescription()}
+          control={
+            <Switch
+              aria-label={m.settingsKeyboardCursorlessTypeAtCursor()}
+              checked={typeAtCursor}
+              disabled={off}
+              onChange={(on) => {
+                setSaveError(null);
+                void saveTypeAtCursor(on).catch((error: unknown) =>
+                  setSaveError(error instanceof Error ? error.message : String(error)),
+                );
+              }}
+            />
+          }
+        />
+      )}
       <SettingRow
         id="cursorless-line-height"
         error={lineHeightError}
@@ -341,7 +344,7 @@ export function CursorlessRows() {
           <Checks
             name={m.settingsKeyboardCursorlessColors()}
             keys={HAT_COLORS}
-            words={COLOR_WORDS}
+            words={HAT_COLOR_WORDS}
             values={settings.colors}
             disabled={off}
             onChange={(key, on) =>
@@ -359,7 +362,7 @@ export function CursorlessRows() {
           <Checks
             name={m.settingsKeyboardCursorlessShapes()}
             keys={HAT_SHAPES.filter((shape) => shape !== "default")}
-            words={SHAPE_WORDS}
+            words={HAT_SHAPE_WORDS}
             values={settings.shapes}
             disabled={off}
             onChange={(key, on) =>
@@ -393,6 +396,30 @@ export function CursorlessRows() {
         disabled={engineOff}
         error={engineError ?? engine.refused}
         onSave={(wordSeparators) => writeEngine({ ...engine.settings, wordSeparators })}
+      />
+      <SettingRow
+        id="cursorless-stability"
+        title={m.settingsKeyboardCursorlessStability()}
+        description={m.settingsKeyboardCursorlessStabilityDescription()}
+        control={
+          <select
+            aria-label={m.settingsKeyboardCursorlessStability()}
+            value={settings.stability ?? DEFAULT_HAT_STABILITY}
+            disabled={off}
+            onChange={(event) => {
+              const stability = HAT_STABILITY_CHOICES.find(
+                (choice) => choice === event.target.value,
+              );
+              if (stability) write({ ...settings, stability });
+            }}
+          >
+            {HAT_STABILITY_CHOICES.map((choice) => (
+              <option key={choice} value={choice}>
+                {STABILITY_WORDS[choice]()}
+              </option>
+            ))}
+          </select>
+        }
       />
     </div>
   );

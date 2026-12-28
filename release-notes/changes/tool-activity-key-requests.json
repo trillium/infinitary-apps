@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "tool-activity-key-requests",
+      "reason": "Completes the tool call page before its first release: the page's own note already says keys in a call are hidden, and a key of no known format sent through the Infinitary command now is too."
+    }
+  ]
+}

@@ -299,7 +299,7 @@ Tasks draws the kit's `PhoneTaskList` sections with their marks, words and wait 
 An urgent, high or low open or active task adds the Mac's priority mark between the status mark and the key (`TaskPriorityMark`, read by `PhoneTaskList.priority` as the Mac's `taskPriorityMarkOf` reads it), and its word ends the row's spoken label.
 The board follows the computer's deltas (`PhoneBoard.applying`) and reads it whole again past a gap; a delta that arrives while a board read is out folds onto that read's answer, and only a gap it leaves there reads the board again, as on the iPhone (INF-14706); a catch-up whose replayed delta has such a gap keeps the board it showed, which the board's `StateFlow` passes over as unchanged, and changes it once when the read answers (INF-14775, `docs/ios.md`); closed rows are read only when Done is opened, a search runs or a closed task's key is pressed.
 Pressing a row follows `PhoneBoard.opening`: a card waiting on the captain comes forward on Home, otherwise the task's record opens.
-A row's Start sits on it as on the Mac (`PhoneRowMoves.rowStart`), and a long press, or the keyboard's context-menu key, offers the Mac's row moves (`PhoneRowMoves.longPress`), asking first where the Mac asks.
+A row's Start sits on it as on the Mac (`PhoneRowMoves.rowStart`), and a long press, or the keyboard's context-menu key, offers the Mac's row moves, without its Fast path button, which a phone does not have (`PhoneRowMoves.longPress`), asking first where the Mac asks.
 Start and Continue show at the tap and go back if the computer refuses them; every other move follows the board, and a refusal says why.
 The record draws `PhoneRecord`'s bar, status, attention, facts and tabs: Info, Timeline, Cards, Files, Activity and Crewmate.
 The open record reads itself again each second while the computer is in reach, and at once each time contact comes back (`PhoneSession.reachCount`), as the iPhone's record does on its contact: the words stay In reach through a quick reconnect, so a line saying the computer is out of reach goes as soon as it is back rather than at the next second.
@@ -923,7 +923,7 @@ Once a production move is live in Play, `GOOGLE_PLAY_PAGE` in `src/shared/sitePa
 The ledger is empty.
 Every part in `PHONE_PARTS` names its Android counterpart through `ANDROID_PARTS`'s `iphone` field; `weak-link` uses a kit test instead of driving a screen.
 A new iPhone part adds its Android check in the same change.
-`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/android-test-plan.ts` lists the one iPhone part with no Android check, `screens`, because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`); a new exclusion needs its reason there and a line here.
+`IPHONE_PARTS_WITHOUT_ANDROID` in `scripts/android-test-plan.ts` lists the iPhone parts with no Android check: `screens`, because a screen is a desktop window or an iPhone or iPad app (`docs/screens.md`), and `hats`, because Cursorless hats ship on iPhone and iPad only (`docs/hats.md`, "On the iPhone"); a new exclusion needs its reason there and a line here.
 The parity test refuses a phase-only row or a missing counterpart.
 
 The native phrase check compares generated catalog IDs used by production Swift and Kotlin and native metadata, not the full catalog bundled by both.

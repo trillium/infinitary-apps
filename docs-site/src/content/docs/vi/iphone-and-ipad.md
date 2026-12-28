@@ -6,12 +6,14 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -35,7 +37,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -80,6 +82,13 @@ Nếu máy ảnh không được cho phép, hãy dán liên kết thay thế.
 Điện thoại và máy tính của bạn cần dùng chung một mạng: cùng Wi-Fi, hoặc cùng mạng riêng khi bạn ở xa.
 Chỉ tham gia máy tính của chính bạn.
 
+## Mã thẻ là liên kết {#card-ids-are-links}
+
+Khi thuyền phó nhắc một thẻ bằng mã của nó trong cuộc trò chuyện hoặc chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, mã đó là một liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy.
+Chạm vào mã để đưa một thẻ lên trước, đưa lại thẻ bạn đã đặt sang một bên, hoặc mở thẻ đã kết thúc.
+Mã mà máy tính của bạn không giữ vẫn là chữ thường.
+Khóa của một tác vụ trong những lời đó, chẳng hạn `FORK-26`, cũng là một liên kết: chạm vào để mở bản ghi của tác vụ ấy.
+
 ## Xem thử bản mẫu {#look-around-a-sample}
 
 Khi chưa có máy tính để tham gia, hãy chạm **Xem thử bản mẫu** bên dưới ba cách vào.
@@ -113,6 +122,10 @@ Khi các bảng của bạn đang bật, thẻ mục thứ tư, **Bảng**, hi�
 Các nút của bảng cũng hoạt động ở đó, chẳng hạn **Bắt đầu ngay** và **Tạm dừng** trong bảng **Lô**, hoặc nút của bảng để bắt đầu hay xếp hàng một tác vụ: chạm vào và việc đó diễn ra trên máy tính của bạn.
 Từ điện thoại, bảng không thể thay đổi giao diện riêng của máy tính, chẳng hạn chủ đề của nó.
 Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bảng bạn đặt chỉ hiện trong các dự án khác sẽ rời **Bảng**, và **Tất cả dự án** đưa nó về đúng chỗ cũ; xem [Chỉ hiện một bảng trong vài dự án](/vi/panels/#show-a-panel-only-in-some-projects).
+
+Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
+Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
+Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 
@@ -243,7 +256,7 @@ Không hành động nào trả lời thẻ hay thay đổi công việc của b
 ## Cài đặt trên điện thoại {#settings-on-the-phone}
 
 Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
-**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
+**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Bàn phím**, **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
 Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
 **Điện thoại này** (**iPad này** trên iPad) chứa cài đặt của chính thiết bị: **Thông báo**, **Giao diện**, **Quyền duyệt Bí mật** và **Giới thiệu**, kèm phiên bản của ứng dụng và chính sách quyền riêng tư của chúng tôi.
 Khi điện thoại đã tham gia một máy tính, chính lời của điện thoại gọi máy tính đó bằng tên, như "Không kết nối được Studio Mac mini", thay vì nói "máy tính của bạn".

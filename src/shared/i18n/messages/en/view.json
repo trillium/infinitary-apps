@@ -1,6 +1,7 @@
 {
   "viewBrowserAddressUpdateThere": "Update Infinitary on {mac} before typing an address here.",
   "viewBrowserHttpUpdateThere": "Update Infinitary on {mac} before opening a site over http here.",
+  "viewCardButtonWordsUpdateThere": "Update Infinitary on {mac} to say a card's buttons from here.",
   "viewCheatsheetUpdateThere": "Update Infinitary on {mac} to read and change its Cursorless cheatsheet switch from here.",
   "viewControlOnAgain": "This computer can control your first mate on {name} again.",
   "viewCursorlessEngineUpdateThere": "Update Infinitary on {mac} to read and change its Cursorless word separators from here.",
@@ -37,6 +38,7 @@
   "viewHomeUpdateTryAgain": "Try again",
   "viewHomeUpdateWaitingFor": "Waiting for {tasks} to finish what is running.",
   "viewLineControlOff": "cannot be controlled from here",
+  "viewLineEndersUpdateThere": "Update Infinitary on {mac} to read and change its line enders from here.",
   "viewModelCheckUpdateThere": "Update Infinitary on {mac} before checking for new models here.",
   "viewOwnListOutOfReach": "{mac} is out of reach. Try again once it is back.",
   "viewOwnUpdatePastHome": "This computer follows the first mate's computer, which runs {version}. Update that computer first.",

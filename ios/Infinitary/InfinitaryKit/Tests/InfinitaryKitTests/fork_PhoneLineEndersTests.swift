@@ -94,7 +94,7 @@ struct PhoneLineEndersTests {
     @Test func aTimerThatRunsAfterTheTextChangedSendsNothing() {
         let rig = Rig()
         rig.type("status bravely")
-        rig.text = "status"
+        rig.text = "status lap"
         rig.runTimer()
         #expect(rig.sent.isEmpty)
     }

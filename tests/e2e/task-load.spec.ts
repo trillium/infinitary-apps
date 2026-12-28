@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { HERE } from "../../src/shared/deviceNames";
 import { loadRunWords } from "../../src/shared/load";
 import { TASK_USE_UNAVAILABLE } from "../../src/shared/resources";
+import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -198,6 +199,22 @@ test("a second declared run waits for disk space while its disk reads under 10 G
     await pressRow(page, third.key);
     await expectRecordBody(page);
     const press = recordCard(page).locator("[data-task-load-fast-path]");
+    await expect(press).toBeVisible();
+    // The Settings switch hides the Run row's press as it hides the Tasks row's.
+    const setSwitch = async (on: boolean) => {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      const presses = page.locator('[data-setting="fast-path-presses"]').getByRole("switch");
+      if ((await presses.getAttribute("aria-checked")) !== String(on)) await presses.click();
+      await expect(presses).toHaveAttribute("aria-checked", String(on));
+      await leaveSettings(page);
+      await pressRow(page, third.key);
+      await expectRecordBody(page);
+    };
+    await setSwitch(false);
+    await expect(recordCard(page).locator("[data-task-load]")).toBeVisible();
+    await expect(press).toHaveCount(0);
+    await setSwitch(true);
     await expect(press).toBeVisible();
     await press.click();
     await expect.poll(async () => (await third.run())?.ahead, { timeout: 15_000 }).toBe(0);

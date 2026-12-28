@@ -254,6 +254,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/workspace/naming.test.ts` | real Git refs, commit messages, local landing and a project commit hook | 5 s default |
 | `tests/catalog-merges.test.ts` | real git and the message compiler in a throwaway project holding the real catalogs: two changes adding messages combined, with and without rebuilding the phone's card and panel hosts, and a change from before the catalog move brought up to date; two cases also hold the code the phone's card generator bundles and run it three times | 20 s (Mac slowest case 3.2 s); each card generator case 105 s (Linux check 20.2 s) |
 | `tests/docs-site-languages-merges.test.ts` | real git: its three-way merge of the site's own pages, two changes to one English page combined and their fingerprints computed from the records each added, and the records a change added read from a scratch repository's history | 5 s default, 10 s on the combined-part case (Linux fastest 1.2 s) |
+| `tests/plural-forms.test.ts` | the Electron binary run as Node, reading each catalog language's plural forms from the app's own runtime | 5 s default (Mac 0.16 s) |
 | `tests/naming-replacement.test.ts` | real git: a project's, the default workspace's and the personal workspace's commits, and a task branch's, at the run's own priority | 10 s (Linux fastest 1.1 s for its slowest case) |
 | `tests/wording-change-command.test.ts` | real git and node: the wording script run on a throwaway project, from a base commit and from an uncommitted edit | 5 s default |
 | `src/core/workspace/changeLines.test.ts` | real git: a change rebuilt on a batch, at the run's own priority | 5 s default |
@@ -529,6 +530,7 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/core.settings.trail.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 20 s on adding three MCP servers (Linux fastest 3.567 s, three child starts) |
 | `src/core/integrations/sameWorkYes.test.ts` | the whole core: git at the run's own priority, the login shell, the MCP stand-in as a Node child | 60 s on its boot; 30 s on its case (one MCP server added) |
 | `src/core/core.settingsParity.test.ts` | the whole core: git at the run's own priority, the login shell, a kept job's check as a shell command | 60 s on its boot |
+| `src/core/core.settingsParity.windows.test.ts` | the whole core: a named computer's own window answers the first mate's Settings changes and reads them back | 60 s on its boot |
 | `src/core/core.intelligence.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.projects.test.ts` | the whole core: git at the run's own priority, the login shell | 60 s on its boot |
 | `src/core/core.savedWork.test.ts` | the whole core booted twice over a project moved without its saved refs, and once over one due for git's cleanup, real git at the run's own priority | 120 s for a case's boots |

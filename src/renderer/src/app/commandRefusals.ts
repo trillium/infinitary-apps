@@ -559,7 +559,9 @@ const REFUSALS: Readonly<
       ? null
       : facts.updateAway
         ? m.devicesRemoteOutOfReach({ name: facts.updateAway })
-        : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
+        : facts.updatesOff
+          ? m.refuseUpdatesAreOffInThisBuild()
+          : m.refuseInfinitaryCouldNotConfirmHowThisCopy(),
   // From anywhere, Settings included: only where the first mate's computer answers its update from here.
   "updates.home": (s) =>
     isView(s.thisMac) && s.thisMac.homeUpdates ? null : m.refuseNoUpdateIsAvailable(),

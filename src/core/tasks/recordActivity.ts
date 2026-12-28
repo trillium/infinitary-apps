@@ -34,7 +34,12 @@ import {
   type TaskEventKind,
   type TaskEventView,
 } from "@shared/tasks";
-import { type MarkedThrough, markedThroughOf, THROUGH_THE_VOICE } from "@shared/through";
+import {
+  type MarkedThrough,
+  markedThroughOf,
+  THROUGH_THE_VOICE,
+  throughName,
+} from "@shared/through";
 import { commitSchema } from "@shared/workIdentity";
 import { INFINITARY_COMMAND } from "../integrations/commandWords";
 import type { TaskConcernRelation } from "../storage/taskEventStore";
@@ -666,7 +671,7 @@ function fromLine(
         })
       : said(stopped ? "recordFromCommand" : "recordFromCommandStop", {
           words,
-          command: INFINITARY_COMMAND,
+          command: through ? throughName(through) : INFINITARY_COMMAND,
         });
   return typeof words === "string" ? verbatim(englishOf(qualified)) : saidLine(qualified);
 }

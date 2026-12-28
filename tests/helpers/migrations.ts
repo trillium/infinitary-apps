@@ -170,7 +170,10 @@ export const REVERSE_CARD_WRITER = `${REVERSE_CARD_ROW_ENDINGS}ALTER TABLE card_
 ALTER TABLE card_revisions DROP COLUMN model;
 ALTER TABLE cards DROP COLUMN model_effort;
 `;
-export const REVERSE_CARD_LIVE_READS = `${REVERSE_CARD_WRITER}ALTER TABLE cards DROP COLUMN live_reads_json;\n`;
+/** A card's snooze time, with the later card columns undone. */
+export const REVERSE_CARD_SNOOZE = `${REVERSE_CARD_WRITER}ALTER TABLE cards DROP COLUMN snoozed_until;\n`;
+/** A crewmate card's declared live reads, with the later card columns undone. */
+export const REVERSE_CARD_LIVE_READS = `${REVERSE_CARD_SNOOZE}ALTER TABLE cards DROP COLUMN live_reads_json;\n`;
 /** INF-3898 piece 2's command mark on a card's resolution, with the later card column undone. */
 export const REVERSE_RESOLVED_THROUGH = `${REVERSE_CARD_LIVE_READS}ALTER TABLE cards DROP COLUMN resolved_through;\n`;
 /** INF-3846's put-off kept on a closed card, with the later card column undone. */

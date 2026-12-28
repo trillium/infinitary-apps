@@ -422,7 +422,7 @@ export function heldModelOf(key: string): { accountId: string; model: string } |
 }
 
 export function providerCutOffWake(
-  account: { id: string; provider: string; model?: string; limit?: string },
+  account: { id: string; provider: string; model?: string; freeLimit?: true; limit?: string },
   cutOff: { class: CutOffClass; since: number; resetsAt?: number },
   tasks: readonly WakeTask[],
   options: {
@@ -534,7 +534,7 @@ function pausedWays(cutOff: CutOffClass): string {
 type CutOffFacts = Extract<WakeFacts, { kind: "provider-cut-off" }>;
 
 export function cutOffOpening(
-  facts: Pick<CutOffFacts, "class" | "provider" | "model" | "limit">,
+  facts: Pick<CutOffFacts, "class" | "provider" | "model" | "freeLimit" | "limit">,
 ): string {
   if (facts.model && facts.limit !== undefined)
     // i18n-exempt: served to the first mate, never shown to a person

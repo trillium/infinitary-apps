@@ -1437,7 +1437,9 @@ export async function startApp(
       if (sourceOnOwnData && !besideRun) {
         try {
           // Loaded here alone: it opens the record, which a window beside a run never does.
-          const { keepRecordBeforeSourceRun } = await import("@core/storage/sourceRunCopy");
+          const { keepRecordBeforeSourceRun, SOURCE_RUN_RECORD_FILES } = await import(
+            "@core/storage/sourceRunCopy"
+          );
           const kept = keepRecordBeforeSourceRun(dataDir);
           if (kept)
             console.warn(

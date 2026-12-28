@@ -38,6 +38,7 @@ import { waitForFirstmateIdle } from "./crew";
 import { openDevices } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
 import { regionShot } from "./pictures";

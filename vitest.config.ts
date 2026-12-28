@@ -53,6 +53,8 @@ for (const file of PROBE_FILES) {
 
 // Module mocks, process-state writers and cold-cache fixture guards retain isolation.
 const isolatedUnit = [
+  // Mocks utilityQos, which a shared worker may already hold.
+  "src/core/core.settingsParity.windows.test.ts",
   // Shows a virtual machine's bridge address by mocking node:os, which a
   // shared worker may already hold through addresses.ts's other importers.
   "src/core/connection/connection.keepLinks.test.ts",
@@ -342,6 +344,38 @@ const isolatedUnit = [
   // Each loads the Claude SDK through the first mate's harness.
   "src/core/orchestrator/firstmateAgent.appToolWords.test.ts",
   "src/core/orchestrator/firstmateAgent.summaryPoint.test.ts",
+  // Each mocks electron or ../utilityQos with vi.mock, which the guard in pureProject.ts refuses in the shared worker.
+  // Each of these mocks a module the shared unit worker may already hold
+  // (utilityQos, node:fs, node:timers, electron), so the guard in pureProject.ts refuses it there.
+  "src/core/integrations/groupRules.test.ts",
+  "src/core/integrations/providers/mcp/mcpMedia.test.ts",
+  "src/core/integrations/providers/mcp/serverPolicy.test.ts",
+  "src/core/integrations/providers/mcp/x.test.ts",
+  "src/core/integrations/providers/mcp/xEvents.test.ts",
+  "src/core/orchestrator/firstmateAgent.actionAuthority.test.ts",
+  "src/core/orchestrator/firstmateAgent.gotItReplyWaiting.test.ts",
+  "src/core/orchestrator/firstmateAgent.originRefusal.test.ts",
+  "src/core/orchestrator/firstmateAgent.timedWaits.test.ts",
+  "src/core/orchestrator/outsideActionMoment.test.ts",
+  "src/core/orchestrator/taskShortTitles.test.ts",
+  "src/core/orchestrator/turnAuthority.bounded.test.ts",
+  "src/core/personal/personalExtensions.lostEvent.test.ts",
+  "src/core/placed/diskVolumes.test.ts",
+  "src/main/ownDisplay.test.ts",
+  "tests/note-place-eval.test.ts",
+  "src/core/browser/taskBrowsers.downloadWait.test.ts",
+  "src/core/integrations/providers/mcp/mcpWatch.test.ts",
+  "src/core/orchestrator/firstmateAgent.answerCheck.test.ts",
+  "src/core/orchestrator/firstmateAgent.bringUp.test.ts",
+  "src/core/orchestrator/firstmateAgent.putOff.test.ts",
+  "src/core/orchestrator/firstmateLine.bounded.test.ts",
+  "src/core/orchestrator/taskMarkers.test.ts",
+  "src/core/personal/compiler.test.ts",
+  "src/core/personal/personalExtensions.presses.test.ts",
+  "src/core/plugins/listedAdd.bounded.test.ts",
+  "src/core/plugins/listedAdd.integration.test.ts",
+  "src/core/plugins/listedAdd.property.test.ts",
+  "src/main/voice/graphicsCard.test.ts",
 ];
 
 // The in-memory cohorts share one group, so one count: a worker per core but

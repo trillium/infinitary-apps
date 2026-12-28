@@ -955,20 +955,24 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             ? replacedFrame(entry.seq, channelIn(REPLACED_PUSH_CHANNEL, client.spelling))
             : phoneNamedPush(
                 client,
-                entry.channel,
-                terminalStepFrames(entry)(
-                  cardPushFor(
-                    entry,
+                entry,
+                phoneNamedPush(
+                  client,
+                  entry.channel,
+                  terminalStepFrames(entry)(
+                    cardPushFor(
+                      entry,
+                      client.spelling,
+                      client.cardReads,
+                      client.sharedCards,
+                      client.actionReads,
+                      client.unreadLook,
+                    ),
                     client.spelling,
-                    client.cardReads,
-                    client.sharedCards,
-                    client.actionReads,
-                    client.unreadLook,
+                    terminalReadsOf(client),
                   ),
-                  client.spelling,
-                  terminalReadsOf(client),
+                  name,
                 ),
-                name,
               ),
           { seq: entry.seq, channel: replaced ? REPLACED_PUSH_CHANNEL : entry.channel, spelling },
         );

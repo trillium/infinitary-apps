@@ -95,3 +95,91 @@ function oneRowWidth(group: HTMLElement): number {
   group.style.flexShrink = flexShrink;
   return measured;
 }
+
+/**
+ * The footer groups whose buttons would break a label inside a word on one
+ * row, by `data-card-footer-group` key. Those groups wrap whole buttons onto
+ * more rows instead; every other group keeps one row, whose labels wrap
+ * only at spaces.
+ *
+ * It reads each group as one row with every button shrunk to its share
+ * (`breaksAWord`). The reading is the same whichever way the group is drawn,
+ * so the footer never flips back and forth.
+ */
+export function useWholeWordGroups(card: RefObject<HTMLElement | null>, enabled: boolean) {
+  const [wrapping, setWrapping] = useState<ReadonlySet<string>>(new Set());
+  // Every render: a lift or a revised label changes what the groups hold.
+  useLayoutEffect(() => {
+    const section = card.current?.closest<HTMLElement>("[data-response-card]");
+    if (!enabled || !section) {
+      setWrapping((was) => (was.size === 0 ? was : new Set()));
+      return;
+    }
+    const decide = () => {
+      const next = new Set<string>();
+      for (const group of section.querySelectorAll<HTMLElement>("[data-card-footer-group]"))
+        if (breaksAWord(group)) next.add(group.dataset.cardFooterGroup ?? "");
+      setWrapping((was) =>
+        was.size === next.size && [...next].every((key) => was.has(key)) ? was : next,
+      );
+    };
+    decide();
+    const observer = new ResizeObserver(decide);
+    observer.observe(section);
+    return () => observer.disconnect();
+  });
+  return wrapping;
+}
+
+/**
+ * In CSS px: less than the least step layout places a box on, 1/64 of a
+ * screen pixel (0.005 on a 3x screen), so a word one step short of room
+ * counts, and more than the noise in a box's reading.
+ */
+const LAYOUT_ROUNDING = 0.001;
+
+/**
+ * Whether a group's buttons, on one row and shrunk to fit, hold a word with
+ * no room between their own paddings. A button's `scrollWidth` cannot say
+ * so: a word spills into the padding, where its key stands, before it
+ * overflows the button (FORK-1520). So each button's shrunk width is
+ * compared with its min-content width, the least that keeps its longest
+ * word whole.
+ *
+ * The pending word every button holds, unseen until its press, is left out
+ * of that width: it is longer than a short label such as Not now, and would
+ * take a card off its one row where every label fits. Pressed, it may run on
+ * into the padding (`Button`), so it counts only once it overflows the
+ * button itself. It is there in both states, so a press moves no button.
+ */
+function breaksAWord(group: HTMLElement): boolean {
+  const all = (selector: string) => [...group.querySelectorAll<HTMLElement>(selector)];
+  const buttons = all("button");
+  const pairs = all("[data-card-footer-pair], [data-card-footer-end]");
+  const pendingWords = all("[data-button-pending]");
+  const read = [group, ...pairs, ...buttons, ...pendingWords];
+  const kept = read.map((element) => element.style.cssText);
+  const widths = () => buttons.map((button) => button.getBoundingClientRect().width);
+
+  group.style.flexWrap = "nowrap";
+  for (const pair of pairs) pair.style.display = "contents";
+  for (const { style } of buttons) {
+    style.flexShrink = "1";
+    style.overflowWrap = "normal";
+  }
+  const overflows = buttons.some((button) => button.scrollWidth > button.clientWidth + 0.5);
+  const shrunk = widths();
+
+  for (const { style } of pendingWords) style.overflowWrap = "anywhere";
+  for (const { style } of buttons) {
+    style.width = "min-content";
+    style.maxWidth = "none";
+    style.flexShrink = "0";
+  }
+  const needed = widths();
+
+  read.forEach((element, i) => {
+    element.style.cssText = kept[i] ?? "";
+  });
+  return overflows || needed.some((width, i) => width > (shrunk[i] ?? 0) + LAYOUT_ROUNDING);
+}

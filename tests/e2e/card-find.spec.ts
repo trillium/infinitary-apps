@@ -14,7 +14,6 @@ import { cardBody, cardBodyAsHeld, cardBodyElement, readFrameOnce } from "./fram
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { promptInput } from "./prompt";
 import { pressRow, recordCard, recordFrame, recordTab, showRecordTab } from "./rails";
 import {
   FIND_RECORD_UPDATE_MARKER,

@@ -130,6 +130,7 @@ import type {
   IntegrationSignInTarget,
   IntegrationsView,
 } from "./integrations";
+import type { WindowTrail } from "./interactionTrail";
 import type { AppInfo, InvokeResponse, RecordedKey } from "./ipc";
 import type { JoinAtAnswer, JoinAtOptions, SetUpHere, SetUpReads } from "./joinByAddress";
 import type { KeptFilesComputers, KeptFilesLength, KeptFilesView } from "./keptFiles";

@@ -19,6 +19,8 @@ import { useCommandKeys } from "../app/keyHints";
 import { Badge, Button, IconButton, PinGlyph, pinActionLabel } from "../design";
 import { useCardFindField } from "../design/cards/CardFind";
 import { CardCorner } from "../design/cards/CardSize";
+import { useFindFieldRoom } from "../design/cards/findFieldRoom";
+import { ICON_BUTTON_SIZE } from "../design/core/IconButton";
 import { useCutWords } from "../design/core/overflowTitle";
 import { TaskStatusMark } from "../design/core/TaskStatusMark";
 import { useFirstMateName, useHereAs, useSaidAs } from "../devices/useFirstMatePlace";
@@ -131,6 +133,7 @@ export function RecordPaneChrome({
   const keyCut = useCutWords(taskKey ?? undefined);
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
+  const findRoom = useFindFieldRoom();
   const unread = reading === null && failures > 0;
   const heading = (
     <>

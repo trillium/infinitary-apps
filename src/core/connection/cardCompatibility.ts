@@ -546,8 +546,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
         ...(unread.includes("signInTokenHost") ? ["tokenHost"] : []),
       ];
       return signInFields.length > 0 && listed.signingIn
-        ? { ...rows, signingIn: without(listed.signingIn, signInFields) }
-        : rows;
+        ? { ...named, signingIn: without(listed.signingIn, signInFields) }
+        : named;
     };
     if (Array.isArray(view.integrations)) return strip(view as Listed);
     if (Array.isArray(view.view?.integrations)) return { ...view, view: strip(view.view) };

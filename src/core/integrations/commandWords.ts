@@ -1,4 +1,10 @@
-import { CAPTAIN_COMMAND, type MarkedThrough, THROUGH_THE_VOICE } from "@shared/through";
+import {
+  CAPTAIN_COMMAND,
+  type MarkedThrough,
+  THROUGH_THE_VOICE,
+  type Through,
+  throughName,
+} from "@shared/through";
 
 /**
  * The integrations' command on a crewmate's search path (docs/axi-commands.md,
@@ -37,9 +43,9 @@ export const FROM_THE_COMMAND = `from ${INFINITARY_COMMAND}`;
 // i18n-exempt: served only to the first mate, never shown
 export const SPOKEN_ON_A_CALL = "spoken on a call";
 
-/** The words beside a captain's input marked `through`: the command's, or the call's. */
+/** The words beside a captain's input marked `through`: the call's, the command's or the connected service's. */
 export function fromWords(through: MarkedThrough): string {
-  return through === THROUGH_THE_VOICE ? SPOKEN_ON_A_CALL : FROM_THE_COMMAND;
+  return through === THROUGH_THE_VOICE ? SPOKEN_ON_A_CALL : fromThrough(through);
 }
 
 /**

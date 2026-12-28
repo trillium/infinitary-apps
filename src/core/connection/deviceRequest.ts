@@ -18,13 +18,12 @@ import { whileAnswering } from "./answerNote";
 import { automationFor } from "./automationCompatibility";
 import { boardText } from "./boardText";
 import {
-  carriesFileKinds,
+  cardPartsFor,
   decisionsFor,
   legacyCardSnapshot,
   lookFor,
   pastCardFor,
   threadAnswerFor,
-  withoutFileKinds,
 } from "./cardCompatibility";
 import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
@@ -39,7 +38,7 @@ import { reposFor } from "./projectFileCompatibility";
 import { draftsFor } from "./reviewModelDraftCompatibility";
 import { secretConsumersFor } from "./secretConsumersCompatibility";
 import { readRequest } from "./stagedText";
-import { withoutUnreadActions } from "./taskAllow";
+import { withoutConnectorMarks, withoutUnreadActions } from "./taskAllow";
 import { type TerminalStepReads, terminalStepFor } from "./terminalStepCompatibility";
 import { webSearchServicesFor } from "./webSearchServicesCompatibility";
 
@@ -51,7 +50,7 @@ const CORE_CHANNELS = new Set<string>(CORE_INVOKE_CHANNELS);
 /** What answering a device's request reaches of the connection's run. */
 export type RequestAnswerSeams = {
   dispatch: CoreDispatch;
-  options: Pick<ConnectionOptions, "crewAtDoor">;
+  options: Pick<ConnectionOptions, "crewAtDoor" | "trail">;
   homeVersion: string;
   /** Why changes wait while the first mate moves to another computer; null otherwise. */
   movingNow: () => string | null;
@@ -102,9 +101,14 @@ export async function answerRequest(
   } = seams;
   // Read in this home's own spelling, whichever the device wrote, with each string sent ahead in place.
   const { frame, refused } = readRequest(client, asked, ownChannel, CORE_CHANNELS);
+  // A request a press in a view's window started is kept under that press (docs/interaction-trail.md).
+  const pressed = asked.trail;
+  if (pressed) options.trail?.asked(pressed, frame.channel);
   type Outcome = { ok: true; value: unknown } | { ok: false; error: string };
-  const reply = (outcome: Outcome) =>
-    refused ? answer(outcome) : whileAnswering(frame.channel, () => answer(outcome));
+  const reply = (outcome: Outcome) => {
+    if (pressed) options.trail?.answered(pressed, frame.channel, outcome);
+    return refused ? answer(outcome) : whileAnswering(frame.channel, () => answer(outcome));
+  };
   const answer = (outcome: Outcome) => {
     let text: string;
     let wholeBytes: number;
@@ -126,7 +130,14 @@ export async function answerRequest(
       wholeBytes = Buffer.byteLength(text);
     }
     if (outcome.ok) weigh(frame.channel, frame.args, wholeBytes);
-    send(client, text, "result");
+    // The answer to a change is what a person waits on, so it goes ahead of queued pushes. A change to
+    // the cards is the exception: its answer releases the window's pending card state, so it must
+    // arrive after the card pushes queued before it, or an older list would draw the card again.
+    const changes =
+      !frame.channel.startsWith("inf:cards:") &&
+      (invokeContract as Record<string, { effect: string } | undefined>)[frame.channel]?.effect ===
+        "change";
+    send(client, text, changes ? "change-result" : "result");
     if (client.catchUp?.answered(frame.channel, text)) settleCatchUp(client);
   };
   if (refused) return reply({ ok: false, error: refused });
@@ -236,7 +247,12 @@ export async function answerRequest(
     );
     const value = decisionsFor(
       channel,
-      pastCardFor(channel, looked, client.changes, client.cardReads.modelEffort),
+      pastCardFor(
+        channel,
+        withoutConnectorMarks(looked, client.actionReads),
+        client.changes,
+        client.cardReads.modelEffort,
+      ),
       client.changes,
     );
     const read =
@@ -246,7 +262,7 @@ export async function answerRequest(
     const kinds = phoneNamed(
       client,
       channel,
-      client.cardReads.fileKinds || !carriesFileKinds(channel) ? read : withoutFileKinds(read),
+      cardPartsFor(channel, read, client.cardReads),
       homeName(),
     );
     reply({

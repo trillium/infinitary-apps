@@ -53,6 +53,7 @@ import {
   catalogLines,
   createCatalogDispatch,
 } from "./dispatcher/catalogDispatch";
+import { connectorHandlers } from "./dispatcher/connectorHandlers";
 import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
@@ -98,13 +99,13 @@ import { taskRowChannels } from "./tasks/taskRowChannels";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, pickerAt, type ViewWindows } from "./viewWindows";
+import { windowRunChannels } from "./windowRunChannels";
 import { projectPageFile } from "./workspace/projectPage";
 
 /**
- * Who asks the core: the captain or Firstmate (`ActionActor`), or a paired
- * computer that runs work, about a conversation it holds for this home
- * (src/shared/work.ts). Only the connection stamps a device, from the
- * pairing its socket proved.
+ * Who asks the core: the captain or Firstmate (`ActionActor`), or a paired computer that runs work,
+ * about a conversation it holds for this home (src/shared/work.ts). Only the connection stamps a
+ * device, from the pairing its socket proved.
  */
 export type CoreActor = ActionActor | { kind: "device"; deviceId: string };
 

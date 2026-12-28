@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "find-field-room-beside-card-menu",
+      "reason": "Keeps the room the find field already had at a phone's width now that the card menu stays in the corner while Find is open: on a line of its own the field also takes the room under the corner's buttons. The find-field-phone-width and record-find-phone-width notes already describe what a person sees."
+    }
+  ]
+}

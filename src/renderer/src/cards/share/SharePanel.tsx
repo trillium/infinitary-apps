@@ -20,6 +20,7 @@ import type React from "react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useShellStore } from "../../app/store";
+import { copyText } from "../../clipboard";
 import { Button, Input, Switch } from "../../design";
 import { useModalKeys } from "../../design/core/modalKeys";
 import { cardStylesheet } from "../prototypeSrcdoc";
@@ -212,7 +213,7 @@ export function SharePanel({ cardId, onClose }: { cardId: string; onClose: () =>
 
   const copy = () => {
     if (!link) return;
-    void navigator.clipboard.writeText(link.url).then(
+    void copyText(link.url).then(
       () => setCopied(true),
       () => {},
     );

@@ -79,7 +79,7 @@ public struct PhoneConversationRound: Decodable, Identifiable, Sendable, Equatab
         return files.first?.shownName ?? PhoneMessages.phoneComposerPictureOnly()
     }
 
-    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, reply, answer, through, takenBack, replaces, sent, files, words, spoken }
+    private enum Keys: String, CodingKey { case id, at, kind, you, label, card, cards, reply, answer, through, takenBack, replaces, sent, files, words, spoken }
 
     public init(from decoder: Decoder) throws {
         let keys = try decoder.container(keyedBy: Keys.self)

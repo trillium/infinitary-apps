@@ -128,7 +128,7 @@ export const Row = memo(function Row({
   const [closedParts = "", allParts = ""] = parts?.split("/") ?? [];
   const partsWords = parts ? ` · ${partsCountWords(Number(closedParts), Number(allParts))}` : "";
   const shutWords = shut ? ` · ${ROW_COLLAPSED_WORDS}` : "";
-  const label = `${task.key} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}`;
+  const label = `${drawn} · ${task.title} · ${projectName}${place} · ${taskStatusLabel(taskStatusOf(task))}${taskPriorityLabelPart(task)}${waiting}${partsWords}${shutWords}`;
   const row = (
     <button
       type="button"

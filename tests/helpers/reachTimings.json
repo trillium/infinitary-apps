@@ -110,6 +110,8 @@
   "src/core/core.wiring.test.ts": 12.5,
   "src/core/devices/cardAdds.test.ts": 1.9,
   "src/core/devices/computerUpdate.test.ts": 48.5,
+  "src/core/core.settingsParity.windows.test.ts": 0.3,
+  "src/core/core.wordsAuthority.test.ts": 2,
   "src/core/devices/computerUpdateDownload.test.ts": 0.1,
   "src/core/devices/computerUpdateLimit.test.ts": 7.5,
   "src/core/devices/computerUpdateTrial.test.ts": 31.4,

@@ -12,6 +12,7 @@ import {
 } from "@shared/cardPlace";
 import { type QuestionForm, questionForms } from "@shared/cardQuestions";
 import { ANYTHING_ELSE_ANSWER, type CardAnswer, type TaskLifecycleOp } from "@shared/cards";
+import { CONNECTOR_ABILITIES, CONSENT_KINDS } from "@shared/connector";
 import { inLanguage } from "@shared/i18n/current";
 import {
   NOW_GROUP_LABELS,
@@ -31,6 +32,7 @@ import { cutText } from "@shared/textCut";
 import { encode } from "@toon-format/toon";
 import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
+import { plainWords, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
@@ -351,8 +353,10 @@ function one(args: AxiArguments, what: string, usage: string): string {
   return value;
 }
 
-const CARD_USAGE =
-  "card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all] [--limit <n>] [--fields a,b] [--full] [--json]";
+const forkCommands = windowProgramCommands({ invalid, read, listed, printed, verbOf, one });
+const usage = usageCommand({ invalid, read, printed });
+
+const CARD_USAGE = `card [list [--place on_stack|inside|aside|waiting|ended] | show <id> | thread <id> | act <id> <action> [--version <v>] [--until 1h|tonight|tomorrow|<time>] [--answer name=value]... | reply <id> <words> [--answer name=value]... | close <id> | aside <id> | forward <id> | forward --all | ${CARD_OPEN_VERB}] [--limit <n>] [--fields a,b] [--full] [--json]`;
 
 function answersOf(args: AxiArguments, open: CardRow): CardAnswer[] {
   const raw = args.flags["--answer"];

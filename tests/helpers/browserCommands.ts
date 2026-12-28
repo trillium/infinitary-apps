@@ -7,6 +7,7 @@ import type { readerApprovalCard as ReaderApprovalCard } from "../../src/core/or
 import type * as SecretApprovalCard from "../../src/core/secrets/approvalCard";
 import type { HomePolicy, HomeRead, HomeSeed, holdLine, readHome } from "./browserFreshHome";
 import type {
+  ClientCopyCard,
   LoadReading,
   ReducedMotion,
   ReducedTransparency,

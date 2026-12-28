@@ -104,7 +104,9 @@ stops the recorder and resolves only once each of its writers has ended:
 the memory reading being written,
 the tally's thread after its last write ("The per-version tally") and the watchdog's thread,
 which ends only once the threads it started have.
-So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197, which found a core's stop resolving while both threads still ran, and a check that removed the folder right after it meeting a late file).
+So nothing the recorder started writes in the app's data folder after the core has stopped (INF-16197,
+which found a core's stop resolving while both threads still ran,
+and a check that removed the folder right after it meeting a late file).
 A memory reading still being taken is dropped, and a thread the system still holds in a file call 2 seconds after it was told to end (`WRITERS_END_WAIT_MS`) holds the quit no longer.
 
 ## The record
@@ -286,13 +288,37 @@ There a long stall keeps the JavaScript names, the `waited` and `late` marks and
 
 Most recorded stalls began in the seconds right after the once-a-minute pass over open tasks, and their call paths were spread over hundreds of places, so the record could not say which step of the pass crossed the line (INF-4076).
 The recorder now times each step and tags each stall with the step that was running (`src/core/freeze/passSteps.ts`, `PassSteps`).
-A step is one pass the ticker runs (`src/core/orchestrator/ticker.ts`), named as it registered, such as `idle-ladder`, `gate-sweep` or `check-watch`, and four pieces of work the passes set off that run in turns of their own: `sweep-release`, which lets the held board and presentation updates go, `board-push`, which builds the task board's push, `board-send`, which writes and sends that board on a later turn, and `presentation-refresh`, each row's posture and place.
+A step is one pass the ticker runs (`src/core/orchestrator/ticker.ts`),
+named as it registered,
+such as `idle-ladder`,
+`gate-sweep` or `check-watch`,
+and four pieces of work the passes set off that run in turns of their own:
+`sweep-release`,
+which lets the held board and presentation updates go,
+`board-push`,
+which builds the task board's push,
+`board-send`,
+which writes and sends that board on a later turn,
+and `presentation-refresh`,
+each row's posture and place.
 A pass that starts async work returns its promise to the ticker, which awaits nothing; only the steps follow it, to see when it settles.
 With no recorder, which is every build but an alpha, a step only runs; with one, the step's result, its thrown error and a rejection left unhandled are the same as before.
 
 Each stall's line, started or completed, carries `step` when the main thread was inside a step or a step's promised work was outstanding:
 
-- `running`: the step whose synchronous work the main thread was in when the stall began, with `triggers` naming what set off a `presentation-refresh` or `board-push` run (such as the task event kind, `inbox`, `tick`, `crew-counts`, `presentation-republish`, or `presentation-invalidate:<source>` with who invalidated the presentation: `computer-loads`, `load-line`, `cards`, `projects` or `language`), annotated with `@<step>` when scheduled inside another timed step.
+- `running`:
+  the step whose synchronous work the main thread was in when the stall began,
+  with `triggers` naming what set off a `presentation-refresh` or `board-push` run (such as the task event kind,
+  `inbox`,
+  `tick`,
+  `crew-counts`,
+  `presentation-republish`,
+  or `presentation-invalidate:<source>` with who invalidated the presentation:
+  `computer-loads`,
+  `load-line`,
+  `cards`,
+  `projects` or `language`),
+  annotated with `@<step>` when scheduled inside another timed step.
 - `unsettled`: the steps whose promises had not settled yet.
 
 The main thread tells the watchdog each time the running step or the unsettled set changes, as a message apart from the heartbeat, so the tag is what the main thread said just before it stopped.
@@ -312,8 +338,13 @@ It keeps at least the newest day of passes (`PASS_RECORD_MAX_LINES`):
 the thread appends each pass and,
 once the file is a tenth over,
 copies the newest day into a new file and puts it in the old one's place.
-It holds none of the record in memory and copies in pieces, because a day of passes measured 38 MB on one alpha user's computer and joining it into one text every minute ended the whole app while memory was short (INF-17458, `src/core/freeze/recordFile.ts`).
-A crash in a trim leaves the record as it was; a crash in an append can leave part of that one line at the end with no newline after it, which the next run's first pass removes, so a reader takes only lines a newline ends.
+It holds none of the record in memory and copies in pieces,
+because a day of passes measured 38 MB on one alpha user's computer and joining it into one text every minute ended the whole app while memory was short (INF-17458,
+`src/core/freeze/recordFile.ts`).
+A crash in a trim leaves the record as it was;
+a crash in an append can leave part of that one line at the end with no newline after it,
+which the next run's first pass removes,
+so a reader takes only lines a newline ends.
 Each line is one pass: when it began, the build identity, and every step run from its start to the next pass's start, board pushes and refreshes the crew set off included, each with when it started after the pass began (`startMs`), its synchronous time (`syncMs`), the main thread's own processor time in that (`cpuMs`), any `triggers` that set it off, and, for a step that returned a promise, when it settled after the step started (`workMs`), or `unsettled` when it had not by the next pass.
 A pass's line is written when the next pass starts, so a run's last pass is never written.
 A step that runs many times a minute is tallied: its runs within the pass are added up per name in the line's `tallied`, each with its runs, synchronous time, processor time and longest run (`maxSyncMs`), instead of listed one by one, and its promise is not followed.
@@ -383,7 +414,10 @@ The same runner times it (`StepRunner`, `CoreServices.step`), so its stalls are 
   and a review window page's rows,
   one row a run (INF-14038,
   which found crew reads holding 44.7 s of an alpha's stalls against 7.9 s in a lab replay of the same reads).
-- `crew-conversation-read`, tallied: a crewmate's `conversation` read of a review window (`CrewToolHooks.readConversation`), one run that reads the page of the captain's rounds and marks a reader's card words.
+- `crew-conversation-read`,
+  tallied:
+  a crewmate's `conversation` read of a review window (`CrewToolHooks.readConversation`),
+  one run that reads the page of the captain's rounds and marks a reader's card words.
 - `load-reading`, `load-line` and `resource-feed`, tallied: keeping each reading of a work computer's declared runs (`ComputerLoads`), this computer's heavy-run line's watch, and the resource feed's rounds and pushes.
 - `standby-rescan` and `standby-look-over`: the standby stream's rescan, and, tallied, what the main thread does with each part of what a look over the record found; the walk itself runs on the record's own thread (`docs/devices.md`, "Keeping a copy on another computer").
 - `quota-reading` and `quota-snapshot`: keeping an allowance reading as it lands, and each snapshot's push to the rest of the app.
@@ -422,14 +456,22 @@ Beside the stalls, the recorder reads the main process's own memory at its start
 The record is `memory.jsonl` in the app's data folder (`AppPaths.memoryRecordPath`), written by the main thread, one JSON line per reading.
 It keeps the newest week of readings (`MEMORY_RECORD_MAX_LINES`) and drops older ones.
 The reading needs no watchdog, so it runs even when the watchdog cannot start.
-The footprint read has ten seconds to answer (`FOOTPRINT_WAIT_MS`); past that the line is written without a footprint and the next reading runs as usual, so one unanswered read never ends the record (INF-17458).
+The footprint read has ten seconds to answer (`FOOTPRINT_WAIT_MS`);
+past that the line is written without a footprint and the next reading runs as usual,
+so one unanswered read never ends the record (INF-17458).
 
 Each line holds, in bytes:
 
 - `footprintBytes`: the process's physical footprint as the system counts it, compressed and swapped memory included (Electron's private footprint, macOS's `phys_footprint`, what Activity Monitor shows); absent where the host cannot read it, never zero.
 - `rssBytes`: resident memory only, which leaves out what the system compressed or swapped.
 - `heapTotalBytes` and `heapUsedBytes`: the JavaScript heap, and the live part of it.
-- `heapPeakBytes`: the highest heap total since the reading before, from the size of the heap as each collection began, so a swing between two readings still shows; absent where the watchdog, which follows collections, does not run.
+- `heapPeakBytes`:
+  the highest heap total since the reading before,
+  from the size of the heap as each collection began,
+  so a swing between two readings still shows;
+  absent where the watchdog,
+  which follows collections,
+  does not run.
 - `externalBytes` and `arrayBuffersBytes`: native memory JavaScript objects still hold, such as buffers, and the part of it in array buffers.
 - `mallocedBytes`: memory V8 itself allocated outside its heap.
 
@@ -541,8 +583,16 @@ A pull request no longer starts journeys, so a crewmate whose change it selects 
 
 A blocked main thread can spend almost no processor time, so `pnpm check` enforces one wait rule in `scripts/main-thread-waits.ts`:
 
-- In `src/main`, `src/core` and `src/shared`, `execSync`, `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting, and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
+- In `src/main`,
+  `src/core` and `src/shared`,
+  `execSync`,
+  `execFileSync` and `spawnSync` need a reason in `LISTED_WAITS` until the file stops waiting,
+  and every `utilityProcess.fork` goes directly inside `stopsWithoutWaiting`.
 - In `src/main` and `src/core`, a change may not raise the total of synchronous `node:fs` references, including callbacks, against its base.
+  The total counts every file,
+  except that a change which moves the upstream commit line of upstream's code list (`.capabilities/upstream-code-files.txt`,
+  an upstream merge) leaves that list's files out of the total;
+  each of those files still keeps its own list count.
   Use asynchronous I/O or a worker instead.
   The check counts the base's references in its code, so a split that moves references between files adds none, and a change may add a reference in one file while it removes one elsewhere.
   It keeps no per-file list: one written before main or another change in the same batch split a file read out of step once the two were combined (INF-16913).

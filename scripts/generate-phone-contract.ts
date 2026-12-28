@@ -288,6 +288,9 @@ try {
   const cardLabelFactsChange = "card-label-facts";
   const pastCardFilesChange = "past-card-files";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${pastCardFilesChange}.md`))) throw new Error(`No contract change ${pastCardFilesChange}`);
+  // The phone links a card id in the Conversation and a thread only on a computer that lists this change (it answers `inf:cards:named`).
+  const cardIdLinksChange = "card-id-links";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardIdLinksChange}.md`))) throw new Error(`No contract change ${cardIdLinksChange}`);
   // INF-10525: the phone lists it, so its home asks it to check a move's addresses (`home-move-reach-phone.md`).
   const { HOME_MOVE_REACH_PHONE_CHANGE: homeMoveReachPhoneChange } = await runner.import<typeof import("../src/shared/homeMove.ts")>(join(REPO_ROOT, "src/shared/homeMove.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${homeMoveReachPhoneChange}.md`))) throw new Error(`No contract change ${homeMoveReachPhoneChange}`);
@@ -361,6 +364,7 @@ try {
     "src/shared/tailscale.ts",
     "src/shared/sitePages.ts",
     "src/shared/cardDrafts.ts",
+    "src/shared/screens.ts",
     "src/shared/choiceCarried.ts",
     "src/shared/connection.ts",
     "src/renderer/src/app/draftSync.ts",
@@ -384,7 +388,7 @@ public enum PhoneContract {
     public static let frameParts = ${JSON.stringify(partsChange)}
     public static let cardAnnotations = ${JSON.stringify(annotationsChange)}
     public static let boardWithoutClosed = ${JSON.stringify(boardWithoutClosedChange)}
-    public static let secretsAsk = ${JSON.stringify(secretsAskChange)}
+    public static let secretsAsk = ${JSON.stringify(secretsAskChange)}\n    public static let secretsAskFile = ${JSON.stringify(secretsAskFileChange)}\n    public static let secretFileMaxBytes = ${DROP_FILE_MAX_BYTES}
     public static let secretsBring = ${JSON.stringify(secretsBringChange)}
     public static let secretBringCardPrefix = ${JSON.stringify(bringCardPrefix)}
     public static let cardAnswerSkipped = ${JSON.stringify(answerSkippedChange)}
@@ -396,6 +400,8 @@ public enum PhoneContract {
     public static let catchUpShown = ${JSON.stringify(catchUpShownChange)}
     public static let removalNotice = ${JSON.stringify(removalNoticeChange)}
     public static let draftQuietMs = ${DRAFT_QUIET_MS}
+    public static let screens = ${JSON.stringify(screensChange)}
+    public static let pressShownMs = ${PRESS_SHOWN_MS}
     public static let phonePush = ${JSON.stringify(phonePushChange)}
     public static let phonePushWithdraw = ${JSON.stringify(phonePushWithdrawChange)}
     public static let phoneTailscale = ${JSON.stringify(PHONE_TAILSCALE_CHANGE)}
@@ -420,7 +426,7 @@ public enum PhoneContract {
     public static let takeBackMessage = ${JSON.stringify(takeBackChange)}
     public static let ownThemesWorked = ${JSON.stringify(ownThemesChange)}
     public static let crewGrouping = ${JSON.stringify(crewGroupingChange)}
-    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}
+    public static let crewGroupingNone = ${JSON.stringify(crewGroupingNoneChange)}\n    public static let hatsSettings = ${JSON.stringify(hatsSettingsChange)}
     public static let automationSeveralTimes = ${JSON.stringify(automationSeveralTimesChange)}
     public static let automationPreviewRule = ${JSON.stringify(automationPreviewRuleChange)}
     public static let projectFileRules = ${JSON.stringify(projectFileRulesChange)}
@@ -436,7 +442,7 @@ public enum PhoneContract {
     public static let homeMoveReachPhone = ${JSON.stringify(homeMoveReachPhoneChange)}
     public static let connectionPort = ${CONNECTION_PORT}
     public static let homeAddedAddresses = ${JSON.stringify(homeAddedAddressesChange)}
-    public static let planStepsInBody = ${JSON.stringify(planStepsInBodyChange)}
+    public static let planStepsInBody = ${JSON.stringify(planStepsInBodyChange)}\n    public static let cardIdLinks = ${JSON.stringify(cardIdLinksChange)}
     public static let outputReport = ${JSON.stringify(outputReportChange)}
     public static let cardLinks = ${JSON.stringify(cardLinksChange)}
     public static let cardLinkInput = ${JSON.stringify(cardLinkInputChange)}
@@ -445,6 +451,7 @@ public enum PhoneContract {
     public static let shareHiddenWords = ${HIDDEN_WORDS_MAX}
     public static let shareHiddenWord = ${HIDDEN_WORD_MAX}
     public static let shareName = ${SHARED_NAME_MAX}
+    public static let cardPages = ${JSON.stringify(cardPagesChange)}\n    public static let dailyLock = ${JSON.stringify(dailyLockChange)}
     public static let takeBackWindowMs: Double = ${TAKE_BACK_WINDOW_MS}
     public static let cards = ${JSON.stringify(reads.cards)}
     public static let feed = ${JSON.stringify(reads.feed)}
@@ -500,6 +507,12 @@ public enum PhoneContract {
   const linkify = await runner.import<typeof import("../src/shared/linkify.ts")>(join(REPO_ROOT, "src/shared/linkify.ts"));
   const closers = Object.entries(linkify.URL_CLOSERS).map(([close, open]) => `${JSON.stringify(close)}: ${JSON.stringify(open)}`).join(", ");
   const addressRule = `\npublic enum PhoneAddressRule {\n    public static let pattern = ${JSON.stringify(linkify.URL_IN_TEXT)}\n    public static let trailing = ${JSON.stringify(linkify.URL_TRAILING_PUNCTUATION)}\n    public static let closers: [Character: Character] = [${closers}]\n    public static let loopbackHosts = ${JSON.stringify(linkify.LOOPBACK_HOSTS)}\n    public static let localhostSuffix = ${JSON.stringify(linkify.LOCALHOST_SUFFIX)}\n    public static let openMax = ${linkify.OPEN_EXTERNAL_HREF_MAX}\n}\n`;
+  // The card id rule (src/shared/cardRefs.ts); the phone's PhoneLinkedWords keeps the twin of the split its kit tests hold to the computer's.
+  const cardRefs = await runner.import<typeof import("../src/shared/cardRefs.ts")>(join(REPO_ROOT, "src/shared/cardRefs.ts"));
+  const cardIdRule = `\npublic enum PhoneCardIdRule {\n    public static let pattern = ${JSON.stringify(cardRefs.CARD_ID_IN_TEXT)}\n    public static let maxChars = ${cardRefs.CARD_ID_MAX_CHARS}\n    public static let perRead = ${cardRefs.CARD_IDS_PER_READ}\n}\n`;
+  // The task key rule (src/shared/taskKeys.ts): the phone links a key of a task its board lists, as a card body's keys do.
+  const taskKeys = await runner.import<typeof import("../src/shared/taskKeys.ts")>(join(REPO_ROOT, "src/shared/taskKeys.ts"));
+  const taskKeyRule = `\npublic enum PhoneTaskKeyRule {\n    public static let pattern = ${JSON.stringify(taskKeys.TASK_KEY_IN_TEXT)}\n}\n`;
   // INF-2928 piece 1: a Tasks row's dim word, its reach and its header's counts, in the Mac's own words (src/panels/now/words.ts).
   const rowWords = await runner.import<typeof import("../src/panels/now/words.ts")>(join(REPO_ROOT, "src/panels/now/words.ts"));
   const rowWordsEnum = `\npublic enum PhoneTaskRowWords {\n${Object.entries(rowWords.ROW_WORDS).map(([name, words]) => `    public static let ${name} = ${swiftWords(words)}`).join("\n")}\n${Object.entries(rowWords.ROW_REACH_WORDS).map(([name, words]) => `    public static let reach${name.charAt(0).toUpperCase() + name.slice(1)} = ${swiftWords(words)}`).join("\n")}\n    public static let earlier = ${capitalized(rowWords.EARLIER_LABEL)}\n    public static let pinned = ${capitalized(rowWords.PINNED_LABEL)}\n    public static let start = ${swiftWords(rowWords.ROW_START_LABEL)}\n    public static let tryAgain = ${swiftWords(rowWords.ROW_TRY_AGAIN_LABEL)}\n    public static func foundOn(_ key: String) -> String { ${swiftWords(rowWords.foundOnWords("INF-7"), { "INF-7": "key" })} }\n    public static func newCount(_ count: Int) -> String { ${swiftWords(rowWords.newCountWords(7), { 7: "count" })} }\n    public static func failedCount(_ count: Int) -> String { ${swiftWords(rowWords.failedCountWords(7), { 7: "count" })} }\n}\n`;

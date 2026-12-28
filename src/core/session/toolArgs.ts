@@ -155,7 +155,7 @@ function hintsFor(hints: Readonly<Record<string, string>> | undefined, error: z.
  * followed by the tool's own words for each refused parameter that has them.
  */
 export function validateToolArgs(
-  tool: Pick<BoundTool, "name" | "parameters" | "refusalHints">,
+  tool: Pick<BoundTool, "name" | "parameters" | "prepareArguments" | "refusalHints">,
   rawArgs: unknown,
 ): { ok: true; data: Record<string, unknown> } | { ok: false; message: string } {
   const schema = compiledSchemaOf(tool.parameters);
@@ -164,6 +164,6 @@ export function validateToolArgs(
   // i18n-exempt: tool schema refusal served only to the agent
   return {
     ok: false,
-    message: `${tool.name} refused: ${zodRefusal(parsed.error, { input: rawArgs })}${hintsFor(tool.refusalHints, parsed.error)}`,
+    message: `${tool.name} refused: ${zodRefusal(parsed.error, { input: prepared })}${hintsFor(tool.refusalHints, parsed.error)}`,
   };
 }

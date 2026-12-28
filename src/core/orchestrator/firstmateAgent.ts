@@ -388,6 +388,8 @@ export class FirstmateAgent {
     this.steers = new FirstmateSteers({
       options,
       seat: this.seat,
+      turn: this.turn,
+      refused: (text) => this.context.delivery.refused(text),
       decisions: this.decisions,
       takeBacks: this.takeBacks,
       expectRead: (text, asks) => this.expectRead(text, asks),
@@ -1346,6 +1348,7 @@ export class FirstmateAgent {
     this.quiet.began();
     if (!inboxRows) this.lane.servedSources.clear();
     if (this.turn.liveCaptain?.askId) this.delivery.spoke(this.turn.liveCaptain.askId);
+    if (this.delivery.spokenAsks().length > 0) this.turn.seq += 1;
     this.expectRead(
       input.framed.text,
       [

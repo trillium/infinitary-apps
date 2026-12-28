@@ -50,34 +50,33 @@ describe("the crewmate's record (the session contract's step 6)", () => {
       mkdirSync(join(configDir, "projects", `-work-older-task-${i}`), { recursive: true });
     }
     const content = readFileSync("CONTRIBUTING.md", "utf8");
-    const transcript =
-      [
-        {
-          type: "assistant",
-          uuid: "read-start",
-          message: {
-            role: "assistant",
-            content: [
-              {
-                type: "tool_use",
-                id: "read",
-                name: "Read",
-                input: { file_path: "CONTRIBUTING.md" },
-              },
-            ],
-          },
+    const transcript = `${[
+      {
+        type: "assistant",
+        uuid: "read-start",
+        message: {
+          role: "assistant",
+          content: [
+            {
+              type: "tool_use",
+              id: "read",
+              name: "Read",
+              input: { file_path: "CONTRIBUTING.md" },
+            },
+          ],
         },
-        {
-          type: "user",
-          uuid: "read-end",
-          message: {
-            role: "user",
-            content: [{ type: "tool_result", tool_use_id: "read", content, is_error: false }],
-          },
+      },
+      {
+        type: "user",
+        uuid: "read-end",
+        message: {
+          role: "user",
+          content: [{ type: "tool_result", tool_use_id: "read", content, is_error: false }],
         },
-      ]
-        .map((entry) => JSON.stringify(entry))
-        .join("\n") + "\n";
+      },
+    ]
+      .map((entry) => JSON.stringify(entry))
+      .join("\n")}\n`;
     let client = "";
     const { factory } = scriptedQuery({
       onInput: (message, emit) => {

@@ -17,6 +17,7 @@ export function openHomeConnection(
     | "changes"
     | "speaks"
     | "appVersion"
+    | "trail"
   >,
 ) {
   // The captain's own command enters at the local door, as the

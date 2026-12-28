@@ -68,7 +68,7 @@ export type LaneHold =
   | { kind: "move-cancel" }
   | { kind: "hand-over" }
   | { kind: "model"; cause: ModelWaitCause }
-  | { kind: "account"; model?: string; limit?: string }
+  | { kind: "account"; model?: string; freeLimit?: true; limit?: string }
   | { kind: "update" }
   /** Its computer, or that computer's catching up with the builder a review reads (`ReviewReads.awaitsBuilder`). */
   | { kind: "out-of-reach" }

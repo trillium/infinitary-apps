@@ -961,6 +961,7 @@ function renderAnswerMissing(facts: Extract<WakeFacts, { kind: "answer-missing" 
   // Under a card, its thread is the one place for the answer (INF-5202):
   // a wake naming two places had the first mate answer in both. A refused
   // card already names where its answer goes.
+  // i18n-exempt: a wake served to the first mate, never shown to a person
   const answer =
     facts.aboutCard && !facts.refusal
       ? ` Answer it once, in that card's thread: ${seatTool("emit_card")} with id ${facts.aboutCard.id}, reply and answers_message ${facts.aboutCard.messageId ?? "naming their message"}. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing.`
@@ -1068,7 +1069,7 @@ export const CAPTAIN_WORDS: KindWords<CaptainFacts> = {
       const about = `card "${facts.card.title}"${facts.card.id ? ` (${facts.card.id})` : ""}${facts.card.taskId ? ` on task ${facts.card.taskId}` : ""}`;
       return facts.source === "frame"
         ? `[fm-op] a script chose "${facts.choice.label}" (${facts.choice.id}) on ${about}.${valueText(facts.choice)}${answersText(facts.choice, facts.source)}`
-        : `[user]\n${facts.choice.label}\nChoice on ${about}${facts.through ? `, ${fromWords(facts.through)}` : ""}.${declined}${declinedStepText(facts.declinedStep)}${facts.carriedOut ? ` ${CARRIED_OUT_WORDS}` : ""}${standingText(facts)}${valueText(facts.choice)}${answersText(facts.choice)}${carriedText(facts.choice.carried, "firstmate")}`;
+        : `[user]\n${facts.choice.label}\nChoice on ${about}${facts.through ? `, ${fromWords(facts.through)}` : ""}.${declined}${declinedStepText(facts.declinedStep)}${facts.carriedOut ? ` ${CARRIED_OUT_WORDS}` : ""}${facts.setupToken ? ` ${SETUP_TOKEN_WORDS}` : ""}${standingText(facts)}${valueText(facts.choice)}${answersText(facts.choice)}${carriedText(facts.choice.carried, "firstmate")}`;
     }
     if (facts.browserGone) return renderBrowserGone(facts);
     if (facts.automatic) return renderAutomaticChoice(facts, facts.automatic);

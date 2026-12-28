@@ -22,6 +22,8 @@ import { scratchDir } from "./helpers/scratchDirs";
  * every edited unit file's three total rounds local, outside this setting. Each case runs the real command a person types,
  * with a scratch home whose git settings stand in for the person's own.
  */
+/** Biome's verbose list of every file is larger than Node's 1 MiB default. */
+const MAX_BUFFER = 64 * 1024 * 1024;
 const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
 
 function computer(setting?: string) {
@@ -166,7 +168,10 @@ describe("where the heavy checks run", () => {
     const files = [...sample.values()];
     // Biome names the files it checked when asked to be verbose.
     const checked = (command: string, args: string[]) => {
-      const result = spawnSync(command, [...args, "--verbose"], { encoding: "utf8" });
+      const result = spawnSync(command, [...args, "--verbose"], {
+        encoding: "utf8",
+        maxBuffer: MAX_BUFFER,
+      });
       const listed = (result.stdout + result.stderr).split("Files processed:")[1] ?? "";
       const names = (listed.split("Files fixed:")[0] ?? "").matchAll(/^\s*- (.+)$/gm);
       return [...names].map(([, file]) => file ?? "").sort();

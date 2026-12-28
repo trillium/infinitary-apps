@@ -3,7 +3,13 @@ import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { APP_GIT_IDENTITY, git } from "./git";
-import { markTaskBranch, taskBranches, taskOfBranch, unmarkTaskBranch } from "./taskBranches";
+import {
+  deleteTaskBranch,
+  markTaskBranch,
+  taskBranches,
+  taskOfBranch,
+  unmarkTaskBranch,
+} from "./taskBranches";
 
 vi.mock("../utilityQos", async (importOriginal) =>
   (await import("../../../tests/helpers/unclampedQos")).unclampedQos(importOriginal),
@@ -17,7 +23,7 @@ async function projectWithBranches(): Promise<string> {
   writeFileSync(join(repo, "README.md"), "# Garden planner\n");
   await git(repo, ["add", "README.md"]);
   await git(repo, [...APP_GIT_IDENTITY, "commit", "--quiet", "-m", "docs: add the readme"]);
-  for (const task of TASKS) await git(repo, ["branch", `inf/plan-beds-${task}`]);
+  for (const task of [...TASKS, ...CLOSING]) await git(repo, ["branch", branchOf(task)]);
   return repo;
 }
 
@@ -27,13 +33,13 @@ it("marks and unmarks many task branches of one project at once without a config
   const repo = await projectWithBranches();
 
   const marked = await Promise.allSettled(
-    TASKS.map((task) => markTaskBranch(repo, `inf/plan-beds-${task}`, task)),
+    TASKS.map((task) => markTaskBranch(repo, branchOf(task), task)),
   );
   expect(marked.filter((result) => result.status === "rejected")).toEqual([]);
-  for (const task of TASKS) expect(await taskOfBranch(repo, `inf/plan-beds-${task}`)).toBe(task);
+  for (const task of TASKS) expect(await taskOfBranch(repo, branchOf(task))).toBe(task);
 
   const unmarked = await Promise.allSettled(
-    TASKS.map((task) => unmarkTaskBranch(repo, `inf/plan-beds-${task}`)),
+    TASKS.map((task) => unmarkTaskBranch(repo, branchOf(task))),
   );
   expect(unmarked.filter((result) => result.status === "rejected")).toEqual([]);
   expect(await taskBranches(repo)).toEqual([]);

@@ -102,6 +102,7 @@ import {
 } from "./requests";
 import { type SealHost, SecretsRecovery } from "./settingsRecovery";
 import { identitiesOf, savedIdentities } from "./settingsUseView";
+import { type SecretsStorage, storageNow, withinOpening } from "./storageState";
 import { SecretUseOffers } from "./useOffers";
 
 export type SecretsSettingsOptions = {

@@ -188,6 +188,10 @@ const CARD_AUTHORING_PARTS: readonly InstructionPart[] = [
   ),
   crewOnly("On a merge card the pair sits under After and stands for that view's Before picture."),
   "Prose uses theme tokens, --font-mono and inf-mono, inf-muted, inf-row, inf-grid and inf-panel classes; <details> takes a <summary>, <mark> holds the one thing to notice, <kbd> a key.",
+  readBy(
+    ["crewmate", "figures"],
+    'A block of code is <pre><code class="language-ts">, naming its language (ts, tsx, js, jsx, py, json, css, html, sh, yaml, go or rs); without one it gets no code scopes.',
+  ),
   // INF-6293: the tradeoff chart is one shared block, said here once for
   // every author and card; a review or pull request comment card adds only
   // that its table is required with the as-built row. The first mate reads

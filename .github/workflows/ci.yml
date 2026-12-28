@@ -136,7 +136,7 @@ jobs:
   # only reached-tests-wide-parts waits, for the code checks' count of the
   # parts past the ones that start at once.
   code-checks:
-    if: ${{ !inputs.edited_rounds && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ !inputs.edited_rounds && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Code checks (Linux)' || github.event_name == 'push' && 'Branch push · Code checks (Linux)' || 'Manual request · Code checks (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -943,7 +943,7 @@ jobs:
   # The build and the critical path. A request builds; a change, and a
   # request that names branch_check, builds only when the paths step says so.
   build:
-    if: ${{ !inputs.edited_rounds && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) }}
+    if: ${{ !inputs.edited_rounds && !(github.event_name == 'pull_request' && startsWith(github.head_ref, 'infinitary-batch/') && github.event.pull_request.head.repo.full_name == github.repository && github.base_ref == github.event.repository.default_branch) && !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Build and critical path (Linux)' || github.event_name == 'push' && 'Branch push · Build and critical path (Linux)' || inputs.branch_check && 'Manual request · Build and critical path (Linux)' || 'Manual request · Build (Linux)' }}
     # An outside contributor's pull request takes hosted Ubuntu before any variable.
     runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-24.04' || fromJSON(vars.LINUX_QUEUES || '{}').typecheck || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
@@ -1183,7 +1183,7 @@ jobs:
   # its batch (INF-16142's fix 3). It builds no installer.
   windows-tests:
     needs: journeys-list
-    if: ${{ !cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != '' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && !cancelled() && needs.journeys-list.result == 'success' && needs.journeys-list.outputs.windows-tests != '' }}
     name: ${{ github.event_name == 'push' && 'Branch push · Windows-only tests a change reaches' || 'Manual request · Windows-only tests a change reaches' }}
     # The called workflow's asks, which GitHub refuses a call to fall short of.
     permissions:

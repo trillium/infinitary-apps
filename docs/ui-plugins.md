@@ -84,7 +84,16 @@ What stands:
 - Refusal of anything a host cannot serve: `unservableGrants` lists them read by read; `PluginHost.registerPlugin` throws on a non-empty list.
   A plugin never runs believing it has a grant it does not.
 - The consent unit as a pure derivation: `consentSummary` yields what the panel reads, the integrations it uses with their actions, events and why, its moves and its storage cap, for the consent card to render and to diff on update.
-- One definition of the frame boundary for every frame the host opens: `FRAME_SANDBOX` (`allow-scripts` alone), `FRAME_ALLOW` (no focus without the captain's gesture, "Focus and the frames" below, and no sound before a press inside the frame, `docs/live-prototype-security.md` "Sound"; a panel the captain has pressed in once gets `FRAME_ALLOW_WITH_SOUND` instead) and `FRAME_CSP` (`default-src 'none'`, inline styles, the hash-pinned bridge) in `src/shared/plugins/containment.ts`; card bodies consume them.
+- One definition of the frame boundary for every frame the host opens:
+  `FRAME_SANDBOX` (`allow-scripts` alone),
+  `FRAME_ALLOW` (no focus without the captain's gesture,
+  "Focus and the frames" below,
+  and no sound before a press inside the frame,
+  `docs/live-prototype-security.md` "Sound";
+  a panel the captain has pressed in once gets `FRAME_ALLOW_WITH_SOUND` instead) and `FRAME_CSP` (`default-src 'none'`,
+  inline styles,
+  the hash-pinned bridge) in `src/shared/plugins/containment.ts`;
+  card bodies consume them.
   `containment.test.ts` walks `STRUCTURALLY_IMPOSSIBLE` and pins one assertion per entry.
 
 The mediated fetch service (`src/core/plugins/mediatedFetch.ts`) still answers the `inf:plugins:fetch` core channel, which stays for older readers of the contract, and refuses every call with `capability_not_granted`, saying to name an integration instead.
@@ -424,7 +433,24 @@ A card's `maxHeight` keeps its top clear of the 52px top bar at the shortest win
 
 
 **The views** (`src/core/storage/views.ts`, their one writer) are the contract; the tables keep migrating underneath.
-Seventeen in v1: `v_version_v1`, `v_tasks_v1`, `v_task_events_v1`, `v_usage_v1`, `v_feed_v1`, `v_quota_windows_v1`, `v_routing_v1`, `v_placements_v1`, `v_projects_v1`, `v_repos_v1`, `v_task_time_v1`, `v_task_links_v1`, `v_task_tags_v1`, `v_cards_v1`, `v_card_answers_v1`, `v_card_threads_v1`, `v_captain_messages_v1`.
+Seventeen in v1:
+`v_version_v1`,
+`v_tasks_v1`,
+`v_task_events_v1`,
+`v_usage_v1`,
+`v_feed_v1`,
+`v_quota_windows_v1`,
+`v_routing_v1`,
+`v_placements_v1`,
+`v_projects_v1`,
+`v_repos_v1`,
+`v_task_time_v1`,
+`v_task_links_v1`,
+`v_task_tags_v1`,
+`v_cards_v1`,
+`v_card_answers_v1`,
+`v_card_threads_v1`,
+`v_captain_messages_v1`.
 Not published: card bodies, memories, settings, the inbox, the first mate's own side of the conversation, jobs, schedules - and no view carries an account id or a path.
 Settings reach a panel through the typed read `settings.current` instead, never a view: each action catalog line with a panel value, cut to that value (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`; primitives/live-reads.md).
 The honesty the typed reads carried lives in the columns (B4 b): a count nobody recorded stays null, `v_quota_windows_v1` carries `status`, `stale`, `measured_at` and a nullable `percent_remaining`, the first mate's own usage is keyed `FIRSTMATE`, and an account is named as `quota.snapshot` names it to a panel, from the latest quota reading's `panelAccountLabel`: its label, or for a Claude account its place among the Claude accounts, never a sign-in email (`docs/personal-panels.md`, "The app's own data: the reads a panel declares").
@@ -441,7 +467,22 @@ A manifest naming a view this version does not publish mounts nothing, with the 
 1.1 appended `v_tasks_v1.basis`, the task the work builds on as the record names it (`docs/task-record.md`).
 1.3 added `v_task_time_v1`, each finished task's time as its close kept it, one row per task and lane (`docs/task-record.md`, "A finished task's time, kept").
 1.4 added `v_task_links_v1`, the task graph's links with each end's id and key, and `v_task_tags_v1`, each task's tags on or off while the tag belongs to its project.
-1.5 added the captain's cards and words: `v_cards_v1`, one row per card without its body, with what closed it as stored (an action's id, `close`, `host:<id>`, `script:<id>`, or the words some app and agent closes record) and the label of the action it names; `v_card_answers_v1`, one row per value a closing press answered, with its label, whether the captain changed it and any words written in; `v_card_threads_v1`, each thread line and who wrote it; and `v_captain_messages_v1`, each message to the first mate with each task it attached to (`docs/task-capture.md`).
+1.5 added the captain's cards and words:
+`v_cards_v1`,
+one row per card without its body,
+with what closed it as stored (an action's id,
+`close`,
+`host:<id>`,
+`script:<id>`,
+or the words some app and agent closes record) and the label of the action it names;
+`v_card_answers_v1`,
+one row per value a closing press answered,
+with its label,
+whether the captain changed it and any words written in;
+`v_card_threads_v1`,
+each thread line and who wrote it;
+and `v_captain_messages_v1`,
+each message to the first mate with each task it attached to (`docs/task-capture.md`).
 A panel's consent card names them as the captain's cards, answers, threads and messages to the first mate (`VIEW_WORDS`, `src/shared/vocabulary.ts`).
 
 **The read**: catalog entry `sql` (`src/shared/reads.ts`), args `{ sql, params? }` strict (4 KB of SQL, 32 params) over `inf:sql:query` (`PROTOCOL_VERSION` 1.29.0).
@@ -466,7 +507,9 @@ The typed reads stay for now; retiring them, one at a time once their consumers 
 
 ### Agents' queries
 
-The first mate and crewmates count, group and join across the record with `infinitary-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`, `src/core/sql/agentSql.ts`).
+The first mate and crewmates count,
+group and join across the record with `infinitary-task-axi sql --query "<one SELECT>" [--param <value> ...] [--out <file>]` (`src/core/pi/sqlTool.ts`,
+`src/core/sql/agentSql.ts`).
 It is a command only, never a typed tool: every crewmate but an unsafe data reader holds it, and the first mate where its seat serves commands.
 A query reads every published view but `v_feed_v1`, which holds the captain's recent words to the first mate (`SQL_AGENT_VIEWS`, `src/shared/sql.ts`), each by its plain name.
 A `--param` that reads as a plain number with no leading zero binds as a number, any other as text.
@@ -477,37 +520,95 @@ It stops a statement at 2,000 ms, which keeps the call inside the agent's three-
 The caps are the panels' own: 4 KB of SQL, 32 params, 2,000 rows and 256 KB.
 
 **The agents' form of the views.**
-The agents' process makes each view again as a `TEMP` view of the same name, with every value drawn from an unsafe data reader's words, or from a title one wrote, read as `(reader words: read <KEY> by key)` (`agentViewSql`, `src/core/storage/views.ts`; `docs/agents-reach.md`, "An unsafe data reader").
-A reader's every timeline text goes, and so does a line on another task's timeline that points at a held task, such as a follow-up's filing note quoting the reader's why, a move naming a held parent's title, or the captain's message typed under a reader's card (a held task's card, or an automation run's card, which may draw one in a row), whose saved text carries the card's pointed-at excerpts and settings' labels; on a task whose title a reader wrote (`readerWroteTitle`) its title, goal and branch go, and so does a timeline line naming that title; a link line naming such a task goes wherever it shows.
-On a reader's own card, and on every automation run's card, held whole since an answered row leaves its body while its answers and thread keep that row's words, its title, closing action and that action's label, each answer's question, value and label, and every thread line go, the captain's too, since a captain's line ends with the card's settings; on a card of a task whose title a reader wrote, each of those that names the title goes.
+The agents' process makes each view again as a `TEMP` view of the same name,
+with every value drawn from an unsafe data reader's words,
+or from a title one wrote,
+read as `(reader words: read <KEY> by key)` (`agentViewSql`,
+`src/core/storage/views.ts`;
+`docs/agents-reach.md`,
+"An unsafe data reader").
+A reader's every timeline text goes,
+and so does a line on another task's timeline that points at a held task,
+such as a follow-up's filing note quoting the reader's why,
+a move naming a held parent's title,
+or the captain's message typed under a reader's card (a held task's card,
+or an automation run's card,
+which may draw one in a row),
+whose saved text carries the card's pointed-at excerpts and settings' labels;
+on a task whose title a reader wrote (`readerWroteTitle`) its title,
+goal and branch go,
+and so does a timeline line naming that title;
+a link line naming such a task goes wherever it shows.
+On a reader's own card,
+and on every automation run's card,
+held whole since an answered row leaves its body while its answers and thread keep that row's words,
+its title,
+closing action and that action's label,
+each answer's question,
+value and label,
+and every thread line go,
+the captain's too,
+since a captain's line ends with the card's settings;
+on a card of a task whose title a reader wrote,
+each of those that names the title goes.
 Only a dismissal (`close`) stays: `host:<id>` names the author's action.
-A captain message goes when it attached to a reader's task, was typed under a held task's card or a run card (`typed_card_id`, the rule its ask line on the timeline reads), or names a title a reader wrote, since its stored text carries the card's excerpts and settings.
+A captain message goes when it attached to a reader's task,
+was typed under a held task's card or a run card (`typed_card_id`,
+the rule its ask line on the timeline reads),
+or names a title a reader wrote,
+since its stored text carries the card's excerpts and settings.
 The captain's written-in words stay.
 A held card of no task, such as a run card, reads `(reader words: read card <id> by id)`, the card read that marks its words.
 Its rows still count.
-The core works out the tasks to hold as it sends each query (`TaskGraph.readerHeld`), with a mark of the record it read them from (`agentHeldMark`: the readers, the newest link and the newest timeline line), and the view reads them through the SQL function `fm_reader_hold`.
-The process reads the mark again in the same read as the query; when it moved, such as a follow-up a reader filed in between, the core works the holds out again once, and a second move answers a refusal to run the query again.
+The core works out the tasks to hold as it sends each query (`TaskGraph.readerHeld`),
+with a mark of the record it read them from (`agentHeldMark`:
+the readers,
+the newest link and the newest timeline line),
+and the view reads them through the SQL function `fm_reader_hold`.
+The process reads the mark again in the same read as the query;
+when it moved,
+such as a follow-up a reader filed in between,
+the core works the holds out again once,
+and a second move answers a refusal to run the query again.
 The name proof's scratch database holds the agents' views as `TEMP` tables, so `main.v_tasks_v1`, the view as stored, is refused.
 
 **The answer.**
-A TOON table: `columns`, `row_count`, `elapsed_ms`, `engine_cut` and `rows`, at most 8,000 characters cut at a whole row, each cell at most 300 characters with its full length named (`src/core/sql/agentSqlAnswers.ts`).
+A TOON table:
+`columns`,
+`row_count`,
+`elapsed_ms`,
+`engine_cut` and `rows`,
+at most 8,000 characters cut at a whole row,
+each cell at most 300 characters with its full length named (`src/core/sql/agentSqlAnswers.ts`).
 A cut answer names `shown_rows`, and its help names GROUP BY, LIMIT with OFFSET and, for a crewmate, `--out`.
-A crewmate's `--out <file>` writes every row the engine answered as JSON lines to a file inside its working copy or temporary folder, and answers the path, row count and bytes; the path is checked as written and at its folder's real place, and a link at the path is refused.
+A crewmate's `--out <file>` writes every row the engine answered as JSON lines to a file inside its working copy or temporary folder,
+and answers the path,
+row count and bytes;
+the path is checked as written and at its folder's real place,
+and a link at the path is refused.
 The first mate has no `--out`: it counts in SQL or asks a crewmate for an export.
 
-**On a computer that runs work** the crewmate asks the home over `inf:work:sql` (contract change `agent-sql`), and writes an `--out` file there itself; a home whose contract lacks the change answers that it cannot run queries yet.
+**On a computer that runs work** the crewmate asks the home over `inf:work:sql` (contract change `agent-sql`),
+and writes an `--out` file there itself;
+a home whose contract lacks the change answers that it cannot run queries yet.
 
 ## A card's reads (INF-5531, INF-16652)
 
 A crewmate's card and the first mate's read live app data through the same interface a custom panel uses: the read catalog, the executor and bridge v2's `inf.subscribe`, with no verb of its own.
 Its author names what the body's script may read in `emit_card`'s `reads` (names from a custom panel's list, `PANEL_READ_NAMES`) and `sql` (published views, as a panel manifest's `sql` names them).
-The home checks both when the card is emitted (`cardReadsOf` in `src/core/pi/cardTool.ts`) and refuses a name outside those lists in words that name what to drop; `buildEmittedCard` keeps only names this home lists, so a card a newer computer that runs work sent keeps what this home can grant.
+The home checks both when the card is emitted (`cardReadsOf` in `src/core/pi/cardTool.ts`) and refuses a name outside those lists in words that name what to drop;
+`buildEmittedCard` keeps only names this home lists,
+so a card a newer computer that runs work sent keeps what this home can grant.
 The first mate's schema describes the two in a few words, since they count in its fixed context; its refusals name the lists.
 The host's own cards declare none.
 The card keeps both on its row (`cards.live_reads_json`), and a revision passes them again, as it passes its actions.
 A write on someone else's card passes neither: it is refused naming the card's own, which stay (`docs/card-threads.md`, "Shared cards").
 
-The window grants them only while the card is open: the stack passes a card's reads to its body through `openCardGrant` (`src/shared/cardReads.ts`), then `cardFrameSpec` in `PrototypeBody.tsx` through `frameReads` in `src/shared/reads.ts`, the same helper a personal panel's mount uses, and an ended card or a past card passes none.
+The window grants them only while the card is open:
+the stack passes a card's reads to its body through `openCardGrant` (`src/shared/cardReads.ts`),
+then `cardFrameSpec` in `PrototypeBody.tsx` through `frameReads` in `src/shared/reads.ts`,
+the same helper a personal panel's mount uses,
+and an ended card or a past card passes none.
 `tests/card-read-grant.test.ts` runs that path for every declaration of three reads and two views, both authors, open and ended, and every ask.
 When a card's declaration changes under a mounted frame - the card closed, or a revision dropped a read or changed its views - the frame controller ends each subscription the new declaration no longer grants and tells the script's `onError` with `read_not_declared`; the body keeps what it last drew.
 An older desktop view reads a card without the two fields (`liveReads` in `src/core/connection/cardCompatibility.ts`, the `card-live-reads` contract change); the phone's card page answers them through the same executor, catalog and subscription owner (`docs/ios.md`, "Cards on the phone"; `docs/android.md`, "Home").

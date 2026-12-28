@@ -1212,7 +1212,7 @@ export default function TaskBoardCard({
           data-board-lit={windowView.litTaskId === task.id ? "" : undefined}
           data-board-movable={movable ? "" : undefined}
           tabIndex={stop === task.id ? 0 : -1}
-          aria-label={`${task.key} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
+          aria-label={`${displayTaskKey(task.key, keyLabels)} · ${task.title} · ${project} · ${showsKanbanWait(task, row) ? reading.word : label}${taskPriorityLabelPart(task)}`}
           aria-describedby={
             [
               showsKanbanWait(task, row) ? `wait-${task.id}` : "",

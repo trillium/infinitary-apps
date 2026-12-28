@@ -32,7 +32,7 @@ import {
   type MachineSnapshot,
 } from "./machine";
 import { isMeteor } from "./meteors";
-import { figuresGiveBack, releaseCanvas, useAnimationLoop } from "./motion";
+import { figuresGiveBack, figuresSeen, releaseCanvas, useAnimationLoop } from "./motion";
 import { onPixelRatioChange } from "./pixelRatio";
 import { prefersReducedMotion } from "./reducedMotion";
 import { onCharacterRequest } from "./requests";

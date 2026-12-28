@@ -15,7 +15,7 @@ import {
   isForgeHostName,
 } from "@shared/forges";
 import * as m from "@shared/i18n/messages.generated";
-import { catalogEntry, keepsOneAccount } from "@shared/providers";
+import { CLAUDE_PROVIDER_ID, catalogEntry, keepsOneAccount } from "@shared/providers";
 import type { SavedResetResult } from "@shared/savedResets";
 import {
   type ComputerSignIns,

@@ -630,6 +630,41 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path, root) => moduleImports(root, ACTION_CATALOG).has(path),
     readers: ["src/core/core.projects.test.ts"],
   },
+  // CardService's tests build their service through
+  // tests/helpers/cardServiceHarness.ts, which more than TWO_HOP_IMPORTER_CAP
+  // tests import, so the second hop through it is cut: without this row a
+  // change to cardService.ts or cardStore.ts selected none of them.
+  {
+    owns: (path, root) => moduleImports(root, CARD_SERVICE_HARNESS).has(path),
+    readers: [
+      "src/core/homeMove/homeMove.test.ts",
+      "src/core/homeMove/signInAgain.test.ts",
+      "src/core/orchestrator/answeredQuestion.bounded.test.ts",
+      "src/core/orchestrator/answeredQuestion.test.ts",
+      "src/core/orchestrator/cardEmit.test.ts",
+      "src/core/orchestrator/cardEvidence.quiet.test.ts",
+      "src/core/orchestrator/cardEvidence.test.ts",
+      "src/core/orchestrator/cardResolutions.bounded.test.ts",
+      "src/core/orchestrator/cardService.hostCards.test.ts",
+      "src/core/orchestrator/cardService.settleFacts.test.ts",
+      "src/core/orchestrator/cardService.showHeld.test.ts",
+      "src/core/orchestrator/cardService.snooze.test.ts",
+      "src/core/orchestrator/cardService.stackOrder.property.test.ts",
+      "src/core/orchestrator/cardService.stackOrder.test.ts",
+      "src/core/orchestrator/cardService.test.ts",
+      "src/core/orchestrator/cardService.threads.test.ts",
+      "src/core/orchestrator/cardSettle.test.ts",
+      "src/core/orchestrator/cardSignOff.ended.test.ts",
+      "src/core/orchestrator/cardSignOff.test.ts",
+      "src/core/orchestrator/cardThreads.test.ts",
+      "src/core/orchestrator/firstmateCardAuthor.test.ts",
+      "src/core/orchestrator/hostCards.test.ts",
+      "src/core/storage/cardEvidenceReuse.test.ts",
+      "src/core/storage/cardThreadMigrations.test.ts",
+      "tests/card-moves.bounded.test.ts",
+      "tests/served-app-tool-words.test.ts",
+    ],
+  },
   // The thread migrations read cardThreadRows through cardStore and
   // tests/helpers/cardServiceHarness.ts (three hops), and cardStore itself
   // through that harness, which has more test importers than TWO_HOP_IMPORTER_CAP.
@@ -933,6 +968,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/connection/addresses.test.ts",
       "src/core/core.connection.test.ts",
       "src/core/core.settingsParity.test.ts",
+      "src/core/core.wordsAuthority.test.ts",
+      "src/core/core.cardPress.test.ts",
       "src/core/devices/firewall.test.ts",
       "src/core/devices/homeLink.test.ts",
       "src/core/devices/pairingAdded.test.ts",
@@ -1403,6 +1440,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path, root) => moduleImports(root, CORE_INDEX).has(path),
     readers: [
       "src/core/axi/captainCommands.test.ts",
+      "src/core/axi/connectorLauncher.test.ts",
       "src/core/core.boot.projectFiles.test.ts",
       "src/core/core.boot.test.ts",
       "src/core/core.computersReadingsName.test.ts",
@@ -1424,6 +1462,8 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/core.settings.trail.test.ts",
       "src/core/core.settingsParity.test.ts",
       "src/core/core.taskDetailEvidence.test.ts",
+      "src/core/core.wordsAuthority.test.ts",
+      "src/core/core.cardPress.test.ts",
       "src/core/core.wiring.test.ts",
       "src/core/dispatcher.media.test.ts",
       "src/core/dispatcher.panelReads.test.ts",
@@ -1479,7 +1519,11 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
   // pulled SQLite into the bundle failed merge batch #338 (INF-8265, repaired by INF-8390).
   {
     owns: (path, root) => axiProcessBundle(root).has(path),
-    readers: ["src/core/axi/secretTaskFolder.test.ts", "src/core/axi/secretAskStatus.test.ts"],
+    readers: [
+      "src/core/axi/secretTaskFolder.test.ts",
+      "src/core/axi/secretAskStatus.test.ts",
+      "src/core/axi/secretsStorageList.test.ts",
+    ],
   },
   // The resume and pack tests reach the transfer through move wiring and OutgoingHomeMove,
   // beyond two hops. They exercise shared cancellation, reuse, interrupted copies and the
@@ -1573,6 +1617,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
 
 const MCP_BINDING = "src/core/integrations/providers/mcp/mcpIntegration.ts";
 const ACTION_CATALOG = "src/shared/actions.ts";
+const CARD_SERVICE_HARNESS = "tests/helpers/cardServiceHarness.ts";
 const CORE_INDEX = "src/core/index.ts";
 const moduleImportsCache = new Map<string, ReadonlySet<string>>();
 

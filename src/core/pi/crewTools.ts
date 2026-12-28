@@ -545,10 +545,12 @@ export function groupSpawnArgs(args: Record<string, unknown>): Record<string, un
   }
   for (const [name, group] of Object.entries(groups)) {
     const nested = args[name];
-    if (nested && typeof nested === "object" && !Array.isArray(nested)) {
+    // A group the call gave as an object is kept even when it is empty: `--start-after {}` says the spawn has no waits.
+    const given = Boolean(nested) && typeof nested === "object" && !Array.isArray(nested);
+    if (given) {
       Object.assign(group.values, nested);
     }
-    if (Object.keys(group.values).length > 0) grouped[name] = group.values;
+    if (given || Object.keys(group.values).length > 0) grouped[name] = group.values;
   }
   return grouped;
 }

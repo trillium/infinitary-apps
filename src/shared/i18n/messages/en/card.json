@@ -408,6 +408,7 @@
   "cardLeaveHide": "Hide",
   "cardLeaveHidePanelRest": "Hide · the view stays available",
   "cardLeaveHideRest": "Hide · the task goes on",
+  "cardLinkGone": "That card is no longer here.",
   "cardLinkInputEmpty": "Nothing has come in from the link yet.",
   "cardLinkInputLead": "People with the link wrote these. Names are what they typed, and nobody checked them.",
   "cardLinkInputOpen": "From the link: {counts}",
@@ -592,6 +593,7 @@
     "other": "{responses} unpriced responses"
   },
   "cardRecordStillStarting": "Still starting. You can keep working.",
+  "cardRecordUnreadable": "this record could not be read",
   "cardRecordVerdict": "First mate: {verdict}",
   "cardRecordWaitsOn": "Waits on",
   "cardRecordWhy": "Why",

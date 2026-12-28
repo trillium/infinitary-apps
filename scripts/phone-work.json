@@ -464,5 +464,11 @@
       "reads": 268,
       "launches": 2
     }
+  },
+  "hats": {
+    "iphone": {
+      "reads": 531,
+      "launches": 1
+    }
   }
 }

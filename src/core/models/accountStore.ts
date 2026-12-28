@@ -184,7 +184,12 @@ export function createAccountStore(
           ? claudeAvailableModels()
           : providerId === ANTIGRAVITY_PROVIDER_ID
             ? antigravityAvailableModels()
-            : [];
+            : // What turning it on found the program to offer, never the typed list.
+              providerId === OPENCODE_FREE_PROVIDER_ID
+              ? (readOffered(join(paths.accountsDir, providerId, accountId)) ?? []).map(
+                  (model) => ({ provider: providerId, ...model }),
+                )
+              : [];
       if (providerId !== ANTIGRAVITY_PROVIDER_ID || !antigravityOffers) return models;
       // Each model's own thinking menu, as the program last named it on this sign-in.
       return models.map((model) => ({

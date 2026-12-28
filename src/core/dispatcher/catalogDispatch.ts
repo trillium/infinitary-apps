@@ -393,7 +393,14 @@ export function createCatalogDispatch({
       const trailOf = ACTIONS[name].trailOf;
       if (trailOf) {
         const said = trailOf(args, result, before.get(name));
-        if (said) trail(name, said, actor, ACTIONS[name].settlesAs?.(said));
+        const named = actor?.kind === "firstmate" ? actor.words?.press : undefined;
+        if (said)
+          trail(
+            name,
+            name === "card-press" && named ? { ...said, ...named } : said,
+            actor,
+            ACTIONS[name].settlesAs?.(said),
+          );
         continue;
       }
       // A window's setter answers its whole value, validated, so a change it
@@ -641,6 +648,8 @@ export function createCatalogDispatch({
         services.corrections?.cases.saved(direction.id);
       } else if (name === "crew-reasoning") {
         trail(name, { key: args[0], slot: args[1], level: args[2] }, actor);
+      } else if (name === "crew-simple-only") {
+        trail(name, { key: args[0], on: args[1] }, actor);
       } else if (name === "crew-slots-reset") {
         trail(name, { provider: args[0] }, actor);
       } else if (name === "firstmate-account") {

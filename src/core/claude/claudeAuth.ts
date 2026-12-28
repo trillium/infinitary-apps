@@ -53,6 +53,7 @@ import {
   cleanRenewalText,
   refreshLineCollector,
 } from "./claudeRenewalRecord";
+import { setupTokenDigest } from "./claudeSetupToken";
 import {
   mirrorBeforeLogout,
   runExclusiveStoreTask,

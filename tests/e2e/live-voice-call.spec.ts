@@ -30,6 +30,7 @@ import {
   conversation,
   conversationReplies,
   conversationYou,
+  leaveConversation,
   mateBubble,
   olderRound,
   yourBubble,
@@ -529,6 +530,7 @@ test("a whole call by keys: its words, mute, the card in front, the top bar and 
     await expect(row.locator("[data-call-wave]")).toHaveAttribute("data-call-wave", "talking");
     await typeInto(promptInput(page), TYPED);
     await pressKey(promptInput(page), "Enter");
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText(TYPED);
     await expect(yourBubble(page).getByRole("img", { name: m.uiCallSpoken() })).toHaveCount(0);
   });

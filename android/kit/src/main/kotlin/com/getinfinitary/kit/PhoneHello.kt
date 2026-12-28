@@ -30,5 +30,7 @@ internal object PhoneHello {
         // Which stop a waiting automation rule has, so Settings names Use on for one it keeps out, and each
         // integration row's Use on, which the settings pages read.
         PhoneContract.integrationUseOn,
+        // A card's own pages, which a computer sends only a phone that lists it.
+        PhoneContract.cardPages,
     )
 }

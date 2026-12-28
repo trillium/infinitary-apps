@@ -1,9 +1,9 @@
 /**
  * Spent allowances held on one model of an account (`AccountRecord.modelHolds`),
  * by model id: a credits-only model the provider refused while the plan's
- * own allowance had room, or a model whose group's own limit is spent
- * (`limit`, the group's name, as an Antigravity usage report names it). The
- * account serves its other models.
+ * own allowance had room, a free model whose free limit is spent, or a
+ * model whose group's own limit is spent (`limit`, the group's name, as an
+ * Antigravity usage report names it). The account serves its other models.
  *
  * A hold ends at `resetsAt`, when the store names another login, on the
  * captain's Try again (`AccountVault.tryPastSpent`), or when a reading shows
@@ -23,7 +23,7 @@ type Row = { modelHolds?: Record<string, ModelHold> };
 function holdModel(
   row: Row,
   model: string,
-  hold: { resetsAt: number; creditsLeft?: number; limit?: string },
+  hold: { resetsAt: number; creditsLeft?: number; freeLimit?: true; limit?: string },
   now: number,
 ): { began: boolean; changed: boolean } {
   const standing = row.modelHolds?.[model];
@@ -114,7 +114,7 @@ export class ModelHoldBook {
   hold(
     accountId: string,
     model: string,
-    hold: { resetsAt: number; creditsLeft?: number; limit?: string },
+    hold: { resetsAt: number; creditsLeft?: number; freeLimit?: true; limit?: string },
   ): void {
     const row = this.rows.row(accountId);
     if (!row) return;
@@ -144,6 +144,7 @@ export class ModelHoldBook {
         model,
         since: hold.since,
         resetsAt: hold.resetsAt,
+        ...(hold.freeLimit ? { freeLimit: hold.freeLimit } : {}),
         ...(hold.limit !== undefined ? { limit: hold.limit } : {}),
       }));
   }

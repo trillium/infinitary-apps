@@ -7,7 +7,6 @@ import { forgetRunAgentFiles, restartOwnJob } from "@core/helper/runAgent";
 import { type RunPipes, watchRunForce } from "@core/helper/runForce";
 import { userUnitsDir } from "@core/helper/serviceLifecycle";
 import { watchRunStop } from "@core/helper/windowsTask";
-import { configureSettingsPath } from "@core/hostEnv";
 import { ownWindowsBirth } from "@core/placed/windowsProcesses";
 import { restClock } from "@core/restClock";
 import { clearPrivateTemp, type DataFolderPrivacy } from "@core/storage/ownerOnly";
@@ -33,7 +32,7 @@ import {
   runEnvironment,
   startedByAgent,
 } from "./runEnvironment";
-import { readRunSettings } from "./runSettings";
+import { applyRunSettings, readRunSettings } from "./runSettings";
 import { onStopSignals, STOP_SIGNALS } from "./stopSignals";
 import type { UserDataChoice } from "./userDataDir";
 import type { WorkContext } from "./workContext";
@@ -259,7 +258,7 @@ export class RunLife {
         endRun(RUN_SETTINGS_EXIT, RUN_WORDS.settings(reading.file, reading.reason));
         return false;
       }
-      configureSettingsPath(reading.settings.path);
+      applyRunSettings(reading.settings);
     }
     keepServerUnpaused(app.whenReady());
     // Electron quits on the first of these; a module loaded later that

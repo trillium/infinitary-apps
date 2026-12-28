@@ -227,7 +227,9 @@ struct PhoneChoiceStyle: ButtonStyle {
     var armed = false
     @Environment(\.isEnabled) private var enabled
 
-    init(_ kind: Kind, chosen: Bool = false, armed: Bool = false) { self.kind = kind; self.chosen = chosen; self.armed = armed }
+    init(_ kind: Kind, chosen: Bool = false, armed: Bool = false, programPress: Bool = false) {
+        self.kind = kind; self.chosen = chosen; self.armed = armed; self.programPress = programPress
+    }
     init(primary: Bool, danger: Bool = false) { kind = primary ? .primary : danger ? .danger : .secondary }
 
     func makeBody(configuration: Configuration) -> some View {
@@ -248,7 +250,8 @@ struct PhoneChoiceStyle: ButtonStyle {
                         .strokeBorder(PhoneTheme.accent, lineWidth: 2).padding(-3)
                 }
             }
-            .opacity(chosen || armed ? 1 : !enabled ? 0.5 : configuration.isPressed ? 0.7 : 1)
+            .opacity(chosen || armed || programPress ? 1 : !enabled ? 0.5 : configuration.isPressed ? 0.7 : 1)
+            .modifier(PhoneProgramPress(pressed: programPress))
             .padding(.vertical, (44 - PhoneChoiceRow.drawnHeight) / 2)
             .contentShape(Rectangle())
     }

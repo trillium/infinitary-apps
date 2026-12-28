@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from "node:async_hooks";
 import {
+  connectorThrough,
   type MarkedThrough,
   THROUGH_THE_COMMAND,
   THROUGH_THE_VOICE,
@@ -29,23 +30,27 @@ export function asTheCommand<T>(work: () => T): T {
 
 /** Runs `work` as a call's voice pressing for the captain. */
 export function asTheVoice<T>(work: () => T): T {
-  return asking.run(THROUGH_THE_VOICE, work);
+  return asking.run({ kind: "voice" }, work);
 }
 
+/** Whether the captain's command or a connected service asks now; a call's voice is not either. */
 export function askedFromTheCommand(): boolean {
   return asking.getStore() === THROUGH_THE_COMMAND;
 }
 
 /**
  * The mark a choice, thread line or timeline entry the captain makes now
- * carries: `command` while a request of the captain's command runs, `voice`
- * while a call's voice presses, else none (the window).
+ * carries: `command` while a request of the captain's command runs,
+ * `connector:<service>` for a connected service's, `voice` while a call's
+ * voice presses, else none (the window).
  */
 export function throughNow(): MarkedThrough | undefined {
-  return asking.getStore();
+  return asking.getStore()?.kind === "voice" ? THROUGH_THE_VOICE : messageThroughNow();
 }
 
-/** The mark a message carries: only the command's, since a message said on a call is `spoken`. */
+/** The mark a message carries: the command's or a service's, since one said on a call is `spoken`. */
 export function messageThroughNow(): Through | undefined {
-  return askedFromTheCommand() ? THROUGH_THE_COMMAND : undefined;
+  const now = asking.getStore();
+  if (!now || now.kind === "voice") return undefined;
+  return now.kind === "connector" ? connectorThrough(now.service) : THROUGH_THE_COMMAND;
 }

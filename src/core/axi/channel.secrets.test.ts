@@ -501,6 +501,7 @@ describe("the Secrets command's disposable operation proof", () => {
     const script = join(project, "stills.sh");
     writeFileSync(
       script,
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: a shell's own expansion, as the script holds it
       'out="${1:-$(dirname "$0")}"\nfor n in 1 2 3; do echo "$IMAGE_KEY" > "$out/still-$n.png"; done\n',
     );
     const output = realpathSync(scratchDir("infinitary-axi-files-kept-"));

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "kept-merge-after-busy",
+      "reason": "Remembers a mid-turn kept-merge give-up on the settle lock until the next settle ends. The turn's own end already runs that approval, so a person sees no change."
+    }
+  ]
+}

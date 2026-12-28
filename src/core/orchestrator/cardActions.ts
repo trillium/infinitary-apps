@@ -351,15 +351,16 @@ export class CardActions {
         ? this.merges.mergeBehind(card, associated)
         : undefined;
       if (holdsMerge(behind)) throw new CardChoiceUnavailableError("merge-behind", behind);
-      // A Secrets card drawn again, as when a use joined or left its rows, offers
-      // new passes: a click on its older offer answers no row, and the card
-      // shows its current list (docs/secrets.md, "Uses that wait together").
-      if (card.author === "host" && card.id.startsWith(SECRET_USE_CARD)) {
+      // A Secrets card drawn again, as when a use joined or left its rows, offers new passes:
+      // a click on its older offer answers no row (docs/secrets.md, "Uses that wait together").
+      // A press card's button ids carry its ask, so one drawn for a newer ask does the same.
+      if (card.author === "host" && (card.id.startsWith(SECRET_USE_CARD) || isPressCard(card.id))) {
         this.core.cards.showOpenCard(card.id);
         throw new CardChoiceUnavailableError("action-changed");
       }
       throw new CardChoiceUnavailableError("undeclared");
     }
+    connectorCardGate(this.core, card, chosen, hand, associated);
     // A put-off (INF-3846 piece 3) is kept only on the captain's own press,
     // never a body's script; the frame is never offered it (`bridgeActionIds`).
     if (chosen.until && !captains) throw new CardChoiceUnavailableError("undeclared");
@@ -392,6 +393,7 @@ export class CardActions {
       throw new Error(m.viewFromHomeOnlyThere());
     if (chosen.effect?.kind === "host") {
       this.core.hostOps.checkFseventsdPress(card, chosen.effect, source);
+      this.core.hostOps.checkLogPress(chosen.effect);
       this.core.hostOps.checkSettingPress(card, chosen.effect, source);
     }
     this.core.hostOps.checkTerminalStep(chosen, source, card.taskId);
@@ -430,8 +432,7 @@ export class CardActions {
             card.taskId ? this.core.buildRows.offeredChoices(card.taskId, card.id) : () => [],
           )
         : [];
-    // A Secrets card's rows: a box read as no answer it offers runs nothing,
-    // and an allow with every row unticked allows nothing.
+    // A Secrets card's rows: a box read as no answer runs nothing; an allow with no row ticked allows nothing.
     const rows =
       card.author === "host" &&
       chosen.effect?.kind === "host" &&
@@ -1181,10 +1182,9 @@ export class CardActions {
       // choice is the builder's to act on, with no first mate turn between.
       this.reviewChoice(card, card.taskId, hand, choice, kept);
     } else if (card.taskId && !closedAnswer && card.author !== "host") {
-      // The action round-trip: a declared choice on a crewmate's card
-      // reaches its still-running session as a steering message. A host
-      // card's choice with no effect only closes that card. The minus
-      // instead keeps it pending.
+      // The action round-trip: a declared choice on a crewmate's card reaches its
+      // running session as a steering message. A host card's choice with no effect
+      // only closes it; the minus keeps it pending.
       this.steerChoice(card.taskId, card, hand, choice, undefined, kept);
     } else tellFirstmate();
     return {};

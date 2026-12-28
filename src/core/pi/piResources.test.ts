@@ -42,6 +42,17 @@ import { createTaskTools } from "./taskTools";
  * piResources.crewmate.test.ts.
  */
 describe("continuation instructions served at the seven moments", () => {
+  it("serves the card diagram sentence to the crewmate prompt and the first mate's figures guide, and not to a crewmate on a computer without the change (FORK-99)", () => {
+    expect(buildCrewmateSystemPrompt()).toContain("data-inf-diagram");
+    expect(FIRSTMATE_GUIDES.figures).toContain("data-inf-diagram");
+    expect(
+      buildCrewmateSystemPrompt(undefined, undefined, undefined, undefined, undefined, undefined, {
+        workers: [],
+        diagrams: false,
+      }),
+    ).not.toContain("data-inf-diagram");
+  });
+
   it("serves spawn, filing, completion, report triage and wrong-card steer in their existing channels", () => {
     // INF-1410 pointed delivery at the filing tool, which owns the full
     // continuation rule; INF-1876 dropped the pointer, so the tool alone says

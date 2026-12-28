@@ -289,7 +289,14 @@ type ShellCore = {
   commandSearchOnly: CommandSearchOnly;
   /** The words its field starts with when it opens. */
   commandSearchWords: string;
-  setCommandSearchOpen: (open: boolean, only?: CommandSearchOnly, words?: string) => void;
+  /** Command search lists the tasks or the panels to go to, as Go to a task or a panel opens it. */
+  commandSearchPicks: "task" | "panel" | null;
+  setCommandSearchOpen: (
+    open: boolean,
+    only?: CommandSearchOnly,
+    words?: string,
+    picks?: "task" | "panel",
+  ) => void;
   clearSettingsSection: () => void;
   clearSettingsItem: () => void;
   clearSettingsLanding: () => void;

@@ -224,28 +224,34 @@ export function SettingsScreen() {
         <div style={{ display: "flex", alignItems: "flex-start", gap: TAB_GAP_PX }}>
           {!phone && (
             <div
-              ref={tabList}
-              role="tablist"
-              aria-label={m.settingsScreenSections()}
-              aria-orientation="vertical"
-              // One of the window's parts F6 moves between (app/regions.ts).
-              data-window-region="settings-tabs"
-              data-settings-tabs=""
-              onKeyDown={onTabKey}
+              data-settings-nav=""
+              style={{ flex: `0 0 ${TAB_COLUMN_PX}px`, width: TAB_COLUMN_PX }}
             >
-              {offered.map((section) => (
-                <SettingsTab
-                  key={section.id}
-                  id={section.id}
-                  domId={tabDomId(section.id)}
-                  label={section.label}
-                  selected={tab?.id === section.id}
-                  controls={panelDomId}
-                  onPick={() => setTabId(section.id)}
-                />
-              ))}
+              <SettingsFindField />
+              <div
+                ref={tabList}
+                role="tablist"
+                aria-label={m.settingsScreenSections()}
+                aria-orientation="vertical"
+                // One of the window's parts F6 moves between (app/regions.ts).
+                data-window-region="settings-tabs"
+                data-settings-tabs=""
+                onKeyDown={onTabKey}
+              >
+                {offered.map((section) => (
+                  <SettingsTab
+                    key={section.id}
+                    id={section.id}
+                    domId={tabDomId(section.id)}
+                    label={section.label}
+                    selected={tab?.id === section.id}
+                    controls={panelDomId}
+                    onPick={() => setTabId(section.id)}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
           {tab && (
             <div
               key={tab.id}

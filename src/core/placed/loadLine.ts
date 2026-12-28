@@ -1436,6 +1436,8 @@ export class LoadLine {
 
   private check(): void {
     if (this.stopped) throw new Error("The computer's load line is closed; nothing started.");
+    // Fork: a claim or a listing tries the failed step again first (load-line-recovers-from-failed-save.md).
+    this.recover();
     if (this.failure) throw new Error(refusalOf(this.failure.cause));
   }
 
@@ -1463,11 +1465,12 @@ export class LoadLine {
   /**
    * While a save failed, saves the holds again: the first save that lands ends
    * the stop, so the store working again starts runs with no restart (#1536).
-   * Answers whether the line keeps its holds.
+   * A holds file unreadable at startup is read again the same way (fork:
+   * load-line-recovers-from-failed-save.md). Answers whether the line keeps its holds.
    */
   private recover(): boolean {
     if (!this.failure) return true;
-    if (this.failure.read) return false;
+    if (this.failure.read) return this.reread();
     try {
       this.save(this.held);
     } catch {

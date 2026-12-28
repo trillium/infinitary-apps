@@ -103,6 +103,12 @@ import { createClaudeSessionFactory } from "./session";
  *    unseen.
  */
 
+/** The value a step read, failing the test at once when it is missing. */
+function present<T>(value: T | null | undefined): T {
+  if (value === null || value === undefined) throw new Error("a value this test reads is missing");
+  return value;
+}
+
 /**
  * A Claude crewmate's tools as its preset binds them, with every optional
  * callback present, so the census sees them all.
@@ -883,19 +889,19 @@ describe("the accepted plan through the real Claude client", () => {
         expect(text).toBe(served.at(-1));
         if (captured) expect(readPagedTaskQuery(served)).toEqual(captured);
         else {
-          const native = readSession(session.recordPath()!)
+          const native = readSession(present(session.recordPath()))
             .entries.filter((entry) => entry.type === "message")
             .map((entry) => entry.message as { role?: string; content?: unknown });
           const reads = served.map((item) => ({ text: item, servedText: item }));
           expect(scorePlanRead(test, reads, native)).toEqual([]);
           expect(
-            scorePlanRead(test, [{ ...reads[0]!, servedText: "truncated" }], native),
+            scorePlanRead(test, [{ ...present(reads[0]), servedText: "truncated" }], native),
           ).not.toEqual([]);
           expect(scorePlanRead(test, reads, [])).not.toEqual([]);
           // INF-8684 fix 3: the report and offer must be read whole, as words or markup;
           // an offer whose words the overview keeps (INF-8711) needs no further read.
           const spec = ["outcome", "reports", "card", "card_words"];
-          const named = parseTasksQueryText(served[0]!).omitted.map(({ field }) => field);
+          const named = parseTasksQueryText(present(served[0])).omitted.map(({ field }) => field);
           if (named.some((field) => field === "outcome" || field === "card_words")) {
             const withoutSpec = reads.filter(
               ({ text }) => !spec.includes(parseTasksFieldPage(text)?.field ?? ""),

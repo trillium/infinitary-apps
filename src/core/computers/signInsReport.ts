@@ -96,29 +96,31 @@ export async function signInsReport(source: SignInsSource): Promise<ComputerSign
           ...(source.listRead ? { read: source.listRead(row.accountId, providerId) } : {}),
           models: servedForHome(
             providerId,
-            row.models.map((model) => {
-              if (model.provider === "anthropic-claude")
-                return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
-              const offer = speedOfferFor(model.provider);
-              const speeds =
-                offer?.availability === "list"
-                  ? source.speedCapabilities?.(row.accountId, model.id)
+            row.models
+              .filter((model) => source.servedModel?.(model) ?? true)
+              .map((model) => {
+                if (model.provider === "anthropic-claude")
+                  return { ...model, reasoningCapabilities: claudeReasoningCapabilities(model.id) };
+                const offer = speedOfferFor(model.provider);
+                const speeds =
+                  offer?.availability === "list"
+                    ? source.speedCapabilities?.(row.accountId, model.id)
+                    : undefined;
+                const speedsUntil = speeds
+                  ? source.speedExpiresAt?.(row.accountId, model.id)
                   : undefined;
-              const speedsUntil = speeds
-                ? source.speedExpiresAt?.(row.accountId, model.id)
-                : undefined;
-              const served =
-                offer?.availability === "replies"
-                  ? source.servedSpeed?.(row.accountId, model.id)
-                  : undefined;
-              const persistentUntil = source.persistentUntil?.(row.accountId, model.id);
-              return {
-                ...model,
-                ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
-                ...(persistentUntil ? { persistentUntil } : {}),
-                ...(served ? { servedSpeed: served.speed, servedSpeedAt: served.at } : {}),
-              };
-            }),
+                const served =
+                  offer?.availability === "replies"
+                    ? source.servedSpeed?.(row.accountId, model.id)
+                    : undefined;
+                const persistentUntil = source.persistentUntil?.(row.accountId, model.id);
+                return {
+                  ...model,
+                  ...(speeds && speedsUntil ? { speeds: [...speeds], speedsUntil } : {}),
+                  ...(persistentUntil ? { persistentUntil } : {}),
+                  ...(served ? { servedSpeed: served.speed, servedSpeedAt: served.at } : {}),
+                };
+              }),
           ),
         },
       ];

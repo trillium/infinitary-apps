@@ -799,10 +799,12 @@ export function GeneralTab() {
             {/* A first mate's computer from before followers were named: this
                 computer's own row says how it follows, never past that computer. */}
             {thisMac.homeUpdateChecks !== true && <VersionRow />}
+            <BuildContentsRow />
           </>
         ) : (
           <>
             <VersionRow />
+            <BuildContentsRow />
             <UpdateChannelRow />
           </>
         )}

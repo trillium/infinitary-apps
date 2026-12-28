@@ -445,6 +445,7 @@ export class PlacedTasks {
     const file = this.outboxFile(task);
     this.outboxes.state(file, join(dirname(file), "state.json"), `${JSON.stringify(state)}\n`);
     this.know(task, state);
+    if (state.closed) this.onClosed?.(task);
   }
 
   /** Written whole, then moved into place, so a quit never leaves half a state. */
@@ -454,6 +455,7 @@ export class PlacedTasks {
     writeFileSync(temporary, `${JSON.stringify(state)}\n`, { mode: 0o600 });
     renameSync(temporary, join(root, "state.json"));
     this.know(task, state);
+    if (state.closed) this.onClosed?.(task);
   }
 
   /** A later stay opens a task closed in an ended one again (`SessionHost`, "A task's stay"). */

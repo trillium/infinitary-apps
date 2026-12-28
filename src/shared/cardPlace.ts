@@ -9,7 +9,8 @@ import { cardSchema } from "./cards";
  * the stack does not draw it.
  *
  * - `on_stack`: the stack draws it;
- * - `aside`: the captain put it aside;
+ * - `aside`: the captain put it aside, and `until` is the time a snoozed
+ *   card comes back on its own (docs/card-threads.md, "Snooze");
  * - `waiting`: held off the stack for a merge, a writer's close-out or its
  *   author's answer to the captain's reply;
  * - `inside`: drawn as a row of an automation card (docs/automation.md,
@@ -34,7 +35,7 @@ export type CardWait = z.infer<typeof cardWaitSchema>;
 /** A card's own place, the one a row's holder can have. */
 export const ownCardPlaceSchema = z.discriminatedUnion("place", [
   z.object({ place: z.literal("on_stack") }),
-  z.object({ place: z.literal("aside") }),
+  z.object({ place: z.literal("aside"), until: z.number().optional() }),
   z.object({ place: z.literal("waiting"), wait: cardWaitSchema }),
 ]);
 export type OwnCardPlace = z.infer<typeof ownCardPlaceSchema>;
@@ -119,7 +120,9 @@ function ownWords(place: OwnCardPlace, key: (taskId: string) => string): string 
     case "on_stack":
       return "on the captain's stack, where they can see it";
     case "aside":
-      return "put aside by the captain, so it is off their stack until they bring it back or its author answers on it";
+      return place.until
+        ? `snoozed by the captain until ${new Date(place.until).toISOString()}, so it is off their stack until then; it comes back on its own, and you bring it back early only when the captain asks`
+        : "put aside by the captain, so it is off their stack until they bring it back or its author answers on it";
     case "waiting":
       return `held off the captain's stack, so they cannot see it, until ${waitWords(place.wait, key)}`;
   }

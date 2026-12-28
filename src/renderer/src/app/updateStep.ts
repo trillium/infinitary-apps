@@ -48,6 +48,7 @@ export type UpdateStep = {
     | "retry"
     | "blocked"
     | "unknown"
+    | "off"
     | "resuming";
   /** Where the update stands, or null when nothing has been read yet. */
   line: string | null;

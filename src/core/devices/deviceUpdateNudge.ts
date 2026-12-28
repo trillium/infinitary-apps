@@ -34,6 +34,7 @@ import {
   type RemoteLoginConfirmQuestion,
   type RemoteLoginLine,
   type RemoteLoginPasswordQuestion,
+  type RemoteLoginUpdateOptions,
   remoteLoginLineFacts,
 } from "@shared/remoteLogin";
 import { RemoteLoginRefusedError } from "./remoteLogin";
@@ -89,6 +90,7 @@ export type DeviceUpdateNudgeOptions = {
    */
   update: (
     deviceId: string,
+    options?: Pick<RemoteLoginUpdateOptions, "packageFallback" | "connection">,
   ) => Promise<
     | DeviceView
     | RemoteLoginPasswordQuestion
@@ -308,7 +310,7 @@ export class DeviceUpdateNudge {
       return;
     }
     // An allowed computer's card comes back only to offer a match that did not go through again.
-    const signature = JSON.stringify([gap, allowed, facts.refusal ?? []]);
+    const signature = JSON.stringify([gap, allowed, facts.refusal ?? [], facts.askedHere]);
     if (!forced && (this.raised.get(deviceId) === signature || this.remembered(id, gap, deviceId)))
       return;
     const first = this.gaps.get(deviceId) !== gap;

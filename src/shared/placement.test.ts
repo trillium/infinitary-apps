@@ -4,6 +4,7 @@ import {
   type PlacementSnapshot,
   placementCandidateLines,
   placementHoursWait,
+  placementUseWhenWait,
 } from "./placement";
 
 /**

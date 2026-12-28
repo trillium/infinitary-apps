@@ -142,7 +142,6 @@ export function proposedQuestions(body: string): Set<string> {
       .map(([name]) => name),
   );
 }
-
 /** The elements a question is made of; the copy around them is not. */
 const FORM_TAGS = new Set([
   "button",

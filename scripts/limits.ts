@@ -29,10 +29,9 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASELINE } from "./limits-baseline.ts";
-import { LIMITS } from "./limits-ledger.ts";
-
-export { BASELINE, LIMITS };
+import { forkBaseline, forkLimits } from "./limits-fork.ts";
+import { BASELINE as UPSTREAM_BASELINE } from "./limits-baseline.ts";
+import { LIMITS as UPSTREAM_LIMITS } from "./limits-ledger.ts";
 
 /** What a classified limit rests on: the hold registry's words, less a made-up number. */
 export type LimitRests = "record" | "outside fact" | "consent" | "physical limit";

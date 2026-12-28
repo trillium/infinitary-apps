@@ -9,6 +9,7 @@ import { isBridgedAppTool } from "../axi/appToolRegistry";
 import { appToolWordsFor, servedAsTools, splitAppCommands } from "../axi/appToolSwitch";
 import { withAppToolWords } from "../axi/appToolWords";
 import { heldCommandTool, READER_RECORD_REFUSALS } from "../axi/crewCommandTool";
+import { clientCopyGranted } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { withTaskGitKey } from "../hostEnv";
 import { crewmateBuild, crewmateContractStamp, crewmateResume } from "../orchestrator/crewSession";
@@ -129,6 +130,11 @@ export class SessionHostOpen {
       (spec.binding.backend === "antigravity" || held.backend === "antigravity") &&
       !this.host.homeTakesAntigravity()
     ) {
+      if (reattach) return undefined;
+      throw new Error(m.commandHomeUpdate());
+    }
+    const opencode = [spec.binding.backend, held.backend].includes("opencode");
+    if (opencode && !homeTakesOpenCode(this.options.homeChanges?.())) {
       if (reattach) return undefined;
       throw new Error(m.commandHomeUpdate());
     }

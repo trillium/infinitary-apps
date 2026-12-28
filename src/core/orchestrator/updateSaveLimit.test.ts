@@ -6,6 +6,14 @@
  * carries it on after the restart, and the update goes on.
  */
 
+import {
+  type DeviceUpdateNudgeFacts,
+  deviceUpdateActions,
+  deviceUpdateBody,
+  deviceUpdateCardId,
+  deviceUpdateMeta,
+  deviceUpdateTitle,
+} from "@shared/deviceUpdateNudge";
 import { UPDATE_SAVE_LIMIT_MS } from "@shared/workUpdate";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -162,6 +170,41 @@ describe("an update whose save waits on a call that never ends", () => {
     expect(watcher.aborts).toHaveLength(1);
     expect(resumedRows()).toEqual([{ kind: "turn-resumed", stopped: "update" }]);
     expect(h.supervisor.updates.resumingAfterUpdate()).toEqual([WATCHER]);
+    await h.supervisor.disposeAll();
+  });
+
+  // FORK-182: any view's press on a computer's update card runs that
+  // computer's update on the host, which replies with Devices' row for a window.
+  it("runs Update it pressed on an update card for that computer, and points a window at its row", async () => {
+    const h = setup(fakeCrewmate());
+    const ran: string[] = [];
+    h.supervisor.hostOps.setUpdateComputer((deviceId) => {
+      ran.push(deviceId);
+      return true;
+    });
+    const facts: DeviceUpdateNudgeFacts = {
+      deviceId: "mac-mini",
+      name: "Mac mini",
+      other: { app: "0.1.20", takesWork: true, updateBy: "connection" },
+      homeApp: "0.1.21",
+    };
+    const actions = deviceUpdateActions(facts);
+    h.supervisor.cards.hostCards.raiseHostCard({
+      id: deviceUpdateCardId("mac-mini"),
+      title: deviceUpdateTitle(facts),
+      meta: deviceUpdateMeta(facts),
+      body: deviceUpdateBody(facts),
+      actions,
+    });
+    const press = actions.find((action) => action.default);
+    expect(press?.label).toBe("Update it");
+    const chosen = h.supervisor.cardActions.act(
+      deviceUpdateCardId("mac-mini"),
+      String(press?.id),
+      "chrome",
+    );
+    expect(ran).toEqual(["mac-mini"]);
+    expect(chosen.effect).toEqual({ kind: "open", target: "devices", item: "mac-mini" });
     await h.supervisor.disposeAll();
   });
 

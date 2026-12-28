@@ -10,7 +10,7 @@ import {
   type ConversationRound,
   newerRound,
 } from "@shared/conversation";
-import { THROUGH_THE_COMMAND, THROUGH_THE_VOICE } from "@shared/through";
+import { THROUGH_THE_VOICE, throughOf } from "@shared/through";
 import { z } from "zod";
 import { parseDeliveryFacts } from "../orchestrator/answerDelivery";
 import { askReceipt, replyOf, shownAsk } from "./askStore";

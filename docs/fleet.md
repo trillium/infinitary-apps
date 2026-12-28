@@ -265,7 +265,17 @@ Decide automatically then puts up a note (`<card id>-chosen`) naming the chosen 
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Adding and configuring projects are shared by Settings and the first mate through `app_change project-setup` and `app_change project-settings` (`src/shared/actions.ts`); the first mate's `project-setup` puts up the setup card above, and only the captain's click there, or their spoken yes on a call, adds; removal is the own-words `project-remove` line (`inf:repos:remove`, guarded by `inf:repos:removal`), and `unregister_repo` is retired.
-  The app-owned fleet root is `userData/fleet` (`paths.fleetDir`), the index of every managed repo: clone/init and a folder copied from another computer create real directories in the projects folder, which is the fleet root unless the person chose another folder in Settings → Projects (the projects folder's line under Add project, `RepoRegistry.setProjectsFolder` over the `projects-folder` settings row, picked with the shell's `inf:app:choose-folder`); a project created or cloned in a chosen folder gets a fleet-root symlink exactly like an adopted one; adopt links an existing folder in place via a fleet-root symlink (captain's call - adopted data never moves), and an adopt naming another computer copies that folder into the projects folder and leaves the original as it is ("A folder on another computer" above), and a folder a removed project left in the fleet root is linked where it is ("Adding a removed project back" above), so `RepoView.path` is always the real working directory.
+  The app-owned fleet root is `userData/fleet` (`paths.fleetDir`),
+  the index of every managed repo:
+  clone/init and a folder copied from another computer create real directories in the projects folder,
+  which is the fleet root unless the person chose another folder in Settings → Projects (the projects folder's line under Add project,
+  `RepoRegistry.setProjectsFolder` over the `projects-folder` settings row,
+  picked with the shell's `inf:app:choose-folder`);
+  a project created or cloned in a chosen folder gets a fleet-root symlink exactly like an adopted one;
+  adopt links an existing folder in place via a fleet-root symlink (captain's call - adopted data never moves),
+  and an adopt naming another computer copies that folder into the projects folder and leaves the original as it is ("A folder on another computer" above),
+  and a folder a removed project left in the fleet root is linked where it is ("Adding a removed project back" above),
+  so `RepoView.path` is always the real working directory.
   Changing the projects folder never moves a project already set up.
   A chosen folder is refused, with the reason beside the row, when it is not there, sits inside the app's own data or inside a managed project, or cannot be written to; one that has gone missing since (a drive not plugged in) refuses the next clone/init rather than being created anew.
   The person changes it in Settings or asks the first mate to change it on their own words through the action catalog's `projects-folder` line.

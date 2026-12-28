@@ -23,11 +23,15 @@ export type Through = z.infer<typeof throughSchema>;
  */
 export const THROUGH_THE_VOICE = "voice" as const;
 
-/** What a choice, a thread line or a timeline entry may be marked with: the command or a call's voice. */
-export const markedThroughSchema = z.enum([THROUGH_THE_COMMAND, THROUGH_THE_VOICE]);
-export type MarkedThrough = z.infer<typeof markedThroughSchema>;
+/** What a choice, a thread line or a timeline entry may be marked with: the command, a connected service or a call's voice. */
+export type MarkedThrough = Through | typeof THROUGH_THE_VOICE;
+
+export const markedThroughSchema = z.union([
+  throughSchema,
+  z.literal(THROUGH_THE_VOICE),
+]) as z.ZodType<MarkedThrough>;
 
 /** A saved mark as it reads back: one the app knows, else none. */
 export function markedThroughOf(value: unknown): MarkedThrough | undefined {
-  return value === THROUGH_THE_COMMAND || value === THROUGH_THE_VOICE ? value : undefined;
+  return value === THROUGH_THE_VOICE ? value : throughOf(value);
 }

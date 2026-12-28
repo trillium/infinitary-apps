@@ -6,6 +6,10 @@ export const VITEST_FILE = /^(src|tests)\/.+\.test\.tsx?$/;
 /** What the compiler reads as a module; any other imported file is data. */
 export const CODE_FILE = /\.[cm]?[jt]sx?$/;
 
+/**
+ * Files only: a failing browser test leaves its screenshots in a git-ignored folder named after
+ * its file (tests/browser/__screenshots__/<name>.test.tsx/), and reading that folder fails with EISDIR.
+ */
 export function unitFiles(root: string): string[] {
   return ["src", "tests"]
     .flatMap((dir) =>

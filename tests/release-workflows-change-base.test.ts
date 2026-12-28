@@ -769,7 +769,7 @@ describe("the change's base (ci.yml)", () => {
     function stacked() {
       const repo = scratch();
       const { git, commit } = repo;
-      for (const script of ["file-sizes.ts", "github-errors.ts"]) {
+      for (const script of ["file-sizes.ts", "github-errors.ts", "upstream-files.ts"]) {
         mkdirSync(join(repo.dir, "work/scripts"), { recursive: true });
         copyFileSync(join(root, "scripts", script), join(repo.dir, "work/scripts", script));
       }

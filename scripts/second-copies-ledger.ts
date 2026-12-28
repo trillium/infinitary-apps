@@ -181,6 +181,7 @@ export const LEDGER: Ledger = {
       stands("link", "placement chooses the computer a task runs on, never one whose Can take work is off, and waits for one out of reach", 11),
     ],
     "src/core/orchestrator/useOnHold.ts": [
+      stands("owns", "a task on a computer that runs work reads the Use when rules of that computer's sign-ins, which the home keeps by account key", 1),
       stands("owns", "a plain account id on a task another computer runs is that computer's own, so its Use on is read where that computer binds it", 1),
     ],
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 6)],
@@ -415,6 +416,7 @@ export const LEDGER: Ledger = {
     "src/core/orchestrator/settleHost.ts": [stands("link", HANDS_IN_ADAPTER, 1)],
     "src/core/orchestrator/starts.ts": [stands("owns", "a task on a computer that runs work has its working copy prepared there by that computer", 9)],
     "src/core/orchestrator/workflowEvidence.ts": [stands("owns", FILES_THERE, 1)],
+    "src/core/routing/homeRouting.ts": [stands("owns", "a rule is saved at the home by the account key of this Mac or of one computer, so the pick names which of them an account is on", 2)],
     "src/core/routing/placementEngine.ts": [stands("one record", NULL_IS_HOME, 2)],
     "src/core/routing/router.ts": [stands("owns", "a placed task routes among the sign-ins of the computer it runs on, which that computer prepares", 8)],
     "src/core/services.ts": [stands("link", HANDS_IN_ADAPTER, 17), stands("one record", NULL_IS_HOME, 1)],
@@ -463,6 +465,10 @@ export const LEDGER: Ledger = {
       shape: "taskHolds in src/core/tasks/taskHolds.ts",
       stores: {},
       reads: {
+        "src/core/connector/cardPress.ts": [stands("hold wording", "fork: reads the card action host, which upstream names gate; not a task hold", 1)],
+        "src/core/projectStages/crewHook.ts": [stands("hold wording", "fork: a project map gate's id; not a task hold", 1)],
+        "src/core/projectStages/service.ts": [stands("hold wording", "fork: a project map gate; not a task hold", 5)],
+        "src/shared/projectStageActions.ts": [stands("hold wording", "fork: a project map gate; not a task hold", 1)],
         "src/core/storage/taskRecords.ts": [stands("hold storage", "encode the saved gate and its update in their columns", 5)],
         "src/core/orchestrator/intake.ts": [
           stands("hold wording", "describe a proposed start wait before the row exists", 3),
@@ -493,6 +499,7 @@ export const LEDGER: Ledger = {
             1,
           ),
         ],
+        "src/core/dispatcher/accountHandlers.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/dispatcher/signInActions.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/firstLaunch.ts": [stands("owns", OWN_WIRING, 1)],
         "src/core/index.ts": [stands("owns", OWN_WIRING, 1)],
@@ -500,7 +507,7 @@ export const LEDGER: Ledger = {
         "src/core/quota/homeCredits.ts": [merges("accounts-readers", 2)],
         "src/core/quota/homeQuota.ts": [merges("accounts-readers", 5)],
         "src/core/quota/readerless.ts": [merges("accounts-readers", 1)],
-        "src/core/routing/accountRouter.ts": [merges("accounts-shape", 3)],
+        "src/core/routing/accountRouter.ts": [merges("accounts-shape", 3), stands("owns", SIGN_IN_THERE, 1)],
         "src/core/routing/homeRouting.ts": [merges("accounts-shape", 2)],
         "src/core/routing/modelNews.ts": [merges("accounts-readers", 1)],
         "src/core/routing/quotaGate.ts": [
@@ -567,7 +574,7 @@ export const LEDGER: Ledger = {
         "src/core/tasks/taskPlacement.ts": [stands("one record", FOLDER_RECORD, 2), stands("link", HAND_OVER, 3)],
         "src/core/tasks/taskService.ts": [stands("one record", FOLDER_RECORD, 1)],
         "src/core/tasks/taskStarts.ts": [stands("one record", FOLDER_RECORD, 7)],
-        "src/core/workspace/projectContributions.ts": [stands("one record", FOLDER_RECORD, 8)],
+        "src/core/workspace/projectContributions.ts": [stands("one record", FOLDER_RECORD, 9)],
       },
     },
     policy: {

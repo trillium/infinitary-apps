@@ -31,7 +31,8 @@ An organization's hooks list above the person's under Set by your organization, 
 - Hooks written in the row's Add a hook form, kept in Settings.
 
 A crewmate cannot add, change or turn on a hook: it writes only in its working copy, which is never a source.
-The first mate reads the list through the `hooks` catalog line and says which hooks are on; its offer opens Settings, General, and it never turns one on.
+The first mate reads the list through the `hooks` catalog line and says which hooks are on; its offer opens Settings, General.
+It turns one on or off, or writes or deletes one, only through the `hooks-change` line on the captain's cited typed words, after reading back the whole command, when it runs and the files it names (`primitives/app-actions.md`, "Your words").
 Plugin hooks never reach a crewmate.
 
 ## Kept copies

@@ -128,15 +128,6 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   expect(pdf.isConnected).toBe(true);
   expect(document.activeElement).toBe(messageBox());
 
-  // Section: having been read, the paste still sends exactly as the clipboard gave it.
-  bridge.answer("inf:converse", { ok: true });
-  await userEvent.click(messageBoxLocator());
-  await userEvent.keyboard("{Enter}");
-  await expect.poll(() => bridge.requests("inf:converse").length).toBe(1);
-  expect(JSON.stringify(bridge.requests("inf:converse")[0])).toContain(
-    JSON.stringify(LOG).slice(1, -1),
-  );
-
   // Section: a card's reply and the Crewmate tab's box open a long paste the same way; while the
   // reply leaves, Remove from message is off.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
@@ -178,5 +169,16 @@ test("a 40-line log's chip opens its whole text in every message box, Esc return
   await stageAtRest();
   await opensAndReturns(inCrew, document.querySelector(`${inCrew} textarea`) as HTMLElement);
   expect(bridge.requests("inf:task:steer")).toEqual([]);
+  // Section: having been read, the paste still sends exactly as the clipboard gave it. It goes last:
+  // a main-box send opens the conversation in front of the stage (send-opens-conversation), which
+  // hides the card the sections above read.
+  bridge.answer("inf:converse", { ok: true });
+  await userEvent.click(messageBoxLocator());
+  await userEvent.keyboard("{Enter}");
+  await expect.poll(() => bridge.requests("inf:converse").length).toBe(1);
+  expect(JSON.stringify(bridge.requests("inf:converse")[0])).toContain(
+    JSON.stringify(LOG).slice(1, -1),
+  );
+
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

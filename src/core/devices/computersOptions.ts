@@ -124,9 +124,10 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
    * Where this computer's version is published for a Mac, or a Windows PC
    * whose work keeps its own copy, to download itself (docs/devices.md,
    * "Downloading over the connection"), with its SHA-256, looked up without
-   * downloading it here; null for a development or unpublished version, or a
-   * Mac's lookup that did not answer. A Windows PC's lookup that could not
-   * reach the release downloads rejects ("Updating a Windows PC").
+   * downloading it here; null for a development or unpublished version, a
+   * build stamped to take no updates, or a Mac's lookup that did not answer.
+   * A Windows PC's lookup that could not reach the release downloads rejects
+   * ("Updating a Windows PC").
    */
   download?: (device: DeviceView) => Promise<UpdateDownload | null>;
   /**

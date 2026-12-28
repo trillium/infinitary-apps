@@ -57,7 +57,12 @@ An answer given while the first mate handles a crewmate's report saves that repo
    - The operate tools that still file through `filingOperations` in `firstmateTools.ts` are `schedule_prompt`, `record_knowledge` (`docs/knowledge.md`), `flag_missed_escalation`, `flag_duplicate`, `personalize` and `install_plugin` (`setup_repo` and `unregister_repo` are retired); each files an `operation` task `done/settled` with the tool result as outcome, in the repo's project or Scratch.
 3. At turn end (`AskCapture.endTurn`) every open ask the backend read closes, apart from one whose words wait on the lane for a retry.
    One nothing attached goes to the hinted task, else becomes a standalone `question` task in Scratch titled by the ask's first sentence with the turn's closing text as outcome; either way `attached_via = host:fallback`.
-   A task the app erases (a spawn that failed before its crewmate ran, a withdrawn operation) leaves no message naming it: each message whose first task it was takes the earliest task it still attaches to, or none, so a later tool or this step files it as one nothing attached (`AskStore.releaseTask`), and the record's export still imports.
+   A task the app erases (a spawn that failed before its crewmate ran,
+   a withdrawn operation) leaves no message naming it:
+   each message whose first task it was takes the earliest task it still attaches to,
+   or none,
+   so a later tool or this step files it as one nothing attached (`AskStore.releaseTask`),
+   and the record's export still imports.
    A failed turn, whether its model resolves with a failure or throws, puts the captain's live words and read steers back on the lane with their original ask ids; a cut-off that pauses the seat keeps them due for when it serves again.
    Those messages stay open, and the turn that serves their words again attaches and closes them.
    A message refused before any turn (standing directions unreadable, no session) also waits on that lane with its original ask id.
@@ -317,7 +322,12 @@ The answer names how far the message had got, and the first mate's agent runs ea
 - **Not read yet** (`withdrawn`): its words leave the lane (`InboxStore.withdraw`, `docs/inbox.md`) and the message closes on the capture floor; no wake follows.
   Its reply line becomes the typed `withdrawn` line, sent with its `askId`, since no turn will write one.
 - **Being read** (`stopping`): the running turn is told at once, and from then on every work-changing tool credited to the message is refused, beside the answer-only gate in `firstmateTools.ts`: a call whose `ask_id` names it, alone or in a list, or a call naming no message and no `origin` in a turn that read it.
-  A call naming only other messages, alone or in a list, `ask_id` "", or a filing's `origin` with no message goes through, and the message's delivery record leaves it out too (both read `AskCapture.credited`), so the undo below never lists it.
+  A call naming only other messages,
+  alone or in a list,
+  `ask_id` "",
+  or a filing's `origin` with no message goes through,
+  and the message's delivery record leaves it out too (both read `AskCapture.credited`),
+  so the undo below never lists it.
   The steer into the turn is best effort; the refusal holds without it.
 - **Already acted on** (`undoing`): once no turn holds the message, one wake of origin captain, `taken-back`, asks the first mate to undo what the message caused, listed from its delivery record by tool, and each task by the id its tools take and its key, and to close with one line saying what it undid and what it cannot undo.
   Its once-name, `taken-back:<askId>`, keeps it to one wake per message, across a restart too.

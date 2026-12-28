@@ -93,7 +93,16 @@ The `homes` part (`HomesJourney`) joins the test home and a second real home (`t
 ### Joining by its address
 
 **Join by its address** on the first screen signs in to a computer over SSH, as the iPhone's does (`docs/ios.md`), for a computer the phone cannot scan or reach by its announcement.
-The sheet takes an account and computer, such as `you@desktop`, and an optional port, 22 unless said; under them it lists the computers on this network announcing `_ssh._tcp` (Android's network service discovery, at most 32), each filling the whole address once the account is typed, and only on the person's yes it tries each other address of the phone's own private IPv4 network on its Wi-Fi or Ethernet, never cellular or a VPN (at most the 254 around it) on port 22 for an `SSH-` banner, 24 at a time.
+The sheet takes an account and computer,
+such as `you@desktop`,
+and an optional port,
+22 unless said;
+under them it lists the computers on this network announcing `_ssh._tcp` (Android's network service discovery,
+at most 32),
+each filling the whole address once the account is typed,
+and only on the person's yes it tries each other address of the phone's own private IPv4 network on its Wi-Fi or Ethernet,
+never cellular or a VPN (at most the 254 around it) on port 22 for an `SSH-` banner,
+24 at a time.
 The phone signs in through JSch (`com.github.mwiede:jsch`), a pure Java SSH client, with Bouncy Castle for its X25519 and Ed25519, which Android's Java does not name.
 Its own SSH key is a second P-256 key in Android Keystore (`PhoneSshKeys`), in StrongBox where the phone has it, that signs there and never leaves it; JSch asks it for each signature, and its public line, `ecdsa-sha2-nistp256 … infinitary-phone`, is what the computer's `authorized_keys` holds.
 A computer's key is trusted on first use: the first sign-in stops before anything is sent and shows its `SHA256:` fingerprint, and only the person's Trust keeps it, by address and port, in `TrustedHomes.json` in the no-backup folder; a kept key is never replaced, and any other key there stops the sign-in.
@@ -129,7 +138,13 @@ Coming back from the sign-in page without signing in, while no computer is kept,
 The phone tells the computer it shows whether it is on Tailscale (`PhoneTailscaleReporter`; `docs/devices.md`, "Who is on Tailscale"): whether Tailscale in this app runs, and whether the phone holds an address in `100.64.0.0/10` on a VPN tunnel interface (`tun*`), which only the Tailscale app gives it.
 It sends `inf:devices:phone-tailscale`, a read, so a view-only phone sends it too, at each welcome of a computer whose welcome lists `phone-tailscale`, then again whenever its reading changes, looking every 15 seconds, and nothing while the device is still starting.
 `PhoneTailscaleTest` and `TailscalePairingTest` in the kit hold the status mapping, the address rule, the dial round's lead, the report, and the never-twice join rule: every combination of the direct join's outcome, whether its preflight answered, whether Tailscale is on and running, the link's addresses and the Tailscale pairing's outcome, and, through the real transports, a link whose direct pairing reached the computer and then broke; the `tailscale` part (`TailscaleJourney`) joins the test home through a stand-in device (`PhoneTailscaleStandIn`) whose SOCKS5 port is real, and checks the offer, Live over Tailscale, the device list, the section's states and a direct route winning over Tailscale.
-On that direct link the journey holds the device's turn (`tailscaleTurn` of `PhoneHome`) until the direct answer arrives, since an emulator can bring one up to 1.8 s after the round began, past the lead; a device dialed without its turn, or still dialed once the direct answer won, fails the journey's count, and `PhoneTailscaleTest` holds the lead's length.
+On that direct link the journey holds the device's turn (`tailscaleTurn` of `PhoneHome`) until the direct answer arrives,
+since an emulator can bring one up to 1.8 s after the round began,
+past the lead;
+a device dialed without its turn,
+or still dialed once the direct answer won,
+fails the journey's count,
+and `PhoneTailscaleTest` holds the lead's length.
 
 ### The sample
 
@@ -242,7 +257,10 @@ Queued notes wait above the field on either side in the card's draft, under a co
 The field sends them with its reply, and the sent line in the thread on the card's back names each note, whose press turns the card to its face, lights its part in the body and brings it to the middle of the card, or says the card no longer has it.
 The phone lists `card-annotations` in its hello, so a sent line's notes come as notes, not folded into its words.
 The shown card reads its thread once the computer is in reach, again each time it comes back.
-A push that replaced the thread while a read was out wins over that read's answer, as on the iPhone, so a late answer takes no new line away (`PhoneSession.readThread`; `PhoneSessionTest` holds it over every order of one read and three lines).
+A push that replaced the thread while a read was out wins over that read's answer,
+as on the iPhone,
+so a late answer takes no new line away (`PhoneSession.readThread`;
+`PhoneSessionTest` holds it over every order of one read and three lines).
 A card is read once its body drew while it was shown at rest with the app in front, or once it rests on a phone whose WebView cannot draw a body; a card a press or a swipe passes before it draws was never read.
 A body kept while another tab showed hands back what it drew as its page takes it, so it counts as drawn again at once.
 A read card's sighting goes once the computer is in reach and counts at once, so the card leaves the new count before the computer's mark comes back; one the computer did not take leaves the card new with no notice and goes again the next time the computer comes back in reach (`PhoneSession.markSeen`), as on the iPhone (`docs/ios.md`, "Changes show at the tap").
@@ -258,6 +276,9 @@ Above its choices it shows what went with its closing choice from the card's fie
 It has no reply field and is not marked seen; its minus is Hide, which gives the row back on the card it covered, and it also goes once another card is shown or the stack holds it again.
 A window made again, as for a new appearance or language, keeps it, or keeps it hidden.
 A message sent while it stands names it as `pastCardId`.
+A connected program's connect card and its press card draw their buttons here as any host card does (Allow, Allow this kind, Allow everything, Not now): the phone reads a host effect's operation as text and sends it to the computer, so no phone build needs an update, and the phone lists no connected services (`docs/connector.md`, "Asking when a press is refused").
+Replies keep their drafts per card, threads show under the card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
+The shown card reads its thread and is marked seen once the computer is in reach, again each time it comes back.
 A card's pictures, project fonts, recordings, sound clips and proof logs come through the pinned connection by their minted names alone, as the iPhone's `CardAssets` reads them (`PhoneCardAssets`); any other address a body asks for loads nothing.
 A press in a body that sends its frame to a web address goes nowhere and the body stays, as on the iPhone: Android's WebView never asks the app about a frame's navigation to a web address, so the page's policy lets it reach the app's answer to each request, which gives it no content, and Chromium shows no page for that (`PhoneCardPage`).
 A frame sent to an address of another kind, such as a `data:` address, still leaves the body: the page's policy refuses it, Chromium's error page takes the body's place, and the watchdog (`PhoneCardWatchdog`) then stops the body, which no longer answers, and offers Retry.
@@ -265,7 +286,12 @@ Safe Browsing is off for a body's page, since it loads nothing from the web, and
 A read waits until the computer is in reach and asks again after a reconnect, so a card drawn before its pictures could be read still shows them.
 A recording or clip arrives in 1 MB pieces up to 16 MB, any other file up to 8 MB, and a body keeps up to 32 MB of what it read, in memory only.
 A body's `inf.data(src)` reaches native code only for a data file the body names; native code checks the minted name again and reads the computer's copy as text, up to 8 MB, each time it is asked (`inf:cards:data`, `docs/card-authoring.md`, "Data by reference").
-A card's own script reads live what its author declared, the crewmate or the first mate, as on the iPhone (`docs/ui-plugins.md`, "A card's reads"): native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended, and never to a cover (the kit's `PhoneCardReads`).
+A card's own script reads live what its author declared,
+the crewmate or the first mate,
+as on the iPhone (`docs/ui-plugins.md`,
+"A card's reads"):
+native code grants the card's `reads` and `sql` to its body only while the card is neither past nor ended,
+and never to a cover (the kit's `PhoneCardReads`).
 The page's `ask` goes to the computer only on a read's channel (`PhonePanelRequest.cardReads`) through `PhoneSession.panelAsk`, and while the body grants any read it hears the session's pushes and reloads (`PhoneSession.hearReads`), so it redraws as the record changes.
 A card its author ended keeps its offer, so its body stays, shown or beside the shown card: each read it no longer grants ends with `read_not_declared` and the body keeps what it drew; a past card's body is granted nothing.
 A tap on a picture or a diagram opens it full screen in a web view with no script and no message listener: fitted, a pinch up to eight times fitted, a double-tap to its own size centred where tapped and back, and Done, a swipe down while fitted, Back or Escape to close; a diagram carries the bundled faces it names inside it.
@@ -393,7 +419,21 @@ A card's tile opens it on Home as the iPhone's does (`docs/ios.md`, "Talk and ta
 The sheet steps away while the card shows, and once Home showed it and shows it no more, as when it is hidden, put aside, answered or swiped past, the Conversation comes back on the view it was left on; leaving Home for another tab lets it go, and a press on the rounds opens it afresh on Everything.
 While it is open it reads its newest page again each time the session reads a newest page for the message area unlike the one it held (`PhoneSession.conversationRevision`, the iPhone's `conversationRevision`), so a card answered meanwhile shows there.
 A computer from before the Conversation answers no read, so the last turn stands in and the sheet says so.
-The pictures and files the captain sent show under their words in the Conversation, a card's thread and a steer (`SentRows`, `docs/composer.md`, "Pictures you sent" and "Files you sent"): each picture is read small with `inf:pictures:sent` once its row draws, and again each time contact comes back In reach (`PhoneSession.follow`) for a picture whose read failed; a read a reconnect cuts off is asked again on the next reach, as a card's own files are, even when the reach line never left In reach; a press opens the picture viewer titled Pictures you sent, which reads each picture in full only while it is open and pages the pictures read when it opened, so one read later joins the next time it opens; a copy that is gone draws a dashed tile that says so once the viewer closes, and a paste is a row named Pasted text with its size, never its words.
+The pictures and files the captain sent show under their words in the Conversation,
+a card's thread and a steer (`SentRows`,
+`docs/composer.md`,
+"Pictures you sent" and "Files you sent"):
+each picture is read small with `inf:pictures:sent` once its row draws,
+and again each time contact comes back In reach (`PhoneSession.follow`) for a picture whose read failed;
+a read a reconnect cuts off is asked again on the next reach,
+as a card's own files are,
+even when the reach line never left In reach;
+a press opens the picture viewer titled Pictures you sent,
+which reads each picture in full only while it is open and pages the pictures read when it opened,
+so one read later joins the next time it opens;
+a copy that is gone draws a dashed tile that says so once the viewer closes,
+and a paste is a row named Pasted text with its size,
+never its words.
 
 ### Reporting a model's words
 
@@ -411,10 +451,33 @@ The sample shows Report too, and its Send sends nothing and says so.
 The phone shares a card as the Mac's Share panel does (`docs/card-links.md`, "Sharing from the app"), and every step is one request to the computer, which seals and sends the copy; the phone never holds the share service's keys.
 The card menu (`CardShareControls`, `card-menu`) sits on the bar of every card, open or past, before its size and Report, while the computer's welcome lists `card-links` and its sharing is not turned off.
 Opening it asks the computer how the card stands (`PhoneSession.cardShareState`): while it reads it says so, then it offers Share… (`card-share`) and, while the card has a link, Copy link (`card-copy-link`), or one line saying the card cannot be shared or sharing is closed.
-The Share sheet (`ShareSheet`, `share-sheet`) draws the finished page in a card host page of its own (`SharePreview`, `share-preview`), with the words to hide, the private details found, pictures to leave out, the name, what never leaves, the link's days, with the lengths past the allowance held off and naming the day they open, and the allowance, in the panel's order.
-The page stands at half the screen's height until it reports the height it drew, then takes that height, at most half the screen, and moves what lies below it; only once its current preview revision answers does the sheet carry `frame-drawn`, which `CardsShareJourney` waits for before it taps Hide words.
-A Share sheet open when night mode changes stays open in the activity made again and reads the card from the start, so `CardsShareJourney` waits until one window alone holds the sheet, a window that came after the change, with `frame-drawn` and standing still, since the old activity's sheet can stay among the windows for a moment after the new activity is resumed.
-The sheet made again gets its keyboard slowly, so `CardsShareJourney` types into Hide words only once the field's keyboard is up and no look at it is still to come (`keyboardLooksToCome`): an Enter pressed while that keyboard comes back can be lost, and a keyboard that came only after the word was hidden has stayed up once the focus left the field.
+The Share sheet (`ShareSheet`,
+`share-sheet`) draws the finished page in a card host page of its own (`SharePreview`,
+`share-preview`),
+with the words to hide,
+the private details found,
+pictures to leave out,
+the name,
+what never leaves,
+the link's days,
+with the lengths past the allowance held off and naming the day they open,
+and the allowance,
+in the panel's order.
+The page stands at half the screen's height until it reports the height it drew,
+then takes that height,
+at most half the screen,
+and moves what lies below it;
+only once its current preview revision answers does the sheet carry `frame-drawn`,
+which `CardsShareJourney` waits for before it taps Hide words.
+A Share sheet open when night mode changes stays open in the activity made again and reads the card from the start,
+so `CardsShareJourney` waits until one window alone holds the sheet,
+a window that came after the change,
+with `frame-drawn` and standing still,
+since the old activity's sheet can stay among the windows for a moment after the new activity is resumed.
+The sheet made again gets its keyboard slowly,
+so `CardsShareJourney` types into Hide words only once the field's keyboard is up and no look at it is still to come (`keyboardLooksToCome`):
+an Enter pressed while that keyboard comes back can be lost,
+and a keyboard that came only after the word was hidden has stayed up once the focus left the field.
 Every choice but the name builds the page again at once; the name builds it once its field is left.
 Words selected in the page reach the sheet as the page reports them (`preview-selection`), and Hide selected words hides them.
 Create link opens Android's own share sheet with the link, where the Mac leaves the author to copy it; End link, Update link and Copy link then stand in its place.
@@ -544,7 +607,12 @@ The app carries `firebase-messaging` alone, with no Analytics: its public Fireba
 The config's API key is restricted to the app's package with the committed debug keystore's certificate (`android/app/debug.keystore`) and each certificate Play App Signing lists ("The one-time Play setup", step 7), and to the Firebase Installations and FCM registration APIs; a build signed under any other certificate gets no FCM token.
 
 - **The ask.**
-  The first welcome from a computer that takes alerts shows three sentences: that computer sends this phone a notification for each new card and reply, they are end-to-end encrypted so only this phone can read them, and Infinitary Labs and Google can tell one arrived but never what it says; Turn on then asks Android's own question on Android 13 and later, once.
+  The first welcome from a computer that takes alerts shows three sentences:
+  that computer sends this phone a notification for each new card and reply,
+  they are end-to-end encrypted so only this phone can read them,
+  and Infinitary Labs and Google can tell one arrived but never what it says;
+  Turn on then asks Android's own question on Android 13 and later,
+  once.
   It calls the phone this phone, never its Settings name, which a translation cannot fit into its grammar (`CardAlertAskTest`).
   Not now stays until Settings' Turn on.
 - **The registration.**
@@ -889,7 +957,14 @@ An upload runs six jobs in order, each only after the one before passed:
    The build's source commit is tagged `android-v<version>`, apart from the desktop's `v<version>` and the iPhone's `phone-v<version>`, as "The phone's tag" in `docs/ios.md` says; it is the only job whose token may write.
 
 Play App Signing holds the key the installed app is signed with, so the upload key only proves that an upload came from this project, and Google can replace a lost one.
-The upload key and the service account's key are kept in Infinitary's Secrets and copied to the `android-release` environment, which only `main` may use; only the bundle, upload, internal track and move jobs and the desktop release's Play job, which lists the production track's releases for a stable, name it, and the bundle and upload jobs read `main`'s Gradle cache without writing one.
+The upload key and the service account's key are kept in Infinitary's Secrets and copied to the `android-release` environment,
+which only `main` may use;
+only the bundle,
+upload,
+internal track and move jobs and the desktop release's Play job,
+which lists the production track's releases for a stable,
+name it,
+and the bundle and upload jobs read `main`'s Gradle cache without writing one.
 
 A move sends a build the internal track already holds to the closed test (Play's `alpha` track) or to production: dispatch with `move` and `build`, the upload run's number.
 Each move asks the captain first, as TestFlight's external groups and the App Store do.
@@ -921,7 +996,12 @@ The crew does the setup after merge; the captain gives only the sign-ins and the
 `packaging/play-store/README.md` says where each part comes from.
 `android-play-pictures.yml` builds the app once and takes 15 pictures of its built-in sample in each of the 12 languages: eight phone, three foldable and four 10-inch tablet.
 The picture jobs use free hosted Ubuntu and Google's Play emulator profiles; they need no joined computer, Play sign-in or release signing key.
-Each job runs `scripts/android-play-capture.ts`, which reads through the hosted emulator's adb drops as the journeys do (`scripts/android-adb-link.ts`): it finishes the boot wait the Android CLI gives up at a closed link, runs each language's capture on the emulator detached from the link, and reads that language's pictures as one tar stream whose SHA-256 must match the one the emulator takes, reading it again only after a drop the watch saw.
+Each job runs `scripts/android-play-capture.ts`,
+which reads through the hosted emulator's adb drops as the journeys do (`scripts/android-adb-link.ts`):
+it finishes the boot wait the Android CLI gives up at a closed link,
+runs each language's capture on the emulator detached from the link,
+and reads that language's pictures as one tar stream whose SHA-256 must match the one the emulator takes,
+reading it again only after a drop the watch saw.
 The release does not commit the pictures: the workflow keeps the complete listing as `play-store-listing`, with review captions from the catalog beside the PNGs.
 An Android workflow request with `parts: play-listing` previews those same assets without touching Play.
 The crew checks each PNG before requesting the move.

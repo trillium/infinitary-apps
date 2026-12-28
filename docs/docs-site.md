@@ -135,6 +135,7 @@ and a catalog language whose words file is missing,
 lacks a word the site reads in it (the sidebar's for every language,
 and the share image and Keyboard words for each shipped one),
 has a blank one or one the site does not use.
+It never judges the prose; it refuses a shipped language that lacks a page English has and the fork's English-only list does not name, folders included, or holds one English lacks, an English-only entry that names no English page or no heading of its page, a translated page whose `source` does not name the English page's current fingerprint of every part, a listed section the page leaves out aside, naming each part that moved, a translated page whose links (its language's segment aside), pictures and videos (a video's file and poster), code, keys, frontmatter, line for line with nested values included (title and description aside) or headings' levels and ids differ from the English page's, a translated page's link to an English page, however it is written (a link to a file the site serves, such as a sample, keeps its one address), and a catalog language whose words file is missing, lacks a word the site reads in it (the sidebar's for every language, and the share image and Keyboard words for each shipped one), has a blank one or one the site does not use.
 `tests/docs-site-languages.test.ts` holds it to the site's own pages.
 
 ### Adding a language

@@ -422,8 +422,15 @@ function closeHeld(s: ShellState, match: (held: OpenRecord) => boolean): Partial
   const records = s.records.filter((record) => !closing.includes(record));
   const shown = stackOf({ ...s, records });
   // A tab a card opened returns to that card while it is up.
+  // A past card opened from another past card's thread names it by its card id, while its stack entry is the
+  // held `past:` id.
+  const from = "from" in first ? first.from?.cardId : undefined;
   const opener =
-    "from" in first && first.from ? shown.findIndex((card) => card.id === first.from?.cardId) : -1;
+    from === undefined
+      ? -1
+      : shown.findIndex(
+          (card) => card.id === from || card.id === heldEntryId({ pastCardId: from }),
+        );
   const cardIndex =
     entry !== undefined && closingIds.has(entry.id)
       ? opener >= 0
@@ -1079,6 +1086,15 @@ export function stackSlice(set: ShellSet, get: ShellGet): StackSlice {
           // The new card shows in front, so the conversation it stood behind closes.
           ...(leaving
             ? { conversation: null, listOpen: true, viewMove: moveTo(s, "stack", "slide") }
+            : {}),
+          // In front of the resting list it opens as a pressed row does (`openListRow`).
+          ...(resting
+            ? {
+                listOpen: true,
+                cardFocusRequest: s.cardFocusRequest + 1,
+                cardFocusTarget: entry.id,
+                cardFocusPresses: pressesSoFar(),
+              }
             : {}),
         };
       }),

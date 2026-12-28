@@ -98,6 +98,7 @@ const TAKES_ALL: OpenTakes = {
   takesKeeps: () => true,
   takesIntegrations: () => true,
   takesFiles: () => true,
+  takesClientCopy: () => true,
   takesSecrets: () => true,
   takesSecretUses: () => true,
   takesSecretAsks: () => true,

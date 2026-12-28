@@ -160,7 +160,13 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
 - **Waiting on the author.**
   After each required check writes its status, it labels an outside pull request `waiting on author` while either required check fails; once both pass on the author's own event (a push, an edit, a reopening or an acceptance), the label comes off and `needs triage` goes on (`scripts/intake-labels.mjs`).
   A maintainer's event never takes the label off here, so a reply asking for changes holds although both checks pass.
-  A failed run of `ci`, `contributors` or `docs-site` also adds the label through the failed-check note, unless every failed check also fails on `main`, and a passing rerun of that version, or the crew's update of it whose every check passes, takes the note's label off again, even after such a reply ("The failed-check note").
+  A failed run of `ci`,
+  `contributors` or `docs-site` also adds the label through the failed-check note,
+  unless every failed check also fails on `main`,
+  and a passing rerun of that version,
+  or the crew's update of it whose every check passes,
+  takes the note's label off again,
+  even after such a reply ("The failed-check note").
 - **The triage mark.**
   `triage-mark.yml` reads each new comment (`scripts/triage-mark.mjs`).
   A comment from an account that can write to the project, judged by GitHub's collaborator permission API and never by the comment's author relation, may end with `<!-- infinitary-triage v1 disposition=NAME -->`.
@@ -191,7 +197,13 @@ GitHub sorts each new outside issue and pull request with no model, and a mainta
   and posts nothing while `GITHUB_SENDS` in `scripts/intake/sending.mjs` is false (`docs/outside-intake.md`,
   "On GitHub").
   It starts on a new issue, a new comment, every 30 minutes and by hand, never on a pull request event, and checks out only the default branch.
-  A list with no model reads metadata; a reader, a drafter and a checker run Claude Code with no shell, web or write tool, signed in by a dedicated Claude plan's token, which is a secret of the `intake-agents` environment that admits only `main`; a gate with no model stores each decision as a run artifact.
+  A list with no model reads metadata;
+  a reader,
+  a drafter and a checker run Claude Code with no shell,
+  web or write tool,
+  signed in by a dedicated Claude plan's token,
+  which is a secret of the `intake-agents` environment that admits only `main`;
+  a gate with no model stores each decision as a run artifact.
   Before a run starts a batch, its list checks with no token that Claude Code starts, and a batch whose read failed is neither drafted nor checked, and is read once more by a later run that day.
   While `GITHUB_SENDS` is true,
   a job with no model on `main` posts each first reply the gate passed,
@@ -361,7 +373,13 @@ and `registry-upkeep.yml` started by hand does at once.
 
 ## Release environments
 
-At the destination, configure branch rules allowing only `main` on `desktop-release`, `mac-installer-signing`, `ios-release`, `docs-site`, `release-announcement` and `intake-agents`, and on `windows-signing` if Windows signing is enabled.
+At the destination,
+configure branch rules allowing only `main` on `desktop-release`,
+`mac-installer-signing`,
+`ios-release`,
+`docs-site`,
+`release-announcement` and `intake-agents`,
+and on `windows-signing` if Windows signing is enabled.
 Do not add a tag rule or a bypass for ordinary branch checks.
 Place credentials in the environment of their consumers, not in repository- or organization-wide secret stores accessible from the destination:
 

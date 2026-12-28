@@ -893,9 +893,6 @@ describe("background job results (R2)", () => {
     await tick();
     crewmate.finishPrompt();
     await tick();
-    // The job running at that end earns its one check-back ask (INF-1244).
-    crewmate.finishPrompt();
-    await tick();
     const record = tasks.get(taskId);
     if (!record) throw new Error("missing task");
     expect(record.activity).toBe("idle");

@@ -61,6 +61,13 @@ describe("appToolCommandsOn", () => {
           seat === "crewmate" || runtime !== "antigravity",
         );
       }
+    for (const seat of ["crewmate", "firstmate"] as const) {
+      const at = `${seat} opencode`;
+      expect(appToolCommandsOn(seat, "opencode", { version: ALPHA, env: NO_ENV }), at).toBe(true);
+      expect(appToolCommandsOn(seat, "opencode", { version: RELEASE, env: NO_ENV }), at).toBe(
+        false,
+      );
+    }
   });
 
   it("turns on the runtimes the environment setting names, whatever the build", () => {
@@ -68,6 +75,7 @@ describe("appToolCommandsOn", () => {
       claude: { alpha: false, release: false },
       pi: { alpha: false, release: false },
       antigravity: { alpha: false, release: false },
+      opencode: { alpha: false, release: false },
     };
     const build = {
       version: RELEASE,

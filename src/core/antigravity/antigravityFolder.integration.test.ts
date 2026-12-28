@@ -18,7 +18,6 @@ import { codingSpec } from "../../../tests/helpers/codingSession";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import type { FirstmateAgentOptions } from "../orchestrator/firstmateAgent";
 import { FirstmateSeat } from "../orchestrator/firstmateSeat";
-import { seatSessionSpec } from "../orchestrator/seat";
 import { appPathsFor } from "../paths";
 import { AntigravityAuthBackend } from "./antigravityAuth";
 import {

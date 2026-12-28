@@ -2,6 +2,7 @@ import type { CardShareState } from "@shared/cardLinks";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useCommandKeys } from "../../app/keyHints";
+import { copyText } from "../../clipboard";
 import { CardMenu } from "../../design/cards/CardMenu";
 import type { RowMenuItem } from "../../design/core/RowMenu";
 import { useSharePanel } from "./sharePanelStore";
@@ -67,7 +68,7 @@ export function CardShareMenu({ cardId, before }: { cardId: string; before: RowM
                       label: m.cardShareCopyLink(),
                       onSelect: () => {
                         const url = state.link?.url;
-                        if (url) void navigator.clipboard.writeText(url).catch(() => {});
+                        if (url) void copyText(url).catch(() => {});
                       },
                     },
                   ]

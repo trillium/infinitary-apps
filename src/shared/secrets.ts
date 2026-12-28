@@ -2,6 +2,7 @@ import { z } from "zod";
 import { HERE } from "./deviceNames.ts";
 import { formatList, formatNumber } from "./i18n/format.ts";
 import * as m from "./i18n/messages.generated.ts";
+import { unreadableAskWords } from "./secretAskUnreadable.ts";
 import { canReplaceSeal, sealStateSchema } from "./secretSeal.ts";
 import { secretUseFailureSchema } from "./secretUseFailure.ts";
 
@@ -1765,6 +1766,7 @@ export const SECRET_ASK_CARD_WORDS = {
           how: m.secretsAskNoStoreHow(),
           button: m.secretsAskCheckAgain(),
         },
+  unreadable: unreadableAskWords,
   /**
    * The card's notice in place of Unlock or Set up keyring where the first
    * mate's computer has no screen for the store's prompt.

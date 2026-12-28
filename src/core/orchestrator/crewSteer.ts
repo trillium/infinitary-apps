@@ -1741,7 +1741,7 @@ export class CrewSteer {
    * the task stays steerable. With no turn running it refuses in words.
    */
   async interruptFromCrewmateTab(
-    taskId: string,
+    ref: string,
     also: Pick<InterruptSource, "switching"> = {},
   ): Promise<CrewSendResult> {
     const task = this.core.tasks.get(taskId);

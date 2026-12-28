@@ -290,8 +290,8 @@ function stream(
   };
 }
 
-async function until(check: () => boolean, what: string): Promise<void> {
-  const deadline = Date.now() + 8_000;
+async function until(check: () => boolean, what: string, waitMs = 8_000): Promise<void> {
+  const deadline = Date.now() + waitMs;
   while (!check()) {
     if (Date.now() > deadline) throw new Error(`timed out waiting for ${what}`);
     await new Promise((resolve) => setTimeout(resolve, 10));
@@ -890,7 +890,8 @@ describe("a full copy's files in packs", () => {
     const { s, state } = stream(at, [one]);
     s.start();
     s.name("one", true);
-    await until(() => state("one")?.state === "in-sync", "in sync");
+    // A first copy this size took over 8 s on a busy CI runner; 18 s still ends inside the test's 20 s.
+    await until(() => state("one")?.state === "in-sync", "in sync", 18_000);
     expect(recordDigest(copyOf(one))).toEqual(recordDigest(at.userData));
 
     const packs = ordersOf(one, STANDBY_PACK_ORDER);
@@ -1071,7 +1072,7 @@ describe("a full copy of a database larger than one read holds", () => {
     const { s, state } = stream(at, [one]);
     s.start();
     s.name("one", true);
-    await until(() => asFullCopy !== null && state("one")?.state === "in-sync", "in sync");
+    await until(() => asFullCopy !== null && state("one")?.state === "in-sync", "in sync", 18_000);
     expect(saved).toBeGreaterThan(1);
     expect(asFullCopy).toEqual({ integrity: "ok", notes: 4_000, meanwhile: 0 });
     expect(one.asks.filter((ask) => ask === STANDBY_FULL_ORDER)).toHaveLength(1);

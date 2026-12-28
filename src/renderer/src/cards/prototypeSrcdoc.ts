@@ -332,7 +332,7 @@ let cardStyle: string | undefined;
 
 /** The design system's stylesheet and the card's measure; a body's own `<style>` rides its markup. */
 export function cardStylesheet(): string {
-  cardStyle ??= `${frameStylesheet()}\n${CARD_MEASURE_STYLE}\n${CARD_TABLE_STYLE}\n${CARD_CHANGES_STYLE}\n${CARD_INSET_STYLE}\n${AFTER_MERGE_STYLE}\n${REVISION_HIGHLIGHT_STYLE}\n${CARD_MAXIMIZED_STYLE}`;
+  cardStyle ??= `${frameStylesheet()}\n${CARD_MEASURE_STYLE}\n${CARD_TABLE_STYLE}\n${CARD_CHANGES_STYLE}\n${CARD_INSET_STYLE}\n${AFTER_MERGE_STYLE}\n${REVISION_HIGHLIGHT_STYLE}\n${CARD_MAXIMIZED_STYLE}\n${CARD_CANVAS_STYLE}`;
   return cardStyle;
 }
 

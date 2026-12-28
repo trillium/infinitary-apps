@@ -24,18 +24,20 @@ import type { AppToolWordsMode } from "./appToolWords";
  * a release setting: an alpha build is one whose version `isAlphaVersion`
  * reads as an alpha, the test the freeze recorder uses, and every other build
  * reads the release setting. Every alpha setting is on (INF-9584 part 9,
- * `switch-on`). Release builds serve commands to every crewmate: on the
- * second alpha day Claude crewmates passed every bar the evaluation rules set
- * against the tools week (INF-14533, `claude-release`); Antigravity crewmates
- * passed 18 of 18 runs on commands, as on tools, at 31% fewer input tokens a
- * request, and on tools a project with many skills overflows Antigravity's
- * tool budget (INF-15568); Pi crewmates passed four of the six bars on a day
- * of alpha work and missed refused reports and cards and input per build
- * call, neither from the commands themselves, and the captain chose release
- * (INF-15109, `release`). Release builds serve commands to a Claude first
- * mate: it passed the first mate evaluation, which runs the same cases on
- * tools and on commands, and the captain chose to switch it although 3.0% of
- * its command lines on a day of alpha work were refused and retried
+ * `switch-on`). Release builds serve commands to Claude, Antigravity and Pi
+ * crewmates: on the second alpha day Claude crewmates passed every bar the
+ * evaluation rules set against the tools week (INF-14533, `claude-release`);
+ * Antigravity crewmates passed 18 of 18 runs on commands, as on tools, at
+ * 31% fewer input tokens a request, and on tools a project with many skills
+ * overflows Antigravity's tool budget (INF-15568); Pi crewmates passed four
+ * of the six bars on a day of alpha work and missed refused reports and
+ * cards and input per build call, neither from the commands themselves, and
+ * the captain chose release (INF-15109, `release`). OpenCode crewmates keep
+ * tools in release builds, since no evaluation has measured them on commands.
+ * Release builds serve commands to a Claude first mate: it passed the first
+ * mate evaluation, which runs the same cases on tools and on commands, and the
+ * captain chose to switch it although 3.0% of its command lines on a day of
+ * alpha work were refused and retried
  * (INF-15553, `switch-now`). They serve commands to a Pi first mate too: that
  * choice held it back until a rerun passed, and it passed 235 of 300 runs on
  * commands against 224 on tools (INF-16711). Antigravity seats no first mate
@@ -57,11 +59,13 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
     claude: { alpha: true, release: true },
     pi: { alpha: true, release: true },
     antigravity: { alpha: true, release: true },
+    opencode: { alpha: true, release: false },
   },
   firstmate: {
     claude: { alpha: true, release: true },
     pi: { alpha: true, release: true },
     antigravity: { alpha: true, release: false },
+    opencode: { alpha: true, release: false },
   },
 };
 

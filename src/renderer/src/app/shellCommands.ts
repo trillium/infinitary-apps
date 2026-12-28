@@ -411,13 +411,17 @@ function searchField(): HTMLElement | null {
 /**
  * Opens command search: on every row, or on open cards or Settings' rows
  * alone (`only`), its field starting with `words`, such as those typed into
- * Settings' own search field.
+ * Settings' own search field; `picks` lists the tasks or the panels to go to.
  */
-export function openCommandSearch(only: CommandSearchOnly = null, words = ""): void {
+export function openCommandSearch(
+  only: CommandSearchOnly = null,
+  words = "",
+  picks?: "task" | "panel",
+): void {
   const s = useShellStore.getState();
   if (s.commandSearchOpen) return;
   searchOpener = document.activeElement;
-  s.setCommandSearchOpen(true, only, words);
+  s.setCommandSearchOpen(true, only, words, picks);
   // Every opening puts the caret in the field, also one that arrives before
   // the window has drawn the last closing, which leaves the field drawn.
   const open = () => useShellStore.getState().commandSearchOpen;
@@ -511,6 +515,8 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "project-focus.clear": () => projectFocus.pick(null),
   "first-mates.open": () => useShellStore.setState({ firstMatesOpen: true }),
   "cards.go-to": () => openCommandSearch("cards"),
+  "tasks.go-to": () => openCommandSearch(null, "", "task"),
+  "panels.go-to": () => openCommandSearch(null, "", "panel"),
   "settings.find": () => openCommandSearch("settings"),
   "cards.previous": () => onShownCard((stage) => stage.page(-1), true),
   "cards.next": () => onShownCard((stage) => stage.page(1), true),
@@ -881,6 +887,11 @@ function windowFacts(s: ShellState): WindowFacts {
     onCall: anyCallOn(),
     viewerPointAt: viewerPointAt() !== null,
     viewerOpen: document.querySelector("[data-picture-viewer], [data-file-viewer]") !== null,
+    // Read on demand: only `trail.export`'s refusal needs it, so every other command's check
+    // runs in a window whose bridge lacks the trail.
+    get trailKept() {
+      return window.infinitary.trail.kept;
+    },
     browserPointAt: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && browserPointAt(id) !== null;
@@ -952,6 +963,7 @@ function windowFacts(s: ShellState): WindowFacts {
         return {
           updateAvailable: useUpdateState.getState().status?.updateAvailable ?? false,
           checksUpdates: checksUpdates(useUpdateState.getState().status),
+          updatesOff: useUpdateState.getState().status?.off === true,
         };
       const inReach = thisMac.contact === "in-reach";
       const notice = homeNoticeParts(useHomeUpdateState.getState().update, inReach);

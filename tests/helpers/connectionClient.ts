@@ -1,3 +1,4 @@
+import { CARDS_CHANNEL, CardsHeld } from "@core/connection/cardDeltas";
 import { changeLists } from "@core/connection/contractChanges";
 import { FramePartsReader } from "@core/connection/frameParts";
 import {
@@ -7,8 +8,9 @@ import {
   homeSocketUrl,
   pinnedSocket,
 } from "@core/devices/dial";
-import { ownChannel, SPELLINGS } from "@shared/codeNames";
+import { channelIn, ownChannel, SPELLINGS } from "@shared/codeNames";
 import {
+  CARDS_DELTA_CHANNEL,
   CONNECTION_PATH,
   type ConnectionCursor,
   type HomeFrame,

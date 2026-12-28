@@ -42,6 +42,11 @@ function world() {
   const db = freshDatabase();
   let models = RECORDED;
   const tasks = new TaskService({ db, now: () => Date.now() });
+  const settings = new SettingsStore(db);
+  if (options.claudeNightsOnly)
+    settings.setModelUseWhen(`${CLAUDE.provider}/${CLAUDE.id}`, {
+      when: [{ k: "hours", from: 23, to: 7, days: "every" }],
+    });
   const router = new Router({
     decisions: new DecisionStore(db),
     settings: new SettingsStore(db),
@@ -111,6 +116,32 @@ describe("modelChoiceOf (INF-1714)", () => {
     // A later reading and a reopened ledger leave the explanation as decided.
     w.setModels(RECORDED.map((model) => ({ ...model, effectivePercentRemaining: 90 })));
     expect(modelChoiceOf(w.record("audit-1"), new DecisionStore(w.db))).toEqual(choice);
+    w.db.close();
+  });
+
+  // FORK-245, the captain's choice on the review: the record keeps each model a Use when rule passed over.
+  it("keeps each model a Use when rule passed over beside the comparison", () => {
+    const w = world({ claudeNightsOnly: true });
+    seedTask(w.tasks, { id: "rule-1", title: "Audit the release notes", status: "queued" });
+    const routed = w.router.decide("rule-1", "Audit the release notes", BUILD, {
+      placed: { work: [], samples: [], charges: {} },
+    });
+    expect(routed?.choice).toEqual(CODEX);
+    w.tasks.starts.dispatch("rule-1", {
+      workspace: WORKSPACE,
+      accountId: null,
+      assignee: "crewmate",
+      model: routed?.choice,
+    });
+    const choice = modelChoiceOf(w.record("rule-1"), new DecisionStore(w.db));
+    expect(choice?.ruledOut).toEqual([
+      {
+        model: `${CLAUDE.provider}/${CLAUDE.id}`,
+        by: { k: "hours", from: 23, to: 7, days: "every" },
+        until: new Date(2026, 9, 27, 23, 0).getTime(),
+      },
+    ]);
+    expect(modelChoiceSchema.safeParse(choice).success).toBe(true);
     w.db.close();
   });
 

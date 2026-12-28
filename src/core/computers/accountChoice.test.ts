@@ -1,7 +1,7 @@
 import type { AccountView } from "@shared/accounts";
 import { CLAUDE_CLIENT_MISSING_TEXT, CLIENT_MISSING } from "@shared/claudeClient";
 import type { ComputerSignIns } from "@shared/signIns";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { computerSelectors } from "../../../tests/helpers/accountSelectors";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { type AccountDecisionInput, DecisionStore } from "../storage/decisionStore";
@@ -271,7 +271,6 @@ describe("what a computer's sign-ins serve now", () => {
     expect(there.servingState()).not.toBe(cut);
   });
 });
-
 // INF-11370 (INF-11366's plan, part 1, gap 12): equal accounts take turns
 // by when the home last picked each, kept in the home's one record, so the
 // turns go on across a restart on a computer that runs work as on the home.

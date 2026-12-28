@@ -15,7 +15,11 @@ export function ownPlace(card: Card, hold: StageHold): OwnCardPlace {
     if (card.awaiting === "answer") return { place: "waiting", wait: { for: "answer" } };
     return { place: "waiting", wait: { for: "close-out", writer: writerOf(card, hold) } };
   }
-  if (card.minimized || hold.aside) return { place: "aside" };
+  // A snoozed card is aside with its return time (docs/card-threads.md, "Snooze").
+  if (card.minimized || hold.aside)
+    return card.minimized && card.snoozedUntil
+      ? { place: "aside", until: card.snoozedUntil }
+      : { place: "aside" };
   return { place: "on_stack" };
 }
 

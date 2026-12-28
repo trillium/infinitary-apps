@@ -536,6 +536,9 @@ describe("the crewmate's fixed context (INF-416 piece J)", () => {
     // Claude and from 0.52 to 0.40 on Codex with no case passing less often. INF-16650's approved
     // plan, part `agent-sql`, adds the sql verb's line (12 tokens) beside the conversation verb,
     // which left 2 tokens under 900, and the captain raised the cap to 920 to keep both whole.
+    // The project map's approved plan (FORK-1027, part `ladder`) adds the crew command `task gates`
+    // that records a gate result, one line of 52 characters, so the cap rises from 900 to 920, and the
+    // captain approved the raise on FORK-1328's review card so every crewmate's prompt names the command.
     const verbs = CREWMATE_COMMANDS.flatMap((def) => def.verbs as readonly AppToolVerbDef[]);
     const toolOf = (verb: AppToolVerbDef) => CREWMATE_TOOLS.find((tool) => tool.name === verb.tool);
     const described = verbs

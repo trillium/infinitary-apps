@@ -8,6 +8,7 @@ import { useShellStore } from "../app/store";
 import { Button, Switch } from "../design";
 import { focusWithRing } from "../design/focus";
 import { useFirstMateName } from "../devices/useFirstMatePlace";
+import { InboxCrewRow } from "./InboxCrewRow";
 import { SettingRow } from "./settingRows";
 
 /**
@@ -76,6 +77,7 @@ export function InboxSection({
       )}
       {on && <p className="fm-integrations-door-note">{INBOX_WORDS.reach}</p>}
       {on && inbox.door && <InboxDoorPanel door={inbox.door} rules={rules} onLink={onLink} />}
+      {on && <InboxCrewRow changed={inbox} />}
     </div>
   );
 }

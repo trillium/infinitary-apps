@@ -496,7 +496,7 @@ export class CardEmits {
         !answer &&
         existing.lifecycleId !== undefined &&
         this.host.cardStore.quiet.next(resolved, existing.lifecycleId, withAppDecline(revised));
-      const aside = existing.minimized === true && (stillAsked || quiet);
+      const aside = existing.minimized === true && (stillAsked || snoozed || quiet);
       const stamped = this.stack.evidence.stamp({
         ...(context.author === "firstmate" ? withRevisionWriter(existing, revised) : revised),
         ...(aside ? { minimized: true as const } : {}),

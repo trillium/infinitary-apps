@@ -170,7 +170,7 @@ const LATEST_ROUNDS: ConversationEntry = {};
  * maximized, so every card's own cap (`CARD_MAX_HEIGHT`) reads it.
  */
 const maximizedHeight = (lane: boolean) =>
-  `calc(100vh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""})`;
+  `calc(100dvh - ${TOP_BAR_HEIGHT}px - 2 * var(--space-4)${lane ? ` - ${STACK_LANE}px` : ""})`;
 
 /**
  * How long the shown entry may wait to get ready, holding the previous

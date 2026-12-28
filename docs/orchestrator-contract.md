@@ -378,7 +378,12 @@ Each input the first mate is served opens with one context, and a context carrie
 - **Open work is read on demand.**
   `open_work` with `index` reads one short row for every message of the captain's not yet ended and every open card as the app holds them now, and `ask` or `card` reads a row whole.
   A bare `open_work` reads the full overview: each message's first 400 characters and the tasks it lists, and each card's choices and the captain's words it still owes an answer to.
-  `open_work` with `search` lists cards open or closed whose title or task's title holds every word, newest first, twenty a page, each with its task, and its place or when it closed; `next` reads the following page.
+  `open_work` with `search` lists cards open or closed whose title or task's title holds every word,
+  newest first,
+  twenty a page,
+  each with its task,
+  and its place or when it closed;
+  `next` reads the following page.
   The matches come from the read-only record process (`docs/task-record.md`), never the main thread.
   A card the stack does not draw carries its `place` in the index, the overview and `open_cards`, and a card read always does (`docs/card-threads.md`, "Where a card is").
   The messages include those still in a turn or waiting to be read, which the answer check judges only once their turn closes; `open_asks` lists them too.
@@ -442,7 +447,19 @@ When that action is telling an issue, ticket or request kept outside the app how
 ## A wait's owner before the captain
 
 A question reaches the captain only when the captain owns the wait (`docs/report-sort.md`, "Who owns a wait").
-The `next-move` wake asks the first mate for one outcome: a start, a link, a settle, or, only for what the captain alone gives - a choice, consent, a sign-in, money or a device - its own card naming the task in `task_id`, or the task's crewmate card when one is up (revised, or asked through a steer), and `update_task` `captain_part` naming which, which the tool refuses while no such decision card is up.
+The `next-move` wake asks the first mate for one outcome:
+a start,
+a link,
+a settle,
+or,
+only for what the captain alone gives - a choice,
+consent,
+a sign-in,
+money or a device - its own card naming the task in `task_id`,
+or the task's crewmate card when one is up (revised,
+or asked through a steer),
+and `update_task` `captain_part` naming which,
+which the tool refuses while no such decision card is up.
 A wait the first mate owns, its own assignment, a crew stop naming it or a queued task's wait for its go, is told again each repeat time while it stands and never becomes a card; the wake says so.
 Any other standing part reaches the captain on the host's card only after two unanswered wakes, and that card says the first mate did not answer.
 The first mate's start of a waiter behind a chain of waits is refused naming the chain's end, so its move goes to the one task whose move ends every wait behind it.

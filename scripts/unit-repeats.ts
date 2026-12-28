@@ -834,6 +834,7 @@ async function main(): Promise<void> {
       lines.push(
         "",
         `These files hold about ${seconds(selected)} measured seconds, so they run as ${parts.length} parts on as many machines side by side: a part holds at least ${REACH_PART_FLOOR} and at most ${REACH_PART_SECONDS}, give or take one file.`,
+        ...ownPartLines(selected),
         ...(mine === selected
           ? []
           : [
@@ -845,7 +846,7 @@ async function main(): Promise<void> {
     if (!args.includes("--run")) return;
     if (args.includes("--end-history")) endHistoryAtHead(root);
     const vitest = (command: string[]) =>
-      spawnSync("pnpm", command, { cwd: root, stdio: "inherit" }).status;
+      spawnSync(...heldPnpm(command), { cwd: root, stdio: "inherit" }).status;
     const edited = new Set(repeat);
     // Both go, so one push shows a failing reader and a failing round.
     const readers = runLinuxReach(mine.filter((file) => !edited.has(file)), vitest, report, root);

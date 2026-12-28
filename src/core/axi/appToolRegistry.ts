@@ -1,7 +1,7 @@
 import { ownTaskCommand } from "./names.ts";
 
 /**
- * The task commands that carry the crew's app tools: six bridge 22 crewmate
+ * The task commands that carry the crew's app tools: six bridge 23 crewmate
  * app tools onto the task channel (INF-9584 part 1, `command-bridge`), and
  * `infinitary-app-axi` holds an unsafe data reader's own three (`integrations`,
  * `use_integration`, `web_read`), which only its command tool runs, in the
@@ -128,7 +128,7 @@ export const APP_TOOL_COMMANDS = [
     command: CHANGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Prepare change stories, open pull or merge requests, check CI status, and show merge cards.",
+      "Prepare change stories, open pull or merge requests, check CI, and show merge cards.",
     // i18n-exempt: served to the crew in English
     verbs: [
       { verb: "prepare", tool: "prepare_change", does: "prepare change stories" },
@@ -155,7 +155,7 @@ export const APP_TOOL_COMMANDS = [
     command: FORGE_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Read and write where your project lives, inspect CI workflow runs and logs, and download CI artifacts.",
+      "Read and write where your project lives, read CI runs and logs, and download artifacts.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {

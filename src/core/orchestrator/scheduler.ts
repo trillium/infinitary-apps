@@ -29,6 +29,7 @@ import { fileRuleRefusal } from "./fileRules";
 import type { HeartbeatBeat } from "./heartbeat";
 import { type LookHold, LookHolds } from "./lookHolds";
 import { checkNotesPage } from "./notesChecks";
+import { pacedChangeOf, pacedOnSave, pacedWords } from "./quietPace";
 import {
   letsUnderUseOn,
   looksAt,
@@ -227,6 +228,8 @@ export type RuleChanges = {
    * undefined keeps them. They change no revision: a run waiting keeps going.
    */
   standingStarts?: AutomationStandingStarts;
+  /** Whether an every-N-minutes rule paces itself (`pacedOnSave`); it changes no revision. */
+  paced?: boolean;
 };
 
 /** One event across every rule listening to it, whatever each one filters. */
@@ -1165,6 +1168,7 @@ export class Scheduler {
       this.checkEvent(spec, project);
     const prompt = (changes.prompt ?? record.prompt).trim();
     validate(spec, prompt, now);
+    const { paced, repaced } = pacedOnSave(spec, record, changes.paced);
     const name = changes.name === undefined ? record.name : changes.name.trim() || undefined;
     const projectId =
       changes.projectId === undefined ? record.projectId : changes.projectId || undefined;

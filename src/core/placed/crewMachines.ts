@@ -630,7 +630,7 @@ export type CrewMachines = {
   modelHeldOf?(
     account: string,
     model: string,
-  ): { since: number; resetsAt: number; limit?: string } | undefined;
+  ): { since: number; resetsAt: number; freeLimit?: true; limit?: string } | undefined;
   /**
    * Whether that computer has said anything of its sign-ins since this Mac
    * started, so a cut-off on the account is known to stand or to be over;

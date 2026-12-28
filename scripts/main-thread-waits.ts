@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 import { baseRef } from "./check-changed.ts";
+import { parseUpstreamFiles, readUpstreamFiles, UPSTREAM_CODE_FILES } from "./upstream-files.ts";
 
 /** The code the main process runs; the window's own code and tests are not it. */
 export const MAIN_PROCESS_ROOTS = ["src/main", "src/core", "src/shared"] as const;
@@ -141,12 +142,46 @@ function fileCounts(files: Wait[]): Counts {
 }
 
 /**
+ * The upstream code files whose rise the rule leaves alone. Only a change that
+ * moves the list's upstream commit (an upstream merge) exempts them; any other
+ * change to an upstream file is counted like the fork's own.
+ */
+export function upstreamExemption(
+  head: { commit: string | undefined; paths: ReadonlySet<string> },
+  base: { commit: string | undefined; paths: ReadonlySet<string> },
+): ReadonlySet<string> {
+  // An unreadable base list has no commit to compare: it exempts nothing.
+  return base.commit !== undefined && head.commit !== base.commit ? head.paths : new Set();
+}
+
+/** The upstream code list at the base commit; an empty list when the base had none. */
+export function readBaseUpstreamList(root: string, commit: string) {
+  try {
+    const text = execFileSync("git", ["show", `${commit}:${UPSTREAM_CODE_FILES}`], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    });
+    return parseUpstreamFiles(text);
+  } catch {
+    return { commit: undefined, paths: new Set<string>() };
+  }
+}
+
+/**
  * `base` is the references the change's base holds in its code. Only the
  * total may not rise: a split moves references between files and adds none,
  * and no committed per-file list is kept, since one written before main or a
  * batch neighbor split a file reads out of step once they are combined.
+ * `upstream` names the files whose references count on neither side.
  */
-export function fileProblems(files: Wait[], base: readonly Wait[]): string[] {
+export function fileProblems(
+  all: readonly Wait[],
+  allBase: readonly Wait[],
+  upstream: ReadonlySet<string> = new Set(),
+): string[] {
+  const files = all.filter((file) => !upstream.has(file.path));
+  const base = allBase.filter((file) => !upstream.has(file.path));
   if (files.length <= base.length) return [];
   const byPath = fileCounts(files);
   const before = fileCounts([...base]);
@@ -244,7 +279,10 @@ function main(): number {
     return 0;
   }
   const base = baseReferences(root, process.env.CHANGE_BASE || baseRef(root), files);
-  problems.push(...waitProblems(waits, LISTED_WAITS), ...fileProblems(files, base));
+  const baseList = readBaseUpstreamList(root, process.env.CHANGE_BASE || baseRef(root));
+  const headList = readUpstreamFiles(root);
+  const upstream = upstreamExemption(headList, baseList);
+  problems.push(...waitProblems(waits, LISTED_WAITS), ...fileProblems(files, base, upstream));
   for (const problem of problems) console.error(problem);
   if (problems.length) {
     console.error(`main-thread waits: ${problems.length} problem(s)`);

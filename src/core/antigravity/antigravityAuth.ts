@@ -662,7 +662,7 @@ async function programServed(
   clientVersion: string,
   waitMs: number,
 ): Promise<boolean> {
-  const acp = new AcpConnection(launch, async () => null);
+  const acp = openAgyConnection(launch, async () => null);
   try {
     const init = await acp.request(
       "initialize",

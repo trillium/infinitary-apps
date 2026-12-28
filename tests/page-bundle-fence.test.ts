@@ -34,13 +34,17 @@ function page(files: Record<string, string>): string {
   return dir;
 }
 
-function buildPage(dir: string) {
+function buildPage(dir: string, browserOnly: readonly string[] = []) {
   return build({
     configFile: false,
     logLevel: "silent",
     root: dir,
     plugins: [
-      pageBundleFencePlugin(dir, [join(dir, "shared/ipc.ts"), `${join(dir, "shared/channels")}/`]),
+      pageBundleFencePlugin(
+        dir,
+        [join(dir, "shared/ipc.ts"), `${join(dir, "shared/channels")}/`],
+        browserOnly.map((name) => join(dir, name)),
+      ),
     ],
     build: {
       outDir: join(dir, "out"),
@@ -86,4 +90,33 @@ test("a page that reads the contract's types and its version file alone builds",
     ].join("\n"),
   });
   await expect(buildPage(dir)).resolves.toBeDefined();
+});
+
+// The fork's web view (docs/web-view.md): in a browser the page loads a bridge in place of the
+// preload, which checks answers against the contract, while the desktop window never loads it.
+test("a page whose browser-only bridge imports the contract builds, while its own import still fails", async () => {
+  const bridge = "bridge.ts";
+  const viaBridge = page({
+    "main.ts": 'void import("./bridge").then(({ start }) => start());\n',
+    [bridge]:
+      'import { invokeContract } from "./shared/ipc";\nexport const start = () => console.log(invokeContract);\n',
+  });
+  await expect(buildPage(viaBridge, [bridge])).resolves.toBeDefined();
+  const alsoOwn = page({
+    "main.ts": [
+      'import { placeOf } from "./shared/place";',
+      'void import("./bridge").then(({ start }) => start(placeOf("theme")));',
+      "",
+    ].join("\n"),
+    [bridge]:
+      'import { invokeContract } from "./shared/ipc";\nexport const start = (on: boolean) => console.log(on, invokeContract);\n',
+    "shared/place.ts": [
+      'import { invokeContract } from "./ipc";',
+      "export const placeOf = (name: string) => name in invokeContract;",
+      "",
+    ].join("\n"),
+  });
+  await expect(buildPage(alsoOwn, [bridge])).rejects.toThrow(
+    "shared/ipc.ts is kept out of this bundle; it came in through main.ts -> shared/place.ts -> shared/ipc.ts.",
+  );
 });

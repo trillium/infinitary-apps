@@ -617,6 +617,8 @@ export class IntegrationsService {
     // Before any rule, yes or start of the place: no yes lets work outside Use on reach it.
     const outside = this.useOn.refused(caller, row);
     if (outside) return outside;
+    const withheld = this.withheld.from(caller);
+    if (withheld) return { text: withheld(this.viewOf(row).name), refused: "refused" };
     if (row.settings.paused)
       return {
         text: `${this.viewOf(row).name} is paused. The captain resumes it in Settings → Integrations.`,
@@ -841,6 +843,8 @@ export class IntegrationsService {
       spec,
     );
     if (blocked) return done({ kind: "refused", why: blocked });
+    const withheld = this.withheld.from(caller);
+    if (withheld) return done({ kind: "refused", why: withheld(view.name) });
     // A row asked ahead keeps its task yes, for the scope its input still names, and runs nothing.
     if (ask.ahead) {
       if (caller.kind !== "task" || scopeOf(spec, parsed.data).key !== ask.scope?.key)
@@ -1139,8 +1143,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     const caller: IntegrationCaller = { kind: "task", taskId };
     return {
       // Use on leaves out of the list every connection this task's project may not use.
-      list: async () => this.roster((row) => !this.useOn.refused(caller, row)),
-      show: async (name) => this.show(name, caller),
+      list: async () => this.roster((row) => !this.useOn.refused(caller, row)).map(unnamed),
+      show: async (name) => unnamed(this.show(name, caller)),
       call: (name, action, input, _signal, reason) =>
         this.call({ kind: "task", taskId }, name, action, input, reason),
       ahead: (rows) => this.ahead(taskId, rows),
@@ -1509,6 +1513,8 @@ Do not repeat this call; read ${name} to check what happened first.`
     const fields = row.connection.events?.find((spec) => spec.name === event)?.filters ?? [];
     if (Object.keys(filter ?? {}).some((key) => !fields.some((field) => field.name === key)))
       throw new IntegrationRefusal("This event does not declare that filter.");
+    const withheld = this.withheld.from(reader);
+    if (withheld) throw new IntegrationRefusal(withheld(view.name));
     const consent = event === ANSWER_CHANGED && this.watchConsent(row, event, filter);
     if (typeof consent === "object") throw new IntegrationRefusal(consent.off);
     const look = await row.binding.look(row.connection.id, event, cursor, filter);

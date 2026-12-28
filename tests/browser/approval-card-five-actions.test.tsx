@@ -26,8 +26,18 @@ const INPUT = {
   standing: "Post replies that thank reporters and name the release on meterlab's issues",
 };
 
-/** A footer button as the captain sees it: its label, how many lines the label takes, and its box. */
-type Drawn = { label: string; lines: number; box: DOMRect; isDefault: boolean; chat: boolean };
+/**
+ * A footer button as the captain sees it: its label, how many lines the label takes, the words
+ * drawn broken in it, and its box.
+ */
+type Drawn = {
+  label: string;
+  lines: number;
+  broken: string[];
+  box: DOMRect;
+  isDefault: boolean;
+  chat: boolean;
+};
 
 function drawnButtons(): Drawn[] {
   const actions = part("[data-card-actions]") as HTMLElement;
@@ -82,6 +92,7 @@ function expectFooterRule(offered: Card, drawn: Drawn[], where: string) {
   expect(drawn.map((button) => button.label)).toEqual(
     expect.arrayContaining(offered.actions.map((action) => action.label)),
   );
+  // Labels may wrap at their spaces; a word is never broken inside its button.
   expect(
     drawn.filter((button) => button.lines !== 1).map((button) => button.label),
     `labels drawn on more than one line, ${where}`,
@@ -109,7 +120,7 @@ const rightEdge = () =>
 /**
  * Narrows the shown card one key step at a time on its right edge, as the
  * captain's keyboard does, down to its narrowest, and checks the footer at
- * each width: every button there fits its row alone.
+ * each width: no word breaks inside a button there.
  */
 async function expectAtEveryWidth(offered: Card) {
   while (Number(rightEdge().getAttribute("aria-valuenow")) > CARD_DRAG_MIN) {
@@ -133,13 +144,13 @@ test("the approval card with Yes, and make it standing draws all five labels on 
   await openSize();
   await openWindow(bridge);
 
-  // Section: at the usual width the five-action card keeps every label whole, wrapping its buttons rather than their words.
+  // Section: at the usual width the five-action card keeps every word whole, wrapping labels at their spaces to keep one row.
   bridge.push("inf:cards", [standing]);
   const five = await footerOf(standing);
   expect(surfaceWidth(), "the card's usual width").toBeCloseTo(CARD_SIZES.wide, 0);
   expectFooterRule(standing, five, "at the usual width");
 
-  // Section: narrowed by the captain's keyboard, it keeps them whole at every width.
+  // Section: narrowed by the captain's keyboard, it keeps every word whole at every width.
   await expectAtEveryWidth(standing);
 
   // Section: the four-action card, the same card without the standing yes, draws the same way.

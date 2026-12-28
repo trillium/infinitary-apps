@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { delimiter, dirname, join } from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { recheckSteps } from "../scripts/check-changed.ts";
 import { rebaseRecheck, recordProof, workingTree } from "../scripts/rebase-recheck.ts";
 import { scratchDir } from "./helpers/scratchDirs";
@@ -18,6 +18,10 @@ function repository() {
   const git = (...args: string[]) =>
     execFileSync("git", args, {
       cwd: dir,
+      // The fixture's commits stage this whole scratch repository, which a
+      // bare-add guard on the machine's search path refuses without the
+      // variable.
+      env: { ...process.env, GIT_ALLOW_BARE_ADD: "1" },
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     }).trim();
@@ -127,15 +131,78 @@ describe("check:changed after a rebase", () => {
     expect(rebaseRecheck(main, workingTree(repo.dir), repo.dir)).toMatchObject({ kind: "full" });
   });
 
-  it("lets the pass stand when nothing moved, uncommitted and untracked files included", () => {
+  it("lets the pass stand when nothing moved, but for the release-notes check of files committed since", () => {
     const repo = repository();
     repo.write("docs/testing.md", "# Testing\n\nThe swept batch.\n\nA pushed branch, rebased.\n");
     repo.write("release-notes/changes/batch-rebuild-limit.json", '{ "exclusions": [] }\n');
     recordProof(repo.start, workingTree(repo.dir), repo.dir);
     repo.commit("docs(testing): say a branch is rebased");
     const recheck = rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir);
-    expect(recheck).toMatchObject({ kind: "rebase", moved: false, changed: [] });
+    // FORK-221: that check read the commit before this one, without the note.
+    expect(recheck).toMatchObject({ kind: "rebase", moved: false, changed: [], notes: "changed" });
     expect(recheck.kind === "rebase" && recheckSteps(recheck)).toBe("none");
+  });
+
+  it("lets the whole pass stand when nothing moved and nothing was committed since", () => {
+    const repo = repository();
+    expect(rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir)).toMatchObject({
+      kind: "rebase",
+      moved: false,
+      changed: [],
+      notes: undefined,
+    });
+  });
+
+  // FORK-221: a pass before the branch's first commit skipped the release-notes
+  // check, and the commit of the same files let that pass stand, so the check
+  // never ran before the push.
+  it("runs the release-notes check after the branch's first commit when the pass came before it", () => {
+    const repo = repository();
+    repo.git("checkout", "-q", "-b", "fresh", repo.start);
+    repo.write("docs/testing.md", "# Testing\n\nThe swept batch.\n\nA pushed branch, rebased.\n");
+    recordProof(repo.start, workingTree(repo.dir), repo.dir);
+    // With no commit yet the check waits again.
+    expect(rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir)).toMatchObject({
+      notes: undefined,
+    });
+    repo.commit("docs(testing): say a branch is rebased");
+    const recheck = rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir);
+    expect(recheck).toMatchObject({ kind: "rebase", moved: false, changed: [], notes: "unread" });
+    expect(recheck.kind === "rebase" && recheckSteps(recheck)).toBe("none");
+  });
+
+  // FORK-221's review: check:changed can wait for its place, so a commit made
+  // meanwhile must not be kept as the commit its release-notes check read.
+  it("keeps the HEAD read beside the working copy, not a commit made while the run waited", () => {
+    const repo = repository();
+    repo.git("checkout", "-q", "-b", "fresh", repo.start);
+    repo.write("docs/testing.md", "# Testing\n\nThe swept batch.\n\nA pushed branch, rebased.\n");
+    const tree = workingTree(repo.dir);
+    const head = repo.git("rev-parse", "HEAD");
+    repo.commit("docs(testing): say a branch is rebased");
+    recordProof(repo.start, tree, repo.dir, head);
+    expect(rebaseRecheck(repo.start, workingTree(repo.dir), repo.dir)).toMatchObject({
+      kind: "rebase",
+      moved: false,
+      changed: [],
+      notes: "unread",
+    });
+  });
+
+  it("runs the release-notes check after a rebase when the pass held uncommitted files", () => {
+    const repo = repository();
+    repo.write(
+      "src/core/batches/line.test.ts",
+      'import { practice, rebuildLimit } from "./line";\n',
+    );
+    recordProof(repo.start, workingTree(repo.dir), repo.dir);
+    repo.commit("test(batches): read the practice name");
+    const main = rebaseOnto(repo, () =>
+      repo.write("src/shared/ipc.ts", "export const CONTRACT_MAJOR = 42;\n"),
+    );
+    const recheck = rebaseRecheck(main, workingTree(repo.dir), repo.dir);
+    expect(recheck).toMatchObject({ kind: "rebase", moved: true, changed: [], notes: "changed" });
+    expect(recheck.kind === "rebase" && recheckSteps(recheck)).toBe("typecheck");
   });
 
   it("runs the full check in a working copy with no earlier pass", () => {
@@ -155,5 +222,38 @@ describe("check:changed after a rebase", () => {
     workingTree(repo.dir);
     expect(repo.git("diff", "--cached")).toContain("Staged words.");
     expect(repo.git("diff", "--cached", "--name-only")).toBe(before);
+  });
+});
+
+/**
+ * Some Macs put a git guard before git on the search path that refuses a bare
+ * whole-tree add unless GIT_ALLOW_BARE_ADD is set on that command, and
+ * check:changed and test:repeats read the working copy's tree with such an
+ * add on a scratch index. The stand-in refuses by that guard's rule, then
+ * runs the next git on the search path.
+ */
+const BARE_ADD_GUARD = `#!/bin/sh
+if [ "$1" = add ] && [ -z "$GIT_ALLOW_BARE_ADD" ]; then
+  for arg in "$@"; do
+    case "$arg" in
+      -A|--all|.|:|:/) echo "refused: bare 'git add $arg'" >&2; exit 1 ;;
+    esac
+  done
+fi
+PATH=\${PATH#*:} exec git "$@"
+`;
+
+describe("the working copy's tree behind a guard that refuses a bare git add", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("still holds the untracked files", () => {
+    const repo = repository();
+    repo.write("docs/guarded.md", "# Guarded\n");
+    const guard = scratchDir("infinitary-bare-add-guard-");
+    writeFileSync(join(guard, "git"), BARE_ADD_GUARD, { mode: 0o755 });
+    vi.stubEnv("GIT_ALLOW_BARE_ADD", undefined);
+    vi.stubEnv("PATH", `${guard}${delimiter}${process.env.PATH}`);
+    const tree = workingTree(repo.dir);
+    expect(repo.git("ls-tree", "-r", "--name-only", tree).split("\n")).toContain("docs/guarded.md");
   });
 });

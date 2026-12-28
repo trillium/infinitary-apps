@@ -60,6 +60,11 @@ import {
 } from "./antigravityFolder";
 import { antigravityCrewHome } from "./antigravityHomes";
 import { antigravityInstructionsText } from "./antigravityInstructions";
+import {
+  antigravityModelRefusal,
+  chooseAntigravityModel,
+  isOfferedAntigravityModel,
+} from "./antigravityModelChoice";
 import { currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityPrompts";
 import { AntigravityRecord } from "./antigravityRecord";
 import { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
@@ -337,7 +342,7 @@ export class AntigravitySession implements ModelSession {
     private resumeId: string | undefined,
     private readonly deps: AntigravitySessionDeps,
   ) {
-    this.toolServer = new AcpToolServer(spec.tools);
+    this.toolServer = new AcpToolServer(spec.tools, agyServedTool);
     this.own = new Set(spec.tools.map((tool) => tool.name));
     this.shells = new ShellCalls({ workingCopy: spec.cwd });
     this.fieldGuide = agyFieldGuide(spec.tools);
@@ -579,7 +584,7 @@ export class AntigravitySession implements ModelSession {
           ? undefined
           : { owner: this.spec.owner, label: ANTIGRAVITY_PROGRAM_LABEL },
       );
-      acp = new AcpConnection(
+      acp = openAgyConnection(
         { command: program.file, args: program.args, cwd: this.spec.cwd, env: launchEnv },
         (method, params) => this.answerRequest(method, params),
       );

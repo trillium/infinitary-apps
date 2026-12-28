@@ -372,7 +372,16 @@ A `server.ts` keeps a file with `context.files.keep(path, { name })`, and the pa
 **Keeping.**
 `keep` answers `{ id, name, size, kind }` (`PanelKeptFile`, `src/shared/personal/contracts.ts`), or refuses in words that start `Not kept:` and say why.
 `PanelKeptFiles` (`src/core/personal/panelKeptFiles.ts`) is the one writer of every panel's kept files, in a folder of its own per panel under `panel-files/` in the app's data folder.
-It refuses a relative path, a link, a folder, an empty file, a file in a place closed to the files command (`isProtectedFile`, `docs/files.md`, "What is refused"), a file over 1 GB, a file whose own first bytes say no kind the viewer shows, and a PDF over the viewer's 256 MB.
+It refuses a relative path,
+a link,
+a folder,
+an empty file,
+a file in a place closed to the files command (`isProtectedFile`,
+`docs/files.md`,
+"What is refused"),
+a file over 1 GB,
+a file whose own first bytes say no kind the viewer shows,
+and a PDF over the viewer's 256 MB.
 It copies the file it looked at as the files command sets a file aside (`setAsideFile`, `docs/files.md`), in a process of its own, because the core holds the app's databases and closing any handle to one of their files there would drop its locks; a link swapped in after the look is refused.
 It then judges the copy, never the file named: the kind, the limits and the hash all come from the bytes kept, so what it keeps is what it judged.
 Each copy is named by its SHA-256 and its id is that hash's first 32 hex characters, so keeping the same bytes again keeps one copy, under the newest name, and makes it the newest.
@@ -418,7 +427,12 @@ A stop is written to the record before the process is killed (`PanelStops`, the 
 Its fields follow the freeze record's incident: an `incidentId`, the wall-clock `at` as a label, how long the loop was silent on a monotonic clock, and whether the process was seen to end.
 The owner kills the process, waits `PANEL_KILL_WAIT_MS` for its end, and kills it by its process id when it is still there; `termination` says whether the end was seen.
 A process that ends on its own is stopped the same way, with reason `exited`, for the rest of that launch only.
-An app-wide stop, such as a Linux scope stop or an out-of-memory stop of the whole app, can end the panels' processes before the app's own quit reaches them, and reads the same; so the next launch starts each `exited` panel again, and one that ends again is stopped again.
+An app-wide stop,
+such as a Linux scope stop or an out-of-memory stop of the whole app,
+can end the panels' processes before the app's own quit reaches them,
+and reads the same;
+so the next launch starts each `exited` panel again,
+and one that ends again is stopped again.
 Every call waiting on it is refused with the stop's words; an unconfirmed outside effect is never replayed.
 
 A stop is keyed by source, panel id, `live` or `draft`, and the code version stopped.
@@ -529,7 +543,17 @@ the `registry` branch of this repository (`docs/public-ci.md`,
 "The registry"):
 a file that points at a panel or runbook in its author's own public GitHub repository,
 whose schema `listingSchema` in `src/shared/listings.ts` owns.
-It holds the id, the kind (`panel` or `runbook`), the name, a one-line description, the author's GitHub login, the repository's address and GitHub's number for it, the folder when it is not at the repository's top, the licence's SPDX name, and its versions, each a version number, a whole 40-character commit and the day it was listed.
+It holds the id,
+the kind (`panel` or `runbook`),
+the name,
+a one-line description,
+the author's GitHub login,
+the repository's address and GitHub's number for it,
+the folder when it is not at the repository's top,
+the licence's SPDX name,
+and its versions,
+each a version number,
+a whole 40-character commit and the day it was listed.
 A listing taken back keeps its file and gains `withdrawn` with a reason: `harmful`, `author` (its author took it back) or `gone` (its repository or commit is no longer there).
 
 `pnpm listing:check` says whether a panel or runbook may be listed, outside the app:
@@ -540,7 +564,10 @@ pnpm listing:check https://github.com/octocat/panels --commit 7fd1a60b01f91b314f
 ```
 
 It prints Pass and exits 0, or prints each refusal with its file and its fix and exits 1; a call it cannot read exits 2.
-It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`), as a fresh app with nothing added would, so its verdict and its reason are the installer's; `src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
+It fetches with the installer's own fetcher and judges with the installer's own `checkInstallTree` (`src/core/plugins/installTree.ts`),
+as a fresh app with nothing added would,
+so its verdict and its reason are the installer's;
+`src/core/plugins/listingCheck.integration.test.ts` holds the two to one answer.
 A panel's id is its folder's name, or the repository's when it is at the top.
 Nothing the files hold runs.
 

@@ -17,6 +17,8 @@ import { type Said, said, saidLine } from "@shared/i18n/said";
 import type { KnowledgeDirectionHeard } from "@shared/knowledge";
 import { CREWMATE_TAB_VIA } from "@shared/provenance";
 import { formatRefusalList } from "@shared/refusalList";
+import { THROUGH_THE_VOICE, type Through, throughOf } from "@shared/through";
+import { type WordsPassed, wordsScreenOf } from "@shared/wordsAuthority";
 import { appTool } from "../axi/appToolWords";
 import type { TaskRecord } from "../storage/taskRecords";
 import { allowedLineage, alreadyAllowed, inheritedOverride } from "../tasks/alreadyAllowed";

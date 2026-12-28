@@ -9,7 +9,14 @@ import { useState } from "react";
  * what is typed in its field, and says what each call answered. Its
  * time-tracker button names a plugin's section that no plugin beside it adds.
  */
-const SECTIONS = ["projects", "devices", "secrets", "time-tracker"] as const;
+const SECTIONS = [
+  "projects",
+  "devices",
+  "secrets",
+  "time-tracker",
+  "general",
+  "appearance",
+] as const;
 
 export default function Panel({ id, point }: PanelProps) {
   const [item, setItem] = useState("");

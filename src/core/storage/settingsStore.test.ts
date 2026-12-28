@@ -184,6 +184,303 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getAppearance().sideBySideViews).toBeUndefined();
   });
 
+  // FORK-745 under the fork's rule that a new feature ships on in every instance: the new count
+  // opens cards unless turned off, and the off is kept in its own row an older build never meets.
+  it("keeps the new count opening no cards only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().newOpensCards).toBeUndefined();
+    settings.setAppearance({ theme: "dark", newOpensCards: false });
+    expect(readRow("new-opens-cards")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "newOpensCards",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBe(false);
+    settings.setAppearance({ theme: "light", newOpensCards: true });
+    expect(readRow("new-opens-cards")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().newOpensCards).toBeUndefined();
+  });
+
+  // The captain's FORK-593 ask under the fork's rule that a feature asked for ships on in every
+  // instance: a choice leaves its card at once unless turned off, and the off is kept in its own
+  // row an older build never meets.
+  it("keeps a choice waiting on its card only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().choiceLeavesAtOnce).toBeUndefined();
+    settings.setAppearance({ theme: "dark", choiceLeavesAtOnce: false });
+    expect(readRow("choice-leaves-at-once")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "choiceLeavesAtOnce",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBe(false);
+    settings.setAppearance({ theme: "light", choiceLeavesAtOnce: true });
+    expect(readRow("choice-leaves-at-once")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().choiceLeavesAtOnce).toBeUndefined();
+  });
+
+  // The captain's "card back" ask under the fork's rule that a feature asked for ships on in every
+  // instance: going back works unless turned off, and the off is kept in its own row.
+  it("keeps going back to the last card off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().cardBack).toBeUndefined();
+    settings.setAppearance({ theme: "dark", cardBack: false });
+    expect(readRow("card-back")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("cardBack");
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().cardBack).toBe(false);
+    settings.setAppearance({ theme: "light", cardBack: true });
+    expect(readRow("card-back")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().cardBack).toBeUndefined();
+  });
+
+  // The captain's SCR-1799 ask under the fork's rule that a feature asked for ships on in every
+  // instance: the app finishes what a crewmate declared unless turned off, and the off is kept in
+  // its own row an older build never meets.
+  it("keeps the app's finishing of declared requests off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().crewFinishesDeclared).toBeUndefined();
+    settings.setAppearance({ theme: "dark", crewFinishesDeclared: false });
+    expect(readRow("crew-finishes-declared")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "crewFinishesDeclared",
+    );
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBe(false);
+    settings.setAppearance({ theme: "light", crewFinishesDeclared: true });
+    expect(readRow("crew-finishes-declared")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().crewFinishesDeclared).toBeUndefined();
+  });
+
+  // FORK-860 part 1 under the fork's rule that a feature asked for ships on: type at the cursor
+  // is on unless turned off, and the off is its own row, leaving the hats row as older builds read it.
+  it("keeps type at the cursor off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getTypeAtCursor()).toBe(true);
+    settings.setTypeAtCursor(false);
+    expect(new SettingsStore(db).getTypeAtCursor()).toBe(false);
+    expect(readRow("hats")).toBeUndefined();
+    settings.setTypeAtCursor(true);
+    expect(readRow("type-at-cursor")).toBeUndefined();
+    expect(new SettingsStore(db).getTypeAtCursor()).toBe(true);
+  });
+
+  // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", under
+  // the fork's rule that a feature asked for ships on in every instance: cards offer Read aloud unless
+  // turned off, and the off is kept in its own row an older build never meets.
+  it("keeps Read cards aloud off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().readCardsAloud).toBeUndefined();
+    settings.setAppearance({ theme: "dark", readCardsAloud: false });
+    expect(readRow("read-cards-aloud")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "readCardsAloud",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().readCardsAloud).toBe(false);
+    settings.setAppearance({ theme: "light", readCardsAloud: true });
+    expect(readRow("read-cards-aloud")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().readCardsAloud).toBeUndefined();
+  });
+
+  // The ask for a plain-words list of what landed in each build, under the fork's rule that a
+  // feature asked for ships on in every instance: the list shows unless turned off, and the off is
+  // kept in its own row an older build never meets.
+  it("keeps the list of what's in this build hidden only in its own row, and reads shown without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().buildContents).toBeUndefined();
+    settings.setAppearance({ theme: "dark", buildContents: false });
+    expect(readRow("build-contents")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "buildContents",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().buildContents).toBe(false);
+    settings.setAppearance({ theme: "light", buildContents: true });
+    expect(readRow("build-contents")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().buildContents).toBeUndefined();
+  });
+
+  // FORK-741 under the captain's standing rule that the fork ships each feature asked for on in
+  // every instance: a sent message opens the conversation unless turned off, and the off is kept
+  // in its own row an older build never meets.
+  it("keeps a sent message opening no conversation only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().sendOpensConversation).toBeUndefined();
+    settings.setAppearance({ theme: "dark", sendOpensConversation: false });
+    expect(readRow("send-opens-conversation")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "sendOpensConversation",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBe(false);
+    settings.setAppearance({ theme: "light", sendOpensConversation: true });
+    expect(readRow("send-opens-conversation")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().sendOpensConversation).toBeUndefined();
+  });
+
+  // FORK-1265 (fast-path-press) under the same rule: the Fast path presses read on in a home
+  // that never chose, and their off is kept in a row of its own an older build never meets.
+  it("keeps the Fast path presses off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().fastPathPresses).toBeUndefined();
+    settings.setAppearance({ theme: "dark", fastPathPresses: false });
+    expect(readRow("fast-path-presses")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "fastPathPresses",
+    );
+    expect(new SettingsStore(db).getAppearance().fastPathPresses).toBe(false);
+    settings.setAppearance({ theme: "light", fastPathPresses: true });
+    expect(readRow("fast-path-presses")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().fastPathPresses).toBeUndefined();
+  });
+
+  // The captain's ask for a line height toggle so Cursorless hats sit outside the text, under the
+  // standing rule that the fork ships each feature on in every instance: the line height reads on
+  // in a home that never chose, and its off is kept in a row of its own an older build never meets.
+  it("keeps the line height for hats off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().hatsLineHeight).toBeUndefined();
+    settings.setAppearance({ theme: "dark", hatsLineHeight: false });
+    expect(readRow("hats-line-height")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "hatsLineHeight",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBe(false);
+    settings.setAppearance({ theme: "light", hatsLineHeight: true });
+    expect(readRow("hats-line-height")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().hatsLineHeight).toBeUndefined();
+  });
+
+  // The captain's ask for a window title that names the view and a Next tab that follows it, for
+  // voice tools that choose commands by the title, under the standing rule that the fork ships each
+  // feature on in every instance: each reads on in a home that never chose, and its off is kept in a
+  // row of its own an older build never meets.
+  it.each([
+    ["windowTitleNamesView", "window-title-names-view"],
+    ["nextTabFollowsView", "next-tab-follows-view"],
+  ] as const)("keeps %s off only in its own row, and reads on without one", (field, row) => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance()[field]).toBeUndefined();
+    settings.setAppearance({ theme: "dark", [field]: false });
+    expect(readRow(row)).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(field);
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance()[field]).toBe(false);
+    settings.setAppearance({ theme: "light", [field]: true });
+    expect(readRow(row)).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance()[field]).toBeUndefined();
+  });
+
+  // FORK-712 under the captain's standing rule that the fork ships each feature asked for on in
+  // every instance: a computer's short name in a card is a link unless turned off, and the off is
+  // kept in its own row an older build never meets.
+  it("keeps computer links turned off only in their own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().computerLinks).toBeUndefined();
+    settings.setAppearance({ theme: "dark", computerLinks: false });
+    expect(readRow("computer-links")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "computerLinks",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().computerLinks).toBe(false);
+    settings.setAppearance({ theme: "light", computerLinks: true });
+    expect(readRow("computer-links")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().computerLinks).toBeUndefined();
+  });
+
+  // FORK-905's approved plan: the Zen mode switch is on by default and kept in its own row only
+  // while off; a window's Zen state is its own row only while on, and never outlives the switch.
+  it("keeps the Zen switch only while off and a window's Zen only while on, each in its own row", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().zenOffered).toBeUndefined();
+    expect(settings.getAppearance().zen).toBeUndefined();
+    settings.setAppearance({ theme: "dark", zen: true });
+    expect(readRow("zen-mode")).toBeDefined();
+    expect(readRow("zen-mode-offered")).toBeUndefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain("zen");
+    settings.setAppearance({ theme: "light", washStrength: 30, zen: true });
+    expect(new SettingsStore(db).getAppearance().zen).toBe(true);
+    settings.setAppearance({ theme: "light", zen: false });
+    expect(readRow("zen-mode")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().zen).toBeUndefined();
+    settings.setAppearance({ theme: "light", zenOffered: false });
+    expect(readRow("zen-mode-offered")).toBeDefined();
+    expect(new SettingsStore(db).getAppearance().zenOffered).toBe(false);
+    settings.setAppearance({ theme: "light", zenOffered: true });
+    expect(readRow("zen-mode-offered")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().zenOffered).toBeUndefined();
+  });
+
+  it("drops a window's Zen state while the switch is off, so it never reopens in a mode it cannot leave", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    settings.setAppearance({ theme: "light", zen: true, zenOffered: false });
+    expect(db.prepare("SELECT value FROM settings WHERE key = ?").get("zen-mode")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance()).toMatchObject({ zenOffered: false });
+    expect(new SettingsStore(db).getAppearance().zen).toBeUndefined();
+  });
+
+  // FORK-89's approved plan: Task keys is off by default, and its on is kept
+  // in its own row, which an older build's stricter look never meets.
+  it("keeps task keys drawn with project names only in their own row, and reads off without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+    expect(settings.getAppearance().taskKeyNames).toBeUndefined();
+    settings.setAppearance({ theme: "dark", taskKeyNames: true });
+    expect(readRow("task-key-names")).toBeDefined();
+    expect(String((readRow("appearance") as { value: string }).value)).not.toContain(
+      "taskKeyNames",
+    );
+    settings.setAppearance({ theme: "light", washStrength: 30 });
+    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBe(true);
+    settings.setAppearance({ theme: "light", taskKeyNames: false });
+    expect(readRow("task-key-names")).toBeUndefined();
+    expect(new SettingsStore(db).getAppearance().taskKeyNames).toBeUndefined();
+  });
+
   // Hiding personal details on screen is on from the start (docs/private-details.md); showing them is kept in its own
   // row only while on, so an older build's strict read of the appearance row never meets it.
   it("keeps personal details shown only in their own row, and hides them without one", () => {

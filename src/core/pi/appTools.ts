@@ -487,7 +487,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
           if (proposes === true || (proposes && delegate.actor().wake !== "other"))
             return {
               text: delegate.propose
-                ? await delegate.propose(action, params.value)
+                ? await delegate.propose(action, value)
                 : seatWords(ACTIONS[action].line),
             };
           const named = (params.value as { surface?: unknown } | undefined)?.surface;
@@ -537,8 +537,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
             }
             return { text: seatWords(`${refusal} ${line.line}`) };
           }
-          const line: ActionLine = ACTIONS[action];
-          if (!line.change || !line.current) return { text: seatWords(line.line) };
+          if (!line.change) return { text: seatWords(line.line) };
           // A window's request is built from one reading of its value, which
           // the change carries so the window changes only what it changes.
           const read = window ? await asked(line.current as CoreInvokeChannel, []) : undefined;

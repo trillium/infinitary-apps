@@ -1,19 +1,30 @@
+import * as m from "./i18n/messages.generated.ts";
+
 /**
  * Where a Claude account's access comes from when it is not a Claude
  * subscription sign-in: a token command Claude Code runs, named in the
  * settings an organization installed for Claude Code on this computer, or in
  * the person's own Claude Code settings (docs/claude-client.md, "Access a
  * company set up"). Infinitary never runs that command and never sees what
- * it prints: the client does both. Shared so the account row, the core and
- * every card that names the access say it in the same words.
+ * it prints: the client does both. Or a long-lived setup token the person
+ * made with `claude setup-token`, which a run's own token command prints
+ * (docs/claude-client.md, "A Claude setup token"). Shared so the account
+ * row, the core and every card that names the access say it in the same
+ * words.
  */
-export const CLAUDE_ACCESS_SOURCES = ["organization", "claude-settings"] as const;
+export const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"] as const;
+/** Who may name the address requests go to: only a settings tier does, never a setup token. */
+export type ClaudeGatewaySource = (typeof CLAUDE_GATEWAY_SOURCES)[number];
+export const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"] as const;
 export type ClaudeAccessSource = (typeof CLAUDE_ACCESS_SOURCES)[number];
 
 /** What the account row says the access is, in place of a plan. */
 export const CLAUDE_ACCESS_LABEL: Record<ClaudeAccessSource, string> = {
   organization: "set up by your organization",
   "claude-settings": "from your Claude Code settings",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenLabel();
+  },
 };
 
 /**
@@ -25,11 +36,25 @@ export const CLAUDE_ACCESS_LABEL: Record<ClaudeAccessSource, string> = {
 export const CLAUDE_ACCESS_ACCOUNT_LABEL = "Claude Code access";
 
 /**
+ * The name a Claude read gives its account: the access when one is set,
+ * else the subscription's email. An account held from a token file keeps its
+ * own name, which is the email its file is named for and tells N files apart.
+ */
+export function claudeReadLabel(
+  access: ClaudeAccessSource | undefined,
+  identity: string | undefined,
+  fromTokenFile = false,
+): string | undefined {
+  if (fromTokenFile) return undefined;
+  return access ? CLAUDE_ACCESS_ACCOUNT_LABEL : identity;
+}
+
+/**
  * The row's words when Claude Code's settings name only an address, with no
  * token command: the subscription sign-in still serves, and its requests
  * go to that address instead of Claude's own.
  */
-export const CLAUDE_GATEWAY_LABEL: Record<ClaudeAccessSource, string> = {
+export const CLAUDE_GATEWAY_LABEL: Record<ClaudeGatewaySource, string> = {
   organization: "sent through your organization's address",
   "claude-settings": "sent through the address in your Claude Code settings",
 };
@@ -38,6 +63,9 @@ export const CLAUDE_GATEWAY_LABEL: Record<ClaudeAccessSource, string> = {
 export const CLAUDE_ACCESS_IN_USE_TEXT: Record<ClaudeAccessSource, string> = {
   organization: "Using the Claude access your organization set up for Claude Code.",
   "claude-settings": "Using the Claude access in your Claude Code settings.",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenInUse();
+  },
 };
 
 /**
@@ -48,6 +76,9 @@ export const CLAUDE_ACCESS_ALLOWANCE_TEXT: Record<ClaudeAccessSource, string> = 
   organization: "Your organization sets this allowance, so Infinitary doesn't measure it.",
   "claude-settings":
     "The address in your Claude Code settings sets this allowance, so Infinitary doesn't measure it.",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenAllowance();
+  },
 };
 
 /** Why a Claude account on such access is not measured, as its allowance row's reason. */
@@ -63,6 +94,9 @@ export const CLAUDE_ACCESS_REFUSED_TEXT: Record<ClaudeAccessSource, string> = {
     "Work is paused because your organization's Claude sign-in was refused. Renew it the way your organization asks, then press Try again.",
   "claude-settings":
     "Work is paused because the Claude sign-in in your Claude Code settings was refused. Renew it, then press Try again.",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenRefused();
+  },
 };
 
 /**
@@ -72,6 +106,9 @@ export const CLAUDE_ACCESS_REFUSED_TEXT: Record<ClaudeAccessSource, string> = {
 export const CLAUDE_ACCESS_PAUSED_SENTENCE: Record<ClaudeAccessSource, string> = {
   organization: "Your organization's Claude sign-in was refused.",
   "claude-settings": "The Claude sign-in in your Claude Code settings was refused.",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenPaused();
+  },
 };
 
 /** A sign-in card's title, a crewmate's or the first mate's, on a refused access. */
@@ -89,12 +126,18 @@ export const CLAUDE_ACCESS_REFUSED_LINE: Record<ClaudeAccessSource, string> = {
   organization: "your organization's Claude sign-in was refused - renew it, then press Try again",
   "claude-settings":
     "the Claude sign-in in your Claude Code settings was refused - renew it, then press Try again",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenRefusedLine();
+  },
 };
 
 /** The pause card's way back on a refused access: renewed where Claude Code's is. */
 export const CLAUDE_ACCESS_RENEW_WORDS: Record<ClaudeAccessSource, string> = {
   organization: "Renew it the way your organization asks, then choose Try again.",
   "claude-settings": "Renew it, then choose Try again.",
+  get "setup-token"() {
+    return m.accountsClaudeSetupTokenRenew();
+  },
 };
 
 /** The row's button in place of Sign in: it checks the access again and opens nothing. */
@@ -111,6 +154,9 @@ export function claudeAccessRefusedText(
   where?: string,
 ): string {
   const there = where ? ` ${where}` : "";
+  if (source === "setup-token") {
+    return m.accountsClaudeSetupTokenCard({ who, there });
+  }
   return source === "organization"
     ? `${who} could not reach Claude because your organization's Claude sign-in was refused${there}. Renew it the way your organization asks, then press Try again on Claude in Settings → Intelligence.`
     : `${who} could not reach Claude because the Claude sign-in in your Claude Code settings was refused${there}. Renew it, then press Try again on Claude in Settings → Intelligence.`;

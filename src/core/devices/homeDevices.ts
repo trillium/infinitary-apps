@@ -1189,6 +1189,7 @@ export async function startHomeDevices(options: {
         broadcastEvent,
       });
       updateNudge = nudge;
+      supervisor.hostOps.setUpdateComputer((deviceId) => nudge.clicked(deviceId));
       // Every version a computer reports reaches this listener, one the
       // connection welcomed before it attached too (`WorkDevices.attach`
       // replays it), since the connection attaches only after the crew.

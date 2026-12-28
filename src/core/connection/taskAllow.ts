@@ -1,5 +1,6 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
+import { updateComputerOf } from "@shared/deviceUpdateNudge";
 import { said, saidMark } from "@shared/i18n/said";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
 import { CHANGE_SETTING_OP } from "@shared/settingPress";

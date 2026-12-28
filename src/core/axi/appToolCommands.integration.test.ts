@@ -148,11 +148,11 @@ async function runCli(
 describe("schema-driven AXI bridge (INF-9584 part 1, Layer 1)", () => {
   // Intent (INF-15538's approved plan, part 6): an unsafe data reader's own three tools are
   // commands too, under the first mate's names for the same tools.
-  it("maps all 27 bridged crewmate tools across the 7 commands, the reader's 3 among them", () => {
-    expect(BRIDGED_SPECS).toHaveLength(27);
+  it("maps all 29 bridged crewmate tools across the 7 commands, the reader's 3 among them", () => {
+    expect(BRIDGED_SPECS).toHaveLength(29);
     expect(APP_TOOL_COMMANDS).toHaveLength(7);
     const totalVerbs = APP_TOOL_COMMANDS.reduce((sum, cmd) => sum + cmd.verbs.length, 0);
-    expect(totalVerbs).toBe(27);
+    expect(totalVerbs).toBe(29);
     for (const reader of ["web_read", "integrations", "use_integration"]) {
       expect(appCommandForTool(reader)?.command).toBe("infinitary-app-axi");
     }

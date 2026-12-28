@@ -24,6 +24,7 @@ import type { AppDatabase } from "./db";
 import { indexedBy } from "./indexReadiness";
 import { KeptTaskRecords } from "./keptTaskRecords";
 import { type HeldRecords, ProjectedRecords } from "./projectedRecords";
+import { storedKeyNamedIn } from "./projectKeyNames";
 import { retentionHolds } from "./retentionHolds";
 import { prepared } from "./statements";
 import {
@@ -1133,6 +1134,12 @@ export class TaskStore {
       .all(deviceId) as string[];
   }
 
+  /**
+   * The ids of every task live work builds on (`retentionHolds`). A reference
+   * there names a task by id or stored key, as `get` then `byStoredKey`
+   * resolve it: it is recorded as a key or id (`keyOrId`), never as a
+   * project's name before a number, which that statement does not read.
+   */
   heldByLiveWork(): Set<string> {
     return new Set(this.retentionHolds().map(({ id }) => id));
   }

@@ -1,7 +1,13 @@
 import type { CrewApproval } from "@shared/approvalMode";
 import type { FmEvent } from "@shared/events";
 import { said } from "@shared/i18n/said";
-import { MODEL_WAIT, type PlacementWait, placementUseOnWait } from "@shared/placement";
+import {
+  MODEL_WAIT,
+  type PlacementWait,
+  placementUseOnWait,
+  placementUseWhenWait,
+  USE_WHEN_SPENT_WAIT,
+} from "@shared/placement";
 import { parseAccountKey } from "../placed/placedAccounts";
 import type { RouteResult } from "../routing/router";
 import { LOCAL_MACHINE_ID } from "../session/session";
@@ -39,7 +45,9 @@ function projectName(
 export function heldWithNoModel(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly" | "choice"> | undefined,
+  routed:
+    | Pick<RouteResult, "useOnOnly" | "choice" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">
+    | undefined,
   ignoreAsk: boolean,
 ): boolean {
   if (!routed || routed.choice || core.tasks.has(before.id)) return false;
@@ -55,7 +63,7 @@ export function heldWithNoModel(
 export function heldForUseOn(
   core: CrewCore,
   before: TaskRecord,
-  routed: Pick<RouteResult, "useOnOnly">,
+  routed: Pick<RouteResult, "useOnOnly" | "useWhenOnly" | "useWhenUntil" | "useWhenCause">,
   ignoreAsk: boolean,
 ): boolean {
   const wait = limitWaitFor(core, before, routed);
@@ -133,7 +141,11 @@ export function accountLeftOut(
   if (accountId === undefined) return false;
   if (!parseAccountKey(accountId) && core.facts.machineOf(taskId) !== LOCAL_MACHINE_ID)
     return false;
-  return core.options.accounts?.allowsTask?.(accountId, taskId) === false;
+  return (
+    core.options.accounts?.allowsTask?.(accountId, taskId) === false ||
+    // Use when holds a running conversation as Use on does: it lets go at its next turn.
+    core.options.accounts?.rulesAllowTask?.(accountId, taskId) === false
+  );
 }
 
 /** The wait a reopen says when `boundLeftOut`: the Use on wait naming its project, or the model wait. */

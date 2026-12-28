@@ -92,7 +92,11 @@ Record the version, selection reasons, files or parts, required platforms or dev
   These links add no readers for unrelated changes and leave edited tests to their three rounds.
   `src/core/pi/cardLint.ts` selects the tests that pin its refusals and reach it only through a harness: the first mate's refusal of a card beside a crewmate's card (`firstmateAgent.actions.test.ts`, `firstmateAgent.delivery.test.ts` and `firstmateAgent.deliveryCards.test.ts`), its note and unknown task refusals (`firstmateAgent.capture.test.ts`), and the crew's merge-looking action and action count refusals (`cardActions.merge.test.ts` and `crewmateCards.completion.test.ts`).
   `src/core/orchestrator/cardDecisionActions.ts` selects the automatic decision tests, which drive it through the crew harness.
-  So is the reply side split out of `CardActions`, `src/core/orchestrator/cardReplies.ts`, which only `cardActions.ts` imports, to the tests an edit to that code selected while it lived in `cardActions.ts`.
+  So is the reply side split out of `CardActions`,
+  `src/core/orchestrator/cardReplies.ts`,
+  which only `cardActions.ts` imports,
+  to the tests an edit to that code selected while it lived in `cardActions.ts`.
+  Each module `tests/helpers/cardServiceHarness.ts` imports selects the tests that build their card service through it, a hub over `TWO_HOP_IMPORTER_CAP`.
   The owners `TaskService` keeps behind its own methods, `src/core/tasks/recordCloses.ts`, `src/core/tasks/crewFilings.ts` and `src/core/tasks/taskCardClicks.ts`, are linked too, to the tests that drive their close and drop, filings and task card clicks through it.
   So are the owners the protected Secrets owner keeps behind its own methods, `src/core/secrets/brokeredUses.ts` and `src/core/secrets/recoverySealing.ts`, to the tests that drive its brokered uses and the archives it seals, and `src/core/secrets/vault.ts` to `src/core/secrets/settings.test.ts`, which pins the secrets an approval names as Settings shows them, all through `ProtectedSecrets`, a hub over `TWO_HOP_IMPORTER_CAP`.
   The Integrations settings owners `IntegrationActions.tsx`, `IntegrationInbox.tsx`, `IntegrationKeys.tsx` and `IntegrationSignInAsides.tsx` select the tests that reach them through `IntegrationsTab.tsx`.
@@ -117,7 +121,13 @@ Record the version, selection reasons, files or parts, required platforms or dev
   So are the thread and evidence owners `CardStore` keeps behind its own methods, `src/core/storage/cardThreadStore.ts` and `src/core/storage/cardEvidenceStore.ts`, each to the tests that drive its tables through `cardStore.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   Every module `src/core/index.ts` imports selects the tests that start the core through `index.ts`, a hub over `TWO_HOP_IMPORTER_CAP`.
   `src/core/homeMove/outgoingRecord.ts` and `src/core/homeMove/outgoingRun.ts` select the resume and pack tests that drive interrupted copies and the record's packs through move wiring and `OutgoingHomeMove`, beyond two hops.
-  What the Chrome engine and its connection guard import, `src/main/host/pageProtocol.ts`, `src/core/browser/addresses.ts`, `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`, selects the engine's three probe files, which start both through `tests/helpers/chromeEngineSite.ts`, three hops away.
+  What the Chrome engine and its connection guard import,
+  `src/main/host/pageProtocol.ts`,
+  `src/core/browser/addresses.ts`,
+  `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`,
+  selects the engine's three probe files,
+  which start both through `tests/helpers/chromeEngineSite.ts`,
+  three hops away.
   An inventory test declares additional indirect files in an `inventoryFiles` literal array of project-relative file paths in its own test file, as `src/shared/actions.test.ts` does for its settings request schemas.
   A generated file's freshness test that reads a source no path constant names declares that source the same way, as `src/core/personal/infinitaryEnv.test.ts` does for `src/shared/personal/knowledgeContracts.ts`, which the contracts file it reads re-exports.
   A test that pins a file's output it reaches only through another module declares that file the same way: `src/shared/publishedContract.test.ts` declares `docs/contract.json`, and `src/core/orchestrator/crewFacts.test.ts` the modules whose feed and timeline lines it pins (INF-3545).
@@ -144,15 +154,33 @@ Full local journey suites remain prohibited.
 ## The read ledger
 
 The unit test chooser (`scripts/unit-reach.ts`) selects tests by what each one read, not by rows written for each reader (INF-16544, part reach-from-reads).
-`tests/helpers/readRecorder.ts` wraps the `node:fs` readers, listers and stat calls when a run names a folder in `INFINITARY_READ_LEDGER_DIR`, which only `verify.yml`'s Linux Unit tests groups do, and each test file writes one report there when it ends.
-`scripts/read-ledger.ts` turns the reports into `tests/helpers/readLedger.json`: the project files each test file read, the folders it listed, the files a module read while it loaded, and every test file the project then had.
+`tests/helpers/readRecorder.ts` wraps the `node:fs` readers,
+listers and stat calls when a run names a folder in `INFINITARY_READ_LEDGER_DIR`,
+which only `verify.yml`'s Linux Unit tests groups do,
+and each test file writes one report there when it ends.
+`scripts/read-ledger.ts` turns the reports into `tests/helpers/readLedger.json`:
+the project files each test file read,
+the folders it listed,
+the files a module read while it loaded,
+and every test file the project then had.
 A read made while a module loads is credited to it and the modules loading it, not to a helper it calls (`docs/testing/called-helpers.md`); the chooser walks such a module like a changed file.
 A read made by the chooser itself is credited to nobody, so a test that runs the chooser is not selected by every change.
-`.github/workflows/test-times.yml` rebuilds the ledger once a day from the newest passed merge batch, beside the measured test times, and keeps it as the `test-times` artifact when it drifts, which the same rule commits.
-A changed file selects every test that read it; a test file the ledger does not name, which is an added one, selects the tests that list every test file; a new file in a folder selects the tests that listed that folder.
+`.github/workflows/test-times.yml` rebuilds the ledger once a day from the newest passed merge batch,
+beside the measured test times,
+and keeps it as the `test-times` artifact when it drifts,
+which the same rule commits.
+A changed file selects every test that read it;
+a test file the ledger does not name,
+which is an added one,
+selects the tests that list every test file;
+a new file in a folder selects the tests that listed that folder.
 An owner split out of a module that is its only importer reaches what that module reaches, up to three importers up, so a split needs no row.
 The ledger can be a day old: a read a test gained since is chosen by imports and the rows above until the next rebuild.
-A Linux record cannot run a Windows case, so the Windows routing (`scripts/windows-paths.ts`, `scripts/unit-repeats.ts --windows`) keeps its own reading; the hub, three-hop and child-process rows stay because a read through another process is not recorded.
+A Linux record cannot run a Windows case,
+so the Windows routing (`scripts/windows-paths.ts`,
+`scripts/unit-repeats.ts --windows`) keeps its own reading;
+the hub,
+three-hop and child-process rows stay because a read through another process is not recorded.
 
 ## Actions artifact retention
 
@@ -175,10 +203,25 @@ Retention applies to new uploads only; existing artifacts keep their expiry date
 
 ## The Actions cache's room
 
-The repository's Actions cache holds 20 GB, under the enterprise's and the organization's ceilings of 20 GB; GitHub bills what it stores above 10 GB, and past the limit it removes the least recently used entries first.
-Main's own entries take about 11.4 GB: the 13 Linux check images (about 5.1 GB) and the emulator's SDK packages (2.3 GB) from `check-images.yml`, the pnpm store for each Linux chip (1.7 GB), Gradle's cache (1.3 GB) and Robolectric's framework (0.2 GB) from `android-cache.yml`, and the Electron, git, Swift and other downloads (0.8 GB).
+The repository's Actions cache holds 20 GB,
+under the enterprise's and the organization's ceilings of 20 GB;
+GitHub bills what it stores above 10 GB,
+and past the limit it removes the least recently used entries first.
+Main's own entries take about 11.4 GB:
+the 13 Linux check images (about 5.1 GB) and the emulator's SDK packages (2.3 GB) from `check-images.yml`,
+the pnpm store for each Linux chip (1.7 GB),
+Gradle's cache (1.3 GB) and Robolectric's framework (0.2 GB) from `android-cache.yml`,
+and the Electron,
+git,
+Swift and other downloads (0.8 GB).
 That is more than GitHub's free 10 GB, where main's entries would evict each other, Gradle's and Robolectric's among them, and every Android job would fetch its libraries from Maven Central.
-Another branch or a pull request restores only its own entries and main's, so what it saves helps only its own later runs: Gradle's cache, Robolectric's framework, the Tailscale library and the Linux check images are saved only on main ("The Android check on request"; `docs/linux-packages.md`, "The images").
+Another branch or a pull request restores only its own entries and main's,
+so what it saves helps only its own later runs:
+Gradle's cache,
+Robolectric's framework,
+the Tailscale library and the Linux check images are saved only on main ("The Android check on request";
+`docs/linux-packages.md`,
+"The images").
 An entry saved where main's is missing, such as the SDK packages a journeys request fills or `setup-go`'s module cache, stays with that branch or pull request.
 
 ## Linux Secrets after a restart

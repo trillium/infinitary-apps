@@ -255,8 +255,11 @@ export const phoneWordsFile = (path: string) =>
  * naming no message.
  */
 function wordsLines(path: string, text: string, changed: readonly number[]): (string | undefined)[] {
-  if (PHONE_HOSTS.test(path)) return hostLines(text, changed);
   const lines = text.split("\n");
+  // The fork's phone scope: a host's line outside every declaration has the empty name, which no message bears, so it
+  // is code, not a word; only a blank or comment line is quiet.
+  if (PHONE_HOSTS.test(path)) return hostLines(text, changed)
+    .map((message, at) => message === "" && !quietLine(lines[changed[at]! - 1]?.trim() ?? "") ? undefined : message);
   return changed.map((line) => {
     const at = lines[line - 1]?.trim() ?? "";
     if (quietLine(at)) return "";
@@ -1619,7 +1622,7 @@ function main(): void {
       ...(since ? [`Only the change's own edits since its last pass at ${since.commit}${since.batch ? `, read from the batch version ${since.batch} it was built on,` : ""} count; the earlier pass stays the proof for every other part. Edited since: ${since.files.join(", ") || "nothing"}.`, ""] : []),
       ...(failed ? [`The branch's newest request failed at ${failed.commit}. The change's own edits since then reach ${failed.reached.join(", ") || "no part"}; its passes of the other parts stay their proof and run again only when their part is reached. Kept: ${failed.kept.map(phonePassName).join(", ") || "none"}.`, ""] : []),
       ...(quiet.length ? [`These files change only comments, so they reach no part: ${quiet.join(", ")}.`, ""] : []),
-      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed beyond the contract version number and comments."]),
+      ...(decision.run ? decision.reasons.map((reason) => `- ${reason}`) : ["No phone input the gate uses changed beyond the contract version number, comments and generated words files whose change edits only words (scripts/fork-phone-scope.ts)."]),
       ...(packageOnly ? ["", `The change's phone inputs are package test fixtures and generated files that reach no part, so one job runs ${packageTests.join(", ")} alone on a phone Mac, with no app build or simulator.`] : []),
       "", `Ordinary coverage: ${kept.join(" ") || "none"}; complete live selection: ${repeats.full}.`,
       `On the iPhone only: ${iphoneOnly.join(" ") || "none"}.`,

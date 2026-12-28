@@ -1012,6 +1012,14 @@ internal fun CardPage(
             CharacterReactions.pressed(card.id)
             // A plan's Critique leaves the stage at once too: the computer sends the card away until its critique is in.
             session.change(kind, PhoneCardRequest.`act`, args, restore = { drafts.type(card.id, words) }, taps = true)
+            val answered = if (critique) session.pressInPlace(PhoneCardRequest.`act`, args, card.id, taps = true)
+            // Open the page: the home answers the press with the page's address, for this device's browser alone.
+            val effect = answered["effect"]
+            if (effect["target"].text == "card-page") effect["cardPage"]["address"].text?.let { address ->
+                // The address carries the page's key, so a refused open says so in the catalog's words, never with the address.
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(address))) }
+                    .onFailure { session.say(PhoneMessages.`cardPageOpenRefused`(), card.id) }
+            }
             drafts.type(card.id, "")
             letGo(held)
         }

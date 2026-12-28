@@ -119,7 +119,8 @@ export type AuthNotice = z.infer<typeof authNoticeSchema>;
  * Which backend serves a provider's accounts. `pi` is the default; `claude`
  * and `antigravity` are the two subscriptions Pi cannot reach. Pi and Claude
  * each have a Firstmate seat of their own (`src/core/orchestrator/seat.ts`);
- * Antigravity runs crewmates only (docs/antigravity-client.md).
+ * Antigravity runs crewmates only (docs/antigravity-client.md), and
+ * OpenCode has no seat either (docs/opencode-client.md).
  */
 export const backendIdSchema = z.enum(["pi", "claude", "antigravity"]);
 export type BackendId = z.infer<typeof backendIdSchema>;

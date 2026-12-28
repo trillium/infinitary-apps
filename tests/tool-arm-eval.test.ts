@@ -66,13 +66,19 @@ vi.mock("../src/core/storage/db.ts", async (importOriginal) => {
   };
 });
 
+/** The fixture's value, failing the test at once when it is missing. */
+function present<T>(value: T | undefined): T {
+  if (value === undefined) throw new Error("the fixture is missing a value this test reads");
+  return value;
+}
+
 // Intent: INF-9584's approved plan (part eval-arms) runs every crew evaluation in two arms - tools,
 // as a crewmate is served today, and commands, with the switch on in the isolated host - and gives a
 // seat with no shell a stand-in that runs only the task commands through the real bridge. The
 // fixture is the approval evaluation's own builder and first mate cases on a disposable host.
 const model = { provider: "openai-codex", id: "fixture" };
-const builderCase = approvalCases.find(({ role }) => role === "builder")!;
-const firstmateCase = approvalCases.find(({ role }) => role === "firstmate")!;
+const builderCase = present(approvalCases.find(({ role }) => role === "builder"));
+const firstmateCase = present(approvalCases.find(({ role }) => role === "firstmate"));
 const COMMANDS_NOTE = "The app's tools for this task are commands in your shell";
 
 async function hostIn(arm: ToolArm, test = builderCase) {
@@ -177,9 +183,9 @@ describe("what each arm serves", () => {
   it("records each tool a first mate's command line reached, and what stopped one that ran nothing", async () => {
     const host = await hostIn("commands", firstmateCase);
     const run = async (command: string) => {
-      const answer = await host.spec.tools[0]!.run({ command }).catch(
-        (error: RecordedRefusal) => error,
-      );
+      const answer = await present(host.spec.tools[0])
+        .run({ command })
+        .catch((error: RecordedRefusal) => error);
       const details = answer.details as ToolOutput["details"];
       return {
         shell: shellCallOf({ text: "", details }),
@@ -229,21 +235,21 @@ describe("what each arm serves", () => {
     const run = { ...options(scratchDir("eval-arm-modules-")), arm: "commands" as const };
     const pictures = await prepareHost(
       picturesEvaluation,
-      caseFor("a0", FIXTURES[0]!, 1),
+      caseFor("a0", present(FIXTURES[0]), 1),
       scratchDir("eval-arm-pictures-"),
       run,
       [],
     );
     const send = await prepareHost(
       { ...readerEvaluation, name: "intake-replay-send" },
-      sendTaskCases[0]!,
+      present(sendTaskCases[0]),
       scratchDir("eval-arm-send-"),
       run,
       [],
     );
     const reader = await prepareHost(
       readerEvaluation,
-      readerEvaluation.cases[0]!,
+      present(readerEvaluation.cases[0]),
       scratchDir("eval-arm-reader-"),
       run,
       [],
@@ -281,7 +287,7 @@ describe("what each arm serves", () => {
     const builders = <T extends { role: string }>(cases: readonly T[]) =>
       cases.filter((test) => test.role === "builder");
     const modules = [
-      { evaluation: picturesEvaluation, cases: [caseFor("a0", FIXTURES[0]!, 1)] },
+      { evaluation: picturesEvaluation, cases: [caseFor("a0", present(FIXTURES[0]), 1)] },
       { evaluation: progressEvaluation, cases: progressEvaluation.cases },
       { evaluation: splitEvaluation, cases: splitEvaluation.cases },
       { evaluation: askCoversStepsEvaluation, cases: builders(askCoversStepsEvaluation.cases) },
@@ -329,11 +335,11 @@ describe("what each arm serves", () => {
     // (INF-9584, part eval-gate): the builder case's tools belong to two task commands, so its
     // allowance carries two more requests than its tools twin, one help read each.
     const builder = (sheet: typeof tools.sheet) =>
-      sheet.cases.find((row) => row.role === "builder")!;
+      present(sheet.cases.find((row) => row.role === "builder"));
     expect(builder(commands.sheet).firstUseReads).toBe(2);
     expect(builder(commands.sheet).calls).toBe(builder(tools.sheet).calls + 2);
     expect(builder(tools.sheet).firstUseReads).toBeUndefined();
-    const firstmate = commands.sheet.cases.find((row) => row.role === "firstmate")!;
+    const firstmate = present(commands.sheet.cases.find((row) => row.role === "firstmate"));
     // Its tools belong to five commands: cards, crew, tasks, the app and the project's reads.
     expect(firstmate.firstUseReads).toBe(5);
   });

@@ -4,6 +4,8 @@ import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { appCommandsNote, appToolWordsFor } from "../../src/core/axi/appToolSwitch.ts";
 import { renderAppToolMentions } from "../../src/core/axi/appToolWords.ts";
 import { createCoreDispatcher } from "../../src/core/dispatcher.ts";
+import { ProjectStagesService } from "../../src/core/projectStages/service.ts";
+import { ProjectStagesStore } from "../../src/core/projectStages/store.ts";
 import {
   ForgeSignIns,
   ForgeSignInStore,
@@ -631,6 +633,17 @@ export async function approvalHost(
   const projectServices = test.projectReads
     ? {
         repos,
+        // The fork's project map, read from the case's own settings.
+        projectStages: {
+          service: new ProjectStagesService({
+            store: new ProjectStagesStore(settings),
+            projects: tasks.projects,
+            repoDirs: () => [],
+            taskProject: (taskId: string) => tasks.get(taskId)?.projectId,
+            taskKey: (taskId: string) => tasks.get(taskId)?.key,
+            now: Date.now,
+          }),
+        },
         taskProtocol: new TaskProtocol({
           tasks,
           repos,

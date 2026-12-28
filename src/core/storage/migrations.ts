@@ -1346,6 +1346,8 @@ export const MIGRATIONS: readonly Migration[] = [
   addRepoWorkingBranch,
   // A task lane held after the app stopped under its turn twice; its own comment says what and how to undo it.
   addCrashCounts,
+  // A paced rule; docs/saved-data-compatibility.md says what and how to undo it.
+  (db) => addColumn(db, "schedules", "paced", "INTEGER"),
   // A task's conversations once its approved builder rested; docs/saved-data-compatibility.md says what and how to undo it.
   (db) => addColumn(db, "task_execution", "conversations_json", "TEXT"),
   // What the quiet look reads; its own comment says what and how to undo it.

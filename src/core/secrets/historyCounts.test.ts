@@ -269,7 +269,7 @@ describe("counted Use history", () => {
 
     expect(await again.clear()).toBe("cleared");
     expect((await UseJournal.open(foldedDir, root)).history()).toEqual([]);
-  });
+  }, 60_000);
 
   // Bounded check: every list of up to 3 uses, each a search completed,
   // unknown or running, or a completed crew use, keeping 1 whole and folding

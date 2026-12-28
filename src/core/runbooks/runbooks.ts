@@ -475,7 +475,7 @@ export class Runbooks {
     if (!root) throw new Error("Choose a built-in runbook or your runbooks folder.");
     return root;
   }
-  async files(id?: string): Promise<string[]> {
+  async folderFiles(id?: string): Promise<string[]> {
     const root = this.folderToRead(id);
     // Unlike Open folder here, a read from another computer creates nothing.
     if (id === undefined && !existsSync(root)) return [];

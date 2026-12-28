@@ -313,7 +313,13 @@ A `device_update` event may carry `copy` and `run`, a computer's `otherVersion` 
 ### Calls
 
 A call's pushes (`inf:call:live`) go only to the window or phone that started it (`docs/live-voice.md`, "A call").
-A listener whose connection lists `call-turns` also hears `turn`, each exchange of the call whole each time it changes, and an optional `reply` on each `audio` push, the reply the turn holding the voice's words names (`callTurnSchema`, `src/shared/liveVoice.ts`; `docs/live-voice.md`, "Turns").
+A listener whose connection lists `call-turns` also hears `turn`,
+each exchange of the call whole each time it changes,
+and an optional `reply` on each `audio` push,
+the reply the turn holding the voice's words names (`callTurnSchema`,
+`src/shared/liveVoice.ts`;
+`docs/live-voice.md`,
+"Turns").
 One that does not list it hears exactly the kinds and fields it heard before, `words` included, since its strict reader drops a push with a kind or field it does not know.
 A spoken message's `user_turn` event, its last round and its conversation round carry an optional `callTurn`, the key of the turn it was spoken in, which an older side ignores.
 

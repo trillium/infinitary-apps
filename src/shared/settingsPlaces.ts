@@ -33,10 +33,11 @@ export type SettingsPlace = {
    * `tmux` only under the tmux preset; `grouping` only where Group crew
    * animation shows (two projects, a second computer that runs work, or a
    * choice other than By computer); `presence` only where this computer
-   * watches whether you are away; `state` only while something Settings
-   * reads holds, such as the inbox being on, which no window knows before
-   * Settings draws. Command search lists a row only where its window draws
-   * it, so never a `state` row.
+   * watches whether you are away; `contents` only in a build that carries a
+   * list of what it adds (`releaseNotes.buildContents`); `state` only while
+   * something Settings reads holds, such as the inbox being on, which no
+   * window knows before Settings draws. Command search lists a row only where
+   * its window draws it, so never a `state` row.
    */
   drawnOn?:
     | "dock"
@@ -47,6 +48,7 @@ export type SettingsPlace = {
     | "tmux"
     | "grouping"
     | "presence"
+    | "contents"
     | "state";
 };
 
@@ -55,6 +57,7 @@ const FONT_ROW_PREFIX = "font-";
 // A null family has no individually named places; the section owns any arrivals.
 export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | null>> = {
   [FONT_ROW_PREFIX]: FONT_SLOTS,
+  "cursorless-": null,
   "image-generation-": null,
   "policy-": null,
   "project-panel-": null,
@@ -274,6 +277,57 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   { section: "keyboard", item: "keyboard-reminders", title: m.settingsKeyboardReminders },
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
+  { section: "keyboard", item: "line-enders", title: m.settingsKeyboardLineEnders },
+  { section: "keyboard", item: "line-ender-words", title: m.settingsKeyboardLineEnderWords },
+  {
+    section: "keyboard",
+    item: "window-title-names-view",
+    title: m.settingsKeyboardWindowTitleNamesView,
+  },
+  {
+    section: "keyboard",
+    item: "next-tab-follows-view",
+    title: m.settingsKeyboardNextTabFollowsView,
+  },
+  { section: "keyboard", item: "card-button-words", title: m.settingsKeyboardCardButtonWords },
+  { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
+  {
+    section: "keyboard",
+    item: "cursorless-cheatsheet",
+    title: m.settingsKeyboardCursorlessCheatsheet,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-show-on-start",
+    title: m.settingsKeyboardCursorlessShowOnStart,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-line-height",
+    title: m.settingsKeyboardCursorlessLineHeight,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-card-cursor",
+    title: m.settingsKeyboardCursorlessCardCursor,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-type-at-cursor",
+    title: m.settingsKeyboardCursorlessTypeAtCursor,
+  },
+  { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
+  { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
+  {
+    section: "keyboard",
+    item: "cursorless-separators",
+    title: m.settingsKeyboardCursorlessSeparators,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-stability",
+    title: m.settingsKeyboardCursorlessStability,
+  },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
     section: "keyboard",
@@ -316,6 +370,58 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "delete-inbox-notes",
     title: () => INBOX_WORDS.deleteTitle,
     drawnOn: "state",
+  },
+  // The fork's rows, drawn in the tabs that hold them (AppearanceTab, SubscriptionsTab, GeneralTab).
+  { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
+  { section: "appearance", item: "tradeoff-chart", title: m.settingsAppearanceTradeoffChart },
+  { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
+  {
+    section: "appearance",
+    item: "choice-leaves-at-once",
+    title: m.settingsAppearanceChoiceLeavesAtOnce,
+  },
+  { section: "appearance", item: "card-back", title: m.settingsAppearanceCardBack },
+  { section: "appearance", item: "read-cards-aloud", title: m.settingsAppearanceReadCardsAloud },
+  {
+    section: "appearance",
+    item: "send-opens-conversation",
+    title: m.settingsAppearanceSendOpensConversation,
+  },
+  {
+    section: "appearance",
+    item: "fast-path-presses",
+    title: m.settingsAppearanceFastPathPresses,
+  },
+  { section: "appearance", item: "computer-links", title: m.settingsAppearanceComputerLinks },
+  { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
+  { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
+  { section: "subscriptions", item: "early-reset", title: m.settingsEarlyResetTitle },
+  { section: "general", item: "web-view", title: m.settingsGeneralWebView },
+  { section: "general", item: "web-view-reach", title: m.settingsGeneralWebViewReach },
+  { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
+  {
+    section: "general",
+    item: "build-contents",
+    title: m.settingsBuildContentsTitle,
+    drawnOn: "contents",
+  },
+  {
+    section: "general",
+    item: "crew-finishes-declared",
+    title: m.settingsAppearanceCrewFinishesDeclared,
+  },
+  {
+    section: "general",
+    item: "daily-lock",
+    title: m.settingsDailyLockTitle,
+    drawnOn: "home-settings",
+  },
+  // A computer that controls the home draws it too, but only once that home's build has the switch.
+  {
+    section: "general",
+    item: "words-act-like-clicks",
+    title: m.settingsGeneralWordsAct,
+    drawnOn: "home-settings",
   },
   {
     section: "community",

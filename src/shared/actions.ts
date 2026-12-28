@@ -298,36 +298,6 @@ const actionLines = {
     done: (v) =>
       `Applied the change to ${(v.repo as RepoView).name}'s .infinitary/settings.json. ${repoPolicyOutcome(v.repo as RepoView)}`,
   },
-  // Repositories join another project with their tasks, keys kept (INF-5005,
-  // docs/fleet.md "Moving a repository to another project"): asked, through
-  // the app's move card unless the captain's exact words named the move.
-  "project-move": {
-    area: "projects",
-    tier: "asked",
-    change: "inf:repos:move",
-    current: "inf:projects:list",
-    value: z.strictObject({
-      repoIds: z.array(z.string().min(1)).min(1),
-      project: repoMoveTargetSchema,
-    }),
-    line: "Move repositories (repoIds from the current projects) into another project: project is its task key, or {own:true} for a project of their own (one repository; key only when the captain chose one). Each keeps its name, folder and settings, and its tasks join with their keys; an emptied project leaves the list with its automations moving along. Combine projects this way, never by removing and adding back. Exact captain words apply; otherwise the app asks on its move card.",
-    toRequest: (v) => [v.repoIds, v.project],
-    readValue: (c) => ({
-      projects: (c as ProjectView[])
-        .filter((project) => !project.archived && (project.repos?.length ?? 0) > 0)
-        .map(({ key, name, repos }) => ({
-          key,
-          name,
-          repositories: (repos ?? []).map(({ id, name }) => ({ id, name })),
-        })),
-    }),
-    done: (v) => {
-      const moved = (v.repos as { name: string }[]).map((repo) => repo.name);
-      const names =
-        moved.length > 1 ? `${moved.slice(0, -1).join(", ")} and ${moved.at(-1)}` : moved[0];
-      return `Moved ${names} into ${(v.project as { name: string }).name}`;
-    },
-  },
   // A project of several repositories has a name of its own (INF-4220,
   // docs/fleet.md "Adding a repository to a project"); a project of one is
   // named with its repository through project-settings.
@@ -897,13 +867,14 @@ const actionLines = {
   "panel-remove": guidance(
     "panels",
     "own-words",
-    "Use personalize to remove a panel, only on the captain's own words.",
+    "Use personalize to remove a panel, and install_plugin's remove to remove an added runbook, only on the captain's own words.",
+    ["inf:plugins:remove", "inf:settings:runbooks:remove"],
   ),
   "task-actions": guidance(
     "general",
     "asked",
-    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue and drop, and move_task to move started work to another computer.",
-    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move"],
+    "Use update_task, interrupt_crewmate or steer_crewmate for task start, stop, continue, drop and a switch to another model, and move_task to move started work to another computer.",
+    ["inf:task:abort", "inf:task:delete", "inf:task:run", "inf:task:move", "inf:task:switch-model"],
   ),
   settle: guidance(
     "general",
@@ -1231,36 +1202,6 @@ const actionLines = {
     toRequest: (v) => (v.provider ? [v.provider] : []),
     readValue: (c) => ({ slots: c }),
     done: (v) => `crew slots reset for ${v.provider ?? "all providers"}`,
-  },
-  "model-pins": {
-    fields: ["pins", "dormantPins"],
-    area: "intelligence",
-    tier: "asked",
-    change: "inf:settings:routing:set",
-    current: "inf:settings:routing:get",
-    value: z
-      .strictObject({
-        pins: z
-          .array(z.strictObject({ provider: z.string().min(1), id: z.string().min(1) }))
-          .optional(),
-        restore: z.literal(true).optional(),
-      })
-      .refine((v) => (v.pins === undefined) !== (v.restore === undefined), {
-        message: "model-pins takes pins, or restore alone",
-      }),
-    line: "Replace the ordered model pins that Infinitary tries first. restore true puts back the saved pins (dormant) after the current ones, as Settings → Intelligence's Restore does.",
-    toRequest: (v, c) => {
-      const routing = c as RoutingSettings;
-      if (v.restore !== true) return [{ ...routing, pins: v.pins }];
-      if (!routing.dormantPins?.length) throw new Error("No saved pins to restore.");
-      return [restoredPins(routing)];
-    },
-    readValue: (c) => ({
-      pins: (c as RoutingSettings).pins,
-      dormant: (c as RoutingSettings).dormantPins ?? [],
-    }),
-    done: (v) =>
-      `model pins ${(v.pins as { provider: string; id: string }[]).map((p) => `${p.provider}/${p.id}`).join(", ") || "cleared"}`,
   },
   "decision-model": {
     fields: ["answerer"],

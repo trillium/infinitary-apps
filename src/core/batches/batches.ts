@@ -933,7 +933,9 @@ export class Batches {
    */
   pass(repoId: string): Promise<void> {
     return this.turns.pass(repoId, () =>
-      this.step(repoId).catch((caught: unknown) => this.turnFailed(repoId, caught)),
+      callingGitHub("batches", () => this.step(repoId)).catch((caught: unknown) =>
+        this.turnFailed(repoId, caught),
+      ),
     );
   }
 

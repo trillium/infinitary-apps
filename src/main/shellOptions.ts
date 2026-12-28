@@ -14,6 +14,7 @@ import type { DictationKey } from "@shared/dictation";
 import type { PushChannel } from "@shared/ipc";
 import type { KeySystem } from "@shared/platform";
 import type { WindowKeyReminders } from "@shared/windowAnswer";
+import type { WindowRunAnswer, WindowRunAsk } from "@shared/windowRun";
 import type { AttendanceOptions } from "./attendance";
 import type { BesideOptions, BesideWindow } from "./besideWindow";
 import type { LocalWindow, LocalWindowOptions } from "./view/localWindow";
@@ -79,6 +80,8 @@ export type ShellOptions = {
   };
   /** This computer's key reminder, once the window's profile has one (`./keyReminders.ts`). */
   keyReminders?: () => WindowKeyReminders | null;
+  /** A window command asked from outside the window (`./windowRuns.ts`). */
+  windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
   /**
    * This user's work folder (docs/helper.md, "Where it keeps its data"): a
    * Mac that runs its home's work keeps its grant there, which this app

@@ -140,7 +140,12 @@ with the check on what tasks may use under `Infinitary Secrets/task-uses-head`,
 which Credential Manager lists under Windows Credentials.
 Each allow is confirmed with Windows Hello, or with the person's Windows password where Hello is off.
 Where Hello is off and the account has no password, that dialog can confirm nobody: once the person presses OK there with nothing typed, Settings and the card say to set a password until the app quits or one is set (`docs/secrets.md`, "On a computer that cannot confirm you").
-A Windows PC whose window controls a first mate elsewhere can approve that home's Secrets uses with a key Windows Hello holds, set up under Settings -> Devices; where Windows Hello is not set up it keeps no key, never takes the Windows password instead, and the home's row says to set Windows Hello up (`docs/secrets.md`, "Remote decisions").
+A Windows PC whose window controls a first mate elsewhere can approve that home's Secrets uses with a key Windows Hello holds,
+set up under Settings -> Devices;
+where Windows Hello is not set up it keeps no key,
+never takes the Windows password instead,
+and the home's row says to set Windows Hello up (`docs/secrets.md`,
+"Remote decisions").
 A Windows password can confirm the first device, or another device while the home cannot confirm and no enrolled computer controls it.
 Signing an enrollment, backup, restore, Start over or Copy value still requires Windows Hello.
 The paired window uses its own native file pickers and concealed clipboard (`docs/secrets.md`, "Recovery boundary" and "Copying a value").
@@ -160,13 +165,35 @@ A Windows PC that keeps a copy offers Take over while the home is out of reach, 
 Setting `vars.WINDOWS_RUNNER` to a place of the project's own, a fresh standard account on the PC removed when the job ends, pins the build back there; `hosted` always takes the hosted machine.
 It installs, builds and packages the installer and the zip of the same app folder, unpacks the zip with Windows' own `tar.exe` and asks its `Infinitary.exe` for `work version`, keeps both on the run with their `SHA256SUMS` as the `windows-installer` artifact (a request keeps them as `windows-installer-<key>`, "Named journeys" below), and hands both lines of `SHA256SUMS` to a calling workflow as the `sums` output; only a release's upload job publishes them.
 Beside the build, on the same Windows, `tests` runs the Windows-only tests, so the fresh Windows 11 check starts once the installer is built; a failed test still fails the workflow, and so its caller's Windows check, and a batch's or a cut's stop cancels it with the build.
-A call that names `tests`, as a pushed branch's check does for the Windows-only tests its change reaches (`docs/testing.md`, "What a pull request runs"), builds nothing, so the fresh Windows 11 check skips too, and `tests` runs only the named files, each alone, every one though another failed.
-It runs `src/core/policy/readPolicy.registry.integration.test.ts`, which reads a policy from the machine's real registry (`docs/managed-policy.md`), `src/core/hooks/hookRunner.integration.test.ts`, which runs hooks whose program is missing under the real `cmd.exe` ([hooks](hooks.md), "Where it runs"), and `src/core/integrations/providers/mcp/windowsRuns.integration.test.ts`, which starts MCP servers from Runs lines written as a person on Windows writes them ([integrations](integrations.md), "MCP servers"); Each test the job runs is one file in `.github/windows-tests/` with its name, its test file and why it runs there, so a new test adds a file; `scripts/windows-paths.ts` counts those entries and the test files they name as the check's own, so a change to one runs the Windows check.
+A call that names `tests`,
+as a pushed branch's check does for the Windows-only tests its change reaches (`docs/testing.md`,
+"What a pull request runs"),
+builds nothing,
+so the fresh Windows 11 check skips too,
+and `tests` runs only the named files,
+each alone,
+every one though another failed.
+It runs `src/core/policy/readPolicy.registry.integration.test.ts`,
+which reads a policy from the machine's real registry (`docs/managed-policy.md`),
+`src/core/hooks/hookRunner.integration.test.ts`,
+which runs hooks whose program is missing under the real `cmd.exe` ([hooks](hooks.md),
+"Where it runs"),
+and `src/core/integrations/providers/mcp/windowsRuns.integration.test.ts`,
+which starts MCP servers from Runs lines written as a person on Windows writes them ([integrations](integrations.md),
+"MCP servers");
+Each test the job runs is one file in `.github/windows-tests/` with its name,
+its test file and why it runs there,
+so a new test adds a file;
+`scripts/windows-paths.ts` counts those entries and the test files they name as the check's own,
+so a change to one runs the Windows check.
 It also runs `src/core/terminalStep/wrapper.integration.test.ts`, a terminal step's PowerShell wrapper under the real Windows PowerShell ([required actions](required-actions.md), "A step that runs in your terminal"), and `src/core/helper/updateTrial.windows.integration.test.ts`, which runs a Windows PC's own copy under the real Windows: the update's PowerShell watcher in every order of the trial's actors, a copy unpacked by `tar.exe` into an owner-only folder, and a script started outside the program that asked (`docs/helper.md`, "A Windows PC's own copy").
 And it runs `src/main/windowsPowerShell.integration.test.ts`, which reads a data folder's access list and an installer's signature through the app's own Windows PowerShell calls with the module path PowerShell 7 hands its children ("Windows PowerShell" above).
 It also runs `src/core/placed/windowsJobRestart.integration.test.ts`, which reopens a heavy run's job by its name after the program that made it exited ([heavy runs](heavy-runs.md), "On Windows"), and `src/core/jobs/jobStop.integration.test.ts`, which stops a task's background job whose heavy run runs in Git Bash by its id, by its task's end and by the app's quit, and reads Windows' own process list for anything left ([heavy runs](heavy-runs.md), "Cancelling a run").
 And `src/main/awakeHold.windows.integration.test.ts` runs the stay-awake hold in a real Electron and reads it from `powercfg /requests` while work runs, after it ends and after the app quits (`docs/helper.md`, "Staying awake while it works"); Windows shows that list only to an administrator, as the hosted machine's account is, so the case fails on a standard account such as `vars.WINDOWS_RUNNER` may name.
-It runs `src/main/host/chrome/chromePictures.windows.integration.test.ts`, which takes a task browser's pictures one after another on a fresh page in the machine's own Edge, and in Chrome where it is installed (`docs/task-browser.md`, "Google Chrome as a second engine").
+It runs `src/main/host/chrome/chromePictures.windows.integration.test.ts`,
+which takes a task browser's pictures one after another on a fresh page in the machine's own Edge,
+and in Chrome where it is installed (`docs/task-browser.md`,
+"Google Chrome as a second engine").
 It runs `src/main/host/taskBrowserPictures.windows.integration.test.ts` too (`docs/task-browser.md`, "The page itself").
 It takes the built-in task browser's pictures in a real Electron, one after another on a fresh page and after a scroll.
 It runs `src/main/host/panelCapture.windows.integration.test.ts` too ([personal panels](personal-panels.md), "Build, live").
@@ -187,7 +214,11 @@ With more than one round each job's name ends `; round N of M` and each round ke
 `check` runs on a fresh Windows 11 virtual machine for each check, the captain's pick on the Windows plan.
 Its label says which queue the job waits in on the PC's Windows 11 places, from the caller's `queue` input: `shell-pc-win11-release` for a publishing release (`release.yml`), `shell-pc-win11-batch` for a merge batch (`batch-checks.yml`), and `shell-pc-win11` for every other run, a request and a release rehearsal included, as a rehearsal's Mac jobs keep their ordinary kinds (`docs/testing.md`, "Each Mac job's kind and size").
 A request that names an urgent, high or low `priority` waits in that priority's own queue instead, such as `shell-pc-win11-urgent` (`docs/testing.md`, "A check's place in line").
-The PC's placement service starts a waiting release job first, then a batch's, then the rest by priority, and each queue has a label of its own because among jobs that share a label GitHub gives a new runner the oldest one, whichever job the service started it for.
+The PC's placement service starts a waiting release job first,
+then a batch's,
+then the rest by priority,
+and each queue has a label of its own because among jobs that share a label GitHub gives a new runner the oldest one,
+whichever job the service started it for.
 `vars.WINDOWS_CLEAN_RUNNER`, when set, names the one label every run's job asks for instead; the update check ("The update check") takes the same label.
 The machine must have a standard person signed in at its desktop with Explorer running, no Git installed, and a runner that runs as that person; it is removed when the job ends.
 The portable Git sits in the job's temporary folder and on its own steps' search path only, so the app, opened through Explorer, never sees it.
@@ -222,10 +253,24 @@ That journey checks, in order:
    The journey ends the run as a crash would, and the task's next minute starts it again and it reaches the home again, with its copy as it was.
    When the home removes it, the run forgets the home and takes its task away.
    The window, opened on the person's own data folder, then joins such a home by its pasted link and sets up the same task, which reaches the home and leaves when the home removes it.
-   The window, which joined from beside the command it started, then leaves as Leave does: its own program ends, and the app starts again, starting the command again and opening beside it (`docs/run.md`, "The window starts it").
+   The window,
+   which joined from beside the command it started,
+   then leaves as Leave does:
+   its own program ends,
+   and the app starts again,
+   starting the command again and opening beside it (`docs/run.md`,
+   "The window starts it").
    The window then joins a home by its address with Windows' own `ssh.exe` (`tests/windows/loopbackSshd.ts`): the server is Win32-OpenSSH's `sshd.exe` from its release zip, pinned by its SHA-256 in `windows.yml`, run in the foreground as this person on the loopback, by key alone, handing each command to the job's Git Bash as a Mac's or Linux computer's shell would run it.
    The address is a door in front of that server whose TCP handshake completes only after 100 ms (`tests/windows/slowDoor.cs`), as across a network: a loopback connect is done before a client first looks, which hid a Windows `ssh-keyscan.exe` that waited out its whole timeout over any network.
-   A port nobody answers is refused as SSH off; the check line names the server's own key, read by `ssh.exe`; after the yes, `ssh.exe` signs in with the person's own key, the home's door answers a one-use link, and the window joins, sets up the same task, and leaves the same way when the home removes it.
+   A port nobody answers is refused as SSH off;
+   the check line names the server's own key,
+   read by `ssh.exe`;
+   after the yes,
+   `ssh.exe` signs in with the person's own key,
+   the home's door answers a one-use link,
+   and the window joins,
+   sets up the same task,
+   and leaves the same way when the home removes it.
    The PC's first mate offers no add by address, since Windows' own ssh keeps no control connection.
    A run asked with `home_link`, a one-use link from a throwaway home on another computer, also has the window join that home over the network, run its work until that home removes the PC, and end it.
 6. The removal entry's own command removes the app silently, as Settings does: the program, its removal entry and its Start menu entry are gone, and `%APPDATA%\infinitary` still holds the saved data.

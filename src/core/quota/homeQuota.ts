@@ -503,8 +503,17 @@ export function startHomeQuota(options: {
     quota,
     pushed: pushedQuota,
     catalogModels,
-    recordClaudeRateLimit: (accountId, pushed) =>
-      words.rateLimit(accountId, pushed, () => void quota.refresh("pushed")),
+    recordClaudeRateLimit: (accountId, pushed) => {
+      let asked = false;
+      words.rateLimit(accountId, pushed, () => {
+        asked = true;
+        void quota.refresh("pushed");
+      });
+      // A setup-token account is never asked of Anthropic: its turn's reading
+      // is its row, so every reading reads the allowance again now.
+      if (!asked && pushed.windowId && vault.setupTokens.has(accountId))
+        void quota.refresh("pushed");
+    },
     noteCutOff: (accountId, cutOff) =>
       allowance.noteCutOff(
         accountId,

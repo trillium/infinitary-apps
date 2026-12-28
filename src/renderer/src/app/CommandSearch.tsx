@@ -21,6 +21,7 @@ import { showFirstMate } from "../devices/FirstMateSwitcher";
 import { sectionWaitsForUpdate, showsSection } from "../devices/viewWords";
 import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
+import { useBuildContents } from "../settings/BuildContentsRow";
 import { bringForwardHeld } from "./bringForwardHeld";
 import { useCardPlaces } from "./cardPlacesRead";
 import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
@@ -65,7 +66,13 @@ export function CommandSearch() {
 
 const NO_TRIGGER = { current: null };
 
-type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow | SettingSearchRow;
+type SearchRow =
+  | CommandRow
+  | FirstMateSearchRow
+  | ProjectSearchRow
+  | CardSearchRow
+  | SettingSearchRow
+  | PlaceRow;
 
 function rowIdentity(row: SearchRow): string {
   if ("placeId" in row) return `${row.kind}:${row.placeId}`;
@@ -94,8 +101,10 @@ function SearchPanel({
   useSyncExternalStore(subscribeCardStage, cardStageUnreadSnapshot);
   const { bindings, panels, saved } = useInstalledKeymap();
   const presenceWatched = usePresence((s) => s.watched);
-  const only = shell.commandSearchOnly;
-  const opening = open ? (only ?? "mixed") : null;
+  const buildContents = useBuildContents();
+  const picks = shell.commandSearchPicks;
+  const only = picks === null ? shell.commandSearchOnly : null;
+  const opening = open ? (picks ?? only ?? "mixed") : null;
   const [previousOpening, setPreviousOpening] = useState(opening);
   if (opening !== previousOpening) {
     setPreviousOpening(opening);
@@ -111,9 +120,11 @@ function SearchPanel({
     if (opening !== null) setQuery(startWords);
   }
   const typed = query.trim() !== "";
-  const includeCards = only === "cards" || (only === null && typed);
-  const includeSettings = only === "settings" || (only === null && typed);
-  const { projectNames, severalProjects } = useProjectFocus();
+  const includeCards = picks === null && (only === "cards" || (only === null && typed));
+  const includeSettings = picks === null && (only === "settings" || (only === null && typed));
+  const focus = useProjectFocus();
+  const { projectNames, severalProjects } = focus;
+  const { labels } = useTaskKeyNames();
   const groupingShown = useCrewGroupingShown();
   useEffect(
     () => (open && (includeCards || picks === "task") ? taskKeyIndex.hold() : undefined),
@@ -161,7 +172,9 @@ function SearchPanel({
       )
     : [];
   // Each kept first mate by its computer's name, after the window's commands.
-  const firstMates = only ? [] : firstMateSearchRows(shell.firstMates, query);
+  const firstMates = only || picks !== null ? [] : firstMateSearchRows(shell.firstMates, query);
+  // Each project the top bar's pill offers, found by "filter by project" and its name.
+  const projects = only || picks !== null ? [] : projectSearchRows(focus, query);
   const settings = includeSettings
     ? settingSearchRows(query, {
         thisMac: shell.thisMac,
@@ -170,6 +183,7 @@ function SearchPanel({
         tmux: saved.preset === "tmux",
         grouping: groupingShown,
         presence: presenceWatched,
+        contents: (buildContents?.length ?? 0) > 0,
         severalProjects,
         sectionLabel: (id) => {
           const section = pluginHost.settingsSections.get(id);
@@ -183,7 +197,14 @@ function SearchPanel({
         },
       })
     : [];
-  const rows: SearchRow[] = [...commands, ...firstMates, ...cards, ...settings];
+  const rows: SearchRow[] = [
+    ...commands,
+    ...firstMates,
+    ...projects,
+    ...cards,
+    ...settings,
+    ...places,
+  ];
   const label =
     picks === "task"
       ? m.shellTaskSearchLabel()
@@ -391,20 +412,24 @@ function SearchPanel({
           const previous = rows[index - 1];
           const previousPanel = previous && "panel" in previous ? previous.panel : undefined;
           const heading = setting
-            ? index === commands.length + firstMates.length + cards.length
+            ? index === commands.length + firstMates.length + projects.length + cards.length
               ? m.shellSettingSearchGroup()
               : undefined
             : card
-              ? index === commands.length + firstMates.length
+              ? index === commands.length + firstMates.length + projects.length
                 ? m.shellCardSearchGroup()
                 : undefined
-              : firstMate
-                ? index === commands.length
-                  ? m.commandFirstMatesGroup()
+              : project
+                ? index === commands.length + firstMates.length
+                  ? m.commandProjectFocusGroup()
                   : undefined
-                : command?.panel !== previousPanel
-                  ? command?.panel
-                  : undefined;
+                : firstMate
+                  ? index === commands.length
+                    ? m.commandFirstMatesGroup()
+                    : undefined
+                  : command?.panel !== previousPanel
+                    ? command?.panel
+                    : undefined;
           return (
             <Fragment key={rowIdentity(row)}>
               {heading !== undefined && (
@@ -476,7 +501,7 @@ function SearchPanel({
                   >
                     {row.label}
                   </span>
-                  {(card ?? setting ?? firstMate) && (
+                  {(card ?? setting ?? firstMate ?? project ?? place)?.context && (
                     <span
                       style={{
                         fontSize: "var(--text-sm)",
@@ -484,7 +509,7 @@ function SearchPanel({
                         overflowWrap: "anywhere",
                       }}
                     >
-                      {(card ?? setting ?? firstMate)?.context}
+                      {(card ?? setting ?? firstMate ?? project ?? place)?.context}
                     </span>
                   )}
                   {row.refusal !== null && (

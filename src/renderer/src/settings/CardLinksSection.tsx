@@ -87,7 +87,7 @@ export function CardLinksSection() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => void navigator.clipboard.writeText(link.url).catch(() => {})}
+                  onClick={() => void copyText(link.url).catch(() => {})}
                 >
                   {m.cardShareCopyLink()}
                 </Button>

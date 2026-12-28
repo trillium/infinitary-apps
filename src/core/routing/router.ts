@@ -453,9 +453,7 @@ export class Router {
     const kept = <T extends { provider: string; id: string }>(models: T[]): T[] =>
       models.filter(
         (model) =>
-          (!without || model.provider !== without) &&
-          (!only || only(model)) &&
-          (!reader || providerFencesReaders(servedProviderOf(model.provider))),
+          (!without || model.provider !== without) && (!only || only(model)) && dataAllows(model),
       );
     const rawCatalog = options.pool
       ? options.pool.catalog
@@ -491,12 +489,7 @@ export class Router {
     const leftOut = options.pool
       ? kept(options.pool.leftOut ?? [])
       : forTask
-        ? pooled.filter(
-            (model) =>
-              !forTask(model) &&
-              (!asked || asked(model)) &&
-              (!reader || providerFencesReaders(servedProviderOf(model.provider))),
-          )
+        ? pooled.filter((model) => !forTask(model) && (!asked || asked(model)) && dataAllows(model))
         : [];
     // The levels are read from the whole pool, so a model `only` passes over
     // never lets the starter map stand in; `only` then narrows what they hold.

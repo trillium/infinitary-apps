@@ -7,6 +7,7 @@ import type {
   TaskLifecycleOp,
   TaskMoveFrom,
 } from "@shared/cards";
+import { updateComputerOf } from "@shared/deviceUpdateNudge";
 import { softHoldWords } from "@shared/holds";
 import {
   FSEVENTSD_AUTO_OFF_OP,
@@ -233,6 +234,13 @@ export class HostOps {
   checkFseventsdOff(id: string | undefined): void {
     if (!this.fseventsdOff) throw new Error(m.fseventsdOffChanged());
     this.fseventsdOff.check(id);
+  }
+
+  private updateComputer: ((deviceId: string) => boolean) | undefined;
+
+  /** The computers' update card answers its Update it and Match here (docs/devices.md, "From any view"). */
+  setUpdateComputer(run: (deviceId: string) => boolean): void {
+    this.updateComputer = run;
   }
 
   private settingPress: Pick<SettingPressCards, "check" | "start"> | undefined;

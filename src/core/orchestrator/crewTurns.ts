@@ -37,15 +37,13 @@ import { leavesTaskAsItWas } from "./crewFacts";
 import { handedFold } from "./crewFolds";
 import { CrewLane } from "./crewLane";
 import { CrewRenewals } from "./crewRenewals";
-import { inTaskWords, isQuietTurn, SUPERVISOR_STEER, type TaskRuntime } from "./crewRuntime";
+import { inTaskWords, isQuietTurn, type TaskRuntime } from "./crewRuntime";
 import { handServedFacts } from "./crewServedFacts";
 import { CrewServing } from "./crewServing";
 import { isSignInFailure } from "./crewTurnSignIn";
 import { updatePauseLine } from "./crewUpdates";
 import { HeldWords } from "./heldWords";
-import { JOB_BOUND_MS } from "./idleLadder";
 import { type BriefPart, briefText } from "./intentBrief";
-import { checkBackAsk, checkBackAskOnce, crewJob } from "./jobWakes";
 import { outageFailedWake, type SameComputer } from "./outageWakes";
 import { commitLiveTurn } from "./personalCommit";
 import { PlanCritiques } from "./planCritiques";
@@ -1383,8 +1381,6 @@ export class CrewTurns {
     } else if (report) {
       this.sorting.sortReport(task, report, acts, declared);
     }
-    if (!turnError && !options.interrupted && !paused && !quiet)
-      this.askForCheckBack(task, declared);
     this.afterTurn(task, recoverContext);
   }
 
@@ -1468,31 +1464,6 @@ export class CrewTurns {
   /** A crew hold's Resume (`CrewRenewals.resumeRefused`). */
   resumeRefused(accountKey: string): Promise<void> {
     return this.renewals.resumeRefused(accountKey);
-  }
-
-  /**
-   * A turn ended with a background job running and no check-back named (INF-1244): the crewmate
-   * is asked once per job when it will look again, so a silent stall is read within the time it
-   * names, not at its bound. A turn that hands the task to the captain or ends it asks nothing.
-   */
-  private askForCheckBack(task: TaskRuntime, declared: ReportDeclaration | undefined): void {
-    if (declared?.checkBack || declared?.wait || declared?.finished) return;
-    if (this.core.bypassesSupervision(task.id)) return;
-    const running =
-      this.core.options.hasRunningJobs?.(task.id) === true ||
-      this.core.starts.clientJobStart(task.id) !== undefined;
-    const now = this.core.now();
-    const line = running ? this.core.options.oldestLineJob?.(task.id, now) : undefined;
-    const job = running ? crewJob(this.core.starts.oldestJob(task.id), line) : undefined;
-    if (!job || this.core.options.inbox.woken(task.id, checkBackAskOnce(job))) return;
-    const ask = checkBackAsk(
-      { ...job, command: capWithOverflow(job.command, "check-back-command") },
-      now,
-      JOB_BOUND_MS,
-    );
-    void this.core.steer.steerInternal(task.id, ask, SUPERVISOR_STEER).catch((caught: unknown) => {
-      console.warn("[crew] the check-back ask was not delivered:", caught);
-    });
   }
 
   recordSort(...args: Parameters<ReportSorting["recordSort"]>): void {

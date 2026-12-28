@@ -2155,6 +2155,7 @@ export async function startPhoneHome(
         case "POST conversation-waiting":
         case "POST conversation-crew-card":
         case "POST conversation-mate-card":
+        case "POST conversation-names-card":
           result = raiseConversationCard(core, command);
           break;
         // INF-3881: a card holding the Advanced architecture map part, filled with this project's own map files, with words
@@ -2578,16 +2579,15 @@ export async function startPhoneHome(
           result = { ok: true };
           break;
         case "POST thread-answer": {
-          // The first mate's answer names the captain's reply; its closing
-          // words before it left that reply open.
-          const { cards } = core.services.supervisor;
+          const { cards } = core.services.supervisor,
+            words = threadWordsFor(cardIDs.note, core);
           const harbourReply = cards
             .thread(cardIDs.conversation)
             .messages.findLast((line) => line.who === "captain")?.id;
           cards.addMessage(
             cardIDs.conversation,
             "firstmate",
-            THREAD_WORDS.threadAnswer,
+            words.threadAnswer,
             undefined,
             undefined,
             undefined,
@@ -2595,7 +2595,7 @@ export async function startPhoneHome(
             harbourReply !== undefined ? { answersMessage: harbourReply } : {},
           );
           cards.closeOut({ kind: "firstmate" }, "turn-end");
-          result = { ok: true, ...THREAD_WORDS };
+          result = { ok: true, ...words };
           break;
         }
         case "POST show-past":
@@ -3147,13 +3147,14 @@ export async function startPhoneHome(
           result = { ok: true, before: { ...readings } };
           await removeEveryDevice(core, await controlBody(request));
           break;
-        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls and the new cards answer every other request.
-        default:
-          result = await phoneCrewCardCommand(core, `${request.method} ${command}`);
-          result ??= await moveReach.command(`${request.method} ${command}`);
-          result ??= await heavyCards.command(`${request.method} ${command}`);
-          result ??= await catchUp.command(`${request.method} ${command}`);
-          result ??= await ssh.command(`${request.method} ${command}`, request);
+        // The stand-in Google (tests/helpers/phoneGoogle.ts) answers first; the heavy cards, the catch-up commands, the appearance commands, the take-over, the brings, a computer that cannot confirm, the secret uses, the project filter, the tasks-rest part, the run card, the launch pictures, the panels' runbook, app panel and press controls, the screens part and the new cards answer every other request.
+        default: {
+          const key = `${request.method} ${command}`;
+          result = await phoneCrewCardCommand(core, key);
+          result ??= await moveReach.command(key);
+          result ??= await heavyCards.command(key);
+          result ??= await catchUp.command(key);
+          result ??= await ssh.command(key, request);
           result ??=
             (await google.answer(`${request.method} ${command}`)) ??
             (await phoneAppearanceCommand(core, `${request.method} ${command}`, takeOver)) ??
@@ -3171,15 +3172,13 @@ export async function startPhoneHome(
             controlBody(request),
           );
           result ??= await sentRows.command(request, command, controlBody);
-          result ??= await call?.command(core, `${request.method} ${command}`, () =>
-            controlBody(request),
-          );
-          result ??= await panels.command(`${request.method} ${command}`);
-          result ??= await newCards.command(
-            `${request.method} ${command}`,
-            await controlBody(request),
-          );
+          result ??= await call?.command(core, key, () => controlBody(request));
+          result ??= await panels.command(key);
+          result ??= await screens.command(key, () => controlBody(request));
+          result ??= await newCards.command(key, await controlBody(request));
+          result ??= await hats.command(key);
           if (result === undefined) return { status: 404 };
+        }
       }
       return { status: 200, body: result };
     } catch (error) {

@@ -302281,7 +302281,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       seq: correlationId,
       result: _enum(["done", "moved", "none", "locked"])
     }),
-    /** Texts the page draws, for the host to write as anon mode shows them (docs/anon-mode.md, "Cards and panels"). */
+    /** Texts the page draws, for the host to write as anon mode shows them (docs/fork_anon-mode.md, "Cards and panels"). */
     object({
       fm: fmMarker,
       type: literal("anon-text"),

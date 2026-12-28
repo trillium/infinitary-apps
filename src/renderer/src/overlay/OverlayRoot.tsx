@@ -1,6 +1,6 @@
 import { currentLanguage, onLanguageChange } from "@shared/i18n/current";
 import { useSyncExternalStore } from "react";
-import { useAnonMode } from "../anon/useAnonMode";
+import { useAnonMode } from "../fork_anon/useAnonMode";
 import { CardOverlay } from "./CardOverlay";
 
 /** The overlay, drawn in the page's language, as `LanguageRoot` draws the window. */

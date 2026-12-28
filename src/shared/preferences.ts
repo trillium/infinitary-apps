@@ -378,7 +378,7 @@ export const appearanceSchema = z.strictObject({
   /**
    * Whether the window, and every card and panel it draws, shows account
    * names, sign-in addresses and people's names by stand-ins such as
-   * Account 1, so a screenshot can be shared (docs/anon-mode.md). Missing
+   * Account 1, so a screenshot can be shared (docs/fork_anon-mode.md). Missing
    * means on, on a fresh install and an older one. The core keeps it in a
    * row of its own, written only while off, so an older build never meets it.
    */

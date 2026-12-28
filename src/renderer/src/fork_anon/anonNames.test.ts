@@ -1,4 +1,4 @@
-import { anonMasker } from "@shared/anonMask";
+import { anonMasker } from "@shared/fork_anonMask";
 import { CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID } from "@shared/providers";
 import { describe, expect, it } from "vitest";
 import { type AnonAccount, type AnonSources, anonRules } from "./anonNames";
@@ -6,7 +6,7 @@ import { type AnonAccount, type AnonSources, anonRules } from "./anonNames";
 /**
  * The ask: an anon mode that hides account names and email addresses in
  * the window, its cards and its panels, so a screenshot can be shared
- * (docs/anon-mode.md, "What it hides"). Stand-in names only: no real
+ * (docs/fork_anon-mode.md, "What it hides"). Stand-in names only: no real
  * account's.
  */
 const NONE: AnonSources = {

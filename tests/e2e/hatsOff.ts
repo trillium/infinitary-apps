@@ -2,12 +2,12 @@ import { existsSync } from "node:fs";
 import { resetMarkPath } from "../../src/core/reset/mark";
 import { openDatabase } from "../../src/core/storage/db";
 import { DEFAULT_HATS } from "../../src/shared/hats";
-import { seedSettingOff } from "./settingOff";
+import { seedSettingOff } from "./fork_settingOff";
 
 /**
  * Cursorless hats ship on, and a hat drawn over a journey's words moves its
  * pixels, so a launch saves the row off before the app starts
- * (tests/e2e/settingOff.ts).
+ * (tests/e2e/fork_settingOff.ts).
  *
  * @journey-area src/core/storage/settingsStore.ts
  */

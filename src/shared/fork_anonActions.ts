@@ -3,7 +3,7 @@ import type { ActionLine } from "./actions";
 import type { Appearance } from "./preferences";
 import { anonModeValue } from "./settingValues";
 
-/** The catalog line for anon mode (docs/anon-mode.md). */
+/** The catalog line for anon mode (docs/fork_anon-mode.md). */
 export const anonLines = {
   "anon-mode": {
     fields: ["anonMode"],

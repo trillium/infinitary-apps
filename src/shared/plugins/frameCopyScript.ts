@@ -13,7 +13,7 @@
  * (`::before`), never as its text, so the block's `innerText` - the text the
  * captain sees, every line, blank line and indent, without a hidden part -
  * holds no Copy; in anon mode it is read with each masked text as written
- * (`anonPlainText`, ./frameAnonScript.ts). The words come from the document's own `<html>`
+ * (`anonPlainText`, ./fork_frameAnonScript.ts). The words come from the document's own `<html>`
  * (`FRAME_COPY_WORD_ATTRIBUTE` in ./bridge.ts, written by
  * ./frameDocument.ts), in the frame's language; the bridge carries no words
  * of its own.

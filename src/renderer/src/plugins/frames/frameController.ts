@@ -39,7 +39,7 @@ import {
 import type { MediatedFetchCall, MediatedFetchResult } from "@shared/plugins/fetch";
 import { type FrameTheme, PANEL_SERVER_ACTION } from "@shared/plugins/frameDocument";
 import type { ReadGrant } from "@shared/reads";
-import { type AnonSend, FrameAnon } from "../../anon/frameAnon";
+import { type AnonSend, FrameAnon } from "../../fork_anon/frameAnon";
 import type { ReadExecutor } from "../reads/executor";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";

@@ -1,5 +1,5 @@
 import type { AccountView } from "@shared/accounts";
-import { ANON_ADDRESS, ANON_HIDDEN, type AnonRule, type AnonRules } from "@shared/anonMask";
+import { ANON_ADDRESS, ANON_HIDDEN, type AnonRule, type AnonRules } from "@shared/fork_anonMask";
 import * as m from "@shared/i18n/messages.generated";
 import type { PanelSignInName } from "@shared/panelSignIns";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
@@ -47,7 +47,7 @@ function placeName(place: number): string {
 }
 
 /**
- * What anon mode hides and what each shows as (docs/anon-mode.md, "What it
+ * What anon mode hides and what each shows as (docs/fork_anon-mode.md, "What it
  * hides"). A Claude sign-in takes the name panels and the published views
  * already give it, "Account 2" by its place (`panelSignInNames`), so a
  * screenshot of Settings and one of a panel name an account alike. Every

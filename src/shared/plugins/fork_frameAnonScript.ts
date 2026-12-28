@@ -1,4 +1,4 @@
-import { ANON_WORD_MIN } from "../anonMask";
+import { ANON_WORD_MIN } from "../fork_anonMask";
 
 /** The most texts one `anon-text` message carries; a page with more sends several. */
 export const FRAME_ANON_TEXTS_MAX = 2000;
@@ -7,7 +7,7 @@ export const FRAME_ANON_CHARS_MAX = 4 * 1024 * 1024;
 
 /**
  * Trusted bridge code for anon mode in a card's or a panel's page
- * (docs/anon-mode.md, "Cards and panels"). The names anon mode hides never
+ * (docs/fork_anon-mode.md, "Cards and panels"). The names anon mode hides never
  * enter the page, whose own scripts could read them: while the host's
  * `anon` says on, the bridge hands out each text the page shows (`anon-text`)
  * as it is drawn and changed, and the host answers with only the texts that

@@ -2,7 +2,7 @@ import { readdirSync, rmSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { openDatabase } from "../src/core/storage/db";
 import { SettingsStore } from "../src/core/storage/settingsStore";
-import { seedAnonOff } from "./e2e/anonOff";
+import { seedAnonOff } from "./e2e/fork_anonOff";
 import { scratchDir } from "./helpers/scratchDirs";
 
 const homes: string[] = [];
@@ -18,7 +18,7 @@ afterEach(() => {
 });
 
 // Anon mode ships on, and a journey reads the names it seeded, so its launch
-// saves the row off (tests/e2e/anonOff.ts).
+// saves the row off (tests/e2e/fork_anonOff.ts).
 describe("the launcher's anon-off seed", () => {
   // A journey counts the task board's rows, and the app's own settings
   // request files a finished task for the captain's change (task-board.spec.ts).

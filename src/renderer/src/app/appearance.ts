@@ -136,7 +136,7 @@ export type AppearanceSlice = {
   zen: boolean;
   /** Whether a maximized card that reads as prose lays out in two columns (docs/renderer.md, "Two columns on maximized cards"). */
   magazineColumns: boolean;
-  /** Whether the window shows names and addresses by stand-ins (docs/anon-mode.md). */
+  /** Whether the window shows names and addresses by stand-ins (docs/fork_anon-mode.md). */
   anonMode: boolean;
   /** Whether a task key is drawn with its project's name, `lighthouse-4`. */
   taskKeyNames: boolean;

@@ -19,9 +19,9 @@ import { standInDnsSd } from "../helpers/dnsSdStandIn";
 import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
-import { seedAnonOff } from "./anonOff";
 import { keysWaitForCards } from "./cardArrival";
 import { CLOSED_PROVIDERS_ENV, closedProvidersScript } from "./closedProviders";
+import { seedAnonOff } from "./fork_anonOff";
 import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
@@ -331,7 +331,7 @@ export type LaunchOptions = {
   /**
    * Anon mode ships on and draws seeded account names as stand-ins: a launch
    * turns it off unless the journey is about anon mode and names `true`
-   * (docs/anon-mode.md).
+   * (docs/fork_anon-mode.md).
    */
   anon?: boolean;
 };

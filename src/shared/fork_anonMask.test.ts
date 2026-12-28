@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { anonMasker } from "./anonMask";
+import { anonMasker } from "./fork_anonMask";
 
 /**
  * The ask: an anon mode that hides account names and email addresses in
  * the window, its cards and its panels, so a screenshot can be shared
- * (docs/anon-mode.md). Stand-in names only: no real account's.
+ * (docs/fork_anon-mode.md). Stand-in names only: no real account's.
  */
 const mask = anonMasker({
   addresses: [

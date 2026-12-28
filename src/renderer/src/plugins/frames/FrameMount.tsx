@@ -11,7 +11,6 @@ import type {
 } from "@shared/plugins/frameDocument";
 import { randomId } from "@shared/randomId";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { anonWaitFrame } from "../../anon/anonWaiting";
 import { themeFrameStyle, useThemeColorsDrawn } from "../../app/colorTheme";
 import { offerNotTypingKey } from "../../app/focusLanding";
 import { fontFrameStyle, useFontsDrawn } from "../../app/fonts";
@@ -21,6 +20,7 @@ import { useShellStore } from "../../app/store";
 import { reportFrameTyping } from "../../app/typingMarkState";
 import { Button } from "../../design";
 import { hasShellPainted } from "../../design/reveals";
+import { anonWaitFrame } from "../../fork_anon/anonWaiting";
 import { appReadExecutor } from "../reads/appExecutor";
 import { onResync } from "../reads/resync";
 import { FrameController, type FrameMountSpec } from "./frameController";

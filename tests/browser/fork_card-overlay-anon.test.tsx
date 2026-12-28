@@ -9,7 +9,7 @@ import { openWindow } from "./window";
 
 /**
  * The ask: an anon mode that hides account names and email addresses in the
- * panels and the window, so a screenshot can be shared (docs/anon-mode.md,
+ * panels and the window, so a screenshot can be shared (docs/fork_anon-mode.md,
  * "The window"). The card overlay floats over other apps, so a screenshot of
  * the screen shows its card too. A home in anon mode keeps a Codex account
  * named by its address; the overlay draws a card naming it, in its title, its

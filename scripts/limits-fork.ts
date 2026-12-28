@@ -199,8 +199,8 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
       "past 4096 ray and blocker pairs the router finds the first blocker with a sweep instead of a pairwise scan; the answer is the same, only faster",
     ),
   },
-  // Anon mode's messages between a card's or a panel's page and the window (docs/anon-mode.md, "Cards and panels").
-  "src/shared/plugins/frameAnonScript.ts": {
+  // Anon mode's messages between a card's or a panel's page and the window (docs/fork_anon-mode.md, "Cards and panels").
+  "src/shared/plugins/fork_frameAnonScript.ts": {
     FRAME_ANON_TEXTS_MAX: physical("a page showing more texts sends them in several messages, and every one is answered"),
     FRAME_ANON_CHARS_MAX: physical(
       "a page's texts go in several messages; one text longer than this is never sent and shows as written, so its author splits it into shorter elements",
@@ -216,7 +216,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
 
 export const forkBaseline: Record<string, Record<string, string>> = {
   // Three letters is anon mode's own line between a short name and the words it would also hide, such as "MB" or "Al"; no fact sets it.
-  "src/shared/anonMask.ts": {
+  "src/shared/fork_anonMask.ts": {
     ANON_WORD_MIN: "a name of one or two letters shows as written outside an address, which anon mode still hides whole; none yet for the name itself",
   },
   "src/shared/glimmervoidLayout/vendor/whiteboard-nudge-core.ts": {

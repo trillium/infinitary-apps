@@ -1,8 +1,8 @@
-import { anonMasker, NO_ANON_RULES } from "@shared/anonMask";
+import { anonMasker, NO_ANON_RULES } from "@shared/fork_anonMask";
 import { type AnonSources, anonRules } from "./anonNames";
 
 /**
- * Anon mode in this window (docs/anon-mode.md): whether it is on, and the
+ * Anon mode in this window (docs/fork_anon-mode.md): whether it is on, and the
  * masker built from what the app's own records name. The window's masker
  * (`startWindowAnon`) and each card's and panel's page (`FrameAnon`) read
  * it here and hear each change, so they all show one text alike;

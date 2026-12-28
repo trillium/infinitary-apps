@@ -3,7 +3,7 @@ import type { KeyboardCommand } from "./keyboardCommands";
 import { searchWords } from "./searchWords";
 
 /**
- * Anon mode on or off (docs/anon-mode.md). No default key: it is chosen by
+ * Anon mode on or off (docs/fork_anon-mode.md). No default key: it is chosen by
  * name in command search or by `window run` from a voice program, or given
  * a key in Settings → Keyboard.
  */

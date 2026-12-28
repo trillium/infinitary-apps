@@ -3,7 +3,7 @@ import electronPath from "electron";
 import { RUN_WORDS } from "../../src/main/runCommand";
 import { claimedPort } from "../helpers/claimedPort";
 import { scratchDir } from "../helpers/scratchDirs";
-import { seedAnonOff } from "./anonOff";
+import { seedAnonOff } from "./fork_anonOff";
 import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { builtAppDir, defaultClaudeStubDir, hermeticEnv } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";

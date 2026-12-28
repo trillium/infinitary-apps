@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { anonLines } from "./fork_anonActions";
 import { magazineLines } from "./fork_magazineActions";
-import { anonLines } from "./anonActions";
 import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";

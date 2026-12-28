@@ -12,7 +12,7 @@ export type AnonSend = (
 ) => void;
 
 /**
- * Anon mode for one card's or panel's frame (docs/anon-mode.md, "Cards and
+ * Anon mode for one card's or panel's frame (docs/fork_anon-mode.md, "Cards and
  * panels"): each document the frame is born with hears on or off, and again
  * when the names anon mode hides change, and every text it hands out comes
  * back as anon mode shows it. The names never leave the window: the page

@@ -117,7 +117,7 @@ function saveDailyLockOff(home: string): void {
 
 /**
  * Anon mode ships on and draws seeded account names as stand-ins, so each
- * home saves it off as a journey's launch does (tests/e2e/anonOff.ts); a
+ * home saves it off as a journey's launch does (tests/e2e/fork_anonOff.ts); a
  * seed about it turns it on.
  */
 function saveAnonModeOff(home: string): void {

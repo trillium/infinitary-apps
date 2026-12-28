@@ -1,5 +1,5 @@
 /**
- * The window's own words in anon mode (docs/anon-mode.md, "The window"):
+ * The window's own words in anon mode (docs/fork_anon-mode.md, "The window"):
  * every text the window draws, and the tooltip, label and placeholder of
  * each element, written as `mask` answers, as it is drawn. The masker edits
  * the text a node holds in place, which the window's components never read

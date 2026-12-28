@@ -1,5 +1,5 @@
 /**
- * Anon mode's words (docs/anon-mode.md): what a shown text says in place of
+ * Anon mode's words (docs/fork_anon-mode.md): what a shown text says in place of
  * an account name, a sign-in address or a person's name while the window is
  * in anon mode. The masker is pure, so the window, a card's page and a
  * panel's page all get one answer for one text.
@@ -10,7 +10,7 @@ export type AnonRule = { find: string; as: string };
 
 /**
  * The names anon mode knows, from the app's own records of accounts,
- * sign-ins and computers (`anonRules`, src/renderer/src/anon/anonNames.ts).
+ * sign-ins and computers (`anonRules`, src/renderer/src/fork_anon/anonNames.ts).
  * An address is matched whole, any other name as whole words.
  */
 export type AnonRules = { addresses: AnonRule[]; words: AnonRule[] };

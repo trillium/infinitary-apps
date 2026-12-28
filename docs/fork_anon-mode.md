@@ -1,12 +1,12 @@
 # Anon mode
 
 Anon mode draws the names that say who a person is as stand-ins, so a screenshot of the window, a card, a panel or the card overlay can be shared.
-It is the Anon mode switch in Settings → Appearance, on by default in every home, as the fork ships each feature; command search's "Turn anon mode on or off" (`anon.toggle`) and the first mate's `anon-mode` line of the action catalog (`src/shared/anonActions.ts`) turn it too.
+It is the Anon mode switch in Settings → Appearance, on by default in every home, as the fork ships each feature; command search's "Turn anon mode on or off" (`anon.toggle`) and the first mate's `anon-mode` line of the action catalog (`src/shared/fork_anonActions.ts`) turn it too.
 It only changes what a window draws: no saved record, no message, no card and nothing sent to a model or a project host changes.
 
 ## What it hides
 
-`anonRules` (`src/renderer/src/anon/anonNames.ts`) learns the names from the app's own records, and `anonMasker` (`src/shared/anonMask.ts`) writes a text with them.
+`anonRules` (`src/renderer/src/fork_anon/anonNames.ts`) learns the names from the app's own records, and `anonMasker` (`src/shared/fork_anonMask.ts`) writes a text with them.
 
 - **Accounts.**
   A Claude sign-in shows as the name the panels and published views already give it, "Account 2" by its place (`panelSignInNames`, `docs/personal-panels.md`), so a screenshot of Settings and one of a panel name an account alike.
@@ -29,15 +29,15 @@ A person's name no record holds, such as one a crewmate wrote in a report, is no
 
 ## The window
 
-`startWindowAnon` (`src/renderer/src/anon/anonWindow.ts`) writes every text node of the window and its `title`, `aria-label`, `alt` and `placeholder` attributes as the masker answers, in place, and keeps what it replaced.
+`startWindowAnon` (`src/renderer/src/fork_anon/anonWindow.ts`) writes every text node of the window and its `title`, `aria-label`, `alt` and `placeholder` attributes as the masker answers, in place, and keeps what it replaced.
 A mutation observer masks each change before the next paint, so a name is never drawn first and hidden after, and turning anon mode off puts every word back.
 A text box, a select's value and anything editable keep their words, so a message, a rename or a search goes out as typed.
-`useAnonMode` (`src/renderer/src/anon/useAnonMode.ts`) follows the look and re-reads the records when the allowance readings, project hosts, integrations, devices or other computers' sign-ins change.
+`useAnonMode` (`src/renderer/src/fork_anon/useAnonMode.ts`) follows the look and re-reads the records when the allowance readings, project hosts, integrations, devices or other computers' sign-ins change.
 The card overlay's page (`docs/card-overlay.md`) runs it too, since the overlay floats over other apps and a screenshot of the screen shows its card.
 
 ## Cards and panels
 
-A card's or a panel's page never receives the names: while anon mode is on, its bridge (`src/shared/plugins/frameAnonScript.ts`) hands the window each text and attribute it shows as it is drawn and changed (`anon-text`), and the window's `FrameAnon` (`src/renderer/src/anon/frameAnon.ts`) answers with only the texts that read otherwise (`anon-mark`).
+A card's or a panel's page never receives the names: while anon mode is on, its bridge (`src/shared/plugins/fork_frameAnonScript.ts`) hands the window each text and attribute it shows as it is drawn and changed (`anon-text`), and the window's `FrameAnon` (`src/renderer/src/fork_anon/frameAnon.ts`) answers with only the texts that read otherwise (`anon-mark`).
 A text waits drawn in no color, through the CSS Custom Highlight API, from the moment it is drawn until its answer, and the frame itself stays unseen from a document's birth until the first answer (`anonWaitFrame`, at most four seconds).
 The bridge's Copy takes a block's words as written, so a drafted email copies with its real address.
 Turning anon mode off, or the names changing, sends `anon` again and the page puts every text back first.
@@ -57,4 +57,4 @@ A single text in a card's or a panel's page longer than about four million chara
 
 The look carries `anonMode`; the `anon-mode` settings row is written only while it is off (`docs/saved-data-compatibility.md`, "Anon mode").
 A view is sent the field only when its hello lists the `anon-mode` change, since an older view's strict look refuses a field it does not know.
-A journey's launch saves the row off before the app starts and a journey about anon mode names `anon: true` (`tests/e2e/anonOff.ts`); each browser test's home saves it off too (`tests/helpers/browserFreshHome.ts`).
+A journey's launch saves the row off before the app starts and a journey about anon mode names `anon: true` (`tests/e2e/fork_anonOff.ts`); each browser test's home saves it off too (`tests/helpers/browserFreshHome.ts`).

@@ -1251,7 +1251,7 @@ export class SettingsStore {
   /**
    * The `anon-mode` row alone, saved only while off, which a look writes
    * through `setAppearance`; a journey's launch saves it off before the app
-   * starts (tests/e2e/anonOff.ts) without writing the rest of the look.
+   * starts (tests/e2e/fork_anonOff.ts) without writing the rest of the look.
    */
   setAnonMode(on: boolean): void {
     if (on) this.remove("anon-mode");

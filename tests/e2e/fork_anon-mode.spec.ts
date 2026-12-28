@@ -19,13 +19,13 @@ import { commandSearch, pressWindowKey } from "./windowKeys";
 
 /**
  * The ask: an anon mode that hides account names and email addresses in the
- * panels and the window, so a screenshot can be shared (docs/anon-mode.md).
+ * panels and the window, so a screenshot can be shared (docs/fork_anon-mode.md).
  * A home holds two Claude accounts and a Codex account named by stand-in
  * handles and addresses; with anon mode on, Settings, a card's title, body
  * and thread, the Activity and Tasks docks draw them as Account N and
  * `•••@•••`, and command search turns it off and on again without a reload.
  * What a person types is kept as written by the window's masker itself
- * (tests/browser/anon-mode.test.ts), which never reads a field's value.
+ * (tests/browser/fork_anon-mode.test.ts), which never reads a field's value.
  */
 
 const HOUR = 3600_000;

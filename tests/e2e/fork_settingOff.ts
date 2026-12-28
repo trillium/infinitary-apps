@@ -17,7 +17,7 @@ export type SettingOff = {
 
 /**
  * Saves a setting off in a journey's home before the app starts
- * (tests/e2e/hatsOff.ts, tests/e2e/anonOff.ts). Writing it into the home's
+ * (tests/e2e/hatsOff.ts, tests/e2e/fork_anonOff.ts). Writing it into the home's
  * settings files no task: the app's own settings request records the
  * captain's change as a finished task, and journeys count the board's rows.
  *

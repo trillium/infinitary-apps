@@ -1,18 +1,18 @@
-import { anonMasker } from "@shared/anonMask";
+import { anonMasker } from "@shared/fork_anonMask";
 import { FRAME_BRIDGE_VERSION, type FrameMessage } from "@shared/plugins/bridge";
 import { frameCsp } from "@shared/plugins/containment";
 import { buildFrameDocument } from "@shared/plugins/frameDocument";
 import { afterEach, expect, test } from "vitest";
 import { commands, userEvent } from "vitest/browser";
-import { setAnonOn, setAnonRules } from "../../src/renderer/src/anon/anonState";
-import { startWindowAnon } from "../../src/renderer/src/anon/anonWindow";
-import { FrameAnon } from "../../src/renderer/src/anon/frameAnon";
 import { cardStylesheet } from "../../src/renderer/src/cards/prototypeSrcdoc";
+import { setAnonOn, setAnonRules } from "../../src/renderer/src/fork_anon/anonState";
+import { startWindowAnon } from "../../src/renderer/src/fork_anon/anonWindow";
+import { FrameAnon } from "../../src/renderer/src/fork_anon/frameAnon";
 
 /**
  * The ask: an anon mode that hides account names and email addresses in the
  * window, its cards and its panels, so a screenshot can be shared, while
- * what a person types and sends stays as written (docs/anon-mode.md). The
+ * what a person types and sends stays as written (docs/fork_anon-mode.md). The
  * window's masker runs on this page's own document; a card's body goes
  * through the real bridge, frame document and card stylesheet in a sandboxed
  * frame, answered by the window's own `FrameAnon`. Stand-in names only.

@@ -83,7 +83,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `project-stages.md`: the shared release ladder, each project's goal and gate results, the computed stage and the Project map setting.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
-- `anon-mode.md`: anon mode, which draws account names, addresses and people's names as stand-ins in the window, its cards and its panels.
+- `fork_anon-mode.md`: anon mode, which draws account names, addresses and people's names as stand-ins in the window, its cards and its panels.
 - `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
 - `view-follow.md`: the window title naming the view, and Next tab and Previous tab stepping the tabs of the area the keyboard is in.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.

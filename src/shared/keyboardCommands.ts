@@ -1,4 +1,4 @@
-import { ANON_TOGGLE } from "./anonCommands";
+import { ANON_TOGGLE } from "./fork_anonCommands";
 import { HATS_LINE_HEIGHT, HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
 import { type KeyboardCommand, searchWords } from "./keyboardCommandShape.ts";

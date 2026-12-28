@@ -3,7 +3,7 @@ import { useShellStore } from "../app/store";
 import { Switch } from "../design";
 import { SettingRow } from "../settings/settingRows";
 
-/** Settings → Appearance's anon mode switch (docs/anon-mode.md). */
+/** Settings → Appearance's anon mode switch (docs/fork_anon-mode.md). */
 export function AnonModeRow() {
   const anonMode = useShellStore((s) => s.anonMode);
   const setAnonMode = useShellStore((s) => s.setAnonMode);

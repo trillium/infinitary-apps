@@ -7407,9 +7407,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s không trả lời cuộc gọi thử kịp thời gian · không có gì thay đổi</string>
     <string name="settingsLiveVoiceChecking">Đang gọi thử ngắn với %1$s</string>
     <string name="settingsLiveVoiceChoice">Bạn có thể chọn mô hình khác hoặc tắt cuộc gọi bất cứ lúc nào. Không có gì được gửi cho đến khi bạn bắt đầu cuộc gọi, ngoài một cuộc gọi thử ngắn ngay bây giờ.</string>
+    <string name="settingsLiveVoiceChoiceLocal">Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3</string>
     <string name="settingsLiveVoiceCostBedrock">Amazon tính phí từng cuộc gọi vào tài khoản AWS của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostGemini">Google tính phí từng cuộc gọi vào tài khoản của khóa Gemini của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostGrok">Mỗi cuộc gọi dùng hạn mức của gói đăng ký Grok của bạn trong suốt thời gian gọi.</string>
+    <string name="settingsLiveVoiceCostLocal">Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI tính phí từng cuộc gọi vào tài khoản của khóa của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Mỗi cuộc gọi dùng số dư OpenRouter của bạn trong suốt thời gian gọi.</string>
     <string name="settingsLiveVoiceHeading">Giọng nói trực tiếp</string>
@@ -7428,7 +7430,9 @@
     <string name="settingsLiveVoiceRemoveKey">Gỡ bỏ khóa Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Thay khóa Gemini</string>
     <string name="settingsLiveVoiceShared">Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến %1$s của %2$s. Âm thanh không bao giờ được giữ trên máy tính này.</string>
+    <string name="settingsLiveVoiceSharedLocal">%1$s hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.</string>
     <string name="settingsLiveVoiceSharedOpenrouter">Trong lúc gọi, những gì bạn nói, tiêu đề, nội dung và các lựa chọn của thẻ trước mặt bạn, cùng các câu trả lời bằng lời của thuyền phó sẽ được gửi đến OpenRouter, rồi OpenRouter chuyển tiếp đến %1$s của xAI. Âm thanh không bao giờ được giữ trên máy tính này.</string>
+    <string name="settingsLiveVoiceSourceLocal">on this computer</string>
     <string name="settingsLiveVoiceSubtitle">Giọng nói thuyền phó của bạn dùng trong cuộc gọi</string>
     <string name="settingsLiveVoiceTalkThrough">Nói chuyện qua %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Tắt cuộc gọi</string>

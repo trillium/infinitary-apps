@@ -7648,9 +7648,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s hat nicht rechtzeitig auf den Testanruf geantwortet · nichts geändert</string>
     <string name="settingsLiveVoiceChecking">Kurzer Testanruf mit %1$s läuft</string>
     <string name="settingsLiveVoiceChoice">Du kannst jederzeit ein anderes Modell wählen oder Anrufe ausschalten. Bis du einen Anruf startest, wird nichts gesendet – abgesehen von einem kurzen Testanruf jetzt.</string>
+    <string name="settingsLiveVoiceChoiceLocal">Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3</string>
     <string name="settingsLiveVoiceCostBedrock">Amazon berechnet jeden Anruf deinem AWS-Konto, solange er läuft.</string>
     <string name="settingsLiveVoiceCostGemini">Google berechnet jeden Anruf dem Konto deines Gemini-Schlüssels, solange er läuft.</string>
     <string name="settingsLiveVoiceCostGrok">Jeder Anruf verbraucht das Kontingent deines Grok-Abos, solange er läuft.</string>
+    <string name="settingsLiveVoiceCostLocal">Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI berechnet jeden Anruf dem Konto deines Schlüssels, solange er läuft.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Jeder Anruf verbraucht dein OpenRouter-Guthaben, solange er läuft.</string>
     <string name="settingsLiveVoiceHeading">Live-Sprache</string>
@@ -7669,7 +7671,9 @@
     <string name="settingsLiveVoiceRemoveKey">Gemini-Schlüssel entfernen</string>
     <string name="settingsLiveVoiceReplaceKey">Gemini-Schlüssel ersetzen</string>
     <string name="settingsLiveVoiceShared">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an %1$s von %2$s. Audio wird nie auf diesem Computer aufbewahrt.</string>
+    <string name="settingsLiveVoiceSharedLocal">%1$s hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.</string>
     <string name="settingsLiveVoiceSharedOpenrouter">Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$s von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.</string>
+    <string name="settingsLiveVoiceSourceLocal">on this computer</string>
     <string name="settingsLiveVoiceSubtitle">Die Stimme, mit der dein erster Offizier bei einem Anruf spricht</string>
     <string name="settingsLiveVoiceTalkThrough">Über %1$s sprechen</string>
     <string name="settingsLiveVoiceTurnOff">Anrufe ausschalten</string>

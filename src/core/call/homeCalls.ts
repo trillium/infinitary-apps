@@ -1,8 +1,10 @@
+import { join } from "node:path";
 import { OPENROUTER_PROVIDER_ID } from "@shared/budgetProviders";
 import type { Card } from "@shared/cards";
 import type { FmEvent } from "@shared/events";
 import { LIVE_VOICE_GROK_PROVIDER } from "@shared/liveVoice";
 import { BEDROCK_PROVIDER_ID } from "@shared/providers";
+import { hostEnv } from "../hostEnv";
 import type { IntegrationKeys } from "../integrations/secrets";
 import { appPathsFor } from "../paths";
 import type { AccountVault } from "../pi/accountVault";
@@ -15,6 +17,7 @@ import { type CallFirstMate, Calls, type CallsOptions } from "./calls";
 import { buildCallTraces, pruneCallTraces } from "./callTrace";
 import { GEMINI_API_URL, liveVoiceKeys } from "./liveVoiceKeys";
 import { LiveVoiceModels, type LiveVoiceModelsOptions } from "./liveVoiceModels";
+import { localSpeechServer } from "./localSpeech/server";
 import { MOVE_BY_MS, MOVE_LOOK_MS } from "./quietSession";
 import { loadSpeechModel, type SpeechModel, speechModelPath } from "./speechDetector";
 import type { VoiceCardHost } from "./voiceCardActs";
@@ -105,6 +108,10 @@ export function openHomeCalls(input: {
           },
         }
       : {}),
+    local: localSpeechServer({
+      folder: join(input.build.userDataDir, "local-speech"),
+      env: () => hostEnv(),
+    }),
     geminiUrl,
     recordUsage: input.recordUsage,
     speech: async () => {

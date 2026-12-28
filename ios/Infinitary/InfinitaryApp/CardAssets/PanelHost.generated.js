@@ -199144,6 +199144,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.`;
   }
+  function settingsLiveVoiceChoiceLocal() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þîçķ áñöţĥéŕ ṽöîçé öŕ ţûŕñ çáļļš öƒƒ áţ áñý ţîɱé. Ţûŕñîñĝ ţĥîš öñ áççéþţš ţĥé Šûþéŕţöñîç ṽöîçé ļîçéñçé (ƁîĝŠçîéñçé Öþéñ ŔÅÎĻ-Ṁ), ŵĥîçĥ ƀáŕš, áɱöñĝ öţĥéŕ ţĥîñĝš, ɱéðîçáļ áðṽîçé áñð îɱîţáţîñĝ á þéŕšöñ ŵîţĥöûţ çöñšéñţ: ĥûĝĝîñĝƒáçé.çö/Šûþéŕţöñé/šûþéŕţöñîç-3 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3‬`;
+    }
+    return `Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3`;
+  }
   function settingsLiveVoiceCostBedrock() {
     switch (currentLanguage()) {
       case "ar":
@@ -199242,6 +199251,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Each call uses your Grok subscription's allowance for as long as it is on.‬`;
     }
     return `Each call uses your Grok subscription's allowance for as long as it is on.`;
+  }
+  function settingsLiveVoiceCostLocal() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒŕéé. Ţĥé ƒîŕšţ ţîɱé, îţ ðöŵñļöáðš áƀöûţ 1.1 ĜƁ, áñð ţûŕñîñĝ îţ öñ ŵáîţš ûñţîļ ţĥáţ îš ðöñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.‬`;
+    }
+    return `Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.`;
   }
   function settingsLiveVoiceCostOpenai() {
     switch (currentLanguage()) {
@@ -199842,6 +199860,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to ${provider}'s ${model}. Audio is never kept on this computer.`;
   }
+  function settingsLiveVoiceSharedLocal(input2) {
+    const model = input2.model;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${model} ĥéáŕš áñð šþéáķš öñ ţĥîš çöɱþûţéŕ, áñð ýöûŕ áûðîö îš ñéṽéŕ šéñţ öŕ ķéþţ. Ŵĥáţ ýöû šáý ĝöéš ţö ýöûŕ ƒîŕšţ ɱáţé áš ŵöŕðš, ļîķé á ţýþéð ɱéššáĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮ hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.‬`;
+    }
+    return `${model} hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.`;
+  }
   function settingsLiveVoiceSharedOpenrouter(input2) {
     const model = input2.model;
     switch (currentLanguage()) {
@@ -199875,6 +199903,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ‬${model}‮. Audio is never kept on this computer.‬`;
     }
     return `While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate's spoken replies go to OpenRouter, which passes them on to xAI's ${model}. Audio is never kept on this computer.`;
+  }
+  function settingsLiveVoiceSourceLocal() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öñ ţĥîš çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮on this computer‬`;
+    }
+    return `on this computer`;
   }
   function settingsLiveVoiceSubtitle() {
     switch (currentLanguage()) {
@@ -288100,9 +288137,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceCheckTimeout,
     settingsLiveVoiceChecking,
     settingsLiveVoiceChoice,
+    settingsLiveVoiceChoiceLocal,
     settingsLiveVoiceCostBedrock,
     settingsLiveVoiceCostGemini,
     settingsLiveVoiceCostGrok,
+    settingsLiveVoiceCostLocal,
     settingsLiveVoiceCostOpenai,
     settingsLiveVoiceCostOpenrouter,
     settingsLiveVoiceHeading,
@@ -288121,7 +288160,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsLiveVoiceRemoveKey,
     settingsLiveVoiceReplaceKey,
     settingsLiveVoiceShared,
+    settingsLiveVoiceSharedLocal,
     settingsLiveVoiceSharedOpenrouter,
+    settingsLiveVoiceSourceLocal,
     settingsLiveVoiceSubtitle,
     settingsLiveVoiceTalkThrough,
     settingsLiveVoiceTurnOff,
@@ -295965,9 +296006,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceCheckTimeout": ["model"],
     "settingsLiveVoiceChecking": ["model"],
     "settingsLiveVoiceChoice": [],
+    "settingsLiveVoiceChoiceLocal": [],
     "settingsLiveVoiceCostBedrock": [],
     "settingsLiveVoiceCostGemini": [],
     "settingsLiveVoiceCostGrok": [],
+    "settingsLiveVoiceCostLocal": [],
     "settingsLiveVoiceCostOpenai": [],
     "settingsLiveVoiceCostOpenrouter": [],
     "settingsLiveVoiceHeading": [],
@@ -295986,7 +296029,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsLiveVoiceRemoveKey": [],
     "settingsLiveVoiceReplaceKey": [],
     "settingsLiveVoiceShared": ["model", "provider"],
+    "settingsLiveVoiceSharedLocal": ["model"],
     "settingsLiveVoiceSharedOpenrouter": ["model"],
+    "settingsLiveVoiceSourceLocal": [],
     "settingsLiveVoiceSubtitle": [],
     "settingsLiveVoiceTalkThrough": ["model"],
     "settingsLiveVoiceTurnOff": [],

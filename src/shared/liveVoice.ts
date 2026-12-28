@@ -14,10 +14,18 @@ import { VOICE_MOVES } from "./voiceMoves";
 /**
  * Where a live voice model comes from: a Grok subscription sign-in, a Gemini
  * key kept in Secrets, an Amazon Bedrock account's AWS profile, a connection
- * to OpenAI with a key, or an OpenRouter account. An older app knows only the
- * first two (`src/shared/contract-changes/live-voice-sources.md`).
+ * to OpenAI with a key, an OpenRouter account, or `local`, speech models that
+ * run on the first mate's own computer (`live-voice-local.md`). An older app
+ * knows only the first two (`src/shared/contract-changes/live-voice-sources.md`).
  */
-export const LIVE_VOICE_SOURCES = ["xai", "gemini", "bedrock", "openai", "openrouter"] as const;
+export const LIVE_VOICE_SOURCES = [
+  "xai",
+  "gemini",
+  "bedrock",
+  "openai",
+  "openrouter",
+  "local",
+] as const;
 export const liveVoiceSourceSchema = z.enum(LIVE_VOICE_SOURCES);
 export type LiveVoiceSource = z.infer<typeof liveVoiceSourceSchema>;
 
@@ -51,6 +59,10 @@ export const OPENAI_VOICE_MODELS = [
   { model: "gpt-realtime-2.1", name: "GPT-Realtime-2.1" },
 ] as const;
 export const OPENROUTER_GROK_VOICE_MODEL = "x-ai/grok-voice";
+/** The voice on this computer: pi-speech, with Parakeet to hear and Supertonic to speak. */
+export const LOCAL_VOICE_MODEL = "pi-speech";
+// i18n-exempt: products' own names
+export const LOCAL_VOICE_NAME = "Parakeet + Supertonic";
 
 /** The approval screen's version: a newer screen asks again before a call uses that source. */
 export const LIVE_VOICE_APPROVAL_VERSION = 1;
@@ -71,6 +83,7 @@ export const liveVoiceSettingsSchema = z.strictObject({
     bedrock: z.number().int().positive().optional(),
     openai: z.number().int().positive().optional(),
     openrouter: z.number().int().positive().optional(),
+    local: z.number().int().positive().optional(),
   }),
 });
 export type LiveVoiceSettings = z.infer<typeof liveVoiceSettingsSchema>;
@@ -141,7 +154,7 @@ export function liveVoiceApproved(settings: LiveVoiceSettings, source: LiveVoice
 }
 
 // i18n-exempt: providers' own names
-const SOURCE_NAMES: Record<LiveVoiceSource, string> = {
+const SOURCE_NAMES: Record<Exclude<LiveVoiceSource, "local">, string> = {
   xai: "Grok",
   gemini: "Google",
   bedrock: "Amazon Bedrock",
@@ -151,7 +164,7 @@ const SOURCE_NAMES: Record<LiveVoiceSource, string> = {
 
 /** The provider's name a source shows. */
 export function liveVoiceSourceName(source: LiveVoiceSource): string {
-  return SOURCE_NAMES[source];
+  return source === "local" ? m.settingsLiveVoiceSourceLocal() : SOURCE_NAMES[source];
 }
 
 const COSTS: Record<LiveVoiceSource, () => string> = {
@@ -160,6 +173,7 @@ const COSTS: Record<LiveVoiceSource, () => string> = {
   bedrock: m.settingsLiveVoiceCostBedrock,
   openai: m.settingsLiveVoiceCostOpenai,
   openrouter: m.settingsLiveVoiceCostOpenrouter,
+  local: m.settingsLiveVoiceCostLocal,
 };
 
 /** The approval screen's three rows, Shared, Your choice and Cost, for a model. */
@@ -167,6 +181,12 @@ export function liveVoiceConsent(
   model: Pick<LiveVoiceModel, "source" | "name">,
 ): [string, string, string] {
   const words = { model: model.name, provider: liveVoiceSourceName(model.source) };
+  if (model.source === "local")
+    return [
+      m.settingsLiveVoiceSharedLocal({ model: model.name }),
+      m.settingsLiveVoiceChoiceLocal(),
+      COSTS.local(),
+    ];
   return [
     model.source === "openrouter"
       ? m.settingsLiveVoiceSharedOpenrouter({ model: model.name })

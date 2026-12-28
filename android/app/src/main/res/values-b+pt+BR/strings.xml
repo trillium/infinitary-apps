@@ -7889,9 +7889,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s não atendeu a ligação de teste a tempo · nada mudou</string>
     <string name="settingsLiveVoiceChecking">Fazendo uma breve ligação de teste com %1$s</string>
     <string name="settingsLiveVoiceChoice">Escolha outro modelo ou desative as ligações quando quiser. Nada é enviado até você iniciar uma ligação, além de uma breve ligação de teste agora.</string>
+    <string name="settingsLiveVoiceChoiceLocal">Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3</string>
     <string name="settingsLiveVoiceCostBedrock">A Amazon cobra cada ligação na sua conta da AWS enquanto ela durar.</string>
     <string name="settingsLiveVoiceCostGemini">O Google cobra cada ligação na conta da sua chave do Gemini enquanto ela durar.</string>
     <string name="settingsLiveVoiceCostGrok">Cada ligação usa a franquia da sua assinatura do Grok enquanto durar.</string>
+    <string name="settingsLiveVoiceCostLocal">Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.</string>
     <string name="settingsLiveVoiceCostOpenai">A OpenAI cobra cada ligação na conta da sua chave enquanto ela durar.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Cada ligação usa seu saldo do OpenRouter enquanto durar.</string>
     <string name="settingsLiveVoiceHeading">Voz ao vivo</string>
@@ -7910,7 +7912,9 @@
     <string name="settingsLiveVoiceRemoveKey">Remover a chave do Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Substituir a chave do Gemini</string>
     <string name="settingsLiveVoiceShared">Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o %1$s do %2$s. O áudio nunca fica guardado neste computador.</string>
+    <string name="settingsLiveVoiceSharedLocal">%1$s hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.</string>
     <string name="settingsLiveVoiceSharedOpenrouter">Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o OpenRouter, que os repassa ao %1$s da xAI. O áudio nunca fica guardado neste computador.</string>
+    <string name="settingsLiveVoiceSourceLocal">on this computer</string>
     <string name="settingsLiveVoiceSubtitle">A voz com que seu imediato fala em uma ligação</string>
     <string name="settingsLiveVoiceTalkThrough">Falar pelo %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Desativar as ligações</string>

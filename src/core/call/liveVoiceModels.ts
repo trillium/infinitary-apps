@@ -13,6 +13,8 @@ import {
   type LiveVoiceSet,
   type LiveVoiceSettings,
   type LiveVoiceView,
+  LOCAL_VOICE_MODEL,
+  LOCAL_VOICE_NAME,
   liveVoiceApproved,
   NOVA_VOICE_MODELS,
   OPENAI_VOICE_MODELS,
@@ -27,6 +29,8 @@ import { requestHeaders } from "../quota/http";
 import type { SettingsStore } from "../storage/settingsStore";
 import { openGptLiveVoice } from "./gptLiveVoice";
 import { type GeminiLiveModel, type LiveVoiceKeys, TOKEN_LIFE_MS } from "./liveVoiceKeys";
+import type { LocalSpeechServer } from "./localSpeech/server";
+import { openLocalVoice } from "./localSpeech/voice";
 import { openNovaVoice } from "./novaVoice";
 import { openQuietVoice, type QuietTimes, type VoiceLimits } from "./quietSession";
 import type { SpeechDetector } from "./speechDetector";
@@ -99,6 +103,8 @@ export function voiceLimits(pick: LiveVoicePick): VoiceLimits {
       // two hours after the session, one on Google's newest model.
       return { sessionMs: TOKEN_LIFE_MS, resumeMs: 50 * 60_000 };
     case "bedrock":
+    // Nothing bills a voice on this computer and nothing ends its session.
+    case "local":
       return {};
   }
 }
@@ -136,6 +142,8 @@ export type LiveVoiceModelsOptions = {
     /** OpenRouter's realtime address, or a stand-in's. */
     url?: string;
   };
+  /** The speech server for a voice on this computer; without one none is listed. */
+  local?: LocalSpeechServer;
   /** Google's API host, as `https://…`, whose WebSocket address the call opens. */
   geminiUrl: string;
   openSocket?: OpenSocket;
@@ -267,6 +275,9 @@ export class LiveVoiceModels {
             }),
           ]
         : []),
+      ...(this.options.local?.supported()
+        ? [mark({ source: "local", model: LOCAL_VOICE_MODEL, name: LOCAL_VOICE_NAME })]
+        : []),
     ];
   }
 
@@ -360,7 +371,9 @@ export class LiveVoiceModels {
     const pick = settings.pick;
     if (!pick) throw new NoVoice("no-model");
     if (!liveVoiceApproved(settings, pick.source)) throw new NoVoice("unavailable");
-    const detector = await this.options.speech?.().catch(() => undefined);
+    // A voice on this computer hears its own turns and bills nothing, so it stays open.
+    const detector =
+      pick.source === "local" ? undefined : await this.options.speech?.().catch(() => undefined);
     if (!detector) return this.openOn(pick, setup, events);
     let first: OpenedVoice | undefined;
     const session = await openQuietVoice({
@@ -395,7 +408,23 @@ export class LiveVoiceModels {
         return this.openOpenAi(pick.model, setup, events, carry);
       case "openrouter":
         return this.openOpenRouter(pick.model, setup, events, carry);
+      case "local":
+        return this.openLocal(pick.model, events);
     }
+  }
+
+  /** The first open downloads the speech server and its models, so it can take minutes. */
+  private async openLocal(model: string, events: VoiceEvents): Promise<OpenedVoice> {
+    const local = this.options.local;
+    if (!local?.supported()) throw new NoVoice("unavailable");
+    const session = await this.guard(async () =>
+      openLocalVoice({
+        server: await local.ready(),
+        events,
+        open: this.options.openSocket ?? openSocket,
+      }),
+    );
+    return { session, model: { provider: "local", id: model } };
   }
 
   private async openNova(

@@ -6673,9 +6673,11 @@
 "settingsLiveVoiceCheckTimeout" = "%1$@ não atendeu a ligação de teste a tempo · nada mudou";
 "settingsLiveVoiceChecking" = "Fazendo uma breve ligação de teste com %1$@";
 "settingsLiveVoiceChoice" = "Escolha outro modelo ou desative as ligações quando quiser. Nada é enviado até você iniciar uma ligação, além de uma breve ligação de teste agora.";
+"settingsLiveVoiceChoiceLocal" = "Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3";
 "settingsLiveVoiceCostBedrock" = "A Amazon cobra cada ligação na sua conta da AWS enquanto ela durar.";
 "settingsLiveVoiceCostGemini" = "O Google cobra cada ligação na conta da sua chave do Gemini enquanto ela durar.";
 "settingsLiveVoiceCostGrok" = "Cada ligação usa a franquia da sua assinatura do Grok enquanto durar.";
+"settingsLiveVoiceCostLocal" = "Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.";
 "settingsLiveVoiceCostOpenai" = "A OpenAI cobra cada ligação na conta da sua chave enquanto ela durar.";
 "settingsLiveVoiceCostOpenrouter" = "Cada ligação usa seu saldo do OpenRouter enquanto durar.";
 "settingsLiveVoiceHeading" = "Voz ao vivo";
@@ -6694,7 +6696,9 @@
 "settingsLiveVoiceRemoveKey" = "Remover a chave do Gemini";
 "settingsLiveVoiceReplaceKey" = "Substituir a chave do Gemini";
 "settingsLiveVoiceShared" = "Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o %1$@ do %2$@. O áudio nunca fica guardado neste computador.";
+"settingsLiveVoiceSharedLocal" = "%1$@ hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.";
 "settingsLiveVoiceSharedOpenrouter" = "Durante uma ligação, o que você diz, o título, o texto e as opções do cartão à sua frente e as respostas faladas do seu imediato vão para o OpenRouter, que os repassa ao %1$@ da xAI. O áudio nunca fica guardado neste computador.";
+"settingsLiveVoiceSourceLocal" = "on this computer";
 "settingsLiveVoiceSubtitle" = "A voz com que seu imediato fala em uma ligação";
 "settingsLiveVoiceTalkThrough" = "Falar pelo %1$@";
 "settingsLiveVoiceTurnOff" = "Desativar as ligações";

@@ -6921,9 +6921,11 @@ public enum PhoneMessages {
     public static func `settingsLiveVoiceCheckTimeout`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceCheckTimeout", [`model`]) }
     public static func `settingsLiveVoiceChecking`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceChecking", [`model`]) }
     public static func `settingsLiveVoiceChoice`() -> String { PhoneWords.format("settingsLiveVoiceChoice", []) }
+    public static func `settingsLiveVoiceChoiceLocal`() -> String { PhoneWords.format("settingsLiveVoiceChoiceLocal", []) }
     public static func `settingsLiveVoiceCostBedrock`() -> String { PhoneWords.format("settingsLiveVoiceCostBedrock", []) }
     public static func `settingsLiveVoiceCostGemini`() -> String { PhoneWords.format("settingsLiveVoiceCostGemini", []) }
     public static func `settingsLiveVoiceCostGrok`() -> String { PhoneWords.format("settingsLiveVoiceCostGrok", []) }
+    public static func `settingsLiveVoiceCostLocal`() -> String { PhoneWords.format("settingsLiveVoiceCostLocal", []) }
     public static func `settingsLiveVoiceCostOpenai`() -> String { PhoneWords.format("settingsLiveVoiceCostOpenai", []) }
     public static func `settingsLiveVoiceCostOpenrouter`() -> String { PhoneWords.format("settingsLiveVoiceCostOpenrouter", []) }
     public static func `settingsLiveVoiceHeading`() -> String { PhoneWords.format("settingsLiveVoiceHeading", []) }
@@ -6942,7 +6944,9 @@ public enum PhoneMessages {
     public static func `settingsLiveVoiceRemoveKey`() -> String { PhoneWords.format("settingsLiveVoiceRemoveKey", []) }
     public static func `settingsLiveVoiceReplaceKey`() -> String { PhoneWords.format("settingsLiveVoiceReplaceKey", []) }
     public static func `settingsLiveVoiceShared`(`model`: String, `provider`: String) -> String { PhoneWords.format("settingsLiveVoiceShared", [`model`, `provider`]) }
+    public static func `settingsLiveVoiceSharedLocal`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceSharedLocal", [`model`]) }
     public static func `settingsLiveVoiceSharedOpenrouter`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceSharedOpenrouter", [`model`]) }
+    public static func `settingsLiveVoiceSourceLocal`() -> String { PhoneWords.format("settingsLiveVoiceSourceLocal", []) }
     public static func `settingsLiveVoiceSubtitle`() -> String { PhoneWords.format("settingsLiveVoiceSubtitle", []) }
     public static func `settingsLiveVoiceTalkThrough`(`model`: String) -> String { PhoneWords.format("settingsLiveVoiceTalkThrough", [`model`]) }
     public static func `settingsLiveVoiceTurnOff`() -> String { PhoneWords.format("settingsLiveVoiceTurnOff", []) }
@@ -16238,9 +16242,11 @@ extension PhoneWords {
         "settingsLiveVoiceCheckTimeout": ["model"],
         "settingsLiveVoiceChecking": ["model"],
         "settingsLiveVoiceChoice": [],
+        "settingsLiveVoiceChoiceLocal": [],
         "settingsLiveVoiceCostBedrock": [],
         "settingsLiveVoiceCostGemini": [],
         "settingsLiveVoiceCostGrok": [],
+        "settingsLiveVoiceCostLocal": [],
         "settingsLiveVoiceCostOpenai": [],
         "settingsLiveVoiceCostOpenrouter": [],
         "settingsLiveVoiceHeading": [],
@@ -16259,7 +16265,9 @@ extension PhoneWords {
         "settingsLiveVoiceRemoveKey": [],
         "settingsLiveVoiceReplaceKey": [],
         "settingsLiveVoiceShared": ["model", "provider"],
+        "settingsLiveVoiceSharedLocal": ["model"],
         "settingsLiveVoiceSharedOpenrouter": ["model"],
+        "settingsLiveVoiceSourceLocal": [],
         "settingsLiveVoiceSubtitle": [],
         "settingsLiveVoiceTalkThrough": ["model"],
         "settingsLiveVoiceTurnOff": [],

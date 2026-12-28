@@ -614,6 +614,10 @@ settingsLevelsSimpleOnly
 settingsLevelsSimpleOnlyLabel
 settingsLevelsSimpleOnlyNote
 settingsLevelsSimpleOnlyRefusal
+settingsLiveVoiceChoiceLocal
+settingsLiveVoiceCostLocal
+settingsLiveVoiceSharedLocal
+settingsLiveVoiceSourceLocal
 settingsLogLinksCancel
 settingsLogLinksCopied
 settingsLogLinksEnd

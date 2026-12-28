@@ -6915,9 +6915,11 @@ settingsLiveVoiceCheckSignIn	model
 settingsLiveVoiceCheckTimeout	model	
 settingsLiveVoiceChecking	model	
 settingsLiveVoiceChoice		
+settingsLiveVoiceChoiceLocal		
 settingsLiveVoiceCostBedrock		
 settingsLiveVoiceCostGemini		
 settingsLiveVoiceCostGrok		
+settingsLiveVoiceCostLocal		
 settingsLiveVoiceCostOpenai		
 settingsLiveVoiceCostOpenrouter		
 settingsLiveVoiceHeading		
@@ -6936,7 +6938,9 @@ settingsLiveVoiceOff
 settingsLiveVoiceRemoveKey		
 settingsLiveVoiceReplaceKey		
 settingsLiveVoiceShared	model,provider	
+settingsLiveVoiceSharedLocal	model	
 settingsLiveVoiceSharedOpenrouter	model	
+settingsLiveVoiceSourceLocal		
 settingsLiveVoiceSubtitle		
 settingsLiveVoiceTalkThrough	model	
 settingsLiveVoiceTurnOff		

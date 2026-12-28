@@ -6673,9 +6673,11 @@
 "settingsLiveVoiceCheckTimeout" = "%1$@ hat nicht rechtzeitig auf den Testanruf geantwortet · nichts geändert";
 "settingsLiveVoiceChecking" = "Kurzer Testanruf mit %1$@ läuft";
 "settingsLiveVoiceChoice" = "Du kannst jederzeit ein anderes Modell wählen oder Anrufe ausschalten. Bis du einen Anruf startest, wird nichts gesendet – abgesehen von einem kurzen Testanruf jetzt.";
+"settingsLiveVoiceChoiceLocal" = "Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3";
 "settingsLiveVoiceCostBedrock" = "Amazon berechnet jeden Anruf deinem AWS-Konto, solange er läuft.";
 "settingsLiveVoiceCostGemini" = "Google berechnet jeden Anruf dem Konto deines Gemini-Schlüssels, solange er läuft.";
 "settingsLiveVoiceCostGrok" = "Jeder Anruf verbraucht das Kontingent deines Grok-Abos, solange er läuft.";
+"settingsLiveVoiceCostLocal" = "Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.";
 "settingsLiveVoiceCostOpenai" = "OpenAI berechnet jeden Anruf dem Konto deines Schlüssels, solange er läuft.";
 "settingsLiveVoiceCostOpenrouter" = "Jeder Anruf verbraucht dein OpenRouter-Guthaben, solange er läuft.";
 "settingsLiveVoiceHeading" = "Live-Sprache";
@@ -6694,7 +6696,9 @@
 "settingsLiveVoiceRemoveKey" = "Gemini-Schlüssel entfernen";
 "settingsLiveVoiceReplaceKey" = "Gemini-Schlüssel ersetzen";
 "settingsLiveVoiceShared" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an %1$@ von %2$@. Audio wird nie auf diesem Computer aufbewahrt.";
+"settingsLiveVoiceSharedLocal" = "%1$@ hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.";
 "settingsLiveVoiceSharedOpenrouter" = "Während eines Anrufs gehen das, was du sagst, Titel, Text und Auswahlmöglichkeiten der Karte vor dir sowie die gesprochenen Antworten deines ersten Offiziers an OpenRouter, das sie an %1$@ von xAI weitergibt. Audio wird nie auf diesem Computer aufbewahrt.";
+"settingsLiveVoiceSourceLocal" = "on this computer";
 "settingsLiveVoiceSubtitle" = "Die Stimme, mit der dein erster Offizier bei einem Anruf spricht";
 "settingsLiveVoiceTalkThrough" = "Über %1$@ sprechen";
 "settingsLiveVoiceTurnOff" = "Anrufe ausschalten";

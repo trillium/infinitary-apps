@@ -7648,9 +7648,11 @@
     <string name="settingsLiveVoiceCheckTimeout">%1$s did not answer the test call in time · nothing changed</string>
     <string name="settingsLiveVoiceChecking">Holding a short test call with %1$s</string>
     <string name="settingsLiveVoiceChoice">Pick another model or turn calls off at any time. Nothing is sent until you start a call, apart from one short test call now.</string>
+    <string name="settingsLiveVoiceChoiceLocal">Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3</string>
     <string name="settingsLiveVoiceCostBedrock">Amazon bills each call to your AWS account for as long as it is on.</string>
     <string name="settingsLiveVoiceCostGemini">Google bills each call to your Gemini key\'s account for as long as it is on.</string>
     <string name="settingsLiveVoiceCostGrok">Each call uses your Grok subscription\'s allowance for as long as it is on.</string>
+    <string name="settingsLiveVoiceCostLocal">Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI bills each call to your key\'s account for as long as it is on.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Each call uses your OpenRouter balance for as long as it is on.</string>
     <string name="settingsLiveVoiceHeading">Live voice</string>
@@ -7669,7 +7671,9 @@
     <string name="settingsLiveVoiceRemoveKey">Remove the Gemini key</string>
     <string name="settingsLiveVoiceReplaceKey">Replace the Gemini key</string>
     <string name="settingsLiveVoiceShared">While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate\'s spoken replies go to %2$s\'s %1$s. Audio is never kept on this computer.</string>
+    <string name="settingsLiveVoiceSharedLocal">%1$s hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.</string>
     <string name="settingsLiveVoiceSharedOpenrouter">While a call is on, what you say, the title, words and choices of the card in front of you, and your first mate\'s spoken replies go to OpenRouter, which passes them on to xAI\'s %1$s. Audio is never kept on this computer.</string>
+    <string name="settingsLiveVoiceSourceLocal">on this computer</string>
     <string name="settingsLiveVoiceSubtitle">The voice your first mate talks in on a call</string>
     <string name="settingsLiveVoiceTalkThrough">Talk through %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Turn calls off</string>

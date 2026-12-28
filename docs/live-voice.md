@@ -112,6 +112,21 @@ A result for a request the old stream made is told to the new one in words.
 Grok Voice through OpenRouter speaks xAI's protocol at OpenRouter's realtime address, with the OpenRouter account's key in the connection's header.
 Its approval screen says the call goes to OpenRouter, which passes it on to xAI.
 
+### On this computer
+
+**Parakeet + Supertonic** is listed on a macOS, Windows or Linux computer on x64 or arm64.
+It needs no account: pi-speech, the speech server of pi-roam-voice, hears with Parakeet TDT 0.6B v3 and speaks with Supertonic 3 on the CPU (`src/core/call/localSpeech/`).
+The first pick downloads it and its models, about 1.1 GB, into `userData/local-speech/`, and the pick is kept only once that is done and the test call passed.
+The executable comes from a pinned commit and runs only when its length and sha256 match; it checks each model file the same way.
+It listens on this computer only, with a token made at each start, and ends with the app.
+
+No model sits between the ears and the mouth: each thing the person says goes to `work`, and the first mate's reply is said as written.
+The voice calls no `press`, so the first mate moves and answers cards in its own turn, and a button held for the click stays the click.
+Talking over a reply stops it once the words are heard, after the pause that ends them, so a cough or a door stops nothing.
+Words that are mostly the reply heard back through the speaker are dropped (`localSpeech/words.ts`).
+The session stays open while the person is quiet, since nothing bills it.
+Audio stays on the computer; what was said reaches the first mate's own model as words, as a typed message does.
+
 ## A call
 
 `inf:call:start` opens a call for the window or phone that asks (`Calls`, `src/core/call/calls.ts`); one call at a time, whichever computer or phone started it.

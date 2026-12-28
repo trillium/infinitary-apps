@@ -95790,7 +95790,8 @@
                       "gemini",
                       "bedrock",
                       "openai",
-                      "openrouter"
+                      "openrouter",
+                      "local"
                     ]
                   },
                   "model": {
@@ -95829,7 +95830,8 @@
                     "gemini",
                     "bedrock",
                     "openai",
-                    "openrouter"
+                    "openrouter",
+                    "local"
                   ]
                 },
                 "model": {
@@ -95886,6 +95888,11 @@
                 "maximum": 9007199254740991
               },
               "openrouter": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "local": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -95958,7 +95965,8 @@
                   "gemini",
                   "bedrock",
                   "openai",
-                  "openrouter"
+                  "openrouter",
+                  "local"
                 ]
               },
               "model": {
@@ -96004,7 +96012,8 @@
                           "gemini",
                           "bedrock",
                           "openai",
-                          "openrouter"
+                          "openrouter",
+                          "local"
                         ]
                       },
                       "model": {
@@ -96055,7 +96064,8 @@
                       "gemini",
                       "bedrock",
                       "openai",
-                      "openrouter"
+                      "openrouter",
+                      "local"
                     ]
                   },
                   "model": {
@@ -96094,7 +96104,8 @@
                     "gemini",
                     "bedrock",
                     "openai",
-                    "openrouter"
+                    "openrouter",
+                    "local"
                   ]
                 },
                 "model": {
@@ -96151,6 +96162,11 @@
                 "maximum": 9007199254740991
               },
               "openrouter": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "local": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -96223,7 +96239,8 @@
                   "gemini",
                   "bedrock",
                   "openai",
-                  "openrouter"
+                  "openrouter",
+                  "local"
                 ]
               },
               "model": {
@@ -96279,7 +96296,8 @@
                       "gemini",
                       "bedrock",
                       "openai",
-                      "openrouter"
+                      "openrouter",
+                      "local"
                     ]
                   },
                   "model": {
@@ -96318,7 +96336,8 @@
                     "gemini",
                     "bedrock",
                     "openai",
-                    "openrouter"
+                    "openrouter",
+                    "local"
                   ]
                 },
                 "model": {
@@ -96375,6 +96394,11 @@
                 "maximum": 9007199254740991
               },
               "openrouter": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "local": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -96447,7 +96471,8 @@
                   "gemini",
                   "bedrock",
                   "openai",
-                  "openrouter"
+                  "openrouter",
+                  "local"
                 ]
               },
               "model": {
@@ -96495,7 +96520,8 @@
                       "gemini",
                       "bedrock",
                       "openai",
-                      "openrouter"
+                      "openrouter",
+                      "local"
                     ]
                   },
                   "model": {
@@ -96534,7 +96560,8 @@
                     "gemini",
                     "bedrock",
                     "openai",
-                    "openrouter"
+                    "openrouter",
+                    "local"
                   ]
                 },
                 "model": {
@@ -96591,6 +96618,11 @@
                 "maximum": 9007199254740991
               },
               "openrouter": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "local": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
                 "maximum": 9007199254740991
@@ -96663,7 +96695,8 @@
                   "gemini",
                   "bedrock",
                   "openai",
-                  "openrouter"
+                  "openrouter",
+                  "local"
                 ]
               },
               "model": {

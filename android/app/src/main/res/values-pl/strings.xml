@@ -8122,9 +8122,11 @@
     <string name="settingsLiveVoiceCheckTimeout">Model %1$s nie odpowiedział na połączenie testowe na czas · nic się nie zmieniło</string>
     <string name="settingsLiveVoiceChecking">Trwa krótkie połączenie testowe z modelem %1$s</string>
     <string name="settingsLiveVoiceChoice">W każdej chwili możesz wybrać inny model albo wyłączyć połączenia. Nic nie jest wysyłane, dopóki nie rozpoczniesz połączenia, poza jednym krótkim połączeniem testowym teraz.</string>
+    <string name="settingsLiveVoiceChoiceLocal">Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3</string>
     <string name="settingsLiveVoiceCostBedrock">Amazon obciąża każdym połączeniem twoje konto AWS przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceCostGemini">Google obciąża każdym połączeniem konto twojego klucza Gemini przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceCostGrok">Każde połączenie zużywa limit twojej subskrypcji Grok przez cały czas jego trwania.</string>
+    <string name="settingsLiveVoiceCostLocal">Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.</string>
     <string name="settingsLiveVoiceCostOpenai">OpenAI obciąża każdym połączeniem konto twojego klucza przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceCostOpenrouter">Każde połączenie zużywa twoje saldo OpenRouter przez cały czas jego trwania.</string>
     <string name="settingsLiveVoiceHeading">Głos na żywo</string>
@@ -8143,7 +8145,9 @@
     <string name="settingsLiveVoiceRemoveKey">Usuń klucz Gemini</string>
     <string name="settingsLiveVoiceReplaceKey">Zastąp klucz Gemini</string>
     <string name="settingsLiveVoiceShared">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do modelu %1$s od %2$s. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
+    <string name="settingsLiveVoiceSharedLocal">%1$s hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.</string>
     <string name="settingsLiveVoiceSharedOpenrouter">Podczas połączenia to, co mówisz, tytuł, treść i opcje karty, którą masz przed sobą, oraz mówione odpowiedzi twojego pierwszego oficera trafiają do OpenRouter, który przekazuje je do modelu %1$s od xAI. Dźwięk nigdy nie jest przechowywany na tym komputerze.</string>
+    <string name="settingsLiveVoiceSourceLocal">on this computer</string>
     <string name="settingsLiveVoiceSubtitle">Głos, którym twój pierwszy oficer mówi podczas połączenia</string>
     <string name="settingsLiveVoiceTalkThrough">Mów przez model %1$s</string>
     <string name="settingsLiveVoiceTurnOff">Wyłącz połączenia</string>

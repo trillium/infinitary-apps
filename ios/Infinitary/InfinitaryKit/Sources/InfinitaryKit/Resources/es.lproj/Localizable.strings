@@ -6673,9 +6673,11 @@
 "settingsLiveVoiceCheckTimeout" = "%1$@ no respondió a tiempo la llamada de prueba · no cambió nada";
 "settingsLiveVoiceChecking" = "Haciendo una breve llamada de prueba con %1$@";
 "settingsLiveVoiceChoice" = "Elige otro modelo o desactiva las llamadas cuando quieras. No se envía nada hasta que inicies una llamada, salvo una breve llamada de prueba ahora.";
+"settingsLiveVoiceChoiceLocal" = "Pick another voice or turn calls off at any time. Turning this on accepts the Supertonic voice licence (BigScience Open RAIL-M), which bars, among other things, medical advice and imitating a person without consent: huggingface.co/Supertone/supertonic-3";
 "settingsLiveVoiceCostBedrock" = "Amazon cobra cada llamada a tu cuenta de AWS mientras dure.";
 "settingsLiveVoiceCostGemini" = "Google cobra cada llamada a la cuenta de tu clave de Gemini mientras dure.";
 "settingsLiveVoiceCostGrok" = "Cada llamada usa la asignación de tu suscripción de Grok mientras dure.";
+"settingsLiveVoiceCostLocal" = "Free. The first time, it downloads about 1.1 GB, and turning it on waits until that is done.";
 "settingsLiveVoiceCostOpenai" = "OpenAI cobra cada llamada a la cuenta de tu clave mientras dure.";
 "settingsLiveVoiceCostOpenrouter" = "Cada llamada usa tu saldo de OpenRouter mientras dure.";
 "settingsLiveVoiceHeading" = "Voz en vivo";
@@ -6694,7 +6696,9 @@
 "settingsLiveVoiceRemoveKey" = "Quitar la clave de Gemini";
 "settingsLiveVoiceReplaceKey" = "Reemplazar la clave de Gemini";
 "settingsLiveVoiceShared" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a %1$@ de %2$@. El audio nunca se guarda en esta computadora.";
+"settingsLiveVoiceSharedLocal" = "%1$@ hears and speaks on this computer, and your audio is never sent or kept. What you say goes to your first mate as words, like a typed message.";
 "settingsLiveVoiceSharedOpenrouter" = "Durante una llamada, lo que dices, el título, el texto y las opciones de la tarjeta que tienes delante, y las respuestas habladas de tu primer oficial van a OpenRouter, que los pasa a %1$@ de xAI. El audio nunca se guarda en esta computadora.";
+"settingsLiveVoiceSourceLocal" = "on this computer";
 "settingsLiveVoiceSubtitle" = "La voz con la que habla tu primer oficial en una llamada";
 "settingsLiveVoiceTalkThrough" = "Hablar mediante %1$@";
 "settingsLiveVoiceTurnOff" = "Desactivar las llamadas";

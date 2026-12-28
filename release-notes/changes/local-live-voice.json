@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "local-live-voice",
+      "kind": "feature",
+      "area": "firstmate",
+      "title": "Talk with your first mate using speech that runs on your computer",
+      "body": "Live voice now lists Parakeet + Supertonic. It hears you and speaks on your computer, with no provider account, after a one-time download of about 1.1 GB.",
+      "noPicture": "The change adds one row to the Live voice list and draws nothing new.",
+      "noDocsSite": "A first local voice to try, not yet run on a real computer.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

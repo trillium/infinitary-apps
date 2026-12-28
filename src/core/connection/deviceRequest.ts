@@ -27,6 +27,7 @@ import type { Client } from "./connectionState";
 import type { ConnectionOptions, PairedDevice } from "./connectionTypes";
 import { grokPicturesFor } from "./grokPicturesCompatibility";
 import { resultText } from "./heldAnswers";
+import { liveVoiceLocalFor } from "./liveVoiceLocalCompatibility";
 import { liveVoiceSourcesFor } from "./liveVoiceSourcesCompatibility";
 import { liveVoiceTriedFor } from "./liveVoiceTriedCompatibility";
 import type { FrameAbout } from "./outbox";
@@ -213,7 +214,11 @@ export async function answerRequest(
                     channel,
                     liveVoiceTriedFor(
                       channel,
-                      secretConsumersFor(channel, answered, client.changes),
+                      liveVoiceLocalFor(
+                        channel,
+                        secretConsumersFor(channel, answered, client.changes),
+                        client.changes,
+                      ),
                       client.changes,
                     ),
                     client.changes,

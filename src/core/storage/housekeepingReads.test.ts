@@ -32,6 +32,7 @@ it("upgrades existing saved data with card/feed seeks and keeps their results", 
   before.exec("ALTER TABLE cards ADD COLUMN files_json TEXT");
   before.exec("ALTER TABLE cards ADD COLUMN live_reads_json TEXT");
   before.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
+  before.exec("ALTER TABLE cards ADD COLUMN screen_step_json TEXT");
   addCardWriterColumns(before);
   new CardStore(before).upsert({
     id: "review-card",

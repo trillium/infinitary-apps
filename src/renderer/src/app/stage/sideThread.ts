@@ -34,12 +34,14 @@ export type SideThreadFacts = {
   chatFirst: boolean;
   /** A past card's thread is read-only and always beside it. */
   past: boolean;
+  /** The card's thread has no line yet; a card with messages keeps today's thread. */
+  empty: boolean;
   layout: Pick<ShellLayout, "windowWidth" | "railsWidth">;
 };
 
 /**
  * Whether a maximized card that takes replies opens its thread column before
- * any message. The messages and the captain's collapse decide the rest
+ * any message, and only until the first line. The messages and the captain's collapse decide the rest
  * (`entryView`).
  */
 export function sideThreadOpens(facts: SideThreadFacts): boolean {
@@ -49,6 +51,7 @@ export function sideThreadOpens(facts: SideThreadFacts): boolean {
     facts.replyable &&
     !facts.chatFirst &&
     !facts.past &&
+    facts.empty &&
     sideThreadFits(facts.layout.windowWidth, facts.layout.railsWidth)
   );
 }

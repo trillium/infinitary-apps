@@ -144,6 +144,7 @@ describe("a maximized card's thread before any message", () => {
       view(1400, { threads: { "card-costs": [REPLY] }, closedThreadIds: ["card-costs"] }),
     ).toMatchObject({ threadOpen: false, collapsed: true });
     expect(view(1400, { chatBesideWideCards: false })).toMatchObject({ threadOpen: false });
+    expect(view(1400, { threads: { "card-costs": [REPLY] } }).sideThread).toBeUndefined();
   });
 
   it("leaves a card that is not maximized and a card that takes no replies alone", () => {
@@ -176,5 +177,17 @@ describe("a maximized card's thread before any message", () => {
     );
     expect(crew.sideThread).toBeUndefined();
     expect(crew.crewColumn).toBe(true);
+    const asking = crewCard("wide", {
+      id: "card-takeover",
+      attachment: { kind: "browser", handoff: true, taskId: "web-2" },
+    } as Partial<Card>);
+    const request = entryView(
+      { ...crewCard("wide"), id: "web-view", browserTaskId: "web-2" },
+      undefined,
+      facts(1400, { cards: [asking] }),
+      true,
+    );
+    expect(request.request).toBeDefined();
+    expect(request.sideThread).toBeUndefined();
   });
 });

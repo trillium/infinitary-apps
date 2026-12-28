@@ -74,8 +74,8 @@ export type EntryView = {
   crewColumn?: true;
   /**
    * A maximized card whose thread column opens before any message while the
-   * window keeps room beside it (`sideThreadOpens`); set even after the captain
-   * collapsed it, so the same key opens it again.
+   * window keeps room beside it (`sideThreadOpens`) and the thread has no line;
+   * set even after the captain collapsed it, so the same key opens it again.
    */
   sideThread?: true;
   /** The card is maximized: its body's document centers in the window (docs/renderer.md, "Maximized cards"). */
@@ -127,6 +127,7 @@ export function entryView(
     replyable,
     chatFirst,
     past: pastCard !== undefined,
+    empty: count === 0,
     layout: facts.layout,
   });
   // A thread is there once it has a message, on a Chat-first card once the

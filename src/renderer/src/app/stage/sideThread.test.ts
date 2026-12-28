@@ -27,6 +27,7 @@ describe("a maximized card's thread column before any message", () => {
       replyable: true,
       chatFirst: false,
       past: false,
+      empty: true,
       layout: { windowWidth: 1400, railsWidth: 0 },
     };
     expect(sideThreadOpens(on)).toBe(true);
@@ -42,9 +43,24 @@ describe("a maximized card's thread column before any message", () => {
       replyable: true,
       chatFirst: false,
       past: false,
+      empty: true,
       layout: { windowWidth: 1400, railsWidth: 0 },
     };
     expect(sideThreadOpens({ ...on, chatFirst: true })).toBe(false);
     expect(sideThreadOpens({ ...on, past: true })).toBe(false);
+  });
+
+  it("leaves a card with messages to its own thread", () => {
+    expect(
+      sideThreadOpens({
+        on: true,
+        maximized: true,
+        replyable: true,
+        chatFirst: false,
+        past: false,
+        empty: false,
+        layout: { windowWidth: 1400, railsWidth: 0 },
+      }),
+    ).toBe(false);
   });
 });

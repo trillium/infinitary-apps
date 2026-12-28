@@ -9,6 +9,7 @@ import {
   MCP_RUNS_MAX,
   mcpOwnAppReturn,
 } from "@shared/integrations";
+import { randomId } from "@shared/randomId";
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useCopyCode } from "../accounts/CopyCode";
 import { Button, Input } from "../design";
@@ -54,7 +55,7 @@ export async function addSigningIn({
   attempts: boolean;
   onSigningIn: (attempt: Omit<McpFormWait, "form"> | null) => void;
 }): Promise<string> {
-  const attempt = attempts ? crypto.randomUUID() : undefined;
+  const attempt = attempts ? randomId() : undefined;
   mcpFormAttempt = attempt;
   onSigningIn({ name: server.name.trim(), ...(attempt ? { attempt } : {}) });
   try {

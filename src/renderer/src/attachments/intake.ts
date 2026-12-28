@@ -435,6 +435,12 @@ export async function pickFiles(dest: FileDestination, host: Pick<Host, "choose"
     say(dest.key, m.cardOverlayOpensWindow());
     return;
   }
+  // The serving computer refuses its window's own picker to a browser in English wire text
+  // (docs/web-view.md), so the page never asks and says so under the input instead.
+  if (isWebViewPage()) {
+    dest.notice("file-picker-web-view");
+    return;
+  }
   const chosen = await host.choose().catch(() => null);
   if (!chosen || chosen.length === 0 || !dest.accepts()) return;
   await run(

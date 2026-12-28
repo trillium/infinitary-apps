@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "web-view-tailnet-no-key",
+      "kind": "feature",
+      "area": "settings",
+      "title": "The web view opens with no link from your own tailnet devices",
+      "body": "A browser on a device you are signed in to Tailscale as, with no tags, opens the web view's bare address and acts as you, with no link to keep. Other devices, tagged ones included, still need the link. A switch under Settings, General, Web view turns this off; it is on by default.",
+      "noDocsSite": "No docs site page covers the web view; docs/web-view.md is its page.",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "web-view-tailnet-no-key-dark.webp",
+        "light": "web-view-tailnet-no-key-light.webp",
+        "alt": "Settings, General, Web view: the web view's own switch off, and under it the new switch, Open with no link from your own devices, turned on. The edges show the neighboring rows the picture's 2 by 1 frame includes."
+      }
+    }
+  ],
+  "exclusions": []
+}

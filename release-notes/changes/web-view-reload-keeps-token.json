@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-reload-keeps-token",
+      "reason": "A web view page that reloads, by the person or after a dropped connection, now connects again with the token its tab kept instead of asking for a new link; the web view is still off unless a run sets INFINITARY_WEB_VIEW, with no setting or screen a person meets."
+    }
+  ]
+}

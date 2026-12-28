@@ -59,7 +59,7 @@ import {
 import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
-import { remoteAllowed } from "@shared/remoteAccess";
+import { NETWORK_KINDS, remoteAllowed, someRemoteAllowed } from "@shared/remoteAccess";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
@@ -157,6 +157,9 @@ import { otherCardEnv } from "./voice/graphicsCard";
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
+import type { WebViewControl, WebViewSwitch } from "./webView/control";
+import { webViewBesideCommand, webViewControlFor, webViewSwitchKind } from "./webView/start";
+import { WindowDoor } from "./windowDoor";
 import {
   appWindows,
   confirmationWindow,
@@ -922,8 +925,22 @@ export async function startApp(
           ...(standbyLock ? { standbyLock: standbyLock.custody } : {}),
           ...(approver ? { approver } : {}),
         });
+      // The web view this process serves is made further down; the log page's address reads it when asked.
+      const serving: { current: WebViewControl | null } = { current: null };
+      const servedWebView = () => {
+        if (!serving.current) throw new Error("This first mate serves no web view.");
+        return serving.current;
+      };
       const host = createElectronHost({
+        webViewPage: () => serving.current?.logPage() ?? null,
         resetForController: resets.forController,
+        // The control exists once the shell does; a window beside this process asks it then.
+        webView: {
+          state: () => servedWebView().state(),
+          set: (on) => servedWebView().set(on),
+          setReach: (reach) => servedWebView().setReach(reach),
+          setKeyless: (on) => servedWebView().setKeyless(on),
+        },
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
         prepareUpdateRestart: async () => {
@@ -1479,6 +1496,33 @@ export async function startApp(
         ...(overlayMarks ? { mark: (line: string) => console.info(`[card overlay] ${line}`) } : {}),
       });
       cardOverlay.controller.subscribe((value) => broadcast("inf:overlay:settings", value));
+      // The web view serves by default from the one process that runs an installed home's own
+      // first mate, on the account's own data folder (docs/web-view.md, "Turning it on"). A window
+      // beside a command serves nothing: it shows and sets the command's. A development run, an
+      // isolated home, a view of another computer, a computer that only runs work and a home whose
+      // organization leaves no network kind open stay off unless asked.
+      const networkOpen = someRemoteAllowed(policy.current().effective, NETWORK_KINDS);
+      const switchKind = webViewSwitchKind({
+        packaged: app.isPackaged,
+        isolated: Boolean(isolatedUserDataDir),
+        ownDataFolder: userDataChoice.kind === "flavor",
+        runsFirstMate: Boolean(shell.core()),
+        besideRun,
+        networkOpen,
+      });
+      const served =
+        switchKind === "beside"
+          ? null
+          : webViewControlFor({
+              shell,
+              mainDir,
+              dataDir,
+              keyReminders: reminders,
+              cardOverlay,
+              defaultOn: switchKind === "default",
+            });
+      serving.current = served;
+      const webView: WebViewSwitch = served ?? webViewBesideCommand(shell, dataDir, networkOpen);
       // The call's chip over other apps (docs/live-voice/chip-over-other-apps.md).
       const callChip = startCallChip({
         mainDir,
@@ -1508,6 +1552,7 @@ export async function startApp(
         shell,
         keyReminders: reminders,
         cardOverlay,
+        webView,
         host,
         frameMounts,
         fileViews,

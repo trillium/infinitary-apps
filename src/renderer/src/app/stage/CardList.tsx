@@ -8,6 +8,7 @@ import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../../design/core/Badge";
+import { usePhoneWidth, useTouchOnly } from "../../design/core/device";
 import { IconButton } from "../../design/core/IconButton";
 import { useRestLabel } from "../../design/core/restLabel";
 import { StatusDot } from "../../design/core/StatusDot";
@@ -51,6 +52,8 @@ export type CardListProps = {
 
 const HEAD_HEIGHT = 48;
 const ROW_HEIGHT = 44;
+/** The put-aside fold's own line, "N put aside". */
+const FOLD_HEIGHT = 36;
 /** Two 28 px buttons and their gap: the time and the quick actions share it, so nothing moves. */
 const QUICK_WIDTH = 28 * 2 + 4;
 /** Open, the cards put aside scroll past this many rows, so the waiting rows above keep room. */
@@ -211,6 +214,8 @@ export function CardList({
     <div
       data-card-list=""
       data-card-list-resting={resting ? "" : undefined}
+      // A touch-only device's rows show their quick actions at rest (`cardList.css`).
+      data-card-list-touch={touchOnly ? "" : undefined}
       inert={!resting && !column}
       aria-hidden={resting || column ? undefined : true}
       // The stage's depth wrapper moves the list (`CardLayer`); this only
@@ -291,7 +296,7 @@ export function CardList({
                 alignItems: "center",
                 gap: "var(--space-2)",
                 width: "100%",
-                height: 36,
+                height: FOLD_HEIGHT,
                 padding: "0 var(--space-4)",
                 cursor: "pointer",
                 fontSize: "var(--text-xs)",
@@ -483,6 +488,7 @@ export function CardListHead({
     <div
       data-card-list-head=""
       style={{
+        flexShrink: 0,
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
@@ -570,7 +576,7 @@ function ListRow({
     : (entry.corner?.label ?? CARD_LEAVE[cardPresentation(entry)].label);
   return (
     // The listbox holds the keyboard (`aria-activedescendant`); the pointer
-    // presses a row, and its quick actions are the pointer's alone - the
+    // or a finger presses a row, and its quick actions are theirs alone - the
     // window's commands do the same from the keyboard on the lit row.
     // biome-ignore lint/a11y/useKeyWithClickEvents: the listbox above takes the keys.
     <div

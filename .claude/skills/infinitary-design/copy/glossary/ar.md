@@ -321,6 +321,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | Waiting on you (board lane) | بانتظارك | |
 | watch (on a crewmate's change while its checks run) | المراقبة | "يُراقَب تغيير فرد الطاقم"; "تنتهي المراقبة". |
 | web search (Settings > Intelligence list) | البحث على الويب | Exa Free keeps its own name. |
+| web view | عرض الويب | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | حيث يُستضاف المشروع | "مستضيف المشروع" for "the project's host". |
 | workflow run (GitHub Actions) | تشغيل سير عمل | "يفشل تشغيل سير عمل"; the workflow itself is "سير العمل". |
 | working copy | نسخة العمل | |

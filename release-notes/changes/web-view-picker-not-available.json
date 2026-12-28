@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "web-view-picker-not-available",
+      "kind": "fix",
+      "title": "The web view says a folder or file picker is not available there",
+      "body": "In Infinitary opened in a browser, a button that opens a folder or file picker, such as Folder on this computer in Settings, Projects, said it could not open the picker and to try again, which could never work. It now says the picker is not available in the web view and to use Infinitary on the computer that serves it. The Mac window still opens its pickers.",
+      "area": "settings",
+      "picture": {
+        "dark": "web-view-picker-not-available-dark.webp",
+        "light": "web-view-picker-not-available-light.webp",
+        "alt": "Settings, Projects in a phone's browser: under the Add project buttons, a red line says the folder picker is not available in the web view and to use Infinitary on the computer that serves it"
+      },
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

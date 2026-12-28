@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "project-row-phone-test-split",
+      "reason": "Test-only repair: the phone project row's browser test ran ten window states under one 15-second limit and timed out on slow Linux runners, so three files now hold the same states and checks, without changing app behavior or weakening an assertion."
+    }
+  ]
+}

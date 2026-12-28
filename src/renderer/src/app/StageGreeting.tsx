@@ -111,7 +111,7 @@ export function StageGreeting() {
           </button>
         </div>
         {error && (
-          <p role="alert" className="fm-gate-error" data-stage-greeting-error="">
+          <p ref={errorLine} role="alert" className="fm-gate-error" data-stage-greeting-error="">
             {error}
           </p>
         )}

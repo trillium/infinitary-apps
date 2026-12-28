@@ -30,6 +30,7 @@ import type { CustomFileDefinition, CustomHomeConnection } from "@shared/customA
 import { HERE } from "@shared/deviceNames";
 import { formatList, formatNumber } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
+import { randomId } from "@shared/randomId";
 import { BUDGET_PERIOD_WORDS, typedBudgetUsd } from "../settings/BudgetSheet";
 import { FirstmateChoice } from "./CustomApiFirstmate";
 import { CustomApiFormHeaders, useCustomApiHeaders } from "./CustomApiFormHeaders";
@@ -249,7 +250,7 @@ export function CustomApiForm({
       id: line.id,
       context: line.context,
       output: line.output,
-      uiId: crypto.randomUUID(),
+      uiId: randomId(),
       // Status and tag together, from the check the home still holds for this line.
       ...checkedFromSource(original, line),
     })) ??
@@ -280,7 +281,7 @@ export function CustomApiForm({
           id,
           context,
           output,
-          uiId: crypto.randomUUID(),
+          uiId: randomId(),
           ...(checked ? { state: "ok" as const, reasonsOnItsOwn, checkedOnHome } : {}),
         }),
       ) ??

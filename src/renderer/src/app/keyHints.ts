@@ -10,6 +10,7 @@ import type { PanelCommandKeys, PanelKeys } from "@shared/personal/contracts";
 import type { KeySystem } from "@shared/platform";
 import { useMemo } from "react";
 import { thisDesktop } from "../design/core/desktop";
+import { isTouchOnly } from "../design/core/device";
 import { useInstalledKeymap } from "../design/core/installedKeys";
 import { KEY_COMMAND_ATTRIBUTE } from "./keyClick";
 
@@ -32,7 +33,8 @@ export function commandKeys(
   bindings: Bindings,
   system: KeySystem = "mac",
 ): CommandKeys {
-  const keys = keyHint(id, bindings, system);
+  // No key hint, and no reminder of one, on a device with no fine pointer and no hover (docs/web-view.md, "A phone's width").
+  const keys = isTouchOnly() ? undefined : keyHint(id, bindings, system);
   return {
     keys,
     "aria-keyshortcuts": ariaKeyShortcuts(id, bindings),

@@ -660,6 +660,10 @@ function ProjectsFolderLine({ folder }: { folder: ReturnType<typeof useProjectsF
       setTyped(folder.value?.path ?? "");
       return;
     }
+    if (isWebViewPage()) {
+      setPickError(m.settingsProjectsFolderPickerWebView());
+      return;
+    }
     setChoosing(true);
     setPickError(null);
     void window.infinitary.app

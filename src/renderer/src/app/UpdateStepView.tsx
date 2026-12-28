@@ -1,7 +1,9 @@
 import type { UpdateStatus } from "@shared/update";
 import { UPDATE_WORDS, UPDATE_WORK_WORDS } from "@shared/updateWords";
 import { useEffect, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button } from "../design";
+import { usePhoneWidth } from "../design/core/device";
 import { useMinute } from "../design/core/useMinute";
 import { useCommandKeys } from "./keyHints";
 import { checkForUpdates, installOfferedUpdate, updateLater, useUpdateState } from "./updateState";
@@ -36,7 +38,7 @@ export function runUpdateStep(action: UpdateStepAction, command?: string): Promi
     case "release":
       return window.infinitary.update.openReleasePage();
     case "copy":
-      return navigator.clipboard.writeText(command ?? "");
+      return copyText(command ?? "");
   }
 }
 
@@ -220,6 +222,7 @@ export function UpdateStepButtons({
   hook?: boolean;
 }) {
   const checkSecond = step.secondary?.action === "check";
+  const phone = usePhoneWidth();
   return (
     <div
       data-update-buttons=""
@@ -228,7 +231,11 @@ export function UpdateStepButtons({
         justifyContent: "flex-end",
         alignItems: "center",
         gap: "var(--space-2)",
-        flexShrink: 0,
+        // At phone width two buttons, such as Check for updates beside Update and restart,
+        // can be wider than the row; the pair's one-line width would then be what the row
+        // cannot narrow below, so the second button wraps under the first instead.
+        flexWrap: phone ? "wrap" : undefined,
+        flexShrink: phone ? 1 : 0,
       }}
     >
       {/* Keyed by action, so Check for updates stays the same button, keeping focus,

@@ -64,6 +64,7 @@ import { runLogTail, startDetails } from "../startDetails";
 import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { VoiceHelper } from "../voice/voiceHelper";
+import type { WebViewSwitch } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -97,6 +98,15 @@ export function broadcast<C extends PushChannel>(channel: C, payload: PushPayloa
 
 function send<C extends PushChannel>(channel: C, payload: PushPayload<C>): void {
   for (const win of pushWindows()) win.webContents.send(channel, payload);
+  for (const listener of [...pushListeners]) listener(channel, payload);
+}
+
+const pushListeners = new Set<(channel: PushChannel, payload: unknown) => void>();
+
+/** Hears every push the windows hear (the web view's pages, docs/web-view.md); returns how to stop. */
+export function onPush(listener: (channel: PushChannel, payload: unknown) => void): () => void {
+  pushListeners.add(listener);
+  return () => pushListeners.delete(listener);
 }
 
 export type IpcOptions = {
@@ -107,6 +117,8 @@ export type IpcOptions = {
   keyReminders: KeyReminderStore;
   /** The card overlay's switch, key and panel (docs/card-overlay.md). */
   cardOverlay: CardOverlayHost;
+  /** The web view's switch (docs/web-view.md, "The setting"). */
+  webView: WebViewSwitch;
   host: HostCapabilities;
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
@@ -129,6 +141,7 @@ export function registerIpc(options: IpcOptions): void {
     shell,
     keyReminders,
     cardOverlay,
+    webView,
     host,
     frameMounts,
     fileViews,
@@ -296,6 +309,11 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:keyboard:reminders:set", rendererSource, (_event, next) =>
     keyReminders.change(next),
   );
+  // The web view's switch and where it listens, for this computer's own window alone (docs/web-view.md).
+  handleInvoke("inf:webview:state", rendererSource, () => webView.state());
+  handleInvoke("inf:webview:set", rendererSource, (_event, on) => webView.set(on));
+  handleInvoke("inf:webview:keyless:set", rendererSource, (_event, on) => webView.setKeyless(on));
+  handleInvoke("inf:webview:reach", rendererSource, (_event, reach) => webView.setReach(reach));
   handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
   handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.

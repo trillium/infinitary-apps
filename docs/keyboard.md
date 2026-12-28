@@ -441,7 +441,7 @@ The main process's own commands, the size keys, are never refused by the page.
 - `settings.integrations`, Open Integrations, opens Settings at its Integrations tab with focus on its first row's chevron, or on its first chip while nothing is connected; it works from Settings too (`docs/integrations.md`).
 - `secrets.move`, Move secrets from another tool, goes home and starts the ask to move secrets from another tool in the message box, for the person to name the tool, as Settings → Secrets' Move from another tool does (`docs/secrets.md`, "Bringing secrets from another tool").
   It is offered only where Secrets is, and refuses while the message box takes no words or, on a window that controls another computer, while that computer needs an update for Secrets.
-- `projects.move-from-firstmate`, Migrate a kunchenguid/firstmate setup (no default key), opens the folder picker on the first mate's own computer and goes home with the migration ask and chosen folder path drafted in the message box without sending (or drafts the words alone in a view), as Settings → Projects' Migrate a kunchenguid/firstmate setup button does (`startFirstmateMove`, `docs/from-firstmate.md`).
+- `projects.move-from-firstmate`, Migrate a kunchenguid/firstmate setup (no default key), opens the folder picker on the first mate's own computer and goes home with the migration ask and chosen folder path drafted in the message box without sending (or drafts the words alone in a view, or says the folder picker is not available in the web view), as Settings → Projects' Migrate a kunchenguid/firstmate setup button does (`startFirstmateMove`, `docs/from-firstmate.md`).
   It refuses while the message box takes no words.
 - Open Keyboard settings, Open Usage, Open Automation and Open Integrations put focus there once the tab draws it, which a window that paints late does many frames after the command (`openSettingsAt`).
   Focus a person has moved into the tab by then stays where they put it (INF-963).
@@ -822,6 +822,7 @@ The phone has no cursor or visual mode.
 ## Where focus lands
 
 The window opens with the caret in the main message, in every preset: `HomePrompt` focuses it before its first frame is drawn, with no card in front, no recording and no control already holding focus, so the first letters typed at launch are words, never a command or the first of two keys.
+A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
 It takes the keys before the first mate is ready too, since only a send waits for that (`docs/composer.md`, "At launch").
 From there the rules below hold as always: a card in front takes focus as today, Escape leaves the box, and a press the person began decides where focus goes.
 
@@ -840,17 +841,22 @@ Command search is left out of the fact, because it gives focus back itself.
 
 When the control holding focus goes away, as when the shown card pages, is answered or is put aside, the lost-focus fallback (`guardLostFocus` in `src/renderer/src/app/focusRecovery.ts`) lands by that fact:
 
-1. Typing: the main message, its words and caret as they were.
+1. Typing: the main message, its words and caret as they were, except on a device with no fine pointer and no hover, which lands no focus in the message itself (`docs/web-view.md`, "A phone's width").
 2. Not typing: the shown card, whole and ringed, never one of its buttons, so a held Enter cannot answer it.
    While the card that takes its place is drawn but not ready, focus waits on the card area (`[data-stage]`), out of every field, and lands on the card once it is.
 3. Not typing and no card left, as when a key answers or puts aside the last card: the main message, in every preset, plain keys installed or not.
+   A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
    Escape in the main message still leaves it for the empty card area, where plain keys work ("Keys used when not typing").
 
 The card overlay's panel runs the same fallback (`docs/card-overlay.md`): focus lands on the shown card whole, typing or not, and its message box takes focus when no card is left, its caret at the end of its words, or when the panel opened with no card.
 
 Focus that rests anywhere else, such as in a side panel, stays there when a card changes: the card stack never asks for the main message.
 Closing something that opened over the work returns focus where it was: command search gives back the control it remembered ("Command search"), and leaving Settings lands by the fact from before Settings opened, in the main message when no card is left.
-The main message answers each request to focus it once, so leaving Settings never answers an earlier one again, nor one made while Settings stayed open; a request that itself goes home still lands (`focusHandled`, `App.tsx`).
+The main message answers each request to focus it once,
+so leaving Settings never answers an earlier one again,
+nor one made while Settings stayed open;
+a request that itself goes home still lands (`focusHandled`,
+`App.tsx`).
 A pointer click that removes its own control, such as Got it, leaves the caret in the main message.
 A card's Sign in for a model account opens Settings -> Intelligence with focus on that account's row, or on its group's Add account foot for a new account: on the sign-in step's first control once it shows, else the row's or foot's own button, else its actions menu (`AccountGroup`, `src/renderer/src/settings/accountArrival.ts`); focus the landing placed, or that fell back while the row's button turned pending, moves to the step when it shows a round trip later, while a control the person moved to keeps it; for a computer that has not reported its rows yet, focus rests on the waiting line's Cancel; the row stays marked until focus or a press leaves it.
 A card's button that opens one Settings row (an open effect's section and item from `src/shared/settingsPlaces.ts`), the first mate's `show-settings` and a panel's `openSettings` naming such a row open its section with focus on the row's first control, ringed, once that control enables; the row stays marked until focus or a press leaves it, a later visit to the section in the same Settings lands nowhere, and a row this window does not draw leaves focus where the section puts it beside one line saying so (`src/renderer/src/settings/settingsLanding.ts`).
@@ -863,14 +869,35 @@ Dictation writes into the field that has focus - the main message, a card's repl
 It lists every window command but itself, in the catalog's order, each with its first key, and with the reason beside any that cannot run now, read as the window would stand once search closes.
 Typed words narrow the list to the commands whose words hold every one, its label's and the other words it is found by (`commandMatches`); ↑ and ↓ choose, Enter runs the chosen command when it can run, Escape or ⌘K closes it.
 With any words typed, **Search commands, cards and settings** lists matching open cards under **Cards**, after the window's and panels' commands.
-A typed word counts for a card when it starts a word, or shares its first four letters with one, in the card's title, its task's title, its task key, its project or its author, so disconnecting finds a card about disconnect; in Chinese, Japanese and Thai, written without spaces, it counts anywhere inside a word (`cardSearchRows.ts`).
+A typed word counts for a card when it starts a word,
+or shares its first four letters with one,
+in the card's title,
+its task's title,
+its task key,
+its project or its author,
+so disconnecting finds a card about disconnect;
+in Chinese,
+Japanese and Thai,
+written without spaces,
+it counts anywhere inside a word (`cardSearchRows.ts`).
 A card holding any typed word is listed, and cards holding more of them come first; the person still picks the row, and nothing opens on its own.
 Card rows show the title, project (or First mate for its own cards), task key if there is one, and whether the card is shown, new, put aside, in another project or waiting.
-Among cards holding as many words, rows follow the pager's order, then the put-aside cards by newest creation, then cards held by the project focus, then cards waiting off the stack by newest creation.
+Among cards holding as many words,
+rows follow the pager's order,
+then the put-aside cards by newest creation,
+then cards held by the project focus,
+then cards waiting off the stack by newest creation.
 A row drawn inside an automation card follows that card and shares its state, and choosing it brings the automation card, as a call's voice does (`docs/live-voice.md`, "Moving through the cards").
-The window reads the rows and the waiting cards' places from the home (`inf:cards:places`) while search lists cards, and again when its cards change; until the home answers, only the window's own cards are listed.
+The window reads the rows and the waiting cards' places from the home (`inf:cards:places`) while search lists cards,
+and again when its cards change;
+until the home answers,
+only the window's own cards are listed.
 Enter or a click closes search and focuses the card, bringing it back from aside or letting it through without changing project focus (`focusCard`).
-A crewmate's card waiting for its close-out comes forward through the bring forward request (`bringForwardHeld`); any other waiting card says when it comes back - once its change merges, its author answers, or the first mate's, its crewmate's or its author's turn ends - and Enter leaves it waiting.
+A crewmate's card waiting for its close-out comes forward through the bring forward request (`bringForwardHeld`);
+any other waiting card says when it comes back - once its change merges,
+its author answers,
+or the first mate's,
+its crewmate's or its author's turn ends - and Enter leaves it waiting.
 A put-aside card in a read-only view still matches but says why it cannot come back.
 If a selected result disappears while either search is open, Enter does not open another result in its place.
 Select a new result or change the query to continue.
@@ -1055,6 +1082,7 @@ A panel's own page shows its commands' keys from `PanelProps.keys` the same ways
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.
 A menu's row shows its command's key at its far end the same way (`RowMenu`'s `keys`): the card menu's Find in this card (`cards.find`) and Share… (`cards.share`).
 A key the app holds fixed shows the same way (`fixedKeys`): Esc on Close the viewer, Back from Settings, Restore card (when Maximize or restore card has no key of its own), Abandon a recording, a model's Close in Settings → Intelligence, Close search and Close the project row; ← and → on Previous picture and Next picture; Enter on the message box's Submit; and Ctrl+W on Close window where the app draws its own window buttons.
+A device with no fine pointer and no hover, such as a phone's browser, draws no hint (`isTouchOnly`; `commandKeys` and `Button` leave the key out), no key reminder and no next-keys strip, and the message box leaves out the dictation key (`docs/web-view.md`, "A phone's width").
 Settings → Appearance's Size row writes the keys Make everything larger and Make everything smaller have now (`sizeKeysWords`).
 The app menu shows the size keys, Check for Updates…'s, Settings…'s, Keyboard Settings…'s and What’s New's keys through `menuAccelerator`.
 Every hint reads the installed map, the same keys the window resolves.

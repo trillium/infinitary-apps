@@ -194,6 +194,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       sentPicture: (owner, number) => invoke("inf:pictures:sent", owner, number),
     },
     task: {
+      ...fork.task,
       abort: (taskId) => invoke("inf:task:abort", taskId),
       delete: (taskId) => invoke("inf:task:delete", taskId),
       run: (taskId, op, review, from) =>
@@ -282,6 +283,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
         readableRequest("inf:repos:folder:set", () => invoke("inf:repos:folder:set", path)),
     },
     keyboard: {
+      ...fork.keyboard,
       onCommand: (listener) => subscribe("inf:keyboard:command", listener),
       onMove: (listener) => subscribe("inf:keyboard:move", listener),
       onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
@@ -620,6 +622,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onSnapshot: (listener) => subscribe("inf:quota", listener),
     },
     settings: {
+      ...fork.settings,
       getRouting: () => invoke("inf:settings:routing:get"),
       setRouting: (settings) =>
         readableRequest("inf:settings:routing:set", () =>
@@ -745,6 +748,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onSharing: (listener) => subscribe("inf:sharing", listener),
     },
     models: {
+      ...fork.models,
       onChanged: (listener) => subscribe("inf:models:changed", listener),
       available: () => invoke("inf:models:available"),
       check: (accountId) =>
@@ -813,6 +817,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       },
     },
     releaseNotes: {
+      ...fork.releaseNotes,
       list: () => invoke("inf:release-notes:list"),
       show: (version) => invoke("inf:release-notes:show", version),
       onChange: (listener) => subscribe("inf:release-notes", listener),
@@ -932,6 +937,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onNotice: (listener) => subscribe("inf:auth:notice", listener),
     },
     accounts: {
+      ...fork.accounts,
       custom: {
         profiles: (deviceId) =>
           deviceId
@@ -1117,6 +1123,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onChange: (listener) => subscribe("inf:forges", listener),
     },
     secrets: {
+      ...fork.secrets,
       shown: () => invoke("inf:secrets:shown"),
       view: () => invoke("inf:secrets:view"),
       entry: (input) => invoke("inf:secrets:entry", input),
@@ -1128,6 +1135,7 @@ export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
       onChange: (listener) => subscribe("inf:secrets:changed", listener),
     },
     integrations: {
+      ...fork.integrations,
       list: () => invoke("inf:integrations:list"),
       addMcp: (server, how) =>
         readableRequest("inf:integrations:add", () =>

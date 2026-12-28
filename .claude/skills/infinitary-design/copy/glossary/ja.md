@@ -309,6 +309,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | waiting on others (sub-line under Working) | 他の人待ち | |
 | watch (on a crewmate's change while its checks run) | 見守り | 「見守りが終わる」. |
 | web search (Settings > Intelligence list) | ウェブ検索 | Exa Free keeps its own name. |
+| web view | Webビュー | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | Where changes go | 変更の届け先 | Row title in Settings → Projects; pairs with 届け方 for Delivery. |
 | where the project lives | プロジェクトの保管先 | Plain phrase for the remote; never リモート or オリジン. |
 | window | ウインドウ | Apple's Japanese spelling. |

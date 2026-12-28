@@ -337,6 +337,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | warm working copy | заранее подготовленная рабочая копия |  |
 | watch (on a crewmate's change while its checks run) | отслеживание, отслеживать | «Отслеживание заканчивается». |
 | web search (Settings > Intelligence list) | веб-поиск | Exa Free keeps its own name. |
+| web view | веб-вид | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | Website sign-ins | Входы на сайты | |
 | where the project lives | где размещён проект | "там, где размещён проект". |
 | workflow run (GitHub Actions) | выполнение рабочего процесса | "Выполнение рабочего процесса завершилось сбоем"; the workflow itself is "рабочий процесс" (masculine). |

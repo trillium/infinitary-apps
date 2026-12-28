@@ -6,6 +6,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { AmbientSoundControl } from "../ambient/AmbientSoundControl";
 import { IconButton } from "../design";
 import { thisDesktop, WINDOW_CONTROLS, WINDOW_CONTROLS_CLEARANCE } from "../design/core/desktop";
+import { usePhoneWidth } from "../design/core/device";
 import { fixedKeys } from "../design/core/fixedKeys";
 import { FirstMateLine } from "../devices/FirstMateSwitcher";
 import { CoveredCall } from "./CoveredCall";
@@ -207,9 +208,10 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
   const endRef = useRef<HTMLDivElement>(null);
   const startRoom = useRoomBeforePill(barRef, startRef);
   // The room the project row may open into: between what the bar holds at
-  // its left and its buttons at its right, in the bar's own coordinates.
+  // its start and its buttons, which right to left are at its left, or the
+  // whole bar inside its padding, which clears the window's own buttons.
   const room = useCallback((): BarRoom | null => {
-    const bar = barRef.current?.getBoundingClientRect();
+    const bar = barRef.current;
     const start = startRef.current?.getBoundingClientRect();
     const end = endRef.current?.getBoundingClientRect();
     if (!bar || !start || !end) return null;
@@ -233,14 +235,13 @@ export function TopBar({ view, onSettings, onBack, backButtonRef }: TopBarProps)
           // or for the window's own buttons where the app draws them.
           padding: appControls
             ? `0 ${WINDOW_CONTROLS_CLEARANCE}px 0 16px`
-            : `0 16px 0 ${MAC_WINDOW_BUTTONS_CLEARANCE}px`,
+            : `0 16px 0 ${startInset}px`,
           WebkitAppRegion: "drag",
         } as React.CSSProperties
       }
     >
       <div
         ref={startRef}
-        data-topbar-start=""
         style={{
           display: "flex",
           alignItems: "center",

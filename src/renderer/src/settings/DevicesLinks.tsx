@@ -13,6 +13,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { phoneAppStores } from "@shared/sitePages";
 import { TAILSCALE_CONSOLE_DNS_URL, type TailscaleStatus } from "@shared/tailscale";
 import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { copyText } from "../clipboard";
 import { Button, focusWithRing, Switch } from "../design";
 import { useFirstMateName, useHereAs, useSaidAs } from "../devices/useFirstMatePlace";
 import type { DevicesTabViewProps, LinkPanel, PhoneStep } from "./devicesState";
@@ -900,7 +901,7 @@ export function useCopied(
   }, [copied]);
   const copy = async (text: string) => {
     try {
-      await navigator.clipboard.writeText(text);
+      await copyText(text);
       setCopied("copied");
     } catch {
       setCopied("failed");

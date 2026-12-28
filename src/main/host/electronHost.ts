@@ -80,6 +80,8 @@ export type ElectronHostOptions = {
   openOwnWindow?: () => void;
   /** Resets this computer for a computer that controls it (`HostCapabilities.resetForController`). */
   resetForController?: HostCapabilities["resetForController"];
+  /** This process's web view, shown and set by a window beside it (`HostCapabilities.webView`). */
+  webView?: HostCapabilities["webView"];
   /** The window's installed keys (`HostCapabilities.installedKeys`); null or absent with no window open. */
   installedKeys?: HostCapabilities["installedKeys"];
   /** Explicit protected capability, also the isolated launcher's injection seam; absent means off. */
@@ -274,6 +276,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     })(),
     ...(options.openOwnWindow ? { openOwnWindow: options.openOwnWindow } : {}),
     ...(options.resetForController ? { resetForController: options.resetForController } : {}),
+    ...(options.webView ? { webView: options.webView } : {}),
     needsLinger: () => needsLinger(app.getPath("userData")),
     ...(options.installedKeys ? { installedKeys: options.installedKeys } : {}),
     // An isolated run is started from outside, which starts it again; only a

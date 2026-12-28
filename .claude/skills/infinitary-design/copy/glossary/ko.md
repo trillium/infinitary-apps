@@ -306,6 +306,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | warm working copy | 미리 준비된 작업 사본 |  |
 | watch (on a crewmate's change while its checks run) | 지켜보기 | "지켜보기가 끝나요". |
 | web search (Settings > Intelligence list) | 웹 검색 | Exa Free keeps its own name. |
+| web view | 웹 보기 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 프로젝트가 있는 곳 | "the project's host" is 프로젝트 호스트 |
 | workflow run (GitHub Actions) | 워크플로 실행 | "워크플로 실행이 실패함"; the workflow itself is 워크플로. |
 | working copy | 작업 사본 | |

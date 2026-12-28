@@ -33,6 +33,21 @@
 }
 
 /*
+ * A device with no fine pointer and no hover, such as a phone's browser
+ * (`useTouchOnly`), sets `data-card-list-touch`: no pointer ever rests on a
+ * row there, so the quick actions stay in the time's place, as under a
+ * computer's pointer. Otherwise the time reads over hidden buttons that
+ * still take a tap, so a tap at a row's end puts its card aside unseen.
+ */
+[data-card-list-touch] [data-card-list-rows] [role="option"] [data-list-row-quick] {
+  opacity: 1;
+}
+
+[data-card-list-touch] [data-card-list-rows] [role="option"] [data-list-row-time] {
+  opacity: 0;
+}
+
+/*
  * A row's priority slot takes room only while some row in the list holds a
  * mark; the key column grows by the same room, so keys and titles line up.
  */

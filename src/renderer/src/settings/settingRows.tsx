@@ -1,5 +1,6 @@
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { usePhoneWidth } from "../design/core/device";
 
 /** The Settings row primitives every section shares: a section's micro label and a labeled row with one control. */
 
@@ -68,10 +69,14 @@ export function SettingRow({
    * Put the control at the top right, on the title's line, and give the text
    * the row's full width: for a row whose detail runs tall (Version's release
    * notes), where a control centred beside it would float mid-row (INF-2917).
+   * At phone width a control too wide to share the title's line goes under it.
    */
   controlOnTitle?: boolean;
   error?: string | null;
 }) {
+  // At phone width a control beside the words leaves them a 20 px column, so the control wraps below
+  // once the words would drop under this width (docs/web-view.md, "A phone's width").
+  const phone = usePhoneWidth();
   const titleText = titleTag ? (
     <div
       style={{
@@ -102,27 +107,49 @@ export function SettingRow({
         alignItems: "center",
         justifyContent: "space-between",
         columnGap: "var(--space-4)",
-        flexWrap: below ? "wrap" : undefined,
+        flexWrap: below || phone ? "wrap" : undefined,
+        rowGap: phone ? "var(--space-3)" : undefined,
         padding: "14px 18px",
       }}
     >
       {/* A run with no break, such as a path or an address, wraps at the column's
           edge; otherwise it runs under the control and past the row. */}
-      <div style={{ flex: 1, minWidth: 0, overflowWrap: "break-word" }}>
+      <div style={{ flex: phone ? "1 1 12rem" : 1, minWidth: 0, overflowWrap: "break-word" }}>
         {controlOnTitle ? (
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              // At phone width the control sits on the title's baseline, so the space under it
+              // stays inside the title's line when there is no control and the description
+              // stays right under the title.
+              alignItems: phone ? "baseline" : "center",
               justifyContent: "space-between",
               gap: "var(--space-4)",
+              // At phone width the title and Version's two update buttons overrun the row on one
+              // line, and the line's width is what the row cannot narrow below, so the row would
+              // end past its column; wrapping drops the control under the title instead.
+              flexWrap: phone ? "wrap" : undefined,
+              rowGap: phone ? "var(--space-1)" : undefined,
               fontSize: "var(--text-base)",
             }}
           >
             {titleText}
             {/* As tall as the title's line, so a taller control overhangs it evenly
-                and the description below stays where it was. */}
-            <div style={{ display: "flex", alignItems: "center", height: "1lh" }}>{control}</div>
+                and the description below stays where it was. At phone width it takes
+                its own height and a space under it, so a control beside or under the
+                title stands clear of the description, and keeps to the row's end,
+                where it sits on a Mac and beside a row's words. */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                height: phone ? undefined : "1lh",
+                marginBlockEnd: phone ? "var(--space-1)" : undefined,
+                marginInlineStart: phone ? "auto" : undefined,
+              }}
+            >
+              {control}
+            </div>
           </div>
         ) : (
           titleText

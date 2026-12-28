@@ -226,8 +226,10 @@ export function cardKindChip(kind: ResponseCardKind): { label: string; tone: Bad
  * window gives it, for everything inside it (`app/stage/CardLayer.tsx`).
  */
 // Reserve separate stable lanes for paging and the activity whisper.
+// The height is `dvh`, not `vh`: a phone's browser keeps `vh` at the page with its toolbars away, so a card capped by it
+// ran under the pager and the last turn while the toolbars showed (docs/web-view.md, "A phone's width").
 export const CARD_MAX_HEIGHT =
-  "var(--card-max-height, calc(100vh - 2 * var(--space-9) - var(--space-7) - var(--space-2) - var(--prompt-floor) - var(--prompt-rise) + var(--stage-yield-top) + var(--stage-yield-lane)))";
+  "var(--card-max-height, calc(100dvh - 2 * var(--space-9) - var(--space-7) - var(--space-2) - var(--prompt-floor) - var(--prompt-rise) + var(--stage-yield-top) + var(--stage-yield-lane)))";
 
 /**
  * A card surface's floor, `px` under the cap. A maximized card's stage sets
@@ -291,7 +293,8 @@ export function ResponseCard({
   const meta = typeof metadata === "object" ? metadata.author : metadata;
   const k = cardKinds[kind] || cardKinds.note;
   // While the find field is open it stands where the meta line, the task's
-  // key and the model chip were, so nothing under the head moves.
+  // key and the model chip were, so nothing under the head moves while the
+  // line has the field's room beside the chips (FIND_FIELD_ROOM).
   const findField = useCardFindField();
   // The title and the revised line give way to the chrome beside them.
   const asideRoom = aside ? `calc(20px + ${aside.width}px + var(--space-4))` : "20px";
@@ -382,7 +385,17 @@ export function ResponseCard({
                 )}
                 {headExtra}
                 {findField ? (
-                  <span style={{ display: "flex", alignItems: "center", minWidth: 0, flex: 1 }}>
+                  // Beside the chips while the line has its room; under them
+                  // whole, on a line of its own, where it has less.
+                  <span
+                    ref={findRoom.ref}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      minWidth: 0,
+                      ...findRoom.style,
+                    }}
+                  >
                     {findField}
                   </span>
                 ) : (

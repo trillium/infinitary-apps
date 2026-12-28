@@ -314,6 +314,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | warm working copy | 预先准备好的工作副本 |  |
 | watch (on a crewmate's change while its checks run) | 关注 | “结束关注”. |
 | web search (Settings > Intelligence list) | 网页搜索 | Exa Free keeps its own name. |
+| web view | 网页视图 | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | 项目托管处 | Used instead of remote, origin or upstream. |
 | workflow run (GitHub Actions) | 工作流运行 | 「工作流运行失败」; the workflow itself is 工作流. |
 | working copy | 工作副本 | Used instead of worktree. |

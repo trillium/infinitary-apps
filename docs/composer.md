@@ -340,6 +340,7 @@ The task prompt, a card's reply row (both layouts) and a task's Crewmate tab box
 - **Drop and choose.**
   The drop target is the whole input shell, chips included, and only the input under the pointer lights (`--accent` border).
   **Add files** opens the system picker (`inf:files:choose`: `openFile` with `multiSelections`, every file type) and is the keyboard path to everything a drop does.
+  In a page the web view serves, which has no system picker, it asks for none and shows `file-picker-web-view` under its input instead (`docs/web-view.md`, "Who gets in").
   A file dropped anywhere else is ignored (`guardStrayFileDrops`): the window never navigates to it or opens it.
   A disabled input (the first-launch gate) and a reply that is sending take no files.
 - **What a file is** is decided from its content: PNG, JPEG, GIF and WebP by their leading bytes, text by strict UTF-8 up to 5 MB (a BOM is kept; NUL and other binary control bytes are not text), and any other file — including text over 5 MB or text that is not strict UTF-8 — as a kept file chip — never by extension or the browser's MIME type.
@@ -513,6 +514,7 @@ A send the core did not take puts everything back in an empty composer; if the c
 ## At launch
 
 The window opens with the main message enabled and focused in its first frame, unless a card is in front (`docs/keyboard.md`, "Where focus lands"), so a person can type at once, in every preset.
+A device with no fine pointer and no hover, such as a phone's browser, lands no focus in the message itself, since focus there raises the on-screen keyboard (`docs/web-view.md`, "A phone's width").
 Until the window's first read of the first-launch gate settles, the field takes words, pictures, files and hold-to-talk as always, and only a send waits (`firstRunUnread`, `src/renderer/src/app/composer.ts`): Enter keeps the words in the field and marks the send (`sendWaiting`).
 Once the read settles with the input open, the marked send goes with the words the field then holds; when the read says the gate is up, the mark is dropped, the words stay in the held field and first-run setup goes on as its own flow (`docs/first-launch.md`).
 

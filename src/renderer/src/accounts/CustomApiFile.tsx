@@ -61,6 +61,10 @@ export function CustomApiFileRow({
       setTyped(file?.path ?? "");
       return;
     }
+    if (isWebViewPage()) {
+      setError(m.accountsCustomApiFilePickerWebView());
+      return;
+    }
     setBusy(true);
     setError("");
     void window.infinitary.app

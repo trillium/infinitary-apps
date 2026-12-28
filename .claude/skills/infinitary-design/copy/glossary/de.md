@@ -310,6 +310,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | warm working copy | bereitgehaltene Arbeitskopie |  |
 | watch (on a crewmate's change while its checks run) | Beobachtung, beobachten | "Die Beobachtung endet". |
 | web search (Settings > Intelligence list) | Websuche | Exa Free keeps its own name. |
+| web view | Webansicht | Infinitary's page opened in a browser, such as a phone's, from the computer that serves it. |
 | where the project lives | wo das Projekt liegt | "dort, wo das Projekt liegt". |
 | workflow run (GitHub Actions) | Workflow-Lauf | Masculine; "Ein Workflow-Lauf schlägt fehl"; the workflow itself stays "Workflow". |
 | working copy | Arbeitskopie | Replaces worktree. |

@@ -305,3 +305,18 @@ Home's row of cards pages sideways with the Compose pager and the same 8 dp neig
 A card's picture or diagram, and a part that opens live such as the map, opens in a full-screen dialog and its recording and proof log in bottom sheets, each headed by its title with Done at the trailing edge; Back or Escape closes each as Done does.
 A sound clip's strip and a recording's controls use the Material slider in the accent, with the time in JetBrains Mono, and a caption or log takes its direction from its own first letter, so English words stay left to right in Arabic.
 The one soft haptic is Android's confirm feedback (`HapticFeedbackConstants.CONFIRM`), played on the same moments as the iPhone's, and nothing else taps.
+
+## In a browser
+
+The web view draws the window's own page in a phone's browser (`docs/web-view.md`, "A phone's width"), so it follows this page's rules for what the app shows and adds none of its own features.
+Below 640 px, narrower than any Mac window, Settings is the list above, without Your computer, Panels, Secrets and Observe, and with a Keyboard row only where a fine pointer or hover exists (the iPhone list has no Keyboard row); a row opens its page at the full width and Back, in the top bar and on Esc, returns to the list.
+The top bar keeps 16 points at its start and the panel rails take no room.
+A device with no fine pointer and no hover draws no key hint, key reminder or dictation key, and the message box says "message your first mate" and draws no key hint in its foot row.
+There the card view switch rests open, every view's segment shown with its track (`components/cards/CardStack`, "The view switch").
+There a card list row shows its Put aside and a note's check in its time's place at rest (`components/cards/CardStack`, "The list view").
+A Settings row's control wraps below its words when it does not fit beside a readable column of them (12 rem), so a wide field never squeezes the words.
+A control on its row's title line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row never ends past the others.
+A table in a card's body scrolls sideways inside the body.
+A card list row draws its title whole on a line of its own under its chip, key and time.
+A task record's action bar wraps whole buttons where they do not fit on one line: Drop task keeps the left edge and Close as done moves down with the next step to the right edge (`components/cards/TaskRecord`).
+The conversation's heading stays level with the card's corner buttons and its Everything and Cards pills move under it whole, on one line, where the head has no room for both beside the corner.

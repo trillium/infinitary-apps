@@ -97,6 +97,27 @@
   gap: 6px;
 }
 
+/* A room too narrow for the counts: each project pill's own label still says them. */
+[data-pf-tight] .fm-pf-pill [data-pf-count] {
+  display: none;
+}
+
+/*
+ * A room too narrow for the row at all: what the bar holds at its start and
+ * its buttons step aside while it is open, and come back as it folds.
+ */
+:is([data-topbar-start], [data-topbar-actions]) {
+  transition:
+    opacity var(--dur-fast),
+    visibility var(--dur-fast);
+}
+
+[data-topbar]:has([data-project-focus="open"][data-pf-covers])
+  :is([data-topbar-start], [data-topbar-actions]) {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* Measured before it is drawn: the row as wide as every pill. */
 [data-project-focus="measuring"] {
   visibility: hidden;
@@ -104,8 +125,8 @@
 
 /*
  * Opening: each pill glides from where the pill was to its place, its
- * counts a beat after; closing plays it back. Zero durations (reduced
- * motion) make both a cut.
+ * counts a beat after; closing plays it back. Reduced motion makes both a
+ * cut.
  */
 [data-project-focus="open"] .fm-pf-slide {
   animation: fm-pf-in var(--dur-med) var(--ease-out) both;
@@ -115,6 +136,17 @@
 [data-project-focus="open"] .fm-pf-slide .fm-pf-n {
   animation: fm-pf-fade var(--dur-fast) var(--ease-drift) both;
   animation-delay: calc(var(--pf-delay, 0ms) + var(--dur-fast));
+}
+
+/*
+ * The duration tokens read zero here, but not the delays: a pill waiting for
+ * its turn would lie unseen over the pill it opens out of and take its taps.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-project-focus="open"] .fm-pf-slide,
+  [data-project-focus="open"] .fm-pf-slide .fm-pf-n {
+    animation: none;
+  }
 }
 
 [data-project-focus="closing"] .fm-pf-slide {
@@ -146,6 +178,10 @@
   position: absolute;
   top: 44px;
   z-index: 5;
+  box-sizing: border-box;
+  /* Down to 12px above the page's end; a longer list scrolls. */
+  max-height: calc(100dvh - 44px - 12px);
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -157,6 +193,7 @@
 }
 
 .fm-pf-item {
+  flex: none; /* a long list scrolls: in the capped menu its items would shrink instead */
   display: flex;
   align-items: center;
   justify-content: space-between;

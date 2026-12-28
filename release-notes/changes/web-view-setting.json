@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "web-view-setting",
+      "kind": "feature",
+      "title": "Turn the web view on and off in Settings, and see its link",
+      "body": "Settings, General now has a Web view switch. Turn it on and Infinitary opens in a browser on your other computers and your phone over Tailscale, with the link and a code to scan shown right there. Turn it off and it stops, with nothing running restarted. It listens on all of this computer's Tailscale addresses, so a short name such as your computer's own name works too.",
+      "area": "settings",
+      "noPicture": "A pair of pictures of the new section waits for a window that can be photographed here.",
+      "noDocsSite": "No docs site page describes the web view.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

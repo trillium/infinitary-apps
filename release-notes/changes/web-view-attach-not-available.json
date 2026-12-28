@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "web-view-attach-not-available",
+      "kind": "fix",
+      "title": "The web view says adding files is not available there",
+      "body": "In Infinitary opened in a browser, the paperclip button that adds files to a message did nothing. It now says, under that message box, that the file picker is not available in the web view and to use Infinitary on the computer that serves it. In the Mac window it still opens the file picker.",
+      "area": "message-box",
+      "picture": {
+        "dark": "web-view-attach-not-available-dark.webp",
+        "light": "web-view-attach-not-available-light.webp",
+        "alt": "The message box in a phone's browser: under it, a line says the file picker is not available in the web view and to use Infinitary on the computer that serves it"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

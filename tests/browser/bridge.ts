@@ -9,6 +9,7 @@ import {
   type PushPayload,
   pushContract,
 } from "@shared/ipc";
+import { WEB_VIEW_OFF } from "@shared/webViewSetting";
 import type { FirstmateApi } from "@shared/windowApi";
 import { type BridgeIpc, createApi } from "../../src/preload/api";
 
@@ -78,6 +79,12 @@ export function fakeBridge(answers: Answers = {}): FakeBridge {
       // Every window tells main whether it holds words not yet sent, and main
       // takes it from any window (docs/view.md, "Following the home's version").
       if (channel === "inf:update:unsent" && !table.has(channel)) return { ok: true };
+      // Settings' General tab asks whether the web view listens; a window with no
+      // answer given shows it off (docs/web-view.md, "The setting").
+      if (channel === "inf:webview:state" && !table.has(channel)) return WEB_VIEW_OFF;
+      // Every window tells a first mate that keeps screens which card it shows in
+      // front (docs/screens.md), and a home's answer to it holds nothing.
+      if (channel === "inf:screens:shown" && !table.has(channel)) return { ok: true };
       // Every window reads the yes its own computer's work half keeps (docs/managed-policy.md,
       // "A yes on this computer"); a computer that runs no work for another keeps none.
       if (channel === "inf:local-yes:work-get" && !table.has(channel))

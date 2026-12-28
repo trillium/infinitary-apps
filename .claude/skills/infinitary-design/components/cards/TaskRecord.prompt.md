@@ -1,8 +1,10 @@
 The body of a task's record card.
 Its top row is the status pill, the reason beside it, and the task key, then the shared minimize minus; the title sits alone beneath at `--text-lg`, the decision card's title size.
+A reason too long for one line beside the pill wraps there in a column at least 240px wide; where the pill leaves it less, as at a phone's width, it moves under the pill onto a row of its own beside the corner and wraps there by words, the pill staying level with the corner's buttons.
+The key follows the reason where it fits whole, else it takes the next row.
 The pill uses the shared eight-state task mark and word (`components/now/NowPanel`, Shared task status).
 The whole pill tints for Waiting on you (`accent`) or Interrupted/failed Dropped (`danger`); its mark never changes because of tint.
-The key gives way (ellipsis).
+The key gives way (ellipsis) only on a row narrower than itself.
 While the record is first read the pill reads Loading alone.
 When that read fails, the pill reads Not loaded, untinted, since the failure is the read's and not the task's; beside it "This record could not be read." and `Try again` (secondary, small, a Tab stop), which is pending while it reads, and nothing is drawn below.
 The record also comes by itself once the link to the first mate's computer is back.
@@ -40,6 +42,7 @@ Records have no thread or reply row.
 **Its footer is the action bar: one shape in every open state; judgment calls stay on cards** (the captain's 4A, 2026-09-28, reversing the 2026-09-09 read-only record; Drop task, FI3-243; one bar, FI3-565 direction A piece 4, with the captain's `end_verb` "Drop task in every state" and `end_while_waiting` "yes"; Drop task at the left edge, FI3-948, the captain's layout B).
 Every open record ends in one row of buttons read only from the task's typed state (`recordBarOf`), under the body, `--space-3` above it: the end slot holds the row's left edge and the next slot its right edge, in every state, so neither button moves when the state changes.
 The row's edges line up with the body's labels.
+A card too narrow for every button on one line, such as a phone's browser at 402 px, wraps whole buttons, as a card's footer does: the end slot keeps the first line's left edge, and Close as done moves down with the next slot to the right edge of a line of their own, `--space-2` below, so the primary keeps its left-hand neighbour; a row that fits stays one line.
 The row has no sentence of its own at rest: the reason beside the status pill and the body's attention box already say what happens next (FI3-948, the captain's "A crewmate is working ... feels unnecessary").
 The one exception is a start that could not begin, which says Could not start and its concrete reason between Drop task and Try again, in `--warn`, and never in the title row (the captain, 2026-11-09: "showing the could not start message in the title is really odd. it should be closer to the try again button").
 A row with no button draws nothing, and Done records have no bar.

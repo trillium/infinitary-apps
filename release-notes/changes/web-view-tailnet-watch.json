@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "web-view-tailnet-watch",
+      "reason": "The web view, still off unless a run sets INFINITARY_WEB_VIEW, now answers loopback and the tailnet alone, desk browsers alone, watches unless INFINITARY_WEB_VIEW_REACH=full, and shows its link once to a command instead of the log; no setting or screen a person meets."
+    }
+  ]
+}

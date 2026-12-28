@@ -1,6 +1,7 @@
 import { CUSTOM_API_MAX_HEADERS, type CustomApiView } from "@shared/customApi";
 import type { CustomFileDefinition, CustomHomeConnection } from "@shared/customApiFile";
 import * as m from "@shared/i18n/messages.generated";
+import { randomId } from "@shared/randomId";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "../design";
 import { focusWithRing } from "../design/focus";
@@ -12,7 +13,7 @@ const emptyHeader = () => ({
   value: "",
   secret: true,
   saved: false,
-  uiId: crypto.randomUUID(),
+  uiId: randomId(),
 });
 type FormHeader = ReturnType<typeof emptyHeader>;
 

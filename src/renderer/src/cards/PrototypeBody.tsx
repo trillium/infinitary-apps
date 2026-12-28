@@ -27,6 +27,7 @@ import type {
 import { FRAME_ALLOW, FRAME_SANDBOX } from "@shared/plugins/containment";
 import { type FrameMount, type FrameTheme, frameTitle } from "@shared/plugins/frameDocument";
 import { frameVoteMessageSchema } from "@shared/plugins/frameVoteScript";
+import { randomId } from "@shared/randomId";
 import { frameReads } from "@shared/reads";
 import { appBodyOf } from "@shared/welcome";
 import {
@@ -1031,7 +1032,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const shared = useCardLinkCounts(props.linkCardId) !== undefined;
   useAuthorVotes(frameRef, props.linkCardId, shared);
-  const [frameName] = useState(() => crypto.randomUUID());
+  const [frameName] = useState(() => randomId());
   const [height, setHeight] = useState(MIN_BODY_HEIGHT);
   const [drawnDocument, setDrawnDocument] = useState("");
   const [reveal] = useState(props.reveal ?? false);
@@ -1142,7 +1143,7 @@ function ScriptedCardBody(props: SrcdocProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const shared = useCardLinkCounts(props.linkCardId) !== undefined;
   useAuthorVotes(frameRef, props.linkCardId, shared);
-  const [frameName] = useState(() => crypto.randomUUID());
+  const [frameName] = useState(() => randomId());
   const [height, setHeight] = useState(MIN_BODY_HEIGHT);
   const [drawn, setDrawn] = useState(false);
   // Drawn while held: prepared, its scripts not started (`active`).

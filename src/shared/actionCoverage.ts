@@ -242,13 +242,21 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     `One step of joining another ${COMPUTER.one} by its address on the captain's click, asked only by the window's own program of the command it started; the link it answers never reaches a page or a command`,
   ],
+  "inf:run-web-view:set": [
+    "window",
+    "The web view switch of the command's first mate, which hands out links holding the run's token; set by the window's own program where the person sees the links, never by a page or a command",
+  ],
+  "inf:run-web-view:reach": [
+    "window",
+    "The web view reach of the command's first mate, which decides whether a page may act as the person; set by the window's own program, never by a page or a command",
+  ],
+  "inf:run-web-view:keyless": [
+    "window",
+    "The command's first mate's switch for opening its web view with no link from the person's own tailnet devices; set by the window's own program where the person sees it, never by a page or a command",
+  ],
   "inf:devices:update": [
     "credential",
     `Updates Infinitary on a ${COMPUTER.one} added by its address on the captain's click; device-update only offers the card, and the feed says each step`,
-  ],
-  "inf:devices:update-later": [
-    "consent",
-    `The captain's own Update later on a ${COMPUTER.one}'s row while its work is saved, which lets its update go; a model cannot choose it`,
   ],
   "inf:view:answer": [
     "window",
@@ -263,23 +271,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     `The app open on another ${COMPUTER.one} telling its home how it catches up with the home's version; nothing is set`,
   ],
-  "inf:devices:update-app": [
-    "consent",
-    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
-    `The captain's own Update app in Settings, asking the app open on another ${COMPUTER.one} to update to this one's version and start again; a model cannot grant it`,
-  ],
-  "inf:devices:change-address": [
-    "consent",
-    `Reaches a ${COMPUTER.one} added by its address at another address on the captain's click in Settings, once a look there finds the same computer`,
-  ],
-  "inf:home-move:start": [
-    "destructive",
-    `Moves the first mate to a ${COMPUTER.one} on the captain's Move now in Settings; the Ready list says each step`,
-  ],
-  "inf:standby:keep-home": [
-    "destructive",
-    `Keeps one of two homes that answer with one number on the captain's click in Settings; the other steps down to a ${COMPUTER.one} that keeps a copy`,
-  ],
   "inf:standby:other-home": [
     "other-computer",
     `A window that hears another home with this one's number tells this home, which holds every act that cannot be undone and asks the captain to keep one in Settings`,
@@ -287,14 +278,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:standby:keep-secrets": [
     "credential",
     `Asks a ${COMPUTER.one} that keeps a copy to keep the Secrets sealed with its own lock, on the captain's click in Settings; nothing is kept until the captain confirms there`,
-  ],
-  "inf:home-move:look-for-space": [
-    "consent",
-    `The captain's Look for space to free under the move's space line, their yes to a read-only look on that ${COMPUTER.one} on their plan's allowance; it tells the first mate, and a model cannot grant it`,
-  ],
-  "inf:home-move:start-here": [
-    "destructive",
-    "Starts the first mate here again on the captain's confirmed click, after the computer it moved to stayed out of reach",
   ],
   "inf:devices:sign-in": [
     "credential",
@@ -304,7 +287,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in interaction: what the captain typed goes to that computer once and is kept nowhere",
   ],
-  "inf:devices:sign-in:cancel": ["credential", "Sign-in cancellation"],
   "inf:devices:sign-out": ["credential", "Signs a computer that runs work out of its own account"],
   "inf:devices:forge-sign-in": [
     "credential",
@@ -330,14 +312,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     "Sign-in preparation: the key, headers or token command go to that computer once; the command runs there and its output stays private",
   ],
-  "inf:devices:custom:check": ["credential", "Sign-in check on a computer that runs work"],
-  "inf:devices:custom:discover": ["credential", "Sign-in discovery on a computer that runs work"],
-  "inf:devices:custom:cancel": ["credential", "Sign-in cancellation"],
   "inf:devices:custom:save": [
     "credential",
     "Saves a custom API connection on a computer that runs work",
   ],
-  "inf:devices:custom:recheck": ["credential", "Sign-in check on a computer that runs work"],
   "inf:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
   "inf:tasks:opened": ["not-a-setting", "View stamp"],
   "inf:task:pin": [
@@ -938,6 +916,18 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:overlay:settings:set": [
     "window",
     "This computer's system-wide key for the card overlay, held by this computer's keyboard and set where the person presses it",
+  ],
+  "inf:webview:reach": [
+    "window",
+    "This computer's web view reach, which decides whether a page may act as the person; set where the person sees the web view's links, never by a page or a command",
+  ],
+  "inf:webview:set": [
+    "window",
+    "This computer's web view switch, which hands out a link holding the run's token; set where the person sees the link, never by a page or a command",
+  ],
+  "inf:webview:keyless:set": [
+    "window",
+    "This computer's switch for opening the web view with no link from the person's own tailnet devices, set where the person sees the web view's Settings row, never by a page or a command",
   ],
   "inf:overlay:ready": ["window", "The card overlay's page drew its card, so its panel shows"],
   "inf:overlay:hide": ["window", "The card overlay's page let go, so its panel goes"],

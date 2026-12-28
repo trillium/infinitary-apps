@@ -1,0 +1,33 @@
+// The renderer is also served to a browser over plain http by the web view,
+// where a browser defines crypto.randomUUID and navigator.clipboard only in a
+// secure context (docs/web-view.md, "A page that is not a secure context").
+// A direct call there throws, so ids go through randomId() and copied words
+// through copyText(), which fall back when the API is missing. Only a browser
+// on another device shows the throw, and code brought in from elsewhere does
+// not know the rule, so a check holds it. copyText's own file and tests are
+// exempt.
+// Runs inside `pnpm check` through biome.json's plugins.
+
+language js
+
+or {
+  `$owner.randomUUID` where {
+    $owner <: or {
+      `crypto`,
+      `$_.crypto`
+    },
+    $filename <: r".*src/renderer/.*",
+    not { $filename <: r".*\.test\.tsx?" },
+    register_diagnostic(span=$owner, message="The renderer takes ids from randomId() in src/shared/randomId.ts: a browser defines crypto.randomUUID only in a secure context, and the web view serves this page over plain http (docs/web-view.md, A page that is not a secure context).", severity="error")
+  },
+  `$owner.writeText` where {
+    $owner <: or {
+      `navigator.clipboard`,
+      `$_.navigator.clipboard`
+    },
+    $filename <: r".*src/renderer/.*",
+    not { $filename <: r".*src/renderer/src/clipboard\.ts" },
+    not { $filename <: r".*\.test\.tsx?" },
+    register_diagnostic(span=$owner, message="The renderer copies words through copyText() in src/renderer/src/clipboard.ts: a browser defines navigator.clipboard only in a secure context, and the web view serves this page over plain http (docs/web-view.md, A page that is not a secure context).", severity="error")
+  }
+}

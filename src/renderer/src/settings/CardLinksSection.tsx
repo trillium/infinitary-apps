@@ -3,6 +3,7 @@ import { formatDate } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useCardLinks } from "../cards/share/cardLinksView";
+import { copyText } from "../clipboard";
 import { Button } from "../design";
 import { PolicyLockedLine, useManagedPolicy } from "./policyLock";
 import {

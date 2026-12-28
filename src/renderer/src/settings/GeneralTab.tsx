@@ -9,6 +9,7 @@ import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 import { useShellStore } from "../app/store";
 import { Button, Input, KeyCap, Switch } from "../design";
 import { thisDesktop } from "../design/core/desktop";
+import { useTouchOnly } from "../design/core/device";
 import { isView } from "../devices/viewWords";
 import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
@@ -27,6 +28,7 @@ import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";
 import { HomeChannelRow, UpdateChannelRow } from "./UpdateChannelRow";
 import { useSettingSave } from "./useSettingSave";
 import { VersionRow } from "./VersionRow";
+import { WebViewSection } from "./WebViewSection";
 
 // Re-exported for the sections that grew up importing them from here.
 export { SectionLabel, SettingRow } from "./settingRows";
@@ -411,6 +413,8 @@ export function FirstmateModelRow({ account }: { account?: FirstmateAccountSlot 
 
 function DictationRow({ remote }: { remote: boolean }) {
   const desktop = thisDesktop();
+  // The key is picked by pressing it, and a device with no fine pointer and no hover has none to press.
+  const touchOnly = useTouchOnly();
   const key = useShellStore((s) => s.dictation?.key) ?? desktop.dictationKey;
   const dictation = useShellStore((s) => s.dictation);
   const picking = useShellStore((s) => s.pickingDictationKey);
@@ -474,22 +478,24 @@ function DictationRow({ remote }: { remote: boolean }) {
         <div
           style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexShrink: 0 }}
         >
-          <Button
-            variant="secondary"
-            size="sm"
-            aria-label={m.settingsGeneralDictationKey()}
-            disabled={!dictation?.enabled || save.saving}
-            onClick={() => useShellStore.setState({ pickingDictationKey: true })}
-          >
-            {picking ? (
-              m.settingsGeneralDictationPickingKey()
-            ) : (
-              <>
-                {m.settingsGeneralDictationRight()}{" "}
-                <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
-              </>
-            )}
-          </Button>
+          {touchOnly ? null : (
+            <Button
+              variant="secondary"
+              size="sm"
+              aria-label={m.settingsGeneralDictationKey()}
+              disabled={!dictation?.enabled || save.saving}
+              onClick={() => useShellStore.setState({ pickingDictationKey: true })}
+            >
+              {picking ? (
+                m.settingsGeneralDictationPickingKey()
+              ) : (
+                <>
+                  {m.settingsGeneralDictationRight()}{" "}
+                  <KeyCap size="sm">{dictationKeyCap(key, desktop.keys)}</KeyCap>
+                </>
+              )}
+            </Button>
+          )}
           <Switch
             aria-label={m.settingsGeneralDictation()}
             checked={dictation?.enabled ?? true}
@@ -775,6 +781,8 @@ export function GeneralTab() {
       <OrganizationSection />
       <ClaudePolicySection />
       <SharingSection />
+      {/* This computer's own: a browser page's copy finds nothing to show. */}
+      <WebViewSection />
       {/* Open card links, under Sharing (docs/card-links.md, "Open links"). */}
       <CardLinksSection />
       <LocalSeatSection />

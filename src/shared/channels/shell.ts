@@ -23,6 +23,8 @@ import {
   voiceClipSchema,
   voiceStatusSchema,
 } from "../voice";
+import { webViewReachSchema, webViewStateSchema } from "../webViewSetting";
+import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
 
@@ -204,6 +206,66 @@ export const shellChannels = {
     surface: "host",
     request: z.tuple([savedCardOverlaySchema]),
     response: cardOverlaySetSchema,
+  },
+  // The web view's switch and where it listens, with the links a person opens, for this computer's
+  // own window alone (docs/web-view.md, "The setting"): a link holds the run's token.
+  "inf:webview:state": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: webViewStateSchema,
+  },
+  "inf:webview:set": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  // Whether your own tailnet devices open the page with no link (docs/web-view.md, "Who gets in").
+  "inf:webview:keyless:set": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  // The reach a page of the web view gets, saved and, while it listens, applied by starting it again.
+  "inf:webview:reach": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  // The web view of the first mate a command runs, for the window's own program beside it
+  // (docs/web-view.md, "A window beside a command"): the command serves it, the window shows
+  // and sets it here. The state holds the run's links and token, so only that program asks
+  // these, never the window's page nor the command (`PROGRAM_ONLY_CHANNELS`).
+  "inf:run-web-view:state": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:reach": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:keyless": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
   },
   // The overlay's page starts: the card the newest notification was about, never taken from the
   // click, and this opening's message - the window's unsent one, words kept from an earlier overlay,

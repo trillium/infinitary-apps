@@ -142,12 +142,18 @@ A window or a phone connected to a computer from before reads every project's ro
 The pill carries an arrow pointing right, because the projects open to the right of All projects (the captain's words on INF-1091, kept on INF-1196).
 A press on the pill, Enter or Space on it, the tail or Focus on a project (⇧⌘P) opens the row: All projects, then a pill per project, its counts a beat after.
 The row is centred on the bar, the same line as the folded pill, and each pill glides out from where the pill was, so the row fans out both ways (the captain's answer on INF-1196).
-A row wider than the bar's room is held 12px inside it.
+A row wider than the bar's room, between what the bar holds at its start and its buttons, is held 12px inside it; right to left, the buttons are at the left and the room is on their other side (`room` in `TopBar.tsx`).
 At rest the bar's left group stops 12px short of the pill, so the line naming another computer and the folded work notice never run under it; the computer's name is cut short first (`useRoomBeforePill`, `TopBar.tsx`).
 The row ends in the same arrow turned back, Close the project row, which folds it again.
 Esc, a press outside the row, the window changing size or losing focus, and a pick fold it too, playing the glide back into the pill.
 Esc folds it wherever focus is: a row the pointer opened leaves focus where it was, such as the message box, so the window's Escape folds the open row before anything else it closes (`App.tsx`, INF-1294).
-A row too wide for the bar's room ends in a +N pill that lists the rest in a menu; the focused project always keeps its pill in the row.
+A row too wide for the bar's room gives way in this order, so every control it draws can be read and pressed whole, on a phone's page of the web view too (`fitRow` in `ProjectFocusControl.tsx`, over the widths the browser drew):
+
+1. Projects go behind a +N pill at the row's end, from the last in order, the focused one staying; the pill lists them in a menu held inside the bar, which ends above the page's own end and scrolls when they are more than its height holds.
+2. The pills leave their counts out; the menu keeps them.
+3. The focused project goes behind the +N pill too, which then wears the focus.
+4. The row takes the whole bar: what the bar holds at its start and its buttons step aside while the row is open and come back as it folds, as when December's Wrapped button, Reduce motion's badge or the line naming the first mate on another computer fills a phone's bar.
+
 A pointer or the keyboard resting on a pill lights that project's crew on the stage before anything is picked.
 The pointer lights a pill only once it moves onto it: the row opens under the pointer that pressed the folded pill, and a pill that lands under a still pointer lights nothing, so a click alone never dims the crew (INF-1292).
 The row is a radio group: the arrows, Home and End move along it, and Enter or Space picks.

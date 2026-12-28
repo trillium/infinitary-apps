@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "web-view-list-row-actions-shown",
+      "kind": "fix",
+      "title": "Card list rows show Put aside and a note's check in a phone's browser",
+      "body": "In a phone's browser, a card list row showed the time a card arrived over its hidden Put aside button and a note's check, so a tap there put the card aside or ended the note without showing either. Both buttons now show in the time's place at all times, so you see what a tap at the end of a row does. The Mac window is unchanged.",
+      "area": "cards",
+      "picture": {
+        "dark": "web-view-list-row-actions-shown-dark.webp",
+        "light": "web-view-list-row-actions-shown-light.webp",
+        "alt": "The card list in a phone's browser: under the Waiting on you head, three rows each end in a minus, and the note's row shows a check before its minus"
+      },
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

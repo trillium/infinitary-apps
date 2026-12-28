@@ -229,6 +229,8 @@ Each browser session runs its files one after another in one page of one origin,
 It also collects the page's garbage, because each earlier file's window holds the browser's shared memory until a collection, and on Linux that memory is files in the temp folder that otherwise fill the disk.
 The page's pointer stays where the last file left it, so a test that reads a state the pointer changes, such as a hover, moves the pointer first.
 A test that changes the page in any other way, such as a device-metrics override through `cdp()`, puts it back before it ends.
+Chromium's touch emulation through `cdp()` cannot be put back: turning it off restores the browser's own pointer and hover, not the fine pointer and hover Playwright's headless launch sets, and a Linux runner with no mouse has neither, so every later file in the page reads as a phone's.
+A test of a device with no fine pointer and no hover answers the page's `matchMedia` in its own window instead (`tests/browser/view-switch-quiet.test.tsx`).
 The window talks to one shared fake of the bridge, `fakeBridge` (`tests/browser/bridge.ts`), built with the preload's own `createApi` (`src/preload/api.ts`), so the page holds the very API Electron exposes.
 Every request the window sends is read against the published contract's request schema, every answer and push a test gives against its answer or payload schema, and a shape the contract refuses fails the test.
 A request with no answer rejects and is listed in `unanswered`, so a test names every answer the screen it draws needs; so does a read with arguments the home did not read, such as a card's thread its seed's `asked` does not name.
@@ -2888,16 +2890,30 @@ So the helper waits 60 seconds after a refresh that fails and starts a fresh one
 Stalled and failed refreshes share one count, three refreshes in all, and any other status stops the step at once.
 Ninety seconds is longer than apt's own longest silence, about a minute while it retries a silent connection.
 The pause after a failure is shorter than the 90 seconds a stall takes to notice, so three refreshes of either kind still end inside an install step's ten minutes, or end at all where a step has no limit of its own.
-Every package a step installs, and everything a `.deb` it installs depends on, comes from Ubuntu's own archive, but a runner's image also lists sources its maker added for its own tools, such as Microsoft's for PowerShell and .NET.
+Every package a step installs,
+and everything a `.deb` it installs depends on,
+comes from Ubuntu's own archive,
+but a runner's image also lists sources its maker added for its own tools,
+such as Microsoft's for PowerShell and .NET.
 `apt-get update` fails with status 100 when any one source refuses its lists, and Microsoft's can answer 403 to every refresh for minutes, failing an install that never reads it.
-So where Ubuntu names its own sources in `/etc/apt/sources.list.d/ubuntu.sources`, as it does from 24.04 on, the helper refreshes that file alone (`Dir::Etc::SourceList` naming it, `Dir::Etc::SourceParts=-`) and keeps every other source's lists as the image holds them (`APT::Get::List-Cleanup=0`); a machine without the file refreshes every source.
+So where Ubuntu names its own sources in `/etc/apt/sources.list.d/ubuntu.sources`,
+as it does from 24.04 on,
+the helper refreshes that file alone (`Dir::Etc::SourceList` naming it,
+`Dir::Etc::SourceParts=-`) and keeps every other source's lists as the image holds them (`APT::Get::List-Cleanup=0`);
+a machine without the file refreshes every source.
 None of this helps while a hosted machine's own mirror, the first its list names, stops answering: apt then falls back to Ubuntu's main archive, which can stall each of the three refreshes, so a step downloads nothing it can do without.
-An install inside a container needs none of this: the container's apt is its own, and nothing in it updates automatically; the Linux package checks' Ubuntu containers install from an image filled beforehand, whose fill fetches from the runner's own mirror and Azure's before the image's archive (`docs/linux-packages.md`, "The images").
+An install inside a container needs none of this:
+the container's apt is its own,
+and nothing in it updates automatically;
+the Linux package checks' Ubuntu containers install from an image filled beforehand,
+whose fill fetches from the runner's own mirror and Azure's before the image's archive (`docs/linux-packages.md`,
+"The images").
 
 ## The Linux source desktop
 
 `source-journeys.yml` builds the checkout and runs journeys on the app built from source on Ubuntu 24.04 x64 (`LINUX_RUNNER`, hosted when unset), under Xvfb on a 2560 by 1600 virtual screen with Chromium's sandbox enabled.
 `journeys.yml` calls it as `linux-overflow` with `suite: affected` for a request's named journeys, and `batch-checks.yml` for the critical path on the batch's version ("The swept batch"); INF-2539 removed the pull request's `linux-source` call and its fixed starter list.
+Each job installs Playwright's headless Chromium through `.github/actions/browser-chromium` before its journeys, whatever its suite: the web view journeys open the page in that browser of its own (`tests/e2e/web-view.spec.ts`, `tests/e2e/web-view-sign-in.spec.ts`), which an install does not fetch (the Mac jobs of `journeys.yml` and `verify.yml` install it too), and the full suite's groups are chosen only inside the journeys step.
 Linux runs the keyboard journeys `keyboard-routing` and `keyboard-regions`,
 which press Ctrl where a Mac presses ⌘ (`docs/keyboard.md`,
 "Keys on each system"),

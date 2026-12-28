@@ -1340,6 +1340,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     ...signInActions,
     ...accounts,
     ...resetHandlers(services, host),
+    ...webViewHandlers(host),
 
     // The sign-ins where projects live (git integration PR 1.2): the
     // service pushes the whole view as `inf:forges` after every change.

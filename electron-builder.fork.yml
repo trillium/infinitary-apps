@@ -1,0 +1,35 @@
+# A fork's local build that keeps the Infinitary name and the infinitary data
+# folder and takes no updates. It extends the local dev overlay for its bundle
+# id (the dev id, which the fork's build keeps under the release flavor) and
+# signs with its own hook, scripts/sign-fork-mac.mjs: the owner's Apple-team
+# certificate once installed, the local certificate (scripts/sign-local-mac.mjs)
+# before. The
+# data folder follows the flavor, not the id, so the release flavor below keeps
+# the infinitary data folder. The fork's version is not in this file: the build
+# passes it on the command line, as the release does (docs/alpha.md, "Two
+# version identities"). Run the whole chain of `pnpm package:mac` with this
+# config, the version exported so the self-source step reads it. <core> is the
+# upstream version the build stands on (e.g. 0.8.19), and the fork's version is
+# that number with the build's date and 24-hour time (e.g. 0.8.19+20261218.1430;
+# docs/alpha.md, "Fork versions"):
+#   export INFINITARY_RELEASE_VERSION="<core>+$(date +%Y%m%d.%H%M)"
+#   node scripts/generate-messages.ts --compiled && node scripts/build-tailscale.ts \
+#     && electron-vite build && node scripts/generate-self-source.mjs \
+#     && node scripts/release-notes.ts generate --dev --out packaging/generated/release-notes.json \
+#     && electron-builder --mac dir --universal --config electron-builder.fork.yml \
+#       -c.extraMetadata.version="$INFINITARY_RELEASE_VERSION" \
+#       -c.mac.bundleShortVersion=<core> -c.mac.bundleVersion=<core> \
+#     && node scripts/verify-local-codesign.mjs --packaged
+# The stamp `infinitaryUpdates: off` makes the build take no update
+# (docs/alpha.md, "A build that takes no updates").
+extends: ./electron-builder.dev.yml
+productName: Infinitary
+extraMetadata:
+  infinitaryBuildFlavor: release
+  infinitaryUpdates: "off"
+mac:
+  # Signs with the owner's Apple-team certificate once one is installed
+  # (scripts/team-codesign.mjs), the local certificate before.
+  sign: ./scripts/sign-fork-mac.mjs
+  extendInfo:
+    CFBundleDisplayName: Infinitary

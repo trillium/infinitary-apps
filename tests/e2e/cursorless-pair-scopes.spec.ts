@@ -273,6 +273,7 @@ test("pairs, items and ranges select and copy only what they name in the window,
       await recordCopies(page);
       const code = cardBodyElement(page, PLAIN);
       const thread = cardThread(page, "card-pairs-plain");
+      await talon.hatsDrawnAgain();
       await talon.copy({
         ...markOf(await hatInside(page, code, "return")),
         modifiers: [{ type: "containingScope", scopeType: CURLY }],
@@ -289,6 +290,7 @@ test("pairs, items and ranges select and copy only what they name in the window,
       expect(await topOfHat(page, "Eight")).toBeGreaterThan(await topOfHat(page, "Berry"));
       expect(await topOfHat(page, "Eight")).toBeLessThan(await topOfHat(page, "Lemon"));
       await cardAtRest(page, lines, "Lemon");
+      await talon.hatsDrawnAgain();
       await talon.copy(
         pastOf(await hatInside(page, lines, "Berry"), await hatInside(page, lines, "Lemon")),
       );

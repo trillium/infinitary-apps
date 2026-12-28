@@ -426,10 +426,15 @@ test("while a card holds focus, the word at its page's cursor wears the gray hat
         ...(cursor === undefined ? {} : { cursor }),
       },
     }) as unknown as HatLine;
+  // A card's page is an editor of its own, so a hat's line is named by its place in `lines`, whichever editor holds it.
   const grayOn = (lines: HatLine[]) =>
     allocateOver(lines, DEFAULT_HATS, { x: windowLine.left, y: windowLine.top })
       .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
-      .map((hat) => hat.token.range.start.line);
+      .map((hat) =>
+        lines.indexOf(
+          (hat.token.editor as WindowEditor).lines[hat.token.range.start.line] as HatLine,
+        ),
+      );
   try {
     frame.focus();
     expect(document.activeElement).toBe(frame);

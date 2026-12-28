@@ -94,7 +94,11 @@ async function mounted(html = BODY, script = SCRIPT): Promise<Host> {
 
 const view = { left: 0, top: 0, right: 420, bottom: 700 };
 
-async function read(host: Host, seq: number, empty?: "name" | "tag" | "bare"): Promise<Line[]> {
+async function read(
+  host: Host,
+  seq: number,
+  empty?: "name" | "tag" | "bare" | "off",
+): Promise<Line[]> {
   host.post({
     type: "hats-read",
     document: host.document(),
@@ -1032,6 +1036,14 @@ test("a box named by two aria-labelledby ids, one holding the letter s, shows bo
   );
   const lines = (await read(host, 1, "name")) as EmptyLine[];
   expect(lines.find((line) => line.empty === "name")?.text).toBe("Street address");
+});
+
+/** Intent (the captain's direction that a fork feature ships behind a switch he can turn off): with Hats on empty boxes off, a card's page reads no empty box, secret or not, and still reads its text. */
+test("with the empty-box switch off a card's page reads no empty box", async () => {
+  const host = await mounted(`<p>alpha beta</p>${EMPTY_BOXES}`, "");
+  const lines = (await read(host, 1, "off")) as EmptyLine[];
+  expect(lines.map((line) => line.text)).toEqual(["alpha beta"]);
+  expect(lines.filter((line) => line.empty || line.secret)).toEqual([]);
 });
 
 test("a disabled empty box wears no hat, as it cannot take the caret", async () => {

@@ -94,3 +94,41 @@ test("a window whose first mate lacks hats-settings says to update it there", as
     await pro.close();
   }
 });
+
+// The three other Cursorless rows that `hatsGate.ts` refuses to a first mate without their change: each
+// row says to update Infinitary there, and its switch or field is not drawn as answered.
+test("a window whose first mate lacks cursorless-cheatsheet-switch says to update it there", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("cursorless-cheatsheet-switch");
+  try {
+    const row = settingRow(air.page, "cursorless-cheatsheet");
+    await expect(row.getByText(m.viewCheatsheetUpdateThere({ mac: PRO }))).toBeVisible();
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+test("a window whose first mate lacks cursorless-engine-settings says to update it there", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("cursorless-engine-settings");
+  try {
+    const row = settingRow(air.page, "cursorless-separators");
+    await expect(row.getByText(m.viewCursorlessEngineUpdateThere({ mac: PRO }))).toBeVisible();
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});
+
+test("a window whose first mate lacks hats-type-at-cursor says to update it there", async () => {
+  test.setTimeout(180_000);
+  const { pro, air } = await joined("hats-type-at-cursor");
+  try {
+    const row = settingRow(air.page, "cursorless-type-at-cursor");
+    await expect(row.getByText(m.viewHatsUpdateThere({ mac: PRO }))).toBeVisible();
+  } finally {
+    await air.close();
+    await pro.close();
+  }
+});

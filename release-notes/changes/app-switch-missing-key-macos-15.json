@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "app-switch-missing-key-macos-15",
+      "reason": "The script that switches between two builds reads a missing property-list key as missing on macOS 15, and its test can no longer hold the Mac unit test job until its limit; it changes nothing in the app a person opens."
+    }
+  ]
+}

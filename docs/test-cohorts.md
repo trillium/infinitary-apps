@@ -582,6 +582,15 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/jobs/jobManager.test.ts` | bash jobs, the login shell | 5 s default |
 | `src/core/personal/workspace.test.ts` | real git, at the run's own priority | 5 s default |
 | `tests/local-codesign.test.ts` | node, a stub `security` | 5 s default |
+| `tests/team-codesign.test.ts` | node, the Mac's own openssl, a stub `security` and `codesign` | 5 s default |
+| `tests/app-switch.test.ts` | bash, plutil, a stand-in app compiled with the C compiler and a stand-in launchctl, on a scratch home | 60 s (Mac slowest 4 s) |
+| `tests/fleet-upgrade.test.ts` | bash, plutil and real git worktrees, with a stand-in ssh, tailscale, build command and app-switch, on scratch homes | 60 s (Mac slowest 4.3 s) |
+| `tests/app-hotfix.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build | 60 s |
+| `tests/fork-publish-release.test.ts` | node, real git against a scratch bare remote, with a stand-in forge command answering GitHub's reads and release | 5 s default |
+| `tests/phone-alpha.test.ts` | node, bash and git on a scratch repository, with a stand-in Xcode, a stand-in `security` and a stand-in phone | 60 s |
+| `tests/fork-home-install.test.ts` | bash, git, plutil, the real `app-switch.sh install` and `saved-data-facts.mjs` on a scratch repository and home, with a stand-in build and switch | 60 s |
+| `tests/setup-remote.test.ts` | bash, rsync and a stand-in ssh that runs the script's remote steps on this Mac, with a stand-in app bundle in scratch folders | 5 s default (Mac slowest 0.9 s) |
+| `tests/saved-data-facts.test.ts` | node, git and better-sqlite3 on a scratch repository and data folder | 5 s default |
 | `tests/mockClaudeClient.test.ts` | the e2e Claude stub and a recording client, a shell | 5 s default |
 | `src/core/personal/sequencesSkill.test.ts` | real git, at the run's own priority | 5 s default |
 | `src/core/personal/liveWorkspace.test.ts` | real git, at the run's own priority | 5 s default |

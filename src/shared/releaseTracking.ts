@@ -114,6 +114,8 @@ export type StarView = z.infer<typeof starViewSchema>;
  * by it before the notes are read.
  */
 export function versionName(version: string): string {
+  // A fork's version already says it is one and which upstream it stands on:
+  // "stable 0.8.19+20261218.1430", "alpha 0.8.19-alpha.40+20261218.1430".
   return `${isAlphaVersion(version) ? "alpha" : "stable"} ${version}`;
 }
 

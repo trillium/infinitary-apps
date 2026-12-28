@@ -144,6 +144,8 @@ export type WindowFacts = {
   updateAvailable?: boolean;
   /** Check for updates is on the Version row (UpdateCheck.tsx). */
   checksUpdates?: boolean;
+  /** This build was made to take no update, so Check for updates says why it cannot (UpdateCheck.tsx). */
+  updatesOff?: boolean;
   /** The first mate's computer these commands act on from here, by name, while it is out of reach. */
   updateAway?: string;
   /** An update is saving the crew's work, so Update later can let it go. */

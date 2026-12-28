@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "rebuild-verify-app-writes",
+      "reason": "The local rebuild script's check stops only on a missing file or a changed setting and puts back only those files; it is for people who build the app locally and changes nothing a person using the app sees."
+    }
+  ]
+}

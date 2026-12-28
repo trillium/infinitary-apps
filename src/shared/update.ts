@@ -80,6 +80,13 @@ export const updateStatusSchema = z.object({
     })
     .optional(),
   /**
+   * This build was made to take no update from the public release feed: it
+   * never checks, downloads or installs one, and changes only when the person
+   * installs a build of their own (docs/alpha.md, "A build that takes no
+   * updates"). Absent from an older core, and from a copy that updates.
+   */
+  off: z.literal(true).optional(),
+  /**
    * A deb or rpm whose package ships Infinitary's own updater
    * (docs/linux-packages.md, "Updates with no password";
    * `linux-password-free-updates.md`): `on` when this account may run it
@@ -170,7 +177,7 @@ export type PresenceSettings = z.infer<typeof presenceSettingsSchema>;
 /**
  * A copy whose installation the app could not confirm cannot check for
  * updates: it keeps its explanation and the releases page, and the app
- * menu's Check for Updates… is greyed out.
+ * menu's Check for Updates… is greyed out. So is a build made to take none.
  */
 export const checksUpdates = (status: UpdateStatus | null): boolean =>
-  status?.problem !== UPDATE_PROBLEMS.unknownInstallation;
+  status?.problem !== UPDATE_PROBLEMS.unknownInstallation && status?.off !== true;

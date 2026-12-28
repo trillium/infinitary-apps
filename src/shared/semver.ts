@@ -85,10 +85,14 @@ export function isNewerVersion(candidate: string, current: string): boolean {
 
 export function isStableVersion(version: string): boolean {
   const parsed = parseSemver(version);
-  return Boolean(parsed && parsed.prerelease.length === 0 && parsed.build.length === 0);
+  if (parsed && parsed.prerelease.length === 0 && parsed.build.length === 0) return true;
+  return parseForkVersion(version)?.channel === "stable";
 }
 
-/** An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build metadata. */
+/**
+ * An alpha logical version: exactly `X.Y.Z-alpha.N`, N numeric, no build
+ * metadata, or a fork's alpha (`parseForkVersion`).
+ */
 export function isAlphaVersion(version: string): boolean {
   const parsed = parseSemver(version);
   return Boolean(

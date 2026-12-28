@@ -14,6 +14,7 @@
   "updateMacNotStaged": "The update downloaded, but it could not be prepared to replace this copy, so nothing changed. Try again, or download the disk image from the releases page.",
   "updateNotFollowed": "This app no longer follows that version, so nothing was installed.",
   "updateNotInstalled": "The update could not be installed, so nothing changed.",
+  "updateOffByBuild": "Updates are off in this build. Infinitary changes only when you rebuild it and install it yourself.",
   "updatePasswordFreeAsk": "From now on, install updates with no password",
   "updatePasswordFreeAskHint": "Your password is asked this once. It lets this account run Infinitary's own updater, which installs only a newer package Infinitary published.",
   "updatePasswordFreeHelp": "So its updates install with no password, run this once. It asks your password this once:",

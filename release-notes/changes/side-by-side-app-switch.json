@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "side-by-side-app-switch",
+      "reason": "A script and its docs for installing a second build beside the running one and switching between them on a Mac that runs a fork build; it changes nothing in the app a person opens."
+    }
+  ]
+}

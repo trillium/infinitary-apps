@@ -141,7 +141,8 @@ export type ComputersOptions = Pick<RestartHost, "restartOverSsh" | "onNote"> & 
   /**
    * The line that updates Infinitary's system package of `kind` there by
    * hand to this Mac's version, from where that package is published; null
-   * for an unpublished version, or a lookup that did not answer.
+   * for an unpublished version, a build stamped to take no updates, or a
+   * lookup that did not answer.
    */
   packageLine?: (chip: DeviceChip, kind: SystemPackageKind) => Promise<string | null>;
   /** How often a download's count is asked over the connection, and a send's said; a second unless a test says. */

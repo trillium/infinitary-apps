@@ -19,7 +19,7 @@ import { electronAwakePort } from "../awakeHold";
 import { noteNoticedCard, noteNotifiedCard } from "../notifiedCard";
 import { followProcessesGone } from "../processesGone";
 import { needsLinger } from "../startAtBootContext";
-import { packagedFlavor, readPackageJsonAt } from "../userDataDir";
+import { packagedFlavor, packagedUpdatesOff, readPackageJsonAt } from "../userDataDir";
 import { appWindows, frontWindows } from "../windows";
 import { askNotification } from "./askNotification";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
@@ -223,6 +223,9 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     setAsideProcessPath,
     openWindow,
   } = options;
+  // A build stamped to take no update from the release feed (docs/alpha.md,
+  // "A build that takes no updates"); a run from source is never stamped.
+  const updatesOff = app.isPackaged && packagedUpdatesOff(readPackageJsonAt(app.getAppPath()));
   const startAtLogin = startAtLoginFor(options.autostartName ?? ownAutostartName());
   // A development or test run may stand in the Notification Center (notificationCenterStandIn.ts).
   const notificationCenter = notificationCenterStandIn(process.env, app.isPackaged);
@@ -255,6 +258,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
         options.flavor ??
         (app.isPackaged ? packagedFlavor(readPackageJsonAt(app.getAppPath())) : "dev"),
       ...(options.sourceOnOwnData ? { sourceOnOwnData: true } : {}),
+      ...(updatesOff ? { updatesOff: true } : {}),
     },
     ...(options.frameLib ? { frameLib: options.frameLib } : {}),
     openExternal,
@@ -266,6 +270,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     app.isPackaged &&
     !isolatedUserDataDir &&
     packagedFlavor(readPackageJsonAt(app.getAppPath())) === "release" &&
+    !updatesOff &&
     options.prepareUpdateRestart
       ? { macUpdates: createMacUpdateDriver(options.prepareUpdateRestart) }
       : {}),

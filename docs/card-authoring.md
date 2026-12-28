@@ -1829,7 +1829,7 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
   An updated window reports the exact released update only after its body draws while the window is visible and focused (`inf:cards:seen-update`, `useSeenReport`; focus inside a card's own frame counts) and someone is at the computer (INF-7038's plan, Part 1; `reportWhileHere`).
   Someone is there while no away reason holds (`docs/ambient-music.md`, "When nobody is at the computer") and the keyboard or mouse was touched in the 10 seconds before the update drew or at any time since: a key or the pointer in the window counts at once, and every other touch through the system's idle time (`inf:window:idle`, `powerMonitor.getSystemIdleTime`), asked every 2 seconds while a report waits.
   A change to presence or to the window's front starts the reading again from that moment, so a card drawn while locked is reported after the unlock, and one drawn on an untouched computer at the next touch, if it is still drawn in front.
-  A computer that cannot tell (`watched` false: Linux, or an isolated run unless `INFINITARY_PRESENCE=system`) reports as soon as the body draws in front.
+  A computer that cannot tell (`watched` false: Linux, or an isolated run unless `INFINITARY_PRESENCE` is `system` or `events`) reports as soon as the body draws in front.
   The window coming back to the front with the focus inside a card's frame gives the page no focus of its own, so the report also reads the window again when a frame's bridge says its window gained or lost the focus (`focused`, `docs/ui-plugins.md` "Focus and the frames").
   A sighting the home did not take goes again while the same update stays drawn in front with someone there (`docs/renderer.md`); a view that reads only sends none, as the home refuses them.
   When the shown card is the only new one, a press on its "1 new" sends its sighting at once with none of the conditions above, the press itself saying someone is there (design skill `CardStack`).
@@ -1862,7 +1862,27 @@ The visual rules are the design skill's (`components/cards/ResponseCard.prompt.m
   No new table, no setting and no previous-version switch; when a card reaches the stage, its checks, pictures and size limit are unchanged.
   `CardService.snapshot` works the comparison out once per shown version.
 
-Tests: `src/core/orchestrator/cardChanges.test.ts` (parts, matching, the rewrite threshold, pictures, facts, previews, a moving figure, a style sheet), `cardEvidence.test.ts` "what changed since the captain looked" (accumulation, stale looks, a crewmate's close-out, restart and a card leaving), `src/renderer/src/cards/revisedLine.test.ts`, `prototypeSrcdoc.test.ts`, and the journeys `tests/e2e/card-changes.spec.ts` (a first mate card through a small revision, a reload, two revisions while the window is away, a rewrite, a preview and a figure that moves on a press, with the bars measured beside their parts and the text unmoved) and `tests/e2e/card-body-file.spec.ts` (a crewmate's file-backed revision marks its one new paragraph).
+Tests:
+`src/core/orchestrator/cardChanges.test.ts` (parts,
+matching,
+the rewrite threshold,
+pictures,
+facts,
+previews,
+a moving figure,
+a style sheet),
+`cardEvidence.test.ts` "what changed since the captain looked" (accumulation,
+stale looks,
+a crewmate's close-out,
+restart and a card leaving),
+`src/renderer/src/cards/revisedLine.test.ts`,
+`prototypeSrcdoc.test.ts`,
+and the journeys `tests/e2e/card-changes.spec.ts` (a first mate card through a small revision,
+a reload,
+two revisions while the window is away,
+a rewrite,
+a preview and a figure that moves on a press,
+with the bars measured beside their parts and the text unmoved) and `tests/e2e/card-body-file.spec.ts` (a crewmate's file-backed revision marks its one new paragraph).
 
 ## Since the card you saw
 

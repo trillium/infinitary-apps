@@ -232,4 +232,4 @@ Upstream main a5f3b9c006 has no such job; its `cancel-journeys` stops journeys o
 
 ## For the merge: cancel-run
 
-Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the `CI_PULL_REQUEST_ONLY` sentence after `cancel-journeys`, through a conflict. `tests/release-workflows-pr-checks.test.ts` fails when the job loses its permission, runner or name patterns.
+Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the sentence beginning "It runs on every push whose list has no earlier proof", through a conflict. `tests/release-workflows-pr-checks.test.ts` fails when the job loses its permission, runner or name patterns.

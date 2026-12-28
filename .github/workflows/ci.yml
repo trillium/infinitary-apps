@@ -804,21 +804,22 @@ jobs:
   # A push under CI_PULL_REQUEST_ONLY holds only the journeys, so it watches those.
   # A failure seen on a pull request also cancels the same version's push run, which
   # holds the journeys under CI_PULL_REQUEST_ONLY (the captain's choice).
-  # The watch never decides the run: a failed one would hold the change, so it
-  # continues on error. Hosted Ubuntu, never a queue: the fleet's light queue
+  # The watch never decides the run: its script catches its own errors, since a
+  # failed job reads as a failed check. Hosted Ubuntu, never a queue: the fleet's light queue
   # starts jobs minutes to hours late, after the run it should stop. An outside
   # contributor's token is read-only and cannot cancel.
   cancel-run:
     if: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
     name: ${{ github.event_name == 'pull_request' && 'Pull request · Cancel the run after failed tests' || github.event_name == 'push' && 'Branch push · Cancel the run after failed tests' || 'Manual request · Cancel the run after failed tests' }}
     runs-on: ubuntu-24.04
-    continue-on-error: true
     timeout-minutes: 300
     permissions:
       actions: write
     env:
       # Job names, which lead with the caller's trigger on every level of a called workflow's jobs.
-      STOP_ON: Tests a change reaches|Browser tests|Unit tests|Journeys
+      # The journeys legs are named by their own level: journeys.yml's housekeeping jobs
+      # (replace-older-request, mark-the-change-proved) never decide whether the journeys passed.
+      STOP_ON: Tests a change reaches|Browser tests|Unit tests|Selected journeys|[Aa]pp journeys
     steps:
       - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
         with:
@@ -826,29 +827,36 @@ jobs:
           script: |
             const stop = new RegExp(process.env.STOP_ON);
             const attempt = {...context.repo, run_id: context.runId, attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT)};
-            let quiet = 0;
-            for (;;) {
-              const all = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {...attempt, per_page: 100});
-              const jobs = all.filter((job) => !job.name.includes('Cancel the run after failed tests'));
-              const failed = jobs.find((job) => stop.test(job.name) && ['failure', 'timed_out'].includes(job.conclusion));
-              if (failed) {
-                core.info(`${failed.name} ${failed.conclusion}; cancelling the run.`);
-                await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: context.runId});
-                // With CI_PULL_REQUEST_ONLY the tests run here and the long journeys in the
-                // push run of the same head, so a failed test stops that run too.
-                const head = context.payload.pull_request?.head.sha;
-                if (head) {
-                  const pushes = await github.paginate(github.rest.actions.listWorkflowRuns, {...context.repo, workflow_id: 'ci.yml', event: 'push', head_sha: head, per_page: 100});
-                  for (const push of pushes.filter((found) => found.status !== 'completed')) {
-                    core.info(`Cancelling push run ${push.id} of the same version.`);
-                    await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: push.id});
+            // A refused or failed call ends the watch with a warning: this job's own failure
+            // would read as a failed check and hold a change whose tests may all pass.
+            try {
+              let quiet = 0;
+              for (;;) {
+                const all = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {...attempt, per_page: 100});
+                const jobs = all.filter((job) => !job.name.includes('Cancel the run after failed tests'));
+                const failed = jobs.find((job) => stop.test(job.name) && ['failure', 'timed_out'].includes(job.conclusion));
+                if (failed) {
+                  core.info(`${failed.name} ${failed.conclusion}; cancelling the run.`);
+                  // The push runs go first: GitHub ends this job moments after its own run is cancelled.
+                  // With CI_PULL_REQUEST_ONLY the tests run here and the long journeys in the
+                  // push run of the same head, so a failed test stops that run too.
+                  const head = context.payload.pull_request?.head.sha;
+                  if (head) {
+                    const pushes = await github.paginate(github.rest.actions.listWorkflowRuns, {...context.repo, workflow_id: 'ci.yml', event: 'push', head_sha: head, per_page: 100});
+                    for (const push of pushes.filter((found) => found.status !== 'completed')) {
+                      core.info(`Cancelling push run ${push.id} of the same version.`);
+                      await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: push.id}).catch((error) => core.warning(`Push run ${push.id} was not cancelled: ${error.message}`));
+                    }
                   }
+                  await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: context.runId});
+                  return;
                 }
-                return;
+                quiet = jobs.every((job) => job.status === 'completed') ? quiet + 1 : 0;
+                if (quiet >= 2) return;
+                await new Promise((done) => setTimeout(done, 20_000));
               }
-              quiet = jobs.every((job) => job.status === 'completed') ? quiet + 1 : 0;
-              if (quiet >= 2) return;
-              await new Promise((done) => setTimeout(done, 20_000));
+            } catch (error) {
+              core.warning(`The watch ended without cancelling: ${error.message}`);
             }
 
   # Holds a pushed branch whose journeys have no proof yet: it posts the

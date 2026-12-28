@@ -31,6 +31,7 @@ import {
 } from "../helpers/scriptedClaudeQuery";
 import { CLAUDE_CREW_ACCOUNT, launchClaudeCrew, signedInAs } from "./claudeCrew";
 import { waitForFirstmateIdle } from "./crew";
+import { showComputerAccounts } from "./deviceFixtures";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
 import { type LaunchedApp, launchApp } from "./launch";
@@ -355,6 +356,8 @@ test("a task its computer's weekly limit stopped goes on by itself once the home
   expect(claude.turns).toHaveLength(1);
 
   await openIntelligence(app, page);
+  // The computer's accounts sit on its own tab, which is not the one Intelligence opens on.
+  await showComputerAccounts(page, deviceId);
   const row = page.locator(`[data-device-sign-ins="${deviceId}"] [data-account-row]`);
   await expect(row).toHaveAttribute("data-hold", "no_headroom");
   await regionShot(row, test.info().outputPath("held.png"));

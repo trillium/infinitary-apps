@@ -252,7 +252,7 @@ it("opens what that computer asks for when it joined an open of the task's own t
   const { taskId, relaunched, rules, percent, open, heldOn, notes } = await taskOnMini();
   rules[accountKey(MINI, "mine")] = ONLY_WHEN_SAID;
   percent.other = 0;
-  const forItsWords = relaunched.sessions.resumeTask(taskId);
+  const forItsWords = relaunched.sessions.resumeTask(taskId, "lane-resume");
   const askedThere = relaunched.adoptPlaced(taskId);
   await expect(forItsWords).rejects.toBeInstanceOf(ModelWaitError);
   await askedThere;

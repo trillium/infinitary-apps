@@ -1,8 +1,11 @@
 # The card list groups its rows by project, and a web view page keeps its own project pick
 
 - Status: kept (compared with upstream main 706e9a6e1)
-- Commits: `9fe0cbfb0`
+- Commits: `9fe0cbfb0` `eab5bd42e`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/renderer/src/app/stage/cardListGroups.ts` `src/renderer/src/app/projectFocus.webView.test.ts`
 
 ## What

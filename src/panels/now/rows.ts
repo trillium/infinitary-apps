@@ -27,8 +27,6 @@ import {
   foundOnWords,
   ROW_CATCHING_UP,
   ROW_REACH_WORDS,
-  ROW_START_LABEL,
-  ROW_TRY_AGAIN_LABEL,
   ROW_WORDS,
   snoozedUntilWords,
 } from "./words";
@@ -235,7 +233,7 @@ export function rowStartOf(task: PanelTaskRow): RowStart | null {
   const allowance = task.moves?.["start-task"];
   if (!allowance) return null;
   return {
-    label: startMarks(task).startNotice ? ROW_TRY_AGAIN_LABEL : ROW_START_LABEL,
+    label: startMarks(task).startNotice ? m.nowPanelRowTryAgain() : m.nowPanelRowStart(),
     reason: allowance.ok ? null : allowance.text,
   };
 }

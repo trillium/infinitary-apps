@@ -3,6 +3,7 @@ import { homedir, hostname, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { inspect } from "node:util";
 import { runCli } from "@core/helper/cli";
+import { buildIdentityOf } from "@core/helper/sourceBuild";
 import { watchRunStop } from "@core/helper/windowsTask";
 import { helperWords } from "@core/helper/words";
 import type { HostKeychain } from "@core/host";
@@ -18,12 +19,14 @@ import { readSelfSourceAsync } from "../core/selfSource/resolve";
 import { electronAwakePort } from "./awakeHold";
 import { ownBuildIdentity } from "./buildIdentity";
 import { chooseChromiumPasswordStore } from "./chromiumPasswordStore";
+import { keepCrashFile } from "./crashFile";
 import { registerFrameScheme } from "./frames/frameScheme";
 import { askNotification } from "./host/askNotification";
 import { createAxiProcessSpawner } from "./host/axiProcess";
 import { diskDiscovery } from "./host/diskDiscovery";
 import { hostProbes } from "./host/hostProbes";
 import { createLoopbackRelaySpawner } from "./host/loopbackRelayProcess";
+import { keepServerUnpaused } from "./host/macPauseMark";
 import { nativeStandbyLock } from "./host/nativeSecrets";
 import { createSetAsideProcessSpawner } from "./host/setAsideProcess";
 import { createTaskBrowserHost } from "./host/taskBrowser";
@@ -191,6 +194,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
   // the work folder, never in the app's own userData: the folder the work is
   // in now, whose `chromium/` the one-time move leaves behind.
   app.setPath("userData", join(place.dataDir, "chromium"));
+  const letGoOfCrashFiles = args[0] === "run" ? keepCrashFile() : undefined;
   // Terminal shows only what the work mode says to its person; the notes
   // its parts leave go to the folder's own log, in the folder the work is
   // in now: an older spelling's until the one-time move brings it over.
@@ -228,6 +232,8 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
   if (hostPlatform() === "win32" && args[0] === "run")
     watchRunStop(place.dataDir, new Date(), () => stop());
 
+  if (args[0] === "run") keepServerUnpaused(app.whenReady());
+
   const isolated = !app.isPackaged && Boolean(settingFrom(process.env, "HELPER_DATA_DIR")?.trim());
   // A run a test isolated reads nobody's presence, as an isolated app does.
   choosePresenceReading(isolated);
@@ -242,6 +248,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
   const ask = askNotification({ isolated, packaged: app.isPackaged });
   void runCli(args, {
     version: app.getVersion(),
+    ...(letGoOfCrashFiles ? { letGoOfFolder: letGoOfCrashFiles } : {}),
     ...(ask ? { notifications: { ask } } : {}),
     processesGone: (hear) => {
       followProcessesGone(app, hear);

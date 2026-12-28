@@ -91,6 +91,14 @@ export function LinkedText({ text, from }: { text: string; from?: string | undef
               if (!personsClick(event.nativeEvent)) return;
               void window.infinitary.app.openExternal(href).catch(() => {});
             }}
+            // A middle press fires auxclick, never click; left to the browser it would reach the
+            // window-open handler, which opens only github.com (#1623).
+            onAuxClick={(event) => {
+              if (event.button !== 1) return;
+              event.preventDefault();
+              if (!event.nativeEvent.isTrusted) return;
+              void window.infinitary.app.openExternal(href).catch(() => {});
+            }}
             style={LINK_LOOK}
           >
             {part.value}

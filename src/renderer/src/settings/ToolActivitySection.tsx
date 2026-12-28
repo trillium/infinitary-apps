@@ -57,7 +57,7 @@ export function ToolActivitySection() {
       </div>
       <p className="fm-integrations-door-note" data-tool-activity-note="">
         {on
-          ? m.settingsToolActivityWhere({ port: String(TOOL_ACTIVITY_PORT) })
+          ? m.settingsToolActivityWhere({ port: `${TOOL_ACTIVITY_PORT}` })
           : m.settingsToolActivityOff()}
       </p>
       <SettingError error={save.error} surface="tool-activity" />

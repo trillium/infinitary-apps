@@ -1,8 +1,11 @@
 # A pull request's version holds until GitHub lists its ci run
 
 - Status: kept (upstream main a5f3b9c006 has no such check)
-- Commits: `915c551f8`
+- Commits: `915c551f8` `dca3007e6`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/fork_ci-listed.yml` `scripts/fork_ci-listed.mjs` `scripts/fork_ci-listed.d.mts` `tests/fork_ci-listed.test.ts` `tests/release-workflows-runners.test.ts` `tests/ci-job-names.test.ts` `.github/actions-event-policy.json` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/fork-ci-listed.json`
 
 ## What

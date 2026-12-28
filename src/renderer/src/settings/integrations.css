@@ -639,3 +639,6 @@
   outline: none;
   box-shadow: var(--focus-ring);
 }
+.fm-private-sites-head + .fm-private-sites-foot {
+  border-top: 0;
+}

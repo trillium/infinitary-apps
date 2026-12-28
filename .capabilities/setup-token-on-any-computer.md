@@ -1,8 +1,11 @@
 # Make a setup token on any computer with a pasted code
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `cc3557aef`
+- Commits: `cc3557aef` `923619641`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

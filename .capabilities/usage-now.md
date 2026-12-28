@@ -1,8 +1,11 @@
 # Crew and account use, read now
 
 - Status: kept (compared with upstream main b4af8dca6)
-- Commits: `49227a12c`
+- Commits: `49227a12c` `c996c7cf1`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/usage/usageNow.ts` `src/core/dispatcher/usageNowHandlers.ts` `src/core/connector/usageTool.ts` `src/core/axi/usageCommand.ts` `src/shared/usageNow.ts` `docs/usage-now.md`
 
 ## What

@@ -1,8 +1,11 @@
 # A custom API check accepts a reply that repeats its one call
 
 - Status: kept (compared with upstream main ca8c765a7c)
-- Commits: `55dd2208a`
+- Commits: `55dd2208a` `c557246be`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

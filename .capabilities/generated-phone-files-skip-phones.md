@@ -1,8 +1,11 @@
 # Generated phone words that change only their words start no iPhone part; generated Android files start no journey
 
 - Status: kept (checked against the fork's tree at main 1de49129f; upstream main was not read)
-- Commits: `8ff31f2e0`
+- Commits: `8ff31f2e0` `cfecadd61`
 - Upstream change: none seen in the fork's tree; not checked against upstream main
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `scripts/fork-phone-scope.ts` `scripts/affected-phone.ts` (one import, one hook block for the words check with the readFile reader it now reads from moved up beside it, the summary line that names the skipped words files, around line 1401, and the empty-name filter in wordsLines, around lines 270-272, which keeps a card style line from reading as a word) `scripts/affected-android.ts` (one import and one hook line) `scripts/android-test-plan.ts` (one line in ANDROID_LANE_FILES, an upstream file) `tests/fork-phone-scope.test.ts` `tests/fork-phone-scope.integration.test.ts` (the choosers run as Node programs on scratch repositories) `biome.json` (one line in the unit-cohort exclusions, an upstream file, which keeps the integration file out of the unit cohort) `docs/testing.md` ("What a task branch requests", the phone and Android rows, and the sections they point to) `docs/ios.md` (the phone section)
 
 ## What

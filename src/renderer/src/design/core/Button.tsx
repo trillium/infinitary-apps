@@ -113,6 +113,27 @@ const keyLine: React.CSSProperties = {
   pointerEvents: "none",
 };
 
+/**
+ * Room above and below a pending-capable label for its letters. At the
+ * button's line height of 1 a face's letters stand taller than their line,
+ * Space Grotesk's by 0.14em each side, and a label's box without this room
+ * overflows by that much, which the window's language check refuses
+ * (docs/i18n.md, "The checks"). It fits faces up to 1.5em tall. The cell's
+ * negative margin gives the same room back, so a pending-capable button is as
+ * tall as a plain one.
+ */
+const PENDING_LABEL_AIR = "0.25em";
+
+const pendingCell: React.CSSProperties = {
+  display: "grid",
+  marginBlock: `calc(-1 * ${PENDING_LABEL_AIR})`,
+};
+
+const pendingLabelBox: React.CSSProperties = {
+  gridArea: "1 / 1",
+  paddingBlock: PENDING_LABEL_AIR,
+};
+
 const keyStyle: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: "var(--text-sm)",
@@ -203,10 +224,10 @@ export function Button({
         // The pending word is never broken: squeezed below its width, it runs
         // on into the padding, whose key a pending button hides, and `minWidth`
         // keeps it from widening the label's own room, at rest or pressed.
-        <span style={{ display: "grid", minWidth: 0 }}>
+        <span style={{ ...pendingCell, minWidth: 0 }}>
           <span
             aria-hidden={pending || undefined}
-            style={{ gridArea: "1 / 1", visibility: pending ? "hidden" : "inherit" }}
+            style={{ ...pendingLabelBox, visibility: pending ? "hidden" : "inherit" }}
           >
             {children}
           </span>
@@ -214,7 +235,7 @@ export function Button({
             data-button-pending=""
             aria-hidden={!pending || undefined}
             style={{
-              gridArea: "1 / 1",
+              ...pendingLabelBox,
               minWidth: 0,
               overflowWrap: "normal",
               visibility: pending ? "inherit" : "hidden",

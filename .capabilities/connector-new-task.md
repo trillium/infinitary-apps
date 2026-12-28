@@ -1,8 +1,11 @@
 # A connected program starts a new task and its crewmate
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `8a84026cb`
+- Commits: `8a84026cb` `c634ac878`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/connector/newTaskTool.ts` `src/core/connector/newTaskTool.test.ts` `docs/connector.md`
 
 ## What

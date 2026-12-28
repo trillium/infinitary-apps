@@ -1,8 +1,11 @@
 # A Mac whose search path finds GNU coreutils first is added and updated with the Mac's own stat and mktemp
 
 - Status: kept (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
-- Commits: `851e85da6` `c20354b11`
+- Commits: `851e85da6` `c20354b11` `a8bff1c4a`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

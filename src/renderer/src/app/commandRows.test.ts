@@ -162,6 +162,12 @@ describe("command search's list", () => {
       { id: "cards.choice-3", label: "Press the third choice", keys: "⌘3", refusal: null },
       { id: "cards.choice-4", label: "Press the fourth choice", keys: "⌘4", refusal: null },
       {
+        id: "cards.review-model",
+        label: "Choose a model for this card's review",
+        keys: "⌥⌘2",
+        refusal: null,
+      },
+      {
         id: "cards.previous",
         label: "Show the previous card",
         keys: "⇧⌘[",
@@ -186,7 +192,7 @@ describe("command search's list", () => {
         keys: "⌥⇧⌘M",
         refusal: null,
       },
-      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘S", refusal: null },
+      { id: "cards.snooze", label: "Snooze card", keys: "⌥⌘Y", refusal: null },
       { id: "cards.snooze-hour", label: "Snooze card for 1 hour", keys: undefined, refusal: null },
       {
         id: "cards.snooze-tonight",
@@ -282,6 +288,7 @@ describe("command search's list", () => {
       ["cards.choice-2", "⌘2"],
       ["cards.choice-3", "⌘3"],
       ["cards.choice-4", "⌘4"],
+      ["cards.review-model", "⌥⌘2"],
       ["cards.previous", "⇧⌘["],
       ["cards.next", "⌘J"],
       ["cards.next-new", "⌥⇧⌘]"],
@@ -289,7 +296,7 @@ describe("command search's list", () => {
       ["cards.view", "⇧⌘U"],
       ["cards.minimize", "⇧⌘M"],
       ["cards.minimize-all", "⌥⇧⌘M"],
-      ["cards.snooze", "⌥⌘S"],
+      ["cards.snooze", "⌥⌘Y"],
       ["cards.snooze-hour", undefined],
       ["cards.snooze-tonight", undefined],
       ["cards.snooze-tomorrow", undefined],

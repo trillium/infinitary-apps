@@ -11,6 +11,7 @@ integrations.md#connect-a-program-as-a-service
 integrations.md#log-links
 integrations.md#read-crew-and-account-use
 integrations.md#tool-calls-on-a-display
+iphone-and-ipad.md#card-ids-are-links
 iphone-and-ipad.md#cursorless-hats
 iphone-and-ipad.md#pin-a-task-from-its-record
 iphone-and-ipad.md#read-a-card-aloud
@@ -26,5 +27,6 @@ settings.md#zen-mode
 subscriptions-and-quota.md#a-limit-that-resets-early
 subscriptions-and-quota.md#keeping-a-model-to-simple-work
 subscriptions-and-quota.md#opencodes-free-models
+subscriptions-and-quota.md#start-from-a-local-server
 subscriptions-and-quota.md#use-when-on-a-model
 troubleshooting.md#claude-code-will-not-run

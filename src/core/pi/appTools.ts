@@ -221,6 +221,11 @@ export async function windowOf(
     : undefined;
 }
 
+/** The value app_change was given, checked by the line's own schema. */
+function checkedValue(line: ActionLine, raw: unknown): Record<string, unknown> {
+  return parseWithZodRefusal(line.value, raw, { prefix: "value" }) as Record<string, unknown>;
+}
+
 /** Each request preserves unrelated values on the existing whole-value channels. */
 export async function actionRequest(
   dispatch: CoreDispatch,
@@ -229,10 +234,7 @@ export async function actionRequest(
   evidence?: string,
 ): Promise<unknown[]> {
   const line: ActionLine = ACTIONS[action];
-  const value = parseWithZodRefusal(line.value, raw, { prefix: "value" }) as Record<
-    string,
-    unknown
-  >;
+  const value = checkedValue(line, raw);
   let current: unknown = line.current
     ? await dispatch(line.current as CoreInvokeChannel, [])
     : null;
@@ -413,6 +415,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       ...actionActors(line),
       allowedNow:
         line.proposes === true ||
+        (line.proposes === "when-asked" && delegate.actor().wake !== "other") ||
         isProjectChange(name) ||
         !actionRefusal(line, { ...delegate.actor(), evidence: "permission preview" }),
       valueSchema: line.value.toJSONSchema(),
@@ -429,7 +432,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
       name: "app_state",
       label: "App actions",
       description:
-        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. onCitedWords: what their typed words, cited with from, do: runs it, opens its place in their window, or stays their click; readback true reads back first. area reads lists reads, a runbook's crew part among them, which your runbook text leaves out.",
+        "App actions. Bare: each area's action names; area answers them in full: schemas, current values, who may act (captainAllowed, firstmateAllowed); action answers one's schema, current value and who may act; asked: the captain asked in any form, own-words: their typed words, judgment: your own reason, each at any wake. onCitedWords: what their typed words, cited with from, do: runs it, opens its place in their window, or stays their click; readback true reads back first. area reads lists reads, among them a runbook's crew part your text leaves out.",
       parameters: Type.Object({
         area: Type.Optional(
           stringEnum([
@@ -574,9 +577,16 @@ export function createAppTools(delegate: AppToolsDelegate) {
             return {
               text: seatWords(`No such app action "${action}". Bare app_state lists them.`),
             };
-          // A proposal changes nothing, so any wake may make one: only the
-          // captain's click on the host's card runs the change.
-          if (ACTIONS[action].proposes)
+          // A proposal changes nothing: only the captain's click on the host's
+          // card runs the change. One that asks consent to a setting still
+          // waits for the captain's ask (`when-asked`), and typed words cited
+          // with from run it below instead (your-words-act-like-clicks).
+          const { proposes } = ACTIONS[action];
+          const asksConsent =
+            proposes !== undefined &&
+            params.from === undefined &&
+            delegate.actor().wake !== "other";
+          if (proposes === true || asksConsent)
             return {
               text: delegate.propose
                 ? await delegate.propose(action, value)
@@ -798,11 +808,7 @@ export function createAppTools(delegate: AppToolsDelegate) {
                   read,
                   ...(line.sets
                     ? {
-                        sets: line.sets(
-                          parseWithZodRefusal(line.value, value, {
-                            prefix: "value",
-                          }) as Record<string, unknown>,
-                        ),
+                        sets: line.sets(checkedValue(line, value)),
                       }
                     : {}),
                 },
@@ -844,7 +850,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 (result as IntegrationsView).refreshPending) ||
               !line.current
                 ? {}
-                : { current: actionValue(action, result) }),
+                : {
+                    current: line.changedValue
+                      ? line.changedValue(result, checkedValue(line, value))
+                      : actionValue(action, result),
+                  }),
             }),
           };
         } catch (error) {

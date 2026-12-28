@@ -1,8 +1,11 @@
 # The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges
 
 - Status: kept (compared with upstream main c61f81d4b)
-- Commits: `0c0da86ef` `97919bbe6` `924749772` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530`
+- Commits: `0c0da86ef` `97919bbe6` `924749772` `206333d20` `062238cde` `342679949` `7524da305` `979dfc906` `2418d354a` `111b7c530` `47e1622be`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift` `ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift` `ios/Infinitary/InfinitaryUITests/PhoneBarsBack.swift`
 
 ## What

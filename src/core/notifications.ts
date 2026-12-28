@@ -22,7 +22,8 @@ import { ElementType, parseDocument } from "htmlparser2";
  * Native notifications (capability-gap P2): exactly the events that already
  * raise cards reach Notification Center, and only while the window is not
  * focused. The card/feed split is the noise filter - feed lines never
- * notify. The notifier diffs card snapshots at the broadcast seam, so the
+ * notify - and a note Infinitary wrote from its own copy (`Card.appNote`)
+ * makes none when it arrives, only for an answer to a reply under it. The notifier diffs card snapshots at the broadcast seam, so the
  * supervisor stays notification-free and every card producer is covered by
  * one observer.
  */
@@ -134,8 +135,12 @@ export class CardNotifier {
       const becameReady =
         before === undefined || returned || (before.waiting && card.awaiting === undefined);
       if (!becameReady) continue;
-      if (!this.options.enabled() || this.options.focused()) continue;
       const kind = (before === undefined && !this.away.has(card.id)) || returned ? "card" : "reply";
+      // Infinitary's own note asks nothing of the person when it arrives
+      // (#656), though the first mate's answer to a reply under it does:
+      // every surface reads these moments, so skipping it here quiets them all.
+      if (card.appNote && kind === "card" && !returned) continue;
+      if (!this.options.enabled() || this.options.focused()) continue;
       this.options.show(noticeFor(card, kind, this.options.facts));
     }
     for (const id of this.seen.keys()) {

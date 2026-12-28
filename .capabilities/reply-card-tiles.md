@@ -1,8 +1,11 @@
 # A reply in the Conversation keeps a tile for each card it acted on
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `e170afb46`
+- Commits: `e170afb46` `efcdf2d3c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

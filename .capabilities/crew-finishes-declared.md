@@ -1,8 +1,11 @@
 # The app finishes a crewmate's standing merge card call and starts the review it declared ready
 
 - Status: kept (compared with upstream main e018d3cd81 as merged in v0.8.20; upstream finishes neither)
-- Commits: `5de7d622c`
+- Commits: `5de7d622c` `04af3e50c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/orchestrator/standingMergeCard.ts` `src/core/orchestrator/declaredReview.ts` `docs/delivery-rigor.md` `src/shared/contract-changes/crew-finishes-declared.md` `src/shared/contract-changes/report-ready-for-review.md`
 
 ## What

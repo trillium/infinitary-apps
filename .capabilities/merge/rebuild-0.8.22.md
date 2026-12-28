@@ -1,0 +1,89 @@
+# The rebuild on upstream v0.8.22
+
+The fork was rebuilt from the released upstream tag v0.8.22 (`58944c7bd`) as one commit per feature of this ledger, then joined to main with one real merge commit, so git knows the fork holds v0.8.22.
+Upstream takes land as merge commits from now on, never a squash. Feature changes still land as before.
+
+## How the history is laid out
+
+- Each `feat(fork):` commit carries one ledger entry's changes and names the entry and the fork commits it came from.
+- Then one commit for what no entry owns, one for generated and translated files, and one for the ledger itself.
+- The content was checked at the tip. The commits in between are slices for reading history and finding what owns a line; they are not built or tested one by one.
+
+## What changed in shape, to conflict less
+
+The fork's members of `window.infinitary` moved out of upstream's two busiest window files:
+
+- `src/preload/fork_api.ts` holds their code; `src/preload/api.ts` keeps one `...fork.<namespace>` line per namespace.
+- `src/shared/fork_windowApi.ts` holds their types; `src/shared/windowApi.ts` intersects each namespace with its part.
+
+A new fork member goes into those two files. By entry:
+
+- axi-connector.md: `pauseConnector`, `removeConnector`, `setConnectorAllowed`
+- axi-window-run.md: `answerRun`, `onRunAsked`
+- builds-named-by-time.md: `buildContents`
+- card-button-words.md: `getCardButtonWords`, `onCardButtonWords`, `reportTalonState`, `setCardButtonWords`
+- card-snooze.md: `snooze`
+- claude-setup-token-pool.md: `changeClaudeTokens`, `getClaudeTokens`, `mintClaudeToken`
+- connector-answer-page.md: `connectorAnswerLink`
+- connector-batch.md: `connectorBatch`, `setConnectorBatch`
+- connector-screens.md: `onScreenShow`, `screenShown`
+- connector-zoom.md: `connectorZoom`, `setConnectorZoom`
+- crew-runs-infinitary-axi.md: `commandCrew`, `setCommandCrew`
+- cursorless-cheatsheet.md: `getCursorlessCheatsheet`, `onCursorlessCheatsheet`, `setCursorlessCheatsheet`
+- cursorless-hats.md: `getCursorlessEngine`, `getHats`, `onCursorlessEngine`, `onHats`, `setCursorlessEngine`, `setHats`
+- daily-lock.md: `confirm`, `dailyLock`, `get`, `onChange`, `set`
+- early-limit-reset.md: `getEarlyReset`, `setEarlyReset`
+- fast-path-press.md: `fastPath`
+- first-mate-log-page.md: `changeLogLinks`, `logLinks`
+- interaction-trail.md: `begin`, `error`, `export`, `frameDone`, `frameStep`, `kept`, `pressing`, `settle`, `trail`
+- line-enders.md: `getLineEnders`, `onLineEnders`, `setLineEnders`
+- project-stages.md: `getProjectMap`, `setProjectMap`
+- secrets-answer-by-dropped-file.md: `keepFile`, `openDrop`, `pathOf`, `removeCopy`, `saveTemplate`
+- simple-work-only.md: `setSimpleOnly`
+- talon-door.md: `getTypeAtCursor`, `setTypeAtCursor`
+- tool-activity.md: `getToolActivity`, `setToolActivity`
+- usage-now.md: `connectorUsage`, `setConnectorUsage`
+- use-when-rules.md: `preferEnds`, `recommendationTool`, `setRecommendationTool`, `setUseWhen`, `toolOutcomes`, `useWhen`
+- web-view.md: `reach`, `setKeyless`, `setReach`, `webView`
+- your-words-act-like-clicks.md: `getWordsAct`, `setWordsAct`
+
+Not restructured, and why:
+
+- `src/core/services.ts`: the fork's lines are wiring spread through upstream's construction order, so one registration call would change what is built when.
+- `src/core/dispatcher.ts`: the fork's handlers already sit in their own files; what is left is one import and one spread each.
+
+## What behaves differently
+
+- Snooze card is ⌥⌘Y (was ⌥⌘S): upstream uses ⌥⌘S to hide personal details.
+- A failed save of the load holds now recovers by upstream's own code; the fork keeps only the reread of an unreadable holds file.
+- Upstream's new change-setting card button can only be pressed by you, never by a connected program.
+- A free-limit pause tells the first mate upstream's new wording about waiting or moving the task.
+- Translated docs pages keep upstream's text in sections the fork edits; their re-read records were stamped without a new translation.
+
+## Upstream already has
+
+- Keeping `work run` and `run` out of macOS's low-swap pause: v0.8.22 does it in src/main/host/macPauseMark.ts. The fork's work-run-opts-out-of-low-swap-pause.md is kept, since it also covers the `work child` helpers.
+
+- Saving the load holds again after a failed save (upstream issue 1536): load-line-recovers-from-failed-save.md is now partly superseded. Nothing else in the ledger was dropped.
+
+## Worth offering upstream
+
+Small fixes that stand alone (chosen by reading titles; no upstream PR or issue was opened):
+mac-own-stat-and-mktemp.md, unrunnable-claude-client.md, phone-close-during-upgrade.md, helpers-before-electron-is-ready.md, repository-config-writes-queued.md, moved-task-drops-old-publication.md, update-there-in-the-window-language.md.
+
+## Existing tests that were changed
+
+Each follows a change of upstream's or a fork feature now sitting on v0.8.22. None was skipped or deleted.
+
+- The tool counts include the fork's two tools: 29, not 27 (appToolWords, appToolHelp, appToolCommands.integration).
+- After a fold the first mate is given upstream's compact form, so four FORK-1208 cases expect it (firstmateAgent.context).
+- The phone choosers skip comment-only edits now, so two cases edit a line of code (fork-phone-scope.integration).
+- The Snooze shortcut row expects ⌥⌘Y, and one outage case expects upstream's wording.
+
+Two fixes to fork code came out of this: scripts/saved-data-facts.mjs counts upstream's spread of new migrations, and the eval host reads the fork's project map.
+
+## Not done by this rebuild
+
+- The merge helper (merge-helper.mjs) and its rerere cache were not used: this was a rebuild, not a merge. It runs as before for the next take, which starts from v0.8.22.
+- Android, iPhone and browser journeys were not run on a computer; the pull request's checks are their first run.
+- On the Mac used, 11 test files fail on plain v0.8.22 too.

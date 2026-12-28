@@ -1,7 +1,9 @@
 import { hasSince16, speaksSince } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import { updateComputerOf } from "@shared/deviceUpdateNudge";
+import { said, saidMark } from "@shared/i18n/said";
 import { SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN } from "@shared/secretBring";
+import { CHANGE_SETTING_OP } from "@shared/settingPress";
 import { contractChange, listsChange } from "./contractChanges";
 
 /** Asking to keep a secret (`secrets-ask.md`). */
@@ -44,6 +46,9 @@ const OFFER_ANSWERS = contractChange("offer-answers");
 
 /** A computer's update card runs its update on the home with `update-computer` (`update-computer.md`). */
 const UPDATE_COMPUTER = contractChange("update-computer");
+
+/** A setting's own card, whose button changes it (`setting-press.md`). */
+const SETTING_PRESS = contractChange("setting-press");
 
 /** Major 15 includes this button; older read-only views still need its historical name. */
 export function readsTaskAllow(version: string, changes?: readonly string[]): boolean {
@@ -215,6 +220,16 @@ export function readsCardPages(changes?: readonly string[]): boolean {
   return listsChange(changes, CARD_PAGES);
 }
 
+/**
+ * Whether a view reads the button of a setting's own card (`setting-press.md`):
+ * a desktop view that lists the change; the phone reads a host effect's
+ * operation as text. One without it gets the card with Not now alone and a
+ * line saying where to answer it.
+ */
+export function readsSettingPress(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, SETTING_PRESS);
+}
+
 /** Which card buttons an older view reads strictly, and so must not be sent. */
 export interface ActionReads {
   /** Allow for the rest of this task (`readsTaskAllow`). */
@@ -253,6 +268,8 @@ export interface ActionReads {
   updateComputer?: boolean;
   /** A card page's Open the page and End the page (`readsCardPages`); absent reads as true. */
   cardPages?: boolean;
+  /** The button of a setting's own card (`readsSettingPress`); absent reads as true. */
+  settingPress?: boolean;
 }
 
 /** Which buttons a view reads, from what its hello says. */
@@ -280,6 +297,7 @@ export function actionReadsFor(hello: {
     setupTokenMint: readsSetupTokenMint(hello.changes),
     updateComputer: readsUpdateComputer(hello.changes, hello.system),
     cardPages: readsCardPages(hello.changes),
+    settingPress: readsSettingPress(hello.changes, hello.system),
   };
 }
 
@@ -304,6 +322,7 @@ const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
 const CARD_PAGE_MARKS = ['"op":"open-card-page"', '"op":"end-card-page"'];
 const CARD_PAGE_OPS = new Set(["open-card-page", "end-card-page"]);
 const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
+const SETTING_PRESS_MARK = `"op":"${CHANGE_SETTING_OP}"`;
 
 function effectOf(action: unknown): {
   kind?: unknown;
@@ -312,6 +331,11 @@ function effectOf(action: unknown): {
   target?: unknown;
 } {
   return (action as { effect?: { kind?: unknown } } | null)?.effect ?? {};
+}
+
+function isSettingPressAction(action: unknown): boolean {
+  const effect = effectOf(action);
+  return effect.kind === "host" && effect.op === CHANGE_SETTING_OP;
 }
 
 function unread(action: unknown, reads: ActionReads): boolean {
@@ -352,6 +376,7 @@ function unread(action: unknown, reads: ActionReads): boolean {
     CARD_PAGE_OPS.has(effect.op)
   )
     return true;
+  if (reads.settingPress === false && isSettingPressAction(action)) return true;
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
 }
 
@@ -425,7 +450,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.setupTokenChoice !== false &&
     reads.setupTokenMint !== false &&
     reads.updateComputer !== false &&
-    reads.cardPages !== false
+    reads.cardPages !== false &&
+    reads.settingPress !== false
   )
     return value;
   if (Array.isArray(value)) return value.map((entry) => withoutUnreadActions(entry, reads));
@@ -439,6 +465,8 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
       const effect = effectOf(action);
       return effect.kind === "host" && effect.op === "secrets-bring";
     });
+  const pressLeft =
+    reads.settingPress === false && Array.isArray(actions) && actions.some(isSettingPressAction);
   const entries = Object.entries(value).map(([key, entry]) => [
     key,
     key === "actions" && Array.isArray(entry)
@@ -455,7 +483,9 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
           )
       : key === "body" && bringLeft && typeof entry === "string"
         ? entry.replace(SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN)
-        : withoutUnreadActions(entry, reads),
+        : key === "body" && pressLeft && typeof entry === "string"
+          ? `${entry}${saidMark(said("devicesPressElsewhere"), "p")}`
+          : withoutUnreadActions(entry, reads),
   ]);
   return Object.fromEntries(entries);
 }
@@ -479,7 +509,8 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK)) ||
     (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||
     (reads.updateComputer === false && text.includes(UPDATE_COMPUTER_MARK)) ||
-    (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark)));
+    (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark))) ||
+    (reads.settingPress === false && text.includes(SETTING_PRESS_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
 

@@ -1,8 +1,11 @@
 # First mate tool fixes: card-less answer and flat review_of
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `3c37618e4` `84d8c77e3`
+- Commits: `3c37618e4` `84d8c77e3` `be0a1f9e6`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

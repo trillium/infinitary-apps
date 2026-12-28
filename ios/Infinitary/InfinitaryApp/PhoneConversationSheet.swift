@@ -115,10 +115,9 @@ struct PhoneConversationSheet: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                Picker(PhoneMessages.shellConversationShow(), selection: $model.show) {
-                    Text(PhoneMessages.shellConversationEverything()).tag(PhoneConversationModel.Show.everything)
-                    Text(PhoneMessages.shellConversationCards()).tag(PhoneConversationModel.Show.cards)
-                }.pickerStyle(.segmented).labelsHidden()
+                PhoneSegmentedControl(name: PhoneMessages.shellConversationShow(),
+                                      choices: [PhoneMessages.shellConversationEverything(), PhoneMessages.shellConversationCards()],
+                                      selected: model.show == .everything ? 0 : 1) { model.show = $0 == 0 ? .everything : .cards }
                     .padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
                     .accessibilityIdentifier("conversation-show")
                 switch model.show {
@@ -148,16 +147,17 @@ struct PhoneConversationSheet: View {
         // back in reach after a read that could not finish, and for a reading the composer started afresh while the
         // sheet stayed up.
         .task(id: ReadKey(revision: session.conversationRevision, focus: session.conversationFocus,
-                          inReach: session.contact == "in-reach", reading: model.reading)) {
-            await model.readNewest(session)
-            if let pending { await model.reach(pending, session) }
+                          reading: model.reading)) {
+            await session.follow {
+                await model.readNewest(session)
+                if let pending { await model.reach(pending, session) }
+            }
         }
     }
 
     private struct ReadKey: Equatable {
         let revision: Int
         let focus: String?
-        let inReach: Bool
         let reading: Int
     }
 

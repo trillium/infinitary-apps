@@ -1,49 +1,4 @@
 ---
-source:
-  start:
-    "335b5731a5818aed"
-  "#getting-it":
-    "bdcf9aaa5370aeb3"
-  "#join-your-computer":
-    "980a5ef60c911993"
-  "#card-ids-are-links":
-    "15e4c28139908e0d"
-  "#look-around-a-sample":
-    "1b8a8ac29e9d0ee5"
-  "#more-than-one-computer":
-    "3a759e701433a8cc"
-  "#what-it-shows":
-    "c63b08d307d4e6b5"
-  "#swipe-to-decide":
-    "e09f1059c2e57852"
-  "#open-a-cards-files":
-    "97fd70c6ffe7b5f2"
-  "#a-tasks-files-in-one-place":
-    "d9a763349f0e0c7a"
-  "#where-a-tasks-time-went":
-    "f7785ecd38503d70"
-  "#your-phones-own-theme":
-    "30937530742d2a87"
-  "#group-the-crew-animation":
-    "7716df78f3cf8f4c"
-  "#read-a-card-on-an-open-foldable-iphone":
-    "9259d8f54a0ee6a1"
-  "#talk-to-your-first-mate":
-    "de2a4bfff31ed2f5"
-  "#infinitary-on-your-home-screen":
-    "b204efba7410bbd9"
-  "#read-a-card-aloud":
-    "2ce2a60cbf4c19ef"
-  "#shortcuts-and-siri":
-    "433e58fd1774c87e"
-  "#settings-on-the-phone":
-    "ff2edcb36129747d"
-  "#when-your-computer-is-out-of-reach":
-    "1d0d31fff0d1c4de"
-  "#tailscale-in-this-app":
-    "12d0371968b9a16a"
-  "#leave-or-remove":
-    "3c0511c00174cc33"
 title: iPhone y iPad
 description: Consigue Infinitary para iPhone y iPad en el App Store, y luego únete a tu computadora para leer tarjetas y enviar mensajes.
 ---
@@ -59,7 +14,6 @@ Necesita iOS 18 o posterior.
 ## Cómo conseguirlo {#getting-it}
 
 Consigue Infinitary para iPhone y iPad en el [App Store](https://apps.apple.com/app/infinitary/id6838484382).
-Para probar las versiones nuevas antes, [escribe a help@getinfinitary.com para unirte a TestFlight](mailto:help@getinfinitary.com?subject=Infinitary%20TestFlight%20request).
 
 ## Unirse a tu computadora {#join-your-computer}
 
@@ -77,7 +31,8 @@ La demo muestra un teléfono que se une con **Pega su enlace** y luego responde 
 
 El código funciona una vez, durante diez minutos.
 Si la cámara no está permitida, pega el enlace.
-**Unirse por su dirección** recibe la dirección que usas con SSH para tu computadora, como `you@studio.local`, cuando Sesión remota está activada ahí.
+**Unirse por su dirección** llega a una Mac o a una computadora Linux.
+Recibe la dirección que usas con SSH para ella, como `you@desktop.local`, cuando Sesión remota está activada en una Mac o el servidor SSH en Linux.
 
 Tu teléfono y tu computadora necesitan compartir una red: la misma Wi-Fi, o la misma red privada cuando estás fuera.
 Únete solo a tu propia computadora.
@@ -273,6 +228,7 @@ El teléfono guarda la dirección solo si tu computadora responde allí con su p
 Antes de que tu primer oficial se mude a otra computadora, tu teléfono también comprueba que puede alcanzarla, como tus otros dispositivos.
 
 Con las notificaciones activadas, tu teléfono muestra una notificación por cada tarjeta nueva, incluso mientras Infinitary está cerrado ahí.
+Las notificaciones están cifradas de extremo a extremo, así que solo tu teléfono puede leerlas: Infinitary Labs y Apple pueden saber que llegó una, pero nunca lo que dice.
 Tu teléfono sigue solo su propia configuración de notificaciones: **Avisarme cuando mi primer oficial me necesite** en la configuración de tu computadora cubre solo tus computadoras.
 Mientras estás en un computador que muestra a tu primer oficial, tu teléfono se queda en silencio; las tarjetas que llegaron entretanto le llegan en cuanto te vas, tras cinco minutos sin teclado ni ratón o en cuanto se bloquea la pantalla, y una tarjeta que ya viste ahí nunca le llega.
 Con más de una computadora conservada, cada una envía las suyas, y la notificación nombra la computadora de la que viene; al tocarla, se muestra esa computadora y se abre la tarjeta.

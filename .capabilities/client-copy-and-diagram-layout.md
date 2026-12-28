@@ -1,8 +1,11 @@
 # Client copy export and Glimmervoid diagram layout
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the top-to-bottom drawing with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `f118c3d8f` `503dfc859` `b75a901ec` `86aa6e7ec` `eab60ba7b` `771e334a6`
+- Commits: `f118c3d8f` `503dfc859` `b75a901ec` `86aa6e7ec` `eab60ba7b` `771e334a6` `2d09c0300`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

@@ -1,8 +1,11 @@
 # Snooze a card until a time
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `45b4e654f` `015b479bf`
+- Commits: `45b4e654f` `015b479bf` `563284f74`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/shared/cardSnooze.ts` `tests/e2e/card-snooze.spec.ts`
 
 ## What
@@ -20,6 +23,10 @@ src/shared/cardSnooze.ts, src/shared/cardPlace.ts (the `aside` place's `until`),
 ## Checked against upstream
 
 Upstream release v0.8.20, main a5f3b9c006 and v0.8.19 have no snooze of any kind (git grep -i snooze over the whole tree finds nothing). Upstream's quiet revisions (d7131b16c, INF-11335) read an update that asks what the update before it asked, with only the app's lines between, as seen when the captain saw the one before. Upstream's commits since the recorded sync point split cardStore.ts (3aec58673) and migrations.ts (bececb30b) along their owners, bececb30b moving `addPluginKind` into schemaMigrations.ts, and add seven migrations after `conversations_json`: `addQuietLookFacts`, `addTaskTimeTotals`, `addCardWriterColumns`, the `short_title` column, the `plugins.registry` column, the `captain_asks.spoken` column and `addCardLinks`.
+
+## Moved at v0.8.22
+
+Upstream v0.8.22 gives ⌥⌘S to showing and hiding personal details (`private.toggle`), so Snooze card is ⌥⌘Y (Ctrl+Alt+Y on Linux and Windows) from this take on.
 
 ## For the merge
 

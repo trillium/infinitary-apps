@@ -18,6 +18,7 @@ import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
 import { lineEnderSettingsSchema } from "../lineEnders";
+import { listingsViewSchema } from "../listings";
 import { managedPolicySchema } from "../managedPolicy";
 import {
   outputReportAnswerSchema,
@@ -68,6 +69,7 @@ import {
   webSearchViewSchema,
 } from "../webSearch";
 import { type ChannelDeclaration, okSchema } from "./common";
+import { runbookFolderRequestSchema } from "./ownWindow";
 
 /** Projects and the window's settings: look, layout, panels, sharing, dictation, runbooks and notifications. */
 export const settingsChannels = {
@@ -262,7 +264,7 @@ export const settingsChannels = {
   "inf:settings:panels:set": {
     effect: "change",
     surface: "core",
-    reach: "home",
+    reach: "views",
     request: z.tuple([z.boolean()]),
     response: personalPanelsSchema,
   },
@@ -473,6 +475,24 @@ export const settingsChannels = {
     request: z.tuple([z.string()]),
     response: runbookFilesSchema,
   },
+  "inf:runbooks:files": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([runbookFolderRequestSchema]),
+    response: z.array(z.string()),
+  },
+  "inf:runbooks:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([
+      runbookFolderRequestSchema,
+      z.string().min(1),
+      z.number().int().nonnegative(),
+    ]),
+    response: z.strictObject({ data: z.string(), size: z.number().int().nonnegative() }),
+  },
   "inf:settings:runbooks:copy": {
     effect: "change",
     surface: "core",
@@ -535,6 +555,18 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([z.string()]),
     response: z.array(runbookViewSchema),
+  },
+  /**
+   * The public list of shared panels and runbooks as the home keeps it
+   * (docs/personal-panels.md, "Adding a listed one"); true asks for it again
+   * first, else it is asked for only when a day old.
+   */
+  "inf:settings:listings:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: listingsViewSchema,
   },
   /** Settings, General's Crew actions row (docs/managed-policy.md, "Approval modes"). */
   "inf:settings:crew-actions:get": {

@@ -8,6 +8,7 @@ import {
   type HOST_OPS,
 } from "@shared/hostOps";
 import { SERVED_LOCALE } from "@shared/i18n/format";
+import { CHANGE_SETTING_OP } from "@shared/settingPress";
 
 /**
  * Which consents a card's button asks for (docs/connector.md, "Consents"):
@@ -66,8 +67,8 @@ function isPlaceConsent(place: string): place is PlaceConsent {
  * started work, `app` is any other choice that reaches further or opens
  * something on the captain's screen, `secrets` answers a Secrets approval, and
  * `connector` sets what another program may do, so a service holding it can
- * open any grant. `typed`, `password` and `terminal` need the person at a computer, so no
- * grant covers them. A new op must be placed here, or the types refuse it.
+ * open any grant. `typed`, `password` and `terminal` need the person at a computer, and
+ * `setting` their own press, so no grant covers them. A new op must be placed here, or the types refuse it.
  */
 const HOST_OP_PLACE: Record<
   (typeof HOST_OPS)[number],
@@ -116,6 +117,8 @@ const HOST_OP_PLACE: Record<
   "secrets-keep": "typed",
   "secrets-bring": "typed",
   "turn-on-event-screen": "app",
+  // Only the captain's own press changes a setting (primitives/app-actions.md, "A card whose press changes the setting").
+  [CHANGE_SETTING_OP]: "setting",
   // Its rows' own consents are asked too (`cardGate.ts`).
   "answer-run-card": "app",
   "connector-allow": "connector",
@@ -152,15 +155,18 @@ export function lacksToEnd(
  * program: `typed` for a Secrets button that goes with what was typed or
  * ticked in the window's own fields, and `password` for one that opens an
  * administrator's password prompt, and `terminal` for a step's Run in
- * Terminal, which opens only where the captain sits. A press without one does
+ * Terminal, which opens only where the captain sits, and `setting` for a
+ * setting's card, which only the captain's own press changes. A press without one does
  * nothing, so these are the only buttons no grant opens.
  */
-export type WindowOnlyReason = "typed" | "password" | "terminal";
+export type WindowOnlyReason = "typed" | "password" | "terminal" | "setting";
 
 export function windowOnlyReason(action: Pick<CardAction, "effect">): WindowOnlyReason | undefined {
   if (action.effect?.kind !== "host") return undefined;
   const place = hostOpPlace(action.effect.op);
-  return place === "typed" || place === "password" || place === "terminal" ? place : undefined;
+  return place === "typed" || place === "password" || place === "terminal" || place === "setting"
+    ? place
+    : undefined;
 }
 
 /**
@@ -194,6 +200,7 @@ const WINDOW_ONLY_WHY: Record<WindowOnlyReason, string> = {
     "it asks for an administrator's password on that computer, so the captain presses it there",
   terminal:
     "it opens a terminal on a computer the step names, only in a window in front of it, so the captain presses it there",
+  setting: "it changes a setting, which only the captain's own press on the card does",
 };
 
 /** A service pressed a button that needs the person at a computer. */

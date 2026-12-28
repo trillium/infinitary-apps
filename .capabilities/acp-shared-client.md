@@ -1,8 +1,11 @@
 # The ACP client, tool server and readings shared outside Antigravity
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `660edac1e`
+- Commits: `660edac1e` `704d34527`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

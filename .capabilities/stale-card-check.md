@@ -1,8 +1,11 @@
 # Cards that no longer apply end or get a line
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `7a4ef0b89`
+- Commits: `7a4ef0b89` `c532fc084`
 - Upstream change: none; upstream tracks the general gap as issue #1051
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/shared/staleCards.ts` `src/core/orchestrator/staleCardFacts.ts` `src/core/orchestrator/staleCards.ts` `src/core/orchestrator/staleCardWake.ts` `src/core/decisions/staleCardCheck.ts` `src/core/decisions/startStaleCards.ts` `src/core/storage/staleCardAsks.ts` `src/core/prompts/contract-revisions/cards-that-no-longer-apply-wake.md` `scripts/limits-fork.ts` (its STALE_WORDS_LIMIT row) `docs/stale-cards.md` `release-notes/changes/stale-card-check.json`
 
 ## What

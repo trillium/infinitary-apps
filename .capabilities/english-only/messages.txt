@@ -1,6 +1,6 @@
-# A change that adds a message only this fork has adds its id here.
 # Message ids only this fork has: a catalog language may leave one out, and then shows its English.
 # Rewritten from upstream at each merge by node scripts/refresh-english-only.ts (docs/i18n.md, "Translating").
+# A change that adds a message only this fork has adds its id here.
 accountsAntigravityNoGemini
 accountsAntigravityNotGemini
 accountsAntigravitySeatNotIsolated
@@ -14,6 +14,18 @@ accountsClaudeSetupTokenRefused
 accountsClaudeSetupTokenRefusedLine
 accountsClaudeSetupTokenRenew
 accountsCustomApiFilePickerWebView
+accountsCustomApiOllamaConflict
+accountsCustomApiOllamaInfo
+accountsCustomApiOllamaMemory
+accountsCustomApiOllamaOld
+accountsCustomApiOllamaWindow
+accountsCustomApiPresetLines
+accountsCustomApiPresetLlamaCpp
+accountsCustomApiPresetLlamaCppPort
+accountsCustomApiPresetMlx
+accountsCustomApiPresetOllama
+accountsCustomApiPresetSizes
+accountsCustomApiPresetsLabel
 accountsOpenCodeFreeLimit
 accountsOpenCodeHelperSession
 accountsOpenCodeInstallFirst
@@ -46,6 +58,7 @@ automationPacedOff
 automationPacedOn
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
+cardLinkGone
 cardPageEnd
 cardPageNoteClosedMark
 cardPageNoteLead
@@ -329,6 +342,7 @@ nowPanelBoardDoneLeftFastPath
 nowPanelBoardFastPathDetail
 nowPanelBoardLeaveFastPathDetail
 nowPanelRowSnoozedUntil
+panelCardTitleCursorless
 panelChangeAccountUseWhen
 panelChangeBuildContents
 panelChangeCardBack
@@ -377,6 +391,8 @@ phoneRecordPinSetting
 phoneRecordPinSettingScope
 phoneSecretsAskFileICloud
 phoneSecretsAskFileUnread
+phoneSettingsCardsRoom
+phoneSettingsCardsRoomScope
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore

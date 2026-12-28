@@ -1,8 +1,11 @@
 # A connected program limited to one project's cards
 
 - Status: kept (nothing in upstream main or release v0.8.18 limits a connected service to a project)
-- Commits: `5867fe94f` `a3037c5fb`
+- Commits: `5867fe94f` `a3037c5fb` `1cefed093`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

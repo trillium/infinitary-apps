@@ -1,8 +1,11 @@
 # What's new lists each upstream release's own changes, and each fork build only the fork's
 
 - Status: kept (compared with upstream main a66274774 and release v0.8.20 205dcebba)
-- Commits: `fbcb951f4` `987068a3c`
+- Commits: `fbcb951f4` `987068a3c` `c52564ac7`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 
@@ -15,7 +18,7 @@ The docs site's What's new lists each upstream release with the changes it made 
 
 ## Why
 
-The fork lands upstream merges as squashes, so the commit that added an upstream note to the fork is the squash, which no upstream release holds, and the fork's history holds no upstream release past 0.8.16. Read from the fork's history alone, each upstream release from 0.8.17 on lists nearly none of its changes, and the fork build after it lists them all as the fork's.
+Until v0.8.22 the fork landed upstream merges as squashes, so the commit that added an upstream note to the fork is the squash, which no upstream release holds, and the fork's history holds no upstream release past 0.8.16. Read from the fork's history alone, each upstream release from 0.8.17 on lists nearly none of its changes, and the fork build after it lists them all as the fork's.
 
 ## Where it lives
 

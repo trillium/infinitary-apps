@@ -1,8 +1,11 @@
 # An interaction trail of each press, exported from the Help menu
 
 - Status: kept (compared with upstream main bfa628bf0)
-- Commits: `db5da7941`
+- Commits: `db5da7941` `0a2c5abd2`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/interactionTrail` `docs/interaction-trail.md`
 
 ## What

@@ -25,8 +25,9 @@ import { SettingSave } from "../settings/settingSave";
 import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
 import { setPageFullScreen } from "./pageFullScreen";
-import { LIST_LEAST, stackOf } from "./stack";
+import { LIST_LEAST, sideBySide, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
+import { columnChange } from "./stage/viewColumns";
 import type { ShellGet, ShellSet, ShellState } from "./store";
 
 /** One appearance choice, named as the control that writes it. */
@@ -136,6 +137,11 @@ export type AppearanceSlice = {
   /** How this window draws a card's tradeoff tables (docs/card-authoring.md, "The tradeoff chart"). */
   tradeoffChart: TradeoffChart;
   /**
+   * Whether the window draws emails, network addresses and keys in the open,
+   * rather than hidden until pressed (docs/private-details.md).
+   */
+  privateDetailsShown: boolean;
+  /**
    * Whether the ambient music plays, and how loud, 0-100 (docs/ambient-music.md):
    * one on/off for the sound button, its key and Settings' switch.
    */
@@ -199,6 +205,7 @@ export type AppearanceSlice = {
   setZenOffered: (on: boolean) => void;
   setZen: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
+  setPrivateDetailsShown: (shown: boolean) => void;
   setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
@@ -250,6 +257,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
       ? (appearance.zenOffered ?? true) && s.zen
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     taskKeyNames: appearance.taskKeyNames ?? false,
+    privateDetailsShown: appearance.privateDetailsShown ?? false,
     tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -280,7 +288,32 @@ const NO_OWN_STYLES: SavedOwnStyle[] = [];
 /** No own color theme saved. */
 const NO_OWN_THEMES: SavedOwnTheme[] = [];
 
+/** In one view the choice must surface even over a notification’s card or a conversation. */
+function switchCardView(s: ShellState, cardView: CardView): Partial<ShellState> {
+  const count = stackOf(s).length;
+  const listOpen = count < LIST_LEAST;
+  if (sideBySide(s)) {
+    // Keep the saved choice for a narrower window without sliding the columns
+    // or disturbing the conversation unless it occupies the requested list slot.
+    const change = columnChange(
+      { band: s.viewBand, count, conversation: s.conversation != null },
+      cardView,
+    );
+    if (change !== "close") return { cardView, listOpen };
+    forgetConversationVisit();
+    return { cardView, listOpen, conversation: null };
+  }
+  if (s.conversation) forgetConversationVisit();
+  return {
+    cardView,
+    listOpen,
+    conversation: null,
+    viewMove: moveTo(s, cardView === "list" && !listOpen ? "list" : "stack", "slide"),
+  };
+}
+
 export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
+  let lookLoaded = false;
   /** The choice whose write is running, so a refusal is told beside its own control. */
   let appearanceChoice: AppearanceChoice | null = null;
 
@@ -304,6 +337,13 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
           ? { appearanceError }
           : {}),
       };
+      if (!state.saving && state.value) {
+        // The first read restores the starting view without a slide. A local echo
+        // has no cardView difference, so it cannot close a later conversation.
+        if (lookLoaded && change.cardView)
+          Object.assign(change, switchCardView(s, change.cardView));
+        lookLoaded = true;
+      }
       if (Object.keys(change).length > 0) set(change);
       if (!state.saving && state.value) {
         const { washStrength } = get();
@@ -360,6 +400,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         zenOffered: s.zenOffered,
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         taskKeyNames: s.taskKeyNames,
+        ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
         tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
@@ -407,6 +448,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     zenOffered: true,
     zen: false,
     taskKeyNames: false,
+    privateDetailsShown: false,
     tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
@@ -479,21 +521,8 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ crewGrouping });
       saveAppearance("crewGrouping", { crewGrouping });
     },
-    // A switch to the list shows it, whatever was open in front of it,
-    // the conversation included, sliding by the views' row order.
     setCardView: (cardView) => {
-      if (get().conversation) forgetConversationVisit();
-      // A lone entry stays open in front of the list (`LIST_LEAST`).
-      set((s) => ({
-        cardView,
-        listOpen: stackOf(s).length < LIST_LEAST,
-        conversation: null,
-        viewMove: moveTo(
-          s,
-          cardView === "list" && stackOf(s).length >= LIST_LEAST ? "list" : "stack",
-          "slide",
-        ),
-      }));
+      set(switchCardView(get(), cardView));
       saveAppearance("cardView", { cardView });
     },
     setTaskKeyNames: (taskKeyNames) => {
@@ -547,6 +576,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    setPrivateDetailsShown: (privateDetailsShown) => {
+      set({ privateDetailsShown });
+      saveAppearance("privateDetailsShown", { privateDetailsShown });
     },
     setWindowTitleNamesView: (windowTitleNamesView) => {
       set({ windowTitleNamesView });

@@ -1,8 +1,11 @@
 # A moved task drops its old repository's publication origin
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `2884a1d54`
+- Commits: `2884a1d54` `ba5bca125`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

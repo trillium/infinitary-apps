@@ -66,7 +66,8 @@ export class EndedCards {
    * The card as its author ends it: kept, ended, when the stage shows it and
    * the captain has seen it in this lifecycle; undefined for one they never
    * saw or put aside, which leaves as before. Saved in the caller's write.
-   * A card the captain's reply settled (`settled`, #454) says so in its line.
+   * A card the captain's reply settled (`settled`, #454) says so in its line;
+   * one it put off (`putOff`, INF-13176) says what brings it back.
    */
   end(
     shown: Card | undefined,

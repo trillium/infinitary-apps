@@ -1,8 +1,11 @@
 # Russian and Vietnamese for the fork's own words
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.19 ac237236f)
-- Commits: `5e7673f39` `260a6cdfe` `e65f2897b` `b448c96da`
+- Commits: `5e7673f39` `260a6cdfe` `e65f2897b` `b448c96da` `84f0eb55a`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

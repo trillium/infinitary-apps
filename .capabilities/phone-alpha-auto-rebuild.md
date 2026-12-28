@@ -1,8 +1,11 @@
 # The iPhone alpha rebuilds and reinstalls itself after a merge
 
 - Status: kept (compared with upstream main c24fdfca9 and release v0.8.20 205dcebba)
-- Commits: `899aa5aa4` `5f75056c7`
+- Commits: `899aa5aa4` `5f75056c7` `546d80c7e`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `scripts/phone-alpha.ts` `tests/phone-alpha.test.ts` `docs/ios.md`
 
 ## What

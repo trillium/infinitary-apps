@@ -1,8 +1,11 @@
 # A Claude client file that cannot run reads as an unusable client
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `459b213b8`
+- Commits: `459b213b8` `f5f4bf8fd`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/claude/claudeCli.ts` `src/shared/claudeClient.ts` `docs/claude-client.md`
 
 ## What

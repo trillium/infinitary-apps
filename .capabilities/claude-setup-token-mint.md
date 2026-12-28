@@ -1,8 +1,11 @@
 # Mint a setup token from a script an agent can run
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `98390c573` `915949d7b` `5e7fe78e4` `79c357a4d` `d5838e8db`
+- Commits: `98390c573` `915949d7b` `5e7fe78e4` `79c357a4d` `d5838e8db` `f78727ef8`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

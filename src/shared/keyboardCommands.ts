@@ -1,6 +1,17 @@
 import { HATS_LINE_HEIGHT, HATS_TAKE, HATS_TOGGLE } from "./hatsCommands";
 import * as m from "./i18n/messages.generated.ts";
-import { type KeyboardCommand, searchWords } from "./keyboardCommandShape.ts";
+import {
+  type CommandRisk,
+  type CommandScope,
+  type CommandSection,
+  type CommandSections,
+  isBrowserCommand,
+  type KeyBinding,
+  type KeyboardCommand,
+  type KeyChord,
+  searchWords,
+  type WindowCommandRunner,
+} from "./keyboardCommandShape.ts";
 
 export {
   type CommandRisk,
@@ -13,7 +24,7 @@ export {
   type KeyChord,
   searchWords,
   type WindowCommandRunner,
-} from "./keyboardCommandShape.ts";
+};
 
 /**
  * Every command a key runs. An id is stable: it is how a changed key is
@@ -138,6 +149,21 @@ export const KEYBOARD_COMMANDS = {
     keys: [{ key: "4", meta: true }],
     get searchWords() {
       return searchWords(m.commandCardsChoice4Words());
+    },
+  },
+  // The shown card's review button's model menu (docs/delivery-rigor.md,
+  // "Choosing the model that reviews"): opens it, which starts nothing.
+  "cards.review-model": {
+    get label() {
+      return m.commandCardsReviewModel();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "2", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandCardsReviewModelWords());
     },
   },
   // The window's parts in turn (docs/keyboard.md, "Parts of the window"):
@@ -558,7 +584,7 @@ export const KEYBOARD_COMMANDS = {
     runs: "shell",
     repeat: false,
     risk: "view",
-    keys: [{ key: "s", meta: true, alt: true }],
+    keys: [{ key: "y", meta: true, alt: true }],
   },
   "cards.snooze-hour": {
     get label() {
@@ -1384,6 +1410,20 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandRunbooksOpenFolderWords());
     },
   },
+  // Settings → Community, chosen by name: it has no default key.
+  "settings.community": {
+    get label() {
+      return m.commandSettingsCommunity();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+    get searchWords() {
+      return searchWords(m.commandSettingsCommunityWords());
+    },
+  },
   // Settings → Usage (docs/usage.md), chosen by name: it has no default key.
   "settings.usage": {
     get label() {
@@ -1515,6 +1555,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandAmbientStyleWords());
+    },
+  },
+  // Shows or hides emails, network addresses and keys on screen
+  // (docs/private-details.md), like Settings → General's switch. ⌥⌘S, S for
+  // show.
+  "private.toggle": {
+    get label() {
+      return m.commandPrivateToggle();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "s", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandPrivateToggleWords());
     },
   },
   // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes

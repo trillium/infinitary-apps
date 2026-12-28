@@ -1,8 +1,11 @@
 # The phone's Conversation keeps its page when the computer leaves reach
 
 - Status: kept (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
-- Commits: `d6ab769d0`
+- Commits: `d6ab769d0` `2f2819dfb`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

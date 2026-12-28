@@ -1,8 +1,11 @@
 # The window asks to update an older Mac in its own language
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `124d2ab09`
+- Commits: `124d2ab09` `163950dc6`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

@@ -76,6 +76,7 @@ export type PanelReadName =
   | "tasks.board"
   | "tasks.detail"
   | "tasks.search"
+  | "tasks.asks"
   | "feed.recent"
   | "forge.changes"
   | "automation.list"
@@ -93,7 +94,7 @@ export type PanelReadName =
 
 /**
  * Physical-system observations, not task limits or available scheduling capacity.
- * A panel sees installed memory, the one memory-used figure and Mac pressure.
+ * A panel sees installed memory, the one memory-used figure, Mac pressure and known disks.
  * It does not see the raw counts, so it cannot compute its own RAM used.
  * Unknown never means zero usage. A missing figure is unknown, never zero.
  * Ages come from the home's receiver, not a computer's wall clock.
@@ -105,6 +106,8 @@ export type PanelComputerResourceReading =
       ageMs: number;
       /** Bytes of installed memory counted as used. Absent means unknown, never zero. */
       memoryUsedBytes?: number;
+      /** The localized startup disk name and working-copy disk names with their byte counts. A missing list or disk means unknown, never zero. */
+      disks?: { name: string; freeBytes: number; totalBytes: number }[];
       observation: {
         status: "sampled";
         epoch: string;
@@ -136,8 +139,7 @@ export type PanelComputerResources = {
     computerId: string | null;
     label: string;
     reading: PanelComputerResourceReading;
-    /** Absent from an older window: unknown, never an empty line. */
-    load?: PanelComputerLoad;
+    load?: PanelComputerLoad | undefined;
   }[];
 };
 
@@ -165,6 +167,14 @@ export type PanelComputerLoadRun = {
   ageMs?: number;
   /** Milliseconds since admission; absent when none was saved. */
   runningMs?: number;
+};
+
+/** What computers.resources delivers: each computer's reading beside its line of heavy runs. */
+export type PanelComputerResourcesWithLoad = {
+  computers: (PanelComputerResources["computers"][number] & {
+    /** Absent from an older window: unknown, never an empty line. */
+    load?: PanelComputerLoad;
+  })[];
 };
 
 /** One window of one account's quota, as the app's own sensor reads it. */
@@ -586,6 +596,13 @@ export type PanelBatchChecks = {
   failed: number;
   /** Queued or running. */
   running: number;
+  /**
+   * Of `running`, the checks their CI has not started, waiting in its own
+   * queue, and since when the first waited (epoch ms). Absent with none,
+   * and from an older home.
+   */
+  queued?: number;
+  queuedSince?: number;
   failedNames: string[];
 };
 
@@ -606,10 +623,16 @@ export type PanelBatchRepo = {
   nextBatchAt: number | null;
   /** When the captain paused new batches, or null while they form; absent from a home before batch controls. */
   paused?: number | null;
+  /** Since when a Start now waits for its batch to open; absent with none, or from an older home. */
+  starting?: number;
+  /** The last Start now, when it started no batch, and why in the captain's language. */
+  startFailed?: { at: number; reason: string };
   /** Waiting-line practice ran against a verified snapshot of the currently held batch. */
   practiceOnHeld?: boolean;
   /** Waiting-line practice ran against the early run's commit of the stale held batch ahead. */
   practiceOnTrial?: boolean;
+  /** When the check the line reads from finished, while no newer check has replaced that saved result. */
+  practiceAt?: number;
   /** The approved changes waiting, in approval order. */
   line: (PanelBatchTask & {
     at: number;
@@ -623,6 +646,10 @@ export type PanelBatchRepo = {
     practiceClashes?: boolean;
     /** No reading: the open batch ahead is stale with no early run to count on. */
     practiceWaitsBatch?: boolean;
+    /** The branch work goes into, which this outside pull request clashes with. */
+    practiceClashesWith?: string;
+    /** Its pushed branch is no longer at the approved version. */
+    practiceMoved?: boolean;
   })[];
   open: {
     number: number | null;
@@ -724,6 +751,44 @@ export type PanelBatches = { repos: PanelBatchRepo[] };
  */
 export type PanelTaskSearch = PanelTaskRow[];
 
+/**
+ * Where a merged or landed task stands in a release. `build`: the project's history holds the
+ * commit the first mate's computer runs, so `holds` says whether that build holds the merge,
+ * `version` is its version and `lacking` names each connected computer whose build lacks it.
+ * `tag`: the earliest tag holding the merge, or null while none does.
+ */
+export type PanelReleaseFact =
+  | { kind: "build"; holds: boolean; version: string; lacking: string[] }
+  | { kind: "tag"; tag: string | null };
+
+/** One of your messages that started work: when you sent it, its words and its own work's tasks. */
+export type PanelTaskAsk = {
+  id: string;
+  at: number;
+  /** Its words, cut at 280 characters. */
+  words: string;
+  /** Present when `words` was cut. */
+  cut?: true;
+  /** Its own work's task ids: the board's rows, or `PanelTaskAsks.tasks`' for kept work the board no longer lists. */
+  taskIds: string[];
+};
+
+/**
+ * `tasks.asks` (`reads.subscribe("tasks.asks", listener)`): each followed message of yours whose
+ * own work holds a task the board lists, newest first, at most 200, with each merged task's
+ * release fact. A message stays until seven days after its work is closed and in effect.
+ */
+export type PanelTaskAsks = {
+  /** Moves each time the answer says something new; a lower one is stale. */
+  seq: number;
+  at: number;
+  asks: PanelTaskAsk[];
+  /** Rows of kept merged work the board no longer lists. */
+  tasks: PanelTaskRow[];
+  /** Each merged or landed task's release fact, by id; none while its tags are unread. */
+  releases: Record<string, PanelReleaseFact>;
+};
+
 // The knowledge reads' types live in their own file, which the generator
 // renders here, in this order (scripts/generate-personal-env.ts).
 export type * from "./knowledgeContracts";
@@ -809,7 +874,7 @@ export type PanelCursorlessCheatsheet =
 
 /** The value each read delivers. */
 export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
-  ? PanelComputerResources
+  ? PanelComputerResourcesWithLoad
   : N extends "quota.snapshot"
     ? PanelQuotaSnapshot
     : N extends "tasks.board"
@@ -818,33 +883,35 @@ export type PanelReadValue<N extends PanelReadName> = N extends "computers.resou
         ? PanelTaskDetail
         : N extends "tasks.search"
           ? PanelTaskSearch
-          : N extends "forge.changes"
-            ? PanelForgeChanges
-            : N extends "automation.list"
-              ? PanelAutomationRules
-              : N extends "automation.kept"
-                ? PanelKeptJobs
-                : N extends "batches.list"
-                  ? PanelBatches
-                  : N extends "knowledge.collections"
-                    ? PanelKnowledgeCollections
-                    : N extends "knowledge.graph"
-                      ? PanelKnowledgeGraph
-                      : N extends "knowledge.concepts"
-                        ? PanelKnowledgeConcepts
-                        : N extends "knowledge.findings"
-                          ? PanelKnowledgeFindings
-                          : N extends "knowledge.entry"
-                            ? PanelKnowledgeEntryRead
-                            : N extends "knowledge.directions"
-                              ? PanelKnowledgeDirections
-                              : N extends "knowledge.direction"
-                                ? PanelKnowledgeDirectionRead
-                                : N extends "settings.current"
-                                  ? PanelSettings
-                                  : N extends "cursorless.cheatsheet"
-                                    ? PanelCursorlessCheatsheet
-                                    : PanelFeedLine[];
+          : N extends "tasks.asks"
+            ? PanelTaskAsks
+            : N extends "forge.changes"
+              ? PanelForgeChanges
+              : N extends "automation.list"
+                ? PanelAutomationRules
+                : N extends "automation.kept"
+                  ? PanelKeptJobs
+                  : N extends "batches.list"
+                    ? PanelBatches
+                    : N extends "knowledge.collections"
+                      ? PanelKnowledgeCollections
+                      : N extends "knowledge.graph"
+                        ? PanelKnowledgeGraph
+                        : N extends "knowledge.concepts"
+                          ? PanelKnowledgeConcepts
+                          : N extends "knowledge.findings"
+                            ? PanelKnowledgeFindings
+                            : N extends "knowledge.entry"
+                              ? PanelKnowledgeEntryRead
+                              : N extends "knowledge.directions"
+                                ? PanelKnowledgeDirections
+                                : N extends "knowledge.direction"
+                                  ? PanelKnowledgeDirectionRead
+                                  : N extends "settings.current"
+                                    ? PanelSettings
+                                    : N extends "cursorless.cheatsheet"
+                                      ? PanelCursorlessCheatsheet
+                                      : PanelFeedLine[];
 
 // --- the app's own record, through SQL -------------------------------------
 
@@ -866,7 +933,13 @@ export type SqlViewName =
   | "v_placements_v1"
   | "v_projects_v1"
   | "v_repos_v1"
-  | "v_task_time_v1";
+  | "v_task_time_v1"
+  | "v_task_links_v1"
+  | "v_task_tags_v1"
+  | "v_cards_v1"
+  | "v_card_answers_v1"
+  | "v_card_threads_v1"
+  | "v_captain_messages_v1";
 
 /** A value bound to a `?` in the query, in order. */
 export type SqlParam = string | number | null;
@@ -1303,6 +1376,7 @@ export type PanelChangeSetting =
   | "build-contents"
   | "card-back"
   | "card-size"
+  | "card-view"
   | "choice-leaves-at-once"
   | "computer-links"
   | "copy-stop"
@@ -1322,6 +1396,7 @@ export type PanelChangeSetting =
   | "decision-model"
   | "decision-use-off"
   | "device-fix-work"
+  | "device-hours"
   | "device-keep"
   | "device-rename"
   | "device-try-again"
@@ -1559,8 +1634,8 @@ export type PanelKeptFile = {
  * Keeping a file for the panel's pages to show (docs/personal-panels.md,
  * "Files a panel shows"). `keep` copies the file at an absolute path on
  * this computer into the panel's own kept files and answers what to show
- * it by. It rejects with words saying why for a link, a folder, the app's
- * own sign-ins or keys, an empty file, a file over 1 GB, a PDF over 256 MB
+ * it by. It rejects with words saying why for a link, a folder, a file in
+ * a place closed to the files command, an empty file, a file over 1 GB, a PDF over 256 MB
  * or a kind the viewer does not show, judged by the file's own bytes,
  * never its name. A panel keeps at most 2 GB: a keep past that lets its
  * oldest files go first. Keeping the same bytes again names them anew and

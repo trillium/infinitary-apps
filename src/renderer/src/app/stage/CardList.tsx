@@ -25,7 +25,7 @@ import { TaskKeyText } from "../../design/panel/TaskKey";
 import type { CommandKeys } from "../keyHints";
 import { boardPlaces, useProjectFocus } from "../projectFocus";
 import { snoozedUntilWords } from "../snoozeWords";
-import { isHeldEntry, type StackEntry } from "../stack";
+import { isHeldEntry, panelCardTitle, type StackEntry } from "../stack";
 import { useTaskKeyNames } from "../taskKeyNames";
 import { type ListGroup, listOrder, steppedRow } from "./cardListGroups";
 import "./cardList.css";
@@ -99,7 +99,9 @@ function heldHeading(entry: StackEntry): Omit<RowFacts, "chip" | "projects"> {
   if (entry.recordTaskId) return of(m.uiCardTaskRecord(), entry.recordTaskId);
   if (entry.browserTaskId) return of(m.cardBrowserWord(), entry.browserTaskId);
   if (entry.crewmateTaskId) return of(m.taskTabCrewmate(), entry.crewmateTaskId);
-  if (entry.panelCard) return of(entry.panelCard.title, undefined);
+  if (entry.restartLock)
+    return of(m.secretsRestartTitle({ computer: entry.restartLock.computer }), undefined);
+  if (entry.panelCard) return of(panelCardTitle(entry.panelCard), undefined);
   return of(entry.title || m.cardPastMeta(), undefined);
 }
 

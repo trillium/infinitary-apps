@@ -15,6 +15,7 @@ import {
   allowanceReaderOffersSchema,
 } from "../allowanceReader";
 import { accountBudgetSchema } from "../budget";
+import { missingClientsSchema, setupClient } from "../clientSetup";
 import { connectorNameSchema, connectorTickSchema } from "../connector";
 import { connectorBatchSchema } from "../connectorBatch";
 import { connectorZoomSchema } from "../connectorZoom";
@@ -48,6 +49,7 @@ import {
   integrationAddHowSchema,
   integrationClientFileSchema,
   integrationConfigureSchema,
+  integrationDiscordRequestSchema,
   integrationEffectSchema,
   integrationIdSchema,
   integrationKindSchema,
@@ -77,7 +79,24 @@ const DEVICE = z.string().min(1).max(64).optional();
 /** Returned when starting a sign-in on a computer that runs work; steps arrive as `inf:devices:sign-in`. */
 const signInStartedSchema = z.object({ signInId: signInIdSchema });
 
+/** A host, or one of its sign-ins by its key (`@shared/forgeAccounts`, `forge-accounts.md`). */
+const FORGE_SIGN_IN_KEY = z.string().min(1).max(300);
+
 export const signInChannels = {
+  "inf:auth:missing-clients": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([DEVICE]),
+    response: missingClientsSchema,
+  },
+  "inf:auth:install-client": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([setupClient, DEVICE]),
+    response: z.boolean(),
+  },
   "inf:auth:providers": {
     effect: "read",
     surface: "core",
@@ -456,7 +475,7 @@ export const signInChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253)]),
+    request: z.tuple([FORGE_SIGN_IN_KEY]),
     response: z.array(forgeProjectSchema),
   },
   // The same listing, saying whether it read every project.
@@ -464,14 +483,14 @@ export const signInChannels = {
     effect: "read",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253)]),
+    request: z.tuple([FORGE_SIGN_IN_KEY]),
     response: forgeProjectListingSchema,
   },
   "inf:forges:sign-in": {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253), DEVICE]),
+    request: z.tuple([FORGE_SIGN_IN_KEY, DEVICE]),
     response: z.union([forgeSignInFlowSchema, signInStartedSchema]),
   },
   // A public application registered on the chosen host; no application secret.
@@ -516,7 +535,7 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([
-      z.string().min(1).max(253),
+      FORGE_SIGN_IN_KEY,
       commitIdentitySchema.nullable(),
       z.string().length(64),
       DEVICE,
@@ -529,7 +548,7 @@ export const signInChannels = {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string().min(1).max(253), DEVICE]),
+    request: z.tuple([FORGE_SIGN_IN_KEY, DEVICE]),
     response: forgesViewSchema,
   },
   // The person's open proposed changes where their projects live, read
@@ -757,6 +776,18 @@ export const signInChannels = {
     surface: "core",
     reach: "views",
     request: z.tuple([integrationKindSchema, z.strictObject({ add: z.boolean() })]),
+    response: z
+      .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
+      .strict(),
+  },
+  // A Discord bot from its token, a new token for its row, or which team
+  // member is the person (docs/integrations.md, "Discord"). The token goes
+  // into Secrets, and the answer never carries it.
+  "inf:integrations:discord": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([integrationDiscordRequestSchema]),
     response: z
       .object({ id: integrationIdSchema.optional(), view: integrationsViewSchema })
       .strict(),

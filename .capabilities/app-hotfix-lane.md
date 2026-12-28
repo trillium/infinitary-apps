@@ -1,8 +1,11 @@
 # A hotfix lane builds a reviewed outage fix onto the running commit
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `c29c882d3` `5aaebc5e1`
+- Commits: `c29c882d3` `5aaebc5e1` `a6ef75d6e`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `scripts/app-hotfix.sh` `docs/rebuild.md` `tests/app-hotfix.test.ts`
 
 ## What

@@ -1,8 +1,11 @@
 # Screen bot comments with the decision model
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `cf342863b`
+- Commits: `cf342863b` `c418ca17c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/decisions/botCommentScreen.ts` `src/core/decisions/botCommentScreen.test.ts` `src/core/orchestrator/pullComments.ts` `src/core/forge/providers/github/comments.ts` `release-notes/changes/bot-comment-screen.json`
 
 ## What

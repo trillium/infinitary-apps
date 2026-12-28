@@ -27,6 +27,7 @@ import {
   type FrameError,
   type FrameLog,
   type FramePicture,
+  type FramePrivacy,
   type FrameQuestioned,
   type FrameReadLines,
   type FrameRequest,
@@ -132,6 +133,12 @@ export type FrameMountSpec = {
   /** A new document of the mount was born (its bridge posted `ready`). */
   onBorn?: () => void;
   onInteraction?: () => void;
+  /**
+   * A press began in the frame, by pointer or key, as its bridge says.
+   * The frame's own script could say it too: whether it was the captain's
+   * is the caller's call (`whenFrameHeld`).
+   */
+  onPressed?: () => void;
   onLiveChange?: () => void;
   onLink?: (href: string) => void;
   /**
@@ -139,7 +146,7 @@ export type FrameMountSpec = {
    * the words to start the message box with. Whether the press was the
    * captain's own is the caller's call, as a link's is.
    */
-  onDraft?: (text: string) => void;
+  onDraft?: (text: string, starter?: import("@shared/welcome").WelcomeStarter) => void;
   /**
    * A picture in the frame was clicked (card pictures, phase 3): the
    * pictures of its group as the frame saw them, and which one. The
@@ -259,6 +266,13 @@ export type FrameMountSpec = {
   onQuestionSend?: () => void;
   /** Display only: whether focus rests on a named question; undefined forgets it. */
   onAsking?: (asking: boolean | undefined) => void;
+  /**
+   * Whether the document draws a personal detail a press showed (docs/private-details.md); false too when the
+   * document goes. The mount checks focus before taking a true.
+   */
+  onPrivateShown?: (document: string, shown: boolean) => void;
+  /** The document's Esc hid the details a press showed there; the mount checks focus before hiding the rest. */
+  onPrivateHide?: () => void;
   /**
    * View state pushed down to the frame, re-pushed on every document birth
    * (`inf.state` / `inf.onState`). Host-owned and not app data: the now
@@ -485,6 +499,8 @@ export type FrameRevealed = {
 export class FrameController {
   private spec: FrameMountSpec;
   private theme: FrameTheme;
+  /** The window's choice on personal details, sent with every theme; none until a host gives one. */
+  private privacy: FramePrivacy | undefined;
   /** The color theme's rule last given, sent with every theme; none until a host gives one. */
   private colors: string | undefined;
   private ready = false;
@@ -599,12 +615,19 @@ export class FrameController {
     if (this.ready) this.port.post(this.themeMessage());
   }
 
+  /** Whether the page hides personal details, sent with the theme as part of the window's look. */
+  setPrivacy(privacy: FramePrivacy): void {
+    this.privacy = privacy;
+    if (this.ready) this.port.post(this.themeMessage());
+  }
+
   private themeMessage(): HostMessage {
     return {
       fm: V,
       type: "theme",
       theme: this.theme,
       ...(this.colors === undefined ? {} : { colors: this.colors }),
+      ...(this.privacy === undefined ? {} : { private: this.privacy }),
     };
   }
 
@@ -744,6 +767,7 @@ export class FrameController {
       case "ready":
         if (message.document && this.retiredDocuments.has(message.document)) return;
         if (this.documentId !== message.document) {
+          if (this.documentId !== undefined) this.spec.onPrivateShown?.(this.documentId, false);
           this.retireDocument();
           this.spec.form?.onDocumentChange?.();
         }
@@ -946,6 +970,14 @@ export class FrameController {
       // The window's own press count reads it too (app/presses.ts).
       case "pressed":
         this.pressed += 1;
+        this.spec.onPressed?.();
+        return;
+      case "private-shown":
+        if (message.document === this.documentId)
+          this.spec.onPrivateShown?.(message.document, message.shown);
+        return;
+      case "private-hide":
+        if (message.document === this.documentId) this.spec.onPrivateHide?.();
         return;
       case "key":
         if (message.document === this.documentId) this.spec.onKey?.(message.press);
@@ -969,7 +1001,8 @@ export class FrameController {
         this.spec.onLink?.(message.href);
         return;
       case "draft":
-        this.spec.onDraft?.(message.text);
+        if (message.starter) this.spec.onDraft?.(message.text, message.starter);
+        else this.spec.onDraft?.(message.text);
         return;
       case "task":
         if (message.document !== this.documentId) return;
@@ -1415,6 +1448,7 @@ export class FrameController {
     if (this.documentId !== undefined) {
       this.spec.onTyping?.(undefined);
       this.spec.onAsking?.(undefined);
+      this.spec.onPrivateShown?.(this.documentId, false);
     }
     this.revealing?.resolve(undefined);
     this.questioning?.resolve(undefined);

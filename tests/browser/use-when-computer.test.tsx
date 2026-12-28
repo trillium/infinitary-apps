@@ -76,6 +76,7 @@ test("a work computer's row shows its Use when line, tag and agents, and Done sa
   await openWindow(bridge);
   await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
   await userEvent.click(page.getByRole("tab", { name: "Intelligence", exact: true }));
+  await userEvent.click(await shown(`[data-computer-tab="imac"]`));
   await shown(`[data-device-sign-ins="imac"] [data-account-row="${THERE.id}"]`);
 
   const there = () => `[data-device-sign-ins="imac"] [data-account-row="${THERE.id}"]`;

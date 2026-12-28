@@ -1,8 +1,11 @@
 # A daily lock until the money visualization is confirmed
 
 - Status: kept (compared with upstream main; upstream has no lock)
-- Commits: `6c0c742b4` `2c5f4620b` `eab434de6` `31329fd26` `fd69fd301` `d9709a6f4` `d823bc7eb` `253337ec5` `056fd75ce` `fca322512` `7b1385002` `63fa3f61d` `aeed7c391` `3bb12aa19` `024f342c0` `de370e5d5` `57fb73325` `1e5d3dac0` `b38e7c96a` `8cc77f592` `5ea83fb61` `e203dcd85`
+- Commits: `6c0c742b4` `2c5f4620b` `eab434de6` `31329fd26` `fd69fd301` `d9709a6f4` `d823bc7eb` `253337ec5` `056fd75ce` `fca322512` `7b1385002` `63fa3f61d` `aeed7c391` `3bb12aa19` `024f342c0` `de370e5d5` `57fb73325` `1e5d3dac0` `b38e7c96a` `8cc77f592` `5ea83fb61` `e203dcd85` `677f99eed`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/dailyLock/` `src/shared/dailyLock.ts` `src/renderer/src/app/DailyLockCover.tsx` `ios/Infinitary/InfinitaryApp/PhoneDailyLockView.swift` `talon/infinitary_lock.talon` `docs/daily-lock.md` `src/shared/contract-changes/daily-lock.md`
 
 ## What

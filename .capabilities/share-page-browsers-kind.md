@@ -1,8 +1,11 @@
 # The shared card page's browsers job may take a Linux kind
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: `21b112280`
+- Commits: `21b112280` `2c62251b0`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/share-page.yml` `tests/share-page-browsers-runner.test.ts` `tests/release-workflows-runners.test.ts` `docs/testing.md` ("Each Linux job's kind") `docs/card-links.md` ("Testing the page")
 
 ## What

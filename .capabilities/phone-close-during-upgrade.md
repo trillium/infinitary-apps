@@ -1,8 +1,11 @@
 # A phone connection attempt closed during its upgrade answer still ends
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `ef7545c7d`
+- Commits: `ef7545c7d` `12dda1f6b`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `release-notes/changes/phone-close-during-upgrade.json`
 
 ## What

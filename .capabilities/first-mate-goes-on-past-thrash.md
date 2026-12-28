@@ -1,8 +1,11 @@
 # The first mate goes on past Claude Code's autocompact thrash stop
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20)
-- Commits: `98abfb2fe` `ae3df3eac`
+- Commits: `98abfb2fe` `ae3df3eac` `4612bbe96`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

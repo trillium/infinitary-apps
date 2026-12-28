@@ -123,6 +123,8 @@ const IN_PERSON_OPS: Record<string, string> = {
   "restart-fseventsd-automatic": "an administrator's password",
   "turn-off-fseventsd-automatic": "an administrator's password",
   "run-terminal-step": "a terminal on a computer the step names",
+  // Upstream v0.8.22: only the captain's own press on its card changes a setting.
+  "change-setting": "setting",
 };
 
 /** What `card` marks on the button, read as the same service the press is made as. */

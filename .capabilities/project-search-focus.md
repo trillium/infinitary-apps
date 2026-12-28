@@ -1,8 +1,11 @@
 # Command search focuses a project by typing its name
 
 - Status: kept (compared with upstream main 9d6fd513b and release v0.8.18 3941e74d6)
-- Commits: `75cc97851`
+- Commits: `75cc97851` `b56972fb3`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/renderer/src/app/projectSearchRows.ts` `src/renderer/src/app/projectSearchRows.test.ts`
 
 ## What

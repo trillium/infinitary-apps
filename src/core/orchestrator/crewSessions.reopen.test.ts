@@ -1699,7 +1699,7 @@ describe("CrewSupervisor", () => {
 
   it("tells once of waiting restarts on a reopened crewmate's own carry-on turn", async () => {
     const parked = stackedTask(OLD_CLAUDE, [empty("c0"), empty("c1")]);
-    const task = await parked.supervisor.sessions.resumeTask("t-parked");
+    const task = await parked.supervisor.sessions.resumeTask("t-parked", "lane-resume");
     parked.supervisor.turns.carryOn(task);
     await expectToldOnce(parked, "c0");
   });

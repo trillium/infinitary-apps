@@ -1,8 +1,11 @@
 # A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt
 
 - Status: kept (compared with upstream v0.8.20 205dcebba)
-- Commits: `42eb5429a`
+- Commits: `42eb5429a` `11364f687`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

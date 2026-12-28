@@ -29,6 +29,7 @@ function facts(over: Partial<SettingSearchFacts> = {}): SettingSearchFacts {
     grouping: true,
     presence: true,
     contents: true,
+    severalProjects: [],
     sectionLabel: (id) => SECTIONS[id],
     ...over,
   };
@@ -61,6 +62,23 @@ it("requires every typed word across the title and the section", () => {
   expect(items("general theme")).toEqual([]);
 });
 
+// INF-17677, candidate 17: a project of several repositories keeps its name and tags in its Whole
+// project tab, which Find a setting must reach.
+it("finds a project's Whole project tab by the project's name, its tags or the tab's words", () => {
+  const several = facts({ severalProjects: [{ id: "p-wallet", name: "Wallet" }] });
+  expect(settingSearchRows("wallet", several)).toEqual([
+    {
+      setting: { section: "projects", item: "whole:p-wallet" },
+      label: "Wallet, whole project",
+      context: "Projects",
+      refusal: null,
+    },
+  ]);
+  expect(items("whole project", several)).toEqual(["whole:p-wallet"]);
+  expect(items("tags", several)).toContain("whole:p-wallet");
+  expect(items("whole project")).toEqual([]);
+});
+
 // #385's plan, part 3: a row this computer does not draw is not listed (Show in dock away from a Mac).
 it("lists only the rows this kind of window draws", () => {
   expect(items("dock")).toEqual(["show-in-dock"]);
@@ -86,7 +104,9 @@ it("lists only the rows this kind of window draws", () => {
   });
 
   const onAView = items("", facts({ thisMac: VIEW }));
-  for (const item of ["start-at-login", "show-in-dock", "dictation", "your-panels"])
+  // The dictation switch belongs to this computer even when it controls another (docs/view.md).
+  expect(onAView).toContain("dictation");
+  for (const item of ["start-at-login", "show-in-dock", "your-panels"])
     expect(onAView).not.toContain(item);
   expect(onAView).toContain("notifications");
   expect(onAView).not.toContain("reset-infinitary");

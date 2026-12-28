@@ -35,9 +35,18 @@ extension EnvironmentValues {
     struct RecordShown: Equatable { let task: String; let tabs: [String]; let tab: String }
     var recordShown: RecordShown?
 
-    /// Shows a card on Home: one on the stage comes forward, one put aside comes back first,
-    /// and an ended one opens as a past card.
+    /// Shows a card on Home: one on the stage comes forward, one put aside comes back first, one held off the stack (a
+    /// plan card away for its critique) is brought forward on the computer first, and an ended one opens as a past card.
     func openCard(_ id: String, in session: ReadOnlySession, beforeShow: (@MainActor () -> Void)? = nil) {
+        if let held = session.cards.first(where: { $0.id == id }), held.comesForward(on: session.board) {
+            guard session.canChange else { return }
+            Task {
+                guard (try? await session.bringForward(id)) != nil else { return }
+                beforeShow?()
+                restoring = id
+            }
+            return
+        }
         if let target = session.cards.first(where: { $0.id == id }), target.awaiting == nil || target.sentBackAt != nil {
             if target.minimized {
                 guard session.canChange else { return }
@@ -215,6 +224,26 @@ struct PhoneScreenFront: Equatable {
     let visible: Bool
 }
 
+/// Says the front card to the computer's screens. It reads the card here, since a workspace reading it draws all of
+/// Home again at each card that comes up (docs/ios.md, "What may run on the main thread").
+private struct PhoneScreenFrontReport: ViewModifier {
+    let session: ReadOnlySession
+    let context: PhoneMessageContext
+    let active: Bool
+
+    /// Home's shown card from the computer's stack, while Home shows and no task record stands over it, and whether the
+    /// app is in the foreground: what the computer's screens hear of this one.
+    private var screenFront: PhoneScreenFront {
+        var card: String?
+        if context.cardsVisible, context.taskID == nil, case .current(let id) = context.card { card = id }
+        return PhoneScreenFront(card: card, visible: active)
+    }
+
+    func body(content: Content) -> some View {
+        content.onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
+    }
+}
+
 /// Shared shell slots. The composer has one structural identity across tabs and window layouts.
 /// Home owns its card stack; the joined workspace supplies Tasks and the message composer.
 struct PhoneWorkspace<Tasks: View, Composer: View>: View {
@@ -363,16 +392,19 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         panelKeySelected = false
         appearance?.duoPanelsShown = panelsFolded
     }
-    private enum Rail: Hashable { case tasks, activity, panels }
+    private enum Rail: Hashable {
+        case tasks, activity, panels
+
+        var title: String {
+            switch self {
+            case .tasks: PhoneMessages.phoneTabTasks()
+            case .activity: PhoneMessages.phoneTabActivity()
+            case .panels: PhoneMessages.phoneTabPanels()
+            }
+        }
+    }
     /// The wide layout (an iPad on its side, an open Duo) always shows the stage with its sidebar, without losing the compact tab selection.
     private var shown: PhoneTab { wideBar || homeAhead ? .home : selection }
-    /// Home's shown card from the computer's stack, while Home shows and no task record stands over it, and whether the
-    /// app is in the foreground: what the computer's screens hear of this one.
-    private var screenFront: PhoneScreenFront {
-        var card: String?
-        if messageContext.cardsVisible, messageContext.taskID == nil, case .current(let id) = messageContext.card { card = id }
-        return PhoneScreenFront(card: card, visible: scenePhase == .active)
-    }
     private var tabs: [PhoneTab] {
         PhoneTab.allCases.filter { ($0 != .tasks || tasks != nil) && ($0 != .panels || panels.available) }
     }
@@ -494,6 +526,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .background { PhonePanelsOutOfSight(model: panels) }
         // A folded or hidden panel keeps running; one on the screen is told so, and the tab leaves once none is left.
         .onChange(of: shown == .panels || (wideBar && !panelsFolded && !maximized && rail == .panels), initial: true) { _, visible in panels.visible = visible }
+        .onChange(of: scenePhase == .active, initial: true) { _, active in panels.active = active }
         .onChange(of: panels.available) { _, available in
             guard !available else { return }
             if selection == .panels { selection = .home }
@@ -515,9 +548,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         .focusedSceneValue(\.phoneShare, shareActions)
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
-        .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible }
+        .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible; panels.homeVisible = visible }
         // The card this screen shows in front, as a program reads the screens (docs/screens.md).
-        .onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
+        .modifier(PhoneScreenFrontReport(session: session, context: messageContext, active: scenePhase == .active))
         .modifier(PhoneCallInWorkspace(call: session.call, card: messageContext.cardInFront, offered: session.offersCall && !callCovered))
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.
@@ -833,11 +866,9 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     private var sidebar: some View {
         VStack(spacing: 0) {
             if (tasks != nil || panels.available) && !(rail == .tasks && messageContext.recordInPlace) {
-                Picker(PhoneMessages.phoneWorkspaceShow(), selection: $rail) {
-                    if tasks != nil { Text(PhoneMessages.phoneTabTasks()).tag(Rail.tasks) }
-                    Text(PhoneMessages.phoneTabActivity()).tag(Rail.activity)
-                    if panels.available { Text(PhoneMessages.phoneTabPanels()).tag(Rail.panels) }
-                }.pickerStyle(.segmented).labelsHidden()
+                let rails = (tasks != nil ? [Rail.tasks] : []) + [.activity] + (panels.available ? [.panels] : [])
+                PhoneSegmentedControl(name: PhoneMessages.phoneWorkspaceShow(), choices: rails.map(\.title),
+                                      selected: rails.firstIndex(of: rail)) { rail = rails[$0] }
                     .phoneHatFollowsSegments(rails) { rail = $0 }
                     .padding([.horizontal, .top], PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
                     // INF-1208's direction C: a page wider than the reading column keeps the picker over its lists.
@@ -910,16 +941,12 @@ struct PhoneTabStrip: View {
     private var roundWidth: CGFloat { CGFloat(tabs.count) * (40 + 16.0 / 3) + 8 }
 
     private var picker: some View {
-        Picker(PhoneMessages.phoneWorkspaceTabs(), selection: $selection) {
-            ForEach(tabs, id: \.self) { tab in
-                Image(systemName: tab.symbol).accessibilityLabel(tab.title).tag(tab).accessibilityIdentifier(tab.identifier)
-            }
-        }
-        .pickerStyle(.segmented).labelsHidden()
+        PhoneSegmentedControl(name: PhoneMessages.phoneWorkspaceTabs(),
+                              segments: tabs.map { .symbol($0.symbol, title: $0.title, identifier: $0.identifier) },
+                              selected: tabs.firstIndex(of: selection)) { selection = tabs[$0] }
     }
 
     var body: some View {
-        // One segmented control: a second one bound to the same selection can write a stale tab back after a press.
         // The icons keep their size at every type setting, so the round width always fits between the side buttons.
         picker.frame(width: roundWidth)
         .phoneHatFollowsSegments(tabs) { selection = $0 }

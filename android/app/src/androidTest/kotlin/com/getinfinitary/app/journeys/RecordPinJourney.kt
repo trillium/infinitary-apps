@@ -128,7 +128,7 @@ abstract class RecordPinJourney : TalkJourney() {
         val switch = By.res("phone-record-pin")
         val shown = settingsReveal(switch, "the record pin's switch")
         fact("The switch reads the choice kept on this phone") { requireThat(shown.isChecked == !on, "It read ${shown.isChecked} before turning ${if (on) "on" else "off"}") }
-        shown.click()
+        shown.tapWhenStill()
         requireSoon("The switch never turned ${if (on) "on" else "off"}") { device.findObject(switch)?.isChecked == on }
         picture(if (on) "record-pin-settings-on" else "record-pin-settings-off")
         repeat(3) { if (exists(By.res("settings-sheet"))) back() }

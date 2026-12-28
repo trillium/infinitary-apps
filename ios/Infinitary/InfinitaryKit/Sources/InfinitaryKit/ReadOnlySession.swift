@@ -50,6 +50,13 @@ import Observation
     public var projectPills: PhoneProjectFocus.Pills { homeReadings.projectPills }
     /// Whether the bar offers Filter, apart from the pills' counts, which change far more often.
     public var projectFilterShown: Bool { homeReadings.projectFilterShown }
+    /// What the widget shows of this computer (`PhoneGlance.of`), stamped with no time or colors; nil before the board
+    /// is read. It changes only when the record would, so its reader draws again only then, not at every board push.
+    public var glance: PhoneGlance? {
+        guard var glance = homeReadings.glance else { return nil }
+        glance.computer = .init(pin: mac.pin, name: mac.name)
+        return glance
+    }
     public private(set) var lastTurn: PhoneLastTurn? {
         didSet { call.turned(from: oldValue, to: lastTurn) }
     }
@@ -123,6 +130,24 @@ import Observation
     private static let settingsEvents: Set<String> = [
         "firstmate_note", "personalized", "repo_setup", "repo_configured", "repo_runs_on", "repo_batch", "repo_queue", "repo_unregistered",
     ]
+    /// The event types that changed Activity when computers began stamping pushes (`feed-push-stamp`), read only for a
+    /// computer from before then. Frozen: a later kind of Activity line comes with the stamp.
+    nonisolated static let feedEventsBeforeStamp: Set<String> = [
+        "task_event", "firstmate_note", "memory_noted", "personalized", "user_turn", "repo_setup", "repo_configured",
+        "repo_runs_on", "repo_unregistered", "device_joined", "device_setup", "device_update", "device_connection",
+        "device_left", "device_ability", "device_scheduler", "device_reset_removal", "device_signed_in", "device_signed_out",
+        "turn_failed",
+    ]
+
+    /// Whether a numbered push makes Activity read again: the computer's stamp, or for a computer from before the
+    /// stamp the event types it changed Activity on.
+    nonisolated static func changesFeed(_ frame: [String: Any], stamped: Bool) -> Bool {
+        if stamped { return frame["changesFeed"] as? Bool == true }
+        guard frame["channel"] as? String == "inf:event", let event = frame["payload"] as? [String: Any],
+              let type = event["type"] as? String, feedEventsBeforeStamp.contains(type) else { return false }
+        return type != "task_event" || event["feed"] as? Bool == true
+    }
+
     public private(set) var access = "read"
     /// The contract the computer's welcome said it speaks, which names the side a reads-only phone updates.
     public private(set) var homeVersion: String?
@@ -166,6 +191,8 @@ import Observation
     @ObservationIgnored private var homeKeepsScreens = false
     /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
     @ObservationIgnored private var frontWaiting: String?
+    /// The computer stamps each push that changes Activity (`feed-push-stamp`), so its own rule decides when Activity reads again.
+    @ObservationIgnored private var homeStampsFeed = false
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
     /// offers the revert icon and Edit while changes are on.
     public private(set) var homeTakesBack = false
@@ -175,6 +202,8 @@ import Observation
     /// each time it is in reach, of a computer whose welcome lists `calls-offered`, and false until one says so.
     public private(set) var homeOffersCalls = false
     @ObservationIgnored private var homeSaysCalls = false
+    /// The home keeps where a call's voice plays in its trace (`call-output`).
+    @ObservationIgnored private var homeTakesCallOutput = false
     /// Whether the message box offers a call now.
     public var offersCall: Bool { homeOffersCalls && canChange && !isSample }
     /// Whether the revert icon and Edit may stand beside the newest message now.
@@ -244,6 +273,7 @@ import Observation
     public private(set) var contact = "reaching" {
         didSet {
             if contact == "in-reach" || contact == "removed" { homeLost = false }
+            if contact != "in-reach" { followers.lost() }
             if contact != oldValue { settleReach(); noteHomeContact(was: oldValue) }
             if contact == "in-reach" && oldValue != "in-reach" { sendOwedSightings() }
         }
@@ -353,6 +383,9 @@ import Observation
     /// (`panel-settings-from-a-view`) and its welcome gave this phone changes. Set at each welcome only, so a drop
     /// keeps the grant, as a Mac window keeps it, and a press meanwhile fails as any change does out of reach.
     public private(set) var panelChangesOn = false
+    /// The computer keeps the captain's first tap in a panel's page (`panel-pressed-once`) and serves it on the panel's
+    /// entry, so a panel's page sends it (docs/live-prototype-security.md, "Sound"); an older computer keeps none.
+    public private(set) var keepsPanelPresses = false
     /// Hears `panelChangesOn` change, so each panel's page is mounted again with its grant or without it.
     @ObservationIgnored public var onPanelGrant: (() -> Void)?
     /// The pushes a panel's page hears (`PhonePanelRequest.pushes`), in order: each live one alone, and a welcome's
@@ -393,7 +426,7 @@ import Observation
     @ObservationIgnored private var sequence = 0
     @ObservationIgnored private var nextID = 0
     @ObservationIgnored private var pending: [Int: String] = [:]
-    @ObservationIgnored private var dirty = Set<String>()
+    @ObservationIgnored private var order = ReadOrder()
     /// INF-14706: board deltas the board held could not take while a board read was out. The read answers with the
     /// board as the computer read it, and they fold onto it there (`resyncBoard`).
     @ObservationIgnored private var boardDeltasWaiting: [PhoneBoardDelta] = []
@@ -415,6 +448,12 @@ import Observation
     @ObservationIgnored var primed = false
     @ObservationIgnored private var missed = false
     /// How many times contact became in-reach, and the card reads waiting for the next time.
+    @ObservationIgnored private let followers = FollowReads()
+
+    public func follow(poll: Duration? = nil, read: @escaping @MainActor () async -> Void) async {
+        await followers.follow(poll: poll, read: read)
+    }
+
     @ObservationIgnored private var reaches = 0
     /// When the computer was last heard, on the clock the deadlines use.
     @ObservationIgnored private var heard: ContinuousClock.Instant?
@@ -473,6 +512,14 @@ import Observation
     }
 
     private func invoke(_ channel: String, changes: Bool, args: [Any], waits: Bool = true) async throws -> Data {
+        if !changes, let round = FollowReads.round, round.owner === followers {
+            let key = try JSONSerialization.data(withJSONObject: [channel, args], options: .sortedKeys)
+            return try await followers.ask(round, key: key) { try await self.sendCall(channel, changes: false, args: args, waits: waits) }
+        }
+        return try await sendCall(channel, changes: changes, args: args, waits: waits)
+    }
+
+    private func sendCall(_ channel: String, changes: Bool, args: [Any], waits: Bool) async throws -> Data {
         guard !Task.isCancelled, contact == "in-reach", let socket, !removed else { throw PhoneError.unavailable }
         if changes, let reason = changeRefusal, !(messagesWhileReading && Self.plainWords(channel, args)),
            !(homeUpdates && Self.homeUpdateAsk(channel, args)),
@@ -801,7 +848,12 @@ import Observation
         if !show && ledger.intents.isEmpty { return }
         let before = ledger.intents.map(\.id)
         // A push the welcome replays can predate a change whose result was lost, so it settles only what it holds.
-        let contradicted = ledger.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        var settled = ledger
+        let contradicted = settled.saw(snapshot, welcome: replayed ? Int.min : welcomes)
+        // A write of the ledger tells every reader, even one that changes nothing, and Home's root reads it
+        // (`messageSending`), so a snapshot that settles nothing leaves it unwritten: written, every board push drew
+        // all of Home again (docs/ios.md, "Smooth while the crew works"). Settling only ever takes intents out.
+        if settled.intents.count != ledger.intents.count { ledger = settled }
         for intent in contradicted {
             restorers.removeValue(forKey: intent.id)?()
             say(PhoneError.unconfirmed.localizedDescription, at: intent)
@@ -919,9 +971,11 @@ import Observation
         PhoneContract.crewGrouping, PhoneContract.crewGroupingNone, PhoneContract.hatsSettings, PhoneContract.automationSeveralTimes, PhoneContract.sentPictures,
         PhoneContract.sentFiles, PhoneContract.planStepsInBody, PhoneContract.projectFileRules,
         PhoneContract.integrationUseOn,
-        PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
+        PhoneContract.cardLabelFacts, PhoneContract.pastCardFiles, PhoneContract.crewmateTranscriptTails,
         PhoneContract.homeMoveReachPhone,
-        PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses, PhoneContract.screens,
+        PhoneContract.liveVoiceSources, PhoneContract.callVoiceMoves, PhoneContract.callVoiceHeldPresses,
+        PhoneContract.callVoiceCardIds,
+        PhoneContract.callBetweenParts, PhoneContract.screens,
         PhoneContract.cardPages, PhoneContract.dailyLock, PhoneContract.cardIdLinks,
     ]
 
@@ -1190,7 +1244,7 @@ import Observation
         var attempt = 0
         while alive(current) {
             failCalls()
-            pending.removeAll(); waitingSince.removeAll(); dirty.removeAll(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
+            pending.removeAll(); waitingSince.removeAll(); order = ReadOrder(); ready.removeAll(); boardDeltasWaiting = []; boardAwaitsRead = false
             catchingUp = nil
             access = "read"; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
             // Out of reach stays while later rounds try again on their own; a reopen says it is reaching.
@@ -1390,6 +1444,7 @@ import Observation
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
             homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
+            homeStampsFeed = homeChanges.contains(PhoneContract.feedPushStamp)
             homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
             if !homeNamesCards { namedCards = [:] }
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
@@ -1399,6 +1454,7 @@ import Observation
             homeHearsShown = homeChanges.contains(PhoneContract.catchUpShown)
             homeTakesBack = homeChanges.contains(PhoneContract.takeBackMessage)
             homeSaysCalls = homeChanges.contains(PhoneContract.callsOffered)
+            homeTakesCallOutput = homeChanges.contains(PhoneContract.callOutput)
             if !homeSaysCalls { homeOffersCalls = false }
             homeGroupsCrew = homeChanges.contains(PhoneContract.crewGrouping)
             homeLocksDaily = homeChanges.contains(PhoneContract.dailyLock)
@@ -1421,6 +1477,7 @@ import Observation
             servesAppPanels = servesPanels && homeChanges.contains(PhonePanelRequest.appPanelsChange)
             let grants = servesPanels && homeChanges.contains(PhonePanelRequest.settingsChange) && access == "full"
             if grants != panelChangesOn { panelChangesOn = grants; onPanelGrant?() }
+            keepsPanelPresses = servesPanels && homeChanges.contains(PhonePanelRequest.pressedChange)
             if catchUp == "reload" { resyncOnReach = true }
             homeUpdates = PhoneHomeUpdate.supported(homeVersion: frame["protocolVersion"] as? String,
                                                     changes: homeChanges)
@@ -1547,7 +1604,7 @@ import Observation
                 // Each page's reads then run once for the whole replay rather than once a push.
                 if held != nil { held?.panelPushes.append(PhonePanelPush(channel: channel, payload: value)) }
                 else { onPanelPush?([PhonePanelPush(channel: channel, payload: value)]) }
-                for page in readPages.values { page.push(channel, value) }
+                if PhonePanelRequest.pagePushes.contains(channel) { for page in readPages.values { page.push(channel, value) } }
             }
             if frame["channel"] as? String == "inf:secrets:changed" { onSecretsChanged?() }
             if frame["channel"] as? String == "inf:daily-lock:changed" { dailyLock = try decoded.dailyLock() }
@@ -1588,11 +1645,8 @@ import Observation
                     Task { try? await self.readPast(id); self.showCardID = id }
                 } else if event["type"] as? String == "open_card_shown" { showCardID = id }
             }
-            // The Mac still owns feed wording. Only types that can change it cause a read.
-            if frame["channel"] as? String == "inf:event",
-               let event = frame["payload"] as? [String: Any], let type = event["type"] as? String,
-               FeedChange(rawValue: type) != nil,
-               type != "task_event" || event["feed"] as? Bool == true {
+            // The computer owns Activity's wording and which events change it.
+            if Self.changesFeed(frame, stamped: homeStampsFeed) {
                 try await refresh(PhoneContract.feed, on: socket)
             }
         case "result":
@@ -1619,9 +1673,10 @@ import Observation
                 let answer = try decoded.board(), waiting = boardDeltasWaiting
                 boardDeltasWaiting = []
                 // A gap the waiting deltas leave on the answer reads the board again.
-                if let next = answer.applying(run: waiting) { syncedBoard = next } else { syncedBoard = answer; dirty.insert(channel) }
+                if let next = answer.applying(run: waiting) { syncedBoard = next; order.folded(channel) }
+                else { syncedBoard = answer; order.gap(channel) }
                 // A gap the answer leaves keeps the catch-up's board for the read again.
-                if boardAwaitsRead { boardAwaitsRead = dirty.contains(channel) }
+                if boardAwaitsRead { boardAwaitsRead = order.owes(channel) }
                 saw(.board(syncedBoard!)); workRevision += 1
             case PhoneRequest.conversationState.rawValue: firstmateBusy = try decoded.conversation().busy; firstmateObserved = true
             case PhoneRequest.computers.rawValue: computers = try decoded.computers()
@@ -1631,7 +1686,7 @@ import Observation
             default: break
             }
             markReady(channel)
-            if dirty.remove(channel) != nil { try await refresh(channel, on: socket) }
+            if order.finish(channel) { try await refresh(channel, on: socket) }
         case "live":
             if frame["channel"] as? String == PhoneContract.callLive, let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let (id, live) = PhoneCallLive.read(value) {
@@ -1674,6 +1729,7 @@ import Observation
     }
 
     private func supersede(_ channel: String) {
+        _ = order.finish(channel)
         if let id = pending.first(where: { $0.value == channel })?.key {
             pending.removeValue(forKey: id); waitingSince.removeValue(forKey: id)
         }
@@ -1692,7 +1748,7 @@ import Observation
         if reached { reachRoute() }
         contact = "in-reach"
         if missed { missed = false; returns += 1 }
-        if reached { reaches += 1; onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readHats(); screens.welcome()
+        if reached { reaches += 1; followers.welcome(); onSecretsChanged?(); wakeReachWaiters(); handUsage(); giveAddress(); onReached?(); readDrafts(); readCrewGrouping(); readHats(); screens.welcome()
             if resyncOnReach { resyncOnReach = false; onPanelResync?(); for page in readPages.values { page.resync() } }
             conversationReadable = true; readStrip()
             if let id = openOnReach { openOnReach = nil; openCard(id) }
@@ -1760,7 +1816,7 @@ import Observation
     }
 
     private func refresh(_ channel: String, on socket: any PhoneSocket) async throws {
-        if pending.values.contains(channel) { dirty.insert(channel); return }
+        if pending.values.contains(channel) { order.invalidate(channel); return }
         nextID += 1; pending[nextID] = channel; waitingSince[nextID] = Date()
         // INF-3764: the board leaves out its closed rows until Tasks shows them.
         let lesser = channel == PhoneRequest.board.rawValue && homeLeavesClosed && !closedRowsWanted
@@ -1797,11 +1853,15 @@ extension ReadOnlySession: PhoneCallLink {
     public func startCall(card: String?) async throws -> PhoneCallStarted {
         try await request(.callStart, args: [card.map { ["cardId": $0] } ?? [:]], as: PhoneCallStarted.self, waits: false)
     }
-    public func sendSpeech(_ callID: String, _ pcm: Data) async throws {
-        _ = try await request(.callAudio, args: [callID, pcm.base64EncodedString()], as: PhoneJSON.self, waits: false)
+    public func sendSpeech(_ callID: String, _ pcm: Data) async throws -> Double? {
+        try await request(.callAudio, args: [callID, pcm.base64EncodedString()], as: PhoneJSON.self, waits: false)["heardAt"].numeric
     }
     public func showOnCall(_ callID: String, card: String?) async throws {
         _ = try await request(.callCard, args: [callID, card ?? NSNull()], as: PhoneJSON.self)
+    }
+    public func tellOutput(_ callID: String, _ output: PhoneCallOutput) async throws {
+        guard homeTakesCallOutput else { return }
+        _ = try await request(.callOutput, args: [callID, output.rawValue], as: PhoneJSON.self)
     }
     public func answerMove(_ callID: String, _ moveID: String, _ moved: PhoneVoiceMoved) async throws {
         _ = try await request(.callMoved, args: [callID, moveID, moved.payload], as: PhoneJSON.self)

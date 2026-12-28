@@ -1,8 +1,8 @@
 # Upstream commit the fork carries
 
-Upstream commit: `205dcebba1581a0c8c33ae25cede2ed8986b27fc`
+Upstream commit: `58944c7bde516d13257752bdbc5d1780b8d3c5cf`
 
-The fork lands upstream merges as a squash, which leaves git with no record of what upstream state the fork holds, so the next merge would name an old base and conflict across hundreds of files. This file records the upstream commit whose content the fork's main carries after the last merge.
+The fork lands upstream merges as a real merge commit, never a squash, so git holds the upstream commit as an ancestor of main and the next merge starts from it. This file records that commit, which the fork's scripts read. Takes before v0.8.22 were squashes, which is why older notes say git names an old base.
 
 At the next upstream merge, before merging upstream main:
 
@@ -14,4 +14,4 @@ At the next upstream merge, before merging upstream main:
 6. `node scripts/refresh-upstream-release.ts upstream/main` rewrites the upstream release the fork's phone builds take as their version and Home Screen name (`ios/Infinitary/UpstreamRelease.xcconfig`; `docs/ios.md`, "The release a fork phone build names") from the newest stable release tag that commit holds, so it needs upstream's tags. The merge helper runs it too. The record names the upstream commit it was read at, and `tests/upstream-release.test.ts` fails until the hash above names the same one.
 7. Read the fork's Actions settings for each workflow fork-skips-upstream-ci.md names as disabled, `check-images.yml` included (`GET repos/trillium/infinitary-apps/actions/workflows/check-images.yml`): each reads `disabled_manually`. One that reads anything else is disabled (`PUT .../disable`) before the merge lands, since a workflow whose push trigger lists its own file, as `check-images.yml`'s does, starts a run on the merge's push. If the merge landed first, disable it as soon as the file is on main and cancel the run that push started.
 
-When a merge lands, replace the hash above with the upstream commit it merged, in the same change. A squash leaves the merge branch's own commits unreachable from main, so before it lands, take those hashes off the catch-up entry's (upstream-catch-up-fixups.md) Commits line and end that line with `none yet (named once it lands on the fork's main)`. The run on main then names the squash commit there (README.md, "Keeping it current"), and verify.sh passes again.
+When a merge lands, replace the hash above with the upstream commit it merged, in the same change. Land it with a merge commit: a squash or a rebase merge drops upstream's commit from main's history.

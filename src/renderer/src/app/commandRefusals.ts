@@ -48,7 +48,7 @@ import {
   shownEntry,
   stackOf,
 } from "./stack";
-import { cardsPutAside } from "./stackActions";
+import { cardsHeldAside, cardsPutAside } from "./stackActions";
 import type { ShellState } from "./store";
 import { revertible } from "./takeBack";
 
@@ -144,6 +144,8 @@ export type WindowFacts = {
   taskMove?: boolean;
   /** The shown task record's Model value opens its model menu. */
   taskSwitchModel?: boolean;
+  /** The shown card's Critique or Review carefully draws its model menu's chevron. */
+  cardsReviewModel?: boolean;
   /** The shown record offers Close as done (INF-3169's plan, piece 3). */
   taskCloseDone?: boolean;
   /**
@@ -485,8 +487,11 @@ const REFUSALS: Readonly<
   "cards.minimize-all": (s) => {
     if (s.view !== "home") return m.refuseSettingsIsOpen();
     if (changesOff(s.thisMac) && isView(s.thisMac)) return changesOffWords(s.thisMac);
-    return shownEntry(s) || cardsPutAside(s).some((card) => card.snoozedUntil === undefined)
-      ? null
+    if (shownEntry(s) || cardsPutAside(s).some((card) => card.snoozedUntil === undefined))
+      return null;
+    const held = cardsHeldAside(s).length;
+    return held > 0
+      ? m.refuseNoCardInThisProjectIsPutAside({ count: held })
       : m.refuseNoCardIsShownOrPutAside();
   },
   "cards.done": (s, facts) =>
@@ -576,6 +581,8 @@ const REFUSALS: Readonly<
     facts.taskMove ? null : m.refuseShowAStartedTaskThatCanMove(),
   "task.switch-model": (_s, facts) =>
     facts.taskSwitchModel ? null : m.refuseShowAStartedTaskThatCanSwitchModel(),
+  "cards.review-model": (_s, facts) =>
+    facts.cardsReviewModel ? null : m.refuseShowACardWithAModelMenu(),
   "task.close-done": (_s, facts) =>
     facts.taskCloseDone ? null : m.refuseShowAStartedTasksRecordFirst(),
   "task.fast-path": (_s, facts) =>
@@ -677,8 +684,11 @@ const REFUSALS: Readonly<
         ? null
         : m.refuseNoMessageToRevert(),
   "settings.runbooks": () => null,
+  "settings.community": () => null,
   "runbooks.open-folder": (s) =>
-    isView(s.thisMac) ? m.refuseRunbooksFolderOn({ computer: s.thisMac.name }) : null,
+    isView(s.thisMac) && !s.thisMac.homeSettings
+      ? m.refuseRunbooksFolderOn({ computer: s.thisMac.name })
+      : null,
   // Usage is the record of the Mac Firstmate lives on (docs/usage.md).
   "settings.usage": () => null,
   // Automation is the home's, like Usage, and a view shows it (docs/automation.md).
@@ -704,6 +714,7 @@ const REFUSALS: Readonly<
   "automation.pause-all": () => null,
   // This window's own music, wherever the first mate lives.
   "ambient.toggle": () => null,
+  "private.toggle": () => null,
   "ambient.style": () => null,
   "crew-grouping.computer": () => null,
   "crew-grouping.project": () => null,

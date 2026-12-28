@@ -50,6 +50,7 @@ import type { CardAdds } from "./devices/cardAdds";
 import type { Computers } from "./devices/computers";
 import type { DeviceSignIns } from "./devices/deviceSignIns";
 import type { FarBuild } from "./devices/farBuilds";
+import type { HomeDevices } from "./devices/homeDevices";
 import type { NearbyMacs } from "./devices/nearby";
 import type { DevicePairing } from "./devices/pairing";
 import type { RemoteLogin } from "./devices/remoteLogin";
@@ -63,17 +64,20 @@ import type { FreezeRecorder } from "./freeze/freezeRecorder";
 import type { StepRunner } from "./freeze/passSteps";
 import type { HomeImages } from "./image/homeImages";
 import type { Inbox, IntegrationsService, SavedOutsideData } from "./integrations";
+import type { DiscordBinding } from "./integrations/providers/discord/discordIntegration";
 import type { JobManager } from "./jobs/jobManager";
 import type { KnowledgeService } from "./knowledge/knowledgeService";
 import type { HomeLog } from "./logLinks/openLog";
 import type { ServedModels } from "./models/servedModels";
 import type { ObserveService } from "./observe/observeService";
+import type { AskBoard } from "./orchestrator/askBoard";
 import type { CardDrafts } from "./orchestrator/cardDrafts";
 import type { CrewSupervisor } from "./orchestrator/crewSupervisor";
 import type { FirstmateAgent } from "./orchestrator/firstmateAgent";
 import type { Flagship } from "./orchestrator/flagship";
 import type { LocalOrchestratorService } from "./orchestrator/localOrchestrator";
 import type { Scheduler } from "./orchestrator/scheduler";
+import type { SettingPressCards } from "./orchestrator/settingPressCards";
 import type { TeamQueueLeft } from "./orchestrator/teamQueueLeft";
 import type { Ticker } from "./orchestrator/ticker";
 import type { AppPaths } from "./paths";
@@ -91,6 +95,7 @@ import type { HomeBrowsers } from "./placed/placedBrowsers";
 import type { PlacedWork } from "./placed/placedWork";
 import type { ShellGroups } from "./placed/shellGroups";
 import type { WorkDevices } from "./placed/workDevices";
+import type { ListingIndex } from "./plugins/listingIndex";
 import type { MediatedFetch } from "./plugins/mediatedFetch";
 import type { SaidPolicies } from "./policy/computerPolicies";
 import type { LocalYes } from "./policy/localYes";
@@ -112,6 +117,7 @@ import type { SomeoneHere } from "./someoneHere";
 import type { SqlService } from "./sql/sqlService";
 import type { SettledBeforeAct } from "./standby/settled";
 import type { ActivityStore } from "./storage/activityStore";
+import type { ComputerDictation } from "./storage/computerDictation";
 import type { AppDatabase } from "./storage/db";
 import type { SettingsStore } from "./storage/settingsStore";
 import type { TailscaleService } from "./tailscale/tailscaleService";
@@ -122,12 +128,23 @@ import type { LeftoverPrograms } from "./tasks/leftoverPrograms";
 import type { TaskProtocol } from "./tasks/taskProtocol";
 import type { TaskService } from "./tasks/taskService";
 import type { TaskTimeline } from "./tasks/taskTimeline";
+import type { HomeAdminSteps } from "./terminalStep/homeAdminSteps";
 import type { UpdateChecker } from "./update/updateChecker";
 import type { ProjectChanges } from "./workspace/projectChanges";
 import type { ProjectContributions } from "./workspace/projectContributions";
 import type { ProjectSetups } from "./workspace/projectSetups";
 import type { RepoRegistry } from "./workspace/repoRegistry";
 import type { WorkspaceService } from "./workspace/workspaceService";
+
+export type CoreServiceOptions = {
+  computerLanguage?: string;
+  /** A home stopped mid-move starts no timer, recovery or quota reading (docs/devices.md, "The stop"). */
+  paused?: boolean;
+  /** Called once the saved data is accepted, before anything starts; it may throw to start nothing. */
+  accepted?: () => void;
+  progress?: (step: import("@shared/startStep").StartStep) => void;
+  policy?: ManagedPolicyOwner;
+};
 
 /**
  * The services the app wiring hands the shell (`createServices` in
@@ -203,6 +220,8 @@ export type CoreServices = {
    * sweep, runs none.
    */
   stopWorkPresentation: () => void;
+  /** Ends the start's reads ahead (`startReadsAhead`), settling once their copy of the record is closed. */
+  stopStartReads: () => Promise<void>;
   /** Closes the git endpoint and deletes its keys, once the crew's git has stopped (docs/forge.md, "Crew git through the app"). */
   stopGitRoute: () => void;
   corrections?: ReturnType<typeof startCorrections>;
@@ -223,6 +242,10 @@ export type CoreServices = {
   timeline: TaskTimeline;
   /** The task protocol's reads and emitter (P3): board, detail, projects, feed. */
   taskProtocol: TaskProtocol;
+  /** Your asks (docs/task-board.md, "Your asks"). */
+  askBoard: AskBoard;
+  /** Stops Your asks' release looks and its catch-up. */
+  stopAsks: () => void;
   firstmate: FirstmateAgent;
   /** The first launch: the gate on the stage and the once-only welcome (docs/first-launch.md). */
   firstRun: FirstRunService;
@@ -258,6 +281,8 @@ export type CoreServices = {
   pluginFetch: MediatedFetch;
   /** The `sql` read's engine: the query process over the published views. */
   sql: SqlService;
+  /** The agents' own query process (docs/ui-plugins.md, "Agents' queries"). */
+  agentSqlService: SqlService;
   recordReader: import("./recordReads/recordReader").RecordReader;
   /** One search over open and ended cards (docs/connector.md, "Searching cards"). */
   cardSearch: import("./orchestrator/cardSearch").CardSearch;
@@ -267,6 +292,8 @@ export type CoreServices = {
   removePanel: (id: string, confirmed?: OffPanel) => Promise<PanelRemoveAnswer>;
   /** Removes an added runbook through the installer's queue, as the first mate's remove does (`inf:settings:runbooks:remove`). */
   removeRunbook: (id: string) => Promise<string>;
+  /** The public list of shared panels and runbooks (docs/personal-panels.md, "Adding a listed one"). */
+  listings: Pick<ListingIndex, "view">;
   /** What the window did with each panel, as it last said (`inf:plugins:personal:mounts`). */
   panelMounts: PanelMountsHolder;
   /**
@@ -288,6 +315,8 @@ export type CoreServices = {
   projectSetups: ProjectSetups;
   projectContributions: ProjectContributions;
   projectChanges: ProjectChanges;
+  /** The cards whose press changes a setting (primitives/app-actions.md). */
+  settingPress: SettingPressCards;
   /** The one look, per project, for files of the team queue the app once shipped. */
   teamQueueLeft: TeamQueueLeft;
   /** The captain's own batches of approved changes, one line and one open batch per project. */
@@ -307,6 +336,8 @@ export type CoreServices = {
   connector: Connector;
   /** Where a command run on a computer whose window controls this first mate is answered. */
   commandRelay: CommandRelay;
+  /** The Discord binding's own asks: a new token for a row, and which team member is the person. */
+  integrationDiscord: DiscordBinding;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */
   secrets: SecretsSettings;
   /** Bringing secrets from another tool: Infinitary's own card and the window's Bring (docs/secrets.md). */
@@ -411,8 +442,8 @@ export type CoreServices = {
   placed: PlacedWork & { stopCopies(): Promise<void> };
   /** The jobs kept running past their task's close, and each one's check and remove (docs/leftover-programs.md, "Kept running"). */
   keptRunning: KeptRunning;
-  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md); its kept jobs record is the one the home writes. */
-  leftovers: Pick<LeftoverPrograms, "settled" | "keptJobs">;
+  /** What closed tasks left running, stopped at each close; a reset waits for every sweep (docs/reset.md), a first mate's move for every one begun (docs/leftover-programs.md, "A first mate's move"); its kept jobs record is the one the home writes. */
+  leftovers: Pick<LeftoverPrograms, "settled" | "allSettled" | "keptJobs">;
   /**
    * The core's way to the computers that run work (src/core/placed/workDevices.ts):
    * the shell attaches the connection once it listens.
@@ -422,6 +453,8 @@ export type CoreServices = {
   computerResources: ComputerResources;
   computerResourceFeed: ComputerResourceFeed;
   loadLine: LoadLine;
+  /** Each computer's System resource scheduler switch (`HomeDevices.scheduler`). */
+  loadScheduler: HomeDevices["scheduler"];
   computerLoads: ComputerLoads;
   automaticPlacement: AutomaticPlacement;
   /** What the standing directions said of each computer, for its Devices row. */
@@ -458,8 +491,13 @@ export type CoreServices = {
   computerPort: ComputerPort;
   /** The person's open proposed changes where their projects live: the `forge.changes` read. */
   forgeChanges: () => Promise<ForgeChangesView>;
-  forgeProjects: (host: string) => Promise<import("@shared/forges").ForgeProject[]>;
-  forgeProjectsListed: (host: string) => Promise<import("@shared/forges").ForgeProjectListing>;
+  /** The home's forge wiring, for its project lists and the read of the person's star on the project. */
+  homeForges: Pick<
+    import("./forge/homeForges").HomeForges,
+    "projects" | "projectsListed" | "readStar"
+  >;
+  /** The code-host account a project at an origin is added with (`HomeForges.accountToAdd`). */
+  forgeAccountToAdd: (origin: string) => Promise<import("./forge/homeForges").AccountToAdd>;
   /** The one event seam: feed, Observe, and the renderer. */
   broadcastEvent: (event: FmEvent) => void;
   /**
@@ -487,6 +525,9 @@ export type CoreServices = {
    * Terminal's login is asked for its one sign-in again (`ClaudeAccountCards.signInEnded`).
    */
   claudeSignInEnded: (accountId: string) => void;
+  moveBeforeDisconnect: (
+    accountKey: string,
+  ) => Promise<import("./accounts/claudeAccountCardsHost").ClaudeDisconnect | undefined>;
   /**
    * Uses one of a Codex account's saved resets (docs/codex-client.md) and
    * says what it came to in the feed; with `deviceId` on that computer that
@@ -523,6 +564,7 @@ export type CoreServices = {
    */
   checkModels?: (accountId: string) => Promise<ModelCheck>;
   settings: SettingsStore;
+  dictation: ComputerDictation;
   /** The one writer of the captain's presentation preferences; pushes every write. */
   preferences: ShellPreferencesService;
   /** The two switches (roadmap 1.4): the one writer of `sharing` and the gate on what leaves for us. */
@@ -540,4 +582,5 @@ export type CoreServices = {
   /** Knowledge (docs/knowledge.md); present in every home, absent only in a helper or test. */
   knowledge?: KnowledgeService;
   updateChecker: UpdateChecker;
+  adminSteps: HomeAdminSteps;
 };

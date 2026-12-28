@@ -1,8 +1,11 @@
 # The work service and the first mate's run opt out of macOS's low-swap pause
 
 - Status: kept (compared with upstream main 31016ebd7; a search of its source finds no `proc_setpcontrol`)
-- Commits: `f2da8e923`
+- Commits: `f2da8e923` `4e0bbc669`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/main/host/fork_lowSwapPause.ts`
 
 ## What
@@ -18,6 +21,8 @@ When swap ran out, macOS suspended the work service first ("suspending ... due t
 src/main/host/fork_lowSwapPause.ts, the one call after the command words are read in src/main/index.ts, and the Mac flag read in the run-work journey (tests/e2e/run-work.spec.ts, with tests/helpers/fork_kernelProcessFlags.ts)
 
 ## Checked against upstream
+
+Release v0.8.22 (58944c7bd) withdraws the same permission for `work run` and `run` (src/main/host/macPauseMark.ts). The fork keeps its call because it also covers the `work child` helpers and the other `work` commands.
 
 Upstream main 31016ebd7 has no `proc_setpcontrol`; the same fault very likely exists there, and an upstream issue waits for the captain's yes.
 

@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { type FakePage, flush, harness } from "../../../tests/helpers/taskBrowserStandIn";
-import { TASK_BROWSER_COMMAND_MS } from "./crewmateCommands";
+import { TASK_BROWSER_COMMAND_MS } from "./browserRecord";
 import { WebSignIns } from "./webSignIns";
 
 /**

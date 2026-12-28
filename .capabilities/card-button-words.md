@@ -1,8 +1,11 @@
 # Saying a card button's label presses it
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `ddbd02b73` `c31fa71cf` `a86f31d96` `e3e642aa7` `4322e8776` `2223a3eac` `1dc056b8a` `5a6020a84` `41e365602` `3521d389c` `34eb78592` `7575b410a` `467ae9224` `95b4cdfca`
+- Commits: `ddbd02b73` `c31fa71cf` `a86f31d96` `e3e642aa7` `4322e8776` `2223a3eac` `1dc056b8a` `5a6020a84` `41e365602` `3521d389c` `34eb78592` `7575b410a` `467ae9224` `95b4cdfca` `25ae7f09e`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `talon/infinitary_buttons.py` `talon/infinitary_buttons.talon` `talon/infinitary_card_words.py` `src/shared/cardButtonWords.ts` `src/main/commandServer/talonState.ts` `src/main/commandServer/talonDoorSwitch.ts` `src/renderer/src/commandServer/talonState.ts` `tests/talon-card-buttons.test.ts` `tests/e2e/talon-card-buttons.spec.ts`
 
 ## What

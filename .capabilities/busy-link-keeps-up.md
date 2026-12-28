@@ -1,8 +1,11 @@
 # A busy connection keeps up, and a cut send says it may have arrived
 
 - Status: partly superseded (compared with upstream release v0.8.20 205dcebba)
-- Commits: `cf8652526`
+- Commits: `cf8652526` `81c94c9c9`
 - Upstream change: `fd5fcf102` `7485b56d6`
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/connection/cardDeltas.ts` `src/core/connection/sentTally.ts` `src/shared/contract-changes/card-deltas.md` `src/core/connection/cardDeltas.test.ts` `src/core/connection/connection.sent.test.ts`
 
 ## What

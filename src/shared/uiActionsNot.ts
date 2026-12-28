@@ -7,6 +7,13 @@
  * effect and is not listed (`uiActions.test.ts`).
  */
 export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
+  // Upstream v0.8.22's own: a press's step, the window's plumbing and a crew call (./actionCoverage.ts).
+  "inf:admin-step:home",
+  "inf:call:output",
+  "inf:own-window:secret-copy",
+  "inf:plugins:pressed",
+  "inf:star:opened",
+  "inf:work:persistent-note",
   "inf:accounts:custom:prepare",
   "inf:app:first-run:crew-word",
   "inf:auth:prompt-reply",

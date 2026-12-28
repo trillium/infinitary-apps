@@ -1,8 +1,11 @@
 # A connected program reads and moves the cards each screen shows
 
 - Status: kept (compared with upstream main 7fdd090c2, and with upstream main e217a3e23 and release v0.8.18 3941e74d6)
-- Commits: `762d55bea` `c51550654` `951fac310`
+- Commits: `762d55bea` `c51550654` `951fac310` `b5cae67bf`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/devices/screens.ts` `src/shared/screens.ts` `docs/screens.md` `ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneScreens.swift`
 
 ## What

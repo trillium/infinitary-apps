@@ -1,8 +1,11 @@
 # A task's record on the phone has the Mac record's pin
 
 - Status: kept (compared with upstream main a5f3b9c006 and release v0.8.20 205dcebba)
-- Commits: `063f38325`
+- Commits: `063f38325` `9d60332f4`
 - Upstream change: none
+- Lifetime: temporary
+- Remove when: If upstream puts its own pin on the phone record, keep upstream's and drop this one with its switch.
+- Forwarded: no
 
 ## What
 

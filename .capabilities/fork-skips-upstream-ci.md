@@ -1,8 +1,11 @@
 # The fork runs none of upstream's Android or Windows CI
 
 - Status: kept (compared with upstream main 89478f18fb)
-- Commits: `7f3c2aae6`
+- Commits: `7f3c2aae6` `d3711703c`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/android.yml` `tests/fork-skipped-ci.test.ts` `docs/testing.md` `.capabilities/upstream-sync.md` `release-notes/changes/fork-skips-upstream-ci.json`
 
 ## What

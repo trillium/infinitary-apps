@@ -1,8 +1,11 @@
 # Ask on each change as a fork project's Target project
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `124c01bab` `a163afc74` `f512b8274`
+- Commits: `124c01bab` `a163afc74` `f512b8274` `f1d85231d`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

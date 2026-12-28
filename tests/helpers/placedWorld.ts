@@ -47,7 +47,6 @@ import {
   writeAnthropicToolUse,
 } from "./anthropicDialect";
 import { claimedPort } from "./claimedPort";
-import { keepCrewGroupsOff } from "./crewGroupsOff";
 import { piStubRuntime } from "./piStubRuntime";
 import { type PlacedHome, startPlacedHome } from "./placedHome";
 import { stopPlacedWorld, stops } from "./placedWorldStops";
@@ -99,7 +98,6 @@ let clock: () => number = Date.now;
  */
 export function placedWorldHooks(file: { now: () => number; reset: () => void }): void {
   clock = file.now;
-  keepCrewGroupsOff();
   beforeAll(startPlacedModel);
   afterAll(stopPlacedModel);
   afterEach(async () => {
@@ -265,10 +263,12 @@ export function startHome(
     | "policyOf"
     | "workingBranch"
     | "crewApproval"
+    | "homeCrew"
     | "useWhen"
     | "personal"
     | "build"
     | "pictures"
+    | "leftovers"
   > & {
     /** A task that moves home runs its conversation here on real Pi. */
     runsHere?: boolean;
@@ -309,10 +309,12 @@ export function startHome(
     ...(extra.policyOf ? { policyOf: extra.policyOf } : {}),
     ...(extra.workingBranch ? { workingBranch: extra.workingBranch } : {}),
     ...(extra.crewApproval ? { crewApproval: extra.crewApproval } : {}),
+    ...(extra.homeCrew ? { homeCrew: extra.homeCrew } : {}),
     ...(extra.useWhen ? { useWhen: extra.useWhen } : {}),
     ...(extra.personal ? { personal: extra.personal } : {}),
     ...(extra.build ? { build: extra.build } : {}),
     ...(extra.pictures ? { pictures: true } : {}),
+    ...(extra.leftovers ? { leftovers: true } : {}),
     ...(extra.runsHere
       ? {
           here:
@@ -432,6 +434,12 @@ export async function world(
     protocolVersion?: string;
     /** The contract changes the computer's hello lists; this build's own unless a test stands in an older one. */
     changes?: readonly string[];
+    /** The free disk space the computer reads where its work goes; its own disk's unless named. */
+    freeBytes?: (dir: string) => number;
+    /** The home crew's disk space, account choice and git endpoint where they stand in for this Mac's own. */
+    homeCrew?: Parameters<typeof startPlacedHome>[0]["homeCrew"];
+    /** The computer's git endpoint's list of the branches each task created through it; absent, none. */
+    computerGitCreated?: import("../../src/core/helper/workingCopies").WorkingCopiesOptions["gitCreated"];
     tools?: readonly CrewmateTool[];
     /** How long the computer waits after its save for its home to update it; `UPDATE_RETURN_MS` unless named. */
     updateReturnMs?: number;
@@ -483,7 +491,8 @@ export async function world(
      * The computer gives its crewmates the stops command over that task
      * channel and runs a closed task's stops and keeps at its close order,
      * as the work mode does (docs/leftover-programs.md, "On a computer that
-     * runs work"); otherwise a close there sweeps nothing.
+     * runs work"), and the home sweeps its own side of each close
+     * (`startPlacedHome`'s `leftovers`); otherwise a close sweeps nothing.
      */
     leftovers?: boolean;
     /**
@@ -538,8 +547,10 @@ export async function world(
   // The application-data folder that holds both apps' folders, for a computer
   // whose work starts in Firstmate 3000's.
   const appData = options.inOlderFolder ? scratchDir("infinitary-placed-app-data-") : undefined;
-  let dataDir = appData ? olderWorkFolder(appData) : scratchDir("infinitary-placed-computer-");
-  if (appData) mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+  let dataDir = appData
+    ? olderWorkFolder(appData)
+    : join(scratchDir("infinitary-placed-computer-"), "work");
+  mkdirSync(dataDir, { recursive: true, mode: 0o700 });
   const joined = await joinHome({
     text: link,
     dataDir,
@@ -553,6 +564,7 @@ export async function world(
   let run: HelperRun | undefined;
   /** The run's own task folders' writer, which it hands the conversations and its resource sample reads. */
   let runTasks: PlacedTasks | undefined;
+  let runJobs: JobManager | undefined;
   /** The computer refuses to open a conversation, as one with no sign-in for its provider does. */
   let refusing = false;
   let workOrderRefusal: Error | undefined;
@@ -575,6 +587,7 @@ export async function world(
   ) => {
     // A new run hands its conversations a PlacedTasks of its own, later; until then none is read.
     runTasks = undefined;
+    runJobs = undefined;
     const started = startHelper({
       dataDir,
       say: () => {},
@@ -606,7 +619,11 @@ export async function world(
       cleanUp: () => cleanUp({ dataDir, background: null }),
       conversations: async ({ dataDir: dir, tasks, ask, tell, homeChanges, homeVersion }) => {
         runTasks = tasks;
-        const copies = new WorkingCopies(dir, { pool: false });
+        const copies = new WorkingCopies(dir, {
+          pool: false,
+          ...(options.computerGitCreated ? { gitCreated: options.computerGitCreated } : {}),
+          ...(options.freeBytes ? { freeBytes: options.freeBytes } : {}),
+        });
         if (options.refuseClone) {
           // GitHub refuses the clone for want of this computer's own sign-in,
           // as its git would say it (`forgeAuthRequired`).
@@ -639,6 +656,7 @@ export async function world(
               belowUi: false,
             })
           : undefined;
+        runJobs = jobs;
         // Its task channel, as `startConversations` opens it; no page opens here.
         const entry = options.taskChannel;
         const channel = entry
@@ -879,6 +897,8 @@ export async function world(
     },
     /** The open tasks the computer's resource sample reads, once its conversations started. */
     openTasks: () => runTasks?.open(),
+    /** The background jobs its shells still run, whoever owns them; `jobs` only. */
+    runningJobs: () => runJobs?.runningCount(),
     /** What the computer holds: a folder per task, and a working copy per task. */
     holds: () => ({
       tasks: listed(join(dataDir, "tasks")),

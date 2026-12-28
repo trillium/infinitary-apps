@@ -1,8 +1,11 @@
 # Keep a model to Simple work only
 
 - Status: kept (compared with upstream main 736d425cd and release v0.8.18 3941e74d6)
-- Commits: `195dfaf73`
+- Commits: `195dfaf73` `fbca36532`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/shared/crewSimpleOnlyActions.ts` `src/shared/contract-changes/simple-work-only.md`
 
 ## What

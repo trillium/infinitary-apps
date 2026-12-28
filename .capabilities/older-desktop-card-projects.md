@@ -1,8 +1,11 @@
 # An older desktop window keeps its cards when first mate cards name projects
 
 - Status: kept (compared with upstream main bfa628bf0 and release v0.8.17 df7f49162)
-- Commits: `54845484c`
+- Commits: `54845484c` `e9e74a1ed`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

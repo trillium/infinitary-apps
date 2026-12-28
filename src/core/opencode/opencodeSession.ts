@@ -633,7 +633,7 @@ export class OpenCodeSession implements ModelSession {
     this.finish(turn, {
       usage,
       // i18n-exempt: the protocol's own stop reason
-      error: m.accountsOpenCodeTurnEnded({ reason: String(stop ?? "unknown") }),
+      error: m.accountsOpenCodeTurnEnded({ reason: `${stop ?? "unknown"}` }),
       length: true,
     });
   }

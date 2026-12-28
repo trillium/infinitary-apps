@@ -288,7 +288,11 @@ struct PhoneCards<Content: View>: View {
                 shown: shown, visible: visible,
                 replyLeaves: replyLeaves,
                 row: row,
-                onTask: { messageContext.openTask = $0 }, onDraft: { messageContext.draft = $0 },
+                onTask: { messageContext.openTask = $0 },
+                onCrewmate: { id, key in
+                    messageContext.voiceTab = .init(task: id, tab: "crewmate"); messageContext.openTask = key
+                },
+                onDraft: { messageContext.draft = $0 },
                 side: Binding(get: { sides[card.id] ?? PhoneCardSide() }, set: { sides[card.id] = $0 }),
                 deckBridge: deckBridge, voice: shown ? voiceHooks : nil)
         }
@@ -831,6 +835,7 @@ struct PhoneCardSide: Equatable {
 }
 
 struct PhoneCardPane: View {
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     let card: PhoneCard
     let session: ReadOnlySession
     /// INF-3460: the row's kept bodies; none for a past card, which stands alone.
@@ -851,6 +856,8 @@ struct PhoneCardPane: View {
     let replyLeaves: Bool
     let row: PhoneCardRow
     let onTask: (String) -> Void
+    /// Opens the task record's Crewmate tab, by the task's id and key.
+    let onCrewmate: (String, String) -> Void
     let onDraft: (String) -> Void
     @State var surfaceHeight: CGFloat = 0
     var secretValues: [String: String] {
@@ -873,8 +880,6 @@ struct PhoneCardPane: View {
     @State var footHeight: CGFloat = 0
     @State var footMeasured: CGFloat = 0
     @State var host: CardWebHost
-    /// Settings' Read cards aloud switch: the speaker button, ⌥⌘S and the speaker beside a message show only while it is on.
-    @AppStorage(CardReader.enabledKey) var readCardsAloud = true
     /// INF-1524: a settle card's fact strip, drawn read-only beside its choices once the body has split it off.
     @State var factsHost: CardWebHost?
     @State var problem: String?
@@ -912,6 +917,7 @@ struct PhoneCardPane: View {
     @State var retry = 0
     /// INF-1524: the choice pressed and still on its way, which shows its pending mark.
     @State var pending: String?
+    @State var discardOffer: PhoneSwipeCardVersion?
     @State var photoSelection: [NSItemProvider] = []
     @State var libraryOpen = false
     @State var look = PhonePhotoLook()
@@ -956,6 +962,9 @@ struct PhoneCardPane: View {
     @State var scrollFrame: CGFloat = 0
     /// A scroll that began on the card while the keyboard was up is still moving: dragged, settling, or following the caret.
     @State var bouncesUntilRest = false
+    #if targetEnvironment(simulator)
+    @State var journeyMotion = PhoneCardMotion()
+    #endif
     /// FORK-734: whether the person's finger moves the face's or the thread's scroller, for the bars' reading.
     @State var scrollTouch = PhoneScrollTouch()
     /// Whether this pane is the shown card at rest, as its body's drawing reads it (`markSeen`).
@@ -965,12 +974,13 @@ struct PhoneCardPane: View {
 
     init(card: PhoneCard, session: ReadOnlySession, bodies: PhoneCardBodies?, fill: PhoneJSON, reply: Binding<String>, notes: Binding<[PhoneJSON]>,
          photos: Binding<[PhonePhoto]>, onSeen: @escaping () -> Void, onRead: @escaping () -> Void, onHide: @escaping () -> Void, onSent: @escaping () -> Void, shown: Bool, visible: Bool, replyLeaves: Bool,
-         row: PhoneCardRow, onTask: @escaping (String) -> Void, onDraft: @escaping (String) -> Void,
+         row: PhoneCardRow, onTask: @escaping (String) -> Void, onCrewmate: @escaping (String, String) -> Void,
+         onDraft: @escaping (String) -> Void,
          side: Binding<PhoneCardSide>, deckBridge: PhoneDeckBridge? = nil, voice: PhoneVoiceHooks? = nil) {
         self.card = card; self.session = session; _reply = reply; _notes = notes; _photos = photos
         self.onSeen = onSeen; self.onRead = onRead; self.onHide = onHide; self.onSent = onSent
         self.shown = shown; self.visible = visible; self.replyLeaves = replyLeaves
-        self.row = row; self.onTask = onTask; self.onDraft = onDraft
+        self.row = row; self.onTask = onTask; self.onCrewmate = onCrewmate; self.onDraft = onDraft
         self.bodies = bodies
         self.deckBridge = deckBridge
         self.voice = voice
@@ -1122,12 +1132,14 @@ struct PhoneCardPane: View {
     }
 
     var body: some View {
-        // Each modifier below keeps its own copy of the view it wraps on the main thread's stack, 1008K on an iPhone and
-        // eight times that in a simulator. A side held in line fills it before the first card draws; boxed, a copy is a
-        // pointer. Each side's wrapped type never changes, so it keeps its identity and state.
         ZStack(alignment: .top) {
-            AnyView(front).modifier(PhoneCardTurn(angle: turnAngle, back: false))
-            if backMounted && hasBack { AnyView(back).modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
+            PhoneCardFace(pane: self).modifier(PhoneCardTurn(angle: turnAngle, back: false))
+            if backMounted && hasBack { PhoneCardBack(pane: self).modifier(PhoneCardTurn(angle: turnAngle, back: true)) }
+        }
+        // A container identifier can replace the face’s card-frame or card-scroll. Keep the journey marker
+        // beside the face, outside its measurements and out of VoiceOver’s focus order.
+        .overlay {
+            if shown && !voiceOver { journeySignals }
         }
         // INF-3106 direction B: a pull down that starts anywhere on the card, its head included, puts the keyboard away.
         .simultaneousGesture(DragGesture(minimumDistance: 16).onEnded { value in
@@ -1168,9 +1180,10 @@ struct PhoneCardPane: View {
         }
         // INF-3460: a body the row kept loaded beside the shown card has drawn already, so a card opened from the count's
         // menu shows drawn and its first drawing never comes to mark it read.
-        .onAppear { connectHost(); readThread(); if let facts = host.facts { showFacts(facts) }; markSeen() }
+        .onAppear { connectHost(); if let facts = host.facts { showFacts(facts) }; markSeen() }
         .onChange(of: host.facts) { _, facts in if let facts { showFacts(facts) } }
-        .onChange(of: session.contact) { _, contact in if contact == "in-reach" { readThread(); markSeen() } }
+        .task(id: card.id) { await session.follow { await readThread() } }
+        .onChange(of: session.contact) { _, contact in if contact == "in-reach" { markSeen() } }
         .onChange(of: phase) { _, phase in if phase == .active { markSeen() } }
         .onChange(of: visible) { _, visible in connectHost(); if visible { markSeen() } }
         // The card's sound stops when the card leaves the front: another card shows, it is answered, or it goes.
@@ -1196,13 +1209,10 @@ struct PhoneCardPane: View {
             if shared, let input = await session.cardLinkInputJSON(card.id) { host.showVotes(input) }
         }
         .onDisappear { CardSound.shared.stop(card: card.id) }
-        .modifier(PhoneCardReadingFollows(card: card, shown: shown, host: host, start: startWaitingReading))
-        .background {
-            PhoneTurnKey(turn: shown && (showsBack || !messages.isEmpty) ? { turnOver(back: !showsBack) } : nil)
-                .frame(width: 0, height: 0)
-        }
         // A same-offer answer keeps the drawn body and local drafts, but reports its new released identity.
         .onChange(of: card.currentUpdateID) { _, _ in connectHost(); markSeen() }
+        .onChange(of: shown ? PhoneSwipeCardVersion(card) : nil) { _, _ in discardOffer = nil }
+        .onChange(of: showsBack) { _, _ in discardOffer = nil }
         // INF-1919: a reply that lands while the face shows lights the latest line and never turns the card.
         .onChange(of: card.isPast || session.threads[card.id] != nil, initial: true) { _, read in
             if read && readCount == nil { readCount = messages.count }
@@ -1313,6 +1323,9 @@ struct PhoneCardPane: View {
 
     /// A card's scroller closes the keyboard as a person starts to scroll it, never as the scroller follows the caret.
     func scrolled(_ phase: ScrollPhase) {
+        #if targetEnvironment(simulator)
+        if PhoneCardMotion.enabled { journeyMotion.scrolling = phase != .idle }
+        #endif
         // INF-7482: the pane re-runs its whole body when this changes, 3 to 8 ms at every scroll start and stop, so it
         // is written only when the bounce it holds changes.
         let bounces = Self.bouncesUntilRest(after: phase, keyboardUp: messageContext.keyboardUp, bouncing: bouncesUntilRest)
@@ -1385,15 +1398,15 @@ struct PhoneCardPane: View {
         // rest of the head and the body scroll under it in this one native scroller, the choices at the frame's foot when
         // they fit (shapeFrame). The body's web view never scrolls on its own.
         return VStack(alignment: .leading, spacing: 0) {
-            if barStays { measuredBar }
+            if barStays { PhoneCardBar(pane: self) }
             ScrollViewReader { scroller in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
-                        if !barStays { measuredBar }
-                        headRest
-                        content.padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
+                        if !barStays { PhoneCardBar(pane: self) }
+                        PhoneCardHeadRest(pane: self)
+                        PhoneCardContent(pane: self).padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                        if hasFoot && !pinsFrame { measuredFoot }
+                        if hasFoot && !pinsFrame { PhoneCardFoot(pane: self) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
                         // INF-3468: the reply, or a text box at the body's foot, sits a little less than the margin above
                         // the end of the card's content, so while a card's box types in a card that runs past its scroller,
@@ -1445,7 +1458,7 @@ struct PhoneCardPane: View {
                     if !pinsFrame { scroller.scrollTo(restsWithChoices ? Self.contentEnd : Self.replyRest, anchor: .bottom) }
                 }
             }
-            if hasFoot && pinsFrame { measuredFoot }
+            if hasFoot && pinsFrame { PhoneCardFoot(pane: self) }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .clipShape(shape)
@@ -1490,13 +1503,13 @@ struct PhoneCardPane: View {
                     }
                     .foregroundStyle(PhoneTheme.secondary)
                     .accessibilityValue(updatedBehind ? PhoneCardWords.threadCardUpdated : "")
+                    .keyboardShortcut(shown && showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
                     .accessibilityIdentifier("thread-return")
                     Spacer(minLength: PhoneTheme.space2)
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
                     reportButton(.back)
                     // The captain's ask: a card showing its thread still offers its minus, and its size control too.
-                    readAloudButton(.back)
                     PhoneCardSizeButton()
                     putAsideButton(.back)
                 }
@@ -1509,15 +1522,12 @@ struct PhoneCardPane: View {
             .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
             .fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backHeadHeight = $0 }
-            PhoneThreadScroller(messages: messages, working: working, card: card.id, bounce: bounce,
+            PhoneThreadScroller(messages: messages, working: working, bounce: bounce,
                                 onHeight: { threadHeight = $0 }, onPhase: scrolled, scrollTouch: shown ? scrollTouch : nil,
                                 onNote: card.isPast ? nil : { note in await revealNote(note) })
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
-            if CardReader.shared.isReading(card.id), showsBack {
-                CardReadingStrip(reader: CardReader.shared).padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
-            }
-            backFoot.fixedSize(horizontal: false, vertical: true)
+            PhoneCardBackFoot(pane: self).fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1533,9 +1543,9 @@ struct PhoneCardPane: View {
     var backFoot: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             if let problem { Text(problem).foregroundStyle(PhoneTheme.warning) }
-            if takesReply { replyField(.back) }
+            if takesReply { PhoneCardReplyField(pane: self, side: .back) }
             PhoneCarryLine(carry: carry)
-            choiceRow
+            PhoneCardChoices(pane: self, back: true)
         }
         .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1568,6 +1578,7 @@ struct PhoneCardPane: View {
             .frame(minHeight: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .keyboardShortcut(shown && !showsBack ? KeyboardShortcut("\\", modifiers: .command) : nil)
         .accessibilityLabel(PhoneCardWords.threadCount(messages.count))
         .accessibilityValue(state)
         .accessibilityIdentifier("thread-cue")
@@ -1601,7 +1612,6 @@ struct PhoneCardPane: View {
             Spacer(minLength: 0)
             PhoneCardShareControls(card: card, session: session)
             reportButton(.face)
-            readAloudButton(.face)
             PhoneCardSizeButton()
             putAsideButton(.face)
         }
@@ -1748,9 +1758,6 @@ struct PhoneCardPane: View {
             if card.value["attachment"] != .null {
                 PhoneBrowserStrip(attachment: card.value["attachment"], session: session) { host.notice = PhoneMessages.phoneCardsDoThisOn(computer: session.mac.name) }
             }
-            if !card.isPast, CardReader.shared.isReading(card.id), !showsBack {
-                CardReadingStrip(reader: CardReader.shared)
-            }
             if !card.isPast, CardSound.shared.clip?.cardID == card.id {
                 CardSoundStrip(sound: CardSound.shared)
             }
@@ -1769,7 +1776,7 @@ struct PhoneCardPane: View {
                         } catch {}
                     }
                 }.buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("answer-done")
-                    .disabled(host.changing || !session.canChange || !footReady)
+                    .disabled(host.changing || !session.canChange || !host.cardReady)
             }
         }
     }

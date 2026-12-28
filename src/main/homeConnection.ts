@@ -10,7 +10,14 @@ export function openHomeConnection(
   nameNow: () => string | undefined,
   options: Pick<
     ConnectionOptions,
-    "localDoorRun" | "protocolVersion" | "viewFloor" | "changes" | "speaks" | "appVersion" | "trail"
+    | "localDoorOpened"
+    | "localDoorRun"
+    | "protocolVersion"
+    | "viewFloor"
+    | "changes"
+    | "speaks"
+    | "appVersion"
+    | "trail"
   >,
 ) {
   // The captain's own command enters at the local door, as the

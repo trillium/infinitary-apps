@@ -1,8 +1,11 @@
 # Set up a Mac over ssh with one script
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `0fd7fee49` `e75b38c99` `c1146f3cd` `6c00d0529` `f503b3227` `bdab607ee`
+- Commits: `0fd7fee49` `e75b38c99` `c1146f3cd` `6c00d0529` `f503b3227` `bdab607ee` `178387eea`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 
 ## What
 

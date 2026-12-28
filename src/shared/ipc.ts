@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { callAskSchema, sharedCallSchema } from "./callShare";
 import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
@@ -256,9 +257,11 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * and a reset asked by a computer that controls this one, which each only
  * follow the system's own confirmation (docs/reset.md), setting up an
  * approving device confirmed on such a computer (docs/secrets.md), the
- * command's web view, whose links hold its token (docs/web-view.md), and a
- * command such a computer's own door ran, which only its door's record
- * writes (docs/tool-activity.md). The desktop adapter
+ * command's web view, whose links hold its token (docs/web-view.md), a Copy
+ * value the window beside a command writes (`window-secret-copy.md`), an
+ * SSH run’s grant and receipt (docs/required-actions.md), and a command such
+ * a computer's own door ran, which only its door's record writes
+ * (docs/tool-activity.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
  * `infinitary-axi` reaches none (`commandReaches`).
  */
@@ -267,11 +270,13 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:app:reset-prepare",
   "inf:secrets:paired-copy",
   "inf:home-reset:start",
+  "inf:admin-step:home",
   "inf:secrets:enroll-confirm",
   "inf:run-web-view:state",
   "inf:run-web-view:set",
   "inf:run-web-view:reach",
   "inf:run-web-view:keyless",
+  "inf:own-window:secret-copy",
   "inf:tool-activity:ran",
 ]);
 
@@ -488,13 +493,18 @@ export const pushContract = {
   "inf:keyboard:next": { payload: nextKeysSchema, surface: "host" },
   // The card overlay's switch and key changed (docs/card-overlay.md).
   "inf:overlay:settings": { payload: cardOverlaySchema, surface: "host" },
+  // The call another page of this program holds now, or null once none does (docs/live-voice.md).
+  "inf:call:shared": { payload: sharedCallSchema.nullable(), surface: "host" },
+  // To the page holding the call: what another page, or the mute key, asks of it.
+  "inf:call:asked": { payload: callAskSchema, surface: "host" },
   // The overlay's panel is going: its page settles its unsent words, then asks to hide.
   "inf:overlay:leave": { payload: z.object({}), surface: "host" },
   // The overlay is opening: the window lends its unsent message by answering `inf:composer:lent`.
   "inf:composer:lend-ask": { payload: lendAskSchema, surface: "host" },
   // The overlay went: the message it was lent comes back, taken only while the window's box is as it lent it.
   "inf:composer:hand-back": { payload: lentDraftSchema, surface: "host" },
-  // The overlay went with words no window lent for: a window with an empty box takes them (`inf:composer:take-kept`).
+  // Words are kept - the overlay went with words no window lent for, or a window typed in as they came
+  // gave them back: a window with an empty box takes them (`inf:composer:take-kept`).
   "inf:composer:kept": { payload: z.object({}), surface: "host" },
   // The window filled the screen or stopped filling it.
   "inf:window:state": { payload: windowStateSchema, surface: "host" },

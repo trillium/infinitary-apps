@@ -1,7 +1,18 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 33 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 33 tools a service does what the captain does in the window:
+decides cards,
+talks to the first mate,
+steers the crew,
+runs tasks,
+relays chats that have no threads,
+reads and moves the cards each screen shows,
+takes a picture of a screen and zooms a computer's window (`docs/screens.md`),
+runs the window's own commands on any screen by id,
+and,
+as an admin,
+says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -182,9 +193,26 @@ A validation approval is the button of a task's requested validation permission,
 ## Starting a task
 
 `new_task` files one task and starts a crewmate on it, with no turn of the first mate (`newTaskTool.ts`).
-It calls `TaskIntake.commission`, the door the first mate's own `spawn_crewmate` uses, so the project's delivery, merging and rigor, the routing, the accounts' Use when rules and the waits for allowance or room all apply unchanged.
-It takes a title, a goal, the captain's own words, a project by name, constraints, `read_only` and a priority; a project the home does not know is refused with the names it does know, and nothing starts.
-`computer` puts it on one computer by name, or `this-mac` on the first mate's own, as spawn's `runs_on_ask` does; left out or `project`, the project's own Runs on decides, and a computer the crew does not know or that takes no new work is refused before a task is recorded.
+It calls `TaskIntake.commission`,
+the door the first mate's own `spawn_crewmate` uses,
+so the project's delivery,
+merging and rigor,
+the routing,
+the accounts' Use when rules and the waits for allowance or room all apply unchanged.
+It takes a title,
+a goal,
+the captain's own words,
+a project by name,
+constraints,
+`read_only` and a priority;
+a project the home does not know is refused with the names it does know,
+and nothing starts.
+`computer` puts it on one computer by name,
+or `this-mac` on the first mate's own,
+as spawn's `runs_on_ask` does;
+left out or `project`,
+the project's own Runs on decides,
+and a computer the crew does not know or that takes no new work is refused before a task is recorded.
 The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
 It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
 It is under the run ability with `task_button`, so a program limited to one project is never served it.

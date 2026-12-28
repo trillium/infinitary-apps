@@ -1,8 +1,11 @@
 # The fork's own words are English only
 
 - Status: kept (compared with upstream main c61f81d4b)
-- Commits: `b29433266`
+- Commits: `b29433266` `36ac3b02b`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `scripts/english-only.ts` `scripts/refresh-english-only.ts` `.capabilities/english-only/messages.txt` `.capabilities/english-only/docs-site.txt`
 
 ## What

@@ -1,8 +1,11 @@
 # The fork's own pull request checks may run on its own Linux runner
 
 - Status: kept (upstream main a5f3b9c006 has no intake kind)
-- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c`
+- Commits: `a3d3a34a4` `9f1cad88c` `2bb64a62c` `301b5eaf0`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `.github/workflows/contributor-agreement.yml` `.github/workflows/careful-review-check.yml` `.github/workflows/check-file-flag.yml` `.github/workflows/fork-ledger.yml` `tests/fork-intake-runners.test.ts` `tests/check-file-flag.test.ts` `docs/testing.md` `docs/public-ci.md` `release-notes/changes/intake-checks-on-the-fork-runner.json` `release-notes/changes/own-agreement-runs-skip-comment-wait.json`
 
 ## What

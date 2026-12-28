@@ -369,6 +369,13 @@ export const appearanceSchema = z.strictObject({
    */
   taskKeyNames: z.boolean().optional(),
   /**
+   * Whether this window draws emails, network addresses and keys in the open
+   * (docs/private-details.md); missing means they are hidden until pressed, as
+   * on a fresh install. The core keeps it in a row of its own, written only
+   * while on, so an older build never meets it.
+   */
+  privateDetailsShown: z.boolean().optional(),
+  /**
    * How this window draws a card's tradeoff tables, as bars or as the plane
    * and radar (docs/card-authoring.md, "The tradeoff chart"). Missing means
    * bars, on a fresh install and an older one. The core keeps it in a row of

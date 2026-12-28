@@ -1,8 +1,11 @@
 # A connected program zooms Infinitary's window on a computer it names
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `8d9d5f073`
+- Commits: `8d9d5f073` `9a9eb034a`
 - Upstream change: none
+- Lifetime: permanent
+- Remove when: upstream ships the same behavior
+- Forwarded: no
 - Present in the tree: `src/core/connector/zoomTool.ts` `src/renderer/src/settings/ConnectorZoomRow.tsx` `src/renderer/src/settings/ConnectorSwitchRow.tsx` `src/shared/connectorZoom.ts` `docs/screens.md`
 
 ## What

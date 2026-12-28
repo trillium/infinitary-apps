@@ -396,6 +396,30 @@ extension PhoneJourney {
             }
             _ = try await home("empty-cards")
         }
+        try await verifyCardReplyLineEnder()
+    }
+
+    /// FORK-1505, line enders in a card's reply field: a reply left ending in `bravely` loses the word after a second and
+    /// goes under the card as the Send button sends it, and the box is emptied. Data: the first mate's card and the
+    /// default words. Stand-in: the card's revision stays the same while it waits, so a revision changing mid-wait is
+    /// held only by the Kit tests. Resources: this part's simulator.
+    private func verifyCardReplyLineEnder() async throws {
+        let card = try await home("conversation-mate-card")
+        XCTAssertTrue(cardHeading(try XCTUnwrap(card["title"] as? String)).waitForPresence(timeout: 10), app.debugDescription)
+        let reply = app.textFields["card-reply"]
+        let kept = "Hold it until Friday"
+        let beforeWrites = (try await home("talk-state", method: "GET"))["writes"] as? [Any]
+        reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(kept + " bravely")
+        var sent: String?
+        for _ in 0..<20 where sent != kept {
+            try await Task.sleep(for: .milliseconds(500))
+            let state = try await home("talk-state", method: "GET")
+            sent = (state["lastTurn"] as? [String: Any])?["you"] as? String
+        }
+        XCTAssertEqual(sent, kept, "A reply ending in bravely goes without the word: \(app.debugDescription)")
+        let after = (try await home("talk-state", method: "GET"))["writes"] as? [Any]
+        XCTAssertEqual(after?.count, (beforeWrites?.count ?? 0) + 1, "The line ender sends the reply once")
+        _ = try await home("empty-cards")
     }
 
     /// INF-8555's plan, from a reporter who read the phone's card mark at the line's start as the first mate's logo

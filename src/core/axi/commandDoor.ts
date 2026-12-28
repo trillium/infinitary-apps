@@ -11,6 +11,7 @@ import { cutText } from "@shared/textCut";
 import { zodRefusal } from "@shared/zodRefusal";
 import { z } from "zod";
 import { asTheCommand } from "../askedFromTheCommand";
+import { isJsonCommand } from "../connection/commandAdmission";
 import { EventJournal, type JournalEntry, type JournalLimits } from "../connection/journal";
 import type { Connector } from "../connector/connector";
 import type { CoreDispatch } from "../dispatcher";

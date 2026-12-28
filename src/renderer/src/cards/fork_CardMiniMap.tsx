@@ -21,7 +21,7 @@ import "./fork_cardMiniMap.css";
 
 export const MAP_WIDTH = 112;
 /** From the map to the body's end edge, and from the body's words to the map. */
-const MAP_EDGE = 12;
+export const MAP_EDGE = 12;
 const MAP_GAP = 16;
 /** The room the map takes past the body's usual 20 px of padding at its end. */
 export const MAP_ROOM = MAP_GAP + MAP_WIDTH + MAP_EDGE - 20;

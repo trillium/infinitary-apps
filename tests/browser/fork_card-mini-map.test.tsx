@@ -3,7 +3,7 @@ import type { CrewLine } from "@shared/crewTranscript";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_CardMiniMap";
+import { MAP_EDGE, MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import {
@@ -427,8 +427,9 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
     .toBeGreaterThan(1000);
   await expect.poll(() => inkedOver(undrawn() as HTMLElement, body())).toBe(1);
 
-  // Section: a task's Crewmate tab, its transcript scrolling in the card, takes the map at its end
-  // and inks every row of the drawing where the space for the older lines it does not draw sits.
+  // Section: a task's Crewmate tab, its transcript scrolling in the card, takes the map at its end,
+  // standing past the transcript's words from its top, and inks every row of the drawing where the
+  // space for the older lines it does not draw sits.
   bridge.answer("inf:tasks:crewmate", () => ({
     taskId: TASK,
     earlier: 0,
@@ -442,9 +443,11 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect.poll(() => map() !== null).toBe(true);
   const transcript = log() as HTMLElement;
   expect(getComputedStyle(transcript).paddingInlineEnd).toBe(`${20 + MAP_ROOM}px`);
-  expect(box(map() as HTMLElement).right).toBeLessThanOrEqual(
-    box(transcript).left + transcript.clientLeft + transcript.clientWidth,
-  );
+  const contentRight = box(transcript).left + transcript.clientLeft + transcript.clientWidth;
+  const onTranscript = box(map() as HTMLElement);
+  expect(onTranscript.left).toBeCloseTo(contentRight - MAP_EDGE - MAP_WIDTH, 0);
+  expect(onTranscript.top).toBeCloseTo(box(transcript).top + transcript.clientTop, 0);
+  expect(onTranscript.right).toBeLessThanOrEqual(contentRight);
   const olderLines = () =>
     transcript.querySelector<HTMLElement>(
       "[data-crew-rows] > :first-child:not(:has([data-crew-id]))",

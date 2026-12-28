@@ -335,7 +335,7 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     for (const [id, job] of Object.entries(ci.jobs)) {
       // Neither hold-for-journeys nor cancel-journeys runs a gate step: both
       // are covered in "the journeys the change requests" below.
-      if (id === "hold-for-journeys" || id === "cancel-journeys") continue;
+      if (id === "hold-for-journeys" || id === "cancel-journeys" || id === "cancel-run") continue;
       // INF-5493, INF-8593: the parts past the ones that start at once alone
       // wait, for the code checks' count of them, which says whether they
       // start: the wide machines below.
@@ -1628,6 +1628,22 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(cancels("success", "3")).toBe(false);
     expect(cancels("failure", "")).toBe(false);
     expect(cancels("failure", "3", true)).toBe(false);
+    // Cancelling the run (the ask: "a failed run stops instead of running 44 more minutes"):
+    // any failed test job a change reaches cancels it; the journeys call is not in needs,
+    // since a job that needs it could only run after it ends.
+    const stop = ci.jobs["cancel-run"];
+    expect(stop?.needs).not.toContain("journeys");
+    expect(stop?.permissions).toEqual({ actions: "write" });
+    const stops = (results: Record<string, string>, cancelled = false) =>
+      workflowValue(
+        stop?.if ?? "",
+        { needs: Object.fromEntries(Object.entries(results).map(([k, result]) => [k, { result }])) },
+        { success: false, failure: false, always: true, cancelled },
+      );
+    expect(stops({ "browser-tests": "failure", "reached-tests": "success" })).toBe(true);
+    expect(stops({ "unit-tests": "failure", "reached-tests": "skipped" })).toBe(true);
+    expect(stops({ "browser-tests": "success", "reached-tests": "skipped" })).toBe(false);
+    expect(stops({ "browser-tests": "failure" }, true)).toBe(false);
     // The covering run's status is read on the push the call runs under.
     const covers = chooserSteps().find((step) => step.id === "covers");
     // INF-11579: the chooser reads the list from the base journeys-list

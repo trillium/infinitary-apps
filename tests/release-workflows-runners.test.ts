@@ -787,6 +787,7 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
       "phone.yml:replace-older-request",
       "journeys.yml:mark-the-change-proved",
       "ci.yml:cancel-journeys",
+      "ci.yml:cancel-run",
       "ci.yml:hold-for-journeys",
     ],
     // The batch's watch polls its run for about 40 minutes, so the project's

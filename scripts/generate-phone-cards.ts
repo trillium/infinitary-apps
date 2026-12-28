@@ -44,10 +44,14 @@ async function bundle(entry: string, name: string, file: string, target = "safar
     .map((id) => relative(REPO_ROOT, id.replace(/\?.*$/, ""))).filter((path) => !path.startsWith("..") && !path.includes("node_modules/")).sort();
 }
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js");
+// Reading a card aloud: the script the phone injects in a content world of its own into the body's frame.
+await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
 // INF-3830 piece 2: the parent page of each of the captain's panels, built from the desktop's frame controller.
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
+// Reading a card aloud on Android: the script the card body starts in its frame, which answers the trusted page by message.
+await bundle("../../../src/shared/readAloudFrame.ts", "PhoneCardRead", "CardRead.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 keep(HOST_MODULES, `${JSON.stringify(modules, null, 2)}\n`, REPO_ROOT);
 const runner = await openModuleRunner();
 try {

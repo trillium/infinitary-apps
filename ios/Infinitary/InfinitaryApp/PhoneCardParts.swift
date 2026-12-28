@@ -277,6 +277,8 @@ struct PhoneBrowserRow: View {
 struct PhoneCardThread: View {
     let messages: [PhoneJSON]
     let working: Bool
+    /// The card the thread belongs to: a message read aloud reads under it, so it stops and shows its strip with the card.
+    let card: String
     /// INF-3296's phone piece: a sent note's press lights it in the card's body.
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
 
@@ -288,7 +290,7 @@ struct PhoneCardThread: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space3) {
             ForEach(Array(messages.enumerated()), id: \.offset) { index, message in
-                PhoneThreadMessage(message: message, onNote: onNote).id(index)
+                PhoneThreadMessage(message: message, card: card, onNote: onNote).id(index)
             }
             if working {
                 HStack(spacing: PhoneTheme.space2) {
@@ -308,6 +310,7 @@ struct PhoneCardThread: View {
 struct PhoneThreadScroller: View {
     let messages: [PhoneJSON]
     let working: Bool
+    let card: String
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void
@@ -335,7 +338,7 @@ struct PhoneThreadScroller: View {
     var body: some View {
         ScrollViewReader { scroller in
             ScrollView {
-                PhoneCardThread(messages: messages, working: working, onNote: onNote)
+                PhoneCardThread(messages: messages, working: working, card: card, onNote: onNote)
                     .padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space3)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .id(Self.content)
@@ -463,8 +466,10 @@ private struct ThreadFoot: Equatable {
 
 private struct PhoneThreadMessage: View {
     let message: PhoneJSON
+    let card: String
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
     @State private var settingsOpen = false
+    @Environment(\.phoneSentSession) private var session
 
     private var who: String { message["who"].text ?? "host" }
     private var color: Color { PhoneCardThread.color(who) }
@@ -483,12 +488,16 @@ private struct PhoneThreadMessage: View {
                 } else {
                     Text(time).font(PhoneFont.micro).foregroundStyle(PhoneTheme.muted)
                 }
+                Spacer(minLength: 0)
+                // A button, not a long-press menu: the words below keep their own long-press for selecting text.
+                ReadAloudButton(lines: CardReadingPlan.lines(thread: [.init(who: PhoneCardWords.threadWho[who] ?? who, words: PhoneSentLine.words(message))]),
+                                card: card)
             }
             let sent = who == "captain" ? PhoneSentPictures(message["sent"]) : nil
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
             let words = PhoneSentLine.words(message)
             if !words.isEmpty || (message["notes"].list.isEmpty && sent == nil && files.isEmpty) {
-                Text(Self.linkedWords(words)).textSelection(.enabled)
+                PhoneLinkedLine(text: words, session: session).textSelection(.enabled)
                     .foregroundStyle(who == "host" ? PhoneTheme.secondary : PhoneTheme.text)
             }
             if !message["notes"].list.isEmpty { PhoneThreadNotes(notes: message["notes"].list, onReveal: onNote) }
@@ -515,23 +524,6 @@ private struct PhoneThreadMessage: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
-    }
-
-    /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac
-    /// splits them (`PhoneLinkedWords`); a tap opens it in the phone's default browser, as a body's link does.
-    static func linkedWords(_ text: String) -> AttributedString {
-        PhoneLinkedWords.parts(text).reduce(into: AttributedString()) { words, part in
-            switch part {
-            case .text(let value):
-                words += AttributedString(value)
-            case .address(let value):
-                var link = AttributedString(value)
-                link.link = URL(string: value)
-                link.foregroundColor = PhoneTheme.accent
-                link.underlineStyle = .single
-                words += link
-            }
-        }
     }
 
     /// The Mac's settingsRows: a question reads as what was picked and the words written in; a staged snapshot opens

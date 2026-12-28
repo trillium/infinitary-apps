@@ -178,9 +178,34 @@ It updates while Infinitary is open on your phone; while Infinitary is closed, i
 Card and task names show while your phone is unlocked.
 When you leave or forget the computer shown, the widget clears and asks you to open Infinitary.
 
+## Read a card aloud
+
+**Read cards aloud** is on by default, so you can hear a card instead of reading it. Turn it off in the phone's Settings if you would rather not.
+While it is off, none of this appears.
+
+- A speaker button on each card, or `⌥⌘S` with a keyboard, reads the card in your phone's own voice: its title, then its body as drawn, then its choices, naming the default.
+- A strip under the card shows the line, Pause or Play, Stop, the previous and next line and the speed. While it reads, tap a paragraph in the body to jump there.
+- Tap the speaker button beside a first mate reply or a message in a card's thread to hear just that one. Stop ends it.
+- Say "Read my Infinitary card" to Siri to read the first waiting card. Your phone asks you to unlock it first.
+
+For more voices, add them in iOS under Settings > Accessibility > Spoken Content > Voices.
+
+Reading stops when you press Stop, reach the end, answer or close the card, open another card, play a sound clip, or the card is revised.
+A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
+Reading never marks a card as seen.
+
+## Pin a task from its record
+
+Open a task in **Tasks** and tap the pin at the top right of its record. The task moves under **Pinned**, at the top of **Tasks**, on your phone and on your computer.
+Tap the filled pin to unpin it.
+
+You can also touch and hold a task in **Tasks** and choose **Pin** or **Unpin**.
+
+To hide the pin on records, turn off **Show a pin on each task** under **Appearance** in the phone's Settings.
+
 ## Shortcuts and Siri
 
-Infinitary adds three actions to the Shortcuts app, which you can also run from Siri or Spotlight.
+Infinitary adds four actions to the Shortcuts app, which you can also run from Siri or Spotlight.
 
 - **Message your first mate** sends one message to the first mate on the computer your phone shows, without opening Infinitary.
   It says it sent only once your computer has the message; if your computer stays out of reach for 15 seconds, it says nothing was sent and does not try again.
@@ -188,6 +213,7 @@ Infinitary adds three actions to the Shortcuts app, which you can also run from 
   If your computer is out of reach, it answers with what Infinitary last saw and when.
   In a shortcut, it hands the counts and the waiting cards to the next action.
 - **Open a waiting card** opens Infinitary on the first waiting card, or on one you pick.
+- **Read my card** opens the first waiting card and reads it aloud, unless **Read cards aloud** is turned off in the phone's Settings.
 
 When your phone is locked, each action asks for Face ID or your passcode first.
 No action answers a card or changes your work.
@@ -195,7 +221,7 @@ No action answers a card or changes your work.
 ## Settings on the phone
 
 The phone's Settings has two sides, chosen at its top.
-**First mate** holds your computer's settings: its row, then **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
+**First mate** holds your computer's settings: its row, then **Keyboard**, **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
 Your computer's page also says what this phone can do there, shows Infinitary on that computer and holds **Tailscale in this app**.
 **This phone** (**This iPad** on an iPad) holds the device's own: **Notifications**, **Appearance**, **Secrets approvals** and **About**, with the app's version and our privacy policy.
 Once your phone has joined a computer, the phone's own words name that computer, as in "Studio Mac mini is out of reach", instead of saying "your computer".

@@ -28,6 +28,7 @@ Each feature the captain approved for the iPhone beyond the desktop has an Andro
 | Shortcuts: Message your first mate, Check what's waiting and Open a waiting card (`docs/ios.md`, "Shortcuts") | The same three actions as app shortcuts, with the same send limits and the same answers when the computer is out of reach. |
 | The sample (`docs/ios.md`, "The sample") | The same sample cards and tasks on the first screen, before the phone joins a computer. |
 | Swipe to decide (`docs/ios.md`, "Cards on the phone") | The same switch under Settings, Appearance, deck, throws, menu and 4-second hold, under the same safety rules ("Swipe to decide"). |
+| Reading a card aloud (`docs/ios.md`, "Reading a card aloud") | The same Read cards aloud switch, speaker buttons, strip, keys and stops in Android's own speech voices, with Read my card as a fourth app shortcut where the iPhone has its Siri phrase ("Reading a card aloud"). |
 
 ## Phases
 
@@ -177,8 +178,12 @@ In the body's place the stopped card says it stopped responding, says its choice
 A stopped card keeps no page while another tab shows on a compact window, so its body is built again when Home comes back.
 A block of text to take out shows the bridge's Copy in its corner, as on the iPhone (`docs/card-authoring.md`, "Text to take out"); a tap copies its shown text through the WebView, and where the WebView refuses the copy the page hands the text to the `ClipboardManager` inside the captain's own tap (`copy` in `CardBody`).
 A choice or reply on a stopped card carries the body's last answers as a fallback reading with the gap `no-fresh-reading`, and a stopped body that gave none says the card is not ready and sends nothing until Retry.
-While an accessibility service such as TalkBack is on, a body starts its WebView's accessibility before its page loads: Android System WebView 133 remembers which nodes it shows as leaves by their memory address and forgets them only when a node's children change in a WebView whose accessibility has started, so a body started later could take a closed body's answers and read as its title alone (`PressWebView`; the Android check's `card-body-read` part).
-A card keeps one 48 dp bar in place, as the iPhone does (INF-6136, `CardBar`): its kind, a review finding, the quick mark, its task's key, where its crewmate runs, a shared card's count of what came in from its link and the card menu ("Sharing a card as a link" below), Report's flag on a card the first mate or a crewmate wrote ("Reporting a model's words" below) and the minus that puts it aside, all centred on one line.
+While an accessibility service such as TalkBack is on,
+a body starts its WebView's accessibility before its page loads:
+Android System WebView 133 remembers which nodes it shows as leaves by their memory address and forgets them only when a node's children change in a WebView whose accessibility has started,
+so a body started later could take a closed body's answers and read as its title alone (`PressWebView`;
+the Android check's `card-body-read` part).
+A card keeps one 48 dp bar in place, as the iPhone does (INF-6136, `CardBar`): its kind, a review finding, the quick mark, its task's key, where its crewmate runs, a shared card's count of what came in from its link and the card menu ("Sharing a card as a link" below), with Read cards aloud on, the speaker button ("Reading a card aloud" below), Report's flag on a card the first mate or a crewmate wrote ("Reporting a model's words" below) and the minus that puts it aside, all centred on one line.
 The task's key opens that task's record when the board holds the task, as the iPhone's does, and reads as words otherwise.
 Under the bar, a card that declares its risk shows the seven dots in their levels' colors, and a press opens a sheet with each dimension's level and why (`CardRiskDots`).
 Under the title, a card revised since it opened says when and how many parts changed, and a card made from the person's words says who asked and when, the words in a bubble folded past two lines, its label opening the card those words answered (`CardAskedLine`, the kit's `PhoneAsked`).
@@ -192,7 +197,9 @@ The shown page publishes `frame-drawn` to accessibility from the same `PhoneCard
 `CardNodes.waitForDrawn` requires the marker in the requested page or preview window, even for a body as short as its placeholder.
 In debug builds `PhoneMotion` registers active Compose scrolls, keyboard insets, sheets and the swipe menu's press gate until their views leave composition.
 `CardNodes.awaitSettled` crosses the frame that takes a scroll action before it reads these signals on the main thread.
-A computer answer can still move an individual target, so `tapWhenStill` and `holdWhenStill` check the target again; `withLatest` and `tapRedrawn` find a replaced node again only before sending a touch.
+A computer answer can still move an individual target,
+so `tapWhenStill` and `holdWhenStill` check the target again;
+`withLatest` and `tapRedrawn` find a replaced node again only before sending a touch.
 A replacement starts waiting even at the old height, and a stopped body permits fallback presses without counting as read.
 Until the card's body has drawn at its height, its choices, a note's button and a secret use's choices draw dimmed and take no press, as the iPhone's choices wait for the reveal (`docs/ios.md`, INF-1574).
 The body stands as its 48 dp placeholder until then, so the foot moves down as it draws, and a press before it would go without the body's first answers.
@@ -213,7 +220,13 @@ A change runs on the session's own scope, so a card that leaves at the tap still
 A card the computer opens again under its id, a new opening with a new lifecycle (`docs/card-evidence.md`), opens at its top, as the iPhone draws it anew: the pager keeps each page's place under the card's id and opening, so a revision in place, a refusal bringing a card back, a page paged back to, a new window, which a new look makes, and a turn, a fold or a resize, which keep the window, keep it.
 The place is the part of the card at its view's top, the head, body or foot, and how far through that part, or the card's end while it rests there (`KeepCardPlace`, the kit's `PhoneCardScroll`).
 A page made again stands its body at the body's last height until the body draws, and follows its place as the card's layout comes in until the card's own scroll or a field taking focus; a page whose window changed size follows the place it showed at the last size the same way, so on its side the phone shows the same part of the body at the top and turned back it shows the place the card was read at (the Android check's `cards-turn-place` part).
-Critique on a ready plan card (#426) answers nothing, as on the Mac: its tap sends the press like any other choice (`PhoneSession.change`), the card leaves the row, and it comes back when the computer returns it once the critique is in (`docs/delivery-rigor.md`, "Critiquing a plan"); a refusal brings it back with the change notice.
+Critique on a ready plan card (#426) answers nothing,
+as on the Mac:
+its tap sends the press like any other choice (`PhoneSession.change`),
+the card leaves the row,
+and it comes back when the computer returns it once the critique is in (`docs/delivery-rigor.md`,
+"Critiquing a plan");
+a refusal brings it back with the change notice.
 Replies keep their drafts per card, and changes are off with the session's words while the computer is out of reach or lets the phone only read.
 A card's field takes photos from the library through Android's Photo Picker, its Add photos button inside the field's leading end, within the pictures the computer takes; they wait as chips above the field, kept per card while the app runs, and open as the message box's do ("The message box and the Conversation").
 On a phone with a camera, Add photos opens a menu of Choose photos and Take photo, which asks for the camera once and adds the photo it takes (`rememberTakePhoto`); a picture pasted into a card's reply or a task's steer joins its photos as one pasted into the message box does.
@@ -527,12 +540,26 @@ Every other address answers not found, the WebView reads no file and no content 
 The parent page reaches native code only through a web message listener (`WebViewCompat.addWebMessageListener`) limited to the page's own origin and its main frame, never a JavaScript interface, and native code passes an ask to the computer only on the channels `PhonePanelGate` allows: the iPhone's `PhonePanelRequest` list, an ask that names a panel naming this one, `inf:plugins:settings:change` only for a panel handed a setting, and task moves only for a panel that moves tasks; the channels native code asks for itself, `inf:plugins:kept-file` among them, are refused to the page.
 A phone whose System WebView cannot carry web messages draws no panel, so the tab never shows there, as it draws no card body.
 Card bodies, Share previews and panels use `PressWebView`, which starts accessibility before loading when a service such as TalkBack is on ("Home").
-A panel the captain has tapped in once starts sound on its later pages with no tap, by the iPhone's rule (`docs/ios.md`, "Panels"): `PressWebView` hears the finger lift on the page, where a column scroll ends in a cancel, and `PanelPage` sends the panel's first lift as its press and turns `mediaPlaybackRequiresUserGesture` off for a pressed panel as it makes the view (`PhonePanel.playsUntapped`, `PhoneSession.keepsPanelPresses`).
+A panel the captain has tapped in once starts sound on its later pages with no tap,
+by the iPhone's rule (`docs/ios.md`,
+"Panels"):
+`PressWebView` hears the finger lift on the page,
+where a column scroll ends in a cancel,
+and `PanelPage` sends the panel's first lift as its press and turns `mediaPlaybackRequiresUserGesture` off for a pressed panel as it makes the view (`PhonePanel.playsUntapped`,
+`PhoneSession.keepsPanelPresses`).
 A page hears only the pushes an iPhone's page hears (`PhonePanelRequest.pagePushes`), never the panel list's own, which `PanelsModel` alone reads.
 Only the height-capped Share preview keeps the default scroll bars.
 Their clients serve or refuse requests locally, so Safe Browsing is off.
 Only panels ask for their own hardware layer: a tall card body can exceed the largest texture.
-Every WebView of the app shares one renderer process, and every page's client claims its end (`WebRenderer`), so a renderer Android ends never ends the app: card bodies and pictures are drawn afresh at once, and a panel's page follows the iPhone's rule (`docs/ios.md`, "Panels"; `PhonePanelStops`): out of sight or while the app is away it waits uncounted and draws afresh when it next shows, and in view it draws afresh once before it offers Retry.
+Every WebView of the app shares one renderer process,
+and every page's client claims its end (`WebRenderer`),
+so a renderer Android ends never ends the app:
+card bodies and pictures are drawn afresh at once,
+and a panel's page follows the iPhone's rule (`docs/ios.md`,
+"Panels";
+`PhonePanelStops`):
+out of sight or while the app is away it waits uncounted and draws afresh when it next shows,
+and in view it draws afresh once before it offers Retry.
 A panel as tall as its drawing counts toward the GPU's limit on the frost as a card body does ("Floating surfaces").
 A panel's taps point at the phone's own things as on the iPhone, so `openSettings` opens About for `general`, Appearance, Integrations while the computer's Google row shows, the computer's page for `devices`, and the computer's own Projects, Intelligence (`subscriptions`), Runbooks, Usage and Automation, by the desktop's section ids (`PhoneSettingsPlace`).
 An item opens an automation's own page in Automation or a project's in Projects, and any other item, a kept job's included, is ignored; one of the computer's pages opened before Settings read it waits for its answer.
@@ -563,7 +590,8 @@ Cards, share previews and panel frames use the catalog language Android selected
 Panel frames take their text direction from that language.
 Appearance's Language row names the language the app speaks in that language's own name (`English`, `日本語`, `العربية`), as the iPhone's does, and opens the app's own language page in Android's Settings, or the phone's languages before Android 13.
 The name is the catalog language Android picked the app's words from, so a phone language the catalog lacks reads `English` (`docs/android-build.md`, "Words").
-Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide").
+Under Language, Swipe to decide is this device's own switch, off by default and never sent to the computer ("Swipe to decide"), and under it Read cards aloud, this device's own switch, on from the start ("Reading a card aloud").
+Under that, Show a pin on each task is this device's own switch too, on from the start ("The pin on a task's record").
 Once the device has seen a stylus, Appearance ends with Move the message box for a stylus, this device's own switch, on from the start and never sent to the computer; off, the message box stays at the foot whatever the stylus does ("The message box and the Conversation").
 
 #### Settings pages in the computer's words
@@ -677,7 +705,7 @@ The launcher places the widget at its small size, so the journey opens the task 
 
 ### App shortcuts
 
-A press and hold on the app's icon offers three app shortcuts, the iPhone's Shortcuts in Android's form (`docs/ios.md`, "Shortcuts"): Message your first mate, Check what's waiting and Open a waiting card, declared in `res/xml/shortcuts.xml` with the same words.
+A press and hold on the app's icon offers four app shortcuts, the iPhone's Shortcuts in Android's form (`docs/ios.md`, "Shortcuts"): Message your first mate, Check what's waiting, Open a waiting card and Read my card ("Reading a card aloud" below), declared in `res/xml/shortcuts.xml` with the same words.
 An app shortcut opens an activity, so Message and Check open `ShortcutActivity`, a small panel in the app's look over a dimmed screen, in a task of its own that stays out of Recents, so the app in use stays under it and comes back when it closes.
 A tap outside the panel, Back or Escape closes it, and Ctrl or Meta with Enter sends, as in the message box; a long answer scrolls inside it.
 The panel holds the connection only while it shows, so one left with Home, another app or the screen turning off lets it go as the app's own window does.
@@ -688,10 +716,12 @@ Message asks for the words, then sends them once through the message box's own s
 It never queues or retries, and the limit ends only the wait, never a send already made.
 Check tries the computer for up to 8 seconds; once its board is read it writes the widget's record (`PhoneGlanceWriter`) and answers from it, and otherwise it answers from the kept record, saying the computer is out of reach and the time of its facts (`PhoneShortcut.said`).
 Open a waiting card opens the record's first card through the widget's card link, as a widget tap does; with no card waiting it opens Home and says so in a panel over it, as the iPhone answers in a dialog.
+Read my card opens that card the same way and reads it aloud once its body has drawn, waiting at most 15 seconds for it (`CardReadAsk`); with no card waiting it opens Home and says so as Open does, and with Read cards aloud off it opens nothing and says the switch is off.
 With no computer joined, as with the sample open or after Leave, each says to open Infinitary and join a computer, and opens nothing.
 None answers a card or changes work beyond the one message, and none runs on a locked phone: Android starts app shortcuts only from an unlocked launcher, and the panel does not show over the lock screen.
 
-Beside the three, the record's waiting cards are offered as dynamic shortcuts in Home's order (`CardShortcuts`), each opening its card through the widget's link; they follow each change of the record's waiting cards, so after Leave none is offered.
+Beside the four, the record's waiting cards are offered as dynamic shortcuts in Home's order (`CardShortcuts`), each opening its card through the widget's link; they follow each change of the record's waiting cards, so after Leave none is offered.
+A launcher shows only as many shortcuts in an icon's menu as it has room for, and each launcher chooses which: a Pixel's shows four and keeps up to two card shortcuts by leaving out the last fixed ones, so while one card waits its menu leaves out Read my card, and while two wait Open a waiting card too; a shortcut placed on the home screen stays there either way.
 A write with the same cards asks nothing of Android, which allows an app out of the foreground about ten shortcut updates a day; an update that limit refuses, which Android answers with false, is asked again at the next write.
 A card shortcut placed on the home screen cannot be taken off it by the app, so once its card no longer waits it takes the words Open a waiting card and then turns off, and a card's title stays outside the app only until Android takes that retitle; it turns on again if the card waits again.
 Android's App Functions are left out.
@@ -699,7 +729,34 @@ Android's App Functions are left out.
 `PhoneShortcutTest` ports the iPhone's `PhoneShortcutTests`: the live and kept answers, the join line, the words for each end of a send, where Open leads and the cards offered.
 `PhoneShortcutSendRulesTest` runs every order of the computer coming in reach, the answer arriving, being lost or never coming, and the 15-second limit, over a set of moments around the limit on virtual time, and checks that each send answers by the limit, sends at most once, says Sent only when accepted, and says nothing was sent only when nothing left.
 The pictures draw Message asking, sending, its answer and words it cannot send, and Check while it tries the computer and its answer from the record.
-The `shortcuts` part (`ShortcutsJourney`) reads Android's record of the three shortcuts, starts each from the emulator's own launcher before a join and sees the join line, then once joined sends a message that is kept once, loses its answer, holds it past the limit, and sends with the computer away, checks live and from the record, opens the first card and another through its card shortcut, sees a placed card shortcut turn off once its card closes, opens Home with no card waiting, and sees Leave take the card shortcuts away.
+The `shortcuts` part (`ShortcutsJourney`) reads Android's record of the four shortcuts, starts each from the emulator's own launcher before a join and sees the join line, then once joined sends a message that is kept once, loses its answer, holds it past the limit, and sends with the computer away, checks live and from the record, opens the first card and another through its card shortcut, reads the first card aloud through Read my card and hears it say when Read cards aloud is off, sees a placed card shortcut turn off once its card closes, opens Home with no card waiting and hears Read my card say so, and sees Leave take the card shortcuts away.
+
+### Reading a card aloud
+
+A card's words are spoken in the phone's own voice behind the Read cards aloud switch, as on the iPhone (`docs/ios.md`, "Reading a card aloud").
+The switch is this device's own (`CardReadSetting`, kept as `phone.readCardsAloud` in the app's preferences and never sent to the computer), on Appearance under Swipe to decide, and it starts on; a person turns it off there.
+While it is off there is no speaker button, no Ctrl+Alt+S and no speaker beside a message, and Read my card says reading is off; turning it off while reading stops the reading.
+
+- **What is read**: the card's title, then the open body as drawn, then the choices in the footer's order, naming the default; with the thread showing, the title, then each message with who wrote it (`CardReadingPlan`).
+  The body's lines come from the iPhone's own reading order (`src/shared/readAloud.ts`), which `src/shared/readAloudFrame.ts` runs in the card's frame, bundled into `assets/cards/CardRead.generated.js` and started in every frame as its document starts.
+  Android's WebView has no content world, so the script runs beside the body's own scripts; it talks to the trusted page by message, which hands what it says to native code over the card's web message listener as `read` (`CardBodyRead`).
+  Native code takes at most 2,000 lines of at most 20,000 characters each, and a body that does not answer within 3 seconds leaves the reading to the title and the choices.
+  `tests/browser/android-read-aloud.test.ts` holds the frame's side: it says it is there, answers only the page's ask, and names a tapped line only while reading.
+- **Where it starts**: the speaker button on the card's bar, and on the thread's head while the card shows its back, Ctrl+Alt+S, the Read my card app shortcut ("App shortcuts" above), and a speaker beside a card thread's message, the message box's first mate reply and the Conversation's first mate lines; the words keep their own long press for selecting text.
+  Nothing starts reading by itself: no notification button and no reading of new cards.
+- **The strip** stands where a sound clip's strip does, under the body, at the foot of the thread or of the Conversation, or under the message box's reply it reads: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2), written in the phone's own decimal mark (`CardReadingStrip`).
+  While the body is read, a tap on a body line that is not a control jumps the reading there, and the tap still does what it does without reading.
+  Pause then Play, and a new speed, say the current line again.
+- **When it stops or pauses** (`CardReading`, the kit's state machine, which `CardReadingTest` drives as the iPhone's `CardReadingTests` drive it): Stop, the end, an answer (a choice, a reply, a put-aside or a choice in the body), the card closing, another card in front, a sound clip or a demo recording starting, a revision and the switch turning off stop it; a call or another app taking the sound, unplugged headphones and the app leaving the screen pause it.
+  A late end of a line already left is let go by a turn token.
+  There is no background service, notification or media session, and reading changes no seen mark.
+- **The voice** is Android's `TextToSpeech` (`PhoneSpeech`) on a thread of its own, as media speech holding the sound while it speaks, in the best installed voice on the phone for the card's language (`CardVoice.best`, the language from Android's text classifier); a voice that needs the network is never used, so a card's words never leave the phone, and with no engine, or no voice the engine names as needing no network, the reading ends.
+  The manifest names a query for `android.intent.action.TTS_SERVICE`, without which Android 11 and later hide the speech engine from the app.
+  A line longer than the engine takes at once is said in pieces cut at spaces.
+  There is no voice row in Settings; more voices come from Android's Settings, Text-to-speech output.
+  It stands behind `CardSpeech`, so the journeys put `ClockSpeech` in its place: a stand-in whose line takes a set time at speed 1, since an emulator has no voice or sound device.
+- The `cards-media` part (`CardsMediaJourney`) reads a card aloud from its speaker, steps, jumps to a tapped line, pauses, changes speed, pauses when the app leaves and stops, a clip and a reading taking the sound in turn, starts and stops one with Ctrl+Alt+S, sees Read cards aloud turned off end a reading and take the speaker away, reads a thread message and the message box's reply, and sees an answer end a reading; `PhoneKeyCommandTest` covers the key, `PhoneSettingsScreensTest` the switch, `CardReadingStripTest` the speed keeping its whole rate in a 320dp phone's card, and the pictures draw the strip, the speakers, the switch and Read my card's answer with the switch off.
+  A real phone is the only place the sound is heard.
 
 ### Secrets approvals
 
@@ -729,7 +786,9 @@ Another key reads as `other-key`, a refused or dropped connection as `refused` a
 Out of reach, the computer's row on Your computer offers Reach <name> at another address under the out-of-reach line (`ReachAnother.kt`): the link opens a field, Cancel and Try it, where a host alone takes port 47623.
 Try it dials that address once and keeps it first in the saved addresses only where the computer answered with its own key, then dials again at once; another key, no answer or text that names no address keeps nothing, and the line above the field says which.
 Once in reach there, the phone gives the computer the address by `inf:devices:added-address:add` when its welcome lists `home-added-addresses`.
-The `move-reach` part (`MoveReachJourney`) has the test home's computers a move could go to listen; the journey runner's bridge carries each port `reach-listens` names and tells the home with `reach-forwarded-<port>`, since the first ask dials them at once.
+The `move-reach` part (`MoveReachJourney`) has the test home's computers a move could go to listen;
+the journey runner's bridge carries each port `reach-listens` names and tells the home with `reach-forwarded-<port>`,
+since the first ask dials them at once.
 
 ### Keyboard
 
@@ -753,6 +812,7 @@ The `move-reach` part (`MoveReachJourney`) has the test home's computers a move 
 | Ctrl+Alt+C | Call the first mate while the message box shows; during a call, end it from anywhere |
 | Ctrl+Alt+U | Mute or unmute yourself during a call |
 | Ctrl+backslash | Turn the shown card over to its thread, or back to its face |
+| Ctrl+Alt+S | Start or stop reading the shown card aloud, while Read cards aloud is on |
 | Ctrl+Z on Home | Undo a choice Swipe to decide holds |
 | Ctrl+C in the Crewmate tab | Stop |
 | Context-menu key on a row | Open record, Pin and the row's moves |
@@ -768,9 +828,15 @@ A command never takes a key a text field needs: the new chords all hold Ctrl wit
 Tab leaves a field of several lines, such as a card's reply on its face or back, a note's comment, the message box or the Steer box, for the next control rather than typing a tab, and Shift+Tab leaves it for the one before (`TabLeavesField.kt`).
 The shortcuts keep working after the control holding the focus goes away, such as the Tasks search after Close search or Escape: Compose then focuses nothing, so the workspace takes the focus back (`PhoneWorkspace.kt`), while an open record keeps its own.
 A tap in a card's body gives its page the focus, and on a touch screen a body drawn again, as when one of a run card's rows leaves, hands it to no field: Compose would otherwise search down from the page it is removing and focus the reply field, opening the keyboard with nothing pressed (`focusLeavesPageOnPress`).
-That search also measures the row's pages while the leaving body is still in its card's scroll, so the scroll measures again once the body is released, and its next placement holds only what is still there (`MeasuresAgain`).
+That search also measures the row's pages while the leaving body is still in its card's scroll,
+so the scroll measures again once the body is released,
+and its next placement holds only what is still there (`MeasuresAgain`).
 A panel's card does the same for the column holding its page, which a page mounted again with the focus in it, for a new version or a renderer Android ended, leaves the same way (`PanelView`).
-A panel's page lets the focus go as a card's body does, on Home and on the Panels tab: one mounted again, stopped to Retry or released as Home's row turns hands it to no field, where Compose would otherwise focus a neighbouring card's reply field or the message box (`PanelPageView`).
+A panel's page lets the focus go as a card's body does,
+on Home and on the Panels tab:
+one mounted again,
+stopped to Retry or released as Home's row turns hands it to no field,
+where Compose would otherwise focus a neighbouring card's reply field or the message box (`PanelPageView`).
 A press on a field still takes the focus, and a hardware keyboard's arrow keys, which leave touch mode first, still move it out of the page.
 
 #### How Android's keys compare
@@ -800,7 +866,15 @@ The first mate's state reaches accessibility as the iPhone's does: idle or worki
 The phone drops that state as a connection ends and asks for it on each new one, one that missed nothing included, since a replay says it only when it changed (`PhoneSceneFactsTest`).
 While a call with the first mate is on, the first mate holds its listening pose, and its ember burns while its turn runs, as on the desktop and the iPhone (`CharacterState.of`).
 Each crewmate and program the last frame drew is a part a person can press, this computer's and another's: a tap finds the one the frame on screen drew under the finger as it landed, and while an accessibility service listens each also stands as a button named by its key and title and read with its state (`crew-task-<id>`), refreshed ten times a second; with none listening, no control is laid out per crewmate.
-A press opens the crewmate's summary in a sheet, as the iPhone's `PhoneCrewSummary` (`CrewSummary`): the board row at once, then the task record's own read polled each second and at once each time contact comes back (`PhoneSession.follow`), in the desktop's words, with a program's parts counted; a key in it shows that task in the same sheet, and Open task opens the task's record over Home, or in the sidebar on a wide window.
+A press opens the crewmate's summary in a sheet,
+as the iPhone's `PhoneCrewSummary` (`CrewSummary`):
+the board row at once,
+then the task record's own read polled each second and at once each time contact comes back (`PhoneSession.follow`),
+in the desktop's words,
+with a program's parts counted;
+a key in it shows that task in the same sheet,
+and Open task opens the task's record over Home,
+or in the sidebar on a wide window.
 In it a person's or a crewmate's words,
 such as a task's title and what it is doing now,
 keep their own direction (`docs/android-build.md`,

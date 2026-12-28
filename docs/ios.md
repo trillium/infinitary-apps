@@ -449,6 +449,7 @@ and the row's room goes when the turn ends (INF-16612;
 `PhoneCard.workingBeforeThread` in the kit,
 `docs/card-threads.md` "Working before a thread").
 A tap on the line, or Command-backslash, turns the card over about its upright axis in `--dur-med` (`PhoneTheme.surfaceMove`), a cut under Reduce Motion; Card at the back's head, or Command-backslash again, turns it back.
+Command-backslash is a UIKit key command on the root view controller (`PhoneTurnKey`), like the pager's chords, not a SwiftUI shortcut: a SwiftUI shortcut there drops out of the window's published key commands once a reading starts from Option-Command-S and the app comes back from another app.
 The back holds Card, the thread's count and the card's minus, the card's title in one muted line, the messages, and at its foot the same field, with its draft, photos and focus, and the same choices.
 A card with a secret's masked fields leaves Save secret off its back, so Save stays with its fields on the face and never sits under the thread's plain field; Don't save there still carries the back's words.
 A bring's card likewise leaves Bring into Secrets off its back, beside its tick rows on the face; Don't bring there still carries the back's words.
@@ -1396,7 +1397,12 @@ It stays in a glance keychain group the app shares with the widget part and the 
 It has two slots: `app`, which the app writes, and `push`, written only from the computer's pushes; the widget draws the app's record and takes the push record only when it names the same computer and its facts are newer (`PhoneGlance.shown`).
 Each card push and withdrawal carries the computer's facts as it went (INF-7419, `docs/phone-push.md`, "What the widget is told"): the notification part writes a card push's to the push slot, and the app a withdrawal's as it takes it in the background, each only for the computer the app slot names and when newer than the slot holds of it (`PhoneGlanceStore.keepPushed`), and asks iOS to draw the widget again, so the widget stays current while Infinitary is closed.
 
-While a joined computer shows and its board is read (never the sample, which writes nothing here), each change of what the record holds writes the app slot and asks iOS to draw the widget again (`PhoneGlanceWriter`, watched by `PhoneGlanceWatch` beside Home, which reads the session's record and not its board), and going to the background writes it once more.
+While a joined computer shows and its board is read (never the sample,
+which writes nothing here),
+each change of what the record holds writes the app slot and asks iOS to draw the widget again (`PhoneGlanceWriter`,
+watched by `PhoneGlanceWatch` beside Home,
+which reads the session's record and not its board),
+and going to the background writes it once more.
 Each write is stamped with the last time the computer was heard, never later than the write, so facts kept while the computer is out of reach never read as true just now.
 Leaving or forgetting the computer shown, showing none at launch, and the computer removing the phone write a record that names no computer, and empty the push slot, and the widget then says to open Infinitary and join a computer; a push record kept for a computer the phone let go of no longer matches, so it draws nothing.
 Forgetting a kept computer that is not shown empties the push slot when it names that computer; while the app's record still names it, as when the phone switched to a computer whose board is not read yet, it writes a record that names no computer instead (`PhoneGlanceStore.forgot`).
@@ -1414,7 +1420,7 @@ The gallery draws a sample card until the phone joins a computer.
 
 ## Shortcuts
 
-Infinitary offers three actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2; `InfinitaryApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting and Open a waiting card.
+Infinitary offers four actions to Shortcuts, Siri and Spotlight as App Shortcuts (INF-7404's approved plan, piece 2, and the read-aloud plan's Siri phrase; `InfinitaryApp/PhoneShortcuts.swift`): Message your first mate, Check what's waiting, Open a waiting card and Read my card ("Reading a card aloud" below).
 Their phrases are the plan's: "Message my first mate in Infinitary", "What's waiting in Infinitary" and "Open my Infinitary card", beside "Check what's waiting in Infinitary" and "Open a waiting card in Infinitary".
 The app target compiles the widget part's folder for the medium widget's view, its `@main` file excepted, so the snippet draws what the widget draws.
 The snippet draws it with `glanceOpens` off, so its rows hold no `Link` and no `widgetURL`: iOS draws nothing of an action's view that holds either.
@@ -1432,6 +1438,46 @@ The actions reach the app's one `PhoneModel` as an App Intents dependency the ap
 With no computer joined, each action says to open Infinitary and join a computer, as the widget does.
 The actions' fixed words are catalog messages, keyed by message name in the app's own `InfinitaryApp/<tag>.lproj/Localizable.strings`, and their phrases are keyed by the English phrase in `AppShortcuts.strings` (`docs/i18n.md`, "On the phone").
 `PhoneShortcutTests` covers what Check what's waiting says, live and from the record, and what each end of a send says; `PhoneShortcutSendTests` sends through the action's own send to the disposable real-core home and covers a send the computer accepts arriving once, a lost answer saying to check and never sending again, and a send while the computer is out of reach giving up at the limit with nothing arriving afterwards.
+
+## Reading a card aloud
+
+The captain's INA-167 plan, phone part: a card's words are spoken in the phone's own voice, behind the Read cards aloud switch.
+The switch is the phone's own (`@AppStorage("phone.readCardsAloud")`, `CardReader.enabledKey`), on the Appearance page of Settings, and it starts on; a person turns it off there.
+While a person has it off there is no speaker button, no ⌥⌘S, no speaker button beside a message, and the Siri phrase says reading is off; turning it off while reading stops the reading.
+
+- **What is read** (`src/shared/readAloud.ts`, the rule the Mac window runs too, `docs/card-authoring.md`, "Reading a card aloud"; bundled into `CardRead.generated.js`): the card's title, then the open body as drawn, then the choices, naming the default.
+  The body's lines are a figure's label then its sentence and caption, a picture's alt, a table by row, a question's legend then each option (an option marked recommended says so), and a folded section by its name only.
+  A drawing's own labels, controls and hidden parts are never read.
+  The script runs in a content world of its own in the body's frame (the pattern of `CardClaims`), so the body's scripts never see it, and returns plain facts; the phone words "recommended" and adds the title and the choices (`CardReadingPlan.lines`).
+  `tests/browser/phone-read-aloud.test.ts` holds the order to real card bodies.
+- **Where it starts**: the speaker button in the card's top bar, ⌥⌘S, a speaker button beside a first mate reply or a card thread message (the words keep their own long-press for selecting text), and the Siri phrase "Read my Infinitary card", which opens the first waiting card and reads it once its body has drawn and, like the other shortcuts, needs the phone unlocked.
+  Nothing starts reading by itself: no notification button, no reading of new cards.
+- **The strip** stands where a sound clip's strip does: the line count, Pause or Play, Stop, the previous and next line and the speed (1, 1.25, 1.5 or 2).
+  While a reading is on, a tap on a body line that is not a control jumps the reading there (the shared `lineAt`); the tap still does what it does without reading.
+  Pause then Play, and a new speed, say the current line again.
+- **When it stops or pauses** (`CardReading`, the pure state machine `CardReadingTests` drives): Stop, the end, an answer, close or put-away, another card in front, a sound clip starting (`CardSound` and a reading take the sound in turn) and a revision stop it; a call, unplugged headphones, the phone locking and the app leaving the front pause it.
+  A late end callback of a line already left is let go by a turn token.
+  There is no background audio mode, and no Lock Screen or Now Playing entry.
+  Reading changes no seen mark.
+- **The voice** is `AVSpeechSynthesizer` under the playback category in spoken-audio mode, on the queue a sound clip shares (`CardSound.Output.queue`), in the best installed voice for the card's language (`CardVoice.best`); there is no voice row in Settings, and more voices come from iOS under Settings, Accessibility, Spoken Content, Voices, which the docs site page says.
+  It stands behind `CardSpeech`, so another voice can take its place; `INFINITARY_TEST_SPEECH_CLOCK=<seconds>` swaps in `ClockSpeech`, a stand-in whose line takes that long at speed 1, for the journeys.
+- A real phone is the only place the sound is heard; `TestFlight` builds carry it.
+
+## The pin on a task's record
+
+A task's record ends its top row with the Mac record's pin (`RecordPaneChrome`): outlined in `muted` on a task that is not pinned, filled in `text` on one that is, on every record whatever the task's state (`PhoneRecordPin`).
+A press sends the Mac's own `inf:task:pin`, so the task lists under Pinned on the phone and on every computer's window, and Pin and Unpin in a Tasks row's long press stay as they are.
+The glyph turns at the tap and keeps what was asked until the record has read itself again after the computer's answer, so it never flips back in between.
+A refusal turns it back and says why on the record's own line, and while the phone cannot change anything the pin is dim.
+Its touch target is 44 points and reaches past the row, so the row stays as tall as its pill and the title keeps its place.
+VoiceOver hears Pin or Unpin with the task's key, the words the long press uses.
+From a keyboard Tab puts the accent ring around the pin's glyph, scrolling the record back to its top when the pin is out of sight, and Return or Space presses it.
+Tab again, Escape or scrolling the pin away takes the ring off, so no key presses a pin nobody sees, and the Crewmate tab stops following its end while the pin is ringed (`recordPinKeys`).
+Without the ring, Escape closes a record shown as a sheet; one in the panel's place on a foldable goes back by ⌘[ and leaves Escape alone.
+
+Show a pin on each task, on the Appearance page of Settings, is this device's own switch (`@AppStorage("phone-record-pin")`, `PhoneRecordPin.shownKey`): it starts on, and off takes the pin off the record and leaves the long press alone.
+From a keyboard the down arrow goes on from the last switch above to Read cards aloud and then to this one and brings it into view, the up arrow comes back the same way, and Return or Space turns it (`arrowsReachRecordPin`).
+`talk-tasks` drives both the pin and its switch, a refusal among them.
 
 ## Google in Settings
 
@@ -2316,6 +2362,7 @@ The simulator-only `INFINITARY_ISOLATED_PHONE_TEST` environment value disables r
 Only with it on a simulator, each web view a card's picture viewer draws in names its number since launch and its page loads as its accessibility value, so the sent-rows part can tell a picture swapped or loaded again from one kept; ordinary simulator use and physical devices carry no value.
 In that mode `INFINITARY_TEST_NEARBY_SSH` (`name|host|port`) names the one stand-in computer Join by its address lists, and `INFINITARY_TEST_SWEEP` (`host:port`, comma-separated) the only addresses its sweep tries.
 `INFINITARY_TEST_SOUND_CLOCK` (`1`) keeps a played clip's time on a clock in place of the sound output, because the phone check's simulators run on machines with no sound device, where starting any sound waits minutes on the system's sound service; the clip is still fetched and read for its kind and length by the system player, which is never prepared for the output, and the cards-media part sets it.
+`INFINITARY_TEST_SPEECH_CLOCK` (the seconds one line takes at speed 1) swaps the speech output for a clock the same way, and the cards-media part sets it with the `-phone.readCardsAloud YES` launch argument that keeps the Read cards aloud switch on (it starts on; the new-cards part passes `NO`); its reading steps read a card aloud and stop it with Stop, read a thread message and stop it, read the message box's reply, stop a reading by answering, and start and stop one with Option-Command-S.
 `INFINITARY_TEST_RETRIED_CARD_LAG` (seconds) holds a retried card body's drawn height that long before its web view takes it, standing in for a loaded computer; every cards part sets it, so the stalled-answer check taps a body that has drawn but not yet grown.
 `INFINITARY_TEST_MENU_TAP_REDRAW` (`1`) has the app redraw its workspace 10 ms into each touch on a menu item, clearing a reply notice when one shows, and count each menu the card pager sets between that redraw and the pick under `menu-tap-probe`; the pick part's `testMenuPickSurvivesAWorkspaceRedraw` sets it (INF-2095, INF-4536).
 It first verifies the independent published-contract client can join and read the sample card.

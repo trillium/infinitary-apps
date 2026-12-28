@@ -124,6 +124,7 @@ struct PhoneConversationSheet: View {
                 case .everything: everything
                 case .cards: cards
                 }
+                MessageReadingStrip().padding(.horizontal, PhoneTheme.space4).padding(.vertical, PhoneTheme.space2)
             }
             .phoneTitle(PhoneMessages.shellConversationHeading())
             .toolbar { ToolbarItem(placement: .confirmationAction) {
@@ -140,11 +141,13 @@ struct PhoneConversationSheet: View {
             position = landing ?? model.place ?? model.shown(session.lastTurn).first?.id
         }
         .onDisappear { model.place = position }
+        // A task's key pressed in a reply opens its record on Tasks, so the Conversation steps away as it does for a card.
+        .onChange(of: messageContext?.openTask) { _, key in if key != nil { dismiss() } }
         // Read on opening, again whenever the newest rounds changed or the project focus moved, once the computer is
         // back in reach after a read that could not finish, and for a reading the composer started afresh while the
         // sheet stayed up.
         .task(id: ReadKey(revision: session.conversationRevision, focus: session.conversationFocus,
-                          model: ObjectIdentifier(model))) {
+                          reading: model.reading)) {
             await session.follow {
                 await model.readNewest(session)
                 if let pending { await model.reach(pending, session) }
@@ -387,6 +390,7 @@ private struct PhoneConversationRoundView: View {
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")
+            if !crewmate, let words { ReadAloudButton(lines: [words]) }
         }
     }
 }

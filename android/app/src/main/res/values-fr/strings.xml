@@ -4994,6 +4994,8 @@
     <string name="phoneSettingsFoldSplit">Séparer au pli</string>
     <string name="phoneSettingsFoldSplitScope">Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur un iPad.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Ouvert comme un livre, ce téléphone affiche Tâches et Activité d’un côté du pli et Accueil de l’autre. Désactivez-le pour une disposition comme sur une tablette.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">Général</string>
     <string name="phoneSettingsGoogleSignedIn">Connecté</string>
     <string name="phoneSettingsGoogleSignedOut">Non connecté</string>
@@ -5039,6 +5041,8 @@
     <string name="phoneSettingsThisIpadInline">cet iPad</string>
     <string name="phoneSettingsThisPhone">Ce téléphone</string>
     <string name="phoneSettingsThisPhoneInline">ce téléphone</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Version %1$s</string>
     <string name="phoneShortcutCardType">Carte en attente</string>
     <string name="phoneShortcutCards">En attente : %1$s.</string>
@@ -5255,6 +5259,7 @@
     <string name="phoneWorkStateWorking">Au travail</string>
     <string name="phoneWorkspaceShow">Afficher</string>
     <string name="phoneWorkspaceTabs">Onglets</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">sous l’utilisateur %1$s</string>
     <string name="placeDirectedAwayWait">En attente du retour de %1$s, comme le dit votre consigne permanente : « %2$s ». Le travail existant reste là où il a commencé.</string>
     <string name="placeDirectedChose">Automatique a choisi %1$s, selon votre consigne permanente « %2$s ».</string>

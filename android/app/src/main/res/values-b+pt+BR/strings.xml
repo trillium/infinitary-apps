@@ -4994,6 +4994,8 @@
     <string name="phoneSettingsFoldSplit">Dividir na dobra</string>
     <string name="phoneSettingsFoldSplitScope">Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um iPad.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um tablet.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">Geral</string>
     <string name="phoneSettingsGoogleSignedIn">Login feito</string>
     <string name="phoneSettingsGoogleSignedOut">Sem login</string>
@@ -5039,6 +5041,8 @@
     <string name="phoneSettingsThisIpadInline">este iPad</string>
     <string name="phoneSettingsThisPhone">Este celular</string>
     <string name="phoneSettingsThisPhoneInline">este celular</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Versão %1$s</string>
     <string name="phoneShortcutCardType">Cartão aguardando</string>
     <string name="phoneShortcutCards">Aguardando: %1$s.</string>
@@ -5255,6 +5259,7 @@
     <string name="phoneWorkStateWorking">Trabalhando</string>
     <string name="phoneWorkspaceShow">Mostrar</string>
     <string name="phoneWorkspaceTabs">Abas</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">como %1$s</string>
     <string name="placeDirectedAwayWait">Aguardando %1$s voltar, como diz sua diretriz permanente: “%2$s”. O trabalho existente fica onde começou.</string>
     <string name="placeDirectedChose">O Automático escolheu %1$s, seguindo sua diretriz permanente “%2$s”.</string>

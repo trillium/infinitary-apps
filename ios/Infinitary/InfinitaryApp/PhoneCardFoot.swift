@@ -69,7 +69,7 @@ extension PhoneCardPane {
             if pick == nil { PhoneCarryLine(carry: carry).modifier(PhoneFaceOnly(angle: turnAngle)) }
             if pick == nil { choiceRow.modifier(PhoneFaceOnly(angle: turnAngle)) }
         }
-        .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
+        .padding(.horizontal, inset).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .top) { if runsOn && pinsFrame { Rectangle().fill(PhoneTheme.line).frame(height: 1) } }
     }

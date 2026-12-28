@@ -4690,6 +4690,8 @@
     <string name="phoneSettingsFoldSplit">접히는 부분에서 나누기</string>
     <string name="phoneSettingsFoldSplitScope">책처럼 펼치면 이 휴대폰은 접히는 부분 한쪽에 작업과 활동을, 다른 쪽에 홈을 표시해요. 끄면 iPad처럼 배치돼요.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">책처럼 펼치면 이 휴대폰은 접히는 부분 한쪽에 작업과 활동을, 다른 쪽에 홈을 표시해요. 끄면 태블릿처럼 배치돼요.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">일반</string>
     <string name="phoneSettingsGoogleSignedIn">로그인됨</string>
     <string name="phoneSettingsGoogleSignedOut">로그인 안 됨</string>
@@ -4733,6 +4735,8 @@
     <string name="phoneSettingsThisIpadInline">이 iPad</string>
     <string name="phoneSettingsThisPhone">이 휴대폰</string>
     <string name="phoneSettingsThisPhoneInline">이 휴대폰</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">버전 %1$s</string>
     <string name="phoneShortcutCardType">기다리는 카드</string>
     <string name="phoneShortcutCards">기다리는 카드: %1$s.</string>
@@ -4935,6 +4939,7 @@
     <string name="phoneWorkStateWorking">작업 중</string>
     <string name="phoneWorkspaceShow">보기</string>
     <string name="phoneWorkspaceTabs">탭</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">%1$s(으)로</string>
     <string name="placeDirectedAwayWait">지침에 따라 %1$s이(가) 돌아오기를 기다리는 중이에요: “%2$s”. 기존 작업은 시작한 곳에 그대로 있어요.</string>
     <string name="placeDirectedChose">자동이 지침 “%2$s”에 따라 %1$s을(를) 골랐어요.</string>

@@ -230,9 +230,11 @@ struct PhoneCardDeckPlace: ViewModifier {
     let peeks: Bool
     let rightToLeft: Bool
     @State private var cardSize: CGSize = .zero
+    @Environment(\.phoneFullWidthCards) private var fullWidth
 
     func body(content: Content) -> some View {
         let shown = depth == 0
+        let radius = fullWidth ? 0 : PhoneTheme.cardRadius
         let moves = shown && !reduceMotion
         let advance = deck.resisted ? 0 : deck.progress
         let effective = max(0, Double(depth) - advance)
@@ -243,7 +245,7 @@ struct PhoneCardDeckPlace: ViewModifier {
                     // cut: only the mask changes, never the card's own view.
                     Rectangle().padding(-1000)
                 } else {
-                    RoundedRectangle(cornerRadius: PhoneTheme.cardRadius, style: .continuous).frame(height: max(row.height, 1))
+                    RoundedRectangle(cornerRadius: radius, style: .continuous).frame(height: max(row.height, 1))
                 }
             }
             .onGeometryChange(for: CGSize.self) { $0.size } action: { cardSize = $0 }
@@ -265,7 +267,7 @@ struct PhoneCardDeckPlace: ViewModifier {
             }
             .overlay {
                 if shown && reduceMotion && deck.dim > 0 {
-                    RoundedRectangle(cornerRadius: PhoneTheme.cardRadius, style: .continuous)
+                    RoundedRectangle(cornerRadius: radius, style: .continuous)
                         .fill(PhoneTheme.background)
                         .opacity(deck.dim)
                         .allowsHitTesting(false)

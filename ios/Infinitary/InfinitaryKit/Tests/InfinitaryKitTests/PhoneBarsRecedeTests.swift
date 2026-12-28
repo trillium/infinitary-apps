@@ -110,3 +110,25 @@ struct PhoneCardsRoomTests {
         }
     }
 }
+
+/// FORK-1503: the top bar shows on a pull or on reading 24 points back up, which `PhoneBarsRecede` says as `returned`.
+@Suite struct PhoneBarsReturnedTests {
+    private func reading(_ offset: Double) -> PhoneBarsRecede.Reading {
+        PhoneBarsRecede.Reading(scroller: "face", offset: offset, limit: 900, room: 520, byPerson: true)
+    }
+
+    @Test func aPullReturnsOnlyOnItsOwnReading() {
+        var bars = PhoneBarsRecede()
+        bars.read(reading(0))
+        #expect(!bars.returned)
+        bars.read(reading(-12))
+        #expect(bars.returned)
+        bars.read(reading(0))
+        #expect(!bars.returned)
+    }
+
+    @Test func readingDownNeverReturns() {
+        var bars = PhoneBarsRecede()
+        for offset in [0.0, 30, 60, 90] { bars.read(reading(offset)); #expect(!bars.returned) }
+    }
+}

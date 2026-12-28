@@ -4842,6 +4842,8 @@
     <string name="phoneSettingsFoldSplit">Split at the fold</string>
     <string name="phoneSettingsFoldSplitScope">Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as an iPad does.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as a tablet does.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Signed in</string>
     <string name="phoneSettingsGoogleSignedOut">Not signed in</string>
@@ -4886,6 +4888,8 @@
     <string name="phoneSettingsThisIpadInline">this iPad</string>
     <string name="phoneSettingsThisPhone">This phone</string>
     <string name="phoneSettingsThisPhoneInline">this phone</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Version %1$s</string>
     <string name="phoneShortcutCardType">Waiting card</string>
     <string name="phoneShortcutCards">Waiting: %1$s.</string>
@@ -5095,6 +5099,7 @@
     <string name="phoneWorkStateWorking">Working</string>
     <string name="phoneWorkspaceShow">Show</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">as %1$s</string>
     <string name="placeDirectedAwayWait">Waiting for %1$s to come back, as your standing direction says: “%2$s”. Existing work stays where it started.</string>
     <string name="placeDirectedChose">Automatic chose %1$s, following your standing direction “%2$s”.</string>

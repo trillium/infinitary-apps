@@ -4373,6 +4373,8 @@ phoneSettingsDevices
 phoneSettingsFoldSplit		
 phoneSettingsFoldSplitScope		
 phoneSettingsFoldSplitScopeAndroid		
+phoneSettingsFullWidthCards		
+phoneSettingsFullWidthCardsScope	device	
 phoneSettingsGeneral		
 phoneSettingsGoogleSignedIn		
 phoneSettingsGoogleSignedOut		
@@ -4414,6 +4416,8 @@ phoneSettingsThisIpad
 phoneSettingsThisIpadInline		
 phoneSettingsThisPhone		
 phoneSettingsThisPhoneInline		
+phoneSettingsTopBarHidden		
+phoneSettingsTopBarHiddenScope	device	
 phoneSettingsVersion	version	
 phoneShortcutCardType		
 phoneShortcutCards	cards	
@@ -4602,6 +4606,7 @@ phoneWorkStateWaitingOnYou
 phoneWorkStateWorking		
 phoneWorkspaceShow		
 phoneWorkspaceTabs		
+phoneWorkspaceTopBarToggle		
 placeAs	user	
 placeDirectedAwayWait	computer,direction	
 placeDirectedChose	computer,direction	

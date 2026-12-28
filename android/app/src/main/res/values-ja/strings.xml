@@ -4690,6 +4690,8 @@
     <string name="phoneSettingsFoldSplit">折り目で分ける</string>
     <string name="phoneSettingsFoldSplitScope">本のように開くと、このスマートフォンは折り目の片側に「タスク」と「アクティビティ」、もう片側に「ホーム」を表示します。オフにすると iPad と同じ配置になります。</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">本のように開くと、このスマートフォンは折り目の片側に「タスク」と「アクティビティ」、もう片側に「ホーム」を表示します。オフにするとタブレットと同じ配置になります。</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">一般</string>
     <string name="phoneSettingsGoogleSignedIn">サインイン済み</string>
     <string name="phoneSettingsGoogleSignedOut">サインインしていません</string>
@@ -4733,6 +4735,8 @@
     <string name="phoneSettingsThisIpadInline">この iPad</string>
     <string name="phoneSettingsThisPhone">このスマートフォン</string>
     <string name="phoneSettingsThisPhoneInline">このスマートフォン</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">バージョン %1$s</string>
     <string name="phoneShortcutCardType">待っているカード</string>
     <string name="phoneShortcutCards">待っているカード：%1$s。</string>
@@ -4935,6 +4939,7 @@
     <string name="phoneWorkStateWorking">作業中</string>
     <string name="phoneWorkspaceShow">表示</string>
     <string name="phoneWorkspaceTabs">タブ</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">\u0020%1$s として</string>
     <string name="placeDirectedAwayWait">方針どおり %1$s が戻るのを待っています:「%2$s」。既存の作業は始まった場所に残ります。</string>
     <string name="placeDirectedChose">自動は方針「%2$s」に従って %1$s を選びました。</string>

@@ -5450,6 +5450,8 @@
     <string name="phoneSettingsFoldSplit">التقسيم عند الطيّة</string>
     <string name="phoneSettingsFoldSplitScope">عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على iPad.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">عند فتح هذا الهاتف ككتاب، تظهر المهام والنشاط على جانب من الطيّة والرئيسية على الجانب الآخر. عند إيقافه، يُعرض كما يُعرض على جهاز لوحي.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">عام</string>
     <string name="phoneSettingsGoogleSignedIn">تم تسجيل الدخول</string>
     <string name="phoneSettingsGoogleSignedOut">لم يُسجَّل الدخول</string>
@@ -5498,6 +5500,8 @@
     <string name="phoneSettingsThisIpadInline">جهاز iPad هذا</string>
     <string name="phoneSettingsThisPhone">هذا الهاتف</string>
     <string name="phoneSettingsThisPhoneInline">هذا الهاتف</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">الإصدار %1$s</string>
     <string name="phoneShortcutCardType">بطاقة منتظرة</string>
     <string name="phoneShortcutCards">بانتظارك: %1$s.</string>
@@ -5735,6 +5739,7 @@
     <string name="phoneWorkStateWorking">يعمل</string>
     <string name="phoneWorkspaceShow">عرض</string>
     <string name="phoneWorkspaceTabs">علامات التبويب</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">باسم %1$s</string>
     <string name="placeDirectedAwayWait">في انتظار عودة %1$s كما يقول توجيهك الدائم: «%2$s». يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeDirectedChose">اختار التلقائي %1$s اتباعًا لتوجيهك الدائم: «%2$s».</string>

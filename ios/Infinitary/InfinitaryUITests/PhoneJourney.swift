@@ -7,7 +7,14 @@ import XCTest
 /// Each part (scripts/phone-test-plan.ts) has its own file, PhoneJourney+<Part>.swift, with its test and the steps only
 /// it takes; this file holds the steps two or more parts share.
 @MainActor final class PhoneJourney: XCTestCase {
-    let app = XCUIApplication()
+    /// FORK-1503: Full-width cards and Top bar hidden on Home ship on, which moves Settings, the tab strip and the card's own
+    /// buttons from where most journeys press them. Every launch of a journey, relaunches included, runs with both off,
+    /// today's layout, unless a part names the switch itself; the cards-top-bar part turns them on in Settings.
+    let app: XCUIApplication = {
+        let app = XCUIApplication()
+        app.launchArguments = ["-phone-full-width-cards", "NO", "-phone-top-bar-hidden", "NO"]
+        return app
+    }()
     var control: String { ProcessInfo.processInfo.environment["PHONE_TEST_HOME"]! }
     /// INF-1786: a display request waits for SpringBoard's own line, up to its 10-minute cap; a 60-second load budget
     /// ended it first. PHONE_DISPLAY_REQUEST_BUDGET_MS in tests/helpers/phoneKeyboard.ts mirrors it.

@@ -157,6 +157,16 @@
       "phrases": ["phoneSettingsCardsRoom", "phoneSettingsCardsRoomScope"]
     },
     {
+      "reason": "Full-width cards and Top bar hidden on Home are this fork's iPhone switches that let a card fill the screen's width and start Home without its top bar; the fork builds its own phone features for iPhone and iPad unless they go upstream, so Android has no counterpart.",
+      "phrases": [
+        "phoneSettingsFullWidthCards",
+        "phoneSettingsFullWidthCardsScope",
+        "phoneSettingsTopBarHidden",
+        "phoneSettingsTopBarHiddenScope",
+        "phoneWorkspaceTopBarToggle"
+      ]
+    },
+    {
       "reason": "Card id links in the Conversation are built on iPhone and iPad first; Android has no linked card ids yet, so it has no phrase for a kept card that has since gone.",
       "phrases": ["cardLinkGone"]
     }

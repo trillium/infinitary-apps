@@ -132,16 +132,52 @@ extension EnvironmentValues {
     /// and shorten the card under the finger.
     var barsAway: Bool { barsRecede && barsReceded && !keyboardUp && !composerFocused }
 
+    /// FORK-1503, the captain: "the area in yellow i want it to default to hidden until we swipe up". Home's cards take
+    /// the whole width of a phone's screen while Full-width cards is on, and the top bar starts hidden while Top bar
+    /// hidden on Home is on (`PhoneRoomier`); the workspace sets both, as it sets `barsRecede`.
+    var fullWidthCards = false
+    /// The count's pill floats above the message box now, so the last turn floats above it (`MessageComposer`).
+    var pillShown = false
+    var topBarHiddenOnHome = false
+    /// The top bar's own state, apart from the scroll's: which of a pull, a swipe or a key last showed it
+    /// (`PhoneTopBar`). Written only when it changes, as `barsReceded` is.
+    private(set) var topBar = PhoneTopBar()
+    /// Home's top bar (Settings, the tab strip, Filter and the project focus row) is away: until shown while Top bar
+    /// hidden on Home is on, with the scroll while it is off. The keyboard and the message box's focus never bring it back
+    /// while the switch is on, since the person typing wants the room.
+    var topBarAway: Bool { barsRecede && topBar.away(hiddenOnHome: topBarHiddenOnHome, scrolledAway: barsAway) }
+
     func readBars(_ reading: PhoneBarsRecede.Reading) {
         guard barsRecede else { return }
         let receded = bars.read(reading)
-        if receded != barsReceded { withAnimation(barsMotion) { barsReceded = receded } }
+        var next = topBar
+        if topBarHiddenOnHome { next.follow(bars) }
+        if receded != barsReceded || next != topBar { withAnimation(barsMotion) { barsReceded = receded; topBar = next } }
     }
 
-    /// Another card, the keyboard or another tab brings the bars back and starts the scroll's count again.
+    /// Another card, the keyboard or another tab brings the bars back, hides the top bar again where it starts hidden,
+    /// and starts the scroll's count again.
     func bringBarsBack() {
         bars.bringBack()
-        if barsReceded { withAnimation(barsMotion) { barsReceded = false } }
+        if barsReceded || topBar.revealed { withAnimation(barsMotion) { barsReceded = false; topBar.hide() } }
+    }
+
+    /// A pull, a swipe up on the arrows or the message box, or a key shows the top bar where it starts hidden.
+    func showTopBar() {
+        guard barsRecede, topBarHiddenOnHome, !topBar.revealed else { return }
+        withAnimation(barsMotion) { topBar.show() }
+    }
+
+    func toggleTopBar() {
+        guard barsRecede, topBarHiddenOnHome else { return }
+        withAnimation(barsMotion) { topBar.toggle() }
+    }
+
+    /// A drag on the arrows or the message box ended `translation` points down the screen from where it began.
+    func swipedForTopBar(by translation: Double) {
+        guard barsRecede, topBarHiddenOnHome else { return }
+        var next = topBar
+        if next.swiped(by: translation) { withAnimation(barsMotion) { topBar = next } }
     }
     /// The captain's Approve and build on comfortable Apple Pencil input: where the Pencil's move rule puts the message
     /// box (`PhonePencilPlacement`), and when a touch last came down and whether it was the Pencil, so a field's focus
@@ -359,6 +395,29 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         shown == .home && pages == .column && !(horizontalSize == .regular && verticalSize == .regular) && !voiceOver
             && (appearance?.cardsRoom ?? true)
     }
+    /// FORK-1503: Full-width cards, on a phone-sized window in one column; an iPad keeps today's card.
+    private var fullWidthCards: Bool {
+        pages == .column && !(horizontalSize == .regular && verticalSize == .regular) && (appearance?.fullWidthCards ?? true)
+    }
+    /// FORK-1503: Top bar hidden on Home, wherever the bars recede.
+    private var topBarHidden: Bool { barsRecede && (appearance?.topBarHidden ?? true) }
+    /// FORK-1503: the strip and Settings carry Command-1 to -4 and Command-comma, and leave with the top bar, so while it is
+    /// away those keys do their work and show it; Shift-Command-T shows or hides it. They stand unseen, as the strip's do.
+    @ViewBuilder private var topBarKeys: some View {
+        if messageContext.topBarHiddenOnHome && messageContext.barsRecede {
+            ZStack {
+                Button(PhoneMessages.phoneWorkspaceTopBarToggle()) { messageContext.toggleTopBar() }
+                    .keyboardShortcut("t", modifiers: [.command, .shift])
+                if messageContext.topBarAway {
+                    ForEach(tabs, id: \.self) { tab in
+                        Button(tab.title) { selection = tab; messageContext.showTopBar() }.keyboardShortcut(tab.key, modifiers: .command)
+                    }
+                    Button(PhoneMessages.phoneCommonSettings()) { messageContext.showTopBar() }.keyboardShortcut(",", modifiers: .command)
+                }
+            }
+            .opacity(0).allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
     private func togglePanels() {
         panelKeySelected = false
         appearance?.duoPanelsShown = panelsFolded
@@ -424,8 +483,10 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 ToolbarItem(placement: .principal) { PhoneCardSwipeReasonPill(reason: reason, context: messageContext) }
             }
         }
-        // FORK-734: Settings, the strip and Filter leave with the bar while the card's scroll takes it away.
-        .toolbar(messageContext.barsAway ? .hidden : .automatic, for: .navigationBar)
+        // FORK-734: Settings, the strip and Filter leave with the bar while the card's scroll takes it away; FORK-1503: with
+        // Top bar hidden on Home they stay away until a pull, a swipe up or a key shows them.
+        .toolbar(messageContext.topBarAway ? .hidden : .automatic, for: .navigationBar)
+        .background { topBarKeys }
         // The panel toggle runs when a card replaces the crew scene, and on Home with no card the Tailscale offer's
         // keys step aside while `messageContext.crewBrowsing` holds them, so the two responders never own the keys together.
         .background {
@@ -528,7 +589,13 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         }
         .onChange(of: barsRecede, initial: true) { _, recedes in
             messageContext.barsRecede = recedes
-            if !recedes { messageContext.bringBarsBack() }
+            // Coming back to Home, or leaving it, puts the top bar to where it starts.
+            messageContext.bringBarsBack()
+        }
+        .onChange(of: fullWidthCards, initial: true) { _, wide in messageContext.fullWidthCards = wide }
+        .onChange(of: topBarHidden, initial: true) { _, hidden in
+            messageContext.topBarHiddenOnHome = hidden
+            messageContext.bringBarsBack()
         }
         .onChange(of: reduceMotion, initial: true) { _, still in messageContext.barsMotion = still ? nil : .snappy }
         .onChange(of: messageContext.composerFocused) { _, focused in if focused { messageContext.bringBarsBack() } }
@@ -682,7 +749,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                     // FORK-734: on Home it leaves with the top bar; the reach line stays, since it says the computer is out
                     // of reach.
                     PhoneFocusRow(session: session).background(tab == .home ? .clear : PhoneTheme.background)
-                        .phoneStandsBack(tab == .home && messageContext.barsAway)
+                        .phoneStandsBack(tab == .home && messageContext.topBarAway)
                 }
             }
             // INF-1208's direction C: the tab controller asks the shown tab about the bar, so each tab asks for one row.
@@ -730,6 +797,11 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
                 // in a card does, and its scroll up brings them back.
                 let away = messageContext.composerAside || messageContext.barsAway
                 composer
+                    // FORK-1503: a swipe up of 24 points on the message box shows the top bar, and opens no keyboard.
+                    .simultaneousGesture(DragGesture(minimumDistance: 12).onEnded { value in
+                        guard abs(value.translation.height) > abs(value.translation.width) else { return }
+                        messageContext.swipedForTopBar(by: value.translation.height)
+                    })
                     .fixedSize(horizontal: false, vertical: true)
                     // Stepped aside, it answers to its own name, so a reading of the message box never finds it undrawn.
                     .accessibilityElement(children: .contain)

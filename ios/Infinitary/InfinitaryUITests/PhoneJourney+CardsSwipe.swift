@@ -11,7 +11,8 @@ import XCTest
 /// computer comes back with a not-sent line and sends nothing (INF-11143). A plan card's Critique tap reaches the
 /// computer as a critique and leaves the card on the deck unanswered (#426). A note whose body has not drawn takes neither
 /// a tap nor a throw toward its button until the body draws, and one whose body stopped keeps both (INF-14163). The deck's
-/// shown card stands where the row's does, with no card edge peeking above it (FORK-734).
+/// shown card stands where the row's does, with no card edge peeking above it (FORK-734), and with Full-width cards on it
+/// runs the screen's whole width (FORK-1503).
 extension PhoneJourney {
     func testCardsSwipeToDecide() async throws {
         try await launchJoined()
@@ -65,6 +66,29 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: room, timeout: 10),
                        .completed, "Return must turn More room for cards back on from keyboard focus")
+        // FORK-1503: the down arrow from More room for cards reaches Full-width cards and then Top bar hidden on Home, both
+        // launched off by the journeys; Space turns each on and Return off, and the up arrow goes back a row.
+        let wide = app.switches["phone-full-width-cards"].firstMatch
+        let top = app.switches["phone-top-bar-hidden"].firstMatch
+        XCTAssertEqual(wide.value as? String, "0", "The journey launches with Full-width cards off")
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        app.typeKey(" ", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: wide, timeout: 10),
+                       .completed, "Down from More room for cards must reach Full-width cards and Space turn it on")
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        app.typeKey(" ", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: top, timeout: 10),
+                       .completed, "Down from Full-width cards must reach Top bar hidden on Home and Space turn it on")
+        app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: wide, timeout: 10),
+                       .completed, "Up from Top bar hidden on Home must reach Full-width cards and Return turn it off")
+        app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
+        app.typeKey("\n", modifierFlags: [])
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: top, timeout: 10),
+                       .completed, "Return must turn Top bar hidden on Home off")
+        app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
+        app.typeKey(XCUIKeyboardKey.upArrow.rawValue, modifierFlags: [])
         tapOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn on")
@@ -117,6 +141,7 @@ extension PhoneJourney {
         XCTAssertEqual(shownCardFrame.frame.minY, rowTop, accuracy: 0.5,
                        "The deck's shown card must stand at the row's top, with no card edges peeking above it")
         picture("swipe-deck")
+        try await fullWidthDeckProblems(direct: direct)
         _ = try await home("capture-start")
         throwCard(right: true, from: cardHeading(direct))
         let undo = app.buttons["swipe-undo"].firstMatch
@@ -546,5 +571,40 @@ extension PhoneJourney {
         title.coordinate(withNormalizedOffset: CGVector(dx: startX, dy: 0.5))
             .press(forDuration: 0.05, thenDragTo: title.coordinate(withNormalizedOffset: CGVector(dx: endX, dy: 0.5)),
                    withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.2)
+    }
+
+    /// FORK-1503: with Full-width cards on, Swipe to decide's deck is the same: the shown card runs the screen's whole
+    /// width at the row's top, its text 8 points in, and the pill and buttons float; turned off again, the deck is as the
+    /// rest of this part reads it.
+    private func fullWidthDeckProblems(direct: String) async throws {
+        func flip(full: Bool) {
+            tapOnPhone(app.buttons["phone-settings"])
+            showThisPhoneSide()
+            let appearanceRow = app.buttons["phone-settings-appearance"]
+            XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
+            tapOnPhone(appearanceRow)
+            let wide = app.switches["phone-full-width-cards"].firstMatch
+            XCTAssertTrue(wide.waitForPresence(timeout: 10), app.debugDescription)
+            waitForSteadyTarget(phoneThemeTiles)
+            for _ in 0..<4 { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+            app.typeKey(" ", modifierFlags: [])
+            XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == %@", full ? "1" : "0"), object: wide, timeout: 10),
+                           .completed, "Full-width cards did not turn \(full ? "on" : "off")")
+            closeComputerDetails()
+        }
+        let rowTop = shownCardFrame.frame.minY
+        flip(full: true)
+        showCard(direct)
+        waitForShownBodyRevealed()
+        let card = shownCardFrame.frame
+        XCTAssertEqual(card.minX, app.frame.minX, accuracy: 1, "The deck's card must reach the screen's left edge")
+        XCTAssertEqual(card.width, app.frame.width, accuracy: 1, "The deck's card must run the screen's whole width")
+        XCTAssertEqual(app.staticTexts["card-title"].frame.minX - app.frame.minX, 8, accuracy: 2, "The deck's text stands 8 points in")
+        XCTAssertTrue(app.buttons["put-aside-card"].waitForPresence(timeout: 10), "The deck's buttons float at the screen's top right")
+        picture("swipe-deck-full-width")
+        flip(full: false)
+        showCard(direct)
+        waitForShownBodyRevealed()
+        XCTAssertEqual(shownCardFrame.frame.minY, rowTop, accuracy: 0.5, "Full-width cards off puts the deck's card back")
     }
 }

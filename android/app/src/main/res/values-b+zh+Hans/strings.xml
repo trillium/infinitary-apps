@@ -4690,6 +4690,8 @@
     <string name="phoneSettingsFoldSplit">在折痕处分开</string>
     <string name="phoneSettingsFoldSplitScope">像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按 iPad 的方式排布。</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">像书一样展开时，这部手机在折痕一侧显示任务和动态，另一侧显示主页。关闭后按平板电脑的方式排布。</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">通用</string>
     <string name="phoneSettingsGoogleSignedIn">已登录</string>
     <string name="phoneSettingsGoogleSignedOut">未登录</string>
@@ -4733,6 +4735,8 @@
     <string name="phoneSettingsThisIpadInline">这台 iPad</string>
     <string name="phoneSettingsThisPhone">这台手机</string>
     <string name="phoneSettingsThisPhoneInline">这台手机</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">版本 %1$s</string>
     <string name="phoneShortcutCardType">等待中的卡片</string>
     <string name="phoneShortcutCards">等待中：%1$s。</string>
@@ -4935,6 +4939,7 @@
     <string name="phoneWorkStateWorking">工作中</string>
     <string name="phoneWorkspaceShow">显示</string>
     <string name="phoneWorkspaceTabs">标签页</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">以 %1$s 身份</string>
     <string name="placeDirectedAwayWait">按你的长期指引等待 %1$s 回来：“%2$s”。已有的工作留在开始的地方。</string>
     <string name="placeDirectedChose">自动按照你的长期指引“%2$s”选择了 %1$s。</string>

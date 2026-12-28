@@ -5144,6 +5144,8 @@
     <string name="phoneSettingsFoldSplit">Dziel na zgięciu</string>
     <string name="phoneSettingsFoldSplitScope">Otwarty jak książka, ten telefon pokazuje Zadania i Aktywność po jednej stronie zgięcia, a Główną po drugiej. Wyłącz, aby układ był taki jak na iPadzie.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Otwarty jak książka, ten telefon pokazuje Zadania i Aktywność po jednej stronie zgięcia, a Główną po drugiej. Wyłącz, aby układ był taki jak na tablecie.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">General</string>
     <string name="phoneSettingsGoogleSignedIn">Zalogowano</string>
     <string name="phoneSettingsGoogleSignedOut">Nie zalogowano</string>
@@ -5190,6 +5192,8 @@
     <string name="phoneSettingsThisIpadInline">tego iPada</string>
     <string name="phoneSettingsThisPhone">Ten telefon</string>
     <string name="phoneSettingsThisPhoneInline">tego telefonu</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Wersja %1$s</string>
     <string name="phoneShortcutCardType">Czekająca karta</string>
     <string name="phoneShortcutCards">Czekają: %1$s.</string>
@@ -5413,6 +5417,7 @@
     <string name="phoneWorkStateWorking">W toku</string>
     <string name="phoneWorkspaceShow">Pokaż</string>
     <string name="phoneWorkspaceTabs">Zakładki</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">jako %1$s</string>
     <string name="placeDirectedAwayWait">Oczekiwanie na powrót komputera %1$s, zgodnie z twoją stałą wytyczną: „%2$s”. Rozpoczęta praca zostaje tam, gdzie się zaczęła.</string>
     <string name="placeDirectedChose">Automatycznie wybrano %1$s zgodnie z twoją stałą wytyczną „%2$s”.</string>

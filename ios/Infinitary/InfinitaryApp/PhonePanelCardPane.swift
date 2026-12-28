@@ -31,6 +31,10 @@ struct PhonePanelCardPane: View {
         return host.stand == .loading || host.stand == .drawn
     }
 
+    /// FORK-1503: a panel's card follows Full-width cards too, its text 8 points in.
+    @Environment(\.phoneFullWidthCards) private var fullWidth
+    private var inset: CGFloat { fullWidth ? CGFloat(PhoneRoomier.insetPt) : PhoneTheme.space4 }
+
     var body: some View {
         VStack(spacing: 0) {
             if let entry {
@@ -83,7 +87,7 @@ struct PhonePanelCardPane: View {
             .accessibilityHint(PhoneCardWords.panelLeaveRest)
             .accessibilityIdentifier("panel-card-hide")
         }
-        .padding(.leading, PhoneTheme.space4).padding(.trailing, PhoneTheme.space2).padding(.top, PhoneTheme.space2)
+        .padding(.leading, inset).padding(.trailing, PhoneTheme.space2).padding(.top, PhoneTheme.space2)
     }
 
     /// The panel's own card view: at its page's height up to the room the stage has, scrolling past it, or the whole
@@ -95,13 +99,13 @@ struct PhonePanelCardPane: View {
             if let host {
                 switch host.stand {
                 case .couldNotOpen(let failure):
-                    line(PhonePanelWords.couldNotOpen(failure)).padding(.horizontal, PhoneTheme.space4)
+                    line(PhonePanelWords.couldNotOpen(failure)).padding(.horizontal, inset)
                 case .unresponsive:
                     VStack(alignment: .leading, spacing: PhoneTheme.space2) {
                         line(PhonePanelWords.unresponsive)
                         Button(PhonePanelWords.retry, action: host.retry).buttonStyle(PhoneChoiceStyle(.secondary))
                     }
-                    .padding(.horizontal, PhoneTheme.space4)
+                    .padding(.horizontal, inset)
                 default:
                     let fills = entry.height == "fill"
                     ScrollView {
@@ -111,7 +115,7 @@ struct PhonePanelCardPane: View {
                                 .id(host.generation)
                                 .frame(height: fills ? pageHeight : host.contentHeight)
                                 .opacity(host.stand != .drawn ? 0 : 1)
-                                .padding(.horizontal, PhoneTheme.space4)
+                                .padding(.horizontal, inset)
                             if headScrolls { Color.clear.frame(height: PhoneTheme.space3) }
                         }
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { scrolledHeight = $0 }
@@ -120,7 +124,7 @@ struct PhonePanelCardPane: View {
                     .frame(minHeight: 0, maxHeight: fills ? .infinity : max(host.contentHeight, scrolledHeight))
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
                 }
-                PhonePanelFileStrip(opening: host.files, computer: host.computer).padding(.horizontal, PhoneTheme.space4)
+                PhonePanelFileStrip(opening: host.files, computer: host.computer).padding(.horizontal, inset)
             } else {
                 Color.clear.frame(height: 48)
             }

@@ -33,6 +33,10 @@ import UIKit
     var crewGrouping: String? { didSet { if let crewGrouping { PhoneCrewGrouping.save(crewGrouping) } } }
     /// FORK-734: More room for cards (`PhoneCardsRoom`), on until the person turns it off, saved on this device only.
     var cardsRoom: Bool { didSet { PhoneCardsRoom.save(cardsRoom) } }
+    /// FORK-1503: Full-width cards and Top bar hidden on Home (`PhoneRoomier`), on until the person turns them off, each
+    /// saved on this device only.
+    var fullWidthCards: Bool { didSet { PhoneRoomier.saveFullWidth(fullWidthCards) } }
+    var topBarHidden: Bool { didSet { PhoneRoomier.saveTopBarHidden(topBarHidden) } }
 
     init() {
         look = PhoneLook.saved()
@@ -48,6 +52,8 @@ import UIKit
         swipeToDecide = PhoneSwipeToDecide.saved()
         crewGrouping = PhoneCrewGrouping.saved()
         cardsRoom = PhoneCardsRoom.saved()
+        fullWidthCards = PhoneRoomier.fullWidthSaved()
+        topBarHidden = PhoneRoomier.topBarHiddenSaved()
         duoPanelsShown = UserDefaults.standard.bool(forKey: Self.duoPanelsKey)
     }
 

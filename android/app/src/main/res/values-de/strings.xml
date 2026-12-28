@@ -4842,6 +4842,8 @@
     <string name="phoneSettingsFoldSplit">An der Falz teilen</string>
     <string name="phoneSettingsFoldSplitScope">Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein iPad anordnet.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein Tablet anordnet.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">Allgemein</string>
     <string name="phoneSettingsGoogleSignedIn">Angemeldet</string>
     <string name="phoneSettingsGoogleSignedOut">Nicht angemeldet</string>
@@ -4886,6 +4888,8 @@
     <string name="phoneSettingsThisIpadInline">diesem iPad</string>
     <string name="phoneSettingsThisPhone">Dieses Telefon</string>
     <string name="phoneSettingsThisPhoneInline">diesem Telefon</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Version %1$s</string>
     <string name="phoneShortcutCardType">Wartende Karte</string>
     <string name="phoneShortcutCards">Wartet: %1$s.</string>
@@ -5095,6 +5099,7 @@
     <string name="phoneWorkStateWorking">Arbeitet</string>
     <string name="phoneWorkspaceShow">Anzeigen</string>
     <string name="phoneWorkspaceTabs">Tabs</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">als %1$s</string>
     <string name="placeDirectedAwayWait">Wartet, bis %1$s zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$s“. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeDirectedChose">Automatisch hat %1$s gewählt, nach deiner dauerhaften Vorgabe „%2$s“.</string>

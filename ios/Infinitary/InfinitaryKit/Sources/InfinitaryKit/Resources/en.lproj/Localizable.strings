@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "Split at the fold";
 "phoneSettingsFoldSplitScope" = "Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as an iPad does.";
 "phoneSettingsFoldSplitScopeAndroid" = "Open like a book, this phone shows Tasks and Activity on one side of the fold and Home on the other. Turn it off to lay out as a tablet does.";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "General";
 "phoneSettingsGoogleSignedIn" = "Signed in";
 "phoneSettingsGoogleSignedOut" = "Not signed in";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "this iPad";
 "phoneSettingsThisPhone" = "This phone";
 "phoneSettingsThisPhoneInline" = "this phone";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "Version %1$@";
 "phoneShortcutCardType" = "Waiting card";
 "phoneShortcutCards" = "Waiting: %1$@.";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "Working";
 "phoneWorkspaceShow" = "Show";
 "phoneWorkspaceTabs" = "Tabs";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "as %1$@";
 "placeDirectedAwayWait" = "Waiting for %1$@ to come back, as your standing direction says: “%2$@”. Existing work stays where it started.";
 "placeDirectedChose" = "Automatic chose %1$@, following your standing direction “%2$@”.";

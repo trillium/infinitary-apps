@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "在摺痕處分開";
 "phoneSettingsFoldSplitScope" = "像書一樣展開時，這支手機會在摺痕一側顯示「任務」和「動態」，另一側顯示「首頁」。關閉後會以 iPad 的方式排列。";
 "phoneSettingsFoldSplitScopeAndroid" = "像書一樣展開時，這支手機會在摺痕一側顯示「任務」和「動態」，另一側顯示「首頁」。關閉後會以平板電腦的方式排列。";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "一般";
 "phoneSettingsGoogleSignedIn" = "已登入";
 "phoneSettingsGoogleSignedOut" = "未登入";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "這台 iPad";
 "phoneSettingsThisPhone" = "這支手機";
 "phoneSettingsThisPhoneInline" = "這支手機";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "版本 %1$@";
 "phoneShortcutCardType" = "等待中的卡片";
 "phoneShortcutCards" = "等待中：%1$@。";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "工作中";
 "phoneWorkspaceShow" = "顯示";
 "phoneWorkspaceTabs" = "分頁";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "以 %1$@ 身分";
 "placeDirectedAwayWait" = "依照你的長期指引等待 %1$@ 回來：「%2$@」。現有的工作留在開始的地方。";
 "placeDirectedChose" = "自動依照你的長期指引「%2$@」選擇了 %1$@。";

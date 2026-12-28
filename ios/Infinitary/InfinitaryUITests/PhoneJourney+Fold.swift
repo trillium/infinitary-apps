@@ -102,7 +102,7 @@ extension PhoneJourney {
                        "A tap turns Split at the fold back on")
         closeFoldSettings()
         app.terminate()
-        app.launchArguments = ["-AppleLanguages", "(ar)", "-AppleLocale", "ar"]
+        app.launchArguments += ["-AppleLanguages", "(ar)", "-AppleLocale", "ar"]
         try await launchPhoneApp(app)
         foldLayout(.wide, "open like a book in Arabic")
         let backlog = phoneSidebar(app).buttons["group-backlog"]

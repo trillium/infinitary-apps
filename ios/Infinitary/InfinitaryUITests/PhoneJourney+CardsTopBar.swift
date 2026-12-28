@@ -14,7 +14,8 @@ extension PhoneJourney {
     /// only a 44-point bar stays in place, the minus's centre sits on its line's centre, the title scrolls away with the
     /// body, and every choice can be pressed at rest or after one scroll to the body's end. Each step's problems are
     /// gathered and reported together, so a failing run names every step that broke.
-    /// FORK-734 adds the receding bars, the last step: `recedingBarsProblems`.
+    /// FORK-734 adds the receding bars, step 6: `recedingBarsProblems`, and FORK-1503 the roomier layout, step 7:
+    /// `roomierProblems`.
     func testCardTopBar() async throws {
         try await launchJoined()
         let fixture = try await home("top-bar-card")
@@ -70,6 +71,7 @@ extension PhoneJourney {
         turnPhone(to: .portrait, in: app, moving: minus)
         problems += topBarProblems("5 turned on its side and back")
         problems += try await recedingBarsProblems(shortTitle: shortTitle)
+        problems += try await roomierProblems(title: title, shortTitle: shortTitle)
 
         XCTAssertTrue(problems.isEmpty, problems.joined(separator: "\n"))
     }
@@ -226,6 +228,135 @@ extension PhoneJourney {
         waitForShownBodyRevealed()
         dragPhoneCard(scroll, by: -160, in: app)
         _ = barsShow("after reading down with More room for cards off")
+        return problems
+    }
+
+    /// FORK-1503, the captain: "i want the areas in red to have their size reduced to give more room for the cards. The
+    /// area in yellow i want it to default to hidden until we swipe up". The journey launches with Full-width cards and
+    /// Top bar hidden on Home off, today's layout, which steps 1 to 6 read; this step turns both on, and More room for
+    /// cards back on, with the arrow keys, then reads, on the long card: the card across the screen's width with its text 8
+    /// points in; the buttons at the screen's top right, 16 points in and under the card's top, staying put as the card
+    /// changes; the count's pill above the message box, away while the card reads down and the keyboard is up; the top bar
+    /// away at rest and shown by a pull, by reading 24 points back up and by a swipe up on the message box, and hidden by
+    /// another card, reading down and the keyboard; and Shift-Command-T, Command-1 to -4 and Command-Comma.
+    private func roomierProblems(title: String, shortTitle: String) async throws -> [String] {
+        var problems: [String] = []
+        let say = { (words: String) in problems.append("7 roomier cards: \(words)") }
+        let screen = app.frame
+        let settings = app.buttons["phone-settings"]
+        let minus = app.buttons["put-aside-card"]
+        let field = app.textFields["message-box"]
+        let next = app.buttons["next-card"]
+        let receded = app.descendants(matching: .any).matching(identifier: "phone-composer-receded").firstMatch
+        func barShows(_ shows: Bool, _ when: String) -> Bool {
+            let ok = shows ? settings.waitForPresence(timeout: 10) && waitForPhonePress(settings) : settings.waitForAbsence(timeout: 10)
+            if !ok { say("the top bar \(shows ? "stayed away" : "stayed in view") \(when)") }
+            return ok
+        }
+
+        // Settings is in the bar, which these launches keep; the arrow keys walk Appearance as far as the three switches.
+        tapOnPhone(settings)
+        showThisPhoneSide()
+        let appearanceRow = app.buttons["phone-settings-appearance"]
+        XCTAssertTrue(appearanceRow.waitForPresence(timeout: 10), app.debugDescription)
+        tapOnPhone(appearanceRow)
+        let room = app.switches["phone-cards-room"].firstMatch
+        let wide = app.switches["phone-full-width-cards"].firstMatch
+        let top = app.switches["phone-top-bar-hidden"].firstMatch
+        XCTAssertTrue(room.waitForPresence(timeout: 10), app.debugDescription)
+        waitForSteadyTarget(phoneThemeTiles)
+        for _ in 0..<3 { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        for (name, toggle) in [("More room for cards", room), ("Full-width cards", wide), ("Top bar hidden on Home", top)] {
+            if toggle.value as? String != "1" { app.typeKey(" ", modifierFlags: []) }
+            if waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10) != .completed {
+                say("\(name) did not turn on from the keyboard")
+            }
+            if name != "Top bar hidden on Home" { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+        }
+        guard problems.isEmpty else { return problems }
+        closeComputerDetails()
+        XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
+        waitForShownBodyRevealed()
+        let scroll = app.scrollViews["card-scroll"].firstMatch
+        let card = shownCardFrame
+
+        // At rest.
+        guard barShows(false, "at rest on Home") else { return problems }
+        if abs(card.frame.minX - screen.minX) > 1 || abs(card.frame.width - screen.width) > 1 {
+            say("the card stands at \(card.frame), not across the screen's width \(screen)")
+        }
+        let heading = app.staticTexts["card-title"]
+        if abs(heading.frame.minX - screen.minX - 8) > 2 { say(String(format: "the title starts %.1f pt in, not 8", heading.frame.minX - screen.minX)) }
+        guard minus.waitForPresence(timeout: 10) else { say("the card's buttons are not on the screen"); return problems }
+        let restMinus = minus.frame
+        if abs(screen.maxX - restMinus.maxX - 16) > 2 { say(String(format: "the minus is %.1f pt from the right edge, not 16", screen.maxX - restMinus.maxX)) }
+        if abs(restMinus.midY - (card.frame.minY + 22.5)) > 2 { say(String(format: "the buttons' centre is %.1f pt under the card's top, not 22.5", restMinus.midY - card.frame.minY)) }
+        if !next.exists || !next.isHittable { say("the count's pill is not at rest") }
+        else if field.frame.minY - next.frame.maxY < -1 || field.frame.minY - next.frame.maxY > 24 {
+            say(String(format: "the pill stands %.1f pt above the message box", field.frame.minY - next.frame.maxY))
+        }
+        if app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch.exists { say("the last turn holds room with nothing new said") }
+        picture("top-bar 7 roomier at rest")
+        try await appearances("roomier-cards-hero", showing: minus)
+        guard barShows(false, "after the appearances changed") else { return problems }
+
+        // A pull shows the bar, and the buttons move down under it.
+        dragPhoneCard(scroll, by: 80, in: app)
+        guard barShows(true, "after a pull past the card's top") else { return problems }
+        if minus.frame.minY - restMinus.minY < 30 { say("the buttons did not move down under the top bar") }
+        picture("top-bar 7 top bar shown")
+
+        // Reading down takes the bar, the pill and the message box away, and the buttons stay.
+        dragPhoneCard(scroll, by: -160, in: app)
+        guard barShows(false, "after reading down") else { return problems }
+        if !receded.waitForPresence(timeout: 10) { say("the message box stayed in view after reading down") }
+        if next.exists && next.isHittable { say("the count's pill stayed in view after reading down") }
+        if !waitForPhonePress(minus) { say("the buttons left with the bars") }
+        if abs(minus.frame.minY - restMinus.minY) > 2 { say("the buttons moved while the card read down") }
+        picture("top-bar 7 reading down")
+
+        // Reading 24 points back up brings the pill and shows the bar.
+        dragPhoneCard(scroll, by: 60, in: app)
+        guard barShows(true, "after reading back up") else { return problems }
+        if !(next.waitForPresence(timeout: 10) && waitForPhonePress(next)) { say("the pill stayed away after reading back up") }
+
+        // Another card hides the bar, and the buttons stay where they were.
+        swipeRowLeft(from: scroll)
+        if !cardHeading(shortTitle).waitForPresence(timeout: 10) { say("the swipe never showed the short neighbour") }
+        guard barShows(false, "on another card") else { return problems }
+        waitForShownBodyRevealed()
+        if !waitForPhonePress(minus) { say("the buttons were not on the neighbour") }
+        else if abs(minus.frame.minX - restMinus.minX) > 1 || abs(minus.frame.minY - restMinus.minY) > 1 {
+            say("the buttons moved from \(restMinus) to \(minus.frame) as the card changed")
+        }
+
+        // A swipe up on the message box shows the bar and opens no keyboard.
+        let start = field.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -80)), withVelocity: .slow, thenHoldForDuration: 0.2)
+        guard barShows(true, "after a swipe up on the message box") else { return problems }
+        if app.keyboards.firstMatch.exists { say("the swipe on the message box opened the keyboard") }
+
+        // Typing keeps it away, the pill with it.
+        tapOnPhone(field)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
+        guard barShows(false, "while typing") else { return problems }
+        if next.exists && next.isHittable { say("the pill stood over the keyboard") }
+        try await pressPhoneKey("k", modifiers: [.command, .shift], in: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10), app.debugDescription)
+
+        // Keys: Shift-Command-T shows and hides the bar, Command-2 and Command-1 switch tabs, and Command-Comma shows it.
+        try await pressPhoneKey("t", modifiers: [.command, .shift], in: app)
+        guard barShows(true, "after Shift-Command-T") else { return problems }
+        try await pressPhoneKey("t", modifiers: [.command, .shift], in: app)
+        guard barShows(false, "after Shift-Command-T again") else { return problems }
+        try await pressPhoneKey("2", modifiers: .command, in: app)
+        if waitForPhonePredicate(NSPredicate(format: "selected == true"), object: app.buttons["tab-tasks"], timeout: 10) != .completed {
+            say("Command-2 did not show Tasks with the bar away")
+        }
+        try await pressPhoneKey("1", modifiers: .command, in: app)
+        guard barShows(false, "back on Home after Command-1") else { return problems }
+        try await pressPhoneKey(",", modifiers: .command, in: app)
+        _ = barShows(true, "after Command-Comma")
         return problems
     }
 

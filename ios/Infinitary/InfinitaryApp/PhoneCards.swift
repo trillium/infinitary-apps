@@ -13,6 +13,8 @@ struct PhoneCards<Content: View>: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.verticalSizeClass) private var verticalSize
     @State var selected: String?
+    /// FORK-1503: the width of the floating buttons' group, which the first line of a card's head leaves free.
+    @State private var controlsWidth: CGFloat = 0
     @State var past: PhoneCard?
     @State private var previousIDs: [String] = []
     /// The cards the project focus held off the row at its last change: one it brings back returns to its place and is
@@ -76,8 +78,14 @@ struct PhoneCards<Content: View>: View {
     /// FORK-734: the arrows and the count leave with the top bar as the card scrolls down, unless a held throw's Undo,
     /// its words or the deck's menu stand in their place.
     private var pagerAway: Bool {
-        messageContext.barsAway && deck.heldEntry == nil && deck.notSent == nil && !deck.menuOpen
+        (messageContext.barsAway || (fullWidth && messageContext.keyboardUp)) && deck.heldEntry == nil && deck.notSent == nil
+            && !deck.menuOpen
     }
+
+    /// FORK-1503: Full-width cards (`PhoneRoomier`) on a phone-sized window.
+    private var fullWidth: Bool { messageContext.fullWidthCards }
+    /// FORK-1503: the count floats as a pill over the card's foot, 6 points above the message box, outside the layout.
+    private var floatsPager: Bool { fullWidth && hasPager && !sharedFoot }
 
     private var stage: some View {
         VStack(spacing: 0) {
@@ -98,11 +106,35 @@ struct PhoneCards<Content: View>: View {
             // INF-2095: the count and its menu take the stack in the same update, so it never draws a count its menu lacks.
             // INF-2568: on a phone on its side the keyboard leaves about two lines of room, which the field typed in needs.
             // INF-3468: on any device, while a text box in the card holds the keyboard, the pager steps aside for the card.
-            if hasPager && !sharedFoot { pager.padding(.top, PhoneTheme.space3).phoneStandsBack(pagerAway) }
+            if hasPager && !sharedFoot && !fullWidth { pager.padding(.top, PhoneTheme.space3).phoneStandsBack(pagerAway) }
         }
         // INF-3110, the captain's "widen the card only": the card takes the stage's whole width less its gutters on any width,
         // so a card beside it shows the same 8-point edge on an iPad as on an iPhone; the message box keeps the column.
-        .padding(.horizontal, PhoneTheme.space4).frame(maxWidth: .infinity)
+        // FORK-1503: Full-width cards leaves it no gutters.
+        .padding(.horizontal, fullWidth ? 0 : PhoneTheme.space4).frame(maxWidth: .infinity)
+        .environment(\.phoneFullWidthCards, fullWidth)
+        .environment(\.phoneControlsWidth, controlsWidth)
+        .overlayPreferenceValue(PhoneFloatingControlsKey.self) { PhoneFloatingControlsLayer(controls: $0, width: $controlsWidth) }
+        .overlay(alignment: .bottom) { if floatsPager { floatingPager } }
+        .onChange(of: floatsPager && !pagerAway, initial: true) { _, shown in messageContext.pillShown = shown }
+    }
+
+    /// FORK-1503: the count and its arrows in one glass pill, 33 points tall with 44-point touch areas, centred 6 points
+    /// above the message box. It steps aside as FORK-734's scroll down does and while the keyboard is up, and comes back
+    /// as scroll up, a pull or another card brings the bars back. A swipe up of 24 points on it shows the top bar.
+    private var floatingPager: some View {
+        pager
+            .frame(height: CGFloat(PhoneRoomier.controlsHeightPt))
+            .padding(.horizontal, PhoneTheme.space2)
+            .modifier(PhoneGlassCapsule())
+            .simultaneousGesture(DragGesture(minimumDistance: 12).onEnded { value in
+                guard abs(value.translation.height) > abs(value.translation.width) else { return }
+                messageContext.swipedForTopBar(by: value.translation.height)
+            })
+            // The stage ends the message box's own top gap above the box; the pill stands 6 points over the box itself.
+            .offset(y: PhoneTheme.space3 - CGFloat(PhoneRoomier.pillGapPt))
+            .opacity(pagerAway ? 0 : 1).allowsHitTesting(!pagerAway).accessibilityHidden(pagerAway)
+            .animation(messageContext.barsMotion, value: pagerAway)
     }
 
     var body: some View {
@@ -327,7 +359,7 @@ struct PhoneCards<Content: View>: View {
         .overlay { if reduceMotion { PhoneCardSwipeChip(deck: deck) } }
         // FORK-734: with the bars away the tab strip the reason pill stands over is gone, so it stands over the card's top.
         .overlay(alignment: .top) {
-            if messageContext.barsAway, let reason = messageContext.swipeReason {
+            if messageContext.topBarAway, let reason = messageContext.swipeReason {
                 PhoneCardSwipeReasonPill(reason: reason, context: messageContext).padding(.top, PhoneTheme.space2)
             }
         }
@@ -363,7 +395,7 @@ struct PhoneCards<Content: View>: View {
         .overlay { PhoneCardRowHint(row: row) }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { row.width = $0 }
         // The neighbours' edges show in the room between the card and the screen's edge, never past it.
-        .clipShape(PhoneCardRowClip(room: PhoneTheme.space4))
+        .clipShape(PhoneCardRowClip(room: fullWidth ? 0 : PhoneTheme.space4))
         .overlay(alignment: .topLeading) {
             if let probe = PhoneCardRowProbe.shared {
                 PhoneCardRowProbeReading(probe: probe, beside: bodies.drawn(rowCards.filter { $0.slot != 0 }.map(\.card)), row: row)
@@ -831,6 +863,10 @@ struct PhoneCardSide: Equatable {
 }
 
 struct PhoneCardPane: View {
+    /// FORK-1503: the card runs the screen's whole width (`PhoneRoomier`), its buttons float at the stage's top right,
+    /// and the first line of its head leaves them room.
+    @Environment(\.phoneFullWidthCards) var fullWidth
+    @Environment(\.phoneControlsWidth) var controlsWidth
     let card: PhoneCard
     let session: ReadOnlySession
     /// INF-3460: the row's kept bodies; none for a past card, which stands alone.
@@ -1090,7 +1126,7 @@ struct PhoneCardPane: View {
     }
 
     /// INF-6136: the bar stays on an upright phone or with the choices at the foot; else the whole card scrolls (docs/ios.md).
-    var barStays: Bool { pinsFrame || !phoneOnItsSide(verticalSize) }
+    var barStays: Bool { !fullWidth && (pinsFrame || !phoneOnItsSide(verticalSize)) }
 
     /// The face's height from its parts: the bar when it stays, the scroller at its content's height up to the room the
     /// stage leaves it, and the foot when pinned. The plain edges beside the shown card take this, not `surfaceHeight`:
@@ -1114,7 +1150,7 @@ struct PhoneCardPane: View {
 
     /// INF-6136: only the face's measure reaches the frame's shape; the blanks drawn while the back shows or turns never do.
     var measuredFoot: some View {
-        foot.fixedSize(horizontal: false, vertical: true)
+        foot.padding(.bottom, pinsFrame ? pillRoom : 0).fixedSize(horizontal: false, vertical: true)
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                 footMeasured = height
                 if !backMounted { footHeight = height }
@@ -1134,6 +1170,8 @@ struct PhoneCardPane: View {
             if messageContext.keyboardUp && value.translation.height > 30
                 && value.translation.height > abs(value.translation.width) { dismissPhoneKeyboard() }
         })
+        // FORK-1503: the shown card's buttons stand in the stage's top right corner, not on the sliding card.
+        .preference(key: PhoneFloatingControlsKey.self, value: floatingControls)
         // INF-3110: every card in the row leans about its own foot; INF-3460: the one the finger took leans furthest.
         .modifier(PhoneCardRowLean(row: row, card: card.id))
         .coordinateSpace(.named(Self.paneSpace))
@@ -1327,7 +1365,7 @@ struct PhoneCardPane: View {
     /// It bounces on until that scroll settles, after the keyboard has gone; with the keyboard down, one that fits holds still.
     /// FORK-734: while the bars are away a card that fits whole bounces too, so a pull past its top brings them back.
     var bounce: ScrollBounceBehavior {
-        messageContext.keyboardUp || bouncesUntilRest || messageContext.barsAway ? .always : .basedOnSize
+        messageContext.keyboardUp || bouncesUntilRest || messageContext.barsAway || messageContext.topBarAway ? .always : .basedOnSize
     }
 
     /// A scroll holds the bounce from a phase change while the keyboard is up until it comes to rest; one that starts
@@ -1380,7 +1418,7 @@ struct PhoneCardPane: View {
 
     /// The card's face: everything a choice needs, with the thread's latest line at its foot.
     var front: some View {
-        let shape = RoundedRectangle(cornerRadius: PhoneTheme.cardRadius, style: .continuous)
+        let shape = cardShape
         // INF-944 items 1 and 2, the Mac's shape, with INF-6136's top bar: the one-line bar stays in the frame, and the
         // rest of the head and the body scroll under it in this one native scroller, the choices at the frame's foot when
         // they fit (shapeFrame). The body's web view never scrolls on its own.
@@ -1391,9 +1429,11 @@ struct PhoneCardPane: View {
                     VStack(alignment: .leading, spacing: 0) {
                         if !barStays { measuredBar }
                         headRest
-                        content.padding([.horizontal], PhoneTheme.space4).padding(.bottom, PhoneTheme.space4)
+                        content.padding([.horizontal], inset).padding(.bottom, PhoneTheme.space4)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         if hasFoot && !pinsFrame { measuredFoot }
+                        // FORK-1503: the count's pill floats over the card's foot, so the content ends above it.
+                        if fullWidth && !(hasFoot && pinsFrame) { Color.clear.frame(height: pillRoom) }
                         Color.clear.frame(height: 0).id(Self.contentEnd)
                         // INF-3468: the reply, or a text box at the body's foot, sits a little less than the margin above
                         // the end of the card's content, so while a card's box types in a card that runs past its scroller,
@@ -1468,7 +1508,7 @@ struct PhoneCardPane: View {
     /// card's title in one muted line, the messages as the face drew them before, and the same field and choices at its
     /// foot. It stands as tall as the face at least, and grows with its thread up to the stage's height.
     var back: some View {
-        let shape = RoundedRectangle(cornerRadius: PhoneTheme.cardRadius, style: .continuous)
+        let shape = cardShape
         let ideal = backHeadHeight + threadHeight + backFootHeight
         let height = min(paneHeight > 0 ? paneHeight : .infinity, max(surfaceHeight, ideal))
         return VStack(alignment: .leading, spacing: 0) {
@@ -1494,16 +1534,21 @@ struct PhoneCardPane: View {
                     Spacer(minLength: PhoneTheme.space2)
                     Text(PhoneCardWords.threadCount(messages.count).uppercased()).font(PhoneFont.micro)
                         .foregroundStyle(PhoneTheme.muted).accessibilityIdentifier("thread-count")
-                    reportButton(.back)
-                    // The captain's ask: a card showing its thread still offers its minus, and its size control too.
-                    readAloudButton(.back)
-                    PhoneCardSizeButton()
-                    putAsideButton(.back)
+                    if fullWidth {
+                        // FORK-1503: the buttons float at the stage's top right; the head leaves them room.
+                        Color.clear.frame(width: controlsWidth, height: 44)
+                    } else {
+                        reportButton(.back)
+                        // The captain's ask: a card showing its thread still offers its minus, and its size control too.
+                        readAloudButton(.back)
+                        PhoneCardSizeButton()
+                        putAsideButton(.back)
+                    }
                 }
                 Text(card.title).font(PhoneFont.caption).foregroundStyle(PhoneTheme.muted).lineLimit(1)
                     .padding(.bottom, PhoneTheme.space2).accessibilityIdentifier("thread-title")
             }
-            .padding(.leading, PhoneTheme.space3).padding(.trailing, PhoneTheme.space4)
+            .padding(.leading, PhoneTheme.space3).padding(.trailing, fullWidth ? inset : PhoneTheme.space4)
             // INF-3106 direction B: a tap on the thread's head puts the keyboard away; Card still turns the card over.
             .contentShape(Rectangle())
             .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
@@ -1515,7 +1560,7 @@ struct PhoneCardPane: View {
                 .frame(maxHeight: threadHeight > 0 ? threadHeight : nil)
             Spacer(minLength: 0)
             if CardReader.shared.isReading(card.id), showsBack {
-                CardReadingStrip(reader: CardReader.shared).padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space2)
+                CardReadingStrip(reader: CardReader.shared).padding(.horizontal, inset).padding(.bottom, PhoneTheme.space2)
             }
             backFoot.fixedSize(horizontal: false, vertical: true)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { backFootHeight = $0 }
@@ -1537,7 +1582,7 @@ struct PhoneCardPane: View {
             PhoneCarryLine(carry: carry)
             choiceRow
         }
-        .padding(.horizontal, PhoneTheme.space4).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3)
+        .padding(.horizontal, inset).padding(.top, PhoneTheme.space2).padding(.bottom, PhoneTheme.space3 + pillRoom)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .top) { Rectangle().fill(PhoneTheme.line).frame(height: 1) }
     }
@@ -1599,14 +1644,16 @@ struct PhoneCardPane: View {
                     .layoutPriority(-1).accessibilityIdentifier("card-place")
             }
             Spacer(minLength: 0)
-            PhoneCardShareControls(card: card, session: session)
-            reportButton(.face)
-            readAloudButton(.face)
-            PhoneCardSizeButton()
-            putAsideButton(.face)
+            if !fullWidth {
+                PhoneCardShareControls(card: card, session: session)
+                reportButton(.face)
+                readAloudButton(.face)
+                PhoneCardSizeButton()
+                putAsideButton(.face)
+            }
         }
         .frame(minHeight: 44)
-        .padding(.horizontal, PhoneTheme.space4)
+        .padding(.leading, inset).padding(.trailing, fullWidth ? inset + controlsWidth : inset)
         .contentShape(Rectangle())
         // INF-3106 direction B: a tap on the card's head puts the keyboard away; the head's own buttons keep their taps.
         .onTapGesture { if messageContext.keyboardUp { dismissPhoneKeyboard() } }
@@ -1644,7 +1691,7 @@ struct PhoneCardPane: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, PhoneTheme.space4).padding(.bottom, PhoneTheme.space3)
+        .padding(.horizontal, inset).padding(.bottom, PhoneTheme.space3)
         .contentShape(Rectangle())
         // INF-3106 direction B: tapping only while the keyboard is up, so the body's taps, such as Point at's, reach it.
         .gesture(TapGesture().onEnded { dismissPhoneKeyboard() }, including: messageContext.keyboardUp ? .all : .subviews)

@@ -34,6 +34,8 @@ struct PhoneSettingsSheet: View {
     /// This device's own Read cards aloud switch, on until a person turns it off (docs/ios.md, "Reading a card aloud").
     @AppStorage(CardReader.enabledKey) private var readCardsAloud = true
     @FocusState private var roomFocused: Bool
+    @FocusState private var fullWidthFocused: Bool
+    @FocusState private var topBarFocused: Bool
     @FocusState private var groupingFocused: Bool
     /// Which About link the keyboard rings; none until Tab is pressed.
     @State private var aboutRing: String?
@@ -588,11 +590,12 @@ struct PhoneSettingsSheet: View {
             if appearance.foldSeen { foldSplit(appearance) }
             if appearance.pencilSeen { pencilTop(appearance) }
             cardsRoom(appearance)
+            roomierSwitches(appearance)
             readCardsAloudRow
             PhoneRecordPinRow(device: label, focused: $recordPinFocused)
             if groupingShown { crewGrouping(appearance) }
         }
-        .arrowsReachRecordPin(from: $roomFocused, read: $readFocused, pin: $recordPinFocused)
+        .arrowsReachRecordPin(from: $topBarFocused, read: $readFocused, pin: $recordPinFocused)
     }
 
     /// Group crew animation is this device's own choice (docs/ios.md, "Grouping the crew"), shown as the computer
@@ -743,6 +746,7 @@ struct PhoneSettingsSheet: View {
                     .focusable().focused($roomFocused)
                     .onKeyPress(.return) { appearance.cardsRoom.toggle(); return .handled }
                     .onKeyPress(.space) { appearance.cardsRoom.toggle(); return .handled }
+                    .onKeyPress(.downArrow) { fullWidthFocused = true; return .handled }
                     .onKeyPress(.upArrow) {
                         if appearance.pencilSeen { pencilFocused = true } else if appearance.foldSeen { foldFocused = true }
                         else { swipeFocused = true }
@@ -755,6 +759,42 @@ struct PhoneSettingsSheet: View {
             Text(PhoneMessages.phoneSettingsCardsRoomScope(device: label))
                 .font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("phone-cards-room-scope")
+        }
+    }
+
+    /// FORK-1503: Full-width cards and Top bar hidden on Home, each this device's own switch (`PhoneRoomier`), on by
+    /// default and never sent to the computer. They follow More room for cards and end Appearance's arrow walk, so the walk
+    /// on to Read cards aloud and the record pin starts from the second. Return or Space flips a row, the down arrow goes
+    /// to the next and the up arrow back.
+    @ViewBuilder private func roomierSwitches(_ appearance: PhoneAppearance) -> some View {
+        @Bindable var appearance = appearance
+        roomierSwitch(PhoneMessages.phoneSettingsFullWidthCards(), scope: PhoneMessages.phoneSettingsFullWidthCardsScope(device: label),
+                      isOn: $appearance.fullWidthCards, focus: $fullWidthFocused, up: { roomFocused = true },
+                      down: { topBarFocused = true }, identifier: "phone-full-width-cards")
+        roomierSwitch(PhoneMessages.phoneSettingsTopBarHidden(), scope: PhoneMessages.phoneSettingsTopBarHiddenScope(device: label),
+                      isOn: $appearance.topBarHidden, focus: $topBarFocused, up: { fullWidthFocused = true },
+                      down: nil, identifier: "phone-top-bar-hidden")
+    }
+
+    private func roomierSwitch(_ title: String, scope: String, isOn: Binding<Bool>, focus: FocusState<Bool>.Binding,
+                               up: @escaping () -> Void, down: (() -> Void)?, identifier: String) -> some View {
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(title).font(PhoneFont.headline)
+                Spacer(minLength: 0)
+                Toggle(title, isOn: isOn)
+                    .labelsHidden().tint(PhoneTheme.accent)
+                    .focusable().focused(focus)
+                    .onKeyPress(.return) { isOn.wrappedValue.toggle(); return .handled }
+                    .onKeyPress(.space) { isOn.wrappedValue.toggle(); return .handled }
+                    .onKeyPress(.upArrow) { up(); return .handled }
+                    .onKeyPress(.downArrow) { if let down { down(); return .handled }; return .ignored }
+                    .overlay { if focus.wrappedValue { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+                    .accessibilityIdentifier(identifier)
+            }
+            .padding(.top, PhoneTheme.space3)
+            Text(scope).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("\(identifier)-scope")
         }
     }
 

@@ -5146,6 +5146,8 @@
     <string name="phoneSettingsFoldSplit">Разделять по сгибу</string>
     <string name="phoneSettingsFoldSplitScope">Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на iPad.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на планшете.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">Основные</string>
     <string name="phoneSettingsGoogleSignedIn">Вход выполнен</string>
     <string name="phoneSettingsGoogleSignedOut">Вход не выполнен</string>
@@ -5192,6 +5194,8 @@
     <string name="phoneSettingsThisIpadInline">этого iPad</string>
     <string name="phoneSettingsThisPhone">Этот телефон</string>
     <string name="phoneSettingsThisPhoneInline">этого телефона</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Версия %1$s</string>
     <string name="phoneShortcutCardType">Ожидающая карточка</string>
     <string name="phoneShortcutCards">Ждут: %1$s.</string>
@@ -5415,6 +5419,7 @@
     <string name="phoneWorkStateWorking">В работе</string>
     <string name="phoneWorkspaceShow">Показать</string>
     <string name="phoneWorkspaceTabs">Вкладки</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">как %1$s</string>
     <string name="placeDirectedAwayWait">Ожидание возвращения компьютера %1$s, как сказано в вашем постоянном указании: «%2$s». Уже начатая работа остаётся там, где началась.</string>
     <string name="placeDirectedChose">Автоматически выбран %1$s по вашему постоянному указанию: «%2$s».</string>

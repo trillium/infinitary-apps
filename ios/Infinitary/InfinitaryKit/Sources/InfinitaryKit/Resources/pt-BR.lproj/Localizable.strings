@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "Dividir na dobra";
 "phoneSettingsFoldSplitScope" = "Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um iPad.";
 "phoneSettingsFoldSplitScopeAndroid" = "Aberto como um livro, este celular mostra Tarefas e Atividade de um lado da dobra e Início do outro. Desative para organizar como um tablet.";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "Geral";
 "phoneSettingsGoogleSignedIn" = "Login feito";
 "phoneSettingsGoogleSignedOut" = "Sem login";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "este iPad";
 "phoneSettingsThisPhone" = "Este celular";
 "phoneSettingsThisPhoneInline" = "este celular";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "Versão %1$@";
 "phoneShortcutCardType" = "Cartão aguardando";
 "phoneShortcutCards" = "Aguardando: %1$@.";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "Trabalhando";
 "phoneWorkspaceShow" = "Mostrar";
 "phoneWorkspaceTabs" = "Abas";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "como %1$@";
 "placeDirectedAwayWait" = "Aguardando %1$@ voltar, como diz sua diretriz permanente: “%2$@”. O trabalho existente fica onde começou.";
 "placeDirectedChose" = "O Automático escolheu %1$@, seguindo sua diretriz permanente “%2$@”.";

@@ -36,6 +36,9 @@ public struct PhoneBarsRecede: Equatable, Sendable {
     public static let pullPt: Double = 8
 
     public private(set) var receded = false
+    /// The newest reading was the person pulling the card down past its top or reading back up the travel: what shows
+    /// Home's top bar while it starts hidden (`PhoneTopBar`). It holds for that reading only.
+    public private(set) var returned = false
     private var last: Reading?
     /// The content's travel since the person last changed direction: above 0 reading further down, below 0 back up.
     private var travel: Double = 0
@@ -46,8 +49,10 @@ public struct PhoneBarsRecede: Equatable, Sendable {
     @discardableResult
     public mutating func read(_ reading: Reading) -> Bool {
         defer { last = reading }
+        returned = false
         if reading.byPerson && reading.offset < -Self.pullPt {
             receded = false
+            returned = true
             travel = 0
             return receded
         }
@@ -60,7 +65,7 @@ public struct PhoneBarsRecede: Equatable, Sendable {
         let moved = Self.within(reading) - Self.within(last)
         guard moved != 0 else { return receded }
         travel = (moved > 0) == (travel > 0) || travel == 0 ? travel + moved : moved
-        if travel >= Self.travelPt { receded = true } else if travel <= -Self.travelPt { receded = false }
+        if travel >= Self.travelPt { receded = true } else if travel <= -Self.travelPt { receded = false; returned = true }
         return receded
     }
 

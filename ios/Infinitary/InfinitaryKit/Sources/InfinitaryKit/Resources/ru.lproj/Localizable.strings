@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "Разделять по сгибу";
 "phoneSettingsFoldSplitScope" = "Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на iPad.";
 "phoneSettingsFoldSplitScopeAndroid" = "Когда этот телефон раскрыт как книга, по одну сторону сгиба он показывает вкладки «Задачи» и «Активность», а по другую — вкладку «Главная». Выключите, чтобы раскладка была как на планшете.";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "Основные";
 "phoneSettingsGoogleSignedIn" = "Вход выполнен";
 "phoneSettingsGoogleSignedOut" = "Вход не выполнен";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "этого iPad";
 "phoneSettingsThisPhone" = "Этот телефон";
 "phoneSettingsThisPhoneInline" = "этого телефона";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "Версия %1$@";
 "phoneShortcutCardType" = "Ожидающая карточка";
 "phoneShortcutCards" = "Ждут: %1$@.";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "В работе";
 "phoneWorkspaceShow" = "Показать";
 "phoneWorkspaceTabs" = "Вкладки";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "как %1$@";
 "placeDirectedAwayWait" = "Ожидание возвращения компьютера %1$@, как сказано в вашем постоянном указании: «%2$@». Уже начатая работа остаётся там, где началась.";
 "placeDirectedChose" = "Автоматически выбран %1$@ по вашему постоянному указанию: «%2$@».";

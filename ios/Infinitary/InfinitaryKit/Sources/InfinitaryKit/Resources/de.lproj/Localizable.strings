@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "An der Falz teilen";
 "phoneSettingsFoldSplitScope" = "Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein iPad anordnet.";
 "phoneSettingsFoldSplitScopeAndroid" = "Wie ein Buch aufgeklappt zeigt dieses Telefon Aufgaben und Aktivität auf der einen Seite der Falz und die Übersicht auf der anderen. Schalte es aus, damit es sich wie ein Tablet anordnet.";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "Allgemein";
 "phoneSettingsGoogleSignedIn" = "Angemeldet";
 "phoneSettingsGoogleSignedOut" = "Nicht angemeldet";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "diesem iPad";
 "phoneSettingsThisPhone" = "Dieses Telefon";
 "phoneSettingsThisPhoneInline" = "diesem Telefon";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "Version %1$@";
 "phoneShortcutCardType" = "Wartende Karte";
 "phoneShortcutCards" = "Wartet: %1$@.";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "Arbeitet";
 "phoneWorkspaceShow" = "Anzeigen";
 "phoneWorkspaceTabs" = "Tabs";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "als %1$@";
 "placeDirectedAwayWait" = "Wartet, bis %1$@ zurück ist, wie deine dauerhafte Vorgabe sagt: „%2$@“. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeDirectedChose" = "Automatisch hat %1$@ gewählt, nach deiner dauerhaften Vorgabe „%2$@“.";

@@ -4690,6 +4690,8 @@
     <string name="phoneSettingsFoldSplit">Chia đôi tại nếp gấp</string>
     <string name="phoneSettingsFoldSplitScope">Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên iPad.</string>
     <string name="phoneSettingsFoldSplitScopeAndroid">Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên máy tính bảng.</string>
+    <string name="phoneSettingsFullWidthCards">Full-width cards</string>
+    <string name="phoneSettingsFullWidthCardsScope">On an iPhone, a card fills the screen\'s width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$s only.</string>
     <string name="phoneSettingsGeneral">Cài đặt chung</string>
     <string name="phoneSettingsGoogleSignedIn">Đã đăng nhập</string>
     <string name="phoneSettingsGoogleSignedOut">Chưa đăng nhập</string>
@@ -4733,6 +4735,8 @@
     <string name="phoneSettingsThisIpadInline">iPad này</string>
     <string name="phoneSettingsThisPhone">Điện thoại này</string>
     <string name="phoneSettingsThisPhoneInline">điện thoại này</string>
+    <string name="phoneSettingsTopBarHidden">Top bar hidden on Home</string>
+    <string name="phoneSettingsTopBarHiddenScope">On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$s only.</string>
     <string name="phoneSettingsVersion">Phiên bản %1$s</string>
     <string name="phoneShortcutCardType">Thẻ đang chờ</string>
     <string name="phoneShortcutCards">Đang chờ: %1$s.</string>
@@ -4935,6 +4939,7 @@
     <string name="phoneWorkStateWorking">Đang làm</string>
     <string name="phoneWorkspaceShow">Hiển thị</string>
     <string name="phoneWorkspaceTabs">Thẻ mục</string>
+    <string name="phoneWorkspaceTopBarToggle">Show or hide the top bar</string>
     <string name="placeAs">dưới tên người dùng %1$s</string>
     <string name="placeDirectedAwayWait">Đang chờ %1$s quay lại, theo chỉ dẫn cố định của bạn: “%2$s”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeDirectedChose">Tự động đã chọn %1$s, theo chỉ dẫn cố định của bạn “%2$s”.</string>

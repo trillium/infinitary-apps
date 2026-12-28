@@ -4379,6 +4379,8 @@ public enum PhoneMessages {
     public static func `phoneSettingsFoldSplit`() -> String { PhoneWords.format("phoneSettingsFoldSplit", []) }
     public static func `phoneSettingsFoldSplitScope`() -> String { PhoneWords.format("phoneSettingsFoldSplitScope", []) }
     public static func `phoneSettingsFoldSplitScopeAndroid`() -> String { PhoneWords.format("phoneSettingsFoldSplitScopeAndroid", []) }
+    public static func `phoneSettingsFullWidthCards`() -> String { PhoneWords.format("phoneSettingsFullWidthCards", []) }
+    public static func `phoneSettingsFullWidthCardsScope`(`device`: String) -> String { PhoneWords.format("phoneSettingsFullWidthCardsScope", [`device`]) }
     public static func `phoneSettingsGeneral`() -> String { PhoneWords.format("phoneSettingsGeneral", []) }
     public static func `phoneSettingsGoogleSignedIn`() -> String { PhoneWords.format("phoneSettingsGoogleSignedIn", []) }
     public static func `phoneSettingsGoogleSignedOut`() -> String { PhoneWords.format("phoneSettingsGoogleSignedOut", []) }
@@ -4420,6 +4422,8 @@ public enum PhoneMessages {
     public static func `phoneSettingsThisIpadInline`() -> String { PhoneWords.format("phoneSettingsThisIpadInline", []) }
     public static func `phoneSettingsThisPhone`() -> String { PhoneWords.format("phoneSettingsThisPhone", []) }
     public static func `phoneSettingsThisPhoneInline`() -> String { PhoneWords.format("phoneSettingsThisPhoneInline", []) }
+    public static func `phoneSettingsTopBarHidden`() -> String { PhoneWords.format("phoneSettingsTopBarHidden", []) }
+    public static func `phoneSettingsTopBarHiddenScope`(`device`: String) -> String { PhoneWords.format("phoneSettingsTopBarHiddenScope", [`device`]) }
     public static func `phoneSettingsVersion`(`version`: String) -> String { PhoneWords.format("phoneSettingsVersion", [`version`]) }
     public static func `phoneShortcutCardType`() -> String { PhoneWords.format("phoneShortcutCardType", []) }
     public static func `phoneShortcutCards`(`cards`: String) -> String { PhoneWords.format("phoneShortcutCards", [`cards`]) }
@@ -4608,6 +4612,7 @@ public enum PhoneMessages {
     public static func `phoneWorkStateWorking`() -> String { PhoneWords.format("phoneWorkStateWorking", []) }
     public static func `phoneWorkspaceShow`() -> String { PhoneWords.format("phoneWorkspaceShow", []) }
     public static func `phoneWorkspaceTabs`() -> String { PhoneWords.format("phoneWorkspaceTabs", []) }
+    public static func `phoneWorkspaceTopBarToggle`() -> String { PhoneWords.format("phoneWorkspaceTopBarToggle", []) }
     public static func `placeAs`(`user`: String) -> String { PhoneWords.format("placeAs", [`user`]) }
     public static func `placeDirectedAwayWait`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedAwayWait", [`computer`, `direction`]) }
     public static func `placeDirectedChose`(`computer`: String, `direction`: String) -> String { PhoneWords.format("placeDirectedChose", [`computer`, `direction`]) }
@@ -13776,6 +13781,8 @@ extension PhoneWords {
         "phoneSettingsFoldSplit": [],
         "phoneSettingsFoldSplitScope": [],
         "phoneSettingsFoldSplitScopeAndroid": [],
+        "phoneSettingsFullWidthCards": [],
+        "phoneSettingsFullWidthCardsScope": ["device"],
         "phoneSettingsGeneral": [],
         "phoneSettingsGoogleSignedIn": [],
         "phoneSettingsGoogleSignedOut": [],
@@ -13817,6 +13824,8 @@ extension PhoneWords {
         "phoneSettingsThisIpadInline": [],
         "phoneSettingsThisPhone": [],
         "phoneSettingsThisPhoneInline": [],
+        "phoneSettingsTopBarHidden": [],
+        "phoneSettingsTopBarHiddenScope": ["device"],
         "phoneSettingsVersion": ["version"],
         "phoneShortcutCardType": [],
         "phoneShortcutCards": ["cards"],
@@ -14005,6 +14014,7 @@ extension PhoneWords {
         "phoneWorkStateWorking": [],
         "phoneWorkspaceShow": [],
         "phoneWorkspaceTabs": [],
+        "phoneWorkspaceTopBarToggle": [],
         "placeAs": ["user"],
         "placeDirectedAwayWait": ["computer", "direction"],
         "placeDirectedChose": ["computer", "direction"],

@@ -5,9 +5,20 @@ import SwiftUI
 /// and its soft drop shadows, all read from the Mac's tokens through the theme generator, so both follow light and dark.
 struct PhoneCardSurface: ViewModifier {
     @Environment(\.colorScheme) private var scheme
+    /// FORK-1503: a full-width card has no raised surface, edge, corners or shadow; it keeps only the page's own colour
+    /// under its words, so the crew scene Home draws behind the stage never shows through them.
+    @Environment(\.phoneFullWidthCards) private var fullWidth
     private let shape = RoundedRectangle(cornerRadius: PhoneTheme.cardRadius, style: .continuous)
 
-    func body(content: Content) -> some View {
+    @ViewBuilder func body(content: Content) -> some View {
+        if fullWidth {
+            content.background(PhoneTheme.background)
+        } else {
+            raised(content)
+        }
+    }
+
+    private func raised(_ content: Content) -> some View {
         content
             // The surface sits over the shadows: a later background draws behind an earlier one.
             .background(PhoneTheme.surface, in: shape)

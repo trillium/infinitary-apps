@@ -4219,6 +4219,8 @@
 "phoneSettingsFoldSplit" = "Chia đôi tại nếp gấp";
 "phoneSettingsFoldSplitScope" = "Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên iPad.";
 "phoneSettingsFoldSplitScopeAndroid" = "Khi mở như cuốn sách, điện thoại này hiển thị Tác vụ và Hoạt động ở một bên nếp gấp và Trang chủ ở bên kia. Tắt đi để bố trí giống như trên máy tính bảng.";
+"phoneSettingsFullWidthCards" = "Full-width cards";
+"phoneSettingsFullWidthCardsScope" = "On an iPhone, a card fills the screen's width with no frame, its buttons float at the top right, and the arrows float above the message box. Set on this %1$@ only.";
 "phoneSettingsGeneral" = "Cài đặt chung";
 "phoneSettingsGoogleSignedIn" = "Đã đăng nhập";
 "phoneSettingsGoogleSignedOut" = "Chưa đăng nhập";
@@ -4259,6 +4261,8 @@
 "phoneSettingsThisIpadInline" = "iPad này";
 "phoneSettingsThisPhone" = "Điện thoại này";
 "phoneSettingsThisPhoneInline" = "điện thoại này";
+"phoneSettingsTopBarHidden" = "Top bar hidden on Home";
+"phoneSettingsTopBarHiddenScope" = "On an iPhone, Home starts without the top bar. Pull the card down, or swipe up on the arrows or the message box, to show it. Set on this %1$@ only.";
 "phoneSettingsVersion" = "Phiên bản %1$@";
 "phoneShortcutCardType" = "Thẻ đang chờ";
 "phoneShortcutCards" = "Đang chờ: %1$@.";
@@ -4440,6 +4444,7 @@
 "phoneWorkStateWorking" = "Đang làm";
 "phoneWorkspaceShow" = "Hiển thị";
 "phoneWorkspaceTabs" = "Thẻ mục";
+"phoneWorkspaceTopBarToggle" = "Show or hide the top bar";
 "placeAs" = "dưới tên người dùng %1$@";
 "placeDirectedAwayWait" = "Đang chờ %1$@ quay lại, theo chỉ dẫn cố định của bạn: “%2$@”. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.";
 "placeDirectedChose" = "Tự động đã chọn %1$@, theo chỉ dẫn cố định của bạn “%2$@”.";

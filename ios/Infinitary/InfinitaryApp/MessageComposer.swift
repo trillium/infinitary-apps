@@ -33,6 +33,8 @@ struct MessageComposer: View {
     /// draws the strip again when the newest message leaves the minute. The window rule reads the clock itself.
     @State private var replacing: String?
     @State private var now = Date()
+    /// FORK-1503: the newest round's clock key when Home opened, so only a later reply floats.
+    @State private var openingKey: String?
 
     /// The Mac's `READING_MS` (src/renderer/src/app/lastTurnFade.ts): the captain's choice.
     private static let readingTime = Duration.seconds(15)
@@ -86,7 +88,7 @@ struct MessageComposer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: PhoneTheme.space2) {
             // INF-589 item 17: on its side an iPhone gives the card this height; the last turn returns upright.
-            if !compact, !messageContext.replyTucked {
+            if !compact, !messageContext.replyTucked, !floatsLastTurn {
                 if let caption = session.call.caption { onCall(caption) }
                 else if !session.stripRounds.isEmpty { lastTurn(session.stripRounds) }
             }
@@ -180,6 +182,9 @@ struct MessageComposer: View {
                 Text(problem).foregroundStyle(PhoneTheme.warning).accessibilityIdentifier("message-problem")
             }
         }.font(PhoneFont.callout).padding(.top, compact ? PhoneTheme.space2 : PhoneTheme.space3)
+            // FORK-1503: with Full-width cards the last turn holds no room; it floats above the message box (and above the
+            // count's pill while that shows) while the person types and for the reading clock after a reply.
+            .overlay(alignment: .top) { floatingTurn }
             // INF-589 item 15: the message box lines up with the card above it, inside the gutters the footer keeps.
             .frame(maxWidth: PhoneColumn.inside).frame(maxWidth: .infinity)
             .photoLibrary(isPresented: $libraryOpen,
@@ -188,6 +193,7 @@ struct MessageComposer: View {
             }
             .task(id: selection) { await loadPhotos() }
             .waitingPhotoViewer($photos, $look, session: session) { focused = true }
+            .onAppear { if openingKey == nil { openingKey = session.stripRounds.first.flatMap { PhoneConversation.fadeKey($0) } } }
             .onChange(of: focused) { _, focused in
                 messageContext.composerFocused = focused
                 if focused { messageContext.replyTucked = false }
@@ -228,6 +234,31 @@ struct MessageComposer: View {
                 else if opened.shown { conversation.opened = nil; conversationOpen = ConversationOpening(landing: nil) }
             }
             .onChange(of: messageContext.cardsVisible) { _, visible in if !visible { conversation.opened = nil } }
+    }
+
+    /// FORK-1503: Full-width cards floats the last turn instead of holding a row of room for it.
+    private var floatsLastTurn: Bool { messageContext.fullWidthCards && !compact }
+
+    /// The reply that was on the strip when Home opened does not float; the next one does, for its reading clock. A
+    /// message just sent is a new round too, and floats the same.
+    private var turnArrived: Bool {
+        guard let newest = session.stripRounds.first, let key = PhoneConversation.fadeKey(newest) else { return false }
+        return key != openingKey
+    }
+
+    @ViewBuilder private var floatingTurn: some View {
+        if floatsLastTurn, !messageContext.replyTucked {
+            let shows = PhoneRoomier.lastTurnFloats(typing: focused, arrived: turnArrived, faded: faded)
+            Group {
+                if let caption = session.call.caption { onCall(caption) }
+                else if !session.stripRounds.isEmpty { lastTurn(session.stripRounds) }
+            }
+            // Its bottom edge on the box's top edge, lifted past the count's pill while that shows.
+            .alignmentGuide(.top) { $0[.bottom] }
+            .offset(y: messageContext.pillShown ? -CGFloat(PhoneRoomier.controlsHeightPt + PhoneRoomier.pillGapPt) : 0)
+            .opacity(shows ? 1 : 0).allowsHitTesting(shows).accessibilityHidden(!shows)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.25), value: shows)
+        }
     }
 
     /// The Mac's last turn (src/renderer/src/app/LastTurn.tsx), drawn as INF-1770's Chat layout: the last two rounds, the

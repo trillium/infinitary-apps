@@ -82,6 +82,13 @@ On an iPhone, scrolling down a card hides the top bar, the arrows under the card
 Scroll back up a little, or pull down at the card's top, to bring them back.
 To keep them in place, turn off **More room for cards** under Settings → **Appearance**.
 
+### Full-width cards and a hidden top bar
+
+On an iPhone, a card on Home fills the screen's width, with no frame around it, and its buttons float together at the top right.
+The arrows and the count float above the message box, and the last turn shows there only while you type and for a few seconds after a reply.
+Home starts without the top bar: pull the card down, or swipe up on the arrows or the message box, to show it, and press Shift-Command-T on a keyboard to show or hide it.
+To keep the framed card or the top bar, turn off **Full-width cards** or **Top bar hidden on Home** under Settings → **Appearance**.
+
 ## Swipe to decide
 
 Turn on **Swipe to decide** under Settings → **Appearance** to turn **Home** into a deck you answer by swiping.

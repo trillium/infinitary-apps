@@ -156,7 +156,7 @@ extension PhoneJourney {
         // place in the same digits as the total, ٢ من ٣ at the second of three, never 2 من ٣. Foundation may set the
         // place apart as its own direction (U+2068 and U+2069 around it), so the count reads as either form.
         app.terminate()
-        app.launchArguments = ["-AppleLanguages", "(ar)", "-AppleLocale", "ar_EG"]
+        app.launchArguments += ["-AppleLanguages", "(ar)", "-AppleLocale", "ar_EG"]
         try await launchPhoneApp(app)
         XCTAssertTrue(app.staticTexts["card-title"].waitForPresence(timeout: 20), app.debugDescription)
         showCard(newerTitle)

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-prefix-names-d34316926",
+      "reason": "Names a landed commit in the fork's .capabilities/fork-prefix-names.md; it changes no code a person runs."
+    }
+  ]
+}

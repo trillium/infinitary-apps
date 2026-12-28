@@ -464,6 +464,11 @@ const REFUSALS: Readonly<
       ? m.refuseEachNewCardWasAlreadyShown()
       : null;
   },
+  // From anywhere, Settings included, as Go to a card is.
+  "cards.back": (s, facts) => {
+    if (s.cardBack === false) return m.refuseCardBackIsOff();
+    return facts.cardBack ? null : m.refuseNoCardToGoBackTo();
+  },
   // A saved look, chosen from anywhere, as the crew grouping is.
   "cards.view": () => null,
   "views.left": () => null,

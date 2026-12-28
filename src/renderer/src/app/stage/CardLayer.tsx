@@ -78,6 +78,7 @@ import {
 } from "../../plugins/frames/frameController";
 import { giveFocusBack, takeFocusFromFrame } from "../../plugins/frames/frameFocus";
 import { ConversationCard } from "../ConversationCard";
+import { noteRowOpened } from "../cardBack";
 import { type CardStage, lendCardStage, notifyCardStage } from "../cardStage";
 import { dictationKeyTakenByPointer } from "../dictationKey";
 import { useCommandKeys } from "../keyHints";
@@ -1502,14 +1503,8 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
             onOpen={(row) => {
               lightListRow(row);
               focusColumn("stack");
+              noteRowOpened(shown[row]);
             }}
-            onPutAside={(entry) => {
-              if (isHeldEntry(entry)) closeHeldEntry(entry.id);
-              else closeCard(entry.id, entry);
-            }}
-            onPutAllAside={putEveryCardAside}
-            onDone={(row) => void pressNote(row.id, row)}
-            onBringBack={(row) => void focusCard(row.id)}
           />
         </div>
       )}

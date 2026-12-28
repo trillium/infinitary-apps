@@ -484,6 +484,21 @@ export const KEYBOARD_COMMANDS = {
       { key: "}", meta: true, alt: true, shift: true },
     ],
   },
+  // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+  // the quote it types, which no chord matches, while a letter falls back to its physical key.
+  "cards.back": {
+    get label() {
+      return m.commandCardsBack();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsBackWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "b", meta: true, alt: true }],
+  },
   // The list view of the main stage (docs/renderer.md, "The list view"),
   // shared by every window; the key is the switch beside the pager's.
   "cards.view": {
@@ -553,6 +568,53 @@ export const KEYBOARD_COMMANDS = {
     repeat: false,
     risk: "view",
     keys: [{ key: "m", meta: true, alt: true, shift: true }],
+  },
+  // Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
+  // first opens the time menu on the shown card or the list's lit row, the
+  // other three take a time with no key of their own, for the window's
+  // `run` and a voice command.
+  "cards.snooze": {
+    get label() {
+      return m.commandCardsSnooze();
+    },
+    get searchWords() {
+      return searchWords(m.commandCardsSnoozeWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "y", meta: true, alt: true }],
+  },
+  "cards.snooze-hour": {
+    get label() {
+      return m.commandCardsSnoozeHour();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "cards.snooze-tonight": {
+    get label() {
+      return m.commandCardsSnoozeTonight();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
+  },
+  "cards.snooze-tomorrow": {
+    get label() {
+      return m.commandCardsSnoozeTomorrow();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [],
   },
   "cards.done": {
     get label() {
@@ -1711,6 +1773,32 @@ export const KEYBOARD_COMMANDS = {
     },
     get searchWords() {
       return searchWords(m.commandCardsGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "tasks.go-to": {
+    get label() {
+      return m.commandTasksGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandTasksGoToWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [],
+  },
+  "panels.go-to": {
+    get label() {
+      return m.commandPanelsGoTo();
+    },
+    get searchWords() {
+      return searchWords(m.commandPanelsGoToWords());
     },
     scope: "window",
     runs: "shell",

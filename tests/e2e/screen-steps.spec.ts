@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
 import * as m from "../../src/shared/i18n/messages.generated";
@@ -13,7 +13,7 @@ import {
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";
-import { shownCard, stageAtRest } from "./stack";
+import { showCard, shownCard, stageAtRest } from "./stack";
 import { runFromSearch } from "./windowKeys";
 
 /**
@@ -25,7 +25,7 @@ import { runFromSearch } from "./windowKeys";
  * pictures.
  */
 
-function seeded() {
+function seeded(marked = true) {
   const userDataDir = scratchDir("infinitary-screen-steps-");
   const db = openDatabase(userDataDir);
   try {
@@ -50,12 +50,14 @@ function seeded() {
       title: BROWSER_TITLE,
       body: "<p>The sign-in page is open in the task browser.</p>",
       createdAt: 1001,
-      screenStep: {
-        where: "task browser",
-        kind: "sign-in",
-        open: "https://github.com/login",
-        whyOnlyYou: "Only you hold the password and the code.",
-      },
+      ...(marked && {
+        screenStep: {
+          where: "task browser",
+          kind: "sign-in",
+          open: "https://github.com/login",
+          whyOnlyYou: "Only you hold the password and the code.",
+        },
+      }),
     });
     cards.upsert({
       ...base,
@@ -63,18 +65,49 @@ function seeded() {
       title: MIC_TITLE,
       body: "<p>Handy needs the microphone switch.</p>",
       createdAt: 1002,
-      screenStep: {
-        where: "MacBook",
-        kind: "privacy-switch",
-        open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
-        whyOnlyYou: "Only you can turn on a privacy switch.",
-      },
+      ...(marked && {
+        screenStep: {
+          where: "MacBook",
+          kind: "privacy-switch",
+          open: "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+          whyOnlyYou: "Only you can turn on a privacy switch.",
+        },
+      }),
     });
     return userDataDir;
   } finally {
     db.close();
   }
 }
+
+/** Outlines what the change draws, for the pictures kept as evidence. */
+const outline = (...targets: Locator[]) =>
+  Promise.all(
+    targets.map((target) =>
+      target.evaluate((node) => {
+        node.style.outline = "2px dashed #ff3b81";
+        node.style.outlineOffset = "2px";
+      }),
+    ),
+  );
+
+test("the same cards with no step drawn show no tag, no strip and no position line", async () => {
+  const { page, close } = await launchApp({ userDataDir: seeded(false) });
+  try {
+    await expect(page.locator("[data-card-layer]")).toBeVisible();
+    await showCard(page, BROWSER_TITLE);
+    await stageAtRest(page);
+    const shown = page.locator('[data-card-layer] [data-stage-entry="shown"]');
+    await expect(shown.locator("[data-card-screen-step]")).toHaveCount(0);
+    await expect(shown.locator("[data-card-screen-step-strip]")).toHaveCount(0);
+    await regionShot(
+      shown.getByRole("region").first(),
+      test.info().outputPath("evidence/screen-steps-before.png"),
+    );
+  } finally {
+    await close();
+  }
+});
 
 test("a card that needs the captain's screen says so, and the Screen steps command pages through only those cards", async () => {
   const { app, page, close } = await launchApp({ userDataDir: seeded() });
@@ -97,6 +130,12 @@ test("a card that needs the captain's screen says so, and the Screen steps comma
       name: "cards-name-the-screen-step",
       dir: evidence("hero"),
     });
+    await outline(
+      head.first(),
+      page.locator("[data-card-screen-step-position]").first(),
+      page.locator("[data-card-screen-step-strip]").first(),
+    );
+    await regionShot(browser, evidence("screen-steps-browser-after-marked.png"));
 
     await page.getByRole("button", { name: "Next card", exact: true }).click();
     await stageAtRest(page);

@@ -72,6 +72,10 @@ import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
 import { starHandlers } from "./dispatcher/starHandlers";
+import { typeAtCursorHandlers } from "./dispatcher/typeAtCursorHandlers";
+import { usageNowHandlers } from "./dispatcher/usageNowHandlers";
+import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
+import { webViewHandlers } from "./dispatcher/webViewHandlers";
 import type { CoreEventSink } from "./events";
 import { SignInRequiredError, signInRefusal } from "./forge";
 import {
@@ -1466,6 +1470,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:observe:live": (sessionId) => services.observe.live(sessionId),
 
     ...automationHandlers(services, say),
+    ...usageNowHandlers(services),
     "inf:usage:summary": (query) => services.usage.summary(query),
     "inf:usage:tasks": (query) => services.usage.tasks(query),
     "inf:usage:task-costs": (query) => services.usage.taskCosts(query),

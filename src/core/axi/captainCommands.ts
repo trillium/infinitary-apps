@@ -1622,6 +1622,22 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       flags: { ...LIST_FLAGS },
       run: allowance,
     },
+    usage: {
+      usage: USAGE_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description:
+        "How many crewmates work now and each inference account's last call: when, model, task, computer, calls in 24 hours and percent of each allowance used. --json prints the read as it is. Turned off by Settings, Integrations, Crew and account use.",
+      flags: { "--json": "switch" },
+      run: usage,
+    },
+    window: {
+      usage: WINDOW_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description:
+        "A screen's window, moved by name as pressing a key or choosing in command search moves it: commands lists every command with its keys, what it takes and why one cannot run now, and run <id> does one and answers ran or the screen's words for why not (--front first brings to the front the window of the computer it runs on, or for browser the window serving the page). --on names the screen: here (the default), a computer's name, iphone, phone:<name> or browser. --target gives a go-to command its place: a card id (cards.go-to), a task key (tasks.go-to) or a panel id (panels.go-to). An unknown id or target exits 2.",
+      flags: { ...LIST_FLAGS, "--front": "switch", "--on": "value", "--target": "value" },
+      run: forkCommands.windowRun,
+    },
     project: {
       usage: "project [list | show <key>] [--json]",
       description: "Your projects: key, name, folder and the computer it runs on.",

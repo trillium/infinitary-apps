@@ -129,6 +129,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `use-when.md`: each account's Use when rule, which the one account pick reads right after Use on, and Prefer for crew work's end.
 - `agent-authentication.md`: how an agent mints a Claude setup token for the pool (`scripts/mint-setup-token.ts`) while the person signs in in the browser, and the runbook for it.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
+- `usage-now.md`: the crew working now and each inference account's last call and model, as one read for programs, the command and the tailnet.
 - `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
 - `crash-file.md`: the crash file kept on the computer when the app crashes, what it holds and how many stay.

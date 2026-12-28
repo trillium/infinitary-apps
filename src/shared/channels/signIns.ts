@@ -70,6 +70,7 @@ import { recommendationOutcomesSchema, recommendationToolSchema } from "../recom
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { setupTokenMintSchema, signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
+import { connectorUsageSchema } from "../usageNow";
 import { type ChannelDeclaration, okSchema } from "./common";
 
 /** Sign-ins: subscriptions and their accounts, custom API connections, where projects live, and integrations. */

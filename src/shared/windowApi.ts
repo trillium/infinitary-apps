@@ -289,6 +289,7 @@ import type {
   UsageConnectionSaved,
   UsageConnectionView,
 } from "./usageConnection";
+import type { ConnectorUsage } from "./usageNow";
 import type {
   MicAccess,
   RecognizerFailure,

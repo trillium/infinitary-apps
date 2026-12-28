@@ -1260,6 +1260,23 @@ export class CrewFacts {
     }, active);
   }
 
+  /** The active work rows `crewCounts` counts as working, newest start first (docs/usage-now.md). */
+  workingTasks(): TaskRecord[] {
+    const active = this.core.options.tasks.listActive();
+    return this.core.options.tasks
+      .readProjection(
+        () =>
+          active.filter(
+            (record) =>
+              record.kind === "work" &&
+              record.status === "active" &&
+              this.core.postures.workPosture(record)?.state === "active",
+          ),
+        active,
+      )
+      .sort((a, b) => (b.startedAt ?? 0) - (a.startedAt ?? 0));
+  }
+
   /** The crew changed: the presentation's pass announces the counts when the home has one. */
   broadcastCrewCounts(): void {
     const pass = this.core.options.crewCountsPass;

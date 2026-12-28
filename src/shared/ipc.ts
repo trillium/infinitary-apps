@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { callAskSchema, sharedCallSchema } from "./callShare";
+import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";

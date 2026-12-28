@@ -17,6 +17,7 @@ import {
 } from "../character/crew/crewSignal";
 import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
+import { rereadCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
 import { rereadCheatsheet } from "../hats/cheatsheetState";
 import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
@@ -409,10 +410,16 @@ windowReads.follow(readDevicesShown);
 windowReads.follow(readSecretsShown);
 windowReads.follow(readCallsShown);
 windowReads.follow(readBoard);
+// The fork's rows a window reads as it starts, before its first mate may answer.
+windowReads.follow(rereadHats);
+windowReads.follow(rereadCheatsheet);
+windowReads.follow(rereadCursorlessEngine);
+windowReads.follow(rereadLineEnders);
 windowReads.follow((round, reload) => {
   const { getState, setState } = useShellStore;
   if (reload || getState().cardsReadFailed)
     return loadCards(getState, setState, () => ({ cardsSnapshotLoaded: true }), round);
+  rereadCardButtonWords();
 });
 
 function readBoard(round?: ReadRound): Promise<void> {

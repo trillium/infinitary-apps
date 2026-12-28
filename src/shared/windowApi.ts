@@ -24,6 +24,7 @@ import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
 import type { BuildContents } from "./buildContents";
 import type { CallAsk, SharedCall } from "./callShare";
+import type { CardButtonWordsSettings, TalonState } from "./cardButtonWords";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -44,6 +45,7 @@ import type {
   SharePreviewResult,
 } from "./cardLinks";
 import type { CardNote } from "./cardNotes";
+import type { NamedCard } from "./cardRefs";
 import type {
   Card,
   CardActionSource,

@@ -1,3 +1,6 @@
+import { PRESS_CARD_BUTTON } from "@shared/cardButtonWords";
+import type { SnoozeChoice } from "@shared/cardSnooze";
+import { CONFIRM_DAILY_LOCK_COMMAND, DAILY_LOCK_ANSWERS } from "@shared/dailyLock";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -49,6 +52,7 @@ import {
   tabTaskOf,
 } from "../cards/taskTabs";
 import { crewOrbit } from "../character/crew/crewSignal";
+import { followTalonState, pressSaidButton } from "../commandServer/talonState";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";

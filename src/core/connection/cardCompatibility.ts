@@ -26,6 +26,7 @@ import {
 } from "@shared/hostOps";
 import { saidSchema, wordedLine } from "@shared/i18n/said";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
+import { SCREENS } from "@shared/screens";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
 import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
@@ -731,9 +732,12 @@ function withoutDiscord<T extends { integrations: object[]; addable?: object[] }
   };
 }
 
+/** The integrations view: Settings → Integrations' list, and the answer to pausing or removing a connected service. */
 function integrationRowsRead(channel: string, unread: readonly string[]): boolean {
   return (
-    (channel === "inf:integrations" || channel.startsWith("inf:integrations:")) &&
+    (channel === "inf:integrations" ||
+      channel.startsWith("inf:integrations:") ||
+      channel.startsWith("inf:connector:")) &&
     (unread.includes(GOOGLE_ACCOUNTS_UNREAD) ||
       unread.includes(DISCORD_UNREAD) ||
       unread.includes("runsRevision") ||

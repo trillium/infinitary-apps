@@ -865,6 +865,7 @@ describe("ipc contract", () => {
       "inf:retention:scope",
       "inf:runbooks:files",
       "inf:runbooks:read",
+      "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
       "inf:settings:card-button-words:get",

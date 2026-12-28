@@ -89,6 +89,7 @@ import {
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
   REVISION_LINK_SAID,
+  SCREENS_CHANGE,
   SENT_FILES,
   SENT_PICTURES,
   THREAD_LINE_SAID,
@@ -195,6 +196,9 @@ const READINGS_CHANNEL = "inf:computers:resources";
  * place out of the journal.
  */
 const DRAFTS_CHANNEL = "inf:cards:draft";
+
+/** The push what a program asks of the screens rides (`SCREENS_CHANGE`): it is for the screens up now alone. */
+const SCREENS_CHANNEL = "inf:screens:show";
 
 const LOCAL_DEVICE: PairedDevice = { id: LOCAL_CLIENT, kind: "view" };
 
@@ -635,7 +639,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
             ? (client: Client) => client.readings
             : channel === DRAFTS_CHANNEL
               ? (client: Client) => client.drafts
-              : null;
+              : channel === SCREENS_CHANNEL
+                ? (client: Client) => client.screens
+                : null;
       if (unnumbered) {
         try {
           sendUnnumbered(channel, payload, unnumbered);
@@ -1106,6 +1112,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         streamed: "none",
         readings: "none",
         drafts: "none",
+        screens: "none",
         access: "read",
         closing: false,
         out: new Outbox(ws, pacing),

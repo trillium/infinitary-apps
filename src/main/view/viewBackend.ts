@@ -126,6 +126,7 @@ import type { ViewNetworkOptions } from "./viewNetworkOptions";
 import { ViewNotices } from "./viewNotices";
 import { type TakeOverOutcome, ViewTakeOver, viewTakeOverWords } from "./viewTakeOver";
 import { OWN_LOOK, settingsNowWithLook } from "./windowLook";
+import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
@@ -443,6 +444,7 @@ export class ViewBackend {
    * watch per task, asked again whenever this connection is welcomed again.
    */
   private readonly browsers: BrowserWatches;
+  private readonly screens: WindowScreens;
   private readonly calls: CallsOverLink;
   /** The pages the first mate opens here, and the sign-in return this computer waits for. */
   private readonly pages: HomePages;
@@ -525,10 +527,12 @@ export class ViewBackend {
       (channel, args) => this.link.invoke(channel, args),
       () => this.homeLacks(BROWSER_FROM_ANY_VIEW),
     );
+    this.screens = new WindowScreens((channel, args) => this.link.invoke(channel, args));
     if (options.from) {
       this.caughtUp = options.from.caughtUp;
       this.linkBack = options.from.linkBack;
       options.from.browsers.handTo(this.browsers);
+      options.from.screens.handTo(this.screens);
     }
     this.taking =
       options.workDir && options.record.grant.kind === "mac"
@@ -722,6 +726,8 @@ export class ViewBackend {
           options.broadcast("inf:computers:resources", payload);
         // An open card's draft another window changed, outside the numbering.
         if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload);
+        // What a program asks of the screens, outside the numbering (docs/screens.md).
+        if (channel === "inf:screens:show") options.broadcast("inf:screens:show", payload);
       },
       // Counted before the state turns in reach, and said with it, so the
       // window goes from out of reach to catching up with no moment of live
@@ -973,6 +979,8 @@ export class ViewBackend {
     if (OWN_APP.has(channel)) return (await this.ownApp(channel, rawArgs)) as InvokeResponse<C>;
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
+    if (viewer && channel === "inf:screens:shown")
+      return (await this.screens.said(rawArgs, viewer)) as InvokeResponse<C>;
     if (channel === "inf:secrets:action" && this.pairedClipboard?.copied && this.pairedCopyView) {
       const input = secretActionSchema.safeParse(rawArgs[0]);
       if (input.success && input.data.kind === "clear-copy") {

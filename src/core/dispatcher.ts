@@ -42,7 +42,8 @@ import { contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
-import { accountHandlers } from "./dispatcher/accountHandlers";
+import { screenOnly } from "./devices/screens";
+import { accountHandlers, viewsWithUseWhen } from "./dispatcher/accountHandlers";
 import { createActionTrail } from "./dispatcher/actionTrail";
 import { appearanceHandlers } from "./dispatcher/appearanceHandlers";
 import { automationHandlers } from "./dispatcher/automationHandlers";
@@ -159,32 +160,7 @@ export type CoreDispatch = <C extends CoreInvokeChannel>(
   viewer?: BrowserViewer,
 ) => Promise<InvokeResponse<C>>;
 
-/**
- * The requests that need to know who watches: the pictures go to it alone.
- * Only a window asks them, so `infinitary-axi` reaches none (`commandReaches`).
- */
-export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>([
-  "inf:browser:watch",
-  "inf:browser:unwatch",
-  "inf:browser:size",
-  // This computer's window, named by its own connection: it says it is
-  // open, and holds the crew's saved work while it installs an update.
-  "inf:own-window:here",
-  "inf:update:hold",
-  // A Copy value's value goes to the window that was asked to write it, alone.
-  "inf:own-window:secret-copy",
-  // A window in a program of its own, named by its connection, says whether it is in front
-  // and whether someone is at its computer.
-  "inf:window:front",
-  "inf:window:someone-here",
-  // A call is the window's that started it: its voice and state go back there alone.
-  "inf:call:start",
-  "inf:call:audio",
-  "inf:call:card",
-  "inf:call:moved",
-  "inf:call:output",
-  "inf:call:end",
-]);
+export { VIEWER_CHANNELS };
 
 /** A request that names the window asking it, asked by something that is not a window. */
 const OWN_WINDOW_ONLY = "Only this computer's own window asks this of its first mate.";
@@ -969,6 +945,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:call:moved": refuse(CALL_WINDOW_ONLY),
     "inf:call:output": refuse(CALL_WINDOW_ONLY),
     "inf:call:end": refuse(CALL_WINDOW_ONLY),
+    "inf:screens:shown": screenOnly,
     ...localYesHandlers(services),
 
     "inf:update:check": () => services.updateChecker.checkNow(),
@@ -1478,7 +1455,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     channel: CoreInvokeChannel,
     rawArgs: unknown,
     viewer: BrowserViewer,
+    actor: CoreActor | undefined,
   ): Promise<unknown> => {
+    if (channel === "inf:screens:shown")
+      return services.screens.said(viewer, actor, ...parseInvokeRequest(channel, rawArgs));
     if (channel === "inf:browser:watch") {
       const [taskId] = parseInvokeRequest("inf:browser:watch", rawArgs);
       return browserViews.watch(viewer, taskId);
@@ -1565,7 +1545,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   ): Promise<InvokeResponse<C>> => {
     if (isWorkInvokeChannel(channel)) return answerWork(channel, rawArgs, actor);
     if (viewer && VIEWER_CHANNELS.has(channel) && (actor ?? { kind: "captain" }).kind === "captain")
-      return answerViewer(channel, rawArgs, viewer) as Promise<InvokeResponse<C>>;
+      return answerViewer(channel, rawArgs, viewer, actor) as Promise<InvokeResponse<C>>;
     // A paired phone's own word, handed only by that phone (`./phoneAsks.ts`).
     if (isPhoneAsk(channel))
       return answerPhoneAsk(services, channel, rawArgs, actor) as Promise<InvokeResponse<C>>;

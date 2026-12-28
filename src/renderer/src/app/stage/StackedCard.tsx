@@ -221,6 +221,8 @@ export function StackedCard({
   style,
 }: StackedCardProps) {
   const pending = useShellStore((s) => s.pendingCardActions[card.id]);
+  // A program's press, drawn on its button before the card leaves (docs/screens.md).
+  const programPress = useShellStore((s) => s.programPresses[card.id]);
   const [refusedState, setRefusedState] = useState<{ cardId: string; href: string } | null>(null);
   const refusedLink = refusedState?.cardId === card.id ? refusedState.href : null;
   const noteRefusedLink = (href: string) => setRefusedState({ cardId: card.id, href });

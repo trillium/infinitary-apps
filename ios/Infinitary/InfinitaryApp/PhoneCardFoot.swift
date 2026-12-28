@@ -145,9 +145,14 @@ extension PhoneCardPane {
                     if asking, let count = host.reading["of"].numeric {
                         answersCount(Int(count)).layoutValue(key: PhoneChoiceRow.Leading.self, value: true)
                     }
+                    // A program's press (docs/screens.md): its button is drawn pressed, and the others wait until it ends.
+                    let programPress = card.isPast ? nil : session.screens.presses[card.id]
                     ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
                         let lit = armed(action)
-                        Button { if !endsTypingInstead() { choose(action) } } label: {
+                        let pressed = programPress != nil && programPress == action["id"].text
+                        let off = card.isPast || host.changing || !session.canChange || !host.cardReady || carry.holds || bringsNothing(action)
+                            || (programPress != nil && !pressed)
+                        Button { if programPress == nil && !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
                                 if pending != nil && pending == action["id"].text { ProgressView().controlSize(.mini).accessibilityLabel(PhoneMessages.phoneCommonSending()) }
@@ -156,6 +161,7 @@ extension PhoneCardPane {
                         .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit))
                         .disabled(card.isPast || host.changing || !session.canChange || !host.cardReady || carry.holds || bringsNothing(action))
                         .accessibilityValue(lit ? PhoneMessages.uiCallArmed() : chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
+                        .accessibilityAddTraits(pressed ? .isSelected : [])
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
                     }
                 }

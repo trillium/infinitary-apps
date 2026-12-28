@@ -275,13 +275,18 @@ A tool's end that reports usage, or requests Observe alone records (`observed`),
 A phone is sent none of them, since it never reads them.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, which moves its cursor nowhere, so it reads them as before; a major that breaks views removes that.
 
-The computers' processor and memory readings are live the same way (`computer-readings-live`): `inf:computers:resources` goes as a `live` frame, every two seconds while crew work runs or a screen asks, and every four while only a task record's Use cell asks (`docs/helper.md`, "Shared live readings").
+The computers' processor and memory readings are live the same way (`computer-readings-live`):
+`inf:computers:resources` goes as a `live` frame,
+every two seconds while crew work runs or a screen asks,
+and every four while only a task record's Use cell asks (`docs/helper.md`,
+"Shared live readings").
 Each reading is whole and the next one replaces it, so a replay that skips the ones a view missed leaves nothing behind.
 A phone is sent none of them, since it never shows them, so they never wake it while crew work runs.
 A view older than major 16 whose hello does not list the change is sent each as a `push` under the newest number already sent, as with streamed events; a major that breaks views removes that.
 
 An open card's unsent draft is live too (`card-drafts`, `docs/card-authoring.md` "Unsent picks follow you"): each change the home took goes on `inf:cards:draft` as a `live` frame, the card's whole draft.
 A window reads every draft again at each welcome (`inf:cards:drafts`), so a frame it missed while out of reach leaves nothing behind.
+What a program asks of the screens is live too (`screens`, `docs/screens.md`): `inf:screens:show` goes as a `live` frame to a client that lists the change, and a screen that missed one while out of reach has nothing to read back, since its report at the next welcome tells the first mate what it shows.
 A device whose hello does not list the change is sent none; the phone lists it (`docs/ios.md`, "Unsent picks on the phone").
 
 ## Closing

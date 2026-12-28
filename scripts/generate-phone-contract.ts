@@ -115,6 +115,8 @@ const cardRequests = {
   drafts: "inf:cards:drafts", draft: "inf:cards:draft",
   // INF-7850 part 2: a card's file for the captain, a piece of 1 MB at a time, which the phone opens in its viewer.
   file: "inf:cards:file",
+  // The card this phone shows in front, which a program reads (docs/screens.md).
+  screenShown: "inf:screens:shown",
   // A crewmate's card held for its close-out, a plan card away for its critique among them, brought forward on a tap.
   show: "inf:cards:show",
 };
@@ -177,6 +179,9 @@ try {
   // sent once they pause for the Mac's own quiet period.
   const { CARD_DRAFTS: cardDraftsChange } = await runner.import<typeof import("../src/shared/cardDrafts.ts")>(join(REPO_ROOT, "src/shared/cardDrafts.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardDraftsChange}.md`))) throw new Error(`No contract change ${cardDraftsChange}`);
+  // A phone lists it, says which card it shows in front, and follows what a program asks of the screens (docs/screens.md).
+  const { SCREENS: screensChange, PRESS_SHOWN_MS } = await runner.import<typeof import("../src/shared/screens.ts")>(join(REPO_ROOT, "src/shared/screens.ts"));
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${screensChange}.md`))) throw new Error(`No contract change ${screensChange}`);
   // INF-6817 piece 2: a phone lists it, and tells a home that lists it too how long its catch-up took to show.
   const { CATCH_UP_SHOWN: catchUpShownChange } = await runner.import<typeof import("../src/shared/connection.ts")>(join(REPO_ROOT, "src/shared/connection.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${catchUpShownChange}.md`))) throw new Error(`No contract change ${catchUpShownChange}`);
@@ -656,7 +661,7 @@ public enum PhoneContract {
   const { HOME_ROUTES_LIVE } = await runner.import<typeof import("../src/shared/standby.ts")>(join(REPO_ROOT, "src/shared/standby.ts"));
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${standbyPhone.STANDBY_PHONE_CHANGE}.md`))) throw new Error(`No contract change ${standbyPhone.STANDBY_PHONE_CHANGE}`);
   const standbyEnum = `\npublic enum PhoneStandbyContract {\n    public static let change = ${JSON.stringify(standbyPhone.STANDBY_PHONE_CHANGE)}\n    public static let path = ${JSON.stringify(standbyPhone.STANDBY_PHONE_PATH)}\n    public static let maxFrameBytes = ${standbyPhone.STANDBY_PHONE_FRAME_BYTES}\n    public static let offer = ${JSON.stringify(standbyPhone.STANDBY_PHONE_OFFER)}\n    public static let takeOver = ${JSON.stringify(standbyPhone.STANDBY_PHONE_TAKE_OVER)}\n    public static let routes = ${JSON.stringify(HOME_ROUTES_LIVE)}\n}\n`;
-  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum;
+  const generated = text + cardEnum + requestEnum + swiftRefusals + limits + groupEnum + rowWordsEnum + rowMoveWordsEnum + recordWordsEnum + pastWords + sshCommands + addressRule + cardIdRule + taskKeyRule + diagnosticsEnum + decision + googleWords + panelEnum + standbyEnum;
   if (process.argv.includes("--check")) {
     if (readFileSync(path, "utf8") !== generated) throw staleGeneratedFile(relative(REPO_ROOT, path), "node scripts/generate-phone-contract.ts");
   } else writeFileSync(path, generated);
@@ -690,6 +695,8 @@ public enum PhoneContract {
       removalNotice: removalNoticeChange,
     }).map(([name, value]) => ktConst(name, value)),
     ktConst("draftQuietMs", DRAFT_QUIET_MS),
+    ktConst("screens", screensChange),
+    ktConst("pressShownMs", PRESS_SHOWN_MS),
     ...Object.entries({
       phonePush: phonePushChange, phonePushWithdraw: phonePushWithdrawChange, phonePushFcm: phonePushFcmChange,
       phoneTailscale: PHONE_TAILSCALE_CHANGE, homeMoveReachPhone: homeMoveReachPhoneChange, homeAddedAddresses: homeAddedAddressesChange,

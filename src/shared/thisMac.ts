@@ -224,8 +224,9 @@ export const thisMacSchema = z.discriminatedUnion("role", [
      * (`card-annotations`), a note's place (`card-note-places`), a button
      * that carries the field (`choice-attachments`), the Crewmate tab's
      * files (`crewmate-tab-files`), the exact update seen
-     * (`card-current-update-seen`), shared card drafts (`card-drafts`) and
-     * the model menu on a card's review buttons (`review-model-menu`).
+     * (`card-current-update-seen`), shared card drafts (`card-drafts`),
+     * snoozing a card (`card-snooze`) and the model menu on a card's review
+     * buttons (`review-model-menu`).
      */
     cardAnnotations: z.literal(true).optional(),
     notePlaces: z.literal(true).optional(),
@@ -233,6 +234,10 @@ export const thisMacSchema = z.discriminatedUnion("role", [
     crewmateFiles: z.literal(true).optional(),
     seenUpdates: z.literal(true).optional(),
     cardDrafts: z.literal(true).optional(),
+    /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
+    screens: z.literal(true).optional(),
+    /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
+    cardSnooze: z.literal(true).optional(),
     reviewModelMenu: z.literal(true).optional(),
     heardAt: z.number().int().nonnegative().nullable(),
     caughtUp: z.number().int().nonnegative(),

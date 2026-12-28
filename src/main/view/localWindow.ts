@@ -16,6 +16,7 @@ import { CallsOverLink } from "../callsHere";
 import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { taskUseReadArgsFor } from "./taskUseReadings";
+import { WindowScreens } from "./windowScreens";
 
 /**
  * The window on the first mate's own computer as a view of it
@@ -99,6 +100,7 @@ const DOOR_RETRY_MS: readonly number[] = [
 export class LocalWindow {
   private readonly link: Link;
   private readonly browsers: BrowserWatches;
+  private readonly screens: WindowScreens;
   private readonly calls: CallsOverLink;
   private welcomed: Promise<void>;
   private welcome: () => void = () => {};
@@ -117,6 +119,7 @@ export class LocalWindow {
       this.welcome = resolve;
     });
     this.browsers = new BrowserWatches((channel, args) => this.link.invoke(channel, args));
+    this.screens = new WindowScreens((channel, args) => this.link.invoke(channel, args));
     this.calls = new CallsOverLink(
       (live) => options.broadcast("inf:call:live", live, false),
       (callId) => this.link.invoke("inf:call:end", [callId]),
@@ -171,6 +174,8 @@ export class LocalWindow {
           options.broadcast("inf:computers:resources", payload, false);
         // An open card's draft another window changed, outside the numbering.
         if (channel === "inf:cards:draft") options.broadcast("inf:cards:draft", payload, false);
+        // What a program asks of the screens, outside the numbering (docs/screens.md).
+        if (channel === "inf:screens:show") options.broadcast("inf:screens:show", payload, false);
       },
       onCaughtUp: (catchUp) => {
         // A new connection: the first mate forgot every watch with the last one.
@@ -239,6 +244,8 @@ export class LocalWindow {
   ): Promise<InvokeResponse<C>> {
     if (viewer && isBrowserWatchChannel(channel))
       return (await this.browsers.view(channel, rawArgs, viewer)) as InvokeResponse<C>;
+    if (viewer && channel === "inf:screens:shown")
+      return (await this.screens.said(rawArgs, viewer)) as InvokeResponse<C>;
     // The window's preload reads the answer against the contract, as before.
     if (channel === "inf:call:start")
       return (await this.calls.start(

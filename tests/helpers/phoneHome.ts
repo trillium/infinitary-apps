@@ -100,6 +100,7 @@ import { seedRowMoves, seedTalkFixture, seedTalkTags } from "./phoneRowMoves";
 import { phoneRunCardControls, phoneRunCardCrew } from "./phoneRunCard";
 import { phoneSceneFixture } from "./phoneScene";
 import { phoneSceneDrift } from "./phoneSceneDrift";
+import { phoneScreensControls } from "./phoneScreens";
 import { phoneSecondHome } from "./phoneSecondHome";
 import { secretAskShown } from "./phoneSecretAsk";
 import { phoneSecretBringCommand } from "./phoneSecretBrings";
@@ -120,7 +121,7 @@ import { phoneTakeOverControls } from "./phoneTakeOver";
 import { phoneTalkControls, TALK_WRITES } from "./phoneTalk";
 import { discardChart, longActivity, seedTaskList, updateTaskList } from "./phoneTaskFixtures";
 import { tasksRestCommand } from "./phoneTasksRest";
-import { raiseConversationCard, seedReplyReading, THREAD_WORDS } from "./replyReading";
+import { raiseConversationCard, seedReplyReading, threadWordsFor } from "./replyReading";
 import { startScriptedClient } from "./scriptedClient";
 import { bundleSqlProcess } from "./sqlProcessBundle";
 
@@ -338,6 +339,7 @@ export async function startPhoneHome(
   const views = new Set<string>();
   const cardRequests: { channel: string; args: unknown }[] = [];
   const newCards = phoneNewCards(core);
+  const screens = phoneScreensControls(core);
   /** INF-5445 piece 2: each change the phone sent to a card's draft, as it arrived. */
   const draftChanges: unknown[] = [];
   let draftCardId = "";
@@ -3156,21 +3158,17 @@ export async function startPhoneHome(
           result ??= await catchUp.command(key);
           result ??= await ssh.command(key, request);
           result ??=
-            (await google.answer(`${request.method} ${command}`)) ??
-            (await phoneAppearanceCommand(core, `${request.method} ${command}`, takeOver)) ??
-            (await phoneSecretBringCommand(core, task.id, root, `${request.method} ${command}`)) ??
-            (await phoneSecretsElsewhere.command(core, `${request.method} ${command}`)) ??
-            (await secretUses.command(`${request.method} ${command}`));
+            (await google.answer(key)) ??
+            (await phoneAppearanceCommand(core, key, takeOver)) ??
+            (await phoneSecretBringCommand(core, task.id, root, key)) ??
+            (await phoneSecretsElsewhere.command(core, key)) ??
+            (await secretUses.command(key));
           result ??= await projectFilterCommand(core, writes, until, command ?? "");
           result ??= await tasksRestCommand(core, command ?? "");
           // INF-5531 piece 2's live card, and INF-14427's card to share, a vote and a note from its link, and its links.
-          result ??=
-            (await cardReads.command(`${request.method} ${command}`)) ??
-            (await sharing.command(`${request.method} ${command}`));
-          result ??= await runCard.command(`${request.method} ${command}`);
-          result ??= await launch.command(`${request.method} ${command}`, () =>
-            controlBody(request),
-          );
+          result ??= (await cardReads.command(key)) ?? (await sharing.command(key));
+          result ??= await runCard.command(key);
+          result ??= await launch.command(key, () => controlBody(request));
           result ??= await sentRows.command(request, command, controlBody);
           result ??= await call?.command(core, key, () => controlBody(request));
           result ??= await panels.command(key);

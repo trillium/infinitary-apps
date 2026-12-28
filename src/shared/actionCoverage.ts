@@ -490,6 +490,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A window in a program of its own saying whether it is in front, which holds a phone's pushes; nothing is set",
   ],
+  "inf:screens:shown": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A window or a phone saying which card it shows in front, which a program the captain allowed reads; nothing is set",
+  ],
   "inf:window:someone-here": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
@@ -506,14 +511,6 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:keys:set": [
     "window",
     "The captain's own keys, changed in Keyboard settings; the first mate never changes a key",
-  ],
-  "inf:settings:web-search:set": [
-    "consent",
-    "The captain's own yes to where the crew's searches go, an outside company among them; a model cannot grant it",
-  ],
-  "inf:settings:image-generation:set": [
-    "consent",
-    "The captain's own yes to the crew making pictures on their Codex plan, sent to an outside company; a model cannot grant it",
   ],
   "inf:runbooks:folder": [
     "window",

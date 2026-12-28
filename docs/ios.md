@@ -529,7 +529,19 @@ The sample shows Report too, and its Send sends nothing and says so.
 
 The phone shares a card as the Mac does (`docs/card-links.md`, "Sharing from the app"); the computer builds, seals and sends the copy, and the phone only names the card and the author's choices.
 While the computer's welcome lists `card-links` and sharing is not turned off, every card, open or past, carries the card menu (`card-menu`, labeled Card menu) before Report's flag; the menu asks the computer whether the card can be shared now and offers Share… (`card-share`) and, with a link open, Copy link (`card-copy-link`), or one line saying why not.
-The Share sheet (`PhoneShareSheet`, `share-sheet`) follows the Mac's panel section by section: the finished page drawn by the card host's `phoneCard.preview` in a web view of its own (`share-preview`), words to hide from a selection on that page or a field, the private details found, pictures left out, the name people see, what stays on the computer, how long the link lasts, with the lengths past the allowance held off in its menu and naming the day they open, and the allowance; every choice asks the computer for the preview again, and nothing leaves until Create link or Update link.
+The Share sheet (`PhoneShareSheet`,
+`share-sheet`) follows the Mac's panel section by section:
+the finished page drawn by the card host's `phoneCard.preview` in a web view of its own (`share-preview`),
+words to hide from a selection on that page or a field,
+the private details found,
+pictures left out,
+the name people see,
+what stays on the computer,
+how long the link lasts,
+with the lengths past the allowance held off in its menu and naming the day they open,
+and the allowance;
+every choice asks the computer for the preview again,
+and nothing leaves until Create link or Update link.
 Create link hands the link to the system's share sheet, a popover from Create link on an iPad.
 While the welcome lists `card-link-input`, a shared card's count (`card-link-input`, "1 vote · 1 note") opens From the link (`PhoneLinkInputSheet`, `link-input-sheet`): every vote with who cast it, every note with its place, Use in my reply (`link-input-use`) and Remove (`link-input-remove`), then what sits on an earlier version.
 Use in my reply puts the quoted note after what is typed in the card's own reply field, or in the message box on a past card or one with no field; nothing is sent.
@@ -564,6 +576,19 @@ Its hello lists the `card-drafts` change; a computer whose welcome does not list
   Every reading reaches the rules, one that matches the answers the phone already holds too, since only the body's reading ends that hold; words typed in the card's own field do not (`PhoneDraftSync`; Android's kit does the same, `PhoneCardDraftsTest`).
 - A part changed while the computer is out of reach keeps the revision the phone had then, in memory only, so it goes on return unless another screen changed the same part meanwhile; a draft is never written to the phone's saved connection file, so a phone that quits first loses what it had not sent.
 - A change refused as `closed` lets the card's draft go, and one refused as `too-large` goes again only once it changes, as on the Mac.
+
+### The phone as a screen a program reads
+
+The phone is one of the screens a program the captain allowed reads and drives through the connector (`docs/screens.md`).
+Its hello lists the `screens` change; a computer whose welcome does not list it hears nothing, and the phone draws no program's press.
+`PhoneScreens` keeps the phone's own screen id, says what Home shows and takes each `inf:screens:show` frame (`InfinitaryKit`, `PhoneScreensTests`).
+
+- The workspace says Home's shown card from the computer's stack while Home shows and no task record stands over it, and none otherwise, with whether the app is in the foreground (`PhoneScreenFront`); the phone says it again each time the computer comes into reach.
+- A frame naming this screen turns to Home and shows the card as a notification's tap does; a card the phone has not read yet shows once its cards hold it.
+- A connected program's connect card and its press card (`card-connector-press-<name>`) draw their buttons on the phone like any host card: Allow, Allow this kind, Allow everything and Not now are host operations the phone reads as text and sends to the computer, and no phone build needs an update (`docs/connector.md`, "Asking when a press is refused").
+  The phone lists no connected services and no program's mark, so the ticks stay in the desktop window.
+- A frame naming a press draws that button with the program's press (`PhoneChoiceStyle`, design skill Button, "A program's press") on whichever card shows it, marks it selected for accessibility, and keeps the card's other buttons off until the press ends or the card leaves.
+- The `screens` journey part reads the phone through the test home's real connector, brings a card to its front, draws and ends a press, and has a press take the card off Home (`PhoneJourney+Screens.swift`, `tests/helpers/phoneScreens.ts`).
 
 ### Text size
 

@@ -189,6 +189,31 @@ enum PhoneTab: CaseIterable {
     }
 }
 
+struct PhoneScreenFront: Equatable {
+    let card: String?
+    let visible: Bool
+}
+
+/// Says the front card to the computer's screens. It reads the card here, since a workspace reading it draws all of
+/// Home again at each card that comes up (docs/ios.md, "What may run on the main thread").
+private struct PhoneScreenFrontReport: ViewModifier {
+    let session: ReadOnlySession
+    let context: PhoneMessageContext
+    let active: Bool
+
+    /// Home's shown card from the computer's stack, while Home shows and no task record stands over it, and whether the
+    /// app is in the foreground: what the computer's screens hear of this one.
+    private var screenFront: PhoneScreenFront {
+        var card: String?
+        if context.cardsVisible, context.taskID == nil, case .current(let id) = context.card { card = id }
+        return PhoneScreenFront(card: card, visible: active)
+    }
+
+    func body(content: Content) -> some View {
+        content.onChange(of: screenFront, initial: true) { _, front in session.screens.show(card: front.card, visible: front.visible) }
+    }
+}
+
 /// Shared shell slots. The composer has one structural identity across tabs and window layouts.
 /// Home owns its card stack; the joined workspace supplies Tasks and the message composer.
 struct PhoneWorkspace<Tasks: View, Composer: View>: View {
@@ -481,6 +506,8 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // The first reading is the layout the workspace opens in, so the bar starts there.
         .onChange(of: paged, initial: true) { old, paged in if old == paged { wideBar = paged } else { settle(paged) } }
         .onChange(of: shown == .home, initial: true) { _, visible in messageContext.cardsVisible = visible; panels.homeVisible = visible }
+        // The card this screen shows in front, as a program reads the screens (docs/screens.md).
+        .modifier(PhoneScreenFrontReport(session: session, context: messageContext, active: scenePhase == .active))
         .modifier(PhoneCallInWorkspace(call: session.call, card: messageContext.cardInFront, offered: session.offersCall && !callCovered))
         .onChange(of: session.projectFocus, initial: true) { _, focus in messageContext.projectFocus = focus; panels.focus = focus }
         // The message box is Home's alone, so a keyboard typing into it closes with the tab it leaves.

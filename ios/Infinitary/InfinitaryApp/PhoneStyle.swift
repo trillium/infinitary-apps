@@ -1,3 +1,4 @@
+import InfinitaryKit
 import SwiftUI
 
 /// INF-589 item 15: one reading column, centred, holds the card, its pager, the message box, Tasks and Activity on any width.
@@ -225,6 +226,8 @@ struct PhoneChoiceStyle: ButtonStyle {
     /// The button a call's voice got ready: a ring just outside the button, as the Mac's window draws it, so it shows
     /// on the accent-filled default too, which an edge of the same accent would vanish into.
     var armed = false
+    /// The button a program the captain allowed pressed (design skill Button, "A program's press").
+    var programPress = false
     @Environment(\.isEnabled) private var enabled
 
     init(_ kind: Kind, chosen: Bool = false, armed: Bool = false, programPress: Bool = false) {
@@ -254,6 +257,38 @@ struct PhoneChoiceStyle: ButtonStyle {
             .modifier(PhoneProgramPress(pressed: programPress))
             .padding(.vertical, (44 - PhoneChoiceRow.drawnHeight) / 2)
             .contentShape(Rectangle())
+    }
+}
+
+/// Design skill Button, "A program's press": the button dips once to 0.94 and comes back with an accent ring outside a
+/// gap of the card's own fill, over the press's drawn time, so every screen showing the card sees the press before the
+/// card leaves; with Reduce Motion the ring is a cut. The ring stays while the press lasts.
+private struct PhoneProgramPress: ViewModifier {
+    let pressed: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dipped = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(dipped ? 0.94 : 1)
+            .overlay {
+                if pressed {
+                    RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 4, style: .continuous)
+                        .strokeBorder(PhoneTheme.accent, lineWidth: 2)
+                        .background(RoundedRectangle(cornerRadius: PhoneTheme.controlRadius + 2, style: .continuous)
+                            .strokeBorder(PhoneTheme.surface, lineWidth: 2).padding(2))
+                        .padding(-4)
+                        .allowsHitTesting(false)
+                }
+            }
+            .onChange(of: pressed, initial: true) { _, on in
+                guard on, !reduceMotion else { return }
+                // The dip takes the first third of the drawn time and the return the rest, as the Mac's keyframes do.
+                let drawn = Double(PhoneContract.pressShownMs) / 1000
+                withAnimation(.easeOut(duration: drawn * 0.35)) { dipped = true } completion: {
+                    withAnimation(.easeOut(duration: drawn * 0.65)) { dipped = false }
+                }
+            }
     }
 }
 

@@ -77,7 +77,11 @@ import Observation
     /// INF-2553: the home's own snapshots, never edited; the shown values above are these with `intents` folded over.
     @ObservationIgnored private var syncedCards: [PhoneCard] = [] {
         // INF-5445 piece 2: a card or opening the phone did not hold before may have a draft it never read.
-        didSet { if cardDrafts.cards(syncedCards) { readDrafts() } }
+        didSet {
+            if cardDrafts.cards(syncedCards) { readDrafts() }
+            screens.cards(Set(syncedCards.map(\.id)))
+            if let id = frontWaiting { bringToFront(id) }
+        }
     }
     @ObservationIgnored private var syncedThreads: [String: PhoneJSON] = [:]
     @ObservationIgnored private var syncedBoard: PhoneBoard?
@@ -174,6 +178,12 @@ import Observation
     /// (docs/ios.md, "Unsent picks on the phone"); a computer without it leaves them on this phone, in memory, as before.
     @ObservationIgnored public private(set) var cardDrafts: PhoneCardDrafts!
     @ObservationIgnored private var homeKeepsDrafts = false
+    /// What Home shows in front, said to a computer whose welcome lists `screens`, and what a program it allowed asks of
+    /// this screen: a card brought to the front, a press drawn before the card leaves (docs/screens.md).
+    @ObservationIgnored public private(set) var screens: PhoneScreens!
+    @ObservationIgnored private var homeKeepsScreens = false
+    /// A card a program brought to this screen's front before the phone read it, shown once the cards hold it.
+    @ObservationIgnored private var frontWaiting: String?
     /// The computer stamps each push that changes Activity (`feed-push-stamp`), so its own rule decides when Activity reads again.
     @ObservationIgnored private var homeStampsFeed = false
     /// INF-6763's plan, part 3: the computer takes back the captain's newest message (`take-back-message`), so the strip
@@ -195,6 +205,11 @@ import Observation
     /// heard at the welcome or in a look push; nil until heard. A device that has not chosen its own starts from it,
     /// once (`PhoneCrewGrouping`); this device's choice is never sent to the computer.
     public private(set) var crewGrouping: String?
+    /// The computer answers `inf:cards:named` (`card-id-links`), so a card id in the Conversation and in a thread may link.
+    public private(set) var homeNamesCards = false
+    /// The cards the computer keeps among the ids the phone's words wrote, by id, as it last answered. An id it keeps no
+    /// card for is not here, so words such as `card-in-front` stay plain.
+    public private(set) var namedCards: [String: PhoneNamedCard] = [:]
     /// Whether the computer answers its grouping, so the phone's Appearance offers its own choice.
     public private(set) var homeGroupsCrew = false
     /// Whether the computer counts a saved interval rule's preview from that rule's own next run when the phone names
@@ -343,7 +358,7 @@ import Observation
     @ObservationIgnored public var onReached: (() -> Void)?
     /// A card a notification's tap opened before this connection read the computer's cards, shown once it is in reach.
     @ObservationIgnored var openOnReach: String?
-    /// Counts the cards a notification's tap opened, so the workspace turns to Home for each.
+    /// Counts the cards a notification's tap or a program opened, so the workspace turns to Home for each.
     public internal(set) var pushOpens = 0
     /// INF-3764: the home reads the board without its closed rows (`board-without-closed`), so the first board read
     /// leaves them out; `closedRowsWanted` is set once Tasks shows Done or a search on this connection, and reads them.
@@ -669,6 +684,14 @@ import Observation
         if revision == threadRevisions[id, default: 0] { syncedThreads[id] = thread; saw(.thread(card: id, thread)) }
     }
 
+    /// A program brings an open card to Home's front, as a push's tap does; one the phone has not read yet waits for the
+    /// cards that hold it, and one that closed meanwhile is never shown as a past card.
+    private func bringToFront(_ id: String) {
+        guard syncedCards.contains(where: { $0.id == id }) else { frontWaiting = id; return }
+        frontWaiting = nil
+        pushOpens += 1; showCardID = id
+    }
+
     /// INF-6366: the strip's rounds, newest first.
     public var stripRounds: [PhoneConversationRound] {
         PhoneConversation.strip(turn: lastTurn, page: stripPage, readAt: stripReadAt)
@@ -732,7 +755,7 @@ import Observation
         computers = []
         held = nil; boardAwaitsRead = false
         syncedCards = []; activity = []; syncedBoard = nil; syncedTurn = nil; notice = nil; firstmateBusy = false; firstmateObserved = false; firstmateFolding = false
-        syncedThreads = [:]; pastCards = []; showCardID = nil; threadRevisions = [:]; seenCards = []
+        syncedThreads = [:]; pastCards = []; showCardID = nil; frontWaiting = nil; threadRevisions = [:]; seenCards = []
         stripPage = nil; stripReadAt = nil; stripFocus = nil; conversationReadable = true
         ledger.clear(); owedSightings = []; restorers = [:]; changeNotice = nil; takenBack = [:]; refold()
         notified = [:]; awaited = []; primed = false; workRevision += 1
@@ -849,6 +872,13 @@ import Observation
                 return try await self.ask(.draft, [.string(cardID), change])
             },
             canSend: { [weak self] in self?.homeKeepsDrafts == true && self?.canChange == true })
+        screens = PhoneScreens(
+            screen: sampleHome == nil ? PhoneScreens.savedScreen() : "phone-sample",
+            send: { [weak self] shown in
+                guard let self else { throw PhoneError.unavailable }
+                _ = try await self.ask(.screenShown, [shown])
+            },
+            canSend: { [weak self] in self?.homeKeepsScreens == true && self?.canChange == true })
         call.link = self
         // An initializer's own writes run no observers, so the saved focus holds from the start (`PhoneProjectFocus.held`).
         settleHome()
@@ -1347,7 +1377,10 @@ import Observation
             homeLeavesClosed = folded || homeChanges.contains(PhoneContract.boardWithoutClosed)
             homeReadsSkips = homeChanges.contains(PhoneContract.cardAnswerSkipped)
             homeKeepsDrafts = homeChanges.contains(PhoneContract.cardDrafts)
+            homeKeepsScreens = homeChanges.contains(PhoneContract.screens)
             homeStampsFeed = homeChanges.contains(PhoneContract.feedPushStamp)
+            homeNamesCards = homeChanges.contains(PhoneContract.cardIdLinks)
+            if !homeNamesCards { namedCards = [:] }
             homeTakesChoiceAttachments = homeChanges.contains(PhoneContract.choiceAttachments)
             homeTakesPictureSets = homeChanges.contains(PhoneContract.pictureSets)
             homeTakesCrewmateFiles = homeChanges.contains(PhoneContract.crewmateTabFiles)
@@ -1588,6 +1621,11 @@ import Observation
             if frame["channel"] as? String == "inf:cards:draft", let payload = frame["payload"],
                let value = try? PhoneJSON.read(payload), let draft = PhoneCardDraft(value) {
                 cardDrafts.heard(draft)
+            }
+            // A program the captain allowed brings a card to this screen's front or presses one of its buttons.
+            if frame["channel"] as? String == "inf:screens:show", homeKeepsScreens, let payload = frame["payload"],
+               let value = try? PhoneJSON.read(payload), let front = screens.heard(value) {
+                bringToFront(front)
             }
             // The first mate moved: keep where the new home answers, then end this connection and dial there.
             if frame["channel"] as? String == PhoneHomeMove.movedChannel,

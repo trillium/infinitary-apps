@@ -236,11 +236,11 @@ In a narrower window they step aside and the card fills the window; collapse you
 
 ## The mini-map
 
-A card shows a small drawing of its whole body at its right, as VS Code does beside its editor, and so does [the whole conversation](/the-first-mate/#the-whole-conversation).
+A card shows a small drawing of its whole body at its right, as VS Code does beside its editor, and so do [the whole conversation](/the-first-mate/#the-whole-conversation) and a task's Crewmate tab.
 A box on it marks the part you are reading.
 Press anywhere on the map to bring that part into view, or drag to scroll; the wheel over the map scrolls the card too.
 The card's headings stand on the map as names: press one to go to its section.
-In a long conversation, the older messages not on screen yet show on the map as a faint block where they sit.
+In a long conversation or Crewmate tab, the messages not on screen show on the map as a faint block where they sit.
 From the keyboard, Tab from the card's words reaches the names; the arrow keys move between them, and Enter goes to that section.
 A narrow card, such as a short note, keeps its whole width and shows no map.
 To turn it off, open **Settings**, then **Appearance**, and switch off **Show a mini-map on wide cards**.

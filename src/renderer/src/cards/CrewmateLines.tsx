@@ -431,7 +431,12 @@ export function CrewmateLines({
       {earlier > 0 && <div className="fm-crew-earlier">{WORDS.earlier(earlier)}</div>}
       <div ref={list} data-crew-rows={lines.length}>
         {rows.before > 0 && (
-          <div className="fm-crew-row" aria-hidden="true" style={{ height: rows.before }} />
+          <div
+            className="fm-crew-row"
+            aria-hidden="true"
+            data-card-mini-map-undrawn=""
+            style={{ height: rows.before }}
+          />
         )}
         {lines.slice(rows.start, rows.end).map((line) => (
           <div key={line.id} ref={rows.rowRef(line.id)} className="fm-crew-row">
@@ -450,7 +455,12 @@ export function CrewmateLines({
           </div>
         ))}
         {rows.after > 0 && (
-          <div className="fm-crew-row" aria-hidden="true" style={{ height: rows.after }} />
+          <div
+            className="fm-crew-row"
+            aria-hidden="true"
+            data-card-mini-map-undrawn=""
+            style={{ height: rows.after }}
+          />
         )}
       </div>
       {live.text && (

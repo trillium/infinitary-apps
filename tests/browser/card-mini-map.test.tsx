@@ -1,4 +1,5 @@
 import type { ConversationRound } from "@shared/conversation";
+import type { CrewLine } from "@shared/crewTranscript";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
@@ -30,9 +31,11 @@ import { openSize, openWindow } from "./window";
  * stays shown leaves the body its usual 20px right padding. The conversation,
  * which opens at 720px between the regular and wide sizes, gets the map too,
  * and the rounds it does not draw (docs/renderer.md, "Long lists") stand on
- * the map as a block where they sit, as the captain chose for them. Data: a crewmate's note on trimming a quarterly export, long enough to
+ * the map as a block where they sit, as the captain chose for them; so does
+ * a task's Crewmate tab, with the lines it does not draw. Data: a crewmate's note on trimming a quarterly export, long enough to
  * scroll, with a table, a drawing and a folded section, and the captain's
- * messages about the same export.
+ * messages about the same export, and the session of the crewmate that
+ * trimmed it.
  */
 
 const WIDE_TITLE = "Trim the quarterly export to the files the team reads";
@@ -95,6 +98,49 @@ const CONVERSATION: ConversationRound[] = Array.from({ length: 40 }, (_, i) => {
   };
 });
 
+/** The task the home seeds (tests/helpers/browserHomes/card-mini-map.ts), whose Crewmate tab shows its session. */
+const TASK = "export-files-task";
+/** The crewmate's session on the export: its brief, then rounds of reads, test runs and its own words. */
+const SESSION: CrewLine[] = Array.from({ length: 300 }, (_, i): CrewLine => {
+  const at = START + i * 20_000;
+  const id = `l${i + 1}`;
+  if (i === 0)
+    return {
+      kind: "brief",
+      id,
+      at,
+      text: "Goal: trim the quarterly export to the files the team reads.",
+    };
+  const result = (preview: string) => ({
+    ref: `r${i}`,
+    lines: 8,
+    preview,
+    error: false,
+    pictures: [],
+  });
+  if (i % 3 === 0)
+    return {
+      kind: "tool",
+      id,
+      at,
+      name: "Read",
+      target: `src/export/part${i % 12}.ts`,
+      reading: "Reading the export's parts",
+      result: result("export function buildRawRows(quarter: Quarter) {"),
+    };
+  if (i % 3 === 1)
+    return {
+      kind: "tool",
+      id,
+      at,
+      name: "Bash",
+      target: "pnpm test export",
+      reading: "Running the export's tests",
+      result: result(" Tests  22 passed (22)"),
+    };
+  return { kind: "said", id, at, text: PARAGRAPHS[i % PARAGRAPHS.length] ?? PARAGRAPHS[0] };
+});
+
 const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 const box = (element: Element) => element.getBoundingClientRect();
 const map = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-card-mini-map]`);
@@ -107,13 +153,11 @@ const nameButton = (name: string) =>
   page
     .getByRole("toolbar", { name: "Sections of this card" })
     .getByRole("button", { name, exact: true });
-/** The map's drawing scale: the map's width over the body's content width. */
-function scale(): number {
-  const style = getComputedStyle(body());
+/** The map's drawing scale: the map's width over the content width of the body it draws. */
+function scale(of: HTMLElement = body()): number {
+  const style = getComputedStyle(of);
   const content =
-    body().clientWidth -
-    Number.parseFloat(style.paddingLeft) -
-    Number.parseFloat(style.paddingRight);
+    of.clientWidth - Number.parseFloat(style.paddingLeft) - Number.parseFloat(style.paddingRight);
   return MAP_WIDTH / content;
 }
 /** The box over the part in view, from the map's top. */
@@ -171,13 +215,19 @@ function inkedRowShare(from: number, to: number): number {
       }
   return inked / (last - first);
 }
+/** The share of the map's drawing that is inked over `space`, an element in the scroller `of` that the map draws. */
+function inkedOver(space: HTMLElement, of: HTMLElement): number {
+  const at = box(space);
+  const top = at.top - box(of).top - of.clientTop + of.scrollTop;
+  return inkedRowShare((top + 4) * scale(of), (top + at.height - 4) * scale(of));
+}
 async function scrollBodyTo(top: number): Promise<void> {
   body().scrollTop = top;
   await nextFrame();
   await nextFrame();
 }
 
-test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the whole conversation", async () => {
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the conversation and the Crewmate tab", async () => {
   const home = subscribed(
     await seededHome({
       notes: [
@@ -375,11 +425,33 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect
     .poll(() => (undrawn() ? box(undrawn() as HTMLElement).height : 0))
     .toBeGreaterThan(1000);
-  const undrawnOnMap = () => {
-    const space = box(undrawn() as HTMLElement);
-    const top = space.top - box(body()).top - body().clientTop + body().scrollTop;
-    return inkedRowShare((top + 4) * scale(), (top + space.height - 4) * scale());
-  };
-  await expect.poll(undrawnOnMap).toBe(1);
+  await expect.poll(() => inkedOver(undrawn() as HTMLElement, body())).toBe(1);
+
+  // Section: a task's Crewmate tab, its transcript scrolling in the card, takes the map at its end
+  // and inks every row of the drawing where the space for the older lines it does not draw sits.
+  bridge.answer("inf:tasks:crewmate", () => ({
+    taskId: TASK,
+    earlier: 0,
+    revision: "1",
+    lines: SESSION,
+  }));
+  useShellStore.getState().openCrewmateView(TASK);
+  const log = () => document.querySelector<HTMLElement>(`${SHOWN_ENTRY} [data-crew-log]`);
+  await expect.poll(() => log()?.querySelector("[data-crew-rows]") != null).toBe(true);
+  await stageAtRest();
+  await expect.poll(() => map() !== null).toBe(true);
+  const transcript = log() as HTMLElement;
+  expect(getComputedStyle(transcript).paddingInlineEnd).toBe(`${20 + MAP_ROOM}px`);
+  expect(box(map() as HTMLElement).right).toBeLessThanOrEqual(
+    box(transcript).left + transcript.clientLeft + transcript.clientWidth,
+  );
+  const olderLines = () =>
+    transcript.querySelector<HTMLElement>(
+      "[data-crew-rows] > :first-child:not(:has([data-crew-id]))",
+    );
+  await expect
+    .poll(() => (olderLines() ? box(olderLines() as HTMLElement).height : 0))
+    .toBeGreaterThan(1000);
+  await expect.poll(() => inkedOver(olderLines() as HTMLElement, transcript)).toBe(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
-});
+}, 60_000);

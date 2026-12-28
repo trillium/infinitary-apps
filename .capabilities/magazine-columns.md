@@ -25,4 +25,4 @@ No upstream file lays a card body out in columns; upstream's `CARD_MAXIMIZED_STY
 
 ## For the merge
 
-Keep. `frameScript.ts` changes the bridge's text, so repin `FRAME_BRIDGE_SHA256` (`src/main/security/frameBridgeHash.test.ts`) and regenerate the phone card hosts after every merge that touches the bridge. The style leans on `CARD_MAXIMIZED_STYLE`'s `READING` rules and `CHANGE_GUTTER_PX`; if upstream renames them, the browser test at 1,382 and 1,100 px fails.
+Keep. Three upstream tests set the switch off because they measure one column: `tests/browser/card-table-scroll.test.tsx`, `tests/browser/card-maximize-wide.test.tsx` and `tests/e2e/card-maximize.spec.ts`; a merge that takes upstream's version of one must put that line back. `frameScript.ts` changes the bridge's text, so repin `FRAME_BRIDGE_SHA256` (`src/main/security/frameBridgeHash.test.ts`) and regenerate the phone card hosts after every merge that touches the bridge. The style leans on `CARD_MAXIMIZED_STYLE`'s `READING` rules and `CHANGE_GUTTER_PX`; if upstream renames them, the browser test at 1,382 and 1,100 px fails.

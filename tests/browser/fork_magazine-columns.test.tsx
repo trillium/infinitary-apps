@@ -36,6 +36,7 @@ const BODY =
   `<details data-closed><summary>Closed notes</summary><p>${PARAGRAPH}</p></details>` +
   `<div class="inf-panel" data-panel><p>One panel that must stay whole across the foot of a column. ${PARAGRAPH}</p><p>${PARAGRAPH}</p></div>` +
   `<table data-table><tr><th>Plan</th><th>Ships</th></tr><tr><td>One</td><td>Tuesday</td></tr></table>` +
+  `<table data-wide-table><tr>${Array.from({ length: 9 }, (_, at) => `<th>Column ${at}</th>`).join("")}</tr><tr>${Array.from({ length: 9 }, (_, at) => `<td><code>4c7e2a91d05b3f68e1a9c2d7b4f0e6a3c8d1b5f${at}</code></td>`).join("")}</tr></table>` +
   headed(24, "b");
 const PREVIEW_BODY = `<style>.page { display: grid; grid-template-columns: 200px 1fr; }</style><div class="page"><nav>Releases</nav><p>Release page</p></div>`;
 
@@ -47,6 +48,7 @@ type Read = {
   bodyWidth: number;
   panelPieces: number;
   table: { left: number; width: number };
+  wide: { pageOverflow: number; right: number; frame: number; scrolls: boolean; lastCellReached: boolean };
   markers: number;
   tallest: number;
   openBreak: string;
@@ -67,14 +69,25 @@ function readBody(): Read {
   ].sort((a, b) => a - b);
   const body = document.body.getBoundingClientRect();
   const table = (document.querySelector("[data-table]") as Element).getBoundingClientRect();
+  const wideTable = document.querySelector("[data-wide-table]") as HTMLTableElement;
+  const lastCell = wideTable.querySelector("tr:last-child td:last-child") as HTMLElement;
+  const scrolls = wideTable.scrollWidth > wideTable.clientWidth;
+  wideTable.scrollLeft = wideTable.scrollWidth;
+  const lastCellReached =
+    lastCell.getBoundingClientRect().right <= wideTable.getBoundingClientRect().right + 0.5;
+  wideTable.scrollLeft = 0;
   const first = (document.querySelector("p[data-a]") as Element).getBoundingClientRect();
   const markers = [...document.querySelectorAll("[data-inf-band-break]")];
-  // The tallest piece of columns: a piece runs from the start, a marker or the table's foot to the
-  // next marker, the table's top or the end, so the spanning table is never counted inside one.
+  // The tallest piece of columns: a piece runs from the start, a marker or a spanning table's foot to the
+  // next marker, a table's top or the end, so the spanning table is never counted inside one.
   const markerTops = markers.map((marker) => marker.getBoundingClientRect().top + scrollY);
-  const tableTop = table.top + scrollY;
-  const starts = [0, ...markerTops, table.bottom + scrollY].sort((x, y) => x - y);
-  const ends = [...markerTops, tableTop, body.bottom + scrollY].sort((x, y) => x - y);
+  const spanners = [table, wideTable.getBoundingClientRect()];
+  const starts = [0, ...markerTops, ...spanners.map((box) => box.bottom + scrollY)].sort(
+    (x, y) => x - y,
+  );
+  const ends = [...markerTops, ...spanners.map((box) => box.top + scrollY), body.bottom + scrollY].sort(
+    (x, y) => x - y,
+  );
   const pieces = starts.map((start, at) => (ends[at] as number) - start);
   const bodyStyle = getComputedStyle(document.body);
   const breakOf = (selector: string) =>
@@ -97,6 +110,13 @@ function readBody(): Read {
     bodyWidth: body.width,
     panelPieces: (document.querySelector("[data-panel]") as Element).getClientRects().length,
     table: { left: table.left, width: table.width },
+    wide: {
+      pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      right: wideTable.getBoundingClientRect().right,
+      frame: document.documentElement.clientWidth,
+      scrolls,
+      lastCellReached,
+    },
     markers: markers.length,
     tallest: Math.max(...pieces),
   };
@@ -176,6 +196,11 @@ test("a maximized prose card reads in two balanced columns at 1,382 and 1,100 px
     expect(on.table.left + on.table.width).toBeGreaterThan(second);
     const pairCentre = (first + second + on.columnWidth) / 2;
     expect(Math.abs(on.table.left + on.table.width / 2 - pairCentre)).toBeLessThanOrEqual(2);
+    // A table wider than the card still scrolls inside its own box across both columns, never past the frame.
+    expect(on.wide.pageOverflow).toBe(0);
+    expect(on.wide.right).toBeLessThanOrEqual(on.wide.frame);
+    expect(on.wide.scrolls, JSON.stringify(on.wide)).toBe(true);
+    expect(on.wide.lastCellReached, JSON.stringify(on.wide)).toBe(true);
     // Every piece between two markers fits the reading area.
     expect(on.tallest, JSON.stringify({ area: readingArea(), on })).toBeLessThanOrEqual(
       readingArea(),

@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "connector-new-task",
+      "kind": "feature",
+      "area": "tasks",
+      "title": "A connected program starts a new task",
+      "body": "A program you allowed to run tasks can now file a new task and put a crewmate on it at once, without waiting for your first mate to answer. The task follows its project's settings and your accounts' rules, as one your first mate starts does.",
+      "noPicture": "A program starts a task in one request; nothing on screen changes.",
+      "noDocsSite": "The integrations page already says a connected program may be allowed to run tasks, and the tick it names is unchanged.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

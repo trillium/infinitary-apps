@@ -14,6 +14,7 @@ import { Connector, type ConnectorOptions } from "./connector";
 export function startHomeConnector(options: {
   dataDir: string;
   note: ConnectorOptions["host"]["note"];
+  startTask: NonNullable<ConnectorOptions["host"]["startTask"]>;
   /** The crew's core as the press's gate reads it, for the marks on a card's buttons. */
   record: GateRecord;
   raiseCard: ConnectorOptions["raiseCard"];
@@ -35,6 +36,7 @@ export function startHomeConnector(options: {
     dataDir: options.dataDir,
     host: {
       note: options.note,
+      startTask: options.startTask,
       holds: (card) => cardHolds(options.record, card),
       screens,
       home: () => ({

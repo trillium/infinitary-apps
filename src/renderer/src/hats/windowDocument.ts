@@ -9,30 +9,44 @@ import { Position, Range, type TextDocument, type TextLine } from "../cursorless
  * words it read off the screen in the same document (`ios/Infinitary/HatsRuntime`).
  */
 export class WindowDocument implements TextDocument {
+  /**
+   * Whether the words that name an empty box show as text. They do only while
+   * hats are allocated, which tokenizes them; a command reads them as no text,
+   * since a hint is never text (docs/hats.md, "Empty boxes").
+   */
+  exposed = false;
+
   readonly uri: URI;
   readonly filename: string;
   readonly eol = "LF" as const;
   /** The words as a version number: the engine's tree-sitter cache is keyed by it, so changed code is read again. */
   readonly version: number;
-  /** Where each line starts in `getText()`. */
-  private readonly starts: readonly number[];
-  private readonly length: number;
+  /** Where each line starts in `getText()`, and how long it is, for the text as shown now and as hidden, since a hint counts only while exposed. */
+  private readonly counted: Record<"shown" | "hidden", { starts: number[]; length: number }>;
+
+  private get count() {
+    return this.counted[this.exposed ? "shown" : "hidden"];
+  }
 
   constructor(
-    private readonly lines: readonly { readonly text: string }[],
+    /** A line that names an empty text box carries `empty`; the phone's lines never do. */
+    private readonly lines: readonly { readonly text: string; readonly empty?: object }[],
     /** The page's own prose is plain text; a block of code names its language and is a file of its own. */
     readonly languageId = "plaintext",
     id = "window",
   ) {
     this.uri = URI.parse(`infinitary://${id.replace(":", "/")}`);
     this.filename = id;
-    let next = 0;
-    this.starts = lines.map((line) => {
-      const start = next;
-      next += line.text.length + 1;
-      return start;
-    });
-    this.length = Math.max(next - 1, 0);
+    const countOf = (exposed: boolean) => {
+      let next = 0;
+      const starts = lines.map((line) => {
+        const start = next;
+        next += (line.empty && !exposed ? 0 : line.text.length) + 1;
+        return start;
+      });
+      return { starts, length: Math.max(next - 1, 0) };
+    };
+    this.counted = { shown: countOf(true), hidden: countOf(false) };
     let hash = 0;
     if (languageId !== "plaintext")
       for (const line of lines)
@@ -45,9 +59,14 @@ export class WindowDocument implements TextDocument {
     return this.lines.length;
   }
 
+  private textOf(index: number): string {
+    const line = this.lines[index];
+    return !line || (line.empty && !this.exposed) ? "" : line.text;
+  }
+
   get range(): Range {
     const last = Math.max(this.lines.length - 1, 0);
-    return new Range(0, 0, last, this.lines[last]?.text.length ?? 0);
+    return new Range(0, 0, last, this.textOf(last).length);
   }
 
   lineAt(lineOrPosition: number | Position): TextLine {
@@ -56,33 +75,34 @@ export class WindowDocument implements TextDocument {
     const last = clamped === this.lines.length - 1;
     return new InMemoryTextLine(
       clamped,
-      this.starts[clamped] ?? 0,
-      this.lines[clamped]?.text ?? "",
+      this.count.starts[clamped] ?? 0,
+      this.textOf(clamped),
       last ? undefined : "\n",
     );
   }
 
   offsetAt({ line, character }: Position): number {
     if (line < 0) return 0;
-    const start = this.starts[line];
-    if (start === undefined) return this.length;
-    return start + Math.min(Math.max(character, 0), this.lines[line]?.text.length ?? 0);
+    const start = this.count.starts[line];
+    if (start === undefined) return this.count.length;
+    return start + Math.min(Math.max(character, 0), this.textOf(line).length);
   }
 
   positionAt(offset: number): Position {
-    const inText = Math.min(Math.max(offset, 0), this.length);
+    const { starts, length } = this.count;
+    const inText = Math.min(Math.max(offset, 0), length);
     const line = Math.max(
-      this.starts.findLastIndex((start) => start <= inText),
+      starts.findLastIndex((start) => start <= inText),
       0,
     );
-    return new Position(line, inText - (this.starts[line] ?? 0));
+    return new Position(line, inText - (starts[line] ?? 0));
   }
 
   getText(range?: Range): string {
-    if (!range) return this.lines.map((line) => line.text).join("\n");
+    if (!range) return this.lines.map((_, index) => this.textOf(index)).join("\n");
     const out: string[] = [];
     for (let at = range.start.line; at <= range.end.line; at++) {
-      const text = this.lines[at]?.text ?? "";
+      const text = this.textOf(at);
       out.push(
         text.slice(
           at === range.start.line ? range.start.character : 0,

@@ -669,9 +669,9 @@ export type PanelCheatsheetHatKey = { keys: string; action: string };
 export type PanelCheatsheetData = {
   /** Cursorless's sections, kept to what the window answers, in Cursorless's order. */
   sections: PanelCheatsheetSection[];
-  /** Actions that need a message box, listed after the ones that work on any word. */
+  /** Actions that need a text box that can be edited, listed after the ones that work on any word. */
   boxActions: PanelCheatsheetItem[];
-  /** The count of actions that work, anywhere and in a message box. */
+  /** The count of actions that work, anywhere and in a text box. */
   working: { any: number; box: number; refused: number };
   /** Hat colors and shapes by Cursorless's own id, with the spoken form each has. */
   colors: PanelCheatsheetItem[];

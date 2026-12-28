@@ -14,7 +14,12 @@ import { hatTarget, namedTask } from "../../src/renderer/src/hats/hatTarget";
 import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import { runCommandOn } from "../../src/renderer/src/hats/uiActionRun";
-import { beginCommand, endCommand, WindowEditor } from "../../src/renderer/src/hats/windowEditor";
+import {
+  BoxEditor,
+  beginCommand,
+  endCommand,
+  WindowEditor,
+} from "../../src/renderer/src/hats/windowEditor";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 import { command, hatOn, installDoorPage, mount } from "./cursorlessDoorKit";
 
@@ -387,6 +392,18 @@ test("the part 4 actions run their Infinitary actions on the card the hat sits o
     "focus.card-actions@card-9",
     "cards.show-browser@card-9",
   ]);
+});
+
+/** Intent (the review of FORK-928): follow split on a word of a text box in a card shows that card's Browser tab, as it does on the card's page. */
+test("follow split on a word of a card's text box shows the card's Browser tab", async () => {
+  const seen = cardBehind();
+  const host = mount(
+    `<div data-stage-entry-id="card-9"><textarea id="reply">look at this page</textarea></div>`,
+  );
+  const editor = new BoxEditor(host.querySelector("textarea") as HTMLTextAreaElement, () => {});
+  editor.goLive();
+  await editor.openLink(new Range(new Position(0, 8), new Position(0, 12)), { openAside: true });
+  expect(seen).toEqual(["cards.show-browser@card-9"]);
 });
 
 test("type deaf on a card-page line naming a task shows that task's project only", async () => {

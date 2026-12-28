@@ -574,7 +574,8 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
           editors: [...reading, ...hintBoxes],
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
-            Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column) ||
+            Math.abs(a.range.start.character - column) -
+              Math.abs(b.range.start.character - column) ||
             lineOf(a) - lineOf(b),
         }
       : undefined;

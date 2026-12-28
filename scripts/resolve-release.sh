@@ -31,6 +31,15 @@
 # OLD_TAP_REPO, with OLD_TAP_TAG_PREFIX's tags, the only ones an installed
 # Firstmate 3000 accepts.
 #
+# A fork never numbers a release like upstream's (docs/alpha.md "Fork
+# versions"): RELEASE_REPOSITORY, the repository running the release, names a
+# fork when it is outside infinitary-labs, and then every version carries the
+# build's date and 24-hour time after upstream's number, in the time of the
+# computer that runs this: X.Y.Z+YYYYMMDD.HHMM for a stable and
+# X.Y.Z-alpha.R+YYYYMMDD.HHMM for an alpha. A promoted alpha keeps its own
+# stamp. The resolver refuses a fork version without one, so a bare
+# upstream-looking number can never be published from a fork.
+#
 # Environment: CHANNEL (stable or alpha), DRY_RUN (true or false), REF (the
 # dispatched ref), RUN_NUMBER, CANDIDATE, PROMOTE, HIGHLIGHTS, TAP_REPO,
 # TAP_TAG_PREFIX, OLD_TAP_REPO, OLD_TAP_TAG_PREFIX and RELEASE_REPOSITORY.
@@ -95,6 +104,10 @@ newer_than() {
   [[ "$2" != "$core2" ]] || return 1
   ((${1##*.} > ${2##*.}))
 }
+
+# When this fork release is built, as its version names it: read once, so every
+# name the run writes carries the same minute.
+FORK_STAMP="$(date +%Y%m%d.%H%M)"
 
 ARCHIVED_STABLE="$(archived_version stable)"
 ARCHIVED_ALPHA="$(archived_version alpha)"
@@ -213,6 +226,9 @@ case "$CHANNEL" in
       SOURCE_COMMIT="$(git rev-parse --verify -q "refs/tags/v$PROMOTE^{commit}")" \
         || fail "alpha $PROMOTE is not published: the repository has no tag v$PROMOTE"
       VERSION="${PROMOTE%%-*}"
+      # A fork's stable keeps the stamp of the alpha it promotes, so a retry
+      # finds the same version.
+      [[ "$FORK" != true ]] || VERSION="$VERSION+${PROMOTE##*+}"
       # A retried promotion finds its own tag on the same commit and keeps
       # what that version already published.
       RELEASED="$(git rev-parse --verify -q "refs/tags/v$VERSION^{commit}" || true)"
@@ -238,6 +254,7 @@ case "$CHANNEL" in
     elif [[ "$DRY_RUN" == true ]]; then
       SOURCE_COMMIT="$(git rev-parse HEAD)"
       VERSION="$(next_core "$SOURCE_COMMIT")"
+      [[ "$FORK" != true ]] || VERSION="$VERSION+$FORK_STAMP"
     else
       fail "a stable promotes a published alpha (docs/alpha.md \"Promoting an alpha\"); give promote, for example 0.1.31-alpha.40"
     fi
@@ -262,6 +279,14 @@ case "$CHANNEL" in
     fail "channel '$CHANNEL' is neither stable nor alpha"
     ;;
 esac
+
+# A fork never releases under a bare upstream-looking version, whatever path
+# numbered it: its stable is X.Y.Z+YYYYMMDD.HHMM and its alpha
+# X.Y.Z-alpha.R+YYYYMMDD.HHMM.
+if [[ "$FORK" == true ]]; then
+  [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-alpha\.[1-9][0-9]*)?\+[0-9]{8}\.[0-9]{4}$ ]] \
+    || fail "$RELEASE_REPOSITORY is a fork, and a fork release carries its build's date and time after upstream's number (X.Y.Z+YYYYMMDD.HHMM), never a bare $VERSION"
+fi
 
 # Numbers never go back across a fresh history: every version is newer than
 # the newest each channel published there, unless this is a retry of a
@@ -295,7 +320,7 @@ fi
   echo "dry_run=$DRY_RUN"
   echo "source_commit=$SOURCE_COMMIT"
   echo "version=$VERSION"
-  echo "bundle_version=${VERSION%%-*}"
+  echo "bundle_version=${VERSION%%[-+]*}"
   echo "tag_name=v$VERSION"
   echo "public_tag=$PUBLIC_TAG"
   echo "zip_name=$ZIP_NAME"

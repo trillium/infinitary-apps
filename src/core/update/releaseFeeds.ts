@@ -5,7 +5,7 @@ import { advanceBuilds, advanceUpdateTargets, type Publication } from "./tapPubl
 import { buildDownloadUrl } from "./updateChannels";
 
 const digest = z.string().regex(/^[0-9a-f]{64}$/);
-const asset = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]*$/);
+const asset = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._+-]*$/);
 const archiveSchema = z
   .object({ asset, sha256: digest, size: z.number().int().positive() })
   .strict();

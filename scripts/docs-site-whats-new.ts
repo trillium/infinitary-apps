@@ -92,9 +92,12 @@ function prose(text: string): string {
 
 export type StableRelease = { release: ListedRelease; before: ListedRelease | null };
 
-/** A stable's own page's file name, and so its address under /whats-new/: 0.8.6 is 0-8-6. */
+/**
+ * A stable's own page's file name, and so its address under /whats-new/: 0.8.6 is 0-8-6. A fork's
+ * version carries a plus sign, which Astro drops from a page's address, so a dash takes its place too.
+ */
 export function releaseSlug(version: string): string {
-  return version.replaceAll(".", "-");
+  return version.replaceAll(/[.+]/g, "-");
 }
 
 function escapeHtml(text: string): string {

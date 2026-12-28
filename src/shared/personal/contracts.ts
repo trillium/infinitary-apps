@@ -1279,6 +1279,8 @@ export type PanelChangeSetting =
   | "automation-edit"
   | "automation-pause-all"
   | "automation-state"
+  | "build-contents"
+  | "card-back"
   | "card-size"
   | "card-view"
   | "choice-leaves-at-once"

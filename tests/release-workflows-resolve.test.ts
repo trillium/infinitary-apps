@@ -754,6 +754,78 @@ describe("resolving a release", () => {
     });
   });
 
+  // A fork's own releases carry upstream's number and the build's date and 24-hour time, never a
+  // bare upstream-looking version (docs/alpha.md, "Fork versions").
+  it("names a fork's releases X.Y.Z-alpha.R+YYYYMMDD.HHMM and X.Y.Z+YYYYMMDD.HHMM by the time they resolve", () => {
+    const { clone, commit, head } = fixture();
+    const clock = scratchDir("infinitary-release-clock-");
+    writeFileSync(join(clock, "date"), '#!/bin/bash\necho "$RELEASE_AT"\n', { mode: 0o755 });
+    const fork = (at: string, env: Record<string, string>) =>
+      resolve(clone, {
+        PATH: `${clock}:${process.env.PATH}`,
+        RELEASE_AT: at,
+        RELEASE_REPOSITORY: "someone/infinitary-apps",
+        ...env,
+      });
+    const alpha = fork("20261218.0905", { CANDIDATE: head, RUN_NUMBER: "312" });
+    expect(alpha.status, alpha.stderr).toBe(0);
+    expect(alpha.outputs).toMatchObject({
+      version: "0.1.26-alpha.312+20261218.0905",
+      bundle_version: "0.1.26",
+      tag_name: "v0.1.26-alpha.312+20261218.0905",
+      prerelease: "true",
+    });
+    expect(isAlphaVersion(alpha.outputs.version as string)).toBe(true);
+    git(clone, "tag", "v0.1.26-alpha.312+20261218.0905", head);
+    // Its promotion, hours later, keeps the alpha's time and drops the run.
+    const promote = { CHANNEL: "stable", HIGHLIGHTS: "lead-change" };
+    const promoted = fork("20261218.1430", {
+      ...promote,
+      PROMOTE: "0.1.26-alpha.312+20261218.0905",
+    });
+    expect(promoted.status, promoted.stderr).toBe(0);
+    expect(promoted.outputs).toMatchObject({
+      version: "0.1.26+20261218.0905",
+      bundle_version: "0.1.26",
+      source_commit: head,
+      promoted_from: "0.1.26-alpha.312+20261218.0905",
+      prerelease: "false",
+    });
+    // A stable rehearsal is named by its own time.
+    const rehearsal = fork("20261218.1430", { CHANNEL: "stable", DRY_RUN: "true" });
+    expect(rehearsal.outputs.version).toBe("0.1.26+20261218.1430");
+    // Upstream's next version starts a new name.
+    git(clone, "tag", "v0.1.26", head);
+    commit("fix: next", { "src.txt": "9" });
+    const next = git(clone, "rev-parse", "HEAD");
+    git(clone, "update-ref", "refs/remotes/origin/main", next);
+    expect(fork("20261219.0000", { CANDIDATE: next, RUN_NUMBER: "320" }).outputs.version).toBe(
+      "0.1.27-alpha.320+20261219.0000",
+    );
+    // A fork promotes an alpha named this way only, and upstream's own repository only its own.
+    for (const refused of ["0.1.26-alpha.13", "0.1.26-alpha.312.fork.1"])
+      refusedWith(
+        fork("20261218.1430", { ...promote, PROMOTE: refused }),
+        /not a fork alpha version/,
+      );
+    refusedWith(
+      resolve(clone, {
+        ...promote,
+        PROMOTE: "0.1.26-alpha.312+20261218.0905",
+        RELEASE_REPOSITORY: "infinitary-labs/infinitary-apps",
+      }),
+      /not an alpha version/,
+    );
+    // Upstream's repository keeps its plain numbers.
+    expect(
+      resolve(clone, {
+        CANDIDATE: next,
+        RUN_NUMBER: "320",
+        RELEASE_REPOSITORY: "infinitary-labs/infinitary-apps",
+      }).outputs.version,
+    ).toBe("0.1.27-alpha.320");
+  });
+
   it.each([
     [{ REF: "refs/heads/fm/x" }, /a promotion is requested from main/],
     [{ PROMOTE: "0.1.26" }, /not an alpha version/],

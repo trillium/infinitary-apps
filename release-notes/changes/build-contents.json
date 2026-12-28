@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "build-contents",
+      "kind": "feature",
+      "area": "settings",
+      "title": "See what's in the build you run",
+      "body": "Builds of Infinitary that add changes of their own are now named by the Infinitary version they stand on and the date and time they were built, such as 0.8.19+20261218.1430, so a later build always reads as newer. Settings, General lists what the build adds under Version: each feature, improvement and fix by name with the day it landed, newest first. Show more opens the whole list, and the switch beside it hides the list.",
+      "picture": {
+        "dark": "build-contents-dark.webp",
+        "light": "build-contents-light.webp",
+        "alt": "The General section of Settings. Under Version, which reads 0.8.19+20261218.1430, a row titled What's in this build says the build adds 93 changes and lists the three newest by name, each marked feature or fix with the day it landed, above Show more and a switch that is on."
+      },
+      "docsSite": [
+        "settings"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

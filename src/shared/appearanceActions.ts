@@ -18,6 +18,8 @@ import {
   washStrengthSchema,
 } from "./preferences";
 import {
+  buildContentsValue,
+  cardBackValue,
   cardViewValue,
   choiceLeavesAtOnceValue,
   computerLinksValue,

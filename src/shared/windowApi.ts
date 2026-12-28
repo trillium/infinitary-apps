@@ -22,6 +22,7 @@ import type {
 } from "./automation";
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
+import type { BuildContents } from "./buildContents";
 import type { CallAsk, SharedCall } from "./callShare";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {

@@ -94,18 +94,47 @@ See [Your other computers](/your-other-computers/).
 On a computer your organization manages, General also shows **Set by your organization**: what its policy turns off, and where each setting comes from.
 Nothing there can be changed in the app; see [Manage Infinitary in your organization](/manage-in-your-organization/).
 
+### What's in this build
+
+A build that adds changes of its own to Infinitary names itself by the Infinitary version it stands on, then the date and the 24-hour time it was built: 0.8.19+20261218.1430 is Infinitary 0.8.19, built on December 18, 2026 at 14:30.
+Of two such builds of one version, the one with the later date and time is newer.
+
+**What's in this build**, under **Version**, lists what that build adds: each feature, improvement and fix by name with the day it landed, newest first.
+**Show more** opens the whole list.
+Turn the switch off to hide the list; it is on by default.
+Infinitary's own builds add nothing, so they do not show this row.
+
+### Your words act like your clicks
+
+**Your words act like your clicks** lets what you type or dictate to your first mate change the settings and devices your click would.
+Activity shows each change with your words, where they came from and what changed, and an undo where the change can be put back.
+A removal or another change that cannot be taken back is read back to you first, and a sign-in, key or joining link only opens its own page.
+Words that came through a connected program only do what you ticked for that program.
+Your words also press the buttons that asked for your click, such as updating a computer, moving your first mate, pausing or removing a connected program, choosing where searches go and removing kept files.
+Typing a key, a password or a code, and Reset's system confirmation, stay yours.
+Your words also press the button on a card that you would click, such as allowing an integration for a task, merging or discarding; a discard or danger button is read back first, and a button that needs you to type a secret or an administrator password stays on the card.
+It is on by default, and your words can turn it off.
+
+### Let the app finish what a crewmate declared
+
+**Let the app finish what a crewmate declared** is on by default.
+When a crewmate asks for its merge card while checks are still running, the app shows that card itself once they pass at the same version, and a careful builder that says its work is ready has its review started for it.
+Turned off, your first mate and the crewmate are woken as before and ask for the card and the review themselves.
+
+## Daily lock
+
+**Lock until today's money visualization** covers every Infinitary window, the web view and your iPhone each day until you confirm your 3-minute money visualization.
+Press **I did it** or Return, or say "visualized" with Talon.
+A new day starts at 4:00 AM, your crew keeps working behind the cover, and the switch is on until you turn it off.
+
 ## Appearance
 
 - **Size** makes text and everything around it larger or smaller, at 80, 90, 100, 110, 125 or 150%.
 - **Default card size** chooses how cards open: **Usual**, **Wide**, **Full** or **Maximized**.
   You can still resize each card.
 - **Keep cards maximized** keeps every card maximized after you maximize one, until you restore one.
-- **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
 - **Crew labels** chooses what each crewmate's label in the crew animation shows: **Model**, **Task key**, **Short title**, the default, which names its task in a few words, or **Off**.
   Labels show while one orbit holds 12 crew or fewer, and pointing at a crewmate still opens its summary.
-- **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.
-  It is set on this computer only, so your other computers and phones keep their own choice.
-  It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.
 - **Window wash**, on a Mac, sets how much of the theme color covers the blurred background.
   40% is the default, which keeps words readable over a bright desktop.
 - **Theme** is **Dark**, **Light**, or one of thirteen themes under their makers' names, such as **Dracula**, **Catppuccin Mocha** or **Rosé Pine Dawn**.

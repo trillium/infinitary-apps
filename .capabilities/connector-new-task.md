@@ -7,7 +7,7 @@
 
 ## What
 
-The connector serves `new_task` under the run ability: it files one task from a title, a goal, the captain's words and a project name, starts a crewmate on it through `TaskIntake.commission` as the first mate's own spawn does, and answers with the new task's key. The first mate takes no turn, so a task can start while it cannot answer.
+The connector serves `new_task` under the run ability: it files one task from a title, a goal, the captain's words, a project name and optionally a computer, starts a crewmate on it through `TaskIntake.commission` as the first mate's own spawn does, and answers with the new task's key. The first mate takes no turn, so a task can start while it cannot answer.
 
 ## Why
 

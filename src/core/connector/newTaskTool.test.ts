@@ -102,6 +102,33 @@ describe("new_task", () => {
     expect(h.tasks.list()).toEqual([]);
   });
 
+  it("runs the task on the computer the program names", async () => {
+    const { h, call } = connect();
+    const answer = await call({ ...ASK, computer: "this-mac" });
+    expect(answer.refused).toBe(false);
+    const [task] = h.tasks.list();
+    expect(task?.shape).toMatchObject({ runs_on_ask: "this-mac" });
+  });
+
+  it("follows the project's own Runs on when the computer is left out or named project", async () => {
+    const { h, call } = connect();
+    expect((await call(ASK)).refused).toBe(false);
+    expect(
+      (await call({ ...ASK, title: "Count the closed cards", computer: "project" })).refused,
+    ).toBe(false);
+    for (const task of h.tasks.list()) expect(task.shape?.runs_on_ask).toBeUndefined();
+  });
+
+  it("starts nothing on a computer it does not know", async () => {
+    const { h, call } = connect();
+    const answer = await call({ ...ASK, computer: "no-such-computer" });
+    expect(answer).toMatchObject({
+      refused: true,
+      text: expect.stringContaining("Nothing was spawned"),
+    });
+    expect(h.tasks.list()).toEqual([]);
+  });
+
   it("refuses a title past a task's room before anything starts", async () => {
     const { h, call } = connect();
     expect((await call({ ...ASK, title: "x".repeat(65) })).refused).toBe(true);

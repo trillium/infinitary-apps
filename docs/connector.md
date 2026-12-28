@@ -184,6 +184,7 @@ A validation approval is the button of a task's requested validation permission,
 `new_task` files one task and starts a crewmate on it, with no turn of the first mate (`newTaskTool.ts`).
 It calls `TaskIntake.commission`, the door the first mate's own `spawn_crewmate` uses, so the project's delivery, merging and rigor, the routing, the accounts' Use when rules and the waits for allowance or room all apply unchanged.
 It takes a title, a goal, the captain's own words, a project by name, constraints, `read_only` and a priority; a project the home does not know is refused with the names it does know, and nothing starts.
+`computer` puts it on one computer by name, or `this-mac` on the first mate's own, as spawn's `runs_on_ask` does; left out or `project`, the project's own Runs on decides, and a computer the crew does not know or that takes no new work is refused before a task is recorded.
 The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
 It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
 It is under the run ability with `task_button`, so a program limited to one project is never served it.

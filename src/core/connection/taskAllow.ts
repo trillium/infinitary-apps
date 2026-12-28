@@ -25,6 +25,8 @@ const RUN_CARD = contractChange("run-card");
 
 /** A card's Open Wrapped, an open effect on the Wrapped view (`card-open-wrapped.md`). */
 const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
+/** A curated card page's note and the press that opens it (`card-pages.md`). */
+const CARD_PAGES = contractChange("card-pages");
 
 /** The move-back offer's Stay button (`move-back-stay.md`). */
 const MOVE_BACK_STAY = contractChange("move-back-stay");

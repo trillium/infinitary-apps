@@ -20,6 +20,7 @@ import { openTaskChannel } from "./browser/homeTaskBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
 import { homeVoiceCardHost } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
+import { startHomeCardPages } from "./cardPages/homeCardPages";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
 import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";

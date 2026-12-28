@@ -89,6 +89,16 @@ import { ownTrailSelf } from "./trailSelf";
 /** A Mac's Sharing settings, where Remote Login is turned on. */
 const SHARING_SETTINGS_URL = "x-apple.systempreferences:com.apple.Sharing-Settings.extension";
 
+/** A link's host, for a log line: an address can carry a secret in its path or fragment. */
+function logHost(url: unknown): string {
+  try {
+    return new URL(String(url)).host;
+  } catch {
+    // i18n-exempt: a log line
+    return "(not an address)";
+  }
+}
+
 const announcements = eventBatch((events) => send("inf:events", events));
 
 export function broadcast<C extends PushChannel>(channel: C, payload: PushPayload<C>): void {
@@ -477,7 +487,10 @@ export function registerIpc(options: IpcOptions): void {
     try {
       await host.openExternal(url);
     } catch (caught) {
-      console.warn(`[infinitary] link ${url}: not opened, the system could not open it:`, caught);
+      console.warn(
+        `[infinitary] link ${logHost(url)}: not opened, the system could not open it:`,
+        caught instanceof Error ? caught.name : caught,
+      );
       throw caught;
     }
     // The What's new note's star ask and Settings' Community tab link here:

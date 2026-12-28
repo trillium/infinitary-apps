@@ -41839,6 +41839,11 @@
                               "secrets-bring",
                               "change-setting",
                               "answer-run-card",
+                              "connector-allow",
+                              "connector-decline",
+                              "update-computer",
+                              "open-card-page",
+                              "end-card-page",
                               "run-terminal-step"
                             ]
                           },
@@ -44037,6 +44042,11 @@
                                 "secrets-bring",
                                 "change-setting",
                                 "answer-run-card",
+                                "connector-allow",
+                                "connector-decline",
+                                "update-computer",
+                                "open-card-page",
+                                "end-card-page",
                                 "run-terminal-step"
                               ]
                             },
@@ -51315,6 +51325,11 @@
                                   "secrets-bring",
                                   "change-setting",
                                   "answer-run-card",
+                                  "connector-allow",
+                                  "connector-decline",
+                                  "update-computer",
+                                  "open-card-page",
+                                  "end-card-page",
                                   "run-terminal-step"
                                 ]
                               },
@@ -191428,6 +191443,11 @@
                                     "secrets-bring",
                                     "change-setting",
                                     "answer-run-card",
+                                    "connector-allow",
+                                    "connector-decline",
+                                    "update-computer",
+                                    "open-card-page",
+                                    "end-card-page",
                                     "run-terminal-step"
                                   ]
                                 },
@@ -216347,6 +216367,11 @@
                               "secrets-bring",
                               "change-setting",
                               "answer-run-card",
+                              "connector-allow",
+                              "connector-decline",
+                              "update-computer",
+                              "open-card-page",
+                              "end-card-page",
                               "run-terminal-step"
                             ]
                           },

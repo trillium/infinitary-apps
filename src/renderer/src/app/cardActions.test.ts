@@ -13,6 +13,7 @@ import type { ImageAttachment } from "../design";
 import { railStore } from "../plugins/railStore";
 import { projectFocus } from "./projectFocus";
 import { project, showBoard } from "./projectFocusTestKit";
+import { conversationShown, shownEntry } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, gesture, resetShell, viewOfOlderHome } from "./storeTestKit";
 

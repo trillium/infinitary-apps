@@ -940,6 +940,12 @@ export class CardStore {
     return row ? fromRow(row) : undefined;
   }
 
+  /** A card's title and whether it is closed, open or resolved; absent for an id never stored. */
+  look(cardId: string): { title: string; closed: boolean } | undefined {
+    const row = this.row(cardId);
+    return row ? { title: row.title, closed: row.resolved_at !== null } : undefined;
+  }
+
   /**
    * A card returning to the stack under a stable id it once had (a host
    * singleton raised again, an emitter reusing an id): clear the resolution
@@ -951,6 +957,12 @@ export class CardStore {
         "UPDATE cards SET resolved_at = NULL, chosen_action = NULL, ended_json = NULL, put_off_json = NULL, resolved_through = NULL, resolved_how = NULL, resolved_by = NULL WHERE id = ?",
       )
       .run(cardId);
+  }
+
+  /** The id, title and whether it is closed, for a card this store holds; undefined for an unknown id. */
+  ref(cardId: string): DuplicateCardRef | undefined {
+    const row = this.row(cardId);
+    return row ? refOf(row) : undefined;
   }
 
   /**

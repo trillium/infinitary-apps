@@ -26,6 +26,7 @@ import { lintFirstmateCard, steerNotAnswerRefusal } from "../pi/cardLint";
 import {
   createCloseCardTool,
   createEmitCardTool,
+  createGatherCardsTool,
   type EmittedCard,
   mutationReceipt,
   type NotedMutation,
@@ -837,6 +838,7 @@ export function buildFirstmateTools(
       });
       return result;
     }),
+    createGatherCardsTool((input) => supervisor.hostOps.gatherCards(undefined, input)),
     ...createCrewTools(delegate),
     // The graph (task-system P2): file on request by default or start when ready,
     // edit or drop a record, link records, and query the record.

@@ -1083,6 +1083,13 @@ describe("the Secrets command's disposable operation proof", () => {
       },
       {
         command: "infinitary-card-axi",
+        verb: "gather",
+        tool: "gather_cards",
+        argv: ["--card-ids", "card-1", "--card-ids", "card-2", "--title", "Two to decide"],
+        expected: { card_ids: ["card-1", "card-2"], title: "Two to decide" },
+      },
+      {
+        command: "infinitary-card-axi",
         verb: "reply",
         tool: "reply",
         argv: ["--card-id", "card-1", "--text", "Updated.", "--answers-message", "7"],

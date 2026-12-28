@@ -727,6 +727,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
   return [
     emitCardToolFor(mode),
     closeCardToolFor(mode),
+    gatherCardsToolFor(mode),
     fileFollowupToolFor(mode),
     START_PROGRAM_TOOL,
     NOTE_PROGRESS_TOOL,

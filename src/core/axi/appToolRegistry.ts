@@ -120,6 +120,7 @@ export const APP_TOOL_COMMANDS = [
         ],
       },
       { verb: "close", tool: "close_card", does: "close your own cards" },
+      { verb: "gather", tool: "gather_cards", does: "gather cards onto one page" },
       { verb: "reply", tool: "reply", does: "reply in card threads" },
       { verb: "revise-action", tool: "revise_required_action", does: "revise required actions" },
     ],

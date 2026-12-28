@@ -327,7 +327,7 @@ Crewmates receive these as tools unless their runtime's switch serves them as co
 | Command | Verbs (and the app tool each calls) |
 | --- | --- |
 | `infinitary-task-axi` | `report` (`report`), `progress` (`note_progress`), `followup` (`file_followup`), `program` (`start_program`), `tasks` (`tasks`), `conversation` (`conversation`), `sql` (`sql`) — a command only, never a typed tool |
-| `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
+| `infinitary-card-axi` | `emit` (`emit_card`), `close` (`close_card`), `gather` (`gather_cards`), `reply` (`reply`), `revise-action` (`revise_required_action`) |
 | `infinitary-change-axi` | `prepare` (`prepare_change`), `open` (`open_change`), `check` (`check_change`), `merge-card` (`show_merge_card`) |
 | `infinitary-forge-axi` | `read` (`github_read`), `write` (`github_write`), `workflow` (`read_workflow`), `artifact` (`download_artifact`) |
 | `infinitary-knowledge-axi` | `search` (`knowledge`), `record` (`record_knowledge`) |
@@ -348,8 +348,43 @@ The 26 verbs' concise help totals at most 0.6 times the text the same tools carr
 In commands words, `show_merge_card`'s `story` carries `prepare_change`'s story schema, since a command's schema reaches the crewmate only as its help; as a tool it stays a bare object, since a tool's schema rides every turn.
 Whole help carries the tool's description and every top-level and nested field description word for word; calls validate through the shared `validateToolArgs` check and run through the bound tool's own `run`, so refusals stay with their owner and exit 1 (`REFUSED`), and malformed calls, whether the parser or the schema check refuses them, exit 2 (`VALIDATION_ERROR`) naming the field and listing every flag of the verb with its type, required ones first (`verbFlagLines`), so the retry needs no help read; a refusal quotes at most the first 80 characters of an argument and says how long it was (`quoteArgument`); and verbs past Pi's 3-second cap (or past the command process's one-minute bound on shells without a cap) park and answer `running:`.
 Each bare command shows the task's state for it (such as open cards or delivery state) beside the command's bound verbs and help; on a computer that runs work it asks the home for that state (`inf:work:task-command-facts`) when the home lists the `task-command-facts` contract change, and with an older home or the home out of reach it shows the verbs and help alone.
-Command answers pass through `shapeAppToolAnswer` (`src/core/axi/appToolAnswers.ts`) in the command process, while direct app tools keep their existing answers: each shaped answer is TOON with aggregates first, minimal default fields, definitive empty-list lines (`0 matching tasks`, `0 checks`, `0 jobs`, `0 files`, `0 items`, `0 projects`, `0 matching entries`, `0 rounds`), and `help` only where it names a concrete next command, such as a list's next page, a task's overview or a failed job's log: an answer that fully answers its call ends without one.
-`tasks` key overviews keep every field the typed key read keeps (`docs/task-record.md`: each field of 1,000 characters or fewer, and `resolution`, `plan_parts` and a closing offer's `card_words` at any length, a closing body in `resolution` as its words), since each field read costs a crewmate a request, with `policies` cut to their values; they name each field the typed read left out with its character size and a `--field` read hint, and leave out more, longest first and named the same way, only where the answer would pass the 30,000 characters a crewmate's shell shows whole (`SHELL_WHOLE_MAX_CHARACTERS`); a `timeline` or `reports` read shows its entries newest first with the `--next` that gives the older ones; `read_workflow` job logs summarize passing steps and surface non-success steps; `check_change` drops the duplicate bullet list and encodes checks as compact rows (keeping `detail` and `link`); `github_read`, `github_write`, `download_artifact`, `knowledge`, and `note_progress` strip `requestId`, `nextPath: null`, and plentiful `rateLimit` while preserving gateway `note` and `retryAfterSeconds` and emitting compact TOON.
+Command answers pass through `shapeAppToolAnswer` (`src/core/axi/appToolAnswers.ts`) in the command process,
+while direct app tools keep their existing answers:
+each shaped answer is TOON with aggregates first,
+minimal default fields,
+definitive empty-list lines (`0 matching tasks`,
+`0 checks`,
+`0 jobs`,
+`0 files`,
+`0 items`,
+`0 projects`,
+`0 matching entries`,
+`0 rounds`),
+and `help` only where it names a concrete next command,
+such as a list's next page,
+a task's overview or a failed job's log:
+an answer that fully answers its call ends without one.
+`tasks` key overviews keep every field the typed key read keeps (`docs/task-record.md`:
+each field of 1,000 characters or fewer,
+and `resolution`,
+`plan_parts` and a closing offer's `card_words` at any length,
+a closing body in `resolution` as its words),
+since each field read costs a crewmate a request,
+with `policies` cut to their values;
+they name each field the typed read left out with its character size and a `--field` read hint,
+and leave out more,
+longest first and named the same way,
+only where the answer would pass the 30,000 characters a crewmate's shell shows whole (`SHELL_WHOLE_MAX_CHARACTERS`);
+a `timeline` or `reports` read shows its entries newest first with the `--next` that gives the older ones;
+`read_workflow` job logs summarize passing steps and surface non-success steps;
+`check_change` drops the duplicate bullet list and encodes checks as compact rows (keeping `detail` and `link`);
+`github_read`,
+`github_write`,
+`download_artifact`,
+`knowledge`,
+and `note_progress` strip `requestId`,
+`nextPath: null`,
+and plentiful `rateLimit` while preserving gateway `note` and `retryAfterSeconds` and emitting compact TOON.
 Tool repetition (`SessionCompletionStore`) and the transcript view (`crewTranscript`) recognize a bridged command and verb as the underlying tool it calls.
 Every served crewmate mention of the 27 bridged tools (prompts,
 tool descriptions and parameters,

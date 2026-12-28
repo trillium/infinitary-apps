@@ -15,7 +15,7 @@ The captain's maximized card in a 1,382 px window used 580 px and left about 720
 
 ## Where it lives
 
-src/renderer/src/cards/magazineColumns.ts (the style), src/renderer/src/cards/magazineColumnsHost.ts (the switch and the reading height), src/shared/plugins/frameMagazineScript.ts (the bridge chunk), src/shared/magazineActions.ts, src/renderer/src/cards/magazineReadingAnchor.ts (the reading place across a column change), tests/browser/magazine-columns.test.tsx, tests/browser/magazine-columns-bars.test.tsx, tests/browser/magazine-columns-place.test.tsx, docs/renderer.md ("Two columns on maximized cards")
+src/renderer/src/cards/fork_magazineColumns.ts (the style), src/renderer/src/cards/fork_magazineColumnsHost.ts (the switch and the reading height), src/shared/plugins/fork_frameMagazineScript.ts (the bridge chunk), src/shared/fork_magazineActions.ts, src/renderer/src/cards/fork_magazineReadingAnchor.ts (the reading place across a column change), tests/browser/fork_magazine-columns.test.tsx, tests/browser/fork_magazine-columns-bars.test.tsx, tests/browser/fork_magazine-columns-place.test.tsx, docs/renderer.md ("Two columns on maximized cards")
 
 Upstream files carry hooks only: `PrototypeBody.tsx` (the style beside `fontFrameStyle`, the `magazine` prop), `frameController.ts` and `FrameMount.tsx` (`columns` and `page` with the width message), `bridge.ts` (the message's type and the frame's `magazine-place`), `CardLayer.tsx` and `cardMaximize.ts` (the reading anchor stands aside while a card is in two columns), `frameScript.ts` (the chunk's splice and `magazineWidth(data)` in the width handler) and the settings wiring each Appearance switch needs.
 

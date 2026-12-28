@@ -492,8 +492,8 @@ Settings → Appearance → Two columns on wide cards (`appearance.magazineColum
 It is saved in its own `magazine-columns` row only while off (`docs/saved-data-compatibility.md`, "Two columns on maximized cards").
 It applies only to a body that reads as prose, `data-inf-maximized="reading"` ("Maximized cards"): a preview, a card on the stage and a card with the switch off keep their layout.
 
-`PrototypeBody.tsx` asks `useMagazineColumns` (`cards/magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
-The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.
+`PrototypeBody.tsx` asks `useMagazineColumns` (`cards/fork_magazineColumnsHost.ts`) for the switch and the height of the scrolling area the body is read in, and the frame controller sends both as `columns` and `page` with the `width` message (`FrameMagazine`); `columns` is the switch itself, sent whether or not the card is maximized, so the frame knows the layout it leaves too.
+The bridge sets `data-inf-columns` from them (`magazineWidth`, `src/shared/plugins/fork_frameMagazineScript.ts`), and `MAGAZINE_COLUMNS_STYLE` (`cards/fork_magazineColumns.ts`, which rides the frame's style beside the fonts) reads it with the maximized mark.
 The switch moves no document: the style is always in the frame and the attribute follows the switch.
 
 The body is `columns: 40ch 2` with a 48px gap and a `--line-1` rule between the columns, at most `2 × 66ch + 48px + 8px` wide and centered, so each column is 40 to 66 characters and the pair stays centered once both reach 66.
@@ -512,10 +512,10 @@ When the body is too narrow for two 40ch columns and the gap (Size 150% in the s
 A part taller than a screen on its own is never cut.
 Find in this card, Point at and the hats read the same words in the same order, since the markers hold none.
 
-`holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/magazineReadingAnchor.ts`).
+`holdReadingAnchor` keeps a fraction of the body's height, which two columns and the screen-high cuts move words away from, so it stands aside whenever the card is in two columns before or after the change (`columnsIn`, `cards/fork_magazineReadingAnchor.ts`).
 The frame keeps the place instead: while the switch is on it watches which leaf blocks of the flow are in view (`IntersectionObserver`; a paragraph, list item, heading, table row, code, figure, quotation or picture, so a long list or an open folded section is many places), keeps the one being read through a width change (the first one seen when the old one has left), and for 1.5 seconds after the change posts `magazine-place` with its top, again whenever the frame's own viewport resizes, since leaving two columns makes the frame taller after the first post; the host scrolls the card's body to it (`keepMagazinePlace`).
-`tests/browser/magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
-`tests/browser/magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
+`tests/browser/fork_magazine-columns-place.test.tsx` maximizes and restores a long body, with a list among its parts, read from its middle and from near its end.
+`tests/browser/fork_magazine-columns.test.tsx` draws a card at 1,382 and 1,100px with the switch on and off.
 The iPhone, iPad and Android apps never receive `columns`, because their card hosts never send it; their card hosts carry the bridge text and are regenerated with it.
 
 ## Whole-window size (FI3-489)

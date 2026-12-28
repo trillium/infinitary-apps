@@ -1,11 +1,11 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
+import { magazineLines } from "./fork_magazineActions";
 import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { choosableLanguages } from "./i18n/start";
 import type { KeyReminders } from "./keyReminders";
 import { lineEnderLines } from "./lineEnders";
-import { magazineLines } from "./magazineActions";
 import {
   type Appearance,
   type CrewLabels,

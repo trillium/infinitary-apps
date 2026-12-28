@@ -279,7 +279,7 @@ export type FrameMountSpec = {
    * with the width as the document's `data-inf-maximized`.
    */
   maximized?: Maximized;
-  /** Two columns on a maximized prose body, and the reading area's height (`magazineColumnsHost.ts`). */
+  /** Two columns on a maximized prose body, and the reading area's height (`fork_magazineColumnsHost.ts`). */
   magazine?: FrameMagazine;
   /**
    * The box the card's chrome holds over the top right of the document, in

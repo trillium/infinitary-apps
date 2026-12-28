@@ -5,7 +5,7 @@
  * `maximizedPlacement` (./cardGeometry).
  */
 
-import { columnsIn } from "./magazineReadingAnchor";
+import { columnsIn } from "./fork_magazineReadingAnchor";
 
 /** The entry maximized, and the main message's focus request it was maximized under. */
 export type MaximizedAt = { entryId: string; focusRequest: number };

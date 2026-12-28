@@ -2,3 +2,14 @@
 # Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.
 src/core/connector/connectorFastPath.test.ts	src/core/connector/fork_connectorFastPath.test.ts
 src/core/connector/fastPathButton.ts	src/core/connector/fork_fastPathButton.ts
+src/renderer/src/cards/magazineColumns.ts	src/renderer/src/cards/fork_magazineColumns.ts
+src/renderer/src/cards/magazineColumnsHost.ts	src/renderer/src/cards/fork_magazineColumnsHost.ts
+src/renderer/src/cards/magazineReadingAnchor.ts	src/renderer/src/cards/fork_magazineReadingAnchor.ts
+src/shared/magazineActions.ts	src/shared/fork_magazineActions.ts
+src/shared/plugins/frameMagazineScript.ts	src/shared/plugins/fork_frameMagazineScript.ts
+tests/browser/magazine-columns-bars.test.tsx	tests/browser/fork_magazine-columns-bars.test.tsx
+tests/browser/magazine-columns-place.test.tsx	tests/browser/fork_magazine-columns-place.test.tsx
+tests/browser/magazine-columns.test.tsx	tests/browser/fork_magazine-columns.test.tsx
+tests/helpers/browserHomes/magazine-columns-bars.ts	tests/helpers/browserHomes/fork_magazine-columns-bars.ts
+tests/helpers/browserHomes/magazine-columns-place.ts	tests/helpers/browserHomes/fork_magazine-columns-place.ts
+tests/helpers/browserHomes/magazine-columns.ts	tests/helpers/browserHomes/fork_magazine-columns.ts

@@ -70,14 +70,14 @@ import { computerNames, useComputerNames } from "./computerNames";
 import { useDraftFill } from "./draftFill";
 import { DrawnAtWidth } from "./drawnAtWidth";
 import { ExpandPartContext } from "./expandPart";
+import { MAGAZINE_COLUMNS_STYLE } from "./fork_magazineColumns";
+import { useMagazineColumns } from "./fork_magazineColumnsHost";
+import { COLUMNS_MARK, keepMagazinePlace } from "./fork_magazineReadingAnchor";
 import {
   type KnowledgeLinks,
   knowledgeReferenceGesture,
   useKnowledgeLinks,
 } from "./knowledgeLinks";
-import { MAGAZINE_COLUMNS_STYLE } from "./magazineColumns";
-import { useMagazineColumns } from "./magazineColumnsHost";
-import { COLUMNS_MARK, keepMagazinePlace } from "./magazineReadingAnchor";
 import {
   buildPrototypeSrcdoc,
   CHANGE_GUTTER_PX,

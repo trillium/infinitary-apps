@@ -19,6 +19,22 @@ The destination may also read `ask`, the project's Ask on each change (`docs/for
 A change's own answer is its task's `contribution`, which never carries `ask`, and the first mate's suggestion waits in the same record as `contributionPick` with its optional one-line `reason`, which an older build ignores.
 The migration history guard refuses a build that predates the new column before it can write these records.
 
+## Cursorless hats row: type at the cursor
+
+Settings → Keyboard's "Type at the cursor in input boxes" is the settings row `type-at-cursor`, written only as `false` while the switch is off and removed when it is on, so a profile with nothing chosen needs no migration.
+The hats row (`settings.hats`) is untouched, so a build from before it reads that row, and an older view reads the pushed row, exactly as before; such a build ignores the new row.
+A build of the fork's main from before the switch has the fallback without it, so on the same data folder it keeps typing at the cursor even with the switch saved off.
+A newer window on a home without the change hides the switch and always types at the cursor.
+A window asks the home for the switch only where the home lists the `hats-type-at-cursor` change, and hides the Settings row where it does not.
+
+## Snoozed cards
+
+`cards.snoozed_until` stores the epoch milliseconds a put-aside card returns; it is null on every existing card and is read only beside `minimized`.
+`CardStore` is its one writer, and no published view reads it.
+The fork's 0.8.18-line builds recorded migrations at different places around it: one from before Snooze recorded the quiet look and task time totals where the column's migration now sits, so the migration list skips it there.
+Every full open therefore adds the column when it is missing, after the list has run (`migrate` in `src/core/storage/db.ts`).
+A build from before the column refuses the data folder once a build with Snooze has run on it (the migration history guard below), and rolling back means switching to the older build before that run or restoring the copy kept before it.
+
 ## Before services start
 
 `createServices` first calls `assertSavedDataCompatible` in `src/core/storage/db.ts`, before overflow initialization, shell probes, account vault warming, database writes, launch/crash counters, agents or derived views.

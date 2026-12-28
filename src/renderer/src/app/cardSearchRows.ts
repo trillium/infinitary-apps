@@ -2,6 +2,7 @@ import type { CardPlaces, CardWait } from "@shared/cardPlace";
 import { type Card, firstmateOwnCard, onStage } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { changesOff, changesOffWords, isView } from "../devices/viewWords";
+import { snoozedUntilWords } from "./snoozeWords";
 import { shownEntry, visibleCards } from "./stack";
 import type { ShellState } from "./store";
 
@@ -34,6 +35,8 @@ export type CardSearchRow = {
 export type CardSearchFacts = {
   project?: string;
   key?: string;
+  /** The key as the window draws it (the Task keys setting); `key` is the stored one, which still matches. */
+  shownKey?: string;
   taskTitle?: string;
   away?: boolean;
 };
@@ -149,7 +152,7 @@ export function cardSearchRows(
   const typed = query.trim() !== "";
   const listed: { row: CardSearchRow; holds: number }[] = [];
   const add = (card: Card, holder: Card, state: State) => {
-    const { project, key, taskTitle } = facts(card);
+    const { project, key, shownKey, taskTitle } = facts(card);
     const author =
       card.author === "firstmate"
         ? m.crewmateFirstmate()
@@ -160,6 +163,7 @@ export function cardSearchRows(
       card.title,
       taskTitle ?? "",
       key ?? "",
+      shownKey ?? "",
       project ?? "",
       author,
     ]);
@@ -172,7 +176,13 @@ export function cardSearchRows(
       row: {
         cardId: card.id,
         label: card.title,
-        context: [place, key, states[state]].filter(Boolean).join(" · "),
+        context: [
+          place,
+          shownKey ?? key,
+          card.snoozedUntil !== undefined ? snoozedUntilWords(card.snoozedUntil) : states[state],
+        ]
+          .filter(Boolean)
+          .join(" · "),
         refusal:
           state === "waiting"
             ? waitRefusal(holder, wait, thisMac)

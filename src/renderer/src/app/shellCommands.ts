@@ -138,6 +138,11 @@ function onShownCard(
     act(stage);
 }
 
+/** The shown card, or the list's lit row, snoozed until `choice` with no menu. */
+function snoozeShown(choice: SnoozeChoice): void {
+  onShownCard((stage) => void useShellStore.getState().snoozeCard(stage.shownId, choice));
+}
+
 /**
  * The view beside the one on the stage, `dir` of it in the row (list,
  * stack, conversation), shown as its segment of the switch shows it; past
@@ -540,6 +545,10 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     if (shownEntry(shell)) shell.putEveryCardAside();
     else shell.bringBackEveryCard();
   },
+  "cards.snooze": () => onShownCard((stage) => stage.snooze?.()),
+  "cards.snooze-hour": () => snoozeShown("hour"),
+  "cards.snooze-tonight": () => snoozeShown("tonight"),
+  "cards.snooze-tomorrow": () => snoozeShown("tomorrow"),
   "cards.done": (via) =>
     toShownPart(answerDoneButton, (button) => pressForCommand(button, "cards.done", via)),
   "cards.decline": (via) =>

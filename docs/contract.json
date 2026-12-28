@@ -50077,6 +50077,9 @@
                             "place": {
                               "type": "string",
                               "const": "aside"
+                            },
+                            "until": {
+                              "type": "number"
                             }
                           },
                           "required": [
@@ -50213,6 +50216,9 @@
                                 "place": {
                                   "type": "string",
                                   "const": "aside"
+                                },
+                                "until": {
+                                  "type": "number"
                                 }
                               },
                               "required": [
@@ -115905,6 +115911,9 @@
                 "minimizedCardId": {
                   "type": "string"
                 },
+                "snoozedUntil": {
+                  "type": "number"
+                },
                 "waitingCardMerges": {
                   "type": "boolean",
                   "const": true
@@ -118569,6 +118578,9 @@
           "minimizedCardId": {
             "type": "string"
           },
+          "snoozedUntil": {
+            "type": "number"
+          },
           "waitingCardMerges": {
             "type": "boolean",
             "const": true
@@ -121137,6 +121149,9 @@
                 "minimizedCardId": {
                   "type": "string"
                 },
+                "snoozedUntil": {
+                  "type": "number"
+                },
                 "waitingCardMerges": {
                   "type": "boolean",
                   "const": true
@@ -123680,6 +123695,9 @@
                 },
                 "minimizedCardId": {
                   "type": "string"
+                },
+                "snoozedUntil": {
+                  "type": "number"
                 },
                 "waitingCardMerges": {
                   "type": "boolean",
@@ -132301,6 +132319,9 @@
             "minimizedCardId": {
               "type": "string"
             },
+            "snoozedUntil": {
+              "type": "number"
+            },
             "waitingCardMerges": {
               "type": "boolean",
               "const": true
@@ -134866,6 +134887,9 @@
             },
             "minimizedCardId": {
               "type": "string"
+            },
+            "snoozedUntil": {
+              "type": "number"
             },
             "waitingCardMerges": {
               "type": "boolean",
@@ -137461,6 +137485,9 @@
                 },
                 "minimizedCardId": {
                   "type": "string"
+                },
+                "snoozedUntil": {
+                  "type": "number"
                 },
                 "waitingCardMerges": {
                   "type": "boolean",
@@ -221008,6 +221035,9 @@
                 "minimizedCardId": {
                   "type": "string"
                 },
+                "snoozedUntil": {
+                  "type": "number"
+                },
                 "waitingCardMerges": {
                   "type": "boolean",
                   "const": true
@@ -223622,6 +223652,9 @@
                 },
                 "minimizedCardId": {
                   "type": "string"
+                },
+                "snoozedUntil": {
+                  "type": "number"
                 },
                 "waitingCardMerges": {
                   "type": "boolean",

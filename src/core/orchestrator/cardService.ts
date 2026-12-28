@@ -11,6 +11,7 @@ import {
   noteDoneOf,
 } from "@shared/cardLeave";
 import type { CardPlace, CardPlaces } from "@shared/cardPlace";
+import { type SnoozeRequest, snoozeTime } from "@shared/cardSnooze";
 import type { CardRevisionLinks } from "@shared/cards";
 import {
   type Card,
@@ -1148,9 +1149,11 @@ export class CardService {
         : undefined;
     const answered = question !== undefined && answersMessage === question.id;
     const settles = answered || (!interim && !asking);
-    if (who === "firstmate" && settles && !contributed) this.saveAside(cardId, false);
-    if (who === "crewmate" && settles && !contributed) this.backAtTurnEnd(cardId);
-    if (answered && contributed) this.saveAside(cardId, false);
+    // A snoozed card comes back when it is due, whoever writes (docs/card-threads.md, "Snooze").
+    const snoozed = this.cards.get(cardId)?.snoozedUntil !== undefined;
+    if (who === "firstmate" && settles && !contributed && !snoozed) this.saveAside(cardId, false);
+    if (who === "crewmate" && settles && !contributed && !snoozed) this.backAtTurnEnd(cardId);
+    if (answered && contributed && !snoozed) this.saveAside(cardId, false);
     const card = this.cards.get(cardId);
     // The captain writes about the version the stage shows him; an author,
     // or the host's line for its revision, about the newest one it wrote.
@@ -1331,7 +1334,7 @@ export class CardService {
     if (!card || Boolean(card.minimized || this.stage.of(card).aside) === minimized) return;
     this.stage.release(card, "aside");
     if (Boolean(card.minimized) !== minimized) {
-      const { minimized: _previous, ...rest } = card;
+      const { minimized: _previous, snoozedUntil: _snoozed, ...rest } = card;
       const updated: Card = { ...rest, ...(minimized ? { minimized: true } : {}) };
       this.saveCard(updated);
     }
@@ -1347,6 +1350,59 @@ export class CardService {
   }
 
   /**
+   * Snooze is Put aside with a return time (docs/card-threads.md, "Snooze"): the
+   * card leaves the stack as a minimized one does and carries `until`.
+   * Snoozing again replaces the time. Answers the time it returns, or a
+   * refusal: an ended card, which its author closed, takes none.
+   */
+  snooze(cardId: string, request: SnoozeRequest): { until: number } | { refusal: string } {
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
+    const refuse = (refusal: string) => ({ refusal });
+    const card = this.cards.get(cardId);
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
+    if (!card) return refuse(`No open card ${cardId}.`);
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
+    if (card.ended) return refuse("This card ended; there is nothing to snooze.");
+    // i18n-exempt: the terminal's answer; the window draws its own catalog words for a refusal
+    if (!onStage(card))
+      return refuse("This card is not on the stack yet; it can be snoozed once it shows.");
+    const timed = snoozeTime(request, this.host.now());
+    if ("refusal" in timed) return timed;
+    this.stage.release(card, "aside");
+    this.saveCard({ ...card, minimized: true, snoozedUntil: timed.at });
+    this.scheduleBroadcast();
+    this.flushBroadcast();
+    return { until: timed.at };
+  }
+
+  /**
+   * Bring each card whose snooze is due back on top, as a new one: on the
+   * tick and at boot beside `recheckHeld`. A card whose author has not yet
+   * closed out stays held until it does, as any card is.
+   */
+  releaseSnoozed(): void {
+    const now = this.host.now();
+    let moved = false;
+    for (const card of [...this.cards.values()]) {
+      if (!card.snoozedUntil || card.snoozedUntil > now) continue;
+      const { minimized: _aside, snoozedUntil: _due, ...rest } = card;
+      const back = { ...rest, priority: this.topPriority(card.priority) };
+      this.saveCard(back);
+      // A fresh availability makes the returned version an update the captain has not seen,
+      // so the stack marks it new and a phone push for it is not withdrawn as already read.
+      // Its cause keeps it out of the quiet run of the version they saw before the snooze.
+      this.evidence.noteStage({ head: back, shown: back }, "snooze", {
+        source: "host",
+        answer: true,
+      });
+      moved = true;
+    }
+    if (!moved) return;
+    this.scheduleBroadcast();
+    this.flushBroadcast();
+  }
+
+  /**
    * A crewmate wrote on a card the captain put aside: the saved card is no
    * longer aside, so a restart - a close-out - brings it back, while the
    * stage keeps it aside until that crewmate's turn ends (INF-926).
@@ -1354,7 +1410,7 @@ export class CardService {
   private backAtTurnEnd(cardId: string): void {
     const card = this.cards.get(cardId);
     if (!card?.minimized) return;
-    const { minimized: _aside, ...rest } = card;
+    const { minimized: _aside, snoozedUntil: _snoozed, ...rest } = card;
     this.saveCard(rest);
     this.stage.hold(rest, { aside: true });
   }

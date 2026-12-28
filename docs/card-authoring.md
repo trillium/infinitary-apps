@@ -50,6 +50,7 @@ A note is never a progress update; routine progress belongs in the quiet feed, a
 
 Every card has one minimize corner that only puts it away and never ends a task (INF-1879); named buttons make decisions and Done receipts an answer.
 Putting a decision or pending note away sends no choice, refusal or close steer to its author (`docs/card-threads.md`), and a decision carrying the app's Decline says on Put aside that it still waits on the captain and that Decline ends it (merge cards, app cards, notes and decisions with their own marked no keep the shared Put aside words).
+The id `snooze` belongs to the app, which lets the captain snooze any card from its corner, the keyboard or a terminal (`docs/card-threads.md`, "Snooze"), so `emit_card` refuses a button of that id.
 So a card never offers a "Keep" or "Dismiss" button of its own; a decision's way out without a pick is a choice, its author's own marked one or the app's Decline.
 
 ### The preview is the decision
@@ -59,13 +60,31 @@ It is not a separate kind.
 **When a card shows options, the options are that card's actions.**
 
 Such a card is a decision because it has actions: the same chrome, exactly the declared actions, one `default`.
-What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`: the body carries a `<canvas>` or a `<script>` outside every `<figure>`): the change bars and the revision's question comparison leave it alone, the first mate's on-screen and open-card lines quote no excerpt from it, and an internal step's run card draws it on its own card, never as a row.
-A body without one of those is prose, and is held to the prose rules however it is laid out, its own `<style>` sheet included (INF-16969, the captain's pick on INF-16680's review); the first mate's excerpts leave its sheet and scripts out, and a run card's row draws it without its sheet, which would restyle every row.
+What reads the body's shape instead is whether it is a playable preview (`isPlayableBody` in `src/shared/cards.ts`:
+the body carries a `<canvas>` or a `<script>` outside every `<figure>`):
+the change bars and the revision's question comparison leave it alone,
+the first mate's on-screen and open-card lines quote no excerpt from it,
+and an internal step's run card draws it on its own card,
+never as a row.
+A body without one of those is prose,
+and is held to the prose rules however it is laid out,
+its own `<style>` sheet included (INF-16969,
+the captain's pick on INF-16680's review);
+the first mate's excerpts leave its sheet and scripts out,
+and a run card's row draws it without its sheet,
+which would restyle every row.
 A style sheet alone changes only the card's layout (`isPreviewBody`: a sheet, or a playable preview): the card asks to be wide and, maximized, keeps the layout its author wrote ("Card width" below).
 A named control is a question on every card, whatever its shape (INF-8777's approved plan): on a preview it arrives unpicked, a skippable one marks the option a skip sends and is tagged Default, it ends with a Something else row, it is a step for the keys and the footer, and the footer counts it in a decision's words.
 A preview's own settings are unnamed controls that stage their values with `inf.stage`, or a hidden field: those are no questions, take no tag and are never stepped, and a staged setting counts as picked.
 Whether a preview's drawings open from a press follows the same test (`isPlayableBody`; "Pictures" below).
-A script inside a figure only moves that figure (FI3-796, the captain's yes), and a canvas inside a figure only draws it, so its card keeps the shape lint, the change bars, the excerpt and the width rule; it still runs on the mount path, as every scripted body does.
+A script inside a figure only moves that figure (FI3-796,
+the captain's yes),
+and a canvas inside a figure only draws it,
+so its card keeps the shape lint,
+the change bars,
+the excerpt and the width rule;
+it still runs on the mount path,
+as every scripted body does.
 
 ## Actions and effects
 

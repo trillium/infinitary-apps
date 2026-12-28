@@ -71,6 +71,7 @@ describe("migrations 24-25 (card lineage and the duplicate label, interaction P1
       "put_off_json",
       "resolved_through",
       "live_reads_json",
+      "snoozed_until",
       "model_effort",
       "resolved_how",
       "resolved_by",

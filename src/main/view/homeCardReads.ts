@@ -1,4 +1,4 @@
-import { CARD_NOTE_PLACES } from "@core/connection/cardCompatibility";
+import { CARD_NOTE_PLACES, CARD_SNOOZE } from "@core/connection/cardCompatibility";
 import { contractChange, listsChange } from "@core/connection/contractChanges";
 import { CARD_DRAFTS } from "@shared/cardDrafts";
 import { homeTakesChoiceAttachments } from "@shared/choiceCarried";

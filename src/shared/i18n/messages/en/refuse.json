@@ -35,6 +35,7 @@
   "refuseNoUpdateIsAvailable": "No update is available",
   "refuseNoUpdateIsSavingWorkNow": "No update is saving work now",
   "refuseNothingIsBeingFound": "Nothing is being found in this card",
+  "refuseOnlyAnOpenCardCanBeSnoozed": "Only an open card can be snoozed",
   "refuseOnlyOneFirstMate": "Only one first mate is kept here",
   "refuseRunbooksFolderOn": "Your runbooks folder is on {computer}",
   "refuseSecretsIsNotInThisBuild": "Secrets is not in this build",

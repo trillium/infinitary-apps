@@ -972,6 +972,8 @@ function readsEveryCardField(reads: CardReads): boolean {
     reads.fseventsd === true &&
     reads.fseventsdAutomatic === true &&
     reads.askedReplied === true &&
+    reads.projects === true &&
+    reads.snooze === true &&
     reads.modelEffort === true &&
     reads.appNote === true
   );

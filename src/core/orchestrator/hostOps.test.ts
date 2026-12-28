@@ -1,6 +1,6 @@
 /**
  * The host's own operations as `HostOps` runs them (docs/task-board.md,
- * "Moves"; docs/cards.md for the app's own cards): each host card's
+ * "Moves"; docs/card-threads.md for the app's own cards): each host card's
  * operation reaching the owner that answers it, and the task record's and
  * task board's lifecycle buttons with every refusal they answer before
  * anything is written. These cases pin the behaviour no other test reaches.

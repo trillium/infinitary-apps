@@ -222,7 +222,13 @@ export class CardRelease {
     }
     const { forChecks: before, forCritique: critiqued } = this.stage.of(card);
     this.stage.release(card, "forMerge", "forChecks", "forCritique");
-    const { awaiting: _awaiting, sentBackAt: _sentBackAt, minimized: _aside, ...shown } = card;
+    const {
+      awaiting: _awaiting,
+      sentBackAt: _sentBackAt,
+      minimized: _aside,
+      snoozedUntil: _snoozed,
+      ...shown
+    } = card;
     this.host.cardStore.transaction(() => {
       this.host.cardStore.upsert(shown);
       this.evidence.noteStage({ head: shown, shown }, "close-out", {

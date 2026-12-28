@@ -31,6 +31,7 @@ describe("original captain input migration", () => {
     // column already there.
     legacy.exec("ALTER TABLE cards ADD COLUMN files_json TEXT");
     legacy.exec("ALTER TABLE cards ADD COLUMN live_reads_json TEXT");
+    legacy.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
     addCardWriterColumns(legacy);
     addCardAppNote(legacy);
     const at = Date.now();

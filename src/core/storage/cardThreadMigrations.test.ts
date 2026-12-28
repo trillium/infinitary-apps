@@ -30,6 +30,7 @@ describe("clearing the answers interim lines kept", () => {
     older.exec("ALTER TABLE cards ADD COLUMN ended_json TEXT");
     older.exec("ALTER TABLE cards ADD COLUMN files_json TEXT");
     older.exec("ALTER TABLE cards ADD COLUMN live_reads_json TEXT");
+    older.exec("ALTER TABLE cards ADD COLUMN snoozed_until INTEGER");
     addCardWriterColumns(older);
     addCardAppNote(older);
     // The current thread reader also names the later optional notes column;

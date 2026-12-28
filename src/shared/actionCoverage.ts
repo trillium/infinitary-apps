@@ -122,6 +122,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   ],
   "inf:cards:close": CARD_CLICKS,
   "inf:cards:note-done": CARD_CLICKS,
+  "inf:cards:snooze": [
+    "window",
+    "Captain-only saved card presentation; an agent never snoozes, and the first mate brings a snoozed card back only when asked",
+  ],
   "inf:cards:show-past": [
     "not-a-setting",
     "Compatible closed-card gesture; the asked show-card action uses inf:cards:show for live and closed cards",
@@ -158,27 +162,13 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "not-a-setting",
     "The captain's own line in a task's Crewmate tab; conversation, not an app setting",
   ],
-  "inf:task:interrupt": [
-    "consent",
-    "The captain's own key or click in a task's Crewmate tab; nothing is set",
-  ],
-  "inf:task:switch-model": [
-    "consent",
-    "The captain's own pick or Keep on a task record; the first mate switches with update_task",
-  ],
   "inf:task:switch-effort": [
     "consent",
     "The captain's own Change now or Keep on a task record; the first mate names an effort with update_task",
   ],
   "inf:auth:prompt-reply": ["credential", "Sign-in interaction"],
-  "inf:auth:cancel": ["credential", "Sign-in cancellation"],
   "inf:accounts:custom:connect": ["credential", "Sign-in preparation"],
   "inf:accounts:custom:prepare": ["credential", "Sign-in preparation"],
-  "inf:accounts:custom:check": ["credential", "Sign-in check"],
-  "inf:accounts:custom:recheck": ["credential", "Sign-in check"],
-  "inf:accounts:custom:discover": ["credential", "Sign-in discovery"],
-  "inf:accounts:custom:cancel": ["credential", "Sign-in cancellation"],
-  "inf:forges:cancel": ["credential", "Sign-in cancellation"],
   "inf:integrations:sign-in-again": [
     "credential",
     "Sign-in interaction: an MCP server's sign-in made again in the captain's browser from its row",
@@ -887,6 +877,14 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:keyboard:run": [
     "window",
     "A window command, such as the size keys, run in the window that asked; window-size sets the size itself",
+  ],
+  "inf:keyboard:run-answer": [
+    "window",
+    "The window's answer to a command asked from outside it (infinitary-axi window run), sent back by the ask's id",
+  ],
+  "inf:keyboard:talon-state": [
+    "window",
+    "What this window's card shows, told to its own computer so Talon can press a button by its label",
   ],
   "inf:keyboard:save": [
     "window",

@@ -186,6 +186,7 @@
   "nowPanelRowNoNewWork": "takes no new work",
   "nowPanelRowPutOff": "put off",
   "nowPanelRowRestarting": "restarting",
+  "nowPanelRowSnoozedUntil": "Snoozed until {when}",
   "nowPanelRowStart": "Start",
   "nowPanelRowStarting": "starting",
   "nowPanelRowTryAgain": "Try again",

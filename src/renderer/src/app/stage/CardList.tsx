@@ -808,7 +808,7 @@ function ListRow({
   );
 }
 
-function AsideRow({
+export function AsideRow({
   card,
   working,
   onPress,
@@ -858,9 +858,39 @@ function AsideRow({
         <RowPriority facts={row} />
         <RowKey facts={row} />
       </span>
-      <span style={{ ...ellipsis, fontSize: "var(--text-sm)", color: "var(--fg-2)" }}>
-        {row.title}
-        {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+      <span
+        style={{
+          ...titleLine(twoLines),
+          fontSize: "var(--text-sm)",
+          color: "var(--fg-2)",
+          // The title is cut first, so the time a snoozed card returns stays whole.
+          ...(card.snoozedUntil !== undefined && !twoLines
+            ? { display: "flex", gap: "var(--space-2)", overflow: "hidden", textOverflow: "clip" }
+            : {}),
+        }}
+      >
+        <span
+          style={
+            card.snoozedUntil !== undefined && !twoLines ? { ...ellipsis, minWidth: 0 } : undefined
+          }
+        >
+          {row.title}
+          {row.task && <span style={{ color: "var(--fg-3)" }}>{`  ${row.task}`}</span>}
+        </span>
+        {card.snoozedUntil !== undefined && (
+          <span
+            data-list-snoozed=""
+            style={{
+              color: "var(--fg-3)",
+              flexShrink: 0,
+              whiteSpace: "nowrap",
+              // On one line the title cell's flex gap spaces it; on its own line the words run on.
+              ...(twoLines ? { marginInlineStart: "var(--space-2)" } : {}),
+            }}
+          >
+            {snoozedUntilWords(card.snoozedUntil)}
+          </span>
+        )}
       </span>
       <span
         style={{

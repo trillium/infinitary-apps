@@ -1,11 +1,17 @@
-import type { CardCommandsSaved } from "@shared/cardCommands";
+import type { CardCommandsSaved, CardTerminal } from "@shared/cardCommands";
 import { describe, expect, it } from "vitest";
 import { CardCommandsHome } from "./cardCommandsHome";
 
 // FORK-1305 review: a words line naming a computer the home does not know is
 // refused with the ids it does know, never saved and reported as set.
 
-function homeHolding(saved: { value: CardCommandsSaved }): CardCommandsHome {
+function homeHolding(
+  saved: { value: CardCommandsSaved },
+  installed: { here: CardTerminal[]; there: CardTerminal[] } = {
+    here: ["wezterm", "system"],
+    there: ["wezterm"],
+  },
+): CardCommandsHome {
   return new CardCommandsHome({
     saved: () => saved.value,
     save: (next) => {
@@ -16,8 +22,8 @@ function homeHolding(saved: { value: CardCommandsSaved }): CardCommandsHome {
       { id: "dev-2", name: "Laptop", opens: true, connected: true, current: true },
     ],
     isHome: (id) => id === "this-mac",
-    localInstalled: () => ["wezterm", "system"],
-    ask: async () => ["wezterm"],
+    localInstalled: () => installed.here,
+    ask: async () => installed.there,
   });
 }
 
@@ -34,5 +40,24 @@ describe("changing a computer's terminal", () => {
       homeHolding(saved).change({ computer: "dev-9", terminal: "iterm" }),
     ).rejects.toThrow("The computers are: this-mac, dev-2.");
     expect(saved.value.terminals).toEqual({});
+  });
+});
+
+// Captain, by voice: run in Herdr, not the standard macOS Terminal. The home names the terminal a computer will open.
+describe("the terminal a card names for a computer", () => {
+  const none = { value: { on: true, terminals: {} } as CardCommandsSaved };
+
+  it("is Herdr for a computer not asked yet, then its own default once it has said what it has", async () => {
+    const home = homeHolding(none, { here: ["herdr", "system"], there: ["wezterm", "system"] });
+    expect(home.terminal("dev-2")).toBe("herdr");
+    expect(await home.learn("dev-2")).toBe(true);
+    expect(home.terminal("dev-2")).toBe("wezterm");
+  });
+
+  it("reads the home computer's own list without asking, and keeps a picked terminal", () => {
+    const home = homeHolding(none, { here: ["wezterm", "system"], there: [] });
+    expect(home.terminal("this-mac")).toBe("wezterm");
+    const picked = { value: { on: true, terminals: { "this-mac": "iterm" } } as CardCommandsSaved };
+    expect(homeHolding(picked).terminal("this-mac")).toBe("iterm");
   });
 });

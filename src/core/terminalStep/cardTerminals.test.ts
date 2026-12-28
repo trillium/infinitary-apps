@@ -1,6 +1,6 @@
 import { defaultTerminal } from "@shared/cardCommands";
 import { describe, expect, it } from "vitest";
-import { installedTerminals, terminalOpenCommand } from "./cardTerminals";
+import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./cardTerminals";
 
 // Captain, by voice: steps that open terminal windows run in Herdr instead of
 // the standard macOS Terminal; the fork's default terminal is Herdr where installed.
@@ -85,5 +85,17 @@ describe("the commands that open each terminal", () => {
       program: "/usr/bin/wezterm",
       args: ["start", "--", "/bin/sh", "/tmp/s.sh"],
     });
+  });
+});
+
+// Captain, by voice: run in Herdr instead of the standard macOS Terminal. A computer without Herdr opens its own default, not the system's own.
+describe("the terminal a press opens on a computer that lacks the pick", () => {
+  it("opens WezTerm, not the system's own, on a Mac with WezTerm but no Herdr", () => {
+    expect(terminalToOpen("herdr", ["wezterm", "iterm", "system"])).toBe("wezterm");
+  });
+
+  it("opens the system's own only when it has nothing else, and keeps a pick it has", () => {
+    expect(terminalToOpen("herdr", ["system"])).toBe("system");
+    expect(terminalToOpen("iterm", ["herdr", "iterm", "system"])).toBe("iterm");
   });
 });

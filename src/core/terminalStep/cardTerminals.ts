@@ -1,13 +1,14 @@
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
-import type { CardTerminal } from "@shared/cardCommands";
+import { type CardTerminal, defaultTerminal } from "@shared/cardCommands";
 import type { OpenCommand } from "./opener";
 import { shellQuote } from "./wrapper";
 
 /**
  * The terminals a computer can open a card's command in, and how each is
  * opened (docs/required-actions.md, "Run on a computer from any window").
+ * Herdr, the default where installed, gets a new tab in its running session.
  * WezTerm is started with `start -- /bin/sh <file>`: handing it the
  * `.command` file runs nothing while WezTerm is closed, and the program
  * path after `--` is what makes the window run it.
@@ -34,7 +35,7 @@ export function herdrProgram(
   return found("herdr") ?? places.find((path) => existsSync(path));
 }
 
-/** Which of WezTerm, iTerm and the system's own this computer has; `system` only where something opens one. */
+/** Which of Herdr, WezTerm, iTerm and the system's own this computer has; `system` only where something opens one. */
 export function installedTerminals(
   platform: NodeJS.Platform,
   found: (program: string) => string | undefined,
@@ -59,6 +60,11 @@ export function installedTerminals(
     ...(found("wezterm") ? (["wezterm"] as const) : []),
     ...(systemOpens() ? (["system"] as const) : []),
   ];
+}
+
+/** The terminal a press opens: the pick when this computer has it, else this computer's own default, so a Mac without Herdr opens WezTerm and never the system's own by rote. */
+export function terminalToOpen(pick: CardTerminal, have: readonly CardTerminal[]): CardTerminal {
+  return have.includes(pick) ? pick : defaultTerminal(have);
 }
 
 /**

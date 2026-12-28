@@ -9,7 +9,7 @@ import { getWorkDisplay, type WorkDisplay } from "../helper/workDisplay";
 import { personEnv } from "../hostEnv";
 import { hostPlatform } from "../platform";
 import { withoutModulePath } from "../storage/ownerOnly";
-import { installedTerminals, terminalOpenCommand } from "./cardTerminals";
+import { installedTerminals, terminalOpenCommand, terminalToOpen } from "./cardTerminals";
 import { type DirectOptions, directWatch, dropKeptRun, keepRun, keptRun } from "./directRun";
 import { posixWrapper, powershellWrapper, readStatus, type WrapperWords } from "./wrapper";
 
@@ -205,18 +205,13 @@ export async function runInTerminal(
     await writeFile(file, windows ? powershellWrapper(input) : posixWrapper(input), {
       mode: 0o700,
     });
+    // A terminal the computer lacks is its own default (Herdr, WezTerm, then the system's own), never the system's own by rote.
+    const have = installedTerminals(options.platform, onPath(env), () => true);
+    const chosen = run.terminal && terminalToOpen(run.terminal, have);
     const open = options.standIn
       ? { program: options.standIn, args: [file] }
-      : (run.terminal &&
-          // A terminal the computer no longer has is the system's own, never a run that opens nothing.
-          installedTerminals(options.platform, onPath(env), () => true).includes(run.terminal) &&
-          terminalOpenCommand(
-            run.terminal,
-            file,
-            options.platform,
-            run.forward === true,
-            onPath(env),
-          )) ||
+      : (chosen &&
+          terminalOpenCommand(chosen, file, options.platform, run.forward === true, onPath(env))) ||
         openCommand(file, options.platform, env, onPath(env));
     if (!open) return { status: "no-terminal" };
     if (!(await started(open, env))) return { status: "no-terminal" };

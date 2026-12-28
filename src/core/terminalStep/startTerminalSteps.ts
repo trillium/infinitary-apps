@@ -71,7 +71,6 @@ export function startTerminalSteps({
     if (tasks.listOpen().some((task) => task.delivery?.captainAction))
       supervisor.cards.scheduleBroadcast();
   };
-  workDevices.onVersion(() => redrawOpenSteps());
   const cardCommands = new CardCommandsHome({
     saved: () => settings.getCardCommands(),
     save: (saved) => {
@@ -82,6 +81,11 @@ export function startTerminalSteps({
     isHome: (id) => id === TERMINAL_HOME_ID,
     localInstalled: () => localTerminals(hostPlatform()),
     ask: (id, channel, args) => workDevices.ask(id, channel, args),
+  });
+  workDevices.onVersion((id, version) => {
+    redrawOpenSteps();
+    if (version && listsChange(version.changes, CARD_COMMANDS_ANYWHERE))
+      void cardCommands.learn(id).then((changed) => changed && redrawOpenSteps());
   });
   setCardCommandsHome(cardCommands);
   tasks.delivery.terminalComputers.set(computers);

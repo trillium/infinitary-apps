@@ -35,12 +35,20 @@ export class CardCommandsHome {
     return this.deps.saved().on;
   }
 
-  /** The terminal a press on `computerId` opens: the person's pick, else Herdr, which the computer replaces with the system's own when it lacks it. */
+  /** The terminal a press on `computerId` opens: the person's pick, else Herdr until the computer has said what it has, then its own default (Herdr, WezTerm, the system's own); a computer that lacks the pick opens its own default. */
   terminal(computerId: string): CardTerminal {
     const known =
       this.installed.get(computerId) ??
       (this.deps.isHome(computerId) ? this.deps.localInstalled() : undefined);
     return this.deps.saved().terminals[computerId] ?? (known ? defaultTerminal(known) : "herdr");
+  }
+
+  /** Asks a computer that just connected which terminals it has, so a label names the one that opens; true when that changed what a press uses. */
+  async learn(computerId: string): Promise<boolean> {
+    if (this.deps.isHome(computerId)) return false;
+    const before = this.terminal(computerId);
+    await this.refresh(computerId);
+    return this.terminal(computerId) !== before;
   }
 
   /** A computer as the button's label and a press read it, or undefined for one the home does not know. */

@@ -7,7 +7,7 @@
 
 ## What
 
-A step that declares a command shows Run on a computer in every window, the web view and both phone apps, and the captain's typed words can press it. A press runs the exact command at once, with no Return, in the terminal Settings, Devices, Card commands picks for that computer (WezTerm where installed, else the system's own; iTerm also offered). The window closes on exit 0 and stays open otherwise; the card comes back at a password prompt, after two minutes and on any failure, and a second order by run id hears the end. A computer that is not connected or runs an older build refuses the press. The switch Run card commands from any window is on by default; off, Run in Terminal behaves as before.
+A step that declares a command shows Run on a computer in every window, the web view and both phone apps, and the captain's typed words can press it. A press runs the exact command at once, with no Return, in the terminal Settings, Devices, Card commands picks for that computer (Herdr where installed, else WezTerm, else the system's own; WezTerm and iTerm also offered where installed; a computer that lacks the pick opens its own default). The window closes on exit 0 and stays open otherwise; the card comes back at a password prompt, after two minutes and on any failure, and a second order by run id hears the end. A computer that is not connected or runs an older build refuses the press. The switch Run card commands from any window is on by default; off, Run in Terminal behaves as before.
 
 ## Why
 

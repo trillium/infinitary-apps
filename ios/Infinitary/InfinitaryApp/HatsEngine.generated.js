@@ -12882,7 +12882,8 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     hatStability,
     activeTextEditor,
     visibleTextEditors,
-    sharedRanking
+    sharedRanking,
+    allowStyle
   }) {
     const forcedHatMap = void 0;
     const tokenOldHatMap = getTokenOldHatMap(oldTokenHats);
@@ -12908,7 +12909,8 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
         tokenGraphemeSplitter,
         token,
         graphemeRemainingHatCandidates,
-        enabledHatStyles
+        enabledHatStyles,
+        allowStyle
       );
       const chosenHat = chooseTokenHat(
         context,
@@ -12937,7 +12939,7 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     }
     return tokenOldHatMap;
   }
-  function getTokenRemainingHatCandidates(ide2, tokenGraphemeSplitter, token, graphemeRemainingHatCandidates, enabledHatStyles) {
+  function getTokenRemainingHatCandidates(ide2, tokenGraphemeSplitter, token, graphemeRemainingHatCandidates, enabledHatStyles, allowStyle) {
     const candidates = [];
     const graphemes = tokenGraphemeSplitter.getTokenGraphemes(token.text);
     const firstLetterOffsets = new Set(
@@ -12946,6 +12948,7 @@ Older Cursorless installations may have \`"from"\` disabled. Remove the leading 
     for (const grapheme of graphemes) {
       const isFirstLetter = firstLetterOffsets.has(grapheme.tokenStartOffset);
       for (const style of graphemeRemainingHatCandidates.get(grapheme.text)) {
+        if (allowStyle && !allowStyle(token, style)) continue;
         candidates.push({
           grapheme,
           style,

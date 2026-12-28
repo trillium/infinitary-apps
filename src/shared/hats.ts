@@ -294,6 +294,55 @@ export const HATS_LINE_HEIGHT_MARK = "data-hats-line-height";
 /** A hat's size before the size row: this share of its word's font size. */
 export const HAT_FONT_SHARE = 0.45;
 
+/** A hat's height over its width, for the plain dot and every shape. */
+export const HAT_HEIGHT_RATIO = 0.7;
+/** The narrowest a shaped hat is drawn, so its outline reads whole (docs/hats.md, "Pane shapes"). */
+export const NARROWEST_SHAPED_HAT = 12;
+/** The window's smallest text (`--text-xs`), which the room kept for a shaped hat is sized to. */
+const HAT_SMALLEST_TEXT_PX = 11;
+/** How far, in ems of the smallest text, a plain dot's lower edge sits above its word's text box: 0.3 of its width. */
+const HAT_DOT_RAISE = 0.3;
+
+/** A hat as the overlay draws it, in the window's pixels. */
+export type HatBox = { left: number; top: number; width: number; height: number };
+
+/**
+ * Where a hat is drawn over a word's first letter at `x`, the top of its text
+ * box at `y`. A shaped hat is at least 12 px wide and shares its lower edge
+ * and middle with the plain dot, so a swap changes a hat's shape and moves
+ * nothing.
+ */
+export function hatBox(
+  fontPx: number,
+  settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+  shaped: boolean,
+  x: number,
+  y: number,
+): HatBox {
+  const size = hatSize(fontPx * HAT_FONT_SHARE, settings.sizeAdjustment);
+  const width = shaped ? Math.max(NARROWEST_SHAPED_HAT, size) : size;
+  const height = width * HAT_HEIGHT_RATIO;
+  const bottom = y - hatLift(fontPx, settings.verticalOffset) - HAT_DOT_RAISE * size;
+  return { left: x - width / 2, top: bottom - height, width, height };
+}
+
+/**
+ * The room above a text box, in ems of the smallest text, that a minimum
+ * shaped hat takes: always kept, so the lines never move when a swap puts a
+ * shape on a word.
+ */
+const SHAPED_HAT_ROOM =
+  (NARROWEST_SHAPED_HAT * HAT_HEIGHT_RATIO +
+    HAT_DOT_RAISE * HAT_FONT_SHARE * HAT_SMALLEST_TEXT_PX) /
+  HAT_SMALLEST_TEXT_PX;
+
+/** Whether any hat can wear a shape: the panes' shapes are on or a shape is chosen in the settings row. */
+export function wearsShapes(settings: Pick<HatsSettings, "shapes">, paneShapes: boolean): boolean {
+  return (
+    paneShapes || HAT_SHAPES.some((shape) => shape !== HAT_DEFAULT_SHAPE && settings.shapes[shape])
+  );
+}
+
 /**
  * The space, in ems, left between a hat and the text of the line above. The
  * overlay rounds a hat's size and its lift to whole pixels, together up to a
@@ -309,13 +358,18 @@ const HAT_LINE_GAP = 0.1;
  * hat sits on that box's top edge, its size and lift above it, so the lines'
  * leading must hold the whole hat for it to clear the box of the line above.
  * A hat shrunk by the size row keeps the room of a hat at its usual size, so
- * the window's lines never draw closer than their own spacing.
+ * the window's lines never draw closer than their own spacing. While `shaped`,
+ * some hat wears a shape, the room of the narrowest shaped hat is kept too.
  */
 export function hatLineHeight(
   contentShare: number,
   settings: Pick<HatsSettings, "sizeAdjustment" | "verticalOffset">,
+  shaped: boolean,
 ): number {
-  const size = (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100;
+  const size = Math.max(
+    shaped ? SHAPED_HAT_ROOM : 0,
+    (HAT_FONT_SHARE * Math.max(100, 100 + settings.sizeAdjustment)) / 100,
+  );
   const lift = Math.max(0, settings.verticalOffset) / 100;
   return contentShare + size + lift + HAT_LINE_GAP;
 }

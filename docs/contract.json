@@ -123613,6 +123613,9 @@
           "cursorlessCardCursor": {
             "type": "boolean"
           },
+          "hatsPaneShapes": {
+            "type": "boolean"
+          },
           "fastPathPresses": {
             "type": "boolean"
           },
@@ -136528,6 +136531,9 @@
               "cursorlessCardCursor": {
                 "type": "boolean"
               },
+              "hatsPaneShapes": {
+                "type": "boolean"
+              },
               "fastPathPresses": {
                 "type": "boolean"
               },
@@ -138579,6 +138585,9 @@
             "type": "boolean"
           },
           "cursorlessCardCursor": {
+            "type": "boolean"
+          },
+          "hatsPaneShapes": {
             "type": "boolean"
           },
           "fastPathPresses": {
@@ -141289,6 +141298,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "hatsPaneShapes": {
                 "type": "boolean"
               },
               "fastPathPresses": {
@@ -166020,6 +166032,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -166754,6 +166767,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -167708,6 +167722,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -203139,6 +203154,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -203873,6 +203889,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -204687,6 +204704,7 @@
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "hats-pane-shapes",
                       "window-title-names-view",
                       "next-tab-follows-view",
                       "firstmate-model",
@@ -205364,6 +205382,9 @@
                 "type": "boolean"
               },
               "cursorlessCardCursor": {
+                "type": "boolean"
+              },
+              "hatsPaneShapes": {
                 "type": "boolean"
               },
               "fastPathPresses": {

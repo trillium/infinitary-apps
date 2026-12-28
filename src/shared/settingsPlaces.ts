@@ -304,6 +304,11 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   {
     section: "keyboard",
+    item: "cursorless-pane-shapes",
+    title: m.settingsKeyboardCursorlessPaneShapes,
+  },
+  {
+    section: "keyboard",
     item: "cursorless-type-at-cursor",
     title: m.settingsKeyboardCursorlessTypeAtCursor,
   },

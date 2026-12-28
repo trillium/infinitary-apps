@@ -76,6 +76,8 @@ export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation")
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 /** The card cursor under Cursorless, in the look (`cursorless-card-cursor.md`). */
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
+/** Hat shapes for panes, in the look (`hats-pane-shapes.md`). */
+export const HATS_PANE_SHAPES = contractChange("hats-pane-shapes");
 /** The Fast path presses on a task's record, rows and tiles, in the look (`fast-path-presses.md`). */
 export const FAST_PATH_PRESSES = contractChange("fast-path-presses");
 /** The window title naming the view, in the look (`window-title-names-view.md`). */

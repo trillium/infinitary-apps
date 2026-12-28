@@ -121,6 +121,8 @@ commandCrewGroupingToggle
 commandCrewGroupingToggleWords
 commandHatsLineHeight
 commandHatsLineHeightWords
+commandHatsSwapPane
+commandHatsSwapPaneWords
 commandHatsTake
 commandHatsTakeWords
 commandHatsToggle
@@ -225,6 +227,7 @@ hatsAnswerNoCard
 hatsAnswerNoCaret
 hatsAnswerNoHats
 hatsAnswerNoLabel
+hatsAnswerNoPane
 hatsAnswerNoSection
 hatsAnswerNoTask
 hatsAnswerNoWindow
@@ -251,6 +254,9 @@ hatsNoHat
 hatsNoTextBox
 hatsNotEditable
 hatsNothingToFollow
+hatsPaneActivity
+hatsPaneAutomation
+hatsPaneInferenceUse
 hatsPhoneOnlyLit
 hatsShapeBolt
 hatsShapeCrosshairs
@@ -342,6 +348,7 @@ panelChangeEarlyReset
 panelChangeFastPathPresses
 panelChangeHats
 panelChangeHatsLineHeight
+panelChangeHatsPaneShapes
 panelChangeHatsTypeAtCursor
 panelChangeModelUseWhen
 panelChangeNewOpensCards
@@ -401,6 +408,8 @@ refuseCursorlessIsOff
 refuseFastPathButtonsAreOff
 refuseHatsAreHidden
 refuseHatsInBrowserPage
+refuseHatsPaneNotShown
+refuseHatsPaneShapesOff
 refuseNoCardIsNew
 refuseNoCardToGoBackTo
 refuseNoKeyForCommand
@@ -650,6 +659,8 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription
 settingsKeyboardCursorlessLineHeight
 settingsKeyboardCursorlessLineHeightDescription
+settingsKeyboardCursorlessPaneShapes
+settingsKeyboardCursorlessPaneShapesDescription
 settingsKeyboardCursorlessSeparators
 settingsKeyboardCursorlessSeparatorsDescription
 settingsKeyboardCursorlessShapes

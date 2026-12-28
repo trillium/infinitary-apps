@@ -1915,6 +1915,8 @@
     <string name="commandFocusMainMessage">Перейти к главному сообщению</string>
     <string name="commandHatsLineHeight">Turn line height for hats on or off</string>
     <string name="commandHatsLineHeightWords">cursorless, hats, line, height, spacing, leading, room, on, off</string>
+    <string name="commandHatsSwapPane">Swap hats with %1$s</string>
+    <string name="commandHatsSwapPaneWords">cursorless, hats, swap, shape, pane, plain, dots, region, select, switch</string>
     <string name="commandHatsTake">Взять слово по его шляпе</string>
     <string name="commandHatsTakeWords">cursorless, hat, take, select, copy, bring, chuck, change, follow</string>
     <string name="commandHatsToggle">Показать или скрыть шляпы</string>
@@ -3069,6 +3071,7 @@
     <string name="hatsAnswerNoCaret">A card\'s read-only words have no caret to put there</string>
     <string name="hatsAnswerNoHats">Infinitary had drawn no hats when you began speaking; say it again</string>
     <string name="hatsAnswerNoLabel">That word has no label to show</string>
+    <string name="hatsAnswerNoPane">No pane of Infinitary wears the %1$s hat shape</string>
     <string name="hatsAnswerNoSection">There is no section under that hat</string>
     <string name="hatsAnswerNoTask">There is no task under that hat</string>
     <string name="hatsAnswerNoWindow">No window to run it in</string>
@@ -3095,6 +3098,9 @@
     <string name="hatsNoTextBox">Нет поля сообщения, куда можно перенести слово</string>
     <string name="hatsNotEditable">Chuck и change работают только в полях сообщений</string>
     <string name="hatsNothingToFollow">Это слово не ссылка и не кнопка</string>
+    <string name="hatsPaneActivity">Activity</string>
+    <string name="hatsPaneAutomation">Automation</string>
+    <string name="hatsPaneInferenceUse">Inference use</string>
     <string name="hatsPhoneOnlyLit">Этот текст нельзя выделить, поэтому слово подсвечено</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
@@ -4237,6 +4243,7 @@
     <string name="panelChangeFont">Шрифты</string>
     <string name="panelChangeHats">Настройки шляп Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsPaneShapes">Hat shapes for panes</string>
     <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Отменить перенос журнала</string>
     <string name="panelChangeHomeOnly">%1$s относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.</string>
@@ -6043,6 +6050,8 @@
     <string name="refuseFirstMateShownNow">Он показан сейчас</string>
     <string name="refuseHatsAreHidden">Шляпы скрыты</string>
     <string name="refuseHatsInBrowserPage">Шляпы не рисуются на странице в браузере: клавиши режима шляп туда не доходят</string>
+    <string name="refuseHatsPaneNotShown">%1$s is closed, folded or not in this window, so it has no hats to swap</string>
+    <string name="refuseHatsPaneShapesOff">Hat shapes for panes are off in Settings, Keyboard</string>
     <string name="refuseInfinitaryCouldNotConfirmHowThisCopy">Infinitary не удалось определить, как была установлена эта копия</string>
     <string name="refuseNoCallIsOn">Сейчас нет звонка</string>
     <string name="refuseNoCardIsNew">Новых карточек нет</string>
@@ -7993,6 +8002,8 @@
     <string name="settingsKeyboardCursorlessHeightDescription">Насколько шляпы приподняты над буквами, в процентах от размера текста.</string>
     <string name="settingsKeyboardCursorlessLineHeight">Line height for hats</string>
     <string name="settingsKeyboardCursorlessLineHeightDescription">While hats show, space lines apart so each hat sits above its word, not over the line above.</string>
+    <string name="settingsKeyboardCursorlessPaneShapes">Hat shapes for panes</string>
+    <string name="settingsKeyboardCursorlessPaneShapesDescription">Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.</string>
     <string name="settingsKeyboardCursorlessSeparators">Word separators</string>
     <string name="settingsKeyboardCursorlessSeparatorsDescription">Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.</string>
     <string name="settingsKeyboardCursorlessShapes">Формы шляп</string>

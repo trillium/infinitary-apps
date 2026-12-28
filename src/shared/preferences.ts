@@ -315,6 +315,13 @@ export const appearanceSchema = z.strictObject({
    * written only while off, so an older build never meets it.
    */
   cursorlessCardCursor: z.boolean().optional(),
+
+  /**
+   * Whether each paired side panel wears one hat shape and the swap commands
+   * apply (docs/hats.md, "Pane shapes"). Missing means on. The core keeps it in
+   * a row of its own, written only while off, so an older build never meets it.
+   */
+  hatsPaneShapes: z.boolean().optional(),
   /**
    * Whether the window draws the Fast path presses on a task's record, the
    * Tasks rows and the board tiles (docs/task-graph.md, "Priority"). Missing

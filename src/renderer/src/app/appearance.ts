@@ -108,6 +108,8 @@ export type AppearanceSlice = {
    * visual mode or cursor (docs/hats.md, "Cursorless on the card cursor").
    */
   cursorlessCardCursor: boolean;
+  /** Whether each paired side panel wears one hat shape (docs/hats.md, "Pane shapes"). */
+  hatsPaneShapes: boolean;
   /**
    * Whether the window's title names the view and tab the keyboard is in
    * (docs/view-follow.md, "The window title").
@@ -193,6 +195,7 @@ export type AppearanceSlice = {
   setFastPathPresses: (on: boolean) => void;
   setHatsLineHeight: (on: boolean) => void;
   setCursorlessCardCursor: (on: boolean) => void;
+  setHatsPaneShapes: (on: boolean) => void;
   setWindowTitleNamesView: (on: boolean) => void;
   setNextTabFollowsView: (on: boolean) => void;
   setComputerLinks: (on: boolean) => void;
@@ -241,6 +244,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     fastPathPresses: appearance.fastPathPresses ?? true,
     hatsLineHeight: appearance.hatsLineHeight ?? true,
     cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    hatsPaneShapes: appearance.hatsPaneShapes ?? true,
     windowTitleNamesView: appearance.windowTitleNamesView ?? true,
     nextTabFollowsView: appearance.nextTabFollowsView ?? true,
     computerLinks: appearance.computerLinks ?? true,
@@ -354,6 +358,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         fastPathPresses: s.fastPathPresses,
         hatsLineHeight: s.hatsLineHeight,
         cursorlessCardCursor: s.cursorlessCardCursor,
+        hatsPaneShapes: s.hatsPaneShapes,
         windowTitleNamesView: s.windowTitleNamesView,
         nextTabFollowsView: s.nextTabFollowsView,
         computerLinks: s.computerLinks,
@@ -401,6 +406,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     fastPathPresses: true,
     hatsLineHeight: true,
     cursorlessCardCursor: true,
+    hatsPaneShapes: true,
     windowTitleNamesView: true,
     nextTabFollowsView: true,
     computerLinks: true,
@@ -547,6 +553,10 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setCursorlessCardCursor: (cursorlessCardCursor) => {
       set({ cursorlessCardCursor });
       saveAppearance("cursorlessCardCursor", { cursorlessCardCursor });
+    },
+    setHatsPaneShapes: (hatsPaneShapes) => {
+      set({ hatsPaneShapes });
+      saveAppearance("hatsPaneShapes", { hatsPaneShapes });
     },
     setWindowTitleNamesView: (windowTitleNamesView) => {
       set({ windowTitleNamesView });

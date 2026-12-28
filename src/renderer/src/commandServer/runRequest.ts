@@ -1,5 +1,6 @@
 import { CONFIRM_DAILY_LOCK_COMMAND } from "@shared/dailyLock";
 import * as m from "@shared/i18n/messages.generated";
+import { PANE_SWAP_REQUEST } from "@shared/paneShapes";
 import { CURSORLESS_OFF_WORDS, type WindowRunResult } from "@shared/windowRun";
 import type { TokenHat } from "../cursorless/lib-common/index";
 import { scopeHandlerCache } from "../cursorless/lib-engine/processTargets/modifiers/scopeHandlers/ScopeHandlerCache";
@@ -24,6 +25,7 @@ import {
   toggleHats,
 } from "../hats/hatsState";
 import { scanHatLines } from "../hats/hatTargets";
+import { paneOfRequest, paneSwapRefusal, runPaneSwap } from "../hats/paneSwapRun";
 import type { RunWindowCommand } from "../hats/uiActionRun";
 import {
   actionNameOf,
@@ -46,7 +48,7 @@ export const CHEATSHEET_COMMAND = "panel:cursorless/open";
 /**
  * The commands of Talon's command client that Infinitary answers
  * (docs/talon-door.md): VS Code's own ids for Cursorless, so Talon's files
- * run unchanged, and the daily lock's own (docs/daily-lock.md).
+ * run unchanged, the daily lock's own (docs/daily-lock.md) and Infinitary's own `infinitary.swapPaneHats`.
  */
 export const COMMAND_SERVER_COMMANDS = [
   "cursorless.command",
@@ -55,6 +57,8 @@ export const COMMAND_SERVER_COMMANDS = [
   "cursorless.showCheatsheet",
   // Answered before the Cursorless engine loads (app/shellCommands.ts).
   CONFIRM_DAILY_LOCK_COMMAND,
+  // Infinitary's own: Talon's file for pane shapes sends the shape said alone (docs/hats.md, "Pane shapes").
+  PANE_SWAP_REQUEST,
 ] as const;
 
 /** What the running request brings from outside the page. */
@@ -212,6 +216,14 @@ async function answerRequest(
         return { ran: false, message: m.hatsAnswerCheatsheetOff() };
       const answer = await runWindowCommand(CHEATSHEET_COMMAND);
       return answer.ran ? { ran: true, message: DONE } : answer;
+    }
+    case PANE_SWAP_REQUEST: {
+      const pane = paneOfRequest(args[0]);
+      if (!pane) return { ran: false, message: m.hatsAnswerNoPane({ shape: String(args[0]) }) };
+      const refused = paneSwapRefusal(pane);
+      if (refused) return { ran: false, message: refused };
+      await runPaneSwap(pane);
+      return { ran: true, message: DONE };
     }
     case "cursorless.recomputeDecorations":
       // It answers once the hats are drawn again, so a hat read after it is the one a command

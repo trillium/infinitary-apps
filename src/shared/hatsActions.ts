@@ -5,9 +5,13 @@ import type { CheatsheetSettings } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
 import { DEFAULT_HAT_STABILITY, HAT_STABILITY_CHOICES, type HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
-import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
+import {
+  cursorlessCardCursorValue,
+  hatsLineHeightValue,
+  hatsPaneShapesValue,
+} from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, the line height for hats, Cursorless using the card cursor, the word separators and Hat shapes for panes (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -127,6 +131,20 @@ export const hatsLines = {
     readValue: (c) => ({ wordSeparators: (c as CursorlessEngineSettings).wordSeparators }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `Cursorless word separators ${(v.wordSeparators as string[]).join(" ") || "none"}`,
+  },
+  "hats-pane-shapes": {
+    fields: ["hatsPaneShapes"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Hat shapes for panes (Settings, Keyboard, Cursorless), when asked: on (the default) gives the Activity panel the fox, the Automation panel the curve and the Inference use panel the bolt, so saying a shape alone swaps the plain hats between the card area and that panel; off gives every word Cursorless's own hats.",
+    toRequest: (v, current) => [{ ...(current as Appearance), hatsPaneShapes: v.on }],
+    readValue: hatsPaneShapesValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `hat shapes for panes ${v.on ? "on" : "off"}`,
   },
   "card-button-words": {
     area: "general",

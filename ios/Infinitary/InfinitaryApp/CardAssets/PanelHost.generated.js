@@ -6518,6 +6518,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ],
     "cursorless-card-cursor": true,
     "cursorless-engine": true,
+    "hats-pane-shapes": true,
     "window-title-names-view": true,
     "next-tab-follows-view": true,
     "firstmate-model": true,
@@ -56836,6 +56837,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `cursorless, hats, line, height, spacing, leading, room, on, off`;
   }
+  function commandHatsSwapPane(input2) {
+    const pane = input2.pane;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šŵáþ ĥáţš ŵîţĥ ${pane} ~~~~~]`;
+      case "ar-XB":
+        return `‮Swap hats with ‬${pane}`;
+    }
+    return `Swap hats with ${pane}`;
+  }
+  function commandHatsSwapPaneWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çûŕšöŕļéšš, ĥáţš, šŵáþ, šĥáþé, þáñé, þļáîñ, ðöţš, ŕéĝîöñ, šéļéçţ, šŵîţçĥ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cursorless, hats, swap, shape, pane, plain, dots, region, select, switch‬`;
+    }
+    return `cursorless, hats, swap, shape, pane, plain, dots, region, select, switch`;
+  }
   function commandHatsTake() {
     switch (currentLanguage()) {
       case "ar":
@@ -92409,6 +92429,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That word has no label to show`;
   }
+  function hatsAnswerNoPane(input2) {
+    const shape = input2.shape;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö þáñé öƒ Îñƒîñîţáŕý ŵéáŕš ţĥé ${shape} ĥáţ šĥáþé ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No pane of Infinitary wears the ‬${shape}‮ hat shape‬`;
+    }
+    return `No pane of Infinitary wears the ${shape} hat shape`;
+  }
   function hatsAnswerNoSection() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -92977,6 +93007,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮That word is not a link or a button‬`;
     }
     return `That word is not a link or a button`;
+  }
+  function hatsPaneActivity() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åçţîṽîţý ~~~]`;
+      case "ar-XB":
+        return `‮Activity‬`;
+    }
+    return `Activity`;
+  }
+  function hatsPaneAutomation() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åûţöɱáţîöñ ~~~~]`;
+      case "ar-XB":
+        return `‮Automation‬`;
+    }
+    return `Automation`;
+  }
+  function hatsPaneInferenceUse() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒéŕéñçé ûšé ~~~~~]`;
+      case "ar-XB":
+        return `‮Inference use‬`;
+    }
+    return `Inference use`;
   }
   function hatsPhoneOnlyLit() {
     switch (currentLanguage()) {
@@ -111333,6 +111390,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Line height for hats‬`;
     }
     return `Line height for hats`;
+  }
+  function panelChangeHatsPaneShapes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ƒöŕ þáñéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes for panes‬`;
+    }
+    return `Hat shapes for panes`;
   }
   function panelChangeHatsTypeAtCursor() {
     switch (currentLanguage()) {
@@ -133886,6 +133952,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Hats are not drawn in a browser page, where hat mode's keys are not heard‬`;
     }
     return `Hats are not drawn in a browser page, where hat mode's keys are not heard`;
+  }
+  function refuseHatsPaneNotShown(input2) {
+    const pane = input2.pane;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${pane} îš çļöšéð, ƒöļðéð öŕ ñöţ îñ ţĥîš ŵîñðöŵ, šö îţ ĥáš ñö ĥáţš ţö šŵáþ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${pane}‮ is closed, folded or not in this window, so it has no hats to swap‬`;
+    }
+    return `${pane} is closed, folded or not in this window, so it has no hats to swap`;
+  }
+  function refuseHatsPaneShapesOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ƒöŕ þáñéš áŕé öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes for panes are off in Settings, Keyboard‬`;
+    }
+    return `Hat shapes for panes are off in Settings, Keyboard`;
   }
   function refuseInfinitaryCouldNotConfirmHowThisCopy() {
     switch (currentLanguage()) {
@@ -193203,6 +193288,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮While hats show, space lines apart so each hat sits above its word, not over the line above.‬`;
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
+  }
+  function settingsKeyboardCursorlessPaneShapes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ƒöŕ þáñéš ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes for panes‬`;
+    }
+    return `Hat shapes for panes`;
+  }
+  function settingsKeyboardCursorlessPaneShapesDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åçţîṽîţý, Åûţöɱáţîöñ áñð Îñƒéŕéñçé ûšé éáçĥ ŵéáŕ öñé ĥáţ šĥáþé (ƒöẋ, çûŕṽé, ƀöļţ) áñð éṽéŕýţĥîñĝ éļšé ŵéáŕš þļáîñ ĥáţš. Šáý á šĥáþé áļöñé, šûçĥ áš ƒöẋ, ţö šŵáþ ţĥé þļáîñ ĥáţš ŵîţĥ ţĥáţ þáñé; šáý îţ áĝáîñ ţö šŵáþ ƀáçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.‬`;
+    }
+    return `Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.`;
   }
   function settingsKeyboardCursorlessSeparators() {
     switch (currentLanguage()) {
@@ -284813,6 +284916,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusMainMessage,
     commandHatsLineHeight,
     commandHatsLineHeightWords,
+    commandHatsSwapPane,
+    commandHatsSwapPaneWords,
     commandHatsTake,
     commandHatsTakeWords,
     commandHatsToggle,
@@ -285844,6 +285949,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerNoCaret,
     hatsAnswerNoHats,
     hatsAnswerNoLabel,
+    hatsAnswerNoPane,
     hatsAnswerNoSection,
     hatsAnswerNoTask,
     hatsAnswerNoWindow,
@@ -285870,6 +285976,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsNoTextBox,
     hatsNotEditable,
     hatsNothingToFollow,
+    hatsPaneActivity,
+    hatsPaneAutomation,
+    hatsPaneInferenceUse,
     hatsPhoneOnlyLit,
     hatsShapeBolt,
     hatsShapeCrosshairs,
@@ -286450,6 +286559,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeFont,
     panelChangeHats,
     panelChangeHatsLineHeight,
+    panelChangeHatsPaneShapes,
     panelChangeHatsTypeAtCursor,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
@@ -287024,6 +287134,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
     refuseHatsInBrowserPage,
+    refuseHatsPaneNotShown,
+    refuseHatsPaneShapesOff,
     refuseInfinitaryCouldNotConfirmHowThisCopy,
     refuseNoCallIsOn,
     refuseNoCardIsNew,
@@ -288761,6 +288873,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessPaneShapes,
+    settingsKeyboardCursorlessPaneShapesDescription,
     settingsKeyboardCursorlessSeparators,
     settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
@@ -292752,6 +292866,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusMainMessage": [],
     "commandHatsLineHeight": [],
     "commandHatsLineHeightWords": [],
+    "commandHatsSwapPane": ["pane"],
+    "commandHatsSwapPaneWords": [],
     "commandHatsTake": [],
     "commandHatsTakeWords": [],
     "commandHatsToggle": [],
@@ -293783,6 +293899,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerNoCaret": [],
     "hatsAnswerNoHats": [],
     "hatsAnswerNoLabel": [],
+    "hatsAnswerNoPane": ["shape"],
     "hatsAnswerNoSection": [],
     "hatsAnswerNoTask": [],
     "hatsAnswerNoWindow": [],
@@ -293809,6 +293926,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsNoTextBox": [],
     "hatsNotEditable": [],
     "hatsNothingToFollow": [],
+    "hatsPaneActivity": [],
+    "hatsPaneAutomation": [],
+    "hatsPaneInferenceUse": [],
     "hatsPhoneOnlyLit": [],
     "hatsShapeBolt": [],
     "hatsShapeCrosshairs": [],
@@ -294389,6 +294509,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeFont": [],
     "panelChangeHats": [],
     "panelChangeHatsLineHeight": [],
+    "panelChangeHatsPaneShapes": [],
     "panelChangeHatsTypeAtCursor": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
@@ -294963,6 +295084,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],
     "refuseHatsInBrowserPage": [],
+    "refuseHatsPaneNotShown": ["pane"],
+    "refuseHatsPaneShapesOff": [],
     "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
     "refuseNoCallIsOn": [],
     "refuseNoCardIsNew": [],
@@ -296700,6 +296823,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessPaneShapes": [],
+    "settingsKeyboardCursorlessPaneShapesDescription": [],
     "settingsKeyboardCursorlessSeparators": [],
     "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
@@ -299361,6 +299486,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     risk: "edit",
     keys: [{ key: "h", ctrl: true, meta: true }]
   };
+  const PANE_WORDS = {
+    activity: hatsPaneActivity,
+    automation: hatsPaneAutomation,
+    "claude-use": hatsPaneInferenceUse
+  };
+  function swapCommand(pane) {
+    return {
+      get label() {
+        return commandHatsSwapPane({ pane: PANE_WORDS[pane]() });
+      },
+      get searchWords() {
+        return searchWords(`${commandHatsSwapPaneWords()}, ${PANE_WORDS[pane]()}`);
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: []
+    };
+  }
+  const HATS_SWAP_ACTIVITY = swapCommand("activity");
+  const HATS_SWAP_AUTOMATION = swapCommand("automation");
+  const HATS_SWAP_INFERENCE_USE = swapCommand("claude-use");
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -300062,6 +300210,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hats.toggle": HATS_TOGGLE,
     "hats.take": HATS_TAKE,
     "hats.line-height": HATS_LINE_HEIGHT,
+    "hats.swap-activity": HATS_SWAP_ACTIVITY,
+    "hats.swap-automation": HATS_SWAP_AUTOMATION,
+    "hats.swap-inference-use": HATS_SWAP_INFERENCE_USE,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {

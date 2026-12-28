@@ -857,6 +857,7 @@ export class SettingsStore {
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
+      ...(this.get("hats-pane-shapes") === false ? { hatsPaneShapes: false } : {}),
       ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
       ...(this.get("window-title-names-view") === false ? { windowTitleNamesView: false } : {}),
       ...(this.get("next-tab-follows-view") === false ? { nextTabFollowsView: false } : {}),
@@ -964,6 +965,7 @@ export class SettingsStore {
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
+      hatsPaneShapes,
       fastPathPresses,
       windowTitleNamesView,
       nextTabFollowsView,
@@ -1026,6 +1028,8 @@ export class SettingsStore {
     else this.remove("hats-line-height");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
+    if (hatsPaneShapes === false) this.set("hats-pane-shapes", false);
+    else this.remove("hats-pane-shapes");
     if (fastPathPresses === false) this.set("fast-path-presses", false);
     else this.remove("fast-path-presses");
     if (windowTitleNamesView === false) this.set("window-title-names-view", false);

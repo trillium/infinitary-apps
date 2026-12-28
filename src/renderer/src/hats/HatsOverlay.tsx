@@ -1,4 +1,4 @@
-import { HAT_FONT_SHARE, hatLift, hatModeStep, hatSize, parseHatStyle } from "@shared/hats";
+import { hatBox, hatModeStep, parseHatStyle, wearsShapes } from "@shared/hats";
 import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
@@ -7,7 +7,14 @@ import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
 import { runHatAction } from "./hatActions";
-import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import {
+  configureEngine,
+  dropHats,
+  forgetHats,
+  type PlacedHat,
+  placeAllHats,
+} from "./hatAllocator";
+import { fitHats, lineBoxes } from "./hatFit";
 import {
   hasFramePages,
   pageIsLive,
@@ -15,6 +22,7 @@ import {
   readFrameLines,
   unspaceFramePages,
 } from "./hatFrames";
+import { HatShapeSvg } from "./hatShapes";
 import { type LineSpacing, spaceLinesForHats } from "./hatsLineHeight";
 import {
   clearHatNotice,
@@ -57,6 +65,7 @@ export function HatsOverlay() {
   const engine = useCursorlessEngine().settings;
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
+  const paneShapes = useShellStore((s) => s.hatsPaneShapes);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
   const [keyNotice, setNotice] = useState<string | null>(null);
   const commandNotice = view.notice;
@@ -124,23 +133,40 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
       try {
-        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
+        const lines = inReadingOrder([...scan.lines, ...framed]);
+        return { ...placeAllHats(lines, view.settings, at), text: lineBoxes(lines) };
       } finally {
         scan.release();
       }
     };
     // One round at a time: a page that answers late costs only its own hats,
     // since the window's hats show before any page is waited for.
+    /** Only hats drawn whole stay: one over another hat, over a line of text or past the window's edge goes bare and leaves the allocation. */
+    const fitted = (drawn: PlacedHat[], text: ReturnType<typeof lineBoxes>) => {
+      // With no shape in use the hats are drawn as before, so none is sent bare.
+      if (!wearsShapes(view.settings, paneShapes)) return drawn;
+      const { kept, bare } = fitHats(
+        drawn,
+        view.settings,
+        { width: window.innerWidth, height: window.innerHeight },
+        text,
+      );
+      dropHats(bare);
+      return kept;
+    };
     const showKept = () => {
       const kept = {
         lines: pagesRef.current.lines.filter(pageIsLive),
         hats: pagesRef.current.hats.filter((hat) => pageIsLive(hat.line)),
       };
-      setHats([...place(kept.lines).placed, ...kept.hats]);
+      const found = place(kept.lines);
+      setHats(fitted([...found.placed, ...kept.hats], found.text));
     };
     const round = async () => {
       // The lines are spaced before each round reads them, so a hat is measured where it is drawn.
-      const moved = spacing.current?.measure(view.settings) || unspaced.current;
+      const moved =
+        spacing.current?.measure(view.settings, wearsShapes(view.settings, paneShapes)) ||
+        unspaced.current;
       unspaced.current = false;
       // A text box that sizes its draft in pixels (ComposerField) refits to a
       // change of spacing from its own watch of the mark, and a height it sets
@@ -162,7 +188,7 @@ export function HatsOverlay() {
       const inPages = await placeFramedHats(found.framed);
       if (stopped) return;
       pagesRef.current = { lines: framed, hats: inPages };
-      setHats([...found.placed, ...inPages]);
+      setHats(fitted([...found.placed, ...inPages], found.text));
     };
     let loop: Promise<void> = Promise.resolve();
     // A running command's hats name the pages' latest read, so rounds wait for the command to end; one that asks waits for the round after its call only.
@@ -270,7 +296,7 @@ export function HatsOverlay() {
       document.removeEventListener("focusout", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, engine, isTaking, setHats, spaced]);
+  }, [active, view.settings, engine, isTaking, setHats, spaced, paneShapes]);
 
   useEffect(() => {
     if (!isTaking) return;
@@ -349,8 +375,8 @@ export function HatsOverlay() {
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
       {hats.map((hat) => {
         const style = parseHatStyle(hat.style);
-        const size = hatSize(hat.fontPx * HAT_FONT_SHARE, sizeAdjustment);
-        const lift = hatLift(hat.fontPx, verticalOffset);
+        const shaped = style !== null && style.shape !== "default";
+        const box = hatBox(hat.fontPx, { sizeAdjustment, verticalOffset }, shaped, hat.x, hat.y);
         return (
           <span
             key={hat.id}
@@ -359,13 +385,15 @@ export function HatsOverlay() {
             data-hat-word={hat.word}
             data-shape={style?.shape}
             style={{
-              left: hat.x - size / 2,
-              top: hat.y - size - lift,
-              width: size,
-              height: size * 0.7,
+              left: box.left,
+              top: box.top,
+              width: box.width,
+              height: box.height,
               ["--hat-color" as string]: `var(--hat-${style?.color ?? "default"})`,
             }}
-          />
+          >
+            <HatShapeSvg shape={style?.shape} />
+          </span>
         );
       })}
       {(taking || notice) && (

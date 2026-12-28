@@ -132,6 +132,7 @@ export const PANEL_CHANGES = {
   ],
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
+  "hats-pane-shapes": true,
   "window-title-names-view": true,
   "next-tab-follows-view": true,
   "firstmate-model": true,

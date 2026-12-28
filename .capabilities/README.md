@@ -116,6 +116,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The window title names the view, and Next tab steps the view's own tabs](window-title-and-next-tab.md) | kept | none |
 | [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
+| [Hat shapes as pane selectors, a hat shape per side panel and a swap of the plain hat](pane-hat-shapes.md) | kept | none |
 | [Each project keeps a release goal, gates and results on one shared ladder](project-stages.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [Line enders send a dictated message](line-enders.md) | kept | none |

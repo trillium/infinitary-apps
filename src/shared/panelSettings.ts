@@ -205,6 +205,7 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "line-enders": { unreadable: "later" },
   "cursorless-card-cursor": { unreadable: "later" },
   "cursorless-engine": { unreadable: "later" },
+  "hats-pane-shapes": { unreadable: "later" },
   "window-title-names-view": { unreadable: "later" },
   "next-tab-follows-view": { unreadable: "later" },
   "ambient-own-style": { unreadable: "own" },

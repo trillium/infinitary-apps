@@ -2,6 +2,7 @@ import { DEFAULT_HATS, HATS_LINE_HEIGHT_MARK } from "@shared/hats";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
+import { useShellStore } from "../../src/renderer/src/app/store";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
@@ -102,6 +103,9 @@ test("hats sit clear of the line above while the line height for hats is on, and
   await openSize();
   await openWindow(bridge);
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
+  // These checks are of the window's own hat spacing; the pane switch has its own tests (pane-shapes).
+  useShellStore.getState().setHatsPaneShapes(false);
+  await expect.poll(() => saved.hatsPaneShapes).toBe(false);
 
   // Section: with the setting on, as a fresh install has it, every hat on the
   // title's wrapped lines sits below the letters of the line above.

@@ -658,6 +658,12 @@ Whether a Cursorless take or pre or post on a card body's words starts the card'
 It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
 The appearance it hands a view carries `cursorlessCardCursor` only for a view whose hello lists the `cursorless-card-cursor` change (`unreadLook`).
 
+
+## Hat shapes for panes
+
+The switch that gives each paired side panel one hat shape (`docs/hats.md`, "Pane shapes") is the `hats-pane-shapes` settings row, written only while it is off, so a profile with nothing chosen needs no migration and an older build ignores the row.
+It is part of the look rather than the `hats` row, whose strict schema an older build would refuse whole if it met a new field.
+The appearance it hands a view carries `hatsPaneShapes` only for a view whose hello lists the `hats-pane-shapes` change.
 ## Line enders
 
 The line enders switch and words (`docs/composer.md`, "Line enders") are the `lineEnders` settings row, written only once one of them is changed, so a profile with nothing chosen needs no migration and an older build never reads it.

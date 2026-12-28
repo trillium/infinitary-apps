@@ -107,7 +107,8 @@ test("with no page to answer, the round that changes the spacing draws a draft's
   await document.fonts.ready;
   resetHats();
   applyHats(DEFAULT_HATS);
-  useShellStore.setState({ hatsLineHeight: false });
+  // These checks are of the window's own hat spacing; the pane switch has its own tests (pane-shapes).
+  useShellStore.setState({ hatsLineHeight: false, hatsPaneShapes: false });
   const host = document.createElement("div");
   document.body.append(host);
   root = createRoot(host);

@@ -1456,6 +1456,8 @@
 "commandFocusMainMessage" = "Aller au message principal";
 "commandHatsLineHeight" = "Turn line height for hats on or off";
 "commandHatsLineHeightWords" = "cursorless, hats, line, height, spacing, leading, room, on, off";
+"commandHatsSwapPane" = "Swap hats with %1$@";
+"commandHatsSwapPaneWords" = "cursorless, hats, swap, shape, pane, plain, dots, region, select, switch";
 "commandHatsTake" = "Prendre un mot par son chapeau";
 "commandHatsTakeWords" = "cursorless, hat, take, select, copy, bring, chuck, change, follow";
 "commandHatsToggle" = "Afficher ou masquer les chapeaux";
@@ -2494,6 +2496,7 @@
 "hatsAnswerNoCaret" = "A card's read-only words have no caret to put there";
 "hatsAnswerNoHats" = "Infinitary had drawn no hats when you began speaking; say it again";
 "hatsAnswerNoLabel" = "That word has no label to show";
+"hatsAnswerNoPane" = "No pane of Infinitary wears the %1$@ hat shape";
 "hatsAnswerNoSection" = "There is no section under that hat";
 "hatsAnswerNoTask" = "There is no task under that hat";
 "hatsAnswerNoWindow" = "No window to run it in";
@@ -2520,6 +2523,9 @@
 "hatsNoTextBox" = "Aucune zone de message n’est disponible pour y amener le mot";
 "hatsNotEditable" = "Chuck et change ne fonctionnent que dans les zones de message";
 "hatsNothingToFollow" = "Ce mot n’est ni un lien ni un bouton";
+"hatsPaneActivity" = "Activity";
+"hatsPaneAutomation" = "Automation";
+"hatsPaneInferenceUse" = "Inference use";
 "hatsPhoneOnlyLit" = "Ce texte ne peut pas être sélectionné, le mot est donc mis en évidence";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
@@ -3458,6 +3464,7 @@
 "panelChangeFont" = "Polices";
 "panelChangeHats" = "Réglages des chapeaux Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsPaneShapes" = "Hat shapes for panes";
 "panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Annuler un déplacement du registre";
 "panelChangeHomeOnly" = "%1$@ reste sur l’ordinateur où tourne votre second. Modifiez-le dans la fenêtre d’Infinitary sur cet ordinateur. Rien n’a été modifié.";
@@ -4834,6 +4841,8 @@
 "refuseFirstMateShownNow" = "Il est déjà affiché";
 "refuseHatsAreHidden" = "Les chapeaux sont masqués";
 "refuseHatsInBrowserPage" = "Les chapeaux ne sont pas dessinés dans une page de navigateur, où les touches du mode chapeau ne sont pas reçues";
+"refuseHatsPaneNotShown" = "%1$@ is closed, folded or not in this window, so it has no hats to swap";
+"refuseHatsPaneShapesOff" = "Hat shapes for panes are off in Settings, Keyboard";
 "refuseInfinitaryCouldNotConfirmHowThisCopy" = "Infinitary n’a pas pu confirmer comment cette copie a été installée";
 "refuseNoCallIsOn" = "Aucun appel n’est en cours";
 "refuseNoCardIsNew" = "Aucune carte n’est nouvelle";
@@ -6528,6 +6537,8 @@
 "settingsKeyboardCursorlessHeightDescription" = "De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.";
 "settingsKeyboardCursorlessLineHeight" = "Line height for hats";
 "settingsKeyboardCursorlessLineHeightDescription" = "While hats show, space lines apart so each hat sits above its word, not over the line above.";
+"settingsKeyboardCursorlessPaneShapes" = "Hat shapes for panes";
+"settingsKeyboardCursorlessPaneShapesDescription" = "Activity, Automation and Inference use each wear one hat shape (fox, curve, bolt) and everything else wears plain hats. Say a shape alone, such as fox, to swap the plain hats with that pane; say it again to swap back.";
 "settingsKeyboardCursorlessSeparators" = "Word separators";
 "settingsKeyboardCursorlessSeparatorsDescription" = "Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.";
 "settingsKeyboardCursorlessShapes" = "Formes des chapeaux";

@@ -104,6 +104,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "hats-line-height": "window",
   "cursorless-card-cursor": "window",
   "cursorless-engine": "shared",
+  "hats-pane-shapes": "window",
   "fast-path-presses": "window",
   "window-title-names-view": "window",
   "next-tab-follows-view": "window",

@@ -76,6 +76,7 @@ export const hatsLineHeightValue = (c: unknown) => ({ on: look(c).hatsLineHeight
 export const cursorlessCardCursorValue = (c: unknown) => ({
   on: look(c).cursorlessCardCursor ?? true,
 });
+export const hatsPaneShapesValue = (c: unknown) => ({ on: look(c).hatsPaneShapes ?? true });
 export const windowTitleNamesViewValue = (c: unknown) => ({
   on: look(c).windowTitleNamesView ?? true,
 });

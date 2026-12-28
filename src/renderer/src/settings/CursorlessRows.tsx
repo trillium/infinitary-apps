@@ -213,6 +213,11 @@ export function CursorlessRows() {
   const off = !read || !settings.enabled;
   const lineHeight = useShellStore((s) => s.hatsLineHeight);
   const setLineHeight = useShellStore((s) => s.setHatsLineHeight);
+  const paneShapes = useShellStore((s) => s.hatsPaneShapes);
+  const setPaneShapes = useShellStore((s) => s.setHatsPaneShapes);
+  const paneShapesError = useShellStore((s) =>
+    s.appearanceError?.choice === "hatsPaneShapes" ? s.appearanceError.message : null,
+  );
   const lineHeightError = useShellStore((s) =>
     s.appearanceError?.choice === "hatsLineHeight" ? s.appearanceError.message : null,
   );
@@ -313,6 +318,20 @@ export function CursorlessRows() {
             checked={cardCursor}
             disabled={off}
             onChange={setCardCursor}
+          />
+        }
+      />
+      <SettingRow
+        id="cursorless-pane-shapes"
+        error={paneShapesError}
+        title={m.settingsKeyboardCursorlessPaneShapes()}
+        description={m.settingsKeyboardCursorlessPaneShapesDescription()}
+        control={
+          <Switch
+            aria-label={m.settingsKeyboardCursorlessPaneShapes()}
+            checked={paneShapes}
+            disabled={off}
+            onChange={setPaneShapes}
           />
         }
       />

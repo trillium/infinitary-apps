@@ -1531,6 +1531,8 @@ commandFocusCardReplyWords
 commandFocusMainMessage		
 commandHatsLineHeight		
 commandHatsLineHeightWords		
+commandHatsSwapPane	pane	
+commandHatsSwapPaneWords		
 commandHatsTake		
 commandHatsTakeWords		
 commandHatsToggle		
@@ -2589,6 +2591,7 @@ hatsAnswerNoCard
 hatsAnswerNoCaret		
 hatsAnswerNoHats		
 hatsAnswerNoLabel		
+hatsAnswerNoPane	shape	
 hatsAnswerNoSection		
 hatsAnswerNoTask		
 hatsAnswerNoWindow		
@@ -2615,6 +2618,9 @@ hatsNoHat	keys
 hatsNoTextBox		
 hatsNotEditable		
 hatsNothingToFollow		
+hatsPaneActivity		
+hatsPaneAutomation		
+hatsPaneInferenceUse		
 hatsPhoneOnlyLit		
 hatsShapeBolt		
 hatsShapeCrosshairs		
@@ -3587,6 +3593,7 @@ panelChangeFirstmateModel
 panelChangeFont		
 panelChangeHats		
 panelChangeHatsLineHeight		
+panelChangeHatsPaneShapes		
 panelChangeHatsTypeAtCursor		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
@@ -5035,6 +5042,8 @@ refuseFirstMateCannotControl
 refuseFirstMateShownNow		
 refuseHatsAreHidden		
 refuseHatsInBrowserPage		
+refuseHatsPaneNotShown	pane	
+refuseHatsPaneShapesOff		
 refuseInfinitaryCouldNotConfirmHowThisCopy		
 refuseNoCallIsOn		
 refuseNoCardIsNew		
@@ -6772,6 +6781,8 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessPaneShapes		
+settingsKeyboardCursorlessPaneShapesDescription		
 settingsKeyboardCursorlessSeparators		
 settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		

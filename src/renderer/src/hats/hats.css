@@ -26,90 +26,22 @@
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--bg-0) 70%, transparent);
   border-radius: var(--radius-pill);
 }
-.hats-hat[data-shape="bolt"] {
-  clip-path: polygon(60% 0, 10% 60%, 45% 60%, 35% 100%, 90% 35%, 55% 35%);
+/* A shaped hat is an SVG outline (hatShapes.tsx), never a mask over the box, so no corner is cut: its ring is the outline's own stroke, painted under the fill. */
+.hats-hat:not([data-shape="default"]) {
+  background: none;
+  box-shadow: none;
   border-radius: 0;
 }
-.hats-hat[data-shape="curve"] {
-  border-radius: 100% 100% 0 0;
+.hats-hat-shape {
+  display: block;
+  overflow: visible;
 }
-.hats-hat[data-shape="fox"] {
-  clip-path: polygon(0 100%, 0 0, 35% 40%, 65% 40%, 100% 0, 100% 100%);
-  border-radius: 0;
-}
-.hats-hat[data-shape="frame"] {
-  border-radius: 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 25%,
-    25% 25%,
-    25% 75%,
-    75% 75%,
-    75% 25%,
-    0 25%
-  );
-}
-.hats-hat[data-shape="play"] {
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  border-radius: 0;
-}
-.hats-hat[data-shape="wing"] {
-  clip-path: polygon(0 100%, 0 0, 100% 40%, 100% 100%);
-  border-radius: 0;
-}
-.hats-hat[data-shape="hole"] {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 30%,
-    30% 30%,
-    30% 70%,
-    70% 70%,
-    70% 30%,
-    0 30%
-  );
-}
-.hats-hat[data-shape="ex"] {
-  clip-path: polygon(
-    15% 0,
-    50% 35%,
-    85% 0,
-    100% 15%,
-    65% 50%,
-    100% 85%,
-    85% 100%,
-    50% 65%,
-    15% 100%,
-    0 85%,
-    35% 50%,
-    0 15%
-  );
-  border-radius: 0;
-}
-.hats-hat[data-shape="crosshairs"] {
-  clip-path: polygon(
-    40% 0,
-    60% 0,
-    60% 40%,
-    100% 40%,
-    100% 60%,
-    60% 60%,
-    60% 100%,
-    40% 100%,
-    40% 60%,
-    0 60%,
-    0 40%,
-    40% 40%
-  );
-  border-radius: 0;
-}
-.hats-hat[data-shape="eye"] {
-  border-radius: 100% 0;
+.hats-hat-shape path {
+  fill: var(--hat-color);
+  stroke: color-mix(in srgb, var(--bg-0) 70%, transparent);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke fill;
 }
 .hats-status {
   position: absolute;

@@ -79,7 +79,7 @@ Three guards hold as for every request: only the door's key starts one, the fold
 
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change.
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four of VS Code's own ids, so Talon's files need no change, and Infinitary's own `infinitary.swapPaneHats` (below): The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change.
 (`infinitary.pressCardButton` above is answered by `commandServer/talonState.ts`, and the daily lock's `infinitary.confirmDailyLock` needs no Cursorless.)
 The four are:
 
@@ -87,6 +87,8 @@ The four are:
   A command's value comes back as `returnValue` when the request asks for it.
 - `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
   Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
+- `infinitary.swapPaneHats` takes a hat shape's id (`fox`, `curve` or `bolt`) as its one argument and swaps the plain hats between the card area and the pane that wears that shape, as `hats.swap-activity` and its two siblings do (`docs/hats.md`, "Pane shapes").
+  An unknown shape, a closed, folded or absent pane and a switch that is off are refused in words.
 - `cursorless.recomputeDecorations` measures the hats again and answers once they are drawn, so a hat read after its answer is the one the next command names even when the cursor has just moved.
 - `cursorless.showCheatsheet` runs the Open cheatsheet command (`docs/hats.md`, "The cheatsheet"), so the page is drawn in the window; with the Cheatsheet panel switch off it is refused in words.
   `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request and opens no browser tab.
@@ -241,4 +243,11 @@ A card's first four choices are the exception: they wear no hat, so a Talon comm
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, each a card's fifth choice, which keeps its hats, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`, and a take on a card's word that starts visual mode, which Shift-Right then moves (the drawn caret advances).
 `tests/e2e/talon-door.spec.ts` starts the app, finds the folder already made, then writes requests and presses the key: a take, a command that opens the message box, a line, a refused edit, a follow on a button of the window and on a card's Approve and Merge buttons, "follow link" and "take link" on a link that shows a name and one to an address with no dot, "take block" across that link, "take file" from a button of the page, "follow link" on a card's two-word button, crown, center and bottom on a word of a long card's body, measured against the card's readable area, a phrase over the real signal file after words were typed, the toggles, a real window command, command search, that opens a box from the message, and a bring with the cursor in a card's find field whose fallback is read from `response.json`, and a take on a card's word that starts visual mode, which Shift-Right then moves (the drawn caret advances).
 `tests/browser/cursorless-card-cursor.test.tsx` and its Emacs and switch-off files hold the same take, pre and post in the real window (docs/hats.md, "Tests").
+
+## The pane-shapes Talon file
+
+`talon/infinitary_pane_shapes.talon` and `talon/infinitary_pane_shapes.py` go in the Mac's `~/.talon/user/infinitary/`.
+They apply to Infinitary with the `user.cursorless` tag and are off while `user.speak_history_active` is on.
+A phrase that is exactly one `user.cursorless_hat_shape`, such as "fox", sends `infinitary.swapPaneHats` with that shape; "blue fox air" stays Cursorless's own grammar, and a shape no pane wears is ignored.
+Nothing here is for streaming text.
 After it or a command moves the cursor or focus, or it scrolls, it asks for a recompute before it reads a hat, as a person reads the hats drawn after the move.

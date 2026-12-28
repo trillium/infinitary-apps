@@ -1537,6 +1537,8 @@ public enum PhoneMessages {
     public static func `commandFocusMainMessage`() -> String { PhoneWords.format("commandFocusMainMessage", []) }
     public static func `commandHatsLineHeight`() -> String { PhoneWords.format("commandHatsLineHeight", []) }
     public static func `commandHatsLineHeightWords`() -> String { PhoneWords.format("commandHatsLineHeightWords", []) }
+    public static func `commandHatsSwapPane`(`pane`: String) -> String { PhoneWords.format("commandHatsSwapPane", [`pane`]) }
+    public static func `commandHatsSwapPaneWords`() -> String { PhoneWords.format("commandHatsSwapPaneWords", []) }
     public static func `commandHatsTake`() -> String { PhoneWords.format("commandHatsTake", []) }
     public static func `commandHatsTakeWords`() -> String { PhoneWords.format("commandHatsTakeWords", []) }
     public static func `commandHatsToggle`() -> String { PhoneWords.format("commandHatsToggle", []) }
@@ -2595,6 +2597,7 @@ public enum PhoneMessages {
     public static func `hatsAnswerNoCaret`() -> String { PhoneWords.format("hatsAnswerNoCaret", []) }
     public static func `hatsAnswerNoHats`() -> String { PhoneWords.format("hatsAnswerNoHats", []) }
     public static func `hatsAnswerNoLabel`() -> String { PhoneWords.format("hatsAnswerNoLabel", []) }
+    public static func `hatsAnswerNoPane`(`shape`: String) -> String { PhoneWords.format("hatsAnswerNoPane", [`shape`]) }
     public static func `hatsAnswerNoSection`() -> String { PhoneWords.format("hatsAnswerNoSection", []) }
     public static func `hatsAnswerNoTask`() -> String { PhoneWords.format("hatsAnswerNoTask", []) }
     public static func `hatsAnswerNoWindow`() -> String { PhoneWords.format("hatsAnswerNoWindow", []) }
@@ -2621,6 +2624,9 @@ public enum PhoneMessages {
     public static func `hatsNoTextBox`() -> String { PhoneWords.format("hatsNoTextBox", []) }
     public static func `hatsNotEditable`() -> String { PhoneWords.format("hatsNotEditable", []) }
     public static func `hatsNothingToFollow`() -> String { PhoneWords.format("hatsNothingToFollow", []) }
+    public static func `hatsPaneActivity`() -> String { PhoneWords.format("hatsPaneActivity", []) }
+    public static func `hatsPaneAutomation`() -> String { PhoneWords.format("hatsPaneAutomation", []) }
+    public static func `hatsPaneInferenceUse`() -> String { PhoneWords.format("hatsPaneInferenceUse", []) }
     public static func `hatsPhoneOnlyLit`() -> String { PhoneWords.format("hatsPhoneOnlyLit", []) }
     public static func `hatsShapeBolt`() -> String { PhoneWords.format("hatsShapeBolt", []) }
     public static func `hatsShapeCrosshairs`() -> String { PhoneWords.format("hatsShapeCrosshairs", []) }
@@ -3593,6 +3599,7 @@ public enum PhoneMessages {
     public static func `panelChangeFont`() -> String { PhoneWords.format("panelChangeFont", []) }
     public static func `panelChangeHats`() -> String { PhoneWords.format("panelChangeHats", []) }
     public static func `panelChangeHatsLineHeight`() -> String { PhoneWords.format("panelChangeHatsLineHeight", []) }
+    public static func `panelChangeHatsPaneShapes`() -> String { PhoneWords.format("panelChangeHatsPaneShapes", []) }
     public static func `panelChangeHatsTypeAtCursor`() -> String { PhoneWords.format("panelChangeHatsTypeAtCursor", []) }
     public static func `panelChangeHomeMoveCancel`() -> String { PhoneWords.format("panelChangeHomeMoveCancel", []) }
     public static func `panelChangeHomeOnly`(`setting`: String) -> String { PhoneWords.format("panelChangeHomeOnly", [`setting`]) }
@@ -5041,6 +5048,8 @@ public enum PhoneMessages {
     public static func `refuseFirstMateShownNow`() -> String { PhoneWords.format("refuseFirstMateShownNow", []) }
     public static func `refuseHatsAreHidden`() -> String { PhoneWords.format("refuseHatsAreHidden", []) }
     public static func `refuseHatsInBrowserPage`() -> String { PhoneWords.format("refuseHatsInBrowserPage", []) }
+    public static func `refuseHatsPaneNotShown`(`pane`: String) -> String { PhoneWords.format("refuseHatsPaneNotShown", [`pane`]) }
+    public static func `refuseHatsPaneShapesOff`() -> String { PhoneWords.format("refuseHatsPaneShapesOff", []) }
     public static func `refuseInfinitaryCouldNotConfirmHowThisCopy`() -> String { PhoneWords.format("refuseInfinitaryCouldNotConfirmHowThisCopy", []) }
     public static func `refuseNoCallIsOn`() -> String { PhoneWords.format("refuseNoCallIsOn", []) }
     public static func `refuseNoCardIsNew`() -> String { PhoneWords.format("refuseNoCardIsNew", []) }
@@ -6778,6 +6787,8 @@ public enum PhoneMessages {
     public static func `settingsKeyboardCursorlessHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessHeightDescription", []) }
     public static func `settingsKeyboardCursorlessLineHeight`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeight", []) }
     public static func `settingsKeyboardCursorlessLineHeightDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessLineHeightDescription", []) }
+    public static func `settingsKeyboardCursorlessPaneShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessPaneShapes", []) }
+    public static func `settingsKeyboardCursorlessPaneShapesDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessPaneShapesDescription", []) }
     public static func `settingsKeyboardCursorlessSeparators`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparators", []) }
     public static func `settingsKeyboardCursorlessSeparatorsDescription`() -> String { PhoneWords.format("settingsKeyboardCursorlessSeparatorsDescription", []) }
     public static func `settingsKeyboardCursorlessShapes`() -> String { PhoneWords.format("settingsKeyboardCursorlessShapes", []) }
@@ -10934,6 +10945,8 @@ extension PhoneWords {
         "commandFocusMainMessage": [],
         "commandHatsLineHeight": [],
         "commandHatsLineHeightWords": [],
+        "commandHatsSwapPane": ["pane"],
+        "commandHatsSwapPaneWords": [],
         "commandHatsTake": [],
         "commandHatsTakeWords": [],
         "commandHatsToggle": [],
@@ -11992,6 +12005,7 @@ extension PhoneWords {
         "hatsAnswerNoCaret": [],
         "hatsAnswerNoHats": [],
         "hatsAnswerNoLabel": [],
+        "hatsAnswerNoPane": ["shape"],
         "hatsAnswerNoSection": [],
         "hatsAnswerNoTask": [],
         "hatsAnswerNoWindow": [],
@@ -12018,6 +12032,9 @@ extension PhoneWords {
         "hatsNoTextBox": [],
         "hatsNotEditable": [],
         "hatsNothingToFollow": [],
+        "hatsPaneActivity": [],
+        "hatsPaneAutomation": [],
+        "hatsPaneInferenceUse": [],
         "hatsPhoneOnlyLit": [],
         "hatsShapeBolt": [],
         "hatsShapeCrosshairs": [],
@@ -12990,6 +13007,7 @@ extension PhoneWords {
         "panelChangeFont": [],
         "panelChangeHats": [],
         "panelChangeHatsLineHeight": [],
+        "panelChangeHatsPaneShapes": [],
         "panelChangeHatsTypeAtCursor": [],
         "panelChangeHomeMoveCancel": [],
         "panelChangeHomeOnly": ["setting"],
@@ -14438,6 +14456,8 @@ extension PhoneWords {
         "refuseFirstMateShownNow": [],
         "refuseHatsAreHidden": [],
         "refuseHatsInBrowserPage": [],
+        "refuseHatsPaneNotShown": ["pane"],
+        "refuseHatsPaneShapesOff": [],
         "refuseInfinitaryCouldNotConfirmHowThisCopy": [],
         "refuseNoCallIsOn": [],
         "refuseNoCardIsNew": [],
@@ -16175,6 +16195,8 @@ extension PhoneWords {
         "settingsKeyboardCursorlessHeightDescription": [],
         "settingsKeyboardCursorlessLineHeight": [],
         "settingsKeyboardCursorlessLineHeightDescription": [],
+        "settingsKeyboardCursorlessPaneShapes": [],
+        "settingsKeyboardCursorlessPaneShapesDescription": [],
         "settingsKeyboardCursorlessSeparators": [],
         "settingsKeyboardCursorlessSeparatorsDescription": [],
         "settingsKeyboardCursorlessShapes": [],

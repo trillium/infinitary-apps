@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ci-pull-request-only",
+      "reason": "Internal: a repository variable lets a task branch with a pull request run the branch check once instead of twice; nothing a person sees in the app changes."
+    }
+  ]
+}

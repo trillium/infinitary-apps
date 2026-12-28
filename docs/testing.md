@@ -2142,7 +2142,16 @@ it fails after 15 minutes with none listed (`.capabilities/fork-ci-listed.md`).
 
 ### A pushed branch
 
-The same jobs run for a pushed branch as for its pull request, named `Branch push · Code checks (Linux)`, `Branch push · Tests a change reaches (Linux)`, `Branch push · Browser tests (Linux; group 1/3)` to `(Linux; group 3/3)` and `Branch push · Build and critical path (Linux)` (INF-3759's plan, piece 2), with `Branch push · Tests a change reaches (Linux; part 2)` to `(Linux; part 4)` beside them, and `Branch push · Tests a change reaches (Linux; part 5/6)` and so on for a wider change's parts past the fourth, and `Branch push · Windows-only tests a change reaches / Branch push · Run the Windows-only tests` for a change that reaches one.
+A project whose repository variable `CI_PULL_REQUEST_ONLY` is `true` starts only `journeys-list` (and the journeys it lists, with their "Journeys the change requests" status) on a push of a task branch, so a change that gets a pull request runs the rest of the check once, from the pull request, which is also the run a merge reads; a branch read before its pull request opens shows the push run's skipped jobs as finished, not blocking (`.capabilities/ci-pull-request-only.md`).
+The same variable also skips a push's shared card page browsers job (`share-page.yml`) and the docs site's build and check (`docs-site.yml`), which the pull request runs too (`.capabilities/ci-pull-request-only.md`).
+The same jobs run for a pushed branch as for its pull request,
+named `Branch push · Code checks (Linux)`,
+`Branch push · Tests a change reaches (Linux)`,
+`Branch push · Browser tests (Linux; group 1/3)` to `(Linux; group 3/3)` and `Branch push · Build and critical path (Linux)` (INF-3759's plan,
+piece 2),
+with `Branch push · Tests a change reaches (Linux; part 2)` to `(Linux; part 4)` beside them,
+and `Branch push · Tests a change reaches (Linux; part 5/6)` and so on for a wider change's parts past the fourth,
+and `Branch push · Windows-only tests a change reaches / Branch push · Run the Windows-only tests` for a change that reaches one.
 A pull request's change starts at the base parent of its merge commit; a pushed branch has no merge commit, so its change starts at the commit the branch left `main` at.
 Each job's `Find the change's base` step, one shared action (`.github/actions/change-base`), finds that commit, and the release notes check, the paths step, the reader of changed files and the critical path all measure the change from it, so commits `main` gained since are never read as the branch's own.
 The release notes check alone reads the branch merged onto `main`'s current version with that version's `scripts/release-notes.ts` (`scripts/release-notes-change.sh`), as the batch will, so a release notes rule `main` gained after the branch left it refuses the change here rather than in its batch (INF-7820's weekly audit, the captain's pick "Run the release notes check with main's current rules"); a branch that does not merge onto `main` without conflicts keeps its own script, with a notice to bring it up to date.
@@ -2165,7 +2174,11 @@ which run measured from that version,
 so its ledger checks,
 such as the raw-words count,
 read only the branch's own commits.
-Repo rule: a held batch's first fix once broke the raw-words ledger on a batch's version, passed this check when it skipped `pnpm check` too, and held the rebuilt batch again for 15.8 minutes (INF-16542's fix 5, the captain's pick "a held batch's fix branch check runs pnpm check").
+Repo rule:
+a held batch's first fix once broke the raw-words ledger on a batch's version,
+passed this check when it skipped `pnpm check` too,
+and held the rebuilt batch again for 15.8 minutes (INF-16542's fix 5,
+the captain's pick "a held batch's fix branch check runs pnpm check").
 Each check it skips runs in the batch's own run once the branch joins,
 with every change beside it ("The swept batch"):
 the typecheck,
@@ -2178,21 +2191,50 @@ A branch built on an earlier version of a batch, one the app has since combined 
 GitHub's record names those versions: every version pushed to a batch branch starts a `batch-pull-request.yml` run on it, and the step reads that workflow's pull request runs since the day before the branch left `main` (`earlier-versions.py` beside the action).
 It counts only a commit on the branch's own first-parent line, never one merged in from the side, named by a run from a branch of this repository whose name starts with `infinitary-batch/`, never a fork's, whose `Merge batch · Batch checks` job started the called batch workflow, so its jobs are listed under that job's name; a run whose job skipped because its pull request targets another branch, or that was cancelled before those jobs were listed, is no batch version.
 The search ends within 20 seconds however slowly GitHub answers, since every job of the check waits on it, and when it reads the runs the step's log says how many it read and how many named a commit of the branch.
-A branch rebuilt on a practice version, as the batch line tells a change that clashes with another waiting change (`docs/forge.md`, "A change rebuilt while it waits"), starts at that version and skips the same way, so it is never measured with the changes the practice version carries, which the batch checks beside it.
+A branch rebuilt on a practice version,
+as the batch line tells a change that clashes with another waiting change (`docs/forge.md`,
+"A change rebuilt while it waits"),
+starts at that version and skips the same way,
+so it is never measured with the changes the practice version carries,
+which the batch checks beside it.
 No checkout of the branch check fetches a practice version's ref, `refs/infinitary/practice/<id>`, so the step lists those refs on the remote with the run's token, which the checkout keeps none of, and takes them as it takes batch branches: the newest version the branch holds that holds the commit it left `main` at, with the notice naming it as a practice version.
 A list refused three times, ten and then twenty seconds apart, fails the step with a `Practice versions unread` error, so the check is run again rather than measuring a branch on a practice version from `main` with every change it carries (fix 7 of a daily velocity review).
 The app deletes a practice ref once no told rebuild names it, so a check that starts after that measures the branch from where it left `main`.
 The skip is meant only for a held batch's fix and a change told to rebuild on that version, which add only their own commits over it; a new change started on another change's approved version, such as a held batch's fix, carries that change's commits too, and nothing checks it in the batch before its own approval (INF-11264).
 So the step asks GitHub's record of `ci.yml`'s runs about every commit the branch adds over the version (`other-branches.py` beside the action): when a run from another branch of this repository, not `main` or a batch branch, names one of them, the step names no `batch` output and writes a `Checked on its own` notice naming the commit and its branch, and the steps run as on any branch check, still measured from the version, the journeys hold included ("What a task branch requests").
-The size headroom alone starts nearer, so a change started on another change's version answers only for its own lines (INF-17455): it measures from `SIZE_BASE`, the newest commit under the branch's own, on its first-parent line and above the change's base, that another task branch pushed and whose own check let its size through, with a `Size measured from the change below` notice naming it.
-That check let the size through when its size headroom succeeded, or when its code checks passed with that step skipped, as a held batch's fix's do; from the batch's version, such a fix's lines once failed every change started on it, though the change touched none of those files.
-GitHub's record names no approval, so the passed check stands in for it; while the check below is failing or unfinished its lines count as the branch's, a `Size of the change below` notice says so, and the branch's check passes on a run made once that one has.
-The base step reads this for the code checks alone, from the newest 30 commits, and falls back to the change's base when GitHub cannot be read; a pull request's merge commit has no such line, so it always starts at its base; every other step still checks the whole branch from the change's base, since a check that skipped its steps proved none of them.
+The size headroom alone starts nearer,
+so a change started on another change's version answers only for its own lines (INF-17455):
+it measures from `SIZE_BASE`,
+the newest commit under the branch's own,
+on its first-parent line and above the change's base,
+that another task branch pushed and whose own check let its size through,
+with a `Size measured from the change below` notice naming it.
+That check let the size through when its size headroom succeeded,
+or when its code checks passed with that step skipped,
+as a held batch's fix's do;
+from the batch's version,
+such a fix's lines once failed every change started on it,
+though the change touched none of those files.
+GitHub's record names no approval,
+so the passed check stands in for it;
+while the check below is failing or unfinished its lines count as the branch's,
+a `Size of the change below` notice says so,
+and the branch's check passes on a run made once that one has.
+The base step reads this for the code checks alone,
+from the newest 30 commits,
+and falls back to the change's base when GitHub cannot be read;
+a pull request's merge commit has no such line,
+so it always starts at its base;
+every other step still checks the whole branch from the change's base,
+since a check that skipped its steps proved none of them.
 `tests/release-workflows-change-base.test.ts` holds it for every pair of states the versions below can be in.
 A branch that adds more than 30 commits over the version, or whose runs cannot be read within the same 20 seconds, runs its own checks too, with a warning; a branch pushed only to request checks at a fix's commit, such as a `tmp/` branch, counts as another branch, so that fix runs its own checks.
 The skip trusts nothing else: a branch no batch or practice version is under starts where it left `main` and runs its own checks, and so does one whose runs cannot be read in time, with a `Batch versions unread` warning.
 A pushed branch's checkout fetches `main`'s whole history, every batch branch, every release tag (`v*`, stable and alpha, which the release notes check reads) and the pushed commit to find it, and leaves out the repository's other branches, which no step reads.
-The fetch takes commits and trees without file contents (`--filter=blob:none`), so its time stays flat as `main` grows; the checkout downloads the pushed commit's files, and a step that reads an older file at the change's base downloads it when read.
+The fetch takes commits and trees without file contents (`--filter=blob:none`),
+so its time stays flat as `main` grows;
+the checkout downloads the pushed commit's files,
+and a step that reads an older file at the change's base downloads it when read.
 It is a plain `git fetch` of those refs, the same step in each job, since `actions/checkout` fetches either every branch or a shallow history.
 The journey chooser and Mac selected journeys, every Linux source journey part, and the Android chooser use the same narrow ref set with the requested version in place of the pushed commit.
 They also fetch a named comparison base if that first fetch does not hold it, leaving an unreadable base to the selector's own refusal or fallback.
@@ -2314,6 +2356,7 @@ So a journey the change only reaches some other way, by a word, a helper most jo
 | Full verification | never, outside a named exception ("When to request full verification") | `verify.yml` with `full_system`, or `mac_only` for its Mac jobs alone, task and reason |
 
 The journeys the chooser lists are not requested after the branch check: its `journeys` job calls `journeys.yml` as soon as the short `journeys-list` job has read the list (without waiting for the rest of `code-checks`), beside the branch check's other jobs, with the listed files, `platforms=both` and `mac_once` when the change edits one of them (INF-11058's velocity review of Dec 9, the captain's pick "Repo rule: run a change's listed journeys beside its branch check"; INF-12050's velocity review of Dec 11, "Repo rule: start a change's journeys once its list is known"); if `code-checks` fails, `cancel-journeys` enters `journeys`'s concurrency group with `cancel-in-progress` to cancel it.
+With `CI_PULL_REQUEST_ONLY` on, a task branch's push skips `code-checks`, so `cancel-journeys` never cancels the journeys there and they run to their end whatever the pull request's code checks read.
 It runs on every push whose list has no earlier proof, and a crewmate requests those journeys by hand only to prove a version the push did not run.
 `cancel-run` watches the run's own jobs on hosted Ubuntu,
 never listing them in `needs` (a job with `needs` starts only after every listed job ends):
@@ -2351,6 +2394,7 @@ That holds across a repair and across bringing the branch up to date; otherwise 
 The journey request holds the change until it passes (INF-10224's weekly audit, the captain's pick "Hold a change until the journeys its chooser names pass": in one week ten faults reached the batch through journeys the chooser listed that never ran at the version that joined it).
 The branch check's `journeys-list` job runs `scripts/journey-status.ts`, which reads the list `node scripts/affected-journeys.ts --request` gives from the change's base; an empty list posts nothing.
 When the list is not empty and no earlier proof holds, `journeys-list` also names the files, platforms, `mac_once` and change's base of the `journeys` job's call, and chooses and places those journeys from its own install with the `choose-journeys` action (`.github/actions/choose-journeys`), the steps `journeys.yml`'s chooser runs, handing the result to the call as `placement`, so the call skips its chooser and its journey jobs start without a second checkout and install (INF-14129's velocity review of Dec 16, the captain's pick "Repo rule: the journeys list job also chooses and places journeys"); the call's last job posts the status success when the run holds the whole list; the branch check's last job, `hold-for-journeys`, posts the commit status "Journeys the change requests" failed on the pushed commit, naming how many journeys it lists, once every other branch check job, `journeys-list` and the journeys call included, passed without the status turning success; a branch check with a failed job posts none, since that job already holds the change.
+With `CI_PULL_REQUEST_ONLY` on, the push skips every job `hold-for-journeys` waits on but `journeys-list` and the journeys, so it posts the status once they pass and no longer waits for the push's code checks, which the pull request's run holds.
 It is failed rather than pending, since a pending check holds a waiting crewmate's wake until the check watch's two-hour bound, and it comes last so the check watch wakes the crewmate once, with the branch check's end, when the request is due (INF-10364's review, the captain's picks "Show the status red until the journeys pass" and "Turn it red from a last job once checks pass"): that status is the request still to make, never a code fault.
 The app reads commit statuses on a pushed branch's head as its checks, so the failed status keeps the change from green and its merge card down (`docs/forge.md`, "Batches of your own").
 `journeys.yml`'s chooser, and `journeys-list` in its place, reads the same list at the request's version, from the base the call passes as `change_base`, so a branch built on a batch's or practice version is proved by the journeys its own check listed from that version, never by every journey the version's other changes reach (INF-11579); a request by hand passes no base, and its chooser reads the list from where the branch left `main`.
@@ -2362,27 +2406,56 @@ A branch the base step leaves to the batch's run, a held batch's fix or a told r
 Only the three jobs that post it may write statuses (`statuses: write`), and `tests/release-workflows-pr-checks.test.ts` holds the step, the last job, their conditions and those permissions.
 
 A phone request after a pass checks against the passed version, which it finds itself or a request names as `last_pass` ("The phone check on request"), so it checks only the parts the change's own edits since that version reach, and one after only bringing the branch up to date checks none, and takes no phone Mac, unless a file the change regenerates came out different (INF-4071, the captain's "Only the change's own edits").
-The change's phone proof is then the earlier pass and the narrower run together, and a Careful change's validation record cites both runs; a request after a failed one that kept its passes cites the failed run the same way ("A retry after a failed phone request").
+The change's phone proof is then the earlier pass and the narrower run together,
+and a Careful change's validation record cites both runs;
+a request after a failed one that kept its passes cites the failed run the same way ("A retry after a failed phone request").
 A clash between the change and main's newer phone edits shows at the next phone release, which checks every part on every device its row names.
 The phone pictures a release note or a card needs come from that one run's `phone-pictures` artifact, never from a run of their own.
 A newer request of `phone.yml`, `android.yml`, `journeys.yml` or `verify.yml` on the same task branch with the same selection cancels the older run, waiting or running (INF-3380, the captain's direction A, "the workflow files cancel the older run themselves"): `verify.yml` through the workflow's own group, and the other three through their first job, `replace-older-request`.
 GitHub fails a run at creation, with no job and no reason, when its group name reaches 400 characters, and a phone or Android request names any number of parts and a journeys request any number of files, so those three workflows have no run-level group: the shared step `.github/actions/replace-older-request` names a request by a hash of its branch and selection, marks its run with an artifact of that name and cancels the older live run of that mark (INF-3635), so two requests share a mark only when they name the same selection.
 That job asks for `actions: write`, so every workflow calling one of the three grants it, though a call never runs the job; GitHub starts no job of a call whose grant is short of any called job's ask (`tests/workflow-hygiene.test.ts`).
 `verify.yml`'s group reads only whether a request sets `installer_reuse`, since a reuse declaration lists every changed path and names the version it checks, as `ref` does (INF-4178).
-The selection is every input but `task`, `reason`, `phone.yml`'s `priority`, `verify.yml`'s exact `ref` and the contents of its `installer_reuse` declaration, with an unset input reading as empty, so a request of another selection, such as a one-device replacement proof or an affected Android request from another base, runs beside the older run.
-In the three workflows with a `base` input, a base of `main` reads as `origin/main`, the default, since both compare with the same commit, so a request spelled either way replaces the other, and the refusal of a repeat at the same version ("A retry after a failed phone request") counts both as the same inputs; any other base is a selection of its own.
+The selection is every input but `task`,
+`reason`,
+`phone.yml`'s `priority`,
+`verify.yml`'s exact `ref` and the contents of its `installer_reuse` declaration,
+with an unset input reading as empty,
+so a request of another selection,
+such as a one-device replacement proof or an affected Android request from another base,
+runs beside the older run.
+In the three workflows with a `base` input,
+a base of `main` reads as `origin/main`,
+the default,
+since both compare with the same commit,
+so a request spelled either way replaces the other,
+and the refusal of a repeat at the same version ("A retry after a failed phone request") counts both as the same inputs;
+any other base is a selection of its own.
 A request on `main`, a rerun and every call from another workflow are never replaced: `verify.yml` gives each a group of its own run and attempt, and the other three skip their replacing job, so nothing else cancels them.
 Cancel any other run no longer needed by its id (`POST /repos/{owner}/{repo}/actions/runs/{id}/cancel`);
 register a stop with each request of these four,
 and one whose change merged or whose task closed ends by itself (`docs/testing/ended-requests.md`).
 `phone.yml`'s `request` job refuses a branch request for every part, one with no `affected` or `parts`, without `task` and `reason`, on a light Linux machine before the run waits for a phone guest; `main`, a narrower request and the phone release's call pass.
-On a `tmp/` branch it also refuses, without `task` and `reason`, a request of product parts that leaves out its `parts` or its `device`, an affected request among them: a diagnostic names the parts it reproduces and the one device, and a sweep of more says which task needs it and why (fix 1 of INF-16742's phone queue review, the captain's pick "a tmp/ diagnostic phone run names its parts and device; a full diagnostic sweep must give its task and reason": `tmp/` diagnostic runs took 83 of one week's 376 phone Mac-hours).
+On a `tmp/` branch it also refuses,
+without `task` and `reason`,
+a request of product parts that leaves out its `parts` or its `device`,
+an affected request among them:
+a diagnostic names the parts it reproduces and the one device,
+and a sweep of more says which task needs it and why (fix 1 of INF-16742's phone queue review,
+the captain's pick "a tmp/ diagnostic phone run names its parts and device;
+a full diagnostic sweep must give its task and reason":
+`tmp/` diagnostic runs took 83 of one week's 376 phone Mac-hours).
 A wait-clock or tool request, which runs one job, and a scene evidence export pass; a task's own branch keeps its affected request.
 `tests/release-workflows-journey-suites.test.ts` runs that guard's shell.
 
 ### A check's place in line
 
-A phone or Windows request names its task's priority in the `priority` input of `phone.yml` and `windows.yml`: `urgent`, `high`, `normal`, the default, or `low` (the captain's "i want the full priority order to be respected, not just one urgent lane").
+A phone or Windows request names its task's priority in the `priority` input of `phone.yml` and `windows.yml`:
+`urgent`,
+`high`,
+`normal`,
+the default,
+or `low` (the captain's "i want the full priority order to be respected,
+not just one urgent lane").
 A crewmate reads the priority from its task's record each time it sends a request, never from memory: 0 is `urgent`, 1 `high`, 2 `normal` and 3 `low`.
 A request for no task leaves the input out and waits in the ordinary queue.
 GitHub refuses an input the branch's own workflow file lacks, so a request on a branch whose `phone.yml` or `windows.yml` has no `priority` leaves it out too.
@@ -2394,7 +2467,10 @@ The phone release's call and a batch's or release's Windows check pass no priori
 A queue `MAC_QUEUES` does not name falls back to the ordinary one, so removing the priority kinds from the variable turns the order off.
 
 A waiting job cannot change queues.
-So a crewmate told that its task's priority changed sends its waiting request again with the same inputs and the new `priority`, on the same version, when none of that request's phone or fresh Windows 11 jobs has started; the new request replaces the older one.
+So a crewmate told that its task's priority changed sends its waiting request again with the same inputs and the new `priority`,
+on the same version,
+when none of that request's phone or fresh Windows 11 jobs has started;
+the new request replaces the older one.
 Once one of them has started, the request stays as it is and the next one names the new priority.
 Android, journey and Linux checks take no priority.
 
@@ -2417,7 +2493,10 @@ Each failed attempt keeps the names of every pass the run has passed so far in t
 Together the attempts have then passed every pass of the selection at that version, so the rerun's pass turns the run's failed check green and is the change's proof, and nobody reruns the whole failed job.
 A record the cache no longer holds runs the whole job again, as before; a rerun of a job whose every pass already passed runs none.
 When the failure needs a repair, the repair makes a new version, which a rerun cannot reach.
-A diagnostic retry there names only the part that failed and the device it failed on (INF-3726's fix 2): `phone.yml` with that one `parts` value and `device`, at the repaired version; on a `tmp/` branch the `request` job refuses a request without both unless it names `task` and `reason` ("What a task branch requests").
+A diagnostic retry there names only the part that failed and the device it failed on (INF-3726's fix 2):
+`phone.yml` with that one `parts` value and `device`,
+at the repaired version;
+on a `tmp/` branch the `request` job refuses a request without both unless it names `task` and `reason` ("What a task branch requests").
 It never sends the whole affected selection again, and never the device that passed.
 An affected request runs every part a shared app file reaches, often twenty or more on each device, for about an hour on the iPhone; a one-part retry on one device takes minutes and holds one phone Mac, which the merge batch's Mac jobs share.
 Read the failed part's logs and repair it before the retry, as for any failed check; a retry that fails again names that same part and device again.
@@ -2425,25 +2504,79 @@ A named-part retry is a diagnostic, never the change's proof, and its named part
 Once the repair is final and the branch's own check passes, the whole affected selection runs once at that final version, as "What a task branch requests" says, with its repeat rounds for edited test code.
 A failure there is retried the same way, and the whole affected selection then runs once more at the version that holds the repair.
 
-A request of no named parts after a failed one keeps the failed request's passes of every part the change's own edits since that version reach none of (fix 2 of the Dec 22 phone queue review, the captain's pick "a request after a failed one keeps the parts that passed, when edits since reach none of them": 25 every-part checks in one week came after a failed one, 67 phone Mac hours).
-The `last-pass` step (`lastFailure` in `scripts/phone-last-pass.ts`) also reads the branch's newest earlier run titled `phone · affected request` or `phone · whole request`, passing over cancelled runs and runs that failed only in a request job, such as a repeat the guard below refused, and names its version and run when that run failed in a check job (`scripts/phone-request-jobs.ts` names the request jobs).
-Each dealt job keeps its gate's record of the passes its run has passed, whatever the gate's end, as the artifact `phone-passes-<job key>`, which a rerun of the job replaces with the record of every attempt; the `request` job keeps the passes it kept itself as `phone-passes-kept`, so a chain of failed requests carries each kept pass on.
-The next affected request downloads those records and hands them and the failed version to the chooser, which reaches parts from the change's own edits since that version exactly as it does after a pass (`--since`), and leaves out each pass of its selection, by device, part and round, that a record names and whose part those edits reach none of (`keptPasses` and `failedRequestPasses` in `scripts/affected-phone.ts`).
+A request of no named parts after a failed one keeps the failed request's passes of every part the change's own edits since that version reach none of (fix 2 of the Dec 22 phone queue review,
+the captain's pick "a request after a failed one keeps the parts that passed,
+when edits since reach none of them":
+25 every-part checks in one week came after a failed one,
+67 phone Mac hours).
+The `last-pass` step (`lastFailure` in `scripts/phone-last-pass.ts`) also reads the branch's newest earlier run titled `phone · affected request` or `phone · whole request`,
+passing over cancelled runs and runs that failed only in a request job,
+such as a repeat the guard below refused,
+and names its version and run when that run failed in a check job (`scripts/phone-request-jobs.ts` names the request jobs).
+Each dealt job keeps its gate's record of the passes its run has passed,
+whatever the gate's end,
+as the artifact `phone-passes-<job key>`,
+which a rerun of the job replaces with the record of every attempt;
+the `request` job keeps the passes it kept itself as `phone-passes-kept`,
+so a chain of failed requests carries each kept pass on.
+The next affected request downloads those records and hands them and the failed version to the chooser,
+which reaches parts from the change's own edits since that version exactly as it does after a pass (`--since`),
+and leaves out each pass of its selection,
+by device,
+part and round,
+that a record names and whose part those edits reach none of (`keptPasses` and `failedRequestPasses` in `scripts/affected-phone.ts`).
 A pass of a reached part, and one that failed, stopped or never started, runs again, and a request whose every pass is kept takes no phone Mac and passes.
 The summary and `phone-placement` (`failed`) name the failed version, the parts reached since and every kept pass.
 An unread run list, a record or comparison that cannot be read, or a failed request older than this change's records keeps nothing, so the whole selection runs.
-A passing request that kept passes is the change's proof together with the failed request whose passes it kept, as a request after a pass is with its pass ("What a task branch requests"); a request that names its parts or runs every part keeps nothing.
+A passing request that kept passes is the change's proof together with the failed request whose passes it kept,
+as a request after a pass is with its pass ("What a task branch requests");
+a request that names its parts or runs every part keeps nothing.
 `tests/phone-kept-passes.test.ts` holds the finder and the keep rule, and `tests/phone-ci.test.ts` the records' names, paths and conditions.
 
-On every branch but `main`, `phone.yml` and `android.yml` refuse a whole request that repeats one at the same version (fix 3 of the Dec 23 daily velocity review, the captain's pick "Repo rule: refuse a same-head whole phone request on any branch": one task branch sent its affected request again at the version where it had just failed, holding phone Macs 73.8 minutes while other phone jobs waited 671 job minutes).
-On a `tmp/` branch they also refuse a repeat whole request after a failure at any version (fix 4 of the Dec 22 daily velocity review, the captain's pick "Repo rule: phone requests refuse a repeat whole request after a failure": one diagnostic branch sent the whole affected selection five times after its first failure, 283 phone Mac minutes, while other requests waited 213 job minutes).
-`run-name` titles a request of no named parts `phone · affected request` or `phone · whole request`, and `android · affected request` or `android · whole request` when it runs the journeys; other runs keep the workflow's name.
-For such a request on a branch other than `main`, the `request` job's `repeat-guard` step (`scripts/phone-repeat-request.ts`) reads the branch's earlier runs under those titles, newest first, passing over cancelled runs and runs that failed only in a request job, such as an earlier refusal.
-First it reads those at the request's own version that carry the request's mark, the name the `replace-older-request` job gives its branch and inputs (`.github/actions/replace-older-request/request-mark.mjs`, kept a week): when the newest decided one passed, the step fails before the chooser, naming that run as the version's proof; when it failed, the step fails naming that run, up to four of its failed jobs, its `rerun-failed-jobs` request and the one-part form with `parts` (and `device` on the phone).
+On every branch but `main`,
+`phone.yml` and `android.yml` refuse a whole request that repeats one at the same version (fix 3 of the Dec 23 daily velocity review,
+the captain's pick "Repo rule:
+refuse a same-head whole phone request on any branch":
+one task branch sent its affected request again at the version where it had just failed,
+holding phone Macs 73.8 minutes while other phone jobs waited 671 job minutes).
+On a `tmp/` branch they also refuse a repeat whole request after a failure at any version (fix 4 of the Dec 22 daily velocity review,
+the captain's pick "Repo rule:
+phone requests refuse a repeat whole request after a failure":
+one diagnostic branch sent the whole affected selection five times after its first failure,
+283 phone Mac minutes,
+while other requests waited 213 job minutes).
+`run-name` titles a request of no named parts `phone · affected request` or `phone · whole request`,
+and `android · affected request` or `android · whole request` when it runs the journeys;
+other runs keep the workflow's name.
+For such a request on a branch other than `main`,
+the `request` job's `repeat-guard` step (`scripts/phone-repeat-request.ts`) reads the branch's earlier runs under those titles,
+newest first,
+passing over cancelled runs and runs that failed only in a request job,
+such as an earlier refusal.
+First it reads those at the request's own version that carry the request's mark,
+the name the `replace-older-request` job gives its branch and inputs (`.github/actions/replace-older-request/request-mark.mjs`,
+kept a week):
+when the newest decided one passed,
+the step fails before the chooser,
+naming that run as the version's proof;
+when it failed,
+the step fails naming that run,
+up to four of its failed jobs,
+its `rerun-failed-jobs` request and the one-part form with `parts` (and `device` on the phone).
 A request of other inputs at the same version, such as one device or one named part, runs.
-On a `tmp/` branch the step then reads the newest whole request at any version: when it failed, the step fails the same way, with the one-part form after a repair and the rerun with nothing to repair; when it passed, or none is found, the request runs.
+On a `tmp/` branch the step then reads the newest whole request at any version:
+when it failed,
+the step fails the same way,
+with the one-part form after a repair and the rerun with nothing to repair;
+when it passed,
+or none is found,
+the request runs.
 An unread record refuses nothing and leaves a warning.
-On the phone the refusal comes before a phone Mac is taken; on Android it stops the emulator journeys, while the `checks` job and the release bundle's launch, which do not wait on `request`, still run.
+On the phone the refusal comes before a phone Mac is taken;
+on Android it stops the emulator journeys,
+while the `checks` job and the release bundle's launch,
+which do not wait on `request`,
+still run.
 A task's own branch is refused only at a version it already checked: its whole selection runs once at the final version and again after a repair there, which makes a new version.
 `tests/phone-repeat-request.test.ts` holds the titles, the step's conditions and both refusals against recorded branches' runs.
 

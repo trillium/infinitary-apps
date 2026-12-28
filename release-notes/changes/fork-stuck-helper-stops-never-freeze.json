@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "fork-stuck-helper-stops-never-freeze",
+      "kind": "fix",
+      "area": "other",
+      "title": "A stuck file copy, task command or task browser no longer freezes the app as it stops on a Mac",
+      "body": "When the app stops a file copy, a task's command or a task browser's connections to programs on this computer while one of them is stuck, such as on a folder that stopped answering, the window keeps responding instead of freezing for 2 seconds or more.",
+      "noPicture": "No screen changes: the window keeps responding while a stuck helper stops.",
+      "noDocsSite": "No docs site page describes how the app stops its background helpers; the fix restores the behavior people already expect.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

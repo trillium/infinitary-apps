@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "files-from-a-mac-nobody-logged-in-to",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Crewmates copy files from a Mac nobody is logged in to",
+      "body": "A crewmate can now copy a file from one of your Macs that runs work while nobody is logged in at its screen, and tasks on that Mac can run their commands again. Before, the copy was refused with an error from inside the app, and every command a task ran there said the computer could not start it. If a copy still cannot be made, the crewmate hears which computer it was on and that Infinitary there needs a restart.",
+      "noPicture": "No screen changes: a crewmate's command answers where it was refused.",
+      "noDocsSite": "The page on your other computers already says a crewmate can copy a file from another of your computers; this fix makes that hold on a Mac nobody is logged in to.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

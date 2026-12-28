@@ -43423,11 +43423,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const computer = input2.computer;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Šţáŕţéð îñ á ţéŕɱîñáļ öñ ${computer}. Îţ ŕûñš áţ öñçé, áñð ţĥé ŵîñðöŵ çļöšéš ŵĥéñ ţĥé çöɱɱáñð éẋîţš ŵîţĥ šţáţûš 0. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šţáŕţéð îñ á ţéŕɱîñáļ öñ ${computer}, ŵîţĥ ñö Ŕéţûŕñ. Ţĥé ŵîñðöŵ çļöšéš ŵĥéñ ţĥé çöɱɱáñð éẋîţš ŵîţĥ šţáţûš 0. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Started in a terminal on ‬${computer}‮. It runs at once, and the window closes when the command exits with status 0.‬`;
+        return `‮Started in a terminal on ‬${computer}‮, with no Return. The window closes when the command exits with status 0.‬`;
     }
-    return `Started in a terminal on ${computer}. It runs at once, and the window closes when the command exits with status 0.`;
+    return `Started in a terminal on ${computer}, with no Return. The window closes when the command exits with status 0.`;
   }
   function cardRequiredActionTerminalUnknown(input2) {
     const computer = input2.computer;
@@ -43541,6 +43541,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Runs at once in ‬${terminal}‮ on ‬${computer}‮, with no Return. The window closes when it exits with status 0.‬`;
     }
     return `Runs at once in ${terminal} on ${computer}, with no Return. The window closes when it exits with status 0.`;
+  }
+  function cardRequiredActionTerminalWhereAtOnceIterm(input2) {
+    const computer = input2.computer;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕûñš îñ îŢéŕɱ öñ ${computer} ŵîţĥ ñö Ŕéţûŕñ. îŢéŕɱ ɱáý ƒîŕšţ ášķ "ÖĶ ţö ŕûñ ţĥîš ƒîļé?" öñ ţĥáţ çöɱþûţéŕ: áñšŵéŕ îţ ţĥéŕé öñçé, áñð ţîçķ Ðöñ'ţ ášķ áĝáîñ šö ļáţéŕ ŕûñš šţáŕţ áţ öñçé. Ţĥé ŵîñðöŵ çļöšéš ŵĥéñ ţĥé çöɱɱáñð éẋîţš ŵîţĥ šţáţûš 0. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Runs in iTerm on ‬${computer}‮ with no Return. iTerm may first ask "OK to run this file?" on that computer: answer it there once, and tick Don't ask again so later runs start at once. The window closes when the command exits with status 0.‬`;
+    }
+    return `Runs in iTerm on ${computer} with no Return. iTerm may first ask "OK to run this file?" on that computer: answer it there once, and tick Don't ask again so later runs start at once. The window closes when the command exits with status 0.`;
   }
   function cardRequiredActionTerminalWhereAtOnceSystem(input2) {
     const computer = input2.computer;
@@ -284852,6 +284862,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardRequiredActionTerminalVersion,
     cardRequiredActionTerminalWhere,
     cardRequiredActionTerminalWhereAtOnce,
+    cardRequiredActionTerminalWhereAtOnceIterm,
     cardRequiredActionTerminalWhereAtOnceSystem,
     cardRequiredActionWaits,
     cardRequiredActionsLead,
@@ -292853,6 +292864,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardRequiredActionTerminalVersion": ["version"],
     "cardRequiredActionTerminalWhere": ["computers"],
     "cardRequiredActionTerminalWhereAtOnce": ["computer", "terminal"],
+    "cardRequiredActionTerminalWhereAtOnceIterm": ["computer"],
     "cardRequiredActionTerminalWhereAtOnceSystem": ["computer"],
     "cardRequiredActionWaits": ["task"],
     "cardRequiredActionsLead": [],

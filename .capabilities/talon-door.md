@@ -1,7 +1,7 @@
 # Talon's command client drives Cursorless in the window
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `8acaf0b1a` `e5511fc5d` `d122c9377` `46ae37fb6` `912caaec7` `cff2f2da3` `6fcd9e279` `e20bd9fa1` `689b1ad58` `e211990eb` `433f69f87` `84cb09c20` `acbb6ea5e` `8c35cb27e` `05ac3e164` `1b1901cc7` `2be77a4cb` `278673803` `f4f1269ef` `a86cfb701` `730a7a19c` `dbe6d686e` `c21b72150` `d549fea97` `3f48146aa`
+- Commits: `8acaf0b1a` `e5511fc5d` `d122c9377` `46ae37fb6` `912caaec7` `cff2f2da3` `6fcd9e279` `e20bd9fa1` `689b1ad58` `e211990eb` `433f69f87` `84cb09c20` `acbb6ea5e` `8c35cb27e` `05ac3e164` `1b1901cc7` `2be77a4cb` `278673803` `f4f1269ef` `a86cfb701` `730a7a19c` `dbe6d686e` `c21b72150` `d549fea97` `3f48146aa` `26f7cd25c`
 - Upstream change: none
 - Present in the tree: `src/main/commandServer/` `src/renderer/src/commandServer/` `src/renderer/src/cursorless/` `src/renderer/src/hats/windowEditor.ts` `src/renderer/src/hats/windowIde.ts` `src/renderer/src/hats/windowFlash.ts` `src/renderer/src/hats/doorPress.ts` `src/renderer/src/hats/windowScopes.ts` `docs/talon-door.md` `talon/infinitary_app.py` `src/renderer/src/commandServer/webTreeSitter.ts` `src/renderer/src/commandServer/windowTreeSitter.ts` `src/renderer/src/cursorless/queries/` `src/shared/codeLanguages.ts` `talon/infinitary_cursorless.py` `tests/browser/cursorless-door.test.ts` `tests/browser/cursorless-scout-find.test.tsx` `tests/e2e/talon-door.spec.ts` `tests/browser/cursorless-door-pairs.test.ts` `tests/e2e/cursorless-pair-scopes.spec.ts` `src/renderer/src/hats/windowTake.ts` `tests/browser/cursorless-door-copy.test.ts` `src/renderer/src/hats/focusedElementType.ts`
 

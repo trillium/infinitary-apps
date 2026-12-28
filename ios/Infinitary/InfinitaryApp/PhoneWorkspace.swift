@@ -141,12 +141,7 @@ extension EnvironmentValues {
     var topBarHiddenOnHome = false
     /// The top bar's own state, apart from the scroll's: which of a pull, a swipe or a key last showed it
     /// (`PhoneTopBar`). Written only when it changes, as `barsReceded` is.
-    private(set) var topBar = PhoneTopBar()
-    /// Home's top bar (Settings, the tab strip, Filter and the project focus row) is away: until shown while Top bar
-    /// hidden on Home is on, with the scroll while it is off. The keyboard and the message box's focus never bring it back
-    /// while the switch is on, since the person typing wants the room.
-    var topBarAway: Bool { barsRecede && topBar.away(hiddenOnHome: topBarHiddenOnHome, scrolledAway: barsAway) }
-
+    var topBar = PhoneTopBar()
     func readBars(_ reading: PhoneBarsRecede.Reading) {
         guard barsRecede else { return }
         let receded = bars.read(reading)
@@ -162,23 +157,6 @@ extension EnvironmentValues {
         if barsReceded || topBar.revealed { withAnimation(barsMotion) { barsReceded = false; topBar.hide() } }
     }
 
-    /// A pull, a swipe up on the arrows or the message box, or a key shows the top bar where it starts hidden.
-    func showTopBar() {
-        guard barsRecede, topBarHiddenOnHome, !topBar.revealed else { return }
-        withAnimation(barsMotion) { topBar.show() }
-    }
-
-    func toggleTopBar() {
-        guard barsRecede, topBarHiddenOnHome else { return }
-        withAnimation(barsMotion) { topBar.toggle() }
-    }
-
-    /// A drag on the arrows or the message box ended `translation` points down the screen from where it began.
-    func swipedForTopBar(by translation: Double) {
-        guard barsRecede, topBarHiddenOnHome else { return }
-        var next = topBar
-        if next.swiped(by: translation) { withAnimation(barsMotion) { topBar = next } }
-    }
     /// The captain's Approve and build on comfortable Apple Pencil input: where the Pencil's move rule puts the message
     /// box (`PhonePencilPlacement`), and when a touch last came down and whether it was the Pencil, so a field's focus
     /// knows what gave it. Held only while Infinitary runs.
@@ -401,23 +379,6 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
     }
     /// FORK-1503: Top bar hidden on Home, wherever the bars recede.
     private var topBarHidden: Bool { barsRecede && (appearance?.topBarHidden ?? true) }
-    /// FORK-1503: the strip and Settings carry Command-1 to -4 and Command-comma, and leave with the top bar, so while it is
-    /// away those keys do their work and show it; Shift-Command-T shows or hides it. They stand unseen, as the strip's do.
-    @ViewBuilder private var topBarKeys: some View {
-        if messageContext.topBarHiddenOnHome && messageContext.barsRecede {
-            ZStack {
-                Button(PhoneMessages.phoneWorkspaceTopBarToggle()) { messageContext.toggleTopBar() }
-                    .keyboardShortcut("t", modifiers: [.command, .shift])
-                if messageContext.topBarAway {
-                    ForEach(tabs, id: \.self) { tab in
-                        Button(tab.title) { selection = tab; messageContext.showTopBar() }.keyboardShortcut(tab.key, modifiers: .command)
-                    }
-                    Button(PhoneMessages.phoneCommonSettings()) { messageContext.showTopBar() }.keyboardShortcut(",", modifiers: .command)
-                }
-            }
-            .opacity(0).allowsHitTesting(false).accessibilityHidden(true)
-        }
-    }
     private func togglePanels() {
         panelKeySelected = false
         appearance?.duoPanelsShown = panelsFolded
@@ -486,7 +447,7 @@ struct PhoneWorkspace<Tasks: View, Composer: View>: View {
         // FORK-734: Settings, the strip and Filter leave with the bar while the card's scroll takes it away; FORK-1503: with
         // Top bar hidden on Home they stay away until a pull, a swipe up or a key shows them.
         .toolbar(messageContext.topBarAway ? .hidden : .automatic, for: .navigationBar)
-        .background { topBarKeys }
+        .background { PhoneTopBarKeys(tabs: tabs, selection: $selection) }
         // The panel toggle runs when a card replaces the crew scene, and on Home with no card the Tailscale offer's
         // keys step aside while `messageContext.crewBrowsing` holds them, so the two responders never own the keys together.
         .background {

@@ -10,9 +10,10 @@ import XCTest
     /// FORK-1503: Full-width cards and Top bar hidden on Home ship on, which moves Settings, the tab strip and the card's own
     /// buttons from where most journeys press them. Every launch of a journey, relaunches included, runs with both off,
     /// today's layout, unless a part names the switch itself; the cards-top-bar part turns them on in Settings.
+    static let todaysLayout = ["-phone-full-width-cards", "NO", "-phone-top-bar-hidden", "NO"]
     let app: XCUIApplication = {
         let app = XCUIApplication()
-        app.launchArguments = ["-phone-full-width-cards", "NO", "-phone-top-bar-hidden", "NO"]
+        app.launchArguments = todaysLayout
         return app
     }()
     var control: String { ProcessInfo.processInfo.environment["PHONE_TEST_HOME"]! }

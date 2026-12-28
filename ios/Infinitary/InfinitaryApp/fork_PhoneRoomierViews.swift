@@ -102,3 +102,92 @@ extension PhoneCardPane {
         return PhoneFloatingControls(card: card.id, view: AnyView(controlsGroup(showsBack ? .back : .face)))
     }
 }
+
+extension EnvironmentValues {
+    /// Opens Settings at its list, as the bar's Settings button does; the app view sets it.
+    @Entry var phoneOpenSettingsList: @MainActor () -> Void = {}
+}
+
+extension PhoneMessageContext {
+    /// Home's top bar (Settings, the tab strip, Filter and the project focus row) is away: until shown while Top bar
+    /// hidden on Home is on, with the scroll while it is off. The keyboard and the message box's focus never bring it back
+    /// while the switch is on, since the person typing wants the room.
+    var topBarAway: Bool { barsRecede && topBar.away(hiddenOnHome: topBarHiddenOnHome, scrolledAway: barsAway) }
+
+    /// A pull, a swipe up on the arrows or the message box, or a key shows the top bar where it starts hidden.
+    func showTopBar() {
+        guard barsRecede, topBarHiddenOnHome, !topBar.revealed else { return }
+        withAnimation(barsMotion) { topBar.show() }
+    }
+
+    func toggleTopBar() {
+        guard barsRecede, topBarHiddenOnHome else { return }
+        withAnimation(barsMotion) { topBar.toggle() }
+    }
+
+    /// A drag on the arrows or the message box ended `translation` points down the screen from where it began.
+    func swipedForTopBar(by translation: Double) {
+        guard barsRecede, topBarHiddenOnHome else { return }
+        var next = topBar
+        if next.swiped(by: translation) { withAnimation(barsMotion) { topBar = next } }
+    }
+}
+
+/// The strip and Settings carry Command-1 to -4 and Command-comma, and leave with the top bar, so while it is away those
+/// keys do their work and show it: a tab key switches tabs, Command-comma opens Settings. Shift-Command-T shows or hides
+/// the bar. They stand unseen, as the strip's do.
+struct PhoneTopBarKeys: View {
+    let tabs: [PhoneTab]
+    @Binding var selection: PhoneTab
+    @Environment(PhoneMessageContext.self) private var messageContext
+    @Environment(\.phoneOpenSettingsList) private var openSettings
+
+    var body: some View {
+        if messageContext.topBarHiddenOnHome && messageContext.barsRecede {
+            ZStack {
+                Button(PhoneMessages.phoneWorkspaceTopBarToggle()) { messageContext.toggleTopBar() }
+                    .keyboardShortcut("t", modifiers: [.command, .shift])
+                if messageContext.topBarAway {
+                    ForEach(tabs, id: \.self) { tab in
+                        Button(tab.title) { selection = tab; messageContext.showTopBar() }.keyboardShortcut(tab.key, modifiers: .command)
+                    }
+                    Button(PhoneMessages.phoneCommonSettings()) { messageContext.showTopBar(); openSettings() }
+                        .keyboardShortcut(",", modifiers: .command)
+                }
+            }
+            .opacity(0).allowsHitTesting(false).accessibilityHidden(true)
+        }
+    }
+}
+
+/// One of Appearance's two roomier switches: a title, its switch with the arrow walk's stops, and its scope line.
+struct PhoneRoomierSwitchRow: View {
+    let title: String
+    let scope: String
+    @Binding var isOn: Bool
+    let focus: FocusState<Bool>.Binding
+    let up: () -> Void
+    let down: (() -> Void)?
+    let identifier: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+            HStack(spacing: PhoneTheme.space3) {
+                Text(title).font(PhoneFont.headline)
+                Spacer(minLength: 0)
+                Toggle(title, isOn: $isOn)
+                    .labelsHidden().tint(PhoneTheme.accent)
+                    .focusable().focused(focus)
+                    .onKeyPress(.return) { isOn.toggle(); return .handled }
+                    .onKeyPress(.space) { isOn.toggle(); return .handled }
+                    .onKeyPress(.upArrow) { up(); return .handled }
+                    .onKeyPress(.downArrow) { if let down { down(); return .handled }; return .ignored }
+                    .overlay { if focus.wrappedValue { Capsule().strokeBorder(PhoneTheme.accent, lineWidth: 1.5).padding(-3) } }
+                    .accessibilityIdentifier(identifier)
+            }
+            .padding(.top, PhoneTheme.space3)
+            Text(scope).font(PhoneFont.callout).foregroundStyle(PhoneTheme.secondary).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("\(identifier)-scope")
+        }
+    }
+}

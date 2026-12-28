@@ -302,6 +302,7 @@ A replied-under card carrying `sentBackAt` keeps its place while its author answ
 A card minimized on any Mac leaves the phone's stack and count, and waits in Tasks, as on the Mac (INF-1517).
 A tap on its row there sends `inf:cards:minimize` with `false`, which brings it back on every Mac too, and shows it on Home.
 A card is one framed surface that fits the stage: its top bar, one 44-point line, stays at the top (below, for a short stage), its choices stay at its foot where there is room (below), and the rest of its head, the body and attachments scroll between them in one native scroller (INF-6136).
+With Full-width cards on ("Native shell and component ownership"), a phone-sized window's card has no frame and its first head line scrolls with it; the description here is the card with the switch off, and an iPad's.
 The surface is the Mac's raised card (`PhoneCardSurface`): a solid fill, its thin edge, the light line inside its top and its drop shadows, read from the Mac's `--acrylic-shadow` by `scripts/generate-phone-theme.ts`; the cards beside it in the row are raised the same way.
 The body's web view never scrolls, zooms or adds insets of its own; it takes its content's height inside that scroller, so there is only one scroll and nothing runs past the card's rounded frame.
 Until the body reports drawn, its web view is a 48-point placeholder that clips the body, so native code keeps the web view one closed accessibility element that takes no taps until it has laid the view out at the body's height.
@@ -584,6 +585,7 @@ The composition installs `PhoneCards(session:)`, `PhoneTasks(session:)` and `Mes
 The composer stays mounted once, preserving its own text and photo state across tab and orientation changes; the shell never copies it into a tab or layout branch.
 The message box, Tasks and Activity share one centred reading column, `PhoneColumn`, 560 points with its gutters.
 The card stage takes its whole width less 16-point gutters on any width, so on an iPad the card is wider than the message box and the card beside it shows the same 8-point edge as on an iPhone.
+With Full-width cards on, a phone-sized window's stage has no gutters while a card shows ("Native shell and component ownership").
 On an iPhone on its side (compact height) the card gets the height: the bar keeps its one row, and the last turn and the notice wait until it is upright.
 There `AnyLayout` puts the removable photo strip beside the message capsule, retaining one field and its complete draft.
 The field displays up to two lines there, the controls retain 44-point targets, and warnings remain full-length; portrait and iPad keep the stacked arrangement.
@@ -599,6 +601,7 @@ Settings and Filter are the system's 44-point circles for a one-icon button, wit
 Command-1 to Command-4 switch tabs in the strip's order, Command-Comma opens Settings, Command-I opens it at Your computer and Shift-Command-P opens the Filter.
 `PhoneWorkspace` holds the tabs in the system tab controller with its own bar hidden, so each tab keeps its draft, scroll position and search while another is shown, and a tab that is away leaves the view hierarchy: nothing in it is drawn, pressable or read, and a keyboard typing into the message box closes with the tab it leaves.
 Home is one column: the stage, then the last turn and the message box under it, in the layout rather than floating over it; Tasks, Activity and Panels run to the foot with nothing over them, so the last row is whole and pressable after scrolling to the end.
+With Full-width cards on and a card showing, the last turn floats over the card's foot instead ("Native shell and component ownership").
 No bar height is measured or guessed.
 While More room for cards is on, on a phone-sized window, compact one way or both, in one column, the shown card's scroll takes the top bar, the focused project's row, the chevrons with the count and "N new", and the message box with its last turn away, and the card grows into their room (FORK-734, the captain: scrolling down should take away the top bar and both option sections, and scrolling up should bring everything back).
 `PhoneBarsRecede` reads the shown card's face or thread scroller: 24 points of the person's own scroll down takes them away, 24 points back up or a pull of 8 points past the card's top brings them back, and a reading whose scroller, room or extent changed only starts the count again, so the room the bars leave or take back never moves them.

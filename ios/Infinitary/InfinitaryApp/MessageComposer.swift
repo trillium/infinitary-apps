@@ -35,6 +35,7 @@ struct MessageComposer: View {
     @State private var now = Date()
     /// FORK-1503: the newest round's clock key when Home opened, so only a later reply floats.
     @State private var openingKey: String?
+    @State private var openingTaken = false
 
     /// The Mac's `READING_MS` (src/renderer/src/app/lastTurnFade.ts): the captain's choice.
     private static let readingTime = Duration.seconds(15)
@@ -193,7 +194,12 @@ struct MessageComposer: View {
             }
             .task(id: selection) { await loadPhotos() }
             .waitingPhotoViewer($photos, $look, session: session) { focused = true }
-            .onAppear { if openingKey == nil { openingKey = session.stripRounds.first.flatMap { PhoneConversation.fadeKey($0) } } }
+            // The strip reads nothing until its first page arrives, so the opening key is the first page's newest round.
+            .onChange(of: session.stripPage != nil, initial: true) { _, loaded in
+                guard loaded, !openingTaken else { return }
+                openingTaken = true
+                openingKey = session.stripRounds.first.flatMap { PhoneConversation.fadeKey($0) }
+            }
             .onChange(of: focused) { _, focused in
                 messageContext.composerFocused = focused
                 if focused { messageContext.replyTucked = false }
@@ -236,8 +242,11 @@ struct MessageComposer: View {
             .onChange(of: messageContext.cardsVisible) { _, visible in if !visible { conversation.opened = nil } }
     }
 
-    /// FORK-1503: Full-width cards floats the last turn instead of holding a row of room for it.
-    private var floatsLastTurn: Bool { messageContext.fullWidthCards && !compact }
+    /// FORK-1503: Full-width cards floats the last turn over a card's foot instead of holding a row of room for it; with no
+    /// card showing it keeps its row.
+    private var floatsLastTurn: Bool {
+        messageContext.fullWidthCards && !compact && messageContext.cardsVisible && messageContext.cardShown
+    }
 
     /// The reply that was on the strip when Home opened does not float; the next one does, for its reading clock. A
     /// message just sent is a new round too, and floats the same.

@@ -235,7 +235,7 @@ extension PhoneJourney {
     /// area in yellow i want it to default to hidden until we swipe up". The journey launches with Full-width cards and
     /// Top bar hidden on Home off, today's layout, which steps 1 to 6 read; this step turns both on, and More room for
     /// cards back on, with the arrow keys, then reads, on the long card: the card across the screen's width with its text 8
-    /// points in; the buttons at the screen's top right, 16 points in and under the card's top, staying put as the card
+    /// points in; the buttons at the screen's top right, 8 points in and 6 under the card's top, staying put as the card
     /// changes; the count's pill above the message box, away while the card reads down and the keyboard is up; the top bar
     /// away at rest and shown by a pull, by reading 24 points back up and by a swipe up on the message box, and hidden by
     /// another card, reading down and the keyboard; and Shift-Command-T, Command-1 to -4 and Command-Comma.
@@ -349,6 +349,13 @@ extension PhoneJourney {
         XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         guard barShows(false, "while typing") else { return problems }
         if next.exists && next.isHittable { say("the pill stood over the keyboard") }
+        // A message sent while typing is the new last turn, which floats above the message box, holding no room of its own.
+        field.typeText("Check the harbour lights first")
+        tapOnPhone(app.buttons["send-message"])
+        let lastTurn = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch
+        if !lastTurn.waitForPresence(timeout: 10) { say("the last turn never floated while typing") }
+        else if lastTurn.frame.maxY > field.frame.minY + 1 { say("the last turn floats at \(lastTurn.frame), not above the message box at \(field.frame)") }
+        picture("top-bar 7 last turn floating")
         try await pressPhoneKey("k", modifiers: [.command, .shift], in: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10), app.debugDescription)
 
@@ -364,7 +371,9 @@ extension PhoneJourney {
         try await pressPhoneKey("1", modifiers: .command, in: app)
         guard barShows(false, "back on Home after Command-1") else { return problems }
         try await pressPhoneKey(",", modifiers: .command, in: app)
-        _ = barShows(true, "after Command-Comma")
+        guard barShows(true, "after Command-Comma") else { return problems }
+        if !app.buttons["close-phone-settings"].waitForPresence(timeout: 10) { say("Command-Comma showed the bar but never opened Settings") }
+        else { closeComputerDetails() }
         return problems
     }
 

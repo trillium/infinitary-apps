@@ -84,6 +84,10 @@ struct PhoneCards<Content: View>: View {
 
     /// FORK-1503: Full-width cards (`PhoneRoomier`) on a phone-sized window.
     private var fullWidth: Bool { messageContext.fullWidthCards }
+    /// Where the deck's reason pill stands: under the floating buttons, which would cover it, when they show.
+    private var reasonTop: CGFloat {
+        fullWidth ? CGFloat(PhoneRoomier.controlsTopPt + PhoneRoomier.controlsHeightPt) + PhoneTheme.space2 : PhoneTheme.space2
+    }
     /// FORK-1503: the count floats as a pill over the card's foot, 6 points above the message box, outside the layout.
     private var floatsPager: Bool { fullWidth && hasPager && !sharedFoot }
 
@@ -111,7 +115,7 @@ struct PhoneCards<Content: View>: View {
         // INF-3110, the captain's "widen the card only": the card takes the stage's whole width less its gutters on any width,
         // so a card beside it shows the same 8-point edge on an iPad as on an iPhone; the message box keeps the column.
         // FORK-1503: Full-width cards leaves it no gutters.
-        .padding(.horizontal, fullWidth ? 0 : PhoneTheme.space4).frame(maxWidth: .infinity)
+        .padding(.horizontal, fullWidth && card != nil ? 0 : PhoneTheme.space4).frame(maxWidth: .infinity)
         .environment(\.phoneFullWidthCards, fullWidth)
         .environment(\.phoneControlsWidth, controlsWidth)
         .overlayPreferenceValue(PhoneFloatingControlsKey.self) { PhoneFloatingControlsLayer(controls: $0, width: $controlsWidth) }
@@ -360,7 +364,7 @@ struct PhoneCards<Content: View>: View {
         // FORK-734: with the bars away the tab strip the reason pill stands over is gone, so it stands over the card's top.
         .overlay(alignment: .top) {
             if messageContext.topBarAway, let reason = messageContext.swipeReason {
-                PhoneCardSwipeReasonPill(reason: reason, context: messageContext).padding(.top, PhoneTheme.space2)
+                PhoneCardSwipeReasonPill(reason: reason, context: messageContext).padding(.top, reasonTop)
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { row.width = $0 }

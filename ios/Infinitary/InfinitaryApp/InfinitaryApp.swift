@@ -392,6 +392,7 @@ struct PhoneView: View {
             .environment(model.secrets)
             .environment(\.phoneOpenSettings) { place in openSettings(.place(place)) }
             .environment(\.phoneOpenComputer) { openSettings(.computer) }
+            .environment(\.phoneOpenSettingsList) { openSettings() }
             .environment(\.phoneOpenFilter) { filtering = true }
             .environment(\.phoneSentSession, session)
             .environment(\.phoneGlanceOpening, model.glanceOpening)

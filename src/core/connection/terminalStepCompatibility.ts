@@ -82,7 +82,8 @@ function runsAtOnce(body: string, computer: { name: string; terminal: CardTermin
     const words =
       computer.terminal === "system"
         ? said("cardRequiredActionTerminalWhereAtOnceSystem", { computer: computer.name })
-        : said("cardRequiredActionTerminalWhereAtOnce", {
+        : // i18n-exempt: terminal program names, the same in every language
+          said("cardRequiredActionTerminalWhereAtOnce", {
             terminal:
               computer.terminal === "iterm"
                 ? "iTerm"

@@ -80,6 +80,7 @@ export function terminalOpenCommand(
   if (terminal === "herdr" && platform !== "win32") {
     const program = herdrProgram(found, herdrPlaces);
     if (!program) return undefined;
+    // i18n-exempt: the tab's name in Herdr, a shell argument
     const script = [
       `pane=$(${shellQuote(program)} tab create ${forward ? "--focus" : "--no-focus"} --label 'Infinitary step' | sed -n 's/.*"root_pane":{[^}]*"pane_id":"\\([^"]*\\)".*/\\1/p')`,
       `[ -n "$pane" ] && ${shellQuote(program)} pane run "$pane" ${shellQuote(`/bin/sh ${shellQuote(file)} && exit`)}`,

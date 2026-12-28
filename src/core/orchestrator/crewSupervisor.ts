@@ -53,7 +53,9 @@ import { CrewTurns } from "./crewTurns";
 import { CrewUpdates } from "./crewUpdates";
 import { CrewWatch } from "./crewWatch";
 import { critiqueHolds } from "./critiqueHold";
+import { mergeCardBehindWake } from "./deliveryWakes";
 import { ForgeSignInWaits } from "./forgeSignInWaits";
+import { namedGitHubCallers } from "./githubCallers";
 import { HoldRules } from "./holdRules";
 import { premiumRetryPossible } from "./holds";
 import { HostOps } from "./hostOps";
@@ -84,7 +86,7 @@ import { ReviewReads } from "./reviewReads";
 import { Reviews } from "./reviews";
 import { ownMergeThread, reworkHold } from "./reworkHold";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
-import { SettleFacts } from "./settleCardFacts";
+import { type MergeBehind, SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
 import { CrewStarts } from "./starts";
 import { eventWatchGoneWake } from "./startWakes";
@@ -227,6 +229,7 @@ export class CrewSupervisor {
   private ruleNotes: RuleNotes | undefined;
 
   constructor(private readonly options: CrewSupervisorOptions) {
+    namedGitHubCallers(options);
     this.mergeDirections = options.mergeDecision
       ? new MergeDirections(options, {
           ...options.mergeDecision,

@@ -18,6 +18,7 @@ import type { TaskRecord } from "../storage/taskRecordTypes";
 import type { TaskService } from "../tasks/taskService";
 import type { RepoRegistry } from "../workspace/repoRegistry";
 import { type Forge, ForgeAllowanceSpent, ForgeError, type ForgeLocation } from "./forge";
+import { countedGitHubCalls, fetchCountedAs } from "./githubCalls";
 import { githubCliFor } from "./githubCli";
 import { forgeHealthNoteLine } from "./healthNote";
 import {
@@ -155,7 +156,12 @@ export function startHomeForges(options: {
   const forgeEndpoints = { packaged: host.app.packaged };
   // Every GitHub read the app makes, through one store of answers GitHub
   // tagged: an unchanged answer is a 304 that spends no allowance (INF-2149).
-  const githubReads = conditionalGets();
+  // Under it, each call that reaches GitHub is counted by the part that made it.
+  const signInStore = new ForgeSignInStore(paths.forgesDir);
+  const githubReads = conditionalGets(
+    countedGitHubCalls(fetch, (line) => signInStore.appendGitHubCalls(line)),
+  );
+  const signInReads = fetchCountedAs("sign-in", githubReads);
   let onForgeHealth: (change: ForgeHealthChange) => void = () => {};
   let onForgeRenewed: (key: string) => void = () => {};
   let integrationsChanged: () => void = () => {};
@@ -173,9 +179,9 @@ export function startHomeForges(options: {
   };
   const projectsOnForge = (key: string) => projectsServedBy(key).length;
   const forgeSignIns = new ForgeSignIns({
-    store: new ForgeSignInStore(paths.forgesDir),
-    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: githubReads }),
-    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: githubReads }),
+    store: signInStore,
+    providers: forgeSignInProviders({ ...forgeEndpoints, githubFetch: signInReads }),
+    servers: forgeSignInServers({ ...forgeEndpoints, githubFetch: signInReads }),
     projectHosts: () => repos.projectServers(),
     // A host now known: its projects stamped plain Git hosts are its kind's.
     onSignedIn: (known) => repos.stampKnownHosts([known]),
@@ -366,6 +372,7 @@ export function startHomeForges(options: {
             host: forgeHost,
             token,
             apiBaseUrl: githubApiBaseFor(forgeHost, forgeEndpoints),
+            fetch: fetchCountedAs("changes-panel", githubReads),
           });
         } catch (caught) {
           if (isSignInForgeFailure(caught)) forgeSignIns.rejected(key);

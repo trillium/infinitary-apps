@@ -555,6 +555,7 @@ describe("ipc contract", () => {
       "inf:accounts:keep-going",
       "inf:accounts:list",
       "inf:accounts:pin",
+      "inf:accounts:recommendation-tool",
       "inf:accounts:remove",
       "inf:accounts:rename",
       "inf:accounts:set-enabled",
@@ -562,6 +563,8 @@ describe("ipc contract", () => {
       "inf:accounts:use-on",
       "inf:accounts:use-saved-reset",
       "inf:accounts:use-saved-resets",
+      "inf:accounts:use-when",
+      "inf:accounts:use-when:read",
       "inf:admin-step:home",
       "inf:app:first-run",
       "inf:app:first-run:crew-word",
@@ -797,6 +800,7 @@ describe("ipc contract", () => {
       "inf:models:slots:reset",
       "inf:models:slots:set",
       "inf:models:speed:set",
+      "inf:models:use-when",
       // INF-7521's approved plan: a paired window reads back a picture the captain sent.
       "inf:pictures:sent",
       // INF-6295: a phone draws the app's own panels the computer shows.

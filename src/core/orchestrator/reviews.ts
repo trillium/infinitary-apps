@@ -485,7 +485,7 @@ export class Reviews {
           {
             reviewerModels: async (prompt, shape, _machine, route) =>
               router
-                ? router.reviewerModels(prompt, shape, await router.prepare(route))
+                ? router.reviewerModels(prompt, shape, await router.prepare(route, builder.id))
                 : undefined,
           },
           {
@@ -503,10 +503,13 @@ export class Reviews {
         const shape = preferred ? { ...asked, review_model: preferred.key } : asked;
         const create = async () => {
           const router = this.options.router;
-          const prepared = await router?.prepare({
-            ...(avoidProvider ? { avoidProvider } : {}),
-            images,
-          });
+          const prepared = await router?.prepare(
+            {
+              ...(avoidProvider ? { avoidProvider } : {}),
+              images,
+            },
+            builder.id,
+          );
           const current = this.options.tasks.get(builder.id);
           if (
             !current ||

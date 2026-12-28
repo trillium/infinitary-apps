@@ -1257,10 +1257,16 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
 - **This Mac restarts.**
   A turn on another computer went on without it, so the boot neither marks its row interrupted (`interruptLeftRunning`) nor puts its in-flight rows back on the lane (`InboxStore.resetInFlight`).
   The roster's running turn is followed as a continuation that delivers its rows; a turn its crewmate carries on by itself, which the roster says streams, is followed as carried on (`PlacedSession.adopt`); and a report it gave before the restart is given to that turn again from the kept answers.
+  The roster is read once per contact, so once this Mac has taken an event past its row, a conversation opened again follows that row's turn only if the open's own answer says it streams (`PlacedOpens.open`).
 - **That computer restarts.**
   A turn it cut off ends as `interrupted`, which the home reads as a cut turn (`turn_failed` with `cut`), as its own quit cuts one: its rows go back with their attempts given back and the cut counted (`InboxStore.releaseCut`, the rule `resetInFlight` keeps), each opens its replay with the restart note, and the lane runs them again there in the conversation reopened from its record.
   When the run that cut it ended without its stop, a crash, a kill or a power loss, the next run says so on that end (`turn_ended` with `unexpected`, `unexpected-end.md`), the home sets `unexpected` beside `cut`, and two such ends in a row under one task's turn hold its lane (`docs/inbox.md`, "A turn the app stops under twice"); an older computer says nothing, and its cut reads as a stop.
-  The home can already hold a turn's start or end that `state.json` does not count yet, since an event is written and sent before the state after it is saved, so the next run starts from the saved state with every later event of the outbox counted in (`PlacedTasks.recovered`): it ends a turn once, with the failure it met, and never gives a new prompt an earlier turn's number (`sessionHost.turnEnds.bounded.test.ts`).
+  The home can already hold a turn's start or end that `state.json` does not count yet,
+  since an event is written and sent before the state after it is saved,
+  so the next run starts from the saved state with every later event of the outbox counted in (`PlacedTasks.recovered`):
+  it ends a turn once,
+  with the failure it met,
+  and never gives a new prompt an earlier turn's number (`sessionHost.turnEnds.bounded.test.ts`).
   A turn whose end never arrived stays a failed turn in the home's own words, its rows on the honest retry.
   An update the home asked is the exception: the home paused the turn for it, so its end is a pause, its rows go back due at once with no attempt spent, and the `turn-resumed` row its pause left carries the crewmate on once the update is over (`docs/devices.md`, "Updating").
   The computer records an errored `continuation_ended` before detaching a continuation at shutdown, or on recovery if a crash cut it off, so the home ends its autonomous turn and stops repeat copies after reconnect.
@@ -1279,7 +1285,12 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   Such a refused conversation may still be held there, so the task's next open on that computer opens anew instead of reattaching to it, until an open there takes words (`ModelReroutes.refusedThere`).
   A new conversation there is marked so before it is asked, so one opened when this Mac quit, or whose open or check failed, before it was accepted is never reattached to unchecked.
   The check asks that computer its sign-ins again and takes the conversation only when it answers, on an account there that lists the model with its own allowance there not spent.
-  An open that fails after its conversation began lets that conversation go, and a home that asks (`notOpened`, `open-not-opened.md`) hears that it left nothing there only once that let-go is over, or when it failed before anything began; any other failure fails as before, and the home reads it as one that may have left a conversation there (`SessionHostOpen.open`).
+  An open that fails after its conversation began lets that conversation go,
+  and a home that asks (`notOpened`,
+  `open-not-opened.md`) hears that it left nothing there only once that let-go is over,
+  or when it failed before anything began;
+  any other failure fails as before,
+  and the home reads it as one that may have left a conversation there (`SessionHostOpen.open`).
   A held conversation that runs another model than the open asks, or says no model, opens again.
   An open asked `fresh` (`fresh-open.md`), as a context or refusal restart's is, never gets back the conversation held: an idle one is let go of and a new one opens, and one still in a turn fails the open, which opens nothing, so the home asks again once it ends.
   The home reads an open's answer as exactly one of its state, a `needsOpen` it asked for or a `notOpened` it asked for; any other answer, an empty one included, is an open whose outcome is unknown.
@@ -1292,7 +1303,14 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   For Claude on a computer that supports record refresh (protocol 8.15 or later), the same throttled copy keeps checking while any call is open for a client transcript written after the call was announced, even if no further event arrives.
   A call that ended stays open for this check while this Mac's copy holds the call but not its result, because the client can write a result to its transcript after it reported the call finished, even after its next request started (`RecordCopy.awaitsAnyResult`).
   Each check reads the record's own transcripts at the top of its folder once, however many calls the turn has ended, and never the skills a session staged beside them.
-  A computer that runs work never sends the Antigravity sign-in its task's `antigravity/antigravity-cli` folder may hold, by name whatever kind of file stands there, since a Windows hard link reads as an ordinary file (`isCrewSignIn`); this Mac never writes one a computer without that still sends, so it cannot keep the account's token or write it through the link a run here made, and removes one an earlier copy wrote at the task's close (`removeCrewSignIns`, `docs/task-retention.md`, "A closed task's leftover files").
+  A computer that runs work never sends the Antigravity sign-in its task's `antigravity/antigravity-cli` folder may hold,
+  by name whatever kind of file stands there,
+  since a Windows hard link reads as an ordinary file (`isCrewSignIn`);
+  this Mac never writes one a computer without that still sends,
+  so it cannot keep the account's token or write it through the link a run here made,
+  and removes one an earlier copy wrote at the task's close (`removeCrewSignIns`,
+  `docs/task-retention.md`,
+  "A closed task's leftover files").
   Pi and older computers keep event-driven copies without this repeating check.
   The loop stops once every call has ended with its result copied, at a turn's or continuation's end or session release, and while its computer is out of reach; reconnect resumes it only for refresh-capable Claude calls still open.
   A continuation's end keeps one final coalesced copy for its completed text or the tail left by a client exit, without repeating afterward.
@@ -1324,8 +1342,17 @@ A task runs in a working copy of its own on the computer that runs it, made from
 **One rule on every computer.**
 The home's own working copies and each computer's that runs work go by the same code:
 
-- **What a copy holds that never merged** has one reading (`unmergedWork`, `src/core/workspace/unmergedWork.ts`): its uncommitted edits, tracked or untracked, and the commits of its task branch and those its checkout made that are on neither the main line nor in the commit its work was kept in.
-  A commit its checkout only took in, one a checkout or a reset moved it to that its HEAD log never shows it making, such as a pull request's head or another branch it read, is someone else's and never counts (#1600); the save before a removal still keeps it (`keepUnlandedWork`), and the pool clears a copy's HEAD log before it hands the copy to the next task.
+- **What a copy holds that never merged** has one reading (`unmergedWork`,
+  `src/core/workspace/unmergedWork.ts`):
+  its uncommitted edits,
+  tracked or untracked,
+  and the commits of its task branch and those its checkout made that are on neither the main line nor in the commit its work was kept in.
+  A commit its checkout only took in,
+  one a checkout or a reset moved it to that its HEAD log never shows it making,
+  such as a pull request's head or another branch it read,
+  is someone else's and never counts (#1600);
+  the save before a removal still keeps it (`keepUnlandedWork`),
+  and the pool clears a copy's HEAD log before it hands the copy to the next task.
   The home's close, a discard's warning, `inf:working-copy:status` and `retire`, the leftover rules and uninstalling a computer that runs work all read it there (`holdsUnmergedWork`).
 - **A copy's shape** is one typed reading built by one function on every computer (`copyShapeOf`, `src/core/computers/copies.ts`) and read through the port's copies side (`shape`): its folder, null for a task branch left with no folder, what it holds unmerged, whether its task closed and it is still there, kept after a failed save, and that leftover branch.
   A task branch whose folder a removal cut short left behind is a copy on every computer: the home's side reads its record's branch, and a computer that runs work finds such branches in its repositories each time it starts and lists them in its roster as working copies.
@@ -1358,14 +1385,25 @@ The home's own working copies and each computer's that runs work go by the same 
   `inf:working-copy:prepare` makes the task's working copy exactly as the home makes one (`WorkspaceService`): on the branch this computer already marks as the task's, else the branch the request names (`branch`, the task record's, or the name the home chose for a new task, `docs/architecture.md`, "A task's branch"), `fm/task-<task>` without one, marked as the task's, from the working branch the request names when the project has one (`workingBranch`, `working-branch-prepare.md`) and otherwise from `origin`'s default branch, fetched first, or from a warm working copy in the pool.
   Asked again it answers the working copy that is there.
   A task with no project gets one of this computer's own default workspace, started at the commit of the home's that it was sent first (below, "Seeding").
-  A task of a project the home keeps on itself, with no origin (`local`, `local-project-seed.md`), gets one of that project's own repository here, `repos/local-<project id>`, started at the commit of the home's that it was sent first the same way; it never clones and never fetches.
+  A task of a project the home keeps on itself,
+  with no origin (`local`,
+  `local-project-seed.md`),
+  gets one of that project's own repository here,
+  `repos/local-<project id>`,
+  started at the commit of the home's that it was sent first the same way;
+  it never clones and never fetches.
   `inf:working-copy:install` installs its dependencies as the home installs a new one's.
   A conversation opens only once its working copy is here.
   It opens with its shell carrying the connection’s explicit commit name, or the name Git resolves for that working copy (Infinitary when none is configured), on this computer (`sessionCommitName`, `src/core/workspace/commitName.ts`), as `GIT_AUTHOR_*` and `GIT_COMMITTER_*`, which outrank a `-c user.name` and every saved setting.
 - **Pushing.**
   The crewmate pushes from it in its own shell, with the app's own git there, which answers GitHub with this computer's own sign-in (`configureComputerGit`); nothing of the home's sign-in is here.
 - **What it holds.**
-  `inf:working-copy:status` says whether it holds edits or commits that never merged, as the home reads its own, and where the project it was cloned from lives (`origin`, as the clone saved it, null for one of this computer's own local workspace or of a project the home keeps on itself, which `local` then names).
+  `inf:working-copy:status` says whether it holds edits or commits that never merged,
+  as the home reads its own,
+  and where the project it was cloned from lives (`origin`,
+  as the clone saved it,
+  null for one of this computer's own local workspace or of a project the home keeps on itself,
+  which `local` then names).
   Both discard and a `settle_task` done close ask this computer to inspect its working copy; a missing copy or an unreachable computer is an unknown result, never a clean copy.
   A done close records what the copy holds, saves its edits and commits as every close does, and records a copy it cannot read as unread rather than refusing; it does not merge a branch or a pull request.
 - **Seeding.**
@@ -1375,7 +1413,14 @@ The home's own working copies and each computer's that runs work go by the same 
   One in the other format, as an earlier version made it in this computer's own, is made again while it holds only its first commit and a commit a home sent before (`clearOtherFormat`, `src/core/workspace/objectFormat.ts`); one holding a task's work is kept, and the seed is refused in words, "The default workspace here holds work in SHA-1, and the home's is SHA-256; git moves commits only between repositories of one object format."
   What a computer seeded before the Infinitary rename, under `refs/fm3000/home-main`, still counts as the commit it holds and as merged work.
   `inf:working-copy:prepare` then names that commit as `seed`, and the working copy starts at it.
-  With `project` (`{ local, branch }`), the seed goes into that project's own repository here in place of the default workspace, in the object format its commit is written in, and the branch it names, the one a local merge lands in at the home, is set to the commit, unless a working copy here has that branch checked out; the repository's HEAD names that branch the first time.
+  With `project` (`{ local, branch }`),
+  the seed goes into that project's own repository here in place of the default workspace,
+  in the object format its commit is written in,
+  and the branch it names,
+  the one a local merge lands in at the home,
+  is set to the commit,
+  unless a working copy here has that branch checked out;
+  the repository's HEAD names that branch the first time.
   So a review here measures a task's change from where it meets that branch, as a clone's reads it from its default branch.
   Two tasks of the project may seed it one after the other, so `inf:working-copy:prepare` with `local` checks only that the commit it names is here.
   `SEEDED_REF` counts as merged work where this computer reads what a working copy holds that never merged, so only the task's own commits are kept and brought home.
@@ -1413,9 +1458,19 @@ The home's own working copies and each computer's that runs work go by the same 
   The first time a computer clones a project the feed says "Mac mini cloned website with its own GitHub sign-in.", or "Mac mini cloned website." when it holds no sign-in for where the project lives.
   A task with no project first sends this Mac's default workspace there (`PlacedCopies.seed`): a bundle of only the commits that computer lacks, from this Mac's current commit, the timeline naming it, "a new working copy was made on Mac mini, starting from main (905ff75)".
   The record's repository is this Mac's default workspace, where its branch comes home and merges.
-  A project without an origin sends its history there the same way (`PlacedCopies.seed` with the project): a bundle of only the commits that computer lacks, from the commit of the branch a local merge lands in here (`landingBranch`, the project's working branch when it names one), into that project's own repository there, the timeline naming it, "a new working copy was made on Mac mini, starting from main (905ff75)".
+  A project without an origin sends its history there the same way (`PlacedCopies.seed` with the project):
+  a bundle of only the commits that computer lacks,
+  from the commit of the branch a local merge lands in here (`landingBranch`,
+  the project's working branch when it names one),
+  into that project's own repository there,
+  the timeline naming it,
+  "a new working copy was made on Mac mini,
+  starting from main (905ff75)".
   The record's repository is the project's folder here, where its branch comes home and merges as any project's does (`bringBranchHome`), and where a closed task's kept work lands.
-  A computer that does not list `local-project-seed.md` is sent none of it: the start waits for that computer's update, saying "Mac mini must be updated before it can run tasks of notes, which is kept on this computer only."
+  A computer that does not list `local-project-seed.md` is sent none of it:
+  the start waits for that computer's update,
+  saying "Mac mini must be updated before it can run tasks of notes,
+  which is kept on this computer only."
   An origin's address crosses with any name or password in it taken out.
   If the approved address changes, a new turn binds the existing ordinary task's default fetch and push to the new address without moving its branch or edits.
   The separate task remote leaves the shared clone and other tasks' routes alone, so use the branch's default remote rather than the clone's original `origin`.
@@ -1432,7 +1487,9 @@ The home's own working copies and each computer's that runs work go by the same 
   The read uses the project's folder as it stands, which can have moved again since the task started.
   Out of reach, this Mac reads what it brought last.
   Another branch the crewmate checked out there to deliver (INF-2490) comes home to the task's own ref for it, `refs/infinitary/checked-out/<task>`, so a branch of the same name here never moves; `open_change` reads and, on a plain Git host, sends it from there.
-  A contributor review's update the crewmate pushed to the contributor's repository is read from the host's own ref of the pull request's head instead, fetched here before a repair declaration's lineage read (docs/forge.md, "A requested merge").
+  A contributor review's update the crewmate pushed to the contributor's repository is read from the host's own ref of the pull request's head instead,
+  fetched here before a repair declaration's lineage read (docs/forge.md,
+  "A requested merge").
   A story is prepared for the branch the working copy there has checked out, and at its commit, as one here is (`PlacedCopies.checkoutThere`).
   The home asks a computer for its checkout, or for another branch, only on the current work major; an older computer must update before sending another branch.
 - **Opening, checking and merging** stay this Mac's, with its own sign-in: a crewmate there calls `open_change`, `check_change`, `show_merge_card` and `download_artifact` as one here does, and the home does each (`inf:work:open-change`, `inf:work:check-change`, `inf:work:show-merge-card`, `inf:work:download-artifact`).
@@ -1460,7 +1517,12 @@ What it left goes by the rule this Mac's own leftover working copies follow (`do
   Each time the home reads that computer's roster - it comes back in reach, or this Mac starts - and, while it is in reach, as soon as a record goes here (a start that failed, a purge), so nothing waits for the next contact.
 - **In order.**
   Its conversation there is closed for good.
-  What its working copy holds that never merged is kept there as one commit, comes home as a bundle and is fetched onto the task's kept ref, `refs/infinitary/kept/<task>`, in the project here whose origin the copy was cloned from, the project kept on this Mac alone whose repository there it is in (`local`), or this Mac's own local workspace for one of that computer's own.
+  What its working copy holds that never merged is kept there as one commit,
+  comes home as a bundle and is fetched onto the task's kept ref,
+  `refs/infinitary/kept/<task>`,
+  in the project here whose origin the copy was cloned from,
+  the project kept on this Mac alone whose repository there it is in (`local`),
+  or this Mac's own local workspace for one of that computer's own.
   Both sides name that origin by the address each saved, since each computer's git may rewrite the same address its own way.
   A computer not yet updated past the Infinitary rename keeps it under `refs/fm3000/kept/<task>`, and the home takes the bundle's kept ref under either name.
   Only then is the working copy deleted there, and then the task's folder under `tasks/` (`inf:session:remove`), which the computer removes only once the conversation is closed and the working copy is gone.

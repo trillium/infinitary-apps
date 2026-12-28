@@ -2,6 +2,13 @@ import { z } from "zod";
 import { ACCOUNT_LABEL_MAX, accountViewSchema } from "../accounts";
 import { useOnSchema } from "../accountUseOn";
 import {
+  accountUseWhenMapSchema,
+  accountUseWhenSchema,
+  preferEndsSchema,
+  preferForSchema,
+  ruleStatesSchema,
+} from "../accountUseWhen";
+import {
   allowanceReaderCheckSchema,
   allowanceReaderCommandSchema,
   allowanceReaderOfferStateSchema,
@@ -57,6 +64,7 @@ import {
 } from "../integrations";
 import { slotSchema } from "../modelSlots";
 import { providerViewSchema } from "../providers";
+import { recommendationOutcomesSchema, recommendationToolSchema } from "../recommendationTool";
 import { savedResetResultSchema, useSavedResetOptionsSchema } from "../savedResets";
 import { signInIdSchema } from "../signIns";
 import { spentStartChoiceSchema, spentStartsViewSchema } from "../spentStartAnswer";
@@ -396,8 +404,56 @@ export const signInChannels = {
     effect: "change",
     surface: "core",
     reach: "views",
-    request: z.tuple([z.string(), z.string().nullable(), DEVICE]),
+    // The fourth element is how long a preference holds (`preferForSchema`); a
+    // view that sends no end, or an older one, holds it until it is switched back.
+    request: z.tuple([
+      z.string(),
+      z.string().nullable(),
+      DEVICE.or(z.null()),
+      preferForSchema.optional(),
+    ]),
     response: okSchema,
+  },
+  // Use when (docs/use-when.md, `account-use-when`): the rule an account keeps
+  // for when it may serve, null for By the rules with no condition. A third
+  // element names the computer that runs work whose account it is; the home
+  // keeps the rule by the account's key there.
+  "inf:accounts:use-when": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.string(), accountUseWhenSchema.nullable(), DEVICE]),
+    // The account's label and, for a computer's account, where that computer is, so a line can name them.
+    response: z.strictObject({
+      ok: z.literal(true),
+      label: z.string().optional(),
+      where: z.string().optional(),
+    }),
+  },
+  // The person's Recommendation tool (docs/use-when.md, "Asking my tool"): none, an address or a command.
+  "inf:accounts:recommendation-tool": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([recommendationToolSchema]),
+    response: z.strictObject({ ok: z.literal(true) }),
+  },
+  // Every account's Use when rule by account key, and when each preference ends.
+  "inf:accounts:use-when:read": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.strictObject({
+      rules: accountUseWhenMapSchema,
+      preferEnds: preferEndsSchema,
+      /** What each account's rule says now, by key: its row tag, agents on it, whether it is preferred. */
+      state: ruleStatesSchema.optional(),
+      /** The saved Recommendation tool; a home without the change leaves it out. */
+      recommendationTool: recommendationToolSchema.optional(),
+      /** How the tool's last answer for each provider went, by provider. */
+      toolOutcomes: recommendationOutcomesSchema.optional(),
+    }),
   },
   // The app's own sign-ins where projects live (git integration PR 1.2,
   // docs/forge.md): optional, one per host. Sign-in starts the host's

@@ -19,7 +19,9 @@ export type BoundedOutcome =
 /**
  * Runs a command the person saved (a custom connection's token command, an
  * allowance reader) once, from their home folder with `hostEnv()`, taking
- * no input and discarding standard error. Its time and output are bounded:
+ * no input (or only `input`) and discarding standard error. With `program`
+ * the command is one executable path started with no shell and no
+ * arguments, so a path with spaces or shell characters is never parsed. Its time and output are bounded:
  * at either limit, or on `signal`, everything it started is stopped - its
  * process group, or on Windows its whole tree through taskkill, since
  * killing cmd.exe alone leaves the program it started running - and the run
@@ -28,7 +30,13 @@ export type BoundedOutcome =
  */
 export function runBoundedCommand(
   command: string,
-  limits: { timeLimitMs: number; outputLimit: number; signal?: AbortSignal },
+  limits: {
+    timeLimitMs: number;
+    outputLimit: number;
+    signal?: AbortSignal;
+    input?: string;
+    program?: boolean;
+  },
 ): Promise<BoundedOutcome> {
   return new Promise((settle) => {
     let settled = false;
@@ -47,17 +55,21 @@ export function runBoundedCommand(
     let child: ReturnType<typeof spawn>;
     try {
       child = spawn(command, [], {
-        shell: true,
+        shell: !limits.program,
         cwd: homedir(),
         env: hostEnv(),
         detached: !windows,
         // A program run every few minutes must not flash a console window.
         windowsHide: true,
-        stdio: ["ignore", "pipe", "ignore"],
+        stdio: [limits.input === undefined ? "ignore" : "pipe", "pipe", "ignore"],
       });
     } catch {
       done({ kind: "failed" });
       return;
+    }
+    if (limits.input !== undefined) {
+      child.stdin?.on("error", () => {});
+      child.stdin?.end(limits.input);
     }
     const chunks: Buffer[] = [];
     let bytes = 0;

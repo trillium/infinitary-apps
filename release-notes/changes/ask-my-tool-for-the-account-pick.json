@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "ask-my-tool-for-the-account-pick",
+      "kind": "feature",
+      "title": "Let your own tool recommend an account",
+      "body": "Subscriptions now has a Recommendation tool setting: none, an address or a command. Before Infinitary picks an account it asks your tool, sending only the provider, the allowed accounts' names and keys and whose work it is, never a sign-in. Your tool answers a list within 2 seconds and its first allowed account wins over the usual ranking; a silent, slow or failing tool leaves the usual ranking, and Why this account says so. Add the new Use when condition Only when my tool recommends it to let an account serve only while your tool names it.",
+      "area": "subscriptions",
+      "noPicture": "The setting is one row of fields in Settings and the condition adds one line to an account's Use when editor, so there is no single view that tells the change.",
+      "docsSite": [
+        "subscriptions-and-quota"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}

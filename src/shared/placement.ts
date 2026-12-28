@@ -362,6 +362,43 @@ export function placementUseOnWait(project: string): PlacementWait {
   return waitSaid("model", saidPart("placeUseOnWait", { project }));
 }
 /**
+ * A task every account it could use leaves to its Use when rules
+ * (docs/use-when.md): it waits, naming the moment the rules next allow it
+ * when a clock alone decides that, saved as a fact beside its English.
+ */
+export function placementUseWhenWait(
+  until: number | undefined,
+  now: number,
+  cause?: "models" | "both",
+): PlacementWait {
+  // The rules that hold the task are its accounts', its models', or both, and the wait says which.
+  // i18n-exempt: the suffix of a catalog key, not words.
+  const part = cause === "models" ? "Models" : cause === "both" ? "Any" : "";
+  // A saved fact fills a blank with a time of day or a count, never a date worded here, so a
+  // later day is said as a day count from today, and only past a week as "a later day".
+  const days =
+    until === undefined
+      ? 0
+      : Math.round(
+          (new Date(until).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / 86_400_000,
+        );
+  const fact =
+    until === undefined
+      ? saidPart(`placeUseWhenWait${part}Open`)
+      : days <= 0
+        ? saidPart(`placeUseWhenWait${part}`, { time: { time: until } })
+        : days <= 7
+          ? saidPart(`placeUseWhenWait${part}Days`, { time: { time: until }, count: days })
+          : saidPart(`placeUseWhenWait${part}Later`);
+  return { kind: "model", words: englishOf(fact), said: fact };
+}
+/**
+ * A task some of whose accounts their Use when rules skip while every other
+ * has its allowance spent (docs/use-when.md, "When nothing is allowed"): it
+ * names no moment, since either a rule or a reset can end it.
+ */
+export const USE_WHEN_SPENT_WAIT = waitSaid("model", saidPart("placeUseWhenWaitSpent"));
+/**
  * A task that only a sign-in a cut-off withholds on this computer would
  * serve (docs/helper.md, "Runs on"): it waits, as a task for another
  * computer waits for that computer's own sign-in, and starts by itself once

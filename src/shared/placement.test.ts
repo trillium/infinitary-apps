@@ -65,6 +65,37 @@ describe("a basis-influenced placement explanation", () => {
   });
 });
 
+describe("placementUseWhenWait", () => {
+  const now = Date.UTC(2026, 7, 19, 12, 0);
+  it("fills a time of day for a moment within a day, saved beside its English", () => {
+    const wait = placementUseWhenWait(now + 3 * 3_600_000, now);
+    expect(wait.said).toEqual({
+      m: "placeUseWhenWait",
+      a: { time: { time: now + 3 * 3_600_000 } },
+    });
+    expect(wait.words).toContain("until ");
+  });
+
+  it("says the day count and time of day for a moment a few days away", () => {
+    const until = now + 3 * 86_400_000;
+    const wait = placementUseWhenWait(until, now);
+    expect(wait.said).toEqual({
+      m: "placeUseWhenWaitDays",
+      a: { time: { time: until }, count: 3 },
+    });
+    expect(wait.words).toMatch(/until .*, 3 days from now\./);
+  });
+
+  it("says a later day, with no date worded in this process's language, past a week", () => {
+    const wait = placementUseWhenWait(now + 9 * 86_400_000, now);
+    expect(wait.said).toEqual({ m: "placeUseWhenWaitLater" });
+  });
+
+  it("says it starts once an account is allowed when no clock decides", () => {
+    expect(placementUseWhenWait(undefined, now).said).toEqual({ m: "placeUseWhenWaitOpen" });
+  });
+});
+
 /**
  * INF-14679's review: the direction behind this work runs to a paragraph, and
  * a Devices row, a wait or an Activity line that quoted it whole was crowded.

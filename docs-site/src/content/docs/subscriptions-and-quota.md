@@ -166,8 +166,23 @@ Its settings come first, each with a switch that shows whether it is on; picking
 - **Paused** stops all work on this account while its switch is on.
 - **Use on** sets which projects may use this account: **All projects**, the default, or **Selected projects**, ticked in a list that opens under the row.
   A limited account shows how many, such as **2 projects**.
+- **Use when** sets when this account may serve, on a line under every account row on this computer and on each computer that runs work: **By the rules below**, or **Only when I say**.
+  Under **By the rules below**, **Add a condition** offers **Hours and days**, **Keep a share for you**, **Up to a share each stretch**, **Agents at once**, **Nobody here** and **Whose work**; an account serves only while every condition holds, and each one has a button to remove it.
+  It also offers **Only when my tool recommends it**, which lets an account serve only while your Recommendation tool names it.
+  The row's tag says what holds it now, such as **waits for 11 PM** or **full · 3 of 3**, and the row says how many agents work on it.
+  The **Prefer for crew work** switch holds until you switch it back, **Prefer for crew work for an hour** holds for an hour, and **Switch back to the rules** ends either.
+  **Why this account** in the menu says which rule skipped the account.
   Search by a project's name or key, or use **Select all shown**.
 - **Disconnect** removes the account from Infinitary.
+
+The **Recommendation tool** row, in Settings under the account list, names a program or an address of your own that ranks a provider's accounts before Infinitary picks one: **No tool**, **An address** or **A command**.
+Infinitary sends it the provider, the allowed accounts' names and keys and whose work it is, never a sign-in.
+It answers a list of names or keys, best first, within 2 seconds, and its first allowed account wins over the usual ranking.
+**Prefer for crew work**, **Paused**, **Use on** and each account's other **Use when** conditions still apply first.
+A tool that is silent, slow or failing leaves the usual ranking, and **Why this account** says so.
+Infinitary asks at most once every 30 seconds for each provider.
+A plain http address is used only after **Allow a plain http address**, and a command runs as you from the path you give, with no shell.
+On Windows the command path must be a program (an .exe file), since a .cmd or .bat file cannot start without a shell.
 
 A project's work uses only accounts set to **All projects** or that list it, on the computer where your first mate lives and on your other computers.
 Work tied to no project, such as your first mate's own conversation, uses only accounts set to **All projects**, and your first mate stays on the account you pick for it.
@@ -202,6 +217,19 @@ Crew work and its conversation summaries use the choice; your first mate and Dec
 
 Each Grok reply names the speed it served, and the model's panel says which speed Grok last served in the past day.
 When the chosen speed is unavailable, the task uses **Standard** on the same model and account and says why in its Activity.
+
+## Use when on a model
+
+Each model in **Models** has a **Use when** line in its panel, which opens from its pill.
+It sets when routing may place work on that model: **Hours and days**, **Agents at once** and **Nobody here**.
+**Agents at once** counts every crewmate and review working on that model, across all its accounts and on every computer.
+Routing passes over a model whose rule does not hold, as it passes over a model it cannot use, and the next model at that level, or the next level, takes the work.
+The model's tag says what holds it, such as **waits for 11 PM** or **full · 3 of 3**, and **Why this model** names the rule.
+The **Why this model** on a task's own record also lists each model a rule passed over.
+A task already running on a model moves to another at its next turn once that model's **Hours and days** or **Nobody here** stop holding; a full **Agents at once** never moves a running task.
+A model you name for a task, or set to **Try first**, still runs whatever its rule says.
+When no model is left, the task waits and says until when.
+A share of an allowance to keep stays on the account, under **Use when** on its row.
 
 ## Persistent reasoning
 

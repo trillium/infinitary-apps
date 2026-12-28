@@ -432,13 +432,17 @@ Only the home picks, on this Mac and for every computer, so a computer that runs
 
 - An account serves when it is on, signed in, needs no new sign-in and nothing withholds it: on a computer that runs work, a missing or outdated client its row names, or a standing refusal or lost sign-in, withholds it as the vault withholds its own.
 - The Prefer for crew work pin wins while it serves and its allowance is not spent.
+- With the person's Recommendation tool set, its first allowed account wins next, among the accounts every rule leaves in (`docs/use-when.md`, "Asking my tool"); a silent, slow or failing tool leaves the next line to rank.
 - Otherwise the allowance band, then spend priority, then headroom rank the rest, an account whose allowance is spent passed over; accounts whose allowance is unknown or tied take turns, the least recently picked first.
   The home keeps when it last picked each account, its own by its id and a computer that runs work's by its key (`SelectionMarks`, `<accountId>@<deviceId>`); an account's first read after a restart takes its newest pick from the home's decision record (`DecisionStore.lastAccountPick`), so equal accounts keep taking turns across a restart on every computer.
 - The work already running on each account counts against its reading on every computer (`PlacedWorkScores`): a task on a computer that runs work charges that computer's reading of its account, never the home's.
 - A reading older than 30 minutes (`READING_STALE_AFTER_MS`, the age a pushed reading turns stale) reads as unknown on every computer, never as room or as spent (`readingNow`).
 - A model a withheld account would serve gives the same downgrade words on every computer, naming the computer when it is not this Mac (`withheldModelsOf`, `Router.withheldCause`).
 - Disconnecting a Claude account moves its started tasks before removal using `AccountSelector.runOutTarget` on that computer, without treating the account as spent.
-  Each target must serve the model, allow the project and have room; a turn interrupted by the disconnect retries on the new account rather than recording a lost sign-in (`docs/claude-client.md`, "Moving work between Claude accounts").
+  Each target must serve the model,
+  allow the project and have room;
+  a turn interrupted by the disconnect retries on the new account rather than recording a lost sign-in (`docs/claude-client.md`,
+  "Moving work between Claude accounts").
 - An account its computer no longer lists allows nothing, this Mac's own included (`accountLimits`), and a custom connection its computer no longer lists refuses its task's reopen with the same disconnect words on every computer.
 - When routing finds nothing and only a lost sign-in or a refusal keeps an account from serving, the task waits for that sign-in and starts by itself once it serves again, on every computer (`heldBySignIn`; this Mac's words: "Waiting for the Claude sign-in on this computer, which no longer serves."); a spent allowance is never such a wait: the task is routed, reads the allowance as spent and stops on the run-out card, naming its reset.
 - A standing spent-allowance cut-off counts as no room, even while the account's reading still shows some (`AccountPool.heldSpent`).
@@ -452,6 +456,7 @@ Only the home picks, on this Mac and for every computer, so a computer that runs
 - Allowance is read through `effectiveFromProvider` against the home's clock, on every computer.
 - A task uses only the accounts whose Use on allows its project, on every computer (`AccountSelector.allows`, `usedOn`; `docs/subscriptions-tab.md`, "Use on"): this Mac's from its vault, a computer that runs work's from its rows (`AccountPool.limitedToSync`).
   Work tied to no project, and the first mate's own moves, use only accounts on All projects.
+- Right after Use on, a task uses only the accounts whose Use when rule allows it now (`AccountSelector.ruleVerdict`; `docs/use-when.md`).
 - Each pick records every account it weighed, why each was passed over and why the winner won (`account-candidates`), with the computer named for a computer that runs work's pick and each account by its key there.
 - A resume's check and a pick ask the accounts one lookup at a time, and a computer that runs work's pool reads its last report anew for each, narrowing it against the kept models in settings: each run of a resume's or a pick's lookups shares one read projection of the task record and the facts it composes (`AccountSelectorOptions.readFacts`, `TaskService.readProjection`), so it narrows that report once, however many accounts the computer holds.
 - What stops a task's turns reads the computer it runs on, too: a cut-off or a hold on its model there holds its lane (`AccountServeability`, over that computer's rows), and a task waiting for an allowance's reset goes on once that computer's own sign-ins have room (`quotaGateWhere`).

@@ -1,4 +1,11 @@
 import type { AccountView } from "./accounts";
+import type {
+  AccountUseWhen,
+  AccountUseWhenMap,
+  PreferEnds,
+  PreferFor,
+  UseWhenStates,
+} from "./accountUseWhen";
 import type { AdminOffer, AdminResult, AdminSource } from "./adminStep";
 import type { AllowanceReaderCheck } from "./allowanceReader";
 import type { ApprovalMode, CrewActionsView } from "./approvalMode";
@@ -150,6 +157,7 @@ import type { ManagedPolicy } from "./managedPolicy";
 import type { ModelCheck } from "./modelCheck";
 import type { ModelSlotsView, ReasoningChoice, Slot } from "./modelSlots";
 import type { SwitchOptions } from "./modelSwitch";
+import type { ModelUseWhen } from "./modelUseWhen";
 import type { NearbyMacsView } from "./nearbyMacs";
 import type { ObserveSessionDetail, ObserveSessionSummary } from "./observe";
 import type { OwnList, OwnListRemoval } from "./ownList";
@@ -186,6 +194,7 @@ import type {
   RoutingSettings,
 } from "./quota";
 import type { ReadArgs, ReadGrant, ReadName, ReadResult } from "./reads";
+import type { RecommendationOutcomes, RecommendationToolSetting } from "./recommendationTool";
 import type { ReleaseNotesView, ShownReleaseNote, StarView } from "./releaseTracking";
 import type {
   PackageUpdateAddressQuestion,
@@ -481,7 +490,7 @@ export type FirstmateApi = {
       taskId: string,
       to: "now" | null,
     ) => Promise<{ ok: true; text: string } | { ok: false; text: string }>;
-  };
+  } & ForkWindowApi["task"];
   automation: {
     list: () => Promise<AutomationList>;
     /** The next dates a schedule would run; nothing is sent or changed. */
@@ -583,11 +592,7 @@ export type FirstmateApi = {
     onNext: (
       listener: (next: readonly import("./keyboard").NextKey[] | null) => void,
     ) => () => void;
-  };
-  /**
-   * The card overlay (docs/card-overlay.md): its switch and key, this
-   * computer's own, and the calls only the overlay's own page makes.
-   */
+  } & ForkWindowApi["keyboard"];
   cardOverlay: {
     settings: () => Promise<import("./cardOverlay").CardOverlay>;
     onSettings: (listener: (value: import("./cardOverlay").CardOverlay) => void) => () => void;
@@ -1006,7 +1011,7 @@ export type FirstmateApi = {
     onThread: (listener: (thread: CardThread) => void) => () => void;
     /** A card's draft another window changed (`inf:cards:draft`). */
     onDraft?: (listener: (draft: CardDraft) => void) => () => void;
-  };
+  } & ForkWindowApi["cards"];
   events: {
     on: (listener: (event: FmEvent) => void) => () => void;
   };
@@ -1162,7 +1167,6 @@ export type FirstmateApi = {
     /** The app's own cost limit for each task (docs/usage.md, "The cost limit"). */
     getCostLimit: () => Promise<AppCostLimitView>;
     setCostLimit: (limit: CostLimit) => Promise<AppCostLimitView>;
-    /** The reporting connection the person adds (docs/usage-report.md). */
     getUsageConnection: () => Promise<UsageConnectionView>;
     saveUsageConnection: (input: UsageConnectionSave) => Promise<UsageConnectionSaved>;
     removeUsageConnection: () => Promise<UsageConnectionView>;
@@ -1220,7 +1224,7 @@ export type FirstmateApi = {
     sharingPreview: () => Promise<SharingPreview>;
     answerSharingAsk: (answer: SharingAskAnswer) => Promise<SharingView>;
     onSharing: (listener: (view: SharingView) => void) => () => void;
-  };
+  } & ForkWindowApi["settings"];
   models: {
     /** Re-read model/use/readiness state after any confirmed model mutation. */
     onChanged: (listener: () => void) => () => void;
@@ -1257,7 +1261,7 @@ export type FirstmateApi = {
     setLiveVoice: (sent: LiveVoiceSet) => Promise<LiveVoiceView>;
     setLiveVoiceKey: (key: string) => Promise<LiveVoiceView>;
     removeLiveVoiceKey: () => Promise<LiveVoiceView>;
-  };
+  } & ForkWindowApi["models"];
   update: {
     status: () => Promise<UpdateStatus>;
     /** Check for updates: the release source now, past the saved answer. */
@@ -1298,7 +1302,7 @@ export type FirstmateApi = {
     /** Brings a shown note forward: the one for `version`, or else the newest that listed changes. */
     show: (version: string | null) => Promise<ShownReleaseNote & { open: boolean }>;
     onChange: (listener: (view: ReleaseNotesView) => void) => () => void;
-  };
+  } & ForkWindowApi["releaseNotes"];
   /** The public list of shared panels and runbooks, as the first mate's computer keeps it; `fresh` asks for it again first. */
   listings: {
     get: (fresh?: boolean) => Promise<ListingsView>;
@@ -1500,7 +1504,13 @@ export type FirstmateApi = {
     /** With `deviceId`, rename, pause and prefer act on that computer that runs work's own account. */
     rename: (accountId: string, label: string, deviceId?: string) => Promise<{ ok: true }>;
     setEnabled: (accountId: string, enabled: boolean, deviceId?: string) => Promise<{ ok: true }>;
-    pin: (providerId: string, accountId: string | null, deviceId?: string) => Promise<{ ok: true }>;
+    /** `preferFor` "hour" ends the preference in an hour; "switched", or absent, holds it until switched back. */
+    pin: (
+      providerId: string,
+      accountId: string | null,
+      deviceId?: string,
+      preferFor?: PreferFor,
+    ) => Promise<{ ok: true }>;
     /** Keep going on credits once the allowance is spent (docs/quota.md), on or off. */
     /** With `deviceId`, the account is that computer that runs work's own. */
     keepGoing: (accountId: string, on: boolean, deviceId?: string) => Promise<{ ok: true }>;
@@ -1545,7 +1555,7 @@ export type FirstmateApi = {
       on: boolean,
       options?: UseSavedResetOptions,
     ) => Promise<{ ok: true }>;
-  };
+  } & ForkWindowApi["accounts"];
   /**
    * The app's own sign-ins where projects live (git integration PR 1.2):
    * optional - a project kept on this Mac never needs one. `signIn` starts
@@ -1671,7 +1681,7 @@ export type FirstmateApi = {
       target?: IntegrationSignInTarget,
     ) => Promise<IntegrationsView>;
     onChange: (listener: (view: IntegrationsView) => void) => () => void;
-  };
+  } & ForkWindowApi["integrations"];
   observe: {
     enabled: () => Promise<{ enabled: boolean }>;
     sessions: () => Promise<ObserveSessionSummary[]>;
@@ -1763,4 +1773,4 @@ export type FirstmateApi = {
       onChange: (listener: (change: PersonalStoreChange) => void) => () => void;
     };
   };
-};
+} & ForkWindowApi;

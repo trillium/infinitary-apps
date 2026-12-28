@@ -27,6 +27,7 @@ export async function startHomeSeat({
   quota,
   baseRuntime,
   ledger,
+  rulesAllow,
   broadcastEvent,
   firstmate,
 }: {
@@ -38,6 +39,7 @@ export async function startHomeSeat({
   baseRuntime: FlagshipOptions["baseRuntime"];
   /** Every seat-binding decision is an account row on the one ledger. */
   ledger: NonNullable<FlagshipOptions["decisions"]>;
+  rulesAllow?: FlagshipOptions["rulesAllow"];
   broadcastEvent: LocalOrchestratorServiceOptions["broadcastEvent"];
   /** The first mate, once it is built on this seat. */
   firstmate: () => Pick<FirstmateAgent, "setLocalOrchestrator"> | undefined;
@@ -46,7 +48,14 @@ export async function startHomeSeat({
   localOrchestrator: LocalOrchestratorService;
   localSeat: LocalOrchestratorSeat | undefined;
 }> {
-  const flagship = new Flagship({ vault, settings, quota, baseRuntime, decisions: ledger });
+  const flagship = new Flagship({
+    vault,
+    settings,
+    quota,
+    baseRuntime,
+    decisions: ledger,
+    ...(rulesAllow ? { rulesAllow } : {}),
+  });
   const localOrchestrator = new LocalOrchestratorService({
     isPackaged: host.app.packaged,
     env: process.env,

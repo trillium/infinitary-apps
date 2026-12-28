@@ -1,3 +1,4 @@
+import type { UseWhenCondition } from "./accountUseWhen";
 import { currentCheckState, currentCheckSummary } from "./checkSnapshot";
 import { type ChecksSpan, checksSpanOf, runChecksSpanOf } from "./checksSpan";
 import type { FactDotState } from "./factDot";
@@ -147,6 +148,8 @@ export type TaskModelWhy = {
   label: string | null;
   /** No comparison was saved and the captain's own choice did not decide (before INF-1714). */
   unrecorded: boolean;
+  /** Models a model's own Use when rule passed over for this choice, named, with the condition and when it allows again. */
+  skipped: { name: string; by: UseWhenCondition; until?: number }[];
   /**
    * The kind of work in words: null when the record cannot say, `used`
    * false when a named model skipped it.
@@ -243,6 +246,11 @@ function modelWhyOf(
   const choice = task.modelChoice;
   // A model the captain named or pinned is said by the line alone.
   const compared = choice && choice.decidedBy !== "named" && choice.decidedBy !== "pinned";
+  const skipped = (compared ? (choice.ruledOut ?? []) : []).map((held) => ({
+    name: modelName(held.model),
+    by: held.by,
+    ...(held.until !== undefined ? { until: held.until } : {}),
+  }));
   if (!line && !compared) return null;
   const own = reason?.named || reason?.pinned;
   // A named model skips the kind and the level; a pin outranks them, so
@@ -260,6 +268,7 @@ function modelWhyOf(
   return {
     line,
     unrecorded: !choice && !own,
+    skipped,
     choice: choiceLine,
     label: label || null,
     kind: named ? { used: false } : kind ? { used: true, ...kind } : null,

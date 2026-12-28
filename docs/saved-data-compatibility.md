@@ -548,6 +548,21 @@ A working branch a repository's own settings file sets lays over the column and 
 Dropping the column reverses it.
 An older build refuses the profile on its migration history ("Before services start").
 
+## A paced rule
+
+`schedules.paced` marks an every-N-minutes rule the captain lets pace itself (`docs/automation.md`, "A paced rule"): 1 on such a rule, null on every existing rule, which keeps its interval as saved.
+`ScheduleStore` is the only writer, through `setPaced` alone; no published view reads the column.
+Dropping the column reverses it, and the rule keeps the interval it last reached.
+An older build refuses the profile on its migration history ("Before services start").
+
+## Use when
+
+Use when (`docs/use-when.md`) adds four settings rows and no table or column: `account-use-when` (each account's rule by account key), `account-prefer-ends` (when a Prefer for crew work ends, by account key), `account-use-when-stretch` (the percent left a share condition counts from, by account key) and `model-use-when` (each model's rule by `provider/id`).
+The Recommendation tool adds one more settings row, `recommendation-tool` (none, an address or a command path); a build that does not know it ignores the row, and a saved Use when rule with the condition `{ "k": "tool" }` fails to parse there, so that one account's rule reads as By the rules with no condition (`SettingsStore.accountUseWhen` leaves out an entry that does not parse).
+`SettingsStore` is the only writer.
+An account with no row is By the rules with no condition, and a Prefer with no end holds until switched back, as every account and preference saved before.
+A rule an older build cannot read is left out, never the others; an older build ignores all four rows and serves every account as before.
+
 ## A task's conversations
 
 `task_execution.conversations_json` keeps a task's conversations once its approved builder rested: the builder's and the newest repair's resume token, level and version, which one worked last and what the next open is for (`ConversationLane`, `docs/forge.md` "A repair of an approved change").

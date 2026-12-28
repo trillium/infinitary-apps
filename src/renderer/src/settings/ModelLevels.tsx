@@ -2,6 +2,7 @@ import type { CrewSpeed } from "@shared/crewSpeed";
 import * as m from "@shared/i18n/messages.generated";
 import type { ReasoningPick, Slot, SlotModelView } from "@shared/modelSlots";
 import { offeringKey, SLOTS } from "@shared/modelSlots";
+import type { ModelUseWhen } from "@shared/modelUseWhen";
 import { reasoningWord } from "@shared/reasoning";
 import { levelDefaultReasoning } from "@shared/routingPolicy";
 import type React from "react";
@@ -23,6 +24,7 @@ import {
   removeAllLine,
   usedLine,
 } from "./levelDrops";
+import { ModelUseWhenLine } from "./ModelUseWhen";
 import { MODELS_WORDS, removeFromLevelOnly } from "./modelsWords";
 import { ReasoningControl } from "./ReasoningControl";
 import { SpeedControl } from "./SpeedControl";
@@ -195,6 +197,7 @@ export function ModelLevels({
   onSetSlotMembership,
   onSetReasoning,
   onSetSpeed,
+  onSetUseWhen,
 }: {
   models: SlotModelView[];
   byName: SlotModelView[];

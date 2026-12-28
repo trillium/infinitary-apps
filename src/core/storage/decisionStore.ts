@@ -1,3 +1,4 @@
+import type { UseWhenCondition } from "@shared/accountUseWhen";
 import type { QuotaBudget } from "@shared/budget";
 import { RISK_DIMENSIONS, riskDeclarationSchema } from "@shared/cards";
 import {
@@ -269,6 +270,12 @@ export type SelectionFacts = {
    * passing over `passedOver`, as `provider/id`.
    */
   reviewer?: { outcome: ReviewerOutcomeKind; passedOver: string };
+  /**
+   * Models a model's own Use when rule passed over for this choice
+   * (docs/use-when.md, "On a model"): `provider/id`, the condition that held
+   * it and, when a clock alone decides it, the moment it next allows.
+   */
+  ruledOut?: { model: string; by: UseWhenCondition; until?: number }[];
 };
 
 /**

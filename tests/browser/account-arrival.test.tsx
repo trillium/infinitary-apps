@@ -84,6 +84,8 @@ function recorded() {
     rename: done,
     setEnabled: done,
     pin: done,
+    prefer: done,
+    setUseWhen: done,
     keepGoing: done,
     remove: done,
     savedReset: () => {},

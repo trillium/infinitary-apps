@@ -174,6 +174,10 @@ export type AccountSelectorsOptions = {
   /** The project a task is in (`AccountSelectorOptions.projectOf`), the same on every computer. */
   projectOf: (taskId: string) => string | null;
   decisions: AccountSelectorOptions["decisions"];
+  /** Use when, kept at the home by account key: every computer's accounts read the same record. */
+  useWhen?: AccountSelectorOptions["useWhen"];
+  /** The one Recommendation tool every computer's pick asks, kept at the home. */
+  recommendation?: AccountSelectorOptions["recommendation"];
   marks: SelectionMarks;
   /** The work running on each account, from the home's record, for every computer's picks. */
   placedWork?: AccountSelectorOptions["placedWork"];
@@ -243,6 +247,8 @@ export class AccountSelectors {
     return new AccountSelector({
       pool,
       quota,
+      ...(this.options.useWhen ? { useWhen: this.options.useWhen } : {}),
+      ...(this.options.recommendation ? { recommendation: this.options.recommendation } : {}),
       ...(accountModels ? { accountModels } : {}),
       ...(placedWork ? { placedWork } : {}),
       // The work running there charges this computer's own reading, which the
@@ -286,6 +292,8 @@ export function selectorsAttachment(
   | "serves"
   | "offersModel"
   | "activeAccount"
+  | "rulesAllowTask"
+  | "ruleHold"
   | "signInHold"
   | "runOutTarget"
   | "onlyHeld"
@@ -301,11 +309,19 @@ export function selectorsAttachment(
     labelOf: (accountId, deviceId) => selectors.at(deviceId ?? null).labelOf(accountId),
     providerOf: (accountId, deviceId) => selectors.at(deviceId ?? null).providerOf(accountId),
     servingState: (deviceId) => selectors.at(deviceId ?? null).servingState(),
-    serves: (accountId, model, taskId) => home.servesNow(accountId, model, home.projectOf(taskId)),
+    serves: (accountId, model, taskId) =>
+      home.servesNow(accountId, model, home.projectOf(taskId), taskId),
     offersModel: (accountId, model, deviceId) =>
       selectors.at(deviceId ?? null).offersModel(accountId, model),
     activeAccount: (providerId, deviceId) =>
       selectors.at(deviceId ?? null).activeAccount(providerId),
+    rulesAllowTask: (accountKey, taskId) => {
+      const there = parseAccountKey(accountKey);
+      return selectors
+        .at(there?.deviceId ?? null)
+        .ruleAllows(there?.accountId ?? accountKey, taskId);
+    },
+    ruleHold: (taskId, deviceId, model) => selectors.at(deviceId ?? null).ruleHold(taskId, model),
     signInHold: (deviceId) => selectors.signInHold(deviceId ?? null),
     onlyHeld: (taskId, provider, model, deviceId) =>
       selectors.at(deviceId ?? null).onlyHeld(provider, model, taskId),

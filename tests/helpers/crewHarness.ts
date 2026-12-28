@@ -678,6 +678,8 @@ export function setup(crewmate: FakeCrewmate, extras: SetupExtras = {}) {
           // A stand-in router has no levels: every model it routed stays held,
           // and no model is placed at one.
           holdsAtALevel: () => true,
+          // It holds no Use when rules, so no live conversation is stopped by one.
+          modelRuleStops: () => false,
           slotsOf: () => [],
           persistentChoice: () => false,
           // It keeps no routing record, so an account-less start records nothing.

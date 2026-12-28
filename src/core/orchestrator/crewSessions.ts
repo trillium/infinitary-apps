@@ -73,7 +73,14 @@ import { foldStandingWords, restartStanding, rowsWithStanding } from "./restartS
 import { restBuilder } from "./restingBuilder";
 import { ModelWaitError, NotAcceptedError, notAccepted, OpenedNothingError } from "./taskMoves";
 import { conversationRestartWake } from "./turnWakes";
-import { accountLeftOut, boundLeftOutWait, openUnderApproval, sayLeftOutOnce } from "./useOnHold";
+import {
+  accountLeftOut,
+  boundLeftOut,
+  boundLeftOutWait,
+  openUnderApproval,
+  reopenHold,
+  sayLeftOutOnce,
+} from "./useOnHold";
 
 /** A story's card sections (`story-sections.md`). */
 const STORY_SECTIONS = contractChange("story-sections");
@@ -784,20 +791,35 @@ export class CrewSessions {
    * conversation door as `actor` (docs/helper/stay-holder.md): while
    * a move holds the stay it waits behind it or is refused (`StayRefused`),
    * as the actor's row says.
+   * An open that computer asked
+   * for (`adopting`) waits for no account, so one that joined an open which
+   * ended in that wait opens the conversation itself.
    */
   resumeTask(
     taskId: string,
     actor: StayActor,
     move?: MoveTarget,
     restart?: CrewmateRestart,
+    adopting = false,
   ): Promise<TaskRuntime> {
     const replaces = move !== undefined || restart !== undefined;
     const opening = this.resuming.get(taskId);
-    if (opening && !replaces) return opening;
+    if (opening && !replaces)
+      return adopting
+        ? opening.catch((caught: unknown) => {
+            if (!(caught instanceof ModelWaitError)) throw caught;
+            return this.resumeTask(taskId, actor, undefined, undefined, true);
+          })
+        : opening;
     const live = this.core.tasks.get(taskId);
     if (!opening && !replaces && live?.session && !live.turn.closing) return Promise.resolve(live);
     const ran = replaces || live ? undefined : this.core.moves.switchBeforeOpen(taskId);
-    if (ran) return ran.then(() => this.core.tasks.get(taskId) ?? this.resumeTask(taskId, actor));
+    if (ran)
+      return ran.then(
+        () =>
+          this.core.tasks.get(taskId) ??
+          this.resumeTask(taskId, actor, undefined, undefined, adopting),
+      );
     const stays = this.core.options.tasks.stays;
     const open = async (): Promise<TaskRuntime> => {
       for (;;) {
@@ -808,7 +830,7 @@ export class CrewSessions {
         if (door.kind !== "pass") throw new StayRefused(door);
         try {
           return await openOnLane(this.core, taskId, { move, restart }, (m, r) =>
-            this.openResumed(taskId, actor, m, r),
+            this.openResumed(taskId, actor, m, r, false, adopting),
           );
         } catch (caught) {
           // A move took the stay before the crewmate was registered: wait behind it, then open.
@@ -832,6 +854,8 @@ export class CrewSessions {
     restart?: CrewmateRestart,
     /** The computer answered that it holds no conversation to reattach to. */
     known = false,
+    /** That computer asked for the conversation, for what it still has to say (`adoptPlaced`). */
+    adopting = false,
   ): Promise<TaskRuntime> {
     const record = this.core.options.tasks.get(taskId);
     if (!record) throw new Error(`Unknown task "${taskId}".`);
@@ -994,10 +1018,12 @@ export class CrewSessions {
       throw new Error("This task's crewmate was let go while its conversation opened.");
     // Use on: a reopen it left with no allowed account waits as a start would (`bindHere` there).
     const leftOut =
-      attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId);
-    if (!target && leftOut) {
-      const wait = boundLeftOutWait(this.core, record);
-      sayLeftOutOnce(this.core, record);
+      !target && (attachment.leftOut || accountLeftOut(this.core, record.id, attachment.accountId));
+    if (leftOut && !adopting) {
+      const on = resumedOn ? parseOfferingKey(resumedOn) : undefined;
+      const held = reopenHold(this.core, record.id, attachment, on);
+      const wait = boundLeftOutWait(this.core, record, held);
+      sayLeftOutOnce(this.core, record, held);
       throw new ModelWaitError(wait.words, wait.said);
     }
     // On a computer that runs work, its working copy is there; this Mac holds none.
@@ -1114,14 +1140,14 @@ export class CrewSessions {
         this.core.updates.waitForUpdate(record.id, behind);
       // Nothing is held there: a new conversation opens, routed first.
       if (reattaching && caught instanceof NeedsNewConversation)
-        return this.openResumed(taskId, actor, move, restart, true);
+        return this.openResumed(taskId, actor, move, restart, true, adopting);
       // A routed open that surely opened nothing - it failed here, or its
       // computer answered that it left nothing new there - passes that model
       // and account over, and routes among the rest with no delivery spent.
       const nothing = machine === LOCAL_MACHINE_ID || caught instanceof NothingOpenedThere;
       if (rerouted && !superseded() && nothing) {
         rerouted.passOver();
-        return this.openResumed(taskId, actor, move, restart, known);
+        return this.openResumed(taskId, actor, move, restart, known, adopting);
       }
       if (superseded()) throw caught;
       // One on a model it keeps gives its work back unspent all the same.
@@ -1146,6 +1172,9 @@ export class CrewSessions {
       task.session = session;
       this.disposeSession(task);
     };
+    // Open on an account it may not use: one that computer asked for, or kept, since it holds no
+    // Use when rule. Nothing moved, and the task's next turn lets it go (`releaseLeftOut`).
+    const openLeftOut = leftOut || (reattaching && boundLeftOut(this.core, record.id, undefined));
     let verdict: "committed" | "stale" | "again" | "elsewhere";
     try {
       if (
@@ -1174,6 +1203,11 @@ export class CrewSessions {
         // One opened anew on another model than it asked takes no words.
         this.core.moves.refuseOpened(record.id, machine);
         verdict = "elsewhere";
+      } else if (openLeftOut && !adopting && !session.isStreaming()) {
+        // Opened for the task's own words and idle: it takes none, and the task opens anew on the
+        // account picked.
+        this.core.moves.refuseOpened(record.id, machine);
+        verdict = "again";
       } else if (creation && !move && !(await this.core.moves.keepsModel(record.id, machine))) {
         // One opened anew on the model it had takes work only while a level
         // where it opened still holds that model, or the task names it: one
@@ -1189,7 +1223,8 @@ export class CrewSessions {
     }
     if (verdict !== "committed") {
       refuse();
-      if (verdict === "again") return this.openResumed(taskId, actor, move, restart, known);
+      if (verdict === "again")
+        return this.openResumed(taskId, actor, move, restart, known, adopting);
       if (verdict === "elsewhere") {
         throw new NotAcceptedError(
           "This task's conversation opened on another model or conversation than it asked, so it takes no words.",
@@ -1198,10 +1233,12 @@ export class CrewSessions {
       throw new Error("This task's crewmate was let go while its conversation opened.");
     }
     task.session = session;
-    this.leftOutUnsaid.delete(record.id);
-    this.core.moves.forgetUseOnWait(record.id);
-    // A reopened conversation, not a renewed one, has had turns, and still
-    // owes the fold the record says no input told it.
+    if (!openLeftOut) {
+      this.leftOutUnsaid.delete(record.id);
+      this.core.moves.forgetUseOnWait(record.id);
+    }
+    // A reopened conversation, not a renewed one, may have had turns, or none
+    // yet, and still owes any fold the record says no input told it.
     if (
       !fresh &&
       record.sessionFile &&
@@ -1222,7 +1259,7 @@ export class CrewSessions {
     // binds an account there by its own choice, never because the one it
     // ran on failed, so that account is written and not said (INF-14952,
     // part C: a move is the app's own step).
-    if (attachment.changed) {
+    if (attachment.changed && !openLeftOut) {
       this.core.options.tasks.atomic(
         () => {
           attachment.record?.();

@@ -118,6 +118,7 @@ import { startHomeSessionFactories } from "./session/homeSessionFactories";
 import { LOCAL_MACHINE_ID, type SessionFactories } from "./session/session";
 import { startHomeSharing } from "./sharing/homeSharing";
 import { newestProvider, OutputReports } from "./sharing/outputReport";
+import type { SomeoneHere } from "./someoneHere";
 import { startHomeSql } from "./sql/homeSql";
 import { SettledBeforeAct } from "./standby/settled";
 import { readStandIns } from "./standIns";
@@ -483,6 +484,7 @@ async function buildServices(
     saidPolicy: (deviceId) => saidPolicies.of(deviceId),
     pick: () => settings.getCrewApprovalMode(),
   });
+  let someoneHereNow: SomeoneHere | undefined;
   const homeRouting = startHomeRouting({
     onSpentAt: credits.onSpentAt,
     onCreditsAt: credits.onCreditsAt,
@@ -495,6 +497,7 @@ async function buildServices(
     placedWork,
     ledger,
     tasks,
+    accountOf: (deviceId, taskId) => placed.accountOf(deviceId, taskId),
     // A resume or pick on a computer that runs work narrows its last report once per run of reads.
     readFacts: (read) => tasks.readProjection(read),
     ticker,
@@ -537,6 +540,7 @@ async function buildServices(
     // A computer's Codex and Grok lists are judged by this Mac's rail.
     protectedIds: (providerId) => slots.protectedIds(providerId),
     laid: laidBudgets,
+    useWhenRules: () => settings.accountUseWhen(),
     // Late-bound: the board's presentation refresh is set up with the crew below.
     scheduleWorkPresentation: () => scheduleWorkPresentation("devices"),
     step,
@@ -634,6 +638,7 @@ async function buildServices(
     board: () => taskProtocol.builtBoard(),
     homeName,
   });
+  someoneHereNow = someoneHere;
   atHome = () => someoneHere.atHome();
   const sourceLocation = {
     isPackaged: host.app.packaged,
@@ -644,7 +649,6 @@ async function buildServices(
     ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
   };
   const source = () => readSelfSource(sourceLocation);
-  const selfSourceDir = runbookSource;
   const { workflowEvidence, batches, changeDelivery, githubGateway } = startHomeChangeDelivery({
     step,
     holdUpdates: () => holdUpdates(),
@@ -1170,6 +1174,8 @@ async function buildServices(
     quota,
     baseRuntime: auth.modelRuntime,
     ledger,
+    rulesAllow: (accountId) =>
+      homeRouting.accounts.ruleVerdict(accountId, { kind: "firstmate" }).ok,
     broadcastEvent,
     firstmate: () => firstmateForSeat,
   });
@@ -1582,9 +1588,11 @@ async function buildServices(
     cardFiles: homeCardFileReads((cardId) => cardStore.get(cardId), paths, files),
     cardDrafts,
     captainPlaces,
+    screens,
     timeline,
     auth,
     vault,
+    useWhenRead: () => homeRouting.useWhenRead(),
     setKeepGoingOnCredits: credits.setKeepGoingOnCredits,
     setBudget: (accountId, budget) => homeQuota.setBudget(accountId, budget),
     moveBeforeDisconnect: (key) =>

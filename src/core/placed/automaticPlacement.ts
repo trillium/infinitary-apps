@@ -316,10 +316,13 @@ export class AutomaticPlacement {
         return undefined;
       if (!this.stillCurrent(record, repo)) return undefined;
       return this.options.router.inOrder(async () => {
-        const prepared = await this.options.router.prepare({
-          ...needs,
-          ...(facts.pool ? { pool: facts.pool } : {}),
-        });
+        const prepared = await this.options.router.prepare(
+          {
+            ...needs,
+            ...(facts.pool ? { pool: facts.pool } : {}),
+          },
+          record.id,
+        );
         if (
           !this.stillCurrent(record, repo) ||
           this.now() - facts.started > PLACEMENT_FACT_MAX_AGE_MS ||
@@ -475,7 +478,10 @@ export class AutomaticPlacement {
     const result = await this.options.router.inOrder(async () => {
       const routingOptions = await Promise.all(
         facts.map((read) =>
-          this.options.router.prepare({ ...needs, ...(read?.pool ? { pool: read.pool } : {}) }),
+          this.options.router.prepare(
+            { ...needs, ...(read?.pool ? { pool: read.pool } : {}) },
+            record.id,
+          ),
         ),
       );
       if (!this.stillCurrent(record, repo)) return undefined;
@@ -1064,27 +1070,7 @@ export class AutomaticPlacement {
     const reading = id
       ? this.options.work.ask(id, PLACEMENT_FACTS_ORDER, [request]).then((raw) => {
           const answer = placementFactsAnswerSchema.parse(raw);
-          const signIns = narrowServedThere(
-            this.options.laid ? this.options.laid(answer.signIns) : answer.signIns,
-            this.options.protectedIds,
-          );
-          const pool = actualComputerPool(
-            id,
-            signIns,
-            this.options.catalog(),
-            Date.now(),
-            choiceThere(
-              this.options.selectors().over(id, () => signIns),
-              signIns,
-            ),
-          );
-          return {
-            facts: answer,
-            signIns: answer.signIns,
-            pool: pool && { ...pool, deviceId: id },
-            started,
-            generation,
-          };
+          return { facts: answer, signIns: answer.signIns, started, generation };
         })
       : (this.options.localFacts ?? readPlacementFacts)(request, cwd, {
           signal: ending.signal,
@@ -1096,8 +1082,23 @@ export class AutomaticPlacement {
         }));
     // Keep the ask single-flight even when it times out. A reconnect invalidates it.
     let done!: (value: Facts | null) => void;
-    const result = new Promise<Facts | null>((resolve) => {
+    const read = new Promise<Facts | null>((resolve) => {
       done = resolve;
+    });
+    // A throw while narrowing what it serves (a bad setting) reads the
+    // computer as unreadable, as the read's own failure does, never as a
+    // rejection that fails every computer's comparison.
+    const result = read.then((value) => {
+      if (!value || !id || !value.signIns) return value;
+      try {
+        const served = narrowServedThere(
+          this.options.laid ? this.options.laid(value.signIns) : value.signIns,
+          this.options.protectedIds,
+        );
+        return { ...value, served };
+      } catch {
+        return null;
+      }
     });
     // At the limit this computer's read answers with what it has, a check
     // still waiting reading unknown on its own (`readPlacementFacts`); a

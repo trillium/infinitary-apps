@@ -39,7 +39,10 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - The Subscriptions tab is the Instruments direction (captain's pick from the three-way prototype review, 2026-09-05; spec and evidence in the mini's `fm3000-subscriptions-ux-proto-s1/report.md`, handoff section): ONE flat list of accounts in catalog order then age - status dot, provider, label + plan/identity, every window as a `QuotaMicroMeter` with the row's one verdict, actions behind a `RowMenu` kebab - providers with no account are chips in the "Add account" foot, and Models is a disclosure expanded by default.
   Claude's row follows the current identity from the shared store reader, including when that reading arrives with its allowance, and has no Rename action; other providers retain their account labels and Rename.
-  A row's second line names the identity only when it differs from the row's name (`readRow` in `src/renderer/src/settings/accountRows.ts`), so a Claude row says its email once and stays two lines tall, while a renamed account keeps its email there; the phone's Intelligence page reads the same line.
+  A row's second line names the identity only when it differs from the row's name (`readRow` in `src/renderer/src/settings/accountRows.ts`),
+  so a Claude row says its email once and stays two lines tall,
+  while a renamed account keeps its email there;
+  the phone's Intelligence page reads the same line.
   On the first mate's computer its second line ends "signed in for Infinitary only" for an account with a Claude Code folder of its own, or "the Claude sign-in your terminal uses" for one from before those folders (`claudeLogin`, `docs/claude-client.md`); a signed-out row names no login, and the foot's Claude chip stays a live way to add another account.
   On a computer that runs work whose Claude rows name their login (`claudeLogin`, sent on every Claude subscription row there, signed in or not), an account in a folder of its own ends "signed in for Infinitary only" as here, and the chip there stays a live way to add another account.
   One still on that computer's terminal login, or any on an older computer, ends "Claude sign-in on" that computer, since its terminal shares that one sign-in and switching it switches the row (`docs/quota.md`, "A changed login"); on an older computer the chip there is off with a mono "one sign-in per computer" note, and its reason on rest names the account and says to sign in to another in a terminal there; neither names the client, which the hide-the-machinery check in `tests/e2e/phase5-quota.spec.ts` holds.
@@ -50,21 +53,44 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   A hairline separates one account from the next (`.fm-subs-account`, each account's row with what opens under it).
   While a panel is open under a row (Use on, Reset model slots, the allowance reader, the spending budget, or a sign-in step or refusal; `.fm-subs-panel`), the row and panel read as one block: a `--bg-2` tint and a 2px accent edge on the leading side, mirrored right to left, run from the row through the panel's buttons, and the panel starts where the row's name does, past a one-at-a-time group's stop, with the group's rail running through it.
   A `RowMenu` swallows its own Escape so the shell's Escape-closes-Settings listener does not fire.
-  An account row's menu (`accountMenu`) lists its on/off settings first as switches that keep one name and leave the menu open when picked (Prefer for crew work, Keep going on credits, Use saved resets on their own, Paused; design skill `RowMenu`, "Settings"), then a line and its actions (Use a saved reset, Rename, Check for new models, Model slots, Reset model slots), then a line and Disconnect; a computer that runs work's account keeps the same order without Check for new models (`docs/model-lists.md`, "Checking one account now").
+  An account row's menu (`accountMenu`) lists its on/off settings first as switches that keep one name and leave the menu open when picked (Prefer for crew work, Keep going on credits, Use saved resets on their own, Paused; on a provider that lets several accounts work at once an account that is not preferred shows Prefer for crew work, which holds until switched back, and beside it Prefer for crew work for an hour, with Use when … among the settings after Use on and Why this account among its actions; design skill `RowMenu`, "Settings"), then a line and its actions (Use a saved reset, Rename, Check for new models, Model slots, Reset model slots), then a line and Disconnect; a computer that runs work's account keeps the same order without Check for new models (`docs/model-lists.md`, "Checking one account now").
 
 ## One computer at a time
 
-With a computer that runs work, AI subscriptions is one list box whose top edge is a tab strip, one tab per computer: the first mate's computer first, then each computer that runs work in Devices order, each named by its place label (`ComputerAccountGroups` in `src/renderer/src/settings/DeviceSignIns.tsx`).
+With a computer that runs work,
+AI subscriptions is one list box whose top edge is a tab strip,
+one tab per computer:
+the first mate's computer first,
+then each computer that runs work in Devices order,
+each named by its place label (`ComputerAccountGroups` in `src/renderer/src/settings/DeviceSignIns.tsx`).
 With none there is no strip, and the first mate's computer's list and its Custom API connections draw as they always did.
 The strip is the shared `TabStrip` (design skill `components/core/TabStrip`); the as-of time and Refresh stay above the box and still read every computer.
 A tab's panel is that computer's `AccountGroup` as it draws alone, inside the box: another computer's opens with "Its own sign-ins.
 A task that runs on … uses only these." and its away or waiting note, then its rows, custom connections and Add account foot; the first mate's computer's own Custom API connections sit under its rows.
 Every panel stays mounted and the others are hidden, so a sign-in step, a rename or a refusal open in one survives a switch.
-A tab carries a `--warn` dot while a row there needs a sign-in, or its computer is out of reach, connecting or updating; its accessible name adds why, in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in", `accountsSummary`) or the away note (`computerTabWhy`, which reads each row as its group draws it, `groupRowView`).
+A tab carries a `--warn` dot while a row there needs a sign-in,
+or its computer is out of reach,
+connecting or updating;
+its accessible name adds why,
+in the words the phone's Intelligence row uses ("1 account · 1 needs a sign-in",
+`accountsSummary`) or the away note (`computerTabWhy`,
+which reads each row as its group draws it,
+`groupRowView`).
 Settings opens on the first mate's computer's tab and keeps the pick while it stays open (`subscriptionsComputer` in the shell store).
-A card's landing on a row or Add account foot (`accountArrival`), a saved reset's use, a run-out card's saved resets, an account's allowance reader sheet and a host card naming `computer:<device id>` as its item, as a computer's setup card's Add a subscription does, show that computer's tab first, in the same render, so the group's own landing finds its row drawn.
+A card's landing on a row or Add account foot (`accountArrival`),
+a saved reset's use,
+a run-out card's saved resets,
+an account's allowance reader sheet and a host card naming `computer:<device id>` as its item,
+as a computer's setup card's Add a subscription does,
+show that computer's tab first,
+in the same render,
+so the group's own landing finds its row drawn.
 The phone's Intelligence page picks one computer at a time the same way, read only, with the same order, mark and words (`docs/ios.md`, "Settings pages in the computer's words").
-`tests/browser/subscriptions-computer-tabs.test.tsx` holds the order, the marks, the hidden panels, the keys and a landing; journeys that reach another computer's group pick its tab first (`showComputerAccounts` in `tests/e2e/deviceFixtures.ts`).
+`tests/browser/subscriptions-computer-tabs.test.tsx` holds the order,
+the marks,
+the hidden panels,
+the keys and a landing;
+journeys that reach another computer's group pick its tab first (`showComputerAccounts` in `tests/e2e/deviceFixtures.ts`).
 
 ## Allowance forecasts
 
@@ -91,7 +117,7 @@ An unknown runway has no verdict, while an already empty scope still reports emp
 ## The first mate's account and crew work's preferred account
 
 Two account choices sit on this tab, and each names whose work it steers.
-An account row's menu holds "Prefer for crew work", the provider's account pin (`AccountVault.setPin`) that account selection for crewmates and decisions reads; its row carries a ✱ that says "Crew work prefers this account" on rest and in its accessible name, a Tab stop hooked as `data-crew-preferred` (`docs/keyboard.md`, "Facts shown on rest").
+An account row's menu holds "Prefer for crew work" (until switched back, and on a provider with several accounts at work also for an hour; `docs/use-when.md`, "In Settings"), the provider's account pin (`AccountVault.setPin`) that account selection for crewmates and decisions reads; its row carries a ✱ that says "Crew work prefers this account" on rest and in its accessible name, a Tab stop hooked as `data-crew-preferred` (`docs/keyboard.md`, "Facts shown on rest").
 For a one-active provider (`accountMode: "one_active"` in `src/shared/providers.ts`, enabled for Antigravity), that pin is the provider's one active account, and each computer's group holds its own.
 Its account in use carries no tag and no ✱: once a computer's group lists two or more of the provider's accounts, they read as one group in the flat list (`oneActiveSeats` in `src/renderer/src/settings/oneActiveGroup.ts`; design skill `components/core/OneAtATime.prompt.md`).
 The first row names the provider with "one at a time" under it ("one at a time · none active" while none is), each later row names it in `--fg-3`, and a rail joins one stop per account before its name: lit for the account in use, hollow for the others.
@@ -113,6 +139,12 @@ The setter refuses an ineligible account with the seat's own reason, and an acco
 From the keyboard, Tab from the model's dropdown reaches the account's, which draws the focus ring, and typing an account's first letter picks it (`docs/keyboard.md`, "A new feature").
 It is a setting chosen now and then rather than an action a person repeats, so it adds no command, as First mate model adds none.
 `SubscriptionsTab.test.ts` and `intelligenceBoard.test.tsx` own the choices and the picker's words; `tests/e2e/subscriptions-instruments.spec.ts` owns the journey, driven by keys, and `tests/e2e/phase5-quota.spec.ts` the crew pin's.
+
+## Use when
+
+Every row carries a Use when line under it, with a tag beside the name, an Agents working count, an editor, and in the row menu Prefer for crew work for an hour or until switched back and Why this account; `docs/use-when.md`, "In Settings", owns the behavior.
+
+Below the account groups, a Recommendation tool row sets the program or address that ranks a provider's accounts before a pick, and the Use when condition Only when my tool recommends it reads it (`docs/use-when.md`, "Asking my tool").
 
 ## Use on
 
@@ -208,7 +240,7 @@ Claude signs each account in into a folder of its own there, the first included,
 A browser sign-in whose link sends the browser back to the Mac it opens on (Codex, OpenRouter) asks for the address of the page the browser ends on, which cannot be reached from another Mac; running as another user on this Mac, it says that user finishes the sign-in itself when the browser comes back.
 A computer older than `FORGE_SIGN_INS_SINCE` still ends a Claude sign-in with no login there as "Claude Code signs in on Mac mini itself", and the step says to log in there once.
 A Claude row shows the allowance that computer read with its own login, or, when macOS there would have to ask first, why it is not read there, with no Retry: that computer never asks on a screen nobody may be at (`docs/helper.md`, "Claude's allowance, never asking").
-A row's menu holds Prefer for crew work, Rename (not for Claude) and Pause, each saved on that computer (`docs/helper.md`, "Prefer, rename and pause, saved here"), and Disconnect, which signs that computer out, and the feed says so; Sign in again runs on that computer too.
+A row's menu holds Prefer for crew work (both ends), Use when … , Why this account, Rename (not for Claude) and Pause, each saved on that computer (`docs/helper.md`, "Prefer, rename and pause, saved here"), and Disconnect, which signs that computer out, and the feed says so; Sign in again runs on that computer too.
 A computer whose Infinitary predates those orders shows the three dimmed, with a note to update it there first; its saved Custom API connections gain Pause and Resume beside Disconnect on the same terms.
 Refresh asks each computer to read its allowance now.
 For Claude, Disconnect signs the account's own folder there out, leaves that computer's terminal login, and the feed line says which (`docs/helper.md`, "Its own sign-ins").

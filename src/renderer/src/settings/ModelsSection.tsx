@@ -5,6 +5,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { levelWordInSentence } from "@shared/levelWords";
 import type { ModelSlotsView, ReasoningPick, Slot } from "@shared/modelSlots";
 import { SLOTS } from "@shared/modelSlots";
+import type { ModelUseWhen } from "@shared/modelUseWhen";
 import type { RoutingSettings } from "@shared/quota";
 import { allowanceProviderOf, restoredPins, servedModelKey } from "@shared/quota";
 import { useEffect, useRef, useState } from "react";

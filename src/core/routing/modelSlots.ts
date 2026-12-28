@@ -29,6 +29,8 @@ import { levelDefaultReasoning } from "@shared/routingPolicy";
 import { isOfferedAntigravityModel } from "../antigravity/acpReading";
 import { openingReasoning } from "../session/session";
 import type { SettingsStore } from "../storage/settingsStore";
+import type { ModelRules } from "./modelRules";
+import { RemoteSimpleOnly } from "./remoteSimpleOnly";
 import type { PiModelRef, SlottedRef } from "./routingEngine";
 
 /**
@@ -107,6 +109,8 @@ export type ServedSnapshot = { accountId: string; providerId: string; ids: reado
 
 export type ModelSlotsOptions = {
   settings: SettingsStore;
+  /** Each row's own Use when rule and what it says now (docs/use-when.md, "On a model"). */
+  modelRules?: Pick<ModelRules, "ruleOf" | "state">;
   /**
    * The faster speeds each account's model offers, read once per board view:
    * it answers a lookup the view then asks for every model it lists.
@@ -121,6 +125,7 @@ export type ModelSlotsOptions = {
   /** Whether each of this computer's accounts' list names Persistent for a model, while fresh. */
   persistent?: (accountId: string, ref: PiModelRef) => boolean;
   accounts: () => AccountModels[];
+
   quotaModels: () => ModelsCatalogView | undefined;
   /**
    * What the user named outside the slots - routing pins and the Firstmate
@@ -559,6 +564,13 @@ export class ModelSlots {
     this.write(state);
   }
 
+  /** A row's Use when rule and state; none for a model with no rule. */
+  private ruleOf(model: PiModelRef): Pick<SlotModelView, "useWhen" | "useWhenState"> {
+    const rules = this.options.modelRules;
+    const rule = rules?.ruleOf(model);
+    return rules && rule ? { useWhen: rule, useWhenState: rules.state(model) } : {};
+  }
+
   /**
    * The slot-first Settings board: one row per LISTED offering, provider on
    * the row, and everything else the accounts serve beside it for the "use
@@ -665,6 +677,7 @@ export class ModelSlots {
           ...(reasoning ? { reasoning } : {}),
           ...(isMarked(state, key, now) ? { isNew: true as const } : {}),
           ...(account.place ? { place: account.place } : {}),
+          ...this.ruleOf(model),
         });
       }
     }

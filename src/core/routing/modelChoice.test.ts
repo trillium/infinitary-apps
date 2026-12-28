@@ -9,6 +9,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { modelChoiceOf } from "./modelChoice";
+import { ModelRules } from "./modelRules";
 import { Router } from "./router";
 
 // INF-1714, the captain's ruling: the task record's Why this model shows how
@@ -38,7 +39,7 @@ const RECORDED: CatalogModelView[] = [
 const BUILD = { kind: "implement", basis: "plan", basis_verified: true } as const;
 const WORKSPACE = { repoDir: "", worktreeDir: "", branch: "" };
 
-function world() {
+function world(options: { claudeNightsOnly?: boolean } = {}) {
   const db = freshDatabase();
   let models = RECORDED;
   const tasks = new TaskService({ db, now: () => Date.now() });
@@ -49,7 +50,14 @@ function world() {
     });
   const router = new Router({
     decisions: new DecisionStore(db),
-    settings: new SettingsStore(db),
+    settings,
+    modelRules: new ModelRules({
+      rules: () => settings.modelUseWhen(),
+      tasks: { listActive: () => [] },
+      hereNow: () => false,
+      lastHereAt: () => undefined,
+      now: () => new Date(2026, 9, 27, 10, 0).getTime(),
+    }),
     quota: {
       latestModels: () => ({ generatedAt: "now", models }),
       latest: () => undefined,

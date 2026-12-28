@@ -24,6 +24,7 @@ import {
 } from "../accounts/signInFlight";
 import { codeRanOut, orderedAccounts, type SignInView } from "../accounts/signInFlow";
 import { choicesForUseOn, savingUseOn, useUseOnProjects } from "../accounts/UseOnPanel";
+import { useWhenStore } from "../accounts/UseWhenPanel";
 import { useCommandKeys } from "../app/keyHints";
 import { usePrivateVersion, withStandIns } from "../app/PrivateText";
 import { useShellStore } from "../app/store";
@@ -42,6 +43,7 @@ import { LIVE_VOICE_ITEM } from "./liveVoiceLanding";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
+import { RecommendationToolRow } from "./RecommendationToolRow";
 import { SummaryPointRow } from "./SummaryPointRow";
 import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
@@ -338,6 +340,7 @@ export function SubscriptionsTab() {
     // turn to `key rejected` from a background classification, and the row
     // is the only place that state is shown.
     void decisionSave.refresh();
+    void useWhenStore.getState().refresh();
   }, [accountsSave.refresh, accountSave.refresh, slotSave.refresh, decisionSave.refresh]);
 
   useEffect(() => {
@@ -365,6 +368,7 @@ export function SubscriptionsTab() {
       // The same reading can discover a changed Claude login and row label.
       void accountsSave.refresh();
       void slotSave.refresh();
+      void useWhenStore.getState().refresh();
     });
     const offPrompt = window.infinitary.auth.onPrompt(setPrompt);
     const offNotice = window.infinitary.auth.onNotice((notice) => {
@@ -683,6 +687,11 @@ export function SubscriptionsTab() {
       editAccount(() =>
         window.infinitary.accounts.pin(account.providerId, account.pinned ? null : account.id),
       ),
+    prefer: (account) =>
+      editAccount(() =>
+        window.infinitary.accounts.pin(account.providerId, account.id, undefined, "hour"),
+      ),
+    setUseWhen: (account, rule) => window.infinitary.accounts.setUseWhen(account.id, rule),
     keepGoing: (account) =>
       editAccount(() =>
         window.infinitary.accounts.keepGoing(account.id, !account.keepGoingOnCredits),
@@ -891,6 +900,9 @@ export function SubscriptionsTab() {
                 onSetSpeed={(key, speed) =>
                   slotSave.save(() => window.infinitary.models.setSpeed(key, speed))
                 }
+                onSetUseWhen={(key, rule) =>
+                  slotSave.save(() => window.infinitary.models.setUseWhen(key, rule))
+                }
                 onSetReasoning={(key, slot, level) =>
                   slotSave.save(() =>
                     level === "persistent"
@@ -922,6 +934,9 @@ export function SubscriptionsTab() {
           }
           additionalSettings={
             <>
+              <ClaudeTokenFolderSection />
+              <RecommendationToolRow />
+              <EarlyResetRow />
               <CostLimitRow />
               <UsageConnectionRow />
               <SummaryPointRow />

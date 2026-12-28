@@ -24,6 +24,7 @@ import {
 import { checksWait, taskWaitText } from "@shared/taskWaits";
 import { PULL_REQUEST_WORDS } from "@shared/vocabulary";
 import { type ReactNode, useState } from "react";
+import { modelSkippedWords } from "../../accounts/useWhenWords";
 import { SlotBadge } from "../quota/SlotBadge";
 import { useOverflowTitle } from "./overflowTitle";
 import { useRestLabel } from "./restLabel";
@@ -840,6 +841,19 @@ function ModelWhy({ why, model }: { why: TaskModelWhy; model: string | null }) {
         <p className="why-note" data-task-why-unrecorded="">
           {MODEL_WHY_WORDS.notRecorded}
         </p>
+      )}
+      {why.skipped.length > 0 && (
+        <div data-task-why-skipped="">
+          <p className="why-line">{m.uiTaskFactsModelSkipped()}</p>
+          <ul className="why-list">
+            {why.skipped.map((held) => (
+              <li key={held.name} className="why-candidate">
+                <span className="why-name">{held.name}</span>
+                <span>{modelSkippedWords(held.by, held.until)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </details>
   );

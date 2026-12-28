@@ -1,6 +1,8 @@
+import type { UseWhenStates } from "@shared/accountUseWhen";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { backendForProvider, CLAUDE_PROVIDER_ID } from "@shared/providers";
-import { servedProviderOf } from "@shared/quota";
+import { servedModelKey, servedProviderOf } from "@shared/quota";
+import type { RecommendationOutcomes } from "@shared/recommendationTool";
 import { antigravityReasoningCapabilities } from "../antigravity/antigravityModels";
 import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
@@ -13,13 +15,17 @@ import type { AccountVault } from "../pi/accountVault";
 import { createModelCapabilityLookup } from "../pi/modelCapability";
 import type { PiAuthService } from "../pi/piAuth";
 import { piReasoningCapabilities } from "../pi/reasoning";
+import { accountKeyOn } from "../placed/placedAccounts";
 import type { QuotaService } from "../quota/quotaService";
+import type { SomeoneHere } from "../someoneHere";
 import type { DecisionStore } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
+import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed, heldReadings } from "./computerPool";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
+import { RecommendationTool } from "./recommendationTool";
 import { Router } from "./router";
 import { type ProjectTasks, taskProjects } from "./taskProjects";
 
@@ -52,6 +58,8 @@ export type HomeRouting = {
    * once they exist: what each last said.
    */
   attachComputerSignIns: (signIns: Pick<DeviceSignIns, "view" | "lastSaid">) => void;
+  /** What the window's Use when read answers: each account's state on this Mac and every computer, by account key, and how the tool's last answer for each provider went. */
+  useWhenRead: () => { state: UseWhenStates; toolOutcomes: RecommendationOutcomes };
 };
 
 export function startHomeRouting(options: {
@@ -67,11 +75,15 @@ export function startHomeRouting(options: {
   ledger: DecisionStore;
   /** The task record each task's project is read from, for Use on (`taskProjects`). */
   tasks: ProjectTasks;
+  /** The account key a task on a computer is bound to, as the computer reports it (`CrewMachines.accountOf`). */
+  accountOf: (deviceId: string, taskId: string) => string | undefined;
   /**
    * The read projection every computer's selector runs a resume's or a
    * pick's reads in (`AccountSelectorOptions.readFacts`).
    */
   readFacts?: AccountSelectorOptions["readFacts"];
+  /** Whether someone is at the captain's computers, for Use when's nobody-here condition; filled once it runs. */
+  someoneHere?: () => SomeoneHere | undefined;
   ticker: Ticker;
   /** A committed crew decision dropped a level or waits on these providers' spent allowance. */
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
@@ -109,7 +121,20 @@ export function startHomeRouting(options: {
     view?: () => ReturnType<DeviceSignIns["view"]>;
     lastSaid?: DeviceSignIns["lastSaid"];
   } = {};
+  const someone = options.someoneHere ?? (() => undefined);
+  const modelRules = new ModelRules({
+    rules: () => settings.modelUseWhen(),
+    tasks: options.tasks,
+    hereNow: () => someone()?.any() ?? false,
+    lastHereAt: () => someone()?.lastHereAt(ticker.now()),
+    now: ticker.now,
+    pinned: (model) =>
+      settings
+        .getRoutingSettings()
+        .pins.some((pin) => servedModelKey(pin) === servedModelKey(model)),
+  });
   const slots = new ModelSlots({
+    modelRules,
     settings,
     speeds: () => {
       // Each computer's word is read, and narrowed, once for the whole board.
@@ -219,6 +244,17 @@ export function startHomeRouting(options: {
   const decisionNamedModels = () =>
     availableModels().filter((model) => model.provider !== "anthropic");
   const projectOf = taskProjects(options.tasks);
+  const useWhen = accountUseWhenSource(
+    settings,
+    someone,
+    ticker.now,
+    options.tasks,
+    options.accountOf,
+  );
+  const recommendation = new RecommendationTool({
+    setting: () => settings.recommendationTool(),
+    now: ticker.now,
+  });
   // The home's own account facts, built by the one function every computer
   // builds its own with, read now and never asked for.
   const homeFacts = ownAccountFacts({
@@ -234,6 +270,8 @@ export function startHomeRouting(options: {
     marks: new SelectionMarks(ticker.now, (key) => ledger.lastAccountPick(key)),
     placedWork,
     flagshipAccountId: () => settings.getFirstmateAccount(),
+    useWhen,
+    recommendation,
     now: ticker.now,
     ...(options.readFacts ? { readFacts: options.readFacts } : {}),
   });
@@ -252,11 +290,26 @@ export function startHomeRouting(options: {
       withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
     servesProject: (provider, taskId, modelId, evaluation) =>
       accounts.servesProject(provider, taskId, modelId, evaluation),
+    modelRules,
+    servesRules: (provider, taskId, modelId, evaluation) =>
+      accounts.servesRules(provider, taskId, modelId, evaluation),
+    ruleWaitUntil: (taskId) => accounts.ruleWaitUntil(taskId),
+    askTools: (taskId, deviceId) => selectors.at(deviceId ?? null).askConditioned(taskId),
     crewAccount: (provider, model, evaluation, taskId) =>
       accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
   });
+  const ruleStates = () => {
+    const states: UseWhenStates = {};
+    const lay = (deviceId: string | null) => {
+      for (const [id, state] of Object.entries(selectors.at(deviceId).ruleStates()))
+        states[accountKeyOn(deviceId, id)] = state;
+    };
+    lay(null);
+    for (const device of computerSignIns.view?.() ?? []) lay(device.deviceId);
+    return states;
+  };
   return {
     availableModels,
     capabilityFor,
@@ -268,6 +321,7 @@ export function startHomeRouting(options: {
     accounts,
     selectors,
     router,
+    useWhenRead: () => ({ state: ruleStates(), toolOutcomes: recommendation.outcomes() }),
     attachComputerSignIns: (signIns) => {
       computerSignIns.view = () => signIns.view();
       computerSignIns.lastSaid = (deviceId) => signIns.lastSaid(deviceId);

@@ -283,8 +283,9 @@ function startHome(options: {
     prepare: preparePolicyOnlyRoute,
     inOrder: orderPolicyOnlyRoute,
     decide: () => ({ choice: options.routedTo, bucket: "high" as const, rule: "R8" as const }),
-    servedProvider: () => options.routedTo.provider,
     servedChoice: () => undefined,
+    modelRuleStops: () => false,
+    servedProvider: () => options.routedTo.provider,
     modelLabel: (ref: { provider: string; id: string }) => ref.id,
   } as unknown as Router;
   const supervisor = new CrewSupervisor({

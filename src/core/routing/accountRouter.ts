@@ -1,7 +1,19 @@
 import { usedOn } from "@shared/accountUseOn";
+import {
+  type AccountUseWhen,
+  evaluateUseWhen,
+  longestWindow,
+  preferHolds,
+  type StretchBaseline,
+  stretchStart,
+  type UseWhenState,
+  type UseWhenVerdict,
+  type WorkKind,
+} from "@shared/accountUseWhen";
 import { isOneActiveProvider } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import { compareRunOutRoom } from "@shared/quotaSignals";
+import { RECOMMENDATION_EVERY_MS, type RecommendationAnswer } from "@shared/recommendationTool";
 import {
   allowanceRowProviderOf,
   effectiveFromProvider,
@@ -11,6 +23,7 @@ import {
 import type { DecisionStore } from "../storage/decisionStore";
 import { type AccountCandidate, isExhausted, selectAccount } from "./accountPolicy";
 import type { PlacedWorkData, PlacedWorkScores } from "./placedWork";
+import type { RecommendationTool } from "./recommendationTool";
 
 /**
  * Binds the pure account-selection policy to live inputs (the vault's
@@ -66,8 +79,46 @@ export type AccountPool = {
   heldModels?(accountId: string): readonly string[];
 };
 
+/**
+ * What the pick reads of Use when (`src/shared/accountUseWhen.ts`), kept at
+ * the home by account key (`accountKeyOn`) for every computer's accounts
+ * alike. Absent, no account has a rule and no preference ends.
+ */
+export type UseWhenSource = {
+  rule(accountKey: string): AccountUseWhen | undefined;
+  /** When the account's Prefer for crew work ends, in ms; undefined holds until switched back. */
+  preferEnd(accountKey: string): number | undefined;
+  /** The percent left kept at a stretch's first reading (`stretchStart`). */
+  baseline(accountKey: string): StretchBaseline | undefined;
+  keepBaseline(accountKey: string, baseline: StretchBaseline): void;
+  /**
+   * How many agents work on the account now, on every computer, counted from
+   * the task record: a task holds its slot until it finishes or waits on the
+   * captain. `exceptTaskId` is the task the pick is for, which never counts itself.
+   */
+  agentsOn(accountKey: string, exceptTaskId?: string): number;
+  /** Someone is at the captain's computers now (`SomeoneHere.any`). */
+  hereNow(): boolean;
+  /** When someone was last at them, in ms. */
+  lastHereAt(): number | undefined;
+};
+
+/** Whose work a pick is for: a task or a crew model's pick, and every pool or wait check, is crew work; only the first mate's own pick is not. */
+type Who = { taskId?: string; kind: WorkKind };
+
+/**
+ * What the Use when rules hold a task by (`AccountSelector.ruleHold`): the
+ * moment they next allow it, when a clock alone decides that, or `spent` when
+ * its other accounts have no allowance left, whose reset ends the wait too.
+ */
+export type RuleHold = { until?: number; spent?: true };
+
 export type AccountSelectorOptions = {
   pool: AccountPool;
+  /** Use when, read right after Use on; absent, every account serves whenever it is allowed. */
+  useWhen?: UseWhenSource;
+  /** The person's Recommendation tool (docs/use-when.md, "Asking my tool"); absent, no pick asks one. */
+  recommendation?: RecommendationTool;
   placedWork?: PlacedWorkScores;
   /**
    * The computer that runs work whose accounts this selector picks among,
@@ -121,6 +172,393 @@ export class AccountSelector {
   >();
   constructor(private readonly options: AccountSelectorOptions) {}
 
+  private keyOf(accountId: string): string {
+    const as = this.options.recordAs;
+    return as ? as.key(accountId) : accountId;
+  }
+
+  /** The kind of work a call is for: a task, or a pick with a crew model, is crew work. */
+  private whoFor(taskId: string | undefined, crew?: unknown): Who {
+    return {
+      ...(taskId !== undefined ? { taskId } : {}),
+      kind: taskId !== undefined || crew !== undefined ? "crew" : "firstmate",
+    };
+  }
+
+  /**
+   * The account Prefer for crew work holds now: the provider's pin while it
+   * has not ended. A one-active provider's pin is its active account, not a
+   * preference, so it never ends.
+   */
+  private livePrefer(providerId: string): string | undefined {
+    const pinned = this.options.pool.pinnedAccount(providerId);
+    if (!pinned || isOneActiveProvider(providerId) || !this.options.useWhen) return pinned;
+    const now = this.options.now?.() ?? Date.now();
+    return preferHolds(this.options.useWhen.preferEnd(this.keyOf(pinned)), now)
+      ? pinned
+      : undefined;
+  }
+
+  /**
+   * Where an account's Prefer for crew work stands once its end has passed
+   * (the pin outlives its end until a clock tick clears it): `ended` names the
+   * provider whose pin to clear, `unpinned` is already clear, `unknown` is an
+   * account this selector does not list (its computer has not reported), and
+   * `live` still holds.
+   */
+  preferEndState(
+    accountId: string,
+  ): { state: "ended"; providerId: string } | { state: "unpinned" | "unknown" | "live" } {
+    const account = this.options.pool.list().find((row) => row.id === accountId);
+    if (!account) return { state: "unknown" };
+    if (!this.options.useWhen || isOneActiveProvider(account.providerId)) return { state: "live" };
+    if (this.options.pool.pinnedAccount(account.providerId) !== accountId)
+      return { state: "unpinned" };
+    return this.livePrefer(account.providerId) === undefined
+      ? { state: "ended", providerId: account.providerId }
+      : { state: "live" };
+  }
+
+  /**
+   * Whether the account's Use when rule lets it serve `who` now, and which
+   * condition skipped it if not. The first mate's own account is the
+   * captain's pick and no rule reads it for the first mate's work.
+   */
+  ruleVerdict(
+    accountId: string,
+    who: Who,
+    placed?: PlacedWorkData,
+    /** False while the ask itself gathers the accounts every other condition allows. */
+    readTool = true,
+  ): UseWhenVerdict {
+    const source = this.options.useWhen;
+    if (!source) return { ok: true };
+    if (who.kind === "firstmate" && this.options.flagshipAccountId() === accountId)
+      return { ok: true };
+    const account = this.options.pool.list().find((row) => row.id === accountId);
+    if (!account) return { ok: true };
+    const key = this.keyOf(accountId);
+    const rule = source.rule(key);
+    if (!rule) return { ok: true };
+    const nowMs = this.options.now?.() ?? Date.now();
+    const now = new Date(nowMs);
+    const quotaId = allowanceRowProviderOf(account.providerId);
+    const readings = placed?.readings ?? this.options.quota.latest()?.providers;
+    const row = readings?.find((r) => r.accountId === accountId && r.provider === quotaId);
+    const longest = longestWindow(row?.windows ?? []);
+    const longestLeft = longest?.left;
+    let baseline: StretchBaseline | undefined;
+    if (longestLeft !== undefined && rule.when.some((c) => c.k === "stretch")) {
+      const start = stretchStart(rule, now);
+      baseline = source.baseline(key);
+      // A stretch counts from its first reading; a window that reset in it starts the count again.
+      if (
+        start !== undefined &&
+        (!baseline || baseline.stretch !== start || longestLeft > baseline.left)
+      ) {
+        baseline = { stretch: start, left: longestLeft };
+        source.keepBaseline(key, baseline);
+      }
+    }
+    const agents = this.agentsOn(key, who.taskId);
+    const lastHereAt = source.lastHereAt();
+    const tool =
+      readTool && rule.when.some((c) => c.k === "tool") ? this.toolFact(account) : undefined;
+    return evaluateUseWhen(rule, {
+      ...(tool ? { tool } : {}),
+      now,
+      kind: who.kind,
+      // A one-active provider's pin is its active account, never a preference.
+      preferred:
+        !isOneActiveProvider(account.providerId) &&
+        this.livePrefer(account.providerId) === accountId,
+      ...(longestLeft !== undefined ? { longestLeft } : {}),
+      ...(longest?.resetsAt !== undefined ? { longestResetsAt: longest.resetsAt } : {}),
+      ...(baseline ? { stretchBaseline: baseline } : {}),
+      agents,
+      ...(lastHereAt !== undefined ? { lastHereAt } : {}),
+      hereNow: source.hereNow(),
+    });
+  }
+
+  /**
+   * What the tool said of the account. Only a pick asks the tool, so every
+   * other read (serving, holds, a work computer's pool, a running turn) passes
+   * the condition until the tool has an answer under 30 seconds old, and a
+   * provider with one active account is never asked, so it always passes. A
+   * pick must see a fresh answer. A row shows the last answer however old.
+   */
+  private toolFact(account: { id: string; providerId: string; label: string }) {
+    const tool = this.options.recommendation;
+    if (!tool?.configured()) return "unset" as const;
+    if (isOneActiveProvider(account.providerId)) return undefined;
+    const last = tool.last(account.providerId);
+    const fresh = last && (this.options.now?.() ?? Date.now()) - last.at < RECOMMENDATION_EVERY_MS;
+    const answer = this.showingLast || fresh ? last : undefined;
+    if (!answer) return this.picking ? ("silent" as const) : undefined;
+    if (answer.outcome !== "answered") return "silent" as const;
+    return this.recommendedIndex(answer.order, this.keyOf(account.id), account.label) >= 0
+      ? ("listed" as const)
+      : ("unlisted" as const);
+  }
+
+  private showingLast = false;
+  private picking = false;
+
+  /** The tool's answer a pick may use: the last one while it is under 30 seconds old. */
+  private answerFor(providerId: string): RecommendationAnswer | undefined {
+    const answer = this.options.recommendation?.last(providerId);
+    if (!answer) return undefined;
+    return (this.options.now?.() ?? Date.now()) - answer.at < RECOMMENDATION_EVERY_MS
+      ? answer
+      : undefined;
+  }
+
+  /** Where a key or label stands in the tool's list, -1 when it names neither. */
+  private recommendedIndex(order: readonly string[], key: string, label: string): number {
+    return order.findIndex(
+      (entry) => entry.trim() === key || entry.trim().toLowerCase() === label.toLowerCase(),
+    );
+  }
+
+  /**
+   * The accounts the tool is asked about for a pick: those every other rule
+   * and Use on allows, that are on, signed in, not withheld and not spent.
+   * Nothing is asked when none is allowed, or for a provider with one active
+   * account, which no ranking chooses between.
+   */
+  private async askTool(
+    piProviderId: string,
+    crew: { model?: string; passing?: readonly string[] } | undefined,
+    placed: PlacedWorkData | undefined,
+    taskId: string | undefined,
+  ): Promise<void> {
+    const tool = this.options.recommendation;
+    if (!tool?.configured() || isOneActiveProvider(piProviderId)) return;
+    const allowed = this.readFacts(() => {
+      const project = this.projectOf(taskId);
+      const who = this.whoFor(taskId, crew);
+      return this.candidatesFor(
+        piProviderId,
+        crew?.model,
+        placed,
+        project,
+        "as-read",
+        who,
+        false,
+        taskId === undefined && crew !== undefined,
+      ).filter(
+        (row) =>
+          !row.useWhen &&
+          row.enabled &&
+          row.connected !== false &&
+          !row.withheld &&
+          !isExhausted(row) &&
+          !crew?.passing?.includes(row.accountId),
+      );
+    });
+    if (allowed.length === 0) return;
+    const who = this.whoFor(taskId, crew);
+    await tool.ask(piProviderId, {
+      provider: piProviderId,
+      accounts: allowed.map((row) => ({ label: row.label, key: this.keyOf(row.accountId) })),
+      work: who.kind,
+    });
+  }
+
+  /**
+   * Asks the tool for each provider with an account that holds the condition
+   * Only when my tool recommends it, before routing reads the condition, so a
+   * gate that lets a model through and the pick after it read one answer.
+   */
+  async askConditioned(taskId?: string): Promise<void> {
+    const source = this.options.useWhen;
+    if (!source || !this.options.recommendation?.configured()) return;
+    const providers = new Set(
+      this.options.pool
+        .list()
+        .filter((account) =>
+          source.rule(this.keyOf(account.id))?.when.some((condition) => condition.k === "tool"),
+        )
+        .map((account) => account.providerId),
+    );
+    await Promise.all(
+      [...providers].map((provider) => this.askTool(provider, {}, undefined, taskId)),
+    );
+  }
+
+  /** The tool's order as account ids among `candidates`, and the record's words for what it said. */
+  private recommendation(
+    piProviderId: string,
+    candidates: readonly AccountCandidate[],
+  ): { order?: string[]; notes: string[] } {
+    const tool = this.options.recommendation;
+    if (!tool?.configured() || isOneActiveProvider(piProviderId)) return { notes: [] };
+    const answer = this.answerFor(piProviderId);
+    if (!answer) return { notes: [] };
+    if (answer.outcome !== "answered")
+      return {
+        // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+        notes: [`my tool gave no usable answer (${answer.outcome}); the usual ranking decides`],
+      };
+    const order = answer.order.flatMap((entry) => {
+      const found = candidates.find(
+        (row) => this.recommendedIndex([entry], this.keyOf(row.accountId), row.label) === 0,
+      );
+      return found ? [found.accountId] : [];
+    });
+    const labels = order.map((id) => candidates.find((row) => row.accountId === id)?.label);
+    return {
+      order: [...new Set(order)],
+      // i18n-exempt: a routing record's reason, read by the first mate's model, never shown as is.
+      notes: [
+        `my tool recommended: ${labels.length > 0 ? [...new Set(labels)].join(", ") : "none of these accounts"}`,
+      ],
+    };
+  }
+
+  /**
+   * Every account's Use when state now, for crew work: what its row says
+   * (`UseWhenState`). Keyed by the account's id on this selector's computer.
+   */
+  ruleStates(): Record<string, UseWhenState> {
+    const source = this.options.useWhen;
+    const states: Record<string, UseWhenState> = {};
+    if (!source) return states;
+    return this.readFacts(() => {
+      // Each count reads every active task, and a verdict and its row would count one account twice.
+      this.agentCounts = new Map();
+      // A row says what the tool last said, however long ago; only a pick needs it fresh.
+      this.showingLast = true;
+      try {
+        return this.statesOf(source, states);
+      } finally {
+        this.agentCounts = undefined;
+        this.showingLast = false;
+      }
+    });
+  }
+
+  private agentCounts: Map<string, number> | undefined;
+
+  private agentsOn(key: string, exceptTaskId?: string): number {
+    const source = this.options.useWhen;
+    if (!source) return 0;
+    if (!this.agentCounts || exceptTaskId !== undefined) return source.agentsOn(key, exceptTaskId);
+    let count = this.agentCounts.get(key);
+    if (count === undefined) {
+      count = source.agentsOn(key);
+      this.agentCounts.set(key, count);
+    }
+    return count;
+  }
+
+  private statesOf(
+    source: NonNullable<AccountSelectorOptions["useWhen"]>,
+    states: Record<string, UseWhenState>,
+  ): Record<string, UseWhenState> {
+    for (const account of this.options.pool.list()) {
+      const verdict = this.ruleVerdict(account.id, { kind: "crew" });
+      states[account.id] = {
+        ok: verdict.ok,
+        ...(verdict.ok
+          ? {}
+          : {
+              by: verdict.by,
+              ...(verdict.noReading ? { noReading: true as const } : {}),
+              ...(verdict.used !== undefined ? { used: verdict.used } : {}),
+              ...(verdict.tool ? { tool: verdict.tool } : {}),
+              ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+            }),
+        agents: this.agentsOn(this.keyOf(account.id)),
+        preferred:
+          !isOneActiveProvider(account.providerId) &&
+          this.livePrefer(account.providerId) === account.id,
+      };
+    }
+    return states;
+  }
+
+  /**
+   * When the rules alone would let a task's work start again: the earliest
+   * moment among the accounts that serve it but for their rules, when every
+   * one names a moment, and undefined when any waits on something no clock
+   * decides (an agent cap, someone being here).
+   */
+  ruleWaitUntil(taskId: string | undefined): number | undefined {
+    const who = this.whoFor(taskId, true);
+    const untils: (number | undefined)[] = [];
+    for (const account of this.ruleOpen(taskId)) {
+      const verdict = this.ruleVerdict(account.id, who);
+      if (!verdict.ok) untils.push(verdict.until);
+    }
+    if (untils.length === 0 || untils.some((until) => until === undefined)) return undefined;
+    return Math.min(...(untils as number[]));
+  }
+
+  /**
+   * The accounts that serve the task's provider and model but for their
+   * rules: on, serving, and allowed by Use on. The provider and model are
+   * those the task's newest routing named; a task with none reads every
+   * provider's.
+   */
+  private ruleOpen(taskId: string | undefined): { id: string }[] {
+    const project = this.projectOf(taskId);
+    const latest = taskId ? this.options.decisions.latestRouting(taskId) : undefined;
+    const provider = latest?.provider ?? undefined;
+    const listed = (provider ? this.options.pool.list(provider) : this.options.pool.list()).filter(
+      (account) => this.servingButSpent(account.id) && this.allows(account.id, project),
+    );
+    return provider && latest?.model
+      ? this.offering(listed, provider, latest.model, this.modelLists(undefined))
+      : listed;
+  }
+
+  /**
+   * What the rules hold of the task on `model`, or on its newest routed one
+   * (`holdOver`); a task with neither reads every provider's accounts.
+   */
+  ruleHold(
+    taskId: string | undefined,
+    model?: { provider: string; id?: string | undefined },
+  ): RuleHold | undefined {
+    return this.readFacts(() => {
+      const latest = taskId && !model ? this.options.decisions.latestRouting(taskId) : undefined;
+      const on =
+        model ?? (latest?.provider ? { provider: latest.provider, id: latest.model } : undefined);
+      const providers = on
+        ? [on.provider]
+        : [...new Set(this.options.pool.list().map((account) => account.providerId))];
+      const project = this.projectOf(taskId);
+      const who = this.whoFor(taskId, true);
+      return this.holdOver(
+        providers.flatMap((provider) =>
+          this.candidatesFor(provider, on?.id ?? undefined, undefined, project, undefined, who),
+        ),
+      );
+    });
+  }
+
+  /**
+   * What the rules hold when no account of `rows` may serve: a rule skips
+   * one that is on and serving, and every other has no allowance left.
+   * Undefined when no rule skips one, or another has room.
+   */
+  private holdOver(rows: readonly AccountCandidate[]): RuleHold | undefined {
+    const serving = rows.filter((row) => this.servingButSpent(row.accountId));
+    const skipped = serving.flatMap((row) => row.useWhen ?? []);
+    if (skipped.length === 0) return undefined;
+    if (skipped.length < serving.length)
+      return serving.every((row) => row.useWhen || isExhausted(row)) ? { spent: true } : undefined;
+    const untils = skipped.flatMap((rule) => rule.until ?? []);
+    return untils.length < skipped.length ? {} : { until: Math.min(...untils) };
+  }
+
+  /** Whether the account's rule lets it serve the task's work now (`ruleVerdict`). */
+  ruleAllows(accountId: string, taskId?: string): boolean {
+    return this.ruleVerdict(accountId, this.whoFor(taskId, true)).ok;
+  }
+
   /**
    * What a pick reads of the accounts, as one comparable string
    * (`AccountAttachment.servingState`), on whichever computer the pool is
@@ -146,6 +584,8 @@ export class AccountSelector {
           pool.withheldReason(account.id) ?? null,
           pool.limitedToSync?.(account.id) ?? null,
           pool.heldSpent?.(account.id) ?? null,
+          this.options.useWhen ? this.ruleVerdict(account.id, { kind: "crew" }).ok : null,
+          this.options.useWhen ? this.livePrefer(account.providerId) === account.id : null,
           rows
             .filter((row) => row.accountId === account.id)
             .map((row) => [row.provider, spentScopes(row, now)]),
@@ -185,7 +625,15 @@ export class AccountSelector {
     crew?: { model: string; passing?: readonly string[] },
   ): Promise<{ accountId?: string; record(): void; selected(): void }> {
     const placed = await this.preparePlaced();
-    const decision = this.readFacts(() => this.decide(piProviderId, crew, placed, taskId));
+    await this.askTool(piProviderId, crew, placed, taskId);
+    const decision = this.readFacts(() => {
+      this.picking = true;
+      try {
+        return this.decide(piProviderId, crew, placed, taskId);
+      } finally {
+        this.picking = false;
+      }
+    });
     if (!decision) return { record: () => {}, selected: () => {} };
     const as = this.options.recordAs;
     const key = (accountId: string) => (as ? as.key(accountId) : accountId);
@@ -241,17 +689,23 @@ export class AccountSelector {
     accountId?: string;
     changed: boolean;
     leftOut?: true;
+    held?: RuleHold;
     record?(): void;
     selected?(): void;
   }> {
     const ran = this.readFacts(() => this.resumeKeeps(taskId, accountId, model));
     if (accountId && ran.keeps) return { accountId, changed: false };
-    // With no account left to bind, Use on is the cause only when an account
-    // that is on would serve the model but leaves the project out.
+    // With no account left to bind, a rule's hold waits: a computer that opens
+    // with no account named binds one of its own and reads no rule, so it would
+    // take the skipped account, which the task's next turn lets go, and every
+    // lane pass would open it again. Else Use on is the cause only when an
+    // account that is on would serve the model but leaves the project out.
     const leftOut = (provider: string, model?: string) =>
-      this.readFacts(() => this.servesProject(provider, taskId, model))
-        ? {}
-        : { leftOut: true as const };
+      this.readFacts(() => {
+        const held = this.ruleHold(taskId, { provider, id: model });
+        if (held) return { leftOut: true as const, held };
+        return this.servesProject(provider, taskId, model) ? {} : { leftOut: true as const };
+      });
     const latest = this.options.decisions.latestRouting(taskId);
     if (!latest?.provider)
       return { changed: Boolean(accountId), ...(ran.providerId ? leftOut(ran.providerId) : {}) };
@@ -290,9 +744,14 @@ export class AccountSelector {
       : undefined;
     const serves =
       !model ||
-      this.candidatesFor(model.provider, model.id, undefined, project).some(
-        (row) => row.accountId === accountId,
-      );
+      this.candidatesFor(
+        model.provider,
+        model.id,
+        undefined,
+        project,
+        "as-read",
+        this.whoFor(taskId, true),
+      ).some((row) => row.accountId === accountId && !row.useWhen);
     const activeAllowed =
       !account ||
       !isOneActiveProvider(account.providerId) ||
@@ -303,7 +762,8 @@ export class AccountSelector {
       activeAllowed &&
       serves &&
       this.options.pool.connectedSync(accountId) !== false &&
-      this.allows(accountId, project);
+      this.allows(accountId, project) &&
+      this.ruleAllows(accountId, taskId);
     return { keeps, ...(account ? { providerId: account.providerId } : {}) };
   }
 
@@ -337,9 +797,17 @@ export class AccountSelector {
     if (isOneActiveProvider(piProviderId)) {
       const active = this.options.pool.pinnedAccount(piProviderId);
       if (!active) return undefined;
-      const candidate = this.candidatesFor(piProviderId, model, placed, project).find(
+      const candidate = this.candidatesFor(
+        piProviderId,
+        model,
+        placed,
+        project,
+        "as-read",
+        this.whoFor(taskId, true),
+      ).find(
         (row) =>
           row.accountId === active &&
+          !row.useWhen &&
           row.enabled &&
           row.connected !== false &&
           row.withheld === undefined &&
@@ -353,8 +821,15 @@ export class AccountSelector {
     // account's room among it.
     const all = this.options.pool.list(piProviderId);
     if (all.every((account) => this.allows(account.id, project))) return undefined;
-    return this.candidatesFor(piProviderId, model, placed, project)
-      .filter((row) => row.enabled && !passing?.includes(row.accountId))
+    return this.candidatesFor(
+      piProviderId,
+      model,
+      placed,
+      project,
+      "as-read",
+      this.whoFor(taskId, true),
+    )
+      .filter((row) => row.enabled && !row.useWhen && !passing?.includes(row.accountId))
       .sort(compareRunOutRoom)[0]?.accountId;
   }
 
@@ -380,6 +855,34 @@ export class AccountSelector {
     const on = (accounts: typeof all) =>
       this.offering(accounts, piProviderId, model, lists).some((account) => account.enabled);
     return !on(all) || on(all.filter((account) => this.allows(account.id, project)));
+  }
+
+  /**
+   * Whether Use when leaves the task an account that serves the provider's
+   * model, as `servesProject` does for Use on: false only when an account
+   * Use on allows and that is on would serve the model, and every such
+   * account is skipped by its rule. `placed` is the evaluation it is asked in.
+   */
+  servesRules(
+    piProviderId: string,
+    taskId?: string,
+    model?: string,
+    placed?: PlacedWorkData,
+  ): boolean {
+    const project = this.projectOf(taskId);
+    const all = this.options.pool
+      .list(piProviderId)
+      .filter((account) => this.allows(account.id, project));
+    if (all.length === 0) return true;
+    const lists = model ? this.modelLists(placed) : undefined;
+    const who = this.whoFor(taskId, true);
+    const serving = this.offering(all, piProviderId, model, lists).filter((account) =>
+      this.servingButSpent(account.id),
+    );
+    return (
+      serving.length === 0 ||
+      serving.some((account) => this.ruleVerdict(account.id, who, placed).ok)
+    );
   }
 
   /** Whether the account's Use on allows `project` (`usedOn`). */
@@ -409,26 +912,34 @@ export class AccountSelector {
   ) {
     const project = this.projectOf(taskId);
     // An account that already failed to open the model is passed over.
+    const who = this.whoFor(taskId, crew);
     const candidatesBy = (heldModel: "spent" | "as-read") =>
-      this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel).filter(
+      this.candidatesFor(piProviderId, crew?.model, placed, project, heldModel, who).filter(
         (row) => !crew?.passing?.includes(row.accountId),
       );
-    const pinned = this.options.pool.pinnedAccount(piProviderId);
+    const pinned = isOneActiveProvider(piProviderId)
+      ? this.options.pool.pinnedAccount(piProviderId)
+      : this.livePrefer(piProviderId);
     const flagship = this.options.flagshipAccountId();
-    const pickFrom = (candidates: AccountCandidate[]) => ({
-      ...selectAccount({
-        providerId: piProviderId,
-        candidates,
-        ...(pinned ? { pinnedAccountId: pinned } : {}),
-        ...(flagship
-          ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
-          : {}),
-        ...(crew ? { bands: true } : {}),
+    const pickFrom = (candidates: AccountCandidate[]) => {
+      const tool = this.recommendation(piProviderId, candidates);
+      const decided = {
+        ...selectAccount({
+          providerId: piProviderId,
+          candidates,
+          ...(tool.order ? { recommended: tool.order } : {}),
+          ...(pinned ? { pinnedAccountId: pinned } : {}),
+          ...(flagship
+            ? { protect: { accountId: flagship, floorPercent: FLAGSHIP_RESERVE_FLOOR_PERCENT } }
+            : {}),
+          ...(crew ? { bands: true } : {}),
+          project,
+        }),
+        pool: candidates,
         project,
-      }),
-      pool: candidates,
-      project,
-    });
+      };
+      return { ...decided, reasons: [...tool.notes, ...decided.reasons] };
+    };
     const candidates = candidatesBy("spent");
     if (candidates.length === 0) return undefined;
     const free = pickFrom(candidates);
@@ -452,7 +963,7 @@ export class AccountSelector {
     project: string | null,
   ): string | undefined {
     const candidates = this.candidatesFor(piProviderId, undefined, undefined, project).filter(
-      (row) => fromAccountId === undefined || row.accountId !== fromAccountId,
+      (row) => !row.useWhen && (fromAccountId === undefined || row.accountId !== fromAccountId),
     );
     if (candidates.length === 0) return undefined;
     const flagship = this.options.flagshipAccountId();
@@ -488,6 +999,7 @@ export class AccountSelector {
     const candidates = this.candidatesFor(piProviderId, model, undefined, project, "spent").filter(
       (row) =>
         row.accountId !== fromAccountId &&
+        !row.useWhen &&
         row.enabled &&
         row.connected !== false &&
         row.withheld === undefined &&
@@ -527,17 +1039,24 @@ export class AccountSelector {
     accountId: string,
     model: { provider: string; id: string },
     project: string | null,
+    taskId?: string,
   ): boolean {
     if (
       isOneActiveProvider(model.provider) &&
       this.options.pool.pinnedAccount(model.provider) !== accountId
     )
       return false;
-    const candidate = this.candidatesFor(model.provider, model.id, undefined, project).find(
-      (row) => row.accountId === accountId,
-    );
+    const candidate = this.candidatesFor(
+      model.provider,
+      model.id,
+      undefined,
+      project,
+      "as-read",
+      this.whoFor(taskId, true),
+    ).find((row) => row.accountId === accountId);
     return (
       candidate !== undefined &&
+      !candidate.useWhen &&
       candidate.enabled &&
       candidate.connected !== false &&
       candidate.withheld === undefined &&
@@ -552,7 +1071,11 @@ export class AccountSelector {
    * routing reads it and holds.
    */
   offers(accountId: string, taskId?: string): boolean {
-    return this.serving(accountId) && this.allows(accountId, this.projectOf(taskId));
+    return (
+      this.serving(accountId) &&
+      this.allows(accountId, this.projectOf(taskId)) &&
+      this.ruleAllows(accountId, taskId)
+    );
   }
 
   /**
@@ -574,7 +1097,8 @@ export class AccountSelector {
     return (
       this.options.pool.heldSpent?.(accountId) === true &&
       this.servingButSpent(accountId) &&
-      this.allows(accountId, this.projectOf(taskId))
+      this.allows(accountId, this.projectOf(taskId)) &&
+      this.ruleAllows(accountId, taskId)
     );
   }
 
@@ -702,6 +1226,10 @@ export class AccountSelector {
     placed: PlacedWorkData | undefined,
     project: string | null,
     heldModel: "spent" | "as-read" = "as-read",
+    who: Who = { kind: "crew" },
+    readTool = true,
+    /** True when no task names the project, so no account's Use on leaves it out. */
+    anyProject = false,
   ): AccountCandidate[] {
     const snapshot = this.options.quota.latest();
     const rows = placed?.readings ?? snapshot?.providers;
@@ -715,7 +1243,7 @@ export class AccountSelector {
     // in for, or is stood in for by, one it may.
     const accounts = this.options.pool
       .list(piProviderId)
-      .filter((account) => this.allows(account.id, project));
+      .filter((account) => anyProject || this.allows(account.id, project));
     return this.offering(accounts, piProviderId, model, lists).map((account) => {
       const row = rows?.find(
         (provider) => provider.accountId === account.id && provider.provider === quotaId,
@@ -732,8 +1260,17 @@ export class AccountSelector {
       const held =
         this.options.pool.heldSpent?.(account.id) === true ||
         (heldModel === "spent" && this.holdsModel(account.id, model));
+      const verdict = this.ruleVerdict(account.id, who, placed, readTool);
       return {
         ...(useOn ? { useOn } : {}),
+        ...(verdict.ok
+          ? {}
+          : {
+              useWhen: {
+                skipped: verdict.why,
+                ...(verdict.until !== undefined ? { until: verdict.until } : {}),
+              },
+            }),
         accountId: account.id,
         label: account.label,
         enabled: account.enabled,

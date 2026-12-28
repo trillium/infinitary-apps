@@ -48,7 +48,13 @@ type Read = {
   bodyWidth: number;
   panelPieces: number;
   table: { left: number; width: number };
-  wide: { pageOverflow: number; right: number; frame: number; scrolls: boolean; lastCellReached: boolean };
+  wide: {
+    pageOverflow: number;
+    right: number;
+    frame: number;
+    scrolls: boolean;
+    lastCellReached: boolean;
+  };
   markers: number;
   tallest: number;
   openBreak: string;
@@ -85,9 +91,11 @@ function readBody(): Read {
   const starts = [0, ...markerTops, ...spanners.map((box) => box.bottom + scrollY)].sort(
     (x, y) => x - y,
   );
-  const ends = [...markerTops, ...spanners.map((box) => box.top + scrollY), body.bottom + scrollY].sort(
-    (x, y) => x - y,
-  );
+  const ends = [
+    ...markerTops,
+    ...spanners.map((box) => box.top + scrollY),
+    body.bottom + scrollY,
+  ].sort((x, y) => x - y);
   const pieces = starts.map((start, at) => (ends[at] as number) - start);
   const bodyStyle = getComputedStyle(document.body);
   const breakOf = (selector: string) =>

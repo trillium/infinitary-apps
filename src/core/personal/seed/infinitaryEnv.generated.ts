@@ -1888,6 +1888,7 @@ declare module "@infinitary/contracts" {
     | "hats-line-height"
     | "cursorless-card-cursor"
     | "hats-type-at-cursor"
+    | "hats-empty-boxes"
     | "magazine-columns"
     | "card-mini-map"
     | "card-mini-map-widens"

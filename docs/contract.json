@@ -174840,8 +174840,10 @@
               "stable"
             ]
           },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
           "noHintBox": {
-            "default": "name",
             "type": "string",
             "enum": [
               "name",
@@ -174850,7 +174852,6 @@
             ]
           },
           "hatWrites": {
-            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",
@@ -174864,9 +174865,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "noHintBox",
-          "hatWrites"
+          "verticalOffset"
         ]
       }
     },
@@ -174993,8 +174992,10 @@
                   "stable"
                 ]
               },
+              "emptyBoxes": {
+                "type": "boolean"
+              },
               "noHintBox": {
-                "default": "name",
                 "type": "string",
                 "enum": [
                   "name",
@@ -175003,7 +175004,6 @@
                 ]
               },
               "hatWrites": {
-                "default": "every-box",
                 "type": "string",
                 "enum": [
                   "message-boxes",
@@ -175143,8 +175143,10 @@
               "stable"
             ]
           },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
           "noHintBox": {
-            "default": "name",
             "type": "string",
             "enum": [
               "name",
@@ -175153,7 +175155,6 @@
             ]
           },
           "hatWrites": {
-            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",
@@ -175167,9 +175168,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "noHintBox",
-          "hatWrites"
+          "verticalOffset"
         ]
       }
     },
@@ -199168,6 +199167,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -199918,6 +199918,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -200886,6 +200887,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -240776,6 +240778,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -241526,6 +241529,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -242354,6 +242358,7 @@
                       "dictation",
                       "hats",
                       "hats-type-at-cursor",
+                      "hats-empty-boxes",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "card-mini-map",
@@ -242750,8 +242755,10 @@
               "stable"
             ]
           },
+          "emptyBoxes": {
+            "type": "boolean"
+          },
           "noHintBox": {
-            "default": "name",
             "type": "string",
             "enum": [
               "name",
@@ -242760,7 +242767,6 @@
             ]
           },
           "hatWrites": {
-            "default": "every-box",
             "type": "string",
             "enum": [
               "message-boxes",
@@ -242774,9 +242780,7 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset",
-          "noHintBox",
-          "hatWrites"
+          "verticalOffset"
         ]
       }
     },

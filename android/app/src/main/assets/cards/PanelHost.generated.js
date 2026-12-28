@@ -6505,7 +6505,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hats-type-at-cursor": true,
     "cursorless-cheatsheet": [
       "ruling",
-      "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
+      "The Cheatsheet page is the captain's own, in Settings → Keyboard → Cursorless"
     ],
     "card-button-words": [
       "ruling",
@@ -56828,6 +56828,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Go to the main message`;
   }
+  function commandHatsCheatsheet() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öþéñ Çûŕšöŕļéšš çĥéáţšĥééţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Open Cursorless cheatsheet‬`;
+    }
+    return `Open Cursorless cheatsheet`;
+  }
+  function commandHatsCheatsheetWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥéáţšĥééţ, çĥéáţ, šĥééţ, çûŕšöŕļéšš, ŕéƒéŕéñçé, ĥéļþ, šþöķéñ, þáĝé, ƀŕöŵšéŕ ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮cheatsheet, cheat, sheet, cursorless, reference, help, spoken, page, browser‬`;
+    }
+    return `cheatsheet, cheat, sheet, cursorless, reference, help, spoken, page, browser`;
+  }
   function commandHatsLineHeight() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -58719,24 +58737,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮batch, stop, close, cancel‬`;
     }
     return `batch, stop, close, cancel`;
-  }
-  function commandPanelCursorlessOpen() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Öþéñ çĥéáţšĥééţ ~~~~~]`;
-      case "ar-XB":
-        return `‮Open cheatsheet‬`;
-    }
-    return `Open cheatsheet`;
-  }
-  function commandPanelCursorlessOpenWords() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[çĥéáţšĥééţ, çĥéáţ, šĥééţ, çûŕšöŕļéšš, ŕéƒéŕéñçé, ĥéļþ, šþöķéñ ~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮cheatsheet, cheat, sheet, cursorless, reference, help, spoken‬`;
-    }
-    return `cheatsheet, cheat, sheet, cursorless, reference, help, spoken`;
   }
   function commandPanelKnowledgeOpen() {
     switch (currentLanguage()) {
@@ -92336,15 +92336,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That selection runs over more than one line of a card's own page, which a Talon command cannot select`;
   }
-  function hatsAnswerCheatsheetOff() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ţĥé Çûŕšöŕļéšš çĥéáţšĥééţ îš öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮The Cursorless cheatsheet is off in Settings, Keyboard‬`;
-    }
-    return `The Cursorless cheatsheet is off in Settings, Keyboard`;
-  }
   function hatsAnswerControl(input2) {
     const id2 = input2.id;
     switch (currentLanguage()) {
@@ -92520,6 +92511,60 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Cursorless does not run in a browser's page‬`;
     }
     return `Cursorless does not run in a browser's page`;
+  }
+  function hatsCheatsheetPageBoxActions() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åçţîöñš ŵĥîļé ţýþîñĝ îñ á ɱéššáĝé ƀöẋ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Actions while typing in a message box‬`;
+    }
+    return `Actions while typing in a message box`;
+  }
+  function hatsCheatsheetPageColors() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöļöŕš ~~]`;
+      case "ar-XB":
+        return `‮Colors‬`;
+    }
+    return `Colors`;
+  }
+  function hatsCheatsheetPageHatKeys() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ ɱöðé ķéýš (ţýþéð, ñöţ šþöķéñ) ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Hat mode keys (typed, not spoken)‬`;
+    }
+    return `Hat mode keys (typed, not spoken)`;
+  }
+  function hatsCheatsheetPageNoMeaning() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö ɱéáñîñĝ öñ Îñƒîñîţáŕý'š ŵîñðöŵ, ŵĥîçĥ ŕéƒûšéš îţ ƀý ñáɱé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No meaning on Infinitary's window, which refuses it by name‬`;
+    }
+    return `No meaning on Infinitary's window, which refuses it by name`;
+  }
+  function hatsCheatsheetPageRefused() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéƒûšéð îñ Îñƒîñîţáŕý'š ŵîñðöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Refused in Infinitary's window‬`;
+    }
+    return `Refused in Infinitary's window`;
+  }
+  function hatsCheatsheetPageShapes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥáþéš ~~]`;
+      case "ar-XB":
+        return `‮Shapes‬`;
+    }
+    return `Shapes`;
   }
   function hatsColorBlue() {
     switch (currentLanguage()) {
@@ -133571,6 +133616,25 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The card is still coming up‬`;
     }
     return `The card is still coming up`;
+  }
+  function refuseCheatsheetPageNotOpened(input2) {
+    const address = input2.address;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ƀŕöŵšéŕ ŵáš ñöţ ĝîṽéñ ${address}: Îñƒîñîţáŕý öþéñš þļáîñ ĥţţþ öñļý öñ ţĥîš çöɱþûţéŕ öŕ öñ öñé öƒ ýöûŕ çöɱþûţéŕš ƀý îţš šĥöŕţ ñáɱé, šûçĥ áš ĥţţþ://šţûðîö:8799/ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The browser was not given ‬${address}‮: Infinitary opens plain http only on this computer or on one of your computers by its short name, such as http://studio:8799/‬`;
+    }
+    return `The browser was not given ${address}: Infinitary opens plain http only on this computer or on one of your computers by its short name, such as http://studio:8799/`;
+  }
+  function refuseCheatsheetPageUnset() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö Çûŕšöŕļéšš çĥéáţšĥééţ þáĝé îš šáṽéð: šáṽé îţš áððŕéšš îñ Šéţţîñĝš, Ķéýƀöáŕð, Çûŕšöŕļéšš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No Cursorless cheatsheet page is saved: save its address in Settings, Keyboard, Cursorless‬`;
+    }
+    return `No Cursorless cheatsheet page is saved: save its address in Settings, Keyboard, Cursorless`;
   }
   function refuseCloseTheOpenDialogFirst() {
     switch (currentLanguage()) {
@@ -193051,20 +193115,29 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsKeyboardCursorlessCheatsheet() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Çĥéáţšĥééţ þáñéļ ~~~~~~]`;
+        return `[Çĥéáţšĥééţ þáĝé ~~~~~]`;
       case "ar-XB":
-        return `‮Cheatsheet panel‬`;
+        return `‮Cheatsheet page‬`;
     }
-    return `Cheatsheet panel`;
+    return `Cheatsheet page`;
   }
   function settingsKeyboardCursorlessCheatsheetDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Šĥöŵ á þáñéļ ţĥáţ ļîšţš ŵĥáţ Çûŕšöŕļéšš ðöéš îñ ţĥîš ŵîñðöŵ: îţš šþöķéñ ƒöŕɱš, šçöþéš áñð ĥáţ ɱöðé ķéýš, ŵîţĥ á ƒûļļ þáĝé ţĥáţ öþéñš áš á çáŕð. Îţ šĥöŵš öñļý ŵĥîļé Çûŕšöŕļéšš îš öñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ţĥé áððŕéšš öƒ Çûŕšöŕļéšš'š çĥéáţšĥééţ þáĝé, šéŕṽéð öṽéŕ ĤŢŢÞ, ţĥáţ Öþéñ Çûŕšöŕļéšš çĥéáţšĥééţ áñð Ţáļöñ'š “çûŕšöŕļéšš çĥéáţ šĥééţ” öþéñ îñ ýöûŕ ƀŕöŵšéŕ, šûçĥ áš ĥţţþ://šţûðîö:8799/. Éɱþţý, ţĥéý šáý ŵĥéŕé ţö šáṽé öñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.‬`;
+        return `‮The address of Cursorless's cheatsheet page, served over HTTP, that Open Cursorless cheatsheet and Talon's “cursorless cheat sheet” open in your browser, such as http://studio:8799/. Empty, they say where to save one.‬`;
     }
-    return `Show a panel that lists what Cursorless does in this window: its spoken forms, scopes and hat mode keys, with a full page that opens as a card. It shows only while Cursorless is on.`;
+    return `The address of Cursorless's cheatsheet page, served over HTTP, that Open Cursorless cheatsheet and Talon's “cursorless cheat sheet” open in your browser, such as http://studio:8799/. Empty, they say where to save one.`;
+  }
+  function settingsKeyboardCursorlessCheatsheetInvalid() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ áñ ĥţţþ öŕ ĥţţþš áððŕéšš, šûçĥ áš ĥţţþ://šţûðîö:8799/, öŕ ļéáṽé îţ éɱþţý ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter an http or https address, such as http://studio:8799/, or leave it empty‬`;
+    }
+    return `Enter an http or https address, such as http://studio:8799/, or leave it empty`;
   }
   function settingsKeyboardCursorlessColors() {
     switch (currentLanguage()) {
@@ -278816,11 +278889,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const mac = input2.mac;
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš çĥéáţšĥééţ šŵîţçĥ ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš çĥéáţšĥééţ þáĝé ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless cheatsheet switch from here.‬`;
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless cheatsheet page from here.‬`;
     }
-    return `Update Infinitary on ${mac} to read and change its Cursorless cheatsheet switch from here.`;
+    return `Update Infinitary on ${mac} to read and change its Cursorless cheatsheet page from here.`;
   }
   function viewControlOnAgain(input2) {
     const name = input2.name;
@@ -284849,6 +284922,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandFocusCardReply,
     commandFocusCardReplyWords,
     commandFocusMainMessage,
+    commandHatsCheatsheet,
+    commandHatsCheatsheetWords,
     commandHatsLineHeight,
     commandHatsLineHeightWords,
     commandHatsTake,
@@ -284908,8 +284983,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandPanelBatchesPanelStartNowWords,
     commandPanelBatchesPanelStop,
     commandPanelBatchesPanelStopWords,
-    commandPanelCursorlessOpen,
-    commandPanelCursorlessOpenWords,
     commandPanelKnowledgeOpen,
     commandPanelKnowledgeOpenWords,
     commandPanelNowBoard,
@@ -285873,7 +285946,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerAnnotateNoBox,
     hatsAnswerAnnotateUnreachable,
     hatsAnswerCardPage,
-    hatsAnswerCheatsheetOff,
     hatsAnswerControl,
     hatsAnswerFindEmpty,
     hatsAnswerMoved,
@@ -285893,6 +285965,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsAnswerUnknown,
     hatsAnswerUnknownCommand,
     hatsAnswerWebView,
+    hatsCheatsheetPageBoxActions,
+    hatsCheatsheetPageColors,
+    hatsCheatsheetPageHatKeys,
+    hatsCheatsheetPageNoMeaning,
+    hatsCheatsheetPageRefused,
+    hatsCheatsheetPageShapes,
     hatsColorBlue,
     hatsColorGreen,
     hatsColorPink,
@@ -287052,6 +287130,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseCallsAreNotInThisBuild,
     refuseCardBackIsOff,
     refuseCardIsComingUp,
+    refuseCheatsheetPageNotOpened,
+    refuseCheatsheetPageUnset,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
     refuseCursorlessIsOff,
@@ -288795,6 +288875,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessCardCursorDescription,
     settingsKeyboardCursorlessCheatsheet,
     settingsKeyboardCursorlessCheatsheetDescription,
+    settingsKeyboardCursorlessCheatsheetInvalid,
     settingsKeyboardCursorlessColors,
     settingsKeyboardCursorlessColorsDescription,
     settingsKeyboardCursorlessDescription,
@@ -292792,6 +292873,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandFocusCardReply": [],
     "commandFocusCardReplyWords": [],
     "commandFocusMainMessage": [],
+    "commandHatsCheatsheet": [],
+    "commandHatsCheatsheetWords": [],
     "commandHatsLineHeight": [],
     "commandHatsLineHeightWords": [],
     "commandHatsTake": [],
@@ -292851,8 +292934,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandPanelBatchesPanelStartNowWords": [],
     "commandPanelBatchesPanelStop": [],
     "commandPanelBatchesPanelStopWords": [],
-    "commandPanelCursorlessOpen": [],
-    "commandPanelCursorlessOpenWords": [],
     "commandPanelKnowledgeOpen": [],
     "commandPanelKnowledgeOpenWords": [],
     "commandPanelNowBoard": [],
@@ -293816,7 +293897,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerAnnotateNoBox": [],
     "hatsAnswerAnnotateUnreachable": [],
     "hatsAnswerCardPage": [],
-    "hatsAnswerCheatsheetOff": [],
     "hatsAnswerControl": ["id"],
     "hatsAnswerFindEmpty": [],
     "hatsAnswerMoved": [],
@@ -293836,6 +293916,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsAnswerUnknown": ["id"],
     "hatsAnswerUnknownCommand": ["id"],
     "hatsAnswerWebView": [],
+    "hatsCheatsheetPageBoxActions": [],
+    "hatsCheatsheetPageColors": [],
+    "hatsCheatsheetPageHatKeys": [],
+    "hatsCheatsheetPageNoMeaning": [],
+    "hatsCheatsheetPageRefused": [],
+    "hatsCheatsheetPageShapes": [],
     "hatsColorBlue": [],
     "hatsColorGreen": [],
     "hatsColorPink": [],
@@ -294995,6 +295081,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseCallsAreNotInThisBuild": [],
     "refuseCardBackIsOff": [],
     "refuseCardIsComingUp": [],
+    "refuseCheatsheetPageNotOpened": ["address"],
+    "refuseCheatsheetPageUnset": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
     "refuseCursorlessIsOff": [],
@@ -296738,6 +296826,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessCardCursorDescription": [],
     "settingsKeyboardCursorlessCheatsheet": [],
     "settingsKeyboardCursorlessCheatsheetDescription": [],
+    "settingsKeyboardCursorlessCheatsheetInvalid": [],
     "settingsKeyboardCursorlessColors": [],
     "settingsKeyboardCursorlessColorsDescription": [],
     "settingsKeyboardCursorlessDescription": ["take", "toggle"],
@@ -299406,6 +299495,19 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     risk: "edit",
     keys: [{ key: "h", ctrl: true, meta: true }]
   };
+  const HATS_CHEATSHEET = {
+    get label() {
+      return commandHatsCheatsheet();
+    },
+    get searchWords() {
+      return searchWords(commandHatsCheatsheetWords());
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "navigate",
+    keys: [{ key: "/", ctrl: true, alt: true }]
+  };
   const KEYBOARD_COMMANDS = {
     // The window's own commands, in the order command search lists them.
     "commands.search": {
@@ -300107,6 +300209,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hats.toggle": HATS_TOGGLE,
     "hats.take": HATS_TAKE,
     "hats.line-height": HATS_LINE_HEIGHT,
+    "hats.cheatsheet": HATS_CHEATSHEET,
     // Vim's normal-mode cursor in the shown card's body (docs/keyboard.md, "Selecting words by keys").
     "cards.cursor": {
       get label() {
@@ -310380,7 +310483,6 @@ ${FRAME_KEYBOARD_SCRIPT}
   const BUILTIN_FRAME_PANELS = [
     "activity",
     "automation",
-    "cursorless",
     "knowledge",
     "now",
     "batches-panel"

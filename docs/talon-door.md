@@ -3,7 +3,7 @@
 Talon's command client can drive Cursorless in Infinitary's window, as it drives it in VS Code: it writes a request in a folder, presses a key, and the window runs the command on the hat a person sees.
 The same door presses a card's button when its label is said ("Saying a button's label"), and answers the daily lock (`docs/daily-lock.md`).
 It is open while the Cursorless switch or the Say card buttons switch in Settings → Keyboard, or the daily lock's switch, is on: with all off, the app makes no folder and the key is left alone.
-With Cursorless off (`docs/hats.md`), a Cursorless command is refused in words and no engine loads.
+With Cursorless off (`docs/hats.md`), a Cursorless command is refused in words and no engine loads; Talon's cheat sheet still opens its page ("What it answers").
 
 ## The protocol
 
@@ -88,8 +88,8 @@ The four are:
 - `cursorless.toggleDecorations` shows or hides the hats, as `hats.toggle` does; `true` shows, `false` hides and no value flips.
   Hiding leaves Cursorless on, so "take air" stops working and "take line" keeps working.
 - `cursorless.recomputeDecorations` measures the hats again and answers once they are drawn, so a hat read after its answer is the one the next command names even when the cursor has just moved.
-- `cursorless.showCheatsheet` runs the Open cheatsheet command (`docs/hats.md`, "The cheatsheet"), so the page is drawn in the window; with the Cheatsheet panel switch off it is refused in words.
-  `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request and opens no browser tab.
+- `cursorless.showCheatsheet` opens the Cheatsheet page saved in Settings → Keyboard → Cursorless in the browser, as Open Cursorless cheatsheet does (`docs/hats.md`, "The cheatsheet"), and answers with the Cursorless switch off too, since the page needs no engine; with no page saved it is refused in words that say where to save one.
+  `talon/infinitary_cursorless.py` overrides cursorless-talon's cheat sheet action in a context of `app: infinitary` and `tag: user.cursorless`, so Talon sends this request instead of asking for a local file the window never writes.
 
 A `cursorless.command` whose action the support table marks as not here (`src/renderer/src/hats/cursorlessSupport.ts`) is refused by name before any text is read.
 

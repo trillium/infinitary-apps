@@ -56,7 +56,12 @@ import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
-import { hatsView, startTaking, toggleHats } from "../hats/hatsState";
+import {
+  answerCheatsheetRequest,
+  openCheatsheetPage,
+  SHOW_CHEATSHEET,
+} from "../hats/cheatsheetState";
+import { hatsView, showHatNotice, startTaking, toggleHats } from "../hats/hatsState";
 import { giveFocusBack, moveInFrame } from "../plugins/frames/frameFocus";
 import { pluginHost } from "../plugins/host";
 import { panelCommandRefusal, runPanelCommand } from "../plugins/panelCommands";
@@ -571,6 +576,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "hats.line-height": () => {
     const s = useShellStore.getState();
     s.setHatsLineHeight(!s.hatsLineHeight);
+  },
+  "hats.cheatsheet": () => {
+    void openCheatsheetPage().then((answer) => {
+      if (!answer.ran) showHatNotice(answer.message);
+    });
   },
   "cards.select-words": () => selectCardWords(),
   "cards.next-revision": () =>
@@ -1171,6 +1181,9 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
     if (ask.commandId === CONFIRM_DAILY_LOCK_COMMAND) return confirmDailyLockByWord();
     // A said button needs no hats, so it is answered whatever the Cursorless switch says.
     if (ask.commandId === PRESS_CARD_BUTTON) return pressSaidButton(ask.args);
+    // Talon's cheat sheet opens Cursorless's page in the browser and loads no engine, so it is
+    // answered whatever the Cursorless switch says (docs/talon-door.md).
+    if (ask.commandId === SHOW_CHEATSHEET) return answerCheatsheetRequest();
     // With the Cursorless switch off nothing loads the engine, whoever asks.
     if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
     const { runCommandServerRequest } = await import("../commandServer/runRequest");

@@ -30,6 +30,7 @@ import {
   updateThereWords,
   waitsForUpdate,
 } from "../devices/viewWords";
+import { cheatsheetPageRefusal } from "../hats/cheatsheetState";
 import { hatsView } from "../hats/hatsState";
 import { pluginHost } from "../plugins/host";
 import { secretsMoveRefusal } from "../settings/secretsMove";
@@ -509,6 +510,8 @@ const REFUSALS: Readonly<
   // Settings → Keyboard's Cursorless group (docs/hats.md).
   "hats.toggle": () => hatsRefusal(),
   "hats.line-height": () => hatsRefusal(),
+  // A page in the browser: it needs neither the hats nor the Cursorless switch, only a saved address.
+  "hats.cheatsheet": () => cheatsheetPageRefusal(),
   "hats.take": (s) => {
     if (s.recording) return m.refuseARecordingIsRunning();
     const view = hatsView();

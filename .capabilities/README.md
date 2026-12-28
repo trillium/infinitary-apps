@@ -121,7 +121,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [Each project keeps a release goal, gates and results on one shared ladder](project-stages.md) | kept | none |
 | [A maximized card's prose body in two balanced columns](magazine-columns.md) | kept | none |
-| [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
+| [A Cursorless cheatsheet page, served over HTTP, lists what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [Line enders send a dictated message](line-enders.md) | kept | none |
 | [Saying a card button's label presses it](card-button-words.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |

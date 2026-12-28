@@ -119,7 +119,7 @@ export const PANEL_CHANGES = {
   "hats-type-at-cursor": true,
   "cursorless-cheatsheet": [
     "ruling",
-    "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
+    "The Cheatsheet page is the captain's own, in Settings → Keyboard → Cursorless",
   ],
   "card-button-words": [
     "ruling",

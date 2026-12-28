@@ -1,3 +1,4 @@
+import { isCheatsheetPageAddress } from "@shared/cursorlessCheatsheet";
 import {
   type CursorlessEngineSettings,
   separatorsFrom,
@@ -16,7 +17,7 @@ import * as m from "@shared/i18n/messages.generated";
 import { useState } from "react";
 import { useShellStore } from "../app/store";
 import { Switch } from "../design";
-import { saveCheatsheet, useCheatsheet } from "../hats/cheatsheetState";
+import { saveCheatsheetPage, useCheatsheetPage } from "../hats/cheatsheetState";
 import { saveCursorlessEngine, useCursorlessEngine } from "../hats/cursorlessEngineState";
 import { saveHats, saveTypeAtCursor, useHats } from "../hats/hatsState";
 import { ROW_GAP, SettingRow } from "./settingRows";
@@ -185,17 +186,60 @@ function SeparatorsRow({
   );
 }
 
-export function CursorlessRows() {
-  const { settings, read, refused, typeAtCursor } = useHats();
-  const cheatsheet = useCheatsheet();
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [cheatsheetError, setCheatsheetError] = useState<string | null>(null);
-  const writeCheatsheet = (enabled: boolean) => {
-    setCheatsheetError(null);
-    void saveCheatsheet({ enabled }).catch((error: unknown) =>
-      setCheatsheetError(error instanceof Error ? error.message : String(error)),
+/**
+ * The Cursorless cheatsheet page's address (docs/hats.md, "The cheatsheet"),
+ * saved when the field loses focus or takes Enter. It needs nothing of the
+ * hats, so the Cursorless switch never turns it off.
+ */
+function CheatsheetPageRow() {
+  const sheet = useCheatsheetPage();
+  const [draft, setDraft] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const commit = () => {
+    if (draft === null) return;
+    const next = draft.trim();
+    if (!isCheatsheetPageAddress(next)) {
+      setError(m.settingsKeyboardCursorlessCheatsheetInvalid());
+      return;
+    }
+    setDraft(null);
+    setError(null);
+    if (next === sheet.page.address) return;
+    void saveCheatsheetPage({ address: next }).catch((caught: unknown) =>
+      setError(caught instanceof Error ? caught.message : String(caught)),
     );
   };
+  const title = m.settingsKeyboardCursorlessCheatsheet();
+  return (
+    <SettingRow
+      id="cursorless-cheatsheet"
+      error={error ?? sheet.refused}
+      title={title}
+      description={m.settingsKeyboardCursorlessCheatsheetDescription()}
+      control={
+        <input
+          type="url"
+          spellCheck={false}
+          autoComplete="off"
+          style={{ width: "calc(var(--space-6) * 9)", fontFamily: "var(--font-mono)" }}
+          aria-label={title}
+          aria-invalid={error === m.settingsKeyboardCursorlessCheatsheetInvalid()}
+          disabled={!sheet.read}
+          value={draft ?? sheet.page.address}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") commit();
+          }}
+        />
+      }
+    />
+  );
+}
+
+export function CursorlessRows() {
+  const { settings, read, refused, typeAtCursor } = useHats();
+  const [saveError, setSaveError] = useState<string | null>(null);
   const write = (next: HatsSettings) => {
     setSaveError(null);
     void saveHats(next).catch((error: unknown) =>
@@ -241,20 +285,7 @@ export function CursorlessRows() {
           />
         }
       />
-      <SettingRow
-        id="cursorless-cheatsheet"
-        error={cheatsheetError ?? cheatsheet.refused}
-        title={m.settingsKeyboardCursorlessCheatsheet()}
-        description={m.settingsKeyboardCursorlessCheatsheetDescription()}
-        control={
-          <Switch
-            aria-label={m.settingsKeyboardCursorlessCheatsheet()}
-            checked={cheatsheet.read && cheatsheet.settings.enabled}
-            disabled={!cheatsheet.read}
-            onChange={writeCheatsheet}
-          />
-        }
-      />
+      <CheatsheetPageRow />
       <SettingRow
         id="cursorless-show-on-start"
         title={m.settingsKeyboardCursorlessShowOnStart()}

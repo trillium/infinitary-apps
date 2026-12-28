@@ -1530,6 +1530,8 @@ commandFocusCardBody
 commandFocusCardReply		
 commandFocusCardReplyWords		
 commandFocusMainMessage		
+commandHatsCheatsheet		
+commandHatsCheatsheetWords		
 commandHatsLineHeight		
 commandHatsLineHeightWords		
 commandHatsTake		
@@ -1589,8 +1591,6 @@ commandPanelBatchesPanelStartNow
 commandPanelBatchesPanelStartNowWords		
 commandPanelBatchesPanelStop		
 commandPanelBatchesPanelStopWords		
-commandPanelCursorlessOpen		
-commandPanelCursorlessOpenWords		
 commandPanelKnowledgeOpen		
 commandPanelKnowledgeOpenWords		
 commandPanelNowBoard		
@@ -1853,35 +1853,6 @@ crewmateWaitsForModelByRule	left
 crewmateWaitsForUpdate	computer,left	
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
-cursorlessPanelCardBoxActions		
-cursorlessPanelCardBoxOnly	actions	
-cursorlessPanelCardBoxOnlyUnnamed		
-cursorlessPanelCardColors		
-cursorlessPanelCardFind		
-cursorlessPanelCardFindLabel		
-cursorlessPanelCardHatKeys		
-cursorlessPanelCardHatKeysStart	key	
-cursorlessPanelCardLegend		
-cursorlessPanelCardLegendDestination		
-cursorlessPanelCardLegendTarget		
-cursorlessPanelCardList	items,last	
-cursorlessPanelCardMeaning		
-cursorlessPanelCardNoMatch		
-cursorlessPanelCardNote1	actions,count	count
-cursorlessPanelCardNote2	form	
-cursorlessPanelCardNote3		
-cursorlessPanelCardNote4		
-cursorlessPanelCardNote5		
-cursorlessPanelCardNotes		
-cursorlessPanelCardShapes		
-cursorlessPanelCardSpokenForm		
-cursorlessPanelCardSubtitle		
-cursorlessPanelCardSubtitleMissing		
-cursorlessPanelCardSubtitleOwn		
-cursorlessPanelCardSubtitleUnreadable		
-cursorlessPanelCardTitle		
-cursorlessPanelCount	count	count
-cursorlessPanelOpenRow	form	
 dailyLockBody		
 dailyLockConfirm		
 dailyLockCrew	count	count
@@ -2583,7 +2554,6 @@ hatsAnswerActionNotRun	id
 hatsAnswerAnnotateNoBox		
 hatsAnswerAnnotateUnreachable		
 hatsAnswerCardPage		
-hatsAnswerCheatsheetOff		
 hatsAnswerControl	id	
 hatsAnswerFindEmpty		
 hatsAnswerMoved		
@@ -2603,6 +2573,12 @@ hatsAnswerReadOnly
 hatsAnswerUnknown	id	
 hatsAnswerUnknownCommand	id	
 hatsAnswerWebView		
+hatsCheatsheetPageBoxActions		
+hatsCheatsheetPageColors		
+hatsCheatsheetPageHatKeys		
+hatsCheatsheetPageNoMeaning		
+hatsCheatsheetPageRefused		
+hatsCheatsheetPageShapes		
 hatsColorBlue		
 hatsColorGreen		
 hatsColorPink		
@@ -5028,6 +5004,8 @@ refuseBrowserTabCannotBeFound
 refuseCallsAreNotInThisBuild		
 refuseCardBackIsOff		
 refuseCardIsComingUp		
+refuseCheatsheetPageNotOpened	address	
+refuseCheatsheetPageUnset		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
 refuseCursorlessIsOff		
@@ -6771,6 +6749,7 @@ settingsKeyboardCursorlessCardCursor
 settingsKeyboardCursorlessCardCursorDescription		
 settingsKeyboardCursorlessCheatsheet		
 settingsKeyboardCursorlessCheatsheetDescription		
+settingsKeyboardCursorlessCheatsheetInvalid		
 settingsKeyboardCursorlessColors		
 settingsKeyboardCursorlessColorsDescription		
 settingsKeyboardCursorlessDescription	take,toggle	

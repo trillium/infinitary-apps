@@ -19,7 +19,7 @@ import { requestCharacterEmote } from "../character/emoteSignal";
 import { stageNow } from "../character/stageClock";
 import { rereadCardButtonWords } from "../commandServer/cardButtonWordsState";
 import { changesOff, changesOffWords, isView, linkCameBack } from "../devices/viewWords";
-import { rereadCheatsheet } from "../hats/cheatsheetState";
+import { rereadCheatsheetPage } from "../hats/cheatsheetState";
 import { rereadCursorlessEngine } from "../hats/cursorlessEngineState";
 import { rereadHats } from "../hats/hatsState";
 import {
@@ -413,7 +413,7 @@ function readOnceAgain(): void {
   readCallsShown();
   readBrowserPolicy();
   rereadHats();
-  rereadCheatsheet();
+  rereadCheatsheetPage();
   rereadCursorlessEngine();
   rereadLineEnders();
   rereadCardButtonWords();

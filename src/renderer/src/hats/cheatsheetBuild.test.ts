@@ -1,21 +1,16 @@
 import { expect, it } from "vitest";
-import { CHEATSHEET_DATA } from "../../../panels/cursorless/data.generated";
 import { buildCheatsheetData } from "./cheatsheetBuild";
 import { ACTION_SUPPORT } from "./cursorlessSupport";
 
 /**
- * Intent (FORK-907 part cheatsheet-panel, the approved plan): the data file the
- * panel and its card read is generated from Cursorless's own cheatsheet and the
- * window's support table, and a test fails when it is stale.
+ * Intent (FORK-907 part cheatsheet-panel, the approved plan): the cheatsheet
+ * lists only what the window supports, from the window's support table.
  */
-it("is what the generator writes from the support table", () => {
-  expect(CHEATSHEET_DATA).toEqual(JSON.parse(JSON.stringify(buildCheatsheetData())));
-});
-
 it("lists only actions the window answers, and no snip make, append or rename", () => {
-  const actions = CHEATSHEET_DATA.sections.find((section) => section.id === "actions")?.items ?? [];
+  const data = buildCheatsheetData();
+  const actions = data.sections.find((section) => section.id === "actions")?.items ?? [];
   const rows = ACTION_SUPPORT as Readonly<Record<string, { where: string } | undefined>>;
-  const listed = [...actions, ...CHEATSHEET_DATA.boxActions];
+  const listed = [...actions, ...data.boxActions];
   expect(listed.length).toBeGreaterThan(0);
   expect(listed.filter((item) => !rows[item.id] || rows[item.id]?.where === "none")).toEqual([]);
 

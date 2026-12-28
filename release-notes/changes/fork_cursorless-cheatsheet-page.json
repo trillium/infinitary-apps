@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-cheatsheet-page",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "The Cursorless cheatsheet opens as a full page in your browser",
+      "body": "Saying \"cursorless cheat sheet\" or pressing ⌃⌥/ on a Mac now opens Cursorless's own cheatsheet page in your browser, as Cursorless does in VS Code, listing only what works in Infinitary's window, in your own Talon words, and naming what the window refuses by the word you say for it. Save the page's address as Cheatsheet page in Settings → Keyboard → Cursorless; it opens with Cursorless off too. The Cursorless panel on the right and its cheatsheet card are gone.",
+      "picture": {
+        "dark": "cursorless-cheatsheet-page-dark.webp",
+        "light": "cursorless-cheatsheet-page-light.webp",
+        "alt": "Cursorless's cheatsheet page in a browser, with sections of spoken forms and what each does in Infinitary's window."
+      },
+      "noDocsSite": "The Keyboard page is written from the app's command list and its words, which cover Open Cursorless cheatsheet, and no hand-written page covers Cursorless.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

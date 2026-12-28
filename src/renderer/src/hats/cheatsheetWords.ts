@@ -1,5 +1,5 @@
 import type { SpokenFormsAnswer } from "@shared/cursorlessWords";
-import type { CheatsheetRead } from "../../../panels/cursorless/data";
+import type { PanelCursorlessCheatsheet as CheatsheetRead } from "@shared/personal/contracts";
 import { buildCheatsheetData } from "./cheatsheetBuild";
 
 /**

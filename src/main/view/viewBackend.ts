@@ -148,7 +148,8 @@ const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
+/** The Cursorless cheatsheet page's address, a row beside the hats row (`cursorless-cheatsheet-page.md`). */
+const CURSORLESS_CHEATSHEET_PAGE = contractChange("cursorless-cheatsheet-page");
 /** Hat stability in the hats row (`hats-stability.md`). */
 const HATS_STABILITY = contractChange("hats-stability");
 /** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
@@ -245,7 +246,7 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:settings:hats",
   // One confirmation on the first mate's computer opens this window too.
   "inf:daily-lock:changed",
-  "inf:settings:cursorless-cheatsheet",
+  "inf:settings:cursorless-cheatsheet-page",
   "inf:settings:cursorless-engine",
   "inf:settings:line-enders",
   "inf:settings:card-button-words",
@@ -254,9 +255,9 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:plugins:db",
 ]);
 
-// The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
-const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
+// The cheatsheet page's address beside the hats row (`cursorless-cheatsheet-page.md`).
+const CHEATSHEET_PAGE_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet-page:${verb}`),
 );
 
 // Word separators beside the hats row (`cursorless-engine-settings.md`).
@@ -1081,8 +1082,8 @@ export class ViewBackend {
     )
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     if (
-      CHEATSHEET_CHANNELS.has(channel) &&
-      !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
+      CHEATSHEET_PAGE_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_PAGE)
     )
       throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
     if (

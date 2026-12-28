@@ -123,8 +123,10 @@ const PUSHES: Record<Exclude<CorePushChannel, "inf:event">, ReadApi["onPush"]> =
   "inf:settings:line-enders": (_channel, listener) =>
     window.infinitary.settings.onLineEnders(listener),
   "inf:daily-lock:changed": (_channel, listener) => window.infinitary.dailyLock.onChange(listener),
-  "inf:settings:cursorless-cheatsheet": (_channel, listener) =>
-    window.infinitary.settings.onCursorlessCheatsheet(listener),
+  // The switch the removed Cursorless panel had: an older window follows it, none of this build's does.
+  "inf:settings:cursorless-cheatsheet": () => () => {},
+  "inf:settings:cursorless-cheatsheet-page": (_channel, listener) =>
+    window.infinitary.settings.onCursorlessCheatsheetPage(listener),
   "inf:settings:cursorless-engine": (_channel, listener) =>
     window.infinitary.settings.onCursorlessEngine(listener),
   // The switch for saying a card's button: no read names it; its own state follows it.

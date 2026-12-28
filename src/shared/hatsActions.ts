@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import type { CardButtonWordsSettings } from "./cardButtonWords";
-import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import { type CheatsheetPage, cheatsheetPageSchema } from "./cursorlessCheatsheet";
 import { type CursorlessEngineSettings, cursorlessEngineSchema } from "./cursorlessEngine";
 import { DEFAULT_HAT_STABILITY, HAT_STABILITY_CHOICES, type HatsSettings } from "./hats";
 import type { Appearance } from "./preferences";
@@ -75,15 +75,16 @@ export const hatsLines = {
   "cursorless-cheatsheet": {
     area: "general",
     tier: "asked",
-    change: "inf:settings:cursorless-cheatsheet:set",
-    current: "inf:settings:cursorless-cheatsheet:get",
-    value: z.strictObject({ enabled: z.boolean() }),
+    change: "inf:settings:cursorless-cheatsheet-page:set",
+    current: "inf:settings:cursorless-cheatsheet-page:get",
+    value: z.strictObject({ address: cheatsheetPageSchema.shape.address }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: "Turn the Cursorless cheatsheet panel (Settings, Keyboard, Cursorless) on or off. It shows only while the Cursorless switch is on too.",
-    toRequest: (v) => [{ enabled: v.enabled as boolean }],
-    readValue: (c) => ({ enabled: (c as CheatsheetSettings).enabled }),
+    line: 'Set the Cursorless cheatsheet page (Settings, Keyboard, Cursorless): the http or https address of a page serving Cursorless\'s own cheatsheet, which Open Cursorless cheatsheet and Talon\'s "cursorless cheat sheet" open in the browser, or empty for none.',
+    toRequest: (v) => [{ address: v.address as string }],
+    readValue: (c) => ({ address: (c as CheatsheetPage).address }),
     // i18n-exempt: served to the first mate, a model, never shown
-    done: (v) => `Cursorless cheatsheet panel ${v.enabled ? "on" : "off"}`,
+    done: (v) =>
+      v.address ? `Cursorless cheatsheet page ${String(v.address)}` : "Cursorless cheatsheet page cleared",
   },
   "hats-line-height": {
     fields: ["hatsLineHeight"],

@@ -231,6 +231,8 @@ describe("the command catalog", () => {
       "hats.toggle",
       "hats.take",
       "hats.line-height",
+      // The captain's words (FORK-1936): the Cursorless cheatsheet is a page served over HTTP, opened in a browser.
+      "hats.cheatsheet",
       // INF-9440's approved plan: moving a cursor in the shown card before selecting.
       "cards.cursor",
       // INF-9001's approved plan: picking words in the shown card by keys.

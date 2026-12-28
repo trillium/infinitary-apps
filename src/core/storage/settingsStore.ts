@@ -23,9 +23,12 @@ import {
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
+  type CheatsheetPage,
   type CheatsheetSettings,
+  cheatsheetPageSchema,
   cheatsheetSettingsSchema,
   DEFAULT_CHEATSHEET,
+  DEFAULT_CHEATSHEET_PAGE,
 } from "@shared/cursorlessCheatsheet";
 import {
   type CursorlessEngineSettings,
@@ -1280,6 +1283,16 @@ export class SettingsStore {
 
   setCursorlessCheatsheet(setting: CheatsheetSettings): void {
     this.set("cursorlessCheatsheet", setting);
+  }
+
+  /** The Cursorless cheatsheet page's address, a row of its own; a row this build cannot read has no page. */
+  getCursorlessCheatsheetPage(): CheatsheetPage {
+    const parsed = cheatsheetPageSchema.safeParse(this.get("cursorlessCheatsheetPage"));
+    return parsed.success ? { address: parsed.data.address } : { ...DEFAULT_CHEATSHEET_PAGE };
+  }
+
+  setCursorlessCheatsheetPage(setting: CheatsheetPage): void {
+    this.set("cursorlessCheatsheetPage", { address: setting.address });
   }
 
   /** Cursorless's word separators, a row of its own beside `hats`; a row this build cannot read is VS Code's default. */

@@ -1137,38 +1137,6 @@
       <string>傳給 %2$@ 的訊息已保存，但前四張之後有 %1$ld 張圖片沒有送達它的資料夾。如有需要，請重新傳送。</string>
     </dict>
   </dict>
-  <key>cursorlessPanelCardNote1</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%2$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$@ has no meaning on this window, so it refuses it by name.</string>
-      <key>other</key>
-      <string>%1$@ have no meaning on this window, so it refuses them by name.</string>
-    </dict>
-  </dict>
-  <key>cursorlessPanelCount</key>
-  <dict>
-    <key>NSStringLocalizedFormatKey</key>
-    <string>%1$#@count@</string>
-    <key>count</key>
-    <dict>
-      <key>NSStringFormatSpecTypeKey</key>
-      <string>NSStringPluralRuleType</string>
-      <key>NSStringFormatValueTypeKey</key>
-      <string>ld</string>
-      <key>one</key>
-      <string>%1$ld action</string>
-      <key>other</key>
-      <string>%1$ld actions</string>
-    </dict>
-  </dict>
   <key>dailyLockCrew</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>

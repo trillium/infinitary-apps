@@ -22,7 +22,7 @@ export function useMagazineColumns(
   maximized: boolean | undefined,
 ): FrameMagazine | undefined {
   const columns = useShellStore((s) => s.magazineColumns);
-  const [page, setPage] = useState(() => window.innerHeight);
+  const [page, setPage] = useState(() => (typeof window === "undefined" ? 0 : window.innerHeight));
   const reading = columns && maximized === true;
   useEffect(() => {
     const box = wrapper.current;

@@ -29,4 +29,4 @@ Upstream main has no file with a `fork_` name and neither tool.
 
 ## For the merge
 
-None for the two scripts and their tests, which are new files. Four upstream files take one small edit each: the `check` command in package.json gains one step, biome.json lists the tool's test in the unit-cohort exclusions, and docs/testing.md and docs/test-cohorts.md each gain a section or a table row.
+None for the two scripts and their tests, which are new files. Four upstream files take one small edit each: the `check` command in package.json gains one step, biome.json lists the two tests in the unit-cohort exclusions, and docs/testing.md and docs/test-cohorts.md each gain a section or a table row.

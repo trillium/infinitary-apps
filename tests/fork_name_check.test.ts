@@ -1,10 +1,16 @@
-import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { checkScripts } from "../scripts/check-changed.ts";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync as read, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync as read,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { checkScripts } from "../scripts/check-changed.ts";
 import { mayKeepName, newFileProblems, upstreamFiles } from "../scripts/fork_name_check.ts";
 
 /**
@@ -59,8 +65,12 @@ describe("a file a branch adds", () => {
     const unread = () => {
       throw new Error("upstream's tree was read");
     };
-    expect(newFileProblems(["src/core/fork_gadgetTools.ts", "release-notes/changes/a.json"], unread)).toEqual([]);
-    expect(() => newFileProblems(["src/core/gadgetTools.ts"], unread)).toThrow("upstream's tree was read");
+    expect(
+      newFileProblems(["src/core/fork_gadgetTools.ts", "release-notes/changes/a.json"], unread),
+    ).toEqual([]);
+    expect(() => newFileProblems(["src/core/gadgetTools.ts"], unread)).toThrow(
+      "upstream's tree was read",
+    );
   });
 });
 
@@ -81,7 +91,13 @@ describe("a clone that lacks the upstream commit", () => {
       execFileSync("git", args, {
         cwd,
         encoding: "utf8",
-        env: { ...process.env, GIT_AUTHOR_NAME: "T", GIT_AUTHOR_EMAIL: "t@example.com", GIT_COMMITTER_NAME: "T", GIT_COMMITTER_EMAIL: "t@example.com" },
+        env: {
+          ...process.env,
+          GIT_AUTHOR_NAME: "T",
+          GIT_AUTHOR_EMAIL: "t@example.com",
+          GIT_COMMITTER_NAME: "T",
+          GIT_COMMITTER_EMAIL: "t@example.com",
+        },
       }).trim();
     const dir = mkdtempSync(join(tmpdir(), "fork-name-check-test-"));
     try {

@@ -981,7 +981,9 @@
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts",
         "!tests/talon-card-buttons.test.ts",
-        "!tests/fork_rename.test.ts"
+        "!tests/fork_rename.test.ts",
+        "!tests/fork_rename.test.ts",
+        "!tests/fork_name_check.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

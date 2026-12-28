@@ -183,7 +183,10 @@ describe("renaming files and a folder", () => {
   it("rewrites an extensionless text file and leaves a binary file alone", () => {
     const root = forkRepo();
     write(root, "NOTICE", "Derived from src/core/gadgetTools.ts\n");
-    writeFileSync(join(root, "blob.dat"), Buffer.from([0, 1, 2, ...Buffer.from("src/core/gadgetTools.ts")]));
+    writeFileSync(
+      join(root, "blob.dat"),
+      Buffer.from([0, 1, 2, ...Buffer.from("src/core/gadgetTools.ts")]),
+    );
     git(root, "add", "-A");
     forkRename({ root, paths: ["src/core/gadgetTools.ts"], fix: false });
     expect(read(root, "NOTICE")).toBe("Derived from src/core/fork_gadgetTools.ts\n");
@@ -197,7 +200,9 @@ describe("renaming files and a folder", () => {
     expect(said).toContain("moved 1 files");
     expect(said).toContain("not found: src/core/gone.ts");
     expect(existsSync(join(root, "src/core/fork_fresh.ts"))).toBe(true);
-    expect(forkRename({ root, paths: ["src/core/gone.ts"], fix: false })).toBe("no file to move; not found: src/core/gone.ts");
+    expect(forkRename({ root, paths: ["src/core/gone.ts"], fix: false })).toBe(
+      "no file to move; not found: src/core/gone.ts",
+    );
   });
 
   it("stops, naming the commit, when upstream's tree cannot be read", () => {

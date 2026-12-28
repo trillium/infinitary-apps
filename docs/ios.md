@@ -238,11 +238,35 @@ Once the phone is in reach there, it gives that computer the address by `inf:dev
 While the crew works, the computer pushes the task board at each task write, and nothing Home shows draws again for a push that changes nothing it shows (INF-8811, the captain's "i want the app to feel buttery smooth all the time").
 The session keeps what Home reads of the board as values of its own (`PhoneHomeReadings`): the Filter's pills, the project focus that holds, the cards the focus holds back and, for each card on the phone about a task, that task's key and what its crewmate is doing (`PhoneCardTask`).
 It works them out again when the board, the cards or the saved focus change, and Observation tells a view only when a value it reads differs, so a push that changes none of them leaves Home, its card row and the shown card's head as they were.
-It reads the board in one pass for them (`PhoneProjectFocus.tally`) and makes the widget's record from that same pass (`PhoneHomeReadings.glance`), so the widget's watch, which is always on screen, reads that record and never the board (INF-16763, the captain's "something is frequently competing on UI thread causing short freezes all the time"): a watch reading the board would make the record again over every task at each push, on the main thread.
+It reads the board in one pass for them (`PhoneProjectFocus.tally`) and makes the widget's record from that same pass (`PhoneHomeReadings.glance`),
+so the widget's watch,
+which is always on screen,
+reads that record and never the board (INF-16763,
+the captain's "something is frequently competing on UI thread causing short freezes all the time"):
+a watch reading the board would make the record again over every task at each push,
+on the main thread.
 A task row is a few kilobytes of fields, so a delta's fold copies each row once into the next board (`PhoneBoard.applying`), and the widget's record looks up only the tasks of the cards it shows.
-Home's root reads whether a message is still sending from the session's changes on their way (`ledger`), and Observation tells every reader of a property at each write, even one that changes nothing, so a snapshot that settles none of those changes leaves them unwritten (`ReadOnlySession.saw`).
+Home's root reads whether a message is still sending from the session's changes on their way (`ledger`),
+and Observation tells every reader of a property at each write,
+even one that changes nothing,
+so a snapshot that settles none of those changes leaves them unwritten (`ReadOnlySession.saw`).
 Activity's lines read the feed and the board in a view of their own, so a push draws those lines again and not the screen around them.
-`PhoneHomeStillTests` adds tasks to the test home's board under a crewmate's card about a task and checks that none of Home's readings, whether a message is still sending among them, nor what the widget's watch reads, changes, then that the note's Done, which answers the task and takes its card off Home, changes them.
+`PhoneHomeStillTests` adds tasks to the test home's board under a crewmate's card about a task and checks that none of Home's readings,
+whether a message is still sending among them,
+nor what the widget's watch reads,
+changes,
+then that the note's Done,
+which answers the task and takes its card off Home,
+changes them.
+
+## The daily lock
+
+While the computer's daily lock is on and the day unconfirmed (`docs/daily-lock.md`), the app shows a cover with the crew, the same words as the window and one button (`PhoneDailyLockView.swift`).
+The cover is a window of its own above the app's, so it covers an open sheet too, and what is under it keeps its place.
+A computer whose welcome lists `daily-lock` is asked for the lock among the reads In reach waits for, so its cards never show first.
+Return on a hardware keyboard presses the button: it is the cover's own key command, and the scene behind takes no keys.
+A press opens the app at once; if the computer refuses, or is out of reach, the cover comes back with its words.
+The push `inf:daily-lock:changed` follows a confirmation made anywhere else, and the phone reads again as the next day starts.
 
 ## Cards on the phone
 

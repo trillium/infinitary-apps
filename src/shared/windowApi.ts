@@ -94,6 +94,7 @@ import type {
   CustomListedModel,
 } from "./customApi";
 import type { CustomApiFileView } from "./customApiFile";
+import type { DailyLockState } from "./dailyLock";
 import type { DecisionModelId, DecisionsSettings, DecisionsView } from "./decisions";
 import type { DecisionUseRequest } from "./decisionUses";
 import type { AbilityAnswer, DeviceAbility } from "./deviceAbilities";

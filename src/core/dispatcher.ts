@@ -40,6 +40,7 @@ import { callCapabilities } from "./call/calls";
 import { prepareComposerTurn } from "./composerTurn";
 import { contractChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
+import { createDailyLock } from "./dailyLock/dailyLock";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
 import { screenOnly } from "./devices/screens";
@@ -85,6 +86,7 @@ import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
+import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import { removeOverflowFiles } from "./overflow";
 import type { OwnWindow } from "./ownWindow";
 import { answerPhoneAsk, isPhoneAsk, phoneOnly } from "./phoneAsks";
@@ -233,6 +235,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
+  const dailyLock = createDailyLock({
+    settings: services.settings,
+    now: () => services.ticker?.now() ?? Date.now(),
+    changed: (state) => emit("inf:daily-lock:changed", state),
+  });
+  services.ticker?.register("daily-lock", TICK_PERIOD_MS, () => dailyLock.tick());
   // A command's own entry wins even when a window is beside it. Only a
   // run without a service manager needs that window's native login item.
   const startAtLogin = async (set?: boolean): Promise<boolean> => {

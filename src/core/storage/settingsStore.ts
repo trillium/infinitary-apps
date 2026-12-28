@@ -1720,6 +1720,44 @@ export class SettingsStore {
     this.set("tag-auto-since", at);
   }
 
+  /** Whether the captain's words run the acts their click runs: default on. */
+  getWordsActLikeClicks(): boolean {
+    return this.get("words-act-like-clicks") !== false;
+  }
+
+  setWordsActLikeClicks(enabled: boolean): void {
+    this.set("words-act-like-clicks", enabled);
+  }
+
+  /** The daily lock's switch (docs/daily-lock.md): default on, its row written only while off. */
+  getDailyLockOn(): boolean {
+    return this.get("daily-lock") !== false;
+  }
+
+  setDailyLockOn(on: boolean): void {
+    if (on) this.remove("daily-lock");
+    else this.set("daily-lock", false);
+  }
+
+  /** The last day the captain confirmed, `YYYY-MM-DD` (`src/core/dailyLock/`). */
+  getDailyLockConfirmed(): string | null {
+    const value = this.get("daily-lock-confirmed");
+    return typeof value === "string" ? value : null;
+  }
+
+  setDailyLockConfirmed(day: string): void {
+    this.set("daily-lock-confirmed", day);
+  }
+
+  /** Whether tool calls and commands show on the live feed (docs/tool-activity.md): default on. */
+  getToolActivity(): boolean {
+    return this.get("tool-activity") !== false;
+  }
+
+  setToolActivity(enabled: boolean): void {
+    this.set("tool-activity", enabled);
+  }
+
   /** Notifications when the window is not front (P2): default on. */
   getNotificationsEnabled(): boolean {
     return this.get("notifications") !== false;

@@ -24,6 +24,8 @@ const requests = {
   live: "inf:tasks:crewmate:live", result: "inf:tasks:crewmate:result",
   run: "inf:task:run", pin: "inf:task:pin", steer: "inf:task:steer", interrupt: "inf:task:interrupt",
   notifications: "inf:settings:notifications:get",
+  // The fork's daily lock (docs/daily-lock.md): the cover's reading and its one button.
+  dailyLock: "inf:daily-lock:get", dailyLockConfirm: "inf:daily-lock:confirm",
   conversationState: "inf:conversation:state", computers: "inf:computers:presence",
   // INF-1109's phone approvals (docs/secrets.md, "Remote decisions").
   secretApprovals: "inf:secrets:approvals", secretEnroll: "inf:secrets:enroll", secretDecide: "inf:secrets:decide",
@@ -262,6 +264,12 @@ try {
   // The phone lists it, so its home sends which stop a waiting automation rule has and each integration row's Use on.
   const integrationUseOnChange = "integration-use-on";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${integrationUseOnChange}.md`))) throw new Error(`No contract change ${integrationUseOnChange}`);
+  // The phone lists it and draws the lock once its home lists it too (docs/daily-lock.md).
+  const dailyLockChange = "daily-lock";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${dailyLockChange}.md`))) throw new Error(`No contract change ${dailyLockChange}`);
+  // The phone lists it, so its home keeps Open the page and End the page on a card page's note (docs/card-pages.md).
+  const cardPagesChange = "card-pages";
+  if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${cardPagesChange}.md`))) throw new Error(`No contract change ${cardPagesChange}`);
   // The phone lists it because it leaves out its own steps lead for a body holding the host's, so its home sends that body whole.
   const planStepsInBodyChange = "plan-steps-in-body";
   if (!existsSync(join(REPO_ROOT, `src/shared/contract-changes/${planStepsInBodyChange}.md`))) throw new Error(`No contract change ${planStepsInBodyChange}`);

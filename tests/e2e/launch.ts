@@ -20,6 +20,7 @@ import { withoutRunnerSession } from "../helpers/runnerSession";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
+import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -762,6 +763,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     if (options.frameFocus !== false) emulateFocusInFrames(page);
     if (process.platform === "linux") await paintLikeAMac(app);
     await page.waitForLoadState("domcontentloaded");
+    // Under an older seed's migration the cover may already stand; it is turned off before the shell is waited for.
+    if (dailyLockOff === "ask")
+      await page.evaluate(async () => {
+        try {
+          await window.infinitary.dailyLock.set(false);
+        } catch {}
+      });
     // The page loads before the shell has drawn, and the key of a command
     // the shell runs does nothing until the shell follows the window's
     // commands: the launch is ready once the shell marks the keys as its own.

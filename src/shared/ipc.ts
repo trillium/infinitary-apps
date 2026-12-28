@@ -10,6 +10,7 @@ import { activityChannels } from "./channels/activity";
 import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
+import { dailyLockChannels } from "./channels/dailyLock";
 import { deviceChannels } from "./channels/devices";
 import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
@@ -156,6 +157,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof knowledgeChannels &
   typeof taskChannels &
   typeof settingsChannels &
+  typeof dailyLockChannels &
   typeof secretsChannels &
   typeof shellChannels &
   typeof activityChannels &
@@ -176,6 +178,7 @@ export const invokeContract: InvokeContract = {
   ...knowledgeChannels,
   ...taskChannels,
   ...settingsChannels,
+  ...dailyLockChannels,
   ...secretsChannels,
   ...shellChannels,
   ...activityChannels,

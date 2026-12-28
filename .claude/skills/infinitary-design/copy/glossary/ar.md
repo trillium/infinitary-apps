@@ -123,6 +123,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | fold (where an iPhone Duo folds) | الطيّة | |
 | folder picker (the computer's own) | نافذة اختيار المجلد | What Work in a folder on my computer opens; plainer than a word for picker. |
 | font (Settings → Appearance) | خط | |
+| fork | نسخة متشعّبة | As GitHub's Arabic docs say it; “fork” stays in mono where the app names it. |
 | form (a dialog to fill in) | استمارة | Never "نموذج", which names a model. |
 | frame (a frame inside a web page) | إطار | Plural "إطارات"; in the administrator guide's section on the crew's browser. |
 | Full access | وصول كامل | a Crew actions mode |

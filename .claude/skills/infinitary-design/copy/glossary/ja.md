@@ -120,6 +120,7 @@ A number placeholder sits directly against its counter with no space (「{count}
 | folder picker | フォルダの選択画面 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | フォント | |
 | forget (a computer, on the phone) | 登録を解除 | Kept apart from 削除 (Remove) and 離脱 (Leave). |
+| fork | フォーク | As GitHub's Japanese docs say it. |
 | frame (a frame inside a web page) | フレーム | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings → Runbooks group) | プロジェクトから | The group of runbooks a repository keeps in its .infinitary/runbooks folder; 「プロジェクトから：{project}」 for one project. |
 | Full access | フルアクセス | a Crew actions mode |

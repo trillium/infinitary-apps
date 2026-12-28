@@ -173,7 +173,14 @@ A create request is marked attempted before sending, so a lost response is recon
 A definite refusal clears that attempt and permits another explicit consent-button attempt.
 A fork that the person adds as a project asks once whether changes should contribute to its original project or stay in the fork.
 Not now on that question does the same as on the fork card: the change tasks it holds move to local-only delivery, and a later task asks again.
-Settings → Projects exposes that choice as Target project, with Original project and My fork.
+Settings → Projects exposes that choice as Target project, with Original project, My fork and Ask on each change.
+The app draws the same three choices on that card, and redraws a card it still shows when it starts, so an open question gains a choice a newer build offers.
+Ask on each change makes the project's own copy follow the fork, and every change task that has not started asks before it starts (`prepareTask`): the host raises one card per task, under `card-task-contribution-<task id>`, titled `Where should <the task's title> go?`, with Contribute to original, Keep in my fork and Not now.
+A change that already has a branch, a working copy or a pull request keeps the route it started with, since a branch cut from the fork's main would carry the fork's own commits onto the original as one pull request.
+The task's saved route is its own answer, recorded before it starts, and never the project's ask value.
+Contribute to original records the original as that change's destination with the fork as its push address, and makes the change a pull request even in a project whose Delivery is Local only; Keep in my fork follows the project's Delivery; Not now builds it locally.
+The first mate passes its own pick and a one-line reason with `create_task` (`target` and `target_reason`), judged against the project's directions: the card defaults to that pick where it made one and quotes the reason, and otherwise to Keep in my fork.
+Neither the pick nor the answer changes the project's saved route, so the next change asks again.
 The first destination choice works for an imported project with prepared working copies; those tasks keep their previous push and publication targets.
 A later destination change waits until the project's current code working copies finish.
 Equivalent origins retain their existing Git transport, while Settings address changes and project removal clear only contribution-managed push addresses.
@@ -208,9 +215,18 @@ The host refuses both direct and reviewed merges on that contribution.
 The existing change watcher keeps reading the upstream request, records its open, merged or closed state, and steers the crewmate when the host reports new activity; while a runbook asks for the comment wake and the crewmate's conversation holds that guidance, only a change of state steers it, and new comments reach it as that wake ("Comments on a pull request").
 The crewmate reads maintainer comments through the existing host reads and pushes requested fixes to the same fork branch.
 Its waiting state says Waiting for the maintainers, and its story note's existing status line follows the confirmed external outcome.
-Before a contribution opens or answers its pull request, `open_change` reads the branch's own commits, those past where its range starts, and tests each one's author and committer address with `creditable`, the batch credit's own test (`forge/contributionCredit.ts`).
+Before a contribution opens or answers its pull request,
+`open_change` reads the branch's own commits,
+those past where its range starts,
+and tests each one's author and committer address with `creditable`,
+the batch credit's own test (`forge/contributionCredit.ts`).
 The address is read as written, since `.mailmap` changes nothing where the project lives.
-The pull request opens whatever they credit, the captain's choice of a warning over a stop: the delivery keeps the count at that version (`contributionCredit`), the status line adds how many commits credit nobody when any do, in the reader's language, and `open_change`'s answer names the count and the addresses so the crewmate reports them.
+The pull request opens whatever they credit,
+the captain's choice of a warning over a stop:
+the delivery keeps the count at that version (`contributionCredit`),
+the status line adds how many commits credit nobody when any do,
+in the reader's language,
+and `open_change`'s answer names the count and the addresses so the crewmate reports them.
 A project the sign-in can push to reads nothing here.
 Evidence: `forge/contributionCredit.bounded.test.ts` holds the count over every branch of up to three own commits and a merge, and `tests/e2e/fork-contribution.spec.ts` the line on the note.
 While a check still runs on its version it counts as working; once only the maintainers can move it, its posture is idle and the task rests at Working's end under waiting on others, out of the Working count.

@@ -302,7 +302,7 @@ The sweep checks visible words and placeholders for the long pseudo-language's b
 
 The window defines `window.infinitary` once per page, so a file opens one window and holds one test; a journey's tests that each launched the app become one test with named sections, in order.
 A test sizes the page as the journey sized the window: `openSize()` (`tests/browser/window.ts`) is the app's default window, and `page.viewport` any other, such as the smallest.
-Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), and boxes compared with each other (`layout.ts`).
+Reading a screen goes through the shared readers beside the tests: the card stack's shown card, its body's and its settle facts' frames, and the answers the core gives its close (`stack.ts`), the main message box and a pasted picture (`prompt.ts`), the stage's characters and crew (`crew.ts`), Find in this card's field at a phone's width, its room for the typed words and its parts clear of the head's buttons (`findRoom.ts`), the words a button draws broken over two lines (`brokenWords.ts`), and boxes compared with each other (`layout.ts`).
 A card body with no script draws in its own frame, as in the app, and so do a settle card's facts; a frame the shell serves over its own scheme - a scripted card body, a panel, the task record, Now, the task browser - mounts and stays empty in a page.
 A card's pictures are the core's own copies: the home reads each through `inf:cards:picture` and names it by a data address in the card's body, since a page cannot load the shell's scheme.
 `bodyDrawn(title)` waits until the shown card's body has drawn, and `inCardBody(title, read)` runs `read` inside it.
@@ -323,9 +323,15 @@ Vite serves the page the libraries it imports from a saved bundle under `node_mo
 So the browser project's plugin (`tests/helpers/browserLibraries.ts`) names every library the page imports in Vite's `optimizeDeps.include`, read on every run from the browser tests through the project's own files: a library the window starts to import changes the saved bundle's hash, and Vite bundles again before the first test.
 A saved bundle that lacks a listed library though its hash matches is bundled again too.
 A worker's imports are left out, as Vite's own scan leaves them, so a test that starts a worker bundles that worker's libraries as it starts it.
-Vitest imports a project's global setups together in one Vite module runner, and Vite 7 hands a module in an import cycle to a second importer unfinished, so two setups of one project never reach the same import cycle (`tests/global-setup-cycles.test.ts`).
+Vitest imports a project's global setups together in one Vite module runner,
+and Vite 7 hands a module in an import cycle to a second importer unfinished,
+so two setups of one project never reach the same import cycle (`tests/global-setup-cycles.test.ts`).
 A pull request version that touches the renderer or its browser tests runs the whole browser project in `ci.yml`'s `browser-tests` jobs, three groups split by `--shard` and the browser files' measured times on machines of their own, each about four minutes with its minute of setup, where one job took a median of about eight; any other version runs only the browser files that import or read a changed file, in the reader step ("Notes", "What a pull request runs").
-`verify.yml`'s browser test group, a job of every swept batch's check and of main's, runs every browser file, and `ci.yml`'s requested `unit-tests` sweep runs them in a browser group of its own beside the three in-memory groups; all three install Chromium through `.github/actions/browser-chromium`.
+`verify.yml`'s browser test group,
+a job of every swept batch's check and of main's,
+runs every browser file,
+and `ci.yml`'s requested `unit-tests` sweep runs them in a browser group of its own beside the three in-memory groups;
+all three install Chromium through `.github/actions/browser-chromium`.
 A journey that only draws the window and reads it moves here, and its original is deleted as its twin lands, so the swept batch checks the window through its twin.
 A journey stays when it needs what the browser layer cannot give the page: main or the core at work, a frame served over the app's own scheme, whose body a page cannot load, or a change of display density, which Chromium tells only a top-level page and the test page is a frame.
 A seeded home holds no signed-in account: its core would check one against its provider, so a story about accounts writes their answers in the test, or stays a journey when it proves the core's own handling of them.

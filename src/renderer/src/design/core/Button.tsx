@@ -221,7 +221,10 @@ export function Button({
       ) : (
         // The shown label inherits, never "visible": a parent put aside, such
         // as the notices under a maximized card, keeps it hidden and unpressed.
-        <span style={pendingCell}>
+        // The pending word is never broken: squeezed below its width, it runs
+        // on into the padding, whose key a pending button hides, and `minWidth`
+        // keeps it from widening the label's own room, at rest or pressed.
+        <span style={{ ...pendingCell, minWidth: 0 }}>
           <span
             aria-hidden={pending || undefined}
             style={{ ...pendingLabelBox, visibility: pending ? "hidden" : "inherit" }}
@@ -229,8 +232,14 @@ export function Button({
             {children}
           </span>
           <span
+            data-button-pending=""
             aria-hidden={!pending || undefined}
-            style={{ ...pendingLabelBox, visibility: pending ? "inherit" : "hidden" }}
+            style={{
+              ...pendingLabelBox,
+              minWidth: 0,
+              overflowWrap: "normal",
+              visibility: pending ? "inherit" : "hidden",
+            }}
           >
             {pendingLabel}
           </span>

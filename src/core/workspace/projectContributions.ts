@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
 import { type Card, FIRSTMATE_CARD_META } from "@shared/cards";
 import {
+  asksEachChange,
   CONTRIBUTION_WORDS,
+  type ContributionDestination,
+  type ContributionPick,
   type ContributionProject,
   type ContributionRoute,
   contributesUpstream,
@@ -11,7 +14,7 @@ import {
 } from "@shared/contributions";
 import type { FmEvent } from "@shared/events";
 import { forgeOf } from "@shared/forge";
-import { type Said, said } from "@shared/i18n/said";
+import { englishOf, type Said, said } from "@shared/i18n/said";
 import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repos";
 import { type Forge, ForgeAllowanceSpent, ForgeError, ForgeWriteError } from "../forge";
 import { escapeCardText } from "../orchestrator/cardText";
@@ -24,6 +27,16 @@ const stamp = (route: ContributionRoute) =>
   createHash("sha256").update(JSON.stringify(route)).digest("hex");
 
 const offerCardId = (repoId: string) => `card-project-contribution-${repoId}`;
+const askCardId = (taskId: string) => `card-task-contribution-${taskId}`;
+/** One way out of both destination cards and of a change's own card. */
+const NOT_NOW_LABEL = "Not now";
+
+/**
+ * Why a start, a publication or a setup waited: the same sentence for the
+ * project's card and for a task's own, since the start cannot say which.
+ */
+export const CONTRIBUTION_HOLD =
+  "The contribution card needs the captain's choice before this task can start, push or publish. Nothing was opened.";
 
 /** Project-owned fork routing, with creation reachable only from an app-authored consent card. */
 export class ProjectContributions {
@@ -43,6 +56,10 @@ export class ProjectContributions {
       note: (text: string | Said, outcome: "applied" | "failed") => void;
       /** A later destination change waits for the project's current code tasks. */
       hasWorkingCopy?: (repoId: string) => boolean;
+      /** Whether the host still shows the card under this id, for a redraw at start. */
+      cardOpen?: (id: string) => boolean;
+      /** The record's own Start, so an answered card lets the task it held go. */
+      startTask?: (taskId: string) => void;
     },
   ) {}
 
@@ -55,7 +72,13 @@ export class ProjectContributions {
     const record = tasks.get(taskId);
     if (!record?.repoId) return undefined;
     const repo = this.options.repos.get(record.repoId);
-    if (!opensPullRequest(deliveryForRecord(record, repo?.delivery, repo))) return undefined;
+    // A project that asks on each change asks before a local-only start too: the
+    // answer may be Contribute to original, which makes this task a pull request.
+    if (
+      !opensPullRequest(deliveryForRecord(record, repo?.delivery, repo)) &&
+      !asksEachChange(repo?.contribution)
+    )
+      return undefined;
     await this.finishChoice(record.repoId);
     if (
       (record.delivery?.publicationOrigin !== undefined || record.delivery?.contribution) &&
@@ -76,22 +99,155 @@ export class ProjectContributions {
     const selected = this.options.repos.get(record.repoId);
     const route = selected?.contribution;
     if (!route || !selected) return undefined;
-    if (route.destination === null || !route.fork)
-      return "The project's contribution card needs the captain's choice before this task can start, push or publish. Nothing was opened.";
-    const preferredPush = await git(selected.path, [
-      "config",
-      "--get",
-      "remote.origin.pushurl",
-    ]).catch(() => "");
+    // The task's answer to its own card stands while its project still asks:
+    // never the project's Ask on each change, which is a question and not a
+    // destination. A project that settled on one destination re-reads it here,
+    // as it did before this choice existed.
+    const own = prepared?.delivery?.contribution;
+    if (own && own.destination !== "ask" && asksEachChange(route)) {
+      this.options.withdraw?.(askCardId(taskId), "answered");
+      return undefined;
+    }
+    if (route.destination === null || !route.fork) return CONTRIBUTION_HOLD;
+    if (asksEachChange(route)) {
+      // Only work that has not started asks. A branch already cut from the
+      // fork's main would carry the fork's own commits onto the original as a
+      // pull request, and an active task has no start left to hold.
+      if (prepared?.branch || prepared?.worktreeDir || prepared?.delivery?.prNumber !== undefined)
+        return undefined;
+      this.askTask(
+        selected,
+        prepared ?? record,
+        route,
+        contributionTransport(route.fork, await this.pushAddress(selected)),
+      );
+      return CONTRIBUTION_HOLD;
+    }
     tasks.delivery.recordChangeEvidence(taskId, {
       contribution: route,
-      publicationPushOrigin: contributionTransport(route.fork, preferredPush || selected?.origin),
+      publicationPushOrigin: contributionTransport(route.fork, await this.pushAddress(selected)),
       publicationOrigin: contributionTransport(
         route.destination === "upstream" ? route.upstream : route.fork,
         selected?.origin,
       ),
     });
     return undefined;
+  }
+
+  /**
+   * Where the fork is pushed: the address the person set on the project's own
+   * remote, else the fork's clone address. One reader, so a change and the
+   * work after it never disagree.
+   */
+  private async pushAddress(repo: RepoView): Promise<string | null> {
+    const preferred = await git(repo.path, ["config", "--get", "remote.origin.pushurl"]).catch(
+      () => "",
+    );
+    return preferred?.trim() || repo.origin;
+  }
+
+  /**
+   * Redraw the project's own card where the host still shows it: a build from
+   * before Ask on each change drew it without that button, and the person's
+   * open question gains it without being asked again. A card that is not open
+   * is never raised: the question it asked is answered or gone.
+   */
+  redrawOffers(): void {
+    for (const repo of this.options.repos.list()) {
+      if (repo.kind !== "project") continue;
+      const route = repo.contribution;
+      // A project whose route is settled asks nothing: a card left open under
+      // its id is not its destination question.
+      if (!route || (route.destination !== null && route.fork)) continue;
+      if (this.options.cardOpen?.(offerCardId(repo.id)) === false) continue;
+      this.offer(repo);
+    }
+  }
+
+  /**
+   * One change asks where it goes: the card the first mate's pick and reason
+   * default, raised when the task was held before its start.
+   */
+  private askTask(
+    repo: RepoView,
+    record: { id: string; title: string },
+    route: ContributionRoute,
+    pushOrigin: string,
+  ) {
+    if (!route.fork) return;
+    // The fork's push address is kept with the task now, so its answer records
+    // it without another read and the person's own remote is never dropped.
+    this.options.tasks?.delivery.recordChangeEvidence(record.id, {
+      publicationPushOrigin: pushOrigin,
+    });
+    const pick = this.pickOf(record.id);
+    const toUpstream = pick?.destination === "upstream";
+    const arg = (action: string) =>
+      `contribution:${JSON.stringify({
+        repo: repo.id,
+        task: record.id,
+        action,
+        before: stamp(route),
+      })}`;
+    const action = (id: string, label: string, picked: string, primary: boolean) => ({
+      id,
+      label,
+      ...(primary ? { default: true } : {}),
+      effect: { kind: "host" as const, op: "apply-project-change" as const, arg: arg(picked) },
+    });
+    const pickLabel = toUpstream
+      ? CONTRIBUTION_WORDS.contribute
+      : CONTRIBUTION_WORDS.keepForkShort();
+    const body = [
+      `<p>${escapeCardText(
+        englishOf(
+          said("contributionAskTaskBody", {
+            project: repo.name,
+            upstream: route.upstream.fullName,
+            fork: route.fork.fullName,
+          }),
+        ),
+      )}</p>`,
+      ...(pick
+        ? [
+            `<p>${escapeCardText(englishOf(said("contributionAskTaskPick", { pick: pickLabel })))}</p>`,
+            ...(pick.reason?.trim()
+              ? [
+                  `<p>${escapeCardText(englishOf(said("contributionAskTaskReason", { reason: pick.reason.trim() })))}</p>`,
+                ]
+              : []),
+          ]
+        : []),
+    ].join("");
+    this.options.raise({
+      id: askCardId(record.id),
+      taskId: record.id,
+      title: englishOf(said("contributionAskTaskTitle", { task: record.title })),
+      meta: FIRSTMATE_CARD_META,
+      body,
+      actions: [
+        action("task-upstream", CONTRIBUTION_WORDS.contribute, "upstream", toUpstream),
+        action("task-fork", CONTRIBUTION_WORDS.keepForkShort(), "fork", !toUpstream),
+        {
+          id: "task-not-now",
+          label: NOT_NOW_LABEL,
+          declines: true,
+          effect: {
+            kind: "host" as const,
+            op: "decline-project-change" as const,
+            arg: arg("local"),
+          },
+        },
+      ],
+    });
+  }
+
+  /** The first mate's pick for this task, with its reason, before the card is answered. */
+  private pickOf(taskId: string): { destination: ContributionPick; reason?: string } | undefined {
+    const pick = this.options.tasks?.get(taskId)?.delivery?.contributionPick;
+    return pick && (pick.destination === "upstream" || pick.destination === "fork")
+      ? pick
+      : undefined;
   }
 
   /** Read facts on add (both Settings and the first mate), or before publication for older projects. */
@@ -213,7 +369,7 @@ export class ProjectContributions {
         : CONTRIBUTION_WORDS.consentTitle(repo.name),
       meta: FIRSTMATE_CARD_META,
       body: choice
-        ? `<p>${name} is your fork of <span class="inf-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, or keep changes in your fork.</p><p>You can change Target project in Settings → Projects later.</p>`
+        ? `<p>${name} is your fork of <span class="inf-mono">${escapeCardText(route.upstream.fullName)}</span>.</p><p>Contribute to the original project, keep changes in your fork, or ask where each change goes.</p><p>You can change Target project in Settings → Projects later.</p>`
         : route.creationAttempted
           ? `<p>The host has not confirmed your fork of ${name} yet.</p><p>Infinitary will read the result before sending anything else. It will not repeat an uncertain request.</p>`
           : `<p>Your sign-in cannot push to ${name}. Making your fork lets Infinitary contribute changes to its maintainers.</p><p>Infinitary asks once for this project, reuses your fork, and leaves merging to the maintainers.</p>`,
@@ -221,9 +377,10 @@ export class ProjectContributions {
         ? [
             action("contribute-upstream", CONTRIBUTION_WORDS.contribute, "upstream", true),
             action("keep-fork", CONTRIBUTION_WORDS.keepFork, "fork"),
+            action("ask-each-change", CONTRIBUTION_WORDS.askEachChange(), "ask"),
             {
               id: "not-now",
-              label: "Not now",
+              label: NOT_NOW_LABEL,
               declines: true,
               effect: {
                 kind: "host" as const,
@@ -241,7 +398,7 @@ export class ProjectContributions {
             ),
             {
               id: "not-now",
-              label: "Not now",
+              label: NOT_NOW_LABEL,
               declines: true,
               effect: {
                 kind: "host" as const,
@@ -258,6 +415,7 @@ export class ProjectContributions {
     try {
       const ask = JSON.parse(raw?.slice("contribution:".length) ?? "null") as {
         repo: string;
+        task?: string;
         action: string;
         before: string;
       } | null;
@@ -268,7 +426,11 @@ export class ProjectContributions {
           "The project's contribution settings changed. Read them before choosing again.",
         );
       this.checkHost(repo, repo.contribution);
-      if (ask.action === "upstream" || ask.action === "fork") {
+      if (ask.task) {
+        this.answerTask(repo, ask.task, ask.action);
+        return;
+      }
+      if (ask.action === "upstream" || ask.action === "fork" || ask.action === "ask") {
         await this.choose(repo.id, ask.action);
         return;
       }
@@ -316,6 +478,7 @@ export class ProjectContributions {
   decline(raw: string | undefined): void {
     const ask = JSON.parse(raw?.slice("contribution:".length) ?? "null") as {
       repo: string;
+      task?: string;
       action: string;
       before: string;
     } | null;
@@ -323,6 +486,12 @@ export class ProjectContributions {
     const tasks = this.options.tasks;
     if (ask?.action !== "local" || !repo?.contribution || !tasks) return;
     if (stamp(repo.contribution) !== ask.before) return;
+    // One task's own Not now: it builds here as a local branch, and its route is
+    // recorded so this task never asks again. The project's route keeps asking.
+    if (ask.task) {
+      this.resolveTask(repo, ask.task, "fork", { local: true });
+      return;
+    }
     // Only a row with a delivery policy can change it: the first mate's decision
     // rows, reviews and folder repairs in the project have none, and updateFields refuses them.
     const held = tasks
@@ -342,6 +511,49 @@ export class ProjectContributions {
         said("projectsContributionBuildLocally", { count: held.length, project: repo.name }),
         "applied",
       );
+  }
+
+  /**
+   * One change's answer: its own route is recorded, never the project's ask
+   * value, and the task it held starts as the answer says.
+   */
+  private answerTask(repo: RepoView, taskId: string, action: string): void {
+    if (action !== "upstream" && action !== "fork") return;
+    this.resolveTask(repo, taskId, action);
+  }
+
+  /**
+   * The captain's answer to one change. A change kept in the fork follows the
+   * project's Delivery; one sent to the original is a pull request even where
+   * the project builds locally, so the click sets that task's delivery.
+   */
+  private resolveTask(
+    repo: RepoView,
+    taskId: string,
+    pick: ContributionPick,
+    options: { local?: boolean } = {},
+  ): void {
+    const tasks = this.options.tasks;
+    const route = repo.contribution;
+    const record = tasks?.get(taskId);
+    if (!tasks || !route?.fork || !record || record.repoId !== repo.id) return;
+    const destination = pick === "upstream" ? route.upstream : route.fork;
+    const source = contributionTransport(destination, repo.origin);
+    tasks.delivery.recordChangeEvidence(taskId, {
+      contribution: { ...route, destination: pick },
+      publicationOrigin: source,
+      publicationPushOrigin:
+        record.delivery?.publicationPushOrigin ?? contributionTransport(route.fork, repo.origin),
+    });
+    const policy = options.local
+      ? "local-only"
+      : pick === "upstream" && !opensPullRequest(deliveryForRecord(record, repo.delivery))
+        ? "direct-pr"
+        : undefined;
+    if (policy && tasks.policiesOf(record)?.delivery)
+      tasks.updateFields(taskId, { policies: { delivery: policy } }, "captain");
+    this.options.withdraw?.(askCardId(taskId), "answered");
+    this.options.startTask?.(taskId);
   }
 
   private announce(repo: RepoView): void {
@@ -394,10 +606,7 @@ export class ProjectContributions {
       !contributionOriginMatches(route.upstream, origin, repo.host?.kind)
     )
       return;
-    const preferredPush = await git(repo.path, ["config", "--get", "remote.origin.pushurl"]).catch(
-      () => "",
-    );
-    const pushOrigin = contributionTransport(route.fork, preferredPush || repo.origin);
+    const pushOrigin = contributionTransport(route.fork, await this.pushAddress(repo));
     tasks.delivery.recordChangeEvidence(taskId, {
       contribution: route,
       publicationPushOrigin: pushOrigin,
@@ -484,7 +693,7 @@ export class ProjectContributions {
   }
 
   /** Serialize target writes; a new task waits before reading its branch's route. */
-  choose(repoId: string, destination: "upstream" | "fork", notify = true): Promise<RepoView> {
+  choose(repoId: string, destination: ContributionDestination, notify = true): Promise<RepoView> {
     const previous = this.choosing.get(repoId);
     const next = previous
       ? previous.catch(() => {}).then(() => this.chooseOnce(repoId, destination, notify))
@@ -498,7 +707,7 @@ export class ProjectContributions {
 
   private async chooseOnce(
     repoId: string,
-    destination: "upstream" | "fork",
+    destination: ContributionDestination,
     notify: boolean,
   ): Promise<RepoView> {
     const repo = this.options.repos.get(repoId);
@@ -549,7 +758,9 @@ export class ProjectContributions {
       { notify, originChanged: repo.origin !== origin },
     );
     this.options.note(
-      `New tasks in ${repo.name} now go to ${destination === "upstream" ? "the original project's maintainers" : "your fork"}.`,
+      destination === "ask"
+        ? said("contributionTargetAsk", { project: repo.name })
+        : `New tasks in ${repo.name} now go to ${destination === "upstream" ? "the original project's maintainers" : "your fork"}.`,
       "applied",
     );
     return updated;

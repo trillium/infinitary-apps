@@ -204,6 +204,9 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           return { taskId: "", key: "", text: caught.message };
         throw caught;
       }
+      // The first mate's own judgment of where this change belongs, recorded
+      // before anything starts, so the card the captain answers defaults to it.
+      if (contributionPick) tasks.delivery.recordChangeEvidence(record.id, { contributionPick });
       host.asks.attach(record.id, "create_task", true);
       const watched = waitsFor ? supervisor.holdRules.watchStart(record.id, waitsFor) : undefined;
       // The captain asked for it to wait, as when they chose to file it for

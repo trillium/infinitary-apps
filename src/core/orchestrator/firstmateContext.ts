@@ -8,6 +8,7 @@ import {
   cardWord,
   isPlayableBody,
 } from "@shared/cards";
+import { asksEachChange } from "@shared/contributions";
 import { HOME } from "@shared/deviceNames";
 import { forgePlace } from "@shared/forge";
 import { inLanguage } from "@shared/i18n/current";
@@ -687,6 +688,13 @@ export class FirstmateContext {
         name: repo.name,
         ...projectFact(repo, projects.get(repo.id)),
         scope: repo.scope || "not set",
+        ...(asksEachChange(repo.contribution)
+          ? {
+              // i18n-exempt: served only to the first mate's model (docs/forge.md).
+              target_project:
+                "asks where each change goes: on create_task pass target, original or fork, from the project's own directions, and target_reason, one line the captain's card quotes, such as which part only this fork's workflow needs. The card then defaults to target, or to the fork without one",
+            }
+          : {}),
         // What decides how its work merges, which its row in repos gives a new conversation.
         ...(compact
           ? { delivery: repo.delivery, autonomy: repo.autonomy, rigor: repo.rigor ?? "" }

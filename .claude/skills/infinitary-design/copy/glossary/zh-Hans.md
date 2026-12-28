@@ -119,6 +119,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | folder picker (the computer's own) | 文件夹选择器 | What Work in a folder on my computer opens; as the file picker is 文件选择器. |
 | font (Settings → Appearance) | 字体 | |
 | forget (a computer, on the phone) | 忘记 | Leave stays 离开. |
+| fork | fork | As GitHub's Simplified Chinese pages write it; the repository is “fork 出来的仓库”. |
 | frame (a frame inside a web page) | 框架 | In the administrator guide's section on the crew's browser. |
 | From your projects (Settings, Runbooks group) | 来自你的项目 | Runbooks a repository keeps in its own `.infinitary/runbooks` folder. |
 | Full access | 完全访问 | a Crew actions mode |

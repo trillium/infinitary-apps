@@ -114,6 +114,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | folder picker | 폴더 선택 창 | The system window for choosing a folder, as the app's own message names it. |
 | font (Settings → Appearance) | 글꼴 | |
 | forget (a computer, on the phone) | 지우기 | As iOS forgets a network; kept apart from 제거 and 나가기. |
+| fork | 포크 | As GitHub's Korean docs say it. |
 | frame (a frame inside a web page) | 프레임 | In the administrator guide's section on the crew's browser. |
 | Full access | 전체 권한 | a Crew actions mode |
 | gate | 관문 | What work passes before it merges; kept apart from 검사 |

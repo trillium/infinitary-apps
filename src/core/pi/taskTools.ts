@@ -82,6 +82,12 @@ export type TaskToolsDelegate = {
     priority?: number;
     /** The basis the step names; the host verifies it when the step dispatches. */
     shape?: WorkShapeAsk;
+    /**
+     * Where a change belongs in a project asking on each change, as the first
+     * mate judged it from that project's directions; the captain's card
+     * defaults to it.
+     */
+    contributionPick?: { destination: "upstream" | "fork"; reason?: string };
     /** The captain asked for it to wait, as when they chose to file it for later (INF-4165 finding 3). */
     captainStop?: boolean;
     /** The outside event a side-effect task waits for, as a plan part's start does. */
@@ -371,6 +377,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
       ),
       branch: Type.Optional(Type.String({ description: "As spawn_crewmate's branch." })),
       into: Type.Optional(Type.String({ description: "As spawn_crewmate's into." })),
+      target: Type.Optional(
+        stringEnum(["original", "fork"], {
+          description: "As the project's target_project says.",
+        }),
+      ),
+      target_reason: Type.Optional(Type.String()),
       tags: Type.Optional(TAGS_PARAM),
       markers: Type.Optional(MARKERS_PARAM),
     }),
@@ -416,6 +428,12 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.branch === undefined ? {} : { branch: params.branch }),
         ...(into && "into" in into && into.into ? { into: into.into } : {}),
       };
+      const contributionPick = params.target
+        ? {
+            destination: params.target === "original" ? ("upstream" as const) : ("fork" as const),
+            ...(params.target_reason?.trim() ? { reason: params.target_reason.trim() } : {}),
+          }
+        : undefined;
       const intent = parseSpawnIntent({
         goal: params.goal,
         ...(params.user_words !== undefined ? { user_words: params.user_words } : {}),
@@ -443,6 +461,7 @@ export function createTaskTools(delegate: TaskToolsDelegate) {
         ...(params.start_policy ? { startPolicy: params.start_policy } : {}),
         ...(params.priority !== undefined ? { priority: params.priority } : {}),
         ...(Object.keys(shape).length > 0 ? { shape } : {}),
+        ...(contributionPick ? { contributionPick } : {}),
         ...(params.captain_stop ? { captainStop: true } : {}),
       });
       // A refused filing answers with no task id, and its words alone.

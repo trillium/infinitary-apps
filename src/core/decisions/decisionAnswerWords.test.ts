@@ -21,8 +21,8 @@ import { BOT_COMMENT_QUESTION } from "./botCommentScreen";
 import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
+import { NOTE_DIGEST_QUESTION } from "./fork_noteDigest";
 import { mergeQuestion, readingQuestion } from "./mergeQuestion";
-import { NOTE_DIGEST_QUESTION } from "./noteDigest";
 import { STALE_CARD_QUESTION } from "./staleCardCheck";
 import { tagQuestions } from "./tagQuestion";
 

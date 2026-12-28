@@ -1,9 +1,9 @@
-import { NOTE_DIGEST_QUESTION } from "../../../src/core/decisions/noteDigest";
+import { NOTE_DIGEST_QUESTION } from "../../../src/core/decisions/fork_noteDigest";
 import type { Scenario } from "../mockProvider";
 
 /**
  * The morning digest's question on the person's own model
- * (`src/core/decisions/noteDigest.ts`): the stand-in answers `unfinished`
+ * (`src/core/decisions/fork_noteDigest.ts`): the stand-in answers `unfinished`
  * for a note whose words carry `UNFINISHED_WORDS` and `finished` for any
  * other, and keeps in `asked` each of `titles` a question named. Hermetic
  * replay of what the host does with the answers, not a claim about how a

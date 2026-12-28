@@ -41,7 +41,7 @@ import type { HomeSource } from "./connection/connection";
 import type { Connector } from "./connector/connector";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
-import type { startNoteDigest } from "./decisions/noteDigest";
+import type { startNoteDigest } from "./decisions/fork_noteDigest";
 import type { startCorrections } from "./decisions/startCorrections";
 import type { startStaleCards } from "./decisions/startStaleCards";
 import type { startTaskTagger } from "./decisions/taskTagger";

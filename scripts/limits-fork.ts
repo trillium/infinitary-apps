@@ -46,7 +46,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     ),
   },
   // The morning note digest (docs/card-threads.md, "The morning digest").
-  "src/core/decisions/noteDigest.ts": {
+  "src/core/decisions/fork_noteDigest.ts": {
     NOTE_WORDS_LIMIT: physical(
       "the question reads the note's head and tail with ... between; the digest keeps its whole words, and a note read as unclear stays open",
     ),

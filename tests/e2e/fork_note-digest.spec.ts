@@ -17,7 +17,7 @@ import { seedRepo } from "./githubStub";
 import { launchApp, SHORT_TICK } from "./launch";
 import { openModelsBoard } from "./modelsBoard";
 import { readSavedData } from "./savedData";
-import { noteDigestAnswers, UNFINISHED_WORDS } from "./scenarios/noteDigest";
+import { noteDigestAnswers, UNFINISHED_WORDS } from "./scenarios/fork_noteDigest";
 import { noteDone, showCard, shownCard, shownCardFrame } from "./stack";
 import { pressKey } from "./windowKeys";
 

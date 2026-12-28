@@ -10,7 +10,7 @@ import { SettingsStore } from "../storage/settingsStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { type LegacyTaskStatus, seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
-import { NOTE_DIGEST_RETRY_MS, NoteDigest } from "./noteDigest";
+import { NOTE_DIGEST_RETRY_MS, NoteDigest } from "./fork_noteDigest";
 
 /**
  * The morning digest, from the captain's ask "One daily digest": each

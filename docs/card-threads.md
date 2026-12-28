@@ -884,7 +884,7 @@ Snooze is never a footer button, so it ends no work and the corner stays the one
 ## The morning digest
 
 Each morning, the crewmates' notes from the day before that ask the captain nothing go into one first mate note, and their tasks close.
-`src/core/decisions/noteDigest.ts` owns it: `NoteDigest.tick` runs on the shared tick and at boot, once a local day from 7:00 AM (`NOTE_DIGEST_HOUR`; a development run's `INFINITARY_NOTE_DIGEST_HOUR` names another hour), and the `note-digest-day` settings row keeps the day it last ran, written in the same commit as the digest note.
+`src/core/decisions/fork_noteDigest.ts` owns it: `NoteDigest.tick` runs on the shared tick and at boot, once a local day from 7:00 AM (`NOTE_DIGEST_HOUR`; a development run's `INFINITARY_NOTE_DIGEST_HOUR` names another hour), and the `note-digest-day` settings row keeps the day it last ran, written in the same commit as the digest note.
 It reads the crewmate notes on the stack whose newest offer (`CardService.shownAt`) fell on the day before, by the local clock; an older note stays where it is.
 Typed facts keep a note out without asking about it: another open card asks about its task (`asksAbout`); it carries steps, an after-merge list or a live attachment, or asks, continues or awaits its author; it is snoozed; a reply under it waits on its author; or its task holds a step for the captain, waits in the backlog (`backlogSince`), or has a turn starting or running (`activity`).
 The `note-digest` decision use then reads each other note's title and whole words, folded sections included, and answers `finished`, `unfinished` or `unclear`; only `finished` goes in, so a note that names work still to do stays open.

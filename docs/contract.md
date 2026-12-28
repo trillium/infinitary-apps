@@ -392,6 +392,7 @@ A fresh reading can include `disks` with a name, free bytes and total bytes per 
 The published startup entry also carries `startup: true` and a name in the home’s language.
 Viewers use the marker to translate that name locally, leaving other disk names unchanged.
 The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure and known disks, never the raw memory counts.
+The published reading keeps every raw count, and a panel is handed installed memory, the memory-used figure, Mac pressure and each computer's line of declared runs (`load`), never the raw counts.
 
 ### Files
 

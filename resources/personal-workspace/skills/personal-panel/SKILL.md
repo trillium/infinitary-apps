@@ -175,6 +175,9 @@ A fresh `reading` carries `ageMs`, `memoryUsedBytes` when the reading has a figu
 A fresh `reading.disks` can list the startup disk (`Startup disk` in English, localized by the app) and disks holding open tasks’ working copies, each with `name`, `freeBytes` and `totalBytes`.
 A missing list or disk means unknown (an older computer or an unavailable reading), never zero.
 Show `memoryUsedBytes` divided by installed memory as RAM used, and installed memory minus the figure as free.
+Each computer also has `load`, its line of declared heavy runs: `status` and `runs`, each run with `taskId`, `state` (waiting or running), `ahead` (runs waiting before it), `priority` (absent is normal; 0 urgent, 1 high, 3 low), `demand`, `reason` (line, capacity, pressure, unavailable or disk), `ageMs` (time waited) and `runningMs`.
+`status: "unknown"` with no `runs` means the computer sent no line, and a window older than this field gives no `load`: show unknown, never an empty line.
+`unknown` with `runs` is the last line seen, old: mark it so.
 A missing figure is unknown: show RAM as unavailable, never as zero and never by adding the raw counts.
 `memoryPressure` is an optional Mac fact (`normal`, `warning` or `critical`); absent is not zero and not a capacity number.
 These are computer readings, not task limits or guaranteed capacity.

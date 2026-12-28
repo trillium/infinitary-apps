@@ -915,6 +915,16 @@ Each fixed-context test keeps a list of them, `PROTECTED` in `tests/firstmate-fi
 - **A new sentence joins in the change that adds it.**
   A change that adds or restores a served sentence deciding one of the six intents adds its entry, naming the intent and the rule it serves.
 
+## The fork's file names
+
+Every file the fork adds starts with `fork_` (`fork_gadgetTools.ts`), and a copied folder takes the prefix and keeps the names inside it.
+`node scripts/fork_rename.ts <path>...` (or `--list <file>`) renames files and folders, rewrites, in every tracked file without a NUL byte, every import specifier, path and file name that names them, runs Biome's safe fixes and every generator, and appends each move to `.capabilities/fork-renames.txt`.
+It leaves release notes, contract changes, prompt revisions, generated files, Android files and every line upstream's own copy of a file has as written.
+After a rebase onto a rename, `node scripts/fork_rename.ts --repair` rewrites the old names a branch still holds, from that map.
+`node scripts/fork_name_check.ts` runs in `pnpm check` and so in `pnpm check:changed` and the branch check: a file the branch adds that upstream's tree at the commit `.capabilities/upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a name something else fixes, and its message names the `fork_` name and the command that renames it.
+The name check reads that tree only when an added file lacks the prefix, and a clone that lacks the commit fetches its trees into a throwaway repository, never its own.
+When that tree cannot be read, upstream's code-file list stands in and the check says so.
+
 ## The size check on AGENTS.md
 
 `AGENTS.md` is read by every agent session in this project, so it holds only the captain's principles, pointers to ground truth and the rules no check stops; its own "Maintaining this file" says what belongs.

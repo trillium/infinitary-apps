@@ -690,6 +690,7 @@ After one second the word goes and the box sends as its Send button does (the wa
 A wait starts only on an edit that ends at or after the ender, as on the desktop, so a correction earlier in a draft that already ends in one sends nothing.
 The phone has no open-code-block rule: a word last inside an open fence starts a wait too.
 The message box and a card's reply take the send as their Send buttons do, so the keyboard goes away where the desktop keeps focus; a task's message box keeps it.
+The box keeps no focus of its own while the keyboard is down: the draft a refused send puts back and the caret stay as they are, and the focus markers the card bring-in and the record pin read (`composerFocused`, `replyFocused`) follow the keyboard as they do after the Send button.
 Escape on a keyboard ends the wait; the Return key keeps adding a line.
 The phone cannot see an input method's composition, so a word still being composed can start a wait that the next keystroke ends.
 The Android app has none: the captain uses no Android phone and set aside the rule that both phone apps change together for this feature (`docs/principles.md`, "The two phone apps stay equal"), so its generated files only follow the shared generators.

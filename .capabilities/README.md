@@ -8,7 +8,7 @@ Git reports 5eb7f2a92 as the merge base, but the fork's squashed catch-up a80307
 
 ## Result
 
-No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it. Since that merge, upstream's action gate (64f3a0a2e) replaces the Crew actions wait, and its two-minute limit on an update's wait (202e491df) replaces Update now and the let-go card; the maintainer chose upstream's version of both at the a5f3b9c006 merge, so both are gone from the fork (limit-holds-say-their-wait.md, phone-presses-update-it.md).
+No feature the fork still carries is replaced by upstream main or v0.8.17. Two earlier pieces of work were already replaced (the terminal token with a Claude accounts list, and the refused-login fix); their code had left the tree, and the upstream merge removed the leftovers that still sat at the fork's main (a script entry, two docs sections and two evidence folders). The catch-up entry's two drops, the placed-session half of bcf640bd9 and the task card reader move of 5c40db02c, were already made by a80307f93, so no drop is left after the merge. Everything else stays, and each entry's For the merge section says where upstream's changes meet it. Since that merge, upstream's action gate (64f3a0a2e) replaces the Crew actions wait, and its two-minute limit on an update's wait (202e491df) replaces Update now and the let-go card; the maintainer chose upstream's version of both at the a5f3b9c006 merge, so both are gone from the fork (limit-holds-say-their-wait.md, phone-presses-update-it.md). The fork also takes upstream's fa34d1583a ahead of the merge that brings it: dugite 3.3.4 with git 2.56.1 and configured hooks turned off in the app's own git steps, which upstream replaces whole at the next merge (dugite-git-2-56.md).
 
 ## Statuses
 
@@ -155,6 +155,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A nightly script brings the home to fork main's newest build](fork-home-install.md) | kept | none |
 | [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
 | [The Mac window reads a card aloud in the computer's own voice](mac-read-a-card-aloud.md) | kept | none |
+| [The bundled git moves to 2.56.1 and configured hooks run for crewmates](dugite-git-2-56.md) | superseded | `fa34d1583a` |
 | [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
 | [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 | [A waiting run moves to the front from a queue view](fast-path-queue-move.md) | kept | none |

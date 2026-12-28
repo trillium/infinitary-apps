@@ -287,7 +287,7 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
 
   it("builds a pinned tag older than the running build beside it under the tag's own upstream version, skips the saved-data gate, and never switches to it", () => {
     const { w, tagged } = olderTagWorld();
-    // The home's data holds two migrations, which the older tag's one could not open: the gate would stop it.
+    // The home's data holds three migrations, which the older tag's two could not open: the gate would stop it.
     expect(git(w.repo, "show", `${tagged}:src/core/storage/migrations.ts`)).toContain("[1, 2]");
     execFileSync("sqlite3", [
       join(w.data, "firstmate.db"),

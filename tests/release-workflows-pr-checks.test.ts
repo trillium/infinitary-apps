@@ -333,8 +333,8 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(setup).toHaveLength(5 * (BRANCH_CHECK.length + 3) + 5);
     gated.push(...setup);
     for (const [id, job] of Object.entries(ci.jobs)) {
-      // Neither hold-for-journeys nor cancel-journeys runs a gate step: both
-      // are covered in "the journeys the change requests" below.
+      // None of hold-for-journeys, cancel-journeys and cancel-run runs a gate step:
+      // all three are covered in "the journeys the change requests" below.
       if (id === "hold-for-journeys" || id === "cancel-journeys" || id === "cancel-run") continue;
       // INF-5493, INF-8593: the parts past the ones that start at once alone
       // wait, for the code checks' count of them, which says whether they
@@ -1628,24 +1628,45 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(cancels("success", "3")).toBe(false);
     expect(cancels("failure", "")).toBe(false);
     expect(cancels("failure", "3", true)).toBe(false);
-    // Cancelling the run (the ask: "a failed run stops instead of running 44 more minutes"):
-    // any failed test job a change reaches cancels it; the journeys call is not in needs,
-    // since a job that needs it could only run after it ends.
+    // cancel-run (the task's goal: a failed run stops instead of running 44 more minutes)
+    // watches the run's jobs, since a job with needs starts only after the journeys end.
     const stop = ci.jobs["cancel-run"];
-    expect(stop?.needs).not.toContain("journeys");
+    expect(stop?.needs).toBeUndefined();
     expect(stop?.permissions).toEqual({ actions: "write" });
-    const stops = (results: Record<string, string>, cancelled = false) =>
+    expect(stop?.["runs-on"]).toBe("ubuntu-24.04");
+    expect(stop?.["continue-on-error"]).toBe(true);
+    const stopOn = new RegExp(String(stop?.env?.STOP_ON));
+    for (const name of [
+      "Branch push · Tests a change reaches (Linux)",
+      "Pull request · Tests a change reaches (Linux; part 3)",
+      "Pull request · Browser tests (Linux; group 2/3)",
+      "Manual request · Unit tests (Linux)",
+      "Branch push · Journeys the change requests / Branch push · Selected journeys (Linux; part 1)",
+    ])
+      expect(stopOn.test(name), name).toBe(true);
+    for (const name of [
+      "Branch push · Code checks (Linux)",
+      "Branch push · Build and critical path (Linux)",
+      "Branch push · Hold for the journeys the change requests",
+    ])
+      expect(stopOn.test(name), name).toBe(false);
+    const stops = (github: Record<string, unknown>) =>
       workflowValue(
         stop?.if ?? "",
-        {
-          needs: Object.fromEntries(Object.entries(results).map(([k, result]) => [k, { result }])),
-        },
-        { success: false, failure: false, always: true, cancelled },
+        { github },
+        { success: false, failure: false, always: true, cancelled: false },
       );
-    expect(stops({ "browser-tests": "failure", "reached-tests": "success" })).toBe(true);
-    expect(stops({ "unit-tests": "failure", "reached-tests": "skipped" })).toBe(true);
-    expect(stops({ "browser-tests": "success", "reached-tests": "skipped" })).toBe(false);
-    expect(stops({ "browser-tests": "failure" }, true)).toBe(false);
+    const pull = (repo: string, headRef: string) => ({
+      event_name: "pull_request",
+      repository: "fork/apps",
+      head_ref: headRef,
+      event: { pull_request: { head: { repo: { full_name: repo } } } },
+    });
+    expect(stops({ event_name: "push" })).toBe(true);
+    expect(stops(pull("fork/apps", "inf/task"))).toBe(true);
+    // An outside contributor's token is read-only, and a batch's pull request holds no test job.
+    expect(stops(pull("someone/apps", "feature"))).toBe(false);
+    expect(stops(pull("fork/apps", "infinitary-batch/1"))).toBe(false);
     // The covering run's status is read on the push the call runs under.
     const covers = chooserSteps().find((step) => step.id === "covers");
     // INF-11579: the chooser reads the list from the base journeys-list

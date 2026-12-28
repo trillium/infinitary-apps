@@ -7,7 +7,7 @@
 
 ## What
 
-When a test job a change reaches fails (the reached-tests jobs, a browser tests group, a requested sweep's unit tests), the `cancel-run` job in `ci.yml` cancels the whole run, so the journeys and later jobs stop instead of running on. A journeys leg that fails does not cancel the run.
+When a test job a change reaches, a browser tests group, a requested sweep's unit tests or a journeys job fails, the `cancel-run` job in `ci.yml` cancels the run, and on a pull request also the same version's push run, so the journeys stop instead of running on. It runs on hosted Ubuntu and skips an outside contributor's pull request.
 
 Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate test lists only test files.
 
@@ -217,3 +217,19 @@ Keep `reachParts` handing its files to `withOwnParts` through a conflict in scri
 Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegistryStandIn.ts: without it, the three tests fail again on a Mac whose own pnpm is not the pinned version.
 
 Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
+
+## Why: cancel-run
+
+A failed fork run kept running about 44 minutes. With `CI_PULL_REQUEST_ONLY` on, the tests run in the pull request's run and the journeys in the push run, so `cancel-journeys` never fires there and a failed test left the journeys running.
+
+## Where it lives: cancel-run
+
+.github/workflows/ci.yml (`cancel-run`), docs/testing.md ("What a task branch requests"), tests/release-workflows-pr-checks.test.ts, tests/release-workflows-runners.test.ts, tests/helpers/releaseWorkflows.ts
+
+## Checked against upstream: cancel-run
+
+Upstream main a5f3b9c006 has no such job; its `cancel-journeys` stops journeys only after failed code checks.
+
+## For the merge: cancel-run
+
+Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the `CI_PULL_REQUEST_ONLY` sentence after `cancel-journeys`, through a conflict. `tests/release-workflows-pr-checks.test.ts` fails when the job loses its permission, runner or name patterns.

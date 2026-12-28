@@ -448,6 +448,7 @@ panelChangeBuildContents
 panelChangeCardBack
 panelChangeCardMiniMap
 panelChangeCardMiniMapWidens
+panelChangeCardsRoom
 panelChangeChatBeside
 panelChangeChoiceLeavesAtOnce
 panelChangeComputerLinks

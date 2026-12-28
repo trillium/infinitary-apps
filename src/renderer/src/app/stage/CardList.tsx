@@ -33,10 +33,13 @@ import "./cardList.css";
 /**
  * The card list (design skill CardStack, "The list view"): a 48 px head with
  * the title and put-every-card-aside button, the entries the stack holds
- * (one 44 px row each in the pager's order), and the cards put aside folded
- * at its foot. The head's minus is a Tab stop before the listbox; F6 lands on
- * the listbox's lit row (`cardIndex`), so the window's card commands act on
- * it, and opening a row shows that entry in front of the list.
+ * (one row each in the pager's order: 44 px on a window's stage, two lines in
+ * the column beside a card and below 640 px; under a heading per project while
+ * they are about two projects or more, `cardListGroups.ts`), and the cards put
+ * aside folded at its foot, all within the room the stage gives a card
+ * (`CARD_MAX_HEIGHT`). The head's minus is a Tab stop before the listbox; F6
+ * lands on the listbox's lit row (`cardIndex`), so the window's card commands
+ * act on it, and opening a row shows that entry in front of the list.
  */
 export type CardListProps = {
   entries: readonly StackEntry[];
@@ -400,6 +403,7 @@ export function CardList({
                     key={card.id}
                     card={card}
                     working={workingIds.includes(card.id)}
+                    twoLines={twoLines}
                     onPress={() => onBringBack(card)}
                   />
                 ))}
@@ -596,11 +600,33 @@ const rowGrid: React.CSSProperties = {
   transition: "background-color var(--dur-fast) var(--ease-out)",
 };
 
+/**
+ * A row in a list too narrow for `rowGrid`: below 640 px (docs/web-view.md,
+ * "A phone's width") and in the 440 px column beside a card. The other cells
+ * leave the title about 50 px of a 402 px page, and none of the column once
+ * the widest key takes its own, so the dot, chip, key and time keep the first
+ * line and the title wraps whole on the next, from the chip's edge to the
+ * row's end. Only the title cell is placed (`titleLine`); the others fill the
+ * first line in their order.
+ */
+const twoLineRowGrid: React.CSSProperties = {
+  ...rowGrid,
+  gridTemplateColumns: `6px ${CHIP_WIDTH}px minmax(0, 1fr) ${QUICK_WIDTH}px`,
+  rowGap: "var(--space-1)",
+  height: "auto",
+  minHeight: ROW_HEIGHT,
+  padding: "var(--space-2) var(--space-3) var(--space-2) var(--space-4)",
+};
+
 const ellipsis: React.CSSProperties = {
   overflow: "hidden",
   textOverflow: "ellipsis",
   whiteSpace: "nowrap",
 };
+
+/** The title cell's line: one cut line beside the key, or its own wrapped line under it. */
+const titleLine = (twoLines: boolean): React.CSSProperties =>
+  twoLines ? { gridColumn: "2 / -1", gridRow: 2, overflowWrap: "anywhere" } : ellipsis;
 
 export function CardListHead({
   minimizeAllKeys,
@@ -732,6 +758,7 @@ function ListRow({
   lit,
   fresh,
   working,
+  twoLines,
   onPress,
   onPutAside,
   onDone,
@@ -742,6 +769,7 @@ function ListRow({
   lit: boolean;
   fresh: boolean;
   working: boolean;
+  twoLines: boolean;
   onPress: () => void;
   onPutAside: () => void;
   onDone: (card: Card) => void;
@@ -776,7 +804,7 @@ function ListRow({
       data-list-row-working={working ? "" : undefined}
       data-list-row-lit={lit ? "" : undefined}
       onClick={onPress}
-      style={rowGrid}
+      style={twoLines ? twoLineRowGrid : rowGrid}
     >
       {mark === "working" ? (
         <WorkingDot id={workingId} twoLines={twoLines} />
@@ -813,7 +841,7 @@ function ListRow({
         <RowPriority facts={facts} />
         <RowKey facts={facts} />
       </span>
-      <span style={{ ...ellipsis, fontSize: "var(--text-sm)" }}>
+      <span style={{ ...titleLine(twoLines), fontSize: "var(--text-sm)" }}>
         <span
           data-list-row-title=""
           style={{
@@ -901,10 +929,12 @@ function ListRow({
 export function AsideRow({
   card,
   working,
+  twoLines,
   onPress,
 }: {
   card: Card;
   working: boolean;
+  twoLines: boolean;
   onPress: () => void;
 }) {
   const row = useCardRow(card);
@@ -921,8 +951,7 @@ export function AsideRow({
       style={{
         boxSizing: "border-box",
         width: "100%",
-        ...rowGrid,
-        opacity: 0.72,
+        ...(twoLines ? twoLineRowGrid : rowGrid),
       }}
     >
       {working ? (

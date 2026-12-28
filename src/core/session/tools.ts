@@ -6,6 +6,7 @@ import type { CheckChangeInput } from "@shared/checkRepair";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
 import type { FmUsage } from "@shared/events";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import type { ImageGenerationChoice } from "@shared/imageGeneration";
 import type { SqlViewName } from "@shared/personal/contracts";
 import type { PlanPart } from "@shared/planParts";
@@ -13,7 +14,6 @@ import type { PutOffUntil } from "@shared/putOff";
 import type { RequiredAction, RequiredActionRevisionInput } from "@shared/requiredActions";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment, RiskDeclaration } from "@shared/risk";
-import type { ScreenStep } from "@shared/screenStep";
 import type {
   SearchService,
   ServiceSearchOutcome,

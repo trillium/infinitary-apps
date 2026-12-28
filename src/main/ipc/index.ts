@@ -19,6 +19,7 @@ import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
 import { CHOSEN_FILES_MAX } from "@shared/attachments";
 import { type CardFileSaved, taskFileKey } from "@shared/cardFiles";
+import { isSystemSettingsPaneAddress } from "@shared/fork_screenStep";
 import * as m from "@shared/i18n/messages.generated";
 import {
   CORE_INVOKE_CHANNELS,
@@ -29,7 +30,6 @@ import {
 import { isMoveCommand } from "@shared/keyboard";
 import { STAR_PAGE_URL } from "@shared/releaseTracking";
 import type { ResetAnswer } from "@shared/reset";
-import { isSystemSettingsPaneAddress } from "@shared/screenStep";
 import type { RecognizerClient, RecognizerPlace } from "@shared/voiceRecognizer";
 import {
   app,

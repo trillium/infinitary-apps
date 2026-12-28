@@ -702,14 +702,14 @@ The window's own keys (F6, ⌘L, ⌘K) are the main process's, so a script that 
 ## Screen steps
 
 A card whose next step needs the captain's hands on a screen carries a screen step (`docs/card-authoring.md`, "A card for the captain's screen"): where, what kind, what to open and why only they can.
-The card's head shows the tag "Screen step · <where>" in every catalog language, and its strip shows why only they can, with an Open button for a page and, on a Mac's window, a System Settings pane, or the command to copy (`src/renderer/src/cards/ScreenStepMark.tsx`).
+The card's head shows the tag "Screen step · <where>" in every catalog language, and its strip shows why only they can, with an Open button for a page and, on a Mac's window, a System Settings pane, or the command to copy (`src/renderer/src/cards/fork_ScreenStepMark.tsx`).
 The Screen steps command (`cards.screen-steps`) pages the stack through only the marked cards, in the queue's order: by where (the window's own computer, then the task browser, then the first mate's computer, then the other computers by name, then the phone), then the card whose task unblocks the most tasks, then the oldest.
 Run again it shows the next one, and the pager's own keys step through the same cards; the head says "Screen steps · 2 of 9.
 Escape shows every card."
 Escape, when nothing in the card used it and nothing else is open over the queue (a conversation, a record, a maximized card or the list), returns to the full stack, and so does the last marked card leaving it.
 Nothing is saved: the queue is this window's own view, as a project focus is for another window, and a restart opens the full stack.
 The command is refused in words while Settings, General's "Show screen steps" is off or when no card carries a step.
-From Talon, "screen steps" presses the command's default key (`talon/infinitary_screen_steps.talon`).
+From Talon, "screen steps" presses the command's default key (`talon/fork_infinitary_screen_steps.talon`).
 
 ## Moving between a card's questions
 

@@ -5,7 +5,7 @@ import {
   type CardSearchAnswer,
 } from "@shared/cardSearch";
 import { cardAuthorSchema } from "@shared/cards";
-import { SCREEN_STEP_KINDS, screenStepWire } from "@shared/screenStep";
+import { SCREEN_STEP_KINDS, screenStepWire } from "@shared/fork_screenStep";
 import { z } from "zod";
 
 /**

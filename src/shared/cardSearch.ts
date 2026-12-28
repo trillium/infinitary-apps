@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { cardAuthorSchema } from "./cards";
-import { screenStepSchema } from "./screenStep";
+import { screenStepSchema } from "./fork_screenStep";
 
 /**
  * One search over open and ended cards (docs/connector.md, "Searching

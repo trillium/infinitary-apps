@@ -3,7 +3,7 @@ import type { InvokeResponse } from "@shared/ipc";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { inLanguage } from "../../src/shared/i18n/current";
-import { LONG_PLACE, LONG_PLACE_TITLE, SIGN_IN_TITLE } from "../fixtures/screenStepsLanguage";
+import { LONG_PLACE, LONG_PLACE_TITLE, SIGN_IN_TITLE } from "../fixtures/fork_screenStepsLanguage";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { answerStack, stageAtRest } from "./stack";

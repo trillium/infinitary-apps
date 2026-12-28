@@ -26,6 +26,7 @@ import { useDailyLock } from "./dailyLockState";
 import { followDictationKey } from "./dictationKey";
 import { focusLanding } from "./focusLanding";
 import { guardLostFocus } from "./focusRecovery";
+import { screenStepsMode } from "./fork_screenSteps";
 import { HomeMate } from "./HomeMate";
 import { HomePrompt } from "./HomePrompt";
 import { HomeScreen } from "./HomeScreen";
@@ -41,7 +42,6 @@ import {
 } from "./notTypingKeys";
 import { applyTheme } from "./preferences";
 import { projectFocus } from "./projectFocus";
-import { screenStepsMode } from "./screenSteps";
 import { followShellCommands } from "./shellCommands";
 import { foldRails } from "./shellLayout";
 import {

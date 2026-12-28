@@ -6,8 +6,8 @@ import {
   liveAttachmentSchema,
   oneMergeEffect,
 } from "@shared/cards";
+import { type ScreenStep, screenStepSchema } from "@shared/fork_screenStep";
 import { type RiskAssessment, riskAssessmentSchema } from "@shared/risk";
-import { type ScreenStep, screenStepSchema } from "@shared/screenStep";
 import { z } from "zod";
 
 /** A card row's JSON columns that read leniently: one that no longer parses leaves its part off the card. */

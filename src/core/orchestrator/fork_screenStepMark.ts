@@ -1,5 +1,5 @@
 import type { Card } from "@shared/cards";
-import { hostScreenStep, type ScreenStepComputers } from "@shared/screenStep";
+import { hostScreenStep, type ScreenStepComputers } from "@shared/fork_screenStep";
 
 /**
  * The card as it is written with the mark the host reads from its own facts

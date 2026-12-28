@@ -1,6 +1,6 @@
-import { screenStepWire } from "@shared/screenStep";
 import type { QuestionReading } from "@shared/cardQuestions";
 import type { PastCard } from "@shared/cards";
+import { screenStepWire } from "@shared/fork_screenStep";
 import { cutText } from "@shared/textCut";
 import { plainWords } from "../axi/cardWords";
 import type { CardHolds, Hold } from "./cardGate";

@@ -8,7 +8,7 @@ import type {
 } from "@shared/cards";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { FmEvent } from "@shared/events";
-import type { ScreenStepComputers } from "@shared/screenStep";
+import type { ScreenStepComputers } from "@shared/fork_screenStep";
 import type { StepRunner } from "../freeze/passSteps";
 import type { CardStore } from "../storage/cardStore";
 import type { TaskService } from "../tasks/taskService";

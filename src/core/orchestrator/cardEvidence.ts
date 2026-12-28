@@ -27,7 +27,7 @@ import { z } from "zod";
 import { updateSightingId } from "../storage/cardStore";
 import { cardChanges } from "./cardChanges";
 import type { CardServiceHost, CloseOut } from "./cardStackTypes";
-import { withScreenStep } from "./screenStepMark";
+import { withScreenStep } from "./fork_screenStepMark";
 
 /**
  * The card stack's evidence (docs/card-evidence.md): every observation the

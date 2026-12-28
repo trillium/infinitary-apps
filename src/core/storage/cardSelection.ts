@@ -1,7 +1,7 @@
 import { performance } from "node:perf_hooks";
 import type { CardAuthor } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
-import type { ScreenStep } from "@shared/screenStep";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import { type CardCondition, type CardFacts, meets } from "./cardFilter";
 import { screenStepOf } from "./cardRowReaders";
 import type { AppDatabase } from "./db";

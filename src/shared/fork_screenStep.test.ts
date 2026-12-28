@@ -8,7 +8,7 @@ import {
   type ScreenStep,
   screenStepOpenKind,
   screenStepQueue,
-} from "./screenStep";
+} from "./fork_screenStep";
 
 /**
  * Intent (the approved screen-steps plan, FORK-1511): an author's screen step

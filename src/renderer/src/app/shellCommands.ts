@@ -79,13 +79,13 @@ import { callRefusal, mainMessageRefusal } from "./composer";
 import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
+import { screenStepsMode } from "./fork_screenSteps";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
 import { checkHomeUpdate, homeLeads, useHomeUpdateState } from "./homeUpdateState";
 import { noteNativeFocusPress, pressesSoFar } from "./presses";
 import { type CommandVia, pressForCommand } from "./pressInput";
 import { projectFocus } from "./projectFocus";
 import { enterCard, moveToRegion, moveToRegionToward } from "./regions";
-import { screenStepsMode } from "./screenSteps";
 import {
   centerView,
   isHeldEntry,

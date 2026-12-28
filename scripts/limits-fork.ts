@@ -53,7 +53,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     ),
   },
   // A card's screen step (docs/card-authoring.md, "A card for the captain's screen").
-  "src/shared/screenStep.ts": {
+  "src/shared/fork_screenStep.ts": {
     SCREEN_STEP_WHERE_MAX: physical(
       "a longer place is refused naming this length; the author writes the computer's own name, task browser or phone",
     ),

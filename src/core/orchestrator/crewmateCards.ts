@@ -16,6 +16,7 @@ import { type MergeCardRequest, readyPresentation } from "@shared/changePresenta
 import { currentCheckStatus, failedBatch } from "@shared/checkSnapshot";
 import { CONTRIBUTION_MERGE_REFUSAL } from "@shared/contributions";
 import { forgePlace } from "@shared/forge";
+import { handoffScreenStep } from "@shared/fork_screenStep";
 import { fixedHoldWords, softHoldWords } from "@shared/holds";
 import { saidMark } from "@shared/i18n/said";
 import { runWithCarried } from "@shared/liveValidation";
@@ -25,7 +26,6 @@ import { hostedPresentation } from "@shared/presentationDestination";
 import { opensPullRequest, type RepoDelivery } from "@shared/repos";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment } from "@shared/risk";
-import { handoffScreenStep } from "@shared/screenStep";
 import { mergeQuestionDecides, startSetDirection } from "@shared/taskPolicies";
 import {
   failedChecksMergeWords,

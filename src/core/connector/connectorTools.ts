@@ -20,8 +20,8 @@ import {
   type ConsentKind,
   connectorNameSchema,
 } from "@shared/connector";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import type { InvokeResponse } from "@shared/ipc";
-import type { ScreenStep } from "@shared/screenStep";
 import { PRESS_SHOWN_MS } from "@shared/screens";
 import { foldForSearch } from "@shared/searchText";
 import type { TaskCardRow, TaskView } from "@shared/tasks";

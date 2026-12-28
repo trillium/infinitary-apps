@@ -1,7 +1,7 @@
 import type { Card } from "@shared/cards";
-import type { ScreenStep } from "@shared/screenStep";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { followScreenSteps, markedCards, screenStepsMode } from "./screenSteps";
+import { followScreenSteps, markedCards, screenStepsMode } from "./fork_screenSteps";
 import { shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
 import { card, resetShell, viewOfOlderHome } from "./storeTestKit";

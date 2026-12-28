@@ -1,12 +1,12 @@
 import type { Card } from "@shared/cards";
-import * as m from "@shared/i18n/messages.generated";
 import {
   SCREEN_STEP_PHONE,
   SCREEN_STEP_TASK_BROWSER,
   screenStepOpenKind,
-} from "@shared/screenStep";
+} from "@shared/fork_screenStep";
+import * as m from "@shared/i18n/messages.generated";
 import { useState, useSyncExternalStore } from "react";
-import { markedCards, screenStepsMode } from "../app/screenSteps";
+import { markedCards, screenStepsMode } from "../app/fork_screenSteps";
 import { stackOf } from "../app/stack";
 import { useShellStore } from "../app/store";
 import { copyText } from "../clipboard";

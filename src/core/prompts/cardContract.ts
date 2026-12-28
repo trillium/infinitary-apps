@@ -1,6 +1,10 @@
+import {
+  SCREEN_STEP_KINDS,
+  SCREEN_STEP_PHONE,
+  SCREEN_STEP_TASK_BROWSER,
+} from "@shared/fork_screenStep";
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { RISK_DIMENSIONS, RISK_WHY_MAX, RISK_WORDS } from "@shared/risk";
-import { SCREEN_STEP_KINDS, SCREEN_STEP_PHONE, SCREEN_STEP_TASK_BROWSER } from "@shared/screenStep";
 import { SQL_VIEWS } from "@shared/sql";
 import { type AppToolWordsMode, appTool } from "../axi/appToolWords";
 

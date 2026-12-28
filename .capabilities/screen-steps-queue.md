@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main e018d3cd81 as merged in v0.8.20; upstream has no screen step on a card)
 - Commits: none yet
 - Upstream change: none
-- Present in the tree: `src/shared/screenStep.ts` `src/core/orchestrator/screenStepMark.ts` `src/renderer/src/app/screenSteps.ts` `src/renderer/src/cards/ScreenStepMark.tsx` `docs/card-authoring.md` `src/shared/contract-changes/card-screen-step.md`
+- Present in the tree: `src/shared/fork_screenStep.ts` `src/core/orchestrator/fork_screenStepMark.ts` `src/renderer/src/app/fork_screenSteps.ts` `src/renderer/src/cards/fork_ScreenStepMark.tsx` `docs/card-authoring.md` `src/shared/contract-changes/card-screen-step.md`
 
 ## What
 
@@ -15,7 +15,7 @@ The captain's FORK-1511 plan: a queue for the cards that need their hands on a s
 
 ## Where it lives
 
-src/shared (screenStep, cards, cardSearch, workCards), src/core/orchestrator (screenStepMark, cardEvidence, crewmateCards, cardSearch), src/core/storage (cardStore, cardFilter, cardSelection, cardMigrations), src/core/pi/cardTool.ts, src/core/prompts/cardContract.ts, src/core/connector, src/core/connection, src/main/ipc/index.ts (a pane address opens only on a Mac), src/renderer (app/screenSteps, cards/ScreenStepMark, design/cards/ResponseCard, settings/ScreenStepsRow), talon/infinitary_screen_steps.talon, docs
+src/shared (screenStep, cards, cardSearch, workCards), src/core/orchestrator (screenStepMark, cardEvidence, crewmateCards, cardSearch), src/core/storage (cardStore, cardFilter, cardSelection, cardMigrations), src/core/pi/cardTool.ts, src/core/prompts/cardContract.ts, src/core/connector, src/core/connection, src/main/ipc/index.ts (a pane address opens only on a Mac), src/renderer (app/screenSteps, cards/ScreenStepMark, design/cards/ResponseCard, settings/ScreenStepsRow), talon/fork_infinitary_screen_steps.talon, docs
 
 ## Checked against upstream
 

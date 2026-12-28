@@ -2,7 +2,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { WindowRunAnswer } from "@shared/windowRun";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { BROWSER_ID, MIC_ID, PLAIN_ID } from "../fixtures/screenSteps";
+import { BROWSER_ID, MIC_ID, PLAIN_ID } from "../fixtures/fork_screenSteps";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import { stageAtRest } from "./stack";

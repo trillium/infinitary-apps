@@ -1,0 +1,19 @@
+# Every file the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.
+# Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.
+src/core/orchestrator/screenStepMark.ts	src/core/orchestrator/fork_screenStepMark.ts
+src/core/orchestrator/screenStepMarks.test.ts	src/core/orchestrator/fork_screenStepMarks.test.ts
+src/renderer/src/app/screenSteps.test.ts	src/renderer/src/app/fork_screenSteps.test.ts
+src/renderer/src/app/screenSteps.ts	src/renderer/src/app/fork_screenSteps.ts
+src/renderer/src/cards/ScreenStepMark.test.tsx	src/renderer/src/cards/fork_ScreenStepMark.test.tsx
+src/renderer/src/cards/ScreenStepMark.tsx	src/renderer/src/cards/fork_ScreenStepMark.tsx
+src/renderer/src/settings/ScreenStepsRow.tsx	src/renderer/src/settings/fork_ScreenStepsRow.tsx
+src/shared/screenStep.test.ts	src/shared/fork_screenStep.test.ts
+src/shared/screenStep.ts	src/shared/fork_screenStep.ts
+talon/infinitary_screen_steps.talon	talon/fork_infinitary_screen_steps.talon
+tests/browser/screen-steps-language.test.tsx	tests/browser/fork_screen-steps-language.test.tsx
+tests/browser/screen-steps.test.tsx	tests/browser/fork_screen-steps.test.tsx
+tests/e2e/screen-steps.spec.ts	tests/e2e/fork_screen-steps.spec.ts
+tests/fixtures/screenSteps.ts	tests/fixtures/fork_screenSteps.ts
+tests/fixtures/screenStepsLanguage.ts	tests/fixtures/fork_screenStepsLanguage.ts
+tests/helpers/browserHomes/screen-steps-language.ts	tests/helpers/browserHomes/fork_screen-steps-language.ts
+tests/helpers/browserHomes/screen-steps.ts	tests/helpers/browserHomes/fork_screen-steps.ts

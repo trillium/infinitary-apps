@@ -1648,7 +1648,7 @@ Tests: `cardService.test.ts` "marks a crewmate's card from a quick answer task, 
 ## A card for the captain's screen
 
 The captain works their screen steps one at a time with an agent beside them, so a card whose next step needs their hands on a screen says so in a typed field, not in its words.
-The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `Card.screenStep` (`src/shared/screenStep.ts`) in the card's `screen_step_json` column.
+The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `Card.screenStep` (`src/shared/fork_screenStep.ts`) in the card's `screen_step_json` column.
 
 - **The parts.**
   `where` is a computer's name, `phone` or `task browser`; `kind` is one of `sign-in`, `code`, `password`, `privacy-switch`, `secrets`, `terminal`, `by-hand` or `look`; `open` is optional and is a page address, a System Settings pane address or a command; `why_only_you` is one line saying why only the captain can do it, at most 160 characters.
@@ -1668,7 +1668,7 @@ The field is `screen_step` on `emit_card` (`CARD_PARAMS.screen_step`), kept as `
 - **The phone apps are unchanged.**
   A phone ignores the optional field and draws the card as before, and shows no tag; a desktop that does not list `card-screen-step` is sent no field (`src/shared/contract-changes/card-screen-step.md`).
 
-Tests: `screenStep.test.ts` (the kinds, the host's facts and the queue order), `cardFilter.test.ts` and `cardSearch.test.ts` (the filter), `cardTool.test.ts` ("hands a typed screen_step to the home, and refuses an unknown kind naming the kinds that pass"), `crewmateCards.test.ts` ("marks a hand-off card as a sign-in at the task browser from its own facts, and a browser button card not at all"), `screenStepMarks.test.ts` (the Secrets mark, and a required step's own card against a merge card that only declares one), `cardColumnMigrations.test.ts` (the column and its undo), `ScreenStepMark.test.tsx` (the head and the strip), `screenSteps.test.ts` (the queue and Escape).
+Tests: `fork_screenStep.test.ts` (the kinds, the host's facts and the queue order), `cardFilter.test.ts` and `cardSearch.test.ts` (the filter), `cardTool.test.ts` ("hands a typed screen_step to the home, and refuses an unknown kind naming the kinds that pass"), `crewmateCards.test.ts` ("marks a hand-off card as a sign-in at the task browser from its own facts, and a browser button card not at all"), `fork_screenStepMarks.test.ts` (the Secrets mark, and a required step's own card against a merge card that only declares one), `cardColumnMigrations.test.ts` (the column and its undo), `fork_ScreenStepMark.test.tsx` (the head and the strip), `fork_screenSteps.test.ts` (the queue and Escape).
 
 ## Revision links in the thread
 

@@ -18,6 +18,7 @@ import {
   type CardPicture,
   LIVE_ATTACHMENT_LABEL_MAX,
 } from "@shared/cards";
+import { readScreenStep, type ScreenStep } from "@shared/fork_screenStep";
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
 import type { SqlViewName } from "@shared/personal/contracts";
@@ -35,7 +36,6 @@ import {
   type RiskDeclaration,
   riskDeclarationSchema,
 } from "@shared/risk";
-import { readScreenStep, type ScreenStep } from "@shared/screenStep";
 import { settingsPlaceRefusal } from "@shared/settingsPlaces";
 import { isPublishedView, SQL_VIEWS } from "@shared/sql";
 import { TASK_BROWSER_REQUEST_MAX } from "@shared/taskBrowser";

@@ -1,10 +1,10 @@
 import type { Card } from "@shared/cards";
-import type { ScreenStep } from "@shared/screenStep";
+import type { ScreenStep } from "@shared/fork_screenStep";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { useShellStore } from "../app/store";
 import { card, resetShell } from "../app/storeTestKit";
-import { ScreenStepStrip } from "./ScreenStepMark";
+import { ScreenStepStrip } from "./fork_ScreenStepMark";
 
 /**
  * Intent (the approved screen-steps plan and the captain's reply under it,

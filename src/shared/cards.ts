@@ -24,6 +24,7 @@ import { automaticChoiceRecordSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
+import { screenStepSchema } from "./fork_screenStep.ts";
 import { HOST_STYLE_OPENING } from "./hostStyle.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
@@ -31,7 +32,6 @@ import { putOffUntilSchema } from "./putOff.ts";
 import { reasoningSchema, reasoningWord } from "./reasoning.ts";
 import { requiredActionsSchema } from "./requiredActions.ts";
 import { rigorSchema } from "./rigor.ts";
-import { screenStepSchema } from "./screenStep.ts";
 import { SETTLE_FACTS_OPEN } from "./settleFacts.ts";
 
 export { CARD_WIDTHS, type CardWidth, cardWidthSchema, widerCardWidth } from "./cardWidth.ts";
@@ -703,7 +703,7 @@ export const cardSchema = z.strictObject({
    * labeled door to its task's browser. Absent on every other card.
    */
   attachment: liveAttachmentSchema.optional(),
-  /** What the card needs from the captain's hands on a screen (`cards.screen_step_json`; screenStep.ts). */
+  /** What the card needs from the captain's hands on a screen (`cards.screen_step_json`; fork_screenStep.ts). */
   screenStep: screenStepSchema.optional(),
   /** The live reads its crewmate declared (`cards.live_reads_json`; cardReads.ts). */
   ...cardLiveReadsShape,

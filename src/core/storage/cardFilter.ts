@@ -1,6 +1,6 @@
 import { CARD_SEARCH_FIELDS, CARD_SEARCH_GROUPS, CARD_SEARCH_STATUSES } from "@shared/cardSearch";
 import { type CardAuthor, cardAuthorSchema } from "@shared/cards";
-import { SCREEN_STEP_KINDS, type ScreenStep } from "@shared/screenStep";
+import { SCREEN_STEP_KINDS, type ScreenStep } from "@shared/fork_screenStep";
 import { foldForSearch } from "@shared/searchText";
 import { cutText } from "@shared/textCut";
 

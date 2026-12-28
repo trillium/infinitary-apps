@@ -24,7 +24,7 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
 import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
-import { screenStepsMode } from "./screenSteps";
+import { screenStepsMode } from "./fork_screenSteps";
 import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
@@ -535,6 +535,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set({ screenSteps });
       saveAppearance("screenSteps", { screenSteps });
       if (!screenSteps) screenStepsMode.leave();
+    },
     setReadCardsAloud: (readCardsAloud) => {
       set({ readCardsAloud });
       saveAppearance("readCardsAloud", { readCardsAloud });

@@ -9,7 +9,7 @@ import {
   MIC_TITLE,
   PLAIN_ID,
   PLAIN_TITLE,
-} from "../fixtures/screenSteps";
+} from "../fixtures/fork_screenSteps";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { heroShot, regionShot } from "./pictures";

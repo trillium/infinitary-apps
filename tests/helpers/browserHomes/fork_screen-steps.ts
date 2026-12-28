@@ -8,7 +8,7 @@ import {
   MIC_TITLE,
   PLAIN_ID,
   PLAIN_TITLE,
-} from "../../fixtures/screenSteps";
+} from "../../fixtures/fork_screenSteps";
 import type { HomeRead } from "../browserFreshHome";
 
 const MIC_PANE = "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone";

@@ -38,7 +38,7 @@ import { areaTabStep } from "./areaTabs";
 import { searchableCard } from "./cardSearchRows";
 import { cardStage } from "./cardStage";
 import { callRefusal, mainMessageRefusal } from "./composer";
-import { markedCards, screenStepsMode } from "./screenSteps";
+import { markedCards, screenStepsMode } from "./fork_screenSteps";
 import {
   cardFindable,
   centerView,

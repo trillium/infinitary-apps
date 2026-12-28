@@ -427,7 +427,7 @@ export type CrewSupervisorOptions = {
   /** The app build every card observation is stamped with (docs/card-evidence.md). */
   build?: string;
   /** Computer names the host-set screen step of a card reads (`withScreenStep`). */
-  screenStepComputers?: import("@shared/screenStep").ScreenStepComputers;
+  screenStepComputers?: import("@shared/fork_screenStep").ScreenStepComputers;
   /**
    * Whether a runtime's switch serves its crewmates the bridged app tools as
    * task commands on this build (`appToolCommandsOn`, docs/axi-commands.md,

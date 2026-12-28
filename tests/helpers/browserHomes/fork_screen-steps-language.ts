@@ -7,7 +7,7 @@ import {
   LONG_PLACE_TITLE,
   SIGN_IN_ID,
   SIGN_IN_TITLE,
-} from "../../fixtures/screenStepsLanguage";
+} from "../../fixtures/fork_screenStepsLanguage";
 import type { HomeRead } from "../browserFreshHome";
 
 /** Each card's thread, which the window reads when the card shows. */

@@ -4,7 +4,7 @@
       "id": "card-mini-map",
       "kind": "feature",
       "title": "Cards show a mini-map, as VS Code does",
-      "body": "Cards and the conversation now show a small drawing of their whole body at their right, with a box over the part you are reading. Press or drag the map to move through the card, turn the wheel over it, or press one of its section names to go to that heading; from the keyboard, Tab reaches the names and the arrow keys move between them. Narrow cards, such as a short note, keep their whole width. Show a mini-map on wide cards, in Settings under Appearance, starts on.",
+      "body": "Cards, the conversation and a task's Crewmate tab now show a small drawing of their whole body at their right, with a box over the part you are reading. Press or drag the map to move through the card, turn the wheel over it, or press one of its section names to go to that heading; from the keyboard, Tab reaches the names and the arrow keys move between them. Narrow cards, such as a short note, keep their whole width. Show a mini-map on wide cards, in Settings under Appearance, starts on.",
       "area": "cards",
       "picture": {
         "dark": "card-mini-map-dark.webp",

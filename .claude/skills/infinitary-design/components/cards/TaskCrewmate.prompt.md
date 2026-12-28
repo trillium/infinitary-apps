@@ -4,6 +4,7 @@ A task's Crewmate tab: its crewmate's own session read as a CLI agent's transcri
 It is one of the task card's tabs (`TaskRecord.prompt.md`, "Tabs"): a shell-held entry on the card stack that replaces the record or the browser view in the same place, one entry per task, never persisted or emitted as a card.
 It takes the stage's full width, up to 1040 px, on the stack's ordinary surface (`--bg-2`, `--line-1`, the card shadow), and it fills the card's height: the transcript scrolls between the chrome and the prompt.
 In a short card the transcript gives up its room first, down to one line, then the title and tabs scroll away with it behind the top row.
+At 700 px and wider the transcript carries the card mini-map at its end, as a card's body does (ResponseCard, "The mini-map"), and the lines it does not draw stand on the map as one faint block.
 The top row, status line and whole prompt stay in sight, with no selected-tab underline peeking below the top row.
 Reaching a tab by keys scrolls it back into view; a card too short even for the top row and foot scrolls as a whole.
 The foot has `--space-2` bottom padding so it fits the smallest window with a tall input to the first mate.

@@ -13,11 +13,14 @@ type Input = { notes: Shown[] };
 
 const MOST = 2;
 
-/** Each note's thread, read when it shows or is prepared. */
-export const asked: HomeRead[] = Array.from({ length: MOST }, (_, i) => [
-  "inf:cards:thread",
-  [`mini-map-${i + 1}`],
-]);
+const TASK_ID = "export-files-task";
+
+/** Each note's thread, read when it shows or is prepared, and the task's record and live words, read when its Crewmate tab shows. */
+export const asked: HomeRead[] = [
+  ...Array.from({ length: MOST }, (_, i): HomeRead => ["inf:cards:thread", [`mini-map-${i + 1}`]]),
+  ["inf:tasks:detail", [TASK_ID]],
+  ["inf:tasks:crewmate:live", [TASK_ID]],
+];
 
 /**
  * A crewmate holding for the captain under the notes it showed in one turn,
@@ -31,7 +34,7 @@ export default function seed(userDataDir: string, { notes }: Input): void {
     const worktreeDir = join(userDataDir, "crew", "export-files");
     mkdirSync(worktreeDir, { recursive: true });
     const task = seedTask(new TaskService({ db, strict: true }), {
-      id: "export-files-task",
+      id: TASK_ID,
       title: "Trim the quarterly export",
       status: "idle",
       worktreeDir,

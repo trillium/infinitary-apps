@@ -152,6 +152,7 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `hooks.md`: the person's own Claude Code hooks, run at the action gate before and after each crewmate call on every model, the Hooks row, kept copies and the wire.
 - `action-gate.md`: the one gate every crewmate tool call passes on every model, its order, the reviewer and its evals, the captain's yes for one call, and its timeline lines.
 - `run.md`: Infinitary started by a command with no window.
+- `setup-remote.md`: setting up a Mac over ssh with `scripts/setup-remote.sh`: install a build, keep a pool of setup tokens, launch and verify.
 - `phone-push.md`: card pushes to a phone, and what Infinitary's relay receives.
 - `ios.md`: the native iPhone and iPad reader, its checks and TestFlight.
 - `android.md`: the Android app's phases from MVP to iPhone parity, its architecture, and the parity ledger.

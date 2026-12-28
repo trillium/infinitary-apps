@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "setup-remote-test-without-nohup",
+      "reason": "The test of the repository script that sets up our own Macs over ssh now starts its stand-in app without nohup, which fails in a launchd daemon's session, so the test passes on a Mac whose test runs a daemon starts; it changes nothing a person using the app sees."
+    }
+  ]
+}

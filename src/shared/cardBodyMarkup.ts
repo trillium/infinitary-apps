@@ -2,7 +2,8 @@ import { withAppParts } from "./appParts";
 import { cardNavigationParts } from "./cardParts";
 import { REVISION_TARGETS_MAX } from "./cards";
 import { FRAME_LINK_HREF_MAX, splitCardBodyUrls } from "./linkify";
-import { withTradeoffCharts } from "./tradeoffChart";
+import { withChosenTradeoffCharts } from "./tradeoffBars";
+import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "./tradeoffChartStyle";
 import { withWordings } from "./wordingMarks";
 
 /**
@@ -60,11 +61,13 @@ function plainTextBody(text: string): string {
  * table is drawn as its chart, the table folded under it
  * (`withTradeoffCharts`; docs/card-authoring.md, "The tradeoff chart"), and
  * each old and new wording figure is labelled and marked (`withWordings`;
- * docs/card-authoring.md, "Old and new wording").
+ * docs/card-authoring.md, "Old and new wording"). `chart` is how the
+ * window's look draws those tables (`./tradeoffChartStyle`).
  */
 export function cardBodyMarkup(
   body: string,
   marks: readonly number[] = [],
+  chart: TradeoffChart = DEFAULT_TRADEOFF_CHART,
 ): { html: string; marked: boolean } {
   const html = cardBodyHtml(body);
   if (html !== body) return { html, marked: false };
@@ -82,7 +85,7 @@ export function cardBodyMarkup(
     marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
     if (changed) bars.push(n);
   }
-  if (bars.length === 0) return { html: drawnParts(marked), marked: false };
+  if (bars.length === 0) return { html: drawnParts(marked, chart), marked: false };
   // Each bar needs its own anchor name; the names ride a style block, never
   // the part's own style attribute, which the author may have written.
   const anchors = bars.map((n) => `[data-inf-changed="${n}"]{anchor-name:--fm-new-${n}}`).join("");
@@ -91,12 +94,12 @@ export function cardBodyMarkup(
     .join("");
   // i18n-exempt: not shown (markup)
   return {
-    html: `${drawnParts(marked)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
+    html: `${drawnParts(marked, chart)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
     marked: true,
   };
 }
 
 /** The app's own parts and drawings, put in the markup after every offset was read. */
-function drawnParts(html: string): string {
-  return withWordings(withTradeoffCharts(withAppParts(html)));
+function drawnParts(html: string, chart: TradeoffChart): string {
+  return withWordings(withChosenTradeoffCharts(withAppParts(html), chart));
 }

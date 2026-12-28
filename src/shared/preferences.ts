@@ -5,6 +5,7 @@ import { colorThemeSchema } from "./colorThemes";
 import { fontChoicesSchema } from "./fonts";
 import { ownColorThemesSchema } from "./ownColorThemes";
 import { type SidePanelPlacement, sidePanelPlacementSchema } from "./plugins/manifest";
+import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { usageUnitSchema } from "./usage";
 import { usageWrappedSavedSchema } from "./wrappedPicture";
 
@@ -254,6 +255,13 @@ export const appearanceSchema = z.strictObject({
    * while on, so an older build never meets it.
    */
   privateDetailsShown: z.boolean().optional(),
+  /**
+   * How this window draws a card's tradeoff tables, as bars or as the plane
+   * and radar (docs/card-authoring.md, "The tradeoff chart"). Missing means
+   * bars, on a fresh install and an older one. The core keeps it in a row of
+   * its own, written only while radar, so an older build never meets it.
+   */
+  tradeoffChart: tradeoffChartSchema.optional(),
   /**
    * Whether the ambient music plays in this window (docs/ambient-music.md);
    * missing means off, as on a fresh install. The core keeps it and

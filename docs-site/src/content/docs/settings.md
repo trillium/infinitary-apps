@@ -143,6 +143,48 @@ A new day starts at 4:00 AM, your crew keeps working behind the cover, and the s
   To make a theme of your own, describe it to your first mate, such as "an old green terminal": it saves the theme under **Yours** and puts it on at once, and Infinitary keeps every color easy to read.
   **Describe your own** starts that message, and **Remove** takes away the theme of yours you have on.
   Your themes are on every computer, so **Remove** takes one off all of them, and a computer that had it on goes back to **Dark** or **Light**.
+- **Show views side by side on wide windows** is on by default and shows the card list, the card and the conversation as columns on a wide window.
+- **Write task keys with project names** is off by default.
+  Turn it on and a task key reads `lighthouse-4` instead of `LIGH-4`; only how keys are written changes, and either form finds the task.
+- **Open new cards from the new count** is on by default.
+  Under the conversation and the card list, pressing "3 new" beside "66 cards" opens the first new card, then the next.
+  Turned off, "3 new" there is only a count.
+- **Group crew animation** seats the crew in the crew animation **By computer**, the default, **By project**, each project's crew together whichever computer runs them, or with **No grouping**, every crewmate around your first mate.
+  It is set on this computer only, so your other computers and phones keep their own choice.
+  It shows once you have two projects or more or a second computer that runs work, and command search and your first mate can change it too.
+- **Move to the next card as soon as you choose** is on by default.
+  After you press a choice on a card, the next card comes up while the choice is sent, and a choice that fails comes back to the front with the reason.
+  Turned off, the card stays up until its choice is answered.
+- **Open the conversation when you send a message** is on by default.
+  A message you send from the message box opens the conversation with your first mate, and a card the reply brings comes in front of it.
+  Turned off, your last two messages and the replies show only above the message box.
+- **Link your computers' addresses in cards** is on by default.
+  One of your computers written in a card by its name and a port, such as `macbook:8300`, opens that page in your browser when you click it.
+  Turned off, those names stay plain words.
+
+### Fast path buttons
+
+**Fast path buttons** is on by default.
+It shows **Fast path** beside Pin on a task's record, on its row in Tasks and in its board tile's menu, for work that is open or running.
+Fast path sets the task to Urgent, so its waiting heavy runs start ahead of every other run in each computer's line; a run that is already going is never stopped, and a run still waits for room and for memory pressure to ease.
+**Leave fast path** puts back the priority the task had.
+Turned off, the buttons are hidden and every task's priority stays as it is.
+
+### Tradeoff charts
+
+When a card asks you to choose between options that differ in more than one way, such as reliability and how fast they ship, it draws a chart that compares them.
+**Tradeoff charts** chooses how that chart looks.
+**Bars**, the default, lists each option once, its words beside one bar for each quality, filled one, two or three steps from low to high, with the recommended option's bars in the accent color.
+**Radar** draws two qualities as one plane with each option placed on it, and three or more as a small radar shape on each option.
+Either way you pick an option by pressing its words, and the table the chart comes from stays folded under it.
+It is set on this computer only; phones and shared pages draw bars.
+### Zen mode
+
+**Zen mode** is on by default.
+It takes this computer's window to the whole screen, hides the top bar until the pointer rests on the top edge of the screen, and folds the side panels away; their keys still open them.
+Press **Option+Command+Z** (**Ctrl+Alt+Z** on Linux and Windows), the Zen button before Settings in the top bar, **View → Enter Zen Mode** or **Leave Zen Mode**, or say "zen mode" to your first mate or to command search.
+A window left in Zen mode opens in it again, and on Linux and Windows leaving full screen the system's way leaves Zen mode too.
+Turned off in **Appearance**, the button, the key and the words go, and the window leaves Zen mode.
 
 ### Fonts
 

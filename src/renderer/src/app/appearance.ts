@@ -17,6 +17,7 @@ import {
   type Theme,
   type UiSize,
 } from "@shared/preferences";
+import { DEFAULT_TRADEOFF_CHART, type TradeoffChart } from "@shared/tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, type UsageUnit } from "@shared/usage";
 import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
@@ -205,6 +206,7 @@ export type AppearanceSlice = {
   setZen: (on: boolean) => void;
   setTaskKeyNames: (on: boolean) => void;
   setPrivateDetailsShown: (shown: boolean) => void;
+  setTradeoffChart: (chart: TradeoffChart) => void;
   setAmbientMusic: (on: boolean) => void;
   setAmbientPlaysWhenAway: (plays: boolean) => void;
   setAmbientVolume: (volume: number) => void;
@@ -256,6 +258,7 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
       : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
     taskKeyNames: appearance.taskKeyNames ?? false,
     privateDetailsShown: appearance.privateDetailsShown ?? false,
+    tradeoffChart: appearance.tradeoffChart ?? DEFAULT_TRADEOFF_CHART,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
     ambientVolume: appearance.ambientVolume ?? DEFAULT_AMBIENT_VOLUME,
@@ -398,6 +401,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
         ...(s.zen && !isWebViewPage() ? { zen: true } : {}),
         taskKeyNames: s.taskKeyNames,
         ...(s.privateDetailsShown ? { privateDetailsShown: true } : {}),
+        tradeoffChart: s.tradeoffChart,
         ambientMusic: s.ambientMusic,
         ambientPlaysWhenAway: s.ambientPlaysWhenAway,
         ambientVolume: s.ambientVolume,
@@ -445,6 +449,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     zen: false,
     taskKeyNames: false,
     privateDetailsShown: false,
+    tradeoffChart: DEFAULT_TRADEOFF_CHART,
     ambientMusic: false,
     ambientPlaysWhenAway: false,
     ambientVolume: DEFAULT_AMBIENT_VOLUME,

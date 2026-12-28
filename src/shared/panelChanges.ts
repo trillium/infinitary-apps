@@ -221,6 +221,7 @@ export const PANEL_CHANGES = {
   "zen-mode-offered": true,
   "task-key-names": true,
   "card-view": true,
+  "tradeoff-chart": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
   "ambient-own-style": true,

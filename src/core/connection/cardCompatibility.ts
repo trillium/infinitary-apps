@@ -97,6 +97,8 @@ export const ZEN_MODE = contractChange("zen-mode");
 export const TASK_KEY_NAMES = contractChange("task-key-names");
 /** Personal details drawn in the open, in the look (`private-details-shown.md`). */
 export const PRIVATE_DETAILS_SHOWN = contractChange("private-details-shown");
+/** How tradeoff tables are drawn, in the look (`tradeoff-chart.md`). */
+export const TRADEOFF_CHART = contractChange("tradeoff-chart");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
 export const SMALLER_SIZES = contractChange("smaller-sizes");
 /**

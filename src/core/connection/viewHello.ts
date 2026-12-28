@@ -187,6 +187,7 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, ZEN_MODE) ? [] : ["zenOffered", "zen"]),
     ...(listsChange(hello.changes, TASK_KEY_NAMES) ? [] : ["taskKeyNames"]),
     ...(listsChange(hello.changes, PRIVATE_DETAILS_SHOWN) ? [] : ["privateDetailsShown"]),
+    ...(listsChange(hello.changes, TRADEOFF_CHART) ? [] : ["tradeoffChart"]),
     ...(listsChange(hello.changes, SMALLER_SIZES) ? [] : [SIZES_BELOW_100]),
     ...(listsChange(hello.changes, COLOR_THEME) ? [] : ["colorTheme"]),
     ...(listsChange(hello.changes, OWN_COLOR_THEMES) ? [] : ["ownColorThemes"]),

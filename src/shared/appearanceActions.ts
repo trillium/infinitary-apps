@@ -35,6 +35,7 @@ import {
   zenOfferedValue,
   zenValue,
 } from "./settingValues";
+import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
 
 /** What a crew labels change's Activity line says each choice shows. */

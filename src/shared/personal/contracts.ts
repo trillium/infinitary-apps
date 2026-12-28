@@ -1393,6 +1393,7 @@ export type PanelChangeSetting =
   | "summary-point"
   | "task-key-names"
   | "theme"
+  | "tradeoff-chart"
   | "update-channel"
   | "update-check"
   | "usage-unit"

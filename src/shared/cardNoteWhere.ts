@@ -5,6 +5,7 @@ import type { CardNote, NoteWhere } from "./cardNotes";
 import { notePartIn } from "./cardNoteTargets";
 import { cardNavigationParts } from "./cardParts";
 import { wordSaidBody } from "./i18n/said";
+import { TRADEOFF_CHARTS } from "./tradeoffChartStyle";
 
 /** The most characters one phrase of a note's place carries (docs/card-threads.md). */
 export const NOTE_WHERE_PHRASE_MAX = 120;
@@ -63,17 +64,25 @@ export function noteWhere(card: NoteWhereBody, note: CardNote): NoteWhere | unde
   if (worded.body !== shown) readings.push(worded);
   let reading: { body: string; start: number; part: Node; texts: Node[] } | undefined;
   let gone = true;
+  // The window counted the note over its look's tradeoff drawing, which the note does not name,
+  // so each drawing is read until one lands on the excerpt.
   for (const { body, at } of readings) {
     const start = notePartIn(cardNavigationParts(body), note, at);
     if (start === undefined) continue;
-    const document = parseDocument(cardBodyMarkup(body).html, { decodeEntities: true });
-    const part = findTarget(document.children as Node[], String(start));
-    if (!part) continue;
-    gone = false;
-    const texts = textNodes(part);
-    if (!landsOnExcerpt(texts.map((node) => node.data ?? "").join(""), part, note)) continue;
-    reading = { body, start, part, texts };
-    break;
+    for (const chart of TRADEOFF_CHARTS) {
+      const html = cardBodyMarkup(body, [], chart).html;
+      const part = findTarget(
+        parseDocument(html, { decodeEntities: true }).children as Node[],
+        String(start),
+      );
+      if (!part) continue;
+      gone = false;
+      const texts = textNodes(part);
+      if (!landsOnExcerpt(texts.map((node) => node.data ?? "").join(""), part, note)) continue;
+      reading = { body, start, part, texts };
+      break;
+    }
+    if (reading) break;
   }
   if (!reading) return { found: false, why: gone ? "gone" : "moved" };
   const { body, start, part, texts } = reading;

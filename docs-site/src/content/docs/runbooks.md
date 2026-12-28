@@ -93,7 +93,8 @@ Infinitary does not let you turn **Batched pull requests** off while a project u
 ## Read a runbook
 
 Press **View** beside a built-in runbook.
-It opens a read-only copy of the runbook's folder on your computer.
+It shows the runbook's files in Settings, read-only, and a runbook with several files lists them to pick from.
+Press **Show in folder** to open its folder on your computer instead.
 To change how a built-in runbook works, ask your first mate to make it yours, as below.
 
 ## Make your own
@@ -176,7 +177,8 @@ Any other change shows under the runbook with each changed file, **Before** and 
 ## From another computer
 
 On a computer that controls your first mate from elsewhere, the switches change the runbooks where your first mate lives.
-**View** and **Open folder** list the files on that computer so you can read them in this window without changing them.
+**View** shows the runbook from that computer, and **Open folder** lists the files in your runbooks folder there, so you can read them in this window without changing them.
+**Show in folder** works only on that computer.
 See [Your other computers](/your-other-computers/).
 
 ## Use the keyboard

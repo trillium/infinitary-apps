@@ -882,6 +882,7 @@ describe("ipc contract", () => {
       "inf:settings:routing:set",
       "inf:settings:runbooks:apply",
       "inf:settings:runbooks:copy",
+      "inf:settings:runbooks:files",
       "inf:settings:runbooks:get",
       "inf:settings:runbooks:remove",
       "inf:settings:runbooks:set",

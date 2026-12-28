@@ -1,6 +1,6 @@
 import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
 
 /**

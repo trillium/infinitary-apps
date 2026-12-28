@@ -66,6 +66,7 @@ import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
 import { runLogTail, startDetails } from "../startDetails";
 import { readAdminStep, runAdminStep } from "../view/adminSteps";
+import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
 import type { VoiceHelper } from "../voice/voiceHelper";
 import type { WebViewSwitch } from "../webView/control";
@@ -201,6 +202,7 @@ export function registerIpc(options: IpcOptions): void {
       onGone: (listener) => listeners.push(listener),
       // A window of this program is built with every change its first mate has.
       changes: CONTRACT_CHANGES.names,
+      picture: () => windowPicture(sender),
     };
     viewers.set(sender, viewer);
     return viewer;

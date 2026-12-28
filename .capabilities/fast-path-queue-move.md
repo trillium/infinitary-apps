@@ -1,7 +1,7 @@
 # A waiting run moves to the front from a queue view
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `a2cf1845f`
 - Upstream change: none
 - Present in the tree: `src/core/connector/fork_fastPathButton.ts` `src/core/connector/fork_connectorFastPath.test.ts`
 

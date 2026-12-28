@@ -3,6 +3,7 @@ import { mainMessageRefusal } from "../app/composer";
 import { useShellStore } from "../app/store";
 import { isView } from "../devices/viewWords";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 
 export type FirstmateMoveOutcome =
   | { kind: "drafted" }
@@ -18,8 +19,9 @@ export function firstmateMoveDraft(path: string | null): string {
  * Starts the kunchenguid/firstmate migration ask in the main message box
  * without sending (INF-9424, part 3): on the first mate's own computer,
  * opens the system folder picker and puts the ask with the chosen folder
- * path in the message box; on a view, puts the words alone. Cancelling the
- * picker changes nothing. Refused while the message box is held
+ * path in the message box; on a view, puts the words alone; in a web view
+ * page, says the folder picker is not there. Cancelling the picker changes
+ * nothing. Refused while the message box is held
  * (`mainMessageRefusal`).
  */
 export async function startFirstmateMove(
@@ -32,6 +34,7 @@ export async function startFirstmateMove(
   let path: string | null = null;
   if (!isView(shell.thisMac)) {
     if (isCardOverlayPage()) return { kind: "refused", text: m.cardOverlayOpensWindow() };
+    if (isWebViewPage()) return { kind: "refused", text: m.settingsProjectsFolderPickerWebView() };
     try {
       path = await window.infinitary.app.chooseFolder();
     } catch {

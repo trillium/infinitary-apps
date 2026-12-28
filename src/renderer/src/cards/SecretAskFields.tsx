@@ -2,6 +2,7 @@ import { SECRET_ASK_CARD_WORDS, type SecretAskField } from "@shared/secrets";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { SecretField, type SecretFieldHandle } from "../design";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * The masked fields of an ask to keep a secret (docs/secrets.md, "Asking to
@@ -18,11 +19,14 @@ import { SecretField, type SecretFieldHandle } from "../design";
 export function SecretAskFields({
   cardId,
   fields,
+  drop,
   disabled,
   onKeep,
 }: {
   cardId: string;
   fields: readonly SecretAskField[];
+  /** Where the home keeps a drop folder for this ask (`secrets-ask-file`); `local` when this window is the first mate's own. */
+  drop?: { pass: string; template: boolean; local: boolean };
   disabled?: boolean;
   onKeep: () => void;
 }) {

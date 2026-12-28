@@ -704,6 +704,8 @@ const REFUSALS: Readonly<
   "crew-grouping.computer": () => null,
   "crew-grouping.project": () => null,
   "crew-grouping.none": () => null,
+  // This computer's own window, wherever the first mate lives; gone while the switch is off.
+  "window.zen": (s) => (s.zenOffered === false ? m.refuseZenModeIsOff() : null),
   "usage.unit": refusedUntilUpdate,
   // Wrapped reads the first mate's record, which an older first mate cannot answer.
   "usage.wrapped": refusedUntilUpdate,

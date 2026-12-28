@@ -86,6 +86,7 @@ import {
   WORK_JOINS_HOME,
   WORK_UPDATE_SAVING,
   X_INTEGRATION,
+  ZEN_MODE,
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";

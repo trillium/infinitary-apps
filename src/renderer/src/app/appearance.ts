@@ -21,7 +21,9 @@ import { DEFAULT_USAGE_UNIT, type UsageUnit } from "@shared/usage";
 import type { UsageWrappedSaved } from "@shared/wrappedPicture";
 import { isCardOverlayPage } from "../overlay/overlayPage";
 import { SettingSave } from "../settings/settingSave";
+import { isWebViewPage } from "../webView/webViewPage";
 import { forgetConversationVisit } from "./conversationVisit";
+import { setPageFullScreen } from "./pageFullScreen";
 import { LIST_LEAST, sideBySide, stackOf } from "./stack";
 import { moveTo } from "./stackActions";
 import { columnChange } from "./stage/viewColumns";
@@ -234,6 +236,25 @@ function lookOf(s: ShellState, appearance: Appearance): Partial<ShellState> {
     // disk, never from these, so the overlay leaves the window's look as it is.
     cardView: overlay ? "stack" : (appearance.cardView ?? "stack"),
     sideBySideViews: overlay ? false : (appearance.sideBySideViews ?? true),
+    newOpensCards: appearance.newOpensCards ?? true,
+    choiceLeavesAtOnce: appearance.choiceLeavesAtOnce ?? true,
+    cardBack: appearance.cardBack ?? true,
+    readCardsAloud: appearance.readCardsAloud ?? true,
+    buildContents: appearance.buildContents ?? true,
+    crewFinishesDeclared: appearance.crewFinishesDeclared ?? true,
+    sendOpensConversation: appearance.sendOpensConversation ?? true,
+    fastPathPresses: appearance.fastPathPresses ?? true,
+    hatsLineHeight: appearance.hatsLineHeight ?? true,
+    cursorlessCardCursor: appearance.cursorlessCardCursor ?? true,
+    windowTitleNamesView: appearance.windowTitleNamesView ?? true,
+    nextTabFollowsView: appearance.nextTabFollowsView ?? true,
+    computerLinks: appearance.computerLinks ?? true,
+    zenOffered: appearance.zenOffered ?? true,
+    // A browser's page is in Zen only by its own press, never by the computer's window being in it.
+    zen: isWebViewPage()
+      ? (appearance.zenOffered ?? true) && s.zen
+      : (appearance.zenOffered ?? true) && (appearance.zen ?? false),
+    taskKeyNames: appearance.taskKeyNames ?? false,
     privateDetailsShown: appearance.privateDetailsShown ?? false,
     ambientMusic: appearance.ambientMusic ?? false,
     ambientPlaysWhenAway: appearance.ambientPlaysWhenAway ?? false,
@@ -554,6 +575,33 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
     setPrivateDetailsShown: (privateDetailsShown) => {
       set({ privateDetailsShown });
       saveAppearance("privateDetailsShown", { privateDetailsShown });
+    },
+    setWindowTitleNamesView: (windowTitleNamesView) => {
+      set({ windowTitleNamesView });
+      saveAppearance("windowTitleNamesView", { windowTitleNamesView });
+    },
+    setNextTabFollowsView: (nextTabFollowsView) => {
+      set({ nextTabFollowsView });
+      saveAppearance("nextTabFollowsView", { nextTabFollowsView });
+    },
+    setComputerLinks: (computerLinks) => {
+      set({ computerLinks });
+      saveAppearance("computerLinks", { computerLinks });
+    },
+
+    // Off leaves Zen in the same save, so the window never keeps a mode it has no way out of.
+    setZenOffered: (zenOffered) => {
+      set(zenOffered ? { zenOffered } : { zenOffered, zen: false });
+      saveAppearance("zenOffered", zenOffered ? { zenOffered } : { zenOffered, zen: false });
+    },
+    setZen: (zen) => {
+      const s = get();
+      const now = zen && s.zenOffered;
+      if (now === s.zen) return;
+      set({ zen: now });
+      // The page asks its own full screen here, inside the press or key that came, which a browser requires.
+      if (isWebViewPage()) setPageFullScreen(now);
+      else saveAppearance("zen", { zen: now });
     },
     setAmbientMusic: (ambientMusic) => {
       set({ ambientMusic });

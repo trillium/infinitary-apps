@@ -394,12 +394,33 @@ The switch lights every view on screen and underlines the column that holds the 
 The conversation's column draws Hide only in two columns, where it gives the list back, and no size control; the strip of the last turn gives way while the conversation is on screen (`conversationOnScreen`).
 How the keyboard moves among the columns is in `docs/keyboard.md`, "Side-by-side views".
 
+## Zen mode
+
+Zen mode (FORK-905) takes this computer's window to the whole screen and clears the wasted space around the stage; the part that fills the card and the message box is its own part of the plan.
+Settings → Appearance → Zen mode (`appearance.zenOffered`, on by default on every computer) offers it: its top bar button, its key, its View menu item and its words in command search, "distraction" and "fill" among them.
+Turning it off removes the button, key and words, greys out the View menu item and leaves Zen, in the same save (`setZenOffered`); the switch is its own `zen-mode-offered` row, written only while off.
+Whether this computer's window is in Zen (`appearance.zen`) is kept like Size, for each computer's window and not the first mate's: its own `zen-mode` row, written only while on and never while the switch is off, so a window opens as it was left (`docs/saved-data-compatibility.md`, "Zen mode").
+One command, `window.zen` (⌥⌘Z, Ctrl+Alt+Z on Linux and Windows; `docs/keyboard.md`), turns it, and the top bar's Zen button, View → Enter Zen Mode or Leave Zen Mode (greyed out while the switch is off), command search, `infinitary-axi window run` and a connected program's `window_run` reach it the same way; the first mate's `zen-mode` and `zen-mode-offered` lines turn it and the switch.
+At a phone's width the bar draws no Zen button, since the project row needs the room; the key, command search and the first mate's line still reach it.
+Leaving is only through that command, its button or the switch; on Linux and Windows leaving full screen the system's way leaves Zen too, and on a Mac, whose simple full screen raises no such leave, only the switch does.
+
+The whole screen is the main process's (`followWindowZen`, `src/main/windowZen.ts`, beside `followWindowSize`): a Mac's simple full screen, which stays on the current desktop, and the system's full screen on Linux and Windows, applied before first paint and on every saved change; the page marks `data-zen` before paint too, so a window reopened in Zen never shows the bar and panels first.
+A leave the window's own request did not cause saves Zen off, so the next opening matches what the person sees.
+A browser's page asks for its own full screen from the press or key that came (`setPageFullScreen`), keeps its Zen in the page alone, since a page never moves the computer's own window; a refused request or the browser ending its full screen (Escape) leaves the layout as it is, and only the switch leaves Zen.
+
+Under `html[data-zen]` (`useZenMode`, `app/zenMode.ts`) the top bar and the window's own buttons step out of the window (`design/styles.css`), and the docked side panels fold through `foldRails("zen")`, the fold a card and the main message use, so their keys still open them.
+The top bar returns over the window as an overlay (`data-zen-bar`) once the pointer has rested on the top edge, its top 4 px, for 300 ms, and goes when the pointer leaves it below the top edge (the Mac's menu bar dropping over the edge is not leaving), unless a menu opened from it or focus inside it still holds it.
+`tests/browser/zen-mode.test.tsx` holds the button, the rest, the menu bar's leave at the top edge and the switch, and `tests/browser/zen-web-page.test.tsx` a browser's page keeping Zen; `tests/e2e/zen-mode.spec.ts` holds the whole screen on a Mac.
+
 ## The list view
 
 The stage shows the waiting cards as a stack or as a list (the captain's INF-8704 plan; the look is the design skill's `CardStack.prompt.md`, "The list view").
 Which one is `appearance.cardView`, saved in its own `card-view` row only while it is `list` (`docs/saved-data-compatibility.md`, "The card list view"), and changed by the view switch beside the pager or `cards.view`, both of which close the conversation; side by side they move the keyboard among the columns instead and leave the saved look as it is.
 When asked, the first mate changes `card-view` on the computer the captain uses or names.
-In one view after the initial read, a changed view in the core's look takes the same `switchCardView` step as the switch, closing the conversation and revealing the list over a focused card when there are enough entries, without saving again.
+In one view after the initial read,
+a changed view in the core's look takes the same `switchCardView` step as the switch,
+closing the conversation and revealing the list over a focused card when there are enough entries,
+without saving again.
 Side by side, the change keeps the choice for a narrower window and leaves the columns in place, except that asking for the list in two columns replaces the conversation when the list fits.
 An unchanged view leaves an open card alone, and the card overlay always keeps the stack.
 The list (`stage/CardList.tsx`) draws a fixed 48 px head ("Waiting on you" and a top-right Put every card aside minus that runs `putEveryCardAside` with `cards.minimize-all`'s key hint and reminder), then `listLines`: the entries `stackOf` returns, in its order (scrolling under the head), then the cards put aside (`cardsPutAside`) folded at its foot, newest first, scrolling past four rows when open.
@@ -487,7 +508,11 @@ The entry, its frame, its answers and its reply stay mounted: only the layer's s
 A maximized card uses a wide window without scaling anything (INF-10197's approved plan, question 4, Widen).
 Type keeps the size the display setting and Size (below) give it, and the card sizes stay 560, 800 and 1,040px.
 `entryView` marks a maximized entry's view `maximized`, the stage passes it to the card's body, and the frame bridge's `width` message carries it, so the body's document carries `data-inf-maximized` while its card is maximized and never otherwise.
-The host sets the mark's value from the body as written: `preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet, or a canvas or a script outside every figure), otherwise `reading`; the change bars' own style block never makes a body a preview.
+The host sets the mark's value from the body as written:
+`preview` where `isPreviewBody` reads a body that lays out as a preview (its own style sheet,
+or a canvas or a script outside every figure),
+otherwise `reading`;
+the change bars' own style block never makes a body a preview.
 Under that mark `CARD_MAXIMIZED_STYLE` (`src/renderer/src/cards/prototypeSrcdoc.ts`) centers a reading body as a column of the 66-character measure.
 A table, code, a picture group, a lone picture or a drawing whose parent is the body, or a section or article directly in the body with no class or style of its own, breaks out of the column, centered: tables, code and pictures to their own width up to 2,400px, a table never narrower than a Full card, and a drawing at the width `capFigures` gives it (its viewBox width).
 One inside a folded section, a panel, a grid, a row, a list item, a table cell, a control or any other box keeps to its box at the column's width, as on the stage.

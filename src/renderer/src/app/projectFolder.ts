@@ -3,6 +3,7 @@ import * as m from "@shared/i18n/messages.generated";
 import type { RepoSetupResult } from "@shared/repos";
 import { create } from "zustand";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * A folder chosen in the system's picker and added as a project, as
@@ -10,7 +11,8 @@ import { isCardOverlayPage } from "../overlay/overlayPage";
  * docs/fleet.md, "A folder that is not there"): the stage greeting's folder
  * starter, a saved welcome card's folder starter, and a card's Choose folder
  * button share it. Only a window on the first mate's own computer runs it,
- * since the picker shows this computer's folders; a view keeps its typed way.
+ * since the picker shows this computer's folders; a view keeps its typed way,
+ * and a web view page says the picker is not there (docs/web-view.md).
  */
 export type FolderPick =
   | { kind: "cancelled" }
@@ -21,6 +23,7 @@ export async function pickProjectFolder(): Promise<FolderPick> {
   // A system picker on the card overlay's panel would take the keys and send the panel away
   // under it (docs/card-overlay.md), so the folder is chosen in the window.
   if (isCardOverlayPage()) return { kind: "refused", text: m.cardOverlayOpensWindow() };
+  if (isWebViewPage()) return { kind: "refused", text: m.settingsProjectsFolderPickerWebView() };
   let path: string | null;
   try {
     path = await window.infinitary.app.chooseFolder();

@@ -50,6 +50,7 @@ const VALUES: Partial<Record<(typeof PANEL_CHANGE_NAMES)[number], Record<string,
   panel: { reset: true },
   dictation: { enabled: false },
   "ambient-music": { on: true },
+  "zen-mode-offered": { on: true },
   "card-size": { keepMaximized: true },
 };
 

@@ -32,6 +32,8 @@ import {
   taskKeyNamesValue,
   tradeoffChartValue,
   washValue,
+  zenOfferedValue,
+  zenValue,
 } from "./settingValues";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
 

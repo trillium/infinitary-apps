@@ -768,6 +768,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const s = useShellStore.getState();
     s.setAmbientMusic(!s.ambientMusic);
   },
+  // Refused while Zen mode is not offered (commandRefusals.ts), so this never runs then.
+  "window.zen": () => {
+    const s = useShellStore.getState();
+    s.setZen(!s.zen);
+  },
   "ambient.style": () => openStyleList(),
   "private.toggle": () => {
     const s = useShellStore.getState();

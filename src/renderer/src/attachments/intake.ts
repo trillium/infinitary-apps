@@ -18,6 +18,7 @@ import { MESSAGE_FILES_MAX_BYTES } from "@shared/pictureSets";
 import { create } from "zustand";
 import type { ImageAttachment } from "../design/core/ComposerField";
 import { isCardOverlayPage } from "../overlay/overlayPage";
+import { isWebViewPage } from "../webView/webViewPage";
 
 /**
  * Files given to an input (`docs/composer.md`, "Files"): the one path a

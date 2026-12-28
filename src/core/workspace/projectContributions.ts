@@ -19,7 +19,13 @@ import { deliveryForRecord, opensPullRequest, type RepoView } from "@shared/repo
 import { type Forge, ForgeAllowanceSpent, ForgeError, ForgeWriteError } from "../forge";
 import { escapeCardText } from "../orchestrator/cardText";
 import type { TaskService } from "../tasks/taskService";
-import { clearManagedOriginPush, git, preserveWorktreeRemotes, setManagedOriginPush } from "./git";
+import {
+  clearManagedOriginPush,
+  git,
+  preserveWorktreeRemotes,
+  setManagedOriginPush,
+  withWorktreeFiles,
+} from "./git";
 import type { RepoRegistry } from "./repoRegistry";
 
 type HostCard = Omit<Card, "author" | "priority" | "status" | "createdAt">;
@@ -744,7 +750,9 @@ export class ProjectContributions {
         contributionTransport(route.fork, preferredPush || origin),
       );
     if (branch) {
-      await git(repo.path, ["remote", "set-url", "origin", origin]);
+      await withWorktreeFiles(repo.path, () =>
+        git(repo.path, ["remote", "set-url", "origin", origin]),
+      );
       await git(repo.path, [
         "symbolic-ref",
         "refs/remotes/origin/HEAD",

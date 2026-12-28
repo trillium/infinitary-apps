@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "tasks-started-together-mark-branches",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "Two tasks of one project started at the same moment now both start",
+      "body": "When two tasks of the same project started at the same moment, or one started while another of that project closed, one of them could stay open with nothing running, and the first mate heard it could not start: could not lock config file .git/config. The app now takes the project's git settings file one task at a time, so each task starts.",
+      "noPicture": "No screen changes: the second task starts instead of staying open with nothing running.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

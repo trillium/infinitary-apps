@@ -16,6 +16,8 @@ vi.mock("../utilityQos", async (importOriginal) =>
 );
 
 const TASKS = Array.from({ length: 20 }, (_, at) => `task-${at}`);
+const CLOSING = Array.from({ length: 10 }, (_, at) => `closed-${at}`);
+const branchOf = (task: string) => `inf/plan-beds-${task}`;
 
 async function projectWithBranches(): Promise<string> {
   const repo = scratchDir("infinitary-task-marks-");
@@ -43,4 +45,22 @@ it("marks and unmarks many task branches of one project at once without a config
   );
   expect(unmarked.filter((result) => result.status === "rejected")).toEqual([]);
   expect(await taskBranches(repo)).toEqual([]);
+});
+
+// A closing task's branch deletion rewrites `.git/config` too, and `git branch -D`
+// that loses the lock still exits 0 and leaves the branch's mark behind.
+it("marks starting tasks' branches while closing tasks' branches are deleted", async () => {
+  const repo = await projectWithBranches();
+  for (const task of CLOSING) await markTaskBranch(repo, branchOf(task), task);
+
+  const settled = await Promise.allSettled([
+    ...CLOSING.map((task) => deleteTaskBranch(repo, branchOf(task))),
+    ...TASKS.map((task) => markTaskBranch(repo, branchOf(task), task)),
+  ]);
+
+  expect(settled.filter((result) => result.status === "rejected")).toEqual([]);
+  const marks = await git(repo, ["config", "--get-regexp", "^branch\\..*\\.infinitarytask$"]);
+  expect(marks.split("\n").sort()).toEqual(
+    TASKS.map((task) => `branch.${branchOf(task)}.infinitarytask ${task}`).sort(),
+  );
 });

@@ -11,6 +11,8 @@ const jobs = loadYamlFile(".github/workflows/ci.yml").jobs as Record<string, Job
 const needs = { "code-checks": { outputs: { "reach-parts": "" } } };
 const selected = (event: string, sweep = event !== "pull_request", rounds = "") =>
   Object.entries(jobs)
+    // cancel-run watches the run and holds no test cohort; release-workflows-pr-checks.test.ts owns it.
+    .filter(([name]) => name !== "cancel-run")
     .filter(
       ([, job]) =>
         job.if === undefined ||
@@ -18,6 +20,7 @@ const selected = (event: string, sweep = event !== "pull_request", rounds = "") 
           github: { event_name: event },
           inputs: { sweep, edited_rounds: rounds },
           needs,
+          vars,
         }) === true,
     )
     .map(([name]) => name)

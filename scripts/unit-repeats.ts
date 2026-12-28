@@ -17,6 +17,7 @@ import {
 } from "./heavy-run-place.ts";
 import { MAC_UNIT_FILES } from "./mac-unit-tests.ts";
 import { prRuns } from "./pr-paths.ts";
+import { ownPartLines, withOwnParts } from "./reach-own-part.ts";
 import { workingTree } from "./rebase-recheck.ts";
 import {
   balanceShards,
@@ -212,6 +213,8 @@ export function reachArgs(
     "exec",
     "vitest",
     "run",
+    "--config",
+    "scripts/reach.vitest.config.ts",
     "--retry",
     "0",
     "--reporter=default",
@@ -300,7 +303,7 @@ export const REACH_PART_FLOOR = 120;
  * fewer than the parts of at most `most` that keep each machine inside its limit, so a wider change takes more
  * machines instead of a longer step. The parts are balanced by measured time (scripts/shard-balance.ts); a count whose
  * lightest part would fall under the floor, as when one long file holds most of the time, gives way to the next lower
- * one. Every machine computes the same parts from the same version.
+ * one. Every machine computes the same parts from the same version. A file of OWN_PART_FILES takes a part past these.
  */
 export function reachParts(
   files: readonly string[],
@@ -308,6 +311,10 @@ export function reachParts(
   most = REACH_PART_SECONDS,
   floor = REACH_PART_FLOOR,
 ): string[][] {
+  return withOwnParts(files, (shared) => sharedParts(shared, timings, most, floor));
+}
+
+function sharedParts(files: readonly string[], timings: ShardTimings, most: number, floor: number): string[][] {
   const weights = fileWeights(files, timings);
   const total = [...weights.values()].reduce((sum, seconds) => sum + seconds, 0);
   const fewest = Math.max(1, Math.min(files.length, Math.ceil(total / most)));
@@ -335,7 +342,8 @@ export const REACH_PARTS_AT_ONCE = 8;
 /**
  * The most parts the floor spreads a selection over (`reachParts`), fewer than start at once: a selection that four
  * parts of REACH_PART_SECONDS hold takes no more than four, as before parts 5 to 8 started at once, so a light change
- * adds no Chromium, test tools and Vitest start on the machines past these, which end after counting.
+ * adds no Chromium, test tools and Vitest start on the machines past these, which end after counting. A file of
+ * OWN_PART_FILES takes one more.
  */
 export const REACH_SPREAD_PARTS = 4;
 

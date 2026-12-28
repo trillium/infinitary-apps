@@ -123,12 +123,24 @@ An open page sends the bare text `ping` each 30 seconds to keep its connection, 
 ## What is counted
 
 The share service counts new links and viewers, tied to no one (its own `docs/share-service.md`, "What it sends").
-The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`, `src/share-page/viewer.ts`), so a browser counts once per link until its storage is cleared.
+The page's read of the card carries `Share-First-Open: 1` only when this browser kept no key for the link (`keptViewerKey`,
+`src/share-page/viewer.ts`),
+so a browser counts once per link until its storage is cleared.
 The page makes and keeps the key only once the card opens, so a link that is gone or damaged leaves nothing in the browser, and its next open still counts.
 A browser that keeps nothing counts on every visit, and a private window, another browser and the author's own browser each count too.
-With Diagnostics on, the first mate's computer also records `card_link_created` each time Create link makes a link, whichever window or phone pressed it (`CardLinksDeps.created`), with only the app version and the install ID (`docs/sharing.md`, "The events"): never the link, its fingerprint, its length or anything of the card.
+With Diagnostics on,
+the first mate's computer also records `card_link_created` each time Create link makes a link,
+whichever window or phone pressed it (`CardLinksDeps.created`),
+with only the app version and the install ID (`docs/sharing.md`,
+"The events"):
+never the link,
+its fingerprint,
+its length or anything of the card.
 A press for a card that already has a link, a refused press and Update link record nothing.
-The service keeps each link's creation time beside its fingerprint's digest, so a `card_link_created` could be lined up with a link by time; that trade lets shares count per install, the unit active first mates are counted in.
+The service keeps each link's creation time beside its fingerprint's digest,
+so a `card_link_created` could be lined up with a link by time;
+that trade lets shares count per install,
+the unit active first mates are counted in.
 
 ## Sharing from the app
 
@@ -195,7 +207,11 @@ The service holds the limits and offers no read of a sharer's allowance, so the 
 The service may count no open links for one sharer, and only its answer to a new link says so: `openLinks`, the open links that sharer may have, or null for no count.
 The app keeps the newest answer's word beside its share fingerprint (`CardLinkStore.countLifted`).
 While that word is null and the first week is over, Create link holds no count, and the Share panel and the phones' Share sheets say the links in use without a limit (`CardLinkAllowance.unlimited`).
-A number, an answer without the field or a refusal for too many open links puts the app's own 10 back; any other refusal, or a service that cannot be reached, says nothing about the count and changes nothing.
+A number,
+an answer without the field or a refusal for too many open links puts the app's own 10 back;
+any other refusal,
+or a service that cannot be reached,
+says nothing about the count and changes nothing.
 The days a link may last and the first week stay the same either way.
 Because only a new link's answer lifts the count, a first mate already at 10 open links ends one before it learns that it has none.
 

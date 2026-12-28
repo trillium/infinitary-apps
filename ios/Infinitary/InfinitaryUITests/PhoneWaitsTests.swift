@@ -58,6 +58,41 @@ import XCTest
         XCTAssertEqual(phoneRequestBudget(60), 600, "Long waits keep the approved ten-minute cap")
     }
 
+    func testStaysAwayHoldsItsSpanOnTheWallClockThroughSlowReads() {
+        // FORK-276: a check that something never comes ends after a bounded number of screen reads on a busy runner,
+        // whose reads took up to 110 ms each. Each read here stalls as long; a stall counts at most two load-clock ticks,
+        // so a span held on the load clock would read again and again past its wall length.
+        var readStarts: [TimeInterval] = []
+        let span: TimeInterval = 1
+        let started = ProcessInfo.processInfo.systemUptime
+        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
+            readStarts.append(ProcessInfo.processInfo.systemUptime - started)
+            Thread.sleep(forTimeInterval: 0.11)
+            return false
+        }, object: nil, for: span)
+        let elapsed = ProcessInfo.processInfo.systemUptime - started
+        XCTAssertTrue(away)
+        XCTAssertLessThanOrEqual(readStarts.count, 3, "A one-second span reads at its start, half a second in and once it is over")
+        XCTAssertGreaterThanOrEqual(readStarts.last ?? 0, span, "The last read starts once the span is over")
+        XCTAssertLessThan(elapsed, 2 * span, "The span ends with its last read, far from the load clock's 20-times cap")
+        print("Stays-away span: reads=\(readStarts.count), starts=\(readStarts), wall=\(elapsed)s, span=\(span)s")
+    }
+
+    func testStaysAwayFailsAtTheReadThatFindsIt() {
+        // FORK-276: bounding the reads keeps what the check guards: what comes inside the span fails it at once.
+        var reads = 0
+        let span: TimeInterval = 3
+        let started = ProcessInfo.processInfo.systemUptime
+        let away = phoneStaysUnsatisfied(NSPredicate { _, _ in
+            reads += 1
+            return reads == 2
+        }, object: nil, for: span)
+        let elapsed = ProcessInfo.processInfo.systemUptime - started
+        XCTAssertFalse(away)
+        XCTAssertEqual(reads, 2, "The check ends at the read that finds it")
+        XCTAssertLessThan(elapsed, span, "The check does not wait out its span once it found it")
+    }
+
     func testFormReadinessUsesEveryObservedNamedAnswer() {
         // INF-1122: actual Cards accessibility readings, including note and staged chart.
         let complete = NSPredicate(format: "SELF MATCHES %@", phoneAnsweredFormPattern)

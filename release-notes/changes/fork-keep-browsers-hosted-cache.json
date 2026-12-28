@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-keep-browsers-hosted-cache",
+      "reason": "Cache WebKit's system packages and Playwright browsers on GitHub-hosted Linux runners in the browser-chromium action, so the webkit jobs skip the download; CI work only, no app behavior changes."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# The OpenSSL configuration Vitest's workers load when their Node bundles
+# OpenSSL 4 or newer (vitest.config.ts). It changes only the signature
+# algorithms a TLS server lists when it asks for a client certificate, and the
+# ones a client certificate may sign with: OpenSSL 3.5's list, the one Node 24
+# sends in CI. OpenSSL 4 adds the SLH-DSA and SM2 ones, 33 in all, and a Mac's
+# own curl (LibreSSL 3.3.6) refuses a list of more than 32 with a decode error.
+nodejs_conf = nodejs_init
+
+[nodejs_init]
+ssl_conf = ssl_sect
+
+[ssl_sect]
+system_default = system_default_sect
+
+[system_default_sect]
+ClientSignatureAlgorithms = mldsa65:mldsa87:mldsa44:ecdsa_secp256r1_sha256:ecdsa_secp384r1_sha384:ecdsa_secp521r1_sha512:ed25519:ed448:ecdsa_brainpoolP256r1tls13_sha256:ecdsa_brainpoolP384r1tls13_sha384:ecdsa_brainpoolP512r1tls13_sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:rsa_pss_rsae_sha256:rsa_pss_rsae_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha256:rsa_pkcs1_sha384:rsa_pkcs1_sha512

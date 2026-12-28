@@ -14,9 +14,29 @@ Linux keeps every file, including every probe, in test groups that name only pro
 When adding a case that needs macOS, add its file to that list; the scratch Keychain probes retain their existing opt-in gates.
 `tests/release-workflows-verification.test.ts` uses real Vitest file discovery to check the Mac selection, its cohort assignments and its inclusion in the complete Linux suite.
 
-Requested runs (`ci.yml`) run the same projects on separate machines, and so does a push to `main`, once, in the full check's Linux test groups (`verify.yml`); PRs omit the full unit, integration and probe sweeps: `unit-tests` and `integration-tests` run `pure`, `unit`, `unit-isolated`, `browser` and `integration` in the full check's own groups below, one machine each, and `probe-tests` runs every file of `probe` on one ("Probes" below, `docs/testing.md`).
-One hosted machine took more than an hour over the in-memory and browser files, so those groups are the requested sweep's too, and its test steps end at the full check's 60 minutes (INF-11196); `tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
-The full check's `linux-tests` job splits them across nine machines with vitest's own `--shard`: `pure`, `unit` and `unit-isolated` in three groups, `integration` in three, `probe` in two and `browser` in one, each a machine of its own (INF-2646).
+Requested runs (`ci.yml`) run the same projects on separate machines,
+and so does a push to `main`,
+once,
+in the full check's Linux test groups (`verify.yml`);
+PRs omit the full unit,
+integration and probe sweeps:
+`unit-tests` and `integration-tests` run `pure`,
+`unit`,
+`unit-isolated`,
+`browser` and `integration` in the full check's own groups below,
+one machine each,
+and `probe-tests` runs every file of `probe` on one ("Probes" below,
+`docs/testing.md`).
+One hosted machine took more than an hour over the in-memory and browser files,
+so those groups are the requested sweep's too,
+and its test steps end at the full check's 60 minutes (INF-11196);
+`tests/release-workflows-pr-checks.test.ts` holds the sweep to those groups.
+The full check's `linux-tests` job splits them across nine machines with vitest's own `--shard`:
+`pure`,
+`unit` and `unit-isolated` in three groups,
+`integration` in three,
+`probe` in two and `browser` in one,
+each a machine of its own (INF-2646).
 The three unit groups are balanced by measured time, not by file name: `tests/helpers/timeBalancedSequencer.ts` replaces vitest's path-hash split with a longest-first packing of `tests/helpers/shardTimings.json`, the seconds each unit file took (`scripts/shard-balance.ts`, INF-2674).
 A file missing from the record weighs a typical file; a run with no measured file (integration, probe, browser) keeps vitest's own split.
 Each Linux test group uploads `vitest-timing-*` with its files' times (`INFINITARY_TEST_TIMING_FILE`); `node scripts/shard-timings.ts <report>...` rebuilds the record from the unit groups' reports, and a pull request that moves or adds many unit files refreshes it.
@@ -36,11 +56,12 @@ it keeps them as its `test-times` artifact and fails,
 and an Automation rule on GitHub's "A workflow run fails",
 filtered to workflow `test-times`,
 starts one task that commits them unless one is already open.
+The fork lands no merge batches, so its daily run skips the job and only a run by hand looks for one.
 `tests/release-workflows-pr-checks.test.ts` holds both layouts to every project, each in one job or in shards of one count that cover it, and the alpha's proof requires every group's complete set (`scripts/main-alpha-proof.mjs`).
 
 | Project | Files | Rule |
 | --- | --- | --- |
-| `pure` | `src/shared/**/*.test.ts` | Shared contracts and math. One module cache (`isolate: false`) with per-test guards against mutated globals (`tests/helpers/pureProject.ts`). In memory, like `unit`. |
+| `pure` | `src/shared/**/*.test.ts` | Shared contracts and math. One module cache (`isolate: false`) with per-test guards against mutated globals and a refusal of module mocks (`tests/helpers/pureProject.ts`). In memory, like `unit`. |
 | `unit` | every other test file not listed as integration | Most files share loaded code (`isolate: false`) with the same process-state leak guard as `pure`; the module-mocking, environment/global-mutating or SDK-loading files run as `unit-isolated` with `isolate: true` (the explicit list in `vitest.config.ts`). Both use vitest's 5 s default. May not start a child process, drive real git or sleep on a real clock. |
 | `integration` | the list below | Real git, pnpm, a shell, a stub executable or the installed Claude client. Eight workers on macOS, or the job's size when the Mac mini's placement service names a smaller one, four elsewhere, and no more than the computer's memory holds with the programs each file starts (`integrationWorkers`), in a group that starts after `pure` and `unit` finish, so the suite does not load the host it measures. Each file carries a budget sized to its measured work. |
 | `browser` | `tests/browser/**/*.test.{ts,tsx}` | The window drawn in headless Chromium behind the shared fake bridge (`docs/testing.md`, "The browser layer"). One page per file. Its global setup boots one real core in Node for the fresh home's answers, about two seconds per run. |
@@ -55,11 +76,29 @@ A worker still ends a file past its share by what that file holds, up to 2.9 GB 
 Vitest's mock registry holds each mock weakly, as Vitest 5 does (`patches/@vitest__spy@4.1.12.patch`), so a worker frees a file's mocks, and everything they reach, once no test reaches them (`tests/shared-worker-mocks.test.ts`).
 A spy (`vi.spyOn`) still keeps the object it replaced a method on until it is restored, so a file whose cases spy on objects that reach large data restores its spies after each case with `vi.restoreAllMocks()`, as `src/core/orchestrator/crewSteer.frameRefusal.test.ts` does for its frame-sized orders.
 `integration` and non-Linux `probe` runs hold to the same 2 GiB shares, each worker's share holding the programs its file starts as well as the worker: four integration workers on a 2-core, 8 GB Linux place with no swap ran the quick check's programs and the phone's generated-file checks beside Vitest's own 1.4 GiB process with as little as 278 MiB free, and a SIGKILL ended that process, most likely from the kernel's out-of-memory killer (INF-5632), so two run there.
+The branch check's runs of the tests a change reaches start at most two integration files at once (`docs/testing.md`, "Notes").
 The guard checks environment names, clock/timer identities and the stack formatter (`Error.prepareStackTrace`, through which Vitest maps a stack to source lines) after each test and after file teardown; it fails rather than silently repairing a leak.
-After file teardown it also fails a file that leaves Vitest spies on `node:fs`'s own objects, as `vi.mock("node:fs", { spy: true })` does: that autospy spies the methods of Node's real `fs`, `fs.promises` and stream prototypes in place, and a spied `ReadStream.prototype.open` leaves every later `createReadStream` in the worker unopened (`tests/run-temp-root.test.ts`).
-Module mocks, `node:fs` autospies, stubbed globals/environment, the Claude SDK's import-time `NoDefaultCurrentDirectoryInExePath` write, and electron-builder code whose `builder-util` installs source-map-support on load belong in `unit-isolated`, never on an environment allowlist.
+After file teardown it also fails a file that leaves Vitest spies on `node:fs`'s own objects,
+as `vi.mock("node:fs", { spy: true })` does:
+that autospy spies the methods of Node's real `fs`,
+`fs.promises` and stream prototypes in place,
+and a spied `ReadStream.prototype.open` leaves every later `createReadStream` in the worker unopened (`tests/run-temp-root.test.ts`).
+Module mocks,
+`node:fs` autospies,
+stubbed globals/environment,
+the Claude SDK's import-time `NoDefaultCurrentDirectoryInExePath` write,
+and electron-builder code whose `builder-util` installs source-map-support on load belong in `unit-isolated`,
+never on an environment allowlist.
+A module mock reaches only the modules its worker has not loaded yet, and a module that loads its target while it stands keeps the stand-in for every later file, so in a shared module cache whether it applies, and which file it leaks into, depend on which file the worker ran first.
+`vi.mock` and `vi.doMock` therefore throw in `pure` and `unit`, naming the fix (`tests/helpers/pureProject.ts`, `tests/shared-module-mocks.test.ts`): list the file in `vitest.config.ts`'s isolated list, which both shared projects skip.
 The guard clears `NoDefaultCurrentDirectoryInExePath` before its snapshot, so that write fails on a computer whose shell already sets it to `1`, as crew shells do, and not only on CI (`tests/run-temp-root.test.ts`).
 New unit files default to guarded sharing; add state-mutating files to the isolated list.
+
+Every project's workers run on the Node that started Vitest.
+Where that Node bundles OpenSSL 4 or newer, as Node 26 does, each worker starts with `--openssl-config` naming `tests/helpers/certificateRequest.cnf`.
+That file sets the signature algorithms a TLS server lists when it asks for a client certificate to OpenSSL 3.5's, the list Node 24 sends in CI.
+OpenSSL 4 lists 33, and a Mac's own curl (LibreSSL 3.3.6) refuses a list of more than 32 with a decode error.
+The tests that join a computer through a stand-in that runs that curl (`tests/helpers/standInFirstmate.ts`) reach the home's listener, which asks for that certificate; the app serves the listener on Electron's BoringSSL.
 
 
 `pnpm test --project <name> <files>` runs one project's files; use `--project unit --project unit-isolated` for the complete unit cohort; a bare file path finds its project on its own.
@@ -177,8 +216,11 @@ A file whose slowest test fits the 5 s default under the rule carries none.
 | `src/core/freeze/freezeRecorder.integration.test.ts` | a worker thread watching the test's own main thread on the real clock, which the test holds busy and waiting, once after loading 30 MB of source; a Node child with 32 MB of heap adding a pass to a 38 MB record, and one writing a stall to a full record | 10 s (Mac fastest per case 1.1 s, 1.4 s with the source) |
 | `src/core/storage/storageThreads.integration.test.ts` | a Node process of its own per case that loads the database thread or the transcript copy thread through the module runner and must end on its own once its last answer is printed | 5 s default (Mac slowest case 0.38 s) |
 | `tests/scale-check.test.ts` | independent records seeded through the app's writers (3,400 and 13,600 closed tasks, then 1,487 live beside 3,400 closed) and the repeated reads over them | 300 s (Linux 37 s for the file alone on a branch check; Mac fastest 28 s with `tests/statement-check.test.ts`, on a loaded host) |
-| `tests/browser-fresh-home.test.ts` | the browser layer's fresh and seeded homes: a real core booted three times on throwaway folders, which asks a login shell for its search path and runs git, and a headless Chromium | 20 s (Linux fastest 3.5 s for its slowest case) |
+| `tests/browser-fresh-home.test.ts` | the browser layer's fresh and seeded homes: a real core booted three times on throwaway folders, which asks a login shell for its search path and runs git at the run's own priority, and a headless Chromium | 20 s (Linux fastest 3.5 s for its slowest case) |
+| `tests/phone-scene-projection.test.ts` | a phone home: a real core booted on a throwaway folder with its TLS listener, the scenes it publishes and the phone's published client, which runs git at the run's own priority | 5 s default |
 | `tests/frame-lib.test.ts` | a Vite build of the frame realm's library under `NODE_ENV=development`, as `pnpm dev` starts it | 10 s (Mac fastest 2.0 s) |
+| `tests/tall-diagram-frames.test.ts` | Chromium and WebKit started from Playwright's library over the real frame document and frame stylesheet, each installed into Playwright's cache first where it is missing | 30 s per case; 125 s on the hook that installs the engines, on the load clock, whose installer stops by 120 s on the wall clock (Mac first download of both 24 s; about 1 s once installed) |
+| `tests/client-answer-enter.test.ts` | Chromium and WebKit started from Playwright's library on the client answer page's own listener: Enter in a field or on an option, then the press of a button | 5 s default (Mac slowest case 0.42 s) |
 | `tests/dev-starter.test.ts` | real git in a throwaway copy that `pnpm dev`'s starter moves forward and back | 5 s default (Mac slowest case 0.15 s) |
 | `tests/antigravity-crew-eval.test.ts` | the Antigravity crewmate evaluation's sheet, hosts and scorer: real git in throwaway task projects, and a stand-in for the Antigravity program run as a real child process through the evaluation's pass-through tap; two live cases through the production Antigravity session over that stand-in, whose own shell runs the app's launchers and curl against a stand-in app's task channel and HTTPS local door on loopback; no model | 15 s (Mac whole file 1.9 s before the live cases; each live case about 2 s) |
 | `tests/eval-task-shell.test.ts` | the app's own launchers run in a real shell, 64 times, from environments the evaluation runner has left, against a stand-in app's task channel and HTTPS local door on loopback | 30 s (Mac whole file 1.2 s) |

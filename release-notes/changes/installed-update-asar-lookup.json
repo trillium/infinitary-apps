@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "installed-update-asar-lookup",
+      "reason": "The installed-update checks find the packager's archive library through the package that depends on it, so they run in a working copy installed over an older lockfile; only how the project is checked changes."
+    }
+  ]
+}

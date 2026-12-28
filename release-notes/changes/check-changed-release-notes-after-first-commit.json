@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "check-changed-release-notes-after-first-commit",
+      "reason": "The project's own pre-push check now runs its release-notes step again when the branch's commits are not the ones its last pass read, such as after a pass that came before the branch's first commit; it changes nothing in the app."
+    }
+  ]
+}

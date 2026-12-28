@@ -71,6 +71,62 @@ const afterRelaunch = {
   eventMessage:
     'new key command registrations for pid:80895 environment: keyboardFocus; token: 0x8BD835D2; keyCommands: {\n    cmd|opt|shft: (v),\n    cmd: ("?", f, v, g, w, x, i, ",", a, "[", c, (4F:rightArrow), (50:leftArrow), (52:upArrow), (51:downArrow), z, e),\n    glb|ctrl|opt|shft|capslock|numpad: (" "),\n    cmd|shft: (k, "]", g, z),\n    glb: (e, d),\n    cmd|opt: (w, f),\n    cmd|ctrl: (" ")\n}',
 };
+// FORK-379: the app's two registrations in phone run 48783585962's cards-media part, as the runner's subscription kept
+// them. After a browser round trip UIKit recreated the window's context under a new token whose list no longer held
+// Command-backslash, and backboardd routed that press to the new context, where nothing matched.
+const beforeRoundTrip = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:00.106757-0800",
+  eventMessage: String.raw`new key command registrations for pid:12992 environment: keyboardFocus; token: 0x7BB5B722; keyCommands: {
+    cmd|opt|shft: (v, "]"),
+    cmd: ((51:downArrow), (52:upArrow), ",", c, e, f, g, 1, "?", v, 2, i, w, 3, "[", x, "\\", z, a, (4F:rightArrow), (50:leftArrow)),
+    glb|ctrl|opt|shft|capslock|numpad: (" "),
+    cmd|shft: (m, k, p, "[", "]", z, g),
+    glb: (e, d),
+    cmd|opt: (f, s, w),
+    cmd|ctrl: (s, " ")
+}`,
+};
+const afterRoundTrip = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:22.202773-0800",
+  eventMessage: `new key command registrations for pid:12992 environment: keyboardFocus; token: 0x4F4D0262; keyCommands: {
+    cmd|opt|shft: (v, "]"),
+    cmd: ("?", f, v, 1, g, w, 2, a, x, ",", 3, i, "[", (4F:rightArrow), z, c, (51:downArrow), (52:upArrow), (50:leftArrow), e),
+    glb|ctrl|opt|shft|capslock|numpad: (" "),
+    cmd|shft: (m, k, p, "[", "]", z, g),
+    glb: (e, d),
+    cmd|opt: (f, s, w),
+    cmd|ctrl: (s, " ")
+}`,
+};
+// FORK-396: backboardd's deferring rules for the same process in that part, as the simulator's kept log holds them.
+// The first routes keyboard focus to 0x7BB5B722, beside a low-priority rule to the keyboard's input scene in another
+// process; the second to none of the app's contexts as it leaves the front; the third to 0x4F4D0262 0.67 s before
+// that context registered.
+const rulesBefore = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:08.735",
+  eventMessage: `new deferring rules for pid:12992: [
+    [12992-4]; <keyboardFocus; …2FFBSceneManager%3AsceneID%253Acom.getinfinitary.app-default>; priority: low -> <token: …m.getinfinitary.app:UIHostedScene-com.apple.InputUI-83BDA8C1; pid: 49574>; reason: UISceneEventDeferring,
+    [12992-3]; <keyboardFocus; A31A0C0C-4D85-42C7-B594-96990C55F7FD; <uq: 1; UIKit-localContainer>> -> <token: 0x7BB5B722; pid: 12992>; reason: …gin event deferring in keyboardFocus for window: 0x1092e0400,
+    [12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer
+]`,
+};
+const rulesAway = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:21.340",
+  eventMessage:
+    "new deferring rules for pid:12992: [[12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer]",
+};
+const rulesAfter = {
+  processImagePath: "/usr/libexec/backboardd",
+  timestamp: "2026-12-11 07:16:21.533",
+  eventMessage: `new deferring rules for pid:12992: [
+    [12992-5]; <keyboardFocus; A31A0C0C-4D85-42C7-B594-96990C55F7FD; <uq: 1; UIKit-localContainer>> -> <token: 0x4F4D0262; pid: 12992>; reason: …gin event deferring in keyboardFocus for window: 0x1092e0400,
+    [12992-1]; <keyboardFocus; …vices/FBSceneManager:sceneID%3Acom.getinfinitary.app-default> -> <token: <uq: 1; UIKit-localContainer>; pid: 12992>; reason: UIKit-localContainer
+]`,
+};
 const pid = Number(/pid:(\d+)/.exec(registration.eventMessage)?.[1]);
 const dismiss = { key: "k", modifiers: ["shft", "cmd"] };
 
@@ -160,6 +216,69 @@ describe("the native chord's backboard registration witness (INF-355)", () => {
     );
     await vi.runAllTimersAsync();
     await Promise.all([missing, relaunched]);
+    reader.close();
+  });
+
+  // FORK-379: "a press never goes out on a chord the focused window context no longer registers".
+  it("once a replacement keyboard-focus context is read, answers only from it, never from the former context's list", async () => {
+    vi.useFakeTimers();
+    const reader = new PhoneKeyRegistrations();
+    const backslash = { key: "\\", modifiers: ["cmd"] };
+    reader.receive(beforeRoundTrip);
+    await expect(reader.wait(12992, backslash)).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x7bb5b722",
+      ...backslash,
+    });
+    reader.receive(afterRoundTrip);
+    const refused = expect(reader.wait(12992, backslash)).rejects.toThrow(
+      "No backboard registration for app 12992, cmd:\\ (its newest keyboard-focus context, 0x4f4d0262, does not hold it)",
+    );
+    await expect(reader.wait(12992, { key: "[", modifiers: ["cmd"] })).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x4f4d0262",
+      timestamp: afterRoundTrip.timestamp,
+    });
+    await vi.runAllTimersAsync();
+    await refused;
+    reader.close();
+  });
+
+  // FORK-396: "a pressPhoneKey readiness wait that begins while the app's former keyboard-focus context is still its
+  // newest registration holds until the recreated context registers".
+  it("holds a wait begun after focus moved to a context that has not registered yet, then answers only from that context", async () => {
+    vi.useFakeTimers();
+    const reader = new PhoneKeyRegistrations();
+    const backslash = { key: "\\", modifiers: ["cmd"] };
+    const bracket = { key: "[", modifiers: ["cmd"] };
+    reader.receive(beforeRoundTrip);
+    reader.receive(rulesBefore);
+    await expect(reader.wait(12992, backslash)).resolves.toMatchObject({ token: "0x7bb5b722" });
+    reader.receive(rulesAway);
+    reader.receive(rulesAfter);
+    const backslashed = reader.wait(12992, backslash).then(
+      (witness) => ({ token: witness.token }),
+      (error: Error) => ({ error: error.message }),
+    );
+    const bracketed = reader.wait(12992, bracket);
+    // In that run 0x4F4D0262 registered 669 ms after the rules naming it.
+    const early = await Promise.race([
+      backslashed,
+      bracketed,
+      vi.advanceTimersByTimeAsync(669).then(() => "held"),
+    ]);
+    expect(early).toBe("held");
+    reader.receive(afterRoundTrip);
+    await expect(bracketed).resolves.toMatchObject({
+      pid: 12992,
+      token: "0x4f4d0262",
+      timestamp: afterRoundTrip.timestamp,
+    });
+    await vi.runAllTimersAsync();
+    await expect(backslashed).resolves.toEqual({
+      error:
+        "No backboard registration for app 12992, cmd:\\ (its newest keyboard-focus context, 0x4f4d0262, does not hold it)",
+    });
     reader.close();
   });
 

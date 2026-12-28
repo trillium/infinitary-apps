@@ -73,7 +73,7 @@ describe("check:changed after a rebase", () => {
       repo.write("src/shared/ipc.ts", "export const CONTRACT_MAJOR = 42;\n"),
     );
     const recheck = rebaseRecheck(main, workingTree(repo.dir), repo.dir);
-    expect(recheck).toMatchObject({ kind: "rebase", moved: true, changed: [] });
+    expect(recheck).toMatchObject({ kind: "rebase", moved: true, changed: [], notes: undefined });
     expect(recheck.kind === "rebase" && recheckSteps(recheck)).toBe("typecheck");
   });
 

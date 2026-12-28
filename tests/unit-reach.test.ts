@@ -19,6 +19,7 @@ import { unitFiles } from "../scripts/unit-files.ts";
 import { directUnitReach, TWO_HOP_IMPORTER_CAP } from "../scripts/unit-reach.ts";
 import { PNPM_LOCKFILE } from "../scripts/unit-reach-links.ts";
 import { selectLinuxReach } from "../scripts/unit-repeats.ts";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 // INF-2394 measure 3: exercise the actual consumers that motivated local
 // direct reach, without a synthetic graph or a transitive dependency sweep.
@@ -1291,6 +1292,29 @@ describe("local direct unit reach", () => {
   it("leaves edited tests to their three rounds rather than adding a fourth", () => {
     const reader = "tests/phone-order.test.ts";
     expect(directUnitReach(["src/shared/ipc.ts", reader], [reader], root)).toEqual([]);
+  });
+});
+
+describe("the Vitest file list", () => {
+  // A failing browser run leaves this folder behind, and tests/mac-unit-gates.test.ts reads
+  // each listed path as a test, so a listed folder fails it with EISDIR.
+  it("lists a browser test's file but not the failure screenshot folder named after it", () => {
+    const tree = scratchDir("unit-files-");
+    const shots = join(
+      tree,
+      "tests/browser/__screenshots__/custom-connection-reader-offer.test.tsx",
+    );
+    mkdirSync(join(tree, "src"));
+    mkdirSync(shots, { recursive: true });
+    writeFileSync(join(tree, "tests/browser/custom-connection-reader-offer.test.tsx"), "");
+    writeFileSync(
+      join(
+        shots,
+        "a-crewmate-s-card-opens-a-custom-connection-s-Edit-dialog-filled-in--and-only-Save-sets-the-reader-1.png",
+      ),
+      "",
+    );
+    expect(unitFiles(tree)).toEqual(["tests/browser/custom-connection-reader-offer.test.tsx"]);
   });
 });
 

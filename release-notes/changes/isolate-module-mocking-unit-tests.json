@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "isolate-module-mocking-unit-tests",
+      "reason": "Moves every unit test file that mocks a module into the isolated unit project and makes the shared unit projects refuse a module mock; it changes only how the project's tests run."
+    }
+  ]
+}

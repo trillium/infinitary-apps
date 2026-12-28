@@ -647,6 +647,8 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // INF-5387's plan, piece 1: the phone request's chooser takes the journeys' chooser's fast line.
   const gate = ["journeys.yml:choose-journeys", "phone.yml:request"];
   const hostedAlways = [
+    // It must start at once to stop a failed run, which a fleet queue's wait defeats.
+    "ci.yml:cancel-run",
     "release.yml:resolve",
     "release.yml:notes",
     "release.yml:play",

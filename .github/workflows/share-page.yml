@@ -8,6 +8,8 @@ name: share-page
 # only on Linux, so this is where its containment measurement runs. It holds
 # no secret and publishes nothing.
 on:
+  # The fork's night dispatches this file on main (fork-main-night.yml).
+  workflow_dispatch:
   push:
     branches:
       - "inf/**"

@@ -89,7 +89,7 @@ const TRACE = { included_categories: ["toplevel"], excluded_categories: ["*"] };
 test.setTimeout(420_000);
 test.skip(
   !GRADES_BUDGETS || process.platform !== "darwin",
-  "a perf run on a Mac: INFINITARY_PERF_BUDGETS=1, journeys.yml with perf or verify.yml with perf",
+  'a perf run by hand on a quiet Mac that draws on its own graphics card: INFINITARY_PERF_BUDGETS=1 (docs/testing.md, "The latency check")',
 );
 
 /** One stall in words: its wall and processor time, and its call path, innermost first. */

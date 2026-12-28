@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-key-witness-focus-rules",
+      "reason": "The phone journeys' key readiness check also reads backboardd's deferring rules, so a wait that begins after the app's keyboard focus moved to a recreated window context holds until that context registers; it changes only how the phone checks run, and the app does nothing differently."
+    }
+  ]
+}

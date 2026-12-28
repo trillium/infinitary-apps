@@ -48,7 +48,7 @@ extension PhoneJourney {
         XCTAssertTrue(strip.waitForAbsence(timeout: 10), "Cancelled, the waiting strip goes\n\(app.debugDescription)")
         XCTAssertTrue(app.webViews.staticTexts["false"].waitForPresence(timeout: 10), "Cancelled, the page heard no answer")
         _ = try await home("release-card-action")
-        XCTAssertFalse(viewerClose.waitForPresence(timeout: 3), "A cancelled show opened once the piece came")
+        XCTAssertTrue(viewerClose.staysAway(for: 3), "A cancelled show opened once the piece came")
 
         // The computer holds the second piece: the strip shows what arrived, a progress bar and Cancel, and the first
         // piece waits in its part file; Cancel removes it while the piece is still held.

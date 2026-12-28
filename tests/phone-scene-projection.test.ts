@@ -2,6 +2,13 @@ import { expect, test, vi } from "vitest";
 import { startPhoneHome } from "./helpers/phoneHome";
 import { scratchDir } from "./helpers/scratchDirs";
 
+// The home's boot and its scenes chain the product's git, and this file is not
+// about the utility-QoS clamp, so that git runs at this run's own priority
+// (tests/helpers/unclampedQos.ts): clamped, a busy Mac starves it past the 5 s limit.
+vi.mock("../src/core/utilityQos", async (importOriginal) =>
+  (await import("./helpers/unclampedQos")).unclampedQos(importOriginal),
+);
+
 // INF-1066: the native renderer consumes actual published task/computer observations,
 // including a running program's graph, all model tiers and an unreachable helper.
 // Budget: one local TLS home and client, measured below one second; the default five seconds suffices.

@@ -109,6 +109,7 @@ import {
 import type { IntegrationSettings } from "./store";
 import { ConnectionUseOnGate, USE_ON_ROSTER_WORDS } from "./useOn";
 import { watchConsent } from "./watchConsent";
+import { Withheld } from "./withheld";
 
 /**
  * The integrations' one writer and one door for every caller
@@ -147,6 +148,7 @@ function listedAction(spec: IntegrationActionSpec, rule: string): Record<string,
 }
 
 export class IntegrationsService {
+  private readonly withheld: Withheld;
   /** The sign-in waiting for the person's browser, at most one at a time. */
   private signingIn: AbortController | undefined;
   /**
@@ -174,6 +176,7 @@ export class IntegrationsService {
   private readonly consent: CallConsent;
 
   constructor(private readonly options: IntegrationsServiceOptions) {
+    this.withheld = new Withheld(options.training);
     this.yeses = new IntegrationYeses(options.store, options.asks, options.now ?? Date.now);
     this.keeps = new IntegrationPlaceKeeps(options.store, options.now ?? Date.now);
     this.consent = new CallConsent(this.yeses, options);
@@ -1148,9 +1151,19 @@ Do not repeat this call; read ${name} to check what happened first.`
     return this.places();
   }
 
-  /** What one task's crewmate reaches: every integration, under that task's rules. */
+  /**
+   * What one task's crewmate reaches: every integration, under that task's
+   * rules. On a model that trains on prompts it is refused every call
+   * (`Withheld`), and neither its list nor a show names the account a
+   * connection signed in as, which is the captain's own.
+   */
   forTask(taskId: string): TaskIntegrations {
     const caller: IntegrationCaller = { kind: "task", taskId };
+    const unnamed = <T extends Record<string, unknown>>(entry: T): Omit<T, "account"> | T => {
+      if (!this.withheld.trains(taskId)) return entry;
+      const { account: _account, ...rest } = entry;
+      return rest;
+    };
     return {
       // Use on leaves out of the list every connection this task's project may not use.
       list: async () => this.roster((row) => !this.useOn.refused(caller, row)).map(unnamed),

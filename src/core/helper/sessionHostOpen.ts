@@ -12,6 +12,8 @@ import { heldCommandTool, READER_RECORD_REFUSALS } from "../axi/crewCommandTool"
 import { clientCopyGranted } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { withTaskGitKey } from "../hostEnv";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
+import { homeTakesOpenCode } from "../opencode/placedContract";
 import { crewmateBuild, crewmateContractStamp, crewmateResume } from "../orchestrator/crewSession";
 import { crewmateToolsFor } from "../pi/crewmateTaskTools";
 import { sessionPolicy } from "../policy/sessionPolicy";
@@ -222,9 +224,20 @@ export class SessionHostOpen {
       // it are granted (docs/agents-reach.md, "An unsafe data reader").
       const granted =
         !spec.fenced &&
-        (spec.browser || spec.integrations || spec.load || spec.files || spec.secrets || spec.stops)
+        (spec.browser ||
+          spec.integrations ||
+          spec.load ||
+          spec.files ||
+          spec.clientCopy ||
+          spec.secrets ||
+          spec.stops)
           ? this.options.commands?.grant(held.task, {
               browser: spec.browser === true,
+              // Read at each open of a site, so a move to another model counts at once.
+              trains: () => {
+                const model = held.session?.modelRef() ?? held.spec?.model;
+                return model !== undefined && trainsOnPrompts(model);
+              },
               ...(spec.load ? { load: true } : {}),
               ...(spec.stops ? { stops: true, keeps: spec.keeps } : {}),
               ...(spec.integrations
@@ -236,6 +249,9 @@ export class SessionHostOpen {
                   }
                 : {}),
               ...(spec.files ? { files: filesCommand(this.host.home.asks(held)) } : {}),
+              ...(spec.clientCopy
+                ? { clientCopy: clientCopyGranted(this.host.home.asks(held)) }
+                : {}),
               ...(spec.secrets
                 ? { secretsCatalog: secretsCommand(this.host.home.asks(held)) }
                 : {}),

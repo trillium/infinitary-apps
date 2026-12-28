@@ -553,6 +553,9 @@ export function hermeticEnv(input: {
     // browsers, where a small runner would run one or two. A spec names
     // another size in `env`.
     INFINITARY_COMPUTER_SIZE: "16gb/8",
+    // OpenCode is looked for in the throwaway HOME alone, where a spec that
+    // wants one puts its stand-in, never the one installed on this computer.
+    INFINITARY_OPENCODE_LOOKUP: "home",
     // The app speaks English unless the spec names another language, so a
     // runner whose own computer asks for another one still reads the words
     // the journeys expect (docs/i18n.md, "The language choice").

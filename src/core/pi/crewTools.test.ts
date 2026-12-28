@@ -626,6 +626,11 @@ describe("crew tools", () => {
       "Task ab12's model claude-fable-5-2 needs usage credits that are used up",
     );
     expect(held).not.toContain("account is not answering");
+    // A spent free limit is no usage credits (approved OpenCode plan, part 2 item 6).
+    const spent = await answer({ kind: "account", model: "hy4-flash-free", freeLimit: true });
+    expect(spent).toContain("Task ab12's model hy4-flash-free has spent its free limit");
+    expect(spent).toContain("once the limit resets");
+    expect(spent).not.toContain("usage credits");
     // A model held for its group's own spent limit names the group (#982).
     const group = await answer({
       kind: "account",

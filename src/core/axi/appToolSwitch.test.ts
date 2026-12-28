@@ -25,6 +25,7 @@ const SPLIT: AppToolSwitch = {
   claude: { alpha: true, release: false },
   pi: { alpha: false, release: true },
   antigravity: { alpha: true, release: false },
+  opencode: { alpha: false, release: true },
 };
 const NO_ENV = {};
 
@@ -51,8 +52,9 @@ describe("appToolCommandsOn", () => {
   // turned Claude crewmates on in release builds, INF-15568's answer "Start the release change"
   // Antigravity crewmates and INF-15109's answer `release` Pi crewmates; INF-15553's answer
   // `switch-now`, "Switch Claude now; Pi after its title fix passes a rerun", a Claude first mate,
-  // and a Pi one once INF-16711's rerun passed. Antigravity seats no first mate.
-  it("serves commands on every runtime in an alpha build, and in a release build to every crewmate and a Claude or Pi first mate", () => {
+  // and a Pi one once INF-16711's rerun passed. Antigravity seats no first mate. OpenCode
+  // crewmates, never measured on commands, keep tools in a release build.
+  it("serves commands on every runtime in an alpha build, and in a release build to every measured crewmate and a Claude or Pi first mate", () => {
     for (const seat of ["crewmate", "firstmate"] as const)
       for (const runtime of ["claude", "pi", "antigravity"]) {
         const at = `${seat} ${runtime}`;
@@ -85,7 +87,7 @@ describe("appToolCommandsOn", () => {
     expect(appToolCommandsOn("firstmate", "antigravity", build, off)).toBe(true);
     expect(appToolCommandsOn("firstmate", "pi", build, off)).toBe(false);
     const all = { INFINITARY_APP_TOOL_COMMANDS: "all" };
-    for (const runtime of ["claude", "pi", "antigravity"])
+    for (const runtime of ["claude", "pi", "antigravity", "opencode"])
       expect(appToolCommandsOn("firstmate", runtime, { version: RELEASE, env: all })).toBe(true);
     // It only turns runtimes on: another word leaves the table's setting.
     expect(

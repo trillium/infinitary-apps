@@ -594,7 +594,9 @@ export class SessionHost {
       tasks: [...tasks].sort().map((task) => {
         const held = this.hold(task);
         const state =
-          held.session && (held.backend !== "antigravity" || this.homeTakesAntigravity())
+          held.session &&
+          (held.backend !== "antigravity" || this.homeTakesAntigravity()) &&
+          (held.backend !== "opencode" || homeTakesOpenCode(this.options.homeChanges?.()))
             ? this.stateOf(held)
             : undefined;
         const account = held.account ?? held.state.account;

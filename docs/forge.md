@@ -260,6 +260,11 @@ A new kind of host is a new row and a new entry in each of those records, never 
 Every kind the app signs in to is one of those rows (`SIGN_IN_HOSTS`), which also names the account its key page belongs to and the scopes its key form names where that page cannot tick them (Bitbucket's).
 Some shared code still tests whether a kind is GitHub for a GitHub-only behavior, such as a story's attachment forms, merging past branch rules, the gateway's sent comments and workflow dispatches, and a placed copy's sign-in words; a new kind reads those as not GitHub until that fact moves into the table or a record.
 
+### A project's license
+
+`projectLicense()` reads whether the project the work lands in is public and which license its host lists, for the models that train on prompts (`docs/opencode-client.md`, "Models that train on prompts").
+GitHub and GitLab answer it; Bitbucket and plain Git have no such read, so their projects never count as open.
+
 ## The app's own sign-in (PR 1.2)
 
 The owner's verdicts: an OAuth App with the device flow; ignore any GitHub sign-in already on the Mac; and nothing ever makes a host look required.
@@ -274,8 +279,19 @@ GitHub, each GitLab host and each GitHub Enterprise host are shown in Settings -
   `INFINITARY_GITHUB_OAUTH_URL` points the flow at a stub in dev and e2e only.
 - **The store** (`signInStore.ts`, `ForgeSignInStore`): `userData/forges/<host>/sign-in.json`, a 0700 directory and a 0600 one-line file `{ id, user, secret, renews, scopes, login, createdAt }` - plus `expiresAt` and `refreshExpiresAt` for a short-lived sign-in (below) - one per host.
   The token and refresh token are not in it: Secrets keeps them ("Where a sign-in is kept" below), and the file holds them only on a computer with no native store.
-  Which sign-in serves a project is asked for every project, at each child's start and in the first mate's context, so the store answers it from memory (`keptReads.ts`): `keys` keeps the folder's listing and `facts` what each file says, for as long as the folder's or the file's own stat is as it was.
-  Every ask stats them, so a sign-in added, changed, removed or made unreadable shows on the next one, whoever changed it: a computer that runs work opens several stores on one folder, a first mate's move renames sign-in folders in and out, and a person may edit or restore one.
+  Which sign-in serves a project is asked for every project,
+  at each child's start and in the first mate's context,
+  so the store answers it from memory (`keptReads.ts`):
+  `keys` keeps the folder's listing and `facts` what each file says,
+  for as long as the folder's or the file's own stat is as it was.
+  Every ask stats them,
+  so a sign-in added,
+  changed,
+  removed or made unreadable shows on the next one,
+  whoever changed it:
+  a computer that runs work opens several stores on one folder,
+  a first mate's move renames sign-in folders in and out,
+  and a person may edit or restore one.
   `facts` leaves out `token`, `refreshToken`, `secret` and `sealed`, so none of them stays in memory with it; `read` reads the file each time one is needed.
   The file also keeps `generation`, new with each sign-in saved, and `attributionGeneration`, which a sign-in again to the same verified account carries over from the one before; a file without them reads as `legacy:<createdAt>`.
   An optional private `commit-identity.json` beside it binds the explicit name and email to the connection’s attribution generation.

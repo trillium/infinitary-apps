@@ -32,7 +32,7 @@ import type { CrewmateSpec } from "./crewSession";
 // Bound: 4 runtimes x 2 reader states x 2 builds x 5 environment settings x
 // 18 places (2 local grant states and 16 combinations of the remote facts).
 
-const RUNTIMES: AppToolRuntime[] = ["claude", "pi", "antigravity"];
+const RUNTIMES: AppToolRuntime[] = ["claude", "pi", "antigravity", "opencode"];
 const ALPHA = "0.8.16-alpha.131";
 const BUILDS = [ALPHA, "0.8.16"];
 const SETTINGS: (string | undefined)[] = [undefined, "all", "pi", "claude,antigravity", "none"];

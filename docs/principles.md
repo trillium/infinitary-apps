@@ -23,6 +23,7 @@ Settings writes the same `repos` row `app_change project-settings` writes (`inf:
 ## Standing product principle (captain, 2026-09-24)
 
 Supported subscriptions are only those that run through Pi; Claude, Antigravity and Cursor are the three exceptions.
+OpenCode's free models need no subscription and run on the person's installed OpenCode program, since OpenCode serves them to no other program (`docs/opencode-client.md`).
 The captain granted the Antigravity exception on 2026-11-11 (INF-3776): it runs on the person's installed Antigravity program, on the sign-in that program holds (`docs/antigravity-client.md`).
 The exception covers crewmates only: each runs Antigravity's own agent as Google ships it on a whole delegated task, and the first mate never runs on Antigravity, the use Google's reply on its issue tracker allows (https://github.com/google-antigravity/antigravity-cli/issues/2065).
 The captain granted the Cursor exception on 2026-12-11 for pull request #1091: crewmates only, through Grok Build, the program a Cursor plan uses, on the sign-in that program holds.

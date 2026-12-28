@@ -77,7 +77,8 @@ export type SessionSidecarRecord =
     };
 
 /** A session id is a file name here, so only the client's own id shape is accepted. */
-const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
+// `_` for OpenCode's ids (`ses_...`); none of these can leave the folder.
+const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
 /**
  * A copy's passes: the one asked and not yet started, which every later ask

@@ -691,6 +691,7 @@ export class CrewFacts {
         ? {
             kind: "account",
             model: held.cutOff.model,
+            ...(held.cutOff.freeLimit ? { freeLimit: true } : {}),
             ...(held.cutOff.limit !== undefined ? { limit: held.cutOff.limit } : {}),
           }
         : { kind: "account" };

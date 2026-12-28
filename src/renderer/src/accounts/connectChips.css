@@ -62,18 +62,29 @@
 }
 
 /* Claude: the same chip at the tertiary tone, after the hairline. */
-.fm-connect-label ~ .fm-connect-chip {
+.fm-connect-group .fm-connect-chip {
   color: var(--fg-3);
 }
 
+/* The crew group's chips wrap with the row's: held to one line, the group
+   was the row's narrowest width, wider than the welcome band, which then
+   cut the row at both edges. Its lead (the hairline, the label and the first
+   chip) and each chip with its install link stay together on a line, and
+   part only when one alone is wider than the line. */
 .fm-connect-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
+  display: contents;
 }
 
-.fm-connect-chips[data-connect-chips="stage"] .fm-connect-group {
+.fm-connect-lead,
+.fm-connect-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.fm-connect-chips[data-connect-chips="stage"] :is(.fm-connect-lead, .fm-connect-pair) {
+  justify-content: center;
   gap: 8px;
 }
 
@@ -91,6 +102,7 @@
   text-transform: uppercase;
   color: var(--fg-3);
   margin-inline-end: 2px;
+  white-space: nowrap;
 }
 
 /* An account connected while the gate is up: the row in place of its chip. */
@@ -276,6 +288,7 @@
   border-radius: var(--radius-s);
   padding: 1px 3px;
   margin-inline-end: 2px;
+  white-space: nowrap;
 }
 .fm-connect-chips[data-connect-chips="stage"] .fm-connect-chip-link {
   font-size: var(--text-sm);

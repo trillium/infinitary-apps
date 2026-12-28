@@ -1,12 +1,15 @@
+import { join } from "node:path";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
 import { settingFrom } from "@shared/envSettings";
 import { checksModelsFree, type ModelCheck, type ModelCheckList } from "@shared/modelCheck";
+import { OPENCODE_FREE_PROVIDER_ID } from "@shared/opencode";
 import { backendForProvider, CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID } from "@shared/providers";
 import {
   type AntigravityOffers,
   antigravityAvailableModels,
 } from "../antigravity/antigravityModels";
 import { claudeAvailableModels } from "../claude/claudeModels";
+import { readOffered } from "../opencode/opencodeAuth";
 import type { AppPaths } from "../paths";
 import { AccountVault, type AccountVaultOptions } from "../pi/accountVault";
 import { PI_CATALOG_WINDOW_MS } from "../pi/modelRuntime";
@@ -20,6 +23,7 @@ import {
   grokListReader,
   railVerdict,
 } from "./piAccountLists";
+import type { CatalogReader } from "./servedModels";
 import {
   type CatalogAccount,
   type CatalogReadSettled,
@@ -51,6 +55,8 @@ export type AccountStoreOptions = Omit<
    * offering (`AntigravityOffers`), handed in by the shared account build.
    */
   antigravityOffers?: AntigravityOffers;
+  /** The models the installed OpenCode last offered each account. */
+  opencodeOffers?: CatalogReader;
   /** The Codex and Grok list requests; the providers' own transport unless a test stands in its own. */
   http?: QuotaHttp;
   /**
@@ -154,6 +160,7 @@ export function createAccountStore(
     claudeConfigDir,
     claudeList,
     antigravityOffers,
+    opencodeOffers,
     http,
     rail,
     onSettled,
@@ -225,6 +232,7 @@ export function createAccountStore(
         ...claudeList,
       }),
       ...(antigravityOffers ? { [ANTIGRAVITY_PROVIDER_ID]: antigravityOffers.reader() } : {}),
+      ...(opencodeOffers ? { [OPENCODE_FREE_PROVIDER_ID]: opencodeOffers } : {}),
       [CODEX_PROVIDER_ID]: codexListReader({
         resolveAuth,
         http,

@@ -466,15 +466,13 @@ async function buildServices(
     copies: () => budgetCopies(),
     computers: () => workComputers(),
   });
-  const quota = homeQuota.quota;
+  const { quota, catalogModels: quotaCatalogModels, recordClaudeRateLimit, noteCutOff } = homeQuota;
   const laidBudgets = (signIns: ComputerSignIns | null) =>
     withBudgetRows(signIns, homeQuota.budgetRowOf, (id) => vault.cutOff(id), ticker.now());
   antigravity.connect(vault, homeQuota.pushed, quota, homeQuota.noteCutOff, {
     served,
     accountsDir: paths.accountsDir,
   });
-  const quotaCatalogModels = homeQuota.catalogModels;
-  const { recordClaudeRateLimit, noteCutOff } = homeQuota;
   const savedQuota = quota.latest();
   if (savedQuota) placedWork.observe("home", savedQuota);
   // The run-out cards and saved-reset use (docs/quota.md); attached once the
@@ -488,6 +486,9 @@ async function buildServices(
   });
   let someoneHereNow: SomeoneHere | undefined;
   const homeRouting = startHomeRouting({
+    someoneHere: () => someoneHereNow,
+    openProjects: forges.openProjects(tasks, ticker.now),
+    outsideRead: (taskId) => outsideReads.holds(taskId),
     onSpentAt: credits.onSpentAt,
     onCreditsAt: credits.onCreditsAt,
     servedStarters: own.servedStarters,
@@ -513,6 +514,7 @@ async function buildServices(
     vault,
     served,
     antigravity,
+    opencode,
     loginFolders: claudeLoginFolders,
     recordClaudeRateLimit: (accountId, reading) => recordClaudeRateLimit(accountId, reading),
     onLimitRefused: (accountId) => homeQuota.limitRefused(accountId),

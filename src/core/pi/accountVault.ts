@@ -63,7 +63,7 @@ import type { AccountVaultOptions } from "./accountVaultOptions";
 import { COPILOT_PROVIDER_ID, copilotMeterAuth } from "./copilotMeter";
 import { OPENAI_VOICE_MISSES, type OpenAiVoiceMiss } from "./customApiAccounts";
 import { claudeLoginContext, MachineLogins } from "./machineLogins";
-import { ModelHoldBook } from "./modelHolds";
+import { ModelHoldBook, refusedHold } from "./modelHolds";
 import { modelLookup } from "./modelRuntime";
 import {
   activateAddedOneActive,

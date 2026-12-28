@@ -11,6 +11,7 @@ A review's preferred model (`review_model`, the reviewer question's pick from th
 The first mate’s own model is chosen separately in Settings → Intelligence.
 `TaskPlacement.routeTask` uses the same capability, allowance and premium rules on every start and records the result in the task’s model explanation.
 There is no global switch for model choice or requested recovery moves.
+A model whose provider trains on prompts is left out, named or ranked, unless the task's project is public and MIT-licensed and its conversation holds no words from outside (`OutsideReads.holds`; `docs/opencode-client.md`, "Models that train on prompts").
 
 ### Which model reviews
 
@@ -19,8 +20,23 @@ The exception is allowance (INF-9161, the captain's near-floor answer): while a 
 It then goes to another provider's model above the floor or with no reading, and stays on the builder's provider only when every other provider's model there is at or below the floor or on credits, ranking only the builder's models above the floor.
 With the builder's side at or below the floor too, the review goes to another provider as before.
 A model with no reading counts as unknown, never as nearly spent; a review never drops a level for any of this, premium stays out of automatic picks, and pins, a named model and a review's preferred model still come first.
-A review started on a named model is recorded under that model's rule R0, never R9, so Why this model says the person asked for it; when nothing serves the named model, the ladder that takes over still prefers another provider than the builder's.
-The same rule serves this Mac's pool, a computer's own pool, a reopen's route, an account switch that routes again, the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu, `TaskMoves.switchOptions`): the sign-in card's Move, `update_task unstick move`, a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose, so a review moved off its own provider lands on its builder's only by this rule's exception; a switch to a named model keeps rule R0, as a start on one does.
+A review started on a named model is recorded under that model's rule R0,
+never R9,
+so Why this model says the person asked for it;
+when nothing serves the named model,
+the ladder that takes over still prefers another provider than the builder's.
+The same rule serves this Mac's pool,
+a computer's own pool,
+a reopen's route,
+an account switch that routes again,
+the repair assessment and every move of a started review (`TaskMoves.planMove` and the record's model menu,
+`TaskMoves.switchOptions`):
+the sign-in card's Move,
+`update_task unstick move`,
+a switch to a named level and a carry-on move all prepare the review's route away from the provider its builder's newest routing row chose,
+so a review moved off its own provider lands on its builder's only by this rule's exception;
+a switch to a named model keeps rule R0,
+as a start on one does.
 When the placement changed which model the review got, the routing row saves it as `selection.reviewer` (`kept` on the builder's provider, or `away` from it while a builder-provider model ranked ahead), with the model it passed over, and Why this model names that model.
 A person steers it through the first mate: "review my changes with <model>" becomes a standing direction the reviewer question reads (`docs/decision-models.md`), and "move <task> to <model>" moves one running review (`update_task` `override_model_id`).
 
@@ -54,6 +70,7 @@ A pay-per-use account with a spending budget joins the same way once its budget 
 OpenRouter and Amazon Bedrock join only while every enabled account of theirs has a budget reading, so a second account without a budget keeps ranking as one no allowance is read for.
 A budget with no priced reply in its period gives no reading, so its models stay unknown here, never 0%; a connection's copy on a computer that runs work is ranked there by the home's budget row.
 Routing admits such a model by its slot alone (`allowanceless` and `unowned` in `src/core/routing/routingEngine.ts`), in the unknown band, so a measured subscription in the same slot comes first; the account selector then picks the account that serves it, as for any model.
+The exception is one held on every account of such a provider, as after a spent free limit (`docs/quota.md`, "A hold on one model"): routing reads it as spent until the first hold resets (`heldModelRows`).
 An install signed in only to OpenRouter has nothing placed, so the slot record's fallback places OpenRouter's listed aliases at medium and a crewmate starts on one under that key (INF-2523).
 Beside a subscription whose starter models are placed, OpenRouter's models arrive off and route only once placed or named; if that subscription's account is withheld, the same fallback reaches them.
 A provider the app does not offer, such as one in the base engine's own `models.json`, is still never a choice.

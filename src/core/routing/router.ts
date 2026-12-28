@@ -18,6 +18,7 @@ import {
 } from "@shared/quota";
 import { CREW_NEAR_FLOOR_PERCENT } from "@shared/quotaSignals";
 import type { RuleId, WorkShape } from "@shared/routingPolicy";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
 import type { QuotaService } from "../quota/quotaService";
 import type { DecisionStore, RoutingCandidateFact, SelectionFacts } from "../storage/decisionStore";
 import type { SettingsStore } from "../storage/settingsStore";
@@ -119,6 +120,8 @@ export type RoutingPool = {
   catalog: CatalogModelView[];
   /** Whose sign-ins these are, for the record. */
   note: string;
+  /** Models held spent there that no reading shows (`heldModelRows`). */
+  heldModels?: RankedModel[];
   /** The computer these sign-ins are on, by name, for the record. */
   place?: string;
   /** The computer these sign-ins are on, by id: its run-out card names it. */
@@ -262,6 +265,8 @@ export class Router {
        * allowance.
        */
       withheldModels?: () => WithheldModel[];
+      /** This Mac's models held spent that no reading shows (`heldModelRows`). */
+      heldModels?: () => RankedModel[];
       /**
        * Whether Use on leaves the task's project an account of this Mac that
        * serves the model (`AccountSelector.servesProject`): a model only
@@ -312,6 +317,30 @@ export class Router {
        * past its spent allowance (`RoutePreview.creditsAt`).
        */
       onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
+      /**
+       * Asks the person's Recommendation tool about the accounts that hold
+       * the condition Only when my tool recommends it, on a computer or on
+       * this Mac, before routing reads them, so the router's gate and the
+       * pick that follows read one answer (`AccountSelector.askConditioned`).
+       */
+      askTools?: (taskId?: string, deviceId?: string) => Promise<void>;
+      /**
+       * Whether a task's project is public and MIT-licensed, asked of its
+       * host before routing reads it (`OpenProjects`): a model whose
+       * provider trains on prompts (`trainsOnPrompts`) takes only such a
+       * task's work.
+       */
+      openProjects?: {
+        ask(taskId?: string): Promise<void>;
+        open(taskId?: string): boolean;
+        state(): unknown;
+      };
+      /**
+       * Whether a task's conversation holds words or a file from outside
+       * (`OutsideReads.holds`): such a task never routes to a model that
+       * trains on prompts, whatever its project. Absent, no task holds any.
+       */
+      outsideRead?: (taskId: string) => boolean;
     },
   ) {}
 
@@ -559,7 +588,7 @@ export class Router {
         : undefined;
     const readings =
       options.placed?.readings ?? (pool ? (pool.readings ?? []) : this.homeReadings());
-    const catalog =
+    const read =
       this.options.placedWork?.catalog(
         rawCatalog,
         readings,
@@ -568,6 +597,11 @@ export class Router {
         options.placed,
         pool?.deviceId,
       ) ?? rawCatalog;
+    const held = (pool ? pool.heldModels : this.options.heldModels?.()) ?? [];
+    const catalog = [
+      ...read.filter((row) => !held.some((model) => servedModelKey(model) === servedModelKey(row))),
+      ...held,
+    ];
     const pooled = (options.pool?.available ?? this.options.availableModels()).filter(
       (model) => !without || model.provider !== without,
     );
@@ -1015,14 +1049,15 @@ export class Router {
    * What routing reads here of Settings and the models, for a wait to compare
    * (`TaskMoves.waitsForModel`): the pins and levels, the slot record - a
    * model only another computer serves included - what each level holds
-   * here, the models this Mac's accounts serve, and which models' allowance
-   * is spent.
+   * here, the models this Mac's accounts serve, which models' allowance is
+   * spent, and which projects read open.
    */
   routingState(): string {
     const available = this.options.availableModels();
     return JSON.stringify([
       this.options.settings.getRoutingSettings(),
       this.options.poolRead?.() ?? null,
+      this.options.heldModels?.() ?? null,
       this.options.slots?.state() ?? null,
       (this.options.quota.latestModels()?.models ?? []).map(
         (model) => `${model.provider}/${model.id}:${model.effectivePercentRemaining === 0}`,

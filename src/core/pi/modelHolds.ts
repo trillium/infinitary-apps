@@ -11,9 +11,25 @@
  * since it was held (`creditsRose`). The functions edit the row in place and
  * answer whether it changed, so the vault saves and announces it.
  */
-export type ModelHold = { since: number; resetsAt: number; creditsLeft?: number; limit?: string };
+export type ModelHold = {
+  since: number;
+  resetsAt: number;
+  creditsLeft?: number;
+  /** `CutOff.freeLimit`. */
+  freeLimit?: true;
+  limit?: string;
+};
 
 type Row = { modelHolds?: Record<string, ModelHold> };
+
+/** The hold a refusal naming a model asks for, until `resetsAt`. */
+export function refusedHold(
+  resetsAt: number,
+  cutOff: { freeLimit?: true },
+  seen: { creditsLeft?: number } | undefined,
+): { resetsAt: number; creditsLeft?: number; freeLimit?: true } {
+  return { ...seen, resetsAt, ...(cutOff.freeLimit ? { freeLimit: true } : {}) };
+}
 
 /**
  * Hold `model` until `resetsAt`. The same model refused again keeps the
@@ -38,6 +54,7 @@ function holdModel(
       since: now,
       resetsAt: hold.resetsAt,
       ...(hold.creditsLeft !== undefined ? { creditsLeft: hold.creditsLeft } : {}),
+      ...(hold.freeLimit ? { freeLimit: true } : {}),
       ...(hold.limit !== undefined ? { limit: hold.limit } : {}),
     },
   };
@@ -133,9 +150,13 @@ export class ModelHoldBook {
   }
 
   /** Every hold standing on the account, until its reset, as its row reports them. */
-  standing(
-    accountId: string,
-  ): { model: string; since: number; resetsAt: number; limit?: string }[] {
+  standing(accountId: string): {
+    model: string;
+    since: number;
+    resetsAt: number;
+    freeLimit?: true;
+    limit?: string;
+  }[] {
     const row = this.rows.row(accountId);
     const now = this.rows.now();
     return Object.entries(row?.modelHolds ?? {})

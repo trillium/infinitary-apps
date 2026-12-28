@@ -113,9 +113,10 @@ export type CutOffClass = (typeof CUT_OFF_CLASSES)[number];
 
 /**
  * A typed cut-off. `resetsAt` (epoch ms) rides `no_headroom` when the provider named one.
- * `model` rides a `no_headroom` the provider gave one model alone: it needs
- * usage credits, which are spent, while the plan's own allowance may have
- * room (a Claude credits-only model). It is held on that model, not the account.
+ * `model` rides a `no_headroom` the provider gave one model alone, held on that
+ * model and not the account: a Claude credits-only model whose usage credits
+ * are spent while the plan may have room, or a free model whose free limit is
+ * spent, which `freeLimit` marks so no words call it paid usage.
  * `limit` rides such a `model` when what is spent is a limit the model
  * shares with a group of the account's models, named as the provider names
  * the group (an Antigravity usage report's "Claude and GPT models"), not
@@ -129,6 +130,7 @@ export type CutOff = {
   model?: string;
   limit?: string;
   credits?: true;
+  freeLimit?: true;
 };
 
 /** Bedrock's named refusal, never its HTTP status or message. */

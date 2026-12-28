@@ -45,7 +45,7 @@ import type { AppToolWordsMode } from "./appToolWords";
  */
 
 /** The runtimes a crewmate or the first mate runs on, each with its own switch. */
-export type AppToolRuntime = "claude" | "pi" | "antigravity";
+export type AppToolRuntime = "claude" | "pi" | "antigravity" | "opencode";
 
 /** Who reads the switch: a crewmate or the first mate, each with its own row per runtime. */
 export type AppToolSeat = "crewmate" | "firstmate";
@@ -79,7 +79,10 @@ export const APP_TOOL_COMMANDS_SWITCH: Readonly<Record<AppToolSeat, AppToolSwitc
 export const APP_TOOL_COMMANDS_SETTING = "APP_TOOL_COMMANDS";
 
 function runtimeOf(backend: string): AppToolRuntime | undefined {
-  return backend === "claude" || backend === "pi" || backend === "antigravity"
+  return backend === "claude" ||
+    backend === "pi" ||
+    backend === "antigravity" ||
+    backend === "opencode"
     ? backend
     : undefined;
 }

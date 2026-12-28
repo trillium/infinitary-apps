@@ -504,9 +504,9 @@ export function plainProblemSaid(
   if (typed?.bypassWithheld) return saidPart("feedClaudeBypassWithheld");
   if (typed?.cutOff?.class === "signed_out" && typed.access)
     return CLAUDE_ACCESS_REFUSED_LINE[typed.access];
-  // A model held for usage credits is not the plan running out (docs/quota.md, "A hold on one model").
+  // A hold on one model is not the plan running out (docs/quota.md, "A hold on one model").
   if (typed?.cutOff?.class === "no_headroom" && typed.cutOff.model)
-    return saidPart("feedModelCreditsRanOut");
+    return saidPart(typed.cutOff.freeLimit ? "feedModelFreeLimitSpent" : "feedModelCreditsRanOut");
   if (typed?.cutOff) return CUT_OFF_LINES[typed.cutOff.class];
   const raw = error?.trim() ?? "";
   if (!raw) return PLAIN_PROBLEM_FALLBACK;
@@ -747,10 +747,12 @@ function typedClassOf(data: Record<string, unknown>): TypedFailure {
       class: cls,
       resetsAt,
       model,
+      freeLimit,
     } = cutOff as {
       class: CutOffClass;
       resetsAt?: unknown;
       model?: unknown;
+      freeLimit?: unknown;
     };
     const access = data.access;
     return {
@@ -758,6 +760,7 @@ function typedClassOf(data: Record<string, unknown>): TypedFailure {
         class: cls,
         ...(typeof resetsAt === "number" ? { resetsAt } : {}),
         ...(typeof model === "string" && model ? { model } : {}),
+        ...(freeLimit === true ? { freeLimit: true as const } : {}),
       },
       ...(access === "organization" || access === "claude-settings" || access === "setup-token"
         ? { access }

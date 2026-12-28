@@ -29,6 +29,12 @@ import { signInsReport } from "../computers/signInsReport";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { sealedSignInValues } from "../forge/signInValues";
 import type { HostKeychain } from "../host";
+import { hostEnv } from "../hostEnv";
+import { trainsOnPrompts } from "../opencode/opencodeModels";
+import {
+  OPENCODE_FREE_MODELS_CHANGE,
+  OPENCODE_OPEN_SOURCE_MODELS_CHANGE,
+} from "../opencode/placedContract";
 import type { AuthInteractionBridge } from "../pi/piAuth";
 import type { SecretCustody } from "../secrets/custody";
 import {
@@ -96,9 +102,12 @@ export function rowsForHome(
   const useOnRows = listsChange(homeChanges, ACCOUNT_USE_ON);
   const holds = listsChange(homeChanges, MODEL_HOLD_ROWS);
   const antigravity = listsChange(homeChanges, ANTIGRAVITY_ON_COMPUTERS);
+  const opencode = listsChange(homeChanges, OPENCODE_FREE_MODELS_CHANGE);
+  const setupTokens = listsChange(homeChanges, SETUP_TOKENS);
   return views
     .filter((view) => antigravity || view.providerId !== ANTIGRAVITY_PROVIDER_ID)
-    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, ...view }) => ({
+    .filter((view) => opencode || view.providerId !== OPENCODE_FREE_PROVIDER_ID)
+    .map(({ claudeLogin, planSide: _never, useOn, modelHolds, setupToken, ...view }) => ({
       ...view,
       ...(login && claudeLogin ? { claudeLogin } : {}),
       ...(useOnRows && useOn ? { useOn } : {}),
@@ -148,8 +157,12 @@ export class SignInHost {
     const { accounts, forges } = this.options;
     const changes = this.options.homeChanges?.();
     const showsAntigravity = listsChange(changes, ANTIGRAVITY_ON_COMPUTERS);
+    const showsOpenCode = listsChange(changes, OPENCODE_FREE_MODELS_CHANGE);
+    const showsTraining = listsChange(changes, OPENCODE_OPEN_SOURCE_MODELS_CHANGE);
     const canRead = (providerId: string) =>
-      showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID;
+      (showsAntigravity || providerId !== ANTIGRAVITY_PROVIDER_ID) &&
+      (showsOpenCode || providerId !== OPENCODE_FREE_PROVIDER_ID);
+    const canAddToken = this.options.mints !== undefined && listsChange(changes, SETUP_TOKEN_MINT);
     return signInsReport({
       ...accounts,
       forges: forges.view,
@@ -166,7 +179,8 @@ export class SignInHost {
       antigravityMoved: listsChange(changes, ANTIGRAVITY_MOVED)
         ? accounts.antigravityMoved
         : () => undefined,
-    });
+      servedModel: (model) => showsTraining || !trainsOnPrompts(model),
+    }).then((report) => (canAddToken ? { ...report, canAddToken: true } : report));
   }
 
   /** Tells the home its sign-ins again once the model checks a home edit started end. */
@@ -568,6 +582,11 @@ export class SignInHost {
         if (
           provider === ANTIGRAVITY_PROVIDER_ID &&
           !listsChange(this.options.homeChanges?.(), ANTIGRAVITY_ON_COMPUTERS)
+        )
+          throw new Error(m.commandHomeUpdate());
+        if (
+          provider === OPENCODE_FREE_PROVIDER_ID &&
+          !listsChange(this.options.homeChanges?.(), OPENCODE_FREE_MODELS_CHANGE)
         )
           throw new Error(m.commandHomeUpdate());
         if (accountId) {

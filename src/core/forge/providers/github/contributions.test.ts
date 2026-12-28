@@ -184,6 +184,14 @@ describe("approved fork contribution route on GitHub", () => {
     ]);
     expect(await forge.changeFor("fix")).toBeNull();
   });
+  // Models that train on prompts take only work on a public MIT project, and the project that counts is where the work lands (docs/opencode-client.md).
+  it("reads a contribution's license from the upstream project, not the fork", async () => {
+    const { forge, response } = fixture(true);
+    response.set("/repos/octocat/Hello-World", { ...upstream, license: { spdx_id: "MIT" } });
+    response.set("/repos/contributor/renamed-fork", { ...fork, license: null });
+    expect(await forge.projectLicense()).toEqual({ visibility: "public", license: "MIT" });
+  });
+
   it("cannot merge through a source-bound provider", async () => {
     const { forge, calls } = fixture(true);
     const change = { branch: "contribute/fix", number: 12, url: null, headSha: head };

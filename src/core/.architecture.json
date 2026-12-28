@@ -121,6 +121,12 @@
       "group": "Models and accounts"
     },
     {
+      "name": "opencode",
+      "path": "src/core/opencode",
+      "about": "Crewmates on OpenCode's free models through the installed program",
+      "group": "Models and accounts"
+    },
+    {
       "name": "accounts",
       "path": "src/core/accounts",
       "about": "Whether each sign-in is healthy",
@@ -409,6 +415,10 @@
       "about": "The Antigravity the person installed"
     },
     {
+      "name": "OpenCode program",
+      "about": "The OpenCode the person installed, used signed out for free models"
+    },
+    {
       "name": "git",
       "about": "Working copies on the computer"
     },
@@ -583,6 +593,11 @@
       "from": "browser",
       "to": "axi",
       "why": "hears browser commands on the task channel"
+    },
+    {
+      "from": "browser",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks use no signed-in site without the captain's click"
     },
     {
       "from": "browser",
@@ -908,6 +923,11 @@
       "from": "integrations",
       "to": "claude",
       "why": "finds Claude transcripts"
+    },
+    {
+      "from": "integrations",
+      "to": "opencode",
+      "why": "reads which free models train on prompts, whose tasks reach no integration"
     },
     {
       "from": "integrations",
@@ -1378,6 +1398,16 @@
       "from": "routing",
       "to": "storage",
       "why": "keeps routing decisions"
+    },
+    {
+      "from": "routing",
+      "to": "opencode",
+      "why": "reads which free models train on prompts"
+    },
+    {
+      "from": "routing",
+      "to": "forge",
+      "why": "asks whether a task's project is public and MIT-licensed"
     },
     {
       "from": "runbooks",
@@ -2618,6 +2648,36 @@
       "from": "models",
       "to": "antigravity",
       "why": "serves the models the program offers"
+    },
+    {
+      "from": "opencode",
+      "to": "session",
+      "why": "opens crewmate sessions to the one session contract"
+    },
+    {
+      "from": "opencode",
+      "to": "OpenCode program",
+      "why": "runs crewmate conversations and asks what models it offers with no conversation"
+    },
+    {
+      "from": "helper",
+      "to": "opencode",
+      "why": "opens crewmate sessions on the program installed on that computer, offers an older home none of the models that train on prompts, and keeps their tasks' browsers off signed-in sites used without asking"
+    },
+    {
+      "from": "accounts",
+      "to": "opencode",
+      "why": "turns the installed program on with no sign-in"
+    },
+    {
+      "from": "models",
+      "to": "opencode",
+      "why": "serves the free models the program offered"
+    },
+    {
+      "from": "placed",
+      "to": "opencode",
+      "why": "opens a session only when both computers list the change"
     },
     {
       "from": "quota",

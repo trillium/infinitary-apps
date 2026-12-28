@@ -8,6 +8,7 @@ import { claudeReasoningCapabilities } from "../claude/reasoning";
 import { AccountSelectors, SelectionMarks, withheldModelsOf } from "../computers/accountChoice";
 import { ownAccountFacts } from "../computers/accountFacts";
 import type { DeviceSignIns } from "../devices/deviceSignIns";
+import type { OpenProjects } from "../forge/openProjects";
 import type { ServedModels } from "../models/servedModels";
 import type { ServedStartersReader } from "../models/servedStarters";
 import type { Ticker } from "../orchestrator/ticker";
@@ -23,6 +24,8 @@ import type { SettingsStore } from "../storage/settingsStore";
 import type { AccountSelector, AccountSelectorOptions } from "./accountRouter";
 import { accountUseWhenSource } from "./accountUseWhenSource";
 import { computerBoardModels, computerServedSpeed, heldReadings } from "./computerPool";
+import { vaultHeldModels } from "./heldModels";
+import { ModelRules } from "./modelRules";
 import { ModelSlots } from "./modelSlots";
 import type { PlacedWorkScores } from "./placedWork";
 import { RecommendationTool } from "./recommendationTool";
@@ -89,6 +92,10 @@ export function startHomeRouting(options: {
   onSpentAt?: (piProviders: string[], deviceId?: string) => void;
   /** A committed crew decision chose an account that keeps going on credits (`RoutePreview.creditsAt`). */
   onCreditsAt?: (piProviders: string[], deviceId?: string) => void;
+  /** Which tasks' projects are public and MIT-licensed (`Router` option `openProjects`). */
+  openProjects?: OpenProjects;
+  /** Which tasks' conversations hold words from outside (`Router` option `outsideRead`). */
+  outsideRead?: (taskId: string) => boolean;
 }): HomeRouting {
   const { servedStarters, settings, vault, served, auth, quota, placedWork, ledger, ticker } =
     options;
@@ -288,6 +295,7 @@ export function startHomeRouting(options: {
     capabilityFor,
     withheldModels: () =>
       withheldModelsOf(homeFacts, ticker.now(), (account) => vault.listedModels(account)),
+    heldModels: () => vaultHeldModels(vault, ticker.now()),
     servesProject: (provider, taskId, modelId, evaluation) =>
       accounts.servesProject(provider, taskId, modelId, evaluation),
     modelRules,
@@ -299,6 +307,8 @@ export function startHomeRouting(options: {
       accounts.crewAccount(provider, model, evaluation, taskId),
     ...(options.onSpentAt ? { onSpentAt: options.onSpentAt } : {}),
     ...(options.onCreditsAt ? { onCreditsAt: options.onCreditsAt } : {}),
+    ...(options.openProjects ? { openProjects: options.openProjects } : {}),
+    ...(options.outsideRead ? { outsideRead: options.outsideRead } : {}),
   });
   const ruleStates = () => {
     const states: UseWhenStates = {};

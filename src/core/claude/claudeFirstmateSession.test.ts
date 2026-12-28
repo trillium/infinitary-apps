@@ -658,12 +658,17 @@ describe("the Claude seat's attachment", () => {
     session.dispose();
   });
 
-  it("starts fresh, under a new id, when the recorded id has no transcript", async () => {
+  // FORK-1634: only a conversation that took a turn has something to lose.
+  it("starts fresh, under a new id, when a conversation that took a turn lost its transcript", async () => {
     const s = seat({ onInput: answering() });
-    const session = await s.factory(
-      spec({ resume: { backend: "claude", sessionId: "99999999-2222-4333-8444-555555555555" } }),
-    );
-    expect(session.sessionId).not.toBe("99999999-2222-4333-8444-555555555555");
+    const first = await s.factory(spec());
+    await first.prompt("hello");
+    first.dispose();
+    await first.closed();
+    await s.store.flushed();
+    const lost = first.sessionId;
+    const session = await s.factory(spec({ resume: { backend: "claude", sessionId: lost } }));
+    expect(session.sessionId).not.toBe(lost);
     await session.prompt("hello");
     expect(s.harness().options.resume).toBeUndefined();
     expect(s.harness().options.sessionId).toBe(session.sessionId);

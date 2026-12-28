@@ -65,6 +65,7 @@ import { CrewStops } from "./crewStops";
 import type { ResumeAccount } from "./crewSupervisorOptions";
 import { CrewTurn } from "./crewTurn";
 import { customConnectionGone } from "./customConnection";
+import { foldRestarts, stillOnLane } from "./foldRestarts";
 import { notePersonalRead } from "./personalRead";
 import { premiumWaitAt } from "./premiumHold";
 import { keptOn, reopenedOn } from "./reopenedOn";
@@ -537,6 +538,7 @@ export class CrewSessions {
       "agent",
       taskId,
     );
+    foldRestarts(this.core.options.inbox, taskId);
   }
 
   /**
@@ -568,7 +570,7 @@ export class CrewSessions {
   /**
    * The fold line `foldToTell` gives once the task's conversation opens, for
    * a task with none open: the open resumes the conversation its record
-   * names, which has had turns and owes the fold no input told it
+   * names, which may owe a fold no input told it
    * (`openResumed`), unless a waiting restart opens it fresh. A weighing of
    * the order that would carry a line counts it, as that order holds it.
    */
@@ -699,7 +701,7 @@ export class CrewSessions {
   ): Row[] {
     if (!rows.some((row) => row.facts?.kind === "conversation-restart")) return [...rows];
     return rowsWithStanding(
-      rows,
+      stillOnLane(this.core.options.inbox, rows),
       restartStanding(this.core.options.tasks, this.core.options.tasks.get(taskId)),
     );
   }
@@ -709,6 +711,7 @@ export class CrewSessions {
    * the turn about to start so it rides that turn and a clean end acks it.
    */
   claimConversationRestart(taskId: string, already: readonly number[]): InboxRow[] {
+    foldRestarts(this.core.options.inbox, taskId);
     const claimed = new Set(already);
     const leading = this.core.options.inbox
       .pending(taskId, this.core.now(), { maxAttempts: INBOX_ATTEMPT_MAX })

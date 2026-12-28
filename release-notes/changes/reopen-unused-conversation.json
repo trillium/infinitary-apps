@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "reopen-unused-conversation",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A parked task no longer reads its brief many times over",
+      "body": "A task reopened before its conversation had taken a turn now keeps that conversation, with no line saying it could not be reopened. When several restart messages are already waiting on a task, its next turn reads one, with one copy of the brief.",
+      "noPicture": "This changes what a crewmate reads, not how any view looks.",
+      "noDocsSite": "No docs site page covers how a task's conversation reopens.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

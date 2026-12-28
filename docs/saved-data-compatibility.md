@@ -1704,21 +1704,41 @@ its one writer while a first mate runs;
 docs/leftover-programs.md,
 "A job the captain asked to keep").
 The task's close takes the field off, hands the job to the task that carries its work on, or removes the job; a job saved before it has none and reads as before.
-An older build's schema strips the field on read, so it lists the job under Kept running as any kept job, its Remove still works, and its task's close leaves it running; its next write of the file drops the field.
+An older build's schema strips the field on read,
+so it lists the job under Kept running as any kept job,
+its Remove still works,
+and its task's close leaves it running;
+its next write of the file drops the field.
 The format revision stays at 1.
 
 ## Several accounts on one code host
 
-A migration adds `forge_account` to `repos`, null on every existing project, which keeps using its host's only account (`docs/forge.md`, "Several accounts on one host"); `RepoRegistry` is its only writer.
+A migration adds `forge_account` to `repos`,
+null on every existing project,
+which keeps using its host's only account (`docs/forge.md`,
+"Several accounts on one host");
+`RepoRegistry` is its only writer.
 The project view reads it as an optional `forgeAccount`, so an older build reads past it; undoing the migration drops the column.
 A further account's sign-in sits in its own folder, `forges/<host>+<id>/`, which an older build never lists, so it still reads the host's first account from `forges/<host>/` as before.
 The format revision stays at 1.
 
+## Restart messages folded into one
+
+A crewmate lane row of kind `conversation-restart` may carry an optional `also`: the earlier restarts folded into it whose words nothing else repeats, a repair's rules, what a move left behind and a crash's warning (`src/core/orchestrator/foldRestarts.ts`).
+It lives in the row's existing `payload` JSON, so no migration adds it, and a row saved before it carries none and reads as before.
+An older build reads past the key, since it reads a row's facts by the fields it knows, and serves the row without those words; the rows folded into it are gone, so it does not get them back.
+The format revision therefore stays at 1.
+
 ## The next batch's time on a kept batch check
 
-A task's kept batch check (`queueStatus` on its delivery facts) may carry an optional `startsAt`, when the next batch starts while the change waits in line under the project's batch gap (`docs/forge.md`, "The batch gap"); `ChangeChecks` is its only writer.
+A task's kept batch check (`queueStatus` on its delivery facts) may carry an optional `startsAt`,
+when the next batch starts while the change waits in line under the project's batch gap (`docs/forge.md`,
+"The batch gap");
+`ChangeChecks` is its only writer.
 It is saved inside the delivery evidence's JSON, so no migration adds it, and a batch check saved before it reads its kept words as before.
-Its kept words now name that time in the served locale; an older build reads past `startsAt` and shows those words on the merge card's Batch check, so a person there reads the time in the served form until the next check reading.
+Its kept words now name that time in the served locale;
+an older build reads past `startsAt` and shows those words on the merge card's Batch check,
+so a person there reads the time in the served form until the next check reading.
 The format revision stays at 1.
 
 ## A watch's yes to its read
@@ -1732,7 +1752,8 @@ Undoing the migration drops the column, which no published view reads, and remov
 ## Saved button facts
 
 `CardEvidence` records the app's own button label as `labelSaid` beside its English on the action observation.
-The migration in `cardSchemaMigrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs, excluding actions the author offered.
+The migration in `cardSchemaMigrations.ts` adds the fact to closing note and sign-off presses in `card_observations.payload_json` only for the original action and label pairs,
+excluding actions the author offered.
 It never rewrites the label, a free note, or an offer.
 Views read no new column.
 The migration history guard refuses an older build.
@@ -1740,19 +1761,37 @@ Undoing this change requires restoring the pre-upgrade copy, since new observati
 
 ## The runbook a rule comes with
 
-A migration adds nullable `schedules.runbook_id` and `schedules.runbook_key`: the runbook a rule comes with, and the key of the rule file that brought it, left empty for a rule the first mate tied to the runbook (`docs/automation.md`, "Rules a runbook brings"; `src/core/storage/runbookRuleMigration.ts`).
+A migration adds nullable `schedules.runbook_id` and `schedules.runbook_key`:
+the runbook a rule comes with,
+and the key of the rule file that brought it,
+left empty for a rule the first mate tied to the runbook (`docs/automation.md`,
+"Rules a runbook brings";
+`src/core/storage/runbookRuleMigration.ts`).
 The same migration marks a saved `heartbeat` rule as the Heartbeat runbook's own, so it keeps its id, runs, notes and paused state; every other saved rule keeps null and is nobody's runbook rule.
 The Scheduler is the columns' only writer.
 An older build refuses the profile, because its migration history names a migration it does not know ("Before services start").
-An older side reading the automation list still sees the heartbeat rule as brought through `brought`, and the new `runbook` field is optional, so it shows every other runbook rule as an ordinary rule whose edit the home refuses.
-A runbook folder on disk is read in a new way too: a `rules` folder in a personal runbook must now hold valid `<key>.json` and `<key>.md` pairs, or that runbook reads as unreadable until it is repaired, and an added or project runbook holding one reads as unreadable (`docs/runbooks.md`, "Rules a runbook brings"); no file is rewritten, and an older build ignores the folder.
+An older side reading the automation list still sees the heartbeat rule as brought through `brought`,
+and the new `runbook` field is optional,
+so it shows every other runbook rule as an ordinary rule whose edit the home refuses.
+A runbook folder on disk is read in a new way too:
+a `rules` folder in a personal runbook must now hold valid `<key>.json` and `<key>.md` pairs,
+or that runbook reads as unreadable until it is repaired,
+and an added or project runbook holding one reads as unreadable (`docs/runbooks.md`,
+"Rules a runbook brings");
+no file is rewritten,
+and an older build ignores the folder.
 No published view reads the columns; undoing it drops both columns and removes the migration's history row.
 
 ## A task's stay
 
 `task_execution` has `stay`, an integer that is never null and defaults to 0, and `stay_on`, the computer the stay is on, null for the first mate's computer (docs/helper.md, "A task's stay").
 Only `TaskExecutionStore` writes them, through `advanceStay`, and no published view reads them.
-The migration that adds them numbers every task already there as in its first stay, on the computer it runs on now (`addTaskStays`, `src/core/storage/taskStayMigration.ts`); a task a record import brings in has 0, no number, until its next start.
+The migration that adds them numbers every task already there as in its first stay,
+on the computer it runs on now (`addTaskStays`,
+`src/core/storage/taskStayMigration.ts`);
+a task a record import brings in has 0,
+no number,
+until its next start.
 The home's place in a computer's events keeps its stay in a `stay` file in the task's `placed` folder; one kept before has none and reads as the first stay.
 A computer keeps the stay in the task's `state.json` as an optional `stay`; one written before has none, and the computer takes the first stay its home names as its own.
 An older build ignores both columns and both keys, so it reads every record and folder as before; going back to it drops the numbering, which starts again at the next build that keeps it.
@@ -1769,7 +1808,10 @@ An older build refuses the profile at the existing startup boundary, because its
 
 A migration adds `said_json` to `card_messages`, null on every existing line, which reads its `text` as saved; `CardThreadStore` is its only writer (docs/i18n.md, "Saved facts").
 A revision's host line saves its English in `text` and the fact it was worded from in `said_json`, so the window words it in its own language when it shows it.
-No published view reads the column; an older build refuses the profile, because its migration history names a migration it does not know ("Before services start"), and undoing the migration drops the column.
+No published view reads the column;
+an older build refuses the profile,
+because its migration history names a migration it does not know ("Before services start"),
+and undoing the migration drops the column.
 A desktop or phone connected to this home that does not list `thread-line-said` gets the line worded in the home's language, as it was saved before (`threadLinesFor`).
 The format revision stays at 1.
 

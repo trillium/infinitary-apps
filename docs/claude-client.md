@@ -194,6 +194,7 @@ are older and never win;
 only when no client file remains does a crewmate use the app's saved transcript from the session record directory,
 which can trail the last client lines.
 With neither source, the session starts fresh.
+The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; one that took turns and was swept from every folder starts fresh, while one that never took a turn keeps its id.
 
 Never let a test or probe start a real Claude sign-in.
 The sign-in leg of `claudeLoginProbe.test.ts` is opt-in with `INFINITARY_CLAUDE_LOGIN_PROBE=1` and stubs the platform opener even then; no test asks a person to authorize a sign-in.
@@ -201,7 +202,12 @@ The sign-in leg of `claudeLoginProbe.test.ts` is opt-in with `INFINITARY_CLAUDE_
 Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
 
 - Every `@anthropic-ai/*` import stays behind `src/core/claude/`, the same fence Pi has (Biome `noRestrictedImports`).
-  The Claude client is the one the person INSTALLED (F14, captain lock 2026-09-20: "assume / require the user has already installed claude code cli"): the app ships no copy and never fetches one on sign-in (a separate Install task runs the vendor’s installer only on the person’s click, `docs/subscriptions-tab.md`) - `electron-builder.yml` `files` excludes the SDK's platform packages (one ~300 MB binary each), `tests/release-contract.test.ts` pins the exclusion and `scripts/verify-app.sh` fails a bundle that carries one.
+  The Claude client is the one the person INSTALLED (F14,
+  captain lock 2026-09-20:
+  "assume / require the user has already installed claude code cli"):
+  the app ships no copy and never fetches one on sign-in (a separate Install task runs the vendor’s installer only on the person’s click,
+  `docs/subscriptions-tab.md`) - `electron-builder.yml` `files` excludes the SDK's platform packages (one ~300 MB binary each),
+  `tests/release-contract.test.ts` pins the exclusion and `scripts/verify-app.sh` fails a bundle that carries one.
   `resolveClaudeExecutable` (`src/core/claude/claudeCli.ts`) finds the installed client at the installers' known homes (`~/.local/bin/claude` first, the native installer's symlink that survives its own updates, and on Windows `%APPDATA%\npm` and the folders `winget install Anthropic.ClaudeCode` uses), then on `PATH`, in each folder looking also for the client an `npm install -g` keeps under it (`node_modules/@anthropic-ai/claude-code/bin/claude.exe`), since on Windows npm's folder holds only launchers a spawn without a shell cannot start, then, on macOS and Linux, through one bounded login-shell lookup (`primeClaudeExecutable`) - never through the SDK's copy in `node_modules`.
   On Windows the home-relative homes sit under the profile (`%USERPROFILE%`), where Anthropic's PowerShell and CMD installers put `claude.exe`, and then under `HOME` when it names another folder, as Git for Windows, MSYS2 and Cygwin users often set it (`homeFolders`, `src/core/userBin.ts`); the installer folders every child's search path ends with (`installerDirs`) read the same homes.
   WinGet's folders are WinGet's `Links` folder and the package's own folder `Packages\Anthropic.ClaudeCode_<source>`, under `%LOCALAPPDATA%\Microsoft\WinGet` for the person's own install and under `%ProgramFiles%\WinGet` for one with `--scope machine`; WinGet also saves the one it uses to Windows' saved `Path`, and checking them by name finds a WinGet install even where no saved `Path` is read: when Windows will not build it, or in a run whose settings file names its folders (#2133).
@@ -350,8 +356,15 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   - **The lease** (`acquireSessionLease`) is per client: each attach takes it (waiting out a sign-in in progress) before the client is spawned, and it is handed back when that client has EXITED - not when a dispose returns, because the client writes the last of its transcript as it exits and can refresh its login until then.
     A dispose or a detach ends the client's input and lets it exit on its own; a client still running a tick later is stopped.
     Between clients nothing is leased, so an idle rejection can ask the client once.
-    A model list read (`docs/model-lists.md`, "Where "served" comes from") takes a client lease of its own (`tryClientLease`) that never waits: it runs beside the first mate's and crewmates' clients, refuses only while a sign-in, sign-out or renewal holds the store's slot, and holds the store until its client has exited.
-    A sign-in or sign-out claims the slot, then stops every list read on the store and waits for each one's client to exit before it rewrites the store; the idle renewal defers beside a list read as beside any client.
+    A model list read (`docs/model-lists.md`,
+    "Where "served" comes from") takes a client lease of its own (`tryClientLease`) that never waits:
+    it runs beside the first mate's and crewmates' clients,
+    refuses only while a sign-in,
+    sign-out or renewal holds the store's slot,
+    and holds the store until its client has exited.
+    A sign-in or sign-out claims the slot,
+    then stops every list read on the store and waits for each one's client to exit before it rewrites the store;
+    the idle renewal defers beside a list read as beside any client.
     An attach can outlive its prompt (the bounds give up on a prompt whose attach still waits behind a sign-in), so after each wait it checks that its prompt is still the open one and spawns nothing otherwise - no orphaned client holds the store behind a later attach, a detach or a dispose.
     Each new client also starts the normalizer over: its usage counts from zero, and nothing the last client pushed classifies its first turn.
     `detach()` (on the session contract) ends the client at an idle boundary - after the open prompt settles, never mid-turn - and resolves once the store is free; the next prompt reattaches and resumes.
@@ -372,7 +385,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Known-path copies start at once; attachment, explicit refresh and retirement wait for discovery and their pass, so a new task never walks all Claude project folders on the main thread.
     A crew task read looks the same way (`src/core/observe/transcriptSource.ts`): it checks the folders the client names after the worktree, its real path's included, and walks the project folders for a session under any other name once per session and account folder, after the read, so a task whose file is gone never walks them again.
     Beside it, `<id>.served.jsonl` stamps the contract (version, prompt, instructions, tools shas) and each prompt's acknowledged uuids (`docs/provenance-capture.md`).
-    A resume reads the client's own transcript; an id it has none for (a crash before the first turn, or the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    A resume reads the client's own transcript; an id it has none for (the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    One that never took a turn, with no app copy and no served prompt, starts under its own id, with no note and no restart message.
     A crewmate's session that opens under another id than the one it was asked to resume, with no renewal to say why, is carried as one that could not be reopened (`CrewSessions.openCrewmate`).
     The Settings purge removes that copy with the rest of the first mate's transcripts (`docs/task-retention.md`); the client's own file is not the app's to delete.
   - **Not the SDK's session store.**
@@ -439,6 +453,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So does one whose task gained or lost a tool, since the client would serve the tool list it recorded, offering the lost tool and never the new one (`claudeCrewContract.integration.test.ts`).
   The supervisor notes the move on the task's timeline and records the new conversation at once.
   Why, the task's key, where the earlier transcript is saved and the brief its first turn served are a once-named wake on the task's lane (`conversation-restart`, rendered by `renderWake` from `crewmateRestartText`).
+  Several waiting on one lane become one (`foldRestarts.ts`), so a turn reads one copy of the brief, with the transcript of the newest earlier conversation that took a turn and whatever an older one alone said: a repair's rules, what a move left behind, a crash's warning.
   Why comes first and names what moved, from the typed comparison its record made (`SessionRenewal.parts`): "the app was updated" only when the app builds stamped at its start and now (`ContractStamp.build`) are both known and differ, "without an app update" only when both are known to be the same, and otherwise the tools or the instructions that changed with no cause claimed; a computer that runs work sends the same parts in its held conversation's `renewal` (`renewal-parts.md`).
   The captain's computers are not part of what it starts under: the paragraph naming them rides its turns (`docs/helper.md`, "What each side is told"), so a computer joining or leaving never starts it over.
   Nor is the captain's time zone: its line rides its turns too (`docs/card-authoring.md`, "Copy rules"), so a daylight saving shift never starts it over.
@@ -449,7 +464,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So is a repair of an approved change whose builder rested (`repair`, `docs/forge.md` "A repair of an approved change"): its wake also names the approved version, that the saved story stands, and the `conflictRepair` rules that keep or end the approval.
   A conversation on a computer that runs work is carried the same way whether the home opens it there or reopens it after that computer restarted (`docs/helper.md`, "That computer restarts").
   `claudeProjectResources.integration.test.ts` holds this on the SDK's own client, boxed, with a working copy under the box's HOME.
-  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for the old one, and bare tool names.
+  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for an old one that took turns, and bare tool names.
   Its record is the app's copy too, in its task's `crewmates/<taskId>/sessions/` beside a Pi crewmate's file, with a sidecar of served stamps and the crewmate's contract (the session contract's step 6): the prompt exactly as served, the tool surface and each tool's own sha (`crewmateContractStamp`).
   Its client stays attached between prompts, so the tail the client writes after a turn's `idle` is copied on the host's next tick rather than at an exit, until it has waited long enough to let go (below).
 - **A waiting client lets go.**
@@ -469,7 +484,12 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Windows keeps its working-copy start: the client's folder there is not measured.
   `claudeIdleReattach.integration.test.ts` holds the request, a changed personal skill, a start that failed before its first prompt reading the instructions anew, the folder (a background command first, a removed folder, no restore when the app reads its computer as Windows, which a Mac run only stands in for) and the message during the exit on the client the product would run, boxed; `claudeIdleReattach.test.ts` holds that the next client starts only after the exiting one has gone, and `claudeShellFolder.test.ts` which folders are restored; `claudeIdleReattach.live.test.ts` (opt-in, `INFINITARY_CLAUDE_REATTACH_LIVE=1`) holds the cache, the app's copy of the record, the conversation, an edit without a reread, the folder and the background work on this machine's own login, with a crewmate's own prompt and tools and, as the cold control, a fresh conversation in another working copy whose first message is padded to the reattached request's size with words never sent before.
   What only a coding session meets, held by `claudeSession.integration.test.ts`: a command the model started in the background finishes after the prompt's turn, and the client then runs a turn of its own, announced by the same `running` and `idle` a prompt's turn has.
-  The session reports that turn as `continuation_started` and `continuation_ended` from those two signals alone, never from guessing at activity; a steer sent meanwhile joins it, and a continuation the provider failed is a `turn_failed` like a prompt's, and the host leaves a carry-on row that takes the honest retry (`docs/inbox.md`, "The honest retry").
+  The session reports that turn as `continuation_started` and `continuation_ended` from those two signals alone,
+  never from guessing at activity;
+  a steer sent meanwhile joins it,
+  and a continuation the provider failed is a `turn_failed` like a prompt's,
+  and the host leaves a carry-on row that takes the honest retry (`docs/inbox.md`,
+  "The honest retry").
   If the app’s new crewmate prompt races that start, the session sends the words as a steer and settles the prompt when the continuation ends.
   The app checks the input UUID in the replay acknowledgement and the transcript before returning the original inbox rows for another send.
   If neither receipt is available at settlement, the app sends those rows again rather than risk losing unread guidance.

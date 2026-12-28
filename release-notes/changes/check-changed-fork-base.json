@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "check-changed-fork-base",
+      "reason": "Fix an internal branch-check tool so it measures a fork branch from the fork's main when origin is the upstream project; no app behavior changes."
+    }
+  ]
+}

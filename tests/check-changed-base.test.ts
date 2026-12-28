@@ -115,4 +115,37 @@ describe("the base pnpm check:changed measures from", () => {
     git("remote", "set-url", "origin", join(root, "gone.git"));
     expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: main });
   });
+
+  it("measures a fork branch from the fork's main when origin is the upstream project", () => {
+    const { git, own } = project();
+    // The fork's main holds origin's main and the fork's own commits.
+    git("checkout", "-q", "main");
+    const forkMain = own("src/core/fork.ts");
+    git("checkout", "-q", "-b", "inf/fork-work", "main");
+    own("src/core/own.ts");
+    expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: forkMain });
+  });
+
+  it("still measures from origin/main when local main is behind it", () => {
+    const { git, own } = project();
+    // A checkout of upstream whose local main is older must not measure from it.
+    git("fetch", "-q", "origin", "infinitary-batch/b1");
+    git("update-ref", "refs/remotes/origin/main", "FETCH_HEAD");
+    const upstream = git("rev-parse", "origin/main");
+    git("checkout", "-q", "-b", "inf/on-upstream", "origin/main");
+    own("src/core/own.ts");
+    expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: upstream });
+  });
+
+  it("measures a fork branch from the fork's main when origin/main has also moved ahead", () => {
+    const { git, own } = project();
+    // The fork's main holds the fork's own commits; upstream origin/main moved on too.
+    git("checkout", "-q", "main");
+    const forkMain = own("src/core/fork.ts");
+    git("fetch", "-q", "origin", "infinitary-batch/b1");
+    git("update-ref", "refs/remotes/origin/main", "FETCH_HEAD");
+    git("checkout", "-q", "-b", "inf/fork-work", "main");
+    own("src/core/own.ts");
+    expect(changeBase(git("rev-parse", "--show-toplevel"))).toEqual({ base: forkMain });
+  });
 });

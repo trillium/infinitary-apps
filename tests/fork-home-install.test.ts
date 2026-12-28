@@ -264,6 +264,103 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(existsSync(live)).toBe(true);
   });
 
+  // Intent (FORK-1337, part publish-release; the captain's goal): a pinned release tag is cut without the
+  // script exiting as current and without moving the home back, whether the tag is older than the running
+  // build or sits on another line of history (a hotfix's).
+  const TAG = "pre-merge-2026-12-27";
+  const UPSTREAM_CFG = "ios/Infinitary/UpstreamRelease.xcconfig";
+
+  /** The tag's commit carries upstream 0.8.17 and the home runs a later commit named 0.8.18. */
+  function olderTagWorld() {
+    const w = world();
+    mkdirSync(join(w.repo, "ios/Infinitary"), { recursive: true });
+    writeFileSync(join(w.repo, UPSTREAM_CFG), "INF_UPSTREAM_RELEASE = 0.8.17\n");
+    git(w.repo, "add", "-A");
+    git(w.repo, "commit", "-q", "-m", "upstream 0.8.17");
+    const tagged = git(w.repo, "rev-parse", "HEAD");
+    git(w.repo, "tag", TAG, tagged);
+    writeFileSync(join(w.repo, UPSTREAM_CFG), "INF_UPSTREAM_RELEASE = 0.8.18\n");
+    const newer = w.advance("app.txt", "two\n");
+    makeBundle(join(w.apps, "Infinitary.app"), "0.8.18+20261221.0900", newer);
+    return { w, tagged, newer };
+  }
+
+  it("builds a pinned tag older than the running build beside it under the tag's own upstream version, skips the saved-data gate, and never switches to it", () => {
+    const { w, tagged } = olderTagWorld();
+    // The home's data holds three migrations, which the older tag's two could not open: the gate would stop it.
+    expect(git(w.repo, "show", `${tagged}:src/core/storage/migrations.ts`)).toContain("[1, 2]");
+    execFileSync("sqlite3", [
+      join(w.data, "firstmate.db"),
+      "create table schema_migrations(version integer); insert into schema_migrations values (1),(2),(3);",
+    ]);
+    const r = install(w, ["--branch", TAG]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("is older than the running 0.8.18+20261221.0900");
+    const installed = join(w.side, "Infinitary-0.8.17+20261222.0200.app");
+    expect(
+      JSON.parse(readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8")),
+    ).toEqual({ version: "0.8.17+20261222.0200", commit: tagged });
+    expect(existsSync(w.switched)).toBe(false);
+    expect(
+      JSON.parse(
+        readFileSync(join(w.apps, "Infinitary.app/Contents/Resources/self-map.json"), "utf8"),
+      ).version,
+    ).toBe("0.8.18+20261221.0900");
+    // The two lines it prints run as printed: folders quoted, the switch detached.
+    expect(r.stdout).toContain("fork-publish-release.mjs");
+    expect(r.stdout).toMatch(
+      /switch .*Infinitary-0\.8\.17.*\.app --detach --wait-idle 900 --wait-hold --force/,
+    );
+    expect(r.stdout).toContain("tool\\ dir/switch.sh");
+  });
+
+  it("builds a pinned tag on another line of history beside the running build and never switches to it", () => {
+    const w = world();
+    const side = w.advance("app.txt", "hotfix\n");
+    git(w.repo, "tag", TAG, side);
+    git(w.repo, "reset", "-q", "--hard", w.base);
+    const live = w.advance("app.txt", "main\n");
+    makeBundle(join(w.apps, "Infinitary.app"), "0.8.20+20261221.0906", live);
+    const r = install(w, ["--branch", TAG, "--core", "0.8.20"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(w.marker)).toBe(true);
+    expect(existsSync(w.switched)).toBe(false);
+  });
+
+  it("switches to a pinned tag that descends from the running commit", () => {
+    const w = world();
+    const newer = w.advance("app.txt", "two\n");
+    git(w.repo, "tag", TAG, newer);
+    const r = install(w, ["--branch", TAG, "--core", "0.8.18"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(w.switched)).toBe(true);
+  });
+
+  it("--check on an older pinned tag says so, exits 0 and builds nothing", () => {
+    const { w } = olderTagWorld();
+    const r = install(w, ["--branch", TAG, "--check"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("is older than the running build");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
+  it("a pinned tag at the running commit still reads as current", () => {
+    const w = world();
+    git(w.repo, "tag", TAG, w.base);
+    const r = install(w, ["--branch", TAG]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("the home runs fork");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
+  it("fails, never reads as current, when the remote cannot be listed", () => {
+    const { w } = olderTagWorld();
+    const r = install(w, ["--branch", TAG, "--remote", join(w.root, "no-such-remote")]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("could not list");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
   it("starts the switch for a copy of main already installed without building again", () => {
     const w = world();
     const main = w.advance("app.txt", "two\n");

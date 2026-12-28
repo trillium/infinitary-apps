@@ -225,6 +225,7 @@ prints the body of GitHub's create-release request, read from the bundle itself;
 It reads the version from the packaged `package.json`, as the app does, and refuses a bundle that is not a fork build by the release gate's rules (`scripts/verify-fork-release.mjs`), printing each reason and no request.
 `scripts/fork-publish-release.mjs` sends it ("Publishing a fork build's release"); a crewmate runs it once a switch reads switched.
 Nothing runs it on its own, so a build switched in without this step has no release until someone sends it.
+An older pinned tag cut by `fork-home-install.sh --branch <tag>` is never switched in; its bundle in the side folder gets its release from `node scripts/fork-publish-release.mjs <that bundle>`, a line the script prints.
 Every Mac that builds one version builds it from the same commit ("Upgrading the whole fleet"), so a version gets one release, and GitHub refuses a second release for a tag that has one.
 A tag that already exists without a release keeps its own commit whatever the request names, so read the release's tag back to check its commit.
 GitHub also refuses a commit the fork's repository does not hold, such as a hotfix commit that was never pushed: push it first.
@@ -236,7 +237,7 @@ The release carries no download, since a fork build is signed by the Mac that bu
 node scripts/fork-publish-release.mjs <bundle.app> [--repo <checkout>] [--remote <name>] [--fork <owner/repo>] [--phone-record <file>]
 ```
 
-is one idempotent step, run in a crewmate's shell (it needs the task's `infinitary-forge-axi`) once a switch's `result.json` reads `switched`, on the running bundle (`Infinitary.app` in the app folder).
+is one idempotent step, run in a crewmate's shell (it needs the task's `infinitary-forge-axi`) once a switch's `result.json` reads `switched`, on the running bundle (`Infinitary.app` in the app folder), or on a pinned tag's bundle in the side folder that was installed beside and never switched to.
 It reads the bundle's `self-map.json` through `fork-release.mjs`, then asks the fork (`trillium/infinitary-apps` unless `--fork` names another) for the release `v<version>`:
 
 1. **A release exists:** it prints so and exits 0, sending and pushing nothing.
@@ -324,7 +325,7 @@ scripts/fork-home-install.sh [--check] [--accept-data-change] [--wait-idle <seco
 In order, it:
 
 1. reads the running bundle's source commit and version from `Contents/Resources/self-map.json`;
-2. fetches the branch (`--remote` and `--branch`, default `origin main`) and compares: when the running commit already holds main, it prints one line saying the home runs fork main and exits 0, so the job stays quiet; a fetch that fails exits 1, never reads as current; `--check` stops here, deletes nothing and exits 10 when main is newer;
+2. fetches the branch (`--remote` and `--branch`, default `origin main`; `--branch` may instead name a tag on the remote, a pinned release such as `pre-merge-2026-12-27`, whose commit is fetched) and compares: when the running commit already holds main, it prints one line saying the home runs fork main and exits 0, so the job stays quiet; a fetch that fails exits 1, never reads as current; `--check` stops here, deletes nothing and exits 10 when main is newer; a pinned tag is switched to only when it descends from the running commit: an older tag, or one on another line of history such as a hotfix's, is built, installed beside and left unswitched (the saved-data gate is skipped, since nothing opens the data, and the build is named by the upstream version in the tag's own `ios/Infinitary/UpstreamRelease.xcconfig`), and the script prints the `fork-publish-release.mjs` line and the `app-switch.sh switch` line for it; a tag at the running commit exits as current; a failed `ls-remote` exits 1;
 3. asks `app-switch.sh facts` about main's saved data and goes on only for `same`; any other verdict exits 4: `changes` leaves the running build unable to open the data, and `--accept-data-change` is the yes for a later run, which the switch then backs up first, while `refuses` (the data is newer than main reads) and `unknown` (a fact could not be read) name their reason and are not helped by it;
 4. builds main in a temporary worktree with the steps in the header of `electron-builder.fork.yml`, named `X.Y.Z+YYYYMMDD.HHMM` after the larger of the running version's and main's newest `v` tag's upstream version (`--core` and `--version` name another), runs `scripts/verify-fork-release.mjs artifact`, and installs it beside the running bundle with `app-switch.sh install`, which runs `codesign --verify --deep --strict` on the bundle and its copy; a bundle of main's commit already in the side folder is used without building again, so a switch that was refused is repeated by running the script again;
 5. starts `app-switch.sh switch --detach --wait-idle --wait-hold`.
@@ -343,7 +344,7 @@ It follows the captain's window answer on FORK-159's card, run at 2:00 AM when t
 Run the script from a working copy at fork main's newest commit: it builds main but checks and installs the result with its own checkout's scripts, so an older checkout can refuse a good build after the full build.
 The script itself stays quiet when the home already runs fork main, so the job needs no check of its own first.
 Each run starts by printing how the last switch ended when it was not `switched`, which the job reports: the switch outlives the script, and a rolled-back build of main's commit would otherwise be tried again every night unseen.
-Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change or cannot be read, 10 (`--check`) main is newer.
+Exit status: 0 current or the switch started, 1 failed, 2 bad usage, 4 the saved data would change or cannot be read, 10 (`--check`) main is newer; a pinned tag that is not newer exits 0 once its bundle is installed beside (`--check` exits 0 before building).
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the switch for a rehearsal, which is how `tests/fork-home-install.test.ts` runs it on a scratch repository and home.
 `scripts/app-hotfix.sh` and this script share one build chain, `scripts/fork-build-chain.sh`.
 

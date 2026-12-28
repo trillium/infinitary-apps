@@ -32,11 +32,19 @@
 #      result goes. The switch keeps the old bundle in the side folder, never touches the run
 #      agent's plist (so its environment keys stay), restarts the agents on the new build, and puts
 #      the old bundle back when the new one does not answer (its --answer-timeout, 120 seconds).
+# --branch may name a tag instead (a pinned release such as pre-merge-2026-12-27). The script switches to
+# a pinned tag only when it descends from the running commit; an older tag, or one on another line of
+# history such as a hotfix's, is built and installed beside the running bundle like any other but never
+# switched to, since that would move the home back. The saved-data check is skipped then too, as nothing
+# opens the data, and the build is named by the upstream version the tag's own
+# ios/Infinitary/UpstreamRelease.xcconfig names. A tag equal to the running commit exits as current. The
+# script prints the switch line and the fork-publish-release.mjs line for the bundle it installed.
 # The build is named by the newest upstream version main stands on (the larger of the running
 # version's and main's newest v tag's) and this computer's date and 24-hour time.
 # Build and install are heavy: run the whole script under infinitary-load-axi run.
 # Exit status: 0 current or switch started, 1 failed, 2 bad usage, 4 the saved data would change,
-# main cannot open it or a fact could not be read, 10 (--check) main is newer.
+# main cannot open it or a fact could not be read, 10 (--check) main is newer. A pinned tag that is not newer
+# than the running build exits 0 once its bundle is installed beside (with --check, before building).
 set -euo pipefail
 
 HOME_DIR="${HOME:?}"
@@ -129,22 +137,43 @@ if [[ "$last_state" == "switched" && "$CHECK" == 0 ]]; then
 fi
 
 # A failed fetch must never read as "current": a home that cannot see main would then never update.
-git_repo fetch --quiet "$REMOTE" "$BRANCH" || fail "could not fetch $BRANCH from $REMOTE in $REPO" 1
+# A name that is a tag on the remote and no branch there is a pinned release.
+PINNED=0 SWITCH=1 FETCH_REF="$BRANCH"
+# ls-remote answers 2 for "no such ref"; any other failure must not read as "no such tag".
+ls_remote_has() { # ls_remote_has <--tags|--heads> <ref>; 0 present, 1 absent
+  local rc=0
+  git_repo ls-remote --exit-code "$1" "$REMOTE" "$2" >/dev/null 2>&1 || rc=$?
+  case "$rc" in 0) return 0 ;; 2) return 1 ;; *) fail "could not list $2 on $REMOTE in $REPO (git exit $rc)" 1 ;; esac
+}
+HAS_TAG=0 HAS_HEAD=0
+ls_remote_has --tags "refs/tags/$BRANCH" && HAS_TAG=1
+ls_remote_has --heads "refs/heads/$BRANCH" && HAS_HEAD=1
+if [[ "$HAS_TAG" == 1 && "$HAS_HEAD" == 0 ]]; then
+  PINNED=1 FETCH_REF="refs/tags/$BRANCH"
+fi
+git_repo fetch --quiet "$REMOTE" "$FETCH_REF" || fail "could not fetch $BRANCH from $REMOTE in $REPO" 1
 TARGET="$(git_repo rev-parse --verify --quiet 'FETCH_HEAD^{commit}')" || fail "fetching $BRANCH from $REMOTE gave no commit" 1
 if ! git_repo cat-file -e "$LIVE_COMMIT^{commit}" 2>/dev/null; then
   fail "the checkout $REPO does not know the running commit $LIVE_COMMIT, so it cannot say whether $BRANCH is newer; fetch it there first" 1
 fi
 # The branch's commit sits in the running build's history: the home already runs fork main, or a build
 # made from a commit past it.
-if git_repo merge-base --is-ancestor "$TARGET" "$LIVE_COMMIT"; then
+if [[ "$PINNED" == 1 && "$TARGET" != "$LIVE_COMMIT" ]] && ! git_repo merge-base --is-ancestor "$LIVE_COMMIT" "$TARGET"; then
+  SWITCH=0
+  say "the tag $BRANCH ($TARGET) is older than the running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT, or not built on it: it is built and installed beside it, and the home is not switched back to it"
+elif git_repo merge-base --is-ancestor "$TARGET" "$LIVE_COMMIT"; then
   say "the home runs fork $BRANCH (running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is $TARGET)"
+  exit 0
+fi
+if [[ "$CHECK" == 1 && "$SWITCH" == 0 ]]; then
+  say "$REMOTE/$BRANCH at $TARGET is older than the running build, or not built on it; a run without --check builds and installs it beside, never switching"
   exit 0
 fi
 if [[ "$CHECK" == 1 ]]; then
   say "$REMOTE/$BRANCH at $TARGET is newer than the running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT"
   exit 10
 fi
-say "running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is newer at $TARGET"
+[[ "$SWITCH" == 0 ]] || say "running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is newer at $TARGET"
 
 # --- the run agent's plist ---------------------------------------------------
 
@@ -160,6 +189,15 @@ fi
 new_version() {
   [[ -z "$VERSION" ]] || { echo "$VERSION"; return; }
   local core="$CORE" live_core="" tag_core="" tag stamp b v
+  if [[ -z "$core" && "$SWITCH" == 0 ]]; then
+    # An older tag is named by the upstream version it stands on, never the running build's.
+    core="$(git_repo show "$TARGET:ios/Infinitary/UpstreamRelease.xcconfig" 2>/dev/null | sed -n 's/^INF_UPSTREAM_RELEASE *= *\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -1)"
+    if [[ -z "$core" ]]; then
+      tag="$(git_repo describe --tags --match 'v[0-9]*' --abbrev=0 "$TARGET" 2>/dev/null || true)"
+      [[ "$tag" =~ ^v([0-9]+\.[0-9]+\.[0-9]+) ]] && core="${BASH_REMATCH[1]}"
+    fi
+    [[ -n "$core" ]] || fail "no upstream version found in $BRANCH's UpstreamRelease.xcconfig or a v tag below it; pass --core" 1
+  fi
   if [[ -z "$core" ]]; then
     [[ "$LIVE_VERSION" =~ ^([0-9]+\.[0-9]+\.[0-9]+) ]] && live_core="${BASH_REMATCH[1]}"
     tag="$(git_repo describe --tags --match 'v[0-9]*' --abbrev=0 "$TARGET" 2>/dev/null || true)"
@@ -181,6 +219,7 @@ new_version() {
 
 gate_saved_data() { # gate_saved_data <bundle> <what>
   local out verdict sentence
+  [[ "$SWITCH" == 1 ]] || return 0
   out="$("$APP_SWITCH" facts "$1" "${SWITCH_OPTS[@]}" 2>&1 || true)"
   verdict="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data (\([a-z]*\)): .*/\1/p' | head -1)"
   sentence="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data ([a-z]*): //p' | head -1)"
@@ -267,6 +306,13 @@ fi
 
 # --- switch -------------------------------------------------------------------
 
+if [[ "$SWITCH" == 0 ]]; then
+  q() { printf '%q' "$1"; }
+  say "$DEST stays installed beside the running build, not switched to."
+  say "publish its release with: node $(q "$SCRIPT_DIR/fork-publish-release.mjs") $(q "$DEST") --repo $(q "$REPO")"
+  say "switch to it on purpose with: $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force --app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")"
+  exit 0
+fi
 # --detach: this shell may sit inside the app being replaced, which the switch stops.
 "$APP_SWITCH" switch "$DEST" --detach --wait-idle "$WAIT_IDLE" --wait-hold "${SWITCH_OPTS[@]}" \
   || fail "app-switch.sh switch refused to start; the new build stays installed at $DEST" 1

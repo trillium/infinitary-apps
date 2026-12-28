@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "port-stop-ends-only-server",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "Stopping a crewmate's local server ends only that server",
+      "body": "A crewmate stopping a local server it had started could also end every other program connected to the server, such as Infinitary itself or a browser with the server's page open. Crewmates now end only the program the server runs in.",
+      "noPicture": "No screen changes: other programs connected to a crewmate's server keep running when it stops.",
+      "noDocsSite": "No docs site page describes how a crewmate stops the servers it started.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

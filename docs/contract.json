@@ -174839,6 +174839,23 @@
               "balanced",
               "stable"
             ]
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "every-box",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -174847,7 +174864,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },
@@ -174972,6 +174991,23 @@
                   "greedy",
                   "balanced",
                   "stable"
+                ]
+              },
+              "noHintBox": {
+                "default": "name",
+                "type": "string",
+                "enum": [
+                  "name",
+                  "tag",
+                  "bare"
+                ]
+              },
+              "hatWrites": {
+                "default": "every-box",
+                "type": "string",
+                "enum": [
+                  "message-boxes",
+                  "every-box"
                 ]
               }
             },
@@ -175106,6 +175142,23 @@
               "balanced",
               "stable"
             ]
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "every-box",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -175114,7 +175167,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },
@@ -242694,6 +242749,23 @@
               "balanced",
               "stable"
             ]
+          },
+          "noHintBox": {
+            "default": "name",
+            "type": "string",
+            "enum": [
+              "name",
+              "tag",
+              "bare"
+            ]
+          },
+          "hatWrites": {
+            "default": "every-box",
+            "type": "string",
+            "enum": [
+              "message-boxes",
+              "every-box"
+            ]
           }
         },
         "required": [
@@ -242702,7 +242774,9 @@
           "colors",
           "shapes",
           "sizeAdjustment",
-          "verticalOffset"
+          "verticalOffset",
+          "noHintBox",
+          "hatWrites"
         ]
       }
     },

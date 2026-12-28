@@ -1,7 +1,7 @@
 import { DEFAULT_HATS } from "@shared/hats";
 import { expect, test, vi } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
-import { applyHats } from "../../src/renderer/src/hats/hatsState";
+import { applyHats, applyTypeAtCursor } from "../../src/renderer/src/hats/hatsState";
 import {
   command,
   drawHats,
@@ -188,4 +188,32 @@ test("an empty box is never the nearest editor while focus sits on a button", as
   // The read-only paragraph is the nearest editor, so the command is refused there.
   expect(answer.ran).toBe(false);
   expect(root.querySelector<HTMLInputElement>("#plain")?.value).toBe("");
+});
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats, and the bug where such a bring
+ * deleted the character before the caret): an empty box's words are never
+ * text, so a bring of its hat to the cursor in a box leaves that box as it was.
+ */
+test.each([
+  ["a message box", `<textarea id="into" data-composer-field style="width:300px">hello</textarea>`],
+  [
+    "a plain box with typing at the cursor off",
+    `<input id="into" value="hello" style="width:300px">`,
+  ],
+])("bring of an empty box's hat to the cursor in %s leaves its text alone", async (name, box) => {
+  const root = mount(`<input id="find" placeholder="Search messages" style="width:200px">${box}`);
+  const { mark } = hatOnBox("find");
+  const into = root.querySelector("#into") as HTMLInputElement | HTMLTextAreaElement;
+  into.focus();
+  into.setSelectionRange(5, 5);
+  if (name.includes("off")) applyTypeAtCursor(false);
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [command({ name: "replaceWithTarget", source: mark, destination: { type: "implicit" } })],
+    noCommands,
+  );
+  expect(answer.ran, answer.message).toBe(true);
+  expect(fallbackOf(answer)).toBeUndefined();
+  expect(into.value).toBe("hello");
 });

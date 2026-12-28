@@ -1206,7 +1206,10 @@ export class BoxEditor extends WindowEditorBase {
    * them as typing; the engine hears each change, so its selections and hats
    * follow the text.
    */
-  async edit(edits: Edit[]): Promise<boolean> {
+  async edit(all: Edit[]): Promise<boolean> {
+    // An edit of nothing into nothing, such as a bring of an empty box's hat, would still
+    // run the box's delete, which takes the character before the caret.
+    const edits = all.filter((edit) => !(edit.range.isEmpty && edit.text === ""));
     if (edits.length === 0) return true;
     const rule = boxWriteRule(this.field);
     if (rule === "secret") throw new Error(SECRET_BOX_WORDS());

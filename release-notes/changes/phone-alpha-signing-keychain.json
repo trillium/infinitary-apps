@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-alpha-signing-keychain",
+      "reason": "Repo rule for the fork only: scripts/phone-alpha.ts builds the fork owner's iPhone alpha only while the desktop's signing keychain is off the Mac's keychain search list, and takes it off when a killed desktop build left it there; it changes nothing in the apps anyone else opens."
+    }
+  ]
+}

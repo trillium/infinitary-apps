@@ -141,15 +141,20 @@ export function posixWrapper(input: WrapperInput): string {
     `  : > "$dir/running"`,
     `  shell_path=\${SHELL:-/bin/sh}`,
     `  { "$shell_path" -l -c "$command"; printf '%s\\n' "$?" > "$dir/exit"; } 2>&1 | tee "$dir/output"`,
+    // The tty is read before the result is written, after which the home may remove the folder.
+    ...(direct
+      ? [`  tty_name=""; if [ -s "$dir/tty" ]; then read -r tty_name < "$dir/tty"; fi`]
+      : []),
     `  code=$(cat "$dir/exit" 2>/dev/null) || code=""`,
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
     ...(direct
       ? [
-          // Terminal.app keeps a finished window open unless its profile says otherwise, so a clean exit closes its own window by tty.
+          // The result is final once written: a hang-up while the window closes must not turn ran 0 into unknown, and the background osascript inherits this.
+          `  trap '' HUP`,
+          // Terminal.app keeps a finished window open unless its profile says otherwise. A clean exit closes the window this step runs in, only when it holds this one tab and Terminal is running, so a tab among the person's others stays. Terminal sends the event to itself, so no Automation consent is asked.
           `  if [ "$code" = 0 ]; then`,
-          `    if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -s "$dir/tty" ]; then`,
-          `      read -r tty_name < "$dir/tty"`,
-          `      /usr/bin/osascript -e 'on run argv' -e 'tell application "Terminal" to close (every window whose tty of selected tab is item 1 of argv)' -e 'end run' "$tty_name" >/dev/null 2>&1 &`,
+          `    if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -n "$tty_name" ]; then`,
+          `      /usr/bin/osascript -e 'on run argv' -e 'if application "Terminal" is running then' -e 'tell application "Terminal" to close (every window whose (count of tabs) is 1 and tty of tab 1 is item 1 of argv)' -e 'end if' -e 'end run' "$tty_name" >/dev/null 2>&1 &`,
           `      sleep 1`,
           "    fi",
           "    return",

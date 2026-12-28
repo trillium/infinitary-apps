@@ -1,7 +1,11 @@
 import { DECISION_REASON_ENGLISH, DECISION_REASONS } from "@shared/fork_decisionHandle";
 import { describe, expect, it } from "vitest";
 import { decisionCardsBriefLine } from "./automaticChoice";
-import { type DecisionCardFacts, decisionReasonRefusal, isDecisionCard } from "./fork_decisionReason";
+import {
+  type DecisionCardFacts,
+  decisionReasonRefusal,
+  isDecisionCard,
+} from "./fork_decisionReason";
 
 // The captain's approved plan for Just handle it (INA-482): a decision card on such a task names one of six reasons, and a consent, merge, browser hand-off or validation card needs none.
 const ordinary: DecisionCardFacts = {

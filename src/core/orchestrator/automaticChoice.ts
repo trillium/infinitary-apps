@@ -1,13 +1,10 @@
 import { escapeHtml } from "@shared/cardBodyMarkup";
 import type { Card, CardAction, CardAnswer } from "@shared/cards";
-import {
-  DECISION_CARDS_ENGLISH,
-  type DecisionCards,
-} from "@shared/decisionCards";
+import { DECISION_CARDS_ENGLISH, type DecisionCards } from "@shared/decisionCards";
 import * as m from "@shared/i18n/messages.generated";
-import { BRIEF_HANDLE } from "./fork_decisionReason";
 import { cardChoiceQuestions, recommendedAnswers } from "../pi/cardLint";
 import type { TaskRecord } from "../storage/taskRecords";
+import { BRIEF_HANDLE } from "./fork_decisionReason";
 import { hostCard } from "./hostCards";
 
 /**
@@ -172,7 +169,6 @@ const BRIEF_RECOMMEND =
 // i18n-exempt: served to the crewmate, never shown to a person
 const BRIEF_CHOOSE =
   "When a decision card of yours reaches the user, the app takes its default action and every recommended answer at once, as the app's choice, never the user's, and you hear it as a card choice.";
-
 
 /**
  * The brief's line for a task whose cards the app may choose on, in the

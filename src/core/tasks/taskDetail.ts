@@ -1,8 +1,8 @@
 import { mergeEffectOf } from "@shared/cards";
 import { cardWords } from "@shared/cardWords";
 import { decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
-import { handleExempt } from "@shared/fork_decisionHandle";
 import { deliveryFactsOf } from "@shared/deliveryFacts";
+import { handleExempt } from "@shared/fork_decisionHandle";
 import { liveValidationSummary } from "@shared/liveValidationSummary";
 import { providerLabel, slotSchema } from "@shared/modelSlots";
 import { personalReadOf } from "@shared/personalSet";

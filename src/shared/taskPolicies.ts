@@ -45,7 +45,7 @@ export type PolicyRepo = Pick<RepoView, "delivery"> &
   Partial<
     Pick<
       RepoView,
-      "autonomy"
+      | "autonomy"
       | "rigor"
       | "kind"
       | "decisionCards"

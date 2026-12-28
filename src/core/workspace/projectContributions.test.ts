@@ -319,7 +319,10 @@ describe("approved once-per-project contribution consent", () => {
     repos.markContributionChecked(world.repo.id);
     expect(repos.get(world.repo.id)?.contributionOwned).toBeUndefined();
     await world.make().discover(world.repo.id);
-    expect(repos.get(world.repo.id)).toMatchObject({ contributionChecked: true, contributionOwned: true });
+    expect(repos.get(world.repo.id)).toMatchObject({
+      contributionChecked: true,
+      contributionOwned: true,
+    });
     expect(inspect).toHaveBeenCalledTimes(1);
   });
 

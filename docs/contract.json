@@ -4143,6 +4143,9 @@
             "contributionChecked": {
               "type": "boolean"
             },
+            "contributionOwned": {
+              "type": "boolean"
+            },
             "delivery": {
               "type": "string",
               "enum": [
@@ -6724,6 +6727,9 @@
                 ]
               },
               "contributionChecked": {
+                "type": "boolean"
+              },
+              "contributionOwned": {
                 "type": "boolean"
               },
               "delivery": {
@@ -9681,6 +9687,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -12150,6 +12159,9 @@
             ]
           },
           "contributionChecked": {
+            "type": "boolean"
+          },
+          "contributionOwned": {
             "type": "boolean"
           },
           "delivery": {
@@ -25787,6 +25799,9 @@
           "contributionChecked": {
             "type": "boolean"
           },
+          "contributionOwned": {
+            "type": "boolean"
+          },
           "delivery": {
             "type": "string",
             "enum": [
@@ -36072,6 +36087,10 @@
               "type": "boolean",
               "const": true
             },
+            "asking": {
+              "type": "boolean",
+              "const": true
+            },
             "reason": {
               "type": "string",
               "enum": [
@@ -36082,10 +36101,6 @@
                 "beyond-ask",
                 "no-clear-winner"
               ]
-            },
-            "asking": {
-              "type": "boolean",
-              "const": true
             },
             "designOnly": {
               "type": "boolean",
@@ -38273,6 +38288,10 @@
                 "type": "boolean",
                 "const": true
               },
+              "asking": {
+                "type": "boolean",
+                "const": true
+              },
               "reason": {
                 "type": "string",
                 "enum": [
@@ -38283,10 +38302,6 @@
                   "beyond-ask",
                   "no-clear-winner"
                 ]
-              },
-              "asking": {
-                "type": "boolean",
-                "const": true
               },
               "designOnly": {
                 "type": "boolean",
@@ -44691,6 +44706,10 @@
                   "type": "boolean",
                   "const": true
                 },
+                "asking": {
+                  "type": "boolean",
+                  "const": true
+                },
                 "reason": {
                   "type": "string",
                   "enum": [
@@ -44701,10 +44720,6 @@
                     "beyond-ask",
                     "no-clear-winner"
                   ]
-                },
-                "asking": {
-                  "type": "boolean",
-                  "const": true
                 },
                 "designOnly": {
                   "type": "boolean",
@@ -196503,6 +196518,10 @@
               "type": "boolean",
               "const": true
             },
+            "asking": {
+              "type": "boolean",
+              "const": true
+            },
             "reason": {
               "type": "string",
               "enum": [
@@ -196513,10 +196532,6 @@
                 "beyond-ask",
                 "no-clear-winner"
               ]
-            },
-            "asking": {
-              "type": "boolean",
-              "const": true
             },
             "designOnly": {
               "type": "boolean",

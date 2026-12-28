@@ -5,6 +5,7 @@ import type { CardEffect, CardMutation, CardPicture, LiveAttachment } from "@sha
 import type { CheckChangeInput } from "@shared/checkRepair";
 import type { CrewResponse } from "@shared/crewResponses";
 import type { CrewSpeed, SpeedSelection } from "@shared/crewSpeed";
+import type { FmUsage } from "@shared/events";
 import type { DecidedEntry } from "@shared/fork_decided";
 import type { DecisionReason } from "@shared/fork_decisionHandle";
 import type { FmUsage } from "@shared/events";

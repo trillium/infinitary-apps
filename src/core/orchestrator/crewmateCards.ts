@@ -77,8 +77,8 @@ import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } 
 import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
-import { decisionReasonRefusal } from "./fork_decisionReason";
 import { currentHandoff, mergeHandoff } from "./draftHandoff";
+import { decisionReasonRefusal } from "./fork_decisionReason";
 import {
   type CoveredFailure,
   coveredNextStep,

@@ -965,7 +965,11 @@ export class RepoRegistry {
               (project) => project && contributionOriginMatches(project, origin, where.kind),
             ))
         )
-          this.db.prepare("UPDATE repos SET contribution_json = NULL, contribution_owned = NULL WHERE id = ?").run(id);
+          this.db
+            .prepare(
+              "UPDATE repos SET contribution_json = NULL, contribution_owned = NULL WHERE id = ?",
+            )
+            .run(id);
         if (changes.costLimit !== undefined)
           this.costLimits.setLimit("project", id, changes.costLimit, Date.now());
         // Off keeps a record already there, with the task and evidence that started it.

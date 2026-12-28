@@ -94,7 +94,10 @@ describe("CardService evidence", () => {
     const id = cards.emitCrewmateCard("t1", { ...decision, reason: "irreversible" }, "m");
     cards.emitCrewmateCard("t1", { ...decision, id, reason: "no-clear-winner" }, "m");
     const offers = only(cardStore, id, "offer");
-    expect(offers.map((offer) => offer.payload.reason)).toEqual(["irreversible", "no-clear-winner"]);
+    expect(offers.map((offer) => offer.payload.reason)).toEqual([
+      "irreversible",
+      "no-clear-winner",
+    ]);
   });
 
   it("records the offer the stage showed, not the newer head its author wrote meanwhile", () => {

@@ -261,6 +261,7 @@ describe("hats the fit pass sends bare", () => {
     forgetHats();
     allocateOver(lines, DEFAULT_HATS, { x: 0, y: 0 });
     const [first, second] = latestPlacement()?.hats ?? [];
+    if (!first || !second) throw new Error("the allocation placed fewer than two hats");
     const bareId = placedHat(first, lines[0], 0, 0, 16).id;
     dropHats(new Set([bareId]));
     expect(latestPlacement()?.hats.map((hat) => hat.token.text)).toEqual([second.token.text]);

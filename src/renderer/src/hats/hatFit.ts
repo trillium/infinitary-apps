@@ -76,9 +76,9 @@ export function lineBoxes(lines: readonly HatLine[]): TextBox[] {
           layer,
           box: {
             left: rect.left,
-            top: rect.top + line.yShift,
+            top: rect.top,
             right: rect.right,
-            bottom: rect.bottom + line.yShift,
+            bottom: rect.bottom,
           },
         });
       }

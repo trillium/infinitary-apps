@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-home-install-pinned-tag",
+      "reason": "The fork's home install script can cut a build from a pinned tag older than the running build without switching back to it; only fork tooling changes."
+    }
+  ]
+}

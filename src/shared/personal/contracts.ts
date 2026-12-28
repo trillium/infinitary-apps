@@ -1281,6 +1281,8 @@ export type PanelChangeSetting =
   | "automation-state"
   | "card-size"
   | "card-view"
+  | "choice-leaves-at-once"
+  | "computer-links"
   | "copy-stop"
   | "cost-limit"
   | "crew-grouping"

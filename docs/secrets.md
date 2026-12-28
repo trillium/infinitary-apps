@@ -879,7 +879,7 @@ A press answers exactly the rows its drawing listed (`answersForRows` in `answer
 A use that joins, a use that leaves and a revised row draw the card again with new passes, so a press on an older drawing spends nothing, and `CardActions` refuses it as `action-changed` and brings the current card forward.
 Only this time, Allow for each task and Always allow check every ticked row first (`SecretRequests.recheck`), then ask the system once for every ticked row still waiting (`ProtectedSecrets.confirmUses`, one `LocalApprovals.confirmEach`): each row gets its own proof bound to its own digest, or to its digest and task for Allow for each task, each spent once inside its own 300-second window, and each row keeps every fact its one-use card binds.
 The rows then start oldest first, each awaited only until its program begins, so a long first run never holds a later row's proof past its window; every row the press read unticked ends `denied`, which its crewmate hears.
-A press that ticks no row is refused (`nothing-ticked`) and the card stays; a box read as anything but ticked or unticked runs nothing.
+A press that ticks no row is refused (`nothing-ticked`) and the card comes back with the refusal; a box read as anything but ticked or unticked runs nothing.
 A row a window sends no reading of, as from a window that draws no box, counts as ticked, as on an integration card.
 Allow for each task grants each ticked row its own task's allowance ("Allow for this task");
 Always allow sets every secret a ticked row names to Always allowed in one authority revision under the same confirmation,
@@ -899,7 +899,14 @@ The history lists each row as its own use, approved as the card approved it.
 
 ### Allow for this task
 
-Allow for this task lets any program in that task use exactly the use's secrets again until the task closes, with any arguments or script (INF-7339's plan, piece 4; since INF-15946's plan, part 2, which the captain asked for, any program, not only the one that first ran).
+Allow for this task lets any program in that task use exactly the use's secrets again until the task closes,
+with any arguments or script (INF-7339's plan,
+piece 4;
+since INF-15946's plan,
+part 2,
+which the captain asked for,
+any program,
+not only the one that first ran).
 It is offered only for a task's ask, and only when no saved rule covers the run, so never for a secret set to ask every time.
 It is pressed in this computer's own window, under its fresh confirmation, or on an approving phone, Mac or Windows PC, under that device's own confirmation and one signature whose last line names the task kind (`decision:allow-task`, "Remote decisions"; INF-10968's plan, part 3, for the outside request #901).
 Either way the home grants the same allowance below, bound and ended the same way, so a task's series of runs of one script takes one press wherever it is made.
@@ -914,7 +921,11 @@ and each secret at its exact version and record,
 and no program,
 so a yes for one computer never covers another,
 and a task moved to another computer asks again.
-A task holds one allowance on each computer: a later Allow for this task in the same task there adds its secrets to it, and a run is covered when every secret it names is in it at the record the run uses, so a run naming one of two allowed secrets runs too, and one that adds a secret the task was not allowed asks.
+A task holds one allowance on each computer:
+a later Allow for this task in the same task there adds its secrets to it,
+and a run is covered when every secret it names is in it at the record the run uses,
+so a run naming one of two allowed secrets runs too,
+and one that adds a secret the task was not allowed asks.
 Those records are the ones the use prepared and the card showed, still saved by version and revision when the confirmation returns; a secret removed and added again meanwhile, at the same version, grants nothing.
 It ends when the task closes,
 Secrets is restored or started over,
@@ -948,8 +959,18 @@ The use on the card runs where it is too (INF-7917's plan, the captain's choice)
 On a computer that runs work, the home's values carry `inPlace` to a computer that lists `secret-first-run-in-place`, which binds the run again in place the same way; one without the change starts that first run from its private copies.
 A later run of any program with those secrets from that task needs no card and runs the script where it is, so the files beside it load (`prepareRecipient`'s `inPlace`).
 Such a run binds its own program and interpreter by digest and re-checks them before it starts, and it passes every saved rule first, so a Never or an Ask saved later still applies.
-The crew's `check` on this computer answers such a run `allow` with `allowedBy: "task"`, and its words say the allowance is the captain's yes to using those keys and spending on them inside this task, while a send, deploy, publication, real data or anything others can see keeps its own consent (`SECRETS_CHECK_WORDS.allowedByTask`, `commandWords.ts`).
-On a computer that runs work, the home's check answer carries the same `allowedBy: "task"` to a computer whose build lists `secret-task-any-program` and `secret-always-allowed`, which passes it to the crew's answer there; an older computer's crew hears a plain `allow` and still asks the check's yes on its own card (`withoutTaskAllowedBy`, `usesForComputer`).
+The crew's `check` on this computer answers such a run `allow` with `allowedBy: "task"`,
+and its words say the allowance is the captain's yes to using those keys and spending on them inside this task,
+while a send,
+deploy,
+publication,
+real data or anything others can see keeps its own consent (`SECRETS_CHECK_WORDS.allowedByTask`,
+`commandWords.ts`).
+On a computer that runs work,
+the home's check answer carries the same `allowedBy: "task"` to a computer whose build lists `secret-task-any-program` and `secret-always-allowed`,
+which passes it to the crew's answer there;
+an older computer's crew hears a plain `allow` and still asks the check's yes on its own card (`withoutTaskAllowedBy`,
+`usesForComputer`).
 Its script and file arguments are read as they are when it starts: they run in place and are not re-checked, which is the any-script reach the person allowed.
 Each run under it goes to the history as allowed for its task (`forTask`), with no approval line, since the person confirmed it on the earlier card.
 For a run on a computer that runs work, the card's line beside the button, the End access row in Settings and the history name that computer.
@@ -962,8 +983,19 @@ The card shows that reason in its reason row, unchanged.
 When the captain's Allow on the card, with its fresh confirmation, starts the program, Secrets hands its task's start (`started`) the card it was drawn on, its title and the reason (`SecretUseConsent`), and the task keeps the reason as a yes on its Already allowed list (`CrewSteer.keepCheckConsent`; `docs/delivery-rigor.md`, "What the captain already allowed").
 So one Allow gives two yeses, each recorded apart: the key's permission for that program stays in Secrets (the use, a task allowance, a saved decision or the secret's Always allowed), and the check's consent is the task's, taken back only by the captain's words like any other.
 Nothing runs on the kept yes alone: a later run with the key still meets the key's own decision, so a key set to ask every time asks again on a Secrets card, while the check's yes already stands and adds no second entry.
-A run a saved decision starts with no card gives no consent, and Not now gives none: when the pre-check answers that no card goes up, the crewmate asks the check's yes on its own card before the request.
-A secret at Always allowed and a task's allowance are the exception: when the pre-check names the setting or the allowance, it is the yes for those keys' own use and spending, inside that task for an allowance, so no card asks for that, while a send, deploy, publication, real data or anything others can see keeps its own consent.
+A run a saved decision starts with no card gives no consent,
+and Not now gives none:
+when the pre-check answers that no card goes up,
+the crewmate asks the check's yes on its own card before the request.
+A secret at Always allowed and a task's allowance are the exception:
+when the pre-check names the setting or the allowance,
+it is the yes for those keys' own use and spending,
+inside that task for an allowance,
+so no card asks for that,
+while a send,
+deploy,
+publication,
+real data or anything others can see keeps its own consent.
 The kept entry's words carry its scope (`secretsAllowWords`): a yes only for the check its reason names, never a deploy, send or other action, since the host never judges what a reason names.
 The card's own line under Everything that was checked says the same (`secretsApprovalNever`): Allowing approves the run and, when a crewmate's reason names a test, that test, never anything else.
 Two rows of one task on one card keep one entry, covering both reasons.

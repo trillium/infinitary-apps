@@ -64,6 +64,7 @@ function windowWith(
   });
   let state = {
     cards: [],
+    choiceIntents: [],
     cardsSnapshotLoaded: false,
     cardAnswers: {},
     replyDrafts: {},
@@ -103,6 +104,15 @@ function windowWith(
   /** The card's body on screen reads its answers, as its frame posts them. */
   const read = (reading: FrameAnswers) =>
     change({ cardAnswers: { ...state.cardAnswers, "card-1": reading } });
+  /** A footer choice on the card goes: the card leaves the stack while its answer is on its way. */
+  const choose = () =>
+    change({
+      cards: state.cards.filter((card) => card.id !== "card-1"),
+      choiceIntents: [{ kind: "choose", card: "card-1", lifecycle: "opening-1" }],
+    });
+  /** The choice's answer came: a refusal draws the card again, an acceptance leaves it gone. */
+  const answered = (cards: object[]) =>
+    change({ cards, choiceIntents: [] } as unknown as Partial<ShellState>);
   /** The captain picks on the card's review button menu, or takes it back to Auto. */
   const pickModel = (pick: StoredReviewModelPick | null) =>
     change({
@@ -112,7 +122,19 @@ function windowWith(
             Object.entries(state.reviewModelPicks).filter(([id]) => id !== "card-1"),
           ),
     });
-  return { drafts, draft, healthcheck, type, stack, live, read, pickModel, state: () => state };
+  return {
+    drafts,
+    draft,
+    healthcheck,
+    type,
+    stack,
+    live,
+    read,
+    pickModel,
+    choose,
+    answered,
+    state: () => state,
+  };
 }
 
 /** This window's own storage, as a node test has none. */
@@ -325,6 +347,40 @@ describe("startCardDrafts", () => {
     expect(at.state().replyDrafts).toEqual({});
     expect(at.state().cardAnswers).toEqual({});
     expect(at.state().replyNotes).toEqual({});
+  });
+
+  // Intent (FORK-593, the captain: "if the thing somehow fails then we kick i tback"): a card
+  // whose choice is refused comes back with the words typed in its field, still to be sent.
+  it("keeps a card's unsent words while its choice is on its way, and sends them once a refusal brings it back", async () => {
+    vi.useFakeTimers();
+    stubStorage();
+    const at = windowWith([CARD_DRAFTS]);
+    const home = draftStandIn([]);
+    at.draft.mockImplementation(async (cardId, change) => home.change(cardId, change));
+    const card = { id: "card-1", lifecycleId: "opening-1" };
+    at.stack([card]);
+    await vi.runAllTimersAsync();
+    at.type("Start after the tide");
+    at.choose();
+    await vi.advanceTimersByTimeAsync(DRAFT_QUIET_MS * 2);
+    at.answered([card]);
+    await vi.runAllTimersAsync();
+    expect(at.state().replyDrafts).toEqual({ "card-1": "Start after the tide" });
+    expect(at.draft).toHaveBeenCalledTimes(1);
+    expect(at.draft.mock.calls[0]?.[1]).toMatchObject({ words: "Start after the tide" });
+  });
+
+  it("lets a card's draft go once its choice is taken", async () => {
+    vi.useFakeTimers();
+    const kept = stubStorage();
+    const at = windowWith([CARD_DRAFTS]);
+    at.stack([{ id: "card-1", lifecycleId: "opening-1" }]);
+    await vi.runAllTimersAsync();
+    at.type("Start after the tide");
+    at.choose();
+    expect(kept.has("infinitary.cardDraftBase.card-1")).toBe(true);
+    at.answered([]);
+    expect(kept.has("infinitary.cardDraftBase.card-1")).toBe(false);
   });
 
   it("drops picks restored at start that belong to an earlier opening of the card", async () => {

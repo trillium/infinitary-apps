@@ -31,6 +31,29 @@ let launched: LaunchedApp;
 const badge = (page: Page) => page.getByRole("status").filter({ hasText: /^\d+ new$/ });
 const dots = (page: Page) => page.locator("[data-unread-dot]");
 
+/**
+ * Asks through the window's bridge and returns at the turn's end: a message
+ * from the main message box would bring its answer card in front of the
+ * shown one as that turn ends.
+ */
+function askThroughBridge(page: Page, text: string): Promise<void> {
+  return page.evaluate(
+    (sent) =>
+      new Promise<void>((resolve) => {
+        let replied = false;
+        const stop = window.infinitary.events.on((event) => {
+          if (event.type === "firstmate_reply") replied = true;
+          else if (replied && event.type === "firstmate_state" && !event.busy) {
+            stop();
+            resolve();
+          }
+        });
+        void window.infinitary.conversation.send(sent);
+      }),
+    text,
+  );
+}
+
 test.beforeAll(async () => {
   launched = await launchApp({ withMockProvider: true, scenarios: [reviseNote, everyCardKind] });
   const { page } = launched;

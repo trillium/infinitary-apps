@@ -487,6 +487,7 @@ export function createApi(
       onSignIn: (listener) => subscribe("inf:devices:sign-in", listener),
     },
     cards: {
+      ...fork.cards,
       list: () => invoke("inf:cards:list"),
       act: (cardId, actionId, source, value, submission) =>
         readableRequest("inf:cards:act", () =>
@@ -497,9 +498,11 @@ export function createApi(
       places: () => invoke("inf:cards:places"),
       close: (cardId, submission) => invoke("inf:cards:close", cardId, submission),
       noteDone: (cardId, submission, value) =>
-        value
-          ? invoke("inf:cards:note-done", cardId, submission, value)
-          : invoke("inf:cards:note-done", cardId, submission),
+        readableRequest("inf:cards:note-done", () =>
+          value
+            ? invoke("inf:cards:note-done", cardId, submission, value)
+            : invoke("inf:cards:note-done", cardId, submission),
+        ),
       onCards: (listener) => subscribe("inf:cards", listener),
       seen: (cardId, offerId) => invoke("inf:cards:seen", cardId, offerId),
       seenUpdate: (cardId, lifecycleId, updateId) =>

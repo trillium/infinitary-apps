@@ -18,6 +18,9 @@ import {
 } from "./preferences";
 import {
   cardViewValue,
+  choiceLeavesAtOnceValue,
+  computerLinksValue,
+  crewFinishesDeclaredValue,
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,

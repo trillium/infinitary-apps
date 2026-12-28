@@ -1369,9 +1369,17 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   `words`,
   `notes` or `review-model` (JSON null once a window takes the button back to Auto),
   each with the draft revision that last changed it.
-  The table's triggers delete a card's draft in the same write that resolves or removes the card, and a change for a card that is no longer open is refused (`closed`), so a draft never comes back after the card closes; a put-off card's draft is kept on its put-off instead and given back when it comes back ("Not until").
+  The table's triggers delete a card's draft in the same write that resolves or removes the card,
+  and a change for a card that is no longer open is refused (`closed`),
+  so a draft never comes back after the card closes;
+  a put-off card's draft is kept on its put-off instead and given back when it comes back ("Not until").
   A draft belongs to one opening of its card (`lifecycle`, the card's `lifecycleId`; none for a card written before openings were kept): a change that names another opening than the card's own is refused as closed, and a window takes no draft of another opening.
-  A window drops the picks, words and notes it holds for a card whose opening changed, while it ran or since it last saved the card's draft, before the card's body draws, so the reopened card starts with none but what the first mate's computer gave the new opening, such as a put-off card's draft.
+  A window drops the picks,
+  words and notes it holds for a card whose opening changed,
+  while it ran or since it last saved the card's draft,
+  before the card's body draws,
+  so the reopened card starts with none but what the first mate's computer gave the new opening,
+  such as a put-off card's draft.
   A change whose answers would pass what a press may send, in size (`CARD_ANSWERS_MAX_BYTES`) or in questions (`CARD_MAX_ANSWERS`), is refused whole (`too-large`); the window sends it again only once it changes, and the card's other changes still go.
 - A window reads every draft (`inf:cards:drafts`) once its stack has loaded, at each welcome, every return of its link included, and whenever its stack holds a card or an opening it did not hold before, and takes a live frame that came while that reading was on its way when the frame is newer.
   It takes no draft of a card its stack does not hold yet, since it cannot tell that draft's opening is the card's; the reading when the card arrives brings it.
@@ -1393,6 +1401,7 @@ Nothing in a draft is sent to anyone until the captain presses a button or sends
   While the captain types in one of the preview's own text fields, a live setting waits like a typed question, and any words typed there after it arrived drop it, even where the preview stages them only later.
   A preview that staged a setting with no `apply`, or whose `apply` refuses or fails on it, keeps what it shows and sends (`src/shared/plugins/frameFormScript.ts`).
   Another window's words wait the same way while this window's field holds focus in a focused window, and whatever waits goes when the card leaves the window.
+  A card off the stack only while its choice is on its way has not left: its draft here stays, so a refused choice brings it back with what was not yet sent still to go (`docs/card-threads.md`, "A choice leaves at once").
 - A window whose home lacks the `card-drafts` change keeps its picks and words to itself, as before.
 - A window or phone whose hello does not list `review-model-menu` gets every draft without its model pick,
   since it reads a draft strictly (`src/core/connection/reviewModelDraftCompatibility.ts`);

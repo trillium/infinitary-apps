@@ -11,21 +11,23 @@ import { openSize, openWindow } from "./window";
 
 /**
  * Card action feedback, moved from `tests/e2e/card-action-feedback.spec.ts`:
- * a card's choice acknowledges at the first frame, before its answer, in the
- * place it was pressed - the row does not shift, a second press in the same
- * tick and a press on the body's own action send nothing more - and a
- * refusal says why and gives the choices back. Receipt alone lets the card
- * go. The answer is held as the test chooses, not on a timer, and a refusal
- * reaches the window as Electron hands it a handler's rejection, wrapped in
- * the remote method's name. One window with the first mate's card, in the
- * dark theme a fresh home opens on.
+ * a choice that waits for its answer acknowledges at the first frame, before
+ * that answer, in the place it was pressed - the row does not shift, a second
+ * press in the same tick and a press on the body's own action send nothing
+ * more - and a refusal says why and gives the choices back. Receipt alone
+ * lets the card go. Choose opens Settings, so it waits here on its card; a
+ * choice that opens nothing leaves at once instead (docs/card-threads.md, "A
+ * choice leaves at once"). The answer is held as the test chooses, not on a
+ * timer, and a refusal reaches the window as Electron hands it a handler's
+ * rejection, wrapped in the remote method's name. One window with the first
+ * mate's card, in the dark theme a fresh home opens on.
  */
 
 const CHOOSE_TITLE = "Choose a course";
 const CHOOSE = "Choose";
 const WAIT = "Wait";
 const ACTIONS: CardAction[] = [
-  { id: "choose", label: CHOOSE },
+  { id: "choose", label: CHOOSE, effect: { kind: "open", target: "settings" } },
   { id: "wait", label: WAIT },
 ];
 const HOOK = "data-fm-action"; // Firstmate 3000's hook, as a card saved before the rename writes it.

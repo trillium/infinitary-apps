@@ -1,0 +1,41 @@
+// @ts-nocheck: vendored; upstream does not enable noUncheckedIndexedAccess.
+import type {
+  CommandLatest,
+  PartialPrimitiveTargetDescriptor,
+} from "../../lib-common/index";
+import { LATEST_VERSION, splitKey } from "../../lib-common/index";
+
+/**
+ * Constructs the command that would have been used as the second command when
+ * recording a hat token map test. Eg if the fixture has `marksToCheck:
+ * ["blue.a"]`, we'd return the command corresponding to `"take blue air"`.
+ * @param marks The marks that the fixture was checking
+ * @returns A command that would select the marks
+ */
+export function getHatMapCommand(marks: string[]): CommandLatest {
+  const primitiveTargets = marks.map<PartialPrimitiveTargetDescriptor>(
+    (mark) => {
+      const { hatStyle, character } = splitKey(mark);
+
+      return {
+        type: "primitive",
+        mark: { type: "decoratedSymbol", character, symbolColor: hatStyle },
+      };
+    },
+  );
+
+  return {
+    version: LATEST_VERSION,
+    usePrePhraseSnapshot: false,
+    action: {
+      name: "setSelection",
+      target:
+        primitiveTargets.length === 1
+          ? primitiveTargets[0]
+          : {
+              type: "list",
+              elements: primitiveTargets,
+            },
+    },
+  };
+}

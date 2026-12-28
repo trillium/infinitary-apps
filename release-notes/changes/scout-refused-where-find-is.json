@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "scout-refused-where-find-is",
+      "kind": "fix",
+      "area": "other",
+      "title": "Scout says why where Find in this card cannot run",
+      "body": "Saying scout on a hat where Find in this card cannot run, such as with no card shown, on a panel's card or on a task's Browser tab, is now refused in Find's own words instead of answering Done. The next card no longer comes up with Find already open holding the word.",
+      "noPicture": "The fix is a refusal read out in words, and the next card comes up as any card does, with Find closed, so a still has nothing new to show.",
+      "noDocsSite": "The spoken-command behavior is in the project's Talon door page, not a hand-written docs site page.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

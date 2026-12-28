@@ -12,6 +12,7 @@ import {
   type TaskKeyLook,
   TaskKeyWords,
 } from "../design/panel/TaskKey";
+import { personsClick } from "../hats/doorPress";
 import { useLitTaskId } from "../plugins/point/litTask";
 import { openTaskFromKey } from "../plugins/point/openTask";
 import { taskPeek } from "../plugins/point/taskPeek";
@@ -111,7 +112,7 @@ function SplitKeyLink({
       numberText={numberText}
       onRest={(part, anchor) => (part === "project" ? projectRest : taskRest)(anchor)}
       onOpen={(_part, event) => {
-        if (!event.nativeEvent.isTrusted) return;
+        if (!personsClick(event.nativeEvent)) return;
         taskPeek.release(event.currentTarget);
         open(event.currentTarget);
       }}
@@ -197,7 +198,7 @@ function CardProjectPart({ project, cardId }: { project: CardProject; cardId: st
       lit={lit}
       onRest={rest}
       onOpen={(event) => {
-        if (!event.nativeEvent.isTrusted) return;
+        if (!personsClick(event.nativeEvent)) return;
         taskPeek.release(event.currentTarget);
         useShellStore.getState().openRecord(project.taskId, { cardId });
       }}

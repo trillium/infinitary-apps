@@ -37,7 +37,11 @@ async function runsDuring(act: () => Promise<void>): Promise<Runs> {
   await act();
   await frames();
   const { result } = (await session.send("Profiler.takePreciseCoverage")) as Coverage;
-  const runs = Object.fromEntries(PARTS.map((name) => [name, [] as number[]]));
+  // A null-prototype map: the bundle holds functions named like Object built-ins (constructor, toString).
+  const runs: Record<string, number[] | undefined> = Object.assign(
+    Object.create(null),
+    Object.fromEntries(PARTS.map((name) => [name, [] as number[]])),
+  );
   for (const script of result)
     for (const fn of script.functions) {
       // The bundler numbers a name it had to rename (Composer2).

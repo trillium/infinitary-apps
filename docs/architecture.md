@@ -241,8 +241,20 @@ The per-turn project index and project filter line do not repeat them, and the h
 **Crewmates** are multi-turn model sessions opened from the crewmate preset on the same session factories (only when the agent commissions work): worktree per task, the backend's full coding toolset including bash (`builtins: "coding"`; isolation is social, §4), quota-routed model and account, on Pi or Claude by the account's provider.
 A completed turn leaves the task idle and steerable - follow-ups continue the same crewmate; Done on the task card decommissions it.
 Each runtime's `CrewTurn` owns one phase for opening, preparing, prompted work, provider continuations, idle or stopped preparation, together with the inbox batch and any requested end or move that phase carries (`docs/inbox.md`, "Preparing a crewmate's first turn").
-A local-only finish goes in with `land` (`WorkspaceService.landTaskWork`): a local git merge into the branch work goes into, the task's own branch when it names one (`docs/forge.md`, "A task's own branch"), else the project's working branch when Settings names one, and otherwise the default branch, the one a task with no remote starts from (`dispatchBase`), whichever branch the folder has checked out when neither is a local branch - fast-forward when possible, a merge commit otherwise, written without touching the folder's files when it is on another branch, and nothing written for a branch already in - and a conflict read with `git merge-tree` before writing or from unmerged paths before aborting an in-folder merge goes back to the card’s author for repair and a fresh merge choice.
-A tracked edit in the folder or an untracked file where the merge would write still refuses the merge (`requireFolderTakesMerge`), while any other untracked file stays where it is; the answer names the branch it merged into.
+A local-only finish goes in with `land` (`WorkspaceService.landTaskWork`):
+a local git merge into the branch work goes into,
+the task's own branch when it names one (`docs/forge.md`,
+"A task's own branch"),
+else the project's working branch when Settings names one,
+and otherwise the default branch,
+the one a task with no remote starts from (`dispatchBase`),
+whichever branch the folder has checked out when neither is a local branch - fast-forward when possible,
+a merge commit otherwise,
+written without touching the folder's files when it is on another branch,
+and nothing written for a branch already in - and a conflict read with `git merge-tree` before writing or from unmerged paths before aborting an in-folder merge goes back to the card’s author for repair and a fresh merge choice.
+A tracked edit in the folder or an untracked file where the merge would write still refuses the merge (`requireFolderTakesMerge`),
+while any other untracked file stays where it is;
+the answer names the branch it merged into.
 A direct-pr finish on GitHub goes in with `merge-pr` (`GitHubForge.putIn`), which calls GitHub's merge endpoint (`PUT /repos/{owner}/{repo}/pulls/{n}/merge`, squash); a plain host pushes the checked head to that same branch instead (`PlainGitForge.putIn`).
 The session factory is the seam a session placed on another computer opens through, without rearchitecting (decision D-11, §9).
 
@@ -273,11 +285,19 @@ The session factory is the seam a session placed on another computer opens throu
 
 Non-negotiable baseline (enforced by a startup assertion in dev builds):
 
-- **BrowserWindow**: `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`, `webSecurity: true`, `autoplayPolicy: "document-user-activation-required"` (a frame starts no sound before a press inside it, and a panel's none before the captain has pressed in that panel once; the page itself is given one, `docs/live-prototype-security.md` "Sound").
+- **BrowserWindow**:
+  `contextIsolation: true`,
+  `nodeIntegration: false`,
+  `sandbox: true`,
+  `webSecurity: true`,
+  `autoplayPolicy: "document-user-activation-required"` (a frame starts no sound before a press inside it,
+  and a panel's none before the captain has pressed in that panel once;
+  the page itself is given one,
+  `docs/live-prototype-security.md` "Sound").
   Single app window; no `webview` tag; no remote content in it.
   The one other surface is a task browser's hidden page (below).
 - **CSP** via `onHeadersReceived` + meta fallback: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: app-frame:; font-src 'self' app-frame:; connect-src 'self' app-model:; media-src 'self' app-frame://media; worker-src 'self' blob:; frame-src 'self' app-frame:` (frame-src for sandboxed card bodies, §11, and for the plugin frame documents the shell serves, §18; img-src for the verified card pictures it serves, card pictures phase 2; media-src for the verified demo recordings the picture viewer plays, docs/card-authoring.md "Demo recordings").
-  The wasm/worker/model allowances exist solely for the voice stack; `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
+  The wasm/worker/model allowances exist for the voice stack, and `wasm-unsafe-eval` also lets the window's code-block grammars run (`docs/hats.md`, "Code scopes"); `app-frame:` is the shell's own frame scheme, served in-process (`src/main/frames/`), never a network origin.
   The renderer build emits every asset as a file and inlines none as a `data:` address (`assetsInlineLimit: 0` in `electron.vite.config.ts`), since only img-src admits `data:`: an inlined typeface, script or fetched file is refused in the packaged window, while the dev server serves files and never shows it.
   `tests/e2e/phase0-guardrails.spec.ts` loads every typeface the built window names and fails on a refused one.
 - **Card bodies** (decision D-9) render agent-authored HTML VERBATIM inside `<iframe sandbox="allow-scripts">` - never `allow-same-origin`, no network beyond `data:` images, and only hash-pinned scripts execute (the bridge and a card's own inline scripts on the mount path).

@@ -403,7 +403,12 @@ The check sees only the statements the tests prepare, and it reads no time: a wa
 
 The statement check reads plans; a read that seeks through an index can still read more rows every time the record grows, as the task board did before INF-703, the minute pass before INF-1348 and a read every two seconds before INF-1956.
 Each read the app repeats on its main thread joins `tests/scale-check.test.ts` under the trigger that pays for it, including a cache refill and any follow-on reads.
-The check compares fresh records independently: 3,400 closed tasks with about 47 events each, four times that history, and the original history beside 1,487 live tasks (79 started), 3,202 tasks held by live work including itself, about 43 events per live task and 40 open cards.
+The check compares fresh records independently:
+3,400 closed tasks with about 47 events each,
+four times that history,
+and the original history beside 1,487 live tasks (79 started),
+3,202 tasks held by live work including itself,
+about 43 events per live task and 40 open cards.
 It also grows projects, a saved MCP server's actions and scratch Claude login folders, without connecting to a server or using a real sign-in.
 A count ends only once the work its read set off in later event-loop turns has finished, each part awaited by its own promise (the minute pass's passes through the ticker's steps, the closed-task file passes, the presentation refresh and a contact's roster read), never by a number of turns.
 It fails on growth in rows returned, statement runs and prepares, card evidence schema checks or catalog builds per shown row, not on a change to any one statement.
@@ -414,8 +419,13 @@ Only the live-work comparison has exceptions (`liveDebt` in `tests/helpers/scale
 The list only shrinks: a higher count fails, and a read back within its limit fails until its owner removes the exception.
 The answer is a read that seeks only the rows it needs, never a bigger number in the test.
 It counts work, never time (captain's B1), and a walk that returns no rows is the statement check's to catch.
-The fixture seeds through `seedOutsideCensus` (`tests/helpers/statementCheck.ts`), so the statement check does not read a stack for each of the seeding's prepares; the reads it measures are still recorded and planned.
-It also compiles each statement text once per seeding batch: the app's writers compile about 120 statements for each closed task, and compiling and collecting them was most of the file's time on a hosted Linux runner, past its limit on a slow one.
+The fixture seeds through `seedOutsideCensus` (`tests/helpers/statementCheck.ts`),
+so the statement check does not read a stack for each of the seeding's prepares;
+the reads it measures are still recorded and planned.
+It also compiles each statement text once per seeding batch:
+the app's writers compile about 120 statements for each closed task,
+and compiling and collecting them was most of the file's time on a hosted Linux runner,
+past its limit on a slow one.
 The records and the readings are the same either way, and the reads it measures compile as the app does.
 
 ## A failed check says why
@@ -440,6 +450,11 @@ A file that grows past the ceiling is split along its owners in the change that 
 A code file is one with a code extension (TypeScript, JavaScript, Swift, C, shell or CSS), less generated files (`.generated.` in the name), vendored code, fixtures and the design skill's built bundle; data, lockfiles and pictures are not code.
 `node scripts/file-sizes.ts --list` prints every code file over the ceiling with its lines.
 
+In this fork, the ceiling, the warning line, the headroom and the split tasks below leave alone each code file upstream has, and only `--list` reads them (the captain's rule: "never split or restructure an upstream file to meet the file-size limit").
+A fork change that pushes an upstream file over a line passes, and still keeps its own lines in that file few, with the bulk in a file of the fork's own.
+Every other code file is the fork's own and keeps every limit, a new one from its first change.
+`.capabilities/upstream-code-files.txt` lists upstream's code files at the upstream commit the fork carries (`.capabilities/upstream-sync.md`), and each upstream merge rewrites it with `node scripts/refresh-upstream-files.ts <upstream commit>` (`scripts/upstream-files.ts`).
+
 ### The size check's warning line
 
 The ceiling holds a merge only once a file has passed it, so a file growing hundreds of lines a week is split under pressure in the change that tips it over.
@@ -458,7 +473,11 @@ The warning line, `SIZE_WARNING_LINE` at 1,800 lines, gives that split room befo
   Two changes that each grew a file under the ceiling had together passed it in the batch seven times in two weeks, each time holding every change beside them.
   `node scripts/file-sizes.ts --headroom --base <commit>` compares each code file the change touches with its length at the change's base: it refuses one now over the warning line and longer than it was, a new file included, and passes one the change shrinks or leaves the same length, so a split can take more than one change.
   A renamed file is measured at the base under its old name, so moving a large file is not growth.
-  The branch check's code checks run it against the change's base, or for a change started on another change's version against that version ("A pushed branch"), and a local `pnpm check:changed` runs it against the change's base, uncommitted edits included ("A push's proof"); `tests/release-workflows-pr-checks.test.ts` holds the step.
+  The branch check's code checks run it against the change's base,
+  or for a change started on another change's version against that version ("A pushed branch"),
+  and a local `pnpm check:changed` runs it against the change's base,
+  uncommitted edits included ("A push's proof");
+  `tests/release-workflows-pr-checks.test.ts` holds the step.
   The batch never reads it, since the ceiling already holds the combined version.
 - **The split tasks.**
   An Automation rule on GitHub's "A workflow run fails", filtered to workflow `size-warning` on branch `main`, starts one split task for each file at or past the warning line, skipping a file an open split task already names (INF-9365's fix 2, the captain's pick: "start one split task for each file it names at the line").

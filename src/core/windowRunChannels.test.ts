@@ -1,8 +1,10 @@
 import type { ShellEffect } from "@shared/cards";
+import { PAGE_SCREENS } from "@shared/screens";
 import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
+import { contractChange } from "./connection/contractChanges";
 import type { PageRuns } from "./fork_pageRuns";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 import { openHere, openWindowOn, resolveScreen, windowRunChannels } from "./windowRunChannels";
@@ -286,10 +288,16 @@ describe("running a command on a screen by its id", () => {
   const known = (id: string) => screens.get(id);
 
   function withPages(served: PageRuns | null) {
-    const asked: Asked[] = [];
+    const asked: (Asked & { options?: unknown })[] = [];
     const windows = {
-      ask: async (window: Asked["window"], channel: string, args: unknown[]) => {
-        asked.push({ window, channel, args });
+      ask: async (
+        window: Asked["window"],
+        channel: string,
+        args: unknown[],
+        _timeout?: unknown,
+        options?: unknown,
+      ) => {
+        asked.push({ window, channel, args, options });
         return { result: { ran: true, message: "ran" } };
       },
     } as unknown as ViewWindows;

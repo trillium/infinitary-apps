@@ -2,7 +2,13 @@ import type { Card } from "@shared/cards";
 import type { ThisMac } from "@shared/devices";
 import { PAGE_SCREENS, SCREENS, type ScreenShow, type ScreenShown } from "@shared/screens";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { followScreenShow, frontCardOf, frontRecordOf, startScreenReport } from "./screenReport";
+import {
+  followScreenShow,
+  frontCardOf,
+  frontRecordOf,
+  screenIdOfWindow,
+  startScreenReport,
+} from "./screenReport";
 import { useShellStore } from "./store";
 import { card, resetShell, settle } from "./storeTestKit";
 
@@ -103,7 +109,7 @@ describe("a window's report of its front card", () => {
   });
 
   /** This window over a first mate whose computer lists `changes`, its screen kept as `window-kept`. */
-  function windowOver(changes: string[], asPage = false) {
+  function windowOver(changes: string[], asPage = false, seeded = true) {
     if (asPage) {
       vi.stubGlobal("HTMLElement", class {});
       vi.stubGlobal("document", {
@@ -116,8 +122,9 @@ describe("a window's report of its front card", () => {
     }
     const reported: ScreenShown[] = [];
     let hear: (show: ScreenShow) => void = () => {};
-    const kept = new Map([["infinitary.screenId", "window-kept"]]);
-    if (asPage) kept.set("infinitary.pageScreenId", "page-kept");
+    const kept = new Map<string, string>();
+    if (seeded) kept.set("infinitary.screenId", "window-kept");
+    if (seeded && asPage) kept.set("infinitary.pageScreenId", "page-kept");
     vi.stubGlobal("sessionStorage", {
       getItem: (key: string) => kept.get(key) ?? null,
       setItem: (key: string, value: string) => kept.set(key, value),
@@ -200,6 +207,19 @@ describe("a window's report of its front card", () => {
       kind: "browser",
       record: { task: "task-1", tab: "info" },
     });
+  });
+
+  it("mints a page- id for a new page and keeps it for the reload", async () => {
+    const page = windowOver([SCREENS, PAGE_SCREENS], true, false);
+    await settle();
+    expect(page.reported[0]?.screen).toMatch(/^page-.+/);
+    expect(screenIdOfWindow()).toBe(page.reported[0]?.screen);
+  });
+
+  it("mints a window- id for a new window", async () => {
+    const shown = windowOver([SCREENS, PAGE_SCREENS], false, false);
+    await settle();
+    expect(shown.reported[0]?.screen).toMatch(/^window-.+/);
   });
 
   it("tells a first mate that lists screens but not page-screens nothing", async () => {

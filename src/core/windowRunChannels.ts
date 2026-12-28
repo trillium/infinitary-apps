@@ -58,7 +58,7 @@ export type KnownScreen = {
 /**
  * The screen a run or list names (docs/keyboard.md, "From outside the
  * window"): none or `here` is this computer's window, `browser` the web view
- * the window on this computer serves, `iphone` the one iPhone or iPad and
+ * this computer serves, answered where it is served, `iphone` the one iPhone or iPad and
  * `phone:<name>` a named phone, a `page-` or `window-` id the screen of that id,
  * anything else a computer by its name. A word
  * that names no connected one is a mistake of the caller's, not a closed

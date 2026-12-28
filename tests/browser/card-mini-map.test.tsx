@@ -28,8 +28,9 @@ import { openSize, openWindow } from "./window";
  * section in view or the one just pressed, that the arrows move through. A regular-width card keeps its whole width, Settings,
  * Appearance turns the map off and on, and the map going while its card
  * stays shown leaves the body its usual 20px right padding. The conversation,
- * which opens at 720px between the regular and wide sizes, gets the map too.
- * Data: a crewmate's note on trimming a quarterly export, long enough to
+ * which opens at 720px between the regular and wide sizes, gets the map too,
+ * and the rounds it does not draw (docs/renderer.md, "Long lists") stand on
+ * the map as a block where they sit, as the captain chose for them. Data: a crewmate's note on trimming a quarterly export, long enough to
  * scroll, with a table, a drawing and a folded section, and the captain's
  * messages about the same export.
  */
@@ -83,8 +84,8 @@ const ASKS = [
 ] as const;
 const START = Date.UTC(2026, 11, 7, 9);
 /** Newest first, as the core pages them: the captain's messages about the export and their replies. */
-const CONVERSATION: ConversationRound[] = Array.from({ length: 12 }, (_, i) => {
-  const n = 12 - i;
+const CONVERSATION: ConversationRound[] = Array.from({ length: 40 }, (_, i) => {
+  const n = 40 - i;
   return {
     id: `r${n}`,
     at: START + n * 60_000,
@@ -150,13 +151,33 @@ function inkedPixels(): number {
   for (let at = 3; at < data.length; at += 4) if ((data[at] ?? 0) > 0) inked++;
   return inked;
 }
+/** The share of the drawing's pixel rows from `from` to `to` (in the map's px) that hold any ink. */
+function inkedRowShare(from: number, to: number): number {
+  const canvas = map()?.querySelector("canvas");
+  const paint = canvas?.getContext("2d");
+  if (!canvas || !paint) return 0;
+  const ratio = canvas.width / MAP_WIDTH;
+  const first = Math.ceil(from * ratio);
+  const last = Math.min(canvas.height, Math.floor(to * ratio));
+  if (last <= first) return 0;
+  const data = paint.getImageData(0, first, canvas.width, last - first).data;
+  const row = canvas.width * 4;
+  let inked = 0;
+  for (let y = 0; y < last - first; y++)
+    for (let at = y * row + 3; at < (y + 1) * row; at += 4)
+      if ((data[at] ?? 0) > 0) {
+        inked++;
+        break;
+      }
+  return inked / (last - first);
+}
 async function scrollBodyTo(top: number): Promise<void> {
   body().scrollTop = top;
   await nextFrame();
   await nextFrame();
 }
 
-test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the conversation", async () => {
+test("a wide card's mini-map is pinned at the body's right, follows and moves its scroll, names its sections, takes keys, leaves a regular card whole, goes with its switch, leaves the body its padding and maps the conversation with the rounds it does not draw", async () => {
   const home = subscribed(
     await seededHome({
       notes: [
@@ -344,5 +365,21 @@ test("a wide card's mini-map is pinned at the body's right, follows and moves it
   await expect.poll(() => map() !== null).toBe(true);
   expect(getComputedStyle(body()).paddingRight).toBe(`${20 + MAP_ROOM}px`);
   await expect.poll(inkedPixels).toBeGreaterThan(500);
+
+  // Section: the older rounds, which the conversation opening at its newest does not draw, stand as
+  // one space above the drawn ones, and the map inks every row of the drawing where that space sits.
+  const undrawn = () =>
+    document.querySelector<HTMLElement>(
+      `${SHOWN_ENTRY} [data-conversation-rounds] > li:first-child:not([data-conversation-round])`,
+    );
+  await expect
+    .poll(() => (undrawn() ? box(undrawn() as HTMLElement).height : 0))
+    .toBeGreaterThan(1000);
+  const undrawnOnMap = () => {
+    const space = box(undrawn() as HTMLElement);
+    const top = space.top - box(body()).top - body().clientTop + body().scrollTop;
+    return inkedRowShare((top + 4) * scale(), (top + space.height - 4) * scale());
+  };
+  await expect.poll(undrawnOnMap).toBe(1);
   expect([...new Set(bridge.unanswered)]).toEqual([]);
 });

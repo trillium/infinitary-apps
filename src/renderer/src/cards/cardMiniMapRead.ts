@@ -32,8 +32,13 @@ const TEXT = FRAME_MAP_KINDS.indexOf("text");
 /** A body holds its own rows and several frames, each up to a frame's cap. */
 const BODY_SHAPES_MAX = FRAME_MAP_SHAPES_MAX * 3;
 const SKIP = "script,style,noscript,template,iframe,[data-inf-hats-mirror]";
-const REPLACED = "img,canvas,video,object,embed";
-const HOLDS = `${REPLACED},input,select,textarea,meter,progress`;
+/**
+ * Drawn as one block: a replaced element, whose inside the map cannot read,
+ * and the space a long list stands in place of the rows it does not draw
+ * (docs/renderer.md, "Long lists"), so the map shows where those rows sit.
+ */
+const BLOCKS = "img,canvas,video,object,embed,[data-card-mini-map-undrawn]";
+const HOLDS = `${BLOCKS},input,select,textarea,meter,progress`;
 const SHAPED = "rect,circle,ellipse,path,polygon,polyline,line";
 const LEVELS: Record<string, number> = { h1: 1, h2: 2, h3: 3, h4: 4, summary: 5 };
 const SVG = "http://www.w3.org/2000/svg";
@@ -117,7 +122,8 @@ function seen(element: Element): boolean {
 
 /**
  * The window's own rows in the body, every frame left out: the same shapes
- * and names the bridge reads from a page (FRAME_MAP_SCRIPT), by the same rules.
+ * and names the bridge reads from a page (FRAME_MAP_SCRIPT), by the same
+ * rules, and a long list's space for rows it does not draw as a block.
  */
 function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
   const place = (rect: DOMRect, kind: number, hex: string | null) =>
@@ -151,7 +157,7 @@ function readHostShapes(body: HTMLElement, box: Box, into: Collect): void {
           place(node.getBoundingClientRect(), EDGE, colorOf(style.stroke));
         continue;
       }
-      if (node.matches(REPLACED)) {
+      if (node.matches(BLOCKS)) {
         place(node.getBoundingClientRect(), MEDIA, colorOf(style.color));
         continue;
       }

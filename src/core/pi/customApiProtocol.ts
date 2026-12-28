@@ -10,9 +10,11 @@ import {
 } from "@earendil-works/pi-ai";
 import { type CustomRequestFields, customDefaultCacheRetention } from "@shared/customApi";
 import { type CustomCapabilities, customCacheRetentions } from "./customApiModels";
+import { readCustomApiWithOllama } from "./customApiOllama";
 import { readCustomApiWithPi } from "./customApiPi";
 import { CustomApiError } from "./customApiPolicy";
 import type { CustomApiTransport } from "./customApiTransport";
+import type { OllamaProfile } from "./ollamaProfile";
 
 export type CustomApiProtocol = "openai-completions" | "openai-responses" | "anthropic-messages";
 export type CustomResponsesPolicy =
@@ -39,6 +41,12 @@ export type CustomGeneration = {
   sessionId?: string;
   provider?: string;
   cost?: Model<CustomApiProtocol>["cost"];
+  /**
+   * The server answers as Ollama and this is the model's prepared alias: the
+   * request goes to Ollama's native chat, which refuses an oversized prompt
+   * instead of cutting it (`customApiOllama.ts`).
+   */
+  ollama?: OllamaProfile;
 };
 
 export function assertCustomModelLimits(limits: CustomModelLimits): void {
@@ -63,6 +71,14 @@ export async function generateCustomApi(
   try {
     assertCustomGeneration(input);
     if (signal?.aborted) throw new CustomApiError("cancelled");
+    if (input.ollama)
+      return await readCustomApiWithOllama(
+        transport,
+        { ...input, ollama: input.ollama },
+        signal,
+        onEvent,
+        onSent,
+      );
     return await readCustomApiWithPi(transport, input, signal, onEvent, onSent);
   } catch (error) {
     throw error instanceof CustomApiError ? error : new CustomApiError("malformed");
@@ -135,6 +151,16 @@ function assertPairedHistory(messages: readonly Message[]): void {
     }
   }
   if (pending.size > 0) throw new CustomApiError("incompatible");
+}
+
+/** The encoded size of the pictures a generation sends, which the request's size cap adds to its own. */
+export function customPictureBytes(
+  input: Pick<CustomGeneration, "context" | "readsPictures">,
+): number {
+  return customPictures(input).reduce(
+    (bytes, image) => bytes + image.data.length + image.mimeType.length + 128,
+    0,
+  );
 }
 
 export function customPictures(

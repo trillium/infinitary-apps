@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import { type Model, normalizeContext } from "@earendil-works/pi-ai";
+import { isContextOverflow, type Model, normalizeContext } from "@earendil-works/pi-ai";
 import { afterEach, describe, expect, it } from "vitest";
 import { ollamaStream } from "./ollamaStream";
 

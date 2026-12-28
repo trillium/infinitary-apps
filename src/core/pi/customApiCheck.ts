@@ -20,6 +20,7 @@ import {
   customStatedCapabilities,
   STATED_PROFILE,
 } from "./customApiModels";
+import { prepareCustomOllama } from "./customApiOllama";
 import { CustomApiError, normalizeCustomApiBase } from "./customApiPolicy";
 import {
   assertCustomModelLimits,
@@ -34,11 +35,14 @@ import {
   type CustomApiTransportOptions,
   createCustomApiTransport,
 } from "./customApiTransport";
+import type { OllamaProfile } from "./ollamaProfile";
 import { piReasoningCapabilities } from "./reasoning";
 
 const CHECK_TOKEN = "FIRSTMATE_CUSTOM_API_OK";
 /** Each reasoning level's two requests, with their retry, and the picture request each get this long. */
 export const CUSTOM_CHECK_STEP_MS = 60_000;
+/** Preparing an Ollama model: creating its alias and loading it into graphics memory. */
+const OLLAMA_PREPARE_MS = 4 * 60_000;
 const DISCOVERY_PROBE_MS = 8_000;
 const DISCOVERY_TOTAL_MS = 32_000;
 const CHAT_WAYS = ["effort", "chat-template", "top-level", "deepseek"] as const;
@@ -128,6 +132,11 @@ export type CustomConnectionCandidate = CustomApiTransportOptions & {
   cacheRetention?: "none" | "short" | "long";
   /** A connection file says the model reads no pictures: the check sends none. */
   textOnly?: boolean;
+  /**
+   * The server answers as Ollama and the model runs on its native path:
+   * its prepared alias, or `true` to prepare it first. A fact the proof binds.
+   */
+  ollama?: OllamaProfile | true;
 };
 export type CustomModelProof = {
   profile: ReturnType<typeof customApiProfile>;
@@ -140,6 +149,8 @@ export type CustomModelProof = {
    * model reasons at its server's own default. Absent on older saved checks.
    */
   reasonsOnItsOwn?: boolean;
+  /** The model was checked on Ollama's native path, which its turns then use. */
+  ollama?: true;
   /**
    * No check was sent from this computer: the first mate's computer's check
    * of the same line stands in, bound to this computer's own fingerprint
@@ -185,6 +196,8 @@ export function customModelFingerprint(candidate: CustomConnectionCandidate): st
         ...(candidate.textOnly ? { textOnly: true } : {}),
         // A model without them keeps its earlier fingerprint too.
         ...(candidate.requestFields ? { requestFields: candidate.requestFields } : {}),
+        // An Ollama line is held to the native path it was checked on.
+        ...(candidate.ollama ? { ollama: true } : {}),
         ...(candidate.headers?.length
           ? {
               headers: candidate.headers.map((header) => ({
@@ -285,7 +298,9 @@ export async function checkCustomApiModel(
       [controller.signal, within ?? signal].filter((part): part is AbortSignal => !!part),
     );
   };
+  let ollama: OllamaProfile | undefined;
   const generation = (capabilities: CustomCapabilities | undefined) => ({
+    ...(ollama ? { ollama } : {}),
     protocol: captured.protocol,
     model: captured.model,
     limits: captured.limits,
@@ -296,11 +311,23 @@ export async function checkCustomApiModel(
     sessionId: customModelFingerprint({ ...captured, capabilities }),
     maxOutput: Math.min(CHECK_OUTPUT_TOKENS, captured.limits.output),
   });
-  const finding = Boolean(captured.findReasoning && !captured.capabilities);
+  const finding = Boolean(captured.findReasoning && !captured.capabilities && !captured.ollama);
   const offered = (capabilities: CustomCapabilities | undefined) =>
     piReasoningCapabilities(customPiModel(generation(capabilities)))?.levels ?? [];
   let whole: AbortSignal | undefined;
   try {
+    if (captured.ollama)
+      try {
+        ollama =
+          captured.ollama === true
+            ? await prepareCustomOllama(transport, captured.model, deadline(OLLAMA_PREPARE_MS))
+            : captured.ollama;
+      } catch (error) {
+        // Only the caller's own cancel is one; the preparation bound running out is a slow server.
+        if (!signal?.aborted && error instanceof CustomApiError && error.category === "cancelled")
+          throw new CustomApiError("timeout");
+        throw error;
+      }
     const wholeMs = customCheckBoundMs(
       finding
         ? Math.max(3, captured.listedLevels?.length ?? 0)
@@ -502,6 +529,7 @@ export async function checkCustomApiModel(
         checkedAt: Date.now(),
         readsPictures,
         reasonsOnItsOwn,
+        ...(captured.ollama ? { ollama: true as const } : {}),
       };
     };
     if (!finding)

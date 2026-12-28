@@ -820,6 +820,7 @@ export function CustomApiForm({
             ...context,
             stage: result.failure.stage,
             ...(result.failure.suggestion ? { suggestion: result.failure.suggestion } : {}),
+            ...(result.failure.ollama ? { ollama: result.failure.ollama } : {}),
           });
           if (placed.noList && result.view) noListHint = placed;
           else {
@@ -854,6 +855,10 @@ export function CustomApiForm({
               ? {
                   ...row,
                   state,
+                  // The prepared model's sizes replace what was typed or left blank.
+                  ...(checked && view.ollama && checked.context && checked.output
+                    ? { context: checked.context, output: checked.output }
+                    : {}),
                   reasonsOnItsOwn: checked?.reasonsOnItsOwn,
                   checkedOnHome: checked?.checkedOnHome,
                   ...(checked
@@ -872,7 +877,8 @@ export function CustomApiForm({
         let tested = false;
         const toCheck: typeof testable = [];
         for (const row of testable) {
-          if (!row.context || !row.output) {
+          // An Ollama server's model takes its sizes from the prepared model during its check.
+          if (!view.ollama && (!row.context || !row.output)) {
             rows[row.uiId] = { text: sizesUnknown(), at: "sizes" };
             mark(row.uiId, "bad");
             continue;

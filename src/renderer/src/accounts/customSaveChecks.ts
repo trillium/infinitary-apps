@@ -65,6 +65,7 @@ export async function checkForSave<Row extends { id: string }>(
             ? { settingsRefused: true, profile: after.reasoningProfile }
             : {}),
           ...(after?.timedOutAt ? { timedOutAt: after.timedOutAt } : {}),
+          ...(after?.ollama ? { ollama: after.ollama } : {}),
         });
         const retry = customCheckRetry({ category, retryAfterMs: after?.retryAfterMs });
         if (retry?.reason === "rate-limit") refused = true;

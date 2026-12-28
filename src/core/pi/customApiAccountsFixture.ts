@@ -94,6 +94,12 @@ export async function fixture() {
     let raw = "";
     for await (const chunk of req) raw += chunk;
     const body = raw ? JSON.parse(raw) : {};
+    // Each Fetch and Save asks the address whether it is Ollama; this stand-in is not, and the question is not a model request.
+    if (req.url === "/api/version") {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
     requests.push({
       path: req.url,
       authorization: req.headers.authorization,

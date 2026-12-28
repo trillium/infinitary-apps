@@ -7,6 +7,7 @@ import {
   type CustomCertificateRefusal,
   type CustomCheckTimeout,
   type CustomNetworkMode,
+  type CustomOllamaIssue,
   customNetworkLabel,
 } from "@shared/customApi";
 import { HERE } from "@shared/deviceNames";
@@ -72,6 +73,8 @@ export type FailureContext = {
   profiles?: readonly CustomCapabilityProfile[];
   /** `timeout`: the reasoning level whose own time ran out, and which of the checked levels it was. */
   timedOutAt?: CustomCheckTimeout;
+  /** The server answers as Ollama and refused for this reason of its own. */
+  ollama?: CustomOllamaIssue;
 };
 
 const CERTIFICATE_REFUSAL: Record<CustomCertificateRefusal, () => string> = {
@@ -156,6 +159,16 @@ export function placeCustomApiFailure(
   const model = context.model ?? m.accountsCustomApiThisModel();
   const check = context.stage === "check";
   const operation = context.stage === "list" ? "models" : "chat/completions";
+  // An old Ollama is the server's, so it stops the Save; the rest are the model's.
+  if (context.ollama === "old") return { at: "address", text: m.accountsCustomApiOllamaOld() };
+  if (context.ollama === "info")
+    return { at: "row", text: m.accountsCustomApiOllamaInfo({ model }) };
+  if (context.ollama === "window")
+    return { at: "row", text: m.accountsCustomApiOllamaWindow({ model }) };
+  if (context.ollama === "memory")
+    return { at: "row", text: m.accountsCustomApiOllamaMemory({ model }) };
+  if (context.ollama === "conflict")
+    return { at: "row", text: m.accountsCustomApiOllamaConflict({ model }) };
   switch (category) {
     case "address":
       return context.suggestion

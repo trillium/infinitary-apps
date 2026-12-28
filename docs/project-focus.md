@@ -19,6 +19,7 @@ How the pill looks and moves is the design skill's `components/core/ProjectFocus
 | The first mate's line | `project_filter`, written by `projectFilterLine` in `src/core/orchestrator/firstmateContext.ts` |
 | The panels it takes off the rails | `src/shared/panelProjects.ts` (`panelShowsIn`, `offForFocus`), read by `PanelMount` in `src/renderer/src/plugins/Rail.tsx`, Settings → Panels (`PanelsTab.tsx`, `ProjectsPicker.tsx`), command search (`panelCommands.ts`) and the window's panel answer (`panelMounts.ts`) |
 | The keys | `project-focus.open` and `project-focus.clear` (`docs/keyboard.md`) |
+| Command search's rows | `src/renderer/src/app/projectSearchRows.ts` (`projectSearchRows`, `holdsInOrder`), drawn by `CommandSearch.tsx` (`docs/keyboard.md`, "Command search") |
 | The phone's own focus | `PhoneProjectFocus` in InfinitaryKit, drawn by `PhoneProjectFilter.swift` (below, "On the phone") |
 | The phone's cards held back | `PhoneProjectFocus.holdsBack`, `shown` and `LetThrough`, read by `ReadOnlySession.stack` and `pointAt` and by Home's row in `PhoneCards.swift` |
 | The phone's conversation | `ReadOnlySession.conversationFocus`, read by the strip (`readStrip`) and the Conversation sheet (`PhoneConversationModel`); `PhoneConversation.waiting` holds back what Home holds back |
@@ -157,7 +158,13 @@ A row too wide for the bar's room gives way in this order, so every control it d
 A pointer or the keyboard resting on a pill lights that project's crew on the stage before anything is picked.
 The pointer lights a pill only once it moves onto it: the row opens under the pointer that pressed the folded pill, and a pill that lands under a still pointer lights nothing, so a click alone never dims the crew (INF-1292).
 The row is a radio group: the arrows, Home and End move along it, and Enter or Space picks.
-Opened by a key or the command, focus lands on the checked pill; folded, focus goes back to the pill.
+Opened by a key or the command, focus lands on the checked pill, or on the +N pill when the focused project is behind it, whose menu opens with focus on the checked project; folded, focus goes back to the pill.
+
+## From command search
+
+Command search (⌘K) lists Focus on <name> for each project that has a pill, while the pill shows, found by "filter by project" and the project's name or key, or by the name's letters in order, such as "filter by project qlab" for quota-lab (the captain's "a VSCode fuzzy search eg command K 'filter by project <name>'"; `docs/keyboard.md`, "Command search").
+Enter focuses the window on that project as a pick in the row does, without opening the row; the focused project's row says it is focused now.
+"filter by project" finds Focus on a project and Show all projects too, so the way back to every project takes the same words.
 
 ## Where it is kept
 

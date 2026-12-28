@@ -166,8 +166,8 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `allowance.budget`, Set a spending budget | window, run by the shell page | none: chosen by name (budget, spend, cost, dollars, money, limit, pay, OpenRouter and Bedrock find it too) |
 | `models.check`, Check for new models | window, run by the shell page | none: chosen by name (models, refresh, new, list, subscription and account find it too) |
 | `devices.try-again`, Try again to reach your computers | window, run by the shell page | none: chosen by name (devices, ssh, reconnect and connect find it too), only where Devices shows |
-| `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter, project and pill find it too) |
-| `project-focus.clear`, Show all projects | window, run by the shell page | none: chosen by name (filter, focus, project and clear find it too) |
+| `project-focus.open`, Focus on a project | window, run by the shell page | ⇧⌘P (filter by project and pill find it too) |
+| `project-focus.clear`, Show all projects | window, run by the shell page | none: chosen by name (filter by project, focus and clear find it too) |
 | `first-mates.open`, Switch first mate | window, run by the shell page | ⌘I (first mate, computer, switch and other find it too) |
 | `size.larger` | window | ⌘+ and ⌘= (and ⌃+, ⌃=) |
 | `size.smaller` | window | ⌘- (and ⌃-) |
@@ -186,7 +186,10 @@ What each message command does is `docs/composer.md` ("Keys", "Shell keys").
 
 These keys are not commands and keep their own owners:
 
-- Enter on a control holding a hidden personal detail, and Escape while a shown one is still drawn, which the window and each page take before any other owner while details are hidden (`docs/private-details.md`, "Showing a detail");
+- Enter on a control holding a hidden personal detail,
+  and Escape while a shown one is still drawn,
+  which the window and each page take before any other owner while details are hidden (`docs/private-details.md`,
+  "Showing a detail");
 - Enter, which `enterAction` decides and which has no setting (`docs/composer.md`);
 - ⌘Z and ⇧⌘Z in a message field, which `historyKey` reads and the field answers from its own undo history, with no setting (`docs/composer.md`, "Undo");
 - Tab and Shift+Tab, which move focus the platform's way;
@@ -931,6 +934,11 @@ its crewmate's or its author's turn ends - and Enter leaves it waiting.
 A put-aside card in a read-only view still matches but says why it cannot come back.
 If a selected result disappears while either search is open, Enter does not open another result in its place.
 Select a new result or change the query to continue.
+
+While the top bar's project pill shows, **Projects** follows the window's commands and the first mates, before the cards: Focus on <name> for each project the pill offers, in its order, with the project's key under it (`projectSearchRows`, `src/renderer/src/app/projectSearchRows.ts`).
+A row is found by its words, filter by project, focus, its name and its key, the way a command is, or by its name's letters in order with anything between them, so "filter by project qlab" finds quota-lab (`holdsInOrder`, the captain's "a VSCode fuzzy search eg command K 'filter by project <name>'").
+The letters-in-order match reads only a project's name, since a few letters in order would find most of the window's long command labels too, and the rows whose words hold every typed word come before the ones only that match found, so Enter takes the closer match.
+Enter or a click focuses the window on that project as a pick in the pill's row does (`projectFocus.pick`); the focused project's row says "It is focused now" and runs nothing.
 
 **Go to a card** opens the same dialog as **Search open cards**, with all open cards and no commands before you type; it has no default key and refuses if no cards are open.
 

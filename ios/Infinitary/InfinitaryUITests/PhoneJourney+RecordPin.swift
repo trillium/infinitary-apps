@@ -154,8 +154,8 @@ extension PhoneJourney {
         XCTAssertTrue(app.staticTexts["task-record-key"].waitForAbsence(timeout: 10), app.debugDescription)
     }
 
-    /// By keys, the page opens on Theme: the down arrow passes Language, Swipe to decide, More room for cards and Read cards
-    /// aloud on its way.
+    /// By keys, the page opens on Theme: the down arrow passes Language, Swipe to decide, More room for cards, Read cards
+    /// aloud and, while that is on, Highlight each sentence on its way.
     private func turnRecordPin(on: Bool, byKeys: Bool = false) {
         tapOnPhone(app.buttons["phone-settings"])
         showThisPhoneSide()
@@ -167,7 +167,8 @@ extension PhoneJourney {
         XCTAssertEqual(toggle.value as? String, on ? "0" : "1", "The switch reads the choice kept on this device")
         if byKeys {
             waitForSteadyTarget(phoneThemeTiles)
-            for _ in 0..<5 { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
+            let arrows = app.switches["phone-read-highlight"].exists ? 6 : 5
+            for _ in 0..<arrows { app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: []) }
             app.typeKey(" ", modifierFlags: [])
             XCTAssertTrue(toggle.isHittable, "The arrows bring the switch into view")
         } else { tapOnPhone(toggle) }

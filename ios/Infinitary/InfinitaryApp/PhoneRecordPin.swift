@@ -147,15 +147,14 @@ struct PhoneRecordPinRow: View {
 }
 
 extension View {
-    /// The down arrow from `last`, the row above that ends Appearance's own walk, goes on to Read cards aloud, then Highlight each sentence while that shows, then to
-    /// the record pin's switch, and the up arrow comes back the same way. The page hears an arrow before its focused row
-    /// does, so it leaves every arrow alone but the ones these three rows give it.
+    /// The down arrow from `last`, the row above that ends Appearance's own walk, goes on to Read cards aloud, then to
+    /// Highlight each sentence while that shows, then to the record pin's switch, and the up arrow comes back the same way.
+    /// The page hears an arrow before its focused row does, so it leaves every arrow alone but the ones these rows give it.
     func arrowsReachRecordPin(from last: FocusState<Bool>.Binding, read: FocusState<Bool>.Binding,
-                              highlight: FocusState<Bool>.Binding? = nil, pin: FocusState<Bool>.Binding) -> some View {
+                              highlight: FocusState<Bool>.Binding?, pin: FocusState<Bool>.Binding) -> some View {
         ScrollViewReader { scroller in
             onKeyPress(keys: [.upArrow, .downArrow], phases: .down) { press in
                 let down = press.key == .downArrow
-                // Highlight each sentence sits between Read cards aloud and the pin while that is on.
                 switch (down, last.wrappedValue, read.wrappedValue, highlight?.wrappedValue ?? false, pin.wrappedValue) {
                 case (true, true, _, _, _): read.wrappedValue = true
                 case (true, _, true, _, _): if let highlight { highlight.wrappedValue = true } else { pin.wrappedValue = true }
@@ -167,7 +166,7 @@ extension View {
                 }
                 return .handled
             }
-            // Both rows stand past the foot of the sheet, and focus alone scrolls nothing.
+            // These rows stand past the foot of the sheet, and focus alone scrolls nothing.
             .onChange(of: read.wrappedValue || (highlight?.wrappedValue ?? false) || pin.wrappedValue) { _, reached in
                 if reached { withAnimation(.easeOut(duration: PhoneTheme.fadeSeconds)) { scroller.scrollTo(PhoneRecordPin.shownKey, anchor: .center) } }
             }

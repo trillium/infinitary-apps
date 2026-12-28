@@ -1044,8 +1044,8 @@ export type HostMessage =
       seq: number;
       view: { left: number; top: number; right: number; bottom: number };
       leading: number | null;
-      /** What an empty box with no hint shows: its name (the default), a one-letter tag, or nothing. */
-      empty?: "name" | "tag" | "bare";
+      /** What an empty box with no hint shows: its name (the default), a one-letter tag, or nothing; `off` reads no empty box. */
+      empty?: "name" | "tag" | "bare" | "off";
     }
   /**
    * Set Line height for hats' spacing on the page's lines, or give the page

@@ -4,7 +4,7 @@
       "id": "cursorless-empty-box-hats",
       "kind": "improvement",
       "title": "Each empty text box wears a hat",
-      "body": "Every visible empty text box now has a hat over the first word of its hint, so saying take and the hat puts the cursor in the box, in the window and in cards and panels. A box with no hint shows its label dimly under the hat. Settings, Keyboard can show a one-letter tag instead, or limit writing to message boxes; by default hats write into every text box except secret ones, which take only.",
+      "body": "Every visible empty text box now has a hat over the first word of its hint, so saying take and the hat puts the cursor in the box, in the window and in cards and panels. A box with no hint shows its label dimly under the hat. Settings, Keyboard can show a one-letter tag instead, limit writing to message boxes, or turn hats on empty boxes off; by default hats write into every text box except secret ones, which take only.",
       "area": "settings",
       "provenance": {
         "origin": "change"

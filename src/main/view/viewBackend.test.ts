@@ -333,6 +333,43 @@ it("sends the hats row's requests to a first mate there that lists hats-settings
   expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
 });
 
+// FORK-860, approved part empty-box-hats (hats-empty-box-answers.md): a first mate from before the empty-box
+// hats reads a saved row strictly, so a row naming their switch or answers goes only to one that lists the change.
+it("sends a hats row naming the empty-box switch or answers only to a first mate there that lists hats-empty-box-answers", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
+  const row = { ...DEFAULT_HATS };
+  const invoke = vi.fn(async () => row);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const answer of [
+    { emptyBoxes: false },
+    { noHintBox: "tag" },
+    { hatWrites: "message-boxes" },
+  ])
+    await expect(view.dispatch("inf:settings:hats:set", [{ ...row, ...answer }])).rejects.toThrow(
+      m.viewHatsUpdateThere({ mac: "MacBook Pro" }),
+    );
+  await expect(view.dispatch("inf:settings:hats:set", [row])).resolves.toEqual(row);
+
+  changes = ["hats-settings", "hats-stability", "hats-empty-box-answers"];
+  const answered = { ...row, emptyBoxes: false, noHintBox: "tag", hatWrites: "message-boxes" };
+  await expect(view.dispatch("inf:settings:hats:set", [answered])).resolves.toEqual(row);
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:hats:set", [row]],
+    ["inf:settings:hats:set", [answered]],
+  ]);
+});
+
 // FORK-1661, the plan's one press opens every screen together (docs/daily-lock.md): a window on another computer
 // hears the first mate's computer's push of the lock.
 it("passes the first mate's daily lock push on to a window here", () => {

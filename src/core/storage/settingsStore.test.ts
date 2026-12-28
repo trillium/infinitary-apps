@@ -360,6 +360,42 @@ describe("SettingsStore preferences", () => {
     expect(new SettingsStore(db).getTypeAtCursor()).toBe(true);
   });
 
+  // FORK-860, approved part empty-box-hats (docs/saved-data-compatibility.md, "Empty-box hats"): the
+  // empty-box switch and answers never go in the hats row an older build reads strictly, and a row
+  // saved without them, as an older view saves one, keeps the saved ones.
+  it("keeps the empty-box switch and answers in their own row, and keeps them through a save without them", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      (
+        db.prepare("SELECT value FROM settings WHERE key = ?").get(key) as
+          | { value: string }
+          | undefined
+      )?.value;
+    expect(settings.getHats()).toEqual(DEFAULT_HATS);
+    settings.setHats({
+      ...DEFAULT_HATS,
+      emptyBoxes: false,
+      noHintBox: "tag",
+      hatWrites: "message-boxes",
+    });
+    expect(JSON.parse(readRow("hats") ?? "null")).toEqual(DEFAULT_HATS);
+    expect(JSON.parse(readRow("hats-empty-boxes") ?? "null")).toEqual({
+      emptyBoxes: false,
+      noHintBox: "tag",
+      hatWrites: "message-boxes",
+    });
+    settings.setHats({ ...DEFAULT_HATS, sizeAdjustment: 20 });
+    settings.setHats({ ...DEFAULT_HATS, sizeAdjustment: 20, noHintBox: "bare" });
+    expect(new SettingsStore(db).getHats()).toEqual({
+      ...DEFAULT_HATS,
+      sizeAdjustment: 20,
+      emptyBoxes: false,
+      noHintBox: "bare",
+      hatWrites: "message-boxes",
+    });
+  });
+
   // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", under
   // the fork's rule that a feature asked for ships on in every instance: cards offer Read aloud unless
   // turned off, and the off is kept in its own row an older build never meets.

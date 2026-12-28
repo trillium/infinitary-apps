@@ -93,6 +93,7 @@ export const DEFAULT_HAT_STABILITY: HatStabilityChoice = "greedy";
  */
 export const NO_HINT_BOX_ANSWERS = ["name", "tag", "bare"] as const;
 export type NoHintBox = (typeof NO_HINT_BOX_ANSWERS)[number];
+export const DEFAULT_NO_HINT_BOX: NoHintBox = "name";
 
 /**
  * Where a spoken "bring" or "chuck" and a hat mode write may reach: only the
@@ -100,12 +101,13 @@ export type NoHintBox = (typeof NO_HINT_BOX_ANSWERS)[number];
  */
 export const HAT_WRITES_ANSWERS = ["message-boxes", "every-box"] as const;
 export type HatWrites = (typeof HAT_WRITES_ANSWERS)[number];
+export const DEFAULT_HAT_WRITES: HatWrites = "every-box";
 
 /**
  * Settings → Keyboard's Cursorless group. The switch is Infinitary's own and
  * starts on; a person who turns it off runs no hat work at all, and the
  * rows under it are VS Code's settings under their own names, besides
- * `noHintBox` and `hatWrites`, which are Infinitary's own:
+ * `emptyBoxes`, `noHintBox` and `hatWrites`, which are Infinitary's own:
  * `cursorless.showOnStart`, `cursorless.hatEnablement.colors`,
  * `cursorless.hatEnablement.shapes`, `cursorless.hatSizeAdjustment`,
  * `cursorless.hatVerticalOffset` and `cursorless.experimental.hatStability`.
@@ -121,10 +123,15 @@ export const hatsSettingsSchema = z.strictObject({
   verticalOffset: z.number().int().min(-100).max(100),
   /** Absent is `DEFAULT_HAT_STABILITY`; saved apart from the rest of the row (`settingsStore.ts`). */
   stability: z.enum(HAT_STABILITY_CHOICES).optional(),
-  /** What a box with no hint shows; a row an older build saved has none, which reads as `name`. */
-  noHintBox: z.enum(NO_HINT_BOX_ANSWERS).default("name"),
-  /** Where a spoken bring, chuck or change may write; a row an older build saved reads as `every-box`. */
-  hatWrites: z.enum(HAT_WRITES_ANSWERS).default("every-box"),
+  /**
+   * Whether an empty text box wears a hat; absent is on. It, `noHintBox` and
+   * `hatWrites` are saved apart from the rest of the row, as `stability` is.
+   */
+  emptyBoxes: z.boolean().optional(),
+  /** What a box with no hint shows; absent is `DEFAULT_NO_HINT_BOX`. */
+  noHintBox: z.enum(NO_HINT_BOX_ANSWERS).optional(),
+  /** Where a spoken bring, chuck or change may write; absent is `DEFAULT_HAT_WRITES`. */
+  hatWrites: z.enum(HAT_WRITES_ANSWERS).optional(),
 });
 export type HatsSettings = z.infer<typeof hatsSettingsSchema>;
 
@@ -162,8 +169,6 @@ export const DEFAULT_HATS: HatsSettings = {
   },
   sizeAdjustment: 0,
   verticalOffset: 0,
-  noHintBox: "name",
-  hatWrites: "every-box",
 };
 
 /** Cursorless's default colour: the grey hat, always on, with no penalty. */
@@ -190,6 +195,13 @@ export function hatStyleMap(settings: HatsSettings): Record<string, { penalty: n
 
 /** What a box's hat is named by: its hint, or its name or tag under the answer to `noHintBox`. */
 export type EmptyBoxKind = "hint" | "name" | "tag";
+
+/** How a scan reads an empty text box: named by the answer to `noHintBox`, or `off`, which reads none. */
+export type EmptyBoxMode = NoHintBox | "off";
+
+export function emptyBoxMode(settings: HatsSettings): EmptyBoxMode {
+  return settings.emptyBoxes === false ? "off" : (settings.noHintBox ?? DEFAULT_NO_HINT_BOX);
+}
 
 /** The characters of a secret text box's autocomplete that make it secret (`frameHatsScript.ts` keeps the same words). */
 export const SECRET_AUTOCOMPLETE = /(password|one-time-code|cc-number|cc-csc)/;

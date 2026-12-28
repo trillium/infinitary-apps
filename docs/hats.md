@@ -30,6 +30,7 @@ Hat stability is kept in a row of its own, `settings.hats-stability`, and joined
 | Hat shapes | `cursorless.hatEnablement.shapes` | none beyond the plain shape |
 | Hat size | `cursorless.hatSizeAdjustment` | 0 percent |
 | Hat height | `cursorless.hatVerticalOffset` | 0 percent |
+| Hats on empty boxes (`emptyBoxes`) | none: Infinitary's own | on |
 | A box with no hint (`noHintBox`) | none: Infinitary's own | name |
 | Where a hat may write (`hatWrites`) | none: Infinitary's own | every box |
 | Line height for hats | none: Infinitary's own, this Mac's look | on |
@@ -110,6 +111,7 @@ The lost-focus fallback (`guardLostFocus`) ignores those changes too, through `i
 ## Empty boxes
 
 Each visible empty text box (an input or a textarea) wears one hat that names the box itself, so `take <hat>` puts the cursor in it (`emptyBoxes.ts`, `hatTargets.ts`).
+Settings → Keyboard's "Hats on empty boxes" (`emptyBoxes`, on by default, and the first mate's `hats-empty-boxes` line) turns these hats off in the window and in cards; a scan then reads no empty box at all (`emptyBoxMode` in `src/shared/hats.ts`, `off` to a page's bridge).
 The hat sits over a letter of the first word of the box's hint (its placeholder), placed by the same allocator among the other hats: the scan hands the allocator the hint as the box's text, and afterwards the hat's token is the box's empty spot, offset 0 of its `BoxEditor` (`nameEmptyBoxes` in `hatAllocator.ts`).
 Hint words are never text, so copy gives nothing, and a hint hat is dropped once the box holds text, whose own words wear hats; `take file` and `post file` already name the whole box.
 `noHintBox` says what a box with no hint shows:
@@ -125,7 +127,8 @@ A secret or read-only box gets a hat for take only, and its value is never read;
 - `every-box` (the default) widens the message box's own edit (`editAnyBox`) to every text box but secret ones, which stay take only;
 - `message-boxes` writes only in a message, note or card box, and refuses any other in words that name the two steps, "take its hat, then bring air".
 
-A row an older build saved without the answer reads as `every-box`.
+With no saved answer it reads as `every-box`.
+The switch and both answers are kept in a row of their own beside the hats row, so an older build reads the hats row as before, and a view without the change `hats-empty-box-answers` is neither sent them nor asked to save them (`docs/saved-data-compatibility.md`, "Empty-box hats").
 
 A card's or panel's box wears the same hat through the bridge ("Cards and panels"), under the same secret rule.
 

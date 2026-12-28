@@ -7,7 +7,7 @@ import { DEFAULT_HAT_STABILITY, HAT_STABILITY_CHOICES, type HatsSettings } from 
 import type { Appearance } from "./preferences";
 import { cursorlessCardCursorValue, hatsLineHeightValue } from "./settingValues";
 
-/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
+/** The catalog lines for the Cursorless switch, Show hats at start, Hat stability, hats on empty boxes, the line height for hats, Cursorless using the card cursor and the word separators (docs/hats.md). */
 export const hatsLines = {
   hats: {
     area: "general",
@@ -71,6 +71,21 @@ export const hatsLines = {
     readValue: (c) => ({ on: c !== false }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `type at the cursor in input boxes ${v.on ? "on" : "off"}`,
+  },
+  // The hats row's switch for empty boxes, which the store keeps in a row of its own
+  // (docs/saved-data-compatibility.md, "Empty-box hats").
+  "hats-empty-boxes": {
+    area: "general",
+    tier: "asked",
+    change: "inf:settings:hats:set",
+    current: "inf:settings:hats:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Turn hats on empty text boxes (Settings, Keyboard, Cursorless) on or off. On by default: an empty box in the window or a card wears one hat over its hint or its name, and taking that hat puts the cursor in the box.",
+    toRequest: (v, c) => [{ ...(c as HatsSettings), emptyBoxes: v.on as boolean }],
+    readValue: (c) => ({ on: (c as HatsSettings).emptyBoxes !== false }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `hats on empty boxes ${v.on ? "on" : "off"}`,
   },
   "cursorless-cheatsheet": {
     area: "general",

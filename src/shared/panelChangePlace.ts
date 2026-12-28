@@ -95,6 +95,7 @@ const PLACES: Readonly<Record<PanelChangeName, PanelChangePlace>> = {
   "kept-job-check": "shared",
   hats: "shared",
   "hats-type-at-cursor": "shared",
+  "hats-empty-boxes": "shared",
   "crew-simple-only": "shared",
   "model-use-when": "shared",
   "account-use-when": "shared",

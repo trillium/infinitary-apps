@@ -1,5 +1,5 @@
 import { isCodeLanguage } from "@shared/codeLanguages";
-import type { NoHintBox } from "@shared/hats";
+import type { EmptyBoxMode } from "@shared/hats";
 import { controllerOf } from "../plugins/frames/frameFocus";
 import { type FramedHat, type PlacedHat, placedHat } from "./hatAllocator";
 import { type HatLine, shownBox } from "./hatTargets";
@@ -59,7 +59,7 @@ export function pageIsLive(line: HatLine): boolean {
  */
 export async function readFrameLines(
   leading: number | null,
-  noHint: NoHintBox = "name",
+  noHint: EmptyBoxMode = "name",
 ): Promise<HatLine[]> {
   const frames = framesWithBridge();
   const reads = await Promise.all(frames.map((frame) => readOne(frame, leading, noHint)));
@@ -74,7 +74,7 @@ export function unspaceFramePages(): void {
 async function readOne(
   frame: HTMLIFrameElement,
   leading: number | null,
-  noHint: NoHintBox,
+  noHint: EmptyBoxMode,
 ): Promise<HatLine[]> {
   const controller = controllerOf(frame);
   const shown = shownBox(frame);

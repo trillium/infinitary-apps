@@ -54,6 +54,7 @@
   "panelChangeFirstmateModel": "The first mate's model",
   "panelChangeFont": "Fonts",
   "panelChangeHats": "Cursorless hats settings",
+  "panelChangeHatsEmptyBoxes": "Hats on empty boxes",
   "panelChangeHatsLineHeight": "Line height for hats",
   "panelChangeHatsTypeAtCursor": "Typing at the cursor in input boxes",
   "panelChangeHomeMoveCancel": "Cancel a move of the record",

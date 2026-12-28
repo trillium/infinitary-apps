@@ -1,5 +1,5 @@
 import { type CodeLanguageId, codeLanguageOf } from "@shared/codeLanguages";
-import { type EmptyBoxKind, HAT_SCAN_LIMIT, type NoHintBox } from "@shared/hats";
+import { type EmptyBoxKind, type EmptyBoxMode, HAT_SCAN_LIMIT, type NoHintBox } from "@shared/hats";
 import { CONTROLS } from "./doorPress";
 import { emptyBoxLabel, firstWord, isEntryBox, isSecretBox } from "./emptyBoxes";
 
@@ -608,8 +608,8 @@ function emptyBoxLine(
 /** Every line of text in the window, in reading order, with the text boxes' own values. */
 export function scanHatLines(
   root: HTMLElement = document.body,
-  /** What a box with no hint shows (`noHintBox`, docs/hats.md, "Empty boxes"). */
-  noHint: NoHintBox = "name",
+  /** What a box with no hint shows (`noHintBox`, docs/hats.md, "Empty boxes"), or `off`, which reads no empty box. */
+  noHint: EmptyBoxMode = "name",
 ): HatScan {
   const out: HatLine[] = [];
   const mirrors: HTMLElement[] = [];
@@ -657,7 +657,7 @@ export function scanHatLines(
       const secret = isSecretBox(node);
       if (secret || !node.value) {
         // A disabled box cannot take focus, so a hat on it would answer done and move nothing.
-        if (node.disabled) continue;
+        if (node.disabled || noHint === "off") continue;
         empties.push({ field: node, secret });
         counted += 1;
         continue;
@@ -739,7 +739,7 @@ export function scanHatLines(
       ownerOf(one.unit, one.index * 10_000_000 + (one.pre ? start : 0)),
     );
   for (const { field, secret } of empties) {
-    if (out.length >= HAT_SCAN_LIMIT) break;
+    if (out.length >= HAT_SCAN_LIMIT || noHint === "off") break;
     const line = emptyBoxLine(range, field, secret, noHint);
     if (!line) continue;
     mirrors.push(line.mirror);

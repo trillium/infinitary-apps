@@ -1,4 +1,4 @@
-import type { NoHintBox } from "@shared/hats";
+import type { EmptyBoxMode } from "@shared/hats";
 
 import type { FrameMessage, HostMessage } from "../../../../shared/plugins/bridge";
 
@@ -78,7 +78,7 @@ export class FrameHatsAsk {
     send: HatsSend | undefined,
     view: HatsView,
     leading: number | null,
-    empty?: NoHintBox,
+    empty?: EmptyBoxMode,
   ) {
     if (!send) return undefined;
     const seq = this.next();

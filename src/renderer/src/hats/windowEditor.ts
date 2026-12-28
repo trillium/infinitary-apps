@@ -1,3 +1,4 @@
+import { DEFAULT_HAT_WRITES } from "@shared/hats";
 import * as m from "@shared/i18n/messages.generated";
 import { URI } from "vscode-uri";
 import { projectFocus } from "../app/projectFocus";
@@ -326,7 +327,9 @@ export function isMessageBox(field: Field | null): field is HTMLTextAreaElement 
 export function boxWriteRule(field: Field): "yes" | "secret" | "two-steps" {
   if (isMessageBox(field)) return "yes";
   if (isSecretBox(field)) return "secret";
-  return hatsView().settings.hatWrites === "every-box" && isEntryBox(field) ? "yes" : "two-steps";
+  return (hatsView().settings.hatWrites ?? DEFAULT_HAT_WRITES) === "every-box" && isEntryBox(field)
+    ? "yes"
+    : "two-steps";
 }
 
 /** Puts a text box's selection where a command says; a box type with no selection keeps its focus alone. */

@@ -1,4 +1,11 @@
-import { HAT_FONT_SHARE, hatLift, hatModeStep, hatSize, parseHatStyle } from "@shared/hats";
+import {
+  emptyBoxMode,
+  HAT_FONT_SHARE,
+  hatLift,
+  hatModeStep,
+  hatSize,
+  parseHatStyle,
+} from "@shared/hats";
 import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
@@ -108,7 +115,7 @@ export function HatsOverlay() {
         focused && focused.width > 0
           ? { x: focused.left + focused.width / 2, y: focused.top + focused.height / 2 }
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const scan = scanHatLines(document.body, view.settings.noHintBox);
+      const scan = scanHatLines(document.body, emptyBoxMode(view.settings));
       try {
         return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
       } finally {
@@ -136,7 +143,7 @@ export function HatsOverlay() {
       if (moved) await Promise.resolve();
       if (stopped) return;
       const pages = hasFramePages()
-        ? readFrameLines(spacing.current?.leading() ?? null, view.settings.noHintBox)
+        ? readFrameLines(spacing.current?.leading() ?? null, emptyBoxMode(view.settings))
         : null;
       // The pages' last hats stay drawn and allocated until they answer, so a card's hat neither blinks nor changes letter; a closed card's go at once.
       showKept();

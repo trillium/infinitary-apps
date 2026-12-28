@@ -283,7 +283,7 @@ export const FRAME_HATS_SCRIPT = `
     // The lines are spaced before they are read, so a hat is placed where it is drawn.
     hatsSpace(data.leading);
     var view = data.view;
-    var emptyMode = data.empty === "tag" || data.empty === "bare" ? data.empty : "name";
+    var emptyMode = data.empty === "tag" || data.empty === "bare" || data.empty === "off" ? data.empty : "name";
     if (!view || ![view.left, view.top, view.right, view.bottom].every(Number.isFinite)) return;
     var seenMemo = new Map(), inlineMemo = new Map(), clipMemo = new Map(), viewMemo = new Map(), unitRuns = new Map(), runs = [], run = null;
     var inView = function (element) {
@@ -318,7 +318,7 @@ export const FRAME_HATS_SCRIPT = `
           var secret = hatsIsSecret(box);
           if (secret || !box.value) {
             // A disabled box cannot take focus, so a hat on it would answer done and move nothing.
-            if (box.disabled) continue;
+            if (box.disabled || emptyMode === "off") continue;
             var named = hatsEmptyName(box, emptyMode);
             if (named) { runs.push({ field: box, text: named.text, pre: true, empty: named.kind, secret: secret }); total++; }
             continue;

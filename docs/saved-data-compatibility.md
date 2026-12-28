@@ -1024,6 +1024,12 @@ Settings' Hat stability lives in a settings row of its own, `hats-stability`, be
 An older build reads `hats` strictly, so the pick never goes in it; that build ignores the new row and ranks hats as it always did.
 A hats row written without a pick, as a view from before it writes one, keeps the saved row; no row means greedy.
 
+## Empty-box hats
+
+The empty-box hats' switch and its two answers, `emptyBoxes`, `noHintBox` and `hatWrites`, live in a settings row of their own, `hats-empty-boxes`, beside the `hats` row (`SettingsStore.getHats` and `setHats`).
+An older build reads `hats` strictly, so they never go in it; that build ignores the new row and draws no hats on empty boxes.
+A hats row written without one of them, as a view from before them writes one, keeps that one's saved value; no value means on, `name` and `every-box`.
+
 ## The language choice
 
 The language the captain chose in Settings → Appearance lives in a settings row of its own, `language`, beside the `appearance` row (`SettingsStore.getAppearance` and `setAppearance`).

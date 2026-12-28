@@ -12,7 +12,7 @@ import { OPEN_EXTERNAL_HREF_MAX } from "./linkify";
 export const cheatsheetSettingsSchema = z.strictObject({ enabled: z.boolean() });
 export type CheatsheetSettings = z.infer<typeof cheatsheetSettingsSchema>;
 
-/** On in every home; a person turns it off in Settings. */
+/** What the core answers for a home that never saved the switch. */
 export const DEFAULT_CHEATSHEET: CheatsheetSettings = { enabled: true };
 
 /**

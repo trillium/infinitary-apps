@@ -1,16 +1,9 @@
 {
-  "entries": [
+  "entries": [],
+  "exclusions": [
     {
       "id": "cursorless-panel-back-at-once",
-      "kind": "fix",
-      "area": "settings",
-      "title": "The Cursorless panel is back on the rail as soon as its switch goes on",
-      "body": "Turning the Cheatsheet panel switch in Settings → Keyboard → Cursorless off and back on puts the Cursorless panel back on the right rail as soon as you leave Settings. A window could leave it off the rail for seconds or minutes, until the window rested and was touched again.",
-      "noPicture": "The panel looks as it always did; what changed is that it is there at once rather than after a wait, which a still cannot show.",
-      "noDocsSite": "The Keyboard page is written from the app's command list and its words, and no hand-written page covers Cursorless.",
-      "provenance": {
-        "origin": "change"
-      }
+      "reason": "Put the Cursorless panel back on the rail at once when its switch went on; the panel and its switch were removed before any release carried this fix, so a person never sees it (fork_cursorless-cheatsheet-page.json)."
     }
   ]
 }

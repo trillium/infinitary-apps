@@ -215,7 +215,7 @@ The hats' colours are the `--hat-*` tokens of `src/renderer/src/design/tokens/co
 Cursorless's own help page lists what its spoken commands do; the Cursorless cheatsheet page lists what they do in this window, as a full page in the browser, as Cursorless shows its own.
 Open Cursorless cheatsheet (`hats.cheatsheet`, ⌃⌥/ on a Mac; cheatsheet, cheat, sheet, cursorless, reference, help, spoken, page and browser find it) and Talon's "cursorless cheat sheet" (`docs/talon-door.md`) hand the browser the address saved as the Cheatsheet page of Settings → Keyboard → Cursorless.
 Neither needs the hats, so both open the page with the Cursorless switch off too; in a browser's page the address opens in a new tab of that browser.
-With no address saved, both say where to save one; the window's open gate (`inf:app:open-external`) still decides which addresses reach the browser, so a plain http address opens on this computer or on one of the person's computers by its short name.
+With no address saved, command search shows on the command's row where to save one and Talon's request answers with the same words, while ⌃⌥/ does nothing, as the key of any command refused now does; the window's open gate (`inf:app:open-external`) still decides which addresses reach the browser, so a plain http address opens on this computer or on one of the person's computers by its short name.
 The window draws no cheatsheet of its own.
 
 The Cheatsheet page is a saved row of its own, `settings.cursorlessCheatsheetPage` (`src/shared/cursorlessCheatsheet.ts`): an http or https address, or nothing, read and written through `inf:settings:cursorless-cheatsheet-page:get` and `:set`, pushed whole on `inf:settings:cursorless-cheatsheet-page`, and empty until saved, since the page's address is one of the person's own computers.
@@ -230,7 +230,7 @@ The Cheatsheet panel switch the window's Cursorless panel had, `settings.cursorl
 
 - `page.ts` writes `index.html`: Cursorless's own page, `template.html` from the Cursorless VS Code extension (MIT), with its `cheatsheet-data` script holding the window's sections (`cheatsheetPageHtml`, `src/renderer/src/hats/fork_cheatsheetPage.ts`).
 - `refresh.sh` copies `~/.cursorless/state.json` from the computer Talon runs on over ssh, keeps the last copy when that computer does not answer, and runs `page.ts`; `serve.sh` serves the folder on port 8799 of the computer's Tailscale IPv4 address alone.
-- `install.sh` runs both under launchd as `com.trillium.cursorless-cheatsheet` and `com.trillium.cursorless-cheatsheet.refresh`, the second at load and every hour, from the checkout it is in.
+- `install.sh` runs both under launchd as `com.trillium.cursorless-cheatsheet` and `com.trillium.cursorless-cheatsheet.refresh`, the second at load and every hour, from the checkout it is in, which is a lasting clone of its own at the build the computers run.
 
 The page's sections are Cursorless's Actions, then Actions while typing in a message box, Destinations, Scopes, Modifiers, Paired delimiters, Special marks, Compound targets (the ranges Cursorless names, such as between and past), the Colors and Shapes Infinitary turns on by default, Hat mode keys, and Refused in Infinitary's window; a section with no rows is left out.
 Refused in Infinitary's window names each action the window refuses by name in the person's own word for it, such as snippet make for snip make, with why it is refused.

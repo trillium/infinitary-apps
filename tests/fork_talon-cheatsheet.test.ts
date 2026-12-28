@@ -7,8 +7,10 @@ import { describe, expect, it } from "vitest";
  * per the way that cursorless normally does it ... served over HTTP". In
  * Infinitary's window, Talon's "cursorless cheat sheet" asks the window, which
  * opens the saved page in the browser; Talon opens no local file of its own.
- * The Talon file runs on the system's Python against a stand-in `talon` that
- * records what the file asks of it.
+ * The file's override is older than the page and this change keeps it: without
+ * it, cursorless-talon writes and opens a local page of its own, a second page
+ * beside the served one. The Talon file runs on the system's Python against a
+ * stand-in `talon` that records what the file asks of it.
  */
 const TALON_FILE = resolve(__dirname, "../talon/infinitary_cursorless.py");
 

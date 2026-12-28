@@ -860,6 +860,8 @@ describe("ipc contract", () => {
       "inf:settings:crew-grouping:get",
       "inf:settings:crew-grouping:set",
       "inf:settings:current",
+      "inf:settings:cursorless-cheatsheet-page:get",
+      "inf:settings:cursorless-cheatsheet-page:set",
       "inf:settings:cursorless-cheatsheet:get",
       "inf:settings:cursorless-cheatsheet:set",
       "inf:settings:cursorless-engine:get",

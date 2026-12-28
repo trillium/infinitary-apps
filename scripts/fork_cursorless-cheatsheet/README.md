@@ -12,14 +12,21 @@ Open Cursorless cheatsheet (⌃⌥/ on a Mac) and Talon's "cursorless cheat shee
 | `install.sh` | Writes and starts the launch agents `com.trillium.cursorless-cheatsheet` (serve) and `com.trillium.cursorless-cheatsheet.refresh` (hourly), pointing at this checkout |
 
 The page lists what the checkout's support table says the window answers, so the checkout the agents run from should hold the build the computers run.
+The agents run the scripts in place, so that checkout must last: a clone of its own beside the page, such as `~/cursorless-cheatsheet/fork`, never a working copy that is removed or switched to other work.
 
-To run it on the computer that serves the page, from a checkout with its packages installed:
+To run it on the computer that serves the page:
 
 ```sh
+git clone <the fork's address> ~/cursorless-cheatsheet/fork
+cd ~/cursorless-cheatsheet/fork
+git checkout <the tag of the build the computers run>
+pnpm install --frozen-lockfile
 scripts/fork_cursorless-cheatsheet/install.sh --words-from <user>@<computer Talon runs on>
 ```
 
-Then save `http://<that computer's tailnet name>:8799/` as the Cheatsheet page.
+After the computers move to a newer build, check out its tag in the same clone, run `pnpm install --frozen-lockfile`, and run `install.sh` again with the same options, which writes the page at once.
+
+Then save `http://<that computer's short name>:8799/` as the Cheatsheet page.
 Infinitary opens plain http only on the computer itself or on one of the person's computers by its short name, so the short name works where a full tailnet name is refused.
 
 To stop it: `launchctl bootout gui/$(id -u)/com.trillium.cursorless-cheatsheet` and the same with `.refresh`, then delete the two plists in `~/Library/LaunchAgents`.

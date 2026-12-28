@@ -26047,15 +26047,6 @@ ${events}` : prompt;
     const parsed = decisionCardsSchema.safeParse(value);
     return parsed.success ? parsed.data : "ask";
   }
-  const DECISION_REASONS = [
-    "captain-only",
-    "outside",
-    "irreversible",
-    "changes-earlier",
-    "beyond-ask",
-    "no-clear-winner"
-  ];
-  _enum(DECISION_REASONS);
   const DECISION_CARDS_WORDS = {
     get title() {
       return settingsProjectsDecisionCards();
@@ -30217,6 +30208,8 @@ ${events}` : prompt;
     contribution: contributionRouteSchema.optional(),
     /** A successful host inspection, including a direct route with no fork requirement. */
     contributionChecked: boolean().optional(),
+    /** The host said the signed-in person owns the repository; absent until inspected (`handleMerges`). */
+    contributionOwned: boolean().optional(),
     delivery: repoDeliverySchema,
     /** On = the agent may land green finished work on this repo by itself. */
     autonomy: boolean(),

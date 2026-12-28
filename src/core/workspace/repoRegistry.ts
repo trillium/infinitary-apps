@@ -870,6 +870,7 @@ export class RepoRegistry {
 
   /** Whether the host says the signed-in person owns the project's repository, for Just handle it's merging. */
   setContributionOwned(id: string, owned: boolean): void {
+    // i18n-exempt: SQL, never shown
     this.db.prepare("UPDATE repos SET contribution_owned = ? WHERE id = ?").run(owned ? 1 : 0, id);
     this.projection?.delete(id);
   }
@@ -967,6 +968,7 @@ export class RepoRegistry {
         )
           this.db
             .prepare(
+              // i18n-exempt: SQL, never shown
               "UPDATE repos SET contribution_json = NULL, contribution_owned = NULL WHERE id = ?",
             )
             .run(id);

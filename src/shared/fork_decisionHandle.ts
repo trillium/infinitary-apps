@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { asksEachChange, contributesUpstream } from "./contributions";
-import { taskDecisionCards } from "./decisionCards";
+import { asksEachChange, contributesUpstream } from "./contributions.ts";
+import { taskDecisionCards } from "./decisionCards.ts";
 import * as m from "./i18n/messages.generated.ts";
 
 // The fork's Just handle it (.capabilities/just-handle-it.md): what is the

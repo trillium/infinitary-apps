@@ -10,6 +10,7 @@ import {
   installDoorPage,
   mount,
   noCommands,
+  phraseBegins,
   takeHatTarget,
 } from "./cursorlessDoorKit";
 
@@ -188,6 +189,36 @@ test("an empty box is never the nearest editor while focus sits on a button", as
   // The read-only paragraph is the nearest editor, so the command is refused there.
   expect(answer.ran).toBe(false);
   expect(root.querySelector<HTMLInputElement>("#plain")?.value).toBe("");
+});
+
+/**
+ * Intent (the captain's direction that a fork feature ships behind a switch he
+ * can turn off, and docs/hats.md, "Empty boxes"): with Hats on empty boxes off,
+ * the window a spoken command reads holds no empty box, so under every-box a
+ * bring at the cursor in an empty plain box writes nothing there.
+ */
+test("with the empty-box switch off, a spoken bring at the cursor in an empty plain box writes nothing", async () => {
+  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true, emptyBoxes: false });
+  const root = mount(`<p>alpha beta</p><input id="find" style="width:200px">`);
+  const find = root.querySelector("#find") as HTMLInputElement;
+  find.focus();
+  applyTypeAtCursor(false);
+  const source = hatOn("beta");
+  const phrase = await phraseBegins();
+  const answer = await runCommandServerRequest(
+    "cursorless.command",
+    [
+      {
+        ...command({ name: "replaceWithTarget", source, destination: { type: "implicit" } }),
+        usePrePhraseSnapshot: true,
+      },
+    ],
+    noCommands,
+    phrase,
+  );
+  expect(answer.ran).toBe(false);
+  expect(fallbackOf(answer)).toBeUndefined();
+  expect(find.value).toBe("");
 });
 
 /**

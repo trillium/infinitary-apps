@@ -82,16 +82,13 @@ function runsAtOnce(body: string, computer: { name: string; terminal: CardTermin
     const words =
       computer.terminal === "system"
         ? said("cardRequiredActionTerminalWhereAtOnceSystem", { computer: computer.name })
-        : // i18n-exempt: terminal program names, the same in every language
-          said("cardRequiredActionTerminalWhereAtOnce", {
-            terminal:
-              computer.terminal === "iterm"
-                ? "iTerm"
-                : computer.terminal === "herdr"
-                  ? "Herdr"
-                  : "WezTerm",
-            computer: computer.name,
-          });
+        : computer.terminal === "iterm"
+          ? said("cardRequiredActionTerminalWhereAtOnceIterm", { computer: computer.name })
+          : // i18n-exempt: terminal program names, the same in every language
+            said("cardRequiredActionTerminalWhereAtOnce", {
+              terminal: computer.terminal === "herdr" ? "Herdr" : "WezTerm",
+              computer: computer.name,
+            });
     return saidMark(words, "p", attributes.trim());
   });
 }

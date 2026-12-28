@@ -36,6 +36,8 @@ export type WrapperInput = {
    * closes on exit 0 and stays open for the person otherwise.
    */
   direct?: boolean;
+  /** The program that talks to Terminal.app; tests stand in for it. */
+  osascript?: string;
   words: WrapperWords;
 };
 
@@ -139,24 +141,29 @@ export function posixWrapper(input: WrapperInput): string {
     // A window closed while the command runs leaves its outcome unknown, never a guess.
     `  trap 'finish unknown; exit 129' HUP`,
     `  : > "$dir/running"`,
+    // Terminal.app keeps a finished window open, and keeps a freed tty's name on old windows, so its own window is found while this step is busy in it: the window whose first tab has this tty and is busy.
+    ...(direct
+      ? [
+          `  tty_name=""; if [ -s "$dir/tty" ]; then read -r tty_name < "$dir/tty"; fi`,
+          `  win_id=""`,
+          `  if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -n "$tty_name" ]; then`,
+          `    win_id=$(${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'set found to ""' -e 'if application "Terminal" is running then' -e 'tell application "Terminal"' -e 'repeat with w in windows' -e 'try' -e 'if (tty of tab 1 of w) is (item 1 of argv) and (busy of tab 1 of w) then set found to (id of w) as text' -e 'end try' -e 'end repeat' -e 'end tell' -e 'end if' -e 'return found' -e 'end run' "$tty_name" 2>/dev/null) || win_id=""`,
+          `  fi`,
+        ]
+      : []),
     `  shell_path=\${SHELL:-/bin/sh}`,
     `  { "$shell_path" -l -c "$command"; printf '%s\\n' "$?" > "$dir/exit"; } 2>&1 | tee "$dir/output"`,
-    // The tty is read before the result is written, after which the home may remove the folder.
-    ...(direct
-      ? [`  tty_name=""; if [ -s "$dir/tty" ]; then read -r tty_name < "$dir/tty"; fi`]
-      : []),
     `  code=$(cat "$dir/exit" 2>/dev/null) || code=""`,
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
     ...(direct
       ? [
           // The result is final once written: a hang-up while the window closes must not turn ran 0 into unknown, and the background osascript inherits this.
           `  trap '' HUP`,
-          // Terminal.app keeps a finished window open unless its profile says otherwise. A clean exit closes the window this step runs in, only when it holds this one tab and Terminal is running, so a tab among the person's others stays. Terminal sends the event to itself, so no Automation consent is asked.
+          // A clean exit closes the window found above, by its id, about 3 seconds after this shell ends, from a detached process that ignores the hang-up the closing window sends. Terminal sends the event to itself, so no Automation consent is asked.
           `  if [ "$code" = 0 ]; then`,
-          `    if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -n "$tty_name" ]; then`,
-          `      /usr/bin/osascript -e 'on run argv' -e 'if application "Terminal" is running then' -e 'tell application "Terminal" to close (every window whose (count of tabs) is 1 and tty of tab 1 is item 1 of argv)' -e 'end if' -e 'end run' "$tty_name" >/dev/null 2>&1 &`,
-          `      sleep 1`,
-          "    fi",
+          `    case "$win_id" in ''|*[!0-9]*) ;; *)`,
+          `      /usr/bin/perl -e 'use POSIX qw(setsid); $SIG{HUP}="IGNORE"; exit if fork; setsid; open STDIN,"</dev/null"; open STDOUT,">/dev/null"; open STDERR,">/dev/null"; sleep 3; exec @ARGV' -- ${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'tell application "Terminal" to close window id ((item 1 of argv) as integer)' -e 'end run' "$win_id" >/dev/null 2>&1 &`,
+          `    ;; esac`,
           "    return",
           "  fi",
           `  printf '\\n%s %s\\n' "$w_exited" "$code"`,

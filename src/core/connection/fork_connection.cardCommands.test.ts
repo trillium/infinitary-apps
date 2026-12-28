@@ -128,4 +128,13 @@ describe("a native phone's view of a step that declares a command", () => {
     const [card] = terminalStepFor(cards, terminalReadsOf(PHONE)) as typeof cards;
     expect(card?.body).toContain("Runs at once in Herdr on Studio");
   });
+
+  // FORK-1951 on macbook: iTerm2 shows its own "OK to run <file>?" dialog for an opened script until it is answered with Don't ask again, so the card must not promise it runs at once.
+  it("says plainly that iTerm may ask once before it runs, and does not say at once", () => {
+    homeWith(true, [STUDIO], { "dev-studio": "iterm" });
+    const [card] = terminalStepFor(cards, terminalReadsOf(PHONE)) as typeof cards;
+    expect(card?.body).toContain("Runs in iTerm on Studio with no Return");
+    expect(card?.body).toContain("OK to run this file?");
+    expect(card?.body).not.toContain("Runs at once");
+  });
 });

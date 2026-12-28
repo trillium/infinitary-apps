@@ -191,6 +191,48 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     expect(typed.status).toBe("not-run closed\n");
   });
 
+  // FORK-1951 on macbook: Terminal.app kept its window open after exit 0 because a filter on tab count and tty failed, and it keeps a freed tty's name on old windows. The wrapper finds its own busy window while the step runs and closes that id after the shell ends.
+  it("closes the Terminal.app window it found busy with its tty, by id, after a clean exit, and no other", {
+    timeout: 20_000,
+  }, async () => {
+    const root = scratchDir("infinitary-terminal-close-");
+    const log = join(root, "osascript.log");
+    const osascript = join(root, "osascript");
+    writeFileSync(
+      osascript,
+      `#!/bin/sh\ncase "$*" in *busy*) echo "$*" >> "${log}"; echo 777 ;; *) echo "$*" >> "${log}" ;; esac\n`,
+      { mode: 0o700 },
+    );
+    const shell = join(root, "login-shell");
+    writeFileSync(shell, "#!/bin/sh\nexit ${EXIT:-0}\n", { mode: 0o700 });
+    const runWith = (exit: string) => {
+      const dir = scratchDir("infinitary-terminal-close-run-");
+      const wrapper = join(dir, "step.command");
+      writeFileSync(
+        wrapper,
+        posixWrapper({ dir, command: "true", words: WORDS, direct: true, osascript }),
+        { mode: 0o700 },
+      );
+      writeFileSync(log, "");
+      spawnSync("/bin/sh", [wrapper], {
+        input: "",
+        env: hostEnv({ SHELL: shell, EXIT: exit, TERM_PROGRAM: "Apple_Terminal" }),
+        encoding: "utf8",
+      });
+      return readFileSync(join(dir, "status"), "utf8");
+    };
+    expect(runWith("0")).toBe("ran 0\n");
+    const lookup = readFileSync(log, "utf8");
+    expect(lookup).toContain("busy");
+    expect(lookup).not.toContain("count of tabs");
+    await new Promise((resolve) => setTimeout(resolve, 4_500));
+    expect(readFileSync(log, "utf8")).toContain("close window id");
+    expect(readFileSync(log, "utf8")).toContain("777");
+    expect(runWith("3")).toBe("ran 3\n");
+    await new Promise((resolve) => setTimeout(resolve, 4_500));
+    expect(readFileSync(log, "utf8")).not.toContain("close window id");
+  });
+
   it("runs nothing when anything but Return is typed first", () => {
     const declined = run("echo hi", "y\n");
     expect(declined.ran).toBeUndefined();

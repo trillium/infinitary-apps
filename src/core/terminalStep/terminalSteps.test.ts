@@ -287,7 +287,7 @@ describe("Run on a computer", () => {
     expect(f.opened[0]?.computer).toBe("dev-1");
     expect(f.opened[0]?.run).toMatchObject({ direct: true, terminal: "wezterm", forward: false });
     expect(f.said[0]).toBe(
-      "Started in a terminal on Build box. It runs at once, and the window closes when the command exits with status 0.",
+      "Started in a terminal on Build box, with no Return. The window closes when the command exits with status 0.",
     );
   });
 

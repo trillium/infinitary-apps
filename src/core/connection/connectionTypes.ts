@@ -10,6 +10,7 @@ import type { SystemPackageKind } from "@shared/workUpdate";
 import type { FarBuild } from "../devices/farBuilds";
 import type { CoreDispatch } from "../dispatcher";
 import type { CoreEventBus } from "../events";
+import type { HomeTrail } from "../interactionTrail/homeTrail";
 import type { LoopbackEnds } from "../placed/loopbackCaller";
 import type { LocalYes } from "../policy/localYes";
 import type { ManagedPolicyOwner } from "../policy/managedPolicy";
@@ -347,6 +348,11 @@ export type ConnectionOptions = {
    * null when this home runs no source with a commit.
    */
   source?: () => HomeSource | null;
+  /**
+   * Where the home keeps a request a view's press started, under that
+   * press's id (docs/interaction-trail.md). Absent, it keeps none.
+   */
+  trail?: HomeTrail;
 };
 
 export type RunningDeviceVersion = { deviceId: string; role: DeviceRole; version: string | null };

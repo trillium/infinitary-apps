@@ -144,6 +144,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | intake round (a docs site guide) | tournée de réception | A scheduled task that reads new issues and pull requests and drafts replies; "tournée" reads as a regular pass, feminine. |
 | Integrations | Intégrations | The Settings section. |
 | Intelligence | Intelligence | |
+| interaction trail (presses in the window and how each ended, exported to a file) | historique des interactions | Masculine: « l’historique »; not « le journal », which names a check's kept output. |
 | issue (where the project lives) | ticket | |
 | join (the phone joins a computer) | rejoindre | "Rejoindre votre ordinateur"; "In reach" is "À portée". |
 | kept job (a task left running) | travail en arrière-plan |  |

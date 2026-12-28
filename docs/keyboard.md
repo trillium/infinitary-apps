@@ -140,6 +140,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `updates.home`, Update the first mate's computer | window, run by the shell page | none: chosen by name (update, computer, remote, restart and version find it too) |
 | `whats-new.show`, Show what's new | window, run by the shell page | none: chosen by name (release, notes, changes and version find it too), or What’s New in the Help menu |
 | `feedback.start`, Send feedback | window, run by the shell page | none: chosen by name (feedback, report, problem, bug, idea, suggestion and issue find it too), or Send Feedback… in the Help menu |
+| `trail.export`, Export interaction trail | window, run by the shell page | none: chosen by name (trail, interaction, presses, clicks, bug, replay, diagnostics, export and issue find it too), or Export Interaction Trail… in the Help menu |
 | `firstmate.reply`, Open the conversation | window, run by the shell page | none: chosen by name (conversation, chat, history, reply, message and cards find it too), or a press on a round above the message box, or Enter or Space on its reply line or a card round's name |
 | `call.toggle`, Call your first mate or end the call | window, run by the shell page | ⌥⌘C (voice, talk, phone, speak and hang up find it too); starts a call on the live voice model picked in Settings → Intelligence, or ends the one on (`docs/live-voice.md`) |
 | `call.mute`, Mute or unmute yourself on a call | window, run by the shell page | none: chosen by name (microphone, mic, silence, quiet and voice find it too), or the Mute button, or a tap of the dictation key, during a call (`docs/live-voice.md`, "Mute"); with cards over other apps on, the call's mute key (Control+Shift+M) does the same from any app (`docs/live-voice/mute-key.md`) |
@@ -427,6 +428,9 @@ The main process's own commands, the size keys, are never refused by the page.
 - `feedback.start`, Send feedback, goes home and starts `/feedback ` in the main message box with the caret after it, for the person's words (`docs/feedback.md`).
   It refuses, as Go to the main message does, while the box is held.
   The Help menu's Send Feedback… tells the page the same command.
+- `trail.export`, Export interaction trail, saves the last ten minutes of the interaction trail to Downloads and says so in a box with Show in folder (`docs/interaction-trail.md`, "Exporting it").
+  It works from Settings too, and refuses in a browser page of the web view, which keeps no trail.
+  The Help menu's Export Interaction Trail… tells the page the same command.
 - `firstmate.reply`, Open the conversation, goes home and shows the conversation, the stage's third view, at its newest round, or back over the card one of its tiles opened, as a press on the newest round above the input does, after the lines have faded too and before anything has been said (`docs/composer.md` "The conversation").
   It works from Settings too, and before anything has been said it opens the conversation empty.
 - `message.take-back`, Revert your last message, takes back the newest message while it may be, as the revert icon beside it does (`docs/composer.md` "Taking back").
@@ -1098,7 +1102,7 @@ On a Mac, `installAppMenu` builds Electron's menu again at every install: the Vi
 Electron words the app menu's title, About, Hide and Quit with `app.name`, the package's lowercase name, so every Mac process that may show a menu, the window or a run macOS brings forward, first puts the bundle's name there (`nameAppMenu`): About Infinitary, Hide Infinitary and Quit Infinitary, or Infinitary Dev for a development build.
 Check for Updates… runs `updates.check` and is greyed out on a copy that cannot check, one whose installation the app could not confirm (`checksUpdates`, read once from `inf:update:status`).
 On a window that controls another computer, it runs the same command, which checks the first mate's computer.
-Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in Infinitary, which runs `whats-new.show`, and Send Feedback…, which runs `feedback.start`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`inf:release-notes`).
+Electron's own menu has no Help menu, so the app adds one (`role: "help"`, where the Mac puts its menu search) holding What’s New in Infinitary, which runs `whats-new.show`, Send Feedback…, which runs `feedback.start`, and Export Interaction Trail…, which runs `trail.export`; What’s New is greyed out until a release note was shown, and the menu is built again when the core pushes the first one (`inf:release-notes`).
 Each shows its command's first single key from the installed map; the window takes a command's key before the menu does, so an accelerator only shows it.
 Keyboard Settings…, Reset All Keys… and What’s New stay whatever keys a person removes; Reset All Keys… asks first, naming the chosen preset (`resetAllKeysAfterAsking`).
 Quit, close the window and the editing items keep the platform's own.
@@ -1124,7 +1128,22 @@ A hint shows a command's first key as its system draws it (`keyHint`, `chordLabe
 Command search shows it on every row, and every control that does what a command does names that command's current key, so a person learns the key from the control.
 An icon button or a tab shows it after its words in the label the app draws on rest, and names every key in `aria-keyshortcuts` (`commandKeys`, `useCommandKeys`): the Settings gear (`settings.open`), the card pager's arrows (`cards.previous`, `cards.next`), the card corner's Maximize or Restore card (`cards.maximize`) and Put aside (`cards.minimize`, or `cards.minimize-all` while ⌥ is held), the reply row's Point at (`cards.point-at`), the thread's Collapse thread and the folded docks' Show panels (`cards.thread`; the thread's latest line names the key in `aria-keyshortcuts` alone), the revert icon beside the newest message (`message.take-back`), the project pill (`project-focus.open`) and its Show all projects (`project-focus.clear`), the top line's first mate switcher (`first-mates.open`, as its title and `aria-keyshortcuts`), the Update button (`updates.show`), the ambient sound button (`ambient.toggle`), a task card's tabs (`cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, and `cards.show-browser` on the first page's tab), Settings' tabs (`settings.keyboard`, `settings.panels`, `settings.runbooks`, `settings.usage`, `settings.automation`, `settings.integrations`, which draw a label only once their command has a key), and a panel's header buttons (`panel:<panel>/<command>`), the Tasks panel's Search tasks (⇧⌘F) and Open task board (⌘B) among them, and the Automation panel's Open Automation (`settings.automation`, which the panel declares no command for).
 The first mate's reply line above the message box, and a card round's name there, names Open the conversation's key (`firstmate.reply`) after its words when they are cut short, else after the command's own words.
-A text button shows the key inside itself after its words, the label moved left to make most of the room and the button six pixels wider (`Button`'s `keys`): a card's footer choices (`cards.choice-1` to `cards.choice-4`), an answer's Done (`cards.done`), the record's Move to a computer (`task.move-computer`) and Close as done (`task.close-done`), Take or Return control (`browser.control`), Update later and Check for updates (`updates.later`, `updates.check`), Open your runbooks folder (`runbooks.open-folder`), Settings → Projects' Migrate a kunchenguid/firstmate setup (`projects.move-from-firstmate`), Settings → Secrets' Move from another tool (`secrets.move`), Settings → Automation's Pause all (`automation.pause-all`), Subscriptions' Refresh (`allowance.recheck`) and the crew ring's Previous and Next computers (`computers.previous`, `computers.next`); Usage's Tokens and Dollars choice draws it after its pills (`usage.unit`, `GroupedPills`' `keys`).
+A text button shows the key inside itself after its words,
+the label moved left to make most of the room and the button six pixels wider (`Button`'s `keys`):
+a card's footer choices (`cards.choice-1` to `cards.choice-4`),
+an answer's Done (`cards.done`),
+the record's Move to a computer (`task.move-computer`) and Close as done (`task.close-done`),
+Take or Return control (`browser.control`),
+Update later and Check for updates (`updates.later`,
+`updates.check`),
+Open your runbooks folder (`runbooks.open-folder`),
+Settings → Projects' Migrate a kunchenguid/firstmate setup (`projects.move-from-firstmate`),
+Settings → Secrets' Move from another tool (`secrets.move`),
+Settings → Automation's Pause all (`automation.pause-all`),
+Subscriptions' Refresh (`allowance.recheck`) and the crew ring's Previous and Next computers (`computers.previous`,
+`computers.next`);
+Usage's Tokens and Dollars choice draws it after its pills (`usage.unit`,
+`GroupedPills`' `keys`).
 The empty reply field shows Go to the card's reply at its far end until it has focus or words.
 A panel's own page shows its commands' keys from `PanelProps.keys` the same ways: the task board's empty Find shows Find on task board's key at its far end until it has focus or words, its Backlog, Done · 7d and Dropped show Show the backlog's, Show done tasks' and Show dropped tasks' inside them after their counts, and a tile's ⋯ names Move the selected task's in its label (`RowMenu`'s `keys`).
 Each names the key in `aria-keyshortcuts` and hides the drawn key from the accessible name.

@@ -29,6 +29,18 @@ It opens GitHub's issue form with the report filled in, for you to publish there
 The report leaves out your names, folders, projects and sign-ins.
 See [What leaves your computer](/what-leaves-your-computer/#feedback-you-send).
 
+## Show what a press did
+
+When a button seems to do nothing, Infinitary can save a record of it for your report.
+Within ten minutes, choose **Export Interaction Trail…** in the Help menu, or **Export interaction trail** in command search.
+
+Infinitary saves the last ten minutes of presses in its window to your Downloads folder, in a file whose name starts with `infinitary-trail-`.
+For each press it records which control and which card you pressed, by the app's own ids, what the press asked of your first mate, and whether it worked, did nothing or failed.
+When the window controls a first mate on another computer, the file also holds that computer's side and both computers' versions.
+
+The file never holds the words on a button, a card's text or anything you typed, and it writes your home folder as `~`.
+Nothing leaves your computer until you attach the file yourself.
+
 ## Follow the news
 
 Follow [@getinfinitary on X](https://x.com/getinfinitary) for news and new releases.

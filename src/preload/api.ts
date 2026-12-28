@@ -75,7 +75,17 @@ function serializedBoard(board: PushPayload<"inf:tasks">): string {
  * The one window API (docs/architecture.md section 4) over an IPC. The
  * preload freezes it and exposes it as `window.infinitary`.
  */
-export function createApi(ipc: BridgeIpc, files: BridgeFiles): FirstmateApi {
+export function createApi(
+  bridge: BridgeIpc,
+  files: BridgeFiles,
+  options: { trail?: boolean } = {},
+): FirstmateApi {
+  // Only the app's own windows keep an interaction trail (docs/interaction-trail.md):
+  // every request passes through it, so it sees which ones a press started.
+  const sent = (channel: string, ...args: unknown[]) => bridge.invoke(channel, ...args);
+  const trail = options.trail ? createTrail(sent) : null;
+  const ipc: BridgeIpc = trail ? { ...bridge, invoke: trail.trace(sent) } : bridge;
+
   async function invoke<C extends InvokeChannel>(
     channel: C,
     ...args: InvokeRequest<C>

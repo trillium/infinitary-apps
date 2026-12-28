@@ -294,6 +294,10 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 64
+                },
+                "trail": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{16}$"
                 }
               },
               "required": [
@@ -857,6 +861,10 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 64
+            },
+            "trail": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{16}$"
             }
           },
           "required": [

@@ -454,6 +454,9 @@ describe("ipc contract", () => {
       // The save sheet for Secrets history, metadata only, on the window the
       // captain chose it in (docs/secrets.md).
       "inf:secrets:export",
+      // The interaction trail this window writes, and its export (docs/interaction-trail.md).
+      "inf:trail:export",
+      "inf:trail:note",
       "inf:update:unsent",
       "inf:voice:mic-access",
       "inf:voice:open-mic-settings",

@@ -14,7 +14,12 @@ import {
 } from "@core/connection/viewHello";
 import { computerName } from "@core/devices/computerName";
 import { dialHome } from "@core/devices/dial";
-import { HomeLink, type HomeLinkOptions, type HomeLinkState } from "@core/devices/homeLink";
+import {
+  HomeLink,
+  type HomeLinkOptions,
+  type HomeLinkState,
+  INTERACTION_TRAIL,
+} from "@core/devices/homeLink";
 import type { Joined, JoinedHome } from "@core/devices/joinedHome";
 import { answerReachAsk, pinnedReach, pinnedReachThrough } from "@core/homeMove/reach";
 import type { HostNotifications, HostSecretsRecovery } from "@core/host";
@@ -990,6 +995,43 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
+    if (hatsChangeMissing(channel, this.link.state().homeChanges))
+      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
+    // A home without hat stability reads a saved hats row strictly, so a row carrying it is not sent.
+    if (
+      channel === "inf:settings:hats:set" &&
+      typeof rawArgs[0] === "object" &&
+      rawArgs[0] !== null &&
+      "stability" in rawArgs[0] &&
+      !listsChange(this.link.state().homeChanges, HATS_STABILITY)
+    )
+      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
+    if (
+      CHEATSHEET_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
+    )
+      throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
+    if (
+      ENGINE_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
+    )
+      throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
+    if (
+      LINE_ENDERS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)
+    )
+      throw new Error(m.viewLineEndersUpdateThere({ mac: this.homeName() }));
+    if (
+      CARD_BUTTON_WORDS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CARD_BUTTON_WORDS_SWITCH)
+    )
+      throw new Error(m.viewCardButtonWordsUpdateThere({ mac: this.homeName() }));
+    // A home without the change keeps no trail to read (docs/interaction-trail.md).
+    if (
+      channel === "inf:trail:records" &&
+      !listsChange(this.link.state().homeChanges, INTERACTION_TRAIL)
+    )
+      throw new Error(m.viewTrailUpdateThere({ mac: this.homeName() }));
     // An Allow on a Secrets use is this Mac's own signed answer, never a press there.
     if (
       channel === "inf:cards:act" &&

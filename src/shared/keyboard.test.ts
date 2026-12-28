@@ -116,6 +116,7 @@ describe("the command catalog", () => {
       "updates.home", // INF-4012: the first mate's computer's update row is chosen by name.
       "whats-new.show",
       "feedback.start", // INF-6172: /feedback in the message box, chosen by name or from the Help menu.
+      "trail.export", // The interaction trail's export, chosen by name or from the Help menu.
       "firstmate.reply",
       "call.mute", // INF-13692: the dictation key mutes a call, so command search alone names this.
       "message.take-back", // INF-6763: taking back the newest message is chosen by name; its icon sits beside the message.
@@ -266,6 +267,7 @@ describe("the command catalog", () => {
       "updates.home",
       "whats-new.show",
       "feedback.start",
+      "trail.export",
       "firstmate.reply",
       "call.toggle",
       "call.mute", // INF-13692: the shell mutes the call on.

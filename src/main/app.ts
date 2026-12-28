@@ -21,6 +21,7 @@ import { folderHolder } from "@core/helper/lock";
 import { JoinHeldError } from "@core/homeMove/joinHeld";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import type { Core } from "@core/index";
+import { HomeTrail } from "@core/interactionTrail/homeTrail";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { readShellGroups, SHELL_GROUPS_FILE } from "@core/placed/shellGroups";
@@ -59,6 +60,7 @@ import {
   languageOverride,
   startLanguage,
 } from "@shared/i18n/start";
+import { PROTOCOL_VERSION } from "@shared/ipc";
 import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
@@ -111,6 +113,7 @@ import { followWindowHiding } from "./host/outsideWords";
 import { chooseSecretRecoveryPaths } from "./host/secretRecoveryDialogs";
 import { sessionScreen } from "./host/sessionScreen";
 import { broadcast, registerIpc } from "./ipc";
+import { ownTrailSelf } from "./ipc/trailSelf";
 import { KeyReminderStore } from "./keyReminders";
 import { launchMarks } from "./launchMarks";
 import { deferCoreDisposal } from "./lifecycle";
@@ -1323,6 +1326,13 @@ export async function startApp(
             ...(Number.isInteger(standInViewFloor) ? { viewFloor: standInViewFloor } : {}),
             ...(changes ? { changes } : {}),
             ...(standInSpelling ? { speaks: standInSpelling } : {}),
+            // A request a press in a window started, kept under that press (docs/interaction-trail.md).
+            trail: new HomeTrail(
+              core.paths.homeTrailLogPath,
+              ownTrailSelf(),
+              standInContract ?? PROTOCOL_VERSION,
+              hostPlatform(),
+            ),
             appVersion: app.getVersion(),
           });
         },

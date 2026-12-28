@@ -58,6 +58,7 @@ import { crewGroupingHandlers } from "./dispatcher/crewGroupingHandlers";
 import { deviceReachHandlers } from "./dispatcher/deviceReachHandlers";
 import { deviceSwitchHandlers } from "./dispatcher/deviceSwitchHandlers";
 import { dictationHandlers } from "./dispatcher/dictationHandlers";
+import { homeSelfHandlers } from "./dispatcher/homeSelfHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
@@ -380,14 +381,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     read?.panel ? panelNamed(value, services.quota.latest()?.panelSignInNames ?? []) : value;
 
   const handlers: CoreHandlers = {
-    "inf:app:healthcheck": () => ({
-      ok: true as const,
-      version: host.app.version,
-      platform: host.app.platform,
-      protocolVersion: PROTOCOL_VERSION,
-      capabilities: [...HOME_CAPABILITIES],
-      changes: [...CONTRACT_CHANGES.names],
-    }),
+    ...homeSelfHandlers(host, services.paths),
     "inf:converse": async (turn) => {
       // Acceptance (including thread replies) stamps first-run state inside Firstmate.
       const projectFilter = projectFilterOf(turn, services.captainPlaces.fromPhone());

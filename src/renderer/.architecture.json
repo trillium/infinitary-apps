@@ -304,7 +304,7 @@
     {
       "from": "plugins",
       "to": "app",
-      "why": "reads the store and panel stack; reports focused frame typing for display"
+      "why": "reads the store and panel stack; reports focused frame typing for display; ties a frame's actions to the press they came with"
     },
     {
       "from": "plugins",
@@ -409,7 +409,7 @@
     {
       "from": "frameRealm",
       "to": "app",
-      "why": "marks controls with their key command"
+      "why": "names a pressed control as the window's key commands and interaction trail read it"
     },
     {
       "from": "personal",

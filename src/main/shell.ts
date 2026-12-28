@@ -295,6 +295,11 @@ export class Shell {
     return null;
   }
 
+  /** Which first mate the window shows: a kept one's id, or `OWN` for this computer's own. */
+  shownId(): string {
+    return this.shownView()?.id ?? OWN;
+  }
+
   /**
    * Whether the window shows another first mate than this computer's own,
    * which runs here or beside it in a command's program.

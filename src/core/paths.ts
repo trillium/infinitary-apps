@@ -90,6 +90,17 @@ export type AppPaths = {
   /** The call traces on the first mate's computer (`callTrace.ts`), kept a week; never sent. */
   callTracesDir: string;
   /**
+   * The interaction trail of this computer's window and app
+   * (docs/interaction-trail.md): one JSON record per line, appended only by
+   * the app's trail, moved aside to `trail.old.jsonl` past its bound.
+   */
+  trailLogPath: string;
+  /**
+   * The interaction trail of this home: each request a press sent it, and
+   * how it answered, appended only by the home's connection.
+   */
+  homeTrailLogPath: string;
+  /**
    * The task channel's keys (docs/axi-commands.md, "The channel"): 0700,
    * one 0600 file per task granted a command, emptied each time the app
    * opens and closes the channel, written only by `AxiChannel`.
@@ -227,6 +238,8 @@ export function appPathsFor(userData: string): AppPaths {
     memoryRecordPath: join(userData, "memory.jsonl"),
     panelLogPath: join(userData, "logs", "panels.log"),
     claudeRenewalRecordPath: join(userData, "logs", "claude-renewals.jsonl"),
+    trailLogPath: join(userData, "logs", "trail.jsonl"),
+    homeTrailLogPath: join(userData, "logs", "home-trail.jsonl"),
     updateFailureRecordPath: join(userData, "logs", "update-failures.jsonl"),
     callTracesDir: join(userData, "logs", "call-traces"),
     taskChannelDir: join(userData, "task-channel"),

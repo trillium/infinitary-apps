@@ -5,9 +5,15 @@
   "dialogChoose": "Choose",
   "dialogExport": "Export",
   "dialogLeaveIt": "Leave it",
+  "dialogOk": "OK",
   "dialogOnceClosedDetail": "Use its window. If no window came forward, it may still be finishing its work, and you can open Infinitary here once it closes.",
   "dialogOpenInDock": "Infinitary is already open.",
   "dialogOpenInDockDetail": "Click Infinitary in the Dock to show its window.",
   "dialogOpenOnceClosed": "Open here once it closes",
-  "dialogSandboxOffPackageDetail": "The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it."
+  "dialogSandboxOffPackageDetail": "The sandbox keeps web pages and cards apart from the rest of your computer. This system does not let Infinitary make it, as in a container, so Infinitary runs without it.",
+  "dialogShowInFolder": "Show in folder",
+  "dialogTrailNotSaved": "The interaction trail could not be saved.",
+  "dialogTrailSaved": "The interaction trail is saved in Downloads as {name}.",
+  "dialogTrailSavedDetail": "It holds your recent presses in this window, what each asked of your first mate and how each ended. Attach it to an issue to show what happened.",
+  "dialogTrailSavedWithoutFirstMate": "It holds your recent presses in this window and how each ended, but not your first mate's side: {reason}"
 }

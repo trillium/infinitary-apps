@@ -15,8 +15,9 @@ import { configureWindowsGit, findWindowsGit } from "@core/windowsGit";
 import { settingFrom } from "@shared/envSettings";
 import { app, powerMonitor, powerSaveBlocker } from "electron";
 import { hostPlatform } from "../core/platform";
-import { readSelfSourceAsync, readSelfSourceIdentity } from "../core/selfSource/resolve";
+import { readSelfSourceAsync } from "../core/selfSource/resolve";
 import { electronAwakePort } from "./awakeHold";
+import { ownBuildIdentity } from "./buildIdentity";
 import { chooseChromiumPasswordStore } from "./chromiumPasswordStore";
 import { keepCrashFile } from "./crashFile";
 import { registerFrameScheme } from "./frames/frameScheme";
@@ -253,19 +254,7 @@ export function runWorkMode(args: readonly string[], mainDir: string): void {
       followProcessesGone(app, hear);
     },
     // Which build this is, which its hello tells its home (docs/devices.md, "Matching the home's build").
-    build: buildIdentityOf({
-      packaged: app.isPackaged,
-      appDir: app.getAppPath(),
-      releaseCommit: app.isPackaged
-        ? readSelfSourceIdentity({
-            isPackaged: true,
-            resourcesPath: process.resourcesPath,
-            appPath: app.getAppPath(),
-            version: app.getVersion(),
-            computer: hostname(),
-          }).commit
-        : null,
-    }),
+    build: ownBuildIdentity(),
     appDir: app.getAppPath(),
     source: () =>
       readSelfSourceAsync({

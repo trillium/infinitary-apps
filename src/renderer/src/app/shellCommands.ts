@@ -647,6 +647,9 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     shell.focusMainMessage();
     shell.beginDraft(FEEDBACK_DRAFT);
   },
+  // The main process says where the file went, or why it could not write
+  // it, in a box of its own, so a refusal needs nothing more here.
+  "trail.export": () => void window.infinitary.trail.export().catch(() => {}),
   "call.toggle": () => {
     if (anyCallOn()) endCall();
     else callFirstMate();

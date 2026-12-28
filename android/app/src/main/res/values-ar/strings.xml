@@ -5343,6 +5343,8 @@
     <string name="phoneSceneWaitingBatchCheck">في انتظار فحص الدفعة</string>
     <string name="phoneSceneWaitingChecks">في انتظار الفحوصات</string>
     <string name="phoneSceneWorking">يعمل</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">يذهب كلٌّ منها مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على أسمائها، لا على قيمها أبدًا، وكل استخدام يسألك كما من قبل.</string>
     <string name="phoneSecretsAskNoteOne">يذهب مباشرةً إلى الأسرار ولا يُعرض مرة أخرى. يحصل نائب القبطان والطاقم على اسمه، لا على قيمته أبدًا، وكل استخدام يسألك كما من قبل.</string>
     <string name="phoneSecretsAskPlace">المكان: %1$s</string>
@@ -5760,6 +5762,7 @@
     <string name="placeUseWhenWaitModelsLater">في الانتظار: حتى يوم لاحق لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
     <string name="placeUseWhenWaitModelsOpen">في الانتظار: لا يُسمح الآن لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
     <string name="placeUseWhenWaitOpen">في الانتظار: لا يُسمح الآن لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها عندما يُسمح لأحدها.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">وصول %1$s</string>
     <string name="planNeedPartApproved">الموافقة على دمج الجزء %1$s</string>
     <string name="planNeedPartDone">اكتمال الجزء %1$s</string>
@@ -7279,6 +7282,8 @@
     <string name="settingsConnectorRemove">إزالة</string>
     <string name="settingsConnectorResume">استئناف</string>
     <string name="settingsConnectorTitle">الخدمات المتصلة</string>
+    <string name="settingsConnectorUsage">Serve crew and account use</string>
+    <string name="settingsConnectorUsageNote">A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.</string>
     <string name="settingsConnectorWaiting">بانتظار ردك على بطاقته</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>
     <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>

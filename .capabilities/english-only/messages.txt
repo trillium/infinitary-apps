@@ -340,6 +340,8 @@ phoneReadStop
 phoneReadWord
 phoneRecordPinSetting
 phoneRecordPinSettingScope
+phoneSecretsAskFileICloud
+phoneSecretsAskFileUnread
 phoneSettingsDevices
 phoneSettingsGeneral
 phoneSettingsNotificationsViaStore
@@ -358,6 +360,7 @@ placeUseWhenWaitModelsDays
 placeUseWhenWaitModelsLater
 placeUseWhenWaitModelsOpen
 placeUseWhenWaitOpen
+placeUseWhenWaitSpent
 refuseCardBackIsOff
 refuseCursorlessIsOff
 refuseFastPathButtonsAreOff
@@ -534,6 +537,8 @@ settingsConnectorRefused
 settingsConnectorRemove
 settingsConnectorResume
 settingsConnectorTitle
+settingsConnectorUsage
+settingsConnectorUsageNote
 settingsConnectorWaiting
 settingsConnectorZoom
 settingsConnectorZoomNote

@@ -4136,6 +4136,8 @@
 "phoneSceneWaitingBatchCheck" = "Waiting for the batch check";
 "phoneSceneWaitingChecks" = "Waiting for checks";
 "phoneSceneWorking" = "Working";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Each goes straight into Secrets and is never shown again. Your first mate and crew get their names, never the values, and each use still asks you.";
 "phoneSecretsAskNoteOne" = "It goes straight into Secrets and is never shown again. Your first mate and crew get its name, never the value, and each use still asks you.";
 "phoneSecretsAskPlace" = "Place: %1$@";
@@ -4449,6 +4451,7 @@
 "placeUseWhenWaitModelsLater" = "Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.";
 "placeUseWhenWaitModelsOpen" = "Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
 "placeUseWhenWaitOpen" = "Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@ arrives";
 "planNeedPartApproved" = "part %1$@ is approved to merge";
 "planNeedPartDone" = "part %1$@ is done";
@@ -5540,6 +5543,8 @@
 "settingsConnectorRemove" = "Remove";
 "settingsConnectorResume" = "Resume";
 "settingsConnectorTitle" = "Connected services";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "Waiting for your answer on its card";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";

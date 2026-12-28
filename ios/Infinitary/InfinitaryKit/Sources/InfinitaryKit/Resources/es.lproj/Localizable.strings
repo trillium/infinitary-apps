@@ -4136,6 +4136,8 @@
 "phoneSceneWaitingBatchCheck" = "Esperando la comprobación del lote";
 "phoneSceneWaitingChecks" = "Esperando las comprobaciones";
 "phoneSceneWorking" = "Trabajando";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Cada uno va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben sus nombres, nunca los valores, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskNoteOne" = "Va directamente a Secretos y no vuelve a mostrarse. Tu primer oficial y tu tripulación reciben su nombre, nunca el valor, y cada uso te lo sigue preguntando.";
 "phoneSecretsAskPlace" = "Lugar: %1$@";
@@ -4449,6 +4451,7 @@
 "placeUseWhenWaitModelsLater" = "Esperando: hasta otro día, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola entonces.";
 "placeUseWhenWaitModelsOpen" = "Esperando: ahora mismo, ningún modelo que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguno lo permita.";
 "placeUseWhenWaitOpen" = "Esperando: ahora mismo, ninguna cuenta que pueda usar tiene permitido ejecutar esto según sus reglas de «Usar cuando». Empieza sola cuando alguna lo permita.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "llegue %1$@";
 "planNeedPartApproved" = "la parte %1$@ se apruebe para fusionar";
 "planNeedPartDone" = "la parte %1$@ esté terminada";
@@ -5540,6 +5543,8 @@
 "settingsConnectorRemove" = "Quitar";
 "settingsConnectorResume" = "Reanudar";
 "settingsConnectorTitle" = "Servicios conectados";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "Esperando tu respuesta en su tarjeta";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";

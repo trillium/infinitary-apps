@@ -965,11 +965,23 @@ The vocabulary beyond plain text:
 - Old and new wording: a `<figure data-inf-wording>` holding a `<blockquote data-inf-before>` and a `<blockquote data-inf-after>`, which every reader draws marked (Old and new wording, above).
 - Sizing: whatever units the body needs; relative ones follow the card.
 
-Links open through the app's safe external opener: https anywhere, plus http to loopback (`localhost`, `127.0.0.1`, `[::1]`) and to genuine `.localhost` subdomains, single-level or nested (`http://app.localhost:1355`, `http://task-1.soapbox.localhost:1355`).
-Public http, lookalikes such as `localhost.example.com` or `evillocalhost`, other schemes and addresses without a scheme are ignored without feedback.
-An address written as words in a card's body is a link too (INF-7045): the card frame's bridge wraps each one the opener would take in `<a href data-inf-address>`, on the computer and the phone alike (`src/shared/plugins/frameLinkScript.ts`).
-It links nothing, and unwraps no address too long to open, until the browser has read the whole body, since a rewrite while the body is still being read can lose words or link part of an address; it then does so again whenever the body changes.
-The data behind which words count as an address, the trailing punctuation and unmatched closing bracket it leaves outside, and which addresses the opener takes has one owner, `src/shared/linkify.ts`, which the bridge's text splices in and the phone's contract carries; the bridge's own `addressIn`, `unmatched` and `opens`, and the phone's `PhoneLinkedWords` for a thread's messages, mirror its trimming and opener logic, so a change to that logic changes all three.
+Links open through the app's safe external opener: https anywhere, plus http to loopback (`localhost`, `127.0.0.1`, `[::1]`), to genuine `.localhost` subdomains, single-level or nested (`http://app.localhost:1355`, `http://task-1.soapbox.localhost:1355`), and to the person's own computers by their short names (`http://macbook:8300`).
+Those names are `computerLinkNames`'s: each computer on the device list by the name it shows, its own name and the host of the address it was added at, and this computer by its own name and the one chosen for it, each only when it is one DNS label, such as a private network's resolver answers for, never a phone's.
+The window reads them from the first mate it shows, and main's open-external gate reads them again before it opens plain http to one.
+Public http, lookalikes such as `localhost.example.com` or `evillocalhost`, a name that is not one of the person's computers, other schemes and addresses without a scheme never open; a press on one shows a short notice on the card naming the address, with Copy (`docs/ui-plugins.md`, "A frame's links").
+An address written as words in a card's body is a link too (INF-7045):
+the card frame's bridge wraps each one the opener would take in `<a href data-inf-address>`,
+on the computer and the phone alike (`src/shared/plugins/frameLinkScript.ts`).
+It links nothing,
+and unwraps no address too long to open,
+until the browser has read the whole body,
+since a rewrite while the body is still being read can lose words or link part of an address;
+it then does so again whenever the body changes.
+A computer's short name and port written with no scheme, such as `macbook:8300` or `macbook:8300/status`, is an address the same way, linked to its http address, for a name of the person's own computers alone; one joined to a longer word, host, path or user (`sam@macbook:22`, `a.macbook:80`) stays words.
+The window hands the frame those names in the bridge's `computers` message; the phone reads no device list and sends none, so it links no short name.
+Settings, Appearance, "Link your computers' addresses in cards" (`computerLinks`, on by default) turns this off and on: off, the window hands the frame no names, the bridge turns each address it linked to a computer back into words on a body already shown, a thread's words link none, and main's gate opens plain http to none.
+A page in a browser (`docs/web-view.md`) opens such an address in its own browser, as the window's card links read the names (`src/renderer/src/webView/pageComputers.ts`).
+The data behind which words count as an address, the trailing punctuation and unmatched closing bracket it leaves outside, and which addresses the opener takes has one owner, `src/shared/linkify.ts`, which the bridge's text splices in and the phone's contract carries; the bridge's own `addressIn`, `unmatched`, `opens` and `addressesFound`, and the phone's `PhoneLinkedWords` for a thread's messages, mirror its trimming, finding (`addressesIn`) and opener logic, so a change to that logic changes all three.
 A card's thread links the addresses in its messages the same way, on the computer and the phone (`docs/card-threads.md`, "The shell").
 An address stays words inside a link, button, summary, form field, option, `data-inf-action` or `data-inf-draft` element, `role=button` element, editable area, script, style or drawing; inside a choice's label it links, and a press on it opens it and leaves the choice as it was.
 A panel's words are not a card's: its frame links no address.
@@ -993,7 +1005,13 @@ A script is for behavior - drawing a `<canvas>`, toggling a view, wiring a contr
   The app may load a card's page before it is shown and holds its scripts and its CSS and SVG animations until then, so nothing of the card's own plays unseen.
   A `DOMContentLoaded` or `load` listener a script adds still runs once; `document.write` does not work.
 - The bridge is `window.inf`: `inf.action(id, value?)` raises a declared action (the same ids as the card's `actions`; anything else is refused, and a value may be 4KB); `inf.theme` is the current theme and `inf.onTheme(listener)` fires when it changes - read token colors from `getComputedStyle(document.body)` again then; `inf.data(src)` answers the text of a data file the body names (Data by reference, above).
-  A card, the crewmate's or the first mate's, may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
+  A card,
+  the crewmate's or the first mate's,
+  may also read live app data while it is open:
+  `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`,
+  and nothing else;
+  a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`,
+  "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
   A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.

@@ -13,7 +13,8 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { isAllowedWindowOpenUrl, linkedComputerNames } from "@core/openExternal";
+import { appPathsFor } from "@core/paths";
 import { hostPlatform, hostSystemVersion } from "@core/platform";
 import { writePrivateFile } from "@core/secrets/custody";
 import { readStandIns } from "@core/standIns";
@@ -486,8 +487,19 @@ export function registerIpc(options: IpcOptions): void {
   // frame's links"); refusal returns `{ ok: false, refused: true }` so the
   // window can surface it.
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
-    if (!isAllowedOpenExternalUrl(url)) {
-      console.warn(`[infinitary] link ${url}: not opened, it is not an address the app opens`);
+    // The person's computer names come from the first mate this window
+    // shows, as the window's own link gate read them.
+    const computers = () =>
+      linkedComputerNames({
+        look: () => shell.dispatch("inf:settings:appearance:get", []),
+        devices: () => shell.dispatch("inf:devices:list", []),
+        own: () => shell.dispatch("inf:devices:own-name", []),
+      });
+    if (!(await isAllowedWindowOpenUrl(url, computers))) {
+      // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
+      console.warn(
+        `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,
+      );
       return { ok: false as const, refused: true as const };
     }
     try {

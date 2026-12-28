@@ -202,6 +202,13 @@ export type FrameMountSpec = {
    */
   addresses?: true;
   /**
+   * The short names of the person's own computers, for a card body's mount:
+   * the bridge links each one's name and port written as words, such as
+   * `macbook:8300` (src/shared/linkify.ts). Pushed before the `keys` message
+   * that starts the linking, and again on every change.
+   */
+  computers?: readonly string[];
+  /**
    * The one of those keys a rest elsewhere in the window lights (INF-237),
    * or null: pushed with the keys and again to every new document.
    */
@@ -791,6 +798,9 @@ export class FrameController {
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });
+        if (this.spec.computers) {
+          this.port.post({ fm: V, type: "computers", names: [...this.spec.computers] });
+        }
         // The keys the host hears from this document: a picture's, for a
         // mount that opens pictures, and an Escape that leaves it. Before the
         // task keys and references: a card's addresses link first, so a key

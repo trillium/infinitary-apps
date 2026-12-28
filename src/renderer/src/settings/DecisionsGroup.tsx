@@ -1031,6 +1031,7 @@ const USE_WORDS: Record<
   },
   "stale-cards": {
     name: m.settingsDecisionUseStaleCardsName,
+    does: m.settingsDecisionUseStaleCardsDoes,
     reads: m.settingsDecisionUseStaleCardsReads,
   },
   "card-reader": {

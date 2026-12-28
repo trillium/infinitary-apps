@@ -429,10 +429,15 @@ A picture of one of a window's screens, `inf:window:picture`, which a connected 
 A window's changes wait only on that window's other changes, never on this computer's Settings writes.
 A sign-in, to a subscription or an integration, waits in neither line (`ActionLine.waitsOnPerson`): it can wait on a person for minutes, and a Settings write that never ended once held a welcome screen's Connect for hours with nothing shown.
 A panel pressed in that computer's window asks its window's own settings the same way, as the captain there, and the trail names the panel and the computer (`panelChange.ts`, `docs/ui-plugins.md`, "Changing settings").
+A connected program's `zoom` asks a window's Size the same way, as the captain, through the connector's dispatch (`bindConnector`, `docs/screens.md`, "Zoom").
 The key reminder only a window's own program keeps, so the first mate's computer asks its own window for it through the local door (`LocalWindow`, and the window beside a command), and a reminder no window answers reads as unknown in `app_state`.
 When no such window is connected, nothing is sent and nothing changes, and the first mate is told so.
 When a window was asked but did not answer within thirty seconds (`WINDOW_ANSWER_WAIT_MS`), or answered what the contract does not admit, the change may or may not have been made there, and the first mate is told to look before asking again.
-The connection holds each ask's id for the window it went to until that window answers, its channel’s wait runs out or that window leaves, whichever comes first (`heldAsks`, `src/core/connection/heldAsks.ts`); an answer after that reaches nothing.
+The connection holds each ask's id for the window it went to until that window answers,
+its channel’s wait runs out or that window leaves,
+whichever comes first (`heldAsks`,
+`src/core/connection/heldAsks.ts`);
+an answer after that reaches nothing.
 
 ## The first mate's own words
 
@@ -448,7 +453,9 @@ The first mate's core writes its own computer as this computer (`HERE`, `src/sha
   A project's Runs on line, a computer gone out of reach and the way to run a waiting task here instead save theirs, so a project moved back reads "harbour-site runs on MacBook Pro now" and its next task "starts on MacBook Pro" there.
 - In a task's record (`inf:tasks:detail`), each Activity line the core marks as its own words (`saidHere`, set by `condenseActivity` in `src/core/tasks/recordActivity.ts`), folded lines included: what the host, its own steering or the first mate wrote, never the captain's words or a crewmate's.
   A pull request a line links moves with the words before it.
-  A line whose fact saves this computer as a place has its places named and its words worded again, as a feed line's are, so Automatic's line choosing the first mate's computer reads "Automatic chose MacBook Pro" in the view's language.
+  A line whose fact saves this computer as a place has its places named and its words worded again,
+  as a feed line's are,
+  so Automatic's line choosing the first mate's computer reads "Automatic chose MacBook Pro" in the view's language.
   The record's Activity draws a line's timeline reading in its place (`timeline`, `src/core/tasks/taskTimeline.ts`), so each reading the same writers wrote is named the same way: its summary, its whole text and its retained details (`speaksAsFirstMatesComputer`, `src/shared/tasks.ts`).
   The brief and a turn's decision are kept exactly as served and stay as written.
   The record's newest problem (`plainProblem`) is named too, and so is why its start could not begin (`startNotice`), which the host writes from the same failure as its own Activity line.

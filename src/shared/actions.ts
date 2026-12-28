@@ -1550,10 +1550,11 @@ export type ActionActor =
        */
       stillStands?: () => void;
       /**
-       * A window's own setting a panel changed on the captain's press in
-       * another computer's window (docs/ui-plugins.md, "Changing settings"):
+       * A window's own setting changed in another computer's window, on the
+       * captain's press of a panel there (docs/ui-plugins.md, "Changing
+       * settings") or a connected program's `zoom` (docs/screens.md, "Zoom"):
        * that computer's window, the line, and its value as read there. Set
-       * only by `personal/panelChange.ts`.
+       * only by `personal/panelChange.ts` and the connector's `bindConnector`.
        */
       window?: {
         deviceId: string;

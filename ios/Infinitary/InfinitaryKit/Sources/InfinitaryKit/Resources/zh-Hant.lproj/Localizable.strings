@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "最多 %1$@ 自己的資料";
 "cardConsentMoves" = "操作";
 "cardConsentMovesDetail" = "你的任務，每次僅在你於面板中點按或按鍵時。它永遠不能合併或捨棄。";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "在你點按時可將你的任務排入佇列、開始和放棄";
 "cardConsentMovesValue" = "你點按時的任務：排入佇列、開始和放棄";
 "cardConsentNothingOfYours" = "不讀取你的內容";

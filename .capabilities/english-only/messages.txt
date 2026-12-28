@@ -46,6 +46,7 @@ automationPacedOff
 automationPacedOn
 cardClaudeOwnFolderUseToken
 cardClaudeOwnFolderUseTokenFrom
+cardConsentMovesFastPath
 cardPageEnd
 cardPageNoteClosedMark
 cardPageNoteLead

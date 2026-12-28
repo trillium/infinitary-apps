@@ -61,6 +61,7 @@ import {
   NOT_ANSWERING_IN_REPLY,
   WHO_ALLOWS,
 } from "./connectorConsentWords";
+import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool } from "./newTaskTool";
 import {
@@ -1274,12 +1275,22 @@ export class ConnectorTools {
         name: "task_button",
         ability: "run",
         description:
-          "Start, stop, continue, queue, unqueue or drop a task. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant.",
+          "Start, stop, continue, queue, unqueue or drop a task, or put it on the fast path (fast_path) or take it off (leave_fast_path), which starts its waiting heavy runs first. Stop ends started work and needs the stop or the danger grant; drop needs the danger grant. The fast path buttons are off while Settings, Appearance, Fast path buttons is off.",
         input: z.strictObject({
           key: task,
-          button: z.enum(["start", "stop", "continue", "queue", "unqueue", "drop"]),
+          button: z.enum([
+            "start",
+            "stop",
+            "continue",
+            "queue",
+            "unqueue",
+            "drop",
+            ...FAST_PATH_BUTTONS,
+          ]),
         }),
         run: async (input: { key: string; button: string }, caller) => {
+          if (input.button === "fast_path" || input.button === "leave_fast_path")
+            return fastPathButton(this.host, await this.taskOf(input.key), input);
           const ops = {
             start: "start-task",
             stop: "stop-task",

@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "حتى %1$@ من البيانات الخاصة بها";
 "cardConsentMoves" = "ينقل";
 "cardConsentMovesDetail" = "مهامك، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يمكنها أبدًا الدمج أو التجاهل.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "يمكنه وضع مهامك في قائمة الانتظار وبدؤها وإسقاطها عند نقرك";
 "cardConsentMovesValue" = "مهامك عند نقرك: وضعها في قائمة الانتظار وبدؤها وإسقاطها";
 "cardConsentNothingOfYours" = "لا شيء من بياناتك";

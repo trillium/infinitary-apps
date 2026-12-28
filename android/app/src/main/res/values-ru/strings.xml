@@ -1104,6 +1104,7 @@
     <string name="cardConsentKeepsUpTo">До %1$s собственных данных</string>
     <string name="cardConsentMoves">Управляет</string>
     <string name="cardConsentMovesDetail">Вашими задачами, каждой только по вашему щелчку или нажатию клавиши на панели. Она никогда не сливает и не отбрасывает изменения.</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">Может ставить в очередь, запускать и снимать ваши задачи по вашему щелчку</string>
     <string name="cardConsentMovesValue">Вашими задачами по вашему щелчку: ставит в очередь, запускает и снимает</string>
     <string name="cardConsentNothingOfYours">Ничего вашего</string>

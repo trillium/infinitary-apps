@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Hasta %1$@ de datos propios";
 "cardConsentMoves" = "Mueve";
 "cardConsentMovesDetail" = "Tus tareas, cada una solo cuando haces clic o pulsas una tecla en el panel. Nunca puede fusionar ni descartar.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Puede poner en cola, iniciar y abandonar tus tareas cuando haces clic";
 "cardConsentMovesValue" = "Tus tareas cuando haces clic: poner en cola, iniciar y abandonar";
 "cardConsentNothingOfYours" = "Nada tuyo";

@@ -5,8 +5,10 @@ name: fork-ledger
 # runs in another repository.
 #
 # A push to main names each landed commit the ledger lacks, in the entry that
-# commit edited, and pushes the naming commits straight to main. A commit it
-# cannot place fails the run, which names the commit and what to run.
+# commit edited or, for a commit a merge brought in that places no entry alone,
+# the entry its merged branch belongs to, and pushes the naming commits straight
+# to main. A commit it cannot place fails the run, which names the commit and
+# what to run.
 # GitHub starts no workflow for a push made with a job's own token, so a
 # naming commit starts neither this again nor main's check.
 # A pull request fails while its change edits no entry that job could use.

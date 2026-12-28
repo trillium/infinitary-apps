@@ -1192,6 +1192,7 @@
     <string name="cardConsentKeepsUpTo">حتى %1$s من البيانات الخاصة بها</string>
     <string name="cardConsentMoves">ينقل</string>
     <string name="cardConsentMovesDetail">مهامك، كلٌّ منها فقط عند نقرك أو ضغطك مفتاحًا داخل اللوحة. لا يمكنها أبدًا الدمج أو التجاهل.</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">يمكنه وضع مهامك في قائمة الانتظار وبدؤها وإسقاطها عند نقرك</string>
     <string name="cardConsentMovesValue">مهامك عند نقرك: وضعها في قائمة الانتظار وبدؤها وإسقاطها</string>
     <string name="cardConsentNothingOfYours">لا شيء من بياناتك</string>

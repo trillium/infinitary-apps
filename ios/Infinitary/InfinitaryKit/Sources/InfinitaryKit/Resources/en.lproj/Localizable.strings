@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Up to %1$@ of data of its own";
 "cardConsentMoves" = "Moves";
 "cardConsentMovesDetail" = "Your tasks, each only when you click or press a key in it. It can never merge or discard.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Can queue, start and drop your tasks when you click";
 "cardConsentMovesValue" = "Your tasks when you click: queue, start and drop";
 "cardConsentNothingOfYours" = "Nothing of yours";

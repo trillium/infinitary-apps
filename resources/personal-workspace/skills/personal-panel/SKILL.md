@@ -197,6 +197,7 @@ which it allows now and why not, and a never-started `drop-task` sends the keys 
 row's `tasks.detail` `dropEffects` as its review. Opening, showing, aiming and moving count
 only from the captain's own click or key in the panel or its card; otherwise they do nothing
 and answer `false` (a move answers why). Merge and discard are never moves.
+A queue view reading `computers.resources` also gets `tasks.fastPath(taskId, on)` on a desktop window: pass a waiting run's `taskId` to put its whole task first in line (`on` false leaves it); it answers like a move, counts only from the captain's click or key, and is absent while Settings, Appearance, Fast path buttons is off.
 With `"actions": ["theme", "window-size"]` in `manifest.json` it gets
 `settings.change(action, value)`, which changes one of those settings the way the first
 mate's `app_change` does, with the same value (`PanelChangeSetting` lists the settings a panel

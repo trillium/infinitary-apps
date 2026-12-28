@@ -972,6 +972,7 @@
     <string name="cardConsentKeepsUpTo">자체 데이터 최대 %1$s</string>
     <string name="cardConsentMoves">이동</string>
     <string name="cardConsentMovesDetail">내 작업은 패널 안에서 클릭하거나 키를 누를 때만 하나씩 다뤄요. 병합하거나 폐기할 수는 없어요.</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">클릭할 때 작업을 대기열에 넣고, 시작하고, 중단할 수 있어요</string>
     <string name="cardConsentMovesValue">클릭할 때 내 작업: 대기열에 넣기, 시작, 중단</string>
     <string name="cardConsentNothingOfYours">내 데이터 없음</string>

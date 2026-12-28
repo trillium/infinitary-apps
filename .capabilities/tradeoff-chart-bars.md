@@ -1,7 +1,7 @@
 # Tradeoff charts drawn as bars, or as the plane and radar
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `ca61710ed` `34a61c475` `a973213a9` `02ccf9ffb` `690e47151` `3f1d9eb0b` `12d389dfb` `527497b2c` `c8ce50a7e` `f9792b491`
+- Commits: `ca61710ed` `34a61c475` `a973213a9` `02ccf9ffb` `690e47151` `12d389dfb` `527497b2c` `c8ce50a7e` `f9792b491`
 - Upstream change: none
 - Present in the tree: `src/shared/tradeoffBars.ts` `src/shared/tradeoffChartStyle.ts` `src/renderer/src/plugins/frames/tradeoffBarsStyle.ts` `src/shared/contract-changes/tradeoff-chart.md`
 

@@ -535,7 +535,9 @@ It is a warning, not a cap: only the crewmate knows whether its program can use 
 Running shows the same declaration with its admitted state; it never calls that declaration measured use.
 A running run whose program ended while processes it left live on says so and how many are left (`processesLeft`) in place of Running.
 A lost connection preserves explicitly unavailable last-known run state instead of implying the run ended.
-The row adds no control or task status.
+The row adds no task status.
+A run waiting behind others (`ahead` above 0) on a task not yet on the fast path gets a Fast path button in the row (`data-task-load-fast-path`), shown while Settings, Appearance, Fast path buttons is on; it puts the whole task on the fast path ("The captain's fast path"), and at the next two-second feed push the row reads first in line (zero ahead, Urgent first), with Leave fast path on the record's own button.
+The same press is `PanelProps.tasks.fastPath(taskId, on)` for a queue view reading `computers.resources`, which passes a waiting run's `taskId` (`docs/ui-plugins.md`, "A panel's cards"), and the connector's `task_button` `fast_path` and `leave_fast_path` (`docs/connector.md`).
 Living declarations count as background work for the existing task witness, even after the requesting shell exits; a remote declaration must still have fresh contact.
 
 The optional load facts ride the existing computer-resource view and its two-second feed.

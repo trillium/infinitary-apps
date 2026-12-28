@@ -163,9 +163,10 @@ A new day starts at 4:00 AM, your crew keeps working behind the cover, and the s
 
 **Fast path buttons** is on by default.
 It shows **Fast path** beside Pin on a task's record, on its row in Tasks and in its board tile's menu, for work that is open or running.
+A run waiting behind others also shows **Fast path** in the Run cell of its task's record.
 Fast path sets the task to Urgent, so its waiting heavy runs start ahead of every other run in each computer's line; a run that is already going is never stopped, and a run still waits for room and for memory pressure to ease.
 **Leave fast path** puts back the priority the task had.
-Turned off, the buttons are hidden and every task's priority stays as it is.
+Turned off, the buttons are hidden, a connected program's fast path and leave fast path presses are refused, and every task's priority stays as it is.
 
 ### Tradeoff charts
 

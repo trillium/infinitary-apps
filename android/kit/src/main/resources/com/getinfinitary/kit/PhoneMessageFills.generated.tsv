@@ -880,6 +880,7 @@ cardConsentKeepsLittle
 cardConsentKeepsUpTo	size	
 cardConsentMoves		
 cardConsentMovesDetail		
+cardConsentMovesFastPath		
 cardConsentMovesLine		
 cardConsentMovesValue		
 cardConsentNothingOfYours		

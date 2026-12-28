@@ -1,13 +1,13 @@
 # A push to main names its landed commits in this ledger
 
 - Status: kept (compared with upstream main 7fdd090c2)
-- Commits: `b3cbaa7e5` `eb24a7dca`
+- Commits: `b3cbaa7e5` `eb24a7dca` `66b03926b`
 - Upstream change: none
 - Present in the tree: `.github/workflows/fork-ledger.yml` `.capabilities/name-landed.mjs` `.capabilities/ledger.mjs` `tests/fork-ledger-workflow.test.ts`
 
 ## What
 
-On each push to the fork's main, `fork-ledger.yml` names every landed commit this ledger lacks, in the entry that commit edited, and pushes the naming commits straight to main. When main moves before the push, it names again on the newest commit. A commit it cannot place fails the run, which names the commit and the command to run.
+On each push to the fork's main, `fork-ledger.yml` names every landed commit this ledger lacks, in the entry that commit edited, and pushes the naming commits straight to main. A commit that a merge on main's own line brought in, and that edits no entry or several without marking one, is named in the entry its merged branch's whole change belongs to; each branch of a merge of several is read on its own. When main moves before the push, it names again on the newest commit. A commit it cannot place fails the run, which names the commit and the command to run.
 
 On a pull request, it fails a change that edits no entry the naming could use and says what to write. `pnpm check:changed` runs the same check before each push, whenever it runs its release-notes check, in a checkout that has this folder.
 
@@ -18,6 +18,8 @@ When main moves while a main check waits for an alpha cut, that check cancels it
 A squash gives a change its hash only when it lands, so each landed change needed a second pull request of its own to write that hash here.
 
 A crewmate who opened the pull request first learned of the missing entry from a failed check: 24 runs on 24 branches in the week to 2026-12-24.
+
+A merge that keeps a branch's commits lands each of them as it was, and most of a branch's later commits edit code alone. The pull request check reads the branch's change as a whole, so the naming reads it the same way; before it did, two such merges left 119 commits it could not place, and every main run after them failed.
 
 GitHub starts no workflow for a push made with a job's own token. A naming push therefore moves main with no newer run behind it, and a main check that cancelled itself for it would have left the change unchecked.
 

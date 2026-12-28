@@ -837,6 +837,7 @@
 "cardConsentKeepsUpTo" = "Tối đa %1$@ dữ liệu riêng";
 "cardConsentMoves" = "Thao tác";
 "cardConsentMovesDetail" = "Các tác vụ của bạn, chỉ khi bạn nhấn chuột hoặc nhấn phím trong đó. Bảng không bao giờ có thể gộp hoặc hủy bỏ.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Có thể xếp hàng, khởi chạy và bỏ qua tác vụ của bạn khi bạn nhấn";
 "cardConsentMovesValue" = "Tác vụ của bạn khi bạn nhấn: xếp hàng, khởi chạy và bỏ qua";
 "cardConsentNothingOfYours" = "Không lưu gì của bạn";

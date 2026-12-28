@@ -9142,6 +9142,7 @@
     <string name="shellCallOpenSettings">설정 열기</string>
     <string name="shellCallTryAgain">다시 시도</string>
     <string name="shellCallUnavailable">실시간 음성 모델의 로그인 또는 키가 없어졌어요.</string>
+    <string name="shellCardConnectorPick">%2$s이(가) %1$s 버튼을 누르려 했어요. 내 클릭으로만 누를 수 있어요</string>
     <string name="shellCardFoldPanels">패널 접기</string>
     <string name="shellCardMateAnswering">일등항해사가 이 카드에서 답하는 중이에요</string>
     <string name="shellCardNotesFirst">먼저 메모를 답장으로 보내세요</string>

@@ -7735,6 +7735,7 @@
   {"said":{"m":"shellCallOpenSettings"},"words":"Open settings"},
   {"said":{"m":"shellCallTryAgain"},"words":"Try again"},
   {"said":{"m":"shellCallUnavailable"},"words":"The live voice model's sign-in or key is gone."},
+  {"said":{"m":"shellCardConnectorPick","a":{"label":"‹label›","service":"‹service›"}},"words":"‹service› wanted to press ‹label›: only your click presses it"},
   {"said":{"m":"shellCardFoldPanels"},"words":"Fold panels"},
   {"said":{"m":"shellCardMateAnswering"},"words":"Your first mate is answering on this card"},
   {"said":{"m":"shellCardNotesFirst"},"words":"Send the notes as a reply first"},

@@ -10,6 +10,7 @@
   "shellCallOpenSettings": "打开设置",
   "shellCallTryAgain": "重试",
   "shellCallUnavailable": "实时语音模型的登录或密钥已不存在。",
+  "shellCardConnectorPick": "{service} 想按下 {label}：只有你的点击才能按下",
   "shellCardFoldPanels": "折叠面板",
   "shellCardMateAnswering": "你的大副正在这张卡片上回答",
   "shellCardNotesFirst": "请先把批注作为回复发送",

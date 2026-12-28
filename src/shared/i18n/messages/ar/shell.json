@@ -10,6 +10,7 @@
   "shellCallOpenSettings": "فتح الإعدادات",
   "shellCallTryAgain": "إعادة المحاولة",
   "shellCallUnavailable": "لم يعد تسجيل دخول نموذج الصوت المباشر أو مفتاحه موجودًا.",
+  "shellCardConnectorPick": "أراد {service} الضغط على {label}: لا يضغطه إلا نقرتك",
   "shellCardFoldPanels": "طي اللوحات",
   "shellCardMateAnswering": "نائب القبطان يجيب في هذه البطاقة",
   "shellCardNotesFirst": "أرسل الملاحظات كرد أولًا",

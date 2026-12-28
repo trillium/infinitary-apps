@@ -72,7 +72,7 @@ A `mac` may hold one of each at once; a `view` device is only ever a view, and a
 
 ## The local door
 
-The door's `/command` path also serves `captain.connector`, one MCP request line from a service the captain allowed (`docs/connector.md`).
+The door's `/command` path also serves `captain.connector`, one MCP request line from a service the captain allowed, and `captain.connector-listen`, which holds a request up to 45 seconds for an update to a resource the service's client session subscribed to (`docs/connector.md`).
 
 How a client on the home itself, as the same account, reaches the connection with no pairing: the window there, and any second local client, such as a command (`src/core/connection/localDoor.ts`).
 It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by its address").
@@ -117,6 +117,8 @@ A door removes the folder only while its `key` is still this door's own, so a fi
   It rides the window's existing connection as the captain at this computer, over `inf:command:op` (`src/shared/commandRelay.ts`, `src/shared/contract-changes/command-relay.md`), a `views` request the first mate runs through its own command door (`CommandRelay`, `CommandDoor.relay`): `api` and the cards, tasks and `watch` verbs, `card open --newest`'s reads of the cards included, `mcp-call`, `note` and `--on` another computer or a phone.
   The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
   A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
+- **No listen for a connected program.**
+  `mcp-listen` is not relayed: the door refuses `captain.connector-listen` in words saying a program here reads a resource again to see a change (`LISTEN_NOT_RELAYED`), so a program here reads resources through `mcp-call` but hears no update (`docs/connector.md`, "Resources").
 - **The crew is refused.**
   The door asks the same question the first mate's door does (`askerOf`): a request that carries a task's key or the launcher's crew mark is the crew's, and so is a program `loopbackCaller` finds to be the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps the groups of the shells its own job manager and task channel start in `shell-groups.json` in its data folder (`keptShellGroups`, forgotten when its task closes), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "The crew's programs").
   The crew is refused here whatever Let the crew run it says, since that switch belongs to the first mate's own door, with words that say so (`WINDOW_CREW_REFUSED`); a program that started a group of its own and carries no mark, as setsid and tmux do, is not caught, as at the first mate's door.

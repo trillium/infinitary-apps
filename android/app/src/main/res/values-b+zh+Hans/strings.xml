@@ -9142,6 +9142,7 @@
     <string name="shellCallOpenSettings">打开设置</string>
     <string name="shellCallTryAgain">重试</string>
     <string name="shellCallUnavailable">实时语音模型的登录或密钥已不存在。</string>
+    <string name="shellCardConnectorPick">%2$s 想按下 %1$s：只有你的点击才能按下</string>
     <string name="shellCardFoldPanels">折叠面板</string>
     <string name="shellCardMateAnswering">你的大副正在这张卡片上回答</string>
     <string name="shellCardNotesFirst">请先把批注作为回复发送</string>

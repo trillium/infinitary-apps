@@ -8294,6 +8294,7 @@
 "shellCallOpenSettings" = "Abrir ajustes";
 "shellCallTryAgain" = "Tentar de novo";
 "shellCallUnavailable" = "O login ou a chave do modelo de voz ao vivo não existe mais.";
+"shellCardConnectorPick" = "%2$@ quis apertar %1$@: só o seu clique aperta";
 "shellCardFoldPanels" = "Recolher painéis";
 "shellCardMateAnswering" = "Seu imediato está respondendo neste cartão";
 "shellCardNotesFirst" = "Envie as notas como resposta primeiro";

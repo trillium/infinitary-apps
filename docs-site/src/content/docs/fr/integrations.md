@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "ee5663de49920587"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -451,6 +451,7 @@ Désactivez-la, et la commande répond par un refus tandis que les notes enregis
 ### Connecter un programme comme service {#connect-a-program-as-a-service}
 
 Un programme qui parle MCP peut utiliser Infinitary par la commande : ajoute `infinitary-axi mcp --as <name>` à ses réglages MCP, avec un nom court de ton choix.
+Il peut demander ce dont il a besoin avec `--abilities` et `--grants`, par exemple `--abilities read,answer --grants merge` ; sans eux, il demande tout ce qu'il peut faire et aucun consentement.
 Son premier appel affiche une carte qui demande s'il est autorisé.
 La carte liste ce qu'il peut faire, à savoir lire, noter, parler à ton premier officier, répondre aux cartes, lancer des tâches, voir quelle carte chaque écran affiche, prendre des images de tes fenêtres et exécuter les commandes d'Infinitary sur tes écrans, et chaque consentement qu'il peut presser, comme fusionner ou abandonner une tâche.
 Chacun est coché comme le programme l'a demandé, et tu le coches ou le décoches avant **Autoriser**.
@@ -459,10 +460,12 @@ Tant que tu n'as pas répondu, chacun de ses appels est refusé, et **Pas mainte
 Une fois autorisé, ce qu'il change est marqué **De** suivi de son nom, dans la fenêtre et auprès de ton premier officier.
 Un programme autorisé à répondre aux cartes presse les boutons d'une carte et répond à ses questions comme le ferait ton clic dans la fenêtre : le bouton par défaut attend chaque réponse obligatoire, et une carte qui a changé depuis que le programme l'a lue est refusée, le refus montrant la carte telle qu'elle est maintenant.
 Un programme apprend quels choix il ne peut pas faire, et pourquoi : une carte à laquelle il ne peut pas répondre, un consentement que tu n'as pas coché, ou un bouton qui demande ta présence.
+Un programme autorisé à lire peut aussi lire tes cartes ouvertes, une carte passée, la conversation et une tâche, et être prévenu quand l'une d'elles change.
 Dès qu’un programme est connecté, **Services connectés** est le premier cadre de la page. Là, chaque programme montre ses capacités et ses consentements sous forme de cases, et quand il a demandé pour la dernière fois, avec **Mettre en pause** et **Retirer**.
 Tu coches ou décoches chacune d'elles là, à tout moment, sans retirer le programme.
 Décocher une case s'applique à l'appel suivant du programme, et les outils d'une capacité nouvellement cochée apparaissent quand le programme relit la liste de ses outils, par exemple à son redémarrage.
 Un consentement que tu n'as pas coché est refusé à ce programme et laissé à ton propre clic.
+S'il presse un bouton dont tu n'as pas coché le consentement, la carte nomme ce programme et le bouton, et seul ton clic le presse.
 Infinitary te demande aussi sur une carte quand un bouton est refusé à un programme : **Autoriser ce type** ajoute les consentements manquants, **Tout autoriser** laisse le programme appuyer sur chaque bouton, maintenant et plus tard, Fusionner et les dépenses compris, et **Pas maintenant** ne change rien et ne redemande pas pour ce bouton. Le programme appuie de nouveau une fois que tu l'as autorisé.
 Chaque programme a un interrupteur, **Me demander sur une carte quand ce programme appuie sur un bouton qui lui est interdit**, dans Réglages, Intégrations. Il est activé jusqu'à ce que tu le désactives ; désactivé, un bouton refusé ne demande rien et reste là pour ton propre clic.
 Chaque programme a aussi un interrupteur **Tout autoriser**. Activé, chaque capacité et chaque consentement compte comme autorisé, y compris les types ajoutés plus tard, et les cases isolées apparaissent couvertes ; désactivé, vos propres cases comptent de nouveau comme vous les avez laissées. Chaque changement que vous ou un programme administrateur faites à une capacité, un consentement ou l’interrupteur laisse une ligne dans Activité, avec le nom du programme et ce qui a changé.

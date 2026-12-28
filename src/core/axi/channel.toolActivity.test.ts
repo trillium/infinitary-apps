@@ -1,4 +1,6 @@
 import { execFile } from "node:child_process";
+import { createServer, type Server } from "node:http";
+import type { AddressInfo } from "node:net";
 import { join, resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
@@ -11,7 +13,7 @@ import {
   setToolActivity,
   startToolActivity,
 } from "../toolActivity/toolActivity";
-import { AxiChannel, type TaskShell } from "./channel";
+import { AxiChannel, type CaptainTool, type TaskShell } from "./channel";
 
 /**
  * A crewmate's command on the tool call feed (FORK-1031, the captain's words:
@@ -24,6 +26,7 @@ const BIN_DIR = resolve(__dirname, "../../../resources/axi-bin");
 
 let entry: string;
 const channels: AxiChannel[] = [];
+const servers: Server[] = [];
 let stopFeed: (() => void) | undefined;
 
 beforeAll(async () => {
@@ -32,6 +35,7 @@ beforeAll(async () => {
 
 afterEach(() => {
   for (const channel of channels.splice(0)) channel.close();
+  for (const server of servers.splice(0)) server.close();
   stopFeed?.();
   setToolActivity(false);
 });
@@ -101,5 +105,77 @@ describe("a crewmate's command on the tool call feed", () => {
       outcome: "ok",
     });
     expect(shown[0]?.returned).toContain('heading "Sign up"');
+  });
+});
+
+/**
+ * The person's own door (`AxiChannel.person`, which the command door calls
+ * once it has read who asked) on a plain server, sent the form the launcher
+ * in `resources/axi-bin/infinitary-axi` posts: its tool, each argument, the
+ * path it ran from and its folder.
+ */
+async function personDoor(channel: AxiChannel, captain: Partial<CaptainTool>) {
+  const server = createServer((request, response) => {
+    void channel.person(request, response, { captain: captain as CaptainTool });
+  });
+  servers.push(server);
+  await new Promise<void>((listening) => server.listen(0, "127.0.0.1", listening));
+  const { port } = server.address() as AddressInfo;
+  return async (argv: string[]): Promise<string> => {
+    const form = new URLSearchParams({ tool: "infinitary-axi" });
+    for (const arg of argv) form.append("arg", arg);
+    form.append("bin", "/Applications/Infinitary.app/Contents/Resources/axi-bin/infinitary-axi");
+    form.append("cwd", "/Users/sam/code/crawler");
+    const answer = await fetch(`http://127.0.0.1:${port}/`, { method: "POST", body: form });
+    return answer.text();
+  };
+}
+
+describe("the person's own command on the tool call feed", () => {
+  // The review of the connector's listen: a subscribed program's launcher runs
+  // `mcp-listen` at the person's door every 45 seconds and after each update,
+  // and none of those is a command the person ran (docs/tool-activity.md).
+  it("leaves out the mcp launcher's listen and its end, and shows a command the person typed", async () => {
+    stopFeed = startToolActivity({
+      settings: { getToolActivity: () => true },
+      tasks: { get: () => undefined },
+    });
+    const channel = await AxiChannel.open({
+      spawner: forkChildProcess(entry),
+      binDir: BIN_DIR,
+      version: "9.9.9-test",
+      keysDir: join(scratchDir("infinitary-axi-feed-"), "task-channel"),
+    });
+    channels.push(channel);
+    const listened: unknown[] = [];
+    const run = await personDoor(channel, {
+      "captain.connector-listen": async (input) => {
+        listened.push(input);
+        return input.end
+          ? { epoch: "1798107971776", lines: [] }
+          : {
+              epoch: "1798107971776",
+              lines: [
+                '{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}',
+              ],
+            };
+      },
+    });
+    const session = "0123456789abcdef0123456789abcdef";
+
+    expect(await run(["mcp-listen", "crawler-bot", "--session", session])).toBe(
+      '0\n1798107971776\n{"jsonrpc":"2.0","method":"notifications/resources/updated","params":{"uri":"infinitary://cards"}}\n',
+    );
+    expect(await run(["mcp-listen", "crawler-bot", "--session", session, "--end"])).toMatch(/^0\n/);
+    expect(listened).toMatchObject([
+      { service: "crawler-bot", session },
+      { service: "crawler-bot", session, end: true },
+    ]);
+    expect(recentToolActivity()).toEqual([]);
+
+    expect(await run(["mcp"])).toMatch(/^2\n/);
+    expect(recentToolActivity()).toMatchObject([
+      { kind: "command", ran: "infinitary-axi mcp", caller: "you", outcome: "error" },
+    ]);
   });
 });

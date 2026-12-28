@@ -60,6 +60,8 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import { cardMediaContent } from "./mediaContent";
+import { resourceTool } from "./resources";
 import {
   PicturedAnswer,
   type ScreenshotAsk,
@@ -988,7 +990,7 @@ export class ConnectorTools {
         name: "card_media",
         ability: "read",
         description:
-          "A card's media, read by what the card tool lists: kind picture with a name from pictures as id, media with a name from demos as id, file with the card's id as id and a file's id from files as name. The pictures a window attaches to a choice are not served here. A program limited to one project also names the card the picture or demo is listed under as card.",
+          "A card's media, read by what the card tool lists: kind picture with a name from pictures as id, answered as an image; media with a name from demos as id, answered as an image, a sound or an embedded resource; file with the card's id as id and a file's id from files as name, answered as an embedded resource. A part that does not reach the end also says the next offset. The pictures a window attaches to a choice are not served here. A program limited to one project also names the card the picture or demo is listed under as card.",
         input: z.strictObject({
           kind: z.enum(["picture", "media", "file"]),
           id: text(256),
@@ -1009,16 +1011,7 @@ export class ConnectorTools {
           caller,
         ) => {
           await this.mediaInScope(caller.service, input);
-          if (input.kind === "picture") return this.host.dispatch("inf:cards:picture", [input.id]);
-          if (input.kind === "media")
-            return this.host.dispatch("inf:cards:media", [
-              input.id,
-              input.offset ?? 0,
-              input.length ?? 1_000_000,
-            ]);
-          if (!input.name)
-            throw new ToolRefused("A file is read by its card id as id and its name as name");
-          return this.host.dispatch("inf:cards:file", [input.id, input.name, input.offset ?? 0]);
+          return cardMediaContent((channel, args) => this.host.dispatch(channel, args), input);
         },
       }),
       t({
@@ -1557,6 +1550,20 @@ export class ConnectorTools {
 
   inputOf(tool: Tool, allowed: Allowed): z.ZodType {
     return tool.offered ? tool.offered(allowed) : tool.input;
+  }
+
+  /**
+   * One resource's data, which is what its tool answers (docs/connector.md,
+   * "Resources"): a card reads in full with its thread, so a thread answer
+   * changes it too. A service's read is its tool call; without one it is the
+   * core's own read of what a subscribed resource shows now.
+   */
+  async readResource(uri: string, service?: string): Promise<unknown> {
+    const [name, input] = resourceTool(uri);
+    if (service !== undefined) return this.call(service, name, input);
+    const tool = this.tools.find((one) => one.name === name);
+    if (!tool) throw new Error(`No tool ${name}`);
+    return tool.run(input as never, { service: "" });
   }
 
   /** One tool call, as the captain's request from this service. */

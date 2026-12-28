@@ -8294,6 +8294,7 @@
 "shellCallOpenSettings" = "設定を開く";
 "shellCallTryAgain" = "もう一度試す";
 "shellCallUnavailable" = "ライブ音声モデルのサインインまたはキーがなくなりました。";
+"shellCardConnectorPick" = "%2$@ が %1$@ を押そうとしました。押せるのはあなたのクリックだけです";
 "shellCardFoldPanels" = "パネルをたたむ";
 "shellCardMateAnswering" = "一等航海士がこのカードで回答中です";
 "shellCardNotesFirst" = "先にメモを返信として送ってください";

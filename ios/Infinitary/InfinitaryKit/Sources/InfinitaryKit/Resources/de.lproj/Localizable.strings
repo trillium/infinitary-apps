@@ -8294,6 +8294,7 @@
 "shellCallOpenSettings" = "Einstellungen öffnen";
 "shellCallTryAgain" = "Erneut versuchen";
 "shellCallUnavailable" = "Die Anmeldung oder der Schlüssel des Live-Sprachmodells ist weg.";
+"shellCardConnectorPick" = "%2$@ wollte %1$@ drücken: Nur dein Klick drückt es";
 "shellCardFoldPanels" = "Panels einklappen";
 "shellCardMateAnswering" = "Dein erster Offizier antwortet auf dieser Karte";
 "shellCardNotesFirst" = "Sende die Notizen zuerst als Antwort";

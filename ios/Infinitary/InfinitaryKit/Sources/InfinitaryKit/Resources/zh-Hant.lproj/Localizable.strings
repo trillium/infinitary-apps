@@ -8294,6 +8294,7 @@
 "shellCallOpenSettings" = "開啟設定";
 "shellCallTryAgain" = "再試一次";
 "shellCallUnavailable" = "即時語音模型的登入或金鑰已不存在。";
+"shellCardConnectorPick" = "%2$@ 想按下 %1$@：只有你的點擊才能按下";
 "shellCardFoldPanels" = "摺疊面板";
 "shellCardMateAnswering" = "你的大副正在這張卡片上回覆";
 "shellCardNotesFirst" = "請先把筆記當作回覆送出";

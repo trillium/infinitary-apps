@@ -93,6 +93,7 @@ import {
 } from "../projectFolder";
 import { withoutKey } from "../stack";
 import { useShellStore } from "../store";
+import { useCardPicks } from "./connectorPicks";
 import { factStripOf } from "./entryView";
 
 /**
@@ -423,8 +424,29 @@ export function StackedCard({
     carries && (card.actions.length > 0 || noteDone)
       ? carriedWithChoiceWords({ pictures: pictureCount, files: fileCount, notes: noteCount })
       : null;
+  // A button a connected service wanted to press without the grant for it
+  // waits for the captain's own click: named on the line and on the button.
+  const picks = useCardPicks(card.id);
+  const pickWords = (actionId?: string) => {
+    const named = picks.filter(
+      (pick) =>
+        (actionId === undefined || pick.action === actionId) &&
+        card.actions.some((action) => action.id === pick.action),
+    );
+    return named.length > 0
+      ? named
+          .map((pick) =>
+            m.shellCardConnectorPick({
+              service: pick.service,
+              label: wordedCardText(pick.label, card.body),
+            }),
+          )
+          .join(" · ")
+      : null;
+  };
+  const pickLine = bare ? null : pickWords();
   // The line at the left, before the choices: the hold's or what goes with them.
-  const footLine = filesFirst || carriedLine !== null;
+  const footLine = filesFirst || carriedLine !== null || pickLine !== null;
   // Chat ends the choices wherever the card's field is drawn: under the card's
   // own field, or in the thread's slot under its field (INF-924, INF-9039).
   const chat =
@@ -586,6 +608,7 @@ export function StackedCard({
                     : (actionOff ??
                       (lit ? m.uiCallArmed() : undefined) ??
                       (filesFirst ? pendingReplyWords : thereWords(action)) ??
+                      (bare ? null : pickWords(action.id)) ??
                       // Where in Settings it opens, named before the press.
                       settingsPlaceWords(action))
                 }
@@ -710,6 +733,19 @@ export function StackedCard({
             }}
           >
             {pendingReplyWords}
+          </span>
+        )}
+        {pickLine !== null && (
+          <span
+            data-card-connector-pick=""
+            style={{
+              alignSelf: "center",
+              marginInlineEnd: carriedLine === null ? "auto" : undefined,
+              fontSize: "var(--text-xs)",
+              color: "var(--fg-3)",
+            }}
+          >
+            {pickLine}
           </span>
         )}
         {carriedLine !== null && (

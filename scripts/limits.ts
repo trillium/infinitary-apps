@@ -491,6 +491,12 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "the client stops the command; the crewmate starts it again with a fresh limit",
     },
   },
+  // Inside the minute a command process is given, as watch's ceiling.
+  "src/core/connector/resourceWatch.ts": {
+    LISTEN_WAIT_CEILING_MS: physical(
+      "a listen answers the app's run and what changed so far; the launcher's next listen waits on",
+    ),
+  },
   "src/core/connection/stagedText.ts": {
     STAGED_TEXT_MIN_BYTES: physical(
       "a shorter string rides in the request's own frame; a longer one goes ahead in its own",
@@ -1539,6 +1545,10 @@ export const BASELINE: Record<string, Record<string, string>> = {
   "src/core/browser/keyShapes.ts": {
     SHAPE_MIN: "a shorter run reads as written unless a label is near or a known format names it",
     LABELLED_MIN: "a shorter run after a key's label reads as written unless a known format names it",
+  },
+  // As the launcher's listen backoff (docs/connector.md, "Resources"), so the two retry alike.
+  "src/core/connector/resourceWatch.ts": {
+    RETRY_CEILING_MS: "a round that keeps failing is read again at most each minute; a push reads it a quarter second later",
   },
   // Half is a judgment: enough that a growing app never takes the crew's ceiling to nothing, so the
   // kernel holds task programs rather than stopping them all (#480's "stop one only if holding fails").

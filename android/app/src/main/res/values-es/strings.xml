@@ -9700,6 +9700,7 @@
     <string name="shellCallOpenSettings">Abrir configuración</string>
     <string name="shellCallTryAgain">Reintentar</string>
     <string name="shellCallUnavailable">El inicio de sesión o la clave del modelo de voz en vivo ya no está.</string>
+    <string name="shellCardConnectorPick">%2$s quiso pulsar %1$s: solo tu clic lo pulsa</string>
     <string name="shellCardFoldPanels">Plegar paneles</string>
     <string name="shellCardMateAnswering">Tu primer oficial está respondiendo en esta tarjeta</string>
     <string name="shellCardNotesFirst">Primero envía las notas como respuesta</string>

@@ -8580,6 +8580,7 @@ object PhoneMessages {
     fun `shellCallOpenSettings`(): String = PhoneWords.format("shellCallOpenSettings", listOf())
     fun `shellCallTryAgain`(): String = PhoneWords.format("shellCallTryAgain", listOf())
     fun `shellCallUnavailable`(): String = PhoneWords.format("shellCallUnavailable", listOf())
+    fun `shellCardConnectorPick`(`label`: String, `service`: String): String = PhoneWords.format("shellCardConnectorPick", listOf(`label`, `service`))
     fun `shellCardFoldPanels`(): String = PhoneWords.format("shellCardFoldPanels", listOf())
     fun `shellCardMateAnswering`(): String = PhoneWords.format("shellCardMateAnswering", listOf())
     fun `shellCardNotesFirst`(): String = PhoneWords.format("shellCardNotesFirst", listOf())

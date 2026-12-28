@@ -9979,6 +9979,7 @@
     <string name="shellCallOpenSettings">Открыть настройки</string>
     <string name="shellCallTryAgain">Попробовать снова</string>
     <string name="shellCallUnavailable">Вход или ключ модели живого голоса пропал.</string>
+    <string name="shellCardConnectorPick">Программа %2$s хотела нажать «%1$s»: нажать эту кнопку можете только вы</string>
     <string name="shellCardFoldPanels">Свернуть панели</string>
     <string name="shellCardMateAnswering">Ваш старпом отвечает на этой карточке</string>
     <string name="shellCardNotesFirst">Сначала отправьте пометки ответом</string>

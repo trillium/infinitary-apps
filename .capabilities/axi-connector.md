@@ -1,6 +1,6 @@
 # infinitary-axi served as an MCP connector
 
-- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6)
+- Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162; the abilities and consents ticks, the card answers, the marks, the consents for every button and the admin programs with upstream main e217a3e23 and release v0.8.18 3941e74d6; the resources, asked grants, media content and picks with upstream main a7151cc9a)
 - Commits: `cef552639` `c00170783` `449ec8adf` `57d52a71d` `3146be8cc` `aaf10d1d2` `b1600fb97` `21abfa8f3` `46eebe12d` `940ff1ec4` `97511370f` `41091423b` `552b40db8`
 - Upstream change: none
 
@@ -26,6 +26,10 @@ A program finds any task by its key, open, closed at any age or dropped: `tasks`
 
 `cards` takes a JSON `filter`, one search over open and ended cards: status, words in the title or body, task, project, author, dates raised, changed and ended, and and, or and not groups, newest first, a page and a cursor at a time. With no filter it lists open cards as before. The core reads the filter and refuses a field or operator it does not know by name. A client of one project finds only its project's cards and may not search by author or project.
 
+A program allowed to read reads four MCP resources, `infinitary://cards`, `infinitary://conversation`, `infinitary://card/{id}` and `infinitary://task/{key}`, each the JSON its tool answers, and subscribes to them: `ResourceWatch` tells each subscribed session once when one changes, through the launcher's listen. A paused program, one without read and a client of one project hear nothing, and a client is served no resources. `card_media` answers as MCP content: a picture as an image, a whole sound clip as audio, anything else as an embedded resource.
+
+A program asks for abilities and consents with `--abilities` and `--grants` on `infinitary-axi mcp`, which come ticked on its connect card. A press refused for a consent the program does not hold shows on the card in the window: the footer and the button name the program and the button, and only the captain's click presses it.
+
 ## Why
 
 Other agent tools on the computer can use the crew's commands through MCP.
@@ -37,6 +41,8 @@ Before the card answers, `choose` sent the answers as the program gave them rath
 Before the admin programs, only a tick in Settings or a connect card said what a program may do, so the captain could not have one program authorize another, nor have an agent write a grant: the running app wrote over an edit of the file. The app's own choices also shared one consent, so allowing a program to stop a task allowed it to spend and to switch accounts.
 
 Before the press card, a refused press of a program was kept only as a line in Settings, so the captain learned of it by opening Settings and ticking the consent, with no way to say yes for one button or for everything; and a captain who wanted a program to do anything it asked had to tick every consent one by one, with each later consent unticked again.
+
+Before the resources, a program learned of a change to a card or the conversation only by reading again; before the asked grants, every connect card ticked the same abilities whatever the program needed; `card_media` answered JSON text a client could not show; and a refused press showed only as words in Settings and the refusal, not on the card.
 
 Before the task search, `tasks` with `search` read only the closed history the board leaves out, so it missed every live task and every task closed this week, and its 50-row cap could cut a key that newer goals name; a client lost a past card once its task left the board, and `cards` listed no past card at all.
 
@@ -55,6 +61,8 @@ The card answers add src/core/connector/windowAnswers.ts and change src/core/con
 The admin programs change `Connector.grant` and `withdrawCard`'s reason in src/core/connector/connector.ts, `takeEdits` and `settleCards` in store.ts, `served`, `programs` and `allow_program` in connectorTools.ts and `HOST_OP_PLACE` and `lacksToEnd` in grants.ts; they add the `program` command to upstream's src/core/axi/captainCommands.ts, the `{ add, remove }` shape of `connectorTickSchema` in src/shared/connector.ts and src/shared/contract-changes/connector-admin.md, and read `lacksToEnd` in upstream's src/core/orchestrator/hostOps.ts, with the older windows' reading beside the one above. Their tests are in src/core/connector/connector.test.ts, connectorClient.test.ts and grants.test.ts, src/core/orchestrator/cardActions.connector.test.ts, src/core/axi/captainCommands.test.ts and connectorLauncher.test.ts.
 
 The press card adds `askPress` and the ask number in src/core/connector/connector.ts, `PressAsk`, `everything`, `noAsk`, `settlePress` and `addGrants` in store.ts, `ConnectorGrantRefused.words` in grants.ts, the `{ asks }` tick in src/shared/connector.ts, src/shared/contract-changes/connector-ask-on-refusal.md with the older windows' reading in cardCompatibility.ts and viewHello.ts, `readsConnectorButtons` in src/core/connection/taskAllow.ts, the refusal of an older button's id in upstream's src/core/orchestrator/cardActions.ts; the two new file fields `everything` and `noAsk`, and `pressAsk`, are dropped by an older build, and the host operations `connector-allow` and `connector-decline` take the arguments `press:<name>` and `everything:<name>`. Its tests are in src/core/orchestrator/cardActions.connectorAsk.test.ts and src/core/connection/taskAllow.test.ts.
+
+The resources, asked grants, media content and picks add src/core/connector/resourceWatch.ts, resources.ts, mediaContent.ts and src/renderer/src/app/stage/connectorPicks.ts, and change src/core/connector/connector.ts, connectorTools.ts and store.ts, src/core/axi/captainCommands.ts, commandDoor.ts and protocol.ts, the window's own door in src/main/windowDoor.ts (which refuses the listen), the infinitary-axi launcher and its copies in resources/axi-bin, and upstream's src/renderer/src/app/stage/StackedCard.tsx (the pick line). Their words are in every catalog language, and their tests are in src/core/connector/connectorResources.test.ts, connectorClient.test.ts, resourceWatch.test.ts, src/core/axi/connectorLauncher.test.ts and tests/browser/card-connector-pick.test.tsx.
 
 The task search changes src/core/connector/connectorTools.ts and reads upstream's existing `inf:tasks:keys`, `inf:tasks:board`, `inf:tasks:search` and `inf:tasks:detail` unchanged; its tests are in src/core/axi/connectorLauncher.test.ts and src/core/connector/connectorClient.test.ts.
 
@@ -77,6 +85,8 @@ The task search was compared with upstream main e217a3e23: it has no src/core/co
 The card search was compared with upstream main d89de8d2b: its cardSearchRows.ts finds open cards by their words in the window's command search, which the fork carries too, and nothing there searches ended cards, reads a filter or answers a program outside the window.
 
 Connected services is the first box in Settings, Integrations while any program is recorded. Each connected program with no project limit has an Allow everything switch, one more tick of `inf:connector:allowed` (`{ everything }`) behind the `connector-allow-everything` contract change, classed `consent` in `actionCoverage`, with no tool for the crew or the first mate. On, the single ticks show as covered; off, they count again as they were. Every change of an ability, a consent or the switch, from Settings, an admin program, the command or the press card, writes one Activity line naming the program and the permission (`Connector.tick`). Neither exists upstream, which has no connector.
+
+Upstream main a7151cc9a has no src/core/connector and serves no MCP resources; its StackedCard.tsx draws no line about a connected program.
 
 ## For the merge
 

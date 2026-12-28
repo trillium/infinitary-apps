@@ -10,6 +10,7 @@
   "shellCallOpenSettings": "Abrir configuración",
   "shellCallTryAgain": "Reintentar",
   "shellCallUnavailable": "El inicio de sesión o la clave del modelo de voz en vivo ya no está.",
+  "shellCardConnectorPick": "{service} quiso pulsar {label}: solo tu clic lo pulsa",
   "shellCardFoldPanels": "Plegar paneles",
   "shellCardMateAnswering": "Tu primer oficial está respondiendo en esta tarjeta",
   "shellCardNotesFirst": "Primero envía las notas como respuesta",

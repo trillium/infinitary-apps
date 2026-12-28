@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "8636c7949522bdf8"
+    "ee5663de49920587"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -451,6 +451,7 @@ Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn 
 ### Kết nối một chương trình làm dịch vụ {#connect-a-program-as-a-service}
 
 Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
+Nó có thể xin những gì nó cần bằng cách thêm `--abilities` và `--grants`, chẳng hạn `--abilities read,answer --grants merge`; nếu không có chúng, nó xin mọi thứ nó được làm và không xin sự đồng ý nào.
 Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
 Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ, xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn và chạy lệnh Infinitary trên các màn hình của bạn, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
 Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
@@ -459,10 +460,12 @@ Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ c
 Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
 Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
 Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút cần chính bạn có mặt.
+Một chương trình được phép đọc cũng có thể đọc các thẻ đang mở của bạn, một thẻ đã qua, cuộc trò chuyện và một tác vụ, và được báo khi một trong số đó thay đổi.
 Khi một chương trình đã kết nối, **Dịch vụ đã kết nối** là ô đầu tiên của trang. Ở đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
 Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
 Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
 Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
+Khi nó bấm một nút mà bạn chưa đánh dấu sự đồng ý, thẻ sẽ nêu tên chương trình đó và nút đó, và chỉ cú nhấp của bạn mới bấm được nút.
 Infinitary cũng hỏi bạn trên một thẻ khi một chương trình bị từ chối nút: **Cho phép loại này** thêm các sự đồng ý còn thiếu, **Cho phép tất cả** để chương trình nhấn mọi nút, bây giờ và về sau, kể cả Hợp nhất và chi tiêu, còn **Để sau** không đổi gì và không hỏi lại về nút đó. Chương trình nhấn lại khi bạn cho phép.
 Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép**, trong Cài đặt, Tích hợp. Công tắc bật cho đến khi bạn tắt; khi tắt, một nút bị từ chối không hỏi gì và chờ lượt bấm của chính bạn ở đó.
 Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.

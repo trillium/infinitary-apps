@@ -15,6 +15,7 @@ Each call is recorded once, when it ends, by the one seam it passes through:
   The page words each caller id from the catalog and shows a key or a program's name as it is.
 
 A person's `mcp-call` is quiet at the door, since the connector records the tool call it relays.
+So is `mcp-listen`, which the `infinitary-axi mcp` launcher runs on its own to wait for a subscribed resource's update (docs/connector.md, "Resources"), so a subscribed program's waits do not crowd out the calls it makes.
 The load wrapper's own requests (`claim`, `receipt`, `peak`, `own`) are quiet too: `infinitary-load-axi run -- <program>` runs its program in the shell, never through the channel (`resources/axi-bin/infinitary-load-run`), so a load run does not show at all.
 A model program's own tools, such as a crewmate's shell, file and search tools, are not Infinitary's and are not recorded; an Infinitary command run in that shell is.
 A crewmate placed on another computer runs its tools and its commands there, and a computer whose window controls this first mate runs the person's commands at its own door (`windowDoor.ts`), asking this computer only for their answers, so neither shows on this page yet.
@@ -35,7 +36,7 @@ The rule holds under any verb of a command line and with flags before it, since 
 `credentialRequests.test.ts` reads every core request's contract and fails for one whose name or fields say it takes a key until it is on that list or named there as carrying none.
 A key that is a bare argument under a name that says nothing of it passes that test, so whoever adds such a request adds it to the list.
 Arguments keep at most 2,000 characters, and so does the line that ran, which for a command typed in a shell is where its arguments are, inline JSON included; what came back keeps at most 4,000, and the event says how many more there were.
-A tool's pictures are counted, never kept.
+A tool's pictures are counted, never kept, and of a recording or a file `card_media` answers the page keeps only its type and the line that gives its size (`ToolContent.withoutBytes`, `src/core/connector/mediaContent.ts`).
 Recording never throws: a fault in the feed leaves the call's answer as it was.
 
 ## The setting

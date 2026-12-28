@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cardMediaContent } from "../connector/mediaContent";
 import { PicturedAnswer } from "../connector/screenshotTool";
 import type { BoundTool } from "../session/tools";
 import {
@@ -216,6 +217,45 @@ describe("a connected program's call on the feed", () => {
         caller: "beads-bridge",
         returned: '{"shown":"Settings"}',
         pictures: 1,
+      },
+    ]);
+  });
+
+  // docs/tool-activity.md, "What a call keeps": a tool's pictures are counted,
+  // never kept, and so are the recordings and files card_media answers.
+  it("counts card_media's picture and keeps no bytes of a picture, a recording or a file", async () => {
+    const gif = "R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=";
+    const pdf = Buffer.from("%PDF-1.7\n1 0 obj\n<< /Type /Catalog >>\nendobj\n").toString("base64");
+    const sha256 = "9cd7cf199d804501d42bdac4121fab7239452011cc3d994be69cf5078218cad1";
+    const dispatch = async (channel: string) => {
+      if (channel === "inf:cards:picture") return { contentType: "image/gif", data: gif };
+      if (channel === "inf:cards:media") return { contentType: "image/gif", size: 35, data: gif };
+      return { name: "report.pdf", bytes: 45, sha256, offset: 0, data: pdf };
+    };
+    for (const input of [
+      { kind: "picture", id: "card-ship" },
+      { kind: "media", id: "rec-1" },
+      { kind: "file", id: "card-ship", name: "report.pdf" },
+    ])
+      await watchConnectorCall("beads-bridge", "card_media", input, () =>
+        cardMediaContent(dispatch, input),
+      );
+    const image = '[{"type":"image","mimeType":"image/gif"}]';
+    const [picture, media, file] = recentToolActivity();
+    expect(picture).toMatchObject({ pictures: 1, returned: image });
+    expect(media).toMatchObject({ pictures: 1, returned: image });
+    expect(file).toMatchObject({ pictures: 0 });
+    expect(JSON.parse(file?.returned ?? "")).toEqual([
+      {
+        type: "resource",
+        resource: {
+          uri: "infinitary://card/card-ship/file/report.pdf",
+          mimeType: "application/octet-stream",
+        },
+      },
+      {
+        type: "text",
+        text: `{"name":"report.pdf","sha256":"${sha256}","size":45,"offset":0,"length":45}`,
       },
     ]);
   });

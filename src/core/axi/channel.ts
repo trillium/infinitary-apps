@@ -277,6 +277,8 @@ const REQUEST_MAX = 1024 * 1024;
 const FEEDBACK_BODY_FILE_MAX = 4 * GITHUB_ISSUE_BODY_MAX;
 /** The loopback address the channel listens on; a shell reaches it by this name only. */
 const LOOPBACK = "127.0.0.1";
+/** The verbs only `infinitary-axi mcp` runs, kept off the tool calls page (docs/tool-activity.md). */
+const MCP_RUN: ReadonlySet<string> = new Set(["mcp-call", "mcp-listen"]);
 
 const OPS: ReadonlySet<BrowserOp> = new Set([
   "navigate",
@@ -580,8 +582,9 @@ export class AxiChannel {
       door: true,
     };
     answer(
-      // A connected program's call relayed by `mcp-call` shows as its tool call (connector.ts).
-      await watchCommand(caller, { ...command, quiet: command.argv[0] === "mcp-call" }, () =>
+      // A connected program's call relayed by `mcp-call` shows as its tool call (connector.ts);
+      // `mcp-listen` is its launcher's own wait for a subscribed resource, no command anyone typed.
+      await watchCommand(caller, { ...command, quiet: MCP_RUN.has(command.argv[0] ?? "") }, () =>
         this.run(
           {
             taskId: "person:captain",

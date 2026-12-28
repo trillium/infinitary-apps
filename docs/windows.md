@@ -63,7 +63,7 @@ A run whose settings file names its folders reads no saved `Path` (`docs/run.md`
 ## Antigravity
 
 Infinitary finds an installed Antigravity (`agy.exe`) on Windows by checking `%LOCALAPPDATA%\agy\bin` first — where Antigravity's `install.ps1` puts it — then the search path (`src/core/antigravity/agyExecutable.ts`), which on Windows includes the saved `Path` ("Programs installed while the app runs"), so installing Antigravity with `install.ps1`, or with an installer that adds its folder to the saved `Path` such as WinGet, while the app or a work computer's runner is running enables it without a restart (`docs/antigravity-client.md`, "Finding and starting the program").
-Every start of `agy.exe` passes `windowsHide: true` (`acpConnection.ts`, `antigravityAuth.ts`, `antigravityUsage.ts`) so the console binary never opens or flashes a console window on the desktop.
+Every start of `agy.exe` passes `windowsHide: true` (`acp/acpConnection.ts`, `antigravityAuth.ts`, `antigravityUsage.ts`) so the console binary never opens or flashes a console window on the desktop.
 
 ## Task programs under one memory ceiling
 

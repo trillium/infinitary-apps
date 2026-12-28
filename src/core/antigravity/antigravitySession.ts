@@ -9,6 +9,24 @@ import type { ReasoningCapabilities } from "@shared/modelSlots";
 import { FIRSTMATE_SESSION_ID } from "@shared/observe";
 import { keepsOneAccount } from "@shared/providers";
 import type { Reasoning } from "@shared/reasoning";
+import { ACP_AUTH_REQUIRED, AcpError, AcpTimeout, isRecord } from "../acp/acpConnection";
+import {
+  contentText,
+  type ModelChoice,
+  modelChoiceOf,
+  type OfferedModel,
+  openingThinking,
+  type ThinkingChoice,
+  thinkingCapabilitiesOf,
+  thinkingChoiceOf,
+  toolArgsOf,
+  toolNameOf,
+  toolResultText,
+  usageOf,
+  versionAtLeast,
+  versionOf,
+} from "../acp/acpReading";
+import { AcpToolServer } from "../acp/acpToolServer";
 import { hostEnv, withTaskShell } from "../hostEnv";
 import type { ServedInstructions, ServedState } from "../orchestrator/seat";
 import { processRoots } from "../placed/processRoots";
@@ -28,27 +46,7 @@ import { ShellCalls } from "../session/shellCalls";
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import { asTaskProgram } from "../taskPrograms";
-import { ACP_AUTH_REQUIRED, AcpConnection, AcpError, AcpTimeout, isRecord } from "./acpConnection";
-import {
-  antigravityModelRefusal,
-  chooseAntigravityModel,
-  contentText,
-  isOfferedAntigravityModel,
-  type ModelChoice,
-  modelChoiceOf,
-  type OfferedModel,
-  openingThinking,
-  type ThinkingChoice,
-  thinkingCapabilitiesOf,
-  thinkingChoiceOf,
-  toolArgsOf,
-  toolNameOf,
-  toolResultText,
-  usageOf,
-  versionAtLeast,
-  versionOf,
-} from "./acpReading";
-import { AcpToolServer } from "./acpToolServer";
+import { type AcpConnection, openAgyConnection } from "./acpWords";
 import { resolveAgyExecutable } from "./agyExecutable";
 import {
   applyAntigravityLink,
@@ -69,7 +67,7 @@ import { currentModelOf, promptBlocks, updatedModelChoice } from "./antigravityP
 import { AntigravityRecord } from "./antigravityRecord";
 import { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";
 import { CrewGate, writeCrewHooks } from "./crewHooks";
-import { agyCut, agyFieldGuide, agyNotEnabled } from "./toolBudget";
+import { agyCut, agyFieldGuide, agyNotEnabled, agyServedTool } from "./toolBudget";
 
 export { ANTIGRAVITY_WINDOWS_SHELL } from "./antigravityInstructions";
 export { AGY_OLDEST_SERVED, ANTIGRAVITY_WORDS } from "./antigravityWords";

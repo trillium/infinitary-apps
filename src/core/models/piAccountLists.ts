@@ -10,7 +10,7 @@ import {
 } from "@shared/providers";
 import { isNewerVersion } from "@shared/semver";
 import type { ComputerSignIns } from "@shared/signIns";
-import { isOfferedAntigravityModel } from "../antigravity/acpReading";
+import { isOfferedAntigravityModel } from "../antigravity/antigravityModelChoice";
 import type { ManagedAuth } from "../quota/auth";
 import {
   createQuotaHttp,

@@ -1,3 +1,4 @@
+import type { AcpServedTool } from "../acp/acpToolServer";
 import type { BoundTool } from "../session/tools";
 
 /**
@@ -20,7 +21,7 @@ import type { BoundTool } from "../session/tools";
 export const AGY_CUSTOMIZATION_BUDGET = 20_000;
 
 /** A tool as the app's tool server lists it to the program. */
-export type AgyServedTool = { name: string; description: string; inputSchema: { type: "object" } };
+export type AgyServedTool = AcpServedTool;
 
 /** The program's estimate of one served tool: UTF-8 bytes of name, description and schema / 3, up. */
 export function agyTokens(tool: AgyServedTool): number {

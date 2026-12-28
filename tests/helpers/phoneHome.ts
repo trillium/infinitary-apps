@@ -65,6 +65,7 @@ import { keepHarbourCardFiles } from "./phoneCardFiles";
 import { phoneCardReadControls } from "./phoneCardReads";
 import { carriedHeard, raiseCarriedCard, showCarriedPast } from "./phoneCarried";
 import { phoneCatchUpCommands } from "./phoneCatchUp";
+import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 import { phoneChoiceBody, STALL_SCRIPT } from "./phoneChoiceCard";
 import {
   type ControlAnswer,

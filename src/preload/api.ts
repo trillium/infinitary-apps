@@ -108,7 +108,7 @@ export function createApi(
     grant: ReadGrant = {},
     held?: string,
   ): Promise<unknown> {
-    const entry: ReadEntry<CoreInvokeChannel, z.ZodType> = readCatalog[name];
+    const entry: ReadEntry<InvokeChannel, z.ZodType> = readCatalog[name];
     const request = entry.toRequest(entry.args.parse(args) as never, grant, held) as unknown[];
     const raw = await ipc.invoke(entry.channel, ...request);
     return readAnswer(invokeContract[entry.channel].response, raw);
@@ -136,7 +136,10 @@ export function createApi(
   /** The tokens of this window's fences (`app.fence`), one per ask. */
   let fences = 0;
 
+  const fork = forkApi({ invoke, subscribe, trail, files });
+
   return {
+    ...fork,
     files: {
       // The path comes from Electron's own `webUtils.getPathForFile` on the
       // File itself (the old `File.path` is gone); a generated File - pasted

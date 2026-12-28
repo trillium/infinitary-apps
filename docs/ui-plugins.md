@@ -201,16 +201,22 @@ Eight names, frozen: `observe.sessions`, `observe.session`, `observe.live`, `quo
 Task-system P3 (2026-09-09) added three, frozen the same way: `tasks.board` (re-reads on the `inf:tasks` push, never per task event), `tasks.detail` (re-reads on a `task_changed` / `task_event` for its own id, the whole-board push, a board delta that moves a row it names (`boardDeltaMovesRecord`), a model response of a task in its family (`responseMovesRecord`) and a card push, and repaints on presentation-only changes) and `projects.list` - over `inf:tasks:board`, `inf:tasks:detail`, `inf:projects:list` (`src/shared/tasks.ts` carries the shapes, contract 1.2.0).
 Git integration PR 1.2 (contract 1.28.0) added `forge.changes` over `inf:forges:changes`: the captain's open proposed changes, read with the captain's in-app sign-in, re-read on the `inf:forges` push and every five minutes.
 The Batches panel added `batches.list` over `inf:batches:list`: each project on batched pull requests with its line, open batch and checks reading, changes left out and the batches that ended in the last day, re-read on `repo_batch`, `batch_checks` and a project's setup, configuration or removal, and every minute (`docs/forge.md`, "The Batches panel").
+The Cursorless cheatsheet added `cursorless.cheatsheet` over the host channel `inf:cursorless:spoken-forms`, the first read the window's own computer answers: Talon's spoken-forms file in its home folder, re-read every five seconds (`docs/hats.md`, "The cheatsheet").
 The Knowledge browser reads collections, graphs, concepts, findings, entries and standing directions in every build over its `views` channels, from the first mate's computer and from a computer that controls it, re-reading on `knowledge_changed` and project changes (`docs/knowledge.md`, "The browser").
 The task card's Crewmate tab (contract 2.14.0; `docs/task-card-tabs.md`, "The Crewmate tab") added two: `tasks.crewmate`, a task's crewmate's sessions as a transcript, re-read on its task's events, its calls and each second while subscribed, delivered only when its `revision` moves, and `tasks.crewmate.live`, what that crewmate is writing in its running turn, re-read on its stream - over `inf:tasks:crewmate` and `inf:tasks:crewmate:live`; no panel declares them.
 A panel read that takes arguments has its listener third (`reads.subscribe(name, args, listener)`), in either realm, whatever its name.
 The same phase made `feed.recent` a view over the task record: a task's line is authored by the core from its timeline row (`src/core/tasks/taskFeed.ts`), carries `taskKey`, and the activity frame paints the key as a dim mono prefix; only task-less lines still persist through `activity_events`.
 A captain's settled run, or a copy's count of what it sent so far, rewrites its one task-less line in place, and `feed.recent` re-reads on that rewrite and on the line's withdrawal (`changesFeed`; `docs/orchestrator-contract.md`, "Settled runs").
-Each entry maps a name onto a `surface: "core"` channel of `src/shared/ipc.ts`, a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
+Each entry maps a name onto a channel of `src/shared/ipc.ts` (`surface: "core"`, except the host channel of `cursorless.cheatsheet`, which the window's own computer answers), a strict args schema (a frame chooses a parameter, never composes a query), and an invalidation - an event predicate, which may weigh the value the readers hold, a push channel, a push channel that re-runs the read only when its payload may move the value held (`pushesWhen`), a push whose payload is the read's own value (`valueFromPush`, task-system P4), or a poll interval.
 `reads.test.ts` pins the names, that every entry's request parses against its channel, and that nothing account-, auth-, or card-shaped is in it.
+Card ids in the window's words are named through the window API `cards.named` for that reason.
 The one new read channel is `inf:observe:live`: the core now holds a session's in-flight turn (`src/core/observe/liveBuffer.ts`, fed at the `broadcastEvent` seam), so a frame that never sees raw events can render the stream, and an Observe pane opened mid-turn shows it - something the React tab could not do.
 
-The `computers.resources` read serves shared live CPU, memory and disk space observations, with receiver-owned age and unknown reasons, through `inf:computers:resources` and its same-named value push (`docs/helper.md`, "Shared live readings").
+The `computers.resources` read serves shared live CPU,
+memory and disk space observations,
+with receiver-owned age and unknown reasons,
+through `inf:computers:resources` and its same-named value push (`docs/helper.md`,
+"Shared live readings").
 Its polling only renews a bounded demand lease; the core's `ComputerResourceFeed`, not a subscriber's executor, owns the single per-computer sampling cadence.
 The renderer shares its upstream resource push and fans the same frozen value out to every local subscriber.
 Personal panels may declare this read; no undeclared frame or panel can subscribe.
@@ -241,7 +247,16 @@ The papercut is closed for every frame, cards included: `frameStylesheet()` (`sr
 ### Focus and the frames
 
 A frame's own script cannot take the window's focus.
-Every plugin frame, a card body's and a panel's alike, carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`; its `autoplay 'none'` is the sound rule, `docs/live-prototype-security.md` "Sound", and a panel the captain has pressed in once carries `autoplay` instead, `FRAME_ALLOW_WITH_SOUND`), and the main process turns on the Blink feature that makes Chromium honour it, `BlockingFocusWithoutUserActivation`, for every renderer before the app is ready (`src/main/app.ts`).
+Every plugin frame,
+a card body's and a panel's alike,
+carries `allow="focus-without-user-activation 'none'; autoplay 'none'"` (`FRAME_ALLOW` in `src/shared/plugins/containment.ts`;
+its `autoplay 'none'` is the sound rule,
+`docs/live-prototype-security.md` "Sound",
+and a panel the captain has pressed in once carries `autoplay` instead,
+`FRAME_ALLOW_WITH_SOUND`),
+and the main process turns on the Blink feature that makes Chromium honour it,
+`BlockingFocusWithoutUserActivation`,
+for every renderer before the app is ready (`src/main/app.ts`).
 A `focus()`, `window.focus()`, `select()`, label click, `showModal()` or `reportValidity()` that a frame's script runs while focus is elsewhere does nothing, so the main message keeps its focus, its caret and the keys typed next.
 The captain's own click or key in the frame, and the shell's own move, still put focus there, and a script may move focus inside a frame that already holds it.
 So when the shell asks a frame to focus something inside it, the shell gives the frame focus first, as a click on it would: a panel's header button pressed into it and F6 into a panel (`FramedPanelBody`, `Rail.tsx`), a card's unanswered question when its waiting default is pressed, and only once the body's fresh reading finds one (`useCollect` in `PrototypeBody.tsx`), and the field a frame held before an overlay took focus (`giveFocusBack`).
@@ -937,7 +952,7 @@ The one change is the board's title row: the app draws Tasks and Hide for every 
 #### A folder that waits on a gate
 
 Knowledge, `src/panels/knowledge/`, is an app panel folder available in every build when Knowledge has something to show (`docs/knowledge.md`, "The browser"), and Automation, `src/panels/automation/`, one that exists only while a saved automation rule or a kept job does (`docs/automation.md`, "The Automation panel").
-Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`, open while the build keeps knowledge and has some to show; `gate: "automation"`, open while `automation.list` holds a rule or `automation.kept` a job), and nothing about them is special beyond that: the built-in plugin registers the ungated folders before the first render as before, and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate, `firstmate-gated-<gate>` (`registerGatedPanels`, `startGatedPanels`, `gatedPluginId`), with its own reads as that plugin's grant, so one gate coming or going never remounts another's panel.
+Each entry in `APP_PANEL_FOLDERS` names the gate it waits on (`gate: "knowledge"`, open while the build keeps knowledge and has some to show; `gate: "automation"`, open while `automation.list` holds a rule or `automation.kept` a job; `gate: "cursorless-cheatsheet"`, open while the Cursorless switch and the Cheatsheet panel switch are both on, read from the two settings stores), and nothing about them is special beyond that: the built-in plugin registers the ungated folders before the first render as before, and once the captain's own panels have their places the window registers each folder whose gate is open as one more first-party plugin of its own gate, `firstmate-gated-<gate>` (`registerGatedPanels`, `startGatedPanels`, `gatedPluginId`), with its own reads as that plugin's grant, so one gate coming or going never remounts another's panel.
 For Knowledge the window asks `inf:knowledge:enabled`, again after each `knowledge_changed` and each project that comes or goes; for Automation it follows the `automation.list` and `automation.kept` reads, and an `unavailable` answer leaves the gate as it was.
 It takes a folder - its panel, cards and command - away when its gate shuts.
 Registered after the captain's own panels, a gated folder takes no suggested key from a panel added before it and takes its place on its rail however many panels the rail already holds; where its gate is shut - or, for Knowledge, on a view of a first mate too old to answer its question (`devicesNeedUpdateThere`) - it registers no panel, card or command.
@@ -973,7 +988,13 @@ Each body on a rail says how its version fared - drawn, or stopped with the erro
 
 **The core service** (`src/core/personal/personalExtensions.ts`, `services.personal`) seeds, scans (`<id>/` directories holding a `panel.tsx` or a `server.ts`), compiles, starts every `server.ts` in its own process (`PanelRuntimes`, `src/core/panels/`: a real `import()` of the compiled entry in that process; actions callable by name; background tasks on that process's timers with the cadence clamped up to `MIN_BACKGROUND_INTERVAL_MS` = 60 s, a run in flight skipped rather than overlapped, a throw logged and the timer kept), watches the workspace with `fs.watch` recursive and a 150 ms debounce, scanning source mtimes on a short clock only while no watch holds, so a workspace at rest wakes nothing, and pushes ONE snapshot (`inf:plugins:personal`, `PersonalExtensionView[]`): title, placement, the compiled panel's version (`frame`; `panel` stays null, kept so an older reader parses), what the server exports after clamping, `present` (the presence rule's verdict - `{ always }` or `{ store, when: "nonEmpty" }` evaluated against the store in the core, `presenceSatisfied`, one home and one test), `running` (`manifest.origin.taskId` names an `active` task; Step 4 stamps it), and any `error` with its stage.
 While a crewmate builds an extension the snapshot carries its last commit and the working files as `drafts`, run apart (`docs/personal-panels.md`, "Built apart"), so the hot reload above reaches the rails for an edit made by hand and, for a build, at its report.
-Stopping the service (`dispose`), at a quit or before a first mate's move takes its last copy, ends every `server.ts`, one still loading included, and waits for a rebuild already running, so nothing is compiled after it; a quit waits at most `QUIT_SEND_MS`.
+Stopping the service (`dispose`),
+at a quit or before a first mate's move takes its last copy,
+ends every `server.ts`,
+one still loading included,
+and waits for a rebuild already running,
+so nothing is compiled after it;
+a quit waits at most `QUIT_SEND_MS`.
 The extension store is `plugin_kv` (migration 33; `PersonalStore`): JSON values namespaced by extension id, a key at most 128 characters, a value at most 256 KiB, a slice at most 1 MiB, refused over a cap with the cap named; `context.db` server-side and `window.infinitary.plugins.db` in the renderer are the same table, every write pushes one `inf:plugins:db` notice and re-evaluates presence.
 The D-13 purge clears the store and the compiled cache; the workspace's files stay, like a repo's.
 

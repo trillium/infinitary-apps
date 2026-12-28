@@ -79,6 +79,8 @@ import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";
 import type { CrewPicture, CrewResultText, CrewSendResult } from "./crewTranscript";
+import type { CheatsheetSettings } from "./cursorlessCheatsheet";
+import type { CursorlessEngineSettings } from "./cursorlessEngine";
 import type {
   CustomApiAddress,
   CustomApiConnectInput,

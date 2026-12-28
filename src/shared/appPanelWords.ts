@@ -16,6 +16,7 @@ export const APP_PANEL_TITLE_WORDS: Readonly<Record<BuiltinFramePanel, () => str
   automation: m.panelTitleAutomation,
   knowledge: m.panelTitleKnowledge,
   now: m.panelTitleTasks,
+  cursorless: m.settingsKeyboardCursorless,
   "batches-panel": m.panelTitleBatches,
 };
 
@@ -39,6 +40,7 @@ export const APP_PANEL_TITLE_SAID: Readonly<Record<BuiltinFramePanel, SaidPart>>
   automation: saidPart("panelTitleAutomation"),
   knowledge: saidPart("panelTitleKnowledge"),
   now: saidPart("panelTitleTasks"),
+  cursorless: saidPart("settingsKeyboardCursorless"),
   "batches-panel": saidPart("panelTitleBatches"),
 };
 
@@ -65,6 +67,10 @@ export type AppPanelCommandWords = { label: () => string; words?: () => string }
 export const APP_PANEL_COMMAND_WORDS: Readonly<
   Partial<Record<PanelCommandId, AppPanelCommandWords>>
 > = {
+  "panel:cursorless/open": {
+    label: m.commandPanelCursorlessOpen,
+    words: m.commandPanelCursorlessOpenWords,
+  },
   "panel:now/find": { label: m.commandPanelNowFind },
   "panel:now/board": { label: m.commandPanelNowBoard, words: m.commandPanelNowBoardWords },
   "panel:now/board-find": {
@@ -150,6 +156,7 @@ export const APP_PANEL_HEADER_WORDS: Readonly<Record<string, () => string>> = {
   "knowledge/open": m.commandPanelKnowledgeOpen,
   "automation/open": m.commandSettingsAutomation,
   "batches-panel/open": m.commandPanelBatchesPanelOpen,
+  "cursorless/open": m.commandPanelCursorlessOpen,
 };
 
 /**
@@ -162,6 +169,7 @@ export const APP_PANEL_CARD_TITLE_WORDS: Readonly<Record<string, () => string>> 
   "now/board": APP_PANEL_TITLE_WORDS.now,
   "knowledge/browser": APP_PANEL_TITLE_WORDS.knowledge,
   "batches-panel/details": APP_PANEL_TITLE_WORDS["batches-panel"],
+  "cursorless/cheatsheet": m.panelCardTitleCursorless,
 };
 
 /** The words of one of the app's own panels' header button labels; none for any other panel's. */

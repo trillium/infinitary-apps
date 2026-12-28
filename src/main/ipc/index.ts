@@ -279,6 +279,9 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+  // The person's own Talon words, from this computer's home folder whatever first mate
+  // the window shows (docs/hats.md, "The cheatsheet").
+  handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
   // Never accept a URL from the page or widen the general external-link gate to VNC.
   handleInvoke("inf:devices:screen-sharing", rendererSource, async () => {
     const target = screenSharingHost(shell.thisMac(), hostPlatform() === "darwin");

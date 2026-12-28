@@ -20,6 +20,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
+import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 
 /**
  * The fresh home (docs/testing.md, "The browser layer"): once per run, before
@@ -195,6 +196,13 @@ async function bootAndRead<T>(
       join(home, "resources/self-source/resources/runbooks"),
       { recursive: true },
     );
+    saveHatsLineHeightOff(home);
+    saveDailyLockOff(home);
+    // The Cursorless panel ships on and stands on the right rail once its gate
+    // opens (docs/hats.md, "The cheatsheet"): its frame, which never loads in a
+    // page, asks main whether it runs, and its rail room narrows every layout a
+    // test measures.
+    seedCheatsheetOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

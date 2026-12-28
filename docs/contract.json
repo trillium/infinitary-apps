@@ -158532,7 +158532,8 @@
                 "cost-limit",
                 "summary-point",
                 "personal-resources",
-                "panels-switch"
+                "panels-switch",
+                "hats"
               ]
             }
           }
@@ -185268,7 +185269,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -186006,7 +186008,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -186824,7 +186827,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -224913,7 +224917,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -225651,7 +225656,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },
@@ -226329,7 +226335,8 @@
                       "knowledge.findings",
                       "knowledge.entry",
                       "knowledge.direction",
-                      "settings.current"
+                      "settings.current",
+                      "cursorless.cheatsheet"
                     ]
                   }
                 },

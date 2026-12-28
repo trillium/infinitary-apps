@@ -27,6 +27,9 @@ import { talkChannels } from "./channels/talk";
 import { taskChannels } from "./channels/tasks";
 import { upkeepChannels } from "./channels/upkeep";
 import { workChannels } from "./channels/work";
+import { cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
+import { cursorlessEngineSchema } from "./cursorlessEngine";
+import { dailyLockStateSchema } from "./dailyLock";
 import {
   computerPresenceSchema,
   deviceAddressesSchema,

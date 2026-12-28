@@ -40,18 +40,23 @@ for ctx, cls in said:
 print(json.dumps({"matches": [ctx.matches for ctx, _ in said], "asked": asked, "opened": opened}))
 `;
 
-describe.skipIf(process.platform === "win32")("Talon's cursorless cheat sheet in Infinitary's window", () => {
-  it("asks the window for the page and opens no local file", { timeout: 60_000 }, () => {
-    const out = execFileSync("python3", ["-I", "-B", "-c", RUN, TALON_FILE], { encoding: "utf8" });
-    const { matches, asked, opened } = JSON.parse(out) as {
-      matches: string[];
-      asked: unknown[];
-      opened: string[];
-    };
-    expect(matches).toHaveLength(1);
-    expect(matches[0]).toContain("app: infinitary");
-    expect(matches[0]).toContain("tag: user.cursorless");
-    expect(asked).toEqual([["cursorless.showCheatsheet", { version: 1 }]]);
-    expect(opened).toEqual([]);
-  });
-});
+describe.skipIf(process.platform === "win32")(
+  "Talon's cursorless cheat sheet in Infinitary's window",
+  () => {
+    it("asks the window for the page and opens no local file", () => {
+      const out = execFileSync("python3", ["-I", "-B", "-c", RUN, TALON_FILE], {
+        encoding: "utf8",
+      });
+      const { matches, asked, opened } = JSON.parse(out) as {
+        matches: string[];
+        asked: unknown[];
+        opened: string[];
+      };
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toContain("app: infinitary");
+      expect(matches[0]).toContain("tag: user.cursorless");
+      expect(asked).toEqual([["cursorless.showCheatsheet", { version: 1 }]]);
+      expect(opened).toEqual([]);
+    });
+  },
+);

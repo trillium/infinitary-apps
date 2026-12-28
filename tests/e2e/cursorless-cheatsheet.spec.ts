@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import * as m from "@shared/i18n/messages.generated";
 import { communicationDir } from "../../src/main/commandServer/commandServerIo";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
@@ -58,7 +59,13 @@ async function withWindow(run: (ctx: Ctx) => Promise<void>): Promise<void> {
     rmSync(response, { force: true });
     writeFileSync(
       join(folder, "request.json"),
-      JSON.stringify({ uuid, commandId, args: [], returnCommandOutput: false, waitForFinish: true }),
+      JSON.stringify({
+        uuid,
+        commandId,
+        args: [],
+        returnCommandOutput: false,
+        waitForFinish: true,
+      }),
     );
     await pressWindowKey(app, "F17", ["meta", "shift"]);
     await expect
@@ -147,12 +154,12 @@ test("with no page saved, the request and command search say where to save one",
   test.setTimeout(180_000);
   await withWindow(async (ctx) => {
     const answer = await ctx.ask("cursorless.showCheatsheet");
-    expect(String(answer.error)).toContain("No Cursorless cheatsheet page is saved");
+    expect(String(answer.error)).toContain(m.refuseCheatsheetPageUnset());
 
     const search = commandSearch(ctx.page);
     await pressWindowKey(ctx.app, "k", ["meta"]);
     await expect(search.row("hats.cheatsheet").locator("[data-command-refusal]")).toHaveText(
-      /Settings, Keyboard, Cursorless/,
+      m.refuseCheatsheetPageUnset(),
     );
     await expect(search.row("panel:cursorless/open")).toHaveCount(0);
     expect(await opened(ctx.launched)).toEqual([]);

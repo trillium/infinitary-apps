@@ -1,7 +1,7 @@
 # Cursorless cheatsheet page
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `16c2a8b46`
+- Commits: `e522d0bbf` `0cb32e153` `2fecfcf08` `b225e834e` `56b77b1e5` `d14dae0f1` `16c2a8b46` none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `scripts/fork_cursorless-cheatsheet/` `src/renderer/src/hats/fork_cheatsheetPage.ts` `src/shared/cursorlessCheatsheet.ts` `src/shared/cursorlessWords.ts` `src/main/cursorless/spokenForms.ts` `src/renderer/src/hats/cheatsheetWords.ts` `src/renderer/src/hats/cursorlessSupport.ts` `src/renderer/src/hats/cheatsheetBuild.ts` `src/renderer/src/hats/cheatsheetState.ts` `src/renderer/src/cursorless/lib-common/cheatsheet/` `docs/hats.md` `tests/browser/cursorless-cheatsheet.test.ts` `src/renderer/src/hats/fork_cheatsheetPage.test.ts` `tests/fork_talon-cheatsheet.test.ts` `tests/e2e/cursorless-cheatsheet.spec.ts`
 

@@ -271,7 +271,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:settings:local-orchestrator:set": ["not-a-setting", "Development-only model control"],
   "inf:settings:cursorless-cheatsheet:set": [
     "not-a-setting",
-    "The removed Cheatsheet panel switch, still answered for an older window; nothing in this build reads its row (docs/hats.md, \"The cheatsheet\")",
+    'The removed Cheatsheet panel switch, still answered for an older window; nothing in this build reads its row (docs/hats.md, "The cheatsheet")',
   ],
   "inf:tasks:opened": ["not-a-setting", "View stamp"],
   "inf:task:pin": [

@@ -24,11 +24,16 @@ const OWN_WORDS = [
   { type: "simpleScopeTypeType", id: "word", spokenForms: ["word"] },
 ];
 
-type Section = { id: string; name: string; items: { id: string; variations: { spokenForm: string }[] }[] };
+type Section = {
+  id: string;
+  name: string;
+  items: { id: string; variations: { spokenForm: string }[] }[];
+};
 
 /** The sections the page's own script hands Cursorless's page, read back out of the HTML. */
 function sectionsOf(html: string): Section[] {
-  const script = /<script id="cheatsheet-data">document\.cheatsheetInfo = ([\s\S]*?);<\/script>/.exec(html);
+  const script =
+    /<script id="cheatsheet-data">document\.cheatsheetInfo = ([\s\S]*?);<\/script>/.exec(html);
   if (!script?.[1]) throw new Error("the page has no cheatsheet-data script");
   return (JSON.parse(script[1]) as { sections: Section[] }).sections;
 }

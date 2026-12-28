@@ -79,12 +79,14 @@ export const hatsLines = {
     current: "inf:settings:cursorless-cheatsheet-page:get",
     value: z.strictObject({ address: cheatsheetPageSchema.shape.address }),
     // i18n-exempt: served to the first mate, a model, never shown
-    line: 'Set the Cursorless cheatsheet page (Settings, Keyboard, Cursorless): the http or https address of a page serving Cursorless\'s own cheatsheet, which Open Cursorless cheatsheet and Talon\'s "cursorless cheat sheet" open in the browser, or empty for none.',
+    line: "Set the Cursorless cheatsheet page (Settings, Keyboard, Cursorless): the http or https address of a page serving Cursorless's own cheatsheet, which Open Cursorless cheatsheet and Talon's \"cursorless cheat sheet\" open in the browser, or empty for none.",
     toRequest: (v) => [{ address: v.address as string }],
     readValue: (c) => ({ address: (c as CheatsheetPage).address }),
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) =>
-      v.address ? `Cursorless cheatsheet page ${String(v.address)}` : "Cursorless cheatsheet page cleared",
+      v.address
+        ? `Cursorless cheatsheet page ${String(v.address)}`
+        : "Cursorless cheatsheet page cleared",
   },
   "hats-line-height": {
     fields: ["hatsLineHeight"],

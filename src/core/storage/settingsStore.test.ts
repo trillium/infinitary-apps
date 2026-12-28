@@ -264,9 +264,6 @@ describe("SettingsStore preferences", () => {
   // in every instance: the tag and the command show unless turned off, and the off is kept in its own
   // row an older build never meets.
   it("keeps the screen steps switch off only in its own row, and reads on without one", () => {
-  // FORK-860 part 1 under the fork's rule that a feature asked for ships on: type at the cursor
-  // is on unless turned off, and the off is its own row, leaving the hats row as older builds read it.
-  it("keeps type at the cursor off only in its own row, and reads on without one", () => {
     const db = openInMemoryDatabase();
     const settings = new SettingsStore(db);
     const readRow = (key: string) =>
@@ -279,6 +276,15 @@ describe("SettingsStore preferences", () => {
     settings.setAppearance({ theme: "light", screenSteps: true });
     expect(readRow("screen-steps")).toBeUndefined();
     expect(new SettingsStore(db).getAppearance().screenSteps).toBeUndefined();
+  });
+
+  // FORK-860 part 1 under the fork's rule that a feature asked for ships on: type at the cursor
+  // is on unless turned off, and the off is its own row, leaving the hats row as older builds read it.
+  it("keeps type at the cursor off only in its own row, and reads on without one", () => {
+    const db = openInMemoryDatabase();
+    const settings = new SettingsStore(db);
+    const readRow = (key: string) =>
+      db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
     expect(settings.getTypeAtCursor()).toBe(true);
     settings.setTypeAtCursor(false);
     expect(new SettingsStore(db).getTypeAtCursor()).toBe(false);

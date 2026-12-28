@@ -435,7 +435,6 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:app:open-external", rendererSource, async (_event, url) => {
     // A System Settings pane is a Mac's alone: a card's screen step links one (`isSystemSettingsPaneAddress`).
     const pane = hostPlatform() === "darwin" && isSystemSettingsPaneAddress(url);
-    if (!isAllowedOpenExternalUrl(url) && !pane) {
     // The person's computer names come from the first mate this window
     // shows, as the window's own link gate read them.
     const computers = () =>
@@ -444,7 +443,7 @@ export function registerIpc(options: IpcOptions): void {
         devices: () => shell.dispatch("inf:devices:list", []),
         own: () => shell.dispatch("inf:devices:own-name", []),
       });
-    if (!(await isAllowedWindowOpenUrl(url, computers))) {
+    if (!pane && !(await isAllowedWindowOpenUrl(url, computers))) {
       // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
       console.warn(
         `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,

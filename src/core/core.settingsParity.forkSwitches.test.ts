@@ -155,6 +155,8 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     const on = await asked("screen-steps", { on: true });
     expect(await appearance()).toEqual(was);
     expect(on.lines).toEqual(["screen steps shown"]);
+  });
+
   // INA-167's approved plan, "The ability to do this should be gated behind a flag in settings", behind
   // the fork's rule that a feature asked for ships behind a setting on by default: the first mate reads
   // and turns Read cards aloud.

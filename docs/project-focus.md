@@ -8,7 +8,7 @@ How the pill looks and moves is the design skill's `components/core/ProjectFocus
 | --- | --- |
 | Which projects get a pill, what each counts, which saved focus holds, and the tail's count | `src/shared/projectFocus.ts` (`projectPillsOf`, `pillShown`, `heldFocus`, `waitingElsewhere`, `elsewhereWords`) |
 | The focus as the window reads it, the row's open state and the pill a rest lights | `src/renderer/src/app/projectFocus.ts` (`projectFocus`, `useProjectFocus`, `heldProjectFocus`) |
-| Where the choice is saved | the layout's `focusedProjectId` (`src/shared/preferences.ts`), written by `railStore.focusProject` |
+| Where the choice is saved | the layout's `focusedProjectId` (`src/shared/preferences.ts`), written by `railStore.focusProject`; a web view page's in its browser (`pageFocus` in `src/renderer/src/app/projectFocus.ts`, below, "In the web view") |
 | The pill and its row | `src/renderer/src/app/ProjectFocusControl.tsx`, drawn by `TopBar.tsx` between its two groups |
 | A panel's view and pointing | `PanelProps.view.focusedProjectId` and `point.focusProject` (`src/renderer/src/plugins/panelPoint.ts`, `docs/ui-plugins.md`) |
 | The stage's light | `src/renderer/src/character/crew/focusLight.ts` (`lightFrame`), `docs/crew-orbits.md` "The project focus" |
@@ -82,7 +82,12 @@ The focus the rule reads is the held one, so an id of an archived or removed pro
 
 ## The first mate
 
-Every message from a window says the window's filter to the first mate, as the context's `project_filter` line: the focused project, or All projects while the pill shows; it goes in a complete context and again when it changes, so a message under the same filter sends nothing new.
+Every message from a window says the window's filter to the first mate,
+as the context's `project_filter` line:
+the focused project,
+or All projects while the pill shows;
+it goes in a complete context and again when it changes,
+so a message under the same filter sends nothing new.
 A window with one project has nothing to pick, so its message says no filter.
 A reply under a first mate card says it too; a crewmate's card ignores it.
 A message from the phone says the phone's own focus (below): the project it is focused on, said as the filter on the captain's phone, or at All projects that it came from the phone, which then shows every project (the captain's answers to INF-6860's question 2 and INF-2820's "messages: focus").
@@ -103,6 +108,13 @@ Picking their project or All projects brings them back in their place, one that 
 A card the captain points at comes forward without moving the focus and stays until the focus changes (`pointAt`): a notification's or the in-app notice's tap, a Tasks row, a record's Cards row, a Conversation tile, a panel or the first mate showing it.
 The in-app notice still shows a held card's arrival, as a notification would, and every project still notifies.
 
+## In the web view
+
+A page the web view serves to a browser (`docs/web-view.md`) keeps a focus of its own, picked from its own top bar's pill, as the phone does.
+`projectFocus` keeps the pick in the browser's page storage for the address the page was served from (`infinitary.webView.projectFocus`) and never writes the computer's layout, so a reload of the page keeps it, and the Mac's window, the phone and every other browser keep their own.
+It holds back the page's cards, narrows its conversation and rides its messages and card replies as `focusedProjectId` by the rules on this page, and a layout the computer pushes leaves it as it is.
+A browser that refuses the page storage keeps the pick until the page loads again.
+
 ## The card stack
 
 While the window is focused on a project, the stack holds back the cards about other projects' tasks until the focus changes (the captain's answer to INF-1091's question 2, "Hold other projects' cards back until focus changes").
@@ -112,6 +124,7 @@ How the stack draws it is the design skill's `components/cards/CardStack.prompt.
 - A card about no task stays: the first mate's own, a sign-in, a notice.
   The projects a first mate card's head names (`Card.projects`, `docs/card-authoring.md`) hold nothing back: they say what the card is about, not where it belongs.
   So does a card whose task the board does not list, and before the board is read nothing is held back (`holdsBack`).
+  The card list still groups a first mate card under the first project it names (`docs/renderer.md`, "The list view"), so a list focused on one project shows a heading for another while a card naming that other project waits.
 - Anything the captain opened stays: a task record, a past card, a task's browser, a panel's card.
 - Focusing while another project's card is shown takes it off the stack as a close does, with no question and no message.
 - The pager counts only the cards on the stack; the pill's tail counts what waits on the captain in other projects, held cards among them.
@@ -169,6 +182,7 @@ Enter focuses the window on that project as a pick in the row does, without open
 ## Where it is kept
 
 The choice is saved with this computer's layout, so it survives a restart, and a Mac that controls another keeps its own (`docs/view.md`).
+A web view page keeps its own in its browser (above, "In the web view").
 A saved project that is archived or removed lets go of the focus without anyone writing it: the focus that holds is the saved one only while its project still has a pill (`heldFocus`).
 Before the board is read at launch the saved focus holds, so a restart never shows All projects on the way to the focused project.
 

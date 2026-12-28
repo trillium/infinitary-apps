@@ -33,6 +33,7 @@
     "other": "{count} cards"
   },
   "uiCardListLabel": "Cards waiting on you",
+  "uiCardListNoProject": "No project",
   "uiCardListShow": "List",
   "uiCardListStack": "Stack",
   "uiCardListTitle": "Waiting on you",

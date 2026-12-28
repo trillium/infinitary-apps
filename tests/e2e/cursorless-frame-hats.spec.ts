@@ -18,8 +18,9 @@ import { commandSearch, focusOn, pressWindowKey, typeInto } from "./windowKeys";
  * FORK-25's plan, part 2): the window draws a hat over each word of
  * the card's frame, a word is taken by its hat inside the frame, and chuck
  * edits the card's text box through the frame's bridge. The words of a line
- * run across a bold word. Real window keys (`pressWindowKey`), never
- * `page.keyboard`, name each hat.
+ * run across a bold word. An empty box of the card wears one hat, which takes
+ * the caret into it (FORK-860, approved part empty-box-hats). Real window keys
+ * (`pressWindowKey`), never `page.keyboard`, name each hat.
  */
 
 const CARD_TITLE = "Choose the export name";
@@ -108,12 +109,45 @@ async function pressHatOf(
   await expect
     .poll(async () => (await hatInFrame(page, word, frameSelector))?.char ?? "")
     .not.toBe("");
-  const hat = await hatInFrame(page, word, frameSelector);
+  await pressHat(app, await hatInFrame(page, word, frameSelector), word);
+}
+
+/** The window keys that name a hat: ⇧ with its colour and shape letters first, then its character. */
+async function pressHat(
+  app: ElectronApplication,
+  hat: { style: string; char: string } | null,
+  over: string,
+): Promise<void> {
   const style = hat ? parseHatStyle(hat.style) : null;
-  if (!hat || !style) throw new Error(`no hat over ${word}`);
+  if (!hat || !style) throw new Error(`no hat over ${over}`);
   if (style.color !== "default") await pressWindowKey(app, HAT_COLOR_KEYS[style.color], ["shift"]);
   if (style.shape !== "default") await pressWindowKey(app, HAT_SHAPE_KEYS[style.shape], ["shift"]);
   await pressWindowKey(app, hat.char);
+}
+
+/** The hat that names the card's empty box with this label: its word is empty and it sits inside the box. */
+async function hatOnEmptyCardBox(
+  page: Page,
+  label: string,
+): Promise<{ style: string; char: string } | null> {
+  const box = await cardBody(page, CARD_TITLE).getByLabel(label).boundingBox();
+  if (!box) return null;
+  const found = await page.evaluate((at) => {
+    for (const hat of document.querySelectorAll<HTMLElement>("[data-hats-overlay] [data-hat]")) {
+      if (hat.dataset.hatWord !== "") continue;
+      const drawn = hat.getBoundingClientRect();
+      if (
+        drawn.left >= at.x &&
+        drawn.right <= at.x + at.width &&
+        drawn.top >= at.y - 12 &&
+        drawn.bottom <= at.y + at.height
+      )
+        return hat.dataset.hat ?? "";
+    }
+    return "";
+  }, box);
+  const split = found.lastIndexOf("-");
+  return split < 1 ? null : { style: found.slice(0, split), char: found.slice(split + 1) };
 }
 
 test("hats sit over the words of a card's page, take selects a word in it, and chuck edits its text box", async () => {
@@ -161,7 +195,7 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
       expect(await hatInFrame(page, "release")).toBeNull();
     });
 
-    await test.step("the secret box wears no hat and the text box's word is chucked by its hat", async () => {
+    await test.step("the secret box's value wears no hat and the text box's word is chucked by its hat", async () => {
       await expect.poll(async () => (await hatInFrame(page, "this"))?.char ?? "").not.toBe("");
       expect(await hatInFrame(page, "hunter")).toBeNull();
       await promptInput(page).fill("");
@@ -193,6 +227,20 @@ test("hats sit over the words of a card's page, take selects a word in it, and c
         await pressHatOf(app, page, word, frameSelector);
         await expect(box).toHaveValue(word);
       }
+    });
+
+    await test.step("an empty box of the card wears one hat on its name, and take puts the caret in it", async () => {
+      const box = cardBody(page, CARD_TITLE).getByLabel("File name");
+      await box.fill("");
+      await focusOn(promptInput(page));
+      await runCommand(app, page, ...TAKE);
+      await expect
+        .poll(async () => (await hatOnEmptyCardBox(page, "File name"))?.char ?? "")
+        .not.toBe("");
+      await pressHat(app, await hatOnEmptyCardBox(page, "File name"), "the empty File name box");
+      await expect(page.locator("[data-hats-status]")).toBeHidden();
+      await expect(box).toBeFocused();
+      await expect(box).toHaveValue("");
     });
   } finally {
     await close();

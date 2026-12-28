@@ -1301,7 +1301,7 @@ function WorkingRow({ entrance, doing }: { entrance: boolean; doing?: string | u
  * beside its fact reads in the window's language, and so does a revision's
  * line saved before lines kept one (`hostLineShown`).
  */
-function shownText(message: CardMessage): string {
+export function shownText(message: CardMessage): string {
   if (message.who === "captain" && message.words !== undefined) return message.words;
   if (message.who === "host" && !message.said) return hostLineShown(message.text);
   return wordedLine(message);
@@ -1319,7 +1319,7 @@ function pictureOnly(message: CardMessage): string {
  * task's key in them a link to that task, the card's own task's included
  * (FI3-1271), and every address the opener takes a link to that address.
  */
-function Message({ message }: { message: CardMessage }) {
+function Message({ message, cardId }: { message: CardMessage; cardId?: string | undefined }) {
   const reveal = useMessageEntrance(message.id, message.at);
   const who = WHO[message.who];
   const host = message.who === "host";
@@ -1349,7 +1349,7 @@ function Message({ message }: { message: CardMessage }) {
       >
         {/* Line breaks kept: a multi-line reply reads the way it was typed. */}
         <span style={{ alignSelf: "stretch", overflowWrap: "anywhere", whiteSpace: "pre-wrap" }}>
-          <LinkedText text={shownText(message)} />
+          <LinkedText text={shownText(message)} from={cardId} />
           <span style={{ ...TIME_STYLE, color: "var(--fg-3)" }}>{timeOf(message.at)}</span>
         </span>
         {message.contributor || message.clarification ? (

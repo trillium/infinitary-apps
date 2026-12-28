@@ -68,6 +68,8 @@
   "commandCardsPreviousTab": "Previous tab",
   "commandCardsPreviousTabWords": "task, tab",
   "commandCardsQuestionWords": "decision, pick, option, answer, jump",
+  "commandCardsReadAloud": "Read the shown card aloud",
+  "commandCardsReadAloudWords": "card, read, aloud, speak, voice, speech, stop reading",
   "commandCardsReviewModel": "Choose a model for this card's review",
   "commandCardsReviewModelWords": "model, critique, review, carefully, choose, pick, level, dropdown",
   "commandCardsSelectWords": "Select words in the card",

@@ -2,10 +2,11 @@
 // captain's Ambient music switch is on, in its style and at its volume,
 // following the crew.
 // It hushes while voice input listens or a call is on, since the microphone would hear it,
-// and while a card's sound clip or a demo recording with sound plays, then
-// comes back. While nobody is at the computer it stops as turning it off
-// does, closing its audio so the computer may sleep, and starts again once
-// someone is back, unless the captain chose to keep it playing.
+// while a card's sound clip or a demo recording with sound plays, and while
+// a card is read aloud, then comes back. While nobody is at the computer it
+// stops as turning it off does, closing its audio so the computer may sleep,
+// and starts again once someone is back, unless the captain chose to keep it
+// playing.
 //
 // A person's own style (docs/ambient-music.md, "Your own styles") starts once
 // the app has balanced its loudness, a few seconds the first time a session.
@@ -18,6 +19,7 @@ import type { SavedOwnStyle } from "@shared/ambientOwn";
 import { type AmbientStyle, ambientStyleIn, DEFAULT_AMBIENT_STYLE } from "@shared/preferences";
 import { useShellStore } from "../app/store";
 import { anyCallOn, useCallStore, useSharedCall } from "../call/callController";
+import { useCardReading } from "../cards/cardReader";
 import { useCardSound } from "../cards/playingSound";
 import { workingCrew } from "../character/crew/crewSignal";
 import { onCharacterCue } from "../character/emoteSignal";
@@ -75,7 +77,10 @@ function chosenSound(state: ReturnType<typeof useShellStore.getState>): string {
 
 function shouldHush(): boolean {
   const sound = useCardSound.getState();
-  return useShellStore.getState().recording || sound.playing || sound.demo || anyCallOn();
+  const reading = useCardReading.getState().reading.phase === "reading";
+  return (
+    useShellStore.getState().recording || sound.playing || sound.demo || anyCallOn() || reading
+  );
 }
 
 /**
@@ -234,6 +239,9 @@ export function followAmbientMusic(): void {
   // A call the card overlay holds hushes the window's music as one of its own does.
   useSharedCall.subscribe((state, previous) => {
     if ((state.call === null) !== (previous.call === null)) follow();
+  });
+  useCardReading.subscribe((state, previous) => {
+    if (state.reading.phase !== previous.reading.phase) follow();
   });
   usePresence.subscribe((state, previous) => {
     if (state.away !== previous.away) follow();

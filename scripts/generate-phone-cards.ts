@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { Script } from "node:vm";
 import { build } from "vite";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { staleGeneratedFile } from "./github-errors.ts";
@@ -37,6 +38,8 @@ async function bundle(entry: string, name: string, file: string, target = "safar
   });
   const chunk = Array.isArray(result) ? result[0]?.output[0] : undefined;
   if (chunk?.type !== "chunk") throw new Error(`The phone bundle ${file} produced no script`);
+  // A bundle the phone cannot parse draws no card or panel at all, and no other check reads these files as script.
+  new Script(chunk.code, { filename: relative(REPO_ROOT, join(into, file)) });
   keep(file, chunk.code, into);
   // A plugin's virtual module starts with a NUL byte, an import's query (`?raw`) names no file, and a dependency is
   // no file a change edits.

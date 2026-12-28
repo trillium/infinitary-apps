@@ -27,6 +27,7 @@ import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_PRIVATE_SCRIPT } from "./framePrivateScript";
+import { FRAME_READ_SCRIPT } from "./frameReadScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
@@ -652,6 +653,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
+    } else if (data.type === "read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      readLines(data.seq);
+    } else if (data.type === "reading") {
+      if (data.document !== documentId) return;
+      aloud.on = data.on === true;
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);

@@ -116,6 +116,12 @@ export type ResponseCardProps = {
    * the head's top right where the head draws no corner.
    */
   pointAt?: React.ReactNode;
+  /**
+   * The card's Read aloud, after the card menu in the head's corner (design skill
+   * `components/cards/ResponseCard.prompt.md`, "A reading strip"); after
+   * Point at at the head's top right where the head draws no corner.
+   */
+  readAloud?: React.ReactNode;
   children?: React.ReactNode;
   width?: number | string;
   minHeight?: number;
@@ -277,6 +283,7 @@ export function ResponseCard({
   closeRef,
   corner = true,
   pointAt,
+  readAloud,
   children,
   width = 560,
   minHeight = 340,
@@ -362,7 +369,7 @@ export function ResponseCard({
                   minWidth: 0,
                 }}
               >
-                {(corner || pointAt) && (
+                {(corner || pointAt || readAloud) && (
                   // As tall as the corner's buttons, so the chips stay level
                   // with them on the first line however many lines follow.
                   <span
@@ -490,11 +497,19 @@ export function ResponseCard({
                 )}
               </div>
               {corner ? (
-                <CardCorner buttonRef={closeRef} lead={pointAt} />
+                <CardCorner buttonRef={closeRef} lead={pointAt} afterMenu={readAloud} />
               ) : (
-                pointAt && (
-                  <span style={{ display: "inline-flex", alignItems: "center", flexShrink: 0 }}>
+                (pointAt || readAloud) && (
+                  <span
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "var(--space-1)",
+                      flexShrink: 0,
+                    }}
+                  >
                     {pointAt}
+                    {readAloud}
                   </span>
                 )
               )}

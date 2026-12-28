@@ -189,6 +189,12 @@ type BodyProps = {
    * press. Absent, the body draws no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
+  /**
+   * While the card is read aloud, the captain's tap on a line of the body
+   * (docs/card-authoring.md, "Reading a card aloud"): its index among the
+   * body's read lines.
+   */
+  onReadJump?: (line: number) => void;
   /** A part of the body asked to open full screen; absent, the part opens what it would without. */
   onExpand?: (open: Omit<ExpandRequest, "body">, opener: HTMLIFrameElement | null) => void;
   /** The body is a part's full-screen copy: it fills what holds it and takes no actions. */
@@ -703,6 +709,15 @@ function cardFrameSpec(
             if (!windowGesture() || !admitted()) return;
             if (!playableSoundKind(sound.src) || !soundSources(props.body).has(sound.src)) return;
             props.onSound?.(sound);
+          },
+        }
+      : {}),
+    // A tap that moves the reading is the captain's own, as a clip's press is.
+    ...(props.onReadJump
+      ? {
+          onReadJump: (line: number) => {
+            if (!windowGesture() || !admitted()) return;
+            props.onReadJump?.(line);
           },
         }
       : {}),

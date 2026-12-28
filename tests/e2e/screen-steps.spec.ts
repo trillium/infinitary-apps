@@ -100,9 +100,16 @@ test("the same cards with no step drawn show no tag, no strip and no position li
     const shown = page.locator('[data-card-layer] [data-stage-entry="shown"]');
     await expect(shown.locator("[data-card-screen-step]")).toHaveCount(0);
     await expect(shown.locator("[data-card-screen-step-strip]")).toHaveCount(0);
+    await expect(shown.locator("[data-card-screen-step-position]")).toHaveCount(0);
     await regionShot(
       shown.getByRole("region").first(),
       test.info().outputPath("evidence/screen-steps-before.png"),
+    );
+    await showCard(page, MIC_TITLE);
+    await stageAtRest(page);
+    await regionShot(
+      shownCard(page, MIC_TITLE),
+      test.info().outputPath("evidence/screen-steps-pane-before.png"),
     );
   } finally {
     await close();
@@ -142,6 +149,14 @@ test("a card that needs the captain's screen says so, and the Screen steps comma
     const mic = shownCard(page, MIC_TITLE);
     await expect(mic).toBeVisible();
     await expect(head).toContainText(m.cardScreenStep({ where: "MacBook" }));
+    await outline(
+      head.first(),
+      page.locator("[data-card-screen-step-position]").first(),
+      page.locator("[data-card-screen-step-strip]").first(),
+    );
+    // The Settings pane button is drawn only in a Mac's window.
+    const openPane = page.getByRole("button", { name: m.cardScreenStepOpenPane() });
+    if (await openPane.count()) await outline(openPane);
     await regionShot(mic, evidence("screen-steps-pane-after.png"));
 
     await page.keyboard.press("Escape");

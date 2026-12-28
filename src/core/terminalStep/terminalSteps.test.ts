@@ -280,11 +280,9 @@ describe("Run in Terminal", () => {
 // at once on the computer the step names, refuses a computer out of reach, and
 // hears the end of a run that stopped at a password prompt.
 describe("Run on a computer", () => {
-  const phonePress = (f: ReturnType<typeof setup>) => f.press;
-
   it("sends a direct run to a connected computer the window is not in front of", async () => {
     const f = setup({ on: ["dev-1"], front: [] });
-    expect(f.steps.check(phonePress(f), "task-1", true)).toBeUndefined();
+    expect(f.steps.check(f.press, "task-1", true)).toBeUndefined();
     await f.steps.start(f.press);
     expect(f.opened[0]?.computer).toBe("dev-1");
     expect(f.opened[0]?.run).toMatchObject({ direct: true, terminal: "wezterm", forward: false });

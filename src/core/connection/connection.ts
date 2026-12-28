@@ -209,7 +209,14 @@ export function terminalReadsOf(client: {
   return {
     reads,
     here,
-    ...(home && runsAnywhere ? { anywhere: { states: (id: string) => home.state(id) } } : {}),
+    ...(home && runsAnywhere
+      ? {
+          anywhere: {
+            states: (id: string) => home.state(id),
+            terminal: (id: string) => home.terminal(id),
+          },
+        }
+      : {}),
   };
 }
 

@@ -43,7 +43,7 @@ function stepFolder() {
 function run(
   command: string,
   input: string,
-  extra: { folder?: string; version?: string } = {},
+  extra: { folder?: string; version?: string; direct?: boolean } = {},
 ): { shown: string; ran: string | undefined; status: string; stdout: string } {
   const { root, recorder, record } = stepFolder();
   const wrapper = join(root, "step.command");
@@ -178,6 +178,17 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
       expect(closed.ran, `case ${index}: ${JSON.stringify(text)}`).toBeUndefined();
       expect(closed.status).toBe("not-run closed\n");
     }
+  });
+
+  // FORK-1293: a press of Run on is the yes, so the wrapper reads no Return.
+  it("runs the command at once with nothing typed when the press was the yes, and not otherwise", () => {
+    const direct = run("echo hi", "", { direct: true });
+    expect(direct.ran).toBe("echo hi");
+    expect(direct.status).toBe("ran 7\n");
+    expect(direct.stdout).not.toContain(WORDS.press);
+    const typed = run("echo hi", "", {});
+    expect(typed.ran).toBeUndefined();
+    expect(typed.status).toBe("not-run closed\n");
   });
 
   it("runs nothing when anything but Return is typed first", () => {

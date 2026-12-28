@@ -11,12 +11,24 @@ import { CARD_COMMANDS_ANYWHERE, terminalStepFor } from "./terminalStepCompatibi
 
 const STUDIO = { id: "dev-studio", name: "Studio", opens: true, connected: true, current: true };
 
-function homeWith(on: boolean): void {
+const BUILD_BOX = {
+  id: "dev-build",
+  name: "Build box",
+  opens: true,
+  connected: true,
+  current: true,
+};
+
+function homeWith(
+  on: boolean,
+  computers = [STUDIO],
+  terminals: Record<string, "wezterm" | "iterm" | "system"> = {},
+): void {
   setCardCommandsHome(
     new CardCommandsHome({
-      saved: () => ({ on, terminals: {} }),
+      saved: () => ({ on, terminals }),
       save: () => {},
-      computers: () => [STUDIO],
+      computers: () => computers,
       isHome: () => false,
       localInstalled: () => ["wezterm"],
       ask: async () => [],
@@ -52,12 +64,32 @@ const cards = [
 
 afterEach(() => setCardCommandsHome(undefined));
 
+function stepCard(on: string[]) {
+  const [card] = cards;
+  return [
+    {
+      ...card,
+      actions: card!.actions.map((action) =>
+        "effect" in action
+          ? {
+              ...action,
+              effect: {
+                ...(action as { effect: object }).effect,
+                arg: JSON.stringify({ task: "task-1", generation: 1, on }),
+              },
+            }
+          : action,
+      ),
+    },
+  ];
+}
+
 describe("a native phone's view of a step that declares a command", () => {
   it("shows Run on the computer and says the command runs at once, with the switch on", () => {
     homeWith(true);
     const [card] = terminalStepFor(cards, terminalReadsOf(PHONE)) as typeof cards;
     expect(card?.actions.map((action) => action.label)).toEqual(["Not now", "Run on Studio"]);
-    expect(card?.body).toContain("runs at once");
+    expect(card?.body).toContain("Runs at once in WezTerm on Studio");
     expect(card?.body).not.toContain("press Return");
   });
 
@@ -65,5 +97,26 @@ describe("a native phone's view of a step that declares a command", () => {
     homeWith(false);
     const [card] = terminalStepFor(cards, terminalReadsOf(PHONE)) as typeof cards;
     expect(card?.actions.map((action) => action.id)).toEqual(["defer"]);
+  });
+
+  it("names the one computer the button names and its terminal, however many the step names", () => {
+    homeWith(true, [STUDIO, { ...BUILD_BOX, connected: true }], { "dev-build": "iterm" });
+    const [card] = terminalStepFor(
+      stepCard(["dev-studio", "dev-build"]),
+      terminalReadsOf(PHONE),
+    ) as typeof cards;
+    expect(card?.actions.map((action) => action.label)).toContain("Run on Studio");
+    expect(card?.body).toContain("Runs at once in WezTerm on Studio");
+    expect(card?.body).not.toContain("Build box");
+  });
+
+  it("follows the pick to the next connected computer, with its own terminal", () => {
+    homeWith(true, [{ ...STUDIO, connected: false }, BUILD_BOX], { "dev-build": "system" });
+    const [card] = terminalStepFor(
+      stepCard(["dev-studio", "dev-build"]),
+      terminalReadsOf(PHONE),
+    ) as typeof cards;
+    expect(card?.actions.map((action) => action.label)).toContain("Run on Build box");
+    expect(card?.body).toContain("Runs at once in the system's own terminal on Build box");
   });
 });

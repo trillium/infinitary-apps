@@ -192,7 +192,7 @@ A correction of a step's words never changes its `terminal`, and two filings of 
 
 ### The card
 
-The step's card shows the command whole, in mono, with Copy, then where to press Run in Terminal by the computers' names, and the folder and version when it names them (`requiredActionCard`).
+The step's card shows the command whole, in mono, with Copy, then where to press Run in Terminal by the computers' names (with Run card commands from any window on, that line instead says the command runs at once in the terminal picked on the computer the button names), and the folder and version when it names them (`requiredActionCard`).
 The command sits in a block marked `data-inf-copy`, so its Copy is the card frame's own (docs/card-authoring.md, "Text to take out"); the card carries no script of its own.
 A window or phone app from before that Copy shows the command with no Copy, where selecting it by hand still copies it.
 Every step with a command has one completion button, I ran it myself, in every window and on the phones, so a step someone ran by hand, or from a window where Run in Terminal does not show, finishes there (INF-14990).
@@ -203,7 +203,7 @@ Run in Terminal shows only in a window in front of a computer the step names (`t
 | Where the captain is | What the card offers | Why |
 | --- | --- | --- |
 | Infinitary's window on a named computer, or a view on the first mate's Mac when `this-mac` is named | Run in Terminal, I ran it myself, the command and Copy | The terminal opens where the captain sits. |
-| A window on another computer | The command, Copy, I ran it myself, where Run in Terminal opens it, and Run over SSH when the step names the first mate’s computer | An SSH session needs no terminal on either screen. |
+| A window on another computer | The command, Copy, I ran it myself, where Run in Terminal opens it, and Run over SSH when the step names the first mate’s computer; with Run card commands from any window on, Run on a computer too | An SSH session needs no terminal on either screen. |
 | A phone | The command, Copy, I ran it myself, and where to press; with Run card commands from any window on, Run on a computer | A phone runs no terminal step of its own. |
 | A window from an Infinitary before this change | The command and I ran it myself, with no Run in Terminal, and with Copy only from a version that draws a marked block's Copy | It cannot read the step's `terminal` (`src/shared/contract-changes/terminal-step.md`). |
 | A named computer with no display of the person's own, or no terminal the app can find | Copy and I ran it myself, after a host line says no terminal opened | Nothing can show the command there. |
@@ -295,8 +295,8 @@ The opener writes a fixed wrapper, the command embedded as data, into a fresh pr
   A PowerShell window that starts after that wait cannot write its pid into the folder and ends without running the command.
 
 The wrapper is one function called on its last line, so the shell has read all of it before anything runs (`posixWrapper`, `powershellWrapper`).
-It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before asking anything, prints the command and runs exactly that text in the person's login shell only after Return.
-End of input, a closed window or anything typed before Return runs nothing.
+It prints the step's title, folder and version, refuses a folder that is missing, at another commit or with uncommitted edits before asking anything, prints the command and runs exactly that text in the person's login shell only after Return, except for a press of Run on, which is the yes and runs it at once (`direct`).
+With the switch off, end of input, a closed window or anything typed before Return runs nothing.
 The thread hears that it opened, then how it ended: the exit status and the last 200 lines of output, or why nothing ran; the private folder goes once the result is read.
 Exit 0 in a local terminal completes a step with completion `terminal` as “Ran in your terminal” (`TaskDeliveries.completeCaptainAction`);
 a card shown again during the run,

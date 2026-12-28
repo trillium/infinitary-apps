@@ -1,4 +1,4 @@
-import { type CardComputerState, pickComputer } from "@shared/cardCommands";
+import { type CardComputerState, type CardTerminal, pickComputer } from "@shared/cardCommands";
 import { channelIn, type Spelling } from "@shared/codeNames";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidMark } from "@shared/i18n/said";
@@ -17,7 +17,10 @@ export const CARD_COMMANDS_ANYWHERE = contractChange("card-commands-anywhere");
  * the computers as the home holds them now. Such a window sees Run on, then the
  * computer, wherever it stands.
  */
-export type AnywhereReads = { states: (computerId: string) => CardComputerState | undefined };
+export type AnywhereReads = {
+  states: (computerId: string) => CardComputerState | undefined;
+  terminal: (computerId: string) => CardTerminal;
+};
 
 /**
  * What a window reads of a terminal step: whether it lists the change, and
@@ -57,12 +60,13 @@ const WHERE_LINE = /<p([^>]*?) data-inf-said="([^"]*)">[^<]*<\/p>/g;
 
 /**
  * The step card's body as a window that reads Run on sees it: the line that
- * promised a second chance at Return says the command runs at once, since
- * the press is the yes.
+ * promised a second chance at Return says the command runs at once, in the
+ * terminal picked for the one computer the button names, since the press is
+ * the yes. `computer` is that computer and its terminal.
  */
-function runsAtOnce(body: string): string {
+function runsAtOnce(body: string, computer: { name: string; terminal: CardTerminal }): string {
   return body.replace(WHERE_LINE, (line, attributes: string, mark: string) => {
-    let fact: { m?: string; a?: { computers?: string } };
+    let fact: { m?: string };
     try {
       fact = JSON.parse(
         mark
@@ -74,13 +78,34 @@ function runsAtOnce(body: string): string {
     } catch {
       return line;
     }
-    if (fact.m !== WHERE_KEY || typeof fact.a?.computers !== "string") return line;
-    return saidMark(
-      said("cardRequiredActionTerminalWhereAtOnce", { computers: fact.a.computers }),
-      "p",
-      attributes.trim(),
-    );
+    if (fact.m !== WHERE_KEY) return line;
+    const words =
+      computer.terminal === "system"
+        ? said("cardRequiredActionTerminalWhereAtOnceSystem", { computer: computer.name })
+        : said("cardRequiredActionTerminalWhereAtOnce", {
+            terminal: computer.terminal === "iterm" ? "iTerm" : "WezTerm",
+            computer: computer.name,
+          });
+    return saidMark(words, "p", attributes.trim());
   });
+}
+
+/** The computer a step's run action presses on, as this window reads it, with the terminal picked there. */
+function pressedComputer(
+  action: unknown,
+  reads: TerminalStepReads,
+): { name: string; terminal: CardTerminal } | undefined {
+  if (!reads.anywhere) return undefined;
+  let on: string[];
+  try {
+    on = terminalStepPressSchema.parse(
+      JSON.parse(String((action as { effect?: { arg?: unknown } }).effect?.arg)),
+    ).on;
+  } catch {
+    return undefined;
+  }
+  const picked = pickComputer(on, reads.here, reads.anywhere.states);
+  return picked && { name: picked.name, terminal: reads.anywhere.terminal(picked.id) };
 }
 
 /** The step's button as a window that reads Run on sees it: named for the computer it would run on. */
@@ -108,8 +133,7 @@ function runOnLabel(item: Record<string, unknown>, reads: TerminalStepReads): un
  * terminal step costs one walk and no copy.
  */
 export function terminalStepFor(value: unknown, reads: TerminalStepReads): unknown {
-  if (typeof value === "string")
-    return reads.anywhere && value.includes(WHERE_KEY) ? runsAtOnce(value) : value;
+  if (typeof value === "string") return value;
   if (Array.isArray(value)) {
     let changed = false;
     const kept: unknown[] = [];
@@ -138,6 +162,15 @@ export function terminalStepFor(value: unknown, reads: TerminalStepReads): unkno
   }
   if (!value || typeof value !== "object") return value;
   let object = value as Record<string, unknown>;
+  if (reads.anywhere && typeof object.body === "string" && object.body.includes(WHERE_KEY)) {
+    const step = Array.isArray(object.actions)
+      ? object.actions.find(
+          (action) => (action as { effect?: { op?: unknown } })?.effect?.op === TERMINAL_STEP_OP,
+        )
+      : undefined;
+    const computer = step && pressedComputer(step, reads);
+    if (computer) object = { ...object, body: runsAtOnce(object.body, computer) };
+  }
   for (const [key, inner] of Object.entries(object)) {
     const next = terminalStepFor(inner, reads);
     if (next !== inner) object = { ...object, [key]: next };

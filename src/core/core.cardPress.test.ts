@@ -10,6 +10,7 @@ import { fakeHost, quotaFixture } from "../../tests/helpers/bootedCore";
 import { SETTLE_MERGE } from "../../tests/helpers/crewHarness";
 import { scratchDir } from "../../tests/helpers/scratchDirs";
 import { LOCAL_CLIENT } from "./connection/connection";
+import { TERMINAL_STEP_OP } from "@shared/terminalStep";
 import { readCardPress } from "./connector/cardPress";
 import type { CaptainInputPlace } from "./devices/captainPlaces";
 import { type Core, startCore } from "./index";
@@ -324,6 +325,38 @@ describe("the captain's words press a card's button, driven through the whole co
     const read = await readCardPress(
       host(true),
       { card: "fake", version: "o/l", button: "fix" },
+      wordsOf(),
+    );
+    expect(read).toMatchObject({ ok: false });
+    expect(shown).toEqual(["fake"]);
+  });
+
+  // FORK-1293: with Card commands on, Run on opens where the step names, so the captain's typed words press it.
+  const runOn = {
+    id: "run",
+    label: "Run on Studio",
+    effect: {
+      kind: "host" as const,
+      op: TERMINAL_STEP_OP,
+      arg: JSON.stringify({ task: "task-1", generation: 1, on: ["dev-studio"] }),
+    },
+  };
+
+  it("lets the captain's typed words press Run on while Card commands is on, and never a connected program's", async () => {
+    const { host } = fake([runOn]);
+    const on = { ...host(true), cardCommandsOn: () => true };
+    const press = { card: "fake", version: "o/l", button: "run" };
+    expect(await readCardPress(on, press, wordsOf())).toMatchObject({ ok: true });
+    expect(
+      await readCardPress(on, press, wordsOf({ kind: "connector", service: "zapier" })),
+    ).toMatchObject({ ok: false });
+  });
+
+  it("keeps Run on for the captain at the window when Card commands is off", async () => {
+    const { shown, host } = fake([runOn]);
+    const read = await readCardPress(
+      host(true),
+      { card: "fake", version: "o/l", button: "run" },
       wordsOf(),
     );
     expect(read).toMatchObject({ ok: false });

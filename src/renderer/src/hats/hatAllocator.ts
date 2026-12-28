@@ -5,7 +5,6 @@ import {
   type HatsSettings,
   hatStyleMap,
 } from "@shared/hats";
-import { useCardVisual } from "../cards/cardVisual";
 import {
   groupShape,
   holderAfterSwap,
@@ -15,6 +14,7 @@ import {
   restyle,
   styleFitsGroup,
 } from "@shared/paneShapes";
+import { useCardVisual } from "../cards/cardVisual";
 import {
   HatStability,
   Position,

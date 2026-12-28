@@ -79,8 +79,7 @@ Three guards hold as for every request: only the door's key starts one, the fold
 
 ## What it answers
 
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four of VS Code's own ids, so Talon's files need no change, and Infinitary's own `infinitary.swapPaneHats` (below):
-The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change.
+The page (`src/renderer/src/commandServer/runRequest.ts`) answers four of VS Code's own ids, so Talon's files need no change, and Infinitary's own `infinitary.swapPaneHats` (below): The page (`src/renderer/src/commandServer/runRequest.ts`) answers four ids for Cursorless, VS Code's own, so Talon's files need no change.
 (`infinitary.pressCardButton` above is answered by `commandServer/talonState.ts`, and the daily lock's `infinitary.confirmDailyLock` needs no Cursorless.)
 The four are:
 

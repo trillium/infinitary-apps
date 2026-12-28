@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
 - Commits: `7a4ef0b89`
 - Upstream change: none; upstream tracks the general gap as issue #1051
-- Present in the tree: `src/shared/staleCards.ts` `src/core/orchestrator/staleCardFacts.ts` `src/core/orchestrator/staleCards.ts` `src/core/orchestrator/staleCardWake.ts` `src/core/decisions/staleCardCheck.ts` `src/core/decisions/startStaleCards.ts` `src/core/storage/staleCardAsks.ts` `src/core/prompts/contract-revisions/cards-that-no-longer-apply-wake.md` `scripts/limits-fork.ts` (row `STALE_WORDS_LIMIT`) `docs/stale-cards.md` `release-notes/changes/stale-card-check.json`
+- Present in the tree: `src/shared/staleCards.ts` `src/core/orchestrator/staleCardFacts.ts` `src/core/orchestrator/staleCards.ts` `src/core/orchestrator/staleCardWake.ts` `src/core/decisions/staleCardCheck.ts` `src/core/decisions/startStaleCards.ts` `src/core/storage/staleCardAsks.ts` `src/core/prompts/contract-revisions/cards-that-no-longer-apply-wake.md` `scripts/limits-fork.ts` (its STALE_WORDS_LIMIT row) `docs/stale-cards.md` `release-notes/changes/stale-card-check.json`
 
 ## What
 

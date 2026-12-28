@@ -380,6 +380,8 @@
   "phoneReadAloud": "Przeczytaj na głos",
   "phoneReadChoices": "Opcje",
   "phoneReadDefault": "{label} (domyślne)",
+  "phoneReadHighlight": "Podświetlaj każde zdanie",
+  "phoneReadHighlightHint": "Podświetla każde zdanie podczas czytania i trzyma je w widoku.",
   "phoneReadLines": "Wiersz {current} z {count}",
   "phoneReadNext": "Następny wiersz",
   "phoneReadNone": "Nie ma karty czekającej na odczytanie.",

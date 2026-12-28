@@ -40,7 +40,9 @@ describe("who a tailnet device is", () => {
   });
 
   it("refuses this Mac's own address, whose whois names the same device as status", () => {
-    expect(ownedAsYou(status, { Node: { ...ownDevice.Node, StableID: "nSELF1CNTRL" } })).toBe(false);
+    expect(ownedAsYou(status, { Node: { ...ownDevice.Node, StableID: "nSELF1CNTRL" } })).toBe(
+      false,
+    );
   });
 
   it("refuses when either answer leaves out the device id it compares", () => {
@@ -129,7 +131,10 @@ describe("the owner check", () => {
     });
     const tagged = ownerCheck({
       cli: () => "/x/tailscale",
-      run: fakeRun({ status, whois: { Node: { StableID: "nOTHER2CNTRL", User: 1001, Tags: ["tag:x"] } } }),
+      run: fakeRun({
+        status,
+        whois: { Node: { StableID: "nOTHER2CNTRL", User: 1001, Tags: ["tag:x"] } },
+      }),
     });
     expect(await other("100.64.0.9")).toBe(false);
     expect(await tagged("100.64.0.9")).toBe(false);

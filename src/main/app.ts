@@ -101,6 +101,7 @@ import {
   startAtLoginFor,
 } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
+import { homeCopyFor } from "./host/homeCopyFor";
 import {
   approverCustodyForMoves,
   type NativeApprover,
@@ -1413,6 +1414,22 @@ export async function startApp(
           // (docs/managed-policy.md, "The update channel").
           policy: channelPolicyOf(policy),
         }),
+        // A fork build follows its home from the home's own copy; never beside a run,
+        // whose bundle the run itself is started from (AGENTS.md, scripts/app-switch.sh).
+        ...(() => {
+          const homeCopy = besideRun
+            ? undefined
+            : homeCopyFor({
+                env: process.env,
+                packaged: app.isPackaged,
+                updatesOff: host.app.updatesOff === true,
+                platform: hostPlatform(),
+                executable: process.execPath,
+                dataDir,
+                quit: () => app.quit(),
+              });
+          return homeCopy ? { homeCopy } : {};
+        })(),
       });
       // Notifications and confirmation reasons hide what this window's look hides (docs/private-details.md).
       followWindowHiding(() => shell.preferences.get().appearance.privateDetailsShown !== true);

@@ -6,7 +6,12 @@ How it looks and reads is the design skill's `components/devices/JoinAnotherMac`
 
 When the administrator sets `disableRemoteAccess`, this computer cannot become a view or connect to another first mate, and its first launch offers only This computer (`docs/first-launch.md`).
 Turning it on closes a remote view already connected; this computer’s own window remains available.
-An `allowRemoteAccess` list without `computer-windows` does the same for windows alone: another computer's window cannot control this first mate, this computer cannot become a view, its first launch offers neither Another computer nor One already running, and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`, "Remote access by kind").
+An `allowRemoteAccess` list without `computer-windows` does the same for windows alone:
+another computer's window cannot control this first mate,
+this computer cannot become a view,
+its first launch offers neither Another computer nor One already running,
+and Settings → Devices offers no other first mate to add (`docs/managed-policy.md`,
+"Remote access by kind").
 
 ## What this app is
 
@@ -506,7 +511,10 @@ The first mate keeps each panel, builds it and holds its data; a window asks for
 - **Where each panel was drawn.**
   Every window says what it did with each panel (`inf:plugins:personal:mounts`); the first mate keeps only its own computer's window's word, since that is the window a crewmate's capture photographs, and beside a command that window's own program takes the picture (`docs/personal-panels.md`, "Placed on the rail").
 - **The switch and the layout.**
-  The panels switch in Settings is the first mate's, set from any controlling window; a view reads it from `inf:shell:preferences` at each welcome and follows it when it changes, and takes nothing else of that look (`ViewLook.heardPanels`).
+  The panels switch in Settings is the first mate's,
+  set from any controlling window;
+  a view reads it from `inf:shell:preferences` at each welcome and follows it when it changes,
+  and takes nothing else of that look (`ViewLook.heardPanels`).
   A switch heard before this Mac has a look of its own waits for the other Mac's saved look, so the window is never drawn in the default look first (`ViewBackend.heardPanels`).
   How the panels sit is each computer's own layout, except in the window opened beside a command, which follows the first mate's whole look.
   A panel's `settings.current` read follows the same split: a setting this Mac's own look holds, such as the theme or the music, is read from that look, and only the rest, such as notifications or the cost limit, is asked of the first mate (`settingsNowWithLook`, `src/main/view/windowLook.ts`).
@@ -712,6 +720,26 @@ The press holds for that catching up and the version it got while that waits, so
 The app follows any home that answers its version (`homeAnswersUpdate`), and tells its steps only to a home that lists the change or speaks a later major: a home from before is followed with no step on its row, and an app from before neither follows nor answers the frame.
 A development or end-to-end run stands in its installed version with `INFINITARY_UPDATE_CURRENT_VERSION`, which its connection's hello says too, its update with `INFINITARY_MAC_UPDATE_STAND_IN`, and downloads that stop partway before one finishes with `INFINITARY_MAC_UPDATE_STAND_IN_FAILS`, how many (`tests/e2e/app-follows-home.spec.ts`).
 
+### A fork build follows the home's own copy
+
+A fork build's updates are off and the release feed never holds a fork version, so such an app on a Mac follows its home from the home's own copy instead (`followHomeCopy`, `src/core/update/homeCopyFollow.ts`; the fork's `.capabilities/view-follows-fork-home.md`).
+`follow` fetches the home's bundle at `/firstmate` as a view (`view: true`, the `app-fetch-as-view` contract change; a home without it makes the app say `installation`, since it cannot ask), the same archive a work computer takes (`packApp`, `answerApp`), and unpacks it under `followed-copy/<version>.<n>` in this app's data folder, a folder of that first mate's route alone, held from the start of the fetch.
+The home sends it to a computer on its list that controls it, proven by the key its connection shows.
+It refuses the copy unless `codesign --verify --deep --strict` passes, its designated requirement (`codesign -d -r-`) names the same leaf certificate as this running copy (every Mac's self-signed certificate has the same name, so only the leaf hash differs, and the refusal names both requirements), and the version in its `Contents/Resources/self-map.json` (`Info.plist` holds only the numeric core) is the version the home said (`bundleSigning`, `bundleVersion`, `src/core/update/homeCopyMac.ts`).
+A refusal answers `failed` with the app's own words and `final`, which `AppFollowsHome` tells the home at once, never after the tries it makes again for a cut copy; a copy ad-hoc signed or from an unsigned home is refused the same way.
+`installFollowed` then asks the steps every follow asks: the crew's work is saved, `stillWanted` is asked again (`holdsUnsentWords` and a window in front hold it as before), and the app tells the home it is `restarting`.
+It never copies onto the running bundle: a detached shell waits for this app's process to end, renames the running bundle to `followed-copy/previous/<version>-<time>.app`, renames the unpacked one into its place and opens it, and puts the old one back and opens it should the second rename fail (`startSwap`).
+The replaced bundles are never deleted.
+A copy that is refused, cut off or no longer wanted is removed, except one that another first mate's view on this computer holds unpacked or has started to swap in: every kept first mate's view has its own route over the one folder, and each route's copy is kept per folder, and no route unpacks over another route's copy.
+A swap whose unpacked copy is gone is not started.
+A marker per version is written before the app quits: when the app opens again still older than that version, the swap did not take, and the follow answers `failed` with `final` instead of fetching the copy again.
+A swap that waits a minute for the app to quit opens it again and stops.
+An app whose bundle or folder does not let it be renamed answers `cannot` with `installation`.
+There is no route beside a run, whose own bundle the run starts from (`scripts/app-switch.sh` alone replaces that).
+The setting is on by default and is switched off by `INFINITARY_FOLLOW_HOME_COPY=off` or a file named `follow-home-copy-off` in the app's data folder; off, the app follows as an app with updates off always did.
+A development or end-to-end run stands the copy, its signature and the replacing in with `INFINITARY_HOME_COPY_STAND_IN` (`homeCopyFor`, `src/main/host/homeCopyFor.ts`), which `tests/e2e/app-follows-home.spec.ts` uses.
+A Mac that already runs an upstream-numbered copy cannot follow a fork home this way: its updates are on, so it asks the release feed, which holds no fork version; it takes the home's build by hand once.
+
 ## Notifications
 
 A view posts the other Mac's card-worthy moments to this Mac's Notification Center as that Mac posts them to its own.
@@ -805,7 +833,10 @@ Each computer keeps only which one it plays and wears, by id, in its own look.
   It also keeps it as that first mate's own copy, `own-list.json` in that first mate's folder, written after the look, so a computer that keeps several first mates knows which picks came from which list.
   It follows each change by the `inf:shell:preferences` push, whose look carries the list; of the rest of that look it still takes only the panels switch.
 - **Joining once.**
-  On its first connect after the update, once caught up, a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`FollowedLook.followOwnList`, `src/main/view/viewLook.ts`).
+  On its first connect after the update,
+  once caught up,
+  a view sends its own list with `inf:settings:own-list:join` and marks `own-list-joined.json` (`FollowedLook.followOwnList`,
+  `src/main/view/viewLook.ts`).
   Each kept first mate marks its own, in its `kept/<id>/` folder.
   Since every first mate shows with this computer's one look (above, "Switching"), one shown for the first time joins the list that look holds: the copy of the first mate shown before it, or this computer's own.
   The first mate's computer keeps every item it holds as it is and adds each joining one under its own name, or, when that name holds different content, under the name and the lowest number from 2 that gives a free id (`joinOwnList`); nothing is dropped.
@@ -859,7 +890,10 @@ A link or command made here is the first mate's computer's, so the computer it a
 The Notifications switch there governs this Mac's notifications too ("Notifications", above).
 Its words name the computer the first mate lives on where they would say this computer (`firstMatePlace`, `useFirstMatePlace`), and a sentence that computer says of itself as this computer is shown with its name (`hereAs`, through `useHereAs`).
 An account row under a computer that runs work names that computer instead, since the account is on it (`AccountRow`'s `place`, from `ComputerAccountGroups`).
-When the first mate lists `home-settings`, General shows Start at login for the named computer and Your panels, including the removal list after safe mode (`GeneralTab`), in Settings and command search.
+When the first mate lists `home-settings`,
+General shows Start at login for the named computer and Your panels,
+including the removal list after safe mode (`GeneralTab`),
+in Settings and command search.
 `inf:home-login:get` and `inf:home-login:set` read and change only that computer's startup entry, never its Dock or the controlling computer's login item (`docs/run.md`, "The window starts it").
 A view leaves out Show in Dock.
 Runbooks offers View and Open folder as read-only lists and file contents from that computer (`docs/runbooks.md`); no path opens on the controlling computer.
@@ -952,7 +986,11 @@ Paste a new link to come back."
 
 Returning to its own first launch starts this Mac's core in place when this process never ran it - the app started as a view.
 A core already stopped in this process (the app joined in this run) is never started twice: the app starts again in a new process instead, and an isolated run (e2e) quits so its driver starts it.
-A window opened beside a command starts again in a new process too, since its browser profile is not the data folder: that launch starts the command again, as any launch does (`docs/run.md`, "The window starts it").
+A window opened beside a command starts again in a new process too,
+since its browser profile is not the data folder:
+that launch starts the command again,
+as any launch does (`docs/run.md`,
+"The window starts it").
 The first-launch gate stays derived (`docs/first-launch.md`); the line only says what happened.
 
 ## Tests
@@ -964,7 +1002,13 @@ The first-launch gate stays derived (`docs/first-launch.md`); the line only says
   `src/core/dispatcher.placement.test.ts`, `src/core/placed/placedReach.test.ts` and `src/core/placed/placedRunsOn.test.ts`: the lines that save here as a place.
   `src/core/connection/phoneNamedCards.test.ts`: a phone gets the first mate's own cards naming its computer, and a computer's window gets them as written; `src/shared/deviceNames.test.ts`: every catalog language's forms of this computer, named in whole messages; `src/core/core.computersReadingsName.test.ts`: the computers readings label the first mate's computer by its name.
 - `src/main/view/viewLook.test.ts`: this Mac's own look refuses an appearance or layout save it cannot write and keeps the saved look, while the beside window's copy of its first mate's look stays quiet; and a bounded check that, over every state two kept first mates' lists, this computer's copies of them, the shown one and its pick can reach, with every step from each, what it wears and plays changes only on the person's pick or when a first mate whose copy held it is heard without it.
-- `src/main/view/viewBackend.owners.test.ts`: the pictures and fonts kept up to 64 MB and let go in the background, a sign-in's return refused, replaced, ended or lost with what to do in Settings, each request a window refuses for an older home before sending it, and Remove on an own list that has not joined.
+- `src/main/view/viewBackend.owners.test.ts`:
+  the pictures and fonts kept up to 64 MB and let go in the background,
+  a sign-in's return refused,
+  replaced,
+  ended or lost with what to do in Settings,
+  each request a window refuses for an older home before sending it,
+  and Remove on an own list that has not joined.
 - `src/core/connection/localDoor.test.ts`, "the local door": the door the window dials (`docs/connection.md`, "Tests").
   Every journey drives the window through it.
 - `src/main/view/viewRecordHeld.test.ts`: against a real home, with `home.json` held open from the moment it appears as a Windows program may hold it, a welcome's new address and the home's name land in one write, and a refused write is kept when the home next answers.

@@ -32,9 +32,12 @@ import {
   tailscaleReport,
 } from "@core/tailscale/privateNetwork";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
+import { followHomeCopy, type HomeCopyOptions } from "@core/update/homeCopyFollow";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import { createUpdateSaving } from "@core/update/updateWork";
 import { WINDOW_DICTATION } from "@core/viewWindows";
 import {
+  APP_FETCH_AS_VIEW,
   APP_FOLLOW_HOME_FIRST,
   APP_FOLLOWS_HOME,
   APP_UPDATE_LIVE,
@@ -108,6 +111,7 @@ import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
 import { hatsChangeMissing } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
+import { fetchHomeCopy } from "./homeCopyFetch";
 import { HomePages } from "./homePages";
 import { HomePictures } from "./homePictures";
 import { signInRequestForHome } from "./legacySignInChannels";
@@ -303,6 +307,12 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   /** This Mac's own installed app's update checker. */
   updates: UpdateChecker;
   /**
+   * A fork build whose updates are off follows its home from the home's own
+   * copy (docs/view.md, "A fork build follows the home's own copy"); absent,
+   * `updates` follows alone.
+   */
+  homeCopy?: Omit<HomeCopyOptions, "fetch" | "saving"> & Partial<Pick<HomeCopyOptions, "fetch">>;
+  /**
    * Opens a page in this computer's browser: one the first mate would have
    * opened there (`inf:app:open-page`). Absent, such a page is not opened.
    */
@@ -431,6 +441,7 @@ function macAuthentication(host: MacApproverHost | undefined) {
 
 const POLICY_LOCKED_VALUES = contractChange("policy-locked-values");
 const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
+const FETCH_AS_VIEW = contractChange(APP_FETCH_AS_VIEW);
 
 export class ViewBackend {
   readonly look: ViewLook;
@@ -584,7 +595,27 @@ export class ViewBackend {
         : null;
     this.taking?.watchReach();
     this.follows = new AppFollowsHome({
-      updates: options.updates,
+      updates: options.homeCopy
+        ? followHomeCopy(options.updates, {
+            ...options.homeCopy,
+            saving: createUpdateSaving(undefined),
+            fetch: async (into, signal) => {
+              // A home from before `app-fetch-as-view` refuses the request's field.
+              if (
+                !options.homeCopy?.fetch &&
+                !listsChange(this.link.state().homeChanges, FETCH_AS_VIEW)
+              )
+                throw Object.assign(new Error(m.updateHomeCopyOlderHome()), { refused: "older" });
+              await (
+                options.homeCopy?.fetch ??
+                fetchHomeCopy(options.record.grant, {
+                  ...(options.find ? { find: options.find } : {}),
+                  ...(options.dialTailscale ? { dialTailscale: options.dialTailscale } : {}),
+                })
+              )(into, signal);
+            },
+          })
+        : options.updates,
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
         const { homeVersion, homeChanges } = this.link.state();

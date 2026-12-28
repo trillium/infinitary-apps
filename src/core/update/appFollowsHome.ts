@@ -277,7 +277,7 @@ export class AppFollowsHome {
       });
     }
     if (!ready.ok) {
-      if (!("reason" in ready) && this.tryAgain(connection, home)) return;
+      if (!("reason" in ready) && !ready.final && this.tryAgain(connection, home)) return;
       this.tell(
         "reason" in ready
           ? {

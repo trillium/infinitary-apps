@@ -473,6 +473,21 @@ describe("a try that did not go through", () => {
     expect(a.told.at(-1)?.step).toBe("failed");
   });
 
+  // The task's "A signature mismatch refuses and reports failed with its words": a copy
+  // signed by another identity is never made right by a later try.
+  it("tells the home at once of a failure that no try again can change", async () => {
+    const a = app();
+    a.follows.connected();
+    await a.settle();
+    await a.ready({ ok: false, failed: "Signed by another identity.", final: true });
+    expect(a.waits).toEqual([]);
+    expect(a.told.at(-1)).toEqual({
+      version: "0.8.4-alpha.649",
+      step: "failed",
+      problem: "Signed by another identity.",
+    });
+  });
+
   it("starts again on the version once a later try goes through, with no failure told", async () => {
     const a = app({ nobody: true });
     a.follows.connected();

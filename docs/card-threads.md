@@ -7,7 +7,7 @@ When the card should change too, the author revises it and passes the answer as 
 Captain-approved on the Lavish board on 2026-09-20 ("cards-as-threads over a decision model - ship it"); the decided design is section R4 of `fm3000-card-close-decision-model-s1/report.md`, R1-R3 carry the review rounds in the captain's own words, and `board/thread-prototype.html` is the shell prototype the captain reviewed.
 This file is the one home for the feature as built (phase 1 and phase 2).
 
-Only a card's own author withdraws it.
+Only a card's own author withdraws it, with one exception: the stale card check ends a card the facts overtook ("A card that no longer applies" below).
 Minus puts decisions and pending notes aside and reads ordinary completed notes; it never chooses or ends work.
 The first mate does not close someone else's card to relay the captain's words (`CardService.close` refuses that and names the door).
 
@@ -17,7 +17,12 @@ The first mate does not close someone else's card to relay the captain's words (
 `CardStore` owns it beside `card_revisions`, and a thread dies with its card - `deleteForTask` removes both in one transaction, so the D-13 purge and a task's own close need no new rule.
 
 `CardService.addMessage` is the single writer: the captain's reply, an author's prose answer and the host's own revision line all go through it, so nothing writes a thread row without the `inf:cards:thread` push that paints it.
-Each push carries the whole thread, and so does the answer to a reply, a card's first read of its thread and a re-read after a gap; the window applies such an answer only when no push replaced the thread while it was out (`askThread`, `src/renderer/src/app/askThread.ts`), so an older copy never takes a newer line away (INF-17508).
+Each push carries the whole thread,
+and so does the answer to a reply,
+a card's first read of its thread and a re-read after a gap;
+the window applies such an answer only when no push replaced the thread while it was out (`askThread`,
+`src/renderer/src/app/askThread.ts`),
+so an older copy never takes a newer line away (INF-17508).
 
 A captain reply on a crewmate's card is a captain STEER to that crewmate - the same control-plane path a card click takes - stamped `via: "thread"` (`steerViaSchema`) with the card's id, carrying `THREAD_STEER_PREAMBLE` and then the captain's words verbatim.
 Delivery is not awaited, exactly as a card click's round-trip is not: the message is on the record the moment it is typed, and a delivery failure is a feed line rather than a lost reply.
@@ -25,8 +30,15 @@ Delivery is not awaited, exactly as a card click's round-trip is not: the messag
 A line the captain types in a task's Crewmate tab rides the same lane as the captain's own steer, stamped `via: "crewmate-tab"`, with no card and no thread (`docs/task-card-tabs.md`, "Typing").
 While the captain's kept merge approval stands on the task, the captain's reply, like the captain's line in the Crewmate tab, is guidance that holds that merge until the crewmate declares its impact (`docs/delivery-rigor.md`, "A kept merge approval").
 
+## A card that no longer applies
+
+The stale card check (`docs/stale-cards.md`) reads each open crewmate or first mate card when a typed fact behind it moves, and asks one question of the decision model.
+An answer of overtaken ends the card in place: the row resolves as an author's withdrawal, so its task's gate lifts, and a card the captain had seen stays drawn as an ended card with the line "No longer applies:", the fact and its time.
+The author is woken once with the fact, in words about the captain in the third person.
+An answer of unclear puts one app line at the top of the body and leaves the buttons; the author's next revision, which replaces the body, clears it, and an ended card never shows it.
+
 A reply resolves nothing, except a line its author signs off ("Signing off" below) or marks as settling its decision ("Settled by your reply" below).
-The buttons stay pinned; explicit choices, task endings and author withdrawals retire cards, while minus puts them away.
+The buttons stay pinned; explicit choices, task endings, author withdrawals and the stale card check retire cards, while minus puts them away.
 
 The captain’s minimize corner is presentation only (INF-1879): a decision or a note stays open, and a note is read only by its own Done or Got it (INF-2794).
 A minimized decision or pending note sends no close steer, and consent waits rather than becoming a refusal.

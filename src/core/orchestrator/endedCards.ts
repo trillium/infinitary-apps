@@ -9,6 +9,7 @@ import {
   settledLineOf,
 } from "@shared/endedCard";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
+import { withoutStaleMark } from "@shared/staleCards";
 import type { CardStore } from "../storage/cardStore";
 import type { StackOrder } from "./stackRanks";
 
@@ -31,7 +32,7 @@ export class EndedCards {
   private readonly cards = new Map<string, Card>();
 
   constructor(
-    private readonly store: Pick<CardStore, "markEnded" | "listEnded">,
+    private readonly store: Pick<CardStore, "markEnded" | "listEnded" | "ref">,
     /** The open stack: its snapshot and its push. */
     private readonly open: {
       snapshot(): Card[];
@@ -74,10 +75,11 @@ export class EndedCards {
     reason: string | undefined,
     at: number,
     settled = false,
-    putOff?: Pick<CardEnded, "line" | "said">,
+    /** The app's own line, when the app ended the card (`StaleCards`). */
+    appLine?: Pick<CardEnded, "line" | "said">,
   ): Card | undefined {
     const why = reason?.trim();
-    const line = putOff ?? (settled && why ? settledLineOf(why) : endedLineOf(by, why));
+    const line = appLine ?? (settled && why ? settledLineOf(why) : endedLineOf(by, why));
     const kept =
       shown?.seen && onStage(shown) && !shown.minimized
         ? { ...shown, ended: { by, ...(why ? { reason: why } : {}), at, ...line } }
@@ -175,7 +177,7 @@ function endedView(card: Card): Card {
   } = card;
   return {
     ...rest,
-    body: withoutPlanStepsPanel(withoutMergeClosesLine(rest.body)),
+    body: withoutStaleMark(withoutPlanStepsPanel(withoutMergeClosesLine(rest.body))),
     actions: [],
     corner: endedCornerOf(),
     noteDone: endedCloseOf(),

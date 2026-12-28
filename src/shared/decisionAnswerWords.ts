@@ -147,6 +147,20 @@ const USE_ANSWERS: Record<DecisionUseId, (answers: readonly Answer[]) => (string
       unclear: unsure,
     }),
   }),
+  "bot-comments": byQuestion({
+    screen: options({
+      work: m.settingsDecisionsAnswerBotWork,
+      nothing: m.settingsDecisionsAnswerBotNothing,
+      unclear: unsure,
+    }),
+  }),
+  "stale-cards": byQuestion({
+    applies: options({
+      current: m.settingsDecisionsAnswerStaleCurrent,
+      overtaken: m.settingsDecisionsAnswerStaleOvertaken,
+      unclear: unsure,
+    }),
+  }),
   "card-reader": byQuestion({
     "clear-sentences": options({
       passes: m.settingsDecisionsAnswerSentencesShort,

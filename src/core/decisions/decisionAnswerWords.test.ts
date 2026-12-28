@@ -22,6 +22,7 @@ import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 import { mergeQuestion, readingQuestion } from "./mergeQuestion";
+import { STALE_CARD_QUESTION } from "./staleCardCheck";
 import { tagQuestions } from "./tagQuestion";
 
 /**

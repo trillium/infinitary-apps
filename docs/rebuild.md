@@ -310,6 +310,7 @@ The tree's last commit is then added to the Mac's kept list under `--name`: a bu
 Last it prints the switch command, the `fix remove` line for a rejected proof and the `fix add` line for after the merge, each quoted to run as printed with every folder named, and exits; it never switches.
 
 Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not apply, 4 the saved data would change.
+`--branch` may name a tag instead, a pinned release such as `pre-merge-2026-12-27`. A tag older than the running build is not "current": the script builds it and installs it beside, skips the saved-data gate and never starts the switch, so cutting an older release cannot move the home back; it prints the `app-switch.sh switch` line for a deliberate switch. A tag at the running commit still exits as current.
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the install for a rehearsal, which is how `tests/app-hotfix.test.ts` runs it on a scratch repository and home.
 
 ## The nightly home install

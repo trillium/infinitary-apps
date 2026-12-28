@@ -32,6 +32,11 @@
 #      result goes. The switch keeps the old bundle in the side folder, never touches the run
 #      agent's plist (so its environment keys stay), restarts the agents on the new build, and puts
 #      the old bundle back when the new one does not answer (its --answer-timeout, 120 seconds).
+# --branch may name a tag instead (a pinned release such as pre-merge-2026-12-27). A tag's commit
+# already inside the running build's history is not "current": the script builds it and installs it beside
+# the running bundle like any other, but never switches to it, since that would move the home back; the
+# saved-data check is skipped then too, as nothing opens the data. A tag equal to the running commit exits
+# as current; a tag the running build does not hold (or one a branch name also takes) goes the usual way.
 # The build is named by the newest upstream version main stands on (the larger of the running
 # version's and main's newest v tag's) and this computer's date and 24-hour time.
 # Build and install are heavy: run the whole script under infinitary-load-axi run.
@@ -129,22 +134,35 @@ if [[ "$last_state" == "switched" && "$CHECK" == 0 ]]; then
 fi
 
 # A failed fetch must never read as "current": a home that cannot see main would then never update.
-git_repo fetch --quiet "$REMOTE" "$BRANCH" || fail "could not fetch $BRANCH from $REMOTE in $REPO" 1
+# A name that is a tag on the remote and no branch there is a pinned release.
+PINNED=0 SWITCH=1 FETCH_REF="$BRANCH"
+if git_repo ls-remote --exit-code --tags "$REMOTE" "refs/tags/$BRANCH" >/dev/null 2>&1 \
+  && ! git_repo ls-remote --exit-code --heads "$REMOTE" "refs/heads/$BRANCH" >/dev/null 2>&1; then
+  PINNED=1 FETCH_REF="refs/tags/$BRANCH"
+fi
+git_repo fetch --quiet "$REMOTE" "$FETCH_REF" || fail "could not fetch $BRANCH from $REMOTE in $REPO" 1
 TARGET="$(git_repo rev-parse --verify --quiet 'FETCH_HEAD^{commit}')" || fail "fetching $BRANCH from $REMOTE gave no commit" 1
 if ! git_repo cat-file -e "$LIVE_COMMIT^{commit}" 2>/dev/null; then
   fail "the checkout $REPO does not know the running commit $LIVE_COMMIT, so it cannot say whether $BRANCH is newer; fetch it there first" 1
 fi
 # The branch's commit sits in the running build's history: the home already runs fork main, or a build
 # made from a commit past it.
-if git_repo merge-base --is-ancestor "$TARGET" "$LIVE_COMMIT"; then
+if [[ "$PINNED" == 1 && "$TARGET" != "$LIVE_COMMIT" ]] && git_repo merge-base --is-ancestor "$TARGET" "$LIVE_COMMIT"; then
+  SWITCH=0
+  say "the tag $BRANCH ($TARGET) is older than the running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT: it is built and installed beside it, and the home is not switched back to it"
+elif git_repo merge-base --is-ancestor "$TARGET" "$LIVE_COMMIT"; then
   say "the home runs fork $BRANCH (running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is $TARGET)"
+  exit 0
+fi
+if [[ "$CHECK" == 1 && "$SWITCH" == 0 ]]; then
+  say "$REMOTE/$BRANCH at $TARGET is older than the running build; a run without --check builds and installs it beside, never switching"
   exit 0
 fi
 if [[ "$CHECK" == 1 ]]; then
   say "$REMOTE/$BRANCH at $TARGET is newer than the running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT"
   exit 10
 fi
-say "running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is newer at $TARGET"
+[[ "$SWITCH" == 0 ]] || say "running ${LIVE_VERSION:-unknown} at $LIVE_COMMIT; $REMOTE/$BRANCH is newer at $TARGET"
 
 # --- the run agent's plist ---------------------------------------------------
 
@@ -181,6 +199,7 @@ new_version() {
 
 gate_saved_data() { # gate_saved_data <bundle> <what>
   local out verdict sentence
+  [[ "$SWITCH" == 1 ]] || return 0
   out="$("$APP_SWITCH" facts "$1" "${SWITCH_OPTS[@]}" 2>&1 || true)"
   verdict="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data (\([a-z]*\)): .*/\1/p' | head -1)"
   sentence="$(printf '%s\n' "$out" | sed -n 's/^app-switch: saved data ([a-z]*): //p' | head -1)"
@@ -267,6 +286,10 @@ fi
 
 # --- switch -------------------------------------------------------------------
 
+if [[ "$SWITCH" == 0 ]]; then
+  say "$DEST stays installed beside the running build, not switched to; switch to it by hand with: $APP_SWITCH switch $DEST ${SWITCH_OPTS[*]}"
+  exit 0
+fi
 # --detach: this shell may sit inside the app being replaced, which the switch stops.
 "$APP_SWITCH" switch "$DEST" --detach --wait-idle "$WAIT_IDLE" --wait-hold "${SWITCH_OPTS[@]}" \
   || fail "app-switch.sh switch refused to start; the new build stays installed at $DEST" 1

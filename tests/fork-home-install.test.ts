@@ -264,6 +264,48 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     expect(existsSync(live)).toBe(true);
   });
 
+  // Intent (FORK-1337, part publish-release): a pinned release tag older than the running build is cut
+  // without the script exiting as current and without moving the home back.
+  it("builds and installs a pinned tag older than the running build beside it, and never switches to it", () => {
+    const w = world();
+    const newer = w.advance("app.txt", "two\n");
+    git(w.repo, "tag", "pre-merge-2026-12-27", w.base);
+    makeBundle(join(w.apps, "Infinitary.app"), "0.8.18+20261221.0900", newer);
+    const r = install(w, ["--branch", "pre-merge-2026-12-27"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("is older than the running 0.8.18+20261221.0900");
+    expect(existsSync(w.marker)).toBe(true);
+    const installed = join(w.side, "Infinitary-0.8.18+20261222.0200.app");
+    expect(
+      JSON.parse(readFileSync(join(installed, "Contents/Resources/self-map.json"), "utf8")).commit,
+    ).toBe(w.base);
+    expect(existsSync(w.switched)).toBe(false);
+    expect(
+      JSON.parse(
+        readFileSync(join(w.apps, "Infinitary.app/Contents/Resources/self-map.json"), "utf8"),
+      ).version,
+    ).toBe("0.8.18+20261221.0900");
+  });
+
+  it("--check on an older pinned tag exits 0 and builds nothing", () => {
+    const w = world();
+    const newer = w.advance("app.txt", "two\n");
+    git(w.repo, "tag", "pre-merge-2026-12-27", w.base);
+    makeBundle(join(w.apps, "Infinitary.app"), "0.8.18+20261221.0900", newer);
+    const r = install(w, ["--branch", "pre-merge-2026-12-27", "--check"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
+  it("a pinned tag at the running commit still reads as current", () => {
+    const w = world();
+    git(w.repo, "tag", "pre-merge-2026-12-27", w.base);
+    const r = install(w, ["--branch", "pre-merge-2026-12-27"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    expect(r.stdout).toContain("the home runs fork");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
   it("starts the switch for a copy of main already installed without building again", () => {
     const w = world();
     const main = w.advance("app.txt", "two\n");

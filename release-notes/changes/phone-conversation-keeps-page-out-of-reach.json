@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "phone-conversation-keeps-page-out-of-reach",
+      "kind": "fix",
+      "area": "message-box",
+      "title": "Your whole conversation on the iPhone and iPad keeps what it showed",
+      "body": "When you opened your whole conversation from the lines above the message box, it could later switch to only your last two messages, with a picture you sent shown as the words A picture. If your computer was out of reach at that moment, it stayed that way until the computer came back. The conversation now keeps showing what it read.",
+      "noPicture": "The conversation looks as it always did; the fix is that it no longer switches to the last two messages, which a still picture cannot show.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

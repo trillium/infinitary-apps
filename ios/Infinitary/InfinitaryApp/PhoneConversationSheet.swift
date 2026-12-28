@@ -3,6 +3,10 @@ import SwiftUI
 
 /// The Conversation's reading, kept while the sheet is away so a card opened from it returns to the same view and
 /// place (INF-6337's plan; docs/ios.md, "Talk and tasks"). The rounds are the computer's pages, merged as read.
+/// The composer keeps one for its whole life and a press on the strip starts it afresh in place (`startAfresh`): the
+/// sheet's content and a tile's way back read it from closures the composer built before the press, so a model put in
+/// its place would reach the sheet only at some later redraw, unread, and out of reach the sheet would fall back to the
+/// last turn's two rounds.
 @MainActor @Observable final class PhoneConversationModel {
     enum Show: Hashable { case everything, cards }
 
@@ -28,6 +32,15 @@ import SwiftUI
     private(set) var readAt: PhoneLastTurn?
     /// The project the rounds were read for (`ReadOnlySession.conversationFocus`).
     private var readFor: String?
+    /// Counts the readings started afresh; a read begun for an earlier one keeps nothing it read.
+    private(set) var reading = 0
+
+    /// A press on the strip: the Conversation opens afresh, on Everything, with nothing read.
+    func startAfresh() {
+        reading += 1
+        show = .everything; place = nil; opened = nil
+        rounds = []; more = false; read = false; partial = false; readingEarlier = false; readAt = nil; readFor = nil
+    }
 
     /// What Everything draws, newest first: the pages read, with the last turn's live reply and a message sent since
     /// the newest page was read; the last turn alone until the first page arrives or when the computer cannot read it.
@@ -40,11 +53,14 @@ import SwiftUI
     func readNewest(_ session: ReadOnlySession) async {
         let turn = session.lastTurn
         let focus = session.conversationFocus
+        let started = reading
         do {
             let page = try await session.readConversation(limit: Self.pageSize, projectId: focus)
             // A page read across a message sent meanwhile cannot say which messages it holds; the strip's next read
-            // moves `conversationRevision`, which reads it again. A focus moved meanwhile reads again by itself.
-            guard PhoneConversation.sentSince(turn, session.lastTurn) == 0, focus == session.conversationFocus else { return }
+            // moves `conversationRevision`, which reads it again. A focus moved meanwhile reads again by itself, and so
+            // does a reading started afresh.
+            guard reading == started, PhoneConversation.sentSince(turn, session.lastTurn) == 0,
+                  focus == session.conversationFocus else { return }
             readAt = session.lastTurn
             let kept = read && !partial && readFor == focus
             let deeper = kept && rounds.count > page.rounds.count
@@ -53,7 +69,7 @@ import SwiftUI
             read = true; partial = false; readFor = focus
         } catch PhoneError.refused, PhoneError.invalidReply {
             // Only a computer that never answered is one from before the Conversation; a later refusal keeps what was read.
-            guard !read || partial else { return }
+            guard reading == started, !read || partial else { return }
             read = true; partial = true; rounds = []; more = false
         } catch {}
     }
@@ -62,10 +78,11 @@ import SwiftUI
     func readEarlier(_ session: ReadOnlySession) async {
         guard read, !partial, more, !readingEarlier, let oldest = rounds.last else { return }
         let focus = readFor
+        let started = reading
         readingEarlier = true
-        defer { readingEarlier = false }
+        defer { if reading == started { readingEarlier = false } }
         guard let page = try? await session.readConversation(before: oldest, limit: Self.pageSize, projectId: focus),
-              readFor == focus else { return }
+              reading == started, readFor == focus else { return }
         rounds = PhoneConversation.merged(rounds, page.rounds)
         more = page.more
     }
@@ -91,6 +108,7 @@ struct PhoneConversationSheet: View {
     let landing: String?
     let openCard: (String) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(PhoneMessageContext.self) private var messageContext: PhoneMessageContext?
     @State private var position: String?
     @State private var pending: String?
 
@@ -137,7 +155,7 @@ struct PhoneConversationSheet: View {
     private struct ReadKey: Equatable {
         let revision: Int
         let focus: String?
-        let model: ObjectIdentifier
+        let reading: Int
     }
 
     private var everything: some View {
@@ -163,7 +181,7 @@ struct PhoneConversationSheet: View {
                 let oldestFirst = Array(rounds.reversed())
                 ForEach(Array(oldestFirst.enumerated()), id: \.element.id) { index, round in
                     let before = index > 0 ? oldestFirst[index - 1] : nil
-                    PhoneConversationRoundView(round: round, before: before,
+                    PhoneConversationRoundView(session: session, round: round, before: before,
                                                working: session.firstmateBusy && round.id == newestMessage,
                                                openCard: openCard)
                         .id(round.id)

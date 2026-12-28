@@ -34,6 +34,7 @@ import { schedulePendingQueryIndexes } from "./storage/queryIndexes";
 import { recordStartAtLogin } from "./storage/startAtLoginRecord";
 import { withinQuit } from "./usageReport/usageConnection";
 import { homeViewWindows } from "./viewWindows";
+import { openHere, openWindowOn } from "./windowRunChannels";
 import { holdCleanups } from "./workspace/git";
 import { nameSavedWorkAgain } from "./workspace/savedWorkRefs";
 

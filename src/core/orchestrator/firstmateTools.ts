@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { homedir } from "node:os";
+import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { shownToCaptain } from "@shared/cardPlace";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
@@ -75,7 +76,12 @@ import {
   moveTaskAsked,
   writeCancelledLines,
 } from "./cancelledOnCard";
-import { captainWordsIn, heardDirection, OVERRIDE_REFUSED } from "./captainOverrides";
+import {
+  captainWordsIn,
+  citedWordsForAct,
+  heardDirection,
+  OVERRIDE_REFUSED,
+} from "./captainOverrides";
 import { FIRSTMATE_CARD_PREFIX, type OwnCardWrite } from "./cardEmit";
 import { answeringOnCommentWords, isCommentLine, ownCardLineWords } from "./cardMutationText";
 import { escapeCardText } from "./cardText";
@@ -121,6 +127,8 @@ export type FirstmateToolHost = FirstmateTaskToolsHost & {
   /** The app's catalog dispatch, once the window has bound it. */
   appDispatch(): CoreDispatch | undefined;
   replyEmote(emote: HostReplyEmote): void;
+  /** A change the first mate made, counted for the captain's message as the catalog counts one. */
+  appActionRecorded(operationId: string, action: ActionName): void;
   sessionFile(): string | null;
   /** Holds each tool to the time one command may keep its turn (`commandWaits.ts`). */
   bounded<Tool extends BoundTool>(tool: Tool): Tool;
@@ -1455,6 +1463,29 @@ function personalizeTitle(params: Record<string, unknown>): string {
 
 function stringParam(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+
+/** The one window the captain's words came from, or this computer's when the record keeps none. */
+function windowOf(words: WordsPassed): { deviceId: string; name: string } {
+  // i18n-exempt: names this computer in an answer served to the first mate
+  return spokenFrom(words.place, "this computer");
+}
+
+/** The newest act run on the captain's words, read from its saved operation, with the value that takes it back. */
+export function latestWordsAct(
+  tasks: Pick<FirstmateToolHost["options"]["tasks"], "list" | "timeline">,
+): { action: ActionName; reverse: Record<string, unknown> | null } | undefined {
+  const newest = tasks
+    .list()
+    .filter((task) => task.kind === "operation")
+    .sort((a, b) => b.createdAt - a.createdAt)
+    .slice(0, 50);
+  for (const row of newest) {
+    const kept = tasks.timeline(row.id).find((event) => event.data?.onWords !== undefined)?.data
+      ?.onWords as { action?: ActionName; reverse?: Record<string, unknown> | null } | undefined;
+    if (kept?.action) return { action: kept.action, reverse: kept.reverse ?? null };
+  }
+  return undefined;
 }
 
 /**

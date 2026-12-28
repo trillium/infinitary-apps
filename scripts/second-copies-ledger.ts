@@ -27,6 +27,7 @@ const SETTINGS_ROWS = "Settings and the channels it reads draw the home's own ro
 const OWN_WIRING = "the home's own wiring hands its own store to the part that serves it, before the shape is built from it";
 const FOLDER_RECORD = "the task record keeps the folder of its working copy, which the home reads to reach it or to tell its task apart";
 const OWN_POLICY = "this computer's own surface applies its own administrator's policy where the surface is built";
+const WORDS_WINDOW = "an arrival on the captain's words opens the page in the one window they spoke from, which a paired computer's window reaches over the connection";
 const DEVICES = "Settings, Devices acts on one named computer: its setup, update or move";
 const HAND_OVER = "a first mate arriving on a computer takes over the work its work service ran there, so it names that service and the folders of its working copies";
 
@@ -364,6 +365,8 @@ export const LEDGER: Ledger = {
     "src/core/tasks/leftBehind.ts LeftBehindHere": "this computer's record of what finished tasks left; LeftBehind is the shape it holds",
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",
+    "src/renderer/src/call/callTurns.ts PlacedTurn":
+      "a call's turn set in its place among the recorded rounds; dialogue's Turn is what a listening step says and sends",
     "src/renderer/src/settings/DeviceRow.tsx DeviceRow": "a computer's row in Settings, Devices; Row is a generic list row",
     "src/renderer/src/settings/devicesWords.ts deviceStatus": "words for a computer's state; knowledge's status reads an entry's",
     "src/renderer/src/settings/devicesWords.ts deviceSummary": "words summing up a computer; knowledge's summary reads an entry's",
@@ -376,6 +379,7 @@ export const LEDGER: Ledger = {
   },
 
   flags: {
+    "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 3)],
     "src/core/files/fileRouter.ts": [stands("owns", FILES_THERE, 3)],
     "src/core/orchestrator/changePublication.ts": [stands("one record", BRANCH_HOME, 11)],
     "src/core/orchestrator/crewBrief.ts": [stands("owns", "the brief names the folders and files of the computer that runs the task", 2)],
@@ -397,7 +401,7 @@ export const LEDGER: Ledger = {
     ],
     "src/core/orchestrator/taskMoves.ts": [stands("link", MOVES, 3)],
     "src/core/orchestrator/taskPlacement.ts": [
-      stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 16),
+      stands("link", "placement chooses the computer a task runs on, and each step then reads whether it runs there", 18),
       stands("link", "a review button's model menu lists the models and level picks of the computer the review would run on", 3),
     ],
     "src/core/tasks/closedTaskFiles.ts": [stands("owns", FILES_THERE, 2)],

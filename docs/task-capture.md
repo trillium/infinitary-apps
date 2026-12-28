@@ -106,9 +106,16 @@ What the first mate did is recorded where the call succeeds (a typed result, nev
 - a card shown or revised (`emit_card`, the Settings hand-over card, the app's approval card for a held `use_integration` call), with the card's id;
 - the closing words written into the card's replies, for a reply under a first mate card or a done task's kept note (`CardService.recordFirstmateThreadAnswer` returns whether it wrote), with the card's id;
 - a line the first mate writes alone in the thread of someone else's open card, such as the crewmate's card the steer-not-answer refusal sends it to (`emit_card` with that card's id and `reply`, a `reply-only` write that is no closed card's clarification), as a reply with the card's id, when it ends a captain's question in that thread (`answers_message`); a line that ends none is a comment, which brings the card forward for nobody, so it is recorded only for the messages typed under that card, and a message sent from the main input keeps its retry and notice (INF-8644);
-- a line the first mate writes in the thread of its own card with a write that leaves the card as it was (`emit_card` with that card's id and `reply`, named or not; `OwnCardWrite` in `cardEmit.ts`), as a reply with the card's id (INF-5202), and a call that leaves `body` out, which writes the line alone (`onReplyAlone` in `firstmateTools.ts`, INF-6128) and is the only write a required-action card takes, since it keeps the app's own body and controls;
+- a line the first mate writes in the thread of its own card with a write that leaves the card as it was (`emit_card` with that card's id and `reply`,
+  named or not;
+  `OwnCardWrite` in `cardEmit.ts`),
+  as a reply with the card's id (INF-5202),
+  and a call that leaves `body` out,
+  which writes the line alone (`onReplyAlone` in `firstmateTools.ts`,
+  INF-6128) and is the only write a required-action card takes,
+  since it keeps the app's own body and controls;
 - work started, steered, stopped or settled (`spawn_crewmate`, `steer_crewmate` - including a steer the app only saved because the crewmate's account is held, which FI3-592 owns the status of - `interrupt_crewmate`, `settle_task`, a task dropped or started, a link changed);
-- a setting or operation recorded (`create_task`, `update_task`, `schedule_prompt`, `remember`, `forget`, a `record_knowledge` write that changed the collection, `personalize`, `install_plugin`, a flag, an applied `app_change`, which `cancel_schedule` is, a `use_integration` change or send that ran);
+- a setting or operation recorded (`create_task`, `update_task`, `schedule_prompt`, `remember`, `forget`, a `record_knowledge` write that changed the collection, `personalize`, `install_plugin`, a flag, an applied `app_change`, which `cancel_schedule` is and which includes a page or window opened on the captain's words once it opened, a `use_integration` change or send that ran);
 - a card closed (`close_card`), and a reaction (an emote mark in the turn's words, `src/core/orchestrator/emoteMarks.ts`);
 - a reply a live call's voice was handed to speak, recorded for each spoken message it answers (`spoken`, `FirstmateAgent.spokenOnCall`, `docs/live-voice.md` "The bridge"); a reply that reaches no live session, because the call ended or its window's link dropped, records nothing.
 
@@ -127,9 +134,14 @@ The check runs at the turn's end, after reply capture and the first mate's close
 1. A failed or paused turn judges nothing: its messages are `held`, the failure keeps its card and its honest retry, and the turn that serves the words again judges them (parked rows carry the message id in their `captain-turn` facts).
 2. A followed message is `covered` while its own work runs, while a request asked for it waits for its answer ("Waiting for an answer" above), while a card that can answer it is up, or once its answer is accepted; a message with none of these is missing its answer.
 3. A missing answer gets one retry: the typed `answer-missing` wake (`docs/inbox.md`), once-name `answer-repair:<askId>`, served alone at the captain thinking level.
+   It names the tools of the actions that took effect without answering the message, such as an applied `app_change` (`toolsThatTookEffect`), and says nothing took effect only when none did.
    For a reply under the first mate's own card whose card was not refused, the wake names one place, that card's thread, with the card's id and the captain's message number, and says to change the card only when the answer changes what it says (INF-5202): a wake naming two places had one answer written in both.
    For a message that was not a reply under a card, the wake says it has no number for `answers_message`, to leave that field out, and to name the message with `ask_id`, quoting its `open_asks` id: that id written unquoted in `answers_message` makes the call unreadable, which the model client refuses before any app tool sees it.
-   When such a message's card was refused because a crewmate's card owns the work, the wake says that a line on that card does not answer it and to send the card again with `answering` true, and names no thread to answer in (#505): a line there is a comment (INF-8644), and a retry that sent the first mate back to that card ended the message in its notice.
+   When such a message's card was refused because a crewmate's card owns the work,
+   the wake says that a line on that card does not answer it and to send the card again with `answering` true,
+   and names no thread to answer in (#505):
+   a line there is a comment (INF-8644),
+   and a retry that sent the first mate back to that card ended the message in its notice.
    During it every tool that starts, steers, stops or closes work or changes a setting answers with a refusal as text (`ANSWER_ONLY_REFUSED_TOOLS`); `emit_card`, `close_card`, `link_tasks` and the lookups stay, and an emote mark still plays.
 4. A retry that still leaves the answer missing raises one task-less host notice, `card-ask-<askId>`, titled "Your first mate may have missed your message": the host reads only typed facts, so an answer the captain took from a card's thread can escape it.
    It shows the captain's own words escaped, in a lit quote labelled with when they sent it, then one reason line from typed facts: the newest card shown for the message when its own author closed it before the captain chose (named by title), else a typed refusal, else, with no card or reply at all, that the app saw none; a message with other cards or replies gets no reason line.

@@ -4,8 +4,17 @@ import { ACTIONS, type ActionActor, type ActionName, runsOnDoneSaid } from "@sha
 import { byWho, changeLineSaid } from "@shared/feed";
 import type { Said, SaidPart } from "@shared/i18n/said";
 import { type RepoView, repoConfiguredEvent } from "@shared/repos";
+import { wordsScreenName } from "@shared/wordsAuthority";
 import type { CoreServices } from "../coreServices";
 import { fromAnotherWindow } from "../secrets/fromAWindow";
+import { onWordsLine } from "./changedValue";
+
+/** What an act run on the captain's words keeps beside them: the values before and after, and the one that takes it back. */
+export type OnWordsFacts = {
+  before?: unknown;
+  after?: unknown;
+  reverse?: unknown;
+};
 
 /** The captain's settled-run window (docs/orchestrator-contract.md). */
 export const SETTLE_MS = 10_000;
@@ -132,6 +141,7 @@ export function createActionTrail(
     value: Record<string, unknown>,
     actor: ActionActor,
     step?: SettingStep,
+    onWords?: OnWordsFacts,
   ): void {
     if (step && actor.kind === "captain") {
       settle(name, value, step, actor);
@@ -142,8 +152,35 @@ export function createActionTrail(
       (name === "card-view"
         ? (services.devices.names.own() ?? services.ownComputerName)
         : undefined);
-    const text = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
-    const said = doneLineSaid(name, value, actor, computer);
+    const done = `${ACTIONS[name].done(value)}${computer ? ` on ${computer}` : ""}`;
+    // An act run on the captain's words says so, and keeps what they said
+    // and what changed on its one operation (docs/orchestrator-contract.md,
+    // "Your words").
+    const words = actor.kind === "firstmate" ? actor.words : undefined;
+    // Activity shows what they said beside what ran, and that "undo that" puts it back.
+    const text = words
+      ? onWordsLine({
+          words: words.words,
+          screen: wordsScreenName(words.screen, words.place),
+          done,
+          before: onWords?.before,
+          after: onWords?.after,
+          canUndo: Boolean(onWords?.reverse),
+        })
+      : done;
+    const wordsData = words
+      ? {
+          onWords: {
+            words: words.words,
+            from: words.from,
+            ...(words.askId ? { askId: words.askId } : {}),
+            screen: wordsScreenName(words.screen, words.place),
+            action: name,
+            ...(onWords ?? {}),
+          },
+        }
+      : undefined;
+    const said = words ? undefined : doneLineSaid(name, value, actor, computer);
     const row = services.tasks.capture.fileOperation({
       id: randomUUID().slice(0, 8),
       title:
@@ -160,6 +197,7 @@ export function createActionTrail(
       outcome: text,
       tool: "app_change",
       actor: actor.kind,
+      ...(wordsData ? { data: wordsData } : {}),
       ...(name === "project-settings" ||
       name === "project-runs-on" ||
       name === "project-setup" ||

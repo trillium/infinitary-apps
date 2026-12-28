@@ -738,7 +738,7 @@ async function buildServices(
     store: personalStore,
     repos,
     knowledge,
-    skillsSourceDir: selfSourceDir,
+    skillsSourceDir: runbookSource,
     enabled: personalPanelsEnabled,
     tasks,
     preferences,
@@ -1226,6 +1226,7 @@ async function buildServices(
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
+    connectorHolds: (service, kind) => connector.holds(service, kind),
     step,
     corrections,
     decisions,
@@ -1267,7 +1268,7 @@ async function buildServices(
     knowledge,
     scheduler,
     keptJobs: placed.keptJobs,
-    selfSourceDir,
+    selfSourceDir: runbookSource,
     source,
     sourceLocation,
     noteCutOff,
@@ -1278,6 +1279,7 @@ async function buildServices(
     personal,
     pluginInstaller,
     panelMounts,
+    logs,
     projectSetups,
     projectChanges,
     settingPress,

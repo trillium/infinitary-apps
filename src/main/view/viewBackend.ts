@@ -130,6 +130,7 @@ import { WindowScreens } from "./windowScreens";
 
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
+const WORDS_ACT_SWITCH = contractChange("words-act-switch");
 const HOME_SETTINGS = contractChange("home-settings");
 const ADMIN_STEPS = contractChange("admin-steps");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
@@ -905,6 +906,7 @@ export class ViewBackend {
         : {}),
       ...(listsChange(state.homeChanges, MOVE_FROM_A_VIEW) ? { moveFromView: true as const } : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
+      ...(listsChange(state.homeChanges, WORDS_ACT_SWITCH) ? { wordsActs: true as const } : {}),
       ...(listsChange(state.homeChanges, HOME_SETTINGS) ? { homeSettings: true as const } : {}),
       ...(listsChange(state.homeChanges, ADMIN_STEPS) ? { adminSteps: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),

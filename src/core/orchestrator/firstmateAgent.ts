@@ -61,6 +61,7 @@ import {
 
 export type { FirstmateTurn } from "./firstmateTurn";
 
+import type { Through } from "@shared/through";
 import { unstepped } from "../freeze/passSteps";
 import { FIRSTMATE_FAILURE_CARD_ID, FIRSTMATE_SIGN_IN_CARD_ID } from "./hostCards";
 import type { LocalOrchestratorSeat } from "./localOrchestrator";
@@ -201,9 +202,24 @@ export class FirstmateAgent {
     read: new Set<string>(),
     sourcesRead: [],
     toldChoices: [],
+    seq: 0,
+    throughs: () => this.turnThroughs(),
+    askId: () => this.heldMessages().at(-1),
+    place: () =>
+      [this.turn.liveCaptain, ...this.acceptedSteers].reverse().find((steer) => steer?.place)
+        ?.place ?? this.turn.servedPlace,
     tools: [],
     pausing: false,
   };
+
+  /** The marks of the captain's messages this turn holds, by their asks (`FirstmateTurn.throughs`). */
+  private turnThroughs(): (Through | undefined | "unknown")[] {
+    // A message the record cannot find has no known mark; it is never read as the window's.
+    return this.heldMessages().map((id) => {
+      const ask = this.options.tasks.capture.getAsk(id);
+      return ask ? ask.through : "unknown";
+    });
+  }
 
   /** A change the first mate made through the catalog: a direction kept tucks, the rest tick. */
   appActionRecorded(id: string, action?: ActionName, value?: Record<string, unknown>): void {
@@ -322,6 +338,11 @@ export class FirstmateAgent {
   }
   /** Prospective provenance: one decision per served turn (R2). */
   private readonly decisions: DecisionCapture;
+
+  /** Late-bound: the window asks are made after the services, and an arrival on the captain's words goes through them. */
+  openWindowsThrough(open: OpenWindow): void {
+    this.options.openWindow = open;
+  }
 
   constructor(private readonly options: FirstmateAgentOptions) {
     const now = options.now;
@@ -1266,6 +1287,7 @@ export class FirstmateAgent {
       heldSources: () => ({ messages: this.heldMessages(), reads: this.actingTurn().sourcesRead }),
       authority: () => this.authority(),
       replyEmote: (emote) => this.replyEmote(emote),
+      appActionRecorded: (id, action) => this.appActionRecorded(id, action),
       sessionFile: () => this.sessionFile(),
       bounded: (tool) => this.commandWaits.bound(tool),
     };
@@ -1473,6 +1495,7 @@ export class FirstmateAgent {
     // The captain's live words ride no row until here.
     const live = this.turn.liveCaptain;
     this.turn.liveCaptain = undefined;
+    this.turn.servedPlace = undefined;
     if (failed) {
       // Retry drains the original words, never re-sends them. A thrown
       // turn's unread tail still uses redeliverUndeliveredSteers below.

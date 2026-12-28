@@ -1,0 +1,268 @@
+import type { ShellEffect } from "@shared/cards";
+import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS } from "@shared/windowRun";
+import { describe, expect, it } from "vitest";
+import { LOCAL_CLIENT } from "./connection/connection";
+import { NoWindow, type ViewWindows } from "./viewWindows";
+import { openHere, openWindowOn, resolveScreen, windowRunChannels } from "./windowRunChannels";
+
+/**
+ * `window run --on` reaches the screen it names (the approved plan for
+ * driving every Infinitary screen): this computer's window by default, a
+ * computer by its name, a phone, or the web view's page; a screen that is not
+ * connected is answered at once, and a word naming no screen is the caller's
+ * mistake.
+ */
+const devices = [
+  { id: "mini", name: "Mini", system: "darwin" },
+  { id: "pocket", name: "Pocket", system: "ios" },
+  { id: "slate", name: "Slate", system: "android" },
+];
+
+type Asked = { window: { deviceId: string; name: string }; channel: string; args: unknown[] };
+
+function channels(options: { live?: Set<string>; result?: unknown } = {}) {
+  const asked: Asked[] = [];
+  const windows = {
+    ask: async (window: Asked["window"], channel: string, args: unknown[]) => {
+      asked.push({ window, channel, args });
+      if (options.live && !options.live.has(window.deviceId))
+        throw new NoWindow(WINDOW_ASK_WORDS.noWindow(window.name));
+      return { result: options.result ?? { ran: true, message: "ran" } };
+    },
+  } as unknown as ViewWindows;
+  return {
+    asked,
+    ...windowRunChannels(windows, { devices: () => devices, ownName: () => "Studio" }),
+  };
+}
+
+describe("which screen a run is for", () => {
+  it("names this computer's window with no word, here or this computer's own name", () => {
+    for (const on of [undefined, "here", "Studio"])
+      expect(resolveScreen(on, devices, "Studio").device.deviceId, String(on)).toBe(LOCAL_CLIENT);
+  });
+
+  it("names another computer by its name, the one iPhone as iphone, and a phone by phone:<name>", () => {
+    expect(resolveScreen("mini", devices, "Studio").device.deviceId).toBe("mini");
+    expect(resolveScreen("iphone", devices, "Studio").device.deviceId).toBe("pocket");
+    expect(resolveScreen("phone:slate", devices, "Studio").device.deviceId).toBe("slate");
+  });
+
+  it("names the web view's page through this computer's window", () => {
+    expect(resolveScreen("browser", devices, "Studio")).toMatchObject({
+      device: { deviceId: LOCAL_CLIENT },
+      forwardTo: "browser",
+    });
+  });
+
+  // The review of the commands work: a computer or phone answers to its own name as well as the
+  // one it shows, as every other place that names a device does (deviceNamed).
+  it("names a computer or a phone by its own name too, and refuses a name two of them share", () => {
+    const named = [
+      { id: "mini", name: "Build box", ownName: "Mini", system: "darwin" },
+      { id: "slate", name: "Tablet", ownName: "Slate", system: "android" },
+    ];
+    expect(resolveScreen("mini", named, "Studio").device.deviceId).toBe("mini");
+    expect(resolveScreen("build box", named, "Studio").device.deviceId).toBe("mini");
+    expect(resolveScreen("phone:slate", named, "Studio").device.deviceId).toBe("slate");
+    const twins = [
+      { id: "mini-1", name: "Mini", system: "darwin" },
+      { id: "mini-2", name: "Spare", ownName: "Mini", system: "darwin" },
+    ];
+    expect(() => resolveScreen("mini", twins, "Studio")).toThrow(
+      "More than one computer or phone is named mini, so it is not one screen. Give one another name in Settings, Devices.",
+    );
+  });
+
+  it("refuses a word that names no connected screen", () => {
+    expect(() => resolveScreen("toaster", devices, "Studio")).toThrow(/not a screen/);
+    expect(() => resolveScreen("phone:nobody", devices, "Studio")).toThrow(/not a screen/);
+  });
+});
+
+describe("running a command on a screen", () => {
+  it("asks this computer's window with the command alone when nothing else is named", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.next");
+    expect(core.asked).toEqual([
+      {
+        window: { deviceId: LOCAL_CLIENT, name: "this computer" },
+        channel: "inf:window:run",
+        args: ["cards.next"],
+      },
+    ]);
+  });
+
+  it("asks another computer's window with the screen and the target", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.go-to", false, "mini", "card-1");
+    expect(core.asked[0]).toMatchObject({
+      window: { deviceId: "mini" },
+      args: ["cards.go-to", false, "here", "card-1"],
+    });
+  });
+
+  it("sends a browser run to this computer's window to forward", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.next", false, "browser");
+    expect(core.asked[0]?.args).toEqual(["cards.next", false, "browser"]);
+  });
+
+  it("says Infinitary is not open there, or the window is older, when a screen has no live window", async () => {
+    const core = channels({ live: new Set([LOCAL_CLIENT]) });
+    expect(await core["inf:window:run"]("cards.next", false, "mini")).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("mini"),
+    });
+    expect(await core["inf:window:run"]("cards.next", false, "phone:Pocket")).toMatchObject({
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("phone:Pocket"),
+    });
+  });
+
+  it("says Infinitary is not open at once for the browser or a window with no page, and for a phone that is not connected", async () => {
+    const noPage = windowRunChannels(
+      {
+        ask: async (_window: unknown, _channel: string, args: unknown[]) => {
+          throw new Error(
+            args.includes("browser") ? WINDOW_RUN_WORDS.noBrowser : WINDOW_RUN_WORDS.noPage,
+          );
+        },
+      } as unknown as ViewWindows,
+      { devices: () => devices, ownName: () => "Studio" },
+    );
+    expect(await noPage["inf:window:run"]("cards.next", false, "browser")).toEqual({
+      ran: false,
+      why: "closed",
+      message: "Infinitary is not open on a browser.",
+    });
+    expect(await noPage["inf:window:run"]("cards.next")).toEqual({
+      ran: false,
+      why: "closed",
+      message: "Infinitary is not open on this computer.",
+    });
+    const none = windowRunChannels(
+      { ask: async () => ({ result: {} }) } as unknown as ViewWindows,
+      {
+        devices: () => [],
+        ownName: () => "Studio",
+      },
+    );
+    expect(await none["inf:window:run"]("cards.next", false, "iphone")).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notOpen("iphone"),
+    });
+  });
+
+  it("sends a dry run's fifth word to the window", async () => {
+    const core = channels();
+    await core["inf:window:run"]("cards.done", false, "mini", undefined, true);
+    expect(core.asked[0]?.args).toEqual(["cards.done", false, "here", undefined, true]);
+  });
+
+  it("says an id, a target for a command that takes none, and a screen no screen has are the caller's mistakes", async () => {
+    const core = channels();
+    expect(await core["inf:window:run"]("nothing.here")).toMatchObject({
+      ran: false,
+      why: "unknown",
+    });
+    expect(await core["inf:window:run"]("cards.next", false, "here", "card-1")).toMatchObject({
+      why: "unknown",
+    });
+    expect(await core["inf:window:run"]("cards.next", false, "toaster")).toMatchObject({
+      why: "unknown",
+    });
+    expect(core.asked).toEqual([]);
+  });
+
+  it("lists a screen's commands, says an unknown screen as the caller's mistake, and a screen with no window in words", async () => {
+    const core = channels({ result: { commands: [{ id: "cards.next", label: "Next card" }] } });
+    expect((await core["inf:window:commands"]("mini")).commands).toHaveLength(1);
+    expect(await core["inf:window:commands"]("toaster")).toEqual({
+      commands: [],
+      unknownScreen: WINDOW_RUN_WORDS.noScreen("toaster"),
+    });
+    const shut = channels({ live: new Set() });
+    await expect(shut["inf:window:commands"]("mini")).rejects.toThrow(
+      WINDOW_RUN_WORDS.notReached("mini"),
+    );
+  });
+});
+
+/**
+ * The review of FORK-663: a connected program's press on a button that opens a page does what the
+ * captain's click does, in the window on the first mate's own computer.
+ */
+describe("opening what a connected program's press opens", () => {
+  const effect: ShellEffect = { kind: "open", target: "subscriptions", addAccount: "anthropic" };
+
+  it("hands it to this computer's window, and only to one whose build opens it", async () => {
+    const asked: unknown[][] = [];
+    const open = openHere({
+      ask: async (...words: unknown[]) => {
+        asked.push(words);
+        return { result: { ran: true, message: "ran" } };
+      },
+    } as unknown as ViewWindows);
+
+    expect(await open(null)).toMatchObject({ ran: true });
+    expect(await open(effect)).toMatchObject({ ran: true });
+
+    const here = expect.objectContaining({ deviceId: LOCAL_CLIENT });
+    const knows = { change: "connector-every-button" };
+    expect(asked).toEqual([
+      [here, "inf:window:open", [null], undefined, knows],
+      [here, "inf:window:open", [effect], undefined, knows],
+    ]);
+  });
+
+  it("answers in words, never a failure, when the window is closed or the ask breaks off", async () => {
+    const failing = (error: Error) =>
+      openHere({ ask: () => Promise.reject(error) } as unknown as ViewWindows);
+
+    expect(await failing(new NoWindow(WINDOW_ASK_WORDS.noWindow("this computer")))(null)).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("this computer"),
+    });
+    expect(await failing(new Error("The page was refused."))(effect)).toEqual({
+      ran: false,
+      unsure: true,
+      message: "The page was refused.",
+    });
+  });
+});
+
+// FORK-737 part 1: a step the captain asked for in words opens in the one
+// window they spoke from, never in every window.
+describe("opening an arrival on the captain's words", () => {
+  const effect: ShellEffect = { kind: "open", target: "devices", section: "devices" };
+
+  it("asks the one named computer's window and no other", async () => {
+    const asked: { window: unknown; channel: unknown }[] = [];
+    const open = openWindowOn({
+      ask: async (window: unknown, channel: unknown) => {
+        asked.push({ window, channel });
+        return { result: { ran: true, message: "ran" } };
+      },
+    } as unknown as ViewWindows);
+    expect(await open({ deviceId: "mini", name: "Mini" }, effect)).toMatchObject({ ran: true });
+    expect(asked).toEqual([
+      { window: { deviceId: "mini", name: "Mini" }, channel: "inf:window:open" },
+    ]);
+  });
+
+  it("reports a window that was not there, so the answer never says Opened", async () => {
+    const open = openWindowOn({
+      ask: () => Promise.reject(new NoWindow(WINDOW_ASK_WORDS.noWindow("Mini"))),
+    } as unknown as ViewWindows);
+    expect(await open({ deviceId: "mini", name: "Mini" }, effect)).toEqual({
+      ran: false,
+      why: "closed",
+      message: WINDOW_RUN_WORDS.notReached("Mini"),
+    });
+  });
+});

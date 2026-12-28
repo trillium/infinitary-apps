@@ -30,7 +30,13 @@ type CrewmateBoundTool = NonNullable<ReturnType<(typeof CREWMATE_TOOLS)[number][
 type AppChangeCall = {
   [A in ActionName]: {
     name: "app_change";
-    args: { action: A; value: ActionValue<A>; evidence: string; on_words?: boolean };
+    args: {
+      action: A;
+      value: ActionValue<A>;
+      evidence: string;
+      on_words?: boolean;
+      from?: string;
+    };
   };
 }[ActionName];
 

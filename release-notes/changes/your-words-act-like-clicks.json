@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "your-words-act-like-clicks",
+      "kind": "feature",
+      "area": "settings",
+      "title": "What you type or say to Firstmate can change your settings, like your click",
+      "body": "Words you write in the panel, or say through your voice tools, now change Settings, devices and sharing the same way your click does. Each change shows in Activity marked On your words, with what you said, where it came from and what changed, and an undo where the change can be put back. A removal or other change that cannot be taken back reads back what it will do first. Sign-in links and keys still open their own page. Settings → General has a switch, Your words act like your clicks, on by default.",
+      "noPicture": "The change is the words acting on Settings; the General switch is one row, and the hero picture waits for the screens that press from words.",
+      "docsSite": ["settings", "the-crews-browser", "glossary"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

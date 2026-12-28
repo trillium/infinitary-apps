@@ -35,6 +35,15 @@ export type ActionLine = {
    * the first mate asks of a window"). Absent, every one of `fields`.
    */
   sets?: (value: Record<string, unknown>) => string[];
+  /**
+   * The value that takes this act back, from the value it ran with and the
+   * line's value as read before; null when it has none. "Undo that" on the
+   * captain's words runs it (docs/orchestrator-contract.md, "Your words").
+   */
+  reverse?: (
+    value: Record<string, unknown>,
+    before: Record<string, unknown>,
+  ) => Record<string, unknown> | null;
   area:
     | "projects"
     | "appearance"

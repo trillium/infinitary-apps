@@ -3,8 +3,8 @@
  * byte (INF-2625's plan, the wakes row; `tests/helpers/wakeWords.ts` says
  * why): the captain's own moves: a stale validation question, a closed answer
  * task, a project setup or change, how an add the first mate's card began
- * ended, and the retry when the captain's message
- * moved nothing, and the message the captain took back.
+ * ended, and the retry when nothing answers the captain's
+ * message, and the message the captain took back.
  */
 import { describe, expect, it } from "vitest";
 import {
@@ -378,7 +378,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is that cosmetic or legal?". It was the captain\'s message 5897, a reply under your card "Google sign-in ownership" (card-fm-11). Answer it once, in that card\'s thread: emit_card with id card-fm-11, reply and answers_message 5897. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] The captain\'s message has no answer yet: nothing took effect after it. Their words, verbatim: "Is that cosmetic or legal?". It was the captain\'s message 5897, a reply under your card "Google sign-in ownership" (card-fm-11). Answer it once, in that card\'s thread: emit_card with id card-fm-11, reply and answers_message 5897. Change the card itself only when the answer changes what it says. A reaction may stand in only when the message asks for nothing. Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "filed on a task, owner unnamed",
@@ -392,7 +392,7 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the crewmate\'s card is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true. A reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-10". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] The captain\'s message has no answer yet: nothing took effect after it. Their words, verbatim: "Is the wakes split done?". It was filed on task 479823ee "Restructure the wakes file". Your card was refused because the crewmate\'s card is already on screen for that work. They typed this to you, so a line on that card does not answer it: send your card again with emit_card and answering true. A reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "ask-10". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "a refused card",
@@ -419,7 +419,39 @@ const CASES: WordsCases<FirstmateCaptainWakeKind> = {
         },
       },
       words:
-        '[fm-op] Nothing took effect after the captain\'s message, so they have no answer yet. Their words, verbatim: "What changed in the meter?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cd2762b0". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+        '[fm-op] The captain\'s message has no answer yet: nothing took effect after it. Their words, verbatim: "What changed in the meter?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cd2762b0". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+    },
+    {
+      name: "a fresh message with no card yet",
+      wake: {
+        facts: {
+          kind: "answer-missing",
+          askId: "8f3a9c21",
+          excerpt: "Is the wakes split done?",
+        },
+      },
+      words:
+        '[fm-op] The captain\'s message has no answer yet: nothing took effect after it. Their words, verbatim: "Is the wakes split done?". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "8f3a9c21". Starting, steering, stopping or closing work and changing settings are refused this turn.',
+    },
+    {
+      // FORK-894: a window opened on the captain's words is an applied
+      // app_change, which ends no message; the retry says it took effect.
+      name: "a change that took effect with no answer",
+      wake: {
+        facts: {
+          kind: "answer-missing",
+          askId: "cda09345",
+          excerpt: "find a way to open your log for me",
+          filedOn: {
+            id: "5671b55e",
+            title:
+              "On your words (“find a way to open your log for me”, from the window on MacBook): opened the log in the browser on MacBook",
+          },
+          tookEffect: ["app_change"],
+        },
+      },
+      words:
+        '[fm-op] The captain\'s message has no answer yet: app_change took effect after it, but no card, thread line or reaction answers it. Their words, verbatim: "find a way to open your log for me". It was filed on task 5671b55e "On your words (“find a way to open your log for me”, from the window on MacBook): opened the log in the browser on MacBook". Show them the answer now with emit_card and answering true, or answer in the card\'s thread; a reaction may stand in only when the message asks for nothing. It was not a reply under a card, so it has no number for answers_message: leave answers_message out, and name the message with ask_id "cda09345". Starting, steering, stopping or closing work and changing settings are refused this turn.',
     },
     {
       name: "work that ended unanswered",

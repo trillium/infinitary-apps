@@ -22,6 +22,7 @@ import { CARD_READINGS } from "./cardReader";
 import { CORRECTION_QUESTION } from "./correctionQuestion";
 import { EVENT_SCREEN_QUESTION } from "./eventScreen";
 import { mergeQuestion, readingQuestion } from "./mergeQuestion";
+import { STALE_CARD_QUESTION } from "./staleCardCheck";
 import { tagQuestions } from "./tagQuestion";
 
 /**
@@ -84,6 +85,7 @@ const ASKED: Record<DecisionUseId, Record<string, DecisionQuestion>[]> = {
   reviewer: [reviewerChoiceQuestions(models), reviewerChoiceQuestions(models, "Critique on Sol")],
   "event-screen": [{ screen: EVENT_SCREEN_QUESTION }],
   "bot-comments": [{ screen: BOT_COMMENT_QUESTION }],
+  "stale-cards": [{ applies: STALE_CARD_QUESTION }],
   "card-reader": [CARD_READINGS],
   "saved-reset": [{ reset: SAVED_RESET_QUESTION }],
   merge: [

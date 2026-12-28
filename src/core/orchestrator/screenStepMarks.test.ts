@@ -117,6 +117,19 @@ describe("the mark the host sets", () => {
     });
   });
 
+  it("leaves a required step's own card unmarked when it names neither a terminal command nor a site", () => {
+    const card = requiredActionCard(
+      "task-1",
+      stepAction({
+        id: "ask",
+        completion: { kind: "manual", label: "Done" },
+        whyOnlyYou: "Only you know the answer",
+      }),
+      10,
+    );
+    expect(card.screenStep).toBeUndefined();
+  });
+
   it("leaves a merge card that only declares a later terminal step unmarked", () => {
     const declared = stepAction({
       id: "keychain",

@@ -1,4 +1,6 @@
-import { existsSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { WORK_DOWNLOAD_SINCE } from "@shared/contractFeatures";
 import { deviceLabel } from "@shared/devices";
 import { remoteLoginWords } from "@shared/remoteLogin";

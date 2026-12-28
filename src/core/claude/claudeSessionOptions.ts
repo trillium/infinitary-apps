@@ -12,7 +12,11 @@ import type { BoundTool } from "../session/tools";
 import { CLAUDE_SEAT_TOOL_SERVER } from "../storage/sessionReader";
 import type { ClaudeAccessSettings } from "./claudeAccess";
 import { claudeEnvFor } from "./claudeCli";
-import { type ClaudeClientExit, claudeClientSpawn } from "./claudeClientProcess";
+import {
+  CLIENT_TOKEN_DESCRIPTOR,
+  type ClaudeClientExit,
+  claudeClientSpawn,
+} from "./claudeClientProcess";
 import {
   CLAUDE_REMOVED_CLIENT_TOOLS,
   CLAUDE_WEB_SEARCH_TOOL,
@@ -162,6 +166,26 @@ export const CLAUDE_FIVE_MINUTE_CACHE_ENV = {
   FORCE_PROMPT_CACHING_5M: "1",
 } as const;
 
+/**
+ * The one place a setup token reaches a client: descriptor 3, never its
+ * environment, where every program a crew shell starts would inherit it.
+ * `claudeEnvFor` has already removed any ambient one.
+ */
+function handedToken(input: ClaudeSessionOptionsInput): {
+  env: NodeJS.ProcessEnv;
+  token?: string;
+  stderr: (data: string) => void;
+} {
+  const token = input.setupToken;
+  if (!token) return { env: {}, stderr: input.stderr };
+  // Callers already redact the token from stderr before it reaches here.
+  return {
+    env: { CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR: String(CLIENT_TOKEN_DESCRIPTOR) },
+    token,
+    stderr: input.stderr,
+  };
+}
+
 /** The client's own words a rolling session turns on: the idle signal the settle rule reads. */
 export const CLAUDE_ROLLING_ENV = { CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS: "1" } as const;
 
@@ -211,10 +235,17 @@ type ClaudeSessionOptionsInput = {
    */
   access?: ClaudeAccessSettings;
   /**
+   * The Claude setup token this client signs in with (`claudeSetupToken.ts`),
+   * written to the client's descriptor 3 and to this one client only. The caller keeps it out of the lines it logs
+   * (`redactSetupToken`).
+   */
+  setupToken?: string;
+  /**
    * The permission mode the client's policy allows this session to ask for
    * (`claudeRequestedMode`); bypass when left out.
    */
   mode?: ClaudeRequestedMode;
+
   /**
    * The administrator's review rules for the client's own auto-mode
    * reviewer (docs/managed-policy.md, "Approval modes"), passed as the flag
@@ -383,6 +414,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
   const maxOutput = request?.maxOutputTokens;
   const outputCap =
     maxOutput !== undefined ? { CLAUDE_CODE_MAX_OUTPUT_TOKENS: String(maxOutput) } : {};
+  const handed = handedToken(input);
   const thinks =
     level !== "off" && !(maxOutput !== undefined && maxOutput <= CLAUDE_THINKING_FLOOR_TOKENS);
   if (spec.shape.turns === "rolling") {
@@ -405,7 +437,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       // a coding session's client is its task's process root on macOS and
       // Linux.
       spawnClaudeCodeProcess: claudeClientSpawn({
-        stderr: input.stderr,
+        stderr: handed.stderr,
+        ...(handed.token ? { token: handed.token } : {}),
         ...(coding && hostPlatform() !== "win32" ? { owner: spec.owner } : {}),
         ...(input.exit ? { exit: input.exit } : {}),
       }),
@@ -419,6 +452,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
         ...CLAUDE_ROLLING_ENV,
         ...(coding ? CLAUDE_CODING_ENV : CLAUDE_SEAT_ENV),
         ...outputCap,
+        ...handed.env,
         // The client keeps its scratch in `<CLAUDE_CODE_TMPDIR>/claude-<uid>`,
         // else in /tmp, and never removes it; it ignores TMPDIR.
         ...(spec.scratch !== undefined ? { CLAUDE_CODE_TMPDIR: spec.scratch } : {}),
@@ -564,7 +598,8 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
     cwd: spec.cwd,
     // The app spawns the client, so the session knows when it has exited.
     spawnClaudeCodeProcess: claudeClientSpawn({
-      stderr: input.stderr,
+      stderr: handed.stderr,
+      ...(handed.token ? { token: handed.token } : {}),
       ...(input.exit ? { exit: input.exit } : {}),
     }),
     // The account's own login and nothing ambient, none of the person's
@@ -577,6 +612,7 @@ export function claudeSessionOptions(input: ClaudeSessionOptionsInput): Options 
       CLAUDE_CODE_MAX_OUTPUT_TOKENS: undefined,
       ...outputCap,
       ...(spec.promptCache === "5m" ? CLAUDE_FIVE_MINUTE_CACHE_ENV : {}),
+      ...handed.env,
     },
     settings: { ...input.access, ...CLAUDE_COMPACTION_SETTINGS },
     // The person's own Claude configuration is not the app's, but for the

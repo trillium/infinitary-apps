@@ -15,7 +15,7 @@ import { savedUseOn } from "@shared/accountUseOn";
 import { type CutOff, isLapsedRefresh } from "@shared/authFailure";
 import { type AccountBudget, accountBudgetSchema, budgetPeriod } from "@shared/budget";
 import { takesBudget } from "@shared/budgetProviders";
-import { CLAUDE_ACCESS_ACCOUNT_LABEL, type ClaudeAccessSource } from "@shared/claudeAccess";
+import { type ClaudeAccessSource, claudeReadLabel } from "@shared/claudeAccess";
 import { isClientIssueReason } from "@shared/claudeClient";
 import {
   type CustomApiConnectInput,
@@ -75,6 +75,7 @@ import type { OpenAiVoice } from "./openAiVoiceSocket";
 import { authPathIn, enforceAuthFileMode, PiAccountBackend } from "./piAccountBackend";
 import type { AuthInteractionBridge, ResolvedProviderAuth } from "./piAuth";
 import { piReasoningCapabilities } from "./reasoning";
+import { SetupTokenAccounts } from "./setupTokenAccounts";
 
 /**
  * The AccountVault: the one owner of the multi-account store matrix
@@ -135,10 +136,7 @@ export class AccountVault {
   private readonly statusReadAt = new Map<string, number>();
   /** A status read in flight, so concurrent callers share one. */
   private readonly statusInFlight = new Map<string, Promise<AccountStatus>>();
-  /**
-   * Last-known health as the backend reported it, so a throw cannot
-   * fabricate a sign-out. A standing cut-off is laid over it on the way out.
-   */
+  /** Last-known health, so a throw cannot fabricate a sign-out. A cut-off is laid over it. */
   private readonly lastHealth = new Map<string, CredentialHealth>();
   private readonly healthReadAt = new Map<string, number>();
   private readonly healthInFlight = new Map<string, Promise<CredentialHealth>>();
@@ -154,6 +152,15 @@ export class AccountVault {
     row: (id) => this.registry.accounts.find((entry) => entry.id === id),
     save: () => this.saveRegistry(),
     changed: (id) => this.cutOffChanged(id),
+    now: () => this.now(),
+  });
+  readonly setupTokens = new SetupTokenAccounts({
+    accounts: () => this.registry.accounts,
+    live: () => this.liveAccounts(),
+    storeDir: (providerId, id) => this.storeDir(providerId, id),
+    forget: (account) => this.forgetRow(account.providerId, account.id),
+    save: () => this.saveRegistry(),
+    unread: () => this.registryUnread,
     now: () => this.now(),
   });
   /** Who hears a cut-off recorded or cleared (`onCutOffChange`). */
@@ -555,8 +562,7 @@ export class AccountVault {
    * Remove an account: best-effort harness logout (upstream revocation),
    * then delete the store directory. Sibling accounts are untouchable by
    * construction - each lives in its own directory. Resolves with what the
-   * logout did to a login the vendor's client keeps for the whole macOS user,
-   * when the backend says.
+   * logout did to a login the vendor's client keeps for the whole macOS user.
    */
   async remove(accountId: string): Promise<LogoutOutcome | undefined> {
     const account = this.requireAccount(accountId);
@@ -574,15 +580,8 @@ export class AccountVault {
     if (this.options.signOutCodex && existsSync(codexHome))
       await this.options.signOutCodex(codexHome).catch(() => undefined);
     backend.forget?.(accountId);
-    this.lastStatus.delete(accountId);
-    this.statusReadAt.delete(accountId);
-    this.lastHealth.delete(accountId);
-    this.healthReadAt.delete(accountId);
-    this.removeStoreDir(account.providerId, accountId);
-    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
-    if (this.registry.pins[account.providerId] === accountId) {
-      delete this.registry.pins[account.providerId];
-    }
+    this.setupTokens.releaseFile(accountId);
+    this.forgetRow(account.providerId, accountId);
     this.saveRegistry();
     return outcome;
   }
@@ -764,7 +763,7 @@ export class AccountVault {
       this.statusReadAt.delete(accountId);
     }
     const account = this.registry.accounts.find((entry) => entry.id === accountId);
-    const current = access ? CLAUDE_ACCESS_ACCOUNT_LABEL : identity?.label;
+    const current = claudeReadLabel(access, identity?.label, this.setupTokens.has(accountId));
     if (account?.providerId === CLAUDE_PROVIDER_ID && current && account.label !== current) {
       account.label = current;
       this.saveRegistry();
@@ -1636,6 +1635,14 @@ export class AccountVault {
     }
   }
 
+  private forgetRow(providerId: string, accountId: string): void {
+    for (const book of [this.lastStatus, this.statusReadAt, this.lastHealth, this.healthReadAt])
+      book.delete(accountId);
+    this.removeStoreDir(providerId, accountId);
+    this.registry.accounts = this.registry.accounts.filter((entry) => entry.id !== accountId);
+    if (this.registry.pins[providerId] === accountId) delete this.registry.pins[providerId];
+  }
+
   /**
    * The starting label. Where the harness reports an identity we suggest it
    * (a Claude account arrives knowing its own email); where it does not,
@@ -1656,7 +1663,7 @@ export class AccountVault {
         this.healthReadAt.set(ref.accountId, Date.now());
         this.statusReadAt.set(ref.accountId, Date.now());
         // Claude on access set up for Claude Code is named for the access.
-        return health.access ? CLAUDE_ACCESS_ACCOUNT_LABEL : health.identity?.label;
+        return claudeReadLabel(health.access, health.identity?.label);
       })
       .catch(() => undefined);
     if (identity) return cutText(identity, 64);

@@ -267,6 +267,8 @@ export function createClaudeSessionFactory(deps: ClaudeSessionDeps): SessionFact
         deps.resolveWorkSettings,
         configDirFor(deps, binding.accountId),
       );
+      // A missing token file refuses the open before a lease is taken.
+      await readHandedToken(deps.setupToken, binding.accountId);
       if (spec.shape.turns === "rolling" && clock) {
         return openRolling(spec, spec.shape.record, binding.accountId, clock, env);
       }

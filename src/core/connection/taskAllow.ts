@@ -272,6 +272,12 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     reads.openWrapped !== false &&
     reads.moveBackStay !== false &&
     reads.offerAnswers !== false &&
+    reads.connector !== false &&
+    reads.connectorButtons !== false &&
+    reads.setupTokenChoice !== false &&
+    reads.setupTokenMint !== false &&
+    reads.updateComputer !== false &&
+    reads.cardPages !== false &&
     reads.settingPress !== false
   )
     return value;

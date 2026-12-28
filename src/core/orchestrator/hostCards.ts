@@ -989,6 +989,25 @@ export function claudeOwnFolderCard(input: {
         default: true,
         effect: restoreAccountEffect(input.accountId),
       },
+      ...(input.setupToken
+        ? [
+            {
+              id: "use-setup-token",
+              label: input.tokenFrom
+                ? m.cardClaudeOwnFolderUseTokenFrom({ who: input.tokenFrom })
+                : m.cardClaudeOwnFolderUseToken(),
+              variant: "secondary" as const,
+              effect: {
+                kind: "host" as const,
+                op:
+                  !input.tokenFrom && input.mint
+                    ? ("mint-setup-token" as const)
+                    : ("use-setup-token" as const),
+                arg: input.accountId,
+              },
+            },
+          ]
+        : []),
     ],
   });
 }

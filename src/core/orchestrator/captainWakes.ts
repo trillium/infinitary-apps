@@ -135,7 +135,12 @@ export type CaptainFacts =
        * had stopped, or it ended when the app quit.
        */
       browserGone?: "stopped" | "quit";
-      /** The choice came from the captain's own command, `infinitary-axi` (INF-3898 piece 2), or a call's voice. */
+      /**
+       * The choice was a Claude account's Use a setup token on its sign-in
+       * card: the first mate gets that account a token file (`setup-token-choice.md`).
+       */
+      setupToken?: true;
+      /** The choice came from the captain's own command, `infinitary-axi` (INF-3898 piece 2), a connected service, or a call's voice. */
       through?: MarkedThrough;
       /**
        * The app already carried out the choice - a merge, a discard, an app
@@ -732,6 +737,11 @@ function standingSendWords(sent: WriteAskOutcome): string {
   // i18n-exempt: served to the first mate
   return "sent the task's write";
 }
+
+/** What the first mate does on a Claude account's Use a setup token (`setup-token-choice.md`). */
+const SETUP_TOKEN_WORDS =
+  // i18n-exempt: served to the first mate, a model, never shown
+  "The captain chose to sign that Claude account in with a setup token on the computer the card names, or on the computer you run on when it names none, not in the browser. Get that account a setup-token file, named for its email, in that computer's Claude tokens folder: if another of the captain's computers already holds one for that email, copy it there; otherwise have a crewmate mint one with Claude Code's own setup-token command and the captain's browser sign-in. Follow any way the captain's own projects document for placing such a file. Never print or paste a token into a card, report or message. That computer adopts the file within a minute with no restart, and the card goes. If you cannot place one, say so plainly, and the account keeps its Terminal login.";
 
 /**
  * What the first mate does with a standing yes (docs/forge.md, "A yes that

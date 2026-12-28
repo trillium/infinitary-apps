@@ -257,6 +257,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | session, transcript (never said) | conversation | |
 | Set by your organization | Défini par votre organisation | Settings → General's heading on a managed computer. |
 | Settings | Réglages | As macOS French says it; macOS's own "System Settings" is "Réglages Système". |
+| setup token (what `claude setup-token` makes) | jeton de configuration | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a jeton, since the person made it by that name. |
 | sign in / sign in again | se connecter / se reconnecter | |
 | sign-in | connexion | "votre connexion GitHub", "la connexion {place} de l’app". |
 | skill (a runbook's, for crewmates) | compétence | Feminine, as the Runbooks examples already say. |

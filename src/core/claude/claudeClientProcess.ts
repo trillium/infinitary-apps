@@ -40,6 +40,9 @@ export class ClaudeClientExit {
   }
 }
 
+/** The descriptor a setup token (file, program or pool) is written to. The client reads `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`. */
+export const CLIENT_TOKEN_DESCRIPTOR = 3;
+
 /** How a coding client is named when the system holds or stops it (`asTaskProgram`). */
 // i18n-exempt: a product name.
 const CLAUDE_CLIENT_LABEL = "Claude Code";
@@ -54,6 +57,8 @@ const CLAUDE_CLIENT_LABEL = "Claude Code";
  */
 export function claudeClientSpawn(input: {
   stderr?: (data: string) => void;
+  /** A setup token handed on descriptor 3, never in the client's environment. */
+  token?: string;
   owner?: string;
   exit?: ClaudeClientExit;
 }): NonNullable<Options["spawnClaudeCodeProcess"]> {
@@ -71,8 +76,15 @@ export function claudeClientSpawn(input: {
       env: options.env,
       signal: options.signal,
       windowsHide: true,
-      stdio: ["pipe", "pipe", "pipe"],
+      stdio:
+        input.token !== undefined ? ["pipe", "pipe", "pipe", "pipe"] : ["pipe", "pipe", "pipe"],
     });
+    if (input.token !== undefined) {
+      const pipe = child.stdio[CLIENT_TOKEN_DESCRIPTOR];
+      // A client that exits before reading closes the pipe; that is its own failure to report.
+      pipe?.on("error", () => {});
+      (pipe as NodeJS.WritableStream | null | undefined)?.end(input.token);
+    }
     input.exit?.watch(child);
     if (input.owner !== undefined && child.pid) {
       const release = processRoots.add(child.pid, input.owner, true);

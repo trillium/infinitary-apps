@@ -271,6 +271,7 @@ Numbers reach the messages as digits from the runtime, a unit follows the number
 | session, transcript (never said) | المحادثة | |
 | Set by your organization (Settings → General) | مضبوط من مؤسستك |  |
 | Settings | الإعدادات | |
+| setup token (what `claude setup-token` makes) | رمز الإعداد | The long-lived token `claude setup-token` makes, named as that command names it, kept apart from "رموز" for counted model tokens. |
 | sign-in / sign in | تسجيل الدخول / سجّل الدخول | The usual Arabic interface words. |
 | skill (a runbook's, for crewmates) | مهارة | Plural "المهارات", as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | ميزانية الإنفاق | "الميزانية" alone on the button, the row and the task's facts; the crew "يوزّع عمله" (paces) on it. |

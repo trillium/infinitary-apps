@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import {
   ALLOWANCE_READER_EMPTY,
   type AllowanceReaderCheck,
@@ -22,6 +23,7 @@ import {
   heldClaudeLogin,
   readClaudeStore,
 } from "../claude/claudeQuota";
+import { type ClientProbe, readTokenLogin } from "../claude/claudeTokenLoginRead";
 import type { HostKeychain } from "../host";
 import {
   type AccountStore,
@@ -81,6 +83,13 @@ export type OwnAccountsOptions = {
   now?: () => number;
   antigravity?: ConstructorParameters<typeof AntigravityHome>[0];
   clientVersion?: string;
+  /**
+   * How each setup-token file's login is read and what a new file's row
+   * starts as (docs/claude-client.md, "Which login a token file is"). Required
+   * so the home and a computer that runs work cannot leave the rule out;
+   * undefined where no token folder is adopted.
+   */
+  tokenLogins: { probe: ClientProbe; pauseNew: boolean } | undefined;
   /**
    * The served starter list's reader (docs/model-lists.md, "The served
    * starter list"), which moves the Codex client version this computer's
@@ -185,7 +194,7 @@ export type OwnAllowance = {
    */
   checkReader: (command: string) => Promise<AllowanceReaderCheck>;
   /**
-   * A turn on Claude Code access failed with a 429 and no typed cut-off
+   * A turn on Claude Code access or a setup-token file failed with a 429 and no typed cut-off
    * (`ClaudeTurnFailure.limitRefused`), or a custom connection's gateway
    * answered a turn with a 429 its transport translated (docs/custom-api.md,
    * "An allowance reader"): with an allowance reader set, it is
@@ -252,6 +261,14 @@ export function createOwnAccounts(options: OwnAccountsOptions): OwnAccounts {
     now,
   });
   const { vault } = store;
+  if (options.tokenLogins) {
+    const { probe, pauseNew } = options.tokenLogins;
+    vault.setupTokens.configure({
+      read: (token, configDir, read) => readTokenLogin(token, configDir, { probe, ...read }),
+      pauseNew,
+      loginsFile: join(options.paths.accountsDir, "setup-token-logins.json"),
+    });
+  }
   const health = new CredentialHealthService({
     host: {
       listEnabled: () =>
@@ -389,6 +406,16 @@ export function ownAllowance(
       );
       return undefined;
     }
+    // A setup-token file is no store login: with a reader its allowance is
+    // the reader's reading, with none the turn records it (`accounts` below).
+    const tokenReader = tokenReaderOf(vault, accountId);
+    if (tokenReader) {
+      unread.set(
+        accountId,
+        readerOutcome(await readerRead(accountId, tokenReader, asked?.allowPrompt === true)),
+      );
+      return undefined;
+    }
     const dir = claudeFolderOf(vault, accountId, claude.configDir);
     if (dir === undefined) return vault.resolveForQuota(accountId);
     // Access set up for Claude Code serves no subscription allowance, and
@@ -516,7 +543,10 @@ export function ownAllowance(
                   },
                 ];
               const entry = quotaEntryForPiProvider(account.providerId);
+              // A setup-token file is not asked of Anthropic: its allowance
+              // comes from the reader the person saved on it, else from its turn.
               if (!entry?.sensed) return [];
+              if (vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id)) return [];
               return [
                 {
                   accountId: account.id,
@@ -553,6 +583,13 @@ export function ownAllowance(
         models: sensorOptions.models ?? (() => []),
         ...(sensorOptions.pushed ? { pushed: sensorOptions.pushed } : {}),
         ...(sensorOptions.overlay ? { overlay: sensorOptions.overlay } : {}),
+        ...(sensorOptions.outsideReading ? { outsideReading: sensorOptions.outsideReading } : {}),
+        // A reading the person supplies proves nothing about the login, so it
+        // notes the allowance and leaves a signed-out account signed out.
+        onReading: (accountId, windows) => {
+          const room = sensed(accountId, windows);
+          vault.modelHolds.noteCreditsLeft(accountId, room.creditsLeft);
+        },
         ...(sensorOptions.payPerUseAccounts
           ? { payPerUseAccounts: sensorOptions.payPerUseAccounts }
           : {}),
@@ -599,10 +636,10 @@ export function ownAllowance(
       if (!command) return;
       const provider = vault.get(accountId)?.providerId;
       // A custom connection's refusal is its own hub's; a Claude account's
-      // counts only while it is on Claude Code access, whose hub sets it.
+      // counts only while it is on Claude Code access or a setup-token file with a reader.
       if (!provider || !isCustomApiProvider(provider)) {
         if (claudeFolderOf(vault, accountId, () => "") === undefined) return;
-        if (!(await claude.access())) return;
+        if (!tokenReaderOf(vault, accountId) && !(await claude.access())) return;
       }
       const read = await readerRead(accountId, command, true);
       const hold = readerHold(read, at, now());
@@ -716,6 +753,15 @@ function customReaderOf(vault: AccountVault, accountId: string): string | undefi
   return providerId && isCustomApiProvider(providerId)
     ? vault.allowanceReader(accountId)
     : undefined;
+}
+
+/**
+ * The allowance reader of an account that runs on a setup-token file, when it
+ * has one. Such an account's reader is its row: the turn-reading rows
+ * (`homeQuota.ts`, `helper/accounts.ts`) leave it out so it has exactly one.
+ */
+export function tokenReaderOf(vault: AccountVault, accountId: string): string | undefined {
+  return vault.setupTokens.has(accountId) ? vault.allowanceReader(accountId) : undefined;
 }
 
 /** The row's line when an allowance reader gave no reading this time, by why. */

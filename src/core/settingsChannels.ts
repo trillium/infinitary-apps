@@ -48,6 +48,7 @@ export function plainSettingsChannels(
     | "auth"
     | "availableModels"
     | "slots"
+    | "claudeTokens"
     | "vault"
     | "deviceSignIns"
     | "webSearchKeys"
@@ -110,6 +111,13 @@ export function plainSettingsChannels(
       input: Parameters<CoreServices["usage"]["connection"]["save"]>[0],
     ) => services.usage.connection.save(input),
     "inf:settings:usage-connection:remove": () => services.usage.connection.remove(),
+    "inf:settings:claude-tokens:get": () => services.claudeTokens.view(),
+    "inf:settings:claude-tokens:change": (
+      change: Parameters<CoreServices["claudeTokens"]["change"]>[0],
+    ) => services.claudeTokens.change(change),
+    "inf:settings:claude-tokens:mint": (
+      request: Parameters<CoreServices["claudeTokens"]["mint"]>[0],
+    ) => services.claudeTokens.mint(request),
     "inf:settings:crew-actions:get": () => crewActionsView(services),
     "inf:settings:crew-actions:set": (pick: ApprovalMode) => {
       // A pick the home's policy forbids is refused with the organization's

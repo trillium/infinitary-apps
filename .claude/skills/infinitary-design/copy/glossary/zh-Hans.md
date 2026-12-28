@@ -260,6 +260,7 @@ Counts take a measure word after the number (3 个部分, 2 条消息, 1 张卡�
 | server (a Discord server) | 服务器 | Discord's own word for a community, never a computer of the person's. |
 | Set by your organization (Settings → General) | 由你的组织设置 | The section a managed computer shows. |
 | Settings | 设置 | |
+| setup token (what `claude setup-token` makes) | 设置令牌 | The long-lived token `claude setup-token` makes, named as that command names it; 令牌 as for a token command. The one place a sign-in is called a token. |
 | sign-in / sign in | 登录 | Used instead of token, OAuth or credential. |
 | Signed-in sites (Settings → Secrets) | 已登录的网站 | The sites the crew's browser stays signed in to. |
 | skills (an agent's) | 技能 | |

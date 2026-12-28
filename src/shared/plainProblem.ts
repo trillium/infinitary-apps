@@ -759,7 +759,9 @@ function typedClassOf(data: Record<string, unknown>): TypedFailure {
         ...(typeof resetsAt === "number" ? { resetsAt } : {}),
         ...(typeof model === "string" && model ? { model } : {}),
       },
-      ...(access === "organization" || access === "claude-settings" ? { access } : {}),
+      ...(access === "organization" || access === "claude-settings" || access === "setup-token"
+        ? { access }
+        : {}),
       ...(refused ? { refused } : {}),
     };
   }

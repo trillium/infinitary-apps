@@ -267,34 +267,46 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
   // names the organization address it sends through.
   // Access its allowance reader measured says how old that reading is, kept
   // on one line so a narrow column never splits "as of" from its age.
-  const sub = account.access
+  const readerAge =
+    account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
+      ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
+      : undefined;
+  const sub = account.setupToken
     ? [
-        CLAUDE_ACCESS_LABEL[account.access],
-        account.allowanceReader && kind === "ok" && row?.measuredAt !== undefined
-          ? measuredAgeText(row.measuredAt, now).replaceAll(" ", "\u00a0")
+        m.accountsSetupTokenRow(),
+        account.tokenLogin?.login
+          ? m.accountsTokenLogin({ login: account.tokenLogin.login })
+          : m.accountsTokenLoginUnread(),
+        account.tokenLogin?.viaTurn ? m.accountsTokenLoginTurn() : undefined,
+        account.tokenLogin?.warning
+          ? m.accountsTokenLoginWarning({ login: account.tokenLogin.login ?? "" })
           : undefined,
+        account.enabled ? undefined : m.accountsTokenPaused(),
+        readerAge,
       ]
         .filter(Boolean)
         .join(" · ")
-    : [
-        plan ?? kindCopy(account.kind),
-        // The row's name already says an identity it equals, such as a Claude
-        // account named by its email; a renamed account still shows it here.
-        identity === account.label ? undefined : identity,
-        // A row signed out names no login; its state says what to do instead.
-        account.claudeLogin && account.connected
-          ? CLAUDE_LOGIN_WORDS[account.claudeLogin]()
-          : undefined,
-        account.antigravityLogin && account.connected
-          ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]()
-          : undefined,
-        account.gateway ? CLAUDE_GATEWAY_LABEL[account.gateway] : undefined,
-        account.sentThrough
-          ? m.settingsSubscriptionsSentThrough({ host: account.sentThrough })
-          : undefined,
-      ]
-        .filter(Boolean)
-        .join(" · ");
+    : account.access
+      ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ")
+      : [
+          plan ?? kindCopy(account.kind),
+          // The row's name already says an identity it equals, such as a Claude
+          // account named by its email; a renamed account still shows it here.
+          identity === account.label ? undefined : identity,
+          // A row signed out names no login; its state says what to do instead.
+          account.claudeLogin && account.connected
+            ? CLAUDE_LOGIN_WORDS[account.claudeLogin]()
+            : undefined,
+          account.antigravityLogin && account.connected
+            ? ANTIGRAVITY_LOGIN_WORDS[account.antigravityLogin]()
+            : undefined,
+          account.gateway ? CLAUDE_GATEWAY_LABEL[account.gateway] : undefined,
+          account.sentThrough
+            ? m.settingsSubscriptionsSentThrough({ host: account.sentThrough })
+            : undefined,
+        ]
+          .filter(Boolean)
+          .join(" · ");
   const signedIn =
     account.kind === "api_key"
       ? m.settingsSubscriptionsApiKeySet({ apiKey: API_KEY_LABEL })
@@ -322,7 +334,9 @@ function readRow(account: AccountView, row: QuotaProviderView | undefined, now: 
     meters: [],
     signIn: false,
     retry: false,
-    ...(account.access && account.allowanceReader ? { reader: true as const } : {}),
+    ...((account.access || account.setupToken) && account.allowanceReader
+      ? { reader: true as const }
+      : {}),
   };
   if (kind === "auth") {
     view.stateText =

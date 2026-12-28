@@ -257,6 +257,7 @@ The plural forms are "one" and "other"; menu items that open a dialog end in a s
 | server (a Discord server) | Server | Masculine, plural „Server“; Discord's own German word. |
 | Set by your organization (Settings → General) | Von deiner Organisation festgelegt |  |
 | Settings | Einstellungen | Plural, so "Die Einstellungen sind offen". |
+| setup token (what `claude setup-token` makes) | Setup-Token | Neuter ("das Setup-Token"); the long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign-in / sign in | Anmeldung / anmelden | "sich erneut anmelden". |
 | skill (a runbook's, for crewmates) | Skill | Masculine, plural "Skills", as the Runbooks examples already say. |
 | spending budget (a pay-per-use account's own amount per day, week or month) | Ausgabenbudget | "Budget" alone on the button, the row and the task's facts; the crew "teilt ihre Arbeit ein" (paces) to it. |

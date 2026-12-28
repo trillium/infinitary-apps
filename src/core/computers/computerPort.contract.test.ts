@@ -362,6 +362,7 @@ async function remoteWorld(prefix: string) {
       setAllowanceReader: (accountId, command) => vault.setAllowanceReader(accountId, command),
       checkReader: async (command) => readerCheck(command),
       accountList: LISTED,
+      recordTokenReading: () => {},
       close: () => {},
     },
     forges: {

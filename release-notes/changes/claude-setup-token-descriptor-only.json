@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "claude-setup-token-descriptor-only",
+      "kind": "fix",
+      "area": "crewmates",
+      "title": "A Claude setup token no longer reaches the programs a crewmate runs",
+      "body": "A setup token from a program or a pool now reaches Claude Code the way an account's token file does, and a crewmate's shell commands start without it in their environment. Before, any program a crewmate ran could read the token. A setup token now needs Claude Code 2.1.337 or newer: on an older client its account reads as needing an update and its sessions are refused with the reason. On Windows these tokens are not used yet: the client there did not receive the token the new way, so an account on that route says so and is refused.",
+      "noPicture": "No new screen: the account row shows its existing update-needed state for an older client.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

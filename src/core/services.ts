@@ -10,6 +10,7 @@ import { BOARD_RECENT_MS } from "@shared/tasks";
 import { closeInterruptedSetups } from "./accounts/clientSetup";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
+import { readsTokenFiles } from "./accounts/readsTokenFiles";
 import { initAttachmentsDir } from "./attachments";
 import { afterDueTimers, recoverAtBoot, sweepAtBoot } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
@@ -19,6 +20,8 @@ import { homeVoiceCardHost } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
 import { readClaudeWorkSettings, resolvePlacedClaudePolicyFixture } from "./claude/claudeAccess";
 import { claudeCrewMode } from "./claude/claudePermissionMode";
+import { claudeTokenFoldersFor } from "./claude/claudeTokenFolders";
+import { clientCopyExport } from "./clientCopy/export";
 import type { Computer, SignInsNow } from "./computers/computers";
 import { FOLDER_BUNDLE_CHANGE, folderComputersOf } from "./computers/folders";
 import { startHomeComputerPort } from "./computers/homeComputerPort";
@@ -227,7 +230,11 @@ async function buildServices(
       return slots.newModels(providerId);
     },
   });
-  const { vault, served, checkAccount, readStale, antigravity } = own;
+  const { vault, served, checkAccount, readStale, antigravity, opencode } = own;
+  const adoptTokenAccounts = setupTokenAdopter(vault.setupTokens, tokenDir);
+  // Offline, a client start on an unread file runs to its time limits, so the
+  // upkeep adopts those once this start's wiring stands (`startSweeps`).
+  await adoptTokenAccounts({ start: false });
   startTimings.mark("pi-accounts");
   await vault.warm();
   startTimings.mark("account-warm");
@@ -1412,6 +1419,14 @@ async function buildServices(
     router,
     broadcastEvent,
     offerAnswers,
+    homeWho: homeName,
+    adoptsSetupTokens: (computer) =>
+      readsTokenFiles(computer, {
+        home: tokenDir !== undefined,
+        says: (id) => deviceSignIns.canMintToken(id),
+        isMac: (id) =>
+          devices.list().some((device) => device.id === id && device.system === "macos"),
+      }),
     vault,
     homeQuota,
     firstmate,
@@ -1596,6 +1611,12 @@ async function buildServices(
     observe,
     crewLive,
     usage: { ...usageReads(usageStore, slots, recordReader), ...usageRoutes.reads },
+    // The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md).
+    claudeTokens: claudeTokenFoldersFor({
+      onAccounts: adoptTokenAccounts,
+      mint: { onFailed: (account) => claudeCards.mintEnded(null, account) },
+      rowOf: (file) => vault.setupTokens.fileFacts(file),
+    }),
     costLimit: {
       view: () => appCostLimitView(),
       set: async (limit) => {

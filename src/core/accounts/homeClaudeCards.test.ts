@@ -149,6 +149,7 @@ function world() {
       },
     } as never,
     ticker: {
+      now: () => NOW,
       register: (_name, _cadence, run) => {
         tick = () => run(NOW);
         return () => {};

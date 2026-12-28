@@ -32,6 +32,7 @@ import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";
 import type { CardLinkInput } from "./cardLinks/cardLinkInput";
 import type { CardLinks } from "./cardLinks/cardLinks";
+import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
 import type { DecisionModels } from "./decisions/decisionModel";
@@ -192,6 +193,8 @@ export type CoreServices = {
   eventScreenOffer?: Pick<EventScreenOffer, "turnedOn">;
   /** The install's model-slot record behind Settings -> Subscriptions. */
   slots: ModelSlots;
+  /** The folder of Claude setup tokens in Settings → Intelligence (docs/claude-client.md, "A folder of setup tokens"). */
+  claudeTokens: ClaudeTokenFolders;
   /** The runtime catalog reads (docs/model-lists.md); never awaited on a user path. */
   servedModels: ServedModels;
   /** Settles once the usage report's last sends have ended, or after `QUIT_SEND_MS` when they have not. */

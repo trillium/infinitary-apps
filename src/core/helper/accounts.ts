@@ -6,13 +6,16 @@ import type { CrewSpeed } from "@shared/crewSpeed";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { AntigravityMoved, LimitRefusal } from "@shared/signIns";
-import { createOwnAccounts } from "../accounts/ownAccounts";
+import { createOwnAccounts, tokenReaderOf } from "../accounts/ownAccounts";
 import { providerViewsOf } from "../accounts/providerViews";
 import type { AntigravityHome } from "../antigravity/antigravityHome";
 import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { installedTokenFolder } from "../claude/claudeTokenFolder";
+import { clientProbe } from "../claude/claudeTokenLoginClient";
+import type { ClientProbe } from "../claude/claudeTokenLoginRead";
 import { servedLists } from "../computers/signInsReport";
 import { absentKeychain, type HostKeychain } from "../host";
 import { type AccountStoreOptions, CATALOG_REFRESH_EVERY_MS } from "../models/accountStore";
@@ -124,6 +127,11 @@ export type ComputerAccounts = {
   refusedForLimit?: () => readonly LimitRefusal[];
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
+  /**
+   * A token account's turn said this. It is that account's reading. Nothing
+   * asks Anthropic.
+   */
+  recordTokenReading: (accountId: string, reading: ClaudeRateLimit) => void;
 };
 
 export type ComputerAccountsOptions = {
@@ -151,6 +159,13 @@ export type ComputerAccountsOptions = {
   onModels?: () => void;
   log?: (line: string) => void;
   now?: () => number;
+  /**
+   * The setup-token folder to adopt; absent, this computer's own
+   * (`installedTokenFolder`). A test names a scratch folder.
+   */
+  tokenDir?: string;
+  /** A test's stand-in for the installed client that reads a token file's login. */
+  tokenLoginProbe?: ClientProbe;
   /** Signs Codex out of an account's Codex home before the account is removed (`AccountVaultOptions.signOutCodex`). */
   signOutCodex?: (home: string) => Promise<void>;
 };
@@ -172,11 +187,13 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
+  const tokenDir = options.tokenDir ?? installedTokenFolder(options.packaged ?? false);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,
     ...options.claude,
     pasteCode: true,
+    ...(tokenDir ? { setupTokenDir: tokenDir } : {}),
   });
   const claudeDir = options.claude?.configDir ?? (() => defaultClaudeConfigDir());
   const pi = new PiAccountBackend({
@@ -200,6 +217,9 @@ export async function startComputerAccounts(
   const startersFile = servedStartersFile(join(options.dataDir, "served-starters.json"));
   const own = createOwnAccounts({
     paths: { accountsDir },
+    tokenLogins: tokenDir
+      ? { probe: options.tokenLoginProbe ?? clientProbe, pauseNew: true }
+      : undefined,
     ...(options.clientVersion ? { clientVersion: options.clientVersion } : {}),
     ...(options.antigravity ? { antigravity: options.antigravity } : {}),
     store: {
@@ -258,7 +278,14 @@ export async function startComputerAccounts(
       refusalEnded: words.refusalEnded,
       pushed: (at) =>
         pushedProviderViews(
-          vault.list(ANTIGRAVITY_PROVIDER_ID).flatMap((account) => {
+          [
+            ...vault.list(ANTIGRAVITY_PROVIDER_ID),
+            ...vault
+              .list()
+              .filter(
+                (account) => vault.setupTokens.has(account.id) && !tokenReaderOf(vault, account.id),
+              ),
+          ].flatMap((account) => {
             const entry = quotaEntryForPiProvider(account.providerId);
             return entry
               ? [
@@ -360,6 +387,10 @@ export async function startComputerAccounts(
     timers = [
       setInterval(() => void readAntigravity("interval"), ALLOWANCE_EVERY_MS),
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
+      // A token file placed in the folder is an account within a minute, with no restart.
+      setInterval(() => {
+        if (!vault.setupTokens.busy()) void adoptTokenFiles();
+      }, 60_000),
       // As the home's own, Claude's client lists included: a model published
       // since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
@@ -368,8 +399,87 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
+  const adoptTokenFiles = async (start = true): Promise<void> => {
+    if (!tokenDir) return;
+    const served = () =>
+      vault
+        .list()
+        .filter((account) => vault.setupTokens.has(account.id))
+        .map((account) => account.id)
+        .join();
+    const before = served();
+    try {
+      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir(), { start });
+      // The home learns of a changed account now, not at the next allowance report.
+      if (start && served() !== before) void readAllowance("account-changed");
+      if (skipped.length > 0) {
+        // i18n-exempt: an operator log, not a window string
+        options.log?.(
+          `a later setup-token file for the same login was left unused: ${skipped.join(", ")}`,
+        );
+      }
+    } catch (error) {
+      // One unreadable token folder must not fail every other account's start.
+      // i18n-exempt: an operator log, not a window string
+      options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
+    }
+  };
+  // A file no client has read yet waits for its read behind the start: offline
+  // that read runs to the client's time limits, and every other account here
+  // would wait with it.
+  await adoptTokenFiles(false);
+  const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
+    if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
+    const status =
+      reading.errorCode === "credits_required" && reading.status === "rejected"
+        ? "allowed"
+        : reading.status;
+    pushed.record(accountId, {
+      windowId: reading.windowId,
+      status,
+      ...(reading.utilization !== undefined ? { utilization: reading.utilization } : {}),
+      ...(reading.resetsAt !== undefined ? { resetsAt: reading.resetsAt } : {}),
+      ...(reading.overageStatus !== undefined ? { overageStatus: reading.overageStatus } : {}),
+      ...(reading.overageDisabledReason !== undefined
+        ? { overageReason: reading.overageDisabledReason }
+        : {}),
+      ...(reading.usingOverage !== undefined ? { usingOverage: reading.usingOverage } : {}),
+      at: now(),
+    });
+    const tokenRows = pushedProviderViews(
+      vault.list().flatMap((account) => {
+        if (!vault.setupTokens.has(account.id) || tokenReaderOf(vault, account.id)) return [];
+        const entry = quotaEntryForPiProvider(account.providerId);
+        return entry
+          ? [
+              {
+                accountId: account.id,
+                accountLabel: account.label,
+                quotaId: entry.quotaId,
+                providerLabel: entry.label,
+              },
+            ]
+          : [];
+      }),
+      (id) => pushed.windowsFor(id),
+      now(),
+    );
+    const ids = new Set(tokenRows.map((row) => row.accountId));
+    const at = now();
+    latest = {
+      generatedAt: new Date(at).toISOString(),
+      fetchedAt: at,
+      providers: [
+        ...(latest?.providers.filter((row) => !ids.has(row.accountId)) ?? []),
+        ...tokenRows,
+      ],
+    };
+    const view = stamped();
+    if (view) options.onAllowance(view);
+  };
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
+  void adoptTokenFiles();
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
@@ -397,6 +507,9 @@ export async function startComputerAccounts(
     providers,
     allowance: stamped,
     readAllowance: readAntigravity,
+    recordTokenReading,
+    tokenDir,
+    adoptTokens: () => adoptTokenFiles(),
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

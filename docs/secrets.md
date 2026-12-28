@@ -1376,7 +1376,10 @@ Without that capability, Settings offers a Secrets tab only where the first mate
 The window reads `inf:browser:sign-ins` for that only where `inf:secrets:shown` answers no protected storage.
 The window asks `inf:secrets:shown` at start, on reconnect, on each Secrets change and while a locked Linux start waits ("From a window on another computer").
 `shown` answers from the host seam without opening storage.
-Where Secrets is offered, `crewOff` opens it as Infinitary's start does, with no dialog (`SecretsSettings.windowStatus`), and its next read opens a store that read locked or unavailable again ("Native custody").
+Where Secrets is offered,
+`crewOff` opens it as Infinitary's start does,
+with no dialog (`SecretsSettings.windowStatus`),
+and its next read opens a store that read locked or unavailable again ("Native custody").
 Asked to show a page of Manage, the first mate's `secrets-page` offers a card whose Open Secrets opens Settings → Secrets on that page (`item` `decisions`, `phone`, `history` or `copy`); every act there stays the captain's, and no value reaches the first mate.
 Asked to read a saved value back, it names the secret instead: the card opens that secret's row (`item` `secret:` and its name or reference), where Copy value stays the captain's press.
 Copy value is the only way a value comes back out ("Copying a value"): there is no reveal or partial-value display, and an agent never draws a field for a secret: it asks, and Infinitary draws the field ("Asking to keep a secret").
@@ -1399,7 +1402,7 @@ Public certificates, host pins, fingerprints, token counts and non-secret metada
 | Usage, Copilot and models | `src/core/quota/{auth,fetchQuota,http}.ts`; `src/core/pi/copilotMeter.ts`; model/account readers | Use the same account adapter; remove direct-file routes without confusing unavailable with signed out or adding renewal. |
 | Custom APIs | `src/core/pi/{customApiAccounts,customApiTransport,customApiPi}.ts` | Keys and secret headers in custody; credential-free Pi configuration and existing destination policy; Settings-approved Custom connection shell token commands retain their renewal and output isolation, outside the protected-recipient boundary. |
 | Decision model keys (migrated) | `src/core/decisions/{decisionKeys,decisionModel}.ts`; `jev/jevKeyStore.ts` | Each native decision model's key is a hidden entry the saved `decision-keys` setting names by reference, sent with each decision through the `decision-models` broker ("App sign-ins"); a key an earlier version kept in its 0600 file moves once at launch and answers from that file until Secrets takes it, a replaced or removed key forgets its entry, and a computer without Secrets keeps the key in that file. A provider's decision model answers on the person's Pi account (`providerDecisionModel.ts`), which the Pi accounts row covers. |
-| Claude | `src/core/claude/{claudeAuth,claudeQuota,claudeStoreLease,session}.ts`; `src/main/host/{darwinKeychain,claudeKeychainTool}.ts` | Delegated vendor custody through one access adapter; installed client and renewal remain vendor-owned, with no copied permanent token store. |
+| Claude | `src/core/claude/{claudeAuth,claudeQuota,claudeStoreLease,session}.ts`; `src/main/host/{darwinKeychain,claudeKeychainTool}.ts` | Delegated vendor custody through one access adapter; installed client and renewal remain vendor-owned, with no copied permanent token store. A setup token a run's settings file names a program for is read from that program as each client starts, kept in memory for seconds and handed to that client's environment alone (`claudeSetupToken.ts`), never saved or logged. |
 | Forge and Git (migrated) | `src/core/forge/{signIns,signInStore,signInValues}.ts`; `providers/`; `src/core/workspace/forgeAuth.ts`; `src/core/forge/gitEndpoint/` | One per-host credential route for APIs, attachments and Git: git reaches a host only through the app's git endpoint, which adds the sign-in in the app's process, and a child holds only its own key (`docs/forge.md`, "Crew git through the app"). Each sign-in's lasting value - its refresh token, or its token where nothing renews it - is one hidden entry per sign-in, not per host, which the sign-in's file names by reference beside the sign-in's own id, used through the `forge-sign-in` broker ("App sign-ins"); the access token stays in memory, one renewer per host replaces the entry in place, sign-out forgets it, and an earlier version's file moves once at launch and loses its token fields (`docs/forge.md`, "Where a sign-in is kept"). A computer that runs work seals its own under a key in its native store's `forge-sign-ins` slot; a computer without a native store keeps the token in its file as before. GitHub CLI's way keeps no token. |
 | Remembered websites | `src/core/browser/{webSignIns,taskBrowsers,savedSignInGrants}.ts`; `src/core/placed/placedBrowsers.ts`; `src/main/host/taskBrowser.ts` | Each computer's kept browser profile, its explicit grants and per-site rules, with no sign-in copied to a file or between computers. |
 | Desktop identity | `src/core/devices/{identity,ownKey,joinedHome,dial,ssh}.ts` | System-only keys/signing/connection adapters, preserving bootstrap and pairing; no agent discovery. |
@@ -1422,14 +1425,21 @@ Its separate key has no reset, and possession of both files permits reading ever
 The owner seals this archive in `RecoverySealing` (`recoverySealing.ts`), for a backup and for a copy or a move below.
 `ProtectedSecrets.backupRecovery` obtains fresh local or signed confirmation before sealing and sends the pair only to the requesting program’s private writer.
 It refuses damaged or unreadable entries instead of silently making an incomplete backup, clears its buffers after the writer returns and reports a thrown write as unknown rather than retrying it.
-The private native writer in `src/main/host/secretRecoveryFiles.ts` creates the two chosen files exclusively with private permissions, syncs their contents, and never overwrites an existing archive or key.
+The private native writer in `src/main/host/secretRecoveryFiles.ts` creates the two chosen files exclusively with private permissions,
+syncs their contents,
+and never overwrites an existing archive or key.
 Recovery also syncs the directories on macOS and Linux and refuses a failed sync.
 On Windows `FlushFileBuffers` requires write access, so recovery flushes the writable files but not their read-only directory handles.
 A partial save leaves its newly created files in place and reports that the pair is incomplete; two destinations cannot commit atomically.
 Native file dialogs choose both destinations or source files without sending their paths or contents through renderer, task or general IPC channels.
 A controlling Mac or Windows PC with a current enrolled key chooses and saves both files itself (`PairedRecovery`).
 The foreground press arms one answer to `inf:devices:secret-recovery` over `inf:view:ask`, targeted to the authenticated caller; unsolicited asks cannot open a picker or raise a prompt.
-The protected owner checks a one-use signature over the home, operation, pairing, authority revision, challenge and expiry; Restore also binds both selected files by digest and checks the received pair before opening it.
+The protected owner checks a one-use signature over the home,
+operation,
+pairing,
+authority revision,
+challenge and expiry;
+Restore also binds both selected files by digest and checks the received pair before opening it.
 The archive travels in ordered 1 MiB pieces (`CARD_FILE_PIECE_BYTES`), the separate key with the last piece.
 Paths never travel between computers.
 The running owner must still hold verified authority, including for Start over after a lost root.
@@ -1456,7 +1466,11 @@ This boundary does not itself authorize restoring or delete previous history.
 Replacing a failed Linux seal requires local confirmation even if the running owner still knows an approving computer.
 The pause refuses an executing effect, drains unfinished preparation and confirmation, invalidates unused approvals and blocks new submissions until it is released.
 Undelivered broker results also refuse recovery; already delivered values and external effects cannot be recalled.
-`recoveryStage.ts` creates a fresh root and empty authority, re-seals the values, and verifies their reads before syncing the value directory, generation directory, recovered parent and base on macOS and Linux.
+`recoveryStage.ts` creates a fresh root and empty authority,
+re-seals the values,
+and verifies their reads before syncing the value directory,
+generation directory,
+recovered parent and base on macOS and Linux.
 Its authority starts empty for a restore and a copy's takeover; only a move's destination stages it with the approving devices the move carried, never with saved decisions ("Sealed for each computer that keeps a copy").
 Only then does it attempt native activation, once.
 A committed or unknown activation retires the old owner, clears its mutable derived keys and invalidates earlier Settings offers; reopening selects only the native-selected home.
@@ -1486,12 +1500,27 @@ The same archive also travels with the first mate's copy on another computer, bu
 A move's sealed file may also hold the approving devices, sealed apart from the archive under a key derived from its key and naming the move's lock (`carriedApprovers.ts`); `adoptStandby` stages the fresh generation with them only when the lock that opened the archive is that one, so a copy's takeover and a restore stay empty.
 Where Secrets on that computer hold no value of their own it asks no confirmation of its own, since that computer's lock already holds the captain's confirmation.
 The Settings controller replaces values a computer already keeps only when the captain chose the copy's on that computer's card, and then `adoptStandby` asks a fresh confirmation there first, as a restore does; a refusal keeps both sets as they are.
-A move seals the same archive to the computer it moves to (`docs/devices.md`, "Secrets in a move"): `ProtectedSecrets.confirmMove` requires fresh confirmation where Move now was pressed, naming the destination, and a yes keeps one pass in the owner's memory, bound to the move and that computer's lock; `sealForMove` spends it, only for its own move, and hands the lock to the callback with the archive and the devices that approve now, so no file or other caller can name a lock to seal to.
+A move seals the same archive to the computer it moves to (`docs/devices.md`,
+"Secrets in a move"):
+`ProtectedSecrets.confirmMove` requires fresh confirmation where Move now was pressed,
+naming the destination,
+and a yes keeps one pass in the owner's memory,
+bound to the move and that computer's lock;
+`sealForMove` spends it,
+only for its own move,
+and hands the lock to the callback with the archive and the devices that approve now,
+so no file or other caller can name a lock to seal to.
 
 For a move from a controlling window, only that enrolled approving Mac or Windows PC can sign (`move-from-a-view`).
 The first mate takes the requesting computer from the paired connection, checks that it still controls and approves, and sends a challenge to its window only, expiring with the window request.
 The window accepts a single challenge for the destination of its pending Move now, asks Touch ID or the Mac password or Windows Hello, and signs with its existing enrollment key.
-The decision names the home, device and generation, a move-specific request, a fresh nonce and expiry, and a digest binding the paired computer, destination id and name, the complete public lock and the authority revision (`moveApproval.ts`).
+The decision names the home,
+device and generation,
+a move-specific request,
+a fresh nonce and expiry,
+and a digest binding the paired computer,
+destination id and name,
+the complete public lock and the authority revision (`moveApproval.ts`).
 The owner checks the signature and continued enrollment before issuing the pass and refuses to spend it after the authority changes.
 A decline or missing signature leaves the first mate in place, without a prompt on the old home.
 A window that cannot approve sees before moving that the Secrets stay behind; an existing sealed copy at the destination still needs no move confirmation.
@@ -1502,9 +1531,22 @@ A data folder removed while its flavor's custody items remain opens as `tampered
 A root missing beside sealed records opens as `lost`, and a damaged rules record as `tampered`, with the same way out.
 `ProtectedSecrets.startOver` is that way out when no recovery backup exists: Settings → Secrets offers Start over where storage reads `lost` or `tampered`, or a failed Linux seal can be replaced.
 An available, uninitialized, locked or otherwise unavailable store is left as it is without asking anything.
-An owner that opened without its records keeps that opening's reading, so Start over opens the store again before asking, as every read does ("Native custody"): a data folder or root item that came back while the app ran is used, never replaced.
-Settings → Secrets reads again when its window comes back to the front while storage reads locked, lost or unavailable, so a store unlocked in another program, such as GNOME Keyring after an automatic login, shows its secrets without reopening the window.
-It asks for the same confirmation as restore with its own reason, then runs restore's path with no archive: the same pause of the request coordinator, a fresh root and empty authority in a new generation, the readable history re-keyed, and one native activation that replaces the leftover custody.
+An owner that opened without its records keeps that opening's reading,
+so Start over opens the store again before asking,
+as every read does ("Native custody"):
+a data folder or root item that came back while the app ran is used,
+never replaced.
+Settings → Secrets reads again when its window comes back to the front while storage reads locked,
+lost or unavailable,
+so a store unlocked in another program,
+such as GNOME Keyring after an automatic login,
+shows its secrets without reopening the window.
+It asks for the same confirmation as restore with its own reason,
+then runs restore's path with no archive:
+the same pause of the request coordinator,
+a fresh root and empty authority in a new generation,
+the readable history re-keyed,
+and one native activation that replaces the leftover custody.
 The values the old root sealed stay where they were, unreadable for good; nothing is imported and no history row is marked recovered.
 Refused confirmation, running uses or uncollected results change nothing, and a changed or unknown activation is never repeated.
 A started or unknown outcome retires the old owner and invalidates earlier Settings offers, exactly as a restore does.

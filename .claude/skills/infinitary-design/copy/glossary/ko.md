@@ -259,6 +259,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | session, transcript | (not used) | 대화 instead |
 | Set by your organization | 조직에서 설정함 | Settings → General's heading on a managed computer. |
 | Settings | 설정 | |
+| setup token (what `claude setup-token` makes) | 설정 토큰 | The long-lived token `claude setup-token` makes, named as that command names it. The one place a sign-in is called a token, since the person made it by that name. |
 | sign-in / sign in | 로그인 / 로그인하다 | Korean software uses 로그인 for both the noun and the verb |
 | squash (the host's merge method) | 스쿼시 | GitHub's Korean docs. |
 | standing reply (your words kept on a task, which pass its holds) | 유효한 답장 | |

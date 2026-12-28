@@ -1,6 +1,13 @@
 import { z } from "zod";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
+import {
+  claudeTokenChangedSchema,
+  claudeTokenChangeSchema,
+  claudeTokenFolderViewSchema,
+  claudeTokenMintAnswerSchema,
+  claudeTokenMintRequestSchema,
+} from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { dictationSettingsSchema } from "../dictation";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";

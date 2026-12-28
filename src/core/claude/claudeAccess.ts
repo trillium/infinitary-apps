@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ResolvedSettings, ResolveSettingsOptions } from "@anthropic-ai/claude-agent-sdk";
-import type { ClaudeAccessSource } from "@shared/claudeAccess";
+import type { ClaudeAccessSource, ClaudeGatewaySource } from "@shared/claudeAccess";
 import { loginPathCapture } from "../hostEnv";
 import { type ClaudeModePolicy, claudeModePolicy } from "./claudePermissionMode";
 
@@ -64,7 +64,7 @@ export type ClaudeAccessRead = {
    * Who set the address requests go to when no tier sets a token command:
    * the subscription sign-in still serves, through that address.
    */
-  gateway?: ClaudeAccessSource;
+  gateway?: ClaudeGatewaySource;
 };
 
 /** The settings reader's shape; production is the client library's own. */
@@ -125,7 +125,7 @@ const BEDROCK_ON = /^(?:1|true|yes|on)$/i;
  * values the Bedrock sign-in starts with, never a key.
  */
 export type BedrockClaudeSetup = {
-  source: ClaudeAccessSource;
+  source: ClaudeGatewaySource;
   address?: string;
   region?: string;
   profile?: string;
@@ -255,13 +255,13 @@ export async function readClaudeAccess(
     ...(Object.keys(env).length > 0 ? { env } : {}),
   };
   const command = organization.command ?? own.command;
-  const source: ClaudeAccessSource | undefined = organization.command
+  const source: ClaudeGatewaySource | undefined = organization.command
     ? "organization"
     : own.command
       ? "claude-settings"
       : undefined;
   const address = organization.address ?? own.address ?? "";
-  const gateway: ClaudeAccessSource | undefined = organization.address
+  const gateway: ClaudeGatewaySource | undefined = organization.address
     ? "organization"
     : own.address
       ? "claude-settings"
@@ -276,7 +276,7 @@ export async function readClaudeAccess(
   };
 }
 
-function accessDigest(source: ClaudeAccessSource, command: string, address: string): string {
+function accessDigest(source: ClaudeGatewaySource, command: string, address: string): string {
   return createHash("sha256")
     .update(`${source}\0${command}\0${address}`)
     .digest("hex")

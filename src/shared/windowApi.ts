@@ -56,6 +56,13 @@ import type {
   WindowState,
 } from "./channels/shell";
 import type { ClaudeCrewMode } from "./claudeCrewMode";
+import type {
+  ClaudeTokenChange,
+  ClaudeTokenChanged,
+  ClaudeTokenFolderView,
+  ClaudeTokenMintAnswer,
+  ClaudeTokenMintRequest,
+} from "./claudeTokenFolder";
 import type { SetupClient } from "./clientSetup";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";

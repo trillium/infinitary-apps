@@ -56,7 +56,7 @@ export type AccountStatus = {
   /** Where a Claude account's access comes from, when not a subscription (CredentialHealth). */
   access?: ClaudeAccessSource;
   /** Who set the address a Claude subscription's requests go to (CredentialHealth). */
-  gateway?: ClaudeAccessSource;
+  gateway?: ClaudeGatewaySource;
   /** The organization address's host a Bedrock account sends through (CredentialHealth). */
   sentThrough?: string;
   /** Which login a Claude subscription uses (CredentialHealth). */

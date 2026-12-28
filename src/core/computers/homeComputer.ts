@@ -184,7 +184,9 @@ function nowHere(options: HomeComputerOptions): SignInsNow {
               vault.binding(account.id).via === "antigravity-login");
           return onTerminalLogin;
         },
-        onAccess: claude && vault.accessSync(account.id) !== undefined,
+        onAccess:
+          claude &&
+          (vault.accessSync(account.id) !== undefined || vault.setupTokens.has(account.id)),
         spent: vault.heldSpent(account.id),
         ...(organization ? { organization } : {}),
       };

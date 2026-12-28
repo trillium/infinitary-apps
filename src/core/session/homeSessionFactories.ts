@@ -8,7 +8,9 @@ import {
 } from "../claude/claudeAccess";
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
+import { readSetupToken, setupTokenRoute } from "../claude/claudeSetupToken";
 import { createClaudeSessionFactory } from "../claude/session";
+import { accountSessionToken } from "../claude/setupTokens";
 import type { JobManager } from "../jobs/jobManager";
 import type { AccountStore } from "../models/accountStore";
 import type { AppPaths } from "../paths";
@@ -94,6 +96,17 @@ export function startHomeSessionFactories({
         log: (line) => console.warn(`[claude-session] ${line}`),
         accessSettings: async () => accessFlagSettings(await readClaudeAccess()),
         ...(resolveWorkSettings ? { resolveWorkSettings } : {}),
+        setupToken: (accountId) =>
+          accountSessionToken({
+            accountId,
+            route: setupTokenRoute(),
+            readRunToken: () => readSetupToken(),
+            commandSet: async () => {
+              const access = (await readClaudeAccess()).access;
+              return access?.source === "organization" || access?.source === "claude-settings";
+            },
+            fileToken: (id) => Promise.resolve(vault.setupTokens.token(id)),
+          }),
         ...claudeReportingDeps(),
       }),
     ),

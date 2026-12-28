@@ -13,6 +13,10 @@ describe("asksOwnFolderSignIn", () => {
     expect(
       asksOwnFolderSignIn({ enabled: true, claudeLogin: "terminal", access: "organization" }),
     ).toBe(false);
+    // A setup-token file is the credential. The row does not ask for a browser sign-in.
+    expect(asksOwnFolderSignIn({ enabled: true, claudeLogin: "terminal", setupToken: true })).toBe(
+      false,
+    );
     expect(asksOwnFolderSignIn({ enabled: true, antigravityLogin: "terminal" })).toBe(true);
     expect(asksOwnFolderSignIn({ enabled: false, antigravityLogin: "terminal" })).toBe(false);
     expect(asksOwnFolderSignIn({ enabled: true, antigravityLogin: "own-folder" })).toBe(false);

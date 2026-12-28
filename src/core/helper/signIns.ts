@@ -92,6 +92,7 @@ export function rowsForHome(
       ...(login && claudeLogin ? { claudeLogin } : {}),
       ...(useOnRows && useOn ? { useOn } : {}),
       ...(holds && modelHolds ? { modelHolds } : {}),
+      ...(setupTokens && setupToken ? { setupToken: true as const } : {}),
     }));
 }
 

@@ -15,7 +15,7 @@ import { SettingError } from "./settingRows";
 
 /**
  * The allowance reader sheet (docs/quota.md, "An allowance reader"): under
- * a Claude Code access row, the command that asks the person's hub how much
+ * a Claude Code access or setup-token row, the command that asks the person's hub how much
  * allowance is left. Check now runs it once; Save shows the whole command
  * and only the person's press on Run it and save sets it.
  *
@@ -65,9 +65,12 @@ export function readerItem(accountId: string, off?: string): RowMenuItem {
   };
 }
 
-/** Whether a row offers a reader: Claude Code access, the allowance Infinitary cannot read itself. */
-export function offersReader(account: Pick<AccountView, "access">): boolean {
-  return account.access !== undefined;
+/**
+ * Whether a row offers a reader: Claude Code access or a setup-token file,
+ * the allowances Infinitary cannot read itself.
+ */
+export function offersReader(account: Pick<AccountView, "access" | "setupToken">): boolean {
+  return account.access !== undefined || account.setupToken === true;
 }
 
 const FAILURE_WORDS: Record<AllowanceReaderFailure, () => string> = {

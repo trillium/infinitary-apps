@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "setup-token-rows-show-their-login",
+      "kind": "improvement",
+      "title": "Setup-token accounts keep their name and show their login",
+      "body": "A Claude account made from a setup-token file now starts with the file's name and keeps any name you give it. The row and the Claude setup tokens list in Settings also say which Claude login the token really signs in as, by email when this Mac knows it. A file joins a signed-in account only when its login is that account's. A second file for a login already in use stays unused and is named. A name that holds a different email gets a warning. A new file's account waits paused until you resume it.",
+      "area": "subscriptions",
+      "noPicture": "The change is a few lines of words on the Claude account rows and the token list in Settings, which a picture would show no better than the text.",
+      "noDocsSite": "The public docs site does not cover setup-token files. The app's own page docs/claude-client.md does.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

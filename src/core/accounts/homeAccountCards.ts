@@ -32,21 +32,25 @@ export function startHomeAccountCards({
   router,
   broadcastEvent,
   offerAnswers,
+  adoptsSetupTokens,
+  homeWho,
   vault,
   homeQuota,
   firstmate,
   scheduleWorkPresentation,
 }: {
-  deviceSignIns: Pick<HomeDevices["signIns"], "view" | "deviceIds">;
+  deviceSignIns: Pick<HomeDevices["signIns"], "view" | "canMintToken" | "deviceIds">;
   computerPort: ReturnType<typeof computerPortOf>;
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
   placed: Pick<PlacedSessions, "accountOf">;
-  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs">;
+  supervisor: Pick<CrewSupervisor, "moves" | "cards" | "facts" | "reconcileCutOffs" | "hostOps">;
   ticker: Ticker;
   router: HomeRouting["router"];
   broadcastEvent: (event: FmEvent) => void;
   offerAnswers: OfferAnswers;
+  adoptsSetupTokens?: (computer: string | null) => boolean;
+  homeWho?: () => string | undefined;
   vault: Pick<
     AccountVault,
     | "onCutOffChange"

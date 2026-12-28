@@ -265,6 +265,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | session, transcript (never said) | 對話 | Never 工作階段 or 逐字稿. |
 | Set by your organization (Settings → General) | 由你的組織設定 | The section a managed computer shows. |
 | Settings | 設定 | Taiwan's word; 設置 is mainland. |
+| setup token (what `claude setup-token` makes) | 設定權杖 | The long-lived token `claude setup-token` makes, named as that command names it; 權杖 as for a token command. The one place a sign-in is called a token. |
 | SHA, hash (never said) | 版本 | Never 雜湊. |
 | shortcut | 快速鍵 | Taiwan's word; 快捷鍵 is mainland. |
 | sign in again | 重新登入 | Standard. |

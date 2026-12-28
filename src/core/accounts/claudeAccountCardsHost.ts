@@ -139,7 +139,7 @@ export function startClaudeAccountCards(deps: {
   couldNotMove: (taskId: string, fromLabel: string, error: unknown) => void;
   cards: ClaudeAccountCardsOptions["cards"];
   offerAnswers?: ClaudeAccountCardsOptions["offerAnswers"];
-  ticker: Pick<Ticker, "register">;
+  ticker: Pick<Ticker, "register" | "now">;
   /**
    * Runs one sync inside one read projection of the task record and the
    * facts it composes, the computers' sign-ins among them
@@ -205,6 +205,9 @@ export function startClaudeAccountCards(deps: {
       organization: (key) => account(key)?.organization,
       onTerminalLogin: (key) => account(key)?.onTerminalLogin === true,
       onAccess: (key) => account(key)?.onAccess === true,
+      adoptsSetupTokens: () => deps.adoptsSetupTokens?.(computer) === true,
+      mintsSetupTokens: () => deps.mintsSetupTokens?.(computer) === true,
+      now: () => deps.ticker.now(),
       spent: (key) => account(key)?.spent === true,
       waitingOn: (key) =>
         startedOn(key)
@@ -368,6 +371,14 @@ export function startClaudeAccountCards(deps: {
       });
     });
   };
+  const ended = (key: string, ask: (cards: ClaudeAccountCards) => void) =>
+    guarded(() => {
+      const computer = accountOnKey(key).deviceId;
+      if (!listed().includes(computer)) return;
+      // A computer that has said nothing keeps what it had, as on the tick.
+      if (computers().at(computer).signIns.now() === null) return;
+      ask(at(computer).cards);
+    });
   return {
     sync,
     disconnect: (key, noteDisconnect) =>

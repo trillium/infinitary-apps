@@ -1,0 +1,9 @@
+// The alpha variant as an unsigned simulator build, for the phone checks (docs/ios.md, "The fork's alpha variant"):
+// the simulator's embedded entitlements name the alpha's own team and ids, so the alpha's Keychain stays apart from
+// an upstream build in the same simulator.
+#include "SimulatorTests.xcconfig"
+#include "Alpha.xcconfig"
+INF_KEYCHAIN_PREFIX = 85PWBA3B59.
+PHONE_TEST_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorAlpha.entitlements"
+PHONE_TEST_NOTIFICATIONS_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorAlphaNotifications.entitlements"
+PHONE_TEST_WIDGET_ENTITLEMENTS = -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$(SRCROOT)/SimulatorAlphaWidget.entitlements"

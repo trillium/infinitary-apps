@@ -25,6 +25,17 @@ struct PhoneKeptMacsTests {
         #expect(kept.shown == renamed && kept.others == [studio, lab])
     }
 
+    /// Every Live open sends the welcome's details and a build that holds the shared record refuses every save, so a
+    /// welcome that changes nothing writes nothing.
+    @Test func aWelcomeThatChangesNothingIsNotSaved() {
+        let kept = PhoneKeptMacs(shown: studio, others: [office])
+        #expect(kept.updated(with: studio) == nil)
+        #expect(kept.updated(with: lab) == nil)
+        var moved = studio; moved.addresses = ["100.82.4.99:47120"]
+        let next = kept.updated(with: moved)
+        #expect(next?.shown == moved && next?.others == [office])
+    }
+
     @Test func forgettingTheShownShowsTheOneShownMostRecently() {
         var kept = PhoneKeptMacs(shown: lab, others: [office, studio])
         kept.forgetShown()

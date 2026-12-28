@@ -85,6 +85,8 @@ extension PhonePushes {
     /// The real effects, or nil in an isolated phone check that did not ask for pushes, so no system question
     /// covers its journeys and no check reaches the relay.
     static func live() -> PhonePushes? {
+        // A variant that sends no pushes never asks iOS, never registers and never calls the relay (docs/ios.md, "The fork's alpha variant").
+        guard PhoneVariant.current.pushes else { return nil }
         let environment = ProcessInfo.processInfo.environment
         let isolated = environment["INFINITARY_ISOLATED_PHONE_TEST"] == "1"
         if isolated, environment["INFINITARY_TEST_PUSH"] != "1" { return nil }

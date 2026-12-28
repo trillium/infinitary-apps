@@ -77,7 +77,10 @@ public enum PhoneTailscaleStore {
     }
 
     /// Names the phone's Tailscale device `infinitary-` plus a sanitized DNS label derived from the device's name.
-    public static func deviceHostname(from deviceName: String) -> String {
+    ///
+    /// `suffix` ends the name, such as `-stable`, so the stable and the alpha on one phone sign in as two devices; the whole
+    /// name still fits one DNS label of 63 characters, the name's own part giving way.
+    public static func deviceHostname(from deviceName: String, suffix: String? = nil) -> String {
         let lowered = deviceName.lowercased()
         var slug = ""
         var lastDash = false
@@ -91,12 +94,13 @@ public enum PhoneTailscaleStore {
             }
         }
         while slug.hasSuffix("-") { slug.removeLast() }
-        let maxSuffix = 63 - "infinitary-".count
+        let ending = suffix.map { "-" + $0 } ?? ""
+        let maxSuffix = 63 - "infinitary-".count - ending.count
         if slug.count > maxSuffix {
             slug = String(slug.prefix(maxSuffix))
             while slug.hasSuffix("-") { slug.removeLast() }
         }
-        return slug.isEmpty ? "infinitary-iphone" : "infinitary-\(slug)"
+        return (slug.isEmpty ? "infinitary-iphone" : "infinitary-\(slug)") + ending
     }
 }
 

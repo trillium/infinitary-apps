@@ -14,4 +14,9 @@
 <key>NSExtensionPointIdentifier</key><string>com.apple.usernotifications.service</string>
 <key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).NotificationService</string>
 </dict>
+<!-- Fork variants: what the code reads at run time, set by the build (docs/ios.md, "The fork's alpha variant"). The prefix is the signed app's own team prefix, so a keychain group never names another team. -->
+<key>InfinitaryKeychainPrefix</key><string>$(INF_KEYCHAIN_PREFIX)</string>
+<key>InfinitaryBaseID</key><string>$(INF_BASE_ID)</string>
+<key>InfinitaryLinkScheme</key><string>$(INF_LINK_SCHEME)</string>
+<key>InfinitaryPushes</key><string>$(INF_PUSHES)</string>
 </dict></plist>

@@ -54,6 +54,15 @@ final class PhoneTailscaleTests: XCTestCase {
         XCTAssertTrue(host.hasPrefix("infinitary-"))
     }
 
+    /// FORK-479: the stable and the alpha on one phone each sign in to Tailscale as their own device.
+    func testDeviceHostnameEndsWithTheBuildsSuffix() {
+        XCTAssertEqual(PhoneTailscaleStore.deviceHostname(from: "Kun's iPhone", suffix: "stable"), "infinitary-kun-s-iphone-stable")
+        XCTAssertEqual(PhoneTailscaleStore.deviceHostname(from: "   !!!  ", suffix: "alpha"), "infinitary-iphone-alpha")
+        let host = PhoneTailscaleStore.deviceHostname(from: String(repeating: "a", count: 80), suffix: "stable")
+        XCTAssertEqual(host.count, 63)
+        XCTAssertTrue(host.hasSuffix("-stable"))
+    }
+
     /// Formal verification (bounded check, Rule 1 — short-lead race):
     /// Direct attempts start at once (at least one at 0 s; non-private direct after `privateLead`), Tailscale
     /// attempts start 1.5 s later in the same round, and `attemptSchedule` is stateless (reads no record of the

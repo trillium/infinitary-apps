@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-builds-named-by-release",
+      "reason": "Fork-only build overlays name the personal alpha and stable phone builds after the upstream release they carry; the App Store app keeps its name, version and behavior."
+    }
+  ]
+}

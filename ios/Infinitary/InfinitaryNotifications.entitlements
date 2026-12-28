@@ -3,5 +3,5 @@
 <plist version="1.0"><dict>
 <!-- INF-4794: the notification part reads the app's push key from the push group, never the app's own keychain group. -->
 <!-- INF-7419: the glance group second is where it writes the widget's push slot from each push (docs/ios.md, "The Home Screen widget"). -->
-<key>keychain-access-groups</key><array><string>$(AppIdentifierPrefix)com.getinfinitary.app.push</string><string>$(AppIdentifierPrefix)com.getinfinitary.app.glance</string></array>
+<key>keychain-access-groups</key><array><string>$(AppIdentifierPrefix)$(INF_BASE_ID).push</string><string>$(AppIdentifierPrefix)$(INF_BASE_ID).glance</string></array>
 </dict></plist>

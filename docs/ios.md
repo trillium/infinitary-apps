@@ -66,7 +66,7 @@ A phone that saved one computer before has only `JoinedMac.json`, which is read 
 The Keychain identity survives relaunch, Leave and local Forget; it is never replaced because the network is unavailable.
 Protected identity and saved-Mac reads start on activation, not prewarm, and a failed read is retried on activation or joining with a visible explanation if it still fails.
 A saved-Mac read suggests unlocking only for `CocoaError(.fileReadNoPermission)` or unavailable protected data; other temporary read failures retain the record and offer another attempt.
-An invalid pin or invalid address discards only that computer and keeps the others; an undecodable record discards the kept computers; either way the phone retains its identity, explains the local reset and allows a fresh confirmed link.
+An invalid pin or invalid address discards only that computer and keeps the others; in a build that shares nothing, an undecodable record discards the kept computers (a sharing build leaves it as it is, "One shared place for the stable and the alpha"); either way the phone retains its identity, explains the local reset and allows a fresh confirmed link.
 
 ### The sample
 
@@ -103,7 +103,11 @@ A test cannot change the simulator's own network, so with `INFINITARY_TEST_NETWO
 ### Joining by its address
 
 **Join by its address** opens one field for the account and the computer, such as `you@desktop`, and an optional port, 22 when empty (INF-1183).
-Under them the sheet lists the computers on this network that accept SSH sign-ins (INF-1312): `NearbyComputers` browses `_ssh._tcp` while the sheet is typing and the app is in front, as the Mac's own By its address list does (`src/shared/nearbyMacs.ts`), and stops when the sheet closes, a join starts or the app leaves the front.
+Under them the sheet lists the computers on this network that accept SSH sign-ins (INF-1312):
+`NearbyComputers` browses `_ssh._tcp` while the sheet is typing and the app is in front,
+as the Mac's own By its address list does (`src/shared/nearbyMacs.ts`),
+and stops when the sheet closes,
+a join starts or the app leaves the front.
 A row names the computer and the host it resolved to; with a Your account field filled above the list, a tap fills the whole address and the port, and Continue signs in as a typed address does.
 An announcement says where to try, never who to trust: the first sign-in still asks for the fingerprint.
 When iOS has not let the app use the local network the list says to allow Local Network in Settings, and when it cannot look it says an address can still be typed.
@@ -1410,6 +1414,143 @@ TestFlight installation, camera scanning and the real Local Network prompt are t
 Someone working on the phone app can still run it on their own iPhone or iPad from `ios/Infinitary/Infinitary.xcodeproj` with the Infinitary scheme and their own development sign-in.
 Release signing runs only in the separately dispatched TestFlight workflow below.
 
+## The fork's alpha variant
+
+The fork `trillium/infinitary-apps` builds the phone app a second way, as an alpha that installs beside the App Store app on one phone.
+It is a build-time overlay: nothing here goes upstream, and a build without the overlay is the App Store app exactly as before.
+
+`Alpha.xcconfig` is the overlay, passed as `-xcconfig ios/Infinitary/Alpha.xcconfig`.
+Each setting replaces a default the project file sets at its top level for the App Store app:
+
+| Setting | App Store app | Alpha |
+| --- | --- | --- |
+| `INF_BASE_ID` (the app, `.notifications`, `.widget`, `.tests` and `.uitests` ids derive from it) | `com.getinfinitary.app` | `com.trillium.infinitary` |
+| `INF_TEAM` | `Y44V95NP6K` | `85PWBA3B59` |
+| `INF_DISPLAY_NAME` (the Home Screen name) | Infinitary | α and the upstream release the fork carries, such as α 0.8.20 |
+| `MARKETING_VERSION` (the version Settings, About and the computer's Devices list show) | the phone release's own, such as 0.32.0 (`scripts/release-phone.sh`) | that upstream release, such as 0.8.20 |
+| `INF_ICON` | `AppIcon` | `AppIcon-Alpha`, the design skill's app icon with an alpha mark |
+| `INF_LINK_SCHEME` (widget and notification links) | `infinitary` | `infinitary-alpha` |
+| `INF_PUSHES` | `YES` | `NO` |
+| `INF_KEYCHAIN_PREFIX` | `$(AppIdentifierPrefix)` | the same |
+
+The build writes four of those into each part's Info.plist (`InfinitaryKeychainPrefix`, `InfinitaryBaseID`, `InfinitaryLinkScheme`, `InfinitaryPushes`), and `PhoneVariant.current` (`InfinitaryGlance`) reads them.
+`PhoneGlanceStore.group`, `PhonePushStore.group` and `PhoneGlanceLink`'s scheme come from it, so the app, the widget part and the notification part agree on one prefix, the signed app's own, and the team id appears in the code only as `PhoneVariant.upstream`'s fallback.
+Where a part's Info.plist has no value, such as the package's tests on a Mac, or an unsigned simulator build whose `$(AppIdentifierPrefix)` is empty, `PhoneVariant.upstream` stands in; the simulator's embedded entitlements name the same team.
+The entitlements files build their groups from `$(AppIdentifierPrefix)$(INF_BASE_ID)`.
+
+The alpha's two schemes never meet: `infinitary-alpha://open/...` opens the alpha and `infinitary://open/...` stays with the App Store app, which registers it.
+Scan and Paste in the alpha still read `infinitary://join` codes, since `JoinLink` parses the text, not the system's URL routing.
+
+The relay can push only to `com.getinfinitary.app`, so with `INF_PUSHES = NO` `PhonePushes.live()` returns nothing: the alpha never asks iOS for notifications, never registers and never calls the relay.
+Its Devices page shows Notifications with a line saying they come through the App Store app.
+
+`AlphaSimulator.xcconfig` is the same overlay as an unsigned simulator build: it includes `SimulatorTests.xcconfig` and `Alpha.xcconfig`, and embeds the `SimulatorAlpha*.entitlements`, which name team `85PWBA3B59` and the alpha's ids, so the alpha's Keychain stays apart from an upstream build in the same simulator.
+The phone checks keep using `SimulatorTests.xcconfig` and the upstream ids.
+
+The alpha shares none of the App Store app's connection details: its phone key, kept computers and secrets are locked to the other team's Keychain, so it joins a computer with its own scan.
+It shares them with the fork's stable variant instead ("One shared place for the stable and the alpha").
+`INFINITARY_ICON_VARIANT=alpha` makes `scripts/render-phone-icon.mjs` write the alpha icon the way "Generated and bundled assets" describes.
+
+## The alpha rebuilds itself after a merge
+
+`scripts/phone-alpha.ts` keeps the alpha on one iPhone level with the fork's main, with no click.
+It runs as a background job in the login session of a Mac the iPhone is paired with, because signing needs that session's keychain; GitHub never starts it and holds none of its signing material.
+Every five minutes the job brings its own checkout to main, which also updates the script it runs, and decides:
+
+| What it finds | What it does |
+| --- | --- |
+| No merge since the last build changes `ios/Infinitary` (tests aside), `scripts/build-phone-tailscale.sh`, `scripts/phone-bundle-loads.ts` or the job's own script | Nothing |
+| The last build started less than an hour ago | Waits for the hour to end; every merge until then shares the next build |
+| The newest such merge is under 10 minutes old | Waits for merges to settle, at most 30 minutes from the first one |
+| Otherwise | Builds main's newest commit once, signed with the Mac's Apple development identity, and installs it over the alpha |
+| Another run holds the job's folder | Ends at once, so one build runs at a time |
+| A desktop build is signing on this Mac | Builds nothing and looks again in five minutes, counting neither a try nor an hour |
+| The phone cannot be read, or refuses while it is locked | Keeps the build, logs `devicectl`'s reason and tries again every five minutes, with no new build |
+| The build fails | Tries the same code again hourly, three times in all, then waits for the next merge that changes one of those |
+
+A build counts as installed only when the phone's own list of apps shows its build number, which is the local date and time the build started (`20261222.1920`).
+The name under its icon is that date and time without the year (`12/22 19:20`), so the Home Screen says when the build on the phone was made.
+It takes the place of the name `Alpha.xcconfig` gives ("The release a fork phone build names") everywhere iOS names the app, the App Shortcuts' phrases for Siri included, and changes only with an install; the app's version stays the upstream release.
+An install closes the alpha if it is open.
+After each install, a kept build put back included, the job writes `.switch/phone-install.json` in the Mac's Infinitary app folder: the alpha's `version` (`0.8.20+20261222.1920`), the `commit` it was built from and the day it was installed (`installedAt`).
+The record is meant to be quoted in public release notes, so it holds no time of day beyond the build number's; a Mac with no Infinitary app folder gets no record.
+The job builds the alpha without the place it shares with the stable build ("One shared place for the stable and the alpha"): that needs an App Group in the provisioning profile, which takes an Apple account signed in to Xcode or an App Store Connect key, and that Mac has neither, so this alpha keeps a key and computers of its own.
+The signing certificate and the profile each last a year; once either ends, builds fail until one of those two renews them.
+Xcode picks the certificate itself from the team's in the Mac's keychains, and refuses one named for it while it manages the profiles.
+The desktop's signing keychain holds one these profiles do not name, and that keychain is on the keychain search list while a desktop build signs (`docs/local-code-signing.md`), so the job never builds then; it takes that keychain off the list when a killed desktop build left it there.
+A desktop build that starts signing in the seconds before Xcode picks its certificate still fails that build, which is tried again an hour later.
+The job runs outside the computer's line for heavy runs, which takes only a crewmate's own runs; it asks Xcode for at most four jobs, and launchd runs it below the Mac's other work.
+
+Everything the job keeps is in `~/Library/Application Support/infinitary-phone-alpha`: the phone's id (`config.json`, never in the repository), what it built and installed (`state.json`), its checkout, the newest three builds (`builds/`), Xcode's last output (`build.log`) and one line per look (`log.txt`).
+
+| To | Run |
+| --- | --- |
+| Start the job, or start it again after moving the phone or the Mac | `node scripts/phone-alpha.ts install-agent --device <id from xcrun devicectl list devices>` |
+| Build main now, whatever changed | `node scripts/phone-alpha.ts tick --now` |
+| Put a kept build back | `node scripts/phone-alpha.ts install <build>`; the next phone app merge replaces it |
+| Stop the job | `node scripts/phone-alpha.ts remove-agent`; the app and the builds stay |
+
+A run ends with a failure while main's phone app does not build, so `--wrap "<command>"` on `install-agent` can hand the job to a health check that reports its exit.
+A version of the script that cannot start cannot fetch its own fix: once the fix is on main, run `install-agent` again from a current checkout.
+
+## The fork's stable variant
+
+`Stable.xcconfig` builds a second personal build, named S and the upstream release such as "S 0.8.20", beside the alpha: `INF_BASE_ID` `com.trillium.infinitary.stable`, team `85PWBA3B59`, icon `AppIcon-Stable` (the design skill's app icon with an S mark), link scheme `infinitary-stable` and `INF_PUSHES = NO`.
+`StableSimulator.xcconfig` is its unsigned simulator build, embedding `SimulatorStable*.entitlements`.
+Neither build is the App Store app, which another team signs; iOS opens a Keychain group or an app group only to apps of one team, so the App Store app stays a separate phone with its own key and the only app that gets card notifications.
+
+## The release a fork phone build names
+
+Both overlays include `UpstreamRelease.xcconfig`, whose `INF_UPSTREAM_RELEASE` is the newest stable release tag of upstream's that the upstream commit the fork carries holds (`.capabilities/upstream-sync.md`), such as `v0.8.20`.
+Each overlay takes it as `MARKETING_VERSION` and ends `INF_DISPLAY_NAME` with it, so every build of the alpha or the stable build names the release it carries with no hand edit, and its build number stays the time stamp its build job passes.
+The alpha that `scripts/phone-alpha.ts` builds has the release as its version only: its name is the build's date and time ("The alpha rebuilds itself after a merge").
+The name leaves out "Infinitary": a Home Screen label as long as "Infinitary α 0.8.20" is cut short, and the icon already says which app it is.
+Upstream's alpha tags and the fork's own release tags, which carry `-alpha.N` or a `+` build stamp, never name a phone build.
+
+`node scripts/refresh-upstream-release.ts [<upstream commit>]` rewrites the file from that commit's tags (`scripts/upstream-release.ts`); it refuses a commit that holds no stable release tag, or one older than the file records, since either means the clone lacks upstream's tags.
+The merge helper runs it with the merge's upstream side and stages the file (`.capabilities/merge/README.md`, step 3), and `tests/upstream-release.test.ts` fails until the file names the same upstream commit as `.capabilities/upstream-sync.md`.
+So a fork build carrying a newer upstream release takes it from the merge that brings it in, and the phone builds that follow a merge pick it up.
+No setting in the app can change the name, since iOS reads it from the installed app.
+
+## One shared place for the stable and the alpha
+
+Both overlays set `INF_SHARED_GROUP = com.trillium.infinitary.shared` and `INF_ENTITLEMENTS = InfinitaryShared.entitlements`, which adds the Keychain group `$(AppIdentifierPrefix)com.trillium.infinitary.shared` after the build's own groups and the app group `group.com.trillium.infinitary.shared`.
+The build writes the group into Info.plist (`InfinitarySharedGroup`), and `PhoneVariant.sharedGroup` reads it; a build with no value, such as the App Store app, shares nothing and behaves as before.
+
+| What | Where it lives when shared |
+| --- | --- |
+| The phone key (`PhoneIdentity`), the key for joining by address (`PhoneSSHKey`) and the Secrets approval key (`ApprovalKey`) | The shared Keychain group |
+| `KeptMacs.json`, `KeptMacsStaging` and `TrustedHomes.json` | The shared app group's folder |
+| The Home Screen widget, the glance group and the Tailscale sign-in | Each build's own |
+
+Cards, tasks and Activity are never kept on the phone: each build reads them live from the home, which knows the phone by its key and keeps a connection per app version, so the stable and the alpha are one entry on its Devices list.
+One scan in either build joins both.
+
+**First open.**
+`PhoneSharedPlaces.copyOwnIntoEmptyPlaces` and `SharedPasswordKeychain` run when a build that shares opens.
+Where a shared place is empty and the build has its own key or computers, they are copied there and the build's own copy stays; where the shared place is filled, it is used as it is and never merged.
+A copy never replaces a record the other build wrote first (`save(onlyIfAbsent:)`, a Keychain add that fails on a duplicate).
+A build whose own key was made before the group existed keeps its pairing only if it opens first after its update: it copies its key and computers into the empty shared places.
+The other build opens second and uses them.
+A build with no key of its own that opens first makes a fresh key in the empty shared group, which the alpha's home does not know, so the alpha's computers refuse it and are forgotten from the shared list.
+So after updating, open the build that already joined before the other.
+
+**The format number.**
+The shared `KeptMacs.json` carries `format`, 1 now and absent in a record written before it.
+A build never discards, empties or rewrites a shared record it cannot decode or one of a newer format: it connects to what it can read, and refuses to join, forget or switch computers with a line to update this build (`phoneModelSharedListHeld`, in every catalog language), leaving the file.
+A new field in the record raises the number, because an older build's rewrite drops fields it does not know.
+A build that shares nothing still treats a record it cannot decode as damaged, as before.
+
+**Each return to the front.**
+The model re-reads the shared record when the app becomes active (`rereadSharedList`), and every change starts from a fresh read of it (`editable`), so a computer joined, forgotten or switched in the other build shows here.
+
+**Tailscale.**
+The phone's Tailscale device is each build's own, named `infinitary-<phone name>` ending `-alpha` or `-stable` (`INF_DEVICE_SUFFIX`, `PhoneVariant.deviceSuffix`), so the two builds are two devices on one phone; each signs in once.
+
+Deleting one build leaves the shared items to the other.
+A development signature lasts a year; after that a build stops opening until it is rebuilt, and its data stays.
+`PhoneSharedPlacesTests` and `PhoneTailscaleTests` check the format, the copy rules and the device names.
+
 ## Libraries the bundle carries
 
 Built for iOS 18, the app and its extensions can require a Swift library that only newer iOS versions hold, such as `libswiftCompatibilitySpan.dylib`, which the Span types in swift-nio and swift-collections link and which iOS keeps in `/usr/lib/swift` only from iOS 26.
@@ -1423,9 +1564,16 @@ Every phone check's build (`scripts/phone-build.ts`, `scripts/test-phone.ts`) an
 A phone or iPad gives the app's main thread 1,008 KB of stack, and a simulator gives it 8 MB, so a view that needs more than a phone has closes the app on every device and passes on every simulator.
 SwiftUI writes a view's whole content into its type, `some View` properties included, and Swift builds that type by recursion on the main thread as the view first draws.
 0.33.0 closed at launch this way: the card pane's face, back and foot had folded into one type about 50 levels deep, and drawing Home's first card took 1,088 KB (INF-17193).
-So each section of the pane is a view with a name of its own (`PhoneCardSections.swift`), which ends the recursion at that name; a new section of a large view gets a named `View` struct too, never one more `some View` property or a generic wrapper around it.
-`SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`), so a view that outgrows it ends the app in the first journey that draws it, with Swift's type decoding at the top of the crash log and the view's own name under it.
-The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run, so they reach the limit first; `PhoneMainStackTests` holds the app under test to a phone's size.
+So each section of the pane is a view with a name of its own (`PhoneCardSections.swift`),
+which ends the recursion at that name;
+a new section of a large view gets a named `View` struct too,
+never one more `some View` property or a generic wrapper around it.
+`SimulatorTests.xcconfig` links the app every phone journey tests with a phone's stack (`PHONE_TEST_STACK`),
+so a view that outgrows it ends the app in the first journey that draws it,
+with Swift's type decoding at the top of the crash log and the view's own name under it.
+The journeys' Debug build needs about 80 KB more for Home's first card than the Release build people run,
+so they reach the limit first;
+`PhoneMainStackTests` holds the app under test to a phone's size.
 
 ## TestFlight releases
 

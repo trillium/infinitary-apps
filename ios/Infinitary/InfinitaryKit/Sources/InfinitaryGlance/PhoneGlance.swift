@@ -147,7 +147,8 @@ public enum PhoneGlanceLink: Equatable, Sendable {
     case home
 
     // i18n-exempt: the link's scheme, host and paths, never shown
-    static let scheme = "infinitary", host = "open"
+    static var scheme: String { PhoneVariant.current.linkScheme }
+    static let host = "open"
 
     public var url: URL {
         var parts = URLComponents()
@@ -198,7 +199,7 @@ public enum PhoneGlanceLink: Equatable, Sendable {
 public enum PhoneGlanceStore {
     static let service = "com.getinfinitary.infinitary.phone-glance"
     /// The team-prefixed glance group the app's, the widget part's and the notification part's entitlements list.
-    public static let group = "Y44V95NP6K.com.getinfinitary.app.glance"
+    public static var group: String { PhoneVariant.current.group("glance") }
 
     static func query(_ slot: PhoneGlance.Slot) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,

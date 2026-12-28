@@ -35374,6 +35374,21 @@
                               }
                             }
                           },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -67466,6 +67481,21 @@
                 }
               }
             },
+            "loginIds": {
+              "type": "object",
+              "properties": {
+                "account": {
+                  "type": "string"
+                },
+                "organization": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "account",
+                "organization"
+              ]
+            },
             "gateway": {
               "type": "string",
               "enum": [
@@ -67894,6 +67924,21 @@
                   }
                 }
               },
+              "loginIds": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "organization"
+                ]
+              },
               "gateway": {
                 "type": "string",
                 "enum": [
@@ -68313,6 +68358,21 @@
                     "type": "boolean"
                   }
                 }
+              },
+              "loginIds": {
+                "type": "object",
+                "properties": {
+                  "account": {
+                    "type": "string"
+                  },
+                  "organization": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "account",
+                  "organization"
+                ]
               },
               "gateway": {
                 "type": "string",
@@ -170783,6 +170843,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:early-reset:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:early-reset:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:settings:words-act:get": {
       "effect": "read",
       "reach": "views",
@@ -187415,6 +187505,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -188148,6 +188239,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -189098,6 +189190,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -211744,6 +211837,21 @@
                         }
                       }
                     },
+                    "loginIds": {
+                      "type": "object",
+                      "properties": {
+                        "account": {
+                          "type": "string"
+                        },
+                        "organization": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "account",
+                        "organization"
+                      ]
+                    },
                     "gateway": {
                       "type": "string",
                       "enum": [
@@ -226244,6 +226352,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -226977,6 +227086,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -227787,6 +227897,7 @@
                       "project-batch-control",
                       "cost-limit",
                       "summary-point",
+                      "early-reset",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -236142,6 +236253,21 @@
                               }
                             }
                           },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
+                          },
                           "gateway": {
                             "type": "string",
                             "enum": [
@@ -239417,6 +239543,21 @@
                                 "type": "boolean"
                               }
                             }
+                          },
+                          "loginIds": {
+                            "type": "object",
+                            "properties": {
+                              "account": {
+                                "type": "string"
+                              },
+                              "organization": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "account",
+                              "organization"
+                            ]
                           },
                           "gateway": {
                             "type": "string",
@@ -246062,6 +246203,21 @@
                       }
                     }
                   },
+                  "loginIds": {
+                    "type": "object",
+                    "properties": {
+                      "account": {
+                        "type": "string"
+                      },
+                      "organization": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "account",
+                      "organization"
+                    ]
+                  },
                   "gateway": {
                     "type": "string",
                     "enum": [
@@ -252145,6 +252301,46 @@
               },
               "required": [
                 "accountId"
+              ]
+            }
+          ],
+          "items": false,
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "response": {
+          "type": "object",
+          "properties": {
+            "ok": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "ok"
+          ]
+        }
+      },
+      "inf:sign-ins:limit-reset": {
+        "effect": "change",
+        "request": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "object",
+              "properties": {
+                "accountId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "since": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "accountId",
+                "since"
               ]
             }
           ],

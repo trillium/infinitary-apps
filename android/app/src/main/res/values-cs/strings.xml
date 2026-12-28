@@ -4779,6 +4779,7 @@
     <string name="panelChangeDeviceRename">Přejmenovat zařízení</string>
     <string name="panelChangeDeviceTryAgain">Zkusit počítač znovu</string>
     <string name="panelChangeDictation">Diktování</string>
+    <string name="panelChangeEarlyReset">Restart work when a limit resets early</string>
     <string name="panelChangeFastPathPresses">Show Fast path buttons on tasks</string>
     <string name="panelChangeFirstmateAccount">Účet prvního důstojníka</string>
     <string name="panelChangeFirstmateModel">Model prvního důstojníka</string>
@@ -9193,6 +9194,8 @@
     <string name="settingsDevicesWorkRemovalUnfinished">Jeho práce se zatím nemůže spustit: dřívější odebírání na počítači %1$s ještě neskončilo.</string>
     <string name="settingsDevicesWorkStarting">Jeho práce na počítači %1$s se spouští.</string>
     <string name="settingsDevicesWorksOnce">platí jednou · zbývá %1$s</string>
+    <string name="settingsEarlyResetDescription">When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account\'s own reading can restart its work before that time.</string>
+    <string name="settingsEarlyResetTitle">Restart work when a limit resets early</string>
     <string name="settingsFirstMatesLabel">Vaši první důstojníci</string>
     <string name="settingsFirstMatesListedAsWork">Počítač %1$s uvádí tento počítač mezi těmi, které spouštějí práci; žádná tu ale neběží</string>
     <string name="settingsFirstMatesRunsWork">Tento počítač pro něj přijímá práci</string>

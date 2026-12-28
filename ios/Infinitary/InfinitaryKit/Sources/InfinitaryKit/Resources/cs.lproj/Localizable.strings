@@ -3934,6 +3934,7 @@
 "panelChangeDeviceRename" = "Přejmenovat zařízení";
 "panelChangeDeviceTryAgain" = "Zkusit počítač znovu";
 "panelChangeDictation" = "Diktování";
+"panelChangeEarlyReset" = "Restart work when a limit resets early";
 "panelChangeFastPathPresses" = "Show Fast path buttons on tasks";
 "panelChangeFirstmateAccount" = "Účet prvního důstojníka";
 "panelChangeFirstmateModel" = "Model prvního důstojníka";
@@ -7576,6 +7577,8 @@
 "settingsDevicesWorkRemovalUnfinished" = "Jeho práce se zatím nemůže spustit: dřívější odebírání na počítači %1$@ ještě neskončilo.";
 "settingsDevicesWorkStarting" = "Jeho práce na počítači %1$@ se spouští.";
 "settingsDevicesWorksOnce" = "platí jednou · zbývá %1$@";
+"settingsEarlyResetDescription" = "When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.";
+"settingsEarlyResetTitle" = "Restart work when a limit resets early";
 "settingsFirstMatesLabel" = "Vaši první důstojníci";
 "settingsFirstMatesListedAsWork" = "Počítač %1$@ uvádí tento počítač mezi těmi, které spouštějí práci; žádná tu ale neběží";
 "settingsFirstMatesRunsWork" = "Tento počítač pro něj přijímá práci";

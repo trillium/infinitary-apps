@@ -233,6 +233,7 @@ function makeServices(deviceSignIns: DeviceSignIns, homeAccounts = [MINI_ACCOUNT
           setAllowanceReader: async () => {},
           checkReader: async () => ({ ok: true, windows: [] }),
           refusedForLimit: () => [],
+          endSpentHold: () => {},
         },
         upkeep: {
           served: {

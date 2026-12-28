@@ -68,6 +68,7 @@ import {
   SetupTokenMissing,
   setupTokenRefusalText,
 } from "./setupTokens";
+import { loginIdsOf } from "./tokenLogin";
 
 /**
  * The Claude account backend (account-broker phase 7). Each Claude account
@@ -1120,6 +1121,10 @@ export class ClaudeAuthBackend implements AccountBackend {
         ...(read.identity.label ? { label: read.identity.label } : {}),
         ...(read.identity.organization ? { organization: read.identity.organization } : {}),
         ...(read.auth.subscriptionType ? { plan: planLabel(read.auth.subscriptionType) } : {}),
+        ...loginIdsOf({
+          account: read.identity.accountUuid,
+          organization: read.identity.organizationUuid,
+        }),
       };
       return {
         state: "healthy",

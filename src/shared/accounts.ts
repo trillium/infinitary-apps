@@ -135,6 +135,12 @@ export const accountViewSchema = z.object({
     })
     .optional(),
   /**
+   * The ids of the login a Claude account, or its setup token, signs in as,
+   * for a home to tell whether two accounts are one login
+   * (`early-limit-reset.md`). Compared, never shown, and no credential.
+   */
+  loginIds: z.object({ account: z.string(), organization: z.string() }).optional(),
+  /**
    * Who set the address a Claude subscription's requests go to, when Claude
    * Code's settings name an address and no token command. Absent otherwise.
    */

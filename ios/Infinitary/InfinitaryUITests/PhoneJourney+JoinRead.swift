@@ -86,9 +86,10 @@ extension PhoneJourney {
         XCTAssertTrue(computerRow.waitForPresence(timeout: 10), app.debugDescription)
         // INF-3454: Integrations joins the list once the computer answers its connections, in the desktop's place.
         XCTAssertTrue(integrations.waitForPresence(timeout: 20), app.debugDescription)
-        // INF-3563: the sections the computer answers join the list together, Keyboard first since this home keeps the
-        // Cursorless hats row (docs/hats.md, "On the iPhone"). INF-4241: their order, each in the desktop's place, is
-        // the settings-pages part's to read (testSettingsPages); the keys below need them listed.
+        // INF-3563: the sections the computer answers join the list together. Keyboard comes first, right after Your
+        // computer, for every joined computer: one without the Cursorless hats row gets a Keyboard page saying to
+        // update there (docs/hats.md, "On the iPhone"). INF-4241: their order, each in the desktop's place, is the
+        // settings-pages part's to read (testSettingsPages); the keys below need them listed.
         let computerSections = ["keyboard", "projects", "intelligence", "runbooks", "usage", "automation"].map { app.buttons["phone-settings-\($0)"] }
         for row in computerSections { XCTAssertTrue(row.waitForPresence(timeout: 20), app.debugDescription) }
         // INF-14041: General and Devices are gone, and this phone's own pages wait on the other side.

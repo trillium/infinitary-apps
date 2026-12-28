@@ -1634,13 +1634,12 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(cancels("success", "3")).toBe(false);
     expect(cancels("failure", "")).toBe(false);
     expect(cancels("failure", "3", true)).toBe(false);
-    // cancel-run (the task's goal: a failed run stops instead of running 44 more minutes)
-    // watches the run's jobs, since a job with needs starts only after the journeys end.
+    // cancel-run watches the run's jobs, since a job with needs starts only after the journeys end.
     const stop = ci.jobs["cancel-run"];
     expect(stop?.needs).toBeUndefined();
     expect(stop?.permissions).toEqual({ actions: "write" });
     expect(stop?.["runs-on"]).toBe("ubuntu-24.04");
-    expect(stop?.["continue-on-error"]).toBe(true);
+    expect(stop?.["continue-on-error"]).toBeUndefined();
     const stopOn = new RegExp(String(stop?.env?.STOP_ON));
     for (const name of [
       "Branch push · Tests a change reaches (Linux)",
@@ -1648,12 +1647,16 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
       "Pull request · Browser tests (Linux; group 2/3)",
       "Manual request · Unit tests (Linux)",
       "Branch push · Journeys the change requests / Branch push · Selected journeys (Linux; part 1)",
+      "Branch push · Journeys the change requests / Branch push · Selected app journeys (Mac)",
     ])
       expect(stopOn.test(name), name).toBe(true);
     for (const name of [
       "Branch push · Code checks (Linux)",
       "Branch push · Build and critical path (Linux)",
       "Branch push · Hold for the journeys the change requests",
+      "Branch push · Journeys list (Linux)",
+      "Branch push · Journeys the change requests / Manual request · Replace an older request of the same journeys",
+      "Branch push · Journeys the change requests / Manual request · Mark the change's journeys proved",
     ])
       expect(stopOn.test(name), name).toBe(false);
     const stops = (github: Record<string, unknown>) =>

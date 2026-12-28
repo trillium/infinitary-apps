@@ -7,7 +7,7 @@
 
 ## What
 
-On each push to the fork's main, `fork-ledger.yml` names every landed commit this ledger lacks, in the entry that commit edited, and pushes the naming commits straight to main. A commit that a merge on main's own line brought in, and that edits no entry or several without marking one, is named in the entry its merged branch's whole change belongs to; each branch of a merge of several is read on its own. When main moves before the push, it names again on the newest commit. A commit it cannot place fails the run, which names the commit and the command to run.
+On each push to the fork's main, `fork-ledger.yml` names every landed commit this ledger lacks, in the entry that commit edited, and pushes the naming commits straight to main. A commit that a merge on main's own line brought in, and that edits no entry or several without marking one, is named in the entry its merged branch's whole change belongs to; each branch of a merge of several is read on its own. Any other such commit is named in the entry the whole change of the update that landed it belongs to, read from GitHub's record of main's newest 100 updates, so a rebase merge or a fast-forward push of a branch is named as its squash would be; an update a force push made, or one a later force push took off main, is not read. When main moves before the push, it names again on the newest commit. A commit it cannot place fails the run, which names the commit and the command to run.
 
 On a pull request, it fails a change that edits no entry the naming could use and says what to write. `pnpm check:changed` runs the same check before each push, whenever it runs its release-notes check, in a checkout that has this folder.
 
@@ -19,7 +19,7 @@ A squash gives a change its hash only when it lands, so each landed change neede
 
 A crewmate who opened the pull request first learned of the missing entry from a failed check: 24 runs on 24 branches in the week to 2026-12-24.
 
-A merge that keeps a branch's commits lands each of them as it was, and most of a branch's later commits edit code alone. The pull request check reads the branch's change as a whole, so the naming reads it the same way; before it did, two such merges left 119 commits it could not place, and every main run after them failed.
+A merge that keeps a branch's commits lands each of them as it was, and most of a branch's later commits edit code alone. The pull request check reads the branch's change as a whole, so the naming reads it the same way; before it did, two such merges left 119 commits it could not place, and every main run after them failed. A rebase merge or a fast-forward push leaves no merge commit to read the branch from, only main's update. A run's own push is not enough: GitHub drops a waiting run for a newer one, and 34 of the 100 main runs before this change were dropped, so the naming reads GitHub's record of main's updates.
 
 GitHub starts no workflow for a push made with a job's own token. A naming push therefore moves main with no newer run behind it, and a main check that cancelled itself for it would have left the change unchecked.
 

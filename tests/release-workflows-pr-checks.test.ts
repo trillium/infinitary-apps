@@ -1641,7 +1641,7 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     const stopJob: Record<string, unknown> = { ...stop };
     expect(stopJob["runs-on"]).toBe("ubuntu-24.04");
     expect(stopJob["continue-on-error"]).toBeUndefined();
-    const stopOn = new RegExp(String(stop?.env?.STOP_ON));
+    const stopOn = new RegExp(String((stopJob.env as Record<string, string> | undefined)?.STOP_ON));
     for (const name of [
       "Branch push · Tests a change reaches (Linux)",
       "Pull request · Tests a change reaches (Linux; part 3)",

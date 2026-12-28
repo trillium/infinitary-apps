@@ -1003,6 +1003,7 @@ The routes:
 `pnpm check` (`scripts/check.ts`) runs every step it names in `package.json`, one after another, even after one fails, and ends by naming each step that failed, so one failure never hides the lints after it (INF-5379).
 Only its first command, the refusal in CI mode, stops it.
 
+In a checkout that has `.capabilities`, the fork's ledger, `node .capabilities/name-landed.mjs --check` runs from the same base each time the release-notes check does, so a change whose ledger entry the landing job could not use fails before the push (`.capabilities/README.md`, "Keeping it current").
 Crewmates start each route the way they start a full verification: `github_write` to `POST /repos/{owner}/{repo}/actions/workflows/<workflow>/dispatches` with `{"ref":"<branch>"}` and the route's inputs (`docs/forge.md`, "Verification workflow requests").
 An accepted request is not a passing check: find the run, confirm its version, then read it.
 The branch check's own `code-checks` job is the full typecheck and lint, so only `ci.yml` started on a branch with no pull request adds Linux work for them; a request runs code and build only, and the test sweeps need the `sweep` input set to `true`.
@@ -1016,11 +1017,29 @@ A value other than `ci` or `local` refuses rather than guess.
 
 ### A push's proof
 
-A push's proof is its branch check's code checks on GitHub, the `Branch push · Code checks (Linux)` job read at the pushed version, never a local run (INF-16644's answer, the captain's pick "Start the move" with "The branch check's code checks on GitHub", which replaces INF-2588 fix 1's lint before every push).
-That job runs every step of `pnpm check:changed` that can fail: the release notes check, the size headroom, the phone contract flag, the typecheck and `pnpm check`, which holds Biome and every node script, with the language checks on `main` besides ("A pushed branch").
-Why: a local `pnpm check:changed` waits in the heavy-run line ("A local heavy run's place"); on the Mac mini, runs of its size waited a median 21 minutes for about 2 minutes of work, 86 crew-hours over nine hours of one day, while the code checks start within seconds on GitHub's hosted Linux and take a median 4.6 minutes.
+A push's proof is its branch check's code checks on GitHub,
+the `Branch push · Code checks (Linux)` job read at the pushed version,
+never a local run (INF-16644's answer,
+the captain's pick "Start the move" with "The branch check's code checks on GitHub",
+which replaces INF-2588 fix 1's lint before every push).
+That job runs every step of `pnpm check:changed` that can fail:
+the release notes check,
+the size headroom,
+the phone contract flag,
+the typecheck and `pnpm check`,
+which holds Biome and every node script,
+with the language checks on `main` besides ("A pushed branch").
+Why:
+a local `pnpm check:changed` waits in the heavy-run line ("A local heavy run's place");
+on the Mac mini,
+runs of its size waited a median 21 minutes for about 2 minutes of work,
+86 crew-hours over nine hours of one day,
+while the code checks start within seconds on GitHub's hosted Linux and take a median 4.6 minutes.
 The trade: a lint, type or release notes error shows in the code checks about 5 minutes after the push instead of before it, and takes one more push.
-The adherence lint is the one step of `pnpm check:changed` that a push's code checks do not run; its rules only warn, so it never fails a check, and the swept batch and main's full check run it on every renderer file.
+The adherence lint is the one step of `pnpm check:changed` that a push's code checks do not run;
+its rules only warn,
+so it never fails a check,
+and the swept batch and main's full check run it on every renderer file.
 A branch built on a batch's or a practice version,
 whose branch check runs the release notes check and `pnpm check` but skips the rest of its code checks,
 the typecheck included ("A pushed branch"),
@@ -1032,18 +1051,49 @@ and the journeys and phone parts its change requests ("What a task branch reques
 a conflict repair's push owes its own gate instead ("A conflict repair's gate").
 `tests/push-proof.test.ts` holds a push's code checks to every step of `pnpm check:changed` that can fail, and the adherence lint to warnings.
 
-`pnpm check:changed` (`scripts/check-changed.ts`) is an optional local run of those steps on the branch's changed files, on a CI-mode computer or not, and no push waits for it: Biome on the files its branch changed, the design adherence lint on the changed renderer files, every node script `pnpm check` runs (its project lints and generated-file `--check` scripts, read from `package.json`), the release-notes check once the branch has a commit, the size headroom ("The size check's warning line"), the phone contract flag ("What a pull request runs"), and the whole-project typecheck.
+`pnpm check:changed` (`scripts/check-changed.ts`) is an optional local run of those steps on the branch's changed files,
+on a CI-mode computer or not,
+and no push waits for it:
+Biome on the files its branch changed,
+the design adherence lint on the changed renderer files,
+every node script `pnpm check` runs (its project lints and generated-file `--check` scripts,
+read from `package.json`),
+the release-notes check once the branch has a commit,
+the size headroom ("The size check's warning line"),
+the phone contract flag ("What a pull request runs"),
+and the whole-project typecheck.
 They run side by side, as many at once as the job has cores (`scripts/job-cores.ts`) and its computer's memory holds at 2 GiB a step, room for the largest.
-A step that loads the app through a Vite module runner holds about 0.9 GB, so cores alone are no bound: an 11-core, 9 GB Linux guest with no swap runs four at once, where eleven ran it out of memory beside the test files sharing it.
+A step that loads the app through a Vite module runner holds about 0.9 GB,
+so cores alone are no bound:
+an 11-core,
+9 GB Linux guest with no swap runs four at once,
+where eleven ran it out of memory beside the test files sharing it.
 Started all at once they hold more memory than the two-processor Linux runner has beside the tests it runs.
 Biome is handed every changed file and its own configuration picks which of them it checks, as in the full lint, so the quick check keeps no list of file kinds of its own.
 Refresh generated files with their own scripts rather than hand-editing them, including `*.generated.ts`, phone message files, `docs/contract.json` and `CHANGELOG.md`.
 A checkout with no main branch to compare with, such as main's own check of a push, counts as having nothing committed since main, so its release-notes check waits.
-Every step measures from the base the branch check's `Find the change's base` step would find ("A pushed branch"; `changeBase`): where the branch left `main`, or, for a branch rebuilt on a batch's version or a practice version, that version, so its changed files, release-notes check, size headroom, phone contract flag and raw-words count read only the branch's own commits (INF-9183).
+Every step measures from the base the branch check's `Find the change's base` step would find ("A pushed branch";
+`changeBase`):
+where the branch left `main`,
+or,
+for a branch rebuilt on a batch's version or a practice version,
+that version,
+so its changed files,
+release-notes check,
+size headroom,
+phone contract flag and raw-words count read only the branch's own commits (INF-9183).
 The branch check skips all but its release notes check and `pnpm check` on such a branch, while this command still runs every step from that version.
-It takes the newest version that the branch holds and that holds the commit it left `main` at, among the batch branches this copy holds and the batch branches and practice versions `origin` lists (`git ls-remote`), with the phone chooser's `batchBase`; it asks `origin` because the fetch the batch line names for a practice version keeps no ref of it, and it asks nothing for a branch with no commit of its own.
+It takes the newest version that the branch holds and that holds the commit it left `main` at,
+among the batch branches this copy holds and the batch branches and practice versions `origin` lists (`git ls-remote`),
+with the phone chooser's `batchBase`;
+it asks `origin` because the fetch the batch line names for a practice version keeps no ref of it,
+and it asks nothing for a branch with no commit of its own.
 A listing that fails or takes over 10 seconds prints why and leaves the batch branches this copy holds.
-It does not read GitHub's record of earlier batch versions, which needs a run's token, so a branch built on a version its batch has since moved past, with no ref of this copy still naming it, is measured from where it left `main`.
+It does not read GitHub's record of earlier batch versions,
+which needs a run's token,
+so a branch built on a version its batch has since moved past,
+with no ref of this copy still naming it,
+is measured from where it left `main`.
 Nor does it read the record of other branches' checks, so on a change started on another change's version its size headroom counts that change's lines too, where the branch check does not.
 It is not gated by CI mode, takes seconds once it has its place in the line, and prints every error.
 
@@ -1346,7 +1396,8 @@ Only its `find` job, for the moments GitHub takes to start an alpha and put it i
 An alpha run that holds no group, such as one started before the groups, is still waited for by polling in the `ended` job.
 A failed cut ends the wait too, so it never holds main's fixes; an alpha run that never started holds nothing after ten minutes, and that polling ends before GitHub's six-hour job limit.
 Its scripts ask GitHub again after a server error, the answer GitHub gives a request that takes it more than ten seconds, so one slow answer does not fail main's check.
-While it waits, merges keep queueing in the one waiting run; when main moved meanwhile, the run cancels itself, so the waiting run checks every merge at once.
+While it waits, merges keep queueing in the one waiting run; when main moved meanwhile and a newer run waits, the run cancels itself, so the waiting run checks every merge at once.
+A push that starts no run, such as a docs-only one or one made with a workflow's own token, leaves the run to go on.
 While the captain has paused the rolling pipeline, a run a push started cancels itself in that first job, and the next merge after Resume starts the run that covers the pause (`docs/alpha.md`, "Pausing the rolling pipeline").
 A push that merged an outside contributor's pull request is left to the next batch (INF-6982, the captain: "make outside PRs not trigger this at all, and simply ride my next alpha cut from my batches").
 The `sort` job reads it as outside when the merged pull request's head is in another copy of the project, or in one since deleted, and main's newest push run at the commit before it ended `success` or `failure`, or was itself left to the next batch (`scripts/batch.mjs`).

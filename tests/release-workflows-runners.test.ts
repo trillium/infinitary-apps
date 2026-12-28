@@ -806,6 +806,10 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "mac-placement-probe.yml:when-cancelled",
     "mac-placement-probe.yml:on-failure",
     "mac-placement-probe.yml:verdict",
+    // The fork's ledger: the naming job holds a write token for main, and its
+    // pull request check runs a few Git reads (.capabilities/README.md).
+    "fork-ledger.yml:name-landed",
+    "fork-ledger.yml:entry",
     // Outside intake on GitHub, whose agent jobs hold the intake plan's token
     // and read strangers' words, so none reaches the project's own machines
     // (docs/public-ci.md, "Intake").

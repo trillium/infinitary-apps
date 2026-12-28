@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { matchesGlob, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { batchBase } from "./affected-phone.ts";
@@ -265,6 +265,8 @@ export function recheckSteps(recheck: { moved: boolean; changed: readonly string
   if (recheck.changed.length) return "full";
   return recheck.moved ? "typecheck" : "none";
 }
+
+const FORK_LEDGER = ".capabilities/name-landed.mjs";
 
 // Called directly, not through `pnpm typecheck`, which CI mode refuses.
 const TYPECHECK: Step = { label: "typecheck", command: "node", args: ["scripts/typecheck.ts", "--pretty"] };

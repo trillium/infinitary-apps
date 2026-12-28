@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-landed-commit-naming",
+      "reason": "Adds the fork's workflow that names landed commits in its .capabilities ledger, and keeps a main check whose newer commits start no run; it changes how the project is built and checked, not the app."
+    }
+  ]
+}

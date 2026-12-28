@@ -31,6 +31,7 @@ test("the Screen steps command pages through only the marked cards, Escape retur
   bridge.answer("inf:keyboard:run-answer", { ok: true });
   bridge.answer("inf:devices:own-name", { name: "MacBook" });
   bridge.answer("inf:cards:seen-update", { ok: true });
+  bridge.answer("inf:app:open-external", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => shownTitle()).not.toBeNull();
@@ -63,7 +64,16 @@ test("the Screen steps command pages through only the marked cards, Escape retur
   await expect.poll(shownTitle).toBe(MIC_ID);
   expect(head()).toContain(m.cardScreenStep({ where: "MacBook" }));
   expect(position()).toBe(m.cardScreenStepsBanner({ position: "1", count: "2" }));
-  expect(document.body.textContent).toContain(m.cardScreenStepOpenPane());
+  // Open sends the pane's exact address, so the link reaches the part of Settings the step names.
+  const openPane = [...document.querySelectorAll<HTMLButtonElement>(`${SHOWN} button`)].find(
+    (button) => button.textContent === m.cardScreenStepOpenPane(),
+  );
+  expect(openPane).toBeDefined();
+  openPane?.click();
+  await expect.poll(() => bridge.requests("inf:app:open-external").length).toBe(1);
+  expect(bridge.requests("inf:app:open-external")[0]?.[0]).toBe(
+    "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
+  );
 
   await run("page", "cards.next");
   await expect.poll(shownTitle).toBe(BROWSER_ID);

@@ -70,8 +70,13 @@ function readBoard(): void {
     {
       onValue: (value) => {
         const board = value as TaskBoard;
-        unblocks = new Map(board.tasks.map((task) => [task.id, task.blocks.length]));
-        if (on) notify();
+        const next = new Map(board.tasks.map((task) => [task.id, task.blocks.length]));
+        // The board reads again whenever the stack changes, so only a change in the counts re-orders it.
+        const same =
+          next.size === unblocks.size &&
+          [...next].every(([id, count]) => unblocks.get(id) === count);
+        unblocks = next;
+        if (on && !same) notify();
       },
       onError: () => {},
     },

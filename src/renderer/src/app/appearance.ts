@@ -580,6 +580,7 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       // The page asks its own full screen here, inside the press or key that came, which a browser requires.
       if (isWebViewPage()) setPageFullScreen(now);
       else saveAppearance("zen", { zen: now });
+    },
     setMagazineColumns: (magazineColumns) => {
       set({ magazineColumns });
       saveAppearance("magazineColumns", { magazineColumns });

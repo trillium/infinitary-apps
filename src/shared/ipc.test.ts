@@ -800,6 +800,7 @@ describe("ipc contract", () => {
       "inf:models:check",
       "inf:models:reasoning:persistent:set",
       "inf:models:reasoning:set",
+      "inf:models:simple-only:set",
       "inf:models:slots",
       "inf:models:slots:reset",
       "inf:models:slots:set",

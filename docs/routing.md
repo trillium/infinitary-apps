@@ -210,6 +210,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
    Off = in no slot.
    The fallback ladder is slotted → starter map virtually → every listed model at medium → the whole signed-in pool: a shortlist is a preference, never a way to brick routing.
    Pins bypass it - naming a model is its own placement.
+   **Simple work only** (`ModelSlotsState.simpleOnly`, keyed provider/id like every other field, so any provider's model may carry it): while it is on, the board places the model only at Simple (saved value `low`, `SIMPLE_ONLY_SLOT`) and `setSlotMembership` refuses Normal, Hard and Premium with the catalog line `settingsLevelsSimpleOnlyRefusal`, which names the model's panel on the Models board as the place to turn it off.
+   Turning it on moves a placed model to Simple and leaves one in no level out; a model first served while it is on (`reconcile`) is placed at Simple, as the starter map would place a newcomer, and keeps today's ranking there: a paid model with an allowance reading ranks ahead, and models no allowance is read for take turns.
+   `ModelSlots.routable` tags each row of such a model (`SlottedRef.simpleOnly`), and `route()` skips it when a request above Simple falls to Simple (`BUCKET_FALLBACK` lets Normal and Premium fall there, Hard never does), adding `skipped <provider/id>: kept to simple work, and this <level> request fell to simple` to the routing reasons and `skipped: kept to simple work` to the candidate's status.
+   A Simple request, a pin and a model a person names (`override_model_id`) still reach it, and the first mate's automatic pick never chooses a custom model whatever the fact says.
+   The switch is `Simple work only` in the model's panel on the board and on a checked custom model's line (`inf:models:simple-only:set`); it is reachable from the keyboard like every switch.
    Per-account control is the account's pause, not a second toggle.
    Every skip and every rung lands in `routing_decisions` / `account_decisions`; never quiet it.
  - **The tier itself** is COMPUTED from the work's SHAPE, never judged (captain-approved 2026-09-18, `fm3000-intelligence-bucket-routing-s1/report.md`).
@@ -248,12 +253,31 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   Settings → Intelligence → Models offers a reasoning menu beside each model in each used level.
   An explicit provider/model/served-level choice overrides that default, after routing, and keeps its chosen level under Quick care, bounded by the executing backend's capabilities.
   A reasoning effort the captain named for the task (`override_reasoning` on its shape) outranks that choice for this task alone and is treated the same way; the Settings choice is unchanged.
-  Persistent, OpenAI's level above Max, opens at Max and goes as Persistent per request (`docs/model-lists.md`, "Persistent"); Quick care steps a Settings Persistent down to Max, and a Persistent the captain named stays.
+  Persistent,
+  OpenAI's level above Max,
+  opens at Max and goes as Persistent per request (`docs/model-lists.md`,
+  "Persistent");
+  Quick care steps a Settings Persistent down to Max,
+  and a Persistent the captain named stays.
   An inherited choice whose derived rigor is Quick moves one offered rung below that clamped level, if possible.
   Standard and reviewed rigor, answers, reviewers and the personal workspace do not step down.
   A named model or premium ask with inherited reasoning still takes the adjustment; an escalation raises the slot first.
-  Every reopen of a conversation works the level out again from the task's own effort, the Settings choice and the level's default, so a resumed conversation opens at the level that holds when it reopens; a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`, "Changing a started task's effort").
-  The session says what it opened at (`ModelSession.reasoning()`, FI3-439: the level after the cap and the Quick step, why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning, `default` where the app sends no level and the model keeps its own: Claude where it sends none, and a custom connection's model with no reasoning profile), the supervisor records it on the `dispatched` timeline row beside the model, and on the line of a reopen that carried out a change of effort, and `TaskDetail.reasoning` carries the newest one while the record still names that model; the crewmate summary shows it.
+  Every reopen of a conversation works the level out again from the task's own effort,
+  the Settings choice and the level's default,
+  so a resumed conversation opens at the level that holds when it reopens;
+  a change of a started task's effort reopens its conversation at the end of the running turn (`docs/task-record.md`,
+  "Changing a started task's effort").
+  The session says what it opened at (`ModelSession.reasoning()`,
+  FI3-439:
+  the level after the cap and the Quick step,
+  why it is lower - `quick` or `capped` - `off` for a model the runtime marks as not reasoning,
+  `default` where the app sends no level and the model keeps its own:
+  Claude where it sends none,
+  and a custom connection's model with no reasoning profile),
+  the supervisor records it on the `dispatched` timeline row beside the model,
+  and on the line of a reopen that carried out a change of effort,
+  and `TaskDetail.reasoning` carries the newest one while the record still names that model;
+  the crewmate summary shows it.
 - Same-tier routing order: spend priority first (the scope whose paid allowance is most on track to expire unused; a known signal, even negative, outranks an unmeasurable one, and unknown is NEVER zero), then a newer id within the same model line (dotted/dashed version tokens; the line is the id's prefix AND suffix around the version, so gpt-5.6-luna never outranks gpt-5.3-codex-spark) still overrides; unmeasurable candidates keep runway order, except that models no allowance is read for take turns ("Models no allowance is read for" above) (`newerId` + the ranked pool in `src/core/routing/routingEngine.ts`; the account pick in `accountPolicy.ts` ranks the same way).
   A crew task ranks by allowance band first (INF-1714, `spendBand` and `compareBandRank` in `src/shared/quotaSignals.ts`), decided from the raw, model-scoped reading before any placed-work charge: room (above the near-floor, a known score projected to last through every reset), conserve (above the near-floor, projected to run out first), near-floor (a known allowance at or below `CREW_NEAR_FLOOR_PERCENT`, 10%), then unknown (no usable, fresh reading), then credits (a spent allowance whose account keeps going on credits, `docs/quota.md` "Keep going on credits"; the published model choice names it `near_floor` with `onCredits`).
   So Claude at 20% that runs out still outranks Codex at 4%, whatever their scores: the larger remaining allowance is spent before a near-floor one.

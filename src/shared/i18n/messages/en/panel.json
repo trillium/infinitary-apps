@@ -26,6 +26,7 @@
   "panelChangeCrewLabels": "What the crew labels show",
   "panelChangeCrewModelNames": "Show the crew labels",
   "panelChangeCrewReasoning": "How hard the crew thinks",
+  "panelChangeCrewSimpleOnly": "A model's Simple work only setting",
   "panelChangeCrewSlots": "The crew's models",
   "panelChangeCrewSlotsReset": "Reset the crew's models",
   "panelChangeCrewSpeed": "The crew's speed",

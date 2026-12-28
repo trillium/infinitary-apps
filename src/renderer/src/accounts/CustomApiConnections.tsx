@@ -4,7 +4,7 @@ import type { QuotaProviderView, QuotaSnapshotView } from "@shared/quota";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import { Badge, Button, StatusDot } from "../design";
+import { Badge, Button, StatusDot, Switch } from "../design";
 import { BudgetLine, BudgetSheet, openBudgetSheet, useBudgetSheet } from "../settings/BudgetSheet";
 import { SpendLine } from "./AccountSpend";
 import { CustomAllowance, CustomReaderTag } from "./CustomAllowance";
@@ -100,6 +100,7 @@ export function CustomConnection({
   useOn,
   disconnect,
   firstmate,
+  simpleOnly,
   crewUse,
   budget,
   children,
@@ -133,6 +134,14 @@ export function CustomConnection({
   disconnect: { warning: string; label: string; run: () => void };
   /** The first mate's own computer's Firstmate choice for one model. */
   firstmate?: (model: CustomApiView["models"][number], running: boolean) => React.ReactNode;
+  /**
+   * The first mate's computer's Simple work only choice for one checked model
+   * (docs/routing.md, "Simple work only"); absent where the model is not placed there.
+   */
+  simpleOnly?: {
+    on: (model: CustomApiView["models"][number]) => boolean;
+    set: (model: CustomApiView["models"][number], on: boolean) => void;
+  };
   crewUse: string;
   /**
    * Saves or removes its spending budget (docs/custom-api.md, "A spending
@@ -321,6 +330,16 @@ export function CustomConnection({
               checkedFind={model.checked && model.reasoningChoice === "find"}
             />
             {model.checkedOnHome && <CustomCheckedOnHome home={home.this} />}
+            {simpleOnly && model.checked && (
+              <div className="fm-custom-simple-only">
+                <Switch
+                  checked={simpleOnly.on(model)}
+                  aria-label={m.settingsLevelsSimpleOnlyLabel({ model: model.name ?? model.id })}
+                  onChange={() => simpleOnly.set(model, !simpleOnly.on(model))}
+                />
+                <span>{m.settingsLevelsSimpleOnly()}</span>
+              </div>
+            )}
           </span>
           <span className="fm-custom-status">
             <StatusDot
@@ -392,6 +411,31 @@ export function CustomConnection({
 }
 
 /**
+ * The offerings kept to Simple work, read when this mounts and whenever the
+ * Models board changes (docs/routing.md, "Simple work only").
+ */
+function useSimpleOnlyKeys(): ReadonlySet<string> {
+  const [keys, setKeys] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    const load = () =>
+      void window.infinitary.models.slots().then(
+        (board) =>
+          setKeys(
+            new Set(
+              [...board.models, ...board.byName]
+                .filter((row) => row.simpleOnly)
+                .map((row) => `${row.provider}/${row.id}`),
+            ),
+          ),
+        () => {},
+      );
+    load();
+    return window.infinitary.models.onChanged(load);
+  }, []);
+  return keys;
+}
+
+/**
  * One connection saved on a computer that runs work, as its group draws it:
  * the one block (`CustomConnection`), held by a change at the first mate's
  * computer it was approved from, and saved there.
@@ -430,6 +474,8 @@ export function ComputerCustomConnection({
   const failed = (fallback: string) => (caught: unknown) =>
     setError(caught instanceof Error ? caught.message : fallback);
   const accountId = view.accountId ?? "";
+  const simpleOnlyKeys = useSimpleOnlyKeys();
+  const provider = account?.providerId ?? "";
   // A change at the home to its address, protocol or headers holds it there until approved again.
   const held = Boolean(view.home && view.home.state !== "current");
   const replaced =
@@ -485,6 +531,18 @@ export function ComputerCustomConnection({
           void onDisconnect(accountId).catch(failed(m.accountsCustomApiDisconnectFailed()));
         },
       }}
+      {...(provider
+        ? {
+            simpleOnly: {
+              on: (model: CustomApiView["models"][number]) =>
+                simpleOnlyKeys.has(`${provider}/${model.id}`),
+              set: (model: CustomApiView["models"][number], on: boolean) =>
+                void window.infinitary.models
+                  .setSimpleOnly(`${provider}/${model.id}`, on)
+                  .catch(failed(m.accountsCustomApiChangeFailed())),
+            },
+          }
+        : {})}
       crewUse={m.accountsCustomApiCrewUseRemote({ who: place.who })}
     >
       {error && (
@@ -521,6 +579,7 @@ export function CustomApiAccountsSection() {
   }>();
   const computers = useDeviceSignIns();
   const [file, setFile] = useState<CustomApiFileView>();
+  const simpleOnlyKeys = useSimpleOnlyKeys();
   const [error, setError] = useState("");
   const refresh = useCallback(() => {
     void useShellStore.getState().loadFirstRun();
@@ -685,6 +744,14 @@ export function CustomApiAccountsSection() {
                   }}
                 />
               );
+            }}
+            simpleOnly={{
+              on: (model) => simpleOnlyKeys.has(`${provider}/${model.id}`),
+              set: (model, on) =>
+                void window.infinitary.models
+                  .setSimpleOnly(`${provider}/${model.id}`, on)
+                  .then(refresh)
+                  .catch(failed(m.accountsCustomApiChangeFailed())),
             }}
             crewUse={m.accountsCustomApiCrewUse()}
             {...(accountId

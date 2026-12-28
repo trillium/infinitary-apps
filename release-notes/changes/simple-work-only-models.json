@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "simple-work-only-models",
+      "kind": "feature",
+      "area": "subscriptions",
+      "title": "Keep a model to simple work",
+      "body": "A new Simple work only switch, on a custom model's line and in its panel on the Models board, keeps that model to your simplest tasks, such as a free model on your own computer. The board then places it only at Simple and says where to switch it off if you try Normal, Hard or Premium, and your crew skips it when a Normal or Premium task falls back to Simple. A model you pin or name still reaches it.",
+      "picture": {
+        "dark": "simple-work-only-models-dark.webp",
+        "light": "simple-work-only-models-light.webp",
+        "alt": "Models board with the Claude Haiku 5.5 panel open: the Simple work only switch is on, and only the Simple level is checked"
+      },
+      "docsSite": ["subscriptions-and-quota"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

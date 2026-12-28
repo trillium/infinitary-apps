@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "connector-client-project",
+      "kind": "feature",
+      "area": "settings",
+      "title": "Limit a connected program to one project's cards",
+      "body": "In Settings, Integrations, pick a project for a program you connected. It then sees and answers every open card of that project's tasks and nothing else, never presses a consent, and what it presses reads From its name.",
+      "noPicture": "Recorded without a picture; a release review takes one if this becomes a highlight.",
+      "docsSite": ["integrations"],
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

@@ -66,6 +66,7 @@ The marker is never rewritten on a refusal.
 
 **Before writing any future incompatible non-database format**, increase `PERSISTED_FORMAT_REVISION` in `savedDataCompatibility.ts`, define exactly which older revisions are supported/migrated, and extend compatibility tests.
 Compatible additions do not require an increase.
+An addition that narrows what something may do is written so a reader that ignores it narrows too: the fields an older build reads say the narrower thing, and the addition holds what this build reads instead ("A connected program's one-project limit").
 Database format changes continue to require an embedded migration.
 Do not use app-version comparisons to substitute for either boundary.
 The window host keeps `saved-card-files/<card-id-hash>.json` under its profile, one private record per card with saved file IDs, destinations and the latest Save all folder.

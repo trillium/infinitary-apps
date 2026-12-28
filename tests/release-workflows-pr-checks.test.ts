@@ -1257,7 +1257,13 @@ describe("public CI admission", () => {
   });
 
   it("keeps the ordinary and swept internal PR routes, and starts no contributor job", () => {
-    expect(admitted(repository, "inf/ordinary")).toEqual([STARTED, ["build-and-check"], [], []]);
+    // cancel-run watches an own pull request's jobs and starts with them; it is skipped on a batch's.
+    expect(admitted(repository, "inf/ordinary")).toEqual([
+      [...STARTED, "cancel-run"],
+      ["build-and-check"],
+      [],
+      [],
+    ]);
     expect(admitted(repository, "infinitary-batch/reviewed")).toEqual([
       [],
       ["build-and-check"],

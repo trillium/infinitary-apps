@@ -22,7 +22,11 @@ const IDENTITY = {
 const roots: string[] = [];
 
 const git = (root: string, ...args: string[]) =>
-  execFileSync("git", args, { cwd: root, encoding: "utf8", env: { ...process.env, ...IDENTITY } }).trim();
+  execFileSync("git", args, {
+    cwd: root,
+    encoding: "utf8",
+    env: { ...process.env, ...IDENTITY },
+  }).trim();
 
 function write(root: string, path: string, text: string) {
   mkdirSync(join(root, dirname(path)), { recursive: true });
@@ -41,24 +45,44 @@ function forkRepo(): string {
   const upstream = git(root, "rev-parse", "HEAD");
   write(root, ".capabilities/upstream-sync.md", `Upstream commit: \`${upstream}\`\n`);
   write(root, "src/core/connectorTools.ts", "export const tools = 1;\n");
-  write(root, "src/core/connectorTools.test.ts", 'import { tools } from "./connectorTools";\nvi.mock("./connectorTools");\n');
+  write(
+    root,
+    "src/core/connectorTools.test.ts",
+    'import { tools } from "./connectorTools";\nvi.mock("./connectorTools");\n',
+  );
   write(
     root,
     "src/core/shared.ts",
     'import { a } from "./other";\nimport { tools } from "./connectorTools";\nexport const shared = a + tools;\n',
   );
   write(root, "src/core/other.ts", "export const a = 1;\n");
-  write(root, "src/main/uses.ts", 'import { tools } from "@core/connectorTools";\nexport { tools };\n');
+  write(
+    root,
+    "src/main/uses.ts",
+    'import { tools } from "@core/connectorTools";\nexport { tools };\n',
+  );
   write(root, "scripts/fork-release.mjs", "export const release = 1;\n");
-  write(root, "scripts/run.mjs", 'import { release } from "./fork-release.mjs";\nconsole.log(release);\n');
-  write(root, "docs/tools.md", "See `src/core/connectorTools.ts`, and fork-release.mjs beside scripts/run.mjs.\n");
-  write(root, "tests/pattern.test.ts", 'const re = /src\\/core\\/connectorTools\\.ts/;\n');
+  write(
+    root,
+    "scripts/run.mjs",
+    'import { release } from "./fork-release.mjs";\nconsole.log(release);\n',
+  );
+  write(
+    root,
+    "docs/tools.md",
+    "See `src/core/connectorTools.ts`, and fork-release.mjs beside scripts/run.mjs.\n",
+  );
+  write(root, "tests/pattern.test.ts", "const re = /src\\/core\\/connectorTools\\.ts/;\n");
   write(root, "release-notes/changes/note.json", '{"path":"src/core/connectorTools.ts"}\n');
   write(root, "android/app/Notes.kt", "// src/core/connectorTools.ts\n");
   write(root, "src/shared/Gen.generated.ts", "// src/core/connectorTools.ts\n");
   write(root, "vendor/engine/a.ts", "export const a = 1;\n");
   write(root, "vendor/engine/b.ts", 'import { a } from "./a";\nexport const b = a;\n');
-  write(root, "src/core/usesEngine.ts", 'import { b } from "../../vendor/engine/b";\nexport const x = b;\n');
+  write(
+    root,
+    "src/core/usesEngine.ts",
+    'import { b } from "../../vendor/engine/b";\nexport const x = b;\n',
+  );
   git(root, "add", "-A");
   git(root, "commit", "-q", "-m", "fork");
   return root;
@@ -84,7 +108,12 @@ describe("renaming files and a folder", () => {
     const root = forkRepo();
     const said = forkRename({
       root,
-      paths: ["src/core/connectorTools.ts", "src/core/connectorTools.test.ts", "scripts/fork-release.mjs", "vendor/engine/"],
+      paths: [
+        "src/core/connectorTools.ts",
+        "src/core/connectorTools.test.ts",
+        "scripts/fork-release.mjs",
+        "vendor/engine/",
+      ],
       fix: false,
     });
     expect(said).toContain("moved 5 files (1 folders)");
@@ -110,7 +139,11 @@ describe("renaming files and a folder", () => {
 
   it("leaves a line upstream's own copy of the file has", () => {
     const root = forkRepo();
-    write(root, "src/core/shared.ts", 'import { a } from "./other";\nimport { tools } from "./connectorTools";\nexport const shared = a + tools;\n');
+    write(
+      root,
+      "src/core/shared.ts",
+      'import { a } from "./other";\nimport { tools } from "./connectorTools";\nexport const shared = a + tools;\n',
+    );
     forkRename({ root, paths: ["src/core/other.ts"], fix: false });
     expect(read(root, "src/core/shared.ts")).toContain('import { a } from "./other";');
     expect(existsSync(join(root, "src/core/fork_other.ts"))).toBe(true);
@@ -119,15 +152,24 @@ describe("renaming files and a folder", () => {
   it("appends each move to the map and records a folder as one line", () => {
     const root = forkRepo();
     forkRename({ root, paths: ["scripts/fork-release.mjs", "vendor/engine/"], fix: false });
-    const map = read(root, RENAME_MAP).split("\n").filter((line) => line && !line.startsWith("#"));
-    expect(map).toEqual(["vendor/engine/\tvendor/fork_engine/", "scripts/fork-release.mjs\tscripts/fork_release.mjs"]);
+    const map = read(root, RENAME_MAP)
+      .split("\n")
+      .filter((line) => line && !line.startsWith("#"));
+    expect(map).toEqual([
+      "vendor/engine/\tvendor/fork_engine/",
+      "scripts/fork-release.mjs\tscripts/fork_release.mjs",
+    ]);
   });
 
   it("refuses to move an Android file, a record or a generated file", () => {
     const root = forkRepo();
     const said = forkRename({
       root,
-      paths: ["android/app/Notes.kt", "release-notes/changes/note.json", "src/shared/Gen.generated.ts"],
+      paths: [
+        "android/app/Notes.kt",
+        "release-notes/changes/note.json",
+        "src/shared/Gen.generated.ts",
+      ],
       fix: false,
     });
     expect(said).toBe("no file to move");
@@ -137,7 +179,10 @@ describe("renaming files and a folder", () => {
   it("runs from the command line with a list file", () => {
     const root = forkRepo();
     write(root, "list.txt", "# part\nsrc/core/connectorTools.ts\n");
-    const out = execFileSync("node", [SCRIPT, "--list", "list.txt", "--no-fix"], { cwd: root, encoding: "utf8" });
+    const out = execFileSync("node", [SCRIPT, "--list", "list.txt", "--no-fix"], {
+      cwd: root,
+      encoding: "utf8",
+    });
     expect(out).toContain("moved 1 files");
     expect(existsSync(join(root, "src/core/fork_connectorTools.ts"))).toBe(true);
   });
@@ -149,7 +194,11 @@ describe("repairing a branch that still names an old file", () => {
     forkRename({ root, paths: ["src/core/connectorTools.ts"], fix: false });
     git(root, "add", "-A");
     git(root, "commit", "-q", "-m", "rename");
-    write(root, "src/main/late.ts", 'import { tools } from "../core/connectorTools";\nimport { a } from "../core/other";\nexport { tools, a };\n');
+    write(
+      root,
+      "src/main/late.ts",
+      'import { tools } from "../core/connectorTools";\nimport { a } from "../core/other";\nexport { tools, a };\n',
+    );
     git(root, "add", "-A");
     const first = forkRename({ root, paths: [], repair: true, fix: false });
     expect(first).toContain("rewrote 1 files");

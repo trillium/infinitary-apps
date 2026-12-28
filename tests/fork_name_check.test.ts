@@ -17,11 +17,17 @@ describe("a file a branch adds", () => {
     expect(newFileProblems(["src/core/connectorTools.ts"], UPSTREAM)).toEqual([
       "src/core/connectorTools.ts is a file the fork adds, so its name starts with fork_: src/core/fork_connectorTools.ts. Rename it with: node scripts/fork_rename.ts src/core/connectorTools.ts",
     ]);
-    expect(newFileProblems(["scripts/fork-release.mjs"], UPSTREAM)[0]).toContain("scripts/fork_release.mjs");
+    expect(newFileProblems(["scripts/fork-release.mjs"], UPSTREAM)[0]).toContain(
+      "scripts/fork_release.mjs",
+    );
   });
 
   it("passes when it starts with fork_, sits in a fork_ folder or upstream has it", () => {
-    const added = ["src/core/fork_connectorTools.ts", "vendor/fork_engine/a.ts", "src/core/services.ts"];
+    const added = [
+      "src/core/fork_connectorTools.ts",
+      "vendor/fork_engine/a.ts",
+      "src/core/services.ts",
+    ];
     expect(newFileProblems(added, UPSTREAM)).toEqual([]);
   });
 
@@ -44,7 +50,11 @@ describe("a file a branch adds", () => {
 
 describe("the branch check", () => {
   it("is one of the scripts pnpm check:changed runs, from pnpm check", () => {
-    const scripts = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).scripts;
-    expect(checkScripts(scripts.check).map(([script]) => script)).toContain("scripts/fork_name_check.ts");
+    const scripts = JSON.parse(
+      readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+    ).scripts;
+    expect(checkScripts(scripts.check).map(([script]) => script)).toContain(
+      "scripts/fork_name_check.ts",
+    );
   });
 });

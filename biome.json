@@ -980,7 +980,8 @@
         "!tests/client-answer-enter.test.ts",
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts",
-        "!tests/talon-card-buttons.test.ts"
+        "!tests/talon-card-buttons.test.ts",
+        "!tests/fork_rename.test.ts"
       ],
       "plugins": ["./tests/lint/unit-cohort.grit"]
     }

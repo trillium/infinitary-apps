@@ -311,6 +311,8 @@ export interface RenameOptions {
  */
 function tidy(root: string, touched: readonly string[]): void {
   const run = (command: string, args: string[]) => spawnSync(command, args, { cwd: root, stdio: "inherit" });
+  // The generators load the app through the compiled catalogs, which a fresh checkout lacks.
+  run("node", ["scripts/generate-messages.ts", "--compiled"]);
   const biome = ["exec", "biome", "check", "--write", "--no-errors-on-unmatched", "--files-ignore-unknown=true"];
   for (let i = 0; i < touched.length; i += 200) run("pnpm", [...biome, ...touched.slice(i, i + 200)]);
   const check = (JSON.parse(readFileSync(join(root, "package.json"), "utf8")).scripts.check as string).split("&&");

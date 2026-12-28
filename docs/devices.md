@@ -823,7 +823,7 @@ For a computer that takes the package install order, it says that Update it asks
 For a computer that keeps no copy of its own, takes no package install order, and whose package's line is known, it also shows the one line that updates that package by hand (`packageLine`), as text; the Devices row holds the same line with Copy.
 For any other computer that keeps no copy of its own, it says that Devices updates Infinitary's Ubuntu package over Remote Login where that package runs on Ubuntu 24.04 or 26.04, which may ask for the password of its account there, and that otherwise Infinitary is updated there; for an older Linux computer that does not say, it names both the connection and that package route; for a Linux computer added by its address, it adds that installing Ubuntu's package may ask for the password of its account there.
 Those sentences, and the package refusal's lines, are saved facts each reader words in its own language (`docs/i18n.md`, "Saved facts"), on this card and on the first mate's offer for the same computer (`packageRouteSaid`).
-Its button is Update it, which opens Settings -> Devices with the update running (the `update` arrival), or Make the command for one too old to update from here.
+Its button is Update it, which runs the update from any view for a computer updated over the connection ("From any view", below), opens Settings -> Devices with the update running (the `update` arrival) for one that needs a password, a command or a package line there, or is Make the command for one too old to update from here.
 It is raised once per gap, with one feed line, and a reconnect that says the same raises nothing.
 Its answers carry the gap in their action ids (`update@<this>><that>`, `not-now@...`), so Not now and Update it hold across restarts for that gap only; this Mac or that computer changing version raises it again.
 A legacy dismissed resolution names no gap and preserves its saved hold for the known gap.
@@ -832,6 +832,20 @@ A refused update raises the card once more with the refusal in its body, and so 
 A later refusal replaces the last one whole, so the card says only the newest.
 It comes down by itself, with one feed line, when that computer runs this Mac's version, and while an update by itself is under way.
 The first mate's offer to update the same computer answers that the card is standing instead of making a second.
+
+### From any view
+
+Update it and Match carry the host op `update-computer` for a computer this Mac updates over the connection, so the iPhone, the iPad, Android and a browser's web view press them as they press any host op (`updatesOverConnection`, `src/shared/deviceUpdateNudge.ts`).
+Its argument is the computer's id; a card saved while Update now was offered has `now:` in front of it, and updates as Update it does (`updateComputerOf`).
+The click runs the update the captain started (`DeviceUpdateNudge.clicked`): the computer's card goes down, its crew's work is saved and carries on after, its save is bounded at 2 minutes and then cut, and Match is the captain's yes to that computer running this Mac's source, as the Devices press is.
+A refusal raises the card again with what refused it, still carrying the op, so the next press is the phone's too.
+A click also passes the package fallback and the connection, so a joined Linux computer whose copy this connection cannot replace asks for a password or an update address on this computer instead of repeating that refusal.
+A question only this Mac can answer, a password, a changed host to confirm or an update address, raises it again as the form that opens Devices on the row (`askedHere`), saying that it is given on this computer, which a view that controls this Mac names by that Mac's own name.
+A computer that needs Remote Login, a command, a package line or an install there keeps the open effect from the start, as does one whose version is not an update over the connection.
+The op's answer is an open effect on Devices naming the computer (`item`), so a Mac window's click still lands on that row, where the update shows; a phone has no such page and ignores it.
+Not now is unchanged.
+A Mac view whose hello does not list the contract change `update-computer` gets the same buttons as the open effect that updates on arrival (`readsUpdateComputer`, `src/core/connection/taskAllow.ts`); a phone reads a host op it does not hold as a plain choice, so it gets the op whichever build it runs.
+A connected service presses the op only on its `app` consent (`HOST_OP_PLACE`; `docs/connector.md`, "Consents").
 
 ### Updating the app open there
 
@@ -2053,7 +2067,7 @@ One that takes no work is still connected, so it reads "seen just now" and "no n
 
 ### Updating
 
-`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card:
+`inf:devices:update` (`Computers.update`) brings a computer that runs work to this Mac's version, the app by itself as that computer connects (above, "Updating by itself") or the captain's own click on Match in Devices or on the first mate's card, from any view (`update-computer`, above, "From any view"):
 
 A computer whose administrator policy, as it said it, keeps it on stable releases is sent no alpha: the update is refused before anything is sent, naming its organization, and the computer refuses one itself when a home that did not check sends it (`docs/managed-policy.md`, "The update channel").
 

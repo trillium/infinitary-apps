@@ -40,6 +40,9 @@ const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
 /** Declining an app-raised offer (`offer-answers.md`). */
 const OFFER_ANSWERS = contractChange("offer-answers");
 
+/** A computer's update card runs its update on the home with `update-computer` (`update-computer.md`). */
+const UPDATE_COMPUTER = contractChange("update-computer");
+
 /** A setting's own card, whose button changes it (`setting-press.md`). */
 const SETTING_PRESS = contractChange("setting-press");
 
@@ -371,6 +374,21 @@ function stripDeclineOfferEffect(action: unknown, reads: ActionReads): unknown {
   return action;
 }
 
+/**
+ * A view without `update-computer` reads the button as what it was: the open
+ * effect on Devices that updates the computer on arrival, its own window's.
+ */
+function updateComputerAsOpen(action: unknown, reads: ActionReads): unknown {
+  if (reads.updateComputer !== false || !action || typeof action !== "object") return action;
+  const effect = effectOf(action) as { kind?: unknown; op?: unknown; arg?: unknown };
+  if (effect.kind !== "host" || effect.op !== "update-computer" || typeof effect.arg !== "string")
+    return action;
+  return {
+    ...(action as Record<string, unknown>),
+    effect: { kind: "open", target: "devices", update: updateComputerOf(effect.arg) },
+  };
+}
+
 export function withoutUnreadActions(value: unknown, reads: ActionReads): unknown {
   if (
     reads.taskAllow &&
@@ -411,7 +429,15 @@ export function withoutUnreadActions(value: unknown, reads: ActionReads): unknow
     key === "actions" && Array.isArray(entry)
       ? entry
           .filter((action) => !unread(action, reads))
-          .map((action) => withoutUnreadActions(stripDeclineOfferEffect(action, reads), reads))
+          .map((action) =>
+            withoutUnreadActions(
+              plainKeepOffer(
+                updateComputerAsOpen(stripDeclineOfferEffect(action, reads), reads),
+                reads,
+              ),
+              reads,
+            ),
+          )
       : key === "body" && bringLeft && typeof entry === "string"
         ? entry.replace(SECRET_BRING_ELSEWHERE_HIDDEN, SECRET_BRING_ELSEWHERE_SHOWN)
         : key === "body" && pressLeft && typeof entry === "string"

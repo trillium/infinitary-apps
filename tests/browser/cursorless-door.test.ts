@@ -1579,6 +1579,8 @@ test("bring with the cursor in a password box writes nothing, in the box or in a
 });
 
 test("bring with the setting off writes into no box and types nothing for Talon", async () => {
+  // Under message-boxes the find box is one the engine does not write, so only the fallback could.
+  applyHats({ ...DEFAULT_HATS, enabled: true, showOnStart: true, hatWrites: "message-boxes" });
   mount(
     `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
   );
@@ -1588,6 +1590,26 @@ test("bring with the setting off writes into no box and types nothing for Talon"
   const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
   expect(answer.ran).toBe(false);
   expect(answer.value).toBeUndefined();
+  expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
+  expect((document.getElementById("find") as HTMLInputElement).value).toBe("");
+});
+
+/**
+ * Intent (FORK-860, approved part empty-box-hats, beside part 1's switch): under
+ * every-box, the default, bring at the cursor in a plain box with the switch off
+ * is the engine's own write there, and nothing is handed to Talon to type.
+ */
+test("bring with the setting off under every-box writes at the cursor in a plain box itself", async () => {
+  mount(
+    `<textarea id="msg" data-composer-field style="width:300px">hello</textarea><p>alpha beta gamma</p><input id="find" style="width:200px">`,
+  );
+  const beta = drawHats().find((hat) => hat.word === "beta");
+  (document.getElementById("find") as HTMLInputElement).focus();
+  applyTypeAtCursor(false);
+  const answer = await runCommandServerRequest("cursorless.command", [bringHat(beta)], noCommands);
+  expect(answer.ran, answer.message).toBe(true);
+  expect(fallbackOf(answer)).toBeUndefined();
+  expect((document.getElementById("find") as HTMLInputElement).value).toBe("beta");
   expect((document.getElementById("msg") as HTMLTextAreaElement).value).toBe("hello");
 });
 

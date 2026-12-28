@@ -221,6 +221,7 @@ The page with no text box focused, a message box (`data-composer-field`, which a
 A text entry that is not a message box or a password box, including a time or datetime-local field, a card's or panel's frame, and any focus inside a task browser's page (`data-browser-page`) are `other`, so the engine returns the fallback.
 A frame that is not in a card or a panel stays with the page.
 Settings → Keyboard's "Type at the cursor in input boxes" turns the fallback off: the window then reports no focus, and the first mate changes it through the `hats-type-at-cursor` line.
+A command at the cursor in a plain text box of the window is then the engine's own, which writes there under `hatWrites` `every-box` and nowhere under `message-boxes`.
 The switch is its own row (`type-at-cursor`, read with `inf:settings:type-at-cursor:get`), written only while off and never a key of the hats row, so an older build reads the hats row as before.
 
 The commands that fall back are bring, change this, paste, chuck this, take line, wrap and call.
@@ -283,7 +284,8 @@ each focus kind and the fallback it answers,
 a cursor named another way refused without a write into the nearest box,
 scout asking the window for Find in this card,
 a bring with the cursor in a password box writing nothing in it or in a message box nearby,
-a bring with the setting off writing into no box and typing nothing for Talon,
+a bring with the setting off typing nothing for Talon,
+writing into no box under message-boxes and at the cursor in a plain box under every-box,
 and crown,
 center and bottom putting a word of a long paragraph at the top,
 middle and bottom of its list.

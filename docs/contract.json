@@ -194278,6 +194278,9 @@
                   "needsFirstmate": {
                     "type": "string"
                   },
+                  "readyForReview": {
+                    "type": "boolean"
+                  },
                   "captainWordsFrom": {
                     "type": "string"
                   },

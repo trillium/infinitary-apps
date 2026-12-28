@@ -3,7 +3,7 @@
  * builder reported its Careful fix "committed and ready for the Careful code
  * review" while a notice it had already heard sat on its lane, so the sort
  * filed the report routine and nobody started the review for 31 hours. The
- * host starts no Careful review by itself, so the report wakes the first
+ * report declared no readiness for review, so the report wakes the first
  * mate and the crew status names the wait.
  * Each case drives a real CrewSupervisor through the crew harness with a
  * stand-in for what git answers of the task branch, and reads what it sorts,

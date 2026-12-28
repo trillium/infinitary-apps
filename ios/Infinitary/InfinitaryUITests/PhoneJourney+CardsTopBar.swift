@@ -277,20 +277,28 @@ extension PhoneJourney {
         closeComputerDetails()
         XCTAssertTrue(cardHeading(title).waitForPresence(timeout: 10), app.debugDescription)
         waitForShownBodyRevealed()
+        // The card's frame is no element of its own while it draws no surface, so its scroller, which runs to the screen's
+        // edges, stands for the card's width.
         let scroll = app.scrollViews["card-scroll"].firstMatch
-        let card = shownCardFrame
+        let controls = app.descendants(matching: .any).matching(identifier: "card-controls").firstMatch
 
         // At rest.
         guard barShows(false, "at rest on Home") else { return problems }
-        if abs(card.frame.minX - screen.minX) > 1 || abs(card.frame.width - screen.width) > 1 {
-            say("the card stands at \(card.frame), not across the screen's width \(screen)")
+        if abs(scroll.frame.minX - screen.minX) > 1 || abs(scroll.frame.width - screen.width) > 1 {
+            say("the card stands at \(scroll.frame), not across the screen's width \(screen)")
         }
         let heading = app.staticTexts["card-title"]
         if abs(heading.frame.minX - screen.minX - 8) > 2 { say(String(format: "the title starts %.1f pt in, not 8", heading.frame.minX - screen.minX)) }
         guard minus.waitForPresence(timeout: 10) else { say("the card's buttons are not on the screen"); return problems }
         let restMinus = minus.frame
-        if abs(screen.maxX - restMinus.maxX - 16) > 2 { say(String(format: "the minus is %.1f pt from the right edge, not 16", screen.maxX - restMinus.maxX)) }
-        if abs(restMinus.midY - (card.frame.minY + 22.5)) > 2 { say(String(format: "the buttons' centre is %.1f pt under the card's top, not 22.5", restMinus.midY - card.frame.minY)) }
+        // One glass group 33 points tall, 8 points in from the right edge, its buttons 44 points square inside it.
+        if !controls.waitForPresence(timeout: 10) { say("the buttons are not in one group") }
+        else {
+            if abs(controls.frame.height - 33) > 1 { say(String(format: "the group is %.1f pt tall, not 33", controls.frame.height)) }
+            if abs(screen.maxX - controls.frame.maxX - 8) > 1 { say(String(format: "the group is %.1f pt from the right edge, not 8", screen.maxX - controls.frame.maxX)) }
+            if abs(restMinus.midY - controls.frame.midY) > 1 { say("the minus's centre is not on the group's") }
+        }
+        if abs(restMinus.width - 44) > 1 || abs(restMinus.height - 44) > 1 { say("the minus's touch area is \(restMinus.size), not 44 points square") }
         if !next.exists || !next.isHittable { say("the count's pill is not at rest") }
         else if field.frame.minY - next.frame.maxY < -1 || field.frame.minY - next.frame.maxY > 24 {
             say(String(format: "the pill stands %.1f pt above the message box", field.frame.minY - next.frame.maxY))

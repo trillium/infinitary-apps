@@ -596,7 +596,8 @@ extension PhoneJourney {
         flip(full: true)
         showCard(direct)
         waitForShownBodyRevealed()
-        let card = shownCardFrame.frame
+        // A card with no surface is no frame element of its own, so its scroller, which runs to the card's edges, stands for it.
+        let card = app.scrollViews["card-scroll"].firstMatch.frame
         XCTAssertEqual(card.minX, app.frame.minX, accuracy: 1, "The deck's card must reach the screen's left edge")
         XCTAssertEqual(card.width, app.frame.width, accuracy: 1, "The deck's card must run the screen's whole width")
         XCTAssertEqual(app.staticTexts["card-title"].frame.minX - app.frame.minX, 8, accuracy: 2, "The deck's text stands 8 points in")

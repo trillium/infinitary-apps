@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "phone-roomier-cards",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Cards fill the iPhone's whole width and Home starts without the top bar",
+      "body": "On an iPhone, a card on Home now runs the full width of the screen with no frame around it, and its buttons float together at the top right. The arrows and the count float above the message box and step aside while you read down, and the last turn shows only while you type and for a few seconds after a reply. Home starts without the top bar: pull the card down, or swipe up on the arrows or the message box, to show it, or press Shift-Command-T on a keyboard. Both come with switches under Settings → Appearance, Full-width cards and Top bar hidden on Home, on by default; turn either off to keep the framed card or the bar. An iPad keeps the card and the bar as they were.",
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

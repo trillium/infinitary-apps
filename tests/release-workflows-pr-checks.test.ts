@@ -1637,7 +1637,9 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     const stops = (results: Record<string, string>, cancelled = false) =>
       workflowValue(
         stop?.if ?? "",
-        { needs: Object.fromEntries(Object.entries(results).map(([k, result]) => [k, { result }])) },
+        {
+          needs: Object.fromEntries(Object.entries(results).map(([k, result]) => [k, { result }])),
+        },
         { success: false, failure: false, always: true, cancelled },
       );
     expect(stops({ "browser-tests": "failure", "reached-tests": "success" })).toBe(true);

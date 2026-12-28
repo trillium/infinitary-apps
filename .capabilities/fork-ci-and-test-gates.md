@@ -1,11 +1,13 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
 
 ## What
+
+When a test job a change reaches fails (the reached-tests jobs, a browser tests group, a requested sweep's unit tests), the `cancel-run` job in `ci.yml` cancels the whole run, so the journeys and later jobs stop instead of running on. A journeys leg that fails does not cancel the run.
 
 Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate test lists only test files.
 

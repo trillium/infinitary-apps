@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { type CapCondition, firstFullCap } from "./agentCap";
+
 /**
  * Use when (docs/use-when.md): the rule an account keeps for when it may
  * serve, read by the one account pick right after Use on
@@ -228,10 +230,13 @@ export function evaluateUseWhen(
 ): UseWhenVerdict {
   const effective: AccountUseWhen = rule ?? { use: "rules", when: [] };
   const preferred = facts.preferred && facts.kind === "crew";
-  for (const condition of effective.when) {
-    if (condition.k !== "agents") continue;
-    if (facts.agents >= condition.max)
-      return { ok: false, why: conditionWords(condition), by: condition };
+  const caps: CapCondition[] = effective.when.map((condition) =>
+    condition.k === "agents" ? { k: "agents", max: condition.max } : { k: "other" },
+  );
+  const cap = firstFullCap(caps, facts.agents);
+  if (!cap.ok) {
+    const condition = effective.when[cap.index] as Extract<UseWhenCondition, { k: "agents" }>;
+    return { ok: false, why: conditionWords(condition), by: condition };
   }
   if (effective.use === "say") {
     return preferred

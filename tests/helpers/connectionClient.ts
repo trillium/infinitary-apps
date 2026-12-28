@@ -164,6 +164,8 @@ export async function connectClient(
     heardUnpaired = resolve;
   });
   const parts = new FramePartsReader();
+  // The card list this connection was sent, which a delta changes (`card-deltas`), as a device holds it.
+  const cardsHeld = new CardsHeld();
   socket.on("message", (raw) => {
     const text = parts.read(Buffer.isBuffer(raw) ? raw : String(raw));
     if (text === undefined) return;
@@ -173,14 +175,26 @@ export async function connectClient(
       welcomed(welcome);
     } else if (frame.t === "push") {
       // Kept as the wire spelled it; checked against the contract by its own name.
-      const channel = frame.channel as PushChannel;
+      let channel = frame.channel as PushChannel;
+      let payload = frame.payload;
+      if (ownChannel(channel) === CARDS_DELTA_CHANNEL) {
+        // Made whole again as a device does, so a test reads the list a device would show.
+        const whole = cardsHeld.apply(frame.seq, payload);
+        if (!whole) {
+          socket.terminate();
+          return;
+        }
+        const spelling = SPELLINGS.find((s) => channelIn(CARDS_DELTA_CHANNEL, s) === channel);
+        channel = (spelling ? channelIn(CARDS_CHANNEL, spelling) : CARDS_CHANNEL) as PushChannel;
+        payload = whole;
+      } else if (ownChannel(channel) === CARDS_CHANNEL) cardsHeld.whole(frame.seq, payload);
       // A replayed push a later whole list replaced is numbered and carries nothing.
       if (ownChannel(channel) !== REPLACED_PUSH_CHANNEL)
-        pushContract[ownChannel(channel) as PushChannel].payload.parse(frame.payload);
+        pushContract[ownChannel(channel) as PushChannel].payload.parse(payload);
       pushes.push({
         seq: frame.seq,
         channel,
-        payload: frame.payload,
+        payload,
         ...(frame.changesFeed ? { changesFeed: frame.changesFeed } : {}),
       });
       for (const watcher of watchers) watcher();

@@ -120,6 +120,7 @@ import { answerSource } from "./homeSource";
 import {
   DEFAULT_JOURNAL_LIMITS,
   EventJournal,
+  type JournalEntry,
   type ReplayEntry,
   replacedFrame,
   replayBytes,
@@ -159,6 +160,7 @@ const SECRETS_PAGE: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvokeChannel>(
 /** The name on the local door's own certificate. */
 const LOCAL_DOOR_NAME = "Infinitary local door";
 
+import { CARD_DELTAS_CHANGE, CARDS_CHANNEL, CARDS_DELTA_CHANNEL, CardsWritten } from "./cardDeltas";
 import { encodedOnce, type FrameAbout, Outbox, PHONE_PART_BYTES } from "./outbox";
 import { holdStaged } from "./stagedText";
 import { actionReadsFor } from "./taskAllow";
@@ -595,6 +597,43 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       }
       client.out.send(encoded ? encoded(frame) : frame, undefined, about);
     };
+    /**
+     * A card list push as what changed since the one last written to this view, when its hello
+     * lists `card-deltas` and a whole list went before; otherwise the push as it is, which for a
+     * card list becomes the base the next delta follows.
+     */
+    const cardsAsDelta = (
+      client: Client,
+      entry: JournalEntry,
+      text: string,
+    ): { text: string; channel: string } => {
+      const written = client.cardsWritten;
+      if (!written || entry.channel !== CARDS_CHANNEL) return { text, channel: entry.channel };
+      const frame = JSON.parse(text) as { payload?: unknown };
+      const list = Array.isArray(frame.payload) ? frame.payload : undefined;
+      if (!list) return { text, channel: entry.channel };
+      const delta = written.delta(entry.seq, list);
+      if (!delta) {
+        written.whole(entry.seq, list);
+        return { text, channel: entry.channel };
+      }
+      return {
+        text: JSON.stringify({
+          t: "push",
+          seq: entry.seq,
+          channel: channelIn(CARDS_DELTA_CHANNEL, client.spelling),
+          payload: delta,
+        }),
+        channel: CARDS_DELTA_CHANNEL,
+      };
+    };
+    /** A card list push of a replay, written whole, which is the base the next delta follows. */
+    const cardsAsWhole = (client: Client, entry: JournalEntry, text: string): string => {
+      if (!client.cardsWritten || entry.channel !== CARDS_CHANNEL) return text;
+      const list = (JSON.parse(text) as { payload?: unknown }).payload;
+      if (Array.isArray(list)) client.cardsWritten.whole(entry.seq, list);
+      return text;
+    };
     /** A frame of a phone's catch-up, counted toward it; then, once all is written, its answer. */
     const sendCatchUp = (client: Client, frame: string, about?: FrameAbout) => {
       client.catchUp?.sent(frame);
@@ -671,9 +710,10 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         const terminalSteps = terminalStepFrames(entry, { payload, ...stamp });
         const encoded = encodedOnce();
         for (const client of clients)
-          if (client.welcomed && client.role === "view")
-            send(
+          if (client.welcomed && client.role === "view") {
+            const pushed = cardsAsDelta(
               client,
+              entry,
               phoneNamedPush(
                 client,
                 channel,
@@ -691,9 +731,14 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
                 ),
                 homeName(),
               ),
-              { seq: entry.seq, channel, spelling: client.spelling },
+            );
+            send(
+              client,
+              pushed.text,
+              { seq: entry.seq, channel: pushed.channel, spelling: client.spelling },
               encoded,
             );
+          }
       } catch (error) {
         onProblem(`could not send ${channel}: ${(error as Error).message}`);
         journal = new EventJournal(options.journal ?? DEFAULT_JOURNAL_LIMITS);
@@ -883,6 +928,10 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
       client.streamed = unnumberedFor(hello, STREAMED_EVENTS_LIVE);
       client.readings = unnumberedFor(hello, COMPUTER_READINGS_LIVE);
       client.drafts = listsChange(hello.changes, CARD_DRAFTS_CHANGE) ? "live" : "none";
+      client.screens = listsChange(hello.changes, SCREENS_CHANGE) ? "live" : "none";
+      // Only a window turns a delta back into the whole list (`HomeLink`); a phone is sent the list whole.
+      if (!isPhoneSystem(hello.system) && listsChange(hello.changes, CARD_DELTAS_CHANGE))
+        client.cardsWritten = new CardsWritten();
       // From the welcome on, a long frame goes as parts to a device that reads them.
       client.out.parts = readsFrameParts(hello.protocolVersion, hello.changes);
       if (phone) client.out.longestPart = PHONE_PART_BYTES;
@@ -968,7 +1017,7 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
           client,
           replaced
             ? replacedFrame(entry.seq, channelIn(REPLACED_PUSH_CHANNEL, client.spelling))
-            : phoneNamedPush(
+            : cardsAsWhole(
                 client,
                 entry,
                 phoneNamedPush(
@@ -1503,7 +1552,9 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
     if (client.closing) return;
     // i18n-exempt: the home's log line, which only a developer reads
     if (code === CONNECTION_CLOSE.behind)
-      onProblem(`cut ${whoIs(client)} as behind: ${behindWords(client)}`);
+      onProblem(
+        `cut ${whoIs(client)} as behind: ${behindWords(client)}; written so far: ${client.out.sent.top(5)}`,
+      );
     client.closing = true;
     // The work run is what removes what Infinitary set up on a computer, so
     // only its hearing ends the wait for its next dial.

@@ -346,7 +346,12 @@ A home without the change reads no `held` field and answers whole; the phone nam
 ### The board's own text
 
 A whole board is the largest answer the home writes, and most of its rows stay the same from one read to the next.
-The home keeps each row's JSON, and the links' list's, for as long as the board's row cache holds that object, and joins them into the answer (`boardText`, `src/core/connection/boardText.ts`), so a read writes only the rows that changed since the last.
+The home keeps each row's JSON,
+and the links' list's,
+for as long as the board's row cache holds that object,
+and joins them into the answer (`boardText`,
+`src/core/connection/boardText.ts`),
+so a read writes only the rows that changed since the last.
 The cache replaces a row that changes and never writes into one, which is what lets a kept text stand for its row.
 The answer is built and sent on a turn of its own, once any push built before it is out (`TaskProtocol.boardRead`, `docs/task-record.md`).
 `src/core/connection/boardText.property.test.ts` holds the answer byte for byte the JSON of the board the home holds, after every write of seeded random records.
@@ -354,7 +359,11 @@ The answer is built and sent on a turn of its own, once any push built before it
 ### Holding for a move
 
 While the first mate moves to another computer (`docs/devices.md`, "Moving the first mate"), `hold(why)` holds the connection: a change a view asks is refused with `why`, and a request a computer that runs work asks is left unanswered, so it is asked again of the new home.
-One change passes the hold: `inf:home-move:start-here` (`HOME_MOVE_START_HERE`), the captain's confirmation to start the first mate again on the old home, from a controlling window or one beside a command (`docs/devices.md`, "A destination that never answers").
+One change passes the hold:
+`inf:home-move:start-here` (`HOME_MOVE_START_HERE`),
+the captain's confirmation to start the first mate again on the old home,
+from a controlling window or one beside a command (`docs/devices.md`,
+"A destination that never answers").
 The hold lasts until the process ends: a move that did not finish starts the first mate here again by starting the app again, whose connection holds nothing.
 `moved(payload)` then sends every welcomed client, the local door's included, the live frame `inf:home:moved`, and resolves once each was sent or a short wait passed; the connection ends with the old home's process.
 The welcome carries `homeNumber` from `devices/home-number.json`.
@@ -381,8 +390,8 @@ A device that pings nothing of its own is heard only in its pongs and requests, 
 A device that stops reading and sends nothing is still cut within two heartbeats; one whose own pings still arrive cuts the link itself once nothing reaches it (`homeLink.ts`; the phone's silence watch, `docs/ios.md`).
 A beat that fell due while the home's process was held, such as by work that kept its event loop busy past a heartbeat, runs as the process wakes, before the event loop has read what the devices sent meanwhile, so the beat judges one turn later (`setImmediate`), after that read: a device whose pong waited in its socket through the hold stays, and one that sent nothing since the beat before the hold is cut.
 
-Frames wait in the order they were sent, with one exception, so a click's answer does not wait behind long reads queued before it.
-The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, or a `result`.
+Frames wait in the order they were sent, except as the next paragraphs say, so a click's answer does not wait behind long reads or queued pushes before it.
+The sender says what each frame is (`FrameAbout`): a numbered push, a `live` frame, a `result` or a `change-result`.
 A push, a live frame or a result of at most one piece goes ahead of the results longer than one piece at the end of the queue that have not begun; a long result lets at most its own length go ahead of it, so a stream of pushes never keeps it waiting for good.
 A frame already begun ends whole before anything else, frames that go ahead keep their order among themselves, so pushes keep their numbered order, and nothing goes ahead of a frame sent with nothing said of it, such as a welcome or an order.
 A newer whole list (`WHOLE_LISTS`: a card list, or a whole board) replaces each older push it covers that is still waiting and has not begun, as a replay does ("Catching up"): that push goes in its own place as the empty push on `inf:replaced` under its own number, so the device's numbering stays whole.
@@ -395,8 +404,19 @@ Settings' device list and allowance snapshot;
 the organization's policy,
 `followPolicy`;
 the phone's `supersede`).
-The same order comes about with no queue on a busy computer: the link hands a push on as it reads it and an answer only once its promise settles, so of two frames read in one go the push comes first, and Electron keeps no order between a request's answer and a push to its page.
+The same order comes about with no queue on a busy computer:
+the link hands a push on as it reads it and an answer only once its promise settles,
+so of two frames read in one go the push comes first,
+and Electron keeps no order between a request's answer and a push to its page.
 Waiting for the device to answer for what was sent (`Outbox.whenAnswered`, which the phone's catch-up log times) waits for the frame last in line when it is asked, however frames go ahead of it later, and a frame a newer whole list replaced is answered for as its empty push.
+
+The answer to a request that changes something (`effect: "change"`, sent as `change-result`) also goes ahead of every push, live frame and read's answer that has not begun, since it is what a person waits on to hear their act was taken.
+It never passes an earlier short change's answer, a frame sent with nothing said of it or a frame already begun, and it passes a long answer by no more than that answer's own length.
+The answer to a change of the cards (`inf:cards:*`) is the exception: it goes as a read's answer does, behind queued pushes, since its arrival releases the window's pending card state and an older list must not land after it.
+A read's answer stays behind the pushes queued before it, since a push that landed after it would read as newer than it.
+
+The outbox counts what it wrote to each device by kind of frame as each piece goes out (`Outbox.sent`, a `SentTally`): each push under its channel, and `result`, `live`, `order` or `other` for the rest.
+A cut for being behind says in its problem line what was waiting and what was written so far, largest kinds first, so the cause of a backlog is named instead of inferred.
 
 So a device on a slow link answers every piece while a long catch-up arrives, instead of only once all of it has, and is not cut while it is still receiving.
 Before the outbox, the home's ping waited behind everything it was sending: at 1 KB/s a catch-up over about 30 to 60 KB was cut 60 seconds in and started over.
@@ -434,6 +454,16 @@ An order may still be larger than half the limit, up to a whole frame: the perso
 So `behind` counts the order waiting in the outbox (`Outbox.waitingOrder`) for at most the half the window leaves it; the home holds that order whole either way, and a push or live frame sent behind it is counted in full.
 A computer that stops reading is cut: by the heartbeat when it sends nothing either, and otherwise by its own link once nothing reaches it.
 
+### The card list as what changed
+
+Any change to any card pushes the whole `inf:cards` list, which on a long record is over 2 MB.
+A view whose hello lists `card-deltas` is sent that list once per connection, whole: its first card push, or the newest whole list of a replay.
+Every card push after it goes as `inf:cards:delta` under the push's own number: `after`, the number of the card push it follows, `order`, every card id in the list's order, and `changed`, each card that is new or differs from the one before, compared as the JSON text the view would be sent (`CardsWritten`, `src/core/connection/cardDeltas.ts`).
+The window's link (`HomeLink`) turns each delta back into the whole `inf:cards` list before anything reads it (`CardsHeld`), so no reader of the card list changes.
+A delta that does not follow the push the link holds, or names a card it lacks, drops the connection, which starts again from a whole list, so a hole is mended and never shown.
+A phone and a window from before the change are sent the whole list as before; a computer that runs work is sent no card pushes.
+A whole list the outbox sends replaces the card pushes still waiting, deltas included (`WHOLE_LISTS`), but a delta replaces nothing: each follows the one before it.
+
 ## Where a device dials
 
 A device reaches the home through one function, `pinnedSocket` (`src/core/devices/dial.ts`), and every dial goes through it: the check before a join, using a link, finding the home again, every connection after, and getting Infinitary from the home (`fetchFirstmate`).
@@ -468,7 +498,20 @@ The names are open strings: a client ignores one it does not know, and a newer h
 ## Tests
 
 - `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
-- `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, a card list encoded and measured once however many windows it goes to, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
+- `src/core/connection/connection.test.ts`:
+  admission,
+  pairing,
+  the numbering and catch-up,
+  a card list encoded and measured once however many windows it goes to,
+  and where it listens said only when that changes,
+  against a stand-in core,
+  the real event bus and the real pairing;
+  `connection.reach.test.ts`:
+  which requests a view may ask;
+  `connection.work.test.ts`:
+  the work requests and the home's own requests to a computer that runs work,
+  the versions it reports,
+  and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
 - `tests/e2e/window-run-from-outside.spec.ts`, "a computer whose window controls another": two real apps, one joined to the other, run the launcher from a shell for a window verb, a relayed verb and mcp, with the switch off and on, across a restart and after Leave.
 - `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's, one a crewmate's shell left running, and a request from a shell that carries a task's key), the switch off, no window open, and another door's files kept when it closes.

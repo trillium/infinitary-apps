@@ -6,8 +6,8 @@ import type { ActionType } from "../cursorless/lib-common/index";
  * cheatsheet"): one row for every action id, which three readers share so they
  * cannot drift apart. The window refuses an action whose row says `none` by
  * name before the engine runs (`refusalOf`, used by `runCommandServerRequest`
- * and by `WindowEditor` for the actions it refuses by name), the Cheatsheet panel lists the rows
- * that work (`scripts/generate-cursorless-cheatsheet.ts`), and the browser test
+ * and by `WindowEditor` for the actions it refuses by name), the cheatsheet page lists the rows
+ * that work and the ones refused (`scripts/fork_cursorless-cheatsheet/page.ts`), and the browser test
  * `tests/browser/cursorless-cheatsheet.test.ts` runs each row against the
  * engine and expects its answer.
  *

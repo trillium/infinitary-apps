@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
 - Commits: `c29c882d3` `5aaebc5e1`
 - Upstream change: none
-- Present in the tree: `scripts/app-hotfix.sh` `docs/rebuild.md` `tests/app-hotfix.test.ts`
+- Present in the tree: `scripts/fork-settle-fixes.mjs` `scripts/app-hotfix.sh` `docs/rebuild.md` `tests/app-hotfix.test.ts`
 
 ## What
 
@@ -11,6 +11,8 @@
 
 The test's signing-failure case turns commit signing on in git's environment config, in entries after the test run's own, since the run turns signing off there (upstream's `tests/helpers/runnerGitSettings.ts`) and git's environment config outranks the scratch repository's settings.
 The test's runs of the script end by the wall cap of its budget (`waitCap` in `tests/helpers/loadClock.ts`), since a spawnSync holds the event loop and the test's own limit, on the load clock, cannot end it.
+
+`--pr <number>` keeps the fix's pull request with it, so the release job's settle step (`scripts/fork-settle-fixes.mjs`) adds the merge commit once the pull request merges and a kept fix stops refusing main's builds without a hand `fix add`. It is optional, since the pull request may open after the build.
 
 ## Why
 

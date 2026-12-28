@@ -278,6 +278,31 @@ describe.runIf(onMac)("scripts/app-hotfix.sh", () => {
     expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
   });
 
+  it("keeps the fix's pull request with it when given one, and says how to record it when not", () => {
+    const w = world();
+    const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
+    const r = hotfix(w, [fix], ["--pr", "322"]);
+    expect(r.status, r.stderr + r.stdout).toBe(0);
+    const commit = readFileSync(join(w.apps, ".switch/fixes"), "utf8").split(" ")[1];
+    expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`freeze: ${commit} pr=322\n`);
+    expect(r.stdout).toContain("pull request 322 is kept with the fix");
+
+    const w2 = world();
+    const none = hotfix(w2, [w2.edit("fix", "app.txt", "one\ntwo\nthree fixed\n")]);
+    expect(none.status, none.stderr + none.stdout).toBe(0);
+    expect(readFileSync(join(w2.apps, ".switch/fixes"), "utf8")).not.toContain("pr=");
+    expect(none.stdout).toMatch(/fix add \S+ [0-9a-f]{40} --pr <number>/);
+  });
+
+  it("refuses a pull request number that is not one before building anything", () => {
+    const w = world();
+    const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");
+    const r = hotfix(w, [fix], ["--pr", "abc"]);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("--pr needs a pull request number");
+    expect(existsSync(w.marker)).toBe(false);
+  });
+
   it("stops when a build step fails, instead of carrying on to install what a later step left", () => {
     const w = world();
     const fix = w.edit("fix", "app.txt", "one\ntwo\nthree fixed\n");

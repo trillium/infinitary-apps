@@ -3,7 +3,7 @@
 # the running bundle and keep the fix, so a fix for a live outage reaches the Mac without
 # waiting for fork main (docs/rebuild.md, "The hotfix lane"). It never switches by itself.
 #
-# usage: scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>]
+# usage: scripts/app-hotfix.sh --name <fix> <commit>... [--pr <number>] [--wait-idle <seconds>]
 #
 # options: [--app-dir <dir>] [--side-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
 #   [--version <X.Y.Z+YYYYMMDD.HHMM>]
@@ -21,7 +21,9 @@
 #      electron-builder.fork.yml (signed by the fork's sign hook) and runs verify-fork-release.mjs;
 #   5. installs the bundle beside the running one with scripts/app-switch.sh install;
 #   6. adds the fix to the Mac's kept list (app-switch.sh fix add) under --name, with the
-#      hotfix tree's last commit, which is what a bundle must descend from;
+#      hotfix tree's last commit, which is what a bundle must descend from, and the fix's pull
+#      request (--pr; the pull request may open after this runs, so it is optional and a later
+#      fix add --pr records it), which scripts/fork-settle-fixes.mjs reads to add the merge commit once it merges;
 #   7. prints the switch command, with --detach, --wait-idle, --wait-hold and --force, and the step
 #      for a rejected live proof (fix remove) so the kept list never names a build that was not used.
 # The build is heavy: run the whole script under infinitary-load-axi run.
@@ -31,7 +33,7 @@ set -euo pipefail
 
 HOME_DIR="${HOME:?}"
 DATA_DIR="$HOME_DIR/Library/Application Support/infinitary"
-APP_DIR="" SIDE_DIR="" VERSION="" NAME="" BUILD="" VERIFY_RELEASE=""
+APP_DIR="" SIDE_DIR="" VERSION="" NAME="" PR="" PR_GIVEN=0 BUILD="" VERIFY_RELEASE=""
 REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd -P)"
 APP_SWITCH="$SCRIPT_DIR/app-switch.sh"
@@ -46,6 +48,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     -h | --help) awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "$0"; exit 0 ;;
     --name) NAME="${2:-}"; shift 2 ;;
+    --pr) PR="${2:-}"; PR_GIVEN=1; shift 2 ;;
     --app-dir) APP_DIR="${2:-}"; shift 2 ;;
     --side-dir) SIDE_DIR="${2:-}"; shift 2 ;;
     --data-dir) DATA_DIR="${2:-}"; shift 2 ;;
@@ -61,6 +64,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 [[ "$NAME" =~ ^[A-Za-z0-9_-]+$ ]] || fail "--name needs a fix name of letters, digits, dashes and underscores, not '$NAME'" 2
+[[ "$PR_GIVEN" -eq 0 || "$PR" =~ ^[1-9][0-9]*$ ]] || fail "--pr needs a pull request number, not '$PR'" 2
 [[ ${#COMMITS[@]} -gt 0 ]] || fail "name at least one fix commit" 2
 [[ "$WAIT_IDLE" =~ ^[0-9]+$ ]] || fail "--wait-idle needs a number of seconds" 2
 [[ -z "$APP_DIR" ]] && APP_DIR="$DATA_DIR/work/app"
@@ -189,7 +193,9 @@ echo "$install_out"
 DEST="$(printf '%s\n' "$install_out" | sed -n 's/^app-switch: installed \(.*\.app\); nothing in .*/\1/p' | head -1)"
 [[ -d "$DEST" ]] || fail "could not tell where app-switch.sh installed the bundle" 1
 
-"$APP_SWITCH" fix add "$NAME" "$HOTFIX_COMMIT" "${SWITCH_OPTS[@]}" || fail "the bundle is installed at $DEST but the fix was not added to the kept list; run fix add $NAME $HOTFIX_COMMIT with app-switch.sh" 1
+PR_OPT=()
+[[ "$PR_GIVEN" -eq 0 ]] || PR_OPT=(--pr "$PR")
+"$APP_SWITCH" fix add "$NAME" "$HOTFIX_COMMIT" ${PR_OPT[@]+"${PR_OPT[@]}"} "${SWITCH_OPTS[@]}" || fail "the bundle is installed at $DEST but the fix was not added to the kept list; run fix add $NAME $HOTFIX_COMMIT ${PR:+--pr $PR }with app-switch.sh" 1
 
 q() { printf '%q' "$1"; }
 FOLDERS="--app-dir $(q "$APP_DIR") --side-dir $(q "$SIDE_DIR") --data-dir $(q "$DATA_DIR") --repo $(q "$REPO")"
@@ -199,5 +205,5 @@ app-hotfix: after the live proof is accepted, switch with:
   $(q "$APP_SWITCH") switch $(q "$DEST") --detach --wait-idle $WAIT_IDLE --wait-hold --force $FOLDERS
 app-hotfix: if the live proof rejects this build, take its fix off the kept list before building again under the same name:
   $(q "$APP_SWITCH") fix remove $(q "$NAME") $FOLDERS
-app-hotfix: once the fix merges, add its commit on main: $(q "$APP_SWITCH") fix add $(q "$NAME") <merge commit> $FOLDERS
+$(if [[ -n "$PR" ]]; then echo "app-hotfix: pull request $PR is kept with the fix; the release job's settle step (scripts/fork-settle-fixes.mjs) adds its merge commit once it merges."; else echo "app-hotfix: no pull request is kept with the fix, so nothing adds its merge commit; once the pull request opens, record it: $(q "$APP_SWITCH") fix add $(q "$NAME") $HOTFIX_COMMIT --pr <number> $FOLDERS"; fi)
 EOF

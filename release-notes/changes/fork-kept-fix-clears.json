@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-kept-fix-clears",
+      "reason": "Fork release scripts only: a hotfix keeps its pull request number with the kept fix, and a settle step adds the merge commit once it merges. Nothing in the shipped app changes."
+    }
+  ]
+}

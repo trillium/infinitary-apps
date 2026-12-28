@@ -1520,6 +1520,30 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
       expect(sh(w, ["fix", "list", ...base()]).stdout).toContain("no fixes");
     });
 
+    it("keeps a pull request number on the fix's line, replaces it, and a bundle carrying the fix still switches in with it there", () => {
+      const { w, repo, bundle, base } = setup();
+      expect(sh(w, ["fix", "add", "run-freeze", repo.b, "--pr", "322", ...base()]).status).toBe(0);
+      expect(sh(w, ["fix", "add", "run-freeze", repo.d, ...base()]).status).toBe(0);
+      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`run-freeze: ${repo.b} pr=322 ${repo.d}\n`);
+      expect(sh(w, ["fix", "add", "run-freeze", repo.b, "--pr", "330", ...base()]).status).toBe(0);
+      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`run-freeze: ${repo.b} ${repo.d} pr=330\n`);
+      // The word is read by fixes_lacking as a commit that does not exist, which it skips.
+      expect(sh(w, ["switch", bundle("0.8.17-pr", repo.c), "--dry-run", ...base()]).status).toBe(0);
+      const lacking = sh(w, ["switch", bundle("0.8.17-root", repo.a), "--dry-run", ...base()]);
+      expect(lacking.status).toBe(1);
+      expect(lacking.stderr).toContain("lacks the fix run-freeze");
+    });
+
+    it("refuses a pull request number that is not one", () => {
+      const { w, base } = setup();
+      for (const pr of ["0", "x", "12a", ""]) {
+        const r = sh(w, ["fix", "add", "run-freeze", "abc1234", "--pr", pr, ...base()]);
+        expect(r.status, pr).toBe(2);
+        expect(r.stderr).toContain("--pr needs a pull request number");
+      }
+      expect(existsSync(join(w.apps, ".switch/fixes"))).toBe(false);
+    });
+
     it("refuses a name or a commit that is not one", () => {
       const { w, base } = setup();
       const refused = (args: string[]) => sh(w, ["fix", "add", ...args, ...base()]);

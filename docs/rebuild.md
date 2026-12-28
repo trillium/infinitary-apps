@@ -82,7 +82,7 @@ scripts/app-switch.sh switch <bundle.app> [--detach] [--dry-run] [--wait-idle <s
 scripts/app-switch.sh rollback [--detach] [--wait-idle <seconds>] [--wait-hold]
 scripts/app-switch.sh status
 scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
-scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
+scripts/app-switch.sh fix add <name> <commit>... [--pr <number>] | remove <name> | list
 ```
 
 `--repo` is resolved to its physical path, so a linked checkout runs `verify-local-codesign.mjs` and `saved-data-facts.mjs` as a real one does: both helpers compare real paths before running their main, and `verify` fails a signing helper that exits without printing a result for the bundle, since a check that ran nothing proves nothing (FORK-658).
@@ -198,6 +198,18 @@ With no fix kept there is no check.
 `rollback` is exempt, and says which fix goes away with the bundle it returns to.
 Going back to an older bundle by name with `switch` is not exempt.
 
+`fix add <name> <commit>... --pr <number>` keeps the fix's pull request as one more word on its line, `<name>: <commit>... pr=<number>`; a later `--pr` replaces it.
+A copy of `app-switch.sh` from before it read the word tries `pr=<number>` as a commit, finds none and skips it, so an older copy still reads the line and its own `fix add` keeps the word.
+
+#### Settling kept fixes
+
+`scripts/fork-settle-fixes.mjs` is the first step of the release job.
+It reads `fix list`, fetches fork main (`--remote`, `--branch`, default `origin main`) and, for each kept fix with a pull request that main does not yet carry, reads the pull request through the forge tools (`infinitary-forge-axi`, the app's GitHub sign-in) and, when it merged, runs `fix add <name> <merge commit>`.
+A fix main carries is never read again, so a second run reads nothing.
+While main still lacks a kept fix, because its pull request is open, was closed without merging, could not be recorded or the fix keeps none, it exits 10 and prints `the release builds nothing: <fix> (pull request <number>) must merge first`, which the release job's report carries for the first mate to take that pull request on; it raises no card.
+A pull request that cannot be read exits 1, which is a failure, not a wait.
+`tests/fork-settle-fixes.test.ts` runs it on a scratch remote with a stand-in forge tool.
+
 ### Restoring the copy
 
 The copy is a restore point for the person to use; the script never restores it.
@@ -281,7 +293,8 @@ A slow feature, a wrong word or a defect with a workaround is not one: it follow
    Work computers need no separate install: the app sends them the home's newer build.
 5. **If the proof rejects the build,** the fix is already on the kept list, where `switch` would accept that build and refuse every other build without it, the nightly install included.
    Run `fix remove <fix>` (the script prints the line), then build again under the same name once the fix is repaired.
-6. **After the merge** the squash commit on main joins the fix: `scripts/app-switch.sh fix add <fix> <merge commit>`.
+6. **After the merge** the squash commit on main joins the fix, which the release job's settle step does itself ("Settling kept fixes" below) when the fix was kept with its pull request: `app-hotfix.sh --pr <number>`, or `scripts/app-switch.sh fix add <fix> <hotfix commit> --pr <number>` once the pull request opens.
+   By hand it is `scripts/app-switch.sh fix add <fix> <merge commit>`.
    Until then only the hotfix tree's commit counts, so a later build from main that lacks the fix is refused by `switch` ("Fixes the Mac must keep"); once the merge commit is added, main's builds carry it and pass.
    `fix remove <fix>` retires it when the Mac no longer needs the guard.
 7. **Answers on record.**
@@ -294,7 +307,7 @@ The packaging run signs with this Mac's real material (`docs/local-code-signing.
 ### The script
 
 ```
-scripts/app-hotfix.sh --name <fix> <commit>... [--wait-idle <seconds>] [--version <X.Y.Z+YYYYMMDD.HHMM>]
+scripts/app-hotfix.sh --name <fix> <commit>... [--pr <number>] [--wait-idle <seconds>] [--version <X.Y.Z+YYYYMMDD.HHMM>]
 ```
 
 It reads the running bundle's commit and version from `Contents/Resources/self-map.json`, makes a temporary worktree at that commit and cherry-picks each named commit onto it (`-x`, in the order given).
@@ -308,7 +321,8 @@ It names the build `X.Y.Z+YYYYMMDD.HHMM`, the running bundle's upstream version 
 It builds it with the steps in the header of `electron-builder.fork.yml` and the fork's sign hook, stopping at the first step that fails, runs `scripts/verify-fork-release.mjs artifact` on the packaged bundle, and installs it with `scripts/app-switch.sh install`.
 If the header at the running commit no longer names the packaging step, it stops and the build is followed by hand.
 The tree's last commit is then added to the Mac's kept list under `--name`: a bundle carries the fix only when it descends from that commit, and the commit sits under `refs/hotfix/<fix>-<version>` in the checkout so the switch can read it.
-Last it prints the switch command, the `fix remove` line for a rejected proof and the `fix add` line for after the merge, each quoted to run as printed with every folder named, and exits; it never switches.
+`--pr` keeps the fix's pull request number with it; it is optional because the pull request may open after the build, and without it the script prints the `fix add --pr` line that records it later.
+Last it prints the switch command, the `fix remove` line for a rejected proof and, for a fix with no pull request kept, the `fix add --pr` line, each quoted to run as printed with every folder named, and exits; it never switches.
 
 Exit status: 0 built and installed, 1 failed, 2 bad usage, 3 a commit did not apply, 4 the saved data would change.
 `--app-dir`, `--side-dir`, `--data-dir` and `--repo` move the folders; `--build`, `--verify-release` and `--app-switch` stand in the build, the release check and the install for a rehearsal, which is how `tests/app-hotfix.test.ts` runs it on a scratch repository and home.

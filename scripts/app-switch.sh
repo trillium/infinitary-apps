@@ -12,7 +12,7 @@
 #        scripts/app-switch.sh status                    the last switch's result
 #        scripts/app-switch.sh hold set <from> <to> <zone> | show | clear
 #                                                         the daily hours no switch starts in
-#        scripts/app-switch.sh fix add <name> <commit>... | remove <name> | list
+#        scripts/app-switch.sh fix add <name> <commit>... [--pr <number>] | remove <name> | list
 #                                                         the fixes this Mac must keep
 #
 # options: [--app-dir <dir>] [--data-dir <dir>] [--repo <checkout>]
@@ -86,6 +86,7 @@ WAIT_IDLE=0
 MIN_GAP="2h"
 FORCE=0
 WAIT_HOLD=0
+FIX_PR="" FIX_PR_GIVEN=0
 AS_ROLLBACK=0
 NOW_BASE=""
 POS=()
@@ -138,6 +139,7 @@ while [[ $# -gt 0 ]]; do
     --force) FORCE=1; shift ;;
     --wait-hold) WAIT_HOLD=1; shift ;;
     --as-rollback) AS_ROLLBACK=1; shift ;;
+    --pr) FIX_PR="${2:-}"; FIX_PR_GIVEN=1; shift 2 ;;
     --now) NOW_BASE="${2:-}"; shift 2 ;;
     --side-dir) SIDE_DIR="${2:-}"; shift 2 ;;
     --run-dir) RUN_DIR="${2:-}"; shift 2 ;;
@@ -624,9 +626,17 @@ cmd_fix() {
       for c in "${POS[@]:2}"; do
         [[ "$c" =~ ^[0-9a-f]{7,40}$ ]] || fail "'$c' is not a commit id (7 to 40 lowercase hex digits)" 2
       done
+      [[ "$FIX_PR_GIVEN" -eq 0 || "$FIX_PR" =~ ^[1-9][0-9]*$ ]] || fail "--pr needs a pull request number, not '$FIX_PR'" 2
       mkdir -p "$SWITCH_DIR"
       [[ ! -f "$file" ]] || commits="$(sed -n "s/^$name: //p" "$file" | head -1)"
       for c in "${POS[@]:2}"; do [[ " $commits " == *" $c "* ]] || commits="${commits:+$commits }$c"; done
+      # The pull request rides on the same line as a pr=<number> word: a reader that knows only
+      # commits tries it as one, finds no such commit and skips it (fixes_lacking).
+      if [[ "$FIX_PR_GIVEN" -eq 1 ]]; then
+        commits="$(printf '%s\n' "$commits" | tr ' ' '\n' | { grep -v '^pr=' || true; } | tr '\n' ' ')"
+        commits="${commits% } pr=$FIX_PR"
+        commits="${commits# }"
+      fi
       { [[ ! -f "$file" ]] || grep -v "^$name: " "$file" || true; echo "$name: $commits"; } >"$file.tmp"
       mv "$file.tmp" "$file"
       say "kept fix $name: $commits"

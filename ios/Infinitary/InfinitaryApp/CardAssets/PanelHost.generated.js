@@ -6737,6 +6737,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
+    "connector-usage": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
     "allowance-reader-check": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
@@ -117553,6 +117557,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
   }
+  function placeUseWhenWaitSpent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ: éṽéŕý áççöûñţ îţ çöûļð ûšé îš ĥéļð ƀý îţš Ûšé ŵĥéñ ŕûļé öŕ ĥáš ñö áļļöŵáñçé ļéƒţ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé çáñ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.‬`;
+    }
+    return `Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.`;
+  }
   function planNeedEvent(input2) {
     const event = input2.event;
     switch (currentLanguage()) {
@@ -159131,6 +159144,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Connected services‬`;
     }
     return `Connected services`;
+  }
+  function settingsConnectorUsage() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéŕṽé çŕéŵ áñð áççöûñţ ûšé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Serve crew and account use‬`;
+    }
+    return `Serve crew and account use`;
+  }
+  function settingsConnectorUsageNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ, ţĥé ûšáĝé çöɱɱáñð áñð á ƀŕöŵšéŕ öñ ýöûŕ öŵñ ţáîļñéţ ðéṽîçéš ɱáý ŕéáð ĥöŵ ɱáñý çŕéŵɱáţéš áŕé ŵöŕķîñĝ ñöŵ áñð ŵĥéñ éáçĥ áççöûñţ ļášţ ɱáðé á çáļļ, ŵîţĥ îţš ɱöðéļ. Ţûŕñ îţ öƒƒ ţö šéŕṽé ñöñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.‬`;
+    }
+    return `A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.`;
   }
   function settingsConnectorWaiting() {
     switch (currentLanguage()) {
@@ -285768,6 +285799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseWhenWaitModelsLater,
     placeUseWhenWaitModelsOpen,
     placeUseWhenWaitOpen,
+    placeUseWhenWaitSpent,
     planNeedEvent,
     planNeedPartApproved,
     planNeedPartDone,
@@ -286913,6 +286945,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRemove,
     settingsConnectorResume,
     settingsConnectorTitle,
+    settingsConnectorUsage,
+    settingsConnectorUsageNote,
     settingsConnectorWaiting,
     settingsConnectorZoom,
     settingsConnectorZoomNote,
@@ -293630,6 +293664,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseWhenWaitModelsLater": [],
     "placeUseWhenWaitModelsOpen": [],
     "placeUseWhenWaitOpen": [],
+    "placeUseWhenWaitSpent": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
     "planNeedPartDone": ["part"],
@@ -294775,6 +294810,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
+    "settingsConnectorUsage": [],
+    "settingsConnectorUsageNote": [],
     "settingsConnectorWaiting": [],
     "settingsConnectorZoom": [],
     "settingsConnectorZoomNote": [],

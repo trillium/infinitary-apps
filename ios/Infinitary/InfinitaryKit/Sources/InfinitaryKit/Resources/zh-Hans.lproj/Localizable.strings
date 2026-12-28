@@ -4136,6 +4136,8 @@
 "phoneSceneWaitingBatchCheck" = "正在等待批量检查";
 "phoneSceneWaitingChecks" = "正在等待检查";
 "phoneSceneWorking" = "工作中";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "每个都会直接存入机密，之后不再显示。大副和船员们只拿到名称，拿不到值，每次使用仍会问你。";
 "phoneSecretsAskNoteOne" = "它会直接存入机密，之后不再显示。大副和船员们只拿到它的名称，拿不到值，每次使用仍会问你。";
 "phoneSecretsAskPlace" = "位置：%1$@";
@@ -4449,6 +4451,7 @@
 "placeUseWhenWaitModelsLater" = "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。";
 "placeUseWhenWaitModelsOpen" = "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。";
 "placeUseWhenWaitOpen" = "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@到来";
 "planNeedPartApproved" = "第 %1$@ 部分获准合并";
 "planNeedPartDone" = "第 %1$@ 部分完成";
@@ -5540,6 +5543,8 @@
 "settingsConnectorRemove" = "移除";
 "settingsConnectorResume" = "继续";
 "settingsConnectorTitle" = "已连接的服务";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "正在卡片上等你回答";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";

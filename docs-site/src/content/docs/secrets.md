@@ -66,6 +66,10 @@ The card then has a drop area, **Choose file** and, on the computer where your f
 Drop your credentials file on the card or in the folder: Infinitary reads it, removes it, and fills the card, and you choose **Save secret** to keep it.
 The crewmate never reads the file or the folder.
 
+On your iPhone or iPad the card offers **Choose file** alone, under its fields.
+The app sends the file to the computer where your first mate lives and removes the original once it is taken.
+A file from iCloud Drive stays in Recently Deleted there for 30 days.
+
 ## Copy a value
 
 When you need a value yourself, such as to paste a key into a website, open the secret's row and choose **Copy value**.

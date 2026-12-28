@@ -1,3 +1,4 @@
+import type { AccountUseWhen } from "@shared/accountUseWhen";
 import { type ComputerSignIns, signInPlace } from "@shared/signIns";
 import type { ClaudeComputers } from "../../src/core/accounts/claudeAccountCardsHost";
 import {
@@ -52,6 +53,21 @@ export function computerSelectors(
     ...(options.useWhen ? { useWhen: options.useWhen } : {}),
     ...(options.recommendation ? { recommendation: options.recommendation } : {}),
   });
+}
+
+/** Use when rules by account key, read as they stand, with nothing preferred, measured or counted. */
+export function accountRules(
+  rules: Readonly<Record<string, AccountUseWhen>>,
+): NonNullable<AccountSelectorsOptions["useWhen"]> {
+  return {
+    rule: (key) => rules[key],
+    preferEnd: () => undefined,
+    baseline: () => undefined,
+    keepBaseline: () => {},
+    agentsOn: () => 0,
+    hereNow: () => false,
+    lastHereAt: () => undefined,
+  };
 }
 
 /**

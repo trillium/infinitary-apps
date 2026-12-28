@@ -4136,6 +4136,8 @@
 "phoneSceneWaitingBatchCheck" = "Đang chờ kiểm tra lô";
 "phoneSceneWaitingChecks" = "Đang chờ các kiểm tra";
 "phoneSceneWorking" = "Đang làm";
+"phoneSecretsAskFileICloud" = "Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.";
+"phoneSecretsAskFileUnread" = "Infinitary could not read that file. Choose it again.";
 "phoneSecretsAskNoteMany" = "Mỗi giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.";
 "phoneSecretsAskNoteOne" = "Giá trị sẽ được lưu thẳng vào Bí mật và không bao giờ hiển thị lại. Thuyền phó và thủy thủ đoàn của bạn chỉ nhận được tên chứ không bao giờ thấy giá trị, và mỗi lần dùng vẫn hỏi bạn.";
 "phoneSecretsAskPlace" = "Nơi lưu: %1$@";
@@ -4449,6 +4451,7 @@
 "placeUseWhenWaitModelsLater" = "Đang chờ: đến một ngày khác, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.";
 "placeUseWhenWaitModelsOpen" = "Đang chờ: hiện chưa có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có mô hình được phép.";
 "placeUseWhenWaitOpen" = "Đang chờ: hiện chưa có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu ngay khi có tài khoản được phép.";
+"placeUseWhenWaitSpent" = "Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.";
 "planNeedEvent" = "%1$@ xuất hiện";
 "planNeedPartApproved" = "phần %1$@ được phê duyệt gộp";
 "planNeedPartDone" = "phần %1$@ hoàn thành";
@@ -5540,6 +5543,8 @@
 "settingsConnectorRemove" = "Gỡ bỏ";
 "settingsConnectorResume" = "Tiếp tục";
 "settingsConnectorTitle" = "Dịch vụ đã kết nối";
+"settingsConnectorUsage" = "Serve crew and account use";
+"settingsConnectorUsageNote" = "A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.";
 "settingsConnectorWaiting" = "Đang chờ bạn trả lời trên thẻ của nó";
 "settingsConnectorZoom" = "Let programs zoom your windows";
 "settingsConnectorZoomNote" = "A connected program that may see your screens can make everything in Infinitary's window larger or smaller on any of your computers, card text included, as Size does.";

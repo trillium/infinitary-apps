@@ -35,6 +35,11 @@ export function connectorHandlers(services: CoreServices): ConnectorHandlers {
       services.connector.store.setBatchOn(on);
       return { on: services.connector.store.batchOn() };
     },
+    "inf:connector:usage:get": () => ({ on: services.connector.store.usageOn() }),
+    "inf:connector:usage:set": (on) => {
+      services.connector.store.setUsageOn(on);
+      return { on: services.connector.store.usageOn() };
+    },
     "inf:connector:answer-link": async (name, how, base) => ({
       address: await services.connector.answers.link(name, how, base),
     }),

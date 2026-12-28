@@ -128,6 +128,7 @@ describe("narrow journey checkouts", () => {
           GITHUB_WORKSPACE: workspace,
           GITHUB_SERVER_URL: `file://${dir}`,
           GITHUB_REPOSITORY: "infinitary-apps",
+          RUNNER_ENVIRONMENT: "github-hosted",
         },
         encoding: "utf8",
       });
@@ -157,5 +158,8 @@ describe("narrow journey checkouts", () => {
         /extraheader|local-fixture/,
       );
     }
+    // A hosted runner starts empty every job, so it keeps no history beside its workspace
+    // (tests/journey-checkouts-kept.test.ts holds a self-hosted runner's).
+    expect(existsSync(join(dir, "journey-history.git"))).toBe(false);
   }, 25_000);
 });

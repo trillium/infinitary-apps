@@ -1058,3 +1058,85 @@ describe("stopping the web view", () => {
     expect(Date.now() - started).toBeLessThan(1000);
   });
 });
+
+// Source: the captain's yes to serving the crew and account use read at /usage.json on the
+// tailnet with no key (FORK-1812, question 1): only the keyless owner check admits it.
+describe("GET /usage.json", () => {
+  const read = { at: "2026-12-26T17:44:29-08:00", crew: { working: 4 }, accounts: [] };
+  const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
+
+  /** One request from this Mac, with the headers a caller gives. */
+  function ask(address: string, headers: Record<string, string> = {}) {
+    return new Promise<{ status: number; body: string }>((resolve, reject) => {
+      const req = httpRequest(`http://${address}/usage.json`, { headers }, (res) => {
+        let body = "";
+        res.on("data", (chunk) => {
+          body += chunk;
+        });
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, body }));
+      });
+      req.on("error", reject);
+      req.end();
+    });
+  }
+
+  it("refuses loopback and never reads, whatever the owner check says", async () => {
+    const usage = vi.fn(async () => read);
+    const { web } = await serve({}, { reach: "full", keylessPeer: async () => true, usage });
+    const answer = await ask(web.addresses[0] as string);
+    expect(answer.status).toBe(403);
+    expect(usage).not.toHaveBeenCalled();
+  });
+
+  it.skipIf(tailnet === undefined)(
+    "answers the read to an owned tailnet peer with no key",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true, usage: async () => read },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const answer = await ask(address);
+      expect(answer.status).toBe(200);
+      expect(JSON.parse(answer.body)).toEqual(read);
+    },
+  );
+
+  it.skipIf(tailnet === undefined)(
+    "refuses a tailnet peer the owner check refuses, and any request carrying an Origin",
+    async () => {
+      const usage = vi.fn(async () => read);
+      const refused = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => false, usage },
+      );
+      const a = refused.web.addresses.find((one) => one.startsWith(tailnet as string)) as string;
+      expect((await ask(a)).status).toBe(403);
+      const admitted = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true, usage },
+      );
+      const b = admitted.web.addresses.find((one) => one.startsWith(tailnet as string)) as string;
+      expect((await ask(b, { origin: `http://${b}` })).status).toBe(403);
+      expect(usage).not.toHaveBeenCalled();
+    },
+  );
+
+  it.skipIf(tailnet === undefined)("answers 403 naming the switch while it is off", async () => {
+    const { web } = await serve(
+      {},
+      {
+        reach: "full",
+        setting: tailnet,
+        keylessPeer: async () => true,
+        usage: async () => {
+          throw new Error("Crew and account use is turned off in Settings, Integrations");
+        },
+      },
+    );
+    const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+    const answer = await ask(address);
+    expect(answer.status).toBe(403);
+    expect(answer.body).toContain("turned off in Settings, Integrations");
+  });
+});

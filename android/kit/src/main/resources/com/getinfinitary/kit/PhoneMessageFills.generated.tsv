@@ -4286,6 +4286,8 @@ phoneSceneSelected	words
 phoneSceneWaitingBatchCheck		
 phoneSceneWaitingChecks		
 phoneSceneWorking		
+phoneSecretsAskFileICloud		
+phoneSecretsAskFileUnread		
 phoneSecretsAskNoteMany		
 phoneSecretsAskNoteOne		
 phoneSecretsAskPlace	place	
@@ -4612,6 +4614,7 @@ placeUseWhenWaitModelsDays	count,time	count
 placeUseWhenWaitModelsLater		
 placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
+placeUseWhenWaitSpent		
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	
@@ -5757,6 +5760,8 @@ settingsConnectorRefused
 settingsConnectorRemove		
 settingsConnectorResume		
 settingsConnectorTitle		
+settingsConnectorUsage		
+settingsConnectorUsageNote		
 settingsConnectorWaiting		
 settingsConnectorZoom		
 settingsConnectorZoomNote		

@@ -5041,6 +5041,8 @@
     <string name="phoneSceneWaitingBatchCheck">Czeka na kontrolę pakietu</string>
     <string name="phoneSceneWaitingChecks">Czeka na kontrole</string>
     <string name="phoneSceneWorking">Pracuje</string>
+    <string name="phoneSecretsAskFileICloud">Removed from iCloud Drive. It stays in Recently Deleted there for 30 days.</string>
+    <string name="phoneSecretsAskFileUnread">Infinitary could not read that file. Choose it again.</string>
     <string name="phoneSecretsAskNoteMany">Każdy trafia prosto do Sekretów i nigdy więcej nie jest pokazywany. Twój pierwszy oficer i załoga dostają ich nazwy, nigdy wartości, a każde użycie i tak wymaga twojej zgody.</string>
     <string name="phoneSecretsAskNoteOne">Trafia prosto do Sekretów i nigdy więcej nie jest pokazywany. Twój pierwszy oficer i załoga dostają jego nazwę, nigdy wartość, a każde użycie i tak wymaga twojej zgody.</string>
     <string name="phoneSecretsAskPlace">Miejsce: %1$s</string>
@@ -5426,6 +5428,7 @@
     <string name="placeUseWhenWaitModelsLater">Waiting: no model it could use is allowed to run this by its Use when rules until a later day. It starts by itself then.</string>
     <string name="placeUseWhenWaitModelsOpen">Waiting: no model it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
     <string name="placeUseWhenWaitOpen">Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.</string>
+    <string name="placeUseWhenWaitSpent">Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.</string>
     <string name="planNeedEvent">nastąpi %1$s</string>
     <string name="planNeedPartApproved">część %1$s zostanie zatwierdzona do scalenia</string>
     <string name="planNeedPartDone">część %1$s będzie gotowa</string>
@@ -6839,6 +6842,8 @@
     <string name="settingsConnectorRemove">Remove</string>
     <string name="settingsConnectorResume">Resume</string>
     <string name="settingsConnectorTitle">Connected services</string>
+    <string name="settingsConnectorUsage">Serve crew and account use</string>
+    <string name="settingsConnectorUsageNote">A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.</string>
     <string name="settingsConnectorWaiting">Waiting for your answer on its card</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>
     <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>

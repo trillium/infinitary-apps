@@ -15,12 +15,6 @@ import {
 } from "@shared/allowanceReader";
 import { ownStylesSchema } from "@shared/ambientOwn";
 import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
-import {
-  type CardCommandsSaved,
-  cardCommandsSavedSchema,
-  DEFAULT_CARD_COMMANDS,
-} from "@shared/fork_cardCommands";
-import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
 import { accountBudgetSchema } from "@shared/budget";
 import {
   type CardButtonWordsSettings,
@@ -55,6 +49,11 @@ import { type DecisionUseSwitches, decisionUseSwitchesSchema } from "@shared/dec
 import { DEFAULT_DICTATION, type DictationKey, dictationSettingsSchema } from "@shared/dictation";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
+import {
+  type CardCommandsSaved,
+  cardCommandsSavedSchema,
+  DEFAULT_CARD_COMMANDS,
+} from "@shared/fork_cardCommands";
 import {
   DEFAULT_HATS,
   HAT_STABILITY_CHOICES,

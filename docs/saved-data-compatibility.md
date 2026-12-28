@@ -1389,6 +1389,13 @@ An earlier build serves no `read_cards` or `done_many`, so the field changes not
 This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
 The format revision therefore stays at 1.
 
+## A connected program's usage switch
+
+`connector/connector.json` may carry `usageOff: true` beside `services`, the person's Serve crew and account use turned off (`docs/usage-now.md`); it is written only while the switch is off.
+An earlier build serves no `usage` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
 ## A connected program's recorded ticks
 
 `connector/connector.json` may carry `recorded` beside `services`, what each connected program held at the app's last write, so an edit made while the app was closed gets its Activity line at the next start (`docs/connector.md`, "Writing a grant into the file").

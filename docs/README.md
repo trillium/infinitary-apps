@@ -47,7 +47,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `integrations.md`: integrations, how every surface reaches a service outside the person's projects, and GitHub's events.
 - `secrets.md`: secrets, their custody and exact-operation authority.
 - `tool-repetition.md`: how repeated completed operations are noticed.
-- `connector.md`: programs that connect through `infinitary-axi mcp`, their 31 tools, named consents, admins and chat relay.
+- `connector.md`: programs that connect through `infinitary-axi mcp`, their 32 tools, named consents, admins and chat relay.
 - `screens.md`: which card each window and phone shows in front, a program's ask to bring one to the front, its press drawn there, and its zoom of a computer's window.
 - `axi-commands.md`: task commands in a crewmate's shell, their launcher, the task channel and a shell's limit.
 - `task-browser.md`: a task's own browser, which its crewmate drives.
@@ -96,6 +96,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `use-when.md`: each account's Use when rule, which the one account pick reads right after Use on, and Prefer for crew work's end.
 - `agent-authentication.md`: how an agent mints a Claude setup token for the pool (`scripts/mint-setup-token.ts`) while the person signs in in the browser, and the runbook for it.
 - `usage.md`: Settings → Usage and the usage ledger's models and estimates.
+- `usage-now.md`: the crew working now and each inference account's last call and model, as one read for programs, the command and the tailnet.
 - `usage-report.md`: Infinitary's own usage report to a company's or a person's collector, one format per destination.
 - `audit-stream.md`: the crew's pages, downloads, integration calls and shell commands, sent to an organization's managed collector.
 - `freeze-recorder.md`: the freeze recorder, its watchdog thread and the freeze journey.

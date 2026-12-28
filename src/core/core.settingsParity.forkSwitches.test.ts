@@ -270,4 +270,19 @@ describe("the fork's on-by-default switches, turned by the first mate through th
     });
     expect(on.lines).toEqual(["line enders on"]);
   });
+
+  // FORK-1812: the crew and account use read is a Settings, Integrations switch on by default;
+  // every door's read is refused while it is off, and served again when it is on.
+  it("serves the usage read in a fresh home, and refuses it, naming the switch, while the row is off", async () => {
+    expect(await core.dispatch("inf:connector:usage:get", [])).toEqual({ on: true });
+    const read = await core.dispatch("inf:usage:now", []);
+    expect(read.crew).toMatchObject({ working: 0, idle: 0, queued: 0, working_now: [] });
+    expect(read.accounts).toEqual(expect.any(Array));
+    expect(await core.dispatch("inf:connector:usage:set", [false])).toEqual({ on: false });
+    await expect(core.dispatch("inf:usage:now", [])).rejects.toThrow(
+      "turned off in Settings, Integrations",
+    );
+    expect(await core.dispatch("inf:connector:usage:set", [true])).toEqual({ on: true });
+    expect(await core.dispatch("inf:usage:now", [])).toMatchObject({ crew: { working: 0 } });
+  });
 });

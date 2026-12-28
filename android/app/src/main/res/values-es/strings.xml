@@ -6634,6 +6634,8 @@
     <string name="settingsConnectorRemove">Quitar</string>
     <string name="settingsConnectorResume">Reanudar</string>
     <string name="settingsConnectorTitle">Servicios conectados</string>
+    <string name="settingsConnectorUsage">Serve crew and account use</string>
+    <string name="settingsConnectorUsageNote">A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.</string>
     <string name="settingsConnectorWaiting">Esperando tu respuesta en su tarjeta</string>
     <string name="settingsConnectorZoom">Let programs zoom your windows</string>
     <string name="settingsConnectorZoomNote">A connected program that may see your screens can make everything in Infinitary\'s window larger or smaller on any of your computers, card text included, as Size does.</string>

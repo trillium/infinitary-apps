@@ -82,6 +82,14 @@ export function conversationTile(page: Page): Locator {
   return conversation(page).locator("[data-conversation-card]");
 }
 
+/**
+ * The tiles a reply keeps under it for the cards its turn acted on, oldest
+ * reply first (docs/composer.md "The conversation", `data-conversation-reply-cards`).
+ */
+export function conversationReplyTile(page: Page): Locator {
+  return conversation(page).locator("[data-conversation-reply-cards] [data-conversation-card]");
+}
+
 /** One of the conversation's view pills, by its words. */
 export function conversationView(page: Page, words: string): Locator {
   return page.locator(`${SHOWN_ENTRY} [data-grouped-pill]`, { hasText: words });

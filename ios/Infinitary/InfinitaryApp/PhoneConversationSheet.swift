@@ -251,6 +251,7 @@ enum PhoneConversationTime {
 /// One round in Everything, as the desktop draws it: a day mark where the day changes, the time where the minute
 /// changes, a card's tile before an act on it, the captain's words in the bubble and what came back under them.
 private struct PhoneConversationRoundView: View {
+    let session: ReadOnlySession
     let round: PhoneConversationRound
     let before: PhoneConversationRound?
     let working: Bool
@@ -283,6 +284,7 @@ private struct PhoneConversationRoundView: View {
             } else if working {
                 mate(nil, problem: false, crewmate: false)
             }
+            replyCards
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("conversation-round-\(round.id)")
@@ -336,6 +338,23 @@ private struct PhoneConversationRoundView: View {
         }
     }
 
+    /// The cards the turn acted on, under the round's reply or answer (or under the bubble when none came), each opening its card: lined up with the answer's words rather than
+    /// the first mate's mark, as on the Mac.
+    @ViewBuilder private var replyCards: some View {
+        if !round.cards.isEmpty {
+            VStack(alignment: .leading, spacing: PhoneTheme.space2) {
+                ForEach(round.cards, id: \.id) { card in
+                    PhoneConversationTile(id: card.id, title: card.title, presentation: card.presentation,
+                                          taskKey: card.taskKey, open: openCard)
+                }
+            }
+            // The mark's 16 points plus the gap to its words, as the Mac's `calc(14px + --space-2)`.
+            .padding(.leading, PhoneTheme.space4 + PhoneTheme.space2)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("conversation-reply-cards")
+        }
+    }
+
     private func mate(_ words: String?, problem: Bool, crewmate: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: PhoneTheme.space2) {
             if crewmate {
@@ -343,7 +362,10 @@ private struct PhoneConversationRoundView: View {
             } else {
                 MateMark(working: working, still: false).frame(width: 16, height: 16).alignmentGuide(.firstTextBaseline) { $0[.bottom] - 3 }
             }
-            Text(words ?? PhoneMessages.phoneComposerWorking()).font(PhoneFont.callout)
+            Group {
+                if let words { PhoneLinkedLine(text: words, session: session, open: openCard) }
+                else { Text(PhoneMessages.phoneComposerWorking()) }
+            }.font(PhoneFont.callout)
                 .foregroundStyle(words == nil ? PhoneTheme.muted : problem ? PhoneTheme.danger : PhoneTheme.text)
                 .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("conversation-words")

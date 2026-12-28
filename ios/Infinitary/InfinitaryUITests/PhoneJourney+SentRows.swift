@@ -93,8 +93,64 @@ extension PhoneJourney {
         let reads = try await home("sent-reads", body: sentRead("ask", 1, which: "alone", atLeast: 2))
         print("Reads of the picture alone that reached the computer: \(reads["reads"] ?? "none")")
         picture("3-picture-read-again-back-in-reach")
+        try await sentReplyTile(seeded, in: message)
         tapOnPhone(app.buttons["close-conversation"])
         XCTAssertTrue(app.buttons["close-conversation"].waitForAbsence(timeout: 10), app.debugDescription)
+    }
+
+    /// FORK-26's reply tiles (docs/composer.md, "The last turn"): the message's turn showed one card, so its
+    /// round keeps that card's tile under the words, and a press on it opens the card on Home, after which the
+    /// Conversation comes back as it was. Data: the test home's message with words, credited with the card it showed.
+    private func sentReplyTile(_ seeded: [String: Any], in message: XCUIElement) async throws {
+        let tiled = try XCTUnwrap(seeded["tiled"] as? [String: Any])
+        let id = try XCTUnwrap(tiled["id"] as? String)
+        let heading = cardHeading(try XCTUnwrap(tiled["title"] as? String))
+        let row = message.descendants(matching: .any).matching(identifier: "conversation-reply-cards").firstMatch
+        XCTAssertTrue(row.waitForPresence(timeout: 10), "The message's round keeps a row of tiles\n\(app.debugDescription)")
+        let tile = row.buttons["conversation-tile-\(id)"]
+        XCTAssertTrue(tile.exists, "The row holds the tile of the card the turn showed\n\(app.debugDescription)")
+        XCTAssertEqual(row.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'conversation-tile-'")).count, 1,
+                       "Only the one card the turn acted on has a tile")
+        picture("3b-reply-tile-under-the-message")
+        tapOnPhone(tile)
+        XCTAssertTrue(heading.waitForPresence(timeout: 10), "The tile opens its card on Home\n\(app.debugDescription)")
+        tapOnPhone(app.buttons["put-aside-card"])
+        XCTAssertTrue(app.buttons["close-conversation"].waitForPresence(timeout: 10),
+                      "Once the card leaves, the Conversation comes back\n\(app.debugDescription)")
+        XCTAssertTrue(tile.waitForPresence(timeout: 10), "It comes back with its tile\n\(app.debugDescription)")
+        try await sentOtherTiles(seeded)
+    }
+
+    /// The two other rounds the sheet draws through the same row: an answer under the first mate's own card shows the
+    /// other card's tile and never repeats its own in the row, and a message that never got a reply keeps its tile
+    /// under its bubble with no first mate row.
+    private func sentOtherTiles(_ seeded: [String: Any]) async throws {
+        let tiled = try XCTUnwrap(seeded["tiled"] as? [String: Any])
+        let typed = try XCTUnwrap(seeded["typedUnder"] as? [String: Any])
+        let silent = try XCTUnwrap((seeded["silent"] as? [String: Any])?["words"] as? String)
+        let scroll = app.scrollViews["conversation-scroll"]
+        let round = { (words: String) -> XCUIElement in
+            self.app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'conversation-round-'"))
+                .containing(NSPredicate(format: "identifier == 'conversation-you' AND label == %@", words)).firstMatch
+        }
+        let reveal = { (words: String) in
+            for _ in 0..<6 where !round(words).exists { scroll.swipeDown() }
+            XCTAssertTrue(round(words).waitForPresence(timeout: 10), "The round for \(words) is in the Conversation\n\(self.app.debugDescription)")
+        }
+        reveal(try XCTUnwrap(typed["words"] as? String))
+        let under = round(try XCTUnwrap(typed["words"] as? String))
+            .descendants(matching: .any).matching(identifier: "conversation-reply-cards").firstMatch
+        XCTAssertTrue(under.waitForPresence(timeout: 10), "The answer under the first mate's card keeps a row of tiles\n\(app.debugDescription)")
+        XCTAssertTrue(under.buttons["conversation-tile-\(try XCTUnwrap(typed["other"] as? String))"].exists, "It holds the other card's tile")
+        XCTAssertFalse(under.buttons["conversation-tile-\(try XCTUnwrap(typed["own"] as? String))"].exists,
+                       "It never repeats the round's own card")
+        picture("3c-reply-tile-under-an-answer-to-the-first-mates-own-card")
+        reveal(silent)
+        let quiet = round(silent)
+        let row = quiet.descendants(matching: .any).matching(identifier: "conversation-reply-cards").firstMatch
+        XCTAssertTrue(row.waitForPresence(timeout: 10), "A message with no reply keeps its row of tiles\n\(app.debugDescription)")
+        XCTAssertTrue(row.buttons["conversation-tile-\(try XCTUnwrap(tiled["id"] as? String))"].exists, "It holds the card its turn showed")
+        XCTAssertFalse(quiet.staticTexts["conversation-words"].exists, "No first mate row stands over a message with no reply")
     }
 
     /// The card's thread: the reply shows its words, two pictures and the paste row. The viewer opens on the pressed

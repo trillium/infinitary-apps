@@ -270,6 +270,10 @@ A round is one thing the captain did and what came back: a message and the reply
   and during a call the live turn is drawn there too,
   in the inks of the strip (`docs/live-voice/the-words.md`).
   A call's spoken request that finished the message before it is the exception: the message it replaced is left out of the strip and the conversation, and the request draws no Edited mark (`docs/live-voice.md`, "The bridge").
+  A reply keeps the cards its turn acted on under it, one tile each in the order it acted on them: every card the first mate showed, revised or closed, and every card it answered in a thread, read from the message's saved delivery facts (`captain_asks.delivery_facts`, `replyCards` in `conversationRead.ts`).
+  A reply that only names a card in words keeps none, since those words name no id; a card deleted since keeps none; and work, a setting or a record is no card.
+  Each such tile is the card's own door, as a tile of the captain's press is (`cards` on a message round, and on a reply round for a line typed under the first mate's own card, which leaves out that card's own tile; `conversation-reply-cards` in `ConversationCard.tsx`).
+  A message's tiles show wherever it has them, on the computer and the phone alike: under its reply, while the reply is still coming, and under the bubble of an earlier message of a steered turn, which never gets a reply of its own.
   Cards lists the cards waiting on the captain first, those put aside included and those still waiting on their author's first close-out left out, newest first, then the cards they answered, newest first, each once with what they last did and when.
   Under a project focus both views keep to it: Everything reads only the rounds about the focused project and those about no project, Waiting on you leaves out the cards the stack holds back, and All projects brings every round back (`docs/project-focus.md`, "The conversation").
   Pressing a view's name brings the reader to where that view starts: Cards at its top, on the cards waiting on the captain, and Everything at its newest round, since both views share one scroller.
@@ -286,6 +290,9 @@ A round is one thing the captain did and what came back: a message and the reply
   A home that cannot answer the read shows the two rounds the strip holds and says only those could be read.
   The iPhone and iPad app reads the same rounds and draws the conversation as a sheet over Home, with the same two views and no field of its own (`docs/ios.md`, "Talk and tasks").
   Open the conversation (`firstmate.reply`, `docs/keyboard.md`) shows it as the Conversation segment does, at its newest round or back over the card a tile opened, from command search, after the lines have faded too, and comes home from Settings first; it keeps the reply note's id, so a key bound to it keeps working.
+  The first mate's words in the conversation link each card id the computer keeps (`LinkedText`, `useCardLinks`): the id reads as a link with the card's title on rest, and a click or Enter opens the card by the tile's path (`openCardFromConversation`); the strip's reply line stays a door, so its ids are links one press later.
+  The same words also link each web address the safe opener takes and each recorded task's key, as a card thread's words do, so the conversation's Mac links for addresses and keys are kept beside the card ids.
+  An id in a card's thread opens its card with the thread's card to come back to, so a past card opened there returns to it on close.
 - **Motion.**
   A new round rises 6 px into place over `--dur-med`, the rounds that stay glide up to their new places over `--dur-med`, the newest eases to the older round's strength, and the round pushed out leaves over `--dur-fast`; the working words leave over `--dur-fast` and the reply rises 4 px in over `--dur-med`.
   Under reduced motion the durations are zero, so every move is a cut, and the working mark turns ember and stands still.

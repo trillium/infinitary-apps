@@ -37,7 +37,9 @@ export class CardCommandsHome {
 
   /** The terminal a press on `computerId` opens: the person's pick, else Herdr, which the computer replaces with the system's own when it lacks it. */
   terminal(computerId: string): CardTerminal {
-    const known = this.installed.get(computerId);
+    const known =
+      this.installed.get(computerId) ??
+      (this.deps.isHome(computerId) ? this.deps.localInstalled() : undefined);
     return this.deps.saved().terminals[computerId] ?? (known ? defaultTerminal(known) : "herdr");
   }
 

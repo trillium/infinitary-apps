@@ -22,7 +22,7 @@ const BUILD_BOX = {
 function homeWith(
   on: boolean,
   computers = [STUDIO],
-  terminals: Record<string, "wezterm" | "iterm" | "system"> = {},
+  terminals: Record<string, "herdr" | "wezterm" | "iterm" | "system"> = { "dev-studio": "wezterm" },
 ): void {
   setCardCommandsHome(
     new CardCommandsHome({
@@ -100,7 +100,10 @@ describe("a native phone's view of a step that declares a command", () => {
   });
 
   it("names the one computer the button names and its terminal, however many the step names", () => {
-    homeWith(true, [STUDIO, { ...BUILD_BOX, connected: true }], { "dev-build": "iterm" });
+    homeWith(true, [STUDIO, { ...BUILD_BOX, connected: true }], {
+      "dev-studio": "wezterm",
+      "dev-build": "iterm",
+    });
     const [card] = terminalStepFor(
       stepCard(["dev-studio", "dev-build"]),
       terminalReadsOf(PHONE),
@@ -118,5 +121,11 @@ describe("a native phone's view of a step that declares a command", () => {
     ) as typeof cards;
     expect(card?.actions.map((action) => action.label)).toContain("Run on Build box");
     expect(card?.body).toContain("Runs at once in the system's own terminal on Build box");
+  });
+
+  it("names Herdr, the fork's default, when the person picked no terminal", () => {
+    homeWith(true, [STUDIO], {});
+    const [card] = terminalStepFor(cards, terminalReadsOf(PHONE)) as typeof cards;
+    expect(card?.body).toContain("Runs at once in Herdr on Studio");
   });
 });

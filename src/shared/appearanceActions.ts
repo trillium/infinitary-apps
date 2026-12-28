@@ -27,8 +27,8 @@ import {
   crewModelNamesValue,
   fastPathPressesValue,
   newOpensCardsValue,
-  screenStepsValue,
   readCardsAloudValue,
+  screenStepsValue,
   sendOpensConversationValue,
   sideBySideValue,
   sizeValue,
@@ -201,9 +201,6 @@ export const appearanceLines = {
   "screen-steps": {
     fields: ["screenSteps"],
     area: "general",
-  "read-cards-aloud": {
-    fields: ["readCardsAloud"],
-    area: "appearance",
     tier: "asked",
     change: "inf:settings:appearance:set",
     current: "inf:settings:appearance:get",
@@ -214,6 +211,15 @@ export const appearanceLines = {
     readValue: screenStepsValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `screen steps ${v.on ? "shown" : "hidden"}`,
+  },
+  "read-cards-aloud": {
+    fields: ["readCardsAloud"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
     line: "Read cards aloud, when asked: on (the default) puts a Read aloud button on each card in this window, which reads the card in this computer's own voice with Pause, Stop, line steps and speed; off removes the button and stops any reading. It changes only this window, never a card or another device.",
     toRequest: (v, current) => [{ ...(current as Appearance), readCardsAloud: v.on }],
     readValue: readCardsAloudValue,

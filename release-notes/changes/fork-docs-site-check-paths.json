@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-docs-site-check-paths",
+      "reason": "A change to only the fork's What's new scripts now builds and checks the docs site, as a change to the What's new script does; it changes which changes run the fork's docs site check, and nothing in the app or on the site."
+    }
+  ]
+}

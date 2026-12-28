@@ -93,6 +93,7 @@ describe("what the first mate and panels read of Settings, driven through the co
         washStrength: 30,
         size: 110,
         showCrewModelNames: false,
+        taskKeyNames: true,
       },
     ]);
     await core.dispatch("inf:settings:notifications:set", [false]);
@@ -106,6 +107,7 @@ describe("what the first mate and panels read of Settings, driven through the co
       "window-wash": { strength: 30 },
       "window-size": { size: 110 },
       "crew-model-names": { visible: false },
+      "task-key-names": { on: true },
       "crew-labels": { label: "off" },
       "ambient-music": { on: true, paused: false, style: "quiet-cove", volume: 25 },
       notifications: { enabled: false },
@@ -168,6 +170,7 @@ describe("what the first mate and panels read of Settings, driven through the co
       "captainAllowed",
       "current",
       "firstmateAllowed",
+      "line",
       "valueSchema",
     ]);
     expect(one).toMatchObject(

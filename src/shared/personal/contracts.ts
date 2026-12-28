@@ -771,6 +771,8 @@ export type PanelSettingValues = {
   "window-size": { size: number };
   /** Whether the crew labels show at all, whatever they show. */
   "crew-model-names": { visible: boolean };
+  /** Whether the window draws a task key's project part as the project's name. */
+  "task-key-names": { on: boolean };
   /** What each crewmate's label in the crew animation shows: its model, its task's key, its task's short title, or nothing. */
   "crew-labels": { label: "model" | "key" | "short" | "off" };
   /** Whether the ambient music is on, paused by the captain, its style and its volume in percent. */
@@ -1326,6 +1328,7 @@ export type PanelChangeSetting =
   | "side-by-side-views"
   | "start-at-login"
   | "summary-point"
+  | "task-key-names"
   | "theme"
   | "update-channel"
   | "update-check"

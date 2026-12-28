@@ -88,6 +88,8 @@
   "settingsAppearanceSizeDescription": "Make text and everything around it larger or smaller.",
   "settingsAppearanceSizeDescriptionKey": "Make text and everything around it larger or smaller. {key} changes the same size.",
   "settingsAppearanceSizeDescriptionKeys": "Make text and everything around it larger or smaller. {larger} and {smaller} change the same size.",
+  "settingsAppearanceTaskKeyNames": "Write task keys with project names",
+  "settingsAppearanceTaskKeyNamesDescription": "Task keys read lighthouse-4 instead of LIGH-4. Only how they are written changes.",
   "settingsAppearanceTheme": "Theme",
   "settingsAppearanceThemeAll": {
     "plural": "count",

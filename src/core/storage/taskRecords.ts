@@ -998,8 +998,19 @@ export class TaskStore {
     return childOrder(rows);
   }
 
-  /** A card's walk resolves every reference saved by key here, on each snapshot (INF-4464). */
+  /**
+   * A card's walk resolves every reference saved by key here, on each snapshot
+   * (INF-4464): a stored key wins, then a project's name and number (`storedKeyNamedIn`).
+   */
   byKey(key: string): TaskRecord | undefined {
+    const exact = this.byStoredKey(key);
+    if (exact) return exact;
+    const stored = storedKeyNamedIn(this.db, key);
+    return stored === null ? undefined : this.byStoredKey(stored);
+  }
+
+  /** The task whose stored key is `key` (any case), never one a project's name stands for. */
+  byStoredKey(key: string): TaskRecord | undefined {
     const row = prepared(this.db, `SELECT * FROM ${this.readTable()} WHERE key = ?`).get(
       key.toUpperCase(),
     ) as Row | undefined;

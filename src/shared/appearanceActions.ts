@@ -23,6 +23,8 @@ import {
   crewModelNamesValue,
   sideBySideValue,
   sizeValue,
+  taskKeyNamesValue,
+  tradeoffChartValue,
   washValue,
 } from "./settingValues";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";

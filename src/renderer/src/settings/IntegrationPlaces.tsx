@@ -7,6 +7,7 @@ import {
   placeWords,
 } from "@shared/integrations";
 import { focusPanelCard } from "../app/shellCommands";
+import { DrawnTaskKey } from "../cards/TaskKey";
 import { Button } from "../design";
 import { openKnowledgeDirections, useKnowledgeHere } from "../plugins/point/openKnowledge";
 import { ruleWords } from "./IntegrationRule";
@@ -116,7 +117,12 @@ export function TaskYeses({
         {shown.map((task) => (
           <li key={task.task} data-integration-task-yes={task.key ?? task.task}>
             <span className="fm-integrations-task-yes-title">
-              {task.key ? <span className="inf-mono">{task.key}</span> : null} {task.title}
+              {task.key ? (
+                <span className="inf-mono">
+                  <DrawnTaskKey>{task.key}</DrawnTaskKey>
+                </span>
+              ) : null}{" "}
+              {task.title}
             </span>
             {task.yeses.map((yes) => (
               <span

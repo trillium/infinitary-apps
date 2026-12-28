@@ -184,6 +184,10 @@ export type FrameMountSpec = {
    * without them links nothing.
    */
   taskKeys?: readonly string[];
+  /** Each project's name part by short key, for the keys the body writes by name. */
+  taskLabels?: Readonly<Record<string, string>>;
+  /** Whether the bridge draws keys with those names (the Task keys setting). */
+  taskNamed?: boolean;
   /**
    * A card body's mount: the bridge links the addresses its words write
    * (INF-7045), where a panel's words stay as written.
@@ -651,9 +655,30 @@ export class FrameController {
   }
 
   /** Pushes the keys a card body links; a document not yet born gets them on its `ready`. */
-  setTaskKeys(keys: readonly string[] | undefined): void {
-    this.spec = { ...this.spec, taskKeys: keys };
-    if (this.ready && keys) this.port.post({ fm: V, type: "tasks", keys: [...keys] });
+  setTaskKeys(
+    keys: readonly string[] | undefined,
+    labels?: Readonly<Record<string, string>>,
+    named?: boolean,
+  ): void {
+    this.spec = { ...this.spec, taskKeys: keys, taskLabels: labels, taskNamed: named };
+    if (this.ready && keys) this.port.post(this.tasksMessage(keys));
+  }
+
+  private tasksMessage(keys: readonly string[]): Extract<HostMessage, { type: "tasks" }> {
+    const { taskLabels, taskNamed } = this.spec;
+    return {
+      fm: V,
+      type: "tasks",
+      keys: [...keys],
+      ...(taskLabels && Object.keys(taskLabels).length > 0 ? { labels: { ...taskLabels } } : {}),
+      ...(taskNamed ? { named: true as const } : {}),
+    };
+  }
+
+  /** Pushes the computer names a card body links; a document not yet born gets them on its `ready`. */
+  setComputers(names: readonly string[] | undefined): void {
+    this.spec = { ...this.spec, computers: names };
+    if (this.ready && names) this.port.post({ fm: V, type: "computers", names: [...names] });
   }
 
   /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
@@ -770,7 +795,7 @@ export class FrameController {
           });
         }
         if (this.spec.taskKeys) {
-          this.port.post({ fm: V, type: "tasks", keys: [...this.spec.taskKeys] });
+          this.port.post(this.tasksMessage(this.spec.taskKeys));
         }
         if (this.spec.litKey) this.port.post({ fm: V, type: "lit", key: this.spec.litKey });
         if (this.spec.entryRefs) {

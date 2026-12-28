@@ -130,7 +130,9 @@ export function RecordPaneChrome({
   /** Title, tabs and body give way together while the top row stays pinned. */
   middle?: React.ReactNode;
 }) {
-  const keyCut = useCutWords(taskKey ?? undefined);
+  const shownKey = useDrawnTaskKey(taskKey ?? "");
+  const keyCut = useCutWords(taskKey ? shownKey : undefined);
+  const fastPathKeys = useCommandKeys("task.fast-path");
   // The find field stands where the status reason and the key were while it is open.
   const findField = useCardFindField();
   const findRoom = useFindFieldRoom();
@@ -251,7 +253,7 @@ export function RecordPaneChrome({
         <span style={{ display: "inline-flex", alignItems: "center", marginInlineStart: "auto" }}>
           {pin && taskKey ? (
             <IconButton
-              label={pinActionLabel(pin.pinned, taskKey)}
+              label={pinActionLabel(pin.pinned, shownKey)}
               size={28}
               data-record-pin={pin.pinned ? "pinned" : "unpinned"}
               aria-pressed={pin.pinned ? "true" : "false"}
@@ -380,6 +382,7 @@ export function RecordPaneFooter({
   /** A change of effort that waits for the turn to end, or reopens the conversation now. */
   effortSwitch?: RecordEffortSwitch;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const [confirming, setConfirming] = useState<"drop" | "close-done" | null>(null);
   const [closingDone, setClosingDone] = useState(false);
   const [pending, setPending] = useState<TaskLifecycleOp | null>(null);
@@ -521,8 +524,8 @@ export function RecordPaneFooter({
   const asking = confirming === "drop" && end !== null;
   const choosing = !asking && !askingDone && picking !== null;
   let confirmLine = "";
-  if (askingDone) confirmLine = closeDoneConfirm(taskKey);
-  else if (asking) confirmLine = dropQuestionOf(taskKey, end, effects);
+  if (askingDone) confirmLine = closeDoneConfirm(drawnKey);
+  else if (asking) confirmLine = dropQuestionOf(drawnKey, end, effects);
 
   let endButton: React.ReactNode = null;
   let nextButton: React.ReactNode = null;
@@ -723,7 +726,7 @@ export function RecordPaneFooter({
           pending={pending === "answer-done"}
           data-answer-done-control=""
           {...doneKeys}
-          note={answerDoneRest(taskKey)}
+          note={answerDoneRest(drawnKey)}
           onClick={() => run("answer-done")}
         >
           {RECORD_NEXT_LABELS["answer-done"]}
@@ -884,6 +887,7 @@ function MovePicker({
   disabled: boolean;
   onChoose: (id: string) => void;
 }) {
+  const drawnKey = useDrawnTaskKey(taskKey);
   const group = useRef<HTMLDivElement>(null);
   const firstMateName = useFirstMateName();
   const sentence = useMoveSentence();
@@ -916,7 +920,7 @@ function MovePicker({
     <div
       ref={group}
       role="radiogroup"
-      aria-label={m.recordMoveTaskTo({ key: taskKey })}
+      aria-label={m.recordMoveTaskTo({ key: drawnKey })}
       onKeyDown={onKeyDown}
       style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "var(--space-2)" }}
     >

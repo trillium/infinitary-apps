@@ -1,4 +1,5 @@
 import { PHONE_PUSH_RELAY } from "@shared/phonePush";
+import { drawTaskKeysIn, projectNameParts } from "@shared/taskKeys";
 import type { TaskBoard } from "@shared/tasks";
 import type { HostCapabilities } from "./host";
 import { authorAnswer } from "./notifications";
@@ -29,7 +30,7 @@ export function startHomeNotifier({
   homeName,
 }: {
   host: Pick<HostCapabilities, "notifications">;
-  settings: Pick<SettingsStore, "getNotificationsEnabled">;
+  settings: Pick<SettingsStore, "getNotificationsEnabled" | "getAppearance">;
   devices: Parameters<typeof cardNotifiers>[0]["phones"];
   /** A stand-in relay for development and end-to-end runs; absent, Infinitary's own. */
   relayUrl: string | undefined;
@@ -51,6 +52,11 @@ export function startHomeNotifier({
     relay: relayUrl ?? PHONE_PUSH_RELAY,
     ...(remoteAccessSignal ? { remoteAccessSignal } : {}),
     board,
+    // The Task keys setting draws a key in the Mac's own notification as the window does.
+    drawKeys: (text) =>
+      settings.getAppearance().taskKeyNames
+        ? drawTaskKeysIn(text, projectNameParts(board()?.projects ?? []))
+        : text,
     homeName,
     // The words' typed facts (INF-5030's plan): the task's project, its title
     // when the card shows its saved change story, and an author's answer.

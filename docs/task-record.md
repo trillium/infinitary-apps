@@ -294,13 +294,21 @@ Its parent is the `tasks.parent_id` column; its typed links (`blocks`, `related`
 `TASK_RELATIONSHIP_RULES` keeps each kind's rule distinct: how many one task names, whether it holds a start, whether a cycle is refused, where the other task must be, and whether a name that resolves to no task is kept.
 Only `blocks` holds a start, so naming a basis or a branch source never adds a scheduling dependency; the ready query reads no reference.
 Each family is read where it is kept: the parent and children through `TaskService.graph` (`children`, `ancestors`), the links each way through `TaskService.graph.linksFrom` and `linksTo`, and the references through `TaskService.archive.recordedReferences`, with who recorded each and when, where the store kept that.
-A reference row keeps the name as given (`ref`, a key or an id), the task it resolved to when it was recorded (`target_id`, provenance only), the actor and the time; a reference migrated from an older profile has no actor or time, since none was saved.
+A reference row keeps the name it was saved under (`ref`, a key or an id), the task it resolved to when it was recorded (`target_id`, provenance only), the actor and the time; a reference migrated from an older profile has no actor or time, since none was saved.
+A new task's shape that names a task by its id saves that id, since some readers look a task up by id alone (a plan part's outside-event wait, a review's builder); any other name that resolves, and every name an `update_task` edit sets, is saved as that task's stored key (its id when it has none), so a project's name written before a number never outlives a rename; a basis that names no task yet keeps the name as given.
 Each reference is read by the name it gives, resolved at every read as before, so `target_id` decides nothing.
 The rules a reference is checked against (`referenceRefusal`): an empty name names nothing; a basis may name no task yet, as a spawn names a plan step still being filed, while a branch source or an earlier attempt must name a task; none names the task itself; and a branch source is in the same project.
 A record's work shape still reads `basis`, `branch_from` and `escalate_from`, composed from the reference rows, so every reader of the shape reads the same words; the store refuses a shape write that names a different reference, which goes through `create`, `update_task` or `import` instead.
 The escalation stamp beside a retry (`escalated`) stays on the shape: it is a fact of how the retry ran, not a relationship.
 Migration 95 moved each name out of the shape into its row in one transaction before any service starts, keeping the name exactly as saved and recording the task it resolved to then.
-`v_task_links_v1` publishes the links, one row per link with each end's id and key, its type, actor and time, and `v_task_tags_v1` each task's tags (`docs/ui-plugins.md`, "The record, through SQL"), so a panel or an agent's `infinitary-task-axi sql` can count a project's follow-ups or waits in one query.
+`v_task_links_v1` publishes the links,
+one row per link with each end's id and key,
+its type,
+actor and time,
+and `v_task_tags_v1` each task's tags (`docs/ui-plugins.md`,
+"The record,
+through SQL"),
+so a panel or an agent's `infinitary-task-axi sql` can count a project's follow-ups or waits in one query.
 
 ## Where a task's time went
 
@@ -371,7 +379,7 @@ The rows go with the task when the record is purged.
 ## Derived, never stored: the basis and the review join
 
 The record keeps no stamp of a fact the graph already holds (migration 46 removed the two it had).
-A task's `basis` is recorded as the first mate named it (a key or an id, "Relationships"); whether it holds - the named task is done or has reported - is derived at every read (`TaskService.graph.basisHolds`, `basisOf`), so a step planned behind a still-running task reads grounded the moment that task answers, with no write.
+A task's `basis` is recorded as the task the first mate named, a key or an id saved as "Relationships" says; whether it holds - the named task is done or has reported - is derived at every read (`TaskService.graph.basisHolds`, `basisOf`), so a step planned behind a still-running task reads grounded the moment that task answers, with no write.
 The store strips `basis_verified` from any shape it is handed; the router still receives it, derived, beside the shape.
 The basis reads the same everywhere it is shown: `tasks.detail` carries `basis: { ref, verified }`, `v_tasks_v1` a `basis` column, and the export the name in the task's shape beside its reference rows.
 A review's builder is its parent (the one stored join), and which review a builder's verdict came from is read off that edge (`TaskService.graph.verdictReviewOf`: the newest review child opened at or before `reviewedAt`), never cached in the builder's delivery facts; the verdict's timeline event still names the review in its data, which is what the replay scorer reads.
@@ -394,7 +402,11 @@ For Automatic work or once a computer that runs work is on the list, a fourth re
 A local merge keeps Careful as asked; a closed snapshot whose shipped care differs from the care asked for explains it in More.
 Queued, interrupted and waiting work stays in place; the existing durable inbox carries policy notices to active and later resumed crews without starting a crew solely for that notice.
 A restart recovers a notice from the committed event if the app quit before enqueueing it (`CrewSupervisor.recoverPolicyNotices`).
-The edit's once-name, `task-policies:<revision>`, is saved after its notice and everything else the edit does, such as ending kept merge approvals, so a quit partway has the next start do all of it again.
+The edit's once-name,
+`task-policies:<revision>`,
+is saved after its notice and everything else the edit does,
+such as ending kept merge approvals,
+so a quit partway has the next start do all of it again.
 A start sends nothing for an edit whose name is saved and reads none of its task's history; for any other it reads the task's newest policy edit alone.
 Newly closed work snapshots its effective policies beside the closed outcome (`delivery.closedPolicies`), without creating or rewriting a routing shape; policy edits refuse closed tasks, reviews, answers and the personal workspace.
 The merge and care semantics, including the final asynchronous boundary, are in `docs/delivery-rigor.md`, “Changing policy on open work”.

@@ -386,6 +386,14 @@ export function appearanceSlice(set: ShellSet, get: ShellGet): AppearanceSlice {
       set(switchCardView(get(), cardView));
       saveAppearance("cardView", { cardView });
     },
+    setTaskKeyNames: (taskKeyNames) => {
+      set({ taskKeyNames });
+      saveAppearance("taskKeyNames", { taskKeyNames });
+    },
+    setTradeoffChart: (tradeoffChart) => {
+      set({ tradeoffChart });
+      saveAppearance("tradeoffChart", { tradeoffChart });
+    },
     setSideBySideViews: (sideBySideViews) => {
       set({ sideBySideViews });
       saveAppearance("sideBySideViews", { sideBySideViews });

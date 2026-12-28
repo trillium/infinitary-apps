@@ -14,6 +14,7 @@ export const PANEL_SETTING_NAMES = [
   "window-wash",
   "window-size",
   "crew-model-names",
+  "task-key-names",
   "crew-labels",
   "ambient-music",
   "notifications",
@@ -21,6 +22,7 @@ export const PANEL_SETTING_NAMES = [
   "summary-point",
   "personal-resources",
   "panels-switch",
+  "hats",
 ] as const;
 export type PanelSettingName = (typeof PANEL_SETTING_NAMES)[number];
 export const panelSettingNameSchema = z.enum(PANEL_SETTING_NAMES);

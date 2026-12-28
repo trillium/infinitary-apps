@@ -1131,7 +1131,19 @@ export class TaskService {
       const targets = named.map(([kind, ref]) => [kind, ref, this.resolve(ref)] as const);
       this.writer.store.insert({ ...record, shape: stored });
       for (const [kind, ref, target] of targets)
-        recordReference(this.writer, record, kind, ref, target, actor, at);
+        recordReference(
+          this.writer,
+          record,
+          kind,
+          // Written as an id, a reference stays that id: some readers look their
+          // task up by id alone, such as a plan part's outside-event wait and a
+          // review's builder. Any other form saves as the stored key or id, so a
+          // project's name written before a number never outlives a rename.
+          target ? (ref.trim() === target.id ? target.id : keyOrId(target)) : ref,
+          target,
+          actor,
+          at,
+        );
       this.writer.touch(record.id);
       // The insert writes the fixed columns; the computer rides the same
       // write as a patch, so one change carries the row and its placement.

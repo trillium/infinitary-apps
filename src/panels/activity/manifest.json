@@ -5,5 +5,5 @@
   "order": 10,
   "size": "content",
   "newestLast": true,
-  "reads": ["feed.recent", "tasks.board", "tasks.search"]
+  "reads": ["feed.recent", "tasks.board", "tasks.search", "settings.current"]
 }

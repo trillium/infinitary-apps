@@ -2,8 +2,16 @@ import { CARD_LEAVE, wordedNoteDone } from "@shared/cardLeave";
 import { type Card, cardPresentation, firstmateOwnCard } from "@shared/cards";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
-import { type KeyboardEvent, useId, useLayoutEffect, useRef, useState } from "react";
-import { useCardTask } from "../../cards/cardTask";
+import { displayTaskKey, splitTaskKey } from "@shared/taskKeys";
+import {
+  type KeyboardEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { cardTaskOf, useCardTask } from "../../cards/cardTask";
 import { HEAD_PROJECTS_SHOWN } from "../../cards/TaskKey";
 import { taskKeyIndex } from "../../cards/taskLinks";
 import { CARD_MAX_HEIGHT, cardKindChip } from "../../design/cards/ResponseCard";
@@ -156,6 +164,14 @@ export function CardList({
   onDone,
   onBringBack,
 }: CardListProps) {
+  const { labels } = useTaskKeyNames();
+  const twoLines = usePhoneWidth() || column;
+  const touchOnly = useTouchOnly();
+  // A row's task can reach the board after the list drew; its key then widens the column.
+  useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
+  // Each board read can move a row's project, and names each group's.
+  const { projectNames } = useProjectFocus();
+  const { groups, order } = listOrder(entries, boardPlaces);
   const listRef = useRef<HTMLDivElement>(null);
   const [asideOpen, setAsideOpen] = useState(false);
   const rowId = useId();
@@ -220,7 +236,21 @@ export function CardList({
       aria-hidden={resting || column ? undefined : true}
       // The stage's depth wrapper moves the list (`CardLayer`); this only
       // keeps the keyboard and readers off it while an entry is open.
-      style={{ width, maxWidth: "100%" }}
+      style={
+        {
+          width,
+          maxWidth: "100%",
+          "--card-list-key": listKeyWidth(
+            // A folded put-aside card draws no row, so it widens nothing: only an open fold's rows count.
+            [...entries, ...(asideOpen ? aside : [])].map((entry) => ({
+              ...entry,
+              // A row draws its task's key, which a card names by task rather than by key.
+              taskKey: isHeldEntry(entry) ? heldHeading(entry).key : cardTaskOf(entry)?.key,
+            })),
+            labels,
+          ),
+        } as React.CSSProperties
+      }
     >
       <div
         data-card-list-surface=""
@@ -385,7 +415,14 @@ function useCardRow(card: Card): RowFacts {
  * head reads them (`CardProjectParts`), then First mate.
  */
 function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
-  if (!facts.projects) return <TaskKeyText>{facts.key}</TaskKeyText>;
+  const { labels } = useTaskKeyNames();
+  if (!facts.projects) {
+    return (
+      <TaskKeyText projectLabel={labels.get(splitTaskKey(facts.key)?.project ?? "")}>
+        {facts.key}
+      </TaskKeyText>
+    );
+  }
   const shown = facts.projects.slice(0, HEAD_PROJECTS_SHOWN);
   const strong = { color: "var(--fg-1)", fontWeight: 500 } as const;
   return (
@@ -394,7 +431,7 @@ function RowKey({ facts }: { facts: Pick<RowFacts, "key" | "projects"> }) {
         <span key={key}>
           {index > 0 && " · "}
           <span data-project-key-part={key} style={strong}>
-            {key}
+            {labels.get(key) ?? key}
           </span>
         </span>
       ))}
@@ -442,6 +479,41 @@ function projectsLead(projects: readonly string[]): string {
 
 /** The kind chip's column fits the widest chip, so every row's key and title line up. */
 const CHIP_WIDTH = 104;
+
+/**
+ * The key column's width for these cards: wide enough for the longest first
+ * mate row's projects and First mate, so First mate is never cut off, and
+ * shared by every row, so their titles still line up. The width lands in the
+ * row's grid, so `ch` is measured in the row's UI font, wider than the key's
+ * small mono: that extra room is what keeps a wide CJK word for First mate whole.
+ * A fixed track, not a max-content one: a narrow column would shrink a max-content
+ * key and cut it.
+ */
+export function listKeyWidth(
+  cards: readonly { projects?: Card["projects"]; taskKey?: string | undefined }[],
+  labels: ReadonlyMap<string, string> = new Map(),
+): string {
+  // The longest key these cards draw, a task's key with its project's name included, up to the dense-row cap (design skill, TaskKey, "Long names").
+  const named = Math.min(
+    KEY_NAME_MAX,
+    Math.max(
+      0,
+      ...cards.map((card) => (card.taskKey ? displayTaskKey(card.taskKey, labels).length : 0)),
+    ),
+  );
+  const longest = Math.max(
+    named,
+    ...cards.flatMap((card) =>
+      card.projects
+        ? [
+            `${projectsLead(card.projects.map((project) => labels.get(project.key) ?? project.key))} · ${m.crewmateFirstmate()}`
+              .length,
+          ]
+        : [],
+    ),
+  );
+  return longest === 0 ? `${KEY_WIDTH}px` : `max(${KEY_WIDTH}px, ${longest}ch)`;
+}
 
 /**
  * The surface's columns, which every row takes as a subgrid: the key column

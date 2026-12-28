@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { LINE_ENDER_CASES } from "./lineEnderCases";
+import { LINE_ENDER_CASES } from "./fork_lineEnderCases";
 import { DEFAULT_LINE_ENDERS, lineEnderWords, matchLineEnder } from "./lineEnders";
 
 /**

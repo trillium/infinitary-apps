@@ -2361,7 +2361,7 @@ While Infinitary is closed, the same moments reach the phone as notifications, b
 ## Line enders
 
 The message box, a card's reply and a task's message box send themselves when their last word is one of the computer's line enders, by the desktop's rules (`docs/composer.md`, "Line enders", "On the phone").
-The kit holds the read (`ReadOnlySession.lineEnders`, asked only of a computer that lists `line-enders-settings`), the match (`PhoneLineEnders`) and the wait (`PhoneLineEnderWait`); `PhoneLineEnderField.swift` binds a field to it and tints the box behind its words while it waits.
+The kit holds the read (`ReadOnlySession.lineEnders`, asked only of a computer that lists `line-enders-settings`), the match (`PhoneLineEnders`) and the wait (`PhoneLineEnderWait`); `fork_PhoneLineEnderField.swift` binds a field to it and tints the box behind its words while it waits.
 Its tests are `PhoneLineEndersTests` (the desktop's phrase table and the wait, by a hand-run timer) and the compose journey's line ender step (`PhoneJourney+TalkCompose.swift`).
 
 ## Card pushes

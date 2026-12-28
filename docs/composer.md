@@ -684,7 +684,7 @@ It starts on with bravely, beverly, gravely, briefly and lap; the first mate cha
 
 The iPhone and iPad app's message box, a card's reply and a task's message box (the Crewmate tab's) follow the rules above, with the differences named below, reading the switch and the words from the computer it is joined to (`inf:settings:line-enders:get`, and again when the computer pushes `inf:settings:line-enders`).
 A computer that does not list `line-enders-settings` leaves them as they were.
-The match is the desktop's, written again in `PhoneLineEnders` and held to the table in `src/shared/lineEnderCases.ts`, which `scripts/generate-phone-line-enders.ts` hands the phone's tests.
+The match is the desktop's, written again in `PhoneLineEnders` and held to the table in `src/shared/fork_lineEnderCases.ts`, which `scripts/fork_generate-phone-line-enders.ts` hands the phone's tests.
 The wait is `PhoneLineEnderWait` in the kit: the field's text is bound through `typed`, whose setter runs only for an edit the person makes, so a draft restored after a refused send, recalled, or put in by a card never starts a wait.
 After one second the word goes and the box sends as its Send button does (the wait's closures are made again with every text, so it reads and sends the box as it then stands), and a refused send keeps the text without the word.
 A wait starts only on an edit that ends at or after the ender, as on the desktop, so a correction earlier in a draft that already ends in one sends nothing.

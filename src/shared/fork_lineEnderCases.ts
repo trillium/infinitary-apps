@@ -2,7 +2,7 @@
  * Phrases a message box's line ender is matched against, with what the match
  * leaves to send (`null`: the text ends in no ender). The desktop's tests and
  * the iPhone's (`PhoneLineEndersTests`, through the fixture
- * `scripts/generate-phone-line-enders.ts` writes) read this one table, so the
+ * `scripts/fork_generate-phone-line-enders.ts` writes) read this one table, so the
  * two matchers agree. The phrases are ones the captain's other dictation apps test.
  */
 export type LineEnderCase = { text: string; rest: string | null };

@@ -3,7 +3,7 @@ import Testing
 @testable import InfinitaryKit
 
 /// The captain's ask (FORK-1494): a message ending in one of their line enders sends what stands before it, as on the
-/// computer. The phrases are the desktop's own table (`scripts/generate-phone-line-enders.ts`), so the two agree.
+/// computer. The phrases are the desktop's own table (`scripts/fork_generate-phone-line-enders.ts`), so the two agree.
 @MainActor
 struct PhoneLineEndersTests {
     private struct Table: Decodable {
@@ -13,7 +13,7 @@ struct PhoneLineEndersTests {
     }
 
     private static let table: Table = {
-        let url = Bundle.module.url(forResource: "PhoneLineEnders.generated", withExtension: "json", subdirectory: "Fixtures")!
+        let url = Bundle.module.url(forResource: "fork_PhoneLineEnders.generated", withExtension: "json", subdirectory: "Fixtures")!
         return try! JSONDecoder().decode(Table.self, from: Data(contentsOf: url))
     }()
 

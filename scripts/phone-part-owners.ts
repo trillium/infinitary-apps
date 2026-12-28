@@ -55,8 +55,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneDailyLockView.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneDailyLock.swift",
     // The line ender every part's message box, card reply and task message box waits on (docs/composer.md).
-    "ios/Infinitary/InfinitaryApp/PhoneLineEnderField.swift",
-    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneLineEnders.swift",
+    "ios/Infinitary/InfinitaryApp/fork_PhoneLineEnderField.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/fork_PhoneLineEnders.swift",
     // What every part's message box, card field and steer box takes from the photo picker, and the photos waiting in it.
     "ios/Infinitary/InfinitaryApp/PhonePhotoPicking.swift",
     "ios/Infinitary/InfinitaryApp/PhoneWaitingPhotos.swift",

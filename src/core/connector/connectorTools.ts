@@ -61,6 +61,7 @@ import {
   WHO_ALLOWS,
 } from "./connectorConsentWords";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
+import { type NewTask, newTaskTool } from "./newTaskTool";
 import {
   PicturedAnswer,
   type ScreenshotAsk,
@@ -98,6 +99,8 @@ export type ConnectorHost = {
   holds: (card: string) => CardHolds;
   /** Drops one note into the inbox, as `infinitary-axi note` does. */
   note: (text: string, source: string) => unknown;
+  /** Files one task and starts it, as the first mate's own spawn does; absent where no crew runs. */
+  startTask?: (task: NewTask) => Promise<{ taskId: string }>;
   /** Which card each window and phone shows (docs/screens.md); absent where no screen is kept. */
   screens?: Pick<Screens, "list" | "revision" | "changedAfter" | "front" | "press" | "release">;
   /**
@@ -1311,6 +1314,22 @@ export class ConnectorTools {
           return { task: input.key, [input.button]: "yes" };
         },
       }),
+      t(
+        newTaskTool({
+          start: async (task) => {
+            if (!this.host.startTask) throw new ToolRefused("This first mate starts no tasks here");
+            return this.host.startTask(task);
+          },
+          repos: async () =>
+            (await this.host.dispatch("inf:repos:list", [])) as {
+              id: string;
+              name: string;
+              kind: string;
+            }[],
+          keyOf: async (id) =>
+            ((await this.host.dispatch("inf:tasks:detail", [id])) as { key: string }).key,
+        }),
+      ),
       t({
         name: "screens",
         ability: "screens",

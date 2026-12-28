@@ -63,12 +63,12 @@ import {
   handOffShape,
   mergeFromWaits,
   resolveEscalation,
+  takenDecisionCards,
   UNSAFE_DATA_READER_ANSWERS,
   UNSAFE_DATA_READER_ANSWERS_RULE,
   UNSAFE_DATA_READER_PROJECT,
   withDeliverable,
   workShape,
-  takenDecisionCards,
 } from "./workShape";
 
 /** What the intake reaches of the supervisor beyond its options. */
@@ -450,7 +450,11 @@ export class TaskIntake {
     const crewStarted = this.crewStarted(input.shape, input.origin);
     const shape = withDeliverable(
       {
-        ...workShape(this.options.tasks, this.withFilersCards(input.shape, placement.parentId), escalation),
+        ...workShape(
+          this.options.tasks,
+          this.withFilersCards(input.shape, placement.parentId),
+          escalation,
+        ),
         ...crewStarted,
         ...handOff,
         ...(runsOnAsk ? { runs_on_ask: runsOnAsk } : {}),

@@ -1,4 +1,8 @@
-import { DECISION_REASON_ENGLISH, DECISION_REASONS, type DecisionReason } from "@shared/decisionCards";
+import {
+  DECISION_REASON_ENGLISH,
+  DECISION_REASONS,
+  type DecisionReason,
+} from "@shared/decisionCards";
 
 /**
  * What a crewmate's card declares that makes it something other than a

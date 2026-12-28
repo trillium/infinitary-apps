@@ -302,7 +302,11 @@ describe("live task policies", () => {
     });
     expect(tasks.policiesOf(asked)?.autonomy.value).toBe(false);
     // A project whose work goes to someone else's keeps asking.
-    (project as { contribution?: unknown }).contribution = { upstream: {}, fork: null, destination: null };
+    (project as { contribution?: unknown }).contribution = {
+      upstream: {},
+      fork: null,
+      destination: null,
+    };
     expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
     // The captain's reset to the project takes the start-time value away.
     delete (project as { contribution?: unknown }).contribution;
@@ -328,7 +332,11 @@ describe("live task policies", () => {
     const lesson = seedTask(tasks, {
       id: "lesson",
       title: "Fractions",
-      intent: { goal: "Teach fractions", userWords: "teach me fractions", kind: "personal-ui" as const },
+      intent: {
+        goal: "Teach fractions",
+        userWords: "teach me fractions",
+        kind: "personal-ui" as const,
+      },
       status: "running",
     });
     expect(() =>
@@ -362,7 +370,12 @@ describe("live task policies", () => {
       prompt: "Fix it",
     }).record;
     expect(tasks.decisionCardsOf(filed)).toEqual({ value: "handle", source: "task" });
-    const plain = seedTask(tasks, { id: "plain", title: "Plain", repoId: "project", status: "running" });
+    const plain = seedTask(tasks, {
+      id: "plain",
+      title: "Plain",
+      repoId: "project",
+      status: "running",
+    });
     const second = tasks.fileFollowup({
       id: "followup-2",
       originId: plain.id,

@@ -44,7 +44,6 @@ import { type ContractChangeName, contractChange } from "../connection/contractC
 import type { CaptainPlace } from "../devices/captainPlaces";
 import { crewmateCardPicturesDir } from "../paths";
 import { lintCrewmateCard } from "../pi/cardLint";
-import { decisionReasonRefusal } from "./decisionReason";
 import {
   emittedAction,
   parseStableCardId,
@@ -78,6 +77,7 @@ import { allowsStop, standingAction, standingRefusal, standingStrip, yesStrip } 
 import { type CardChecksDeps, pendingCiGate } from "./crewmateCardChecks";
 import type { TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions, FirstmateHooks } from "./crewSupervisorOptions";
+import { decisionReasonRefusal } from "./decisionReason";
 import { currentHandoff, mergeHandoff } from "./draftHandoff";
 import {
   type CoveredFailure,
@@ -940,8 +940,7 @@ export class CrewmateCards {
     // Under Just handle it a decision card names why the choice is the
     // user's (docs/fleet.md, "Decision cards").
     const taskRecord = this.options.tasks.get(task.id);
-    const handled =
-      taskRecord && this.options.tasks.decisionCardsOf(taskRecord).value === "handle";
+    const handled = taskRecord && this.options.tasks.decisionCardsOf(taskRecord).value === "handle";
     const unreasoned = handled
       ? decisionReasonRefusal({
           actions: finished.actions,

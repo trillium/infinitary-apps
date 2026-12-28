@@ -42,7 +42,10 @@ export const taskPolicyStateSchema = taskPolicyEditsSchema.extend({
 export type TaskPolicyState = z.infer<typeof taskPolicyStateSchema>;
 export type PolicyRepo = Pick<RepoView, "delivery"> &
   Partial<
-    Pick<RepoView, "autonomy" | "rigor" | "kind" | "decisionCards" | "workingBranch" | "contribution">
+    Pick<
+      RepoView,
+      "autonomy" | "rigor" | "kind" | "decisionCards" | "workingBranch" | "contribution"
+    >
   >;
 export type PolicyRecord = {
   kind?: string;
@@ -179,8 +182,7 @@ export function effectiveTaskPolicies(
       const direction = autonomyAsk === true ? autonomyDirectionOf(record) : undefined;
       return {
         value,
-        source:
-          autonomyAsk === undefined && !handled ? ("project" as const) : ("task" as const),
+        source: autonomyAsk === undefined && !handled ? ("project" as const) : ("task" as const),
         ...(direction ? { direction } : {}),
       };
     })(),

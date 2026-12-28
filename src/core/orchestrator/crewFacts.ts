@@ -1018,8 +1018,7 @@ export class CrewFacts {
         // rigor above is absent on the same rows for the same reason.
         ...(repo?.kind === "personal" || deliverableOf(record) !== "change"
           ? {}
-          : { autonomy: autonomyForRecord(record, repo?.autonomy, autonomyHandled(record, repo)),
-            }),
+          : { autonomy: autonomyForRecord(record, repo?.autonomy, autonomyHandled(record, repo)) }),
       };
     });
   }

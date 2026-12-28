@@ -1,7 +1,7 @@
 # A connected program starts a new task and its crewmate
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: none yet (named once it lands on the fork's main)
+- Commits: `8a84026cb`
 - Upstream change: none
 - Present in the tree: `src/core/connector/newTaskTool.ts` `src/core/connector/newTaskTool.test.ts` `docs/connector.md`
 

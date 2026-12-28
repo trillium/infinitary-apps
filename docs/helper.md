@@ -828,19 +828,49 @@ A failed refresh retains its refusal in memory, so a cached reader sees the same
 An expired refusal or observation reads stale; no raw history is kept.
 
 `ComputerResourceFeed` (`src/core/placed/computerResourceFeed.ts`) owns one demand-leased loop for all those consumers, over the existing `ComputerResources` receiver and sampler.
-Rounds come every two seconds, or every four while only Use cells ask (below); each round asks every computer not still answering its last ask and not sampled since the round was due, with the receiver's existing single-flight timeout boundary, and publishes completed readings as whole snapshots.
-Between rounds, a contact or task change asks only a computer no sample began on in the last two seconds; a round never tests those two seconds, since its timer counts from before the last round's samples began and can fire a hair short of its wait.
-A task record's Use cell reads with `"task-use"` (`readForUse`), which holds the same lease and cache as every other read but is told apart from them: while Use cells are all that ask and no crew work goes on (`crewAtWork`), each round waits four seconds (`RESOURCE_TASK_USE_REFRESH_MS`) instead of two, so an idle task's Use figure may be two seconds older and each minute starts half the process listings.
-Any other read - a panel, the catalog, an agent's read, `readCurrent` or `readNext` - and any crew work, including a line that still needs the rounds' orders, brings the waiting round back to two seconds after the round it follows, starting it at once when that has passed; the waiting round is replaced, never joined by another.
+Rounds come every two seconds,
+or every four while only Use cells ask (below);
+each round asks every computer not still answering its last ask and not sampled since the round was due,
+with the receiver's existing single-flight timeout boundary,
+and publishes completed readings as whole snapshots.
+Between rounds,
+a contact or task change asks only a computer no sample began on in the last two seconds;
+a round never tests those two seconds,
+since its timer counts from before the last round's samples began and can fire a hair short of its wait.
+A task record's Use cell reads with `"task-use"` (`readForUse`),
+which holds the same lease and cache as every other read but is told apart from them:
+while Use cells are all that ask and no crew work goes on (`crewAtWork`),
+each round waits four seconds (`RESOURCE_TASK_USE_REFRESH_MS`) instead of two,
+so an idle task's Use figure may be two seconds older and each minute starts half the process listings.
+Any other read - a panel,
+the catalog,
+an agent's read,
+`readCurrent` or `readNext` - and any crew work,
+including a line that still needs the rounds' orders,
+brings the waiting round back to two seconds after the round it follows,
+starting it at once when that has passed;
+the waiting round is replaced,
+never joined by another.
 Once that other demand ends, the next round waits four seconds again.
 A read with no waiting round starts one at once, as before, so a Use cell opened at rest reads at once.
-Four seconds stays inside the sampler's five-second reuse window, so each round still measures processor time on from the last round's endpoint; a round woken more than a second late takes a fresh quarter-second window instead.
+Four seconds stays inside the sampler's five-second reuse window,
+so each round still measures processor time on from the last round's endpoint;
+a round woken more than a second late takes a fresh quarter-second window instead.
 Every reading stays inside the ten-second freshness allowance, and each push carries its own receiver-owned age.
-A window sends the argument only to a home whose welcome lists `task-use-readings` (`taskUseReadArgsFor`, `src/main/view/taskUseReadings.ts`), both the window on the first mate's own computer and one controlling it from another computer, so an older home is read without it and keeps its two-second cadence, and an older window's plain read keeps two seconds on a newer home.
+A window sends the argument only to a home whose welcome lists `task-use-readings` (`taskUseReadArgsFor`,
+`src/main/view/taskUseReadings.ts`),
+both the window on the first mate's own computer and one controlling it from another computer,
+so an older home is read without it and keeps its two-second cadence,
+and an older window's plain read keeps two seconds on a newer home.
 Just before it asks for new readings it calls its `onSample` listeners, so what a listener notes there happened before every sample those readings carry; Automatic placement witnesses running tasks there (below, "Automatic starts").
 A contact change immediately publishes the invalidated state; old pending replies cannot fill a new connection's cache.
 A task change publishes only when it starts crew work or moves a computer's declared runs, so a run waiting in the line shows at once while other task writes send nothing (INF-2420).
-Each round sets the next one before it publishes and refreshes, so a task change heard inside it, such as the note that keeps an ended heavy run on its task, joins that round instead of starting a second loop; `src/core/placed/computerResourceFeed.rounds.test.ts` checks on the real feed, task record and loads that at most one round waits, one while anything asks, and every round asks every computer not sampled since it was due, in every order of its steps up to its bound.
+A round can change a task itself, as when its line starts a waiting heavy run or an ended run is kept on its task; that change joins the round under way and never starts a second loop.
+`src/core/placed/computerResourceFeed.rounds.test.ts` checks on the real feed,
+task record and loads that at most one round waits,
+one while anything asks,
+and every round asks every computer not sampled since it was due,
+in every order of its steps up to its bound.
 A slow computer cannot hold another computer's completed reading back.
 The renderer shares one upstream push subscription and freezes each pushed value before fanning it out to its local readers.
 Read-catalog subscribers renew demand every five seconds; those requests return the shared cache rather than starting their own loops.
@@ -858,7 +888,10 @@ the first order after a contact collects runs that ended while it was away,
 and the next order names the ended runs the home kept.
 A task that only waits on the captain, a review or a check keeps nothing going, so an app at rest with a card up starts no sampling programs every two seconds; a turn's start and end are task writes, so the feed hears both at once.
 Automatic placement asks with `readCurrent`, which renews demand and, when no round is running, as at rest, starts one and waits for it, so a start at rest still reads fresh numbers; while a round is already running it waits for that round instead.
-Memory warnings read every completed round, every four seconds while only a Use cell asks, and on a Mac the host's one-minute clock also reads each Mac in reach for them, so a warning at rest arrives within a minute.
+Memory warnings read every completed round,
+every four seconds while only a Use cell asks,
+and on a Mac the host's one-minute clock also reads each Mac in reach for them,
+so a warning at rest arrives within a minute.
 That one-minute reading exists only for Macs, where it also watches the file change service, so a Linux or Windows home, and a work computer that is not a Mac, reads no memory at rest: a warning there, such as one for a finished task's leftover programs, waits for the next crew work or screen ask.
 A read already in flight stays bounded by its timeout.
 Closing the core stops the loop and invalidates the receiver.

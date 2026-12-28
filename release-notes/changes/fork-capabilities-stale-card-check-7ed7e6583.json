@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-stale-card-check-7ed7e6583",
+      "reason": "Names a landed commit in the fork's .capabilities/stale-card-check.md; it changes no code a person runs."
+    }
+  ]
+}

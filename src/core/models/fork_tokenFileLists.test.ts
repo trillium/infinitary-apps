@@ -112,7 +112,11 @@ async function computer(handedToken: ClaudeModelRow[] = TOKEN_PICKER_ROWS) {
   mkdirSync(terminal, { recursive: true, mode: 0o700 });
   const claude = new ClaudeAuthBackend({
     available: () => true,
-    client: async () => ({ state: "ready", executable: "claude", version: DESCRIPTOR_CLIENT_FLOOR }),
+    client: async () => ({
+      state: "ready",
+      executable: "claude",
+      version: DESCRIPTOR_CLIENT_FLOOR,
+    }),
     configDir: () => terminal,
     setupTokenDir: tokens,
     run: async () => ({ code: 0, stdout: "", stderr: "" }),

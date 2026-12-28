@@ -79,7 +79,9 @@ export async function tokenFileListRead(
  * model per family, and the shipped list keeps the starters a family's
  * newer generation has not replaced yet.
  */
-export function tokenFilePickerModels(rows: readonly ClaudeModelRow[]): { id: string; name: string }[] {
+export function tokenFilePickerModels(
+  rows: readonly ClaudeModelRow[],
+): { id: string; name: string }[] {
   const shipped = CLAUDE_MODELS.map(({ id, name }) => ({ id, name }));
   const named = new Set(shipped.map((model) => model.id));
   return [...shipped, ...claudeServedModels(rows).filter((model) => !named.has(model.id))];

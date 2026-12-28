@@ -15,11 +15,31 @@ Task and project context can organize discovery, requests and history, but canno
 It widens secret authority in two places.
 The task record's project and working copy decide which copies a saved exact-run Allow covers ("A decision that follows the project"), so a same-user program in another copy of that project, on this computer or on any computer that runs work, can run the same unchanged program, files and arguments; each of those computers binds the program's path and content, as it already must for Only this time.
 A secret the person set to Always allowed ("Always allowed") is used with no card by any program the crew runs, from any task, on any of their computers, so any same-user program holding a task's channel file can use it; the person accepts that when they set it, for keys whose provider caps what a use can cost.
-One task-sized grant exists, Allow for this task ("Allow for this task"): the person, in the first mate's computer's own window under its fresh system confirmation, or on an approving phone, Mac or Windows PC under that device's confirmation and signature, lets any program in one task use exactly these secrets until the task closes, on the computer the program runs on: the first mate's computer, or one computer that runs work.
+One task-sized grant exists,
+Allow for this task ("Allow for this task"):
+the person,
+in the first mate's computer's own window under its fresh system confirmation,
+or on an approving phone,
+Mac or Windows PC under that device's confirmation and signature,
+lets any program in one task use exactly these secrets until the task closes,
+on the computer the program runs on:
+the first mate's computer,
+or one computer that runs work.
 Its task is the app's own channel's word for who asked, never an authenticated identity, so a same-user program holding that task's channel file can use the allowance while it lasts; the person accepts that when they press it.
-It widens which programs that task may run with these secrets, never which secrets, which task or which computer: each run's own program and interpreter stay bound by path and content and are checked again right before it starts, while the program itself, the script, its arguments and the files it reads are not judged.
+It widens which programs that task may run with these secrets,
+never which secrets,
+which task or which computer:
+each run's own program and interpreter stay bound by path and content and are checked again right before it starts,
+while the program itself,
+the script,
+its arguments and the files it reads are not judged.
 On a computer that runs work, that computer binds the program's path and content and checks them again before the start, as it already must for Only this time, so a yes for a run there trusts that computer as much as one use there does, and no more.
-A native program and a Windows program run where they are rather than from a private copy, bound by digest and hashed again right before they start ("The recipient"), as does the run Allow for this task is pressed on: a same-user program that swaps such a file between that check and the start can run its own code with the secrets, and under a saved exact-run Allow, a task's allowance or a secret at Always allowed it can try again without a card.
+A native program and a Windows program run where they are rather than from a private copy,
+bound by digest and hashed again right before they start ("The recipient"),
+as does the run Allow for this task is pressed on:
+a same-user program that swaps such a file between that check and the start can run its own code with the secrets,
+and under a saved exact-run Allow,
+a task's allowance or a secret at Always allowed it can try again without a card.
 The person accepts that gap for programs that cannot run without the files beside them; scripts and file arguments keep their private copies under Only this time and a saved exact-run Allow, while a run whose every secret is Always allowed starts where it is.
 One protected owner must independently validate the exact recipient and operation against fresh human approval or protected saved rules.
 Protect custody and the authority-producing state, not just an encrypted file.
@@ -45,6 +65,17 @@ A task on another computer lists and shows the same catalog: its command there a
 On a computer whose app lists the contract change `secret-uses-elsewhere`, the same command also checks and asks for uses ("On a computer that runs work").
 One that also lists `secret-asks-elsewhere` asks the home to keep a secret too, and its crewmate reads the same line as one here; one without it reads `CREWMATE_SECRETS_THERE_LINE`: the same words without the ask to keep a secret, which that command does not offer.
 On an older one, `inject`, `status` and `cancel` answer `unavailable` with a fixed explanation, no value, receipt, approval or custody reaches it, and its crewmate reads `CREWMATE_SECRETS_CATALOG_LINE`.
+Every `list` answers a typed `storage` state beside the list: `open`, `locked`, `key-unreadable` (the custody read failed, or the key was lost or replaced) or `opening` (`SecretsStorageState`, `storageState.ts`).
+An empty list means nothing is kept only beside `open`: a store that opened while locked or unreadable lists nothing, so any other state comes with words naming what repairs it (`SECRETS_STORAGE_WORDS`, `commandWords.ts`), which follow the repairs Settings → Secrets offers: Unlock, Check again, and recovery where the key was lost.
+`SecretsSettings.storage` reads the state; a store that opened locked or unreadable is opened again first, so an unlock done in the system's own prompt shows without a restart.
+A command still waiting on the store's opening 20 s after it began (`STORAGE_OPENING_MS`) answers `storage: opening` and begins nothing, well inside the command's minute, so "The command did not answer in time" means Infinitary itself did not answer.
+`check` and `inject` answer the same state and words beside `unavailable` when storage is the cause, and `show` answers it instead of a bare `unavailable`.
+A task on another computer reads the home's state and its own repair words through the optional `storage` and `storageHelp` of the `inf:work:secrets` answer (`secrets-storage-state`), on its catalog and on the command that checks and injects there (`SecretUsesThere.storage`); a home without them answers none, and its list then carries no state, never `open`.
+A bring on a locked store raises its card with Unlock in place of Bring, as an ask does; Unlock runs the system's prompt and the card then stands as storage stands (Bring, Unlock again, the opening notice while the store is still opening, or ended where the key cannot be read).
+Where nothing can unlock it (a Linux home with no display), the card says so and keeps Bring; a press reads the store fresh (`SecretsSettings.readyFresh`); the first press after the store opened reads the kept names and raises the card again, so a name already kept shows as a replacement, and the next press brings.
+A bring that replaces a kept secret or hands kept keys to a program needs the open store's names, so on a locked store it answers `unavailable` with `storage: locked` and raises no card.
+A bring or an ask on a store whose key cannot be read answers `unavailable` with `storage: key-unreadable` and the repair, and an ask's card offers Check again and no Save, which nothing could keep (a lost or replaced key shows the recovery notice and only Don't save); a Save pressed as the key became unreadable answers "Nothing was saved" and the card says why.
+A task on another computer reads the same words in the answer's `help`; the typed field rides only the home's own command, since that computer's strict answer shape takes none.
 `inject --env '{"SERVICE_TOKEN":"s1"}' --reason 'Check staging' --id staging-check -- /bin/sh ./scripts/check-staging.sh` submits references and an explicit argument vector.
 The example neither approves that script nor reads a secret.
 The channel adds the calling shell's working folder as the request's working directory, which the recipient binds like any other fact and which never grants authority.
@@ -76,7 +107,13 @@ The channel adds the host's words for the answer (`SECRETS_CHECK_WORDS`, `comman
 An `inject` that failed its checks still raises no card and answers `unavailable`, and the channel then runs `check` on the same run from the same folder and answers the failed check beside the receipt: its typed `check` and the words for it (`refusedWords`, `commandWords.ts`), or, when the run passes its checks by then, words that say so (`SECRETS_CHECK_WORDS.passesNow`).
 Its intent stays spent, so the next request takes a new `--id`.
 An `inject` whose `--id` names a use the captain refused, with Not now or by leaving its row unticked, answers that `denied` receipt again and raises no card.
-When the same run's `check` would ask, the channel adds words saying it was refused and that, once the captain asks to run it, a new `--id` raises a new card (`SECRETS_CHECK_WORDS.refused`); under a saved Never, an allow or a failed check a new `--id` raises none, so it adds no words.
+When the same run's `check` would ask,
+the channel adds words saying it was refused and that,
+once the captain asks to run it,
+a new `--id` raises a new card (`SECRETS_CHECK_WORDS.refused`);
+under a saved Never,
+an allow or a failed check a new `--id` raises none,
+so it adds no words.
 The older `inf:secrets:rehearse` request evaluates the same way for Settings, which no longer calls it; it goes with the contract's next major.
 
 ## Native custody
@@ -95,7 +132,11 @@ Each app flavor uses its own custody name, so the local dev bundle and an isolat
 `pnpm dev` on the person's own data folder is the release flavor for its folders and reads the release root, as the installed app does (`docs/saved-data-compatibility.md`, "A run from source").
 On a Mac every Electron signed with the local development identity shares one designated requirement, so an Always Allow the person gives `pnpm dev` on the release root lets every such build on that Mac read it.
 Every adapter reports what the platform answered (`value`, `absent`, `locked` or `unavailable`) and never falls back to a file, an environment variable or another store.
-A Linux computer whose TPM can seal keeps its custody in files sealed under that TPM instead: a store chosen for that computer, never a fallback, and a sealed file the TPM cannot open reads unavailable, never absent.
+A Linux computer whose TPM can seal keeps its custody in files sealed under that TPM instead:
+a store chosen for that computer,
+never a fallback,
+and a sealed file the TPM cannot open reads unavailable,
+never absent.
 Each adapter can also remove a slot's item for Reset Infinitary (`docs/reset.md`) or, on Linux, retire the old head after a move, answering `removed`, `absent`, `locked` or `unavailable`.
 The standby lock's custody, under its own name, uses a slot of its own, `post-quantum`, for its ML-KEM half (`docs/devices.md`, "The post-quantum half").
 It also keeps `forge-sign-ins`, the key a computer that runs work seals its own code-host sign-ins with (`docs/helper.md`, "Its own sign-ins").
@@ -107,19 +148,40 @@ That is the operating system's program identity, not a promise that a reusable d
 Production custody proof must use the packaged, integrity-checked app with its code-loading and debugging fuses, not infer that boundary from a scratch runtime's successful Keychain calls.
 Every read and write is silent unless the caller asks for interaction: a locked keychain answers `locked`, never a dialog the person did not ask for.
 
-The Linux Secret Service adapter [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.infinitary.Secrets`, creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
+The Linux Secret Service adapter [`../src/main/host/linuxSecretCustody.ts`](../src/main/host/linuxSecretCustody.ts) keeps each slot as an item of the schema `app.infinitary.Secrets`,
+creating it in the default collection through libsecret on the session bus and replacing an existing item in its original collection.
 It refuses libsecret's file backend.
-With no store on the session bus this adapter alone keeps nothing, so the Ubuntu and Fedora packages recommend one, GNOME Keyring first, and the Arch recipe lists them as optional ([Linux packages](linux-packages.md), "A secret store").
+With no store on the session bus this adapter alone keeps nothing,
+so the Ubuntu and Fedora packages recommend one,
+GNOME Keyring first,
+and the Arch recipe lists them as optional ([Linux packages](linux-packages.md),
+"A secret store").
 Reads search for unlocked and locked paths separately: a locked match returns `locked`, without calling Unlock or Prompt.
-Its schema is made with `SECRET_SCHEMA_DONT_MATCH_NAME`, so searches match the store and slot alone: GNOME Keyring loads a keyring that is locked at its start, as after an automatic login, without each item's plain `xdg:schema`, and a search naming the schema would find nothing there and read a locked root as absent, then `lost`.
+Its schema is made with `SECRET_SCHEMA_DONT_MATCH_NAME`,
+so searches match the store and slot alone:
+GNOME Keyring loads a keyring that is locked at its start,
+as after an automatic login,
+without each item's plain `xdg:schema`,
+and a search naming the schema would find nothing there and read a locked root as absent,
+then `lost`.
 Writes still set `xdg:schema` on each item.
 Writes check the collection before creating an item, never run a returned creation prompt, and replace existing items through SetSecret, which cannot request an unlock.
-Outside recovery, only two explicit capabilities may unlock: `LinuxSecretCustody.unlock()` invokes the service's unlock flow and its prompt, and `keyringPassword.open` sends a password typed in a window to GNOME Keyring's own password methods ("Opening GNOME Keyring with its password"); each checks the resulting lock state rather than treating a dismissed prompt or a sent password as success.
+Outside recovery,
+only two explicit capabilities may unlock:
+`LinuxSecretCustody.unlock()` invokes the service's unlock flow and its prompt,
+and `keyringPassword.open` sends a password typed in a window to GNOME Keyring's own password methods ("Opening GNOME Keyring with its password");
+each checks the resulting lock state rather than treating a dismissed prompt or a sent password as success.
 The same gesture makes the default keyring when the store has none ("When the store needs setting up").
 Potentially blocking service calls run in Koffi's native worker pool; local memory allocation, decoding and release do not make service calls.
 Each operation owns a fresh service proxy, rather than keeping a process-wide encrypted session whose daemon may have restarted.
 The fake-store tests cover locked reads and writes, racing locks, explicit and refused unlocks, native-item replacement and buffer lifetime; a separate native-thread test checks worker identity without opening a credential store.
-The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a private session bus: a login keyring that restarted with no password reading `locked`, never absent, and its value once another process unlocks it, a locked login keyring opened by its password and left locked by a wrong one, and a login keyring made with a typed password where the store had none, with no prompt process started.
+The native probe (`linuxSecretCustody.test.ts`) drives a real gnome-keyring on a private session bus:
+a login keyring that restarted with no password reading `locked`,
+never absent,
+and its value once another process unlocks it,
+a locked login keyring opened by its password and left locked by a wrong one,
+and a login keyring made with a typed password where the store had none,
+with no prompt process started.
 Live locked-store verification requires the prepared disposable Linux desktop, a private session bus and a scratch keyring; it never uses the person's store.
 The [Secret Service specification](https://specifications.freedesktop.org/secret-service/latest/ch10.html) does not require per-program access control; implementations may add it, and its [unlocking contract](https://specifications.freedesktop.org/secret-service/latest/unlocking.html) allows either per-client or shared unlocking.
 The GNOME Keyring backend used by the Linux proof trusts the user's session: while the collection is unlocked, another same-user program can read these items, an agent's ordinary shell included.
@@ -153,7 +215,10 @@ An interrupted retirement resumes on an open keyring, never by selecting that ke
 Where no Secret Service exists or the libsecret client cannot load, the first write on an eligible TPM computer selects the seal alone.
 A missing credential reads `absent`; a present one that fails to open reads `unavailable` with cause `seal`, not a lost key to replace.
 
-`linuxCredentials.ts` checks systemd's version, rejects containers and temporary host-key storage, checks `systemd-creds has-tpm2` where available (251 onwards), and requires a random probe to seal and open without a prompt.
+`linuxCredentials.ts` checks systemd's version,
+rejects containers and temporary host-key storage,
+checks `systemd-creds has-tpm2` where available (251 onwards),
+and requires a random probe to seal and open without a prompt.
 On 256 and later it calls `io.systemd.Credentials` at `/run/systemd/io.systemd.Credentials` with the caller's user scope and requires a scoped host-plus-TPM credential id on every write and read.
 On 259 and later it first tries `withKey: host_tpm2` on the probe only: a service that drops the user scope with an explicit key must pass the same check with automatic user scope instead.
 A host-only credential never qualifies.
@@ -188,13 +253,31 @@ Settings then offers Unlock without recovery; only after a separate retry does t
 
 Standby slots never supply a recovery copy for the primary home.
 A failed standby read stays unavailable.
-When systemd can still seal, a request for a new lock or keeping a new sign-in may replace only the same still-failing credential with a verified fresh key (`docs/devices.md`, “Secrets on a computer that keeps a copy”; `docs/forge.md`, “Where a sign-in is kept”).
+When systemd can still seal,
+a request for a new lock or keeping a new sign-in may replace only the same still-failing credential with a verified fresh key (`docs/devices.md`,
+“Secrets on a computer that keeps a copy”;
+`docs/forge.md`,
+“Where a sign-in is kept”).
 
 #### When the store needs setting up
 
-A first key in the Secret Service needs the store's default keyring, and on Linux two common setups have none: a store started on demand that has never made a keyring, as with automatic login or a desktop other than GNOME, and a session where nothing serves the Secret Service at all.
-Custody's optional `setup()` reads which, without a prompt (`CustodySetup`): `no-keyring` where the store answers and its `default` alias reads `/`, `no-store` where the session bus has none running and none it can start, there is no session bus, or the libsecret client cannot load.
-With libsecret loaded it works from the bus's own facts (`NameHasOwner`, `ListActivatableNames`, `ReadAlias`), never a library message, and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading: their stores always have somewhere to keep a key.
+A first key in the Secret Service needs the store's default keyring,
+and on Linux two common setups have none:
+a store started on demand that has never made a keyring,
+as with automatic login or a desktop other than GNOME,
+and a session where nothing serves the Secret Service at all.
+Custody's optional `setup()` reads which,
+without a prompt (`CustodySetup`):
+`no-keyring` where the store answers and its `default` alias reads `/`,
+`no-store` where the session bus has none running and none it can start,
+there is no session bus,
+or the libsecret client cannot load.
+With libsecret loaded it works from the bus's own facts (`NameHasOwner`,
+`ListActivatableNames`,
+`ReadAlias`),
+never a library message,
+and a reading it cannot make answers nothing rather than a guess. macOS and Windows answer no reading:
+their stores always have somewhere to keep a key.
 `ProtectedSecrets.setup()` asks only while the owner reads `uninitialized` or `unavailable`, so a store already holding the root is never asked, and the Secrets view carries the answer as its optional `setup`.
 
 The Linux Unlock gesture makes a missing keyring with libsecret's asynchronous `secret_collection_create` under the alias `default`, which runs the store's own prompt to choose the new keyring's password on the Linux computer itself.
@@ -224,7 +307,16 @@ Its own Unlock and Set up keyring answer with a line saying so, naming a window 
 
 The root opens once per owner start and is read again at every use, so a locked or replaced root stops a use that was already approved.
 An owner that opened its store is kept until recovery replaces it, so its uses wait and run on it even once the store locks again.
-One that opened without its store keeps that opening's reading, so every reader opens the store again through `SecretsSettings.ready`: Settings, the crew's commands, app services, a phone and a window on another computer each find a store unlocked elsewhere meanwhile, such as a keyring unlocked over SSH after a restart, with no Settings read between; while the store reads the same, the controller keeps that owner and the receipts its readers hold.
+One that opened without its store keeps that opening's reading,
+so every reader opens the store again through `SecretsSettings.ready`:
+Settings,
+the crew's commands,
+app services,
+a phone and a window on another computer each find a store unlocked elsewhere meanwhile,
+such as a keyring unlocked over SSH after a restart,
+with no Settings read between;
+while the store reads the same,
+the controller keeps that owner and the receipts its readers hold.
 Only the trusted controller's first Add creates a root, and only where nothing was ever sealed.
 A missing root beside sealed records is `lost`, never silently replaced; only a restore, the captain's Start over ("Starting over") or a copy's or a move's sealed values a first mate takes on a new home replace it ("Sealed for each computer that keeps a copy").
 

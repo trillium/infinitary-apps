@@ -73,6 +73,7 @@ export class SessionHostSecrets {
         log: (line) => this.host.log(line),
         home: {
           list: () => catalog.list(),
+          storage: async () => catalog.storage?.(),
           use: async (input) =>
             placedSecretUseAnswerSchema.parse(
               await this.host.home.call(held, "inf:work:secret-use", {

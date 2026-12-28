@@ -216,7 +216,13 @@ export function startSecrets(options: {
       ),
   });
   const secretBrings = new SecretBrings({
-    owner: async (initialize) => (await secrets.ready(initialize))?.protected,
+    owner: async (initialize) => {
+      const owner = await secrets.readyFresh(initialize);
+      return owner === "opening" ? owner : owner?.protected;
+    },
+    ...(host?.unlock ? { unlock: () => secrets.unlockStorage() } : {}),
+    ...(host?.screen ? { screen: host.screen } : {}),
+    ...(options.homeName ? { homeName: options.homeName } : {}),
     offered: !!host,
     environment: hostEnv,
     ...(options.pageKeys ? { pageKeys: options.pageKeys } : {}),

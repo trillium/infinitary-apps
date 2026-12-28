@@ -205,6 +205,8 @@ export { newReference } from "./references";
  */
 export class SecretsSettings {
   private opening: Promise<Owner> | undefined;
+  /** When the opening in flight began (`Date.now()`), so a command waits on it only until `STORAGE_OPENING_MS` after that. */
+  private openingSince = 0;
   private owner: Owner | undefined;
   /** Undefined until the startup read; a lock id survives failed reads until Secrets opens. Null rules out later locks. */
   private lockedStart: string | null | undefined;
@@ -259,6 +261,7 @@ export class SecretsSettings {
       options: this.options,
       offers: this.offers.passes,
       ready: (initialize) => this.ready(initialize),
+      readyWithin: (initialize) => this.readyWithin(initialize),
       now: () => this.now(),
     });
     this.appServices = new SecretAppServices({
@@ -396,6 +399,7 @@ export class SecretsSettings {
       return { protected: protectedOwner, requests };
     });
     this.opening = opening;
+    this.openingSince = Date.now();
     try {
       const opened = await opening;
       const still = this.owner;
@@ -427,6 +431,36 @@ export class SecretsSettings {
     } finally {
       if (this.opening === opening) this.opening = undefined;
     }
+  }
+
+  /** The owner as `ready` gives it, or `opening` once an opening runs long (`withinOpening`). */
+  readyWithin(initialize = false): Promise<Owner | undefined | "opening"> {
+    const work = this.ready(initialize);
+    return this.opening ? withinOpening(work, this.openingSince) : work;
+  }
+
+  /** As `readyWithin`, after letting go of an owner that opened without its key: a bring uses it. */
+  readyFresh(initialize = false): Promise<Owner | undefined | "opening"> {
+    if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
+    return this.readyWithin(initialize);
+  }
+
+  /** Unlock through the system's prompt, as Settings' Unlock does, letting go of a locked owner. */
+  async unlockStorage(): Promise<boolean> {
+    const unlocked = this.options.unlock ? await this.options.unlock() : true;
+    if (this.owner && this.owner.protected.availability !== "available") this.owner = undefined;
+    return unlocked;
+  }
+
+  /** Where storage stands for a task's command (`storageNow`); none where Secrets is not offered. */
+  async storage(): Promise<SecretsStorage | undefined> {
+    if (!this.options.open) return undefined;
+    return storageNow(
+      () => this.readyWithin(),
+      () => {
+        this.owner = undefined;
+      },
+    );
   }
 
   private receiptChanged(receipt: UseReceipt): void {
@@ -1217,17 +1251,19 @@ export class SecretsSettings {
           this.requesters.names(receipt.request, context.task),
         ),
       list: async () => (await this.ready())?.protected.list() ?? [],
+      storage: () => this.storage(),
       // The crew's pre-check: the same checks a request meets, with no card or record.
       check: async (input: UseCheckInput): Promise<UseCheck> => {
-        const owner = await this.ready();
-        if (!owner) return { problem: "unavailable" };
+        const owner = await this.readyWithin();
+        if (!owner || owner === "opening") return { problem: "unavailable" };
         return owner.requests.check(structuredClone(input), { task: context.task });
       },
       inject: async (input: Injection) => {
         const copied = structuredClone(input);
         if (!validInjection(copied)) throw new Error("Invalid injection request.");
-        const owner = await this.ready();
-        if (!owner) return { request: copied.id, state: "unavailable" as const };
+        const owner = await this.readyWithin();
+        if (!owner || owner === "opening")
+          return { request: copied.id, state: "unavailable" as const };
         const receipt = await owner.requests.inject(
           { ...copied, id: taskIntent(context.task, copied.id) },
           { task: context.task },
@@ -1295,7 +1331,13 @@ export class SecretsSettings {
     if (input.op === "cancel") return { withdrawn: this.cancelAsk(task, input.id) };
     if (input.op === "status") return { status: this.asks.askStatus(task, input.id) ?? null };
     const { op: _op, ...ask } = input;
-    return { ask: await this.askToKeep(task, ask) };
+    const answer = await this.askToKeep(task, ask);
+    // The typed state rides this computer's own command; a computer that runs work reads the words.
+    if (answer.state === "unavailable") {
+      const { storage: _storage, ...words } = answer;
+      return { ask: words };
+    }
+    return { ask: answer };
   }
 
   firstMateAsks() {

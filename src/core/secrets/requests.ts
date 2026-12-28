@@ -8,6 +8,7 @@ import {
   type LaunchResult,
   type RecipientFacts,
 } from "./recipient";
+import type { SecretsStorage } from "./storageState";
 
 /** Metadata only. Values never cross this contract. Task labels are not authority (INF-1093). */
 /** One listed secret: metadata only, with the captain's environment label when it has one. */
@@ -873,6 +874,12 @@ export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" 
    * task's inbox once.
    */
   ask?: (input: SecretAskInput) => Promise<SecretAskAnswer>;
+  /**
+   * Where storage stands on the computer that keeps Secrets, read beside a
+   * list so an empty one is not taken for nothing kept; none from a home
+   * built before it, which a list then answers without a state.
+   */
+  storage?: () => Promise<SecretsStorage | undefined>;
   /** Withdraws this task's waiting ask by its id; false when none waits. */
   cancelAsk?: (id: string) => boolean | Promise<boolean>;
   /** This task's ask by its id: waiting, or how it ended; none for an id it never asked with. */
@@ -883,7 +890,7 @@ export type SecretsCommand = Pick<SecretRequests, "list" | "receipts" | "check" 
  * command seam"): the same metadata a local task lists, asked of the home.
  * It has no use, receipt or approval, so nothing there can reach a value or custody.
  */
-export type SecretsCatalog = Pick<SecretsCommand, "list">;
+export type SecretsCatalog = Pick<SecretsCommand, "list" | "storage">;
 export { SECRETS_COMMAND } from "./commandWords";
 
 import type { SecretBringCommand } from "./bring";

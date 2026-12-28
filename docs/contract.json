@@ -201126,6 +201126,18 @@
                 "version"
               ]
             }
+          },
+          "storage": {
+            "type": "string",
+            "enum": [
+              "open",
+              "locked",
+              "key-unreadable",
+              "opening"
+            ]
+          },
+          "storageHelp": {
+            "type": "string"
           }
         },
         "required": [

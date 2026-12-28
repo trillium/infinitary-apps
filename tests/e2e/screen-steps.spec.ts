@@ -19,9 +19,8 @@ import { runFromSearch } from "./windowKeys";
 /**
  * The captain's ask under FORK-1511 ("a queue so that cards that have user
  * interface interactions can be handled by me and an interactive agent one by
- * one") and the link he asked for in its thread: a marked card says Screen
- * step and where in its head, its strip links to the exact Settings pane, the
- * Screen steps command pages through only the marked cards, and Escape returns
+ * one": a marked card says Screen
+ * step and where in its head, the Screen steps command pages through only the marked cards, and Escape returns
  * to every card. The pictures it saves under evidence/ are the change's
  * pictures.
  */

@@ -90,6 +90,31 @@ describe("the Screen steps queue", () => {
     expect(paged()).toEqual(["studio", "macbook"]);
   });
 
+  it("reads another computer's own entry when this window's computer arrives after the queue follows", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        devices: {
+          ownName: () => Promise.resolve({ name: "MacBook" }),
+          list: () => Promise.resolve([{ id: "dev-studio", name: "Studio" }]),
+        },
+      },
+    });
+    stop();
+    useShellStore.setState({ thisMac: null });
+    stop = followScreenSteps(() => state());
+    await settled();
+    useShellStore.setState({
+      thisMac: { ...viewOfOlderHome.thisMac, role: "view", deviceId: "dev-studio" },
+    });
+    await settled();
+    state().applyCards([
+      ready("macbook", 1, { screenStep: step("MacBook") }),
+      ready("studio", 2, { screenStep: step("Studio") }),
+    ]);
+    screenStepsMode.enter();
+    expect(paged()).toEqual(["studio", "macbook"]);
+  });
+
   it("does not take the first mate's computer as its own on another computer's window", async () => {
     vi.stubGlobal("window", {
       infinitary: {

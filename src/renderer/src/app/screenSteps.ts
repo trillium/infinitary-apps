@@ -147,7 +147,17 @@ export function inQueueOrder(cards: Card[]): Card[] {
  */
 export function followScreenSteps(get: ShellGet): () => void {
   readNames();
-  return screenStepsMode.subscribe(() => get().applyCards(get().ownedCards, "window"));
+  // The window's own entry can be read only once the store knows this computer's id.
+  const stopThisMac = useShellStore.subscribe((state, before) => {
+    if (state.thisMac !== before.thisMac) readOwnEntry();
+  });
+  const stopMode = screenStepsMode.subscribe(() => get().applyCards(get().ownedCards, "window"));
+  return () => {
+    entryNames = [];
+    homeName = undefined;
+    stopThisMac();
+    stopMode();
+  };
 }
 
 /** The queue ends by itself once no card carries a screen step. */

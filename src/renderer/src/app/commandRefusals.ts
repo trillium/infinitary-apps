@@ -53,7 +53,7 @@ import {
   shownEntry,
   stackOf,
 } from "./stack";
-import { barsCanMove } from "./stage/readingRoom";
+import { barsCanMove } from "./stage/fork_readingRoom";
 import { cardsHeldAside, cardsPutAside } from "./stackActions";
 import type { ShellState } from "./store";
 import { revertible } from "./takeBack";

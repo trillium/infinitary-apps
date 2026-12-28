@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { barsAway, bringBarsBack } from "../app/stage/readingRoom";
+import { barsAway, bringBarsBack } from "../app/stage/fork_readingRoom";
 import { useShellStore } from "../app/store";
 import { focusWithRing } from "../design/focus";
 
@@ -86,7 +86,7 @@ export function revealInCard(
   let rect = element.getBoundingClientRect();
   const scale = element.offsetWidth ? rect.width / element.offsetWidth : 1;
   const context = Number.parseFloat(getComputedStyle(scroll).getPropertyValue("--space-6")) || 24;
-  // A jump up brings the bars back over the body's top (readingRoom.ts), so its place is worked out with them there.
+  // A jump up brings the bars back over the body's top (fork_readingRoom.ts), so its place is worked out with them there.
   if (barsAway() && rect.top + top * scale - context < scroll.getBoundingClientRect().top) {
     bringBarsBack();
     rect = element.getBoundingClientRect();

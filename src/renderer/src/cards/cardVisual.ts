@@ -1,7 +1,7 @@
 import { boundCommand, type KeyPress, keysOf, type MoveKey } from "@shared/keyboard";
 import { useEffect } from "react";
 import { create } from "zustand";
-import { pagedHeight } from "../app/stage/readingRoom";
+import { pagedHeight } from "../app/stage/fork_readingRoom";
 import { installedBindings, installedKeymap } from "../design/core/installedKeys";
 import { focusWithRing } from "../design/focus";
 import { controllerOf, focusFrame } from "../plugins/frames/frameFocus";

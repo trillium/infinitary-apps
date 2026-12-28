@@ -133,7 +133,7 @@ import {
   type ViewFacts,
 } from "./entryView";
 import { entryCrewmateWorking, entryWorking } from "./entryWorking";
-import { bringBarsBack, spacerPx, useReadingRoom } from "./readingRoom";
+import { bringBarsBack, spacerPx, useReadingRoom } from "./fork_readingRoom";
 import { SnoozeMenu, useSnoozeOpener } from "./SnoozeMenu";
 import type { StackedCardProps } from "./StackedCard";
 import { useColumnBand, useColumnFocusRequest } from "./useColumnFocus";
@@ -787,7 +787,7 @@ export function CardLayer({ onEmptied }: { onEmptied: () => void }) {
   useLayoutEffect(() => {
     lastShown.current = card && view ? { entry: card, view } : null;
   });
-  // A maximized card's bars leave as it is read down (./readingRoom).
+  // A maximized card's bars leave as it is read down (./fork_readingRoom).
   const cardsRoom = useShellStore((s) => s.cardsRoom);
   const actionError = useShellStore((s) => (cardId ? s.cardActionErrors[cardId] : undefined));
   // The top bar holds an open microphone's Mute and End while a card is maximized (docs/live-voice.md).

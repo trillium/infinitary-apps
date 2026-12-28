@@ -3,7 +3,7 @@
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
 - Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
-- Present in the tree: `src/renderer/src/app/stage/readingRoom.ts` `tests/browser/card-reading-room.test.tsx`
+- Present in the tree: `src/renderer/src/app/stage/fork_readingRoom.ts` `tests/browser/fork_card-reading-room.test.tsx`
 
 ## What
 
@@ -15,7 +15,7 @@ A person who works by voice needs as much of the screen as the words can have.
 
 ## Where it lives
 
-src/renderer/src/app/stage (readingRoom.ts, readingRoom.css, CardLayer, StackedCard), src/renderer/src/design/cards/ResponseCard.tsx (`titleScrolls`), src/renderer/src/cards (PastCard, RecordPaneChrome, SurfaceReveal, cardFind, cardMaximize, PrototypeBody, RevisionNavigation), src/renderer/src/app (appearance, shellCommands, commandRefusals), the `cards-room` contract change and settings row, src/main/windowControls.ts, docs/renderer.md ("More room for cards")
+src/renderer/src/app/stage (fork_readingRoom.ts, fork_readingRoom.css, CardLayer, StackedCard), src/renderer/src/design/cards/ResponseCard.tsx (`titleScrolls`), src/renderer/src/cards (PastCard, RecordPaneChrome, SurfaceReveal, cardFind, cardMaximize, PrototypeBody, RevisionNavigation), src/renderer/src/app (appearance, shellCommands, commandRefusals), the `cards-room` contract change and settings row, src/main/windowControls.ts, docs/renderer.md ("More room for cards")
 
 ## Checked against upstream
 
@@ -23,4 +23,4 @@ Upstream v0.8.20 has no such setting. Upstream issue 842 asks for less empty spa
 
 ## For the merge
 
-Keep. The behavior is in the fork's own readingRoom.ts; upstream files carry small hooks.
+Keep. The behavior is in the fork's own fork_readingRoom.ts; upstream files carry small hooks.

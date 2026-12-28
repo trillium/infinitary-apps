@@ -1,4 +1,4 @@
-/* More room for cards (readingRoom.ts, docs/renderer.md "More room for cards"): with the bars away, the maximized card
+/* More room for cards (fork_readingRoom.ts, docs/renderer.md "More room for cards"): with the bars away, the maximized card
    runs from the window's top air to its foot air, and what it steps aside takes no pointer, key, hat or drag. */
 :root[data-card-bars-away] [data-card-layer][data-card-maximized] {
   top: var(--space-2) !important;

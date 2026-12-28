@@ -1,7 +1,7 @@
 import { type FindSpan, findMatches } from "@shared/cardFind";
 import { useEffect, useLayoutEffect } from "react";
 import { create } from "zustand";
-import { bringBarsBack } from "../app/stage/readingRoom";
+import { bringBarsBack } from "../app/stage/fork_readingRoom";
 import { CARD_MENU_TRIGGER } from "../design/cards/CardMenu";
 import { focusWithRing } from "../design/focus";
 import { FRAME_COLLECT_TIMEOUT_MS, onFrameHostUpdate } from "../plugins/frames/frameController";

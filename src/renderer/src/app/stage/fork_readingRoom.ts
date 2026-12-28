@@ -1,6 +1,6 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef } from "react";
 import { releaseReadingAnchor } from "../../cards/cardMaximize";
-import "./readingRoom.css";
+import "./fork_readingRoom.css";
 
 /**
  * FORK-1560, the captain: a maximized card "sub-optimally uses the visual space. The card title and stuff don't need to
@@ -15,7 +15,7 @@ import "./readingRoom.css";
 export const TRAVEL_PX = 24;
 /** How long the pointer rests on the window's top edge before the bars return. */
 export const TOP_EDGE_REST_MS = 300;
-/** The top edge that counts, the air a card with its bars away keeps above it (readingRoom.css). */
+/** The top edge that counts, the air a card with its bars away keeps above it (fork_readingRoom.css). */
 const TOP_EDGE_PX = 8;
 
 export type Reading = {
@@ -66,7 +66,7 @@ export function readRoom(room: Room, reading: Reading): Room {
 
 const AWAY = "data-card-bars-away";
 const FILLED = "data-card-bars-filler";
-/** The parts the bars take with them (readingRoom.css). Text being written in one keeps them in sight. */
+/** The parts the bars take with them (fork_readingRoom.css). Text being written in one keeps them in sight. */
 const HIDDEN_PARTS =
   "[data-topbar],[data-window-controls],[data-card-pager-lane],[data-card-head],[data-card-bars],[data-card-facts],[data-card-comment-row]";
 

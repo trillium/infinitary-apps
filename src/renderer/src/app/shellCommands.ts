@@ -117,7 +117,7 @@ import {
   viewBeside,
 } from "./stack";
 import { focusedColumn } from "./stage/columnFocus";
-import { bringBarsBack, hiddenByBars, toggleBars } from "./stage/readingRoom";
+import { bringBarsBack, hiddenByBars, toggleBars } from "./stage/fork_readingRoom";
 import { columnBeside } from "./stage/viewColumns";
 import { type CommandSearchOnly, type ShellState, useShellStore } from "./store";
 import {

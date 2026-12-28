@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AT_REST, type Reading, type Room, readRoom } from "./readingRoom";
+import { AT_REST, type Reading, type Room, readRoom } from "./fork_readingRoom";
 
 // FORK-1560, the captain: "The card title and stuff don't need to remain at the top once we scroll down", by the
 // iPhone's rule (FORK-734, `PhoneBarsRecedeTests`). The readings are the captain's 1,571 x 985 window: a 650 px body

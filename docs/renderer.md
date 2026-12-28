@@ -827,7 +827,7 @@ the conversation and a task's Crewmate tab in the real window.
 ## More room for cards
 
 With More room for cards on (`appearance.cardsRoom`, on unless saved off) a maximized live card, past card or task record gives its bars' room to the words as it is read down.
-`stage/readingRoom.ts` owns the rule and its styles (`readingRoom.css`); `CardLayer.tsx` only says when it applies.
+`stage/fork_readingRoom.ts` owns the rule and its styles (`fork_readingRoom.css`); `CardLayer.tsx` only says when it applies.
 `ResponseCard`'s `titleScrolls` draws the title and the lines under it as the first block inside `[data-card-body]` (`data-card-scroll-lead`), and `PastCardColumn` does the same with its title; a task record's title is in its head, which steps aside whole.
 `readRoom` follows the iPhone's rule (`PhoneBarsRecede`): 24 px one way, and a reading whose scroller, height or range differs only restarts the count.
 Counting starts two frames after the shown card has drawn, so a restored reading place hides nothing.
@@ -840,7 +840,7 @@ Scroll anchoring is off on the body while its spacer comes and goes, or it would
 A call that is connecting or live, an open Find and a shown error hold the bars in sight, so the call's chip keeps Mute and End there and Show or hide the bars does nothing meanwhile.
 The card overlay leaves More room for cards out (`appearance.ts`).
 On a Mac outside full screen the window buttons follow the top bar (`inf:window:control`).
-`tests/browser/card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/readingRoom.test.ts` its readings.
+`tests/browser/fork_card-reading-room.test.tsx` checks the rule in the drawn window, and `stage/fork_readingRoom.test.ts` its readings.
 
 ## Whole-window size (FI3-489)
 

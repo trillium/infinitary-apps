@@ -1,7 +1,7 @@
 # A card's command runs on a computer from any window
 
 - Status: kept (compared with upstream main a5f3b9c006)
-- Commits: filled in when landed
+- Commits: none yet (named once it lands on the fork's main)
 - Upstream change: none
 - Present in the tree: `src/shared/fork_cardCommands.ts` `src/core/terminalStep/fork_cardTerminals.ts` `src/core/terminalStep/fork_directRun.ts` `src/core/terminalStep/fork_cardCommandsHome.ts` `src/core/dispatcher/fork_cardCommandsHandlers.ts` `src/renderer/src/settings/fork_CardCommandsGroup.tsx` `src/shared/contract-changes/card-commands-anywhere.md`
 

@@ -1,0 +1,4 @@
+# Every file the fork renamed with a fork_ prefix: old path, a tab, new path. A line ending in / is a folder.
+# Written by node scripts/fork_rename.ts; node scripts/fork_rename.ts --repair reads it.
+src/core/connector/connectorFastPath.test.ts	src/core/connector/fork_connectorFastPath.test.ts
+src/core/connector/fastPathButton.ts	src/core/connector/fork_fastPathButton.ts

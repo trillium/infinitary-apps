@@ -890,6 +890,7 @@
 "cardConsentListedGuidance" = "Seu imediato e sua tripulação vão seguir as orientações dele.";
 "cardConsentMoves" = "Move";
 "cardConsentMovesDetail" = "Suas tarefas, cada uma só quando você clica ou pressiona uma tecla no painel. Ele nunca pode mesclar nem descartar.";
+"cardConsentMovesFastPath" = "Also the fast path: it can put a task's waiting heavy runs first in line, when you click.";
 "cardConsentMovesLine" = "Pode enfileirar, iniciar e abandonar suas tarefas quando você clica";
 "cardConsentMovesValue" = "Suas tarefas quando você clica: enfileirar, iniciar e abandonar";
 "cardConsentNothingOfYours" = "Nada seu";

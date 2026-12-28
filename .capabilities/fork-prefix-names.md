@@ -1,7 +1,7 @@
 # The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones
 
-- Status: kept
-- Commits: `86a429444` `353076c46`
+- Status: kept (compared with upstream main d21eeb9df and release v0.8.20 205dcebba)
+- Commits: `86a429444` `d34316926` `353076c46`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior
@@ -17,6 +17,8 @@ Every file the fork adds is named with a `fork_` prefix (`fork_gadgetTools.ts`),
 It leaves release notes, contract changes, prompt revisions, generated files and every Android file as written, and every line upstream's own copy of a file has, so the rename adds no conflict there.
 
 `node scripts/fork_name_check.ts` runs in `pnpm check`, `pnpm check:changed` and the branch check. A file a branch adds that upstream's tree at the commit `upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a fixed name (a loader's `index.ts`, a manifest, a file inside an `.xcassets` folder); upstream's tree is read only when such a file is added, and a clone that lacks the commit fetches its trees into a throwaway repository, never its own; its message names the `fork_` name and the one command that renames it.
+
+The check's tests write `src/core/orchestrator/cardService.ts` as their sample upstream file, never `src/core/services.ts`: the test chooser counts every path a test writes out as a file it reads, and `tests/unit-reach.test.ts` holds the tests a change to `services.ts` selects to those a change to each owner split out of it selects.
 
 ## Why
 

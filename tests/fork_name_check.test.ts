@@ -13,7 +13,10 @@ import { scratchDir } from "./helpers/scratchDirs.ts";
  * upstream's tree lacks fails unless its name starts with fork_ or it is a record or a
  * fixed name, and the message names the fork_ name and the one command that renames it.
  */
-const UPSTREAM = new Set(["src/core/services.ts", "src/core/orchestrator/cardService.ts"]);
+// The test chooser counts every path a test writes out as a file it reads, so a sample upstream
+// path here makes this file run when that file changes. src/core/services.ts stays out:
+// tests/unit-reach.test.ts holds its readers to those of the owners split out of it.
+const UPSTREAM = new Set(["src/core/orchestrator/cardService.ts"]);
 
 describe("a file a branch adds", () => {
   it("fails when upstream lacks it and it has no fork_ name, naming the new name and the command", () => {
@@ -29,7 +32,7 @@ describe("a file a branch adds", () => {
     const added = [
       "src/core/fork_gadgetTools.ts",
       "vendor/fork_engine/a.ts",
-      "src/core/services.ts",
+      "src/core/orchestrator/cardService.ts",
     ];
     expect(newFileProblems(added, () => UPSTREAM)).toEqual([]);
   });

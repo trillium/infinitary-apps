@@ -1,7 +1,7 @@
 # Talon's command client drives Cursorless in the window
 
 - Status: kept (compared with upstream main 260ee2de9 and release v0.8.18 3941e74d6)
-- Commits: `8acaf0b1a` `e5511fc5d` `d122c9377` `46ae37fb6` `912caaec7` `cff2f2da3` `6fcd9e279` `e20bd9fa1` `689b1ad58` `e211990eb` `433f69f87` `84cb09c20` `acbb6ea5e` `8c35cb27e` `7b53b6c6b`
+- Commits: `8acaf0b1a` `e5511fc5d` `d122c9377` `46ae37fb6` `912caaec7` `cff2f2da3` `6fcd9e279` `e20bd9fa1` `689b1ad58` `e211990eb` `433f69f87` `84cb09c20` `acbb6ea5e` `8c35cb27e` `05ac3e164` `1b1901cc7` `2be77a4cb` `278673803` `f4f1269ef` `a86cfb701` `730a7a19c` `dbe6d686e` `c21b72150` `d549fea97` `3f48146aa` `26f7cd25c` `7a45cf990` `a3b5a3c74` `e1ab3e2cd` `1618f4b2b` `a403cf9ea` `7b53b6c6b`
 - Upstream change: none
 - Lifetime: permanent
 - Remove when: upstream ships the same behavior

@@ -138,6 +138,117 @@ test("leaves a change that edits two entries for a person, though an earlier cha
   assert.equal(landedEntry("a"), `${entry(`\`${first}\``)}See c.\n`);
 });
 
+// The task's goal: "A merge that lands a pull request branch's commits unsquashed on fork main
+// leaves the fork-ledger naming job passing": a merged branch's commits that edit no entry, or two
+// without marking one, are named where that branch's whole change belongs.
+const branchFrom = (name, at = "main") => git("checkout", "-q", "-b", name, at);
+const mergeIn = (...branches) => {
+  git("checkout", "-q", "main");
+  git("merge", "-q", "--no-ff", "--no-edit", ...branches);
+  return git("rev-parse", "HEAD").slice(0, 9);
+};
+
+test("names a merged branch's commits that place no entry alone in the entry the branch marked", () => {
+  land("docs(b): add b's entry", {}, { b: "`bbbbbbbbb`" });
+  branchFrom("work");
+  const added = land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
+  const mended = land("fix(a): mend a", { "src/a.ts": "a2\n" });
+  // It also edits b's entry, which already names its commits, so it marks neither of the two.
+  const both = land("docs(a): say where a sits", {
+    "src/a.ts": "a3\n",
+    ".capabilities/a.md": `${entry(NONE_YET)}See b.\n`,
+    ".capabilities/b.md": `${entry("`bbbbbbbbb`")}See a.\n`,
+  });
+  git("checkout", "-q", "main");
+  const beside = land("feat(z): add z", { "src/z.ts": "z\n" }, { z: NONE_YET });
+  mergeIn("work");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 0, result.stdout);
+  assert.equal(landedEntry("a"), `${entry(`\`${added}\` \`${mended}\` \`${both}\``)}See b.\n`);
+  assert.equal(landedEntry("b"), `${entry("`bbbbbbbbb`")}See a.\n`);
+  assert.equal(landedEntry("z"), entry(`\`${beside}\``));
+});
+
+test("names each branch of one merge in that branch's own entry", () => {
+  branchFrom("p");
+  const p = [land("feat(p): add p", { "src/p.ts": "p\n" }, { p: NONE_YET }), land("fix(p): mend p", { "src/p.ts": "p2\n" })];
+  branchFrom("q", "main");
+  const q = [land("feat(q): add q", { "src/q.ts": "q\n" }, { q: NONE_YET }), land("fix(q): mend q", { "src/q.ts": "q2\n" })];
+  mergeIn("p", "q");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 0, result.stdout);
+  assert.equal(landedEntry("p"), entry(p.map((name) => `\`${name}\``).join(" ")));
+  assert.equal(landedEntry("q"), entry(q.map((name) => `\`${name}\``).join(" ")));
+});
+
+test("fails over a merged branch whose whole change places no entry, and names the branch beside it", () => {
+  branchFrom("none");
+  const bare = land("feat(r): add r", { "src/r.ts": "r\n" });
+  branchFrom("two", "main");
+  const twice = land("feat(s): add s", { "src/s.ts": "s\n" }, { s: NONE_YET, u: NONE_YET });
+  branchFrom("one", "main");
+  const added = land("feat(t): add t", { "src/t.ts": "t\n" }, { t: NONE_YET });
+  const mended = land("fix(t): mend t", { "src/t.ts": "t2\n" });
+  const merge = mergeIn("none", "two", "one");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 1);
+  assert.match(
+    result.stdout,
+    new RegExp(`${bare} landed and is not named: it edits no entry in \\.capabilities; the branch ${bare} merged in ${merge} brought it, and as a whole it edits no entry`),
+  );
+  assert.match(
+    result.stdout,
+    new RegExp(`${twice} landed and is not named: it marks 2 entries none yet: s\\.md, u\\.md; the branch ${twice} merged in ${merge} brought it, and as a whole it marks 2 entries`),
+  );
+  assert.equal(landedEntry("t"), entry(`\`${added}\` \`${mended}\``));
+});
+
+test("fails over a commit pushed straight onto main that a merged branch's history reaches", () => {
+  branchFrom("work");
+  const added = land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
+  git("checkout", "-q", "main");
+  const beside = land("feat(z): add z", { "src/z.ts": "z\n" }, { z: NONE_YET });
+  const straight = land("fix(z): mend z", { "src/z.ts": "z2\n" });
+  // The branch takes main in before it lands, so its history reaches both of main's commits.
+  git("checkout", "-q", "work");
+  git("merge", "-q", "--no-edit", "main");
+  const mended = land("fix(a): mend a", { "src/a.ts": "a2\n" });
+  mergeIn("work");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, new RegExp(`${straight} landed and is not named: it edits no entry in \\.capabilities\\. Run`));
+  assert.equal(landedEntry("a"), entry(`\`${added}\` \`${mended}\``));
+  assert.equal(landedEntry("z"), entry(`\`${beside}\``));
+});
+
+test("fails over a commit two merged branches brought that belong to different entries", () => {
+  branchFrom("shared");
+  const common = land("fix(v): share v", { "src/v.ts": "v\n" });
+  branchFrom("x", "shared");
+  land("feat(x): add x", { "src/x.ts": "x\n" }, { x: NONE_YET });
+  branchFrom("y", "shared");
+  land("feat(y): add y", { "src/y.ts": "y\n" }, { y: NONE_YET });
+  mergeIn("x", "y");
+  toMain();
+
+  const result = nameLanded();
+
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, new RegExp(`${common} landed and is not named: it edits no entry in \\.capabilities; 2 merged branches brought it, which do not agree on an entry: \\S+ \\(x\\.md\\), \\S+ \\(y\\.md\\)`));
+});
+
 test("says so when main refuses the push and did not move", () => {
   land("feat(a): add a", { "src/a.ts": "a\n" }, { a: NONE_YET });
   toMain();

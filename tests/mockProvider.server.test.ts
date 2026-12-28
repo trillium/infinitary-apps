@@ -13,6 +13,7 @@ import { encode } from "@toon-format/toon";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CORRECTION_QUESTION } from "../src/core/decisions/correctionQuestion";
 import { renderAdapterInstruction, renderAdapterState } from "../src/core/decisions/decisionModel";
+import { STALE_CARD_QUESTION, staleCardState } from "../src/core/decisions/staleCardCheck";
 import {
   ANSWER_MISSING_ENDED_OPENING,
   ANSWER_MISSING_OPENING,
@@ -994,6 +995,63 @@ describe("the reply check", () => {
     expect(answer).toMatchObject({ calls: [], text: "review" });
     expect(asked).toEqual(["passes", "answers"]);
   });
+});
+
+describe("the fork's stale card check", () => {
+  // Intent: agents-reach.spec.ts failed on the fork's main at 796fde2a4d
+  // when the stale card check, asked on the person's own model, quoted the
+  // captain's spawn message and the reviewed builder's scenario answered it
+  // as a turn of its own (docs/stale-cards.md, "In the journeys"). The
+  // question is the one that run's launch recorded about the reviewer's card.
+  const staleCheck = (dialect: Dialect): Sent => ({
+    system: renderAdapterInstruction(STALE_CARD_QUESTION),
+    messages: [
+      user(
+        dialect,
+        renderAdapterState(
+          staleCardState(
+            {
+              title: "Keep the Later copy?",
+              author: "crewmate",
+              body: "<p>Should an empty meter still say Later?</p>",
+              actions: [
+                { id: "change", label: "Change it" },
+                { id: "keep", label: "Keep the copy" },
+              ],
+            },
+            [
+              {
+                kind: "captain-wrote",
+                at: Date.parse("2026-12-28T11:07:08.156Z"),
+                task: "meterlab-1",
+                detail: `${SPAWN_PROMPT_MARKER} meterlab ${REVIEWED_TIER_PROMPT_MARKER}`,
+              },
+            ],
+            Date.parse("2026-12-28T11:07:14.480Z"),
+          ),
+        ),
+      ),
+    ],
+  });
+
+  it.each(["chat", "responses", "anthropic"] as const)(
+    "%s: answers current itself, asks no scenario, and keeps it out of the conversation's requests",
+    async (dialect) => {
+      const asked: string[] = [];
+      const provider = await start([
+        () => () => {
+          asked.push("builder");
+          return { calls: [{ name: "report", args: { text: "Done." } }] };
+        },
+      ]);
+      const answer = await ask(dialect, staleCheck(dialect));
+      expect(answer).toMatchObject({ status: 200, calls: [], text: "current" });
+      expect(asked).toEqual([]);
+      expect(provider.requestBodies()).toEqual([]);
+      expect(provider.requestHeaders()).toEqual([]);
+      expect(provider.allRequestBodies()).toHaveLength(1);
+    },
+  );
 });
 
 describe("the first mate's answer-delivery retry", () => {

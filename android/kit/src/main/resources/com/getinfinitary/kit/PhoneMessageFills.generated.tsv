@@ -935,6 +935,7 @@ cardConsentListed	listing,version
 cardConsentListedGuidance		
 cardConsentMoves		
 cardConsentMovesDetail		
+cardConsentMovesFastPath		
 cardConsentMovesLine		
 cardConsentMovesValue		
 cardConsentNothingOfYours		

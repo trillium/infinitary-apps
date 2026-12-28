@@ -4,6 +4,7 @@ import { expect, test } from "@playwright/test";
 import { HERE } from "../../src/shared/deviceNames";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { loadRunWords } from "../../src/shared/load";
+import { leaveSettings } from "./handoverCards";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -193,6 +194,36 @@ test("a second declared run waits for disk space while its disk reads under 10 G
     await expectRecordBody(page);
     const row = recordCard(page).locator("[data-task-load]");
     await expect(row).toHaveText(loadRunWords(waiting, HERE.this));
+    // FORK-1269: a third run waits behind the second; its record's Fast path button
+    // puts its task first in line at the next feed push.
+    const third = await start(`${LOAD_RUN_MARKER} behind the second`);
+    await expect.poll(async () => (await third.run())?.ahead).toBe(1);
+    expect((await third.run())?.priority).toBeUndefined();
+    await pressRow(page, third.key);
+    await expectRecordBody(page);
+    const press = recordCard(page).locator("[data-task-load-fast-path]");
+    await expect(press).toBeVisible();
+    // The Settings switch hides the Run row's press as it hides the Tasks row's.
+    const setSwitch = async (on: boolean) => {
+      await page.getByRole("button", { name: "Settings", exact: true }).click();
+      await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+      const presses = page.locator('[data-setting="fast-path-presses"]').getByRole("switch");
+      if ((await presses.getAttribute("aria-checked")) !== String(on)) await presses.click();
+      await expect(presses).toHaveAttribute("aria-checked", String(on));
+      await leaveSettings(page);
+      await pressRow(page, third.key);
+      await expectRecordBody(page);
+    };
+    await setSwitch(false);
+    await expect(recordCard(page).locator("[data-task-load]")).toBeVisible();
+    await expect(press).toHaveCount(0);
+    await setSwitch(true);
+    await expect(press).toBeVisible();
+    await press.click();
+    await expect.poll(async () => (await third.run())?.ahead, { timeout: 15_000 }).toBe(0);
+    expect((await third.run())?.priority).toBe(0);
+    expect((await second.run())?.ahead).toBe(1);
+    await expect(press).toHaveCount(0);
   } finally {
     // The held run would start only once the first ends, so each run's wrapper group is
     // ended here, by the group the line saved, before the app closes.

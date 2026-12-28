@@ -2048,6 +2048,7 @@ Last, open again with Split at the fold back on and the app in Arabic, the fixtu
 On the iPhone the same part checks the column and the strip and that Split at the fold never shows.
 Half-folded poses stay with pictures taken for a change.
 The card-first layout's two narrow cases, which no device's screen reaches at the default text size, are app-hosted checks in the rest part (`PhoneNarrowLayoutTests`): the shipped workspace in a window narrowed as an iPad's can be, where the sidebar folds for the card and the message box stays and types, and the open Duo's folded Home at a width where the pager stacks over the message box, where the pager still moves to another card and the message box types.
+An iPhone gives an app's main thread 1008K of stack and a simulator 8176K, so a card view that outgrows an iPhone's closes the app there and passes every journey here; `PhoneCardStackTests`, app-hosted in the rest part, draws the sample's first card in the shipped workspace and reads the deepest use against 1008K.
 A gate whose named parts none of its devices runs refuses to start, rather than passing having checked nothing.
 A part added to the journey runs on the iPhone alone until its row names another device.
 The native journey is tests in `PhoneJourney`,

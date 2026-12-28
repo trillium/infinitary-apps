@@ -2967,7 +2967,6 @@ export async function startPhoneHome(
             task: await core.dispatch("inf:tasks:detail", ["phone-work"]),
             asks: core.services.tasks.capture.listAsks(),
             held: provider.heldRequests(),
-            cardCalls: structuredClone(cardRequests),
           };
           break;
         case "POST talk-sent":

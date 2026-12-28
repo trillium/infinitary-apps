@@ -409,7 +409,7 @@ extension PhoneJourney {
         let reply = app.textFields["card-reply"]
         let kept = "Hold it until Friday"
         func replies() async throws -> [[String: Any]] {
-            let calls = try await home("talk-state", method: "GET")["cardCalls"] as? [[String: Any]] ?? []
+            let calls = try await home("card-state", method: "GET")["calls"] as? [[String: Any]] ?? []
             return calls.filter { $0["channel"] as? String == "inf:cards:reply" }
         }
         let before = try await replies().count
@@ -427,7 +427,7 @@ extension PhoneJourney {
         }
         XCTAssertEqual(seen, before + 1, "A reply ending in bravely goes once: \(app.debugDescription)")
         let args = try XCTUnwrap(try await replies().last?["args"] as? [Any])
-        XCTAssertEqual(args[1] as? String, kept, "The reply goes without the word")
+        XCTAssertEqual((args[1] as? [String: Any])?["text"] as? String, kept, "The reply goes without the word")
         _ = try await home("empty-cards")
     }
 

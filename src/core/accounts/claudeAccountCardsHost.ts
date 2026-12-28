@@ -140,6 +140,10 @@ export function startClaudeAccountCards(deps: {
    * every one is refused. Absent, the card is raised as before.
    */
   savedSetupTokens?: {
+    /** The switch in Settings; off, the card is raised as before. */
+    on: () => boolean;
+    /** Whether that computer can take a saved token, checked before one is read. */
+    canTry: (computer: string | null) => boolean;
     read: (ref: SavedTokenRef) => Promise<string | undefined>;
     place: (accountKey: string, token: string) => Promise<"placed" | "refused">;
   };
@@ -222,25 +226,18 @@ export function startClaudeAccountCards(deps: {
           if (!mine) return [];
           return savedSetupTokenRefs(
             { identity: mine.identity, label: mine.label, organization: mine.organization },
-            [null, ...deps.computerIds()].map((id) => ({
-              computer: id,
-              accounts: rawClaudeAccounts(computers(), id),
-            })),
+            // A row on the account's own computer was already declined by that computer's adoption.
+            [null, ...deps.computerIds()]
+              .filter((id) => id !== deviceId)
+              .map((id) => ({
+                computer: id,
+                accounts: rawClaudeAccounts(computers(), id),
+              })),
           );
         },
         read: deps.savedSetupTokens.read,
         place: deps.savedSetupTokens.place,
-        movedOff: (key) => {
-          const { deviceId, accountId } = accountOnKey(key);
-          const row = rawClaudeAccounts(computers(), deviceId).find(
-            (entry) => entry.id === accountId,
-          );
-          // The card's own condition: still on the Terminal's login, and not
-          // already on a setup token or other access.
-          return row === undefined || !row.onTerminalLogin || row.onAccess;
-        },
         onDone: () => sync(),
-        now: () => deps.ticker.now(),
       })
     : undefined;
   const kept = new Map<string | null, ClaudeAccountsAt>();
@@ -276,7 +273,10 @@ export function startClaudeAccountCards(deps: {
       mintsSetupTokens: () => deps.mintsSetupTokens?.(computer) === true,
       ...(tries
         ? {
-            holdsSignInCardOff: (key: string) => tries.holdsOff(key),
+            holdsSignInCardOff: (key: string) =>
+              deps.savedSetupTokens?.on() === true &&
+              deps.savedSetupTokens.canTry(computer) &&
+              tries.holdsOff(key),
             nextSavedToken: (key: string) => tries.next(key),
             trySavedToken: (key: string, tokenId: string) => tries.tryNext(key, tokenId),
             savedTokenEpisodeEnded: (key: string) => tries.episodeEnded(key),

@@ -1535,6 +1535,7 @@ export async function createServices(
       }),
     vault,
     ...(tokenDir ? { tokenDir, adoptTokens: adoptTokenAccounts } : {}),
+    savedTokenFirstOn: () => settings.getSavedTokenFirst(),
     homeQuota,
     firstmate,
     scheduleWorkPresentation: (trigger) => scheduleWorkPresentation(trigger),

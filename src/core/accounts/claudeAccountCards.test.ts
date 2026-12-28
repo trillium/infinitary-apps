@@ -261,18 +261,23 @@ describe("the card asking an older Claude account to sign in once more", () => {
     expect(held.state.up.get("card-claude-own-folder-acct_max")?.actions?.[0]?.default).toBe(true);
   });
 
-  it("does not try a saved token that belongs to another account", () => {
+  // A card raised before a restart, or by the build before this one, is not one this
+  // instance remembers raising; the captain's words still say it goes once a saved token is tried.
+  it("withdraws a once-more card that was already up when a saved token is still to try", () => {
     const tried: string[] = [];
     const { state, cards } = world({
-      saved: { acct_seat: [{ id: "home:seat", refused: false }] },
+      saved: { acct_max: [{ id: "home:ada", refused: false }] },
       tried,
+    });
+    state.up.set("card-claude-own-folder-acct_max", {
+      id: "card-claude-own-folder-acct_max",
+      title: "Sign in",
     });
     state.terminal.add("acct_max");
     cards.sync();
-    expect(tried).toEqual([]);
-    expect(state.up.get("card-claude-own-folder-acct_max")?.title).toBe(
-      "Sign in to alex@example.com once more",
-    );
+    expect(state.up.has("card-claude-own-folder-acct_max")).toBe(false);
+    expect(state.withdrawn).toContain("card-claude-own-folder-acct_max");
+    expect(tried).toEqual(["acct_max:home:ada"]);
   });
 
   it("never asks an account that runs on access set up for Claude Code", () => {

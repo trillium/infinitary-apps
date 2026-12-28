@@ -150065,6 +150065,36 @@
         "type": "boolean"
       }
     },
+    "inf:settings:saved-token-first:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:saved-token-first:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
     "inf:settings:words-act:get": {
       "effect": "read",
       "reach": "views",
@@ -166261,6 +166291,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -166997,6 +167028,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -167953,6 +167985,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -203465,6 +203498,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -204201,6 +204235,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",
@@ -205017,6 +205052,7 @@
                       "cost-limit",
                       "summary-point",
                       "early-reset",
+                      "saved-token-first",
                       "notifications",
                       "runbook",
                       "runbook-copy",

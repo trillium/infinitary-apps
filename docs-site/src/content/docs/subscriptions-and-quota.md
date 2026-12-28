@@ -66,6 +66,7 @@ Anthropic's terms don't allow sharing a sign-in, and its plan limits assume ordi
 
 When Claude is not signed in for an account on a computer, and Infinitary has already saved a setup token for that account, it tries the saved token before asking you to sign in again.
 The sign-in card appears only when every saved token is refused.
+To have the card appear at once, turn off **Try a saved setup token before asking to sign in** in **Settings**, **Intelligence**.
 **Sign in** stays the button the card offers first.
 
 ## Your Google AI plan through Antigravity

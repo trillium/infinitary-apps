@@ -137,8 +137,8 @@ export type SignInHostOptions = {
   adoptTokens?: () => Promise<void>;
   /**
    * Whether this computer's Claude client can read a setup token. Absent,
-   * the installed client's version is read. A test injects it so no unit
-   * test starts the real client.
+   * the installed client's version is read; a unit test injects it so no
+   * real client starts.
    */
   clientReadsSetupToken?: () => Promise<boolean>;
 };
@@ -538,20 +538,17 @@ export class SignInHost {
   ): Promise<{ ok: true } | { refused: true }> {
     const folder = this.options.accounts.tokenDir;
     if (!folder) return { refused: true };
-    const reads = this.options.clientReadsSetupToken
-      ? await this.options.clientReadsSetupToken().catch(() => false)
-      : await installedClientVersion()
-          .then((version) => clientReadsTokenDescriptor(version))
-          .catch(() => false);
-    if (!reads) return { refused: true };
-    if ((await placeSavedSetupToken(folder, name, token)) !== "placed") return { refused: true };
-    try {
-      await this.options.accounts.adoptTokens?.();
-    } catch {
-      return { refused: true };
-    }
-    // The file did not join this account, so the sign-in card is still owed.
-    if (!this.options.accounts.vault.setupTokens.has(accountId)) return { refused: true };
+    const placed = await placeSavedSetupToken({
+      folder,
+      name,
+      token,
+      clientReads:
+        this.options.clientReadsSetupToken ??
+        (() => installedClientVersion().then((version) => clientReadsTokenDescriptor(version))),
+      adopt: async () => this.options.accounts.adoptTokens?.(),
+      joined: () => this.options.accounts.vault.setupTokens.has(accountId),
+    });
+    if (placed !== "placed") return { refused: true };
     await this.report();
     return { ok: true };
   }

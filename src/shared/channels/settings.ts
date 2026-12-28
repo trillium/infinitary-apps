@@ -744,6 +744,21 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether a saved setup token is tried before the sign-in-once-more card (docs/claude-client.md).
+  "inf:settings:saved-token-first:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:saved-token-first:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
   "inf:settings:words-act:get": {
     effect: "read",

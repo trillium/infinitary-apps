@@ -87,6 +87,7 @@
   "panelChangeRunbook": "Which runbooks are on",
   "panelChangeRunbookCopy": "Make your own copy of a runbook",
   "panelChangeScreenSteps": "Show screen steps",
+  "panelChangeSavedTokenFirst": "Try a saved setup token before asking to sign in",
   "panelChangeSendOpensConversation": "Open the conversation when you send a message",
   "panelChangeShowInDock": "Show in the Dock",
   "panelChangeShowWhatsNew": "Show what's new",

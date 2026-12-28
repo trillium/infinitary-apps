@@ -357,6 +357,7 @@ panelChangeNewOpensCards
 panelChangeNextTabFollowsView
 panelChangeReadCardsAloud
 panelChangeScreenSteps
+panelChangeSavedTokenFirst
 panelChangeSendOpensConversation
 panelChangeTaskKeyNames
 panelChangeTradeoffChart
@@ -755,6 +756,8 @@ settingsRunbooksFiles
 settingsRunbooksReadFailed
 settingsRunbooksReading
 settingsRunbooksShowInFolder
+settingsSavedTokenFirstDescription
+settingsSavedTokenFirstTitle
 settingsSecretsKeptFromDroppedFile
 settingsSubscriptionsRefusedHoldWhy
 settingsSubscriptionsUseOnCancel

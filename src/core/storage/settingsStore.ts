@@ -1657,6 +1657,15 @@ export class SettingsStore {
     this.set("early-reset", enabled);
   }
 
+  /** Whether a saved setup token is tried before the sign-in-once-more card (`SavedSetupTokenTries`): default on. */
+  getSavedTokenFirst(): boolean {
+    return this.get("saved-token-first") !== false;
+  }
+
+  setSavedTokenFirst(enabled: boolean): void {
+    this.set("saved-token-first", enabled);
+  }
+
   /**
    * The check of existing tasks under way (docs/task-tags.md, "Checking
    * existing tasks"), kept so a restart resumes it; null once it ends or

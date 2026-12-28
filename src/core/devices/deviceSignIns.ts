@@ -388,6 +388,14 @@ export class DeviceSignIns {
     );
   }
 
+  /** Whether that computer is in reach and lists the change, so a saved setup token can be sent to it or read from it. */
+  canTrySavedSetupToken(deviceId: string): boolean {
+    return (
+      this.options.work.inReach(deviceId) &&
+      listsChange(this.options.work.version(deviceId)?.changes, TRY_SAVED_SETUP_TOKEN)
+    );
+  }
+
   /**
    * Makes a Claude setup token on that computer (`setup-token-mint-on-work`):
    * its link and paste-back step arrive as sign-in steps, the code goes back
@@ -1059,12 +1067,6 @@ export class DeviceSignIns {
   }
 
   /**
-   * Records that the provider refused one of that computer's own accounts,
-   * or ends that refusal on the captain's word, saved only there
-   * (`computer-account-refusal.md`). Resolves once that computer's rows
-   * came back.
-   */
-  /**
    * Tries a saved setup token on that computer. The token rides in a secret
    * order. A refusal, including an older computer, is `refused`, and the
    * error's words are not logged: they can echo the order.
@@ -1075,9 +1077,7 @@ export class DeviceSignIns {
     name: string,
     token: string,
   ): Promise<"placed" | "refused"> {
-    if (!this.options.work.inReach(deviceId)) return "refused";
-    if (!listsChange(this.options.work.version(deviceId)?.changes, TRY_SAVED_SETUP_TOKEN))
-      return "refused";
+    if (!this.canTrySavedSetupToken(deviceId)) return "refused";
     try {
       const answer = signInOrders["inf:sign-ins:try-saved-setup-token"].response.safeParse(
         await this.options.work.ask(
@@ -1103,9 +1103,7 @@ export class DeviceSignIns {
    * is not logged. An older computer, or a row with no token, is refused.
    */
   async readSavedSetupToken(deviceId: string, accountId: string): Promise<string | undefined> {
-    if (!this.options.work.inReach(deviceId)) return undefined;
-    if (!listsChange(this.options.work.version(deviceId)?.changes, TRY_SAVED_SETUP_TOKEN))
-      return undefined;
+    if (!this.canTrySavedSetupToken(deviceId)) return undefined;
     try {
       const answer = signInOrders["inf:sign-ins:read-saved-setup-token"].response.safeParse(
         await this.options.work.ask(
@@ -1125,6 +1123,12 @@ export class DeviceSignIns {
     }
   }
 
+  /**
+   * Records that the provider refused one of that computer's own accounts,
+   * or ends that refusal on the captain's word, saved only there
+   * (`computer-account-refusal.md`). Resolves once that computer's rows
+   * came back.
+   */
   async setRefusal(deviceId: string, accountId: string, refused: boolean): Promise<{ ok: true }> {
     this.computer(deviceId);
     const who = this.who(deviceId);

@@ -209,12 +209,13 @@ export class ClaudeAccountCards {
       // A saved token is tried before the card, and the card is raised only
       // once every saved token is refused.
       if (!isAntigravity && legacy && this.options.holdsSignInCardOff?.(account.id)) {
-        if (this.askedToMove.delete(account.id)) {
-          this.options.cards.withdrawHostCard(
-            claudeOwnFolderCardId(account.id),
-            m.cardClaudeOwnFolderTryingToken(),
-          );
-        }
+        // Also a card raised before a restart or by an earlier build, which
+        // `askedToMove` never saw: withdrawing one that is not up does nothing.
+        this.askedToMove.delete(account.id);
+        this.options.cards.withdrawHostCard(
+          claudeOwnFolderCardId(account.id),
+          m.cardClaudeOwnFolderTryingToken(),
+        );
         const next = this.options.nextSavedToken?.(account.id);
         if (next !== undefined) this.options.trySavedToken?.(account.id, next);
       } else if (legacy && !this.askedToMove.has(account.id)) {

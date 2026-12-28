@@ -768,6 +768,11 @@ export function createApi(
         ),
       getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
       setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
+      getSavedTokenFirst: () => invoke("inf:settings:saved-token-first:get"),
+      setSavedTokenFirst: (enabled) =>
+        readableRequest("inf:settings:saved-token-first:set", () =>
+          invoke("inf:settings:saved-token-first:set", enabled),
+        ),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

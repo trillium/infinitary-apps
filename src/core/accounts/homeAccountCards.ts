@@ -40,17 +40,20 @@ export function startHomeAccountCards({
   vault,
   tokenDir,
   adoptTokens,
+  savedTokenFirstOn,
   homeQuota,
   firstmate,
   scheduleWorkPresentation,
 }: {
   deviceSignIns: Pick<
     HomeDevices["signIns"],
-    "view" | "canMintToken" | "trySavedSetupToken" | "readSavedSetupToken"
+    "view" | "canMintToken" | "canTrySavedSetupToken" | "trySavedSetupToken" | "readSavedSetupToken"
   >;
   /** The home's token folder; absent where this start adopts none. */
   tokenDir?: string;
   adoptTokens?: () => Promise<void>;
+  /** The switch in Settings, Intelligence; absent, on. */
+  savedTokenFirstOn?: () => boolean;
   computerPort: ReturnType<typeof computerPortOf>;
   homeRouting: Pick<HomeRouting, "selectors">;
   tasks: TaskService;
@@ -97,6 +100,11 @@ export function startHomeAccountCards({
       computer === null ? adoptsSetupTokens?.(null) === true : deviceSignIns.canMintToken(computer),
     ...(homeWho ? { homeWho } : {}),
     savedSetupTokens: {
+      on: () => savedTokenFirstOn?.() !== false,
+      canTry: (computer) =>
+        computer === null
+          ? tokenDir !== undefined && adoptsSetupTokens?.(null) === true
+          : adoptsSetupTokens?.(computer) === true && deviceSignIns.canTrySavedSetupToken(computer),
       read: async (ref) => {
         if (ref.computer === null) {
           try {
@@ -117,15 +125,15 @@ export function startHomeAccountCards({
         if (!name) return "refused";
         if (deviceId === null) {
           if (!tokenDir) return "refused";
-          const version = await installedClientVersion().catch(() => undefined);
-          if (!clientReadsTokenDescriptor(version)) return "refused";
-          if ((await placeSavedSetupToken(tokenDir, name, token)) !== "placed") return "refused";
-          try {
-            await adoptTokens?.();
-          } catch {
-            return "refused";
-          }
-          return vault.setupTokens.has(accountId) ? "placed" : "refused";
+          return placeSavedSetupToken({
+            folder: tokenDir,
+            name,
+            token,
+            clientReads: () =>
+              installedClientVersion().then((version) => clientReadsTokenDescriptor(version)),
+            adopt: async () => adoptTokens?.(),
+            joined: () => vault.setupTokens.has(accountId),
+          });
         }
         return deviceSignIns.trySavedSetupToken(deviceId, accountId, name, token);
       },

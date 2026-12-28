@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -79,105 +79,154 @@ describe("which saved token row is this account's", () => {
 });
 
 describe("placing a saved setup token", () => {
-  it("writes a stand-in token mode 600 and refuses a value that is not a token without saying it", async () => {
-    const folder = scratchDir("saved-setup-token-");
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+  function place(folder: string, over: Partial<Parameters<typeof placeSavedSetupToken>[0]> = {}) {
+    const adopted: boolean[] = [];
+    const result = placeSavedSetupToken({
+      folder,
+      name: "alex@example.com",
+      token: TOKEN,
+      clientReads: async () => true,
+      adopt: async () => {
+        adopted.push(existsSync(join(folder, "alex@example.com.token")));
+      },
+      joined: () => true,
+      ...over,
+    });
+    return { result, adopted };
+  }
 
-    await expect(placeSavedSetupToken(folder, "alex@example.com", TOKEN)).resolves.toBe("placed");
+  it("keeps a stand-in token mode 600 when the adoption joined it to the account", async () => {
+    const folder = scratchDir("saved-setup-token-");
+    const { result, adopted } = place(folder);
+    await expect(result).resolves.toBe("placed");
     const file = join(folder, "alex@example.com.token");
     expect(readFileSync(file, "utf8")).toBe(`${TOKEN}\n`);
     expect(statSync(file).mode & 0o777).toBe(0o600);
+    expect(adopted).toEqual([true]);
+  });
 
-    await expect(placeSavedSetupToken(folder, "alex@example.com", "not-a-token")).resolves.toBe(
-      "refused",
-    );
-    await expect(placeSavedSetupToken(folder, "../outside", TOKEN)).resolves.toBe("refused");
-    const said = [...warn.mock.calls, ...log.mock.calls].flat().join("\n");
+  it("removes the file it wrote and adopts again when the file did not join the account", async () => {
+    const folder = scratchDir("saved-setup-token-");
+    const { result, adopted } = place(folder, { joined: () => false });
+    await expect(result).resolves.toBe("refused");
+    expect(existsSync(join(folder, "alex@example.com.token"))).toBe(false);
+    // The second adoption is what drops any row made from the stray file.
+    expect(adopted).toEqual([true, false]);
+  });
+
+  it("never replaces a file of that name the person already has", async () => {
+    const folder = scratchDir("saved-setup-token-");
+    const file = join(folder, "alex@example.com.token");
+    writeFileSync(file, `${OTHER}\n`);
+    const { result, adopted } = place(folder);
+    await expect(result).resolves.toBe("refused");
+    expect(readFileSync(file, "utf8")).toBe(`${OTHER}\n`);
+    expect(adopted).toEqual([]);
+  });
+
+  it("writes nothing when the client cannot read a setup token, the value is not a token or the name is a path", async () => {
+    const folder = scratchDir("saved-setup-token-");
+    await expect(place(folder, { clientReads: async () => false }).result).resolves.toBe("refused");
+    await expect(place(folder, { token: "not-a-token" }).result).resolves.toBe("refused");
+    await expect(place(folder, { name: "../outside" }).result).resolves.toBe("refused");
+    expect(existsSync(join(folder, "alex@example.com.token"))).toBe(false);
+  });
+
+  it("drops an adoption error that carries the token, and says nothing of it", async () => {
+    const folder = scratchDir("saved-setup-token-");
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { result } = place(folder, {
+      adopt: async () => {
+        throw new Error(`could not read ${TOKEN}`);
+      },
+    });
+    await expect(result).resolves.toBe("refused");
+    expect(existsSync(join(folder, "alex@example.com.token"))).toBe(false);
+    const said = [...warn.mock.calls, ...error.mock.calls].flat().join("\n");
     expect(said).not.toContain(TOKEN);
-    expect(said).not.toContain("not-a-token");
   });
 });
 
 describe("trying each saved token before the sign-in card", () => {
-  function world(tokens: SavedTokenRef[]) {
-    const refused = new Set<string>();
+  function world(
+    tokens: SavedTokenRef[],
+    place: (token: string) => Promise<"placed" | "refused"> = async () => "placed",
+  ) {
     const placed: string[] = [];
     const reads: string[] = [];
-    const logs: string[] = [];
-    let moved = false;
     const tries = new SavedSetupTokenTries({
       saved: () => tokens,
       read: async (ref) => {
         reads.push(ref.id);
-        logs.push(`read ${ref.id}`);
         if (ref.id === "home:bad") return "not-a-token";
         if (ref.id === "home:gone") return undefined;
         return ref.id === "mini:other" ? OTHER : TOKEN;
       },
       place: async (_key, token) => {
         placed.push(token);
-        logs.push("placed");
-        if (token === OTHER) return "refused";
-        moved = true;
-        return "placed";
+        return place(token);
       },
-      movedOff: () => moved,
       onDone: () => {},
     });
-    return { tries, refused, placed, reads, logs, moved: () => moved };
+    return { tries, placed, reads };
   }
+  const refused = async () => "refused" as const;
 
-  it("tries the first saved token and does not try the next once the account has moved", async () => {
-    const tokens = [
-      { id: "home:ada", computer: null, accountId: "ada" },
-      { id: "mini:other", computer: "mini", accountId: "other" },
-    ];
-    const { tries, placed, reads } = world(tokens);
+  it("holds the card off through each token in order and lets it up once every one has been tried", async () => {
+    const { tries, placed } = world(
+      [
+        { id: "home:ada", computer: null, accountId: "ada" },
+        { id: "mini:other", computer: "mini", accountId: "other" },
+      ],
+      refused,
+    );
+    expect(tries.holdsOff("acct")).toBe(true);
     expect(tries.next("acct")).toBe("home:ada");
-    expect(tries.holdsOff("acct")).toBe(true);
     tries.tryNext("acct", "home:ada");
-    await vi.waitFor(() => expect(placed).toEqual([TOKEN]));
-    expect(reads).toEqual(["home:ada"]);
-    // The account moved, so the card stays down and the other token is not tried.
-    expect(tries.holdsOff("acct")).toBe(true);
+    await vi.waitFor(() => expect(tries.next("acct")).toBe("mini:other"));
     tries.tryNext("acct", "mini:other");
+    await vi.waitFor(() => expect(tries.holdsOff("acct")).toBe(false));
+    expect(placed).toEqual([TOKEN, OTHER]);
+  });
+
+  it("does not try a token twice in one episode, and tries again after the episode ends", async () => {
+    const { tries, placed } = world(
+      [{ id: "home:ada", computer: null, accountId: "ada" }],
+      refused,
+    );
+    tries.tryNext("acct", "home:ada");
+    await vi.waitFor(() => expect(tries.holdsOff("acct")).toBe(false));
+    tries.tryNext("acct", "home:ada");
     expect(placed).toEqual([TOKEN]);
     tries.episodeEnded("acct");
-    expect(tries.holdsOff("acct")).toBe(true);
+    expect(tries.next("acct")).toBe("home:ada");
   });
 
-  it("tries the next saved token when one is refused, and has none left once every one is", async () => {
-    const tokens = [
+  it("counts a value that is not a token, or no value, as a refusal without placing anything", async () => {
+    const { tries, placed } = world([
       { id: "home:bad", computer: null, accountId: "bad" },
-      { id: "mini:other", computer: "mini", accountId: "other" },
-    ];
-    const { tries, placed } = world(tokens);
+      { id: "home:gone", computer: null, accountId: "gone" },
+    ]);
     tries.tryNext("acct", "home:bad");
-    await vi.waitFor(() => expect(tries.listing("acct")[0]?.refused).toBe(true));
+    await vi.waitFor(() => expect(tries.next("acct")).toBe("home:gone"));
+    tries.tryNext("acct", "home:gone");
+    await vi.waitFor(() => expect(tries.holdsOff("acct")).toBe(false));
     expect(placed).toEqual([]);
-    expect(tries.next("acct")).toBe("mini:other");
-    tries.tryNext("acct", "mini:other");
-    await vi.waitFor(() => expect(tries.next("acct")).toBeUndefined());
-    expect(placed).toEqual([OTHER]);
-    expect(tries.listing("acct").every((token) => token.refused)).toBe(true);
   });
 
-  it("never puts a stand-in token in a log line or an error", async () => {
+  it("never puts a token in a log line when the place step throws it", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const info = vi.spyOn(console, "info").mockImplementation(() => {});
-    const tokens = [
-      { id: "home:gone", computer: null, accountId: "gone" },
-      { id: "mini:other", computer: "mini", accountId: "other" },
-    ];
-    const { tries, logs } = world(tokens);
-    tries.tryNext("acct", "home:gone");
-    await vi.waitFor(() => expect(tries.listing("acct")[0]?.refused).toBe(true));
-    tries.tryNext("acct", "mini:other");
-    await vi.waitFor(() => expect(tries.listing("acct")[1]?.refused).toBe(true));
-    const said = [...logs, ...warn.mock.calls.flat(), ...info.mock.calls.flat()].join("\n");
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { tries } = world(
+      [{ id: "home:ada", computer: null, accountId: "ada" }],
+      async (token) => {
+        throw new Error(`write failed for ${token}`);
+      },
+    );
+    tries.tryNext("acct", "home:ada");
+    await vi.waitFor(() => expect(tries.holdsOff("acct")).toBe(false));
+    const said = [...warn.mock.calls, ...error.mock.calls].flat().join("\n");
     expect(said).not.toContain(TOKEN);
-    expect(said).not.toContain(OTHER);
-    expect(said).not.toContain("not-a-token");
   });
 });

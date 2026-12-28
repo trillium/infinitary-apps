@@ -85,6 +85,7 @@ import {
 } from "./repos";
 import { type RunbookView, runbooksForFirstmate } from "./runbooks";
 import { savedResetLines } from "./savedResetActions";
+import { savedTokenFirstLines } from "./savedTokenFirstActions";
 import { settingsActs } from "./settingsActs";
 import { costLimitValue, enabledValue, fontsValue, panelsSwitchValue } from "./settingValues";
 import type { SharingView } from "./sharing";
@@ -1388,6 +1389,7 @@ const actionLines = {
   },
   ...batchLines,
   ...earlyResetLines,
+  ...savedTokenFirstLines,
   "cost-limit": {
     area: "intelligence",
     tier: "asked",

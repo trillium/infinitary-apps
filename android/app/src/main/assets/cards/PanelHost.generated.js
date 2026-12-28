@@ -224564,6 +224564,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.`;
   }
+  function settingsDecisionUseStaleCardsDoes() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñðš öŕ ɱáŕķš áñ öþéñ çáŕð ţĥáţ ñö ļöñĝéŕ áþþļîéš ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Ends or marks an open card that no longer applies‬`;
+    }
+    return `Ends or marks an open card that no longer applies`;
+  }
   function settingsDecisionUseStaleCardsName() {
     switch (currentLanguage()) {
       case "en-XA":
@@ -382445,6 +382454,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseSavedResetDoes,
     settingsDecisionUseSavedResetName,
     settingsDecisionUseSavedResetReads,
+    settingsDecisionUseStaleCardsDoes,
     settingsDecisionUseStaleCardsName,
     settingsDecisionUseStaleCardsReads,
     settingsDecisionUseTagsDoes,
@@ -392301,6 +392311,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseSavedResetDoes": [],
     "settingsDecisionUseSavedResetName": [],
     "settingsDecisionUseSavedResetReads": [],
+    "settingsDecisionUseStaleCardsDoes": [],
     "settingsDecisionUseStaleCardsName": [],
     "settingsDecisionUseStaleCardsReads": [],
     "settingsDecisionUseTagsDoes": [],

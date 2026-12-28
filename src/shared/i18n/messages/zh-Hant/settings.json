@@ -596,6 +596,7 @@
   "settingsDecisionUseSavedResetName": "使用已儲存的重設還是等待",
   "settingsDecisionUseSavedResetReads": "當工作在等待一個開啟了「自動使用已儲存的重設」的 Codex 帳號時，它權衡是使用一次已儲存的重設，還是等待額度恢復。它讀取該帳號的方案、每項額度的剩餘量和恢復時間、持有的已儲存的重設次數，以及等待中的工作。",
   "settingsDecisionUseTagsDoes": "加上合適的專案標籤",
+  "settingsDecisionUseStaleCardsDoes": "結束或標記不再適用的未結卡片",
   "settingsDecisionUseTagsName": "自動為任務加上標籤",
   "settingsDecisionUseTagsReads": "有標籤的專案中的每個新任務都會與這些標籤對照，並獲得符合的標籤。它讀取任務的標題、目標和你的原話、所屬專案以及它所屬的任務。",
   "settingsDecisionsAddKey": "新增 {vendor} 金鑰",

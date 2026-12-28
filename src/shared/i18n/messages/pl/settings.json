@@ -504,6 +504,7 @@
   "settingsDecisionUseSavedResetName": "Użycie zapisanego resetu albo czekanie",
   "settingsDecisionUseSavedResetReads": "Gdy praca czeka na konto Codex z włączoną opcją „Używaj zapisanych resetów samodzielnie”, rozważa, czy użyć jednego z jego zapisanych resetów, czy poczekać na odnowienie limitu. Odczytuje plan subskrypcji konta, ile zostało z każdego limitu i kiedy się odnowi, ile zapisanych resetów ma konto oraz jaka praca czeka.",
   "settingsDecisionUseTagsDoes": "Dodaje pasujące etykiety projektu",
+  "settingsDecisionUseStaleCardsDoes": "Kończy lub oznacza otwartą kartę, która już nie ma zastosowania",
   "settingsDecisionUseTagsName": "Automatyczne nadawanie etykiet zadaniom",
   "settingsDecisionUseTagsReads": "Każde nowe zadanie w projekcie z etykietami jest z nimi porównywane i dostaje te, do których pasuje. Odczytuje tytuł i cel zadania, twoje słowa, jego projekt i zadanie, którego jest częścią.",
   "settingsDecisionsAddKey": "Dodaj klucz {vendor}",

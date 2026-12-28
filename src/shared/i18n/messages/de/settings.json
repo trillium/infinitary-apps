@@ -605,6 +605,7 @@
   "settingsDecisionUseSavedResetName": "Gespeicherten Reset einlösen oder warten",
   "settingsDecisionUseSavedResetReads": "Wenn Arbeit auf ein Codex-Konto wartet, bei dem „Gespeicherte Resets selbst einlösen“ an ist, wägt es ab, ob ein gespeicherter Reset eingelöst oder auf das Auffüllen des Kontingents gewartet wird. Es liest den Plan des Kontos, wie viel von jedem Kontingent übrig ist und wann es sich auffüllt, wie viele gespeicherte Resets es hat und welche Arbeit wartet.",
   "settingsDecisionUseTagsDoes": "Fügt die passenden Tags des Projekts hinzu",
+  "settingsDecisionUseStaleCardsDoes": "Beendet oder markiert eine offene Karte, die nicht mehr zutrifft",
   "settingsDecisionUseTagsName": "Aufgaben automatisch taggen",
   "settingsDecisionUseTagsReads": "Jede neue Aufgabe in einem Projekt mit Tags wird mit diesen Tags abgeglichen und bekommt die passenden. Gelesen werden Titel, Ziel und deine Worte zur Aufgabe, ihr Projekt und die Aufgabe, zu der sie gehört.",
   "settingsDecisionsAddKey": "{vendor}-Schlüssel hinzufügen",

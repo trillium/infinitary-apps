@@ -504,6 +504,7 @@
   "settingsDecisionUseSavedResetName": "Uplatnit uložený reset, nebo čekat",
   "settingsDecisionUseSavedResetReads": "Když práce čeká na účet Codex se zapnutou volbou „Uplatňovat uložené resety automaticky“, zváží, zda uplatnit jeden z jeho uložených resetů, nebo počkat, až se limit obnoví. Čte tarif účtu, kolik z každého limitu zbývá a kdy se obnoví, kolik uložených resetů má a která práce čeká.",
   "settingsDecisionUseTagsDoes": "Přidá štítky projektu, které se hodí",
+  "settingsDecisionUseStaleCardsDoes": "Ukončí nebo označí otevřenou kartu, která už neplatí",
   "settingsDecisionUseTagsName": "Automaticky označovat úkoly štítky",
   "settingsDecisionUseTagsReads": "Každý nový úkol v projektu se štítky se s těmito štítky porovná a dostane ty, které mu sedí. Čte název, cíl a vaše slova k úkolu, jeho projekt a úkol, jehož je součástí.",
   "settingsDecisionsAddKey": "Přidat klíč od {vendor}",

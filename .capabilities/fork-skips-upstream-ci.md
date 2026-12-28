@@ -15,6 +15,8 @@ Two upstream workflows are disabled in the fork's Actions settings: `android-cac
 
 The nine upstream-only workflows disabled earlier (failed-checks, contributor-stop, unplaced-jobs, batch-pull-request, contributors, app-store-watch, test-times, waiting-on-author and triage-mark) stay disabled. The Linux journeys, contributor-agreement, careful-review-check and check-file-flag run as before.
 
+Five upstream workflows that serve the outside intake and the listing registry skip on the fork too: `intake-shadow.yml`, `intake-lab.yml`, `intake-handoff.yml`, `registry.yml` and `registry-upkeep.yml`. Each of their jobs begins its `if:` with `github.repository != 'trillium/infinitary-apps'`, so a run starts and every job reads skipped. They cannot be disabled in the Actions settings before the merge, because GitHub lists a workflow only once it is on the default branch, so the clause is the guard instead.
+
 ## Why
 
 The fork builds and tests the captain's changes for the iPhone only, and for no Windows: these are upstream's checks, which the fork does not need ("When we maintain things for ourselves, we do not need to handle their CI that is irrelevant to us"). Keeping the fork's lines in upstream's files is the cost of that, and they stay out of every upstream contribution.

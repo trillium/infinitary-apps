@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   read-lab:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (github.ref == 'refs/heads/main') }}
     name: ${{ github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Read the reproduce lab
     runs-on: ubuntu-24.04
     timeout-minutes: 10

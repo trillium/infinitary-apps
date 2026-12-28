@@ -1428,6 +1428,16 @@ cardSpentStartWait	provider
 cardSpentStartWaitLine	provider,time	
 cardSpentStartWaitUnread	provider	
 cardSpentTryOnce	provider	
+cardStaleEndedLine	fact	
+cardStaleFactChose	task,time	
+cardStaleFactDay	time	
+cardStaleFactNamedClosed	task,time	
+cardStaleFactNamedStarted	task,time	
+cardStaleFactNewerCard	time	
+cardStaleFactTaskClosed	time	
+cardStaleFactWrote	time	
+cardStaleFactWroteTask	task,time	
+cardStaleMarkLine	fact	
 cardStallCrashHeld		
 cardStallPullRequest	pullRequest	
 cardStandingStripLead	button	
@@ -7251,6 +7261,8 @@ settingsDecisionUseReviewerReads
 settingsDecisionUseSavedResetDoes		
 settingsDecisionUseSavedResetName		
 settingsDecisionUseSavedResetReads		
+settingsDecisionUseStaleCardsName		
+settingsDecisionUseStaleCardsReads		
 settingsDecisionUseTagsDoes		
 settingsDecisionUseTagsName		
 settingsDecisionUseTagsReads		
@@ -7295,6 +7307,8 @@ settingsDecisionsAnswerReviewerWait
 settingsDecisionsAnswerSentencesLong		
 settingsDecisionsAnswerSentencesShort		
 settingsDecisionsAnswerSentencesUnsure		
+settingsDecisionsAnswerStaleCurrent		
+settingsDecisionsAnswerStaleOvertaken		
 settingsDecisionsAnswerTagsFit	count	count
 settingsDecisionsAnswerTagsNone		
 settingsDecisionsAnswerUnsure		

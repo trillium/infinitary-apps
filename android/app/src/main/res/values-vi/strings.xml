@@ -1594,6 +1594,16 @@
     <string name="cardSpentStartWaitLine">Chờ %1$s giữ chúng dừng lại đến khi hạn mức đặt lại lúc %2$s, rồi thuyền phó của bạn sẽ khởi chạy chúng.</string>
     <string name="cardSpentStartWaitUnread">Chờ %1$s giữ chúng dừng lại đến khi một lần đọc cho thấy hạn mức đã trở lại, rồi thuyền phó của bạn sẽ khởi chạy chúng.</string>
     <string name="cardSpentTryOnce">Nếu thuyền phó của bạn truy cập %1$s bằng một tài khoản đăng nhập khác, chẳng hạn một mã thông báo do thiết lập riêng của bạn truyền vào, việc thử lại sẽ gửi tin nhắn của bạn một lần; nếu hạn mức vẫn đã hết, quá trình sẽ tạm dừng lại.</string>
+    <string name="cardStaleEndedLine">No longer applies: %1$s. Nothing on it waits on you.</string>
+    <string name="cardStaleFactChose">you chose on another card of %1$s at %2$s</string>
+    <string name="cardStaleFactDay">its last revision, at %1$s, was over a day ago</string>
+    <string name="cardStaleFactNamedClosed">%1$s, which it names, closed at %2$s</string>
+    <string name="cardStaleFactNamedStarted">%1$s, which it names, started at %2$s</string>
+    <string name="cardStaleFactNewerCard">its author showed a newer card on the same task at %1$s</string>
+    <string name="cardStaleFactTaskClosed">its task closed at %1$s</string>
+    <string name="cardStaleFactWrote">you wrote about the same work at %1$s</string>
+    <string name="cardStaleFactWroteTask">you wrote about %1$s at %2$s</string>
+    <string name="cardStaleMarkLine">This card may no longer apply: %1$s. Its buttons still work; read it with that in mind.</string>
     <string name="cardStallCrashHeld">Ứng dụng đã dừng bất ngờ hai lần trong lượt của tác vụ, nên không có Nhắc: thuyền phó của bạn chọn chỉ dẫn, khởi động lại hay chuyển nó.</string>
     <string name="cardStallPullRequest">Pull request của tác vụ là %1$s.</string>
     <string name="cardStandingStripLead">%1$s cũng yêu cầu thuyền phó của bạn giữ điều này làm chỉ dẫn cố định cho dự án này</string>
@@ -7773,6 +7783,8 @@
     <string name="settingsDecisionUseSavedResetDoes">Dùng một lượt đặt lại Codex đã lưu khi đáng dùng</string>
     <string name="settingsDecisionUseSavedResetName">Dùng lượt đặt lại đã lưu hay chờ</string>
     <string name="settingsDecisionUseSavedResetReads">Khi công việc đang chờ trên một tài khoản Codex có bật Tự dùng lượt đặt lại đã lưu, tính năng này cân nhắc giữa việc dùng một lượt đặt lại đã lưu với việc chờ hạn mức được làm mới. Nó đọc gói của tài khoản, lượng hạn mức còn lại và thời điểm làm mới, số lượt đặt lại đã lưu hiện có và công việc nào đang chờ.</string>
+    <string name="settingsDecisionUseStaleCardsName">Cards that no longer apply</string>
+    <string name="settingsDecisionUseStaleCardsReads">When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card\'s title, its words, its buttons\' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card\'s title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.</string>
     <string name="settingsDecisionUseTagsDoes">Thêm các nhãn phù hợp của dự án</string>
     <string name="settingsDecisionUseTagsName">Tự động gắn nhãn tác vụ</string>
     <string name="settingsDecisionUseTagsReads">Mỗi tác vụ mới trong dự án có nhãn sẽ được đối chiếu với các nhãn đó và gắn những nhãn phù hợp. Nó đọc tiêu đề, mục tiêu và lời của bạn, dự án của tác vụ và tác vụ cha của nó.</string>
@@ -7817,6 +7829,8 @@
     <string name="settingsDecisionsAnswerSentencesLong">câu quá dài</string>
     <string name="settingsDecisionsAnswerSentencesShort">câu ngắn gọn</string>
     <string name="settingsDecisionsAnswerSentencesUnsure">câu: không xác định được</string>
+    <string name="settingsDecisionsAnswerStaleCurrent">still applies</string>
+    <string name="settingsDecisionsAnswerStaleOvertaken">no longer applies</string>
     <plurals name="settingsDecisionsAnswerTagsFit">
         <item quantity="other">%1$s nhãn phù hợp</item>
     </plurals>
@@ -8551,7 +8565,7 @@
     <string name="settingsGeneralWebViewCopy">Sao chép liên kết</string>
     <string name="settingsGeneralWebViewDescription">Mở Infinitary trong trình duyệt trên máy tính này hoặc trên thiết bị khác trong mạng Tailscale của bạn. Bạn bật và tắt tại đây trong khi ứng dụng vẫn chạy.</string>
     <string name="settingsGeneralWebViewKeyless">Open with no link from your own devices</string>
-    <string name="settingsGeneralWebViewKeylessDescription">A device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. Other devices still need the link.</string>
+    <string name="settingsGeneralWebViewKeylessDescription">Another device you are signed in to Tailscale as, with no tags, opens the web view\'s address with no link. This computer\'s own address and other devices still need the link.</string>
     <string name="settingsGeneralWebViewLaunch">Lần chạy này được khởi động bằng INFINITARY_WEB_VIEW, nên chế độ xem web cũng bật mỗi khi Infinitary khởi động.</string>
     <string name="settingsGeneralWebViewLinkFor">Liên kết cho %1$s</string>
     <string name="settingsGeneralWebViewLinksNote">Mỗi lần bật sẽ tạo liên kết mới. Ai có liên kết đều mở được chế độ xem web, nên chỉ chia sẻ cho thiết bị của chính bạn.</string>

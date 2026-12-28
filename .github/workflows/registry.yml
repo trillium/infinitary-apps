@@ -46,6 +46,7 @@ env:
 
 jobs:
   check:
+    if: ${{ github.repository != 'trillium/infinitary-apps' }}
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Check the listing
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -83,7 +84,7 @@ jobs:
 
   reserve:
     needs: check
-    if: ${{ needs.check.outputs.action == 'review' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (needs.check.outputs.action == 'review') }}
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Count the review
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -118,7 +119,7 @@ jobs:
 
   review:
     needs: [check, reserve]
-    if: ${{ needs.reserve.outputs.go == 'review' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (needs.reserve.outputs.go == 'review') }}
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Review the listing
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -154,7 +155,7 @@ jobs:
 
   settle:
     needs: [check, reserve, review]
-    if: ${{ !cancelled() && needs.check.result == 'success' && needs.check.outputs.action != 'done' && needs.reserve.result != 'failure' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.check.result == 'success' && needs.check.outputs.action != 'done' && needs.reserve.result != 'failure') }}
     name: ${{ github.event_name == 'workflow_dispatch' && 'Manual request' || 'Pull request' }} · Answer the listing
     runs-on: ubuntu-24.04
     timeout-minutes: 10

@@ -142,8 +142,10 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
     owns: (path) => path === "src/core/orchestrator/crewmateCardChecks.ts",
     readers: [
       "src/core/claude/claudeSession.integration.test.ts",
+      "src/core/decisions/startStaleCards.test.ts",
       "src/core/orchestrator/cardActions.merge.test.ts",
       "src/core/orchestrator/crewCounts.reads.test.ts",
+      "src/core/orchestrator/crewSupervisor.staleCard.test.ts",
       "src/core/orchestrator/crewTurns.crashHeld.test.ts",
       "src/core/orchestrator/externalMerge.test.ts",
       "src/core/orchestrator/firstmateAgent.lane.test.ts",

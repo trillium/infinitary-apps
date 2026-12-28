@@ -72,6 +72,12 @@ async function readBoth(world: (options: { login: string }) => Promise<EarlyRese
       versions: home.devices,
       copies: { copiesOn: () => ({}) as never },
       policies: { of: () => null as never },
+      // The early reset reads no files, so a file order here is a bug: fail it loudly.
+      orders: {
+        ask: async (_deviceId: string, channel: string) => {
+          throw new Error(`${channel} is not a file order an early reset makes`);
+        },
+      },
       now: at.clock.now,
     },
     at.deviceId,

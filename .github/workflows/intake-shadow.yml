@@ -50,7 +50,7 @@ env:
 jobs:
   list:
     # A bot's comment never moves an item's clock ("What a round lists").
-    if: ${{ github.event_name != 'issue_comment' || github.event.comment.user.type != 'Bot' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (github.event_name != 'issue_comment' || github.event.comment.user.type != 'Bot') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · List owed items
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -134,7 +134,7 @@ jobs:
 
   read:
     needs: list
-    if: ${{ needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Read batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -192,7 +192,7 @@ jobs:
 
   draft:
     needs: [list, read]
-    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Draft batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -260,7 +260,7 @@ jobs:
 
   check:
     needs: [list, draft]
-    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Check batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -344,7 +344,7 @@ jobs:
     # It downloads the picked digests alone: with no draft in the job, none can
     # lead its agent when it names the answers that fit.
     needs: [list, check]
-    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Judge batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -408,7 +408,7 @@ jobs:
 
   gate:
     needs: [list, read, draft, check, judge]
-    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.list.result == 'success' && needs.list.outputs.batches != '' && needs.list.outputs.batches != '[]') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Gate batch ${{ matrix.batch.index }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -462,7 +462,7 @@ jobs:
   post:
     # Only on main: a branch's own copy of these scripts never posts.
     needs: [list, gate]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.list.result == 'success' && needs.list.outputs.posts == 'true' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && github.ref == 'refs/heads/main' && needs.list.result == 'success' && needs.list.outputs.posts == 'true') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Post passed replies
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -513,7 +513,7 @@ jobs:
   hand-off:
     # A failed post job still handed over what it labeled before it failed.
     needs: [list, post]
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.post.outputs.owed == 'true' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && github.ref == 'refs/heads/main' && needs.post.outputs.owed == 'true') }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Start the hand-off
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -531,7 +531,7 @@ jobs:
     # newer run may have kept a cursor since, and this older one would replace
     # it. A run a bot's comment starts skips the list and leaves no inputs.
     needs: [list, read, draft, check, judge, gate, post]
-    if: ${{ !cancelled() && needs.list.result == 'success' && needs.list.outputs.attempt == github.run_attempt }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (!cancelled() && needs.list.result == 'success' && needs.list.outputs.attempt == github.run_attempt) }}
     name: ${{ github.event_name == 'issues' && 'New issue' || github.event_name == 'issue_comment' && 'New comment' || github.event_name == 'schedule' && 'Every 30 minutes' || 'Manual request' }} · Keep the list's cursor
     runs-on: ubuntu-24.04
     timeout-minutes: 5

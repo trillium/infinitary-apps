@@ -323,7 +323,10 @@ test("a connected Bedrock account serves checked Claude models and shows a refus
     await input.fill("Keep this follow-up until I sign in again.");
     await pressKey(input, "Enter");
     await leaveConversation(page);
-    await expect(feedLine(page, keptMessageWords(signedOut, "signed_out", name))).toBeVisible();
+    // The refused message and this follow-up get the same kept line; the feed's order of the two varies, so one visible line is asserted.
+    await expect(
+      feedLine(page, keptMessageWords(signedOut, "signed_out", name)).first(),
+    ).toBeVisible();
     await waitForFirstmateIdle(page);
     expect(aws.calls).toHaveLength(afterRefusal);
     await launched.close();

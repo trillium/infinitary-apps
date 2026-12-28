@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
+import { type Card, type CardMutation, isRoutineMergeCard, mergeEffectOf } from "@shared/cards";
 import { readyPresentation } from "@shared/changePresentation";
 import { waitingForMaintainers } from "@shared/contributions";
 import type { CrewSpeed } from "@shared/crewSpeed";
@@ -10,6 +10,7 @@ import type { PlanChange } from "@shared/planParts";
 import { speedOfferFor } from "@shared/providers";
 import { compareSemver } from "@shared/semver";
 import type { ServedWakeOrigin } from "@shared/servedFrame";
+import type { StaleFact } from "@shared/staleCards";
 import {
   type EffectiveTaskPolicies,
   policyEditConsequences,
@@ -88,6 +89,7 @@ import { ownMergeThread, reworkHold } from "./reworkHold";
 import { RuleNotes, type RuleNotesRules } from "./ruleNotes";
 import { SettleFacts } from "./settleCardFacts";
 import { createSettleOwners, type SettleOwners } from "./settleOwners";
+import { cardNoLongerAppliesWake } from "./staleCardWake";
 import { CrewStarts } from "./starts";
 import { eventWatchGoneWake } from "./startWakes";
 import { heldMergeFact, StoryNoteReads } from "./storyNoteReads";
@@ -1369,6 +1371,52 @@ export class CrewSupervisor {
 
   private bypassesSupervision(taskId: string): boolean {
     return this.options.tasks.get(taskId)?.shape?.kind === "review";
+  }
+
+  /**
+   * A merge card behind its change (INF-4031): a crewmate's card is redrawn
+   * at its newest story once that story is ready at the current version;
+   * otherwise its author hears it once per card and version, and
+   * show_merge_card revises the card. A first mate card is never redrawn,
+   * since its words are its own. A newer story at the same version is only
+   * redrawn: the click it keeps needs no one woken.
+   */
+  private mergeFellBehind(cardId: string, behind: MergeBehind): void {
+    const card = this.cards.get(cardId);
+    const record = card?.taskId ? this.options.tasks.get(card.taskId) : undefined;
+    if (!card || !record || TaskService.isClosed(record)) return;
+    const crewmate = !card.id.startsWith(FIRSTMATE_CARD_PREFIX);
+    const tell = () => {
+      if (behind.why === "story") return;
+      const wake = mergeCardBehindWake(card, record, behind, crewmate ? "crewmate" : "firstmate");
+      // A task that merged or closed meanwhile takes no wake: its card goes with it.
+      if (crewmate)
+        void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);
+      else this.hooks.notifyOp(wake, "agent", record.id);
+    };
+    const runtime = crewmate ? this.tasks.get(record.id) : undefined;
+    if (!runtime || !this.crewmateCards.redrawBehind(runtime, card, behind, tell)) tell();
+  }
+
+  /**
+   * A card the stale check ended (docs/stale-cards.md): its author hears
+   * once, as it does of a merge card behind its change, so it can show the
+   * card again with what changed. A task that closed meanwhile takes no wake.
+   */
+  cardNoLongerApplies(card: Card, fact: StaleFact, shown: boolean): void {
+    const record = card.taskId ? this.options.tasks.get(card.taskId) : undefined;
+    if (record && TaskService.isClosed(record)) return;
+    const crewmate = card.author === "crewmate";
+    const wake = cardNoLongerAppliesWake(
+      card,
+      record,
+      fact,
+      crewmate ? "crewmate" : "firstmate",
+      shown,
+    );
+    if (crewmate && record)
+      void this.steer.steerInternal(record.id, wake, SUPERVISOR_STEER).catch(() => undefined);
+    else if (!crewmate) this.hooks.notifyOp(wake, "agent", record?.id);
   }
 
   /** Called after the atomic record edit; never dispatches or restarts work. */

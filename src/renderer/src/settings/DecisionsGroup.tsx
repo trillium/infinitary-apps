@@ -1029,6 +1029,10 @@ const USE_WORDS: Record<
     does: m.settingsDecisionUseBotCommentsReads,
     reads: m.settingsDecisionUseBotCommentsReads,
   },
+  "stale-cards": {
+    name: m.settingsDecisionUseStaleCardsName,
+    reads: m.settingsDecisionUseStaleCardsReads,
+  },
   "card-reader": {
     name: m.settingsDecisionUseCardReaderName,
     does: m.settingsDecisionUseCardReaderDoes,

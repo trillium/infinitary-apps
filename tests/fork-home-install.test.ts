@@ -308,7 +308,9 @@ describe.runIf(onMac)("scripts/fork-home-install.sh", () => {
     ).toBe("0.8.18+20261221.0900");
     // The two lines it prints run as printed: folders quoted, the switch detached.
     expect(r.stdout).toContain("fork-publish-release.mjs");
-    expect(r.stdout).toMatch(/switch .*Infinitary-0\.8\.17.*\.app --detach --wait-idle 900 --wait-hold --force/);
+    expect(r.stdout).toMatch(
+      /switch .*Infinitary-0\.8\.17.*\.app --detach --wait-idle 900 --wait-hold --force/,
+    );
     expect(r.stdout).toContain("tool\\ dir/switch.sh");
   });
 

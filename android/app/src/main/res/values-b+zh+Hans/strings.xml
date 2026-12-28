@@ -972,6 +972,7 @@
     <string name="cardConsentKeepsUpTo">最多 %1$s 自己的数据</string>
     <string name="cardConsentMoves">操作</string>
     <string name="cardConsentMovesDetail">你的任务，每次仅在你于面板中点击或按键时。它永远不能合并或丢弃。</string>
+    <string name="cardConsentMovesFastPath">Also the fast path: it can put a task\'s waiting heavy runs first in line, when you click.</string>
     <string name="cardConsentMovesLine">在你点击时可将你的任务排队、开始和放弃</string>
     <string name="cardConsentMovesValue">你点击时的任务：排队、开始和放弃</string>
     <string name="cardConsentNothingOfYours">不读取你的内容</string>

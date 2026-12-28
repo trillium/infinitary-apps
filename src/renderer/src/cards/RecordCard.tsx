@@ -330,6 +330,17 @@ export function RecordCard({
     }
     return { ...detail, startAttempt: { phase: "preparing" as const, since: Date.now() } };
   }, [detail, optimisticStart]);
+  // The record's one Fast path press, which the head and the Run row both draw.
+  const fastPathHead =
+    shown?.key && fastPathPresses && (shown.status === "open" || shown.status === "active")
+      ? {
+          on: shown.priority === FAST_PATH_PRIORITY,
+          onToggle: () =>
+            void window.infinitary.task
+              .fastPath(taskId, shown.priority !== FAST_PATH_PRIORITY)
+              .catch(() => {}),
+        }
+      : undefined;
   // Its project, with the repository beside it in a project of several (INF-4220).
   const projectFactWords = useProjectFact(shown?.projectId, shown?.repo?.name);
   const projectWords = shown?.repo ? projectFactWords : "";
@@ -434,17 +445,7 @@ export function RecordCard({
                 }
               : undefined
           }
-          fastPath={
-            shown?.key && fastPathPresses && (shown.status === "open" || shown.status === "active")
-              ? {
-                  on: shown.priority === FAST_PATH_PRIORITY,
-                  onToggle: () =>
-                    void window.infinitary.task
-                      .fastPath(taskId, shown.priority !== FAST_PATH_PRIORITY)
-                      .catch(() => {}),
-                }
-              : undefined
-          }
+          fastPath={fastPathHead}
           tabs={
             shown && (
               <TaskTabStrip
@@ -571,7 +572,16 @@ export function RecordCard({
                         {shown.runsOn.label}
                       </RecordCell>
                     )}
-                    {!quiet && <TaskResourceUse taskId={taskId} />}
+                    {!quiet && (
+                      <TaskResourceUse
+                        taskId={taskId}
+                        onFastPath={
+                          fastPathHead && !fastPathHead.on
+                            ? () => fastPathHead.onToggle()
+                            : undefined
+                        }
+                      />
+                    )}
                     {shown.cost && <RecordCost cost={shown.cost} />}
                   </>
                 }

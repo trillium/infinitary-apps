@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "client-answer-enter",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Enter on a client's answer page no longer sends a choice",
+      "body": "When someone answering a card on a client's private page typed in a field or picked an option and pressed Enter, the page sent the card's first choice, whichever one that was. Enter now sends nothing there, and what they typed or picked stays; only pressing a button sends that button's choice.",
+      "noPicture": "The page looks the same; only what the Enter key does on it changed.",
+      "provenance": { "origin": "change" }
+    }
+  ]
+}

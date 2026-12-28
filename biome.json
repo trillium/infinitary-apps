@@ -1060,6 +1060,8 @@
         "!tests/intake-scripts.test.ts",
         "!tests/intake-shadow-start.test.ts",
         "!tests/intake-replay-set.test.ts",
+        "!tests/tall-diagram-frames.test.ts",
+        "!tests/client-answer-enter.test.ts",
         "!tests/intake-owed-items.test.ts",
         "!tests/file-sizes-tree.test.ts",
         "!tests/helpers/networkFence.test.ts"

@@ -1,7 +1,7 @@
 # The window title names the view, and Next tab steps the view's own tabs
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba)
-- Commits: `306854fd3` `04b2194de` `686f4b5ab` `15b8a9397` `a5bcd4be1` `a575e74bd` `0ba64f524` `ac03e7314`
+- Commits: `306854fd3` `04b2194de` `15b8a9397` `a5bcd4be1` `a575e74bd` `0ba64f524` `ac03e7314`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/app/windowTitle.ts` `src/renderer/src/app/areaTabs.ts` `src/renderer/src/settings/ViewFollowRows.tsx` `src/shared/viewFollowActions.ts` `docs/view-follow.md` `tests/e2e/view-title-tabs.spec.ts`
 

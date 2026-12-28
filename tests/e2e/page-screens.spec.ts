@@ -2,7 +2,6 @@ import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium, expect, test } from "@playwright/test";
-import { INFINITARY_COMMAND } from "../../src/core/integrations";
 import { INBOX_WORDS } from "../../src/shared/integrations";
 import { WINDOW_RUN_WORDS } from "../../src/shared/windowRun";
 import { claimedPort } from "../helpers/claimedPort";
@@ -29,8 +28,8 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   its tab's session storage.
  * - Completion signal: the shell's exit codes and output, and which page shows Keyboard settings.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
- * - Shared resources: the command's own loopback web view on a claimed port; the command's link goes
- *   into a scratch folder through `INFINITARY_INBOX_LINK_DIR`, never the real `/usr/local/bin`.
+ * - Shared resources: the command's own loopback web view on a claimed port; the command line is the one
+ *   Settings shows, aimed at the scratch data folder with `INFINITARY_DATA`.
  */
 
 test.afterEach(endCommands);
@@ -64,7 +63,7 @@ async function linkOf(userDataDir: string, port: number): Promise<string> {
   return (await answer.text()).trim().split("\n")[0] ?? "";
 }
 
-async function commandLine(shown: LaunchedApp, linkDir: string): Promise<string> {
+async function commandLine(shown: LaunchedApp): Promise<string> {
   const { app, page } = shown;
   await runFromSearch(app, page, "settings.integrations");
   const integrations = settingsSection(page, "integrations");
@@ -74,17 +73,12 @@ async function commandLine(shown: LaunchedApp, linkDir: string): Promise<string>
     await pressKey(toggle, "Space");
   }
   await expect(toggle).toHaveAttribute("aria-checked", "true");
-  const link = integrations.getByRole("button", { name: INBOX_WORDS.link });
-  await focusOn(link);
-  await pressKey(link, "Enter");
-  await expect.poll(() => existsSync(join(linkDir, INFINITARY_COMMAND))).toBe(true);
   return (await integrations.locator("[data-inbox-line]").textContent()) ?? "";
 }
 
 test("a watching web view page is a screen the command runs on by its id, on a home that runs in the background", async () => {
   test.setTimeout(240_000);
   const provider = await startMockProvider();
-  const linkDir = scratchDir("infinitary-page-screens-link-");
   const userDataDir = scratchDir("infinitary-page-screens-");
   seedMockModelCatalog(userDataDir, mockModelsJson(provider.port));
   const port = await claimedPort();
@@ -96,10 +90,10 @@ test("a watching web view page is a screen the command runs on by its id, on a h
     }),
   );
   await ran.started();
-  const beside = await launchApp({ userDataDir, env: { INFINITARY_INBOX_LINK_DIR: linkDir } });
+  const beside = await launchApp({ userDataDir });
   const browser = await chromium.launch();
   try {
-    const line = await commandLine(beside, linkDir);
+    const line = await commandLine(beside);
     const tab = await (await browser.newContext()).newPage();
     await tab.goto(await linkOf(userDataDir, port));
     await expect(tab.locator("#root")).toContainText("Activity", { timeout: 30_000 });

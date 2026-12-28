@@ -1660,6 +1660,21 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
       "Branch push · Journeys the change requests / Manual request · Mark the change's journeys proved",
     ])
       expect(stopOn.test(name), name).toBe(false);
+    // The watch ends once these and the jobs that start them have ended, never waiting for housekeeping.
+    const starters = new RegExp(
+      String((stopJob.env as Record<string, string> | undefined)?.STARTERS),
+    );
+    for (const name of [
+      "Branch push · Code checks (Linux)",
+      "Branch push · Journeys list (Linux)",
+      "Branch push · Journeys the change requests / Branch push · Choose and place app journeys",
+    ])
+      expect(starters.test(name), name).toBe(true);
+    for (const name of [
+      "Branch push · Journeys the change requests / Manual request · Replace an older request of the same journeys",
+      "Branch push · Hold for the journeys the change requests",
+    ])
+      expect(starters.test(name) || stopOn.test(name), name).toBe(false);
     const stops = (github: Record<string, unknown>) =>
       workflowValue(
         stop?.if ?? "",

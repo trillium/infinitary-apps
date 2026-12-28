@@ -340,10 +340,21 @@ The listed uses are:
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").
   It is asked once per spent allowance and only for an account whose switch the person turned on, and its facts are allowance numbers, so it is on by default like the reviewer question.
 - `tags`, Tag tasks automatically: each new task in a project with tags is asked, one request per task, which of the project's tags fit it, reading its project, title, goal, the person's words and its parent's title, and Check existing tasks asks older tasks the same way (`docs/task-tags.md`, "Automatic tagging").
-  It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag.
+  It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag or a goal.
+  The same switch also lets each new task of a project with a goal be asked which gate or stage it serves (`docs/project-stages.md`, "Tasks").
 - `inside-job`, Screen approval requests: when a crewmate's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the captain's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
   It needs the person's OK because a yes they gave then reaches a request they never saw.
-- `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, and for a changed test file how many tests the change added, removed and newly skipped there, the task’s recorded origin, its care by the name the person sees, such as Careful, and its review at the offered version, the risk radar the crewmate declared on the card, the person’s words and the applicable standing directions.
+- `merge`,
+  Merge under your directions:
+  at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file,
+  and for a changed test file how many tests the change added,
+  removed and newly skipped there,
+  the task’s recorded origin,
+  its care by the name the person sees,
+  such as Careful,
+  and its review at the offered version,
+  the risk radar the crewmate declared on the card,
+  the person’s words and the applicable standing directions.
   The computer holding the working copy counts a test file's tests from both versions of the file (`testCounts`, `src/core/workspace/changeTestCounts.ts`) and sends only the counts, never code lines, for a change touching at most 100 test files, each up to 2 MiB; a test is a declaration a common test framework names, such as `it`, `test`, `def test_`, `func Test` or `@Test`, and newly skipped counts the skipped declarations gained, such as `it.skip`, `describe.skip`, `@pytest.mark.skip` or `#[ignore]`, never a skip decided at run time; a renamed or moved test counts as removed where it was and added where it is now.
   The question tells the model that these counts are facts, never the card's account, so a change that removes or skips a test the card does not mention is read as deleting or skipping one.
   It also tells the model that the counts miss a removed row of a table of cases and a skip decided at run time, so a zero does not show that no test was deleted or skipped.

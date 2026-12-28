@@ -36,6 +36,7 @@ import {
 } from "../paths";
 import type { PanelPlaceResult } from "../personal/personalExtensions";
 import { renderPlaceText } from "../pi/panelTools";
+import { projectGatesHook } from "../projectStages/crewHook";
 import {
   forOlderComputer,
   withoutAllowedBy,
@@ -363,6 +364,7 @@ export class CrewToolHooks {
             onReadConversation: (input: ConversationWindowInput) => this.readConversation(input),
             ...this.sqlHooks(machine),
             ...this.knowledgeHooks(task, machine),
+            ...this.projectGatesHooks(task),
             ...this.panelToolHooks(task, personal),
           }),
       ...this.forgeToolHooks(task),
@@ -633,6 +635,19 @@ export class CrewToolHooks {
         copiesOf && machine !== LOCAL_MACHINE_ID
           ? (files) => copiesOf(record?.deviceId ?? machine).checkFiles(task.id, files)
           : undefined,
+      ),
+    };
+  }
+
+  /** The home's project map; a task on another computer reaches it as the work request `inf:work:project-gates`, so no machine check is needed here (docs/project-stages.md). */
+  private projectGatesHooks(task: TaskRuntime): Pick<CrewmateSpec, "onProjectGates"> {
+    const { projectStages, tasks } = this.core.options;
+    const record = tasks.get(task.id);
+    if (!projectStages || !record) return {};
+    return {
+      onProjectGates: projectGatesHook(
+        { service: projectStages, projects: tasks.projects },
+        { key: record.key, projectId: record.projectId },
       ),
     };
   }

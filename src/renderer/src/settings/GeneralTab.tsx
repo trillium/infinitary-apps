@@ -23,6 +23,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { ProjectMapRow } from "./ProjectMapRow";
 import { ResetRow } from "./ResetRow";
 import { SharingSection } from "./SharingSection";
 import { ROW_GAP, SECTION_GAP, SettingRow } from "./settingRows";

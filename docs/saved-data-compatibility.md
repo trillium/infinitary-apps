@@ -1758,3 +1758,10 @@ A revision's host line saves its English in `text` and the fact it was worded fr
 No published view reads the column; an older build refuses the profile, because its migration history names a migration it does not know ("Before services start"), and undoing the migration drops the column.
 A desktop or phone connected to this home that does not list `thread-line-said` gets the line worded in the home's language, as it was saved before (`threadLinesFor`).
 The format revision stays at 1.
+
+## Project stages
+
+The release ladder, tracks, goals, gate results and task links (`docs/project-stages.md`) are `settings` rows whose keys start with `project-stages:`, and the Project map switch is the row `project-stages:off`, written only while it is off.
+A profile with nothing chosen needs no migration, and an older build ignores every such row.
+A row that cannot be read is treated as absent, so the default ladder shows, and a save never replaces it: the first mate's change is refused in words until the row is removed.
+The rows go through `SettingsStore.prefixed`.

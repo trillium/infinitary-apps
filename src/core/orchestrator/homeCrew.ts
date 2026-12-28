@@ -42,6 +42,7 @@ import type { PlacedSessions } from "../placed/placedSessions";
 import { captainWords } from "../policy/actionGateService";
 import { taskPolicy } from "../policy/computerPolicies";
 import type { ProgramQuestions } from "../program/programQuestions";
+import type { ProjectStagesService } from "../projectStages/service";
 import { timeZoneFact } from "../prompts/timeZone";
 import type { HomeQuota } from "../quota/homeQuota";
 import type { QuotaService } from "../quota/quotaService";
@@ -127,6 +128,7 @@ export function startHomeCrew({
   taskAhead,
   cardStore,
   knowledge,
+  projectStages,
   inbox,
   router,
   auth,
@@ -210,6 +212,7 @@ export function startHomeCrew({
   taskAhead: ReturnType<typeof startHomeTaskProtocol>["taskReads"]["taskAhead"];
   cardStore: CardStore;
   knowledge: KnowledgeService;
+  projectStages: ProjectStagesService;
   agentSql: AgentSql;
   inbox: InboxStore;
   router: HomeRouting["router"];
@@ -431,6 +434,7 @@ export function startHomeCrew({
     taskAhead,
     cardStore,
     knowledge,
+    projectStages,
     agentSql,
     inbox,
     router,

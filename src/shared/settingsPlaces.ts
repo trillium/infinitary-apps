@@ -124,6 +124,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     words: m.settingsPlaceWordsPrivateDetails,
   },
   { section: "general", item: "crew-actions", title: m.settingsCrewActions },
+  { section: "general", item: "project-map", title: m.settingsProjectMap },
   { section: "general", item: "hooks", title: m.settingsHooks },
   {
     section: "general",

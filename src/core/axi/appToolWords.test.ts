@@ -20,8 +20,8 @@ import {
 describe("appToolWords (INF-9584 part 3)", () => {
   it("defaults to tools mode and maps every bridged tool to itself", () => {
     expect(appToolWordsMode()).toBe("tools");
-    expect(BRIDGED_APP_TOOL_NAMES).toHaveLength(27);
-    expect(DISTINCTIVE_BRIDGED_APP_TOOLS).toHaveLength(20);
+    expect(BRIDGED_APP_TOOL_NAMES).toHaveLength(29);
+    expect(DISTINCTIVE_BRIDGED_APP_TOOLS).toHaveLength(22);
     for (const tool of BRIDGED_APP_TOOL_NAMES) {
       expect(appTool(tool)).toBe(tool);
       expect(appTool(tool, "tools")).toBe(tool);

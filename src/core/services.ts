@@ -103,6 +103,7 @@ import { crewApprovals } from "./policy/crewApprovals";
 import { startHomePolicy } from "./policy/homePolicy";
 import { startLocalYes } from "./policy/localYesWiring";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
+import { startProjectStages } from "./projectStages/start";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { lateHomeCredits, startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf, startHomeQuota } from "./quota/homeQuota";
@@ -914,7 +915,15 @@ async function buildServices(
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
+  const projectStages = startProjectStages({
+    settings,
+    tasks,
+    models: decisions,
+    repos,
+    now: ticker.now,
+  });
   const supervisor: CrewSupervisor = startHomeCrew({
+    projectStages: projectStages.service,
     actionGate,
     webSearch,
     images,

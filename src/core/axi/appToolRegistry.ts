@@ -61,8 +61,7 @@ export const APP_TOOL_COMMANDS = [
   {
     command: TASK_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
-    description:
-      "Report finished work, note timeline progress, file follow-ups, start programs, and query the task record.",
+    description: "Report finished work, note progress, file follow-ups, run programs, query tasks.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {
@@ -81,6 +80,11 @@ export const APP_TOOL_COMMANDS = [
       },
       { verb: "followup", tool: "file_followup", does: "file follow-ups", shows: ["short_title"] },
       { verb: "program", tool: "start_program", does: "start programs" },
+      {
+        verb: "gates",
+        tool: "project_gates",
+        does: "read a project's release gates and record a check's result",
+      },
       {
         verb: "tasks",
         tool: "tasks",
@@ -105,7 +109,7 @@ export const APP_TOOL_COMMANDS = [
     command: CARD_AXI_COMMAND,
     // i18n-exempt: served to the crew in English
     description:
-      "Show cards to the captain, close your own cards, reply in card threads, and revise required actions.",
+      "Show, close and gather cards, reply in card threads, and revise required actions.",
     // i18n-exempt: served to the crew in English
     verbs: [
       {

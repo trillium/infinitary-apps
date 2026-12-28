@@ -108,6 +108,10 @@ New migrations grow the same way (`src/core/storage/migration-steps/README.md`).
 - `renderer.md`: renderer hot paths and the character.
 - `crew-orbits.md`: the crew's orbital formation around the first mate.
 - `composer.md`: the composer's keys, growth, paste and recall.
+- `project-stages.md`: the shared release ladder, each project's goal and gate results, the computed stage and the Project map setting.
+- `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
+- `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
+- `view-follow.md`: the window title naming the view, and Next tab and Previous tab stepping the tabs of the area the keyboard is in.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `card-pages.md`: the curated page of cards an agent gathers for the captain, its key, its note and when it ends.

@@ -36,13 +36,13 @@ import { ClaudeTokenFolderSection } from "./ClaudeTokenFolderSection";
 import { CostLimitRow } from "./CostLimitRow";
 import { ComputerAccountGroups } from "./DeviceSignIns";
 import { EarlyResetRow } from "./EarlyResetRow";
+import { ForkSavedTokenFirstRow } from "./fork_SavedTokenFirstRow";
 import { FIRSTMATE_SELECT_STYLE, FirstmateModelRow, SettingRow } from "./GeneralTab";
 import { ImageGenerationSection } from "./ImageGenerationSection";
 import { ModelsSection } from "./ModelsSection";
 import { checkModels, offersModelCheck, useModelChecks } from "./modelChecks";
 import { PolicyLockedLine, PolicyLockedValue, useManagedPolicy } from "./policyLock";
 import { RecommendationToolRow } from "./RecommendationToolRow";
-import { SavedTokenFirstRow } from "./SavedTokenFirstRow";
 import { SummaryPointRow } from "./SummaryPointRow";
 import { ROW_GAP, SECTION_GAP, SettingError } from "./settingRows";
 import { PERSONAL_RESOURCES_WORDS } from "./subscriptionsWords";
@@ -892,7 +892,7 @@ export function SubscriptionsTab() {
               <ClaudeTokenFolderSection />
               <RecommendationToolRow />
               <EarlyResetRow />
-              <SavedTokenFirstRow />
+              <ForkSavedTokenFirstRow />
               <CostLimitRow />
               <UsageConnectionRow />
               <SummaryPointRow />

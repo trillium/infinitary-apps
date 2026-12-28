@@ -96,7 +96,7 @@ The card is raised only when every saved token is refused, including a computer 
 Nothing in that try prints or logs the token.
 A file that does not join the account is removed again, and a file of that name the person already has is never replaced.
 A refusal lasts until the account leaves the Terminal's login or the app starts again.
-A computer that adopts no token files, or does not list `try-saved-setup-token`, is never sent a token and the card is raised as before, as it is when the switch Try a saved setup token before asking to sign in (Settings, Intelligence, on by default) is off.
+A computer out of reach, one that adopts no token files, or one that does not list `try-saved-setup-token`, is never sent a token and the card is raised as before, as it is when the switch Try a saved setup token before asking to sign in (Settings, Intelligence, on by default) is off.
 The home knows whether it adopts them by its own start, another computer says so with its sign-ins (`canAddToken`), and a Mac counts without saying it (`readsTokenFiles`).
 The choice is the host operation `use-setup-token` (`setup-token-choice`; a view that does not list that change gets Sign in alone): `CardActions` closes the card and wakes the first mate with a `card-choice` wake whose title names the account and the computer and whose words (`SETUP_TOKEN_WORDS`, `captainWakes.ts`) say what to do in general terms.
 The click depends on whether another computer already holds a token for the account's login (`tokenElsewhere`, `startClaudeAccountCards`): an enabled token row whose login email equals the account's login email (its label when none is known), and whose organization matches when both rows name one, the home's own rows included.

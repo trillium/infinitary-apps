@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { enabledValue } from "./settingValues";
 
-/** The catalog line for the switch in Settings → Intelligence (docs/claude-client.md, "A saved setup token before the card"). */
+/** The catalog line for the switch in Settings → Intelligence (docs/claude-client.md, "Accounts connected before the update"). */
 export const savedTokenFirstLines = {
   "saved-token-first": {
     area: "intelligence",

@@ -5,10 +5,10 @@ import { SettingRow } from "./settingRows";
 import { useSettingSave } from "./useSettingSave";
 
 /**
- * Whether a saved setup token is tried before the card that asks to sign in once more (docs/claude-client.md, "A saved setup token before the card"). A home too old for
+ * Whether a saved setup token is tried before the card that asks to sign in once more (docs/claude-client.md, "Accounts connected before the update"). A home too old for
  * the switch answers no value, so a window that controls one draws no row.
  */
-export function SavedTokenFirstRow() {
+export function ForkSavedTokenFirstRow() {
   const save = useSettingSave(() => window.infinitary.settings.getSavedTokenFirst());
   useEffect(() => {
     void save.refresh();

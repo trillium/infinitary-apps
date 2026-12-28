@@ -14,7 +14,7 @@ The once-more card's default is Sign in. A saved setup token was already the cho
 
 ## Where it lives
 
-src/core/accounts/fork_savedSetupTokenFirst.ts, the hooks in claudeAccountCards.ts, claudeAccountCardsHost.ts, homeAccountCards.ts, homeClaudeCards.ts and src/core/services.ts, the orders in src/shared/signIns.ts and src/core/helper/signIns.ts, src/core/devices/deviceSignIns.ts, src/shared/contract-changes/try-saved-setup-token.md, docs/claude-client.md and docs/helper.md. The switch: src/renderer/src/settings/SavedTokenFirstRow.tsx, src/shared/savedTokenFirstActions.ts and src/core/storage/settingsStore.ts (key `saved-token-first`).
+src/core/accounts/fork_savedSetupTokenFirst.ts, the hooks in claudeAccountCards.ts, claudeAccountCardsHost.ts, homeAccountCards.ts, homeClaudeCards.ts and src/core/services.ts, the orders in src/shared/signIns.ts and src/core/helper/signIns.ts, src/core/devices/deviceSignIns.ts, src/shared/contract-changes/try-saved-setup-token.md, docs/claude-client.md and docs/helper.md. The switch: src/renderer/src/settings/fork_SavedTokenFirstRow.tsx, src/shared/fork_savedTokenFirstActions.ts and src/core/storage/settingsStore.ts (key `saved-token-first`).
 
 ## Checked against upstream
 

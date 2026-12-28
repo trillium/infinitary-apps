@@ -77,11 +77,11 @@ export type ClaudeAccountCardsOptions = {
   /** Whether the account's computer can make a setup token itself; its card's button then makes one where no other computer holds one. */
   mintsSetupTokens?: () => boolean;
   /**
-   * A saved setup token for this account is still to try, or a try has not
-   * yet shown in the view. The once-more card stays down (`fork_savedSetupTokenFirst`).
+   * A saved setup token for this account is still to try, or a try is
+   * running. The once-more card stays down (`fork_savedSetupTokenFirst`).
    */
   holdsSignInCardOff?: (accountId: string) => boolean;
-  /** The first saved setup token that has not been refused, when the card is held off. */
+  /** The first saved setup token not yet tried this episode, when the card is held off. */
   nextSavedToken?: (accountId: string) => string | undefined;
   /** Try that saved token. A token value never reaches this layer. */
   trySavedToken?: (accountId: string, tokenId: string) => void;

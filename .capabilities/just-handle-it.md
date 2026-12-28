@@ -14,7 +14,7 @@ The captain wanted a request setting that means "do not hand me a card for this,
 
 ## Where it lives
 
-src/shared/decisionCards.ts, src/shared/fork_decisionHandle.ts, src/shared/fork_decided.ts, src/shared/taskPolicies.ts, src/shared/repos.ts, src/shared/routingPolicy.ts, src/core/orchestrator/automaticChoice.ts, src/core/orchestrator/fork_decisionReason.ts, src/core/orchestrator/crewmateCards.ts, src/core/orchestrator/workShape.ts, src/core/orchestrator/intake.ts, src/core/orchestrator/intakeReviews.ts, src/core/tasks/crewFilings.ts, src/core/pi/crewTools.ts, src/core/pi/cardTool.ts, src/core/pi/crewmateTaskTools.ts, src/renderer/src/design/cards/ResponseCard.tsx, docs/fleet.md, src/core/prompts/contract-revisions/just-handle-it.md and release-notes/changes/just-handle-it-decision-cards.json.
+src/shared/decisionCards.ts, src/shared/fork_decisionHandle.ts, src/shared/fork_decided.ts, src/shared/taskPolicies.ts, src/shared/repos.ts, src/shared/routingPolicy.ts, src/core/orchestrator/automaticChoice.ts, src/core/orchestrator/fork_decisionReason.ts, src/core/orchestrator/crewmateCards.ts, src/core/orchestrator/workShape.ts, src/core/orchestrator/intake.ts, src/core/orchestrator/intakeReviews.ts, src/core/tasks/crewFilings.ts, src/core/pi/crewTools.ts, src/core/pi/cardTool.ts, src/core/pi/crewmateTaskTools.ts, src/core/workspace/projectContributions.ts, src/core/workspace/repoRegistry.ts, src/core/storage/migrations.ts, src/core/orchestrator/crewSupervisor.ts, src/core/tasks/taskFieldEdits.ts, src/renderer/src/design/cards/ResponseCard.tsx, docs/fleet.md, src/core/prompts/contract-revisions/just-handle-it.md and release-notes/changes/just-handle-it-decision-cards.json.
 
 ## Checked against upstream
 
@@ -23,3 +23,4 @@ Upstream's Decision cards has Ask me, Recommend defaults and Decide automaticall
 ## For the merge
 
 Keep. Where upstream changes `decisionCards.ts`, `automaticChoice.ts` or the card lint, keep its three values and add the fork's fourth beside them; the fork's own words and rules sit in `fork_decisionHandle.ts` and `fork_decisionReason.ts`, with small hooks in upstream's files.
+Keep the `repos.contribution_owned` migration at the place fork homes recorded it and put upstream's newer migrations after it, as the card-snooze column does (`docs/saved-data-compatibility.md`, "Snoozed cards").

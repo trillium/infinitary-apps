@@ -239,7 +239,7 @@ With this setting off, a task can still send its existing draft for review witho
 **Recommend defaults** still waits for you, with each card's recommended answers already picked, so one press of its suggested choice accepts them.
 **Decide automatically** takes each card's suggested choice and recommended answers at once, and a note shows what was decided; reply under it to change course.
 **Just handle it** lets the crewmate make routine calls itself and list each one on its task; only a choice that is yours reaches you as a card, with its reason in its head and its recommended answers already picked, and a task you start on it merges green, reviewed work in your own projects on its own; the project's own merge setting stays as it is.
-Merging, secrets, spending, sign-ins and other consents always ask you.
+Secrets, spending, sign-ins and other consents always ask you, and so does merging unless a task started on Just handle it or the project's own merge setting says otherwise.
 To set it for one task alone, ask your first mate.
 
 **Rigor** sets how thoroughly work is checked: **Quick**, **Default** or **Careful**.

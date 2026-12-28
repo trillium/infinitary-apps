@@ -613,6 +613,11 @@ export function updateTaskFields(
           `${key === "autonomy" ? "Merging" : key === "rigor" ? "Rigor" : "Delivery"}: ${value} (${POLICY_SOURCE_WORDS[next[key].source]})${from}`,
         );
       }
+      if (handleMoved && mergePolicies.autonomy === undefined)
+        changes.push(
+          // i18n-exempt: the update_task answer the first mate reads, in the English of every policy line here
+          `Merging: ${POLICY_MERGING_WORDS[next.autonomy.value ? "on" : "off"]} (${POLICY_SOURCE_WORDS[next.autonomy.source]})${from}`,
+        );
       // Cancel pending attempts in this same transaction. The revision also
       // invalidates attempts already reading asynchronous checks.
       const cancel =

@@ -78,6 +78,11 @@ export class ProjectContributions {
     const record = tasks.get(taskId);
     if (!record?.repoId) return undefined;
     const repo = this.options.repos.get(record.repoId);
+    // A project added before ownership was kept, and delivered local-only,
+    // would never reach a read below; Just handle it merges only where the
+    // sign-in owns the project, so an unknown ownership is read once at a start.
+    if (discover && repo?.origin && repo.kind === "project" && repo.contributionOwned === undefined)
+      await this.readOwnership(repo);
     // A project that asks on each change asks before a local-only start too: the
     // answer may be Contribute to original, which makes this task a pull request.
     if (

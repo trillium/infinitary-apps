@@ -564,6 +564,21 @@ function RepositorySettings({
   const here = useHereAs();
   const onPatch = (changes: RepoPolicyPatch) => actions.onPatch(repo.id, changes);
   const personal = repo.kind === "personal";
+  // An older home refuses Just handle it (contract change just-handle-it), so
+  // it is offered only once the home lists the change.
+  const [homeHandles, setHomeHandles] = useState(false);
+  useEffect(() => {
+    let live = true;
+    void window.infinitary.app
+      .healthcheck()
+      .then((home) => {
+        if (live) setHomeHandles((home.changes ?? []).includes("just-handle-it"));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   // Batches of this person's own: the app combines the approved changes, with nothing to set up.
   const ownBatch = !personal && ownsBatches(repo.delivery, repo) === true;
   const held = !personal && repo.batch?.open?.hold ? repo.batch.open : undefined;
@@ -744,7 +759,9 @@ function RepositorySettings({
               name={DECISION_CARDS_WORDS.title}
               htmlName={`decision-cards-${repo.id}`}
               value={decisionCardsOf(repo.decisionCards)}
-              options={DECISION_CARDS.map((value) => ({
+              options={DECISION_CARDS.filter(
+                (value) => value !== "handle" || homeHandles || repo.decisionCards === "handle",
+              ).map((value) => ({
                 value,
                 label: DECISION_CARDS_WORDS.label(value),
               }))}

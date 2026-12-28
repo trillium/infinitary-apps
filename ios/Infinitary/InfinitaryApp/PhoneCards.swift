@@ -1600,14 +1600,6 @@ struct PhoneCardPane: View {
                     .overlay { Capsule().strokeBorder(PhoneTheme.line) }
                     .accessibilityIdentifier("card-quick")
             }
-            // Just handle it: the closed reason this decision is the captain's (`DECISION_REASONS`).
-            if let reason = card.value["reason"].text, let words = Self.reasonWords(reason) {
-                Text(words).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .overlay { Capsule().strokeBorder(PhoneTheme.line) }
-                    .accessibilityLabel("\(PhoneMessages.cardReasonTitle()): \(words)")
-                    .accessibilityIdentifier("card-reason")
-            }
             if let task {
                 Button(task.key) { onTask(task.key) }
                     .font(PhoneFont.mono).foregroundStyle(PhoneTheme.secondary).buttonStyle(.plain).lineLimit(1)
@@ -1653,6 +1645,13 @@ struct PhoneCardPane: View {
             }
             Text(card.title).font(.custom("SpaceGrotesk-Light", size: 20, relativeTo: .title3).weight(.semibold))
                 .accessibilityIdentifier("card-title")
+            // Just handle it: the closed reason this decision is the captain's (`DECISION_REASONS`), whole in the
+            // wrapping head and never in the fixed one-line bar.
+            if let reason = card.value["reason"].text, let words = Self.reasonWords(reason) {
+                Text("\(PhoneMessages.cardReasonTitle()): \(words)").font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("card-reason")
+            }
             if let revised { Text(revised).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary).accessibilityIdentifier("card-revised") }
             if let asked = card.asked {
                 PhoneAskedLine(asked: asked, open: $askedOpen, onOpenCard: { messageContext.openCard($0, in: session) })

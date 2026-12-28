@@ -324,10 +324,8 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
           // mate's words.
           const repo = record.repoId ? host.options.repos.get(record.repoId) : undefined;
           const shape = record.shape ?? { kind: "unclear" as const };
-          const endsApproval =
-            input.policies?.delivery !== undefined ||
-            (input.policies?.autonomy !== undefined &&
-              effectiveTaskPolicies(
+          const afterEdit = input.policies
+            ? effectiveTaskPolicies(
                 {
                   ...record,
                   shape: {
@@ -336,7 +334,15 @@ export function firstmateTaskTools(host: FirstmateTaskToolsHost): TaskToolsDeleg
                   },
                 },
                 repo,
-              )?.autonomy.value === false);
+              )
+            : undefined;
+          // Taking Just handle it back turns merging off with no autonomy
+          // edit, so the flip counts as one here too (taskFieldEdits).
+          const endsApproval =
+            input.policies?.delivery !== undefined ||
+            (afterEdit?.autonomy.value === false &&
+              (input.policies?.autonomy !== undefined ||
+                effectiveTaskPolicies(record, repo)?.autonomy.value === true));
           const clicked = endsApproval
             ? clickedMergeCards(record.delivery?.mergeAuthorization)
             : [];

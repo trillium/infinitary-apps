@@ -216,6 +216,8 @@ describe("approved once-per-project contribution consent", () => {
     const inspect = vi
       .spyOn(world.operations, "inspect")
       .mockRejectedValue(new Error("No host read is needed for local work"));
+    // Ownership already known: the one read a start makes for Just handle it is not needed.
+    world.repos.setContributionOwned(world.repo.id, true);
     const service = world.make();
     expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
     world.repos.setContribution(world.repo.id, {
@@ -324,6 +326,29 @@ describe("approved once-per-project contribution consent", () => {
       contributionOwned: true,
     });
     expect(inspect).toHaveBeenCalledTimes(1);
+  });
+
+  // Review of Just handle it: a local-only project added before ownership was kept never reaches discovery,
+  // so a start reads ownership once, and a host that cannot be read leaves it unknown.
+  it("reads who owns a local-only project once at a task's start", async () => {
+    const world = await fixture(false);
+    const tasks = new TaskService({ db: world.db, strict: true });
+    const task = seedTask(tasks, {
+      id: "local-owned",
+      title: "Update locally",
+      repoId: world.repo.id,
+      status: "queued",
+      shape: { kind: "chore", delivery_ask: "local-only" },
+    });
+    const inspect = vi
+      .spyOn(world.operations, "inspect")
+      .mockResolvedValue({ project: world.upstream, canPush: true, owned: true });
+    const service = world.make();
+    expect(await service.prepareTask(task.id, tasks)).toBeUndefined();
+    expect(world.repos.get(world.repo.id)?.contributionOwned).toBe(true);
+    await service.prepareTask(task.id, tasks);
+    expect(inspect).toHaveBeenCalledTimes(1);
+    expect(world.cards).toHaveLength(0);
   });
 
   // Regression: a transport rewrite alone does not make ordinary local commits lose dispatch precedence.

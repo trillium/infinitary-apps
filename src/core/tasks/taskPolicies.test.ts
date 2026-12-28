@@ -339,7 +339,12 @@ describe("live task policies", () => {
       shape: { kind: "fix" },
     });
     const before = tasks.policiesOf(work)?.revision ?? 0;
-    tasks.updateFields(work.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    const turnedOn = tasks.updateFields(
+      work.id,
+      { policies: { decisionCards: "handle" } },
+      "firstmate",
+    );
+    expect(turnedOn.some((line) => line.startsWith("Merging: "))).toBe(true);
     const on = tasks.policiesOf(current(tasks, work.id));
     expect(on?.autonomy.value).toBe(true);
     expect(on?.revision).toBe(before + 1);
@@ -363,8 +368,8 @@ describe("live task policies", () => {
     expect(() =>
       tasks.updateFields(loose.id, { policies: { decisionCards: "choose" } }, "firstmate"),
     ).toThrow("Decision cards can only change on an open task in a project");
-    // It has nothing to merge, so it never reads Merges on its own.
-    expect(tasks.policiesOf(current(tasks, loose.id))?.autonomy.value).not.toBe(false);
+    // With no repository the merge answer is the default, never Just handle it's.
+    expect(tasks.policiesOf(current(tasks, loose.id))?.autonomy.source).toBe("project");
     // Nobody is stuck on it: Ask me and the project's value set it back.
     tasks.updateFields(loose.id, { policies: { decisionCards: "ask" } }, "firstmate");
     expect(tasks.decisionCardsOf(current(tasks, loose.id)).value).toBe("ask");

@@ -159,10 +159,10 @@ export function posixWrapper(input: WrapperInput): string {
       ? [
           // The result is final once written: a hang-up while the window closes must not turn ran 0 into unknown, and the background osascript inherits this.
           `  trap '' HUP`,
-          // A clean exit closes the window found above, by its id, about 3 seconds after this shell ends, from a detached process that ignores the hang-up the closing window sends. Terminal sends the event to itself, so no Automation consent is asked.
+          // A clean exit closes the window found above, by its id and only while it still holds this one tab, about 3 seconds after this shell ends, from a detached process that ignores the hang-up the closing window sends. Terminal sends the event to itself, so no Automation consent is asked.
           `  if [ "$code" = 0 ]; then`,
           `    case "$win_id" in ''|*[!0-9]*) ;; *)`,
-          `      /usr/bin/perl -e 'use POSIX qw(setsid); $SIG{HUP}="IGNORE"; exit if fork; setsid; open STDIN,"</dev/null"; open STDOUT,">/dev/null"; open STDERR,">/dev/null"; sleep 3; exec @ARGV' -- ${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'tell application "Terminal" to close window id ((item 1 of argv) as integer)' -e 'end run' "$win_id" >/dev/null 2>&1 &`,
+          `      /usr/bin/perl -e 'use POSIX qw(setsid); $SIG{HUP}="IGNORE"; exit if fork; setsid; open STDIN,"</dev/null"; open STDOUT,">/dev/null"; open STDERR,">/dev/null"; sleep 3; exec @ARGV' -- ${q(input.osascript ?? "/usr/bin/osascript")} -e 'on run argv' -e 'tell application "Terminal"' -e 'set w to window id ((item 1 of argv) as integer)' -e 'if (count of tabs of w) is 1 then close w' -e 'end tell' -e 'end run' "$win_id" >/dev/null 2>&1 &`,
           `    ;; esac`,
           "    return",
           "  fi",

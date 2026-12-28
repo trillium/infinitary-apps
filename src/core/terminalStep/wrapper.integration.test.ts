@@ -191,7 +191,7 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     expect(typed.status).toBe("not-run closed\n");
   });
 
-  // FORK-1951 on macbook: Terminal.app kept its window open after exit 0 because a filter on tab count and tty failed, and it keeps a freed tty's name on old windows. The wrapper finds its own busy window while the step runs and closes that id after the shell ends.
+  // Terminal keeps a freed tty's name on finished windows, so the wrapper finds its own busy window while the step runs and closes that id, only while it holds one tab.
   it("closes the Terminal.app window it found busy with its tty, by id, after a clean exit, and no other", {
     timeout: 20_000,
   }, async () => {
@@ -224,13 +224,13 @@ describe.skipIf(process.platform === "win32")("a terminal step's wrapper", () =>
     expect(runWith("0")).toBe("ran 0\n");
     const lookup = readFileSync(log, "utf8");
     expect(lookup).toContain("busy");
-    expect(lookup).not.toContain("count of tabs");
+    expect(lookup).not.toContain("whose");
     await new Promise((resolve) => setTimeout(resolve, 4_500));
-    expect(readFileSync(log, "utf8")).toContain("close window id");
+    expect(readFileSync(log, "utf8")).toContain("count of tabs of w) is 1 then close w");
     expect(readFileSync(log, "utf8")).toContain("777");
     expect(runWith("3")).toBe("ran 3\n");
     await new Promise((resolve) => setTimeout(resolve, 4_500));
-    expect(readFileSync(log, "utf8")).not.toContain("close window id");
+    expect(readFileSync(log, "utf8")).not.toContain("then close w");
   });
 
   it("runs nothing when anything but Return is typed first", () => {

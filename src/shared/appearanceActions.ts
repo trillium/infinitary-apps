@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ActionLine } from "./actions";
 import { magazineLines } from "./fork_magazineActions";
-import { cardMiniMapLines } from "./cardMiniMapActions";
+import { cardMiniMapLines } from "./fork_cardMiniMapActions";
 import { hatsLines } from "./hatsActions";
 import * as m from "./i18n/messages.generated";
 import { said, saidPart } from "./i18n/said";

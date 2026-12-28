@@ -28,7 +28,7 @@ import { crewmateDestination } from "../attachments/destinations";
 import { isPreparing } from "../attachments/intake";
 import { useFileIntake } from "../attachments/useFileIntake";
 import { IconButton, type ImageAttachment, KeyCap, StatusDot } from "../design";
-import { useCardMiniMap } from "../design/cards/cardMiniMapSlot";
+import { useCardMiniMap } from "../design/cards/fork_cardMiniMapSlot";
 import { CARD_MAX_HEIGHT, cardFloor } from "../design/cards/ResponseCard";
 import { ComposerCount, ComposerField } from "../design/core/ComposerField";
 import { thisDesktop } from "../design/core/desktop";

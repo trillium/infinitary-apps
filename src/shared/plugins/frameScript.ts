@@ -16,6 +16,7 @@ import {
 import { TASK_KEY_IN_TEXT } from "../taskKeys";
 import { FRAME_BRIDGE_VERSION, FRAME_LOG_NAME_MAX } from "./bridge";
 import { FRAME_MAGAZINE_SCRIPT } from "./fork_frameMagazineScript";
+import { FRAME_MAP_SCRIPT } from "./fork_frameMapScript";
 import { FRAME_ANNOTATION_SCRIPT } from "./frameAnnotationScript";
 import { FRAME_CANVAS_SCRIPT } from "./frameCanvasScript";
 import { FRAME_CAPTURE_SCRIPT } from "./frameCaptureScript";
@@ -28,7 +29,6 @@ import { FRAME_HATS_SCRIPT } from "./frameHatsScript";
 import { FRAME_HOLD_SCRIPT } from "./frameHoldScript";
 import { FRAME_KEYBOARD_SCRIPT } from "./frameKeyboardScript";
 import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
-import { FRAME_MAP_SCRIPT } from "./frameMapScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
 import { FRAME_PRIVATE_SCRIPT } from "./framePrivateScript";

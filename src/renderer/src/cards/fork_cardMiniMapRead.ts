@@ -5,14 +5,14 @@ import {
   FRAME_MAP_NAMES_MAX,
   FRAME_MAP_SHAPES_MAX,
   type FrameMapSketch,
-} from "@shared/plugins/frameMapSketch";
+} from "@shared/plugins/fork_frameMapSketch";
 import { controllerOf } from "../plugins/frames/frameFocus";
 
 /**
  * What a card's mini-map draws (docs/renderer.md, "The card mini-map"): the
  * shapes of the card's whole body and its section names, in the body's own
  * content pixels from the top of what it scrolls, read from the window's own
- * rows and from each frame's page (./frameMapSketch.ts), whose sketch is
+ * rows and from each frame's page (./fork_frameMapSketch.ts), whose sketch is
  * placed where its frame sits.
  */
 export type BodySketch = {

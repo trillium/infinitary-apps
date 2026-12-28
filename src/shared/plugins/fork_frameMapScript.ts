@@ -3,7 +3,7 @@ import {
   FRAME_MAP_NAME_MAX,
   FRAME_MAP_NAMES_MAX,
   FRAME_MAP_SHAPES_MAX,
-} from "./frameMapSketch";
+} from "./fork_frameMapSketch";
 
 /**
  * Trusted bridge code for the card mini-map (docs/renderer.md, "The card
@@ -11,7 +11,7 @@ import {
  * window's `map-read` the bridge measures what its page draws - each line of
  * words, each box's background and border, each picture or drawing - and the
  * page's section names (its h1 to h4 headings and folded sections' lines), and
- * answers with a `map-sketch` in its own pixels (./frameMapSketch.ts). From
+ * answers with a `map-sketch` in its own pixels (./fork_frameMapSketch.ts). From
  * the first read on it says `map-moved`, carrying nothing, a moment after the
  * page changes, so the window reads again; a page the window never read posts
  * nothing. What it hands out is the page's own geometry, colors and heading
@@ -20,7 +20,7 @@ import {
  *
  * The window's own rows beside a frame (a task record's head, the
  * conversation) are read by the same rules in the window
- * (`readHostShapes` in src/renderer/src/cards/cardMiniMapRead.ts); keep the
+ * (`readHostShapes` in src/renderer/src/cards/fork_cardMiniMapRead.ts); keep the
  * two together.
  */
 export const FRAME_MAP_SCRIPT = `

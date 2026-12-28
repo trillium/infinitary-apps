@@ -216,6 +216,13 @@ Each reason you want a card gone has one way:
 - **Talk it over**: type your words and press **Chat**. The card stays open while its author answers, revises or withdraws it.
 - **Seen and done with**: press **Close** on an ended card, or **Got it** on a note. The card leaves your screen and the record stays unchanged.
 
+## When the app ends a card
+
+A card whose task closed, or that your own words or a newer card from its author settled, can end by itself.
+It shows **Ended** with one **Close** and a line saying what changed and when, and its author is told.
+A card the app cannot judge gets one line at its top saying what changed, and keeps its buttons.
+Turn this off in **Settings**, **Intelligence**, **Decisions**, **Cards that no longer apply**.
+
 ## Finding words in a card
 
 Press ⌘F (Ctrl+F on Linux and Windows), or pick **Find in this card** in the **⋯** menu at the card's top, to find words in the card on screen.

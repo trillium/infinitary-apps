@@ -27582,6 +27582,12 @@ ${events}` : prompt;
       warning: boolean().optional()
     }).optional(),
     /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
@@ -28232,6 +28238,15 @@ ${events}` : prompt;
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
+    /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
     },
     /**
      * Check now in the allowance reader's sheet for one of that computer's

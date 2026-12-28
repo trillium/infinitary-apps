@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import type { AccountView } from "@shared/accounts";
 import * as m from "@shared/i18n/messages.generated";
 import { CLAUDE_PROVIDER_ID } from "@shared/providers";
 import { CLAUDE_FOLDER_FILE, readOwnFolder } from "../claude/claudeAuth";
@@ -21,6 +22,7 @@ import {
 import {
   type KnownLogin,
   loginDisplay,
+  loginIdsOf,
   nameContradictsLogin,
   sameLogin,
   type TokenLogin,
@@ -461,10 +463,13 @@ export class SetupTokenAccounts {
     };
   }
 
-  /** What an account row says of its token file: that it is one, and the login it shows. */
-  rowFacts(accountId: string): { setupToken?: true; tokenLogin?: TokenLoginView } {
+  /** What an account row says of its token file: that it is one, and the login it shows, with its ids. */
+  rowFacts(
+    accountId: string,
+  ): { setupToken?: true; tokenLogin?: TokenLoginView } & Pick<AccountView, "loginIds"> {
     if (!this.has(accountId)) return {};
-    return { setupToken: true, ...tokenLoginView(this.rowLogin(accountId)) };
+    const state = this.rowLogin(accountId);
+    return { setupToken: true, ...tokenLoginView(state), ...loginIdsOf(state?.login) };
   }
 
   /** The login line and warning for an account's row, from the fingerprint kept for its file. */

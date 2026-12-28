@@ -10,7 +10,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
-import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
+import {
+  keylessPeerFor,
+  OWNER_COMMAND_MS,
+  ownerCheck,
+  runTailscale,
+  tailscaleCli,
+} from "./tailnetOwner";
 import {
   hostIsOurs,
   keylessAdmitted,
@@ -902,11 +908,19 @@ describe("a page with no key", () => {
   });
 
   // The real socket from this Mac's own Tailscale address, with the real `tailscale` answers.
-  // A device on the tailnet, as the captain's own, is admitted with no key; the check's refusal closes it.
+  // A program on this Mac reaches its own tailnet address, so the owner check refuses it; another device of the captain's is covered in tailnetOwner.test.ts.
   const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
   it.skipIf(tailnet === undefined)(
-    "lets this Mac's own tailnet device in with no key when the owner check admits it",
-    async () => {
+    "closes a keyless hello from this Mac's own tailnet address even though it is the captain's user",
+    async (ctx) => {
+      // Read the real answers first, so a refusal from a broken or missing
+      // Tailscale command cannot pass for the refusal of this Mac itself.
+      const cli = tailscaleCli();
+      if (!cli) return ctx.skip();
+      const status = JSON.parse(await runTailscale(cli, ["status", "--json"]));
+      const whois = JSON.parse(await runTailscale(cli, ["whois", "--json", tailnet as string]));
+      expect(whois.Node.User).toBe(status.Self.UserID);
+      expect(whois.Node.StableID).toBe(status.Self.ID);
       const { web } = await serve(
         {},
         { reach: "full", setting: tailnet, keylessPeer: ownerCheck() },
@@ -916,10 +930,12 @@ describe("a page with no key", () => {
         headers: { origin: `http://${address}` },
       });
       await opened(ws);
+      const code = closedWith(ws);
       ws.send(JSON.stringify({ kind: "hello" }));
-      expect(await next(ws)).toEqual({ kind: "welcome" });
-      ws.close();
+      expect(await code).toBe(4401);
     },
+    // Four Tailscale commands in a row, each allowed OWNER_COMMAND_MS, plus the socket.
+    4 * OWNER_COMMAND_MS + 5000,
   );
 
   // The Settings switch off: a device the check would admit is still refused with no key.

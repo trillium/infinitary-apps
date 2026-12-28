@@ -730,6 +730,12 @@ export class AccountVault {
     return this.lastStatus.get(accountId)?.identity?.organization;
   }
 
+  /** The ids of the login the account, or its setup token, signs in as, when both are known. */
+  loginIdsSync(accountId: string): AccountView["loginIds"] {
+    const token = this.setupTokens.rowFacts(accountId);
+    return token.setupToken ? token.loginIds : this.lastStatus.get(accountId)?.identity?.loginIds;
+  }
+
   /**
    * A fresh credential read (health or allowance) names the current store; no token crosses here.
    * Refusals keep their stamps; Claude's row follows the current identity, never an old label.
@@ -866,6 +872,18 @@ export class AccountVault {
     }
     this.modelHolds.end(accountId);
     if (this.cutOff(accountId)?.class === "no_headroom") this.clearCutOff(accountId);
+  }
+
+  /**
+   * Another account of the same login was read with room again
+   * (`earlyResets`): ends the spent allowance held since `since`, never one
+   * held after it. Answers whether it ended one.
+   */
+  endSpentHold(accountId: string, since: number): boolean {
+    const standing = this.cutOff(accountId);
+    if (standing?.class !== "no_headroom" || standing.since !== since) return false;
+    this.clearCutOff(accountId);
+    return true;
   }
 
   /** Whether the account goes by its provider's answers past its reading (`tryPastSpent`). */

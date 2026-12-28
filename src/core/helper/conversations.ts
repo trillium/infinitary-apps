@@ -21,7 +21,7 @@ import {
 import { claudeReportingDeps } from "../claude/claudeCostPolicy";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
 import { createClaudeSessionFactory } from "../claude/session";
-import { accountSessionToken } from "../claude/setupTokens";
+import { accountSessionToken, tokenCommandSet } from "../claude/setupTokens";
 import { protectedPlaces } from "../files/fileReach";
 import { ForgeSignInStore } from "../forge";
 import { captureLoginPath, hostEnv } from "../hostEnv";
@@ -506,10 +506,7 @@ export async function startConversations(options: {
             accountId,
             route: "none",
             readRunToken: async () => undefined,
-            commandSet: async () => {
-              const access = (await readClaudeAccess()).access;
-              return access?.source === "organization" || access?.source === "claude-settings";
-            },
+            commandSet: tokenCommandSet,
             fileToken: (id) => Promise.resolve(accounts.vault.setupTokens.token(id)),
           });
         },

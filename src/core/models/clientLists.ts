@@ -9,6 +9,7 @@ import {
   readClaudeModelCatalog,
 } from "../claude/claudeModelCatalog";
 import { tryExclusiveStoreTask } from "../claude/claudeStoreLease";
+import { readTokenModelCatalog, tokenFilePickerModels } from "../claude/fork_tokenModelCatalog";
 import type { CatalogAccount, CatalogReader } from "./servedModels";
 
 /**
@@ -26,17 +27,23 @@ import type { CatalogAccount, CatalogReader } from "./servedModels";
  */
 export function claudeListReader(options: {
   configDir: (account: CatalogAccount) => string;
-  read?: (configDir: string) => Promise<ClaudeModelRow[]>;
+  read?: (configDir: string, token?: string) => Promise<ClaudeModelRow[]>;
   clientVersion?: () => Promise<string | undefined>;
+  /**
+   * For an account of this fork's token files, whose folder holds no login
+   * of its own, the token its list is read with, if any; undefined for every
+   * other account (`fork_tokenModelCatalog.ts`).
+   */
+  tokenFile?: (account: CatalogAccount) => Promise<{ token?: string } | undefined>;
 }): CatalogReader {
   const read =
     options.read ??
-    (async (configDir: string) =>
-      readClaudeModelCatalog({
-        configDir,
-        utilityQos: true,
-        settings: accessFlagSettings(await readClaudeAccess()),
-      }));
+    (async (configDir: string, token?: string) => {
+      const settings = accessFlagSettings(await readClaudeAccess());
+      return token !== undefined
+        ? readTokenModelCatalog(configDir, token, settings)
+        : readClaudeModelCatalog({ configDir, utilityQos: true, settings });
+    });
   const version =
     options.clientVersion ??
     (async () => {
@@ -48,10 +55,13 @@ export function claudeListReader(options: {
     const claimed = await tryExclusiveStoreTask(
       configDir,
       async (): Promise<
-        { ok: true; rows: ClaudeModelRow[]; version?: string } | { ok: false; error: string }
+        | { ok: true; rows: ClaudeModelRow[]; version?: string; tokenFile: boolean }
+        | { ok: false; error: string }
       > => {
         try {
-          return { ok: true, rows: await read(configDir), version: await version() };
+          const tokenFile = await options.tokenFile?.(account);
+          const rows = await read(configDir, tokenFile?.token);
+          return { ok: true, rows, version: await version(), tokenFile: tokenFile !== undefined };
         } catch (caught) {
           return { ok: false, error: caught instanceof Error ? caught.message : String(caught) };
         }
@@ -73,6 +83,7 @@ export function claudeListReader(options: {
       };
     }
     if (claudeCatalogIsBuiltInPicker(outcome.rows)) {
+      if (outcome.tokenFile) return { status: "ok", models: tokenFilePickerModels(outcome.rows) };
       return {
         status: "failed",
         reason: "unrecognised",

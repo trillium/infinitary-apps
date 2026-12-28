@@ -177,8 +177,9 @@ describe("an allowance reader on a setup-token account on a computer that runs w
       clock: false,
       onAllowance: () => {},
       tokenDir: tokens,
-      // This test is about the reader's row, not the token's login: no client starts.
+      // This test is about the reader's row, not the token's login or model list: no client starts.
       tokenLoginProbe: async () => ({}),
+      claudeList: { read: async () => [], clientVersion: async () => undefined },
       claude: {
         available: () => true,
         configDir: () => terminal,

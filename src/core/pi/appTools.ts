@@ -55,6 +55,7 @@ import {
   runAppRead,
   windowComputer,
 } from "./appReads";
+import { directionCitedBeside } from "./fork_directionCitation";
 import { listSurfaces } from "./personalizeTool";
 
 export type AppToolsDelegate = {
@@ -588,6 +589,11 @@ export function createAppTools(delegate: AppToolsDelegate) {
             ACTIONS[action],
             params.computer as string | undefined,
           );
+          if (action === "direction") {
+            const beside = directionCitedBeside(value, { from: params.from, task: params.task });
+            if (!beside.ok) return { text: beside.text };
+            value = beside.value;
+          }
           const cited = action === "direction" ? heardOf(delegate, value) : { ok: true as const };
           if (!cited.ok) return { text: cited.text };
           const unheard =

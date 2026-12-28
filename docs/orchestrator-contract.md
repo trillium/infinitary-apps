@@ -81,6 +81,7 @@ This follows the captain's ask to fix the rigidness, the same way INF-638 lets t
 A message typed on a paired view is a captain message (the captain's pick on FI3-709, `docs/devices.md`).
 `hands` delegates to the captain, and `yours` is captain-only, unless the captain's own typed words say to run it.
 `app_change` then takes `from` (`turn`, a card's id, `crewmate-tab`, or `standing` with `task`): the host checks that message the way `heardDirection` does, and runs the line as the captain on a passing citation (`primitives/app-actions.md`, "Your words").
+On the `direction` line the same `from` and `task` are the direction's citation, heard there or refused as `value.from` is.
 A crewmate's report that quotes the captain passes nothing: only the cited message's own mark counts.
 On the captain's cited words a sign-in, key or link line runs its card's own arrival in the window they spoke from (this computer's for a phone, a command or a program) and files no card, and an act marked destructive or permanent returns readback words first; with no citation it files its card.
 `card-press` presses a declared button on an open card as the captain's click on the same cited words, with a readback first for a danger or discard button, and refuses what needs the card's own fields or an administrator's password.

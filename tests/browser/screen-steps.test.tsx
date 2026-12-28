@@ -2,9 +2,10 @@ import * as m from "@shared/i18n/messages.generated";
 import type { WindowRunAnswer } from "@shared/windowRun";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { BROWSER_TITLE, MIC_TITLE, PLAIN_TITLE } from "../fixtures/screenSteps";
+import { BROWSER_ID, MIC_ID, PLAIN_ID } from "../fixtures/screenSteps";
 import { fakeBridge } from "./bridge";
-import { seededHome } from "./freshHome";
+import { seededHome, subscribed } from "./freshHome";
+import { stageAtRest } from "./stack";
 import { openSize, openWindow } from "./window";
 
 /**
@@ -18,19 +19,22 @@ import { openSize, openWindow } from "./window";
 
 const shownTitle = () =>
   document
-    .querySelector(
-      '[data-card-layer] [data-stage-entry="shown"]:not([aria-hidden]) [role="region"]',
-    )
-    ?.getAttribute("aria-label");
-const head = () => document.querySelector("[data-card-screen-step]")?.textContent ?? null;
-const position = () => document.querySelector("[data-card-screen-step-position]")?.textContent;
+    .querySelector('[data-card-layer] [data-stage-entry="shown"]:not([aria-hidden])')
+    ?.getAttribute("data-stage-entry-id");
+const SHOWN = '[data-card-layer] [data-stage-entry="shown"]:not([aria-hidden])';
+const head = () => document.querySelector(`${SHOWN} [data-card-screen-step]`)?.textContent ?? null;
+const position = () =>
+  document.querySelector(`${SHOWN} [data-card-screen-step-position]`)?.textContent;
 
-test("the Screen steps command pages through only the marked cards, and Escape returns to every card", async () => {
-  const bridge = fakeBridge(await seededHome());
+test("the Screen steps command pages through only the marked cards, Escape returns to every card, and the Settings switch off refuses it", async () => {
+  const bridge = fakeBridge(subscribed(await seededHome()));
   bridge.answer("inf:keyboard:run-answer", { ok: true });
+  bridge.answer("inf:devices:own-name", { name: "MacBook" });
+  bridge.answer("inf:cards:seen-update", { ok: true });
   await openSize();
   await openWindow(bridge);
   await expect.poll(() => shownTitle()).not.toBeNull();
+  await stageAtRest();
 
   const run = async (id: string, command: string): Promise<WindowRunAnswer> => {
     bridge.push("inf:keyboard:run-asked", { id, ask: { kind: "run", command } });
@@ -46,46 +50,39 @@ test("the Screen steps command pages through only the marked cards, and Escape r
   const everyId = async () => {
     const seen: string[] = [];
     for (let step = 0; step < 3; step += 1) {
+      await expect.poll(() => shownTitle()).toBeTruthy();
       seen.push(shownTitle() ?? "");
       await run(`next-${seen.length}-${Math.random()}`, "cards.next");
+      await stageAtRest();
     }
     return seen;
   };
-  expect((await everyId()).sort()).toEqual([BROWSER_TITLE, MIC_TITLE, PLAIN_TITLE].sort());
+  expect((await everyId()).sort()).toEqual([BROWSER_ID, MIC_ID, PLAIN_ID].sort());
 
   expect(await run("queue", "cards.screen-steps")).toEqual({ ran: true, message: "ran" });
-  await expect.poll(shownTitle).toBe(MIC_TITLE);
+  await expect.poll(shownTitle).toBe(MIC_ID);
   expect(head()).toContain(m.cardScreenStep({ where: "MacBook" }));
   expect(position()).toBe(m.cardScreenStepsBanner({ position: "1", count: "2" }));
   expect(document.body.textContent).toContain(m.cardScreenStepOpenPane());
 
   await run("page", "cards.next");
-  await expect.poll(shownTitle).toBe(BROWSER_TITLE);
-  expect(head()).toContain(m.cardScreenStep({ where: "task browser" }));
+  await expect.poll(shownTitle).toBe(BROWSER_ID);
+  expect(head()).toContain(m.cardScreenStep({ where: m.cardScreenStepWhereBrowser() }));
   expect(position()).toBe(m.cardScreenStepsBanner({ position: "2", count: "2" }));
 
   // The unmarked card is held back while the queue pages, and Escape brings it back.
   await run("page-again", "cards.next");
-  await expect.poll(shownTitle).toBe(MIC_TITLE);
+  await expect.poll(shownTitle).toBe(MIC_ID);
   await userEvent.keyboard("{Escape}");
   await expect.poll(position).toBeUndefined();
-  expect((await everyId()).sort()).toEqual([BROWSER_TITLE, MIC_TITLE, PLAIN_TITLE].sort());
-});
+  expect((await everyId()).sort()).toEqual([BROWSER_ID, MIC_ID, PLAIN_ID].sort());
 
-test("the command is refused in words while the window shows the Settings switch off", async () => {
-  const bridge = fakeBridge(await seededHome());
-  bridge.answer("inf:keyboard:run-answer", { ok: true });
-  await openSize();
-  await openWindow(bridge);
-  await expect.poll(() => shownTitle()).not.toBeNull();
+  // Section: with the Settings switch off, the command is refused in words and no card is marked.
   const { useShellStore } = await import("../../src/renderer/src/app/store");
   useShellStore.setState({ screenSteps: false });
-  bridge.push("inf:keyboard:run-asked", {
-    id: "off",
-    ask: { kind: "run", command: "cards.screen-steps" },
+  expect(await run("off", "cards.screen-steps")).toEqual({
+    ran: false,
+    message: m.refuseScreenStepsOff(),
   });
-  await expect
-    .poll(() => bridge.requests("inf:keyboard:run-answer").find(([got]) => got === "off")?.[1])
-    .toEqual({ ran: false, message: m.refuseScreenStepsOff() });
   expect(document.querySelector("[data-card-screen-step]")).toBeNull();
 });

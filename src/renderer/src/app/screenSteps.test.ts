@@ -90,6 +90,27 @@ describe("the Screen steps queue", () => {
     expect(paged()).toEqual(["studio", "macbook"]);
   });
 
+  it("does not take the first mate's computer as its own on another computer's window", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        devices: {
+          ownName: () => Promise.resolve({ name: "MacBook" }),
+          list: () => Promise.resolve([]),
+        },
+      },
+    });
+    useShellStore.setState({
+      thisMac: { ...viewOfOlderHome.thisMac, role: "view", deviceId: "dev-studio" },
+    });
+    state().applyCards([
+      ready("macbook", 1, { screenStep: step("MacBook") }),
+      ready("browser", 2, { screenStep: step("task browser") }),
+    ]);
+    screenStepsMode.enter();
+    await settled();
+    expect(paged()).toEqual(["browser", "macbook"]);
+  });
+
   it("holds an arriving unmarked card back, and shows a marked one in its place in the queue", async () => {
     state().applyCards(cards());
     screenStepsMode.enter();

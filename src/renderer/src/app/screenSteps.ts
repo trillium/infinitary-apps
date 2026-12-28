@@ -21,8 +21,8 @@ let on = false;
 let unblocks: ReadonlyMap<string, number> = new Map();
 /** The first mate's computer by name, as last read. */
 let homeName: string | undefined;
-/** The names this window's own computer goes by: the first mate's computer on its own window, else its entry in the computer list. */
-let ownNames: readonly string[] = [];
+/** The names a window on another computer goes by in the computer list, as last read; empty until read, and on the first mate's own window. */
+let entryNames: readonly string[] = [];
 let stopBoard: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
@@ -38,7 +38,23 @@ function readOwnEntry(): void {
     (devices) => {
       const entry = devices.find((device) => device.id === id);
       if (!entry) return;
-      ownNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      entryNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      if (on) notify();
+    },
+    () => {},
+  );
+}
+
+/**
+ * Reads the computer names the queue ranks by. The window reads them as it
+ * starts, so the Screen steps command finds them when it opens the queue and
+ * the first card it shows is the right one; opening reads them again.
+ */
+function readNames(): void {
+  window.infinitary.devices.ownName().then(
+    (read) => {
+      homeName = read.chosen ?? read.name;
+      readOwnEntry();
       if (on) notify();
     },
     () => {},
@@ -47,15 +63,7 @@ function readOwnEntry(): void {
 
 function readBoard(): void {
   if (stopBoard) return;
-  window.infinitary.devices.ownName().then(
-    (read) => {
-      homeName = read.chosen ?? read.name;
-      ownNames = useShellStore.getState().thisMac?.role === "home" ? [homeName] : [];
-      readOwnEntry();
-      if (on) notify();
-    },
-    () => {},
-  );
+  readNames();
   stopBoard = appReadExecutor().subscribe(
     "tasks.board",
     { closed: false },
@@ -106,6 +114,13 @@ export function screenStepsHolds(card: Card): boolean {
   return on && card.screenStep === undefined;
 }
 
+/** The first mate's computer on its own window; elsewhere this window's entry in the computer list. */
+function ownNamesNow(): readonly string[] {
+  if (useShellStore.getState().thisMac?.role === "home")
+    return homeName === undefined ? [] : [homeName];
+  return entryNames;
+}
+
 /**
  * The cards with the marked ones first, in queue order, while the queue is
  * on; the stack lists them as given, so this is the order it pages in.
@@ -115,7 +130,7 @@ export function inQueueOrder(cards: Card[]): Card[] {
   const marked = screenStepQueue(
     cards.flatMap((card) => (card.screenStep ? [{ ...card, screenStep: card.screenStep }] : [])),
     (taskId) => unblocks.get(taskId) ?? 0,
-    { own: ownNames, ...(homeName !== undefined ? { home: homeName } : {}) },
+    { own: ownNamesNow(), ...(homeName !== undefined ? { home: homeName } : {}) },
   );
   const order = new Map(marked.map((card, index) => [card.id, index]));
   const byId = new Map(cards.map((card) => [card.id, card]));
@@ -131,6 +146,7 @@ export function inQueueOrder(cards: Card[]): Card[] {
  * back and the rest take their queue order. Returns the stop.
  */
 export function followScreenSteps(get: ShellGet): () => void {
+  readNames();
   return screenStepsMode.subscribe(() => get().applyCards(get().ownedCards, "window"));
 }
 

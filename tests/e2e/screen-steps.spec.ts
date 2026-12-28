@@ -104,7 +104,10 @@ test("a card that needs the captain's screen says so, and the Screen steps comma
     const mic = shownCard(page, MIC_TITLE);
     await expect(mic).toBeVisible();
     await expect(head).toContainText(m.cardScreenStep({ where: "MacBook" }));
-    await expect(page.getByText(m.cardScreenStepOpenPane())).toBeVisible();
+    // The Settings pane button is drawn only in a Mac's window.
+    await expect(page.getByText(m.cardScreenStepOpenPane())).toHaveCount(
+      process.platform === "darwin" ? 1 : 0,
+    );
     await regionShot(mic, evidence("screen-steps-pane-after.png"));
 
     await page.keyboard.press("Escape");

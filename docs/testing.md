@@ -2409,6 +2409,8 @@ the checkout downloads the pushed commit's files,
 and a step that reads an older file at the change's base downloads it when read.
 It is a plain `git fetch` of those refs, the same step in each job, since `actions/checkout` fetches either every branch or a shallow history.
 The journey chooser and Mac selected journeys, every Linux source journey part, and the Android chooser use the same narrow ref set with the requested version in place of the pushed commit.
+On a self-hosted runner, the journey chooser and Mac selected journeys also keep `main`, the batch branches and the release tags in `journey-history.git` beside the runner's workspace folder, where no checkout's clean of the workspace reaches it: each job fetches into that copy first and the checkout borrows its objects (`objects/info/alternates`), so a job fetches only the commits the runner lacks rather than `main`'s whole history.
+A kept copy git cannot update, such as one a cancelled job left a ref locked in, is deleted, and so is the copy beside a source fetch that fails; that job then fetches everything into its checkout, as a hosted runner's does, and the next job fills the copy again, as it does after the folder is deleted by hand.
 They also fetch a named comparison base if that first fetch does not hold it, leaving an unreadable base to the selector's own refusal or fallback.
 The Linux source jobs still check that a branch holds a manually requested version before checking it out, and wait and retry if GitHub refuses the token.
 A pull request fetches two commits, never asks for earlier batch versions or practice versions, since a fork's commits could carry one, and so always starts at its merge commit's base parent.

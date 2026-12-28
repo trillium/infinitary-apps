@@ -196,6 +196,28 @@ jobs:
           echo "::add-mask::$auth"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
           fetch() { git -c protocol.version=2 fetch --no-tags --no-recurse-submodules origin "$@"; }
+          # A self-hosted runner keeps main, the batches and the release tags
+          # beside its workspace, out of reach of any job's clean of the
+          # workspace, and the checkout borrows their objects, so each job
+          # fetches only the commits the runner lacks. A kept copy git cannot
+          # update is deleted and this job fetches in full, as a hosted runner
+          # does. Its gc runs inside the fetch, never after the job ends.
+          kept=
+          if [ "$RUNNER_ENVIRONMENT" = self-hosted ]; then
+            kept="$(dirname -- "$GITHUB_WORKSPACE")/journey-history.git"
+            if { [ -d "$kept/objects" ] || git init -q --bare "$kept"; } &&
+              git --git-dir="$kept" -c protocol.version=2 -c gc.autoDetach=false -c maintenance.autoDetach=false \
+              fetch --quiet --no-tags --no-recurse-submodules --prune "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+              '+refs/heads/main:refs/remotes/origin/main' \
+              '+refs/heads/infinitary-batch/*:refs/remotes/origin/infinitary-batch/*' \
+              '+refs/tags/v*:refs/tags/v*'; then
+              printf '%s\n' "$kept/objects" > .git/objects/info/alternates
+              echo "Borrowing main, the batches and the release tags kept in $kept"
+            else
+              rm -rf -- "$kept"
+              kept=
+            fi
+          fi
           # Reject refspec syntax in an input that names a single source version.
           git check-ref-format --allow-onelevel "$SOURCE_REF" || exit 1
           source_spec() {
@@ -217,6 +239,15 @@ jobs:
               break
             fi
             [ "$try" = 3 ] && exit 1
+            # The next try fetches without the kept copy, which may be what
+            # failed, into a fresh checkout, since a ref this try wrote may
+            # need the copy's objects.
+            if [ -n "$kept" ]; then
+              rm -rf -- ./* "$kept"
+              kept=
+              git init -q .
+              git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+            fi
             sleep $((try * 10))
           done
           # Leave an unreadable base for the caller's own refusal or fallback,

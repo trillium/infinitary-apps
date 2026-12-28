@@ -82,3 +82,105 @@ test("with Cursorless's own words the Notes keep Snip make", async () => {
     mounted = null;
   }
 });
+
+/**
+ * Intent (FORK-1765's goal): when the page shows the person's own Talon words,
+ * the first note (append, indent, dedent, rename, extract, break point and git)
+ * and the message box note (chuck, change, bring, swap and move) name each
+ * action by the person's word; with Cursorless's words, or a file that keeps
+ * them as the captain's does, both read as they always have.
+ */
+const actionsFile = (forms: Record<string, string[]>): SpokenFormsAnswer => ({
+  status: "read",
+  entries: Object.entries(forms).map(([id, spokenForms]) => ({ type: "action", id, spokenForms })),
+});
+
+const boxNote = (host: HTMLElement) =>
+  [...host.querySelectorAll("section.fm-cheatsheet-block")]
+    .find((block) => block.querySelector("h2")?.textContent === "Actions in a message box")
+    ?.querySelector(".fm-cheatsheet-note")?.textContent;
+
+const STOCK_NOTE_1 =
+  "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
+const STOCK_BOX_NOTE =
+  "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+
+test("the notes name each refused and card text box action by the person's own word", async () => {
+  const host = mount(
+    actionsFile({
+      addSelection: ["add"],
+      outdentLine: ["outdent"],
+      toggleLineBreakpoint: ["breakpoint"],
+      gitAccept: ["get accept"],
+      gitRevert: ["get revert"],
+      gitStage: ["get stage"],
+      gitUnstage: ["get unstage"],
+      remove: ["delete"],
+      replaceWithTarget: ["fetch"],
+      swapTargets: ["switch"],
+    }),
+  );
+  await expect.poll(() => subtitle(host)).toContain("in your own Talon words");
+  expect(notes(host)[0]).toBe(
+    "Add, indent, outdent, rename, extract, breakpoint and get have no meaning on this window, so it refuses them by name.",
+  );
+  expect(boxNote(host)).toBe(
+    "Write, so they work in a message box and, for delete, change, fetch, switch and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.",
+  );
+});
+
+test("Cursorless's words, and a file that keeps them, keep both notes as they were", async () => {
+  for (const [answer, said] of [
+    [{ status: "missing" }, "no Talon file of your own words yet"],
+    [{ status: "unreadable" }, "could not be read"],
+    [CAPTAINS_FILE, "in your own Talon words"],
+  ] as const) {
+    const host = mount(answer);
+    await expect.poll(() => subtitle(host)).toContain(said);
+    expect(notes(host)[0]).toBe(STOCK_NOTE_1);
+    expect(boxNote(host)).toBe(STOCK_BOX_NOTE);
+    mounted?.root.unmount();
+    host.remove();
+    mounted = null;
+  }
+});
+
+test("an action the file gives no words leaves the notes, and git splits when its words do", async () => {
+  const host = mount(
+    actionsFile({
+      rename: [],
+      gitStage: [],
+      gitUnstage: ["unstage"],
+      remove: [],
+      clearAndSetSelection: [],
+      replaceWithTarget: [],
+      swapTargets: [],
+      moveToTarget: [],
+    }),
+  );
+  await expect.poll(() => subtitle(host)).toContain("in your own Talon words");
+  expect(notes(host)[0]).toBe(
+    "Append, indent, dedent, extract, break point, git accept, git revert and unstage have no meaning on this window, so it refuses them by name.",
+  );
+  expect(boxNote(host)).toBe(
+    "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.",
+  );
+});
+
+test("one refused action left is named in a sentence of its own", async () => {
+  const host = mount(
+    actionsFile({
+      addSelection: [],
+      indentLine: [],
+      outdentLine: [],
+      extractVariable: [],
+      toggleLineBreakpoint: [],
+      gitAccept: [],
+      gitRevert: [],
+      gitStage: [],
+      gitUnstage: [],
+    }),
+  );
+  await expect.poll(() => subtitle(host)).toContain("in your own Talon words");
+  expect(notes(host)[0]).toBe("Rename has no meaning on this window, so it refuses it by name.");
+});

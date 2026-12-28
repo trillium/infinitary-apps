@@ -1773,7 +1773,8 @@
 "crewmateWaitsForUpdateByRule" = "Правило «Использовать когда» модели %2$@ сейчас её не разрешает, а компьютеру %1$@ нужно обновление, прежде чем эта задача сможет перейти там на другую модель, поэтому она ждёт до тех пор";
 "crewmateWorking" = "Работает…";
 "cursorlessPanelCardBoxActions" = "Actions in a message box";
-"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for chuck, change, bring, swap and move, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnly" = "Write, so they work in a message box and, for %1$@, in a card's text box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
+"cursorlessPanelCardBoxOnlyUnnamed" = "Write, so they work in a message box. With the cursor in another text box, Talon types the command there. Snippets work only in a message box.";
 "cursorlessPanelCardColors" = "Colors";
 "cursorlessPanelCardFind" = "Find";
 "cursorlessPanelCardFindLabel" = "Find a spoken form on the page";
@@ -1782,9 +1783,9 @@
 "cursorlessPanelCardLegend" = "Legend";
 "cursorlessPanelCardLegendDestination" = "A destination: to, before or after";
 "cursorlessPanelCardLegendTarget" = "A word by its hat, or a scope around it";
+"cursorlessPanelCardList" = "%1$@ and %2$@";
 "cursorlessPanelCardMeaning" = "Meaning";
 "cursorlessPanelCardNoMatch" = "Nothing on this page matches.";
-"cursorlessPanelCardNote1" = "Append, indent, dedent, rename, extract, break point and git have no meaning on this window, so it refuses them by name.";
 "cursorlessPanelCardNote2" = "%1$@ is refused here.";
 "cursorlessPanelCardNote3" = "Code scopes such as function and class work only on a block of code or a crewmate's edit in a language the app parses, find nothing on other words and are not listed on this page.";
 "cursorlessPanelCardNote4" = "The window has one selection, so a command that would add another is refused.";

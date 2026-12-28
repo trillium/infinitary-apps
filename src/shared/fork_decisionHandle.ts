@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { asksEachChange, contributesUpstream } from "./contributions.ts";
 import { taskDecisionCards } from "./decisionCards.ts";
 import * as m from "./i18n/messages.generated.ts";
 
@@ -33,14 +32,18 @@ export function handleMerges(
     | {
         kind?: string;
         origin?: string | null;
-        contribution?: Parameters<typeof contributesUpstream>[0];
+        contribution?: { destination: string | null; fork: unknown } | null;
         contributionOwned?: boolean;
       }
     | undefined,
 ): boolean {
   if (taskDecisionCards(record) !== "handle" || handleExempt(record)) return false;
   if (!repo || repo.kind === "personal") return false;
-  if (contributesUpstream(repo.contribution) || asksEachChange(repo.contribution)) return false;
+  // Read here and not through `contributesUpstream` and `asksEachChange`: this
+  // file is loaded by plain Node, which cannot follow their imports.
+  const route = repo.contribution;
+  if (route?.fork != null && (route.destination === "upstream" || route.destination === "ask"))
+    return false;
   return repo.contributionOwned === true || repo.origin === null;
 }
 

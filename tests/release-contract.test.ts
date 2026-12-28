@@ -124,7 +124,7 @@ describe("version pins", () => {
       expect(notice).toContain(`https://github.com/git/git/tree/v${release?.[2]}`);
       // Crew pushes need git's configured hooks, which git reads from 2.54 on;
       // the app's own steps turn them off by event, which git reads from 2.55 on
-      // (src/core/workspace/gitHooksOff.ts).
+      // (src/core/workspace/fork_gitHooksOff.ts).
       const [major = 0, minor = 0] = (release?.[2] ?? "").split(".").map(Number);
       expect(major > 2 || (major === 2 && minor >= 55), url).toBe(true);
     }

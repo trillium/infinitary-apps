@@ -17,6 +17,8 @@ tests/fixtures/screenSteps.ts	tests/fixtures/fork_screenSteps.ts
 tests/fixtures/screenStepsLanguage.ts	tests/fixtures/fork_screenStepsLanguage.ts
 tests/helpers/browserHomes/screen-steps-language.ts	tests/helpers/browserHomes/fork_screen-steps-language.ts
 tests/helpers/browserHomes/screen-steps.ts	tests/helpers/browserHomes/fork_screen-steps.ts
+src/core/workspace/gitHooksOff.ts	src/core/workspace/fork_gitHooksOff.ts
+src/core/workspace/gitHooksOff.integration.test.ts	src/core/workspace/fork_gitHooksOff.integration.test.ts
 src/core/connector/connectorFastPath.test.ts	src/core/connector/fork_connectorFastPath.test.ts
 src/core/connector/fastPathButton.ts	src/core/connector/fork_fastPathButton.ts
 src/renderer/src/cards/magazineColumns.ts	src/renderer/src/cards/fork_magazineColumns.ts

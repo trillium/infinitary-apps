@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { configureBundledGit, configureGitRoute, GIT_KEY_ENV, hostEnv } from "../hostEnv";
+import { HOOKS_OFF } from "./fork_gitHooksOff";
 import { git } from "./git";
-import { HOOKS_OFF } from "./gitHooksOff";
 
 // Integration fence: imports the git runner. Git is stood in for at its
 // process boundary, so no child is launched.

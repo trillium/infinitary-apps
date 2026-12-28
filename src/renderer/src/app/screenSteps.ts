@@ -50,7 +50,7 @@ function readBoard(): void {
   window.infinitary.devices.ownName().then(
     (read) => {
       homeName = read.chosen ?? read.name;
-      ownNames = [homeName];
+      ownNames = useShellStore.getState().thisMac?.role === "home" ? [homeName] : [];
       readOwnEntry();
       if (on) notify();
     },

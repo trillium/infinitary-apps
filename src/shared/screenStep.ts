@@ -278,12 +278,14 @@ export function screenStepQueue<
   unblocks: (taskId: string) => number,
   places: { own?: readonly string[]; home?: string } = {},
 ): Item[] {
+  const same = (names: readonly string[] | string | undefined, where: string) =>
+    [names ?? []].flat().some((name) => name.toLowerCase() === where.toLowerCase());
   const rank = (where: string) =>
-    places.own?.includes(where)
+    same(places.own, where)
       ? 0
       : where === SCREEN_STEP_TASK_BROWSER
         ? 1
-        : places.home !== undefined && where === places.home
+        : same(places.home, where)
           ? 2
           : where === SCREEN_STEP_PHONE
             ? 4

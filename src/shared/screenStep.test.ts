@@ -144,7 +144,7 @@ describe("the queue's order", () => {
     ...(taskId ? { taskId } : {}),
   });
 
-  it("goes by where, then tasks unblocked, then age: the window's own computer, the task browser, the first mate's computer, the others, the phone", () => {
+  it("goes by where, then tasks unblocked, then age: the task browser, the first mate's computer, the others, the phone", () => {
     const unblocks = new Map([
       ["t-many", 3],
       ["t-one", 1],
@@ -182,7 +182,7 @@ describe("the queue's order", () => {
         at("ultra", "ultra", 1),
       ],
       () => 0,
-      { own: ["m1studio1", "Studio"], home: "MacBook" },
+      { own: ["M1Studio1", "Studio"], home: "macbook" },
     ).map((one) => one.id);
     expect(order).toEqual(["studio", "browser", "macbook", "ultra"]);
   });

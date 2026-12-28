@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { followScreenSteps, markedCards, screenStepsMode } from "./screenSteps";
 import { shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
-import { card, resetShell } from "./storeTestKit";
+import { card, resetShell, viewOfOlderHome } from "./storeTestKit";
 
 vi.mock("../plugins/reads/appExecutor", () =>
   import("./projectFocusTestKit").then((kit) => kit.appExecutorStandIn()),
@@ -29,6 +29,7 @@ beforeEach(() => {
     infinitary: { devices: { ownName: () => Promise.resolve({ name: "MacBook" }) } },
   });
   resetShell();
+  useShellStore.setState({ thisMac: { role: "home", left: null } });
   stop = followScreenSteps(() => state());
 });
 afterEach(() => {
@@ -66,6 +67,27 @@ describe("the Screen steps queue", () => {
     screenStepsMode.leave();
     expect(paged()).toHaveLength(6);
     expect(shownEntry(state())?.id).toBe("browser");
+  });
+
+  it("puts another computer's own steps first on its window, found by its device id in any case", async () => {
+    vi.stubGlobal("window", {
+      infinitary: {
+        devices: {
+          ownName: () => Promise.resolve({ name: "MacBook" }),
+          list: () => Promise.resolve([{ id: "dev-studio", name: "Studio", ownName: "m1studio1" }]),
+        },
+      },
+    });
+    useShellStore.setState({
+      thisMac: { ...viewOfOlderHome.thisMac, role: "view", deviceId: "dev-studio" },
+    });
+    state().applyCards([
+      ready("macbook", 1, { screenStep: step("MacBook") }),
+      ready("studio", 2, { screenStep: step("M1Studio1") }),
+    ]);
+    screenStepsMode.enter();
+    await settled();
+    expect(paged()).toEqual(["studio", "macbook"]);
   });
 
   it("holds an arriving unmarked card back, and shows a marked one in its place in the queue", async () => {

@@ -11,6 +11,7 @@ import { readFreezes, readPasses } from "../helpers/freezeRecord";
 import { scratchDir } from "../helpers/scratchDirs";
 import { type SeedPhases, seedCaptainSizedRecord } from "./captainSizedRecord";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { launchApp, SHORT_TICK } from "./launch";
 import { REACT_PROMPT_MARKER, SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { seedProject } from "./projectSeed";
@@ -71,11 +72,18 @@ const GAUGE_PROJECT = "gaugelab";
 /** Minute passes to drive after the turns: each runs every check the minute pass holds. */
 const MINUTE_PASSES = 5;
 
+/**
+ * Sends a message and closes the conversation it brings up, which folds the
+ * side panels Activity's lines stand in. Every message closes its own, so none
+ * is sent with a conversation already up: `leaveConversation` would take that
+ * one for the message's own, and the message's own would come up after it.
+ */
 async function say(page: Page, text: string): Promise<void> {
   const input = promptInput(page);
   await input.click();
   await input.fill(text);
   await input.press("Enter");
+  await leaveConversation(page);
 }
 
 /** What the journey was doing, by when it began each part. */

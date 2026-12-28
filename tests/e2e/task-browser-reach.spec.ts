@@ -10,6 +10,7 @@ import {
   RETURN_CONTROL_LABEL,
   TAKE_CONTROL_LABEL,
 } from "../../src/shared/taskBrowser";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -216,6 +217,7 @@ test("a sign-in's call to an authenticator app asks Allow once for the port wher
       await test.step("the captain takes a task's browser on the sign-in page", async () => {
         await promptInput(page).fill(`${SPAWN_PROMPT_MARKER} ${title}`);
         await promptInput(page).press("Enter");
+        await leaveConversation(page);
         await expect
           .poll(async () => (await detail().catch(() => null))?.browser, { timeout: 60_000 })
           .toMatchObject({ state: "open" });

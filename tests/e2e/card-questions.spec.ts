@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { expect, type FrameLocator, type Page, test } from "@playwright/test";
+import { expect, type FrameLocator, test } from "@playwright/test";
 import { CAPTAIN_WORDS } from "../../src/core/orchestrator/captainWakes";
 import { CardStore } from "../../src/core/storage/cardStore";
 import { openDatabase } from "../../src/core/storage/db";
@@ -21,8 +21,9 @@ import { carriedWithChoiceWords } from "../../src/shared/choiceCarried";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { AS_BUILT_WORDS, DEFAULT_WORDS } from "../../src/shared/plugins/bridge";
 import { scratchDir } from "../helpers/scratchDirs";
-import { bodyIn, cardBody, cardBodyElement } from "./frames";
+import { bodyIn, cardBody } from "./frames";
 import { seedRepo } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { pastePictures } from "./prompt";
@@ -1511,6 +1512,7 @@ test("the card's one field replies on Chat and goes with whichever choice the ca
     const prompt = page.getByRole("textbox", { name: "Task prompt" });
     await prompt.fill(`${SPAWN_PROMPT_MARKER} ${INLINE_QUESTIONS_PROMPT_MARKER}`);
     await prompt.press("Enter");
+    await leaveConversation(page);
     // The crewmate starts and puts its card up behind the note, so the walk
     // retries until that card has joined the stack.
     await expect(() => showCard(page, INLINE_QUESTIONS_TITLE)).toPass({ timeout: 60_000 });

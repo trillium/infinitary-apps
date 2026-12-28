@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import type { TaskDetail, TaskView } from "../../src/shared/tasks";
 import { crewSummary, pointAtCrewmate } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { MOCK_MODEL_ID, MOCK_PROVIDER_ID } from "./mockModels";
 import { promptInput } from "./prompt";
@@ -42,6 +43,7 @@ async function ask(page: Page, words: string): Promise<void> {
   await input.click();
   await input.fill(words);
   await input.press("Enter");
+  await leaveConversation(page);
 }
 
 async function board(page: Page): Promise<TaskView[]> {

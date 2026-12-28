@@ -229,6 +229,7 @@ A round is one thing the captain did and what came back: a message and the reply
 - **What stays.**
   A message sent becomes the newest round at once (`user_turn`, which carries its `askId` and `sentAt`, so a message sent from a card, the command or the phone can be taken back too), the round it follows becomes the older one, and the round before that leaves; one sent while the first mate is busy keeps the spinning mark.
   After a spoken message the window reads the last turn again, since a call's request may have replaced the round it follows (`docs/live-voice.md`, "The bridge").
+  A message the main message box sends also brings the conversation up while its Appearance switch is on (below), which hides the lines until it closes; they then show that message as the newest round.
   A new card round does the same once the strip reads it.
   The older round comes back as the older round on a new round even after it dissolved.
   Becoming the second-to-last round starts 15 seconds of visible reading time, then only that older round dissolves in place over `--dur-slow` (700 ms), with no movement; the newest round stays until the next round.
@@ -252,6 +253,14 @@ A round is one thing the captain did and what came back: a message and the reply
   it lands on the round pressed,
   a call's turn no request took included,
   centered and outlined in `--accent` for a moment.
+  A message the window's main message box sends opens it too, once the core has taken the message (FORK-741, the captain's words: "this small box doesn't do it for me unless you are yourself gonna route me to another card"): from whichever view the stage shows, at its newest round, in Everything, with the message at its foot and the keyboard still in the message box (`showSentMessage`, `stackActions.ts`).
+  Appearance's "Open the conversation when you send a message" switch turns this off (`sendOpensConversation`, on unless its own `send-opens-conversation` row keeps it off: `docs/saved-data-compatibility.md`, "A sent message opens the conversation"); off, a sent message opens nothing and brings no card in front, and the lines above the box show it.
+  Side by side it takes the list's column in two columns and stands where it is in three.
+  A message the core refused or the window kept back opens nothing, nor does one sent from the card overlay, a card's reply row, the Crewmate tab or the phone.
+  While a conversation a message brought up stands over a card or a task's record, the next message still names that entry as the turn's hint (`visibleCardId`, `taskId`, `pastCardId`), as it did while the entry was shown, also once Esc or the card leaving brings the conversation back from a card opened in front of it; a message sent into a conversation opened by hand names nothing, as before, and joining it does not change that (`ConversationEntry.brought`).
+  Once that message's round holds its reply, the first card its turn acted on that is on the stack comes in front of the conversation by Depth, as its tile would open it, while the keyboard stays in the message box (`followAnswerCards`, `answerCard.ts`); a card the turn showed can reach the stack after the reply line, and comes in front as it does; once the card has the keyboard, Esc brings the conversation back.
+  That happens once per message, and only while the conversation is still on screen with nothing a tile opened in front of it; a reply in words alone leaves the conversation up.
+  A card that arrives on an empty stage while a sent message's conversation is shown, or while the message is still on its way, takes the stage, and the conversation closes or never opens, as an arrival on an empty stage does with no conversation up; over a card, or in a conversation the captain opened and sent nothing from, an arrival waits as new (`ConversationEntry.sent`, `reconcileStack`).
   It is the stage's third view, beside the list and the stack (INF-10197's approved plan; [`docs/renderer.md`](renderer.md), "The center views"), never an entry of the stack: the pager counts cards only and paging never lands on it.
   The window holds it in memory only (`conversation` in the stack slice, `stack.ts`, `ConversationCard.tsx`), so a restart opens none, and opening and reading it tell the first mate nothing.
   It is 720 px wide until dragged, carries a quiet Conversation heading and two views, Everything and Cards, and no kind chip, buttons or reply row; the shared minus or Esc closes it and the view it stood over shows again.

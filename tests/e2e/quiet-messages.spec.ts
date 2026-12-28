@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { READING_MS } from "../../src/renderer/src/app/lastTurnFade";
-import { askFirstmate, mateBubble, olderRound } from "./lastTurn";
+import { askFirstmate, leaveConversation, mateBubble, olderRound } from "./lastTurn";
 import { launchApp } from "./launch";
 import { pausePageClock } from "./pageClock";
 import { promptInput } from "./prompt";
@@ -23,10 +23,15 @@ test("the second-to-last round fades during newer work, but not while its reply 
   const { page } = launched;
   try {
     await askFirstmate(page, `${SALUTE_PROMPT_MARKER}, keep my earlier clue visible`);
+    // The message brought the conversation up over the strip; closed, the
+    // strip shows its round. A paused page clock draws no frames, which
+    // closing it waits for, so it closes first.
+    await leaveConversation(page);
     await pausePageClock(page);
     const input = promptInput(page);
-    await input.fill(QUIET_WORK_MARKER);
-    await input.press("Enter");
+    // Through the window's bridge, which brings no conversation up over the
+    // strip: it shows both rounds while the newer one works.
+    await page.evaluate((sent) => window.infinitary.conversation.send(sent), QUIET_WORK_MARKER);
     await expect(olderRound(page)).toBeVisible();
     await expect(mateBubble(page)).toHaveAttribute("data-state", "working");
     await page.mouse.move(10, 10);

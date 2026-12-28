@@ -2,8 +2,6 @@ import { expect, type Page, test } from "@playwright/test";
 import type { UiSize } from "../../src/shared/preferences";
 import { waitForFirstmateIdle } from "./crew";
 import { type LaunchedApp, launchApp } from "./launch";
-
-import { promptInput } from "./prompt";
 import { PERSONALIZE_THEME_PROMPT_MARKER, personalizeTheme } from "./scenarios/personalizeTheme";
 
 /**
@@ -90,10 +88,12 @@ test("under reduced motion a theme switch repaints the still Firstmate in the ne
   const dark = await picture(page);
   await recordBusy(page);
 
-  const input = promptInput(page);
-  await input.click();
-  await input.fill(PERSONALIZE_THEME_PROMPT_MARKER);
-  await input.press("Enter");
+  // Through the window's bridge: a message from the main message box brings
+  // the conversation up over the character this switch repaints.
+  await page.evaluate(
+    (sent) => window.infinitary.conversation.send(sent),
+    PERSONALIZE_THEME_PROMPT_MARKER,
+  );
   await expect.poll(() => theme(page), { timeout: 30_000 }).toBe("light");
   await expect.poll(() => picture(page)).not.toBe(dark);
   const light = await picture(page);

@@ -5,6 +5,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { CREATE_PANEL_DRAFT, CREATE_PANEL_SLOT_ID } from "../../src/shared/createPanelSlot";
 import { scratchDir } from "../helpers/scratchDirs";
 import { MOCK_PANEL_ID, MOCK_PANEL_TITLE } from "./crewScripts";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { startMockProvider } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -154,6 +155,9 @@ test("after three finished crewmates the slot starts the ask, leaves for the pan
       await input.click();
       await input.fill(`${PERSONAL_REMOVE_PROMPT_MARKER}${MOCK_PANEL_ID}`);
       await input.press("Enter");
+      // The message brings the conversation up with the side panels folded behind it, so it
+      // closes here for the slot to be on screen.
+      await leaveConversation(page);
       await expect(panel()).toHaveCount(0, { timeout: 30_000 });
       await expect(slot(page)).toBeVisible();
       await slot(page).getByRole("button", { name: "Hide" }).click();

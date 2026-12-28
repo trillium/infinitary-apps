@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "personal-runbooks-journey-conversation",
+      "reason": "The personal runbooks journey closes the conversation its catalog message brings up before it opens Settings, so Esc from Settings returns to the open Activity rail; nothing a person sees changes."
+    }
+  ]
+}

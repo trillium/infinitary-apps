@@ -32,6 +32,7 @@ import type { AccountArrival } from "../settings/accountArrival";
 import { readSecretsOffer } from "../settings/secretsTabOf";
 import { detectVoiceSupport } from "../voice/voiceInput";
 import { recognizerPlace } from "../voice/whisperClient";
+import { followAnswerCards } from "./answerCard";
 import { type AppearanceSlice, appearanceSlice } from "./appearance";
 import { askThread } from "./askThread";
 import { type CardSlice, cardSlice } from "./cardActions";
@@ -591,6 +592,10 @@ export const useShellStore = create<ShellState>()((set, get) => ({
     startScreenReport(get, set, useShellStore.subscribe);
     // The message box's words stay with the first mate they were typed for (./firstMateWords.ts).
     keepWordsByFirstMate(get, set, useShellStore.subscribe);
+    // A sent message's answer card comes in front of the conversation (./answerCard.ts).
+    followAnswerCards(get, set, useShellStore.subscribe);
+    // The cards used here, for Go back to the last card you used (./cardBack.ts).
+    followUsedCards(useShellStore.subscribe);
     // The card overlay's message box borrows the main message and gives it back (./lendDraft.ts).
     followOverlayLending(get, set);
     // A click on a card's notification brings that card to the front, here or

@@ -13,6 +13,7 @@ import type { ScriptedCall } from "../helpers/scriptedCalls";
 import { seedDelivery } from "../helpers/taskDelivery";
 import { waitForFirstmateIdle } from "./crew";
 import { seedGitHubSignIn, startGitHubStub } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { seedHostedOrigins, seedProject } from "./projectSeed";
 import { promptInput } from "./prompt";
@@ -173,6 +174,7 @@ test("a task's record lists its follow-up's drop for a replacement and that repl
       },
     ]);
     expect(dropped.results[0]).toContain(`${fix} carries on its work`);
+    await leaveConversation(page);
     await (await completionAction(page, "The hang fix is ready")).click();
     await expect
       .poll(() => detail("fix"), { timeout: 20_000 })

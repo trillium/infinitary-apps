@@ -18,6 +18,7 @@ import { computerMemory, computerTaskChannel } from "./computerTaskChannel";
 import { waitForFirstmateIdle } from "./crew";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { MOCK_PROVIDER_ID, mockModelsJson } from "./mockModels";
@@ -218,6 +219,7 @@ async function start(
   await input.press("ControlOrMeta+A");
   await typeInto(input, options.words);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });

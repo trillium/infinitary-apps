@@ -30,6 +30,7 @@ import {
   MOCK_CLAUDE_CARD_TITLE,
   MOCK_CLAUDE_STEERED_REPORT,
 } from "./crewScripts";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { encodePng } from "./pictureFixtures";
@@ -399,6 +400,9 @@ test("a line typed in the Crewmate tab steers a Claude crewmate mid-turn, queued
     await input.fill(`${SPAWN_PROMPT_MARKER} ${TYPING_TITLE}`);
     await input.press("Enter");
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
+    // The message brings the conversation up once the core has taken it, which can come after
+    // the row press and cover the crewmate's record, so it is closed first.
+    await leaveConversation(page);
     const task = await boardTask(page, TYPING_TITLE);
 
     await pressRow(page, task.key);
@@ -497,6 +501,9 @@ test("⌃C in the Crewmate tab stops the crewmate's turn and leaves it steerable
     await input.fill(`${SPAWN_PROMPT_MARKER} ${STOP_TITLE}`);
     await input.press("Enter");
     await expect.poll(() => mockProvider?.heldRequests(), { timeout: 30_000 }).toBe(1);
+    // The message brings the conversation up once the core has taken it, which can come after
+    // the row press and cover the crewmate's record, so it is closed first.
+    await leaveConversation(page);
     const task = await boardTask(page, STOP_TITLE);
     await pressRow(page, task.key);
     await crewmateByKeys(page);

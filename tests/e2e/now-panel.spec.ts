@@ -4,6 +4,7 @@ import { DROP_TASK_LABEL } from "../../src/shared/recordDrop";
 import type { TaskBoard } from "../../src/shared/tasks";
 import { RIGOR_WORDS } from "../../src/shared/vocabulary";
 import { waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { minimumWindowSize, overflows, resizeWindow, settled, within } from "./layout";
 import { MOCK_COMPLETION_TEXT, MOCK_FOLLOWUP_TITLE, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -142,6 +143,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     // Its page runs, off its rail until its own code says it holds something.
     await expect(page.locator('[data-side-panel="now"]')).toBeHidden();
     await send(page, GREETING);
+    await leaveConversation(page);
     await expect(feedLineOf(page, { type: "user_turn", text: GREETING })).toBeVisible({
       timeout: 10_000,
     });
@@ -161,6 +163,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
   await test.step("the first row counts under the collapsed panel, and expanding paints the board", async () => {
     const { page } = launched;
     await send(page, `${SPAWN_PROMPT_MARKER} ${STATUS_NOTE}`);
+    await leaveConversation(page);
     const panel = page.locator('[data-side-panel="now"]');
     // The crewmate counts as working while its turn runs and idle once it
     // ends (INF-9261), so the step reads the one row it adds either way.
@@ -279,6 +282,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     const input = promptInput(page);
     await input.fill(ASK);
     await input.press("Enter");
+    await leaveConversation(page);
     await expect(feedLineOf(page, { type: "user_turn", text: ASK })).toBeVisible({
       timeout: 10_000,
     });
@@ -491,6 +495,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
         )
         .toBe(openCount + i + 1);
     }
+    await leaveConversation(page);
 
     // Every crewmate commissioned above reports and goes idle; wait for that,
     // so the record opened below holds still while its frames are sampled. A
@@ -563,6 +568,7 @@ test("Tasks panel, record hints, stack navigation, sizing and filings", {
     // crew's late reports keep repainting the groups meanwhile; a real group
     // keeps its state through every repaint, which is why the test uses one.
     await send(page, `${SPAWN_PROMPT_MARKER} ${FILE_FOLLOWUP_PROMPT_MARKER}`);
+    await leaveConversation(page);
     await expect
       .poll(
         async () => (await board(page)).tasks.some((task) => task.title === MOCK_FOLLOWUP_TITLE),

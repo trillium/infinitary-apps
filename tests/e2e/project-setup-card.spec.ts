@@ -19,6 +19,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { cardBody } from "./frames";
 import { FIRST_CONTACT_TIMEOUT_MS } from "./helperContact";
 import { type HelperRun, startHelper } from "./helperRun";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { type MockProviderServer, SPAWN_PROMPT_MARKER, startMockProvider } from "./mockProvider";
 import { addedProjects, projectLine } from "./projects";
@@ -115,6 +116,12 @@ test("Firstmate proposes a project with work, and opening Suggested settings cha
     await input.click();
     await input.fill(`${SPAWN_PROMPT_MARKER} ${PROPOSE_PROJECT_PROMPT_MARKER}${folder}`);
     await input.press("Enter");
+    // The joined Mac mini's Finish setting up card already stands on the
+    // stage, so the conversation the message brings up stays in front and
+    // the setup card waits behind it as new (docs/composer.md, "The
+    // conversation"); the file's other journeys start on an empty stage,
+    // where the arriving card takes it and the conversation closes.
+    await leaveConversation(page);
     await expect
       .poll(
         async () =>

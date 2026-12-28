@@ -1,6 +1,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { frameFontUrl } from "../../src/shared/plugins/frameDocument";
 import { cardBody, cardBodyAsHeld, cardBodyElement } from "./frames";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -216,6 +217,7 @@ test("a preview draws its project's own font file, a damaged one is refused when
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${PROJECT_FONT_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   // The crewmate first names a copy damaged inside its compressed data,
   // which the host's font engine refuses with what to fix; only reading that
   // refusal does it send the preview again, naming the real file.
@@ -284,6 +286,7 @@ test("a card's scripts reach no STUN or TURN server they name through WebRTC", a
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${WEBRTC_CARD_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(() => showCard(page, WEBRTC_CARD_TITLE)).toPass({ timeout: 60_000 });
   await expect(cardBodyElement(page, WEBRTC_CARD_TITLE)).toHaveAttribute(
     "src",
@@ -363,6 +366,7 @@ test("a card's scripts start no sound as it arrives, in its frame or one they ma
   await input.click();
   await input.fill(`${SPAWN_PROMPT_MARKER} ${SOUND_CARD_PROMPT_MARKER}`);
   await input.press("Enter");
+  await leaveConversation(page);
   await expect(() => showCard(page, SOUND_CARD_TITLE)).toPass({ timeout: 60_000 });
   const body = cardBody(page, SOUND_CARD_TITLE);
   // The line names each way that made sound and what it did, so a failure says which.

@@ -1,6 +1,7 @@
 import { writeFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { crewPlaneCounts, waitForFirstmateIdle } from "./crew";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { promptInput } from "./prompt";
@@ -88,6 +89,7 @@ async function send(page: Page, text: string): Promise<void> {
 /** Commission through the real prompt and wait for this test's one idle crewmate. */
 async function commissionIdleCrew(page: Page, title: string): Promise<string> {
   await send(page, `${SPAWN_PROMPT_MARKER} ${title}`);
+  await leaveConversation(page);
   const key = await taskKey(page, title);
   await expect(startedLine(page, key)).toBeVisible({ timeout: 30_000 });
   await expect(reportLine(page, key)).toBeVisible({ timeout: 30_000 });

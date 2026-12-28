@@ -8,7 +8,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import type { TaskBoard, TaskBoardDelta, TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { waitForFirstmateIdle } from "./crew";
-import { askFirstmate } from "./lastTurn";
+import { askFirstmate, leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { regionShot } from "./pictures";
@@ -84,6 +84,8 @@ async function firstmateLinks(
   );
   await askFirstmate(app.page, words);
   await expect.poll(() => turn.outcome().state).toBe("closed");
+  // The message brought the conversation up over the stage; closed, the stage shows again.
+  await leaveConversation(app.page);
 }
 
 test("through board deltas, the stage's wait arrows and constellation follow every board change", async () => {

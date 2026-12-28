@@ -5,6 +5,7 @@ import { TaskService } from "../../src/core/tasks/taskService";
 import { KEYBOARD_COMMANDS } from "../../src/shared/keyboard";
 import { scratchDir } from "../helpers/scratchDirs";
 import { hintOf } from "./desktop";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { within } from "./layout";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -83,6 +84,7 @@ test("F6 and Shift+F6 go round the window's parts, and the arrows move through t
     await expect(pager(page, 2)).toBeVisible({ timeout: 30_000 });
     await prompt.fill(`${SPAWN_PROMPT_MARKER} tidy the release notes`);
     await prompt.press("Enter");
+    await leaveConversation(page);
     await expandDock(page, "now");
     await expandDock(page, "activity");
     await expect(nowFrame(page).locator("[data-now-row]")).toHaveCount(2, { timeout: 30_000 });

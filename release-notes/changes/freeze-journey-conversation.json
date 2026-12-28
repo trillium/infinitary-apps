@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "freeze-journey-conversation",
+      "reason": "Closes each message's conversation in the freeze journey before the next message; it changes only a test."
+    }
+  ]
+}

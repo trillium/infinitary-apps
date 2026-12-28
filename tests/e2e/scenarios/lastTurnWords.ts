@@ -3,14 +3,13 @@ import { MOCK_FM_DONE_TEXT, type Scenario } from "../mockProvider";
 
 /**
  * Any captain turn carrying this phrase gets the rest of its answer after its
- * salute's mark only once MOCK_SLOW_CLOSE_MS has passed, the way a real
- * model streams its first words and takes its time over the rest: the
- * Firstmate's turn stays open, so what happens mid-turn and what waits for
- * the turn's end differ observably (the reply emotes).
+ * salute's mark only once the spec lets it go (`releaseThreadAnswer`), the
+ * way a real model streams its first words and takes its time over the
+ * rest: the Firstmate's turn stays open, so what happens mid-turn and what
+ * waits for the turn's end differ observably (the reply emotes), however
+ * long the spec takes to look.
  */
 export const SLOW_CLOSE_PROMPT_MARKER = "and take your time closing";
-
-export const MOCK_SLOW_CLOSE_MS = 2_500;
 
 /**
  * The reply line (docs/composer.md "The last turn"): the mock Firstmate
@@ -27,9 +26,9 @@ export const WORDLESS_CLOSE_PROMPT_MARKER = "and close without words";
 
 /**
  * A captain turn carrying this phrase is answered in one request whose first
- * words, WRITING_LEAD, stream at once and whose rest waits
- * MOCK_SLOW_CLOSE_MS: the reply line shows the first words while the turn
- * is still open (docs/composer.md, "The last turn").
+ * words, WRITING_LEAD, stream at once and whose rest waits until the spec
+ * lets it go (`releaseThreadAnswer`): the reply line shows the first words
+ * while the turn is still open (docs/composer.md, "The last turn").
  */
 export const WRITING_PROMPT_MARKER = "and say it as you write it";
 
@@ -43,15 +42,11 @@ export const lastTurnWords: Scenario =
       const salute = emoteMark("salute");
       const text = `${salute} ${MOCK_FM_DONE_TEXT}`;
       return latestUserTail.includes(SLOW_CLOSE_PROMPT_MARKER)
-        ? { text, lead: salute, afterMs: MOCK_SLOW_CLOSE_MS }
+        ? { text, lead: salute, restHeld: true }
         : { text };
     }
     if (!hasToolResults && latestUserTail.includes(WRITING_PROMPT_MARKER)) {
-      return {
-        text: `${WRITING_LEAD} ${MOCK_FM_DONE_TEXT}`,
-        lead: WRITING_LEAD,
-        afterMs: MOCK_SLOW_CLOSE_MS,
-      };
+      return { text: `${WRITING_LEAD} ${MOCK_FM_DONE_TEXT}`, lead: WRITING_LEAD, restHeld: true };
     }
     if (hasToolResults && latestUserTail.includes(WORDLESS_CLOSE_PROMPT_MARKER)) {
       return { text: "" };

@@ -6,6 +6,7 @@ import { AUTOMATIC_COMPUTER } from "../../src/shared/placement";
 import type { TaskDetail } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import { seedRepo } from "./githubStub";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { SPAWN_PROMPT_MARKER } from "./mockProvider";
 import { holdCpuBusy, homeReading, replayedCpu } from "./placementCpu";
@@ -84,6 +85,7 @@ test("work the app started pauses when this computer's saved hours end, and cont
   await expect(input).toBeEnabled({ timeout: 30_000 });
   await input.fill(`${SPAWN_PROMPT_MARKER} ${TITLE}`);
   await input.press("Enter");
+  await leaveConversation(page);
   const key = await taskKey(page, TITLE);
   const id = (await page.evaluate(() => window.infinitary.tasks.board())).tasks.find(
     (task) => task.key === key,

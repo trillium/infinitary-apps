@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "custom-api-journey-conversation",
+      "reason": "Adapts the custom API journey to a sent message bringing the conversation in front; it changes only a test."
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { THIS_DESKTOP } from "./desktop";
 import { cardBody, cardBodyElement } from "./frames";
 import { takeTurn } from "./inputQueue";
+import { leaveConversation } from "./lastTurn";
 import { launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { expandDock } from "./rails";
@@ -265,6 +266,7 @@ test("Legacy: the next card takes the keys; typing and a side panel keep their f
       await prompt.fill("Note the tide times");
       await pressKey(prompt, "Enter");
       await expect(prompt).toHaveValue("");
+      await leaveConversation(page);
       await walkTo(app, page, "card");
       await pressWindowKey(app, next, mods);
       await expect(pagerAt(page, 2, 4)).toBeVisible();

@@ -3,6 +3,7 @@ import { reportSummary } from "../../src/shared/feed";
 import { scratchDir } from "../helpers/scratchDirs";
 import { firstmateClipDrawn, waitForFirstmateIdle } from "./crew";
 import { DICTATION_KEY } from "./dictation";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { writeMockClaudeClient } from "./mockClaudeClient";
 import { MOCK_COMPLETION_TEXT, SPAWN_PROMPT_MARKER } from "./mockProvider";
@@ -101,7 +102,9 @@ for (const theme of themes) {
       await expect(page.getByRole("img", { name: "First mate - working" })).toBeVisible();
       const key = await taskKey(page, "refactor the auth middleware");
       await expect(startedLine(page, key)).toBeVisible({ timeout: 20_000 });
-      // Crew work is not a task card and does not animate the tesseract.
+      // Crew work is not a task card and does not animate the tesseract: with
+      // the conversation the message brought up closed, the stage is empty.
+      await leaveConversation(page);
       await expect(page.locator("[data-screen-label]")).toHaveAttribute(
         "data-screen-label",
         "Null state",

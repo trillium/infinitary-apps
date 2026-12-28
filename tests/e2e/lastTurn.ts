@@ -4,7 +4,7 @@ import { atRest } from "./layout";
 import { appOf, readInMain } from "./mainProcess";
 import { promptInput } from "./prompt";
 import { readSavedData } from "./savedData";
-import { SHOWN_ENTRY } from "./stack";
+import { SHOWN_ENTRY, stageAtRest } from "./stack";
 
 declare global {
   interface Window {
@@ -63,6 +63,21 @@ export function bubbleWords(bubble: Locator): Locator {
 /** The shown conversation (docs/composer.md "The conversation"). */
 export function conversation(page: Page): Locator {
   return page.locator(`${SHOWN_ENTRY} [data-conversation]`);
+}
+
+/**
+ * Closes the conversation a message brought up, as the captain's Esc from the
+ * message box does, so the strip above the box shows again (docs/composer.md,
+ * "The conversation"). It waits for the conversation in front first: it comes
+ * up once the core has taken the message. Not for a message answered with a
+ * card, which comes in front of the conversation at the turn's end.
+ */
+export async function leaveConversation(page: Page): Promise<void> {
+  await expect(conversation(page)).toBeVisible({ timeout: 30_000 });
+  // Escape closes the conversation only once it has come forward (docs/keyboard.md).
+  await stageAtRest(page);
+  await page.keyboard.press("Escape");
+  await expect(conversation(page)).toHaveCount(0);
 }
 
 /** The captain's words in the shown conversation, oldest first. */

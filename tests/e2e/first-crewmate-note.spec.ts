@@ -9,6 +9,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { chooseWhereFirstMateLives, committedStageGreeting } from "./firstLaunch";
 import { cardBody } from "./frames";
 import { gitIdentityHome } from "./homeFixtures";
+import { leaveConversation } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { writeMockClaudeClient } from "./mockClaudeClient";
@@ -186,6 +187,7 @@ test("a new person's first crewmate shows its note once, in place of the welcome
       const second = `${FIRST_CREWMATE_ASK} again`;
       await promptInput(again).fill(`${SPAWN_PROMPT_MARKER} ${second}`);
       await promptInput(again).press("Enter");
+      await leaveConversation(again);
       await expect(startedLine(again, await taskKey(again, second))).toBeVisible({
         timeout: 30_000,
       });
@@ -284,6 +286,7 @@ test("an existing profile keeps its saved How we work card until the first crewm
 
     await input.fill(`${SPAWN_PROMPT_MARKER} ${FIRST_CREWMATE_ASK}`);
     await input.press("Enter");
+    await leaveConversation(page);
     await expect(startedLine(page, await taskKey(page, FIRST_CREWMATE_ASK))).toBeVisible({
       timeout: 30_000,
     });

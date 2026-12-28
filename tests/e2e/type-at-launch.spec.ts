@@ -1,6 +1,6 @@
 import { type ElectronApplication, expect, test } from "@playwright/test";
 import { scratchDir } from "../helpers/scratchDirs";
-import { bubbleWords, yourBubble } from "./lastTurn";
+import { bubbleWords, leaveConversation, yourBubble } from "./lastTurn";
 import { type LaunchedApp, launchApp } from "./launch";
 import { promptInput } from "./prompt";
 import { type ServiceManagerStandIn, serviceManagerStandIn } from "./serviceManagerStandIn";
@@ -70,6 +70,7 @@ test("a cold launch takes the first letters in the main message, and sends them 
     await expect(prompt).toHaveValue("gs");
     await expect(page.getByRole("tab", { name: "General", exact: true })).toHaveCount(0);
     await typeAtWindow(app, ["Enter"]);
+    await leaveConversation(page);
     await expect(bubbleWords(yourBubble(page))).toHaveText("gs", { timeout: 30_000 });
     await expect(prompt).toHaveValue("");
   });

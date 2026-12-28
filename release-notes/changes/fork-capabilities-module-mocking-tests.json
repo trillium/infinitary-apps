@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-module-mocking-tests",
+      "reason": "Names the squash-landed change that runs every module-mocking unit test in its own module cache in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

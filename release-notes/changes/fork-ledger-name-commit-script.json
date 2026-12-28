@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-ledger-name-commit-script",
+      "reason": "Internal: a script names landed commits in the fork's .capabilities folder; no person using the app sees it."
+    }
+  ]
+}

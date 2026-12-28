@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-side-by-side-switch",
+      "reason": "Names the squash-landed side-by-side app switch script in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

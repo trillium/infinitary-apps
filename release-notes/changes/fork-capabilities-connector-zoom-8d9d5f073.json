@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-zoom-8d9d5f073",
+      "reason": "Names a landed commit in the fork's .capabilities/connector-zoom.md; it changes no code a person runs."
+    }
+  ]
+}

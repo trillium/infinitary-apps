@@ -2,8 +2,8 @@
 
 /**
  * The network fence of a test run: Node's `net`, `tls` and `dns` answer
- * only this computer. A connection to loopback or a local socket path goes
- * through; any other address fails as a closed port does (`ECONNREFUSED`),
+ * only this computer. A connection to loopback, one of this computer's own
+ * interface addresses or a local socket path goes through; any other address fails as a closed port does (`ECONNREFUSED`),
  * and any other name, which no lookup answers, as one that does not exist
  * (`ENOTFOUND`), so the code
  * under test takes its own failure path. Only the message says why.
@@ -32,6 +32,13 @@ function isLoopback(host) {
     /^127\.\d+\.\d+\.\d+$/.test(name) ||
     /^::ffff:127\.\d+\.\d+\.\d+$/.test(name)
   );
+}
+
+/** Whether an address is this computer's own: loopback, or one an interface of it holds now. */
+function isOwnAddress(host) {
+  if (isLoopback(host)) return true;
+  const held = Object.values(require("node:os").networkInterfaces()).flat();
+  return held.some((each) => each?.address === String(host));
 }
 
 /** Where a `Socket.connect` call goes: a path, or a host and port. */
@@ -78,7 +85,7 @@ function install() {
       // answers by its own rules, so each address it gives is checked too.
       return connect.apply(this, withCheckedLookup(args));
     }
-    if (isLoopback(to.host)) return connect.apply(this, args);
+    if (isOwnAddress(to.host)) return connect.apply(this, args);
     const error = refusedConnect(to.host, to.port);
     // A socket that fails to connect reports it on its next turn, never inside the call.
     process.nextTick(() => this.destroy(error));

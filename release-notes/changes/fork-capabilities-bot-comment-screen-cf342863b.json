@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-bot-comment-screen-cf342863b",
+      "reason": "Names a landed commit in the fork's .capabilities/bot-comment-screen.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-window-run-every-command",
+      "reason": "Corrects the window run entry in the fork's .capabilities folder to say it takes every command, and names two landed commits there; it changes no code a person runs."
+    }
+  ]
+}

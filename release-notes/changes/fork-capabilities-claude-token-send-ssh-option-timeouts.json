@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-claude-token-send-ssh-option-timeouts",
+      "reason": "Names, in the fork's .capabilities folder, the squash-landed fix that lets a ConnectTimeout passed to claude-token send with --ssh-option replace the command's own, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

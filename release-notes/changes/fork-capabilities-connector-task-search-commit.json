@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-task-search-commit",
+      "reason": "Names the squash-landed connector task search commit by its hash in the fork's .capabilities entry for the MCP connector, in place of its title, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-app-switch-hold-and-kept-fixes-4214646a0",
+      "reason": "Names a landed commit in the fork's .capabilities/app-switch-hold-and-kept-fixes.md; it changes no code a person runs."
+    }
+  ]
+}

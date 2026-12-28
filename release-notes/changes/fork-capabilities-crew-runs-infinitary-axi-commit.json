@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-crew-runs-infinitary-axi-commit",
+      "reason": "Names the landed commit of the Let the crew run it switch in the fork's .capabilities folder and corrects that entry's line about dispatcher.ts's size; it changes no code a person runs."
+    }
+  ]
+}

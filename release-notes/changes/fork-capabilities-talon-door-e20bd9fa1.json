@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-talon-door-e20bd9fa1",
+      "reason": "Names a landed commit in the fork's .capabilities/talon-door.md; it changes no code a person runs."
+    }
+  ]
+}

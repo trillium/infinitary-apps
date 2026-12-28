@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-quiet-job-and-line-waits-df96fe492",
+      "reason": "Names a landed commit in the fork's .capabilities/quiet-job-and-line-waits.md; it changes no code a person runs."
+    }
+  ]
+}

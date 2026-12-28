@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-certificate-request-commit",
+      "reason": "Names the squash-landed test-worker certificate request commit (PR #149) in the fork's .capabilities entry for its CI and test gate fixes, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

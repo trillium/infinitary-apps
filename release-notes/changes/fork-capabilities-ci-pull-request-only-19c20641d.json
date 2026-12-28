@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-ci-pull-request-only-19c20641d",
+      "reason": "Names a landed commit in the fork's .capabilities/ci-pull-request-only.md; it changes no code a person runs."
+    }
+  ]
+}

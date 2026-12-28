@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-kept-approval-after-busy-turn-a14662e12",
+      "reason": "Names a landed commit in the fork's .capabilities/kept-approval-after-busy-turn.md; it changes no code a person runs."
+    }
+  ]
+}

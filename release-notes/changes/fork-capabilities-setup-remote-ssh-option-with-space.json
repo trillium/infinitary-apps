@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-setup-remote-ssh-option-with-space",
+      "reason": "Names, in the fork's .capabilities folder, the squash-landed fix that lets the Mac setup script copy the build when an --ssh-option value holds a space, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

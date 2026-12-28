@@ -77,8 +77,18 @@ const SAVED_RULE = automationRuleSchema.parse({
   captainRequested: true,
 });
 
-const drawn = (titles: Record<Panel, string>) =>
-  Object.fromEntries(PANELS.map((id) => [id, { header: titles[id], name: titles[id] }]));
+/**
+ * The fork's Cursorless cheatsheet panel draws on a rail whenever its setting
+ * is on, in every language: the product's name is not translated, so its
+ * header and section name read "Cursorless" in each language. It is kept out
+ * of PANELS, whose titles the Japanese check reads as translated.
+ */
+const CURSORLESS = { header: "Cursorless", name: "Cursorless" };
+
+const drawn = (titles: Record<Panel, string>) => ({
+  ...Object.fromEntries(PANELS.map((id) => [id, { header: titles[id], name: titles[id] }])),
+  cursorless: CURSORLESS,
+});
 
 test("the app's own panels' titles read in the window's language, and follow a language change", async () => {
   await openSize();

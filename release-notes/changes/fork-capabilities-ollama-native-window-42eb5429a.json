@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-ollama-native-window-42eb5429a",
+      "reason": "Names a landed commit in the fork's .capabilities/ollama-native-window.md; it changes no code a person runs."
+    }
+  ]
+}

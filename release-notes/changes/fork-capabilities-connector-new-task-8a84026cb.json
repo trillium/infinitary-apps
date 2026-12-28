@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-connector-new-task-8a84026cb",
+      "reason": "Names a landed commit in the fork's .capabilities/connector-new-task.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-stale-card-check-present-paths",
+      "reason": "Corrects the stale card check entry in the fork's .capabilities folder so its Present in the tree line names only paths, and says the limit row it names in plain words, which lets .capabilities/verify.sh pass again; it changes no code a person runs."
+    }
+  ]
+}

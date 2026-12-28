@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-merge-helper",
+      "reason": "Adds the fork's nightly upstream merge helper under .capabilities/merge, tooling that runs on the fork's own branches and ships in no build."
+    }
+  ]
+}

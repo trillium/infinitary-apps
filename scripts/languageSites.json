@@ -319,7 +319,34 @@
           "pl home/waiting-pictures",
           "pl home/work-notice-folds",
           "ar-XB home/call-turns-beside-cards",
-          "pl home/call-turns-beside-cards"
+          "pl home/call-turns-beside-cards",
+          "pl home/card-footer-whole-words",
+          "ar-XB home/card-hats-note-box",
+          "pl home/card-hats-note-box",
+          "ar-XB home/card-new-picture-group",
+          "pl home/card-new-picture-group",
+          "ar-XB home/card-tradeoff-narrow",
+          "pl home/card-tradeoff-narrow",
+          "ar-XB home/cursorless-card-annotate",
+          "pl home/cursorless-card-annotate",
+          "ar-XB home/cursorless-card-cursor",
+          "pl home/cursorless-card-cursor",
+          "ar-XB home/cursorless-card-cursor-emacs",
+          "pl home/cursorless-card-cursor-emacs",
+          "ar-XB home/cursorless-card-cursor-off",
+          "pl home/cursorless-card-cursor-off",
+          "ar-XB home/cursorless-scout-find",
+          "pl home/cursorless-scout-find",
+          "ar-XB home/hats-settings",
+          "pl home/hats-settings",
+          "ar-XB home/line-ender-reply",
+          "pl home/line-ender-reply",
+          "ar-XB home/record-bar-phone",
+          "pl home/record-bar-phone",
+          "ar-XB home/record-head-phone",
+          "pl home/record-head-phone",
+          "ar-XB home/still-character-turn",
+          "pl home/still-character-turn"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -334,7 +361,6 @@
       },
       {
         "on": [
-          "ar-XB home/approval-card-five-actions",
           "ar-XB home/card-close-flash",
           "ar-XB home/card-list-keys",
           "ar-XB home/card-list-room",
@@ -393,7 +419,16 @@
           "pl home/stage-reveals-card-after-next",
           "pl home/stage-reveals-plain-next",
           "pl home/story-layout",
-          "pl home/story-slider"
+          "pl home/story-slider",
+          "ar-XB home/card-back-list-column",
+          "pl home/card-back-list-column",
+          "ar-XB home/card-list-room-rings",
+          "pl home/card-list-room-rings",
+          "ar-XB home/card-list-touch",
+          "pl home/card-list-touch",
+          "ar-XB home/line-ender-overlay",
+          "pl home/line-ender-overlay",
+          "ar-XB home/approval-card-five-actions"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -435,7 +470,10 @@
           "pl home/record-card-kinds",
           "pl home/record-move-words",
           "pl home/record-read-again",
-          "pl home/top-bar-pill-room"
+          "pl home/top-bar-pill-room",
+          "ar-XB home/settings-keeps-project-page",
+          "en-XA home/settings-keeps-project-page",
+          "pl home/settings-keeps-project-page"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -666,7 +704,16 @@
           "pl home/crewmate-tab-pending-send",
           "pl home/crewmate-tab-scroll-up",
           "pl home/crewmate-tab-streaming",
-          "pl home/task-browser-hide-page"
+          "pl home/task-browser-hide-page",
+          "ar-XB home/crewmate-tab-said-marks",
+          "en-XA home/crewmate-tab-said-marks",
+          "pl home/crewmate-tab-said-marks",
+          "ar-XB home/line-ender-crewmate",
+          "en-XA home/line-ender-crewmate",
+          "pl home/line-ender-crewmate",
+          "ar-XB home/record-find-phone",
+          "en-XA home/record-find-phone",
+          "pl home/record-find-phone"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -793,7 +840,19 @@
           "ar-XB home/project-focus-still-click",
           "ar-XB home/project-focus-tail-language",
           "pl home/project-focus-still-click",
-          "pl home/project-focus-tail-language"
+          "pl home/project-focus-tail-language",
+          "ar-XB home/project-focus-long-menu",
+          "en-XA home/project-focus-long-menu",
+          "pl home/project-focus-long-menu",
+          "ar-XB home/project-focus-phone",
+          "en-XA home/project-focus-phone",
+          "pl home/project-focus-phone",
+          "ar-XB home/project-focus-phone-aside",
+          "en-XA home/project-focus-phone-aside",
+          "pl home/project-focus-phone-aside",
+          "ar-XB home/project-focus-phone-direction",
+          "en-XA home/project-focus-phone-direction",
+          "pl home/project-focus-phone-direction"
         ],
         "issues": [
           "data-character-frame horizontal overflow",
@@ -908,7 +967,10 @@
           "en-XA home/card-table-scroll",
           "en-XA home/risk-chart",
           "en-XA home/settle-facts-seen",
-          "en-XA home/settle-foot-state-whole"
+          "en-XA home/settle-foot-state-whole",
+          "en-XA home/card-new-picture-group",
+          "en-XA home/record-bar-phone",
+          "en-XA home/record-head-phone"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1024,7 +1086,16 @@
           "en-XA home/view-card-no-healthcheck",
           "en-XA home/waiting-pastes",
           "en-XA home/waiting-pictures",
-          "en-XA home/work-notice-folds"
+          "en-XA home/work-notice-folds",
+          "en-XA home/card-hats-note-box",
+          "en-XA home/card-tradeoff-narrow",
+          "en-XA home/cursorless-card-annotate",
+          "en-XA home/cursorless-card-cursor",
+          "en-XA home/cursorless-card-cursor-emacs",
+          "en-XA home/cursorless-card-cursor-off",
+          "en-XA home/cursorless-scout-find",
+          "en-XA home/hats-settings",
+          "en-XA home/still-character-turn"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1198,7 +1269,9 @@
           "en-XA home/stage-reveals-card-after-next",
           "en-XA home/stage-reveals-plain-next",
           "en-XA home/story-layout",
-          "en-XA home/story-slider"
+          "en-XA home/story-slider",
+          "en-XA home/card-back-list-column",
+          "en-XA home/line-ender-overlay"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1272,7 +1345,9 @@
       },
       {
         "on": [
-          "en-XA home/card-list-room"
+          "en-XA home/card-list-room",
+          "en-XA home/card-list-room-rings",
+          "en-XA home/card-list-touch"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1596,7 +1671,8 @@
       },
       {
         "on": [
-          "en-XA home/reply-clear"
+          "en-XA home/reply-clear",
+          "en-XA home/line-ender-reply"
         ],
         "issues": [
           "data-card-envelope horizontal overflow",
@@ -1817,6 +1893,195 @@
         ],
         "issues": [
           "data-card-files-count-line horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-footer-whole-words"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "data-task-key-part text: SCR",
+          "div horizontal overflow",
+          "span text: claude-opus-5-5",
+          "span text: ⇧⌘L",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-list-column",
+          "pl home/card-list-column",
+          "ar-XB home/card-list-groups",
+          "pl home/card-list-groups"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "data-pf-count vertical overflow",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-list-groups"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "data-pf-count vertical overflow",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "span text: ⇧⌘L",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-list-phone",
+          "en-XA home/card-list-phone",
+          "pl home/card-list-phone"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "div horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/hats-line-height",
+          "pl home/hats-line-height",
+          "ar-XB home/hats-line-height-cards",
+          "pl home/hats-line-height-cards"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "div horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/hats-line-height",
+          "en-XA home/hats-line-height-cards"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "div horizontal overflow",
+          "span text: ⇧⌘L",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-footer-whole-words"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "div horizontal overflow",
+          "span horizontal overflow",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-list-column"
+        ],
+        "issues": [
+          "data-card-envelope horizontal overflow",
+          "data-card-envelope vertical overflow",
+          "data-card-layer horizontal overflow",
+          "data-card-layer vertical overflow",
+          "data-card-slot horizontal overflow",
+          "data-card-title vertical overflow",
+          "data-pf-count vertical overflow",
+          "data-task-key-part text: WEB",
+          "div horizontal overflow",
+          "div horizontal overflow",
+          "span text: ⇧⌘L",
+          "textarea vertical overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/approval-card-five-actions"
+        ],
+        "issues": [
+          "span horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB home/card-action-feedback-accounts",
+          "pl home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-first-run-gate horizontal overflow",
+          "fm-gate-inner horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-connect-install text: Install OpenCode",
+          "data-first-run-gate horizontal overflow",
+          "fm-connect-chip-note text: install OpenCode first",
+          "fm-gate-inner horizontal overflow",
+          "span text: OpenCode free models"
+        ]
+      },
+      {
+        "on": [
+          "en-XA home/card-list-groups"
+        ],
+        "issues": [
+          "data-task-key-part text: WEB"
+        ]
+      },
+      {
+        "platform": "mac",
+        "on": [
+          "en-XA home/card-action-feedback-accounts"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
         ]
       }
     ],
@@ -2122,6 +2387,17 @@
           "span text: Slack",
           "span text: X"
         ]
+      },
+      {
+        "on": [
+          "en-XA settings/integrations"
+        ],
+        "issues": [
+          "data-tool-activity-section horizontal overflow",
+          "div horizontal overflow",
+          "fm-integrations-door-lead horizontal overflow",
+          "fm-integrations-inbox-head horizontal overflow"
+        ]
       }
     ],
     "settings/keyboard": [
@@ -2168,6 +2444,25 @@
           "span horizontal overflow",
           "span horizontal overflow",
           "span horizontal overflow",
+          "span horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/panels"
+        ],
+        "issues": [
+          "data-panels-state-words horizontal overflow",
+          "span horizontal overflow"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB settings/panels",
+          "pl settings/panels"
+        ],
+        "issues": [
+          "data-panels-state-words horizontal overflow",
           "span horizontal overflow"
         ]
       }
@@ -2251,6 +2546,46 @@
         "issues": [
           "data-connect-install text: Install Antigravity CLI",
           "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
+      },
+      {
+        "on": [
+          "en-XA settings/subscriptions"
+        ],
+        "issues": [
+          "data-computer-tabs horizontal overflow",
+          "data-connect-chips horizontal overflow",
+          "data-connect-install text: Install OpenCode",
+          "data-subscriptions-list horizontal overflow",
+          "div horizontal overflow",
+          "fm-computer-panel horizontal overflow",
+          "fm-connect-chip-note text: install OpenCode first",
+          "fm-subs-add horizontal overflow",
+          "span text: OpenCode free models"
+        ]
+      },
+      {
+        "platform": "mac",
+        "on": [
+          "en-XA settings/subscriptions"
+        ],
+        "issues": [
+          "data-connect-install text: Install Antigravity CLI",
+          "fm-connect-chip-note text: install Antigravity CLI first"
+        ]
+      },
+      {
+        "on": [
+          "ar-XB settings/subscriptions",
+          "pl settings/subscriptions"
+        ],
+        "issues": [
+          "data-computer-tabs horizontal overflow",
+          "data-connect-chips horizontal overflow",
+          "data-subscriptions-list horizontal overflow",
+          "div horizontal overflow",
+          "fm-computer-panel horizontal overflow",
+          "fm-subs-add horizontal overflow"
         ]
       }
     ]

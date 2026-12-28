@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-setup-remote-ssh-option-timeouts",
+      "reason": "Names, in the fork's .capabilities folder, the squash-landed fix that lets a ConnectTimeout passed to the Mac setup script with --ssh-option replace the script's own, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
 import type { DecisionCapture, ServedInput } from "./decisionCapture";
 import type { FirstmateAgentOptions } from "./firstmateAgentOptions";
 import type { FirstmateSeat } from "./firstmateSeat";
-import type { AcceptedSteer } from "./firstmateTurn";
+import type { AcceptedSteer, FirstmateTurn } from "./firstmateTurn";
 import type { TakeBacks } from "./takeBack";
 import { captainTurn, captainTurnRef } from "./wakes";
 
@@ -11,6 +11,10 @@ import { captainTurn, captainTurnRef } from "./wakes";
 export type FirstmateSteersHost = {
   options: FirstmateAgentOptions;
   seat: FirstmateSeat;
+  /** Fork: its `seq` moves with each of the captain's messages steered in. */
+  turn: Pick<FirstmateTurn, "seq">;
+  /** Fork: the session refused exactly this text (`ContextDelivery.refused`). */
+  refused(text: string): void;
   decisions: DecisionCapture;
   takeBacks: TakeBacks;
   /** The messages credited once the session reads exactly this text. */
@@ -82,7 +86,9 @@ export class FirstmateSteers {
       this.host.decisions.noteSteer(input);
       this.accepted.push(steer);
       this.steerTexts.set(steer, input.framed.text);
+      this.host.turn.seq += 1;
     } catch {
+      this.host.refused(input.framed.text);
       // The row stays pending; the next drain delivers it as a turn, and that
       // turn reads the message, so this one does not judge it.
       if (!askId) return;
@@ -141,7 +147,7 @@ export class FirstmateSteers {
     const steer = first && session.steerFirst ? session.steerFirst(text) : session.steer(text);
     steer.then(
       () => this.host.decisions.noteSteer(input),
-      () => {},
+      () => this.host.refused(text),
     );
   }
 }

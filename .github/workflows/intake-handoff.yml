@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   hand-off:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    if: ${{ github.repository != 'trillium/infinitary-apps' && (github.ref == 'refs/heads/main') }}
     name: Handed over · List labeled issues
     runs-on: ubuntu-24.04
     timeout-minutes: 10

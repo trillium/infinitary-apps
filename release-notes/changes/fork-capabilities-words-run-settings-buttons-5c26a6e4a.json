@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-words-run-settings-buttons-5c26a6e4a",
+      "reason": "Names a landed commit in the fork's .capabilities/words-run-settings-buttons.md; it changes no code a person runs."
+    }
+  ]
+}

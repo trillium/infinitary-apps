@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-list-waiting-rows-focus",
+      "reason": "Names the squash-landed fix that draws the focus ring on the card list's waiting rows whole in the fork's .capabilities folder, so its checker counts every fork commit; it changes no code a person runs."
+    }
+  ]
+}

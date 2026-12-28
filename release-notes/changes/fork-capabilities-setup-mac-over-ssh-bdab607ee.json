@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-setup-mac-over-ssh-bdab607ee",
+      "reason": "Names a landed commit in the fork's .capabilities/setup-mac-over-ssh.md; it changes no code a person runs."
+    }
+  ]
+}

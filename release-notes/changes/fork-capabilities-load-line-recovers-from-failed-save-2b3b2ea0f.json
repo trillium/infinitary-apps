@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-load-line-recovers-from-failed-save-2b3b2ea0f",
+      "reason": "Names a landed commit in the fork's .capabilities/load-line-recovers-from-failed-save.md; it changes no code a person runs."
+    }
+  ]
+}

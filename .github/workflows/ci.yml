@@ -794,6 +794,31 @@ jobs:
     steps:
       - run: echo "Code checks failed; cancelled the change's journeys."
 
+  # Cancels the whole run once a test job a change reaches fails, so the
+  # journeys and the rest stop at once instead of running their remaining
+  # tens of minutes against a change that already failed. A matrix job reports
+  # when its last leg ends, so this waits for the other legs of the failed
+  # job, never for the journeys: `journeys` is left out of `needs` because a
+  # job that needs it runs only after it ends. The run's own cancel ends this
+  # job too, and the failed job keeps its failure.
+  cancel-run:
+    needs: [reached-tests, reached-tests-parts, reached-tests-wide-parts, browser-tests, unit-tests]
+    if: ${{ !cancelled() && contains(needs.*.result, 'failure') }}
+    name: ${{ github.event_name == 'push' && 'Branch push · Cancel the run after failed tests' || 'Manual request · Cancel the run after failed tests' }}
+    runs-on: ${{ fromJSON(vars.LINUX_QUEUES || '{}').light_gate || vars.LINUX_RUNNER || 'ubuntu-24.04' }}
+    # The workflow's actions: read cannot cancel a run.
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          retries: 3
+          script: |
+            await github.rest.actions.cancelWorkflowRun({
+              ...context.repo,
+              run_id: context.runId,
+            });
+
   # Holds a pushed branch whose journeys have no proof yet: it posts the
   # commit status "Journeys the change requests" failed, naming how many, only
   # once every other branch check job passed, so the check watch wakes a

@@ -1657,6 +1657,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // its first step: it runs at once, in no queue (`waitsOnPerson`).
     if (lines.every((name) => ACTIONS[name].waitsOnPerson))
       return dispatch(channel, rawArgs, actor);
+    if (ACTION_NAMES.some((name) => ACTIONS[name].change === channel && ACTIONS[name].unqueued))
+      return dispatch(channel, rawArgs, actor);
     if (channel === "inf:integrations:configure" && Array.isArray(rawArgs)) {
       const [id, patch] = rawArgs as unknown[];
       if (typeof id === "string" && patch && typeof patch === "object" && "runs" in patch) {

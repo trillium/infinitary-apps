@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "words-run-settings-buttons",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "Your words can also press the buttons that asked for your click",
+      "body": "What you type or say to Firstmate can now update the app on a computer, move Firstmate, keep one of two Firstmates, pause, remove or retick a connected program, choose where searches go, install or put off an update, and remove kept files. Changes that cannot be taken back are read back first, and a connected program's own words never change that program. Typing a key, a password or a code stays with you.",
+      "noPicture": "The change is words acting on Settings buttons; Activity shows the same On your words line as before.",
+      "docsSite": ["settings"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

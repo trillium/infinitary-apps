@@ -3,6 +3,8 @@ import { Screens } from "@core/devices/screens";
 import { parseInvokeRequest } from "@shared/ipc";
 import { describe, expect, it } from "vitest";
 import { solidPng } from "../../../tests/helpers/images";
+import { windowPages } from "../fork_windowPages";
+import type { RunPage } from "../windowRuns";
 import { WindowScreens } from "./windowScreens";
 
 // Review of FORK-403 (docs/screens.md, "Reading the screens"): every window of one app reaches a
@@ -11,6 +13,9 @@ import { WindowScreens } from "./windowScreens";
 // listed with its last card.
 
 type Page = BrowserViewer & { go(): void };
+
+/** The page a run's ask is sent to. */
+const runPage = (): RunPage => ({ isDestroyed: () => false, send: () => {} });
 
 /** A window's page as the app's main process sees it: gone when the window closes or loads another page. */
 function page(): Page {
@@ -121,5 +126,35 @@ describe("a page's report over the app's one connection", () => {
     viewer.go();
     await Promise.resolve();
     expect(office.screens()).toEqual([]);
+  });
+});
+
+// Source: review of FORK-1873: a window's id reaches that window alone (`windowPages`), so what
+// WindowScreens keeps of each report decides which window a run by id goes to.
+describe("the window a screen id reaches", () => {
+  it("is the page that reported it, until its goodbye or its going, and never an older page's goodbye over a newer page", async () => {
+    const office = firstMate();
+    const first = { ...page(), runPage: runPage() };
+    const second = { ...page(), runPage: runPage() };
+    await office.app.said(shown("window-a", null), first);
+    await office.app.said(shown("window-b", null), second);
+    expect(windowPages.get("window-a")).toBe(first.runPage);
+    expect(windowPages.get("window-b")).toBe(second.runPage);
+
+    await office.app.said(
+      [{ screen: "window-a", card: null, visible: false, closed: true }],
+      first,
+    );
+    expect(windowPages.get("window-a")).toBeUndefined();
+
+    // The window starts over on a new page that reports the same id before the old page's goodbye.
+    const later = { ...page(), runPage: runPage() };
+    await office.app.said(shown("window-b", null), later);
+    expect(windowPages.get("window-b")).toBe(later.runPage);
+    second.go();
+    expect(windowPages.get("window-b")).toBe(later.runPage);
+
+    later.go();
+    expect(windowPages.get("window-b")).toBeUndefined();
   });
 });

@@ -2,7 +2,7 @@ import type { BrowserViewer } from "@core/browser/browserViews";
 import type { ScreenPicture } from "@shared/channels/ownWindow";
 import { parseInvokeRequest } from "@shared/ipc";
 import { pageReport, windowReport } from "@shared/screens";
-import { windowPages } from "../windowPages";
+import { windowPages } from "../fork_windowPages";
 
 // i18n-exempt: answered to a connected program, served to a model, never shown
 export const WINDOW_PICTURE_WORDS = {

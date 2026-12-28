@@ -19,7 +19,7 @@ import {
 } from "@shared/windowRun";
 import { LOCAL_CLIENT } from "./connection/connection";
 import { contractChange } from "./connection/contractChanges";
-import type { PageRuns } from "./pageRuns";
+import type { PageRuns } from "./fork_pageRuns";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 
 /** A window that takes a run for one window by its id (`page-screens.md`). */
@@ -59,7 +59,8 @@ export type KnownScreen = {
  * The screen a run or list names (docs/keyboard.md, "From outside the
  * window"): none or `here` is this computer's window, `browser` the web view
  * the window on this computer serves, `iphone` the one iPhone or iPad and
- * `phone:<name>` a named phone, anything else a computer by its name. A word
+ * `phone:<name>` a named phone, a `page-` or `window-` id the screen of that id,
+ * anything else a computer by its name. A word
  * that names no connected one is a mistake of the caller's, not a closed
  * screen.
  */
@@ -75,11 +76,10 @@ export function resolveScreen(
     const found = known?.(word);
     const wants = isPageScreenId(word) ? "browser" : "window";
     if (found?.kind !== wants) throw new UnknownScreen(WINDOW_RUN_WORDS.noScreen(word));
-    // A page is served by this process's web view; a window by id goes to its own computer's window.
+    // A screen that reported over another computer's connection is asked there: a window by its
+    // id, a page through the window that serves its web view. One this process serves is its own.
     const device =
-      wants === "browser" || found.device === undefined
-        ? THIS_WINDOW
-        : { deviceId: found.device, name: found.on };
+      found.device === undefined ? THIS_WINDOW : { deviceId: found.device, name: found.on };
     return { device, label: word, forwardTo: word };
   }
   // i18n-exempt: names a screen in an answer a terminal command prints
@@ -191,9 +191,10 @@ function askedWords(
 
 /**
  * Runs or lists a window command on a screen from outside
- * (docs/keyboard.md, "From outside the window"), as a window ask to that
- * screen's window: this computer's by default, another computer's, an
- * iPhone's or the web view's page. A screen with no live connection is
+ * (docs/keyboard.md, "From outside the window"): a window ask to that
+ * screen's window, this computer's by default, another computer's or an
+ * iPhone's, or for a page on this computer an answer from the process that
+ * serves the web view. A screen with no live connection is
  * answered at once, never after the wait. The refusal that needs only the
  * catalog is said before any screen is asked.
  */
@@ -210,14 +211,18 @@ export function windowRunChannels(
 ) {
   const screenOf = (on: string | undefined) =>
     resolveScreen(on, screens.devices(), screens.ownName(), screens.known);
-  // A page, or the browser, is answered where the web view is served when this process serves it.
+  // A page, or the browser, on this computer is answered where the web view is served; one that
+  // reported over another computer's connection is asked of the window there.
   const pageRuns = (screen: Screen): PageRuns | null =>
-    screen.forwardTo !== undefined && !screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX)
+    screen.forwardTo !== undefined &&
+    !screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX) &&
+    screen.device.deviceId === LOCAL_CLIENT
       ? (screens.pages?.() ?? null)
       : null;
   // Another computer's or a phone's window is asked only if it lists the change.
   const options = (screen: Screen) =>
-    screen.forwardTo?.startsWith(WINDOW_SCREEN_PREFIX)
+    screen.forwardTo !== undefined &&
+    (isPageScreenId(screen.forwardTo) || screen.forwardTo.startsWith(WINDOW_SCREEN_PREFIX))
       ? { change: PAGE_SCREENS_CHANGE }
       : screen.device.deviceId === LOCAL_CLIENT
         ? {}

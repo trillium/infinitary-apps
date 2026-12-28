@@ -164,20 +164,20 @@ describe("window commands asked of one screen by its id", () => {
     );
   });
 
-  it("sends a window's run to the window that reported that id, never the focused one, and fronts nothing", async () => {
+  it("sends a window's run to the window that reported that id, never the focused one, and fronts that window", async () => {
     const focused = page();
     const other = page();
-    let fronted = false;
+    const fronted: (unknown | undefined)[] = [];
     const runs = new WindowRuns({
       page: () => focused.own,
       windowPage: (screen) => (screen === "window-b" ? other.own : undefined),
-      front: () => (fronted = true),
+      front: (window) => fronted.push(window),
       wait: () => {},
     });
     void runs.ask({ kind: "run", command: "cards.next", screen: "window-b", front: true });
     expect(other.sent).toHaveLength(1);
     expect(focused.sent).toEqual([]);
-    expect(fronted).toBe(false);
+    expect(fronted).toEqual([other.own]);
     await expect(runs.ask({ kind: "list", screen: "window-gone" })).rejects.toThrow(
       WINDOW_RUN_WORDS.noPage,
     );

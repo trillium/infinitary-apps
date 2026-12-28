@@ -30,10 +30,10 @@ A browser tab keeps its id through a reload and drops it when its connection doe
 ## A run on a screen
 
 `window run` and `window commands` (`infinitary-axi window ... --on <screen>`, the connector's `window_run` and `window_commands`) take a screen id from `screens` for a page or a window (`docs/keyboard.md`, "From outside the window").
-A run for a page, by its id or for `browser` (the page used last), is answered in the process that serves the web view, through `servePageRuns` (`src/core/pageRuns.ts`), so a home whose first mate runs in the background beside its window reaches its pages: the window beside it holds none.
+A run for a page, by its id or for `browser` (the page used last), is answered in the process that serves the web view, through `servePageRuns` (`src/core/fork_pageRuns.ts`), so a home whose first mate runs in the background beside its window reaches its pages: the window beside it holds none.
 Where the process serves no web view, a run for `browser` goes to this computer's window as before.
 A page that only watches takes only the commands that navigate or view; a press follows its reach.
-A run for a window by its id goes to that window alone, which `WindowScreens` found by the id it reported (`windowPages`, `src/main/windowPages.ts`), never the focused one, and brings nothing to the front; a window whose build lacks `page-screens` is told it is not reachable.
+A run for a window by its id goes to that window alone, which `WindowScreens` found by the id it reported (`windowPages`, `src/main/fork_windowPages.ts`), never the focused one, and fronts that window when asked to; a window whose build lacks `page-screens` is told it is not reachable.
 An id that no screen of the right kind has is the caller's mistake (exit 2).
 
 ## What a program does with them

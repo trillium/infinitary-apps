@@ -242,8 +242,8 @@ export type WebView = {
   token: string;
   reach: WebViewReach;
   /**
-   * The page the person used last, for a window command asked for the browser
-   * (`window run --on browser`); undefined while no page is connected.
+   * The page a window command names by its `page-` id, else the one the person
+   * used last (`window run --on browser`); undefined while no such page is connected.
    */
   activePage(screen?: string): { page: WebViewRunPage; reach: WebViewReach } | undefined;
   close(): Promise<void>;

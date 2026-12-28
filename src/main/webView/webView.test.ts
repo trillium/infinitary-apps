@@ -690,7 +690,7 @@ describe("a watching page as a screen", () => {
     ws.close();
   });
 
-  it("hands its viewer the reach the host serves and the computer the host names, and finds the page by the id it reported", async () => {
+  it("hands its viewer the host's reach, leaves a loopback page's computer for the first mate to name, and finds the page by the id it reported", async () => {
     const viewers: BrowserViewer[] = [];
     const { web } = await serve(
       {},

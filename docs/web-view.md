@@ -248,7 +248,7 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
 ## Commands
 
 A command run for one page by its id (`--on page-<id>`, from `screens`; `docs/screens.md`, "A web view page") goes to that page alone, and one run for `browser` (`infinitary-axi window run <id> --on browser`, `docs/keyboard.md`, "From outside the window") to the page the person used last (a key, a press or focus there, sent as an `active` frame), whichever machine it is on (`WebView.activePage`, `src/main/webView/webView.ts`), as one `inf:keyboard:run-asked` frame to that page alone, and the page answers by the ask's id on `inf:keyboard:run-answer` (`start.ts`'s local answers).
-The core hands the run to the process that serves the web view (`servePageRuns`, `src/core/pageRuns.ts`), so it works on a home whose first mate runs in the background beside its window.
+The core hands the run to the process that serves the web view (`servePageRuns`, `src/core/fork_pageRuns.ts`), so it works on a home whose first mate runs in the background beside its window.
 With no page connected the answer is `Infinitary is not open on a browser.` at once.
 A page that only watches takes the commands that navigate or view and a panel's, which only move what it already shows, and says `window run` cannot press or change from it for any other; a page with full reach runs them as the window does.
 

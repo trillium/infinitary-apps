@@ -3,7 +3,7 @@ import { WINDOW_ASK_WORDS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS } from "@shared/windowRun";
 import { describe, expect, it } from "vitest";
 import { LOCAL_CLIENT } from "./connection/connection";
-import type { PageRuns } from "./pageRuns";
+import type { PageRuns } from "./fork_pageRuns";
 import { NoWindow, type ViewWindows } from "./viewWindows";
 import { openHere, openWindowOn, resolveScreen, windowRunChannels } from "./windowRunChannels";
 
@@ -273,9 +273,13 @@ describe("opening an arrival on the captain's words", () => {
 describe("running a command on a screen by its id", () => {
   const screens = new Map<
     string,
-    { kind: "window" | "browser"; on: string; device: string | undefined }
+    { kind: "window" | "phone" | "browser"; on: string; device: string | undefined }
   >([
     ["page-abc", { kind: "browser", on: "Studio", device: undefined }],
+    ["page-remote", { kind: "browser", on: "Mini", device: "mini" }],
+    ["window-phone", { kind: "phone", on: "Phone", device: "phone" }],
+    ["window-page", { kind: "browser", on: "Studio", device: undefined }],
+    ["page-window", { kind: "window", on: "Studio", device: undefined }],
     ["window-mini", { kind: "window", on: "Mini", device: "mini" }],
     ["window-own", { kind: "window", on: "Studio", device: undefined }],
   ]);
@@ -333,8 +337,28 @@ describe("running a command on a screen by its id", () => {
     ]);
   });
 
-  it("says an id no screen has, or a page's id used for a window, is the caller's mistake", async () => {
+  it("asks the computer a page reported over, never this process's web view, and says the change it needs", async () => {
+    const core = withPages(async () => {
+      throw new Error("this process holds no such page");
+    });
+    await core["inf:window:run"]("cards.next", false, "page-remote");
+    expect(core.asked).toMatchObject([
+      {
+        window: { deviceId: "mini" },
+        channel: "inf:window:run",
+        args: ["cards.next", false, "page-remote"],
+      },
+    ]);
+  });
+
+  it("says an id no screen has, or an id found under the other kind, is the caller's mistake", async () => {
     const core = withPages(null);
+    for (const id of ["window-phone", "window-page", "page-window"])
+      expect(await core["inf:window:run"]("cards.next", false, id)).toEqual({
+        ran: false,
+        why: "unknown",
+        message: WINDOW_RUN_WORDS.noScreen(id),
+      });
     expect(await core["inf:window:run"]("cards.next", false, "page-gone")).toEqual({
       ran: false,
       why: "unknown",

@@ -39,8 +39,8 @@ export function isPageAsk(asked: string): asked is PageAsk {
 
 /**
  * The ask the shell page or the web view's page hears for a window ask's
- * words: the command, whether to front it, the screen (`here` or `browser`)
- * and the target a go-to command goes to (`window-run-screens.md`), or the
+ * words: the command, whether to front it, the screen (`here`, `browser`, a
+ * page's id or a window's id) and the target a go-to command goes to (`window-run-screens.md`), or the
  * effect of a program's press (`connector-every-button.md`).
  */
 export function askOf(asked: PageAsk, args: readonly unknown[]): WindowRunAsk {
@@ -72,9 +72,9 @@ export type RunPage = { isDestroyed(): boolean; send(channel: string, payload: u
  * Window commands asked from outside the window (`infinitary-axi window`,
  * docs/keyboard.md, "From outside the window"): the shell page of the main
  * window answers each ask by its id, because only the page knows what the
- * window shows, so which commands can run now. One ask goes to one page,
- * the focused main window's else the first; the page's own answer, by the
- * ask's id, resolves it, and an ask the page does not answer in time
+ * window shows, so which commands can run now. One ask goes to one page: the
+ * web view's page or the window its id names, else the focused main window's,
+ * else the first; the page's own answer, by the ask's id, resolves it, and an ask the page does not answer in time
  * rejects, since the command may or may not have run.
  */
 export class WindowRuns {
@@ -85,10 +85,11 @@ export class WindowRuns {
       /** The page to ask: the focused main window's, else the first main window's. */
       page: () => RunPage | undefined;
       /**
-       * Brings the window the page belongs to to the front, for an ask that
-       * names `front`. A window kept hidden stays hidden (`controlWindow`).
+       * Brings the window to the front, for an ask that names `front`: the one
+       * `window` names, else the one the ask goes to. A window kept hidden
+       * stays hidden (`controlWindow`).
        */
-      front?: () => void;
+      front?: (window?: RunPage) => void;
       /**
        * The web view's page for an ask that names the browser (`page` undefined: the one used
        * last) or a page by its id: its `send` pushes to that one page, and `reach` is what it may do.
@@ -119,7 +120,7 @@ export class WindowRuns {
     const page = browser?.page ?? own ?? this.options.page();
     if (!page || page.isDestroyed()) return Promise.reject(new Error(WINDOW_RUN_WORDS.noPage));
     // Fronted before the page hears the ask, so a focus move lands in a window that is in front.
-    if (ask.kind === "run" && ask.front && !onWindow) this.options.front?.();
+    if (ask.kind === "run" && ask.front) this.options.front?.(own);
     const asked: WindowRunAsked = { id: randomUUID(), ask };
     return new Promise<WindowRunAnswer>((resolve, reject) => {
       this.waiting.set(asked.id, resolve);

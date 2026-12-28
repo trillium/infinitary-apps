@@ -303,15 +303,47 @@ A computer's line wakes the first mate (`line-wait`,
 a task with a run still waiting after 30 minutes on a fresh line reading that another computer can take,
 that the captain did not keep there ("A keep") and that the app does not move by itself ("Waiting work that moves"),
 or a run its low disk holds ("The line holds new runs on a low disk").
-A line whose waiting tasks no computer with room can take, or whose every such task is kept, wakes nobody; a run holding the line too long is told by the job bound's note on its task (`job-bound`, `docs/report-sort.md`), and a running run that stays quiet by its own steer ("A quiet run").
+A line whose waiting tasks no computer with room can take,
+or whose every such task is kept,
+wakes nobody;
+a run holding the line too long is told by the job bound's note on its task (`job-bound`,
+`docs/report-sort.md`),
+and a running run that stays quiet by its own steer ("A quiet run").
 The other computers that count take work, have a fresh empty line, have no reported pressure that blocks admission, and have fresh processor and memory room that fits the run's declaration.
-After checking where each such task can move, the notice rereads the line and room, and offers each task that a computer with room still takes and whose move checks pass (`movable`), each with its oldest wait, its priority when not normal, its destinations and what its move would wait for beyond its turn and commands, which end once its waiting runs leave the line: its merge, its browser, its open independent review (`ComputerMoveEligibility.moveWouldWaitFor`).
+After checking where each such task can move,
+the notice rereads the line and room,
+and offers each task that a computer with room still takes and whose move checks pass (`movable`),
+each with its oldest wait,
+its priority when not normal,
+its destinations and what its move would wait for beyond its turn and commands,
+which end once its waiting runs leave the line:
+its merge,
+its browser,
+its open independent review (`ComputerMoveEligibility.moveWouldWaitFor`).
+A fresh line reading with a run still waiting after 30 minutes tells the home once for that run, by computer and hold ID, including across restarts.
+It queues a first-mate wake (`line-wait`) only when the first mate has something to do about it, read from typed facts alone: a task it could move to a computer with room (`movable`), or a run held for disk space (`run.diskFreeBytes`).
+Any other long wait, such as one with no computer to move to or only kept tasks, shows on its task as a timeline line (`feedHeavyRunWaited`, with `lineWait` carrying the hold ID) and starts no first mate turn; a run that stalls while it holds the line wakes its own crewmate ("A quiet run").
 Each destination carries `moveTo`, the value `move_task` takes for it: `this-mac` for this computer, otherwise its device id.
-When the line last compared its first waiting run for room, the wake names that run's ask beside the room the line compared it against (`lineRoom`): the sampled room less what running runs reserve, or installed memory less the margin when nothing runs, never the sampled room alone, which can show many gigabytes the line does not have.
+When the line last compared its first waiting run for room,
+the wake names that run's ask beside the room the line compared it against (`lineRoom`):
+the sampled room less what running runs reserve,
+or installed memory less the margin when nothing runs,
+never the sampled room alone,
+which can show many gigabytes the line does not have.
 The wake names neither the runs going in the line nor the tasks the captain kept there; the first mate reads them with `crew_status` when it needs them.
 One wake goes per computer's line, never one per run, and at most one per line in any 30 minutes.
-A later wake goes only when a task, or a disk hold, that the line's last wake did not name can now be offered, or when the captain answered the line's card, so the next card's id offers every task again; a task leaving the line, or every task already named waiting on, wakes nobody.
-The home remembers each line's last wake by its once name, which carries the card, the time and what it named (`line-wait:<computer>:<card>:<time>:<task ids>`), so a restart wakes nobody for what was already told.
+A later wake goes only when a task,
+or a disk hold,
+that the line's last wake did not name can now be offered,
+or when the captain answered the line's card,
+so the next card's id offers every task again;
+a task leaving the line,
+or every task already named waiting on,
+wakes nobody.
+The home remembers each line's last wake by its once name,
+which carries the card,
+the time and what it named (`line-wait:<computer>:<card>:<time>:<task ids>`),
+so a restart wakes nobody for what was already told.
 The first mate keeps one card per computer's line,
 by the id the notice names (`lineMoveCard`,
 `line-move-home` for this computer),
@@ -319,7 +351,11 @@ revising it in place as later wakes for that line come,
 rather than raising a card per wake;
 only the captain's choice can request a move of a task on that card,
 and the first mate names that card as `move_task`'s `from_card`.
-A wake saved before one wake per line is served the same way, its run, running and kept lists left out, and one saved before `movable` offers its own run's destinations; one that offered nothing tells the first mate to show no card.
+A wake saved before one wake per line is served the same way,
+its run,
+running and kept lists left out,
+and one saved before `movable` offers its own run's destinations;
+one that offered nothing tells the first mate to show no card.
 
 #### A keep
 

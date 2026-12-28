@@ -199,6 +199,17 @@ export function attachComputerNotices(
       kept(taskId, computerId) || waitingMoves?.movesItself(taskId) === true,
     waitsFor: (taskId) => options.moves.eligibility.moveWouldWaitFor(taskId),
     notify: options.notify,
+    show: ({ run, label }, once) =>
+      tasks.together(() => {
+        if (!tasks.get(run.taskId) || !inbox.recordOnce("", once)) return;
+        const line = saidLine(
+          said("feedHeavyRunWaited", {
+            computer: label,
+            minutes: String(Math.floor(run.ageMs / 60_000)),
+          }),
+        );
+        tasks.note(run.taskId, line.text, { news: true, data: { ...line, lineWait: run.id } });
+      }),
     heard,
   });
   const quietRun = new QuietRun({

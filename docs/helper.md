@@ -1222,7 +1222,7 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   That count can reach the home before the computer answers the open; the home then asks for the conversation (`adoptPlaced`), and that ask joins the open already under way rather than opening a second conversation over it (`CrewSessions.resumeTask`).
   While the count is above zero it names the conversation's longest-running job, its id and command (`job`), and a change of that job is sent too.
   The home reads that count for the hover, Tasks dot and idle ladder's bounded job witness; Claude keeps reporting its client's own count, never the computer's Pi shell count.
-  Its words about the job - the check-back ask, the job bound's wake, a timed wait's end and the crew line - name the command; work no one named, from a computer built before it sends one or a Claude client there, is named by that computer's name, never as a Claude client's.
+  Its words about the job - the job bound's wake, a timed wait's end and the crew line - name the command; work no one named, from a computer built before it sends one or a Claude client there, is named by that computer's name, never as a Claude client's.
   A crewmate tool runs there; the session spec's `callbacks` are what the home answers each callback with.
 - **Orders, by what they deliver.**
   A prompt or steer is named by the lane rows it delivers and this delivery of them (`rows:<ids>:<nonce>`); asked again after a drop it is the same order, which the computer answers without acting, and a later delivery of the same rows is a new one.
@@ -1232,8 +1232,17 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
 - **Work requests.**
   The home refuses one about a task its record does not place on the computer that asks, or one closed here.
   Each callback is done once, by the task's open session's callbacks, and its answer - or its refusal - is kept in `crewmates/<task>/placed/calls.jsonl` before it is returned, so one asked again is answered from there (`PlacedLedger`).
-  Its line is written at once and synced to disk in the thread pool, so the home's main thread does not wait on the disk; the answer returns, and reads as kept, only once the sync is done (`AppendLog.appendThenSync`).
-  The home holds only where each answer sits in the file, and a report's words, and reads an answer back off the main thread when its callback is asked again, since a long conversation's answers run to tens of megabytes, and held parsed for every task the home loads they would take gigabytes of its script heap; a load reads the file as bytes outside that heap and parses one line at a time.
+  Its line is written at once and synced to disk in the thread pool,
+  so the home's main thread does not wait on the disk;
+  the answer returns,
+  and reads as kept,
+  only once the sync is done (`AppendLog.appendThenSync`).
+  The home holds only where each answer sits in the file,
+  and a report's words,
+  and reads an answer back off the main thread when its callback is asked again,
+  since a long conversation's answers run to tens of megabytes,
+  and held parsed for every task the home loads they would take gigabytes of its script heap;
+  a load reads the file as bytes outside that heap and parses one line at a time.
   Only a missing file holds no answers: while it cannot be read, a callback asked fails with the read's error, so nothing is done again or kept over the answers it holds.
   A computer that runs work sends a project font only to a home on protocol 8.9 or later (`CARD_TYPEFACES_SINCE`); to an older home it refuses the card itself, in words saying to draw the preview in the app's own typefaces until the home is updated.
   It sends a card's data file home before the card that names it (`docs/card-authoring.md`, "Data by reference").
@@ -1241,7 +1250,10 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   The events are taken once each and in order; the newest kept for good is saved at every model turn's end in `crewmates/<task>/placed/state.json`, so a restart here never counts a turn's usage twice.
 - **A place of one conversation.**
   The place in `state.json` belongs to one conversation there, and a computer's count never goes below what its home took of it ("On disk before it is sent"), so a count below a place read from disk, with no event taken since, says the place is an earlier conversation's (INF-14979).
-  This reading holds only for a computer without `stay-numbers.md`: one that numbers stays counts each stay from its start, and the home sets aside its place of an ended stay when that stay ends ("A task's stay"), so it never reads such a count as an earlier conversation's.
+  This reading holds only for a computer without `stay-numbers.md`:
+  one that numbers stays counts each stay from its start,
+  and the home sets aside its place of an ended stay when that stay ends ("A task's stay"),
+  so it never reads such a count as an earlier conversation's.
   The home then sets that place aside, as a move does, in a `placed-before-<time>` folder beside it, takes the computer's events after its count, and logs the place and the count.
   It reads that count from the roster when the computer is back in reach and at the quiet check, unless a batch from that computer is here, and asks for it when a batch arrives wholly at or below its place, so a turn whose events a batch here holds is never ended as one whose end did not arrive.
   Until it takes an event after that, its `counted` file keeps the place known as taken up from the count across a restart here, and a batch that does not follow on from it is taken from its first event, since the earlier place answered every batch before.
@@ -1266,7 +1278,11 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   The computer answers it from the task's live session, never from notes of its own: its roster row says working while a prompt it took has not ended or its session streams, which covers a turn Claude carries on by itself (INF-2332).
   A conversation is busy while it works or an open is in flight (`SessionHost.busy`); while busy, a home's detach leaves its client running, a move to another computer is refused, and a reopen for moved instructions or another model keeps the conversation as it is and answers that it still streams.
   The idle form of the detach (`idle: true`, contract change `idle-let-go`), which the home sends a waiting Claude crewmate after one minute (`docs/claude-client.md`, "A waiting client lets go"), also leaves the client running while it is working by `conversationWorking` (`src/core/session/conversationRules.ts`, the rule the home's idle let-go reads too), which counts the client's own background tasks, and answers `letGo` with whether no client runs for the conversation once it is done; the home sends it only to a computer that lists the change.
-  An idle conversation an open names another model or another account of that computer's for, because the home routed it off a model that left every level, opens again on that model and account (`SessionHostOpen.contractMoved`; `docs/routing.md`, "A model that left every level").
+  An idle conversation an open names another model or another account of that computer's for,
+  because the home routed it off a model that left every level,
+  opens again on that model and account (`SessionHostOpen.contractMoved`;
+  `docs/routing.md`,
+  "A model that left every level").
   A reattach-only open keeps a held idle conversation on whatever model it runs and answers it, opening nothing new.
   The home then asks that open again once the turn ends here - its end taken, or an answer of not working with every event in - and never on an event mid-turn (`PlacedSessions.reopenIfOwed`); one that fails stays owed for the next end, so a conversation that starts over for the moved instructions reaches the supervisor as any reopen's does: the record names it, the timeline says why, and the next turn hears the brief and where the earlier transcript is ("That computer restarts", below).
   The home asks with the roster when the computer is back in reach, after twenty quiet minutes (`QUIET_CARD_MS`) and right after a stop, and keeps the answer beside the event count it was given at (`PlacedSessions.confirm`).
@@ -1299,15 +1315,29 @@ Its parts sit beside it in `src/core/placed/`: what the crew reads of the comput
   A steer reaches a turn the crewmate carries on by itself: the computer delivers it while the live session streams, not only while a prompt it took runs.
 - **The home's limit on a request (INF-7527 part B).**
   The home answers each request of the app's own crewmate tools within five minutes without progress (`REQUEST_QUIET_MS`, `RequestLimit` in `src/core/session/requestLimit.ts`), at the hooks `CrewToolHooks` gives a crewmate's session, so it holds for a crewmate on this Mac and on a computer that runs work alike.
-  Progress is a step the handler names as it goes (`noteStep`, such as `check_change`'s reading of the default branch's checks, `open_change`'s confirming of a story or a story's media upload) or bytes a transfer moves (`noteProgress`, an artifact download's parts and a release file's upload); the limit counts from the request's start or its latest progress.
+  Progress is a step the handler names as it goes (`noteStep`,
+  such as `check_change`'s reading of the default branch's checks,
+  `open_change`'s confirming of a story or a story's media upload) or bytes a transfer moves (`noteProgress`,
+  an artifact download's parts and a release file's upload);
+  the limit counts from the request's start or its latest progress.
   At the limit a read answers that nothing was changed and it may be asked again, and a change answers the warning a begun change gets after a restart, naming the operation and what to check before trying again (`src/core/session/workRecovery.ts`).
   On a computer that runs work that answer is kept under its call id like any other (`PlacedLedger`), so a repeat of the same call reads it and a new call runs afresh; a late end of the work behind it changes nothing the crewmate heard.
   At the limit the request's signal aborts, and the GitHub fetches inside it that join it (`requestSignal`, `requestAbort`) stop; a `show_merge_card` whose card is not yet written writes none.
   Work that holds a mark until it settles, such as `show_merge_card`'s hold on the app's redraws of that task's merge card (`CrewmateCards.whileShowing`), lets the mark go at the limit (`untilLimit`).
   The timeline notes each request answered this way with the step it stopped at; the quiet note, its wakes and the crew status name the step a request the home still works on is at; and the same tool reaching the limit twice in a row on one task, with no answer of its own between, wakes the first mate once (`request-limit`).
-  A write to a project's batch record asked inside a request reads that request through `currentRequest` and, while it waits its turn, names what it waits behind as the step (`BatchTurns`, `src/core/batches/turns.ts`), so the limit counts from there.
-  Each turn there runs inside the request it was asked in, or none, never inside the request that asked the turn before it, so a pass waiting behind a crewmate's write never joins that request's signal.
-  A crewmate's own write there, such as a declared fix or a confirmed story, leaves the line unrun when it has not started after two minutes or when the request's signal aborts, and answers that nothing of it was recorded ("Batches of your own" in `docs/forge.md`).
+  A write to a project's batch record asked inside a request reads that request through `currentRequest` and,
+  while it waits its turn,
+  names what it waits behind as the step (`BatchTurns`,
+  `src/core/batches/turns.ts`),
+  so the limit counts from there.
+  Each turn there runs inside the request it was asked in,
+  or none,
+  never inside the request that asked the turn before it,
+  so a pass waiting behind a crewmate's write never joins that request's signal.
+  A crewmate's own write there,
+  such as a declared fix or a confirmed story,
+  leaves the line unrun when it has not started after two minutes or when the request's signal aborts,
+  and answers that nothing of it was recorded ("Batches of your own" in `docs/forge.md`).
 - **This Mac restarts.**
   A turn on another computer went on without it, so the boot neither marks its row interrupted (`interruptLeftRunning`) nor puts its in-flight rows back on the lane (`InboxStore.resetInFlight`).
   The roster's running turn is followed as a continuation that delivers its rows; a turn its crewmate carries on by itself, which the roster says streams, is followed as carried on (`PlacedSession.adopt`); and a report it gave before the restart is given to that turn again from the kept answers.

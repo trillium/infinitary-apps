@@ -89,11 +89,6 @@ export function idleLadderHarness() {
     const { taskId } = await harness.supervisor.intake.commission({ title: "Job", intent });
     await settle();
     await endTurn(crewmate, taskId, "Done with step one.");
-    // A job running at that end earns its one check-back ask (INF-1244),
-    // which the crewmate answers without naming one.
-    if (harness.tasks.get(taskId)?.activity === "running") {
-      await endTurn(crewmate, taskId, "Not waiting on it.");
-    }
     const idleSince = harness.tasks.get(taskId)?.idleSince ?? 0;
     const at = async (ms: number) => {
       clock.now = idleSince + ms;

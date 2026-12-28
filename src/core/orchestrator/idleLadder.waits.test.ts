@@ -1322,15 +1322,14 @@ describe("the idle ladder (idle crew recovery, docs/report-sort.md)", () => {
         return harness;
       }
 
-      it("a turn that ends with a job running and names no time is asked once for one", async () => {
+      it("a turn that ends with a job running and names no time is not asked for one", async () => {
         const { supervisor, crewmate, taskId } = await withJob();
-        // `stopped` ended the first turn with the job running: one ask went out.
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
-        expect(checkBackAsks(crewmate.promptCalls)[0]).toContain(`"${TEST_RUN}"`);
+        // `stopped` ended the first turn with the job running: no ask went out.
+        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
         await supervisor.steer.steerCrewmate(taskId, "rebase onto main");
         await settle();
         await endTurn(crewmate, taskId, "Rebased; the tests still run.");
-        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(1);
+        expect(checkBackAsks(crewmate.promptCalls)).toHaveLength(0);
       });
 
       it("holds the task until its time, then wakes the crewmate naming the job and its age", async () => {

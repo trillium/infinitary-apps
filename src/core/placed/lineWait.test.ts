@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { LoadRun } from "@shared/load";
 import type { ComputerResourcesView } from "@shared/resources";
-import { expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { deferred } from "../../../tests/helpers/deferred";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { renderWake } from "../orchestrator/wakes";
@@ -71,6 +71,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
   let db = openDatabase(dir);
   let inbox = new InboxStore(db, { now });
   const attempts: unknown[] = [];
+  const shown: { once: string; computerId: string | null; taskId: string }[] = [];
   const watcher = () => {
     let latest: ComputerResourcesView = { computers: [] };
     const watch = new LineWait({
@@ -82,6 +83,7 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
       moveDestinations: async (_task, computers) =>
         computers.filter(({ computerId }) => computerId !== "no-account"),
       notify: (wake) => attempts.push(inbox.enqueueWake(FIRSTMATE_RECIPIENT, wake, "scheduled")),
+      show: ({ computerId, run }, once) => shown.push({ once, computerId, taskId: run.taskId }),
       heard: (prefix) => inbox.wokenNames("", prefix),
       now,
     });
@@ -176,10 +178,19 @@ it("queues only a fresh waiting hold at thirty minutes and remembers it after re
     const afterRestart = inbox.allFor(FIRSTMATE_RECIPIENT);
     expect(afterRestart).toEqual([]);
 
-    // A line no other computer has room for offers no choice, so nobody is woken.
+    // A line no other computer has room for offers no choice, so nobody is woken: its wait
+    // shows on the task instead.
+    expect(shown).toEqual([]);
     watcher().observe({ computers: [{ ...row(current), computerId: "work-computer" }] });
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(inbox.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
+    expect(shown).toEqual([
+      {
+        once: `line-wait:work-computer:${current.find((run) => run.state === "waiting")?.id}`,
+        computerId: "work-computer",
+        taskId: "479823ee",
+      },
+    ]);
     const evidence = process.env.INFINITARY_LINE_WAIT_EVIDENCE;
     if (evidence) {
       writeFileSync(
@@ -227,6 +238,7 @@ it.each([
     const destination = { computerId: "desktop-builder", label: "Desktop builder" };
     const check = deferred<(typeof destination)[]>();
     const notify = vi.fn();
+    const show = vi.fn();
     try {
       await line.forTask("479823ee").claim(ASK);
       now += WAIT;
@@ -252,6 +264,7 @@ it.each([
         moveDestinations: () => check.promise,
         snapshot: () => latest,
         notify,
+        show,
         heard: () => [],
         now: () => now,
       });
@@ -286,6 +299,16 @@ it.each([
             ],
           }),
         });
+      // The app shows such a wait on its task instead (quiet-job-and-line-waits).
+      if (change === "nothing changes") expect(show).not.toHaveBeenCalled();
+      else
+        expect(show).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({
+            run: expect.objectContaining({ id: waiting[0]?.id, state: "waiting", ageMs: WAIT }),
+            destinations: [],
+          }),
+          `line-wait:home:${waiting[0]?.id}`,
+        );
     } finally {
       line.dispose();
     }
@@ -330,6 +353,7 @@ it("names the room the line compares its first waiting run against, not the samp
       moveDestinations: async () => [builder],
       snapshot: () => view,
       notify,
+      show: vi.fn(),
       heard: () => [],
     }).observe(view);
     await vi.waitFor(() => expect(notify).toHaveBeenCalled());
@@ -414,6 +438,7 @@ it("offers every long wait in a computer's line on one card, each destination as
       kept: (taskId) => kept.has(taskId),
       snapshot: view,
       notify,
+      show: vi.fn(),
       heard: () => [],
       now: () => now,
     });
@@ -549,4 +574,86 @@ it("wakes nobody for a line whose every task that could move is kept", async () 
   } finally {
     line.dispose();
   }
+});
+
+// The task's goal (heavy-run turns that did nothing, 69 in the week to Dec 15): a
+// wait with no move to offer starts no first mate turn. A run held for disk space
+// still has the disk look to offer, so it still wakes.
+describe.each([
+  { name: "a run held for disk space", diskFreeBytes: (3 * GIB) as number | undefined },
+  { name: "a run waiting for processor room", diskFreeBytes: undefined },
+])("a long wait with no computer to move to: $name", ({ diskFreeBytes }) => {
+  it(
+    diskFreeBytes === undefined ? "shows on its task and queues no wake" : "queues the wake",
+    async () => {
+      const dir = scratchDir("line-wait-nothing-to-do-");
+      let now = Date.parse("2026-12-14T09:40:00Z");
+      const rows =
+        processesFromPs(`  118 1 118 1:17.87 45040 Tue Oct 27 11:03:36 2026
+  119 1 119 0:01.46 6320 Tue Oct 27 11:03:36 2026`) ?? [];
+      const line = new LoadLine({
+        stateFile: join(dir, "holds.json"),
+        now: () => now,
+        wallClock: () => now,
+        processes: async () => rows,
+        groupExists: () => true,
+      });
+      const notify = vi.fn();
+      const show = vi.fn();
+      try {
+        await line.forTask("c0ffee01").claim({ pid: 118, demand: ASK.demand });
+        line.observe(reading.observation, rows, now);
+        const waiting = await line
+          .forTask("479823ee")
+          .claim({ pid: 119, demand: { ...ASK.demand, cpu: 8 } });
+        now += WAIT;
+        const view: ComputerResourcesView = {
+          computers: [
+            {
+              ...HOME,
+              reading,
+              load: {
+                status: "fresh",
+                runs: line
+                  .snapshot()
+                  .runs.map((run) =>
+                    run.id === waiting.id && diskFreeBytes !== undefined
+                      ? { ...run, diskFreeBytes }
+                      : run,
+                  ),
+              },
+            },
+          ],
+        };
+        new LineWait({
+          task: (id) => ({ key: id, taskState: "open" }),
+          takesWork: () => true,
+          moveDestinations: async () => [],
+          snapshot: () => view,
+          notify,
+          show,
+          heard: () => [],
+        }).observe(view);
+        await vi.waitFor(() => expect(notify.mock.calls.length + show.mock.calls.length).toBe(1));
+        if (diskFreeBytes === undefined) {
+          expect(notify).not.toHaveBeenCalled();
+          expect(show).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+              run: expect.objectContaining({ id: waiting.id, ageMs: WAIT }),
+            }),
+            `line-wait:home:${waiting.id}`,
+          );
+        } else {
+          expect(show).not.toHaveBeenCalled();
+          expect(notify).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({
+              once: expect.stringMatching(/^line-wait:home:line-move-home:\d+:disk$/),
+            }),
+          );
+        }
+      } finally {
+        line.dispose();
+      }
+    },
+  );
 });

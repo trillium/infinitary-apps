@@ -16,6 +16,7 @@ import {
   siteWords,
   WORDS,
 } from "../docs-site/languages.ts";
+import { ENGLISH_ONLY_DOCS, type EnglishOnlyList, readEnglishOnly } from "./english-only.ts";
 import { errorLine } from "./github-errors.ts";
 import { REPO_ROOT } from "./moduleRunner.ts";
 import {
@@ -44,6 +45,11 @@ import {
  *   its links to the site's pages lead to its own language's, and its
  *   frontmatter keeps every value but its title and description;
  * - every catalog language's words file has each word the site reads in it.
+ *
+ * A page or section the fork's English-only list names (scripts/english-only.ts)
+ * may be left out of a language: the language then lacks the page, or its page
+ * is held to the English page less that section. A section it keeps is held
+ * to English as before.
  *
  *   node scripts/docs-site-languages.ts --check          fails on any of these
  *   node scripts/docs-site-languages.ts --stamp <page>   records that a
@@ -85,6 +91,49 @@ function sectionsOf(text: string): Map<string, string> {
   }
   sections.set(key, lines.join("\n"));
   return sections;
+}
+
+/** A page's headings in order, code aside: each one's level, its line and the id its words make, as sectionsOf keys it. */
+export function headingsOf(text: string): { level: number; line: number; id: string }[] {
+  const headings: { level: number; line: number; id: string }[] = [];
+  const seen = new Map<string, number>();
+  let fenced = false;
+  text.split("\n").forEach((line, at) => {
+    if (line.startsWith("```")) fenced = !fenced;
+    const heading = fenced ? null : /^(#{1,6}) (.*)$/.exec(line);
+    if (heading) headings.push({ level: heading[1]?.length ?? 0, line: at, id: headingId(headingWords(heading[2] ?? ""), seen) });
+  });
+  return headings;
+}
+
+/** A page less the sections whose heading ids are named, each with the deeper headings under it. */
+export function withoutSections(text: string, ids: ReadonlySet<string>): string {
+  if (ids.size === 0) return text;
+  const lines = text.split("\n");
+  const headings = headingsOf(text);
+  const cut = new Set<number>();
+  headings.forEach((heading, at) => {
+    if (!ids.has(heading.id)) return;
+    const end = headings.slice(at + 1).find((next) => next.level <= heading.level)?.line ?? lines.length;
+    for (let line = heading.line; line < end; line++) cut.add(line);
+  });
+  return lines.filter((_, line) => !cut.has(line)).join("\n");
+}
+
+/** The ids of an English page's sections the English-only list names. */
+export function listedSections(entries: ReadonlySet<string>, name: string): Set<string> {
+  return new Set([...entries].filter((entry) => entry.startsWith(`${name}#`)).map((entry) => entry.slice(name.length + 1)));
+}
+
+/**
+ * The English a translated page is held to: the English page less each listed
+ * section the translated page names no heading of, so a translation may leave
+ * out a section only the fork has and keep any it already has.
+ */
+export function englishFor(english: string, translated: string, sections: ReadonlySet<string>): string {
+  if (sections.size === 0) return english;
+  const kept = new Set([...translated.matchAll(/^#{1,6} .*\s\{#([^}\s]+)\}\s*$/gm)].map((match) => match[1]));
+  return withoutSections(english, new Set([...sections].filter((id) => !kept.has(id))));
 }
 
 /** The fingerprint of each part of an English page, by the part's key. */
@@ -243,6 +292,8 @@ export type SiteLanguages = {
   english: ReadonlyMap<string, string>;
   languages: ReadonlyMap<string, { segment: string; pages: ReadonlyMap<string, string> }>;
   words: ReadonlyMap<string, Record<string, unknown>>;
+  /** The pages and sections a language may leave out, by their path and `path#heading-id`. */
+  englishOnly?: EnglishOnlyList;
   /** Each translated page's recorded fingerprints, by `<segment>/<page>`. */
   recorded: ReadonlyMap<string, Readonly<Record<string, string>>>;
 };
@@ -256,7 +307,16 @@ const KNOWN_WORDS = new Set<string>([
 ]);
 
 export function languageProblems(site: SiteLanguages): string[] {
-  const problems: string[] = [];
+  const problems: string[] = [...(site.englishOnly?.problems ?? [])];
+  const listed = site.englishOnly?.entries ?? new Set<string>();
+  for (const entry of listed) {
+    const at = entry.indexOf("#");
+    const page = at === -1 ? entry : entry.slice(0, at);
+    const english = site.english.get(page);
+    if (english === undefined) problems.push(`${ENGLISH_ONLY_DOCS}: ${entry} names no English page; remove it`);
+    else if (at !== -1 && !headingsOf(english).some((heading) => heading.id === entry.slice(at + 1)))
+      problems.push(`${ENGLISH_ONLY_DOCS}: ${entry} names no heading of ${page}; remove it`);
+  }
   for (const tag of site.catalog) {
     const words = site.words.get(tag);
     if (!words) {
@@ -277,15 +337,19 @@ export function languageProblems(site: SiteLanguages): string[] {
   }
   for (const { segment, pages } of site.languages.values()) {
     for (const name of site.english.keys()) {
-      if (!isWhatsNew(name) && !pages.has(name)) problems.push(`${segment}/${name} is missing: English has ${name}`);
+      if (!isWhatsNew(name) && !pages.has(name) && !listed.has(name))
+        problems.push(
+          `${segment}/${name} is missing: English has ${name}; translate it, or name it in ${ENGLISH_ONLY_DOCS} if only this fork has it`,
+        );
     }
     for (const [name, text] of pages) {
-      const source = site.english.get(name);
-      if (source === undefined || isWhatsNew(name)) {
+      const english = site.english.get(name);
+      if (english === undefined || isWhatsNew(name)) {
         problems.push(`${segment}/${name} has no English page to be a translation of`);
         continue;
       }
       if (GENERATED_PAGES.has(name)) continue;
+      const source = englishFor(english, text, listedSections(listed, name));
       const recorded = site.recorded.get(`${segment}/${name}`);
       const stamp = `node scripts/docs-site-languages.ts --stamp docs-site/src/content/docs/${segment}/${name}`;
       if (!recorded) {
@@ -297,7 +361,7 @@ export function languageProblems(site: SiteLanguages): string[] {
         );
         if (moved.length > 0) {
           problems.push(
-            `${segment}/${name} was written from an earlier ${name} (${moved.join(", ")}): bring those parts up to date with the English page, then run ${stamp}`,
+            `${segment}/${name} was written from an earlier ${name} (${moved.join(", ")}): bring those parts up to date with the English page, then run ${stamp}; a section only this fork has may instead be named in ${ENGLISH_ONLY_DOCS} and left out`,
           );
         }
       }
@@ -309,14 +373,22 @@ export function languageProblems(site: SiteLanguages): string[] {
   return problems;
 }
 
-/** Each translated page a person wrote, with its English page. */
-function translatedPages(site: SiteLanguages): { page: string; name: string; english: string }[] {
+/**
+ * Each translated page a person wrote, with the English it is held to, and
+ * `heldTo`, which leaves the same English-only sections out of any version of
+ * that English page.
+ */
+function translatedPages(
+  site: SiteLanguages,
+): { page: string; name: string; english: string; heldTo: (source: string) => string }[] {
+  const listed = site.englishOnly?.entries ?? new Set<string>();
   return [...site.languages.values()].flatMap(({ segment, pages }) =>
-    [...pages.keys()].flatMap((name) => {
+    [...pages].flatMap(([name, text]) => {
       const english = site.english.get(name);
-      return english === undefined || isWhatsNew(name) || GENERATED_PAGES.has(name)
-        ? []
-        : [{ page: `${segment}/${name}`, name, english }];
+      if (english === undefined || isWhatsNew(name) || GENERATED_PAGES.has(name)) return [];
+      const sections = listedSections(listed, name);
+      const heldTo = (source: string) => englishFor(source, text, sections);
+      return [{ page: `${segment}/${name}`, name, english: heldTo(english), heldTo }];
     }),
   );
 }
@@ -333,8 +405,8 @@ export function reviewedFingerprints(
 ): { recorded: Map<string, Record<string, string>>; held: string[] } {
   const recorded = new Map<string, Record<string, string>>();
   const held: string[] = [];
-  for (const { page, name, english } of translatedPages(site)) {
-    const before = sectionsOf(englishBefore(name));
+  for (const { page, name, english, heldTo } of translatedPages(site)) {
+    const before = sectionsOf(heldTo(englishBefore(name)));
     const had = site.recorded.get(page);
     const next: [string, string][] = [];
     for (const [part, text] of sectionsOf(english)) {
@@ -357,8 +429,8 @@ export function unrecordedParts(
   englishBefore: (name: string) => string,
   records: readonly ReviewRecord[],
 ): string[] {
-  return translatedPages(site).flatMap(({ page, name, english }) => {
-    const before = sectionsOf(englishBefore(name));
+  return translatedPages(site).flatMap(({ page, name, english, heldTo }) => {
+    const before = sectionsOf(heldTo(englishBefore(name)));
     const now = sectionsOf(english);
     return [...new Set([...before.keys(), ...now.keys()])]
       .filter((part) => {
@@ -448,6 +520,7 @@ export function readSiteLanguages(): SiteLanguages {
         .filter((name) => name.endsWith(".json"))
         .map((name) => [name.slice(0, -".json".length), JSON.parse(readFileSync(join(fileURLToPath(WORDS), name), "utf8"))]),
     ),
+    englishOnly: readEnglishOnly(ENGLISH_ONLY_DOCS, REPO_ROOT),
     recorded: readFingerprints(),
   };
 }
@@ -462,9 +535,12 @@ export function stamp(path: string): void {
   }
   const name = rest.join("/");
   const page = `${segment}/${name}`;
-  const english = readFileSync(join(pagesFolder(SOURCE_LANGUAGE), name), "utf8");
+  const text = readFileSync(full, "utf8");
+  const sections = listedSections(readEnglishOnly(ENGLISH_ONLY_DOCS, REPO_ROOT).entries, name);
+  const heldTo = (source: string) => englishFor(source, text, sections);
+  const english = heldTo(readFileSync(join(pagesFolder(SOURCE_LANGUAGE), name), "utf8"));
   const base = changeBase(REPO_ROOT);
-  const before = sectionsOf(base ? englishAt(base)(name) : english);
+  const before = sectionsOf(base ? heldTo(englishAt(base)(name)) : english);
   const now = sectionsOf(english);
   const recorded = readFingerprints();
   const had = recorded.get(page) ?? {};

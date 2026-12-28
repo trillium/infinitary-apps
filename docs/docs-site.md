@@ -110,6 +110,8 @@ Whoever changes an English page writes every shipped language's version in the s
 A stamp adds to the change's own file under `docs-site/reviews/` and writes the fingerprints,
 and both are committed;
 a batch computes a fingerprint two changes both moved from those records (`docs/testing/review-fingerprints.md`).
+In this fork, a page or section only the fork has may stay English: once `.capabilities/english-only/docs-site.txt` names it (`docs/i18n.md`, "Translating"), a shipped language may lack the page, and a translated page may lack the section, stamped without it.
+A listed section a translated page keeps is held to the English page as every other part is.
 Keyboard is generated in each shipped language (`node scripts/docs-site-keyboard.ts`), and What's new and each stable's own page stay English in every language under Starlight's notice that the page is not translated yet, since release notes are written in English only; the notes are marked English and the notice, through `src/components/FallbackContentNotice.astro`, the reader's language and direction.
 
 ### The languages check

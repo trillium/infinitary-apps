@@ -71,6 +71,8 @@ export const BUILD_SCRIPTS_THAT_SHIP_NOTHING: Readonly<Record<string, string>> =
   "scripts/page-bundle-fence.ts": "it only refuses a page build that imports the message contract",
   "scripts/phone-android.ts":
     "the message compiler imports it only to write the Android app's files, which the desktop build never packages",
+  "scripts/english-only.ts":
+    "the message compiler imports it only for its check, which the build's --compiled run never makes",
   "scripts/release-notes.ts":
     "the build's catalog is a development one; a release packages the notes job's catalog",
 };

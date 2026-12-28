@@ -7,6 +7,7 @@ Its Terms table gives one word for each term of the Vocabulary (`../Vocabulary.p
 ## Using a glossary
 
 Whoever changes an English message translates it into every language in the same change, following each language's glossary (the app's `docs/i18n.md`, "Translating").
+In this fork of the app, a message only the fork has stays English instead: its id goes on the app's `.capabilities/english-only/messages.txt`, and no other language needs it (the app's `docs/i18n.md`, "Translating").
 A term the table lacks is added to it in that change, with the word chosen and why.
 The table keeps its rows in name order by the English term, so two changes adding different terms merge without a clash; the app's `pnpm generate:messages` puts them in order and its check refuses any other order.
 A word the table names changes in every message of that language at once, never in one message alone.

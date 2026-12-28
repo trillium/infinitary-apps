@@ -14,6 +14,7 @@
   "updateMacNotStaged": "Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.",
   "updateNotFollowed": "Ứng dụng này không còn theo phiên bản đó nữa, nên không có gì được cài đặt.",
   "updateNotInstalled": "Không cài được bản cập nhật, nên không có gì thay đổi.",
+  "updateOffByBuild": "Cập nhật đã tắt trong bản dựng này. Infinitary chỉ thay đổi khi bạn tự dựng lại và cài đặt nó.",
   "updatePasswordFreeAsk": "Từ nay, cài đặt bản cập nhật không cần mật khẩu",
   "updatePasswordFreeAskHint": "Mật khẩu chỉ được hỏi lần này. Tài khoản này sẽ được chạy trình cập nhật riêng của Infinitary, vốn chỉ cài gói mới hơn do Infinitary công bố.",
   "updatePasswordFreeHelp": "Để bản cập nhật được cài không cần mật khẩu, hãy chạy lệnh này một lần. Mật khẩu chỉ được hỏi lần này:",

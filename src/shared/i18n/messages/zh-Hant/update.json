@@ -14,6 +14,7 @@
   "updateMacNotStaged": "更新已下載，但無法準備好取代這份副本，所以沒有任何變化。請再試一次，或從發行頁面下載磁碟映像檔。",
   "updateNotFollowed": "此 App 不再跟隨該版本，所以沒有安裝任何內容。",
   "updateNotInstalled": "無法安裝更新，所以沒有任何變化。",
+  "updateOffByBuild": "此版本已關閉更新。只有當你自己重新建置並安裝時，Infinitary 才會改變。",
   "updatePasswordFreeAsk": "從現在起，安裝更新時不再需要密碼",
   "updatePasswordFreeAskHint": "只有這一次需要你的密碼。之後這個帳號可以執行 Infinitary 自帶的更新程式，它只會安裝 Infinitary 發布的較新版本套件。",
   "updatePasswordFreeHelp": "要讓更新無需密碼即可安裝，請執行一次以下命令。只有這一次需要你的密碼：",

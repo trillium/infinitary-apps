@@ -43,11 +43,14 @@ Tu peux aussi demander à ton second de passer de la liste à la pile ou inverse
 Le sélecteur a trois parties, **Liste**, **Pile** et **Conversation**, et éclaire la vue affichée ; ⌥⌘← et ⌥⌘→ montrent la vue à sa gauche ou à sa droite.
 Au repos, il ne montre que la vue où tu es ; les deux autres apparaissent quand le pointeur ou le clavier l’atteint.
 Chaque carte devient une ligne, dans le même ordre que la pile, avec son type, la clé de sa tâche, son titre et son heure d’arrivée ; un point bleu signale une carte que tu n’as pas lue, et un point orange signale une carte dont l’équipier travaille en ce moment (il remplace le point bleu tandis que le titre reste vif et en gras).
+Quand les cartes concernent deux projets ou plus, les lignes de chaque projet sont regroupées sous son nom, le projet qui a la carte la plus urgente en premier, et les cartes qui ne concernent aucun projet sont sous **Aucun projet** ; ↑ et ↓ parcourent les lignes dans l’ordre où elles apparaissent.
 Appuie sur une ligne, ou va dessus avec ↑ et ↓ puis appuie sur Entrée, pour ouvrir sa carte.
 Une fois la carte répondue ou mise de côté, la liste revient avec la carte suivante sélectionnée ; Échap ou **Liste** dans le sélecteur y retourne sans répondre.
 Sous le pointeur, une ligne propose **Mettre de côté**, et une note propose aussi sa propre coche, pour la traiter sans l’ouvrir.
 Le moins en haut à droite de la barre de titre de la liste met toutes les cartes de côté d’un coup, comme ⌥⇧⌘M (Ctrl+Alt+Shift+M sous Linux et Windows), pour libérer le milieu de la fenêtre.
 Les cartes mises de côté sont repliées en bas de la liste.
+Sous la liste et la conversation, un nombre comme « 66 cartes » prend la place des numéros de carte, à côté d’un nombre comme « 4 nouvelles » pour les cartes que vous n’avez pas encore lues.
+Appuyez sur « 4 nouvelles », ou sur ⌥⇧⌘] (Ctrl+Alt+Shift+] sous Linux et Windows), pour ouvrir la première, puis la suivante ; pour n’en garder que le nombre, désactivez **Ouvrir les nouvelles cartes depuis leur nombre** dans Réglages, Apparence.
 Appuie sur **Pile** pour revenir à une carte à la fois ; l’app retient ton choix.
 
 ## Côte à côte dans une fenêtre large {#side-by-side-on-a-wide-window}
@@ -191,6 +194,14 @@ Votre second ne met une carte de côté que lorsque vous le lui demandez, et peu
 Vous pouvez désigner la carte avec vos propres mots, même une carte fermée, qui revient en lecture seule ; quand vos mots correspondent à plusieurs cartes, il vous demande laquelle vous voulez dire.
 Une carte affichée dans la carte d’une automatisation se déplace avec cette carte.
 
+## Reporter une carte {#snoozing-a-card}
+
+Maintenez le moins d’une carte ou faites un clic droit dessus, ou appuyez sur **Reporter la carte** (⌥⌘S, Ctrl+Alt+S sous Linux et Windows), pour la mettre de côté jusqu’à l’heure choisie : **1 heure**, **Ce soir** à 21 h (proposé jusqu’à 20 h) ou **Demain** à 8 h.
+La journée change à 4 h, donc Demain à 1 h désigne ce même matin, et les heures suivent le fuseau horaire de cet écran.
+La carte quitte votre pile et attend dans le groupe des cartes mises de côté de la liste et sous En attente de vous dans Tâches, avec la mention **Reportée jusqu’à** son heure.
+À l’heure dite elle revient au sommet comme une nouvelle carte, et l’ouvrir plus tôt met fin au report.
+Dans un terminal, `infinitary-axi card act <card id> snooze --until tomorrow` fait la même chose, et sans `--until` le report dure 1 heure.
+
 ## Agrandir une carte {#maximizing-a-card}
 
 **Agrandir la carte**, les flèches juste avant le moins dans le coin d’une carte, donne à la carte toute la hauteur de la fenêtre pour une longue lecture ; **Restaurer la carte** ou Échap lui rend sa taille habituelle.
@@ -232,9 +243,14 @@ Elle marche de la même façon dans une carte passée, dans [toute la conversati
 Une adresse web dans une carte s’ouvre dans votre navigateur par défaut quand vous cliquez dessus, cliquez dessus avec le bouton du milieu, la touchez ou appuyez sur Entrée.
 Cela vaut aussi pour une adresse qu’un membre d’équipage a écrite en texte simple, comme une étape qui dit d’ouvrir une page de connexion, sur votre ordinateur et sur votre iPhone ou iPad.
 Cela concerne les adresses qui commencent par https://, et les adresses http:// de votre propre ordinateur.
+Sur votre ordinateur, l’un de vos ordinateurs écrit par son nom court et un port, comme `macbook:8300`, s’ouvre aussi, comme adresse http://.
+Un nom qui n’est pas celui de l’un de vos ordinateurs reste du texte simple, et votre iPhone ou iPad laisse ces noms en texte.
+**Link your computers' addresses in cards**, dans les [Réglages](/fr/settings/#appearance), désactive ces liens.
 Une longue adresse passe à la ligne dans la carte.
 Une adresse que l’app ne peut pas ouvrir reste du texte, dans la carte et dans son fil, pour ne jamais ressembler à un lien qui ne fait rien.
 Une adresse dans le fil d’une carte, dans vos réponses comme dans celles de l’équipage, s’ouvre de la même façon.
+
+L'identifiant d'une carte dans le fil d'une carte, comme `card-fm-165-fe1b84`, est aussi un lien tant que ton ordinateur garde cette carte : clique dessus ou appuie sur Entrée pour l'ouvrir.
 
 ## Copier le texte d'une carte {#copying-text-from-a-card}
 

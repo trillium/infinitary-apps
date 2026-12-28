@@ -11,7 +11,7 @@ Un point après le nom d’un ordinateur signifie qu’un compte y demande votre
 ## Ajouter un abonnement {#add-a-subscription}
 
 1. Ouvrez les Réglages et choisissez **Intelligence**.
-2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+2. Au bas de **Abonnements d’IA**, sous **Ajouter un compte**, choisissez votre fournisseur : Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter ou Amazon Bedrock.
    Si Claude Code ou Codex CLI manque, choisissez **Installer** à côté du fournisseur pour lancer une tâche qui exécute son programme d’installation sur l’ordinateur indiqué sans droits d’administration.
 3. Connectez-vous de la façon que demande le fournisseur.
    Certains ouvrent votre navigateur, d’autres affichent un code à saisir sur leur site, et d’autres demandent une clé que vous collez.
@@ -98,6 +98,21 @@ Son quota est lu toutes les cinq minutes pendant que votre équipage travaille d
 Google donne à chaque groupe de modèles sa propre allocation hebdomadaire, donc la ligne affiche une jauge pour les modèles Gemini et une pour les modèles Claude et GPT.
 Quand un groupe est épuisé, seuls les équipiers sur les modèles de ce groupe se mettent en pause jusqu’à sa réinitialisation, et l’autre groupe continue de travailler.
 
+## Les modèles gratuits d’OpenCode {#opencodes-free-models}
+
+Les modèles gratuits d’OpenCode n’ont pas besoin de connexion.
+Infinitary lance le programme OpenCode que vous avez installé, version 2.5.1 ou ultérieure, et il n’en livre ni n’en télécharge aucun.
+Sous **Ajouter un compte**, choisissez **OpenCode free models**.
+Vos équipiers peuvent alors travailler sur les modèles gratuits d’OpenCode, qui commencent à Simple.
+Sur tout projet, ils utilisent les modèles gratuits dont les fournisseurs n’entraînent pas leurs modèles avec vos messages.
+Big Pickle, Flint 1.1 Free et Iceman Free peuvent utiliser vos messages pour améliorer leurs modèles, ils ne prennent donc que le travail d’un projet public que GitHub ou GitLab indique sous licence MIT.
+Ils n’atteignent jamais vos intégrations, comme Gmail, et n’utilisent un site où le navigateur de l’équipage reste connecté que si vous l’autorisez d’un clic.
+Un travail qui a déjà lu votre compte Google par l’intégration Google d’Infinitary, des notes d’Infinitary Inbox ou un serveur MCP à une adresse web ne passe jamais sur eux.
+Pour les tenir aussi à l’écart de ce travail, retirez-les de Simple sur le tableau **Modèles**.
+Votre second ne s’y assoit pas.
+Sans OpenCode installé, la puce est grisée et le lien à côté ouvre [la page d’installation d’OpenCode](https://opencode.ai/download).
+Un ordinateur qui exécute le travail peut utiliser le programme OpenCode installé là, une fois les deux ordinateurs mis à jour.
+
 ## Lire l’allocation de votre forfait {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Réglages, section Intelligence : deux comptes dans Abonnements d’IA, Codex et Claude, chacun avec une jauge de session et une jauge hebdomadaire, et une réinitialisation enregistrée sur le compte Codex, puis les boutons Ajouter un compte, la ligne Fichier de connexions et Modèle du second." width="1048" height="524" />
@@ -166,8 +181,23 @@ Ses réglages viennent en premier, chacun avec un interrupteur qui montre s’il
 - **En pause** arrête tout travail sur ce compte tant que son interrupteur est activé.
 - **Utiliser pour** fixe les projets qui peuvent utiliser ce compte : **Tous les projets**, par défaut, ou **Projets choisis**, que vous cochez dans une liste qui s’ouvre sous la ligne.
   Un compte limité indique combien, par exemple **2 projets**.
+- **Utiliser quand** décide quand ce compte peut servir, sur une ligne sous chaque ligne de compte, sur cet ordinateur et sur chaque ordinateur qui exécute du travail : **Selon les règles ci-dessous** ou **Seulement quand je le dis**.
+  Sous **Selon les règles ci-dessous**, **Ajouter une condition** propose ces types : **Heures et jours**, **Garder une part pour vous**, **Jusqu’à une part par plage**, **Agents à la fois**, **Personne ici**, **Le travail de qui** ; un compte ne sert que tant que toutes les conditions sont remplies, et chacune a un bouton pour la retirer.
+  Il propose aussi **Seulement quand mon outil le recommande**, qui ne laisse servir un compte que tant que votre outil de recommandation le nomme.
+  L'étiquette de la ligne dit ce qui retient le compte en ce moment, comme **attend 23:00** ou **plein · 3 sur 3**, et la ligne indique combien d'agents y travaillent.
+  L’interrupteur **Privilégier pour le travail de l’équipage** tient jusqu’à ce que vous le désactiviez, **Privilégier pour le travail de l’équipage pendant une heure** tient une heure, et **Revenir aux règles** met fin à l’un comme à l’autre.
+  **Pourquoi ce compte** dans le menu dit quelle règle a écarté le compte.
   Cherchez par le nom ou la clé d’un projet, ou utilisez **Choisir tous ceux affichés**.
 - **Déconnecter** retire le compte d’Infinitary.
+
+La ligne **Outil de recommandation**, dans les réglages sous la liste des comptes, nomme un programme ou une adresse à vous qui classe les comptes d’un fournisseur avant qu’Infinitary en choisisse un : **Aucun outil**, **Une adresse** ou **Une commande**.
+Infinitary lui envoie le fournisseur, les noms et clés des comptes autorisés et de qui est le travail, jamais une connexion.
+Il répond en 2 secondes par une liste de noms ou de clés, le meilleur d’abord, et son premier compte autorisé l’emporte sur le classement habituel.
+**Privilégier pour le travail de l’équipage**, **En pause**, **Utiliser pour** et les autres conditions de **Utiliser quand** de chaque compte s’appliquent toujours d’abord.
+Un outil muet, lent ou en échec laisse le classement habituel, et **Pourquoi ce compte** le dit.
+Infinitary demande au plus une fois toutes les 30 secondes par fournisseur.
+Une adresse http simple n’est utilisée qu’après **Autoriser une adresse http simple**, et une commande s’exécute comme vous depuis le chemin indiqué, sans shell.
+Sous Windows, le chemin de la commande doit être un programme (un fichier .exe), car un fichier .cmd ou .bat ne peut pas démarrer sans shell.
 
 Le travail d’un projet n’utilise que les comptes réglés sur **Tous les projets** ou qui le nomment, sur l’ordinateur où vit votre second et sur vos autres ordinateurs.
 Le travail lié à aucun projet, comme la conversation de votre second, n’utilise que les comptes réglés sur **Tous les projets**, et votre second reste sur le compte que vous choisissez pour lui.
@@ -202,6 +232,19 @@ Le travail de l’équipage et les résumés de ses conversations suivent ce cho
 
 Chaque réponse de Grok indique la vitesse à laquelle elle a été servie, et le panneau du modèle indique la vitesse que Grok a servie en dernier au cours de la dernière journée.
 Quand la vitesse choisie n’est pas disponible, la tâche utilise **Standard** sur le même modèle et le même compte, et en explique la raison dans son Activité.
+
+## Utiliser quand, sur un modèle {#use-when-on-a-model}
+
+Chaque modèle de **Modèles** a une ligne **Utiliser quand** dans son panneau, qui s'ouvre depuis son bouton.
+Elle fixe quand le routage peut confier du travail à ce modèle : **Heures et jours**, **Agents à la fois** et **Personne ici**.
+**Agents à la fois** compte chaque équipier et chaque revue qui travaillent sur ce modèle, sur tous ses comptes et sur chaque ordinateur.
+Le routage écarte un modèle dont la règle ne tient pas, comme il écarte un modèle qu'il ne peut pas utiliser, et le modèle suivant du même niveau, ou le niveau suivant, prend le travail.
+L'étiquette du modèle dit ce qui le retient, par exemple **attend 23:00** ou **plein · 3 sur 3**, et **Pourquoi ce modèle** nomme la règle.
+Le **Pourquoi ce modèle** du dossier d'une tâche énumère aussi chaque modèle qu'une règle a écarté.
+Une tâche déjà en cours sur un modèle passe à un autre à son prochain tour dès que les **Heures et jours** ou **Personne ici** de ce modèle ne tiennent plus ; un **Agents en même temps** plein ne déplace jamais une tâche en cours.
+Un modèle que tu nommes pour une tâche, ou que tu règles sur **Essayer en priorité**, tourne quand même, quoi que dise sa règle.
+Quand il ne reste aucun modèle, la tâche attend et dit jusqu'à quand.
+Une part d'allocation à garder reste sur le compte, sous **Utiliser quand** dans sa ligne.
 
 ## Raisonnement Persistent {#persistent-reasoning}
 
@@ -280,9 +323,30 @@ Si votre organisation fait tourner son propre serveur d’IA, choisissez **API p
 Donnez-lui un nom, l’adresse du serveur, une clé si elle en demande une, et les modèles à utiliser.
 **Récupérer depuis le serveur** liste les modèles du serveur : tapez dans **Filtrer les modèles** pour réduire la liste, appuyez sur un modèle pour l’ajouter ou appuyez de nouveau pour le retirer, ou appuyez sur **Ajouter les N affichés** pour ajouter chaque modèle de chat que la liste affiche.
 Chaque modèle ajouté depuis la liste reprend les tailles de contexte et de sortie que le serveur indique. Quand sa liste de modèles n’en indique aucune, comme celle d’un serveur LiteLLM, Infinitary lit aussi une fois les informations de modèles de LiteLLM pour obtenir les tailles ; une taille que vous tapez l’emporte toujours.
+Sur un serveur Ollama, Enregistrer fixe lui-même les tailles : il prépare une fenêtre de 65 536 jetons pour chaque modèle, et une taille que vous saisissez ne la remplace pas.
+Enregistrer vérifie le modèle sur l'interface propre d'Ollama, qui garde un long prompt entier au lieu de le couper.
+Il crée pour cela dans votre Ollama un modèle à lui pour chacun, dont le nom commence par `fm3000-context-`, et vérifie qu'il tient dans votre mémoire graphique ; il ne modifie ni ne supprime jamais un modèle que vous avez créé.
+Une connexion enregistrée plus tôt les crée à sa première utilisation sans enregistrer de nouveau, et ce premier tour attend la vérification.
+Un modèle entraîné pour moins de 65 536 jetons est refusé, tout comme un Ollama antérieur à 0.34.2 tant que vous ne l'avez pas mis à jour.
 Quand le serveur n’indique aucune taille, un modèle dont le profil de raisonnement en indique dans le catalogue propose **Utiliser ces tailles**, qui remplit les deux pour que vous les modifiiez ; les limites de votre serveur peuvent être plus basses que celles du catalogue.
 **Enregistrer** vérifie chaque modèle avant que votre équipage puisse l’utiliser.
 Vous choisissez ensuite sur le tableau **Modèles** si votre équipage utilise ces modèles.
+
+### Partir d’un serveur local {#start-from-a-local-server}
+
+Si le serveur tourne sur votre propre ordinateur, appuyez sur **Ollama**, **llama.cpp server** ou **MLX server** au-dessus de l’adresse plutôt que de la saisir.
+Le bouton renseigne le nom, l’adresse habituelle du serveur, le format Chat Completions et aucune clé, puis liste les modèles du serveur comme le fait **Récupérer depuis le serveur**.
+Ollama utilise `http://localhost:11434/v1`, llama.cpp utilise `http://localhost:9931/v1` et MLX utilise `http://localhost:8080/v1` ; les anciennes versions de llama.cpp et les exemples Docker utilisent le port 8080, donc modifiez l’adresse si c’est le cas.
+Le HTTP non chiffré demande toujours votre approbation avant tout envoi.
+Chaque modèle ajouté ensuite démarre en **Gratuit** et **Travail simple uniquement** : modifiez les prix sous **Nom et prix**, et **Travail simple uniquement** sur la ligne du modèle enregistré. **Enregistrer** place ces modèles au niveau **Simple** sur le tableau **Modèles**.
+llama.cpp indique sa fenêtre de contexte, qui remplit la taille du modèle ; MLX n’en indique aucune, donc saisissez les tailles ou utilisez celles que propose **Enregistrer**. Sur Ollama, **Enregistrer** fixe lui-même les tailles, comme décrit plus haut.
+
+### Limiter un modèle au travail simple {#keeping-a-model-to-simple-work}
+
+Activez **Travail simple uniquement** sur la ligne d’un modèle dans sa connexion, ou dans son panneau du tableau **Modèles**, pour le réserver à vos tâches les plus simples, comme un modèle gratuit sur votre propre ordinateur.
+Le tableau ne le place alors qu’en **Simple** et le refuse en **Normale**, **Difficile** et **Premium**, en indiquant où le désactiver.
+Lorsqu’une tâche **Normale** ou **Premium** retombe en **Simple**, votre équipage ignore ce modèle ; un modèle que vous épinglez ou nommez l’atteint toujours.
+Désactivez-le à l’un des deux endroits pour pouvoir de nouveau le placer n’importe où.
 
 ### Les certificats de votre organisation {#your-organizations-certificates}
 

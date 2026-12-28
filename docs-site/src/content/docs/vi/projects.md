@@ -146,6 +146,8 @@ Khi có từ hai dự án trở lên, thanh trên cùng hiển thị một nút 
 Nhấn vào nút đó, hoặc nhấn ⇧⌘P (Ctrl+Shift+P trên Linux và Windows), để mở một hàng gồm các dự án của bạn.
 Mỗi nút đếm số tác vụ đang chờ bạn, số thủy thủ đang làm việc và số tác vụ đang nghỉ dưới Đang làm, chẳng hạn một tác vụ đang chờ các kiểm tra của nó.
 Chọn một dự án để tập trung cửa sổ vào dự án đó.
+Để tập trung bằng bàn phím, nhấn ⌘K (Ctrl+K trên Linux và Windows), gõ **lọc theo dự án** và tên dự án, chẳng hạn **lọc theo dự án website**, rồi nhấn Enter.
+Chỉ cần vài chữ cái của tên theo đúng thứ tự: **lọc theo dự án qlab** tìm ra quota-lab.
 
 Trong khi một dự án đang được tập trung:
 
@@ -192,6 +194,14 @@ Phần chi tiết của tác vụ và thẻ gộp của nó ghi tên nhánh đó
 - **Gộp cục bộ**: thay đổi được gộp vào dự án trên máy tính nơi thuyền phó của bạn sống, không có pull request.
 
 Một dự án chỉ nằm trên máy tính nơi thuyền phó của bạn sống chỉ có lựa chọn **Gộp cục bộ**.
+
+Khi dự án là bản fork của bạn từ một dự án khác, **Target project** có các lựa chọn **Original project**, **My fork** và **Hỏi mỗi thay đổi**.
+**Original project** đề xuất mỗi thay đổi cho dự án bạn đã fork, dưới dạng một pull request từ bản fork của bạn.
+**My fork** giữ các thay đổi trong bản fork của bạn.
+**Hỏi mỗi thay đổi** hỏi bạn mỗi lần: trước khi một thay đổi bắt đầu, một thẻ nêu tên nó và hỏi nó nên đi đâu, với **Contribute to original**, **Giữ trong bản fork của tôi** và **Để sau**.
+Thuyền phó của bạn gợi ý một câu trả lời kèm lý do một dòng từ những gì đã đọc trong dự án, và thẻ bắt đầu ở gợi ý đó; nếu không, thẻ bắt đầu ở **Giữ trong bản fork của tôi**.
+**Contribute to original** gửi riêng thay đổi đó đến dự án gốc, bắt đầu từ nhánh chính của bản gốc, kể cả trong một dự án vốn build cục bộ.
+Câu trả lời của bạn không làm thay đổi lựa chọn của chính dự án, nên thay đổi tiếp theo sẽ hỏi lại.
 
 Khi một thay đổi đã sẵn sàng, thủy thủ của nó mang đến cho bạn một thẻ gộp.
 Nút của thẻ cho biết nó làm gì, chẳng hạn **Gộp pull request**, **Gộp nhánh** hoặc **Gộp trong lô tiếp theo**.

@@ -93,7 +93,8 @@ Infinitary no te deja desactivar **Batched pull requests** mientras un proyecto 
 ## Leer un manual {#read-a-runbook}
 
 Presiona **Ver** junto a un manual incluido.
-Abre una copia de solo lectura de la carpeta del manual en tu computadora.
+Muestra los archivos del manual en Ajustes, solo para leer, y un manual con varios archivos los lista para que elijas uno.
+Presiona **Mostrar en la carpeta** para abrir su carpeta en tu computadora.
 Para cambiar cómo funciona un manual incluido, pide a tu primer oficial que lo haga tuyo, como se explica abajo.
 
 ## Crea los tuyos {#make-your-own}
@@ -176,7 +177,8 @@ Cualquier otro cambio aparece bajo el manual con cada archivo cambiado, **Antes*
 ## Desde otra computadora {#from-another-computer}
 
 En una computadora que controla a tu primer oficial desde otro lugar, los interruptores cambian los manuales donde vive tu primer oficial.
-**Ver** y **Abrir carpeta** muestran los archivos de esa computadora para que puedas leerlos en esta ventana sin modificarlos.
+**Ver** muestra el manual de esa computadora, y **Abrir carpeta** enumera los archivos de tu carpeta de manuales allí, para que puedas leerlos en esta ventana sin modificarlos.
+**Mostrar en la carpeta** solo funciona en esa computadora.
 Consulta [Tus otras computadoras](/es/your-other-computers/).
 
 ## Usar el teclado {#use-the-keyboard}

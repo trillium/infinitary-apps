@@ -48,6 +48,17 @@ Les réglages refusent une touche que macOS utilise pour ses propres raccourcis,
 Sous Windows, les réglages refusent une touche que Windows utilise lui-même, comme Alt+Tab, ou qu’une autre app utilise déjà. Au-dessus d’un jeu en plein écran exclusif, le raccourci n’ouvre rien : passez le jeu en mode fenêtré sans bordure ou fenêtré.
 Pendant un appel, <kbd>⌃⇧M</kbd> (<kbd>Ctrl+Maj+M</kbd> sous Windows), ou la touche choisie en dessous, coupe et rétablit le micro depuis n’importe quelle app. Vous pouvez aussi appeler depuis le champ de message : cet appel se termine quand les cartes disparaissent.
 
+## Chapeaux Cursorless {#cursorless-hats}
+
+Dans **Réglages**, sous **Clavier**, le groupe **Cursorless** est d'abord activé et un chapeau se place sur une lettre de chaque mot de la fenêtre.
+Désactivez-le là et aucun chapeau n'est dessiné.
+Dans **Réglages** même, un chapeau ne se place que sur ce que vous pouvez presser ou choisir, comme une section, un bouton ou un thème.
+Les quatre premiers choix d'une carte, qui ont leurs propres touches, et le mot **En cours…** ne portent pas de chapeau.
+**Prendre un mot par son chapeau** lance le mode chapeaux : tapez le caractère sous un chapeau gris pour nommer son mot, ou maintenez d'abord <kbd>⇧</kbd> (<kbd>Shift</kbd>) avec la lettre d'une couleur, comme <kbd>⇧B</kbd> pour le bleu.
+Maintenez <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) avec <kbd>C</kbd> pour copier, <kbd>B</kbd> pour amener le mot dans la zone de message où vous étiez, <kbd>O</kbd> pour suivre un lien ou un bouton, <kbd>X</kbd> pour le jeter ou <kbd>G</kbd> pour le changer.
+Retour arrière annule une touche et Échap quitte.
+**Afficher ou masquer les chapeaux** masque les chapeaux sans désactiver Cursorless.
+
 ## Toutes les commandes et leurs touches {#every-command-and-its-keys}
 
 Un tiret signifie que la commande n’a pas encore de touche : exécutez-la depuis la recherche de commandes, ou attribuez-lui la touche de votre choix.
@@ -94,11 +105,16 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher la carte précédente | <kbd>⇧H</kbd> hors saisie, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> hors saisie, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | Afficher la carte suivante | <kbd>⇧L</kbd> hors saisie, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> hors saisie, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | Afficher la carte nouvelle suivante | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | Basculer entre la pile de cartes et la liste de cartes | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | Afficher la vue de gauche | <kbd>⌥⌘←</kbd> | — |
 | Afficher la vue de droite | <kbd>⌥⌘→</kbd> | — |
 | Mettre la carte de côté | <kbd>Q</kbd> hors saisie, <kbd>⌃W C</kbd> hors saisie, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> hors saisie, <kbd>Ctrl+Shift+M</kbd> |
 | Mettre toutes les cartes de côté ou les ramener | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| Reporter la carte | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| Reporter la carte d’une heure | — | — |
+| Reporter la carte à ce soir | — | — |
+| Reporter la carte à demain | — | — |
 | Appuyer sur Terminé ou Compris de la note | — | — |
 | Mettre fin à la carte sans aucun de ses choix | — | — |
 | Agrandir ou restaurer la carte | <kbd>⌃W O</kbd> hors saisie | — |
@@ -108,6 +124,9 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Résultat suivant | <kbd>N</kbd> hors saisie, <kbd>⌘G</kbd> | <kbd>N</kbd> hors saisie, <kbd>Ctrl+G</kbd> |
 | Résultat précédent | <kbd>⇧N</kbd> hors saisie, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> hors saisie, <kbd>Ctrl+Shift+G</kbd> |
 | Rechercher dans cette carte ou une tâche | <kbd>&#47;</kbd> hors saisie | <kbd>&#47;</kbd> hors saisie |
+| Afficher ou masquer les chapeaux | <kbd>⌃⌥H</kbd> | — |
+| Prendre un mot par son chapeau | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | Déplacer un curseur dans la carte | — | — |
 | Sélectionner des mots dans la carte | <kbd>V</kbd> hors saisie | <kbd>V</kbd> hors saisie |
 | Aller à la zone révisée suivante | <kbd>&#93; C</kbd> hors saisie | <kbd>&#93; C</kbd> hors saisie |
@@ -119,6 +138,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher ou masquer le fil de la carte | <kbd>Z A</kbd> hors saisie, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> hors saisie, <kbd>Ctrl+&#92;</kbd> |
 | Aller aux nouveaux messages du fil | — | — |
 | Lire ou mettre en pause le son de la carte | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | Afficher Infos | — | — |
 | Afficher la chronologie | — | — |
 | Afficher Cartes | — | — |
@@ -133,6 +153,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Changer le modèle de la tâche | — | — |
 | Clore la tâche comme terminée | — | — |
 | Modifier les étiquettes de la tâche | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | Afficher Navigateur | — | — |
 | Onglet suivant | <kbd>G T</kbd> hors saisie, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> hors saisie |
 | Onglet précédent | <kbd>G ⇧T</kbd> hors saisie, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> hors saisie |
@@ -159,6 +180,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Mettre à jour l’ordinateur du second | — | — |
 | Afficher les nouveautés | — | — |
 | Envoyer un avis | — | — |
+| Exporter l’historique des interactions | — | — |
 | Ouvrir la conversation | — | — |
 | Appeler votre second ou terminer l’appel | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | Couper ou rétablir votre micro pendant un appel | — | — |
@@ -174,6 +196,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Lire ou arrêter la musique d’ambiance | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | Choisir la musique d’ambiance | — | — |
 | Afficher ou masquer les données personnelles | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | Grouper l’animation de l’équipage par ordinateur | — | — |
 | Grouper l’animation de l’équipage par projet | — | — |
 | Ne pas grouper l’animation de l’équipage | — | — |
@@ -187,6 +210,8 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Tout réduire | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Revenir à la taille habituelle | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Aller à une carte | — | — |
+| Aller à une tâche | — | — |
+| Aller à un panneau | — | — |
 | Trouver un réglage | — | — |
 
 **Dans le message principal et la réponse d’une carte**
@@ -247,11 +272,16 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher la carte précédente | <kbd>⌃X ←</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+X ←</kbd> hors saisie, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | Afficher la carte suivante | <kbd>⌃X →</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+X →</kbd> hors saisie, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | Afficher la carte nouvelle suivante | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | Basculer entre la pile de cartes et la liste de cartes | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | Afficher la vue de gauche | <kbd>⌥⌘←</kbd> | — |
 | Afficher la vue de droite | <kbd>⌥⌘→</kbd> | — |
 | Mettre la carte de côté | <kbd>⌃X 0</kbd>, <kbd>⌃X K</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+X 0</kbd> hors saisie, <kbd>Ctrl+X K</kbd> hors saisie, <kbd>Ctrl+Shift+M</kbd> |
 | Mettre toutes les cartes de côté ou les ramener | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| Reporter la carte | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| Reporter la carte d’une heure | — | — |
+| Reporter la carte à ce soir | — | — |
+| Reporter la carte à demain | — | — |
 | Appuyer sur Terminé ou Compris de la note | — | — |
 | Mettre fin à la carte sans aucun de ses choix | — | — |
 | Agrandir ou restaurer la carte | <kbd>⌃X 1</kbd> | <kbd>Ctrl+X 1</kbd> hors saisie |
@@ -261,6 +291,9 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Résultat suivant | <kbd>⌘G</kbd> | <kbd>F3</kbd> |
 | Résultat précédent | <kbd>⇧⌘G</kbd> | <kbd>Shift+F3</kbd>, <kbd>Ctrl+Shift+G</kbd> |
 | Rechercher dans cette carte ou une tâche | — | — |
+| Afficher ou masquer les chapeaux | <kbd>⌃⌥H</kbd> | — |
+| Prendre un mot par son chapeau | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | Déplacer un curseur dans la carte | — | — |
 | Sélectionner des mots dans la carte | — | — |
 | Aller à la zone révisée suivante | — | — |
@@ -272,6 +305,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher ou masquer le fil de la carte | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | Aller aux nouveaux messages du fil | — | — |
 | Lire ou mettre en pause le son de la carte | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | Afficher Infos | — | — |
 | Afficher la chronologie | — | — |
 | Afficher Cartes | — | — |
@@ -286,6 +320,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Changer le modèle de la tâche | — | — |
 | Clore la tâche comme terminée | — | — |
 | Modifier les étiquettes de la tâche | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | Afficher Navigateur | — | — |
 | Onglet suivant | <kbd>⌃⇥</kbd> | <kbd>Ctrl+Tab</kbd> |
 | Onglet précédent | <kbd>⌃⇧⇥</kbd> | <kbd>Ctrl+Shift+Tab</kbd> |
@@ -312,6 +347,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Mettre à jour l’ordinateur du second | — | — |
 | Afficher les nouveautés | <kbd>⌃H N</kbd> hors saisie | <kbd>Ctrl+H N</kbd> hors saisie |
 | Envoyer un avis | — | — |
+| Exporter l’historique des interactions | — | — |
 | Ouvrir la conversation | — | — |
 | Appeler votre second ou terminer l’appel | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | Couper ou rétablir votre micro pendant un appel | — | — |
@@ -327,6 +363,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Lire ou arrêter la musique d’ambiance | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | Choisir la musique d’ambiance | — | — |
 | Afficher ou masquer les données personnelles | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | Grouper l’animation de l’équipage par ordinateur | — | — |
 | Grouper l’animation de l’équipage par projet | — | — |
 | Ne pas grouper l’animation de l’équipage | — | — |
@@ -340,6 +377,8 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Tout réduire | <kbd>⌃X ⌃-</kbd>, <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+X Ctrl+Minus</kbd> hors saisie, <kbd>Ctrl+Minus</kbd> |
 | Revenir à la taille habituelle | <kbd>⌃X ⌃0</kbd>, <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+X Ctrl+0</kbd> hors saisie, <kbd>Ctrl+0</kbd> |
 | Aller à une carte | — | — |
+| Aller à une tâche | — | — |
+| Aller à un panneau | — | — |
 | Trouver un réglage | — | — |
 
 **Dans le message principal et la réponse d’une carte**
@@ -400,11 +439,16 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher la carte précédente | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | Afficher la carte suivante | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | Afficher la carte nouvelle suivante | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | Basculer entre la pile de cartes et la liste de cartes | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | Afficher la vue de gauche | <kbd>⌥⌘←</kbd> | — |
 | Afficher la vue de droite | <kbd>⌥⌘→</kbd> | — |
 | Mettre la carte de côté | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | Mettre toutes les cartes de côté ou les ramener | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| Reporter la carte | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| Reporter la carte d’une heure | — | — |
+| Reporter la carte à ce soir | — | — |
+| Reporter la carte à demain | — | — |
 | Appuyer sur Terminé ou Compris de la note | — | — |
 | Mettre fin à la carte sans aucun de ses choix | — | — |
 | Agrandir ou restaurer la carte | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
@@ -414,6 +458,9 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Résultat suivant | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | Résultat précédent | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | Rechercher dans cette carte ou une tâche | — | — |
+| Afficher ou masquer les chapeaux | <kbd>⌃⌥H</kbd> | — |
+| Prendre un mot par son chapeau | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | Déplacer un curseur dans la carte | — | — |
 | Sélectionner des mots dans la carte | — | — |
 | Aller à la zone révisée suivante | <kbd>F7</kbd> | <kbd>F7</kbd> |
@@ -425,6 +472,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher ou masquer le fil de la carte | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | Aller aux nouveaux messages du fil | — | — |
 | Lire ou mettre en pause le son de la carte | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | Afficher Infos | — | — |
 | Afficher la chronologie | — | — |
 | Afficher Cartes | — | — |
@@ -439,6 +487,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Changer le modèle de la tâche | — | — |
 | Clore la tâche comme terminée | — | — |
 | Modifier les étiquettes de la tâche | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | Afficher Navigateur | — | — |
 | Onglet suivant | <kbd>⌃⇥</kbd> | — |
 | Onglet précédent | <kbd>⌃⇧⇥</kbd> | — |
@@ -465,6 +514,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Mettre à jour l’ordinateur du second | — | — |
 | Afficher les nouveautés | — | — |
 | Envoyer un avis | — | — |
+| Exporter l’historique des interactions | — | — |
 | Ouvrir la conversation | — | — |
 | Appeler votre second ou terminer l’appel | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | Couper ou rétablir votre micro pendant un appel | — | — |
@@ -480,6 +530,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Lire ou arrêter la musique d’ambiance | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | Choisir la musique d’ambiance | — | — |
 | Afficher ou masquer les données personnelles | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | Grouper l’animation de l’équipage par ordinateur | — | — |
 | Grouper l’animation de l’équipage par projet | — | — |
 | Ne pas grouper l’animation de l’équipage | — | — |
@@ -493,6 +544,8 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Tout réduire | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Revenir à la taille habituelle | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Aller à une carte | — | — |
+| Aller à une tâche | — | — |
+| Aller à un panneau | — | — |
 | Trouver un réglage | — | — |
 
 **Dans le message principal et la réponse d’une carte**
@@ -553,11 +606,16 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher la carte précédente | <kbd>⇧H</kbd> hors saisie, <kbd>⌃B P</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> hors saisie, <kbd>Ctrl+B P</kbd>, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | Afficher la carte suivante | <kbd>⇧L</kbd> hors saisie, <kbd>⌃B N</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> hors saisie, <kbd>Ctrl+B N</kbd>, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | Afficher la carte nouvelle suivante | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | Basculer entre la pile de cartes et la liste de cartes | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | Afficher la vue de gauche | <kbd>⌥⌘←</kbd> | — |
 | Afficher la vue de droite | <kbd>⌥⌘→</kbd> | — |
 | Mettre la carte de côté | <kbd>Q</kbd> hors saisie, <kbd>⌃W C</kbd> hors saisie, <kbd>⌃B D</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> hors saisie, <kbd>Ctrl+B D</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | Mettre toutes les cartes de côté ou les ramener | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| Reporter la carte | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| Reporter la carte d’une heure | — | — |
+| Reporter la carte à ce soir | — | — |
+| Reporter la carte à demain | — | — |
 | Appuyer sur Terminé ou Compris de la note | — | — |
 | Mettre fin à la carte sans aucun de ses choix | — | — |
 | Agrandir ou restaurer la carte | <kbd>⌃W O</kbd> hors saisie, <kbd>⌃B Z</kbd> | <kbd>Ctrl+B Z</kbd> |
@@ -567,6 +625,9 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Résultat suivant | <kbd>N</kbd> hors saisie, <kbd>⌘G</kbd> | <kbd>N</kbd> hors saisie, <kbd>Ctrl+G</kbd> |
 | Résultat précédent | <kbd>⇧N</kbd> hors saisie, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> hors saisie, <kbd>Ctrl+Shift+G</kbd> |
 | Rechercher dans cette carte ou une tâche | <kbd>&#47;</kbd> hors saisie | <kbd>&#47;</kbd> hors saisie |
+| Afficher ou masquer les chapeaux | <kbd>⌃⌥H</kbd> | — |
+| Prendre un mot par son chapeau | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | Déplacer un curseur dans la carte | <kbd>⌃B &#91;</kbd> | <kbd>Ctrl+B &#91;</kbd> |
 | Sélectionner des mots dans la carte | <kbd>V</kbd> hors saisie | <kbd>V</kbd> hors saisie |
 | Aller à la zone révisée suivante | <kbd>&#93; C</kbd> hors saisie | <kbd>&#93; C</kbd> hors saisie |
@@ -578,6 +639,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher ou masquer le fil de la carte | <kbd>Z A</kbd> hors saisie, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> hors saisie, <kbd>Ctrl+&#92;</kbd> |
 | Aller aux nouveaux messages du fil | — | — |
 | Lire ou mettre en pause le son de la carte | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | Afficher Infos | — | — |
 | Afficher la chronologie | — | — |
 | Afficher Cartes | — | — |
@@ -592,6 +654,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Changer le modèle de la tâche | — | — |
 | Clore la tâche comme terminée | — | — |
 | Modifier les étiquettes de la tâche | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | Afficher Navigateur | — | — |
 | Onglet suivant | <kbd>G T</kbd> hors saisie, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> hors saisie |
 | Onglet précédent | <kbd>G ⇧T</kbd> hors saisie, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> hors saisie |
@@ -618,6 +681,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Mettre à jour l’ordinateur du second | — | — |
 | Afficher les nouveautés | — | — |
 | Envoyer un avis | — | — |
+| Exporter l’historique des interactions | — | — |
 | Ouvrir la conversation | — | — |
 | Appeler votre second ou terminer l’appel | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | Couper ou rétablir votre micro pendant un appel | — | — |
@@ -633,6 +697,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Lire ou arrêter la musique d’ambiance | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | Choisir la musique d’ambiance | — | — |
 | Afficher ou masquer les données personnelles | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | Grouper l’animation de l’équipage par ordinateur | — | — |
 | Grouper l’animation de l’équipage par projet | — | — |
 | Ne pas grouper l’animation de l’équipage | — | — |
@@ -646,6 +711,8 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Tout réduire | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Revenir à la taille habituelle | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Aller à une carte | — | — |
+| Aller à une tâche | — | — |
+| Aller à un panneau | — | — |
 | Trouver un réglage | — | — |
 
 **Dans le message principal et la réponse d’une carte**
@@ -706,11 +773,16 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher la carte précédente | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | Afficher la carte suivante | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | Afficher la carte nouvelle suivante | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | Basculer entre la pile de cartes et la liste de cartes | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | Afficher la vue de gauche | <kbd>⌥⌘←</kbd> | — |
 | Afficher la vue de droite | <kbd>⌥⌘→</kbd> | — |
 | Mettre la carte de côté | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
 | Mettre toutes les cartes de côté ou les ramener | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| Reporter la carte | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| Reporter la carte d’une heure | — | — |
+| Reporter la carte à ce soir | — | — |
+| Reporter la carte à demain | — | — |
 | Appuyer sur Terminé ou Compris de la note | — | — |
 | Mettre fin à la carte sans aucun de ses choix | — | — |
 | Agrandir ou restaurer la carte | — | — |
@@ -720,6 +792,9 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Résultat suivant | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | Résultat précédent | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | Rechercher dans cette carte ou une tâche | — | — |
+| Afficher ou masquer les chapeaux | <kbd>⌃⌥H</kbd> | — |
+| Prendre un mot par son chapeau | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | Déplacer un curseur dans la carte | — | — |
 | Sélectionner des mots dans la carte | — | — |
 | Aller à la zone révisée suivante | — | — |
@@ -731,6 +806,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Afficher ou masquer le fil de la carte | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | Aller aux nouveaux messages du fil | — | — |
 | Lire ou mettre en pause le son de la carte | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | Afficher Infos | — | — |
 | Afficher la chronologie | — | — |
 | Afficher Cartes | — | — |
@@ -745,6 +821,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Changer le modèle de la tâche | — | — |
 | Clore la tâche comme terminée | — | — |
 | Modifier les étiquettes de la tâche | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | Afficher Navigateur | — | — |
 | Onglet suivant | — | — |
 | Onglet précédent | — | — |
@@ -771,6 +848,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Mettre à jour l’ordinateur du second | — | — |
 | Afficher les nouveautés | — | — |
 | Envoyer un avis | — | — |
+| Exporter l’historique des interactions | — | — |
 | Ouvrir la conversation | — | — |
 | Appeler votre second ou terminer l’appel | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | Couper ou rétablir votre micro pendant un appel | — | — |
@@ -786,6 +864,7 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Lire ou arrêter la musique d’ambiance | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | Choisir la musique d’ambiance | — | — |
 | Afficher ou masquer les données personnelles | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | Grouper l’animation de l’équipage par ordinateur | — | — |
 | Grouper l’animation de l’équipage par projet | — | — |
 | Ne pas grouper l’animation de l’équipage | — | — |
@@ -799,6 +878,8 @@ Deux touches séparées par une espace se pressent l’une après l’autre.
 | Tout réduire | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | Revenir à la taille habituelle | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | Aller à une carte | — | — |
+| Aller à une tâche | — | — |
+| Aller à un panneau | — | — |
 | Trouver un réglage | — | — |
 
 **Dans le message principal et la réponse d’une carte**

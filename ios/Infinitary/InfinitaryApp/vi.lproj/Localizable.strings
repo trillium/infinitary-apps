@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "Thẻ";
 "phoneShortcutOpenDescription" = "Mở Infinitary tại một thẻ đang chờ bạn: thẻ mới nhất hoặc thẻ bạn chọn.";
 "phoneShortcutOpenTitle" = "Mở thẻ đang chờ";
+"phoneShortcutReadDescription" = "Mở thẻ đang chờ đầu tiên và đọc to thẻ đó.";
+"phoneShortcutReadTitle" = "Đọc thẻ của tôi";

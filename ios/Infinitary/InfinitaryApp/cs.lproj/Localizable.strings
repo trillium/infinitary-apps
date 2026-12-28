@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "Karta";
 "phoneShortcutOpenDescription" = "Otevře aplikaci Infinitary na kartě, která na vás čeká: na nejnovější, nebo na té, kterou vyberete.";
 "phoneShortcutOpenTitle" = "Otevřít čekající kartu";
+"phoneShortcutReadDescription" = "Opens the first waiting card and reads it aloud.";
+"phoneShortcutReadTitle" = "Read my card";

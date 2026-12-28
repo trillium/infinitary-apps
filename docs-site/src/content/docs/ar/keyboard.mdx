@@ -48,6 +48,17 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 على Windows، ترفض الإعدادات مفتاحًا يستخدمه Windows نفسه، مثل Alt+Tab، أو مفتاحًا يستخدمه تطبيق آخر. وفوق لعبة في وضع ملء الشاشة الحصري لا يفتح المفتاح شيئًا: اضبط اللعبة على وضع بلا حدود أو في نافذة.
 أثناء المكالمة، يكتم <kbd>⌃⇧M</kbd> (<kbd>Ctrl+Shift+M</kbd> على Windows)، أو المفتاح الذي اخترته أسفله، الصوت ويلغي كتمه من أي تطبيق. يمكنك أيضًا الاتصال من مربع الرسائل: تنتهي تلك المكالمة عندما تختفي البطاقات.
 
+## قبعات Cursorless {#cursorless-hats}
+
+في **الإعدادات**، تحت **لوحة المفاتيح**، تبدأ مجموعة **Cursorless** قيد التشغيل، وتظهر قبعة فوق حرف واحد من كل كلمة في النافذة.
+أوقفها هناك فلا تُرسَم أي قبعة.
+أما **الإعدادات** نفسها فلا تضع قبعة إلا فوق ما يمكنك الضغط عليه أو اختياره، مثل قسم أو زر أو سمة.
+ولا قبعة فوق أول أربعة خيارات في البطاقة، فلكل منها مفتاحه، ولا فوق **جارٍ العمل…**.
+**اختيار كلمة بقبعتها** يبدأ وضع القبعات: اكتب الحرف الذي تحت قبعة رمادية لتسمّي كلمتها، أو اضغط <kbd>⇧</kbd> (<kbd>Shift</kbd>) مع حرف لون أولًا، مثل <kbd>⇧B</kbd> للأزرق.
+اضغط <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) مع <kbd>C</kbd> للنسخ، أو <kbd>B</kbd> لإحضار الكلمة إلى مربع الرسالة الذي كنت فيه، أو <kbd>O</kbd> لفتح رابط أو زر، أو <kbd>X</kbd> لرميها، أو <kbd>G</kbd> لتغييرها.
+مفتاح Backspace يتراجع عن مفتاح، ومفتاح Escape يخرج.
+**إظهار القبعات أو إخفاؤها** يخفي القبعات دون إيقاف Cursorless.
+
 ## كل أمر ومفاتيحه {#every-command-and-its-keys}
 
 تعني الشَّرطة أن الأمر ليس له مفتاح بعد: شغّله من البحث في الأوامر، أو أعطه مفتاحًا من اختيارك.
@@ -94,11 +105,16 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧H</kbd> في غير أثناء الكتابة, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧L</kbd> في غير أثناء الكتابة, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
 | وضع البطاقة جانب&#1611;ا | <kbd>Q</kbd> في غير أثناء الكتابة, <kbd>⌃W C</kbd> في غير أثناء الكتابة, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+M</kbd> |
 | وضع كل البطاقات جانب&#1611;ا أو إعادتها | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| تأجيل البطاقة | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| تأجيل البطاقة ساعة واحدة | — | — |
+| تأجيل البطاقة حتى الليلة | — | — |
+| تأجيل البطاقة حتى الغد | — | — |
 | ضغط &#171;تم&#187; أو &#171;فهمت&#187; في الملاحظة | — | — |
 | إنهاء البطاقة من دون أي&#1617; من خياراتها | — | — |
 | تكبير البطاقة أو استعادتها | <kbd>⌃W O</kbd> في غير أثناء الكتابة | — |
@@ -108,6 +124,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيجاد التطابق التالي | <kbd>N</kbd> في غير أثناء الكتابة, <kbd>⌘G</kbd> | <kbd>N</kbd> في غير أثناء الكتابة, <kbd>Ctrl+G</kbd> |
 | إيجاد التطابق السابق | <kbd>⇧N</kbd> في غير أثناء الكتابة, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+G</kbd> |
 | البحث في هذه البطاقة أو عن مهمة | <kbd>&#47;</kbd> في غير أثناء الكتابة | <kbd>&#47;</kbd> في غير أثناء الكتابة |
+| إظهار القبعات أو إخفاؤها | <kbd>⌃⌥H</kbd> | — |
+| اختيار كلمة بقبعتها | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | تحريك مؤشر في البطاقة | — | — |
 | تحديد كلمات في البطاقة | <kbd>V</kbd> في غير أثناء الكتابة | <kbd>V</kbd> في غير أثناء الكتابة |
 | الانتقال إلى المنطقة المعد&#1617;لة التالية | <kbd>&#93; C</kbd> في غير أثناء الكتابة | <kbd>&#93; C</kbd> في غير أثناء الكتابة |
@@ -119,6 +138,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -133,6 +153,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>G T</kbd> في غير أثناء الكتابة, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> في غير أثناء الكتابة |
 | علامة التبويب السابقة | <kbd>G ⇧T</kbd> في غير أثناء الكتابة, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> في غير أثناء الكتابة |
@@ -159,6 +180,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تحديث حاسوب نائب القبطان | — | — |
 | عرض ما الجديد | — | — |
 | إرسال ملاحظات | — | — |
+| تصدير سجل التفاعلات | — | — |
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
@@ -174,6 +196,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -187,6 +210,8 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تصغير كل شيء | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | العودة إلى الحجم المعتاد | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | الانتقال إلى بطاقة | — | — |
+| الانتقال إلى مهمة | — | — |
+| الانتقال إلى لوحة | — | — |
 | العثور على إعداد | — | — |
 
 **في الرسالة الرئيسية وفي رد البطاقة**
@@ -247,11 +272,16 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⌃X ←</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+X ←</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⌃X →</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+X →</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
 | وضع البطاقة جانب&#1611;ا | <kbd>⌃X 0</kbd>, <kbd>⌃X K</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+X 0</kbd> في غير أثناء الكتابة, <kbd>Ctrl+X K</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+M</kbd> |
 | وضع كل البطاقات جانب&#1611;ا أو إعادتها | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| تأجيل البطاقة | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| تأجيل البطاقة ساعة واحدة | — | — |
+| تأجيل البطاقة حتى الليلة | — | — |
+| تأجيل البطاقة حتى الغد | — | — |
 | ضغط &#171;تم&#187; أو &#171;فهمت&#187; في الملاحظة | — | — |
 | إنهاء البطاقة من دون أي&#1617; من خياراتها | — | — |
 | تكبير البطاقة أو استعادتها | <kbd>⌃X 1</kbd> | <kbd>Ctrl+X 1</kbd> في غير أثناء الكتابة |
@@ -261,6 +291,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيجاد التطابق التالي | <kbd>⌘G</kbd> | <kbd>F3</kbd> |
 | إيجاد التطابق السابق | <kbd>⇧⌘G</kbd> | <kbd>Shift+F3</kbd>, <kbd>Ctrl+Shift+G</kbd> |
 | البحث في هذه البطاقة أو عن مهمة | — | — |
+| إظهار القبعات أو إخفاؤها | <kbd>⌃⌥H</kbd> | — |
+| اختيار كلمة بقبعتها | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | تحريك مؤشر في البطاقة | — | — |
 | تحديد كلمات في البطاقة | — | — |
 | الانتقال إلى المنطقة المعد&#1617;لة التالية | — | — |
@@ -272,6 +305,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -286,6 +320,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>⌃⇥</kbd> | <kbd>Ctrl+Tab</kbd> |
 | علامة التبويب السابقة | <kbd>⌃⇧⇥</kbd> | <kbd>Ctrl+Shift+Tab</kbd> |
@@ -312,6 +347,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تحديث حاسوب نائب القبطان | — | — |
 | عرض ما الجديد | <kbd>⌃H N</kbd> في غير أثناء الكتابة | <kbd>Ctrl+H N</kbd> في غير أثناء الكتابة |
 | إرسال ملاحظات | — | — |
+| تصدير سجل التفاعلات | — | — |
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
@@ -327,6 +363,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -340,6 +377,8 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تصغير كل شيء | <kbd>⌃X ⌃-</kbd>, <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+X Ctrl+Minus</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Minus</kbd> |
 | العودة إلى الحجم المعتاد | <kbd>⌃X ⌃0</kbd>, <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+X Ctrl+0</kbd> في غير أثناء الكتابة, <kbd>Ctrl+0</kbd> |
 | الانتقال إلى بطاقة | — | — |
+| الانتقال إلى مهمة | — | — |
+| الانتقال إلى لوحة | — | — |
 | العثور على إعداد | — | — |
 
 **في الرسالة الرئيسية وفي رد البطاقة**
@@ -400,11 +439,16 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
 | وضع البطاقة جانب&#1611;ا | <kbd>⌘K W</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Ctrl+K W</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | وضع كل البطاقات جانب&#1611;ا أو إعادتها | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| تأجيل البطاقة | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| تأجيل البطاقة ساعة واحدة | — | — |
+| تأجيل البطاقة حتى الليلة | — | — |
+| تأجيل البطاقة حتى الغد | — | — |
 | ضغط &#171;تم&#187; أو &#171;فهمت&#187; في الملاحظة | — | — |
 | إنهاء البطاقة من دون أي&#1617; من خياراتها | — | — |
 | تكبير البطاقة أو استعادتها | <kbd>⌘K Z</kbd> | <kbd>Ctrl+K Z</kbd> |
@@ -414,6 +458,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيجاد التطابق التالي | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | إيجاد التطابق السابق | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | البحث في هذه البطاقة أو عن مهمة | — | — |
+| إظهار القبعات أو إخفاؤها | <kbd>⌃⌥H</kbd> | — |
+| اختيار كلمة بقبعتها | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | تحريك مؤشر في البطاقة | — | — |
 | تحديد كلمات في البطاقة | — | — |
 | الانتقال إلى المنطقة المعد&#1617;لة التالية | <kbd>F7</kbd> | <kbd>F7</kbd> |
@@ -425,6 +472,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -439,6 +487,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>⌃⇥</kbd> | — |
 | علامة التبويب السابقة | <kbd>⌃⇧⇥</kbd> | — |
@@ -465,6 +514,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تحديث حاسوب نائب القبطان | — | — |
 | عرض ما الجديد | — | — |
 | إرسال ملاحظات | — | — |
+| تصدير سجل التفاعلات | — | — |
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
@@ -480,6 +530,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -493,6 +544,8 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تصغير كل شيء | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | العودة إلى الحجم المعتاد | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | الانتقال إلى بطاقة | — | — |
+| الانتقال إلى مهمة | — | — |
+| الانتقال إلى لوحة | — | — |
 | العثور على إعداد | — | — |
 
 **في الرسالة الرئيسية وفي رد البطاقة**
@@ -553,11 +606,16 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧H</kbd> في غير أثناء الكتابة, <kbd>⌃B P</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> في غير أثناء الكتابة, <kbd>Ctrl+B P</kbd>, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧L</kbd> في غير أثناء الكتابة, <kbd>⌃B N</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> في غير أثناء الكتابة, <kbd>Ctrl+B N</kbd>, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
 | وضع البطاقة جانب&#1611;ا | <kbd>Q</kbd> في غير أثناء الكتابة, <kbd>⌃W C</kbd> في غير أثناء الكتابة, <kbd>⌃B D</kbd>, <kbd>⇧⌘M</kbd> | <kbd>Q</kbd> في غير أثناء الكتابة, <kbd>Ctrl+B D</kbd>, <kbd>Ctrl+Shift+M</kbd> |
 | وضع كل البطاقات جانب&#1611;ا أو إعادتها | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| تأجيل البطاقة | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| تأجيل البطاقة ساعة واحدة | — | — |
+| تأجيل البطاقة حتى الليلة | — | — |
+| تأجيل البطاقة حتى الغد | — | — |
 | ضغط &#171;تم&#187; أو &#171;فهمت&#187; في الملاحظة | — | — |
 | إنهاء البطاقة من دون أي&#1617; من خياراتها | — | — |
 | تكبير البطاقة أو استعادتها | <kbd>⌃W O</kbd> في غير أثناء الكتابة, <kbd>⌃B Z</kbd> | <kbd>Ctrl+B Z</kbd> |
@@ -567,6 +625,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيجاد التطابق التالي | <kbd>N</kbd> في غير أثناء الكتابة, <kbd>⌘G</kbd> | <kbd>N</kbd> في غير أثناء الكتابة, <kbd>Ctrl+G</kbd> |
 | إيجاد التطابق السابق | <kbd>⇧N</kbd> في غير أثناء الكتابة, <kbd>⇧⌘G</kbd> | <kbd>Shift+N</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+G</kbd> |
 | البحث في هذه البطاقة أو عن مهمة | <kbd>&#47;</kbd> في غير أثناء الكتابة | <kbd>&#47;</kbd> في غير أثناء الكتابة |
+| إظهار القبعات أو إخفاؤها | <kbd>⌃⌥H</kbd> | — |
+| اختيار كلمة بقبعتها | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | تحريك مؤشر في البطاقة | <kbd>⌃B &#91;</kbd> | <kbd>Ctrl+B &#91;</kbd> |
 | تحديد كلمات في البطاقة | <kbd>V</kbd> في غير أثناء الكتابة | <kbd>V</kbd> في غير أثناء الكتابة |
 | الانتقال إلى المنطقة المعد&#1617;لة التالية | <kbd>&#93; C</kbd> في غير أثناء الكتابة | <kbd>&#93; C</kbd> في غير أثناء الكتابة |
@@ -578,6 +639,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -592,6 +654,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>G T</kbd> في غير أثناء الكتابة, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> في غير أثناء الكتابة |
 | علامة التبويب السابقة | <kbd>G ⇧T</kbd> في غير أثناء الكتابة, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> في غير أثناء الكتابة |
@@ -618,6 +681,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تحديث حاسوب نائب القبطان | — | — |
 | عرض ما الجديد | — | — |
 | إرسال ملاحظات | — | — |
+| تصدير سجل التفاعلات | — | — |
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
@@ -633,6 +697,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -646,6 +711,8 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تصغير كل شيء | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | العودة إلى الحجم المعتاد | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | الانتقال إلى بطاقة | — | — |
+| الانتقال إلى مهمة | — | — |
+| الانتقال إلى لوحة | — | — |
 | العثور على إعداد | — | — |
 
 **في الرسالة الرئيسية وفي رد البطاقة**
@@ -706,11 +773,16 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
 | وضع البطاقة جانب&#1611;ا | <kbd>⇧⌘M</kbd> | <kbd>Ctrl+Shift+M</kbd> |
 | وضع كل البطاقات جانب&#1611;ا أو إعادتها | <kbd>⌥⇧⌘M</kbd> | <kbd>Ctrl+Alt+Shift+M</kbd> |
+| تأجيل البطاقة | <kbd>⌥⌘Y</kbd> | <kbd>Ctrl+Alt+Y</kbd> |
+| تأجيل البطاقة ساعة واحدة | — | — |
+| تأجيل البطاقة حتى الليلة | — | — |
+| تأجيل البطاقة حتى الغد | — | — |
 | ضغط &#171;تم&#187; أو &#171;فهمت&#187; في الملاحظة | — | — |
 | إنهاء البطاقة من دون أي&#1617; من خياراتها | — | — |
 | تكبير البطاقة أو استعادتها | — | — |
@@ -720,6 +792,9 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيجاد التطابق التالي | <kbd>⌘G</kbd> | <kbd>Ctrl+G</kbd> |
 | إيجاد التطابق السابق | <kbd>⇧⌘G</kbd> | <kbd>Ctrl+Shift+G</kbd> |
 | البحث في هذه البطاقة أو عن مهمة | — | — |
+| إظهار القبعات أو إخفاؤها | <kbd>⌃⌥H</kbd> | — |
+| اختيار كلمة بقبعتها | <kbd>⌃⌘H</kbd> | — |
+| Turn line height for hats on or off | — | — |
 | تحريك مؤشر في البطاقة | — | — |
 | تحديد كلمات في البطاقة | — | — |
 | الانتقال إلى المنطقة المعد&#1617;لة التالية | — | — |
@@ -731,6 +806,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -745,6 +821,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | — | — |
 | علامة التبويب السابقة | — | — |
@@ -771,6 +848,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تحديث حاسوب نائب القبطان | — | — |
 | عرض ما الجديد | — | — |
 | إرسال ملاحظات | — | — |
+| تصدير سجل التفاعلات | — | — |
 | فتح المحادثة | — | — |
 | الاتصال بنائب القبطان أو إنهاء المكالمة | <kbd>⌥⌘C</kbd> | <kbd>Ctrl+Alt+C</kbd> |
 | كتم صوتك في المكالمة أو إلغاء كتمه | — | — |
@@ -786,6 +864,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
 | إظهار البيانات الشخصية أو إخفاؤها | <kbd>⌥⌘S</kbd> | <kbd>Ctrl+Alt+S</kbd> |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -799,6 +878,8 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تصغير كل شيء | <kbd>⌘-</kbd>, <kbd>⌃-</kbd> | <kbd>Ctrl+Minus</kbd> |
 | العودة إلى الحجم المعتاد | <kbd>⌘0</kbd>, <kbd>⌃0</kbd> | <kbd>Ctrl+0</kbd> |
 | الانتقال إلى بطاقة | — | — |
+| الانتقال إلى مهمة | — | — |
+| الانتقال إلى لوحة | — | — |
 | العثور على إعداد | — | — |
 
 **في الرسالة الرئيسية وفي رد البطاقة**

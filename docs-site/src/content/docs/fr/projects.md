@@ -146,6 +146,8 @@ Vos fichiers restent tels quels jusqu’à ce que vous fusionniez un changement.
 Appuyez dessus, ou appuyez sur ⇧⌘P (Ctrl+Shift+P sous Linux et Windows), pour ouvrir une rangée de vos projets.
 Chaque pastille compte les tâches qui vous attendent, l'équipage qui travaille en ce moment et les tâches au repos sous En cours, comme une tâche qui attend ses vérifications.
 Choisissez un projet pour y concentrer la fenêtre.
+Pour vous concentrer au clavier, appuyez sur ⌘K (Ctrl+K sous Linux et Windows), tapez **filtrer par projet** et le nom du projet, comme **filtrer par projet website**, puis appuyez sur Entrée.
+Quelques lettres du nom dans l'ordre suffisent : **filtrer par projet qlab** trouve quota-lab.
 
 Tant qu’un projet a le focus :
 
@@ -192,6 +194,14 @@ Les détails de la tâche et sa carte de fusion nomment cette branche.
 - **fusion locale** : le changement est fusionné dans le projet sur l’ordinateur où vit votre second, sans demande de tirage.
 
 Un projet qui n’existe que sur l’ordinateur où vit votre second ne propose que **fusion locale**.
+
+Quand le projet est votre fork d’un autre, **Target project** propose **Original project**, **My fork** et **Demander à chaque modification**.
+**Original project** propose chaque changement au projet que vous avez forké, en demande de tirage depuis votre fork.
+**My fork** garde les changements dans votre fork.
+**Demander à chaque modification** vous pose la question à chaque fois : avant qu’un changement ne commence, une carte le nomme et demande où il doit aller, avec **Contribute to original**, **Garder dans mon fork** et **Pas maintenant**.
+Votre second suggère une réponse avec une raison d’une ligne tirée de ce qu’il a lu dans le projet, et la carte démarre sur cette suggestion ; sinon elle démarre sur **Garder dans mon fork**.
+**Contribute to original** envoie ce seul changement au projet d’origine, en partant de la branche principale de l’original, même dans un projet qui par ailleurs construit en local.
+Votre réponse ne change rien au choix propre du projet, donc le changement suivant pose à nouveau la question.
 
 Quand un changement est prêt, son équipier vous apporte une carte de fusion.
 Le bouton de la carte dit ce qu’il fait, comme **Fusionner la demande de tirage**, **Fusionner la branche** ou **Fusionner dans le prochain lot**.

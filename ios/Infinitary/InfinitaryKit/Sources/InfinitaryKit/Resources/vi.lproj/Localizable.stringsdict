@@ -115,6 +115,20 @@
       <string>Infinitary đã dùng một lượt đặt lại đã lưu trên %1$@ để công việc đang chờ có thể tiếp tục. Tài khoản còn %2$ld lượt.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Tự động hóa giờ chạy mỗi %4$@ phút thay vì mỗi %2$@ phút, sau %1$ld lần chạy yên ắng liên tiếp - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1235,6 +1249,38 @@
       <string>Tin nhắn gửi %2$@ đã được giữ lại, nhưng %1$ld ảnh sau bốn ảnh đầu tiên không tới được thư mục của nó. Hãy gửi lại nếu cần.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld action</string>
+      <key>other</key>
+      <string>%1$ld actions</string>
+    </dict>
+  </dict>
+  <key>dailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2019,6 +2065,22 @@
       <string>%1$ld %2$@</string>
     </dict>
   </dict>
+  <key>phoneDailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>phoneFilterWaitingElsewhere</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2381,6 +2443,48 @@
       <string>ld</string>
       <key>other</key>
       <string>%1$ld đang làm</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đang chờ: đến %2$@, %1$ld ngày nữa, không có tài khoản hay mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đang chờ: đến %2$@, %1$ld ngày nữa, không có tài khoản phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>Đang chờ: đến %2$@, %1$ld ngày nữa, không có mô hình phù hợp nào được phép chạy việc này theo quy tắc “Dùng khi”. Việc sẽ tự bắt đầu khi đó.</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -3489,6 +3593,22 @@
       <string>Mỗi khi có sự kiện mới đến. Infinitary kiểm tra mỗi %1$ld phút.</string>
     </dict>
   </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
+    </dict>
+  </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4341,6 +4461,34 @@
       <string>ld</string>
       <key>other</key>
       <string>%2$@ hiển thị %1$ld con số, và thủy thủ đoàn lúc cao điểm luôn đứng đầu. Nhấn vào một số trên ảnh để thay đổi.</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>tác tử: tối đa %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>other</key>
+      <string>nó đã đạt giới hạn %1$ld tác tử cùng lúc</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>

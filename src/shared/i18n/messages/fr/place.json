@@ -61,6 +61,33 @@
   "placeUncomparedWait": "En attente d’un ordinateur compatible avec de la place pour démarrer. Le travail existant reste là où il a commencé.",
   "placeUseOnNoneHere": "Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
   "placeUseOnWait": "En attente : aucun compte utilisable ne peut faire tourner {project}. Ajoutez {project} au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.",
+  "placeUseWhenWait": "En attente : jusqu’à {time}, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAny": "En attente : jusqu’à {time}, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "one": "En attente : jusqu’à {time}, dans {count} jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "many": "En attente : jusqu’à {time}, dans {count} de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "other": "En attente : jusqu’à {time}, dans {count} jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
+  },
+  "placeUseWhenWaitAnyLater": "En attente : jusqu’à un autre jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitAnyOpen": "En attente : pour l’instant, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte ou un modèle l’autorise.",
+  "placeUseWhenWaitDays": {
+    "plural": "count",
+    "one": "En attente : jusqu’à {time}, dans {count} jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "many": "En attente : jusqu’à {time}, dans {count} de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "other": "En attente : jusqu’à {time}, dans {count} jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
+  },
+  "placeUseWhenWaitLater": "En attente : jusqu’à un autre jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModels": "En attente : jusqu’à {time}, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "one": "En attente : jusqu’à {time}, dans {count} jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "many": "En attente : jusqu’à {time}, dans {count} de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+    "other": "En attente : jusqu’à {time}, dans {count} jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule."
+  },
+  "placeUseWhenWaitModelsLater": "En attente : jusqu’à un autre jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.",
+  "placeUseWhenWaitModelsOpen": "En attente : pour l’instant, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un modèle l’autorise.",
+  "placeUseWhenWaitOpen": "En attente : pour l’instant, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre toute seule dès qu’un compte l’autorise.",
   "placeWaitMoveAsked": "Passe de {from} à {to} à la fin de son tour : son exécution lourde attend depuis {minutes} min dans la file sur {from}.",
   "placeWaitMoved": "Passée de {from} à {to} : son exécution lourde attendait depuis {minutes} min dans la file sur {from}.",
   "placeWorkHoursMoveAsked": "Passe de {from} à {to} à la fin de son tour : les horaires où {from} prend le travail que l’app lui envoie sont terminés.",

@@ -230,6 +230,7 @@
   "integrationsMcpOwnAppCopy": "Sao chép",
   "integrationsMcpOwnAppHint": "Dành cho máy chủ không cho ứng dụng nào tự đăng ký. Hãy đăng ký một ứng dụng ở đó với địa chỉ quay lại này, rồi nhập ID của nó, và mã bí mật nếu có. Infinitary giữ mã bí mật trong Bí mật.",
   "integrationsMcpOwnAppId": "ID ứng dụng",
+  "integrationsMcpOwnAppOtherSite": "Trang đăng nhập của {name} ở {page}, nhưng tài liệu của nó gửi mã và bí mật của ứng dụng bạn tới {token}, một trang khác. Infinitary không dùng ứng dụng của riêng bạn với một lần đăng nhập trải trên nhiều trang.",
   "integrationsMcpOwnAppReturn": "Địa chỉ quay lại",
   "integrationsMcpOwnAppSecret": "Mã bí mật của ứng dụng, nếu có",
   "integrationsMcpOwnAppTokenAt": "Mã và bí mật của ứng dụng bạn được gửi tới {host}.",

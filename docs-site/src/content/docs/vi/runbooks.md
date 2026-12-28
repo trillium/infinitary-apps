@@ -93,7 +93,8 @@ Infinitary không cho bạn tắt **Pull request theo lô** khi một dự án �
 ## Đọc một quy trình {#read-a-runbook}
 
 Nhấn **Xem** bên cạnh một quy trình tích hợp sẵn.
-Nút này mở một bản sao chỉ đọc của thư mục quy trình trên máy tính của bạn.
+Nút này hiển thị các tệp của quy trình trong Cài đặt ở chế độ chỉ đọc, và một quy trình có nhiều tệp sẽ liệt kê chúng để bạn chọn.
+Thay vào đó, nhấn **Hiện trong thư mục** để mở thư mục của nó trên máy tính của bạn.
 Để thay đổi cách một quy trình tích hợp sẵn hoạt động, hãy nhờ thuyền phó biến nó thành của bạn, như bên dưới.
 
 ## Tự tạo quy trình {#make-your-own}
@@ -176,7 +177,8 @@ Mọi thay đổi khác hiện dưới quy trình cùng từng tệp đã thay �
 ## Từ một máy tính khác {#from-another-computer}
 
 Trên một máy tính điều khiển thuyền phó từ nơi khác, các công tắc thay đổi quy trình ở nơi thuyền phó của bạn sống.
-**Xem** và **Mở thư mục** liệt kê các tệp trên máy tính đó để bạn có thể đọc trong cửa sổ này mà không thay đổi chúng.
+**Xem** hiển thị quy trình từ máy tính đó, và **Mở thư mục** liệt kê các tệp trong thư mục quy trình của bạn ở đó, để bạn có thể đọc trong cửa sổ này mà không thay đổi chúng.
+**Hiện trong thư mục** chỉ hoạt động trên máy tính đó.
 Xem [Các máy tính khác của bạn](/vi/your-other-computers/).
 
 ## Dùng bàn phím {#use-the-keyboard}

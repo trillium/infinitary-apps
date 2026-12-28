@@ -5,9 +5,15 @@
   "dialogChoose": "Wählen",
   "dialogExport": "Exportieren",
   "dialogLeaveIt": "So lassen",
+  "dialogOk": "OK",
   "dialogOnceClosedDetail": "Nutze sein Fenster. Wenn kein Fenster nach vorn kam, beendet es vielleicht noch seine Arbeit, und du kannst Infinitary hier öffnen, sobald es geschlossen ist.",
   "dialogOpenInDock": "Infinitary ist bereits geöffnet.",
   "dialogOpenInDockDetail": "Klick im Dock auf Infinitary, um sein Fenster zu zeigen.",
   "dialogOpenOnceClosed": "Hier öffnen, sobald es geschlossen ist",
-  "dialogSandboxOffPackageDetail": "Die Sandbox hält Webseiten und Karten vom Rest deines Computers getrennt. Dieses System lässt Infinitary sie nicht einrichten, etwa in einem Container, deshalb läuft Infinitary ohne sie."
+  "dialogSandboxOffPackageDetail": "Die Sandbox hält Webseiten und Karten vom Rest deines Computers getrennt. Dieses System lässt Infinitary sie nicht einrichten, etwa in einem Container, deshalb läuft Infinitary ohne sie.",
+  "dialogShowInFolder": "Im Ordner zeigen",
+  "dialogTrailNotSaved": "Der Interaktionsverlauf konnte nicht gesichert werden.",
+  "dialogTrailSaved": "Der Interaktionsverlauf ist in „Downloads“ als {name} gesichert.",
+  "dialogTrailSavedDetail": "Er enthält, was du zuletzt in diesem Fenster gedrückt hast, was jeder Klick von deinem ersten Offizier wollte und wie er endete. Häng ihn an ein Issue an, um zu zeigen, was passiert ist.",
+  "dialogTrailSavedWithoutFirstMate": "Er enthält, was du zuletzt in diesem Fenster gedrückt hast und wie es endete, aber nicht die Seite deines ersten Offiziers: {reason}"
 }

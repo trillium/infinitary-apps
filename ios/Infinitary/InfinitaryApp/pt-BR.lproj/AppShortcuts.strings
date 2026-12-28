@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "Escrever ao meu imediato no ${applicationName}";
 "Open my ${applicationName} card" = "Abrir meu cartão do ${applicationName}";
 "Open a waiting card in ${applicationName}" = "Abrir um cartão aguardando no ${applicationName}";
+"Read my ${applicationName} card" = "Leia meu cartão do ${applicationName}";
 "What’s waiting in ${applicationName}" = "O que está aguardando no ${applicationName}";

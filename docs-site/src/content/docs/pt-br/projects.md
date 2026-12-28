@@ -146,6 +146,8 @@ Com dois projetos ou mais, a barra do topo mostra uma pílula de projeto.
 Pressione-a, ou pressione ⇧⌘P (Ctrl+Shift+P no Linux e no Windows), para abrir uma fileira com seus projetos.
 Cada pílula conta as tarefas que aguardam você, a tripulação trabalhando agora e as tarefas ociosas em Trabalhando, como uma que aguarda suas verificações.
 Escolha um projeto para focar a janela nele.
+Para focar pelo teclado, pressione ⌘K (Ctrl+K no Linux e no Windows), digite **filtrar por projeto** e o nome do projeto, como **filtrar por projeto website**, e pressione Enter.
+Algumas letras do nome em ordem bastam: **filtrar por projeto qlab** encontra quota-lab.
 
 Enquanto um projeto está em foco:
 
@@ -192,6 +194,14 @@ Os detalhes da tarefa e o cartão de mesclagem dela nomeiam esse branch.
 - **mesclagem local**: a mudança é mesclada no projeto no computador onde seu imediato mora, sem solicitação de pull.
 
 Um projeto que fica só no computador onde seu imediato mora oferece apenas **mesclagem local**.
+
+Quando o projeto é o seu fork de outro, **Target project** oferece **Original project**, **My fork** e **Perguntar a cada alteração**.
+**Original project** oferece cada mudança ao projeto do qual você fez o fork, como uma solicitação de pull a partir do seu fork.
+**My fork** mantém as mudanças no seu fork.
+**Perguntar a cada alteração** pergunta a você toda vez: antes de uma mudança começar, um cartão a nomeia e pergunta para onde ela deve ir, com **Contribute to original**, **Manter no meu fork** e **Agora não**.
+Seu imediato sugere uma resposta com um motivo de uma linha a partir do que leu no projeto, e o cartão começa nessa sugestão; caso contrário, começa em **Manter no meu fork**.
+**Contribute to original** envia essa única mudança ao projeto original, partindo do branch principal do original, mesmo em um projeto que no resto compila localmente.
+O que você responde não muda nada na escolha do próprio projeto, então a próxima mudança pergunta de novo.
 
 Quando uma mudança está pronta, o tripulante dela traz um cartão de mesclagem.
 O botão do cartão diz o que ele faz, como **Mesclar a solicitação de pull**, **Mesclar o branch** ou **Mesclar no próximo lote**.

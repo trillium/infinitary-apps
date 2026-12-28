@@ -146,6 +146,8 @@ Bei zwei oder mehr Projekten zeigt die obere Leiste eine Projektauswahl.
 Drück darauf oder drück ⇧⌘P (Ctrl+Shift+P unter Linux und Windows), um eine Reihe deiner Projekte zu öffnen.
 Jede Auswahl zählt die Aufgaben, die auf dich warten, die Crew, die gerade arbeitet, und die Aufgaben, die unter „In Arbeit“ im Leerlauf sind, etwa eine, die auf ihre Prüfungen wartet.
 Wähl ein Projekt, um das Fenster darauf zu konzentrieren.
+Um dich mit der Tastatur zu konzentrieren, drück ⌘K (Ctrl+K unter Linux und Windows), tipp **nach Projekt filtern** und den Namen des Projekts, etwa **nach Projekt filtern website**, und drück Enter.
+Ein paar Buchstaben des Namens in ihrer Reihenfolge genügen: **nach Projekt filtern qlab** findet quota-lab.
 
 Solange ein Projekt im Fokus ist:
 
@@ -192,6 +194,14 @@ Die Details der Aufgabe und ihre Merge-Karte nennen diesen Branch.
 - **Lokal zusammenführen**: Die Änderung wird auf dem Computer, auf dem dein erster Offizier lebt, in das Projekt zusammengeführt, ohne Pull Request.
 
 Ein Projekt, das nur auf dem Computer liegt, auf dem dein erster Offizier lebt, bietet allein **Lokal zusammenführen**.
+
+Ist das Projekt dein Fork eines anderen, bietet **Target project** die Auswahl **Original project**, **My fork** und **Bei jeder Änderung fragen**.
+**Original project** bietet jede Änderung dem Projekt, das du geforkt hast, als Pull Request aus deinem Fork an.
+**My fork** behält Änderungen in deinem Fork.
+**Bei jeder Änderung fragen** fragt dich jedes Mal: Bevor eine Änderung beginnt, nennt eine Karte sie und fragt, wohin sie gehen soll, mit **Contribute to original**, **In meinem Fork behalten** und **Nicht jetzt**.
+Dein erster Offizier schlägt eine Antwort mit einer einzeiligen Begründung aus dem vor, was er im Projekt gelesen hat, und die Karte steht anfangs auf diesem Vorschlag; sonst steht sie auf **In meinem Fork behalten**.
+**Contribute to original** schickt diese eine Änderung an das Originalprojekt, ausgehend vom Hauptbranch des Originals, auch in einem Projekt, das sonst lokal baut.
+Deine Antwort ändert nichts an der Wahl des Projekts selbst, also fragt die nächste Änderung wieder.
 
 Wenn eine Änderung bereit ist, bringt dir ihr Crewmitglied eine Karte zum Zusammenführen.
 Die Schaltfläche der Karte sagt, was sie tut, etwa **Pull Request zusammenführen**, **Branch zusammenführen** oder **Im nächsten Bündel zusammenführen**.

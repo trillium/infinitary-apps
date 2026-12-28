@@ -195,6 +195,30 @@
       <string>استخدم Infinitary إعادة تعيين محفوظة لـ %1$@ كي يستمر العمل المنتظر. تبقّت %2$ld.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد %1$ld تشغيل هادئ متتالٍ - %3$@</string>
+      <key>one</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد تشغيل هادئ واحد - %3$@</string>
+      <key>two</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد تشغيلين هادئين متتاليين - %3$@</string>
+      <key>few</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد %1$ld تشغيلات هادئة متتالية - %3$@</string>
+      <key>many</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد %1$ld تشغيلًا هادئًا متتاليًا - %3$@</string>
+      <key>other</key>
+      <string>الأتمتة تعمل الآن كل %4$@ دقيقة بدلًا من كل %2$@، بعد %1$ld تشغيل هادئ متتالٍ - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2115,6 +2139,38 @@
       <string>الرسالة إلى %2$@ محفوظة، لكن %1$ld صورة بعد الصور الأربع الأولى لم تصل إلى مجلده. أعد إرسالها إن احتاج إليها.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld action</string>
+      <key>other</key>
+      <string>%1$ld actions</string>
+    </dict>
+  </dict>
+  <key>dailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3459,6 +3515,22 @@
       <string>%2$@: %1$ld</string>
     </dict>
   </dict>
+  <key>phoneDailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>phoneFilterWaitingElsewhere</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -4081,6 +4153,78 @@
       <string>%1$ld قيد العمل</string>
       <key>other</key>
       <string>%1$ld قيد العمل</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>one</key>
+      <string>في الانتظار: حتى %2$@، بعد يوم واحد لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>two</key>
+      <string>في الانتظار: حتى %2$@، بعد يومين لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>few</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld أيام لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>many</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>other</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب أو نموذج يمكن استخدامهما بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>one</key>
+      <string>في الانتظار: حتى %2$@، بعد يوم واحد لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>two</key>
+      <string>في الانتظار: حتى %2$@، بعد يومين لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>few</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld أيام لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>many</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>other</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي حساب يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>one</key>
+      <string>في الانتظار: حتى %2$@، بعد يوم واحد لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>two</key>
+      <string>في الانتظار: حتى %2$@، بعد يومين لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>few</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld أيام لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>many</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يومًا لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
+      <key>other</key>
+      <string>في الانتظار: حتى %2$@، بعد %1$ld يوم لا يُسمح لأي نموذج يمكن استخدامه بتشغيل هذا وفق قواعد «الاستخدام عندما». ستبدأ المهمة من تلقاء نفسها حينها.</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -5979,6 +6123,22 @@
       <string>في كل مرة تصل فيها أحداث جديدة. يتحقق Infinitary كل %1$ld دقيقة.</string>
     </dict>
   </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
+    </dict>
+  </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -7441,6 +7601,54 @@
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
       <key>other</key>
       <string>عدد الأرقام في %2$@: %1$ld، وذروة الطاقم في المقدمة دائمًا. اضغط رقمًا على الصورة لتغييره.</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>one</key>
+      <string>وكيل: %1$ld كحد أقصى</string>
+      <key>two</key>
+      <string>وكيلان: %1$ld كحد أقصى</string>
+      <key>few</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>many</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+      <key>other</key>
+      <string>الوكلاء: %1$ld كحد أقصى</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>zero</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
+      <key>one</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
+      <key>two</key>
+      <string>بلغ حدّه البالغ %1$ld وكيلين في آن واحد</string>
+      <key>few</key>
+      <string>بلغ حدّه البالغ %1$ld وكلاء في آن واحد</string>
+      <key>many</key>
+      <string>بلغ حدّه البالغ %1$ld وكيلًا في آن واحد</string>
+      <key>other</key>
+      <string>بلغ حدّه البالغ %1$ld وكيل في آن واحد</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>

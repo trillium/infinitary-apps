@@ -437,7 +437,8 @@ Xem [Tự động hóa](/vi/automation/#when-it-runs).
 
 Ô **Lệnh Infinitary** dành cho các chương trình bạn chạy trên máy tính nơi thuyền phó của bạn sống, và cho các tác nhân AI của riêng bạn.
 Chỉ với một lệnh, chúng có thể đọc và xử lý thẻ và tác vụ của bạn, và trò chuyện với thuyền phó thay mặt bạn.
-Thủy thủ không bao giờ được cấp lệnh này.
+Chương trình của thủy thủ chỉ được dùng lệnh này khi bạn bật **Cho thủy thủ đoàn chạy lệnh** trong cùng ô, và mục này tắt cho đến khi bạn bật.
+Khi đó, một chương trình do thủy thủ chạy, như một bước cài đặt, có thể đọc, theo dõi và để lại ghi chú, và không bao giờ bấm thẻ, trả lời hay trò chuyện với thuyền phó thay mặt bạn.
 Mỗi thẻ được liệt kê cho biết nó đang ở đâu: trước mặt bạn, bên trong thẻ của một tự động hóa, đã đặt sang một bên, đang chờ, hoặc đã kết thúc và vẫn hiện cho đến khi bạn đóng, để chương trình biết bạn đang thấy những thẻ nào.
 Nó cũng có thể đặt một thẻ sang một bên, đưa một thẻ lên trước hoặc đưa mọi thẻ trở lại, như dấu trừ của chính bạn.
 
@@ -447,7 +448,67 @@ Lần đầu bạn bật nó, nó cũng bật một tự động hóa, **Sự ki
 Ghi chú là thông tin, không bao giờ là chỉ dẫn.
 
 Khi tắt, lệnh sẽ trả về lỗi trong khi các ghi chú đã lưu vẫn còn.
-**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh.
+**Xóa ghi chú Hộp thư Infinitary**, trong **Dữ liệu**, sẽ xóa các ghi chú và tắt lệnh, cùng với **Cho thủy thủ đoàn chạy lệnh**.
+
+### Kết nối một chương trình làm dịch vụ {#connect-a-program-as-a-service}
+
+Một chương trình nói được MCP có thể dùng Infinitary qua lệnh này: thêm `infinitary-axi mcp --as <name>` vào cài đặt MCP của nó, với một tên ngắn do bạn đặt.
+Lần gọi đầu tiên của nó hiện một thẻ hỏi có cho phép nó hay không.
+Thẻ liệt kê những gì nó được làm, gồm đọc, ghi chú, trò chuyện với thuyền phó của bạn, trả lời thẻ, chạy tác vụ, xem mỗi màn hình đang hiện thẻ nào, chụp ảnh các cửa sổ của bạn và chạy lệnh Infinitary trên các màn hình của bạn, cùng mỗi sự đồng ý mà nó có thể bấm, chẳng hạn gộp hoặc bỏ qua một tác vụ.
+Mỗi mục được đánh dấu theo yêu cầu của chương trình, và bạn đánh dấu hoặc bỏ dấu trước khi bấm **Cho phép**.
+Cho đến khi bạn trả lời, mọi lần gọi của nó đều bị từ chối, và **Để sau** giữ nó bị từ chối cho đến khi bạn gỡ bỏ nó.
+
+Khi đã được cho phép, những gì nó thay đổi đều được ghi **Từ** kèm tên của nó, trong cửa sổ và với thuyền phó của bạn.
+Một chương trình được phép trả lời thẻ sẽ bấm nút của thẻ và trả lời câu hỏi của thẻ như cú bấm của bạn trong cửa sổ: nút mặc định chờ đủ mọi câu trả lời bắt buộc, và một thẻ đã thay đổi kể từ khi chương trình đọc nó sẽ bị từ chối, kèm theo thẻ như hiện tại.
+Chương trình được cho biết những lựa chọn nào nó không được làm và vì sao: một thẻ nó không được trả lời, một sự đồng ý bạn không đánh dấu, hoặc một nút cần chính bạn có mặt.
+Khi một chương trình đã kết nối, **Dịch vụ đã kết nối** là ô đầu tiên của trang. Ở đó, mỗi chương trình cho thấy các khả năng và sự đồng ý của nó dưới dạng ô đánh dấu, cùng lần cuối nó hỏi là khi nào, kèm **Tạm dừng** và **Gỡ bỏ**.
+Bạn đánh dấu hoặc bỏ đánh dấu bất kỳ ô nào ở đó vào bất cứ lúc nào, mà không cần gỡ chương trình.
+Bỏ đánh dấu có hiệu lực từ lần gọi kế tiếp của chương trình, và công cụ của một khả năng mới đánh dấu xuất hiện khi chương trình liệt kê lại các công cụ của nó, chẳng hạn khi nó khởi động lại.
+Một sự đồng ý bạn không đánh dấu sẽ bị từ chối với chương trình đó và để lại cho chính bạn bấm.
+Infinitary cũng hỏi bạn trên một thẻ khi một chương trình bị từ chối nút: **Cho phép loại này** thêm các sự đồng ý còn thiếu, **Cho phép tất cả** để chương trình nhấn mọi nút, bây giờ và về sau, kể cả Hợp nhất và chi tiêu, còn **Để sau** không đổi gì và không hỏi lại về nút đó. Chương trình nhấn lại khi bạn cho phép.
+Mỗi chương trình có một công tắc, **Hỏi tôi trên thẻ khi chương trình này bấm nút mà nó không được phép**, trong Cài đặt, Tích hợp. Công tắc bật cho đến khi bạn tắt; khi tắt, một nút bị từ chối không hỏi gì và chờ lượt bấm của chính bạn ở đó.
+Mỗi chương trình còn có một công tắc **Cho phép tất cả**. Khi bật, mọi khả năng và sự đồng ý đều được tính là đã cho phép, kể cả các loại thêm về sau, và các ô riêng lẻ hiện là đã được bao phủ; khi tắt, các ô bạn tự chọn có hiệu lực trở lại như bạn đã để. Mỗi thay đổi bạn hoặc một chương trình quản trị thực hiện với một khả năng, một sự đồng ý hoặc công tắc đều để lại một dòng trong Hoạt động, nêu tên chương trình và điều đã đổi.
+Mỗi loại nút đều có một sự đồng ý, từ gộp thay đổi đến phê duyệt Bí mật, nên một chương trình được đánh dấu tất cả sẽ bấm được các nút mà bạn bấm.
+**Cho phép hoặc từ chối các chương trình khác, và đặt những gì mỗi chương trình được làm** biến một chương trình thành quản trị viên: nó cho các chương trình khác vào mà không cần thẻ, đặt những gì mỗi chương trình được làm, và có thể biến một chương trình khác thành quản trị viên.
+Một chương trình bạn đã trả lời **Để sau**, hoặc đã giới hạn ở một dự án, vẫn giữ nguyên như bạn để.
+Một phê duyệt Bí mật mà chương trình cho phép vẫn hỏi xác nhận của hệ thống trên máy tính của bạn.
+Một nút lấy những gì bạn nhập hoặc đánh dấu trong các ô Bí mật của chính Infinitary, hoặc mật khẩu quản trị viên, vẫn là của bạn dù bạn đánh dấu gì.
+
+Bạn, hoặc một tác nhân do chính bạn chạy, có thể làm điều tương tự từ terminal: `infinitary-axi program` liệt kê các chương trình, `infinitary-axi program allow <name> <ability or consent>` cho một chương trình vào hoặc cho nó thêm quyền, và `infinitary-axi program clear` bớt quyền đi.
+Các dấu chọn được lưu trong `connector/connector.json` ở thư mục dữ liệu của Infinitary, và một thay đổi ghi vào đó có hiệu lực từ lần gọi tiếp theo của chương trình.
+Các chương trình kết nối bằng cùng một tên dùng chung dấu chọn của tên đó, nên hãy đặt cho mỗi chương trình một tên riêng.
+
+Một chương trình được phép xem các màn hình của bạn sẽ đọc thẻ mà mỗi cửa sổ, iPhone và iPad đang hiện ở phía trước, cùng các lựa chọn của thẻ, và có thể đưa một thẻ đang mở lên trước trên một trong số đó.
+Chương trình cũng có thể yêu cầu các màn hình của một máy tính hoặc điện thoại theo tên của nó, và nếu được phép đọc thẻ, cả thẻ đầy đủ ở phía trước, chỉ trong một yêu cầu.
+Nó cũng có thể làm mọi thứ trong cửa sổ Infinitary trên một trong các máy tính của bạn to hơn hoặc nhỏ hơn, kể cả chữ trên thẻ, như **Kích thước** trong Cài đặt, Giao diện, để bạn có thể bảo nó rằng chữ quá nhỏ để đọc.
+Nó nêu tên máy tính và yêu cầu 80, 90, 100, 110, 125 hoặc 150%, hoặc to hơn hay nhỏ hơn một bậc.
+**Let programs zoom your windows**, trong **Dịch vụ đã kết nối**, ngăn mọi chương trình làm điều đó; nó bật cho đến khi bạn tắt.
+iPhone hoặc iPad giữ Cỡ chữ riêng của nó, nên không chương trình nào thay đổi được.
+Một chương trình được phép đọc thẻ của bạn có thể đọc tối đa 50 thẻ trong một yêu cầu, và một chương trình được phép trả lời có thể bấm Đã hiểu hoặc Xong trên tối đa 50 ghi chú trong một yêu cầu, nên không cần một yêu cầu cho mỗi thẻ.
+**Let programs read and finish many cards at once**, trong **Dịch vụ đã kết nối**, ngăn cả hai; nó bật cho đến khi bạn tắt.
+Khi một chương trình bấm một lựa chọn trên thẻ mà một màn hình đang hiện, nút đó hiện như đã được bấm ở đó trước khi thẻ rời đi, và các nút khác của thẻ chờ.
+Một chương trình được phép xem các màn hình và đọc các thẻ của bạn cũng có thể chụp ảnh một cửa sổ đúng như nó đang hiện lúc này, trên máy tính này hoặc trong một cửa sổ Mac đã liên kết.
+Chương trình tự xem ảnh đó, hoặc gửi ảnh kèm lời của nó cho thuyền phó của bạn hay cho thủy thủ của một tác vụ.
+Chương trình cũng có thể yêu cầu ảnh của mọi màn hình, hoặc chỉ các màn hình của một máy tính, trong cùng yêu cầu đọc các thẻ của chúng.
+iPhone và iPad chưa chụp được.
+Một chương trình được phép chạy lệnh Infinitary sẽ chạy bất kỳ lệnh nào trong tìm kiếm lệnh trên màn hình mà nó chỉ định, như khi bấm phím của lệnh đó ở đó.
+Một lệnh bấm nút của thẻ, chẳng hạn một lựa chọn có đánh số, chỉ chạy cho chương trình cũng được phép trả lời thẻ, và kiểm tra cùng những sự đồng ý như các lần bấm khác của nó.
+
+Chọn một dự án ở hàng **Giới hạn trong một dự án** để biến chương trình thành máy khách của dự án đó.
+Khi đó nó xem và trả lời ngay mọi thẻ đang mở của các tác vụ trong dự án, được đánh dấu **Từ** tên của nó, và không gì khác; các ô chọn khả năng và sự đồng ý nhường chỗ cho một ghi chú nêu tên dự án, và không có sự đồng ý nào được bấm thay cho nó.
+Chọn **Không giới hạn** để bỏ giới hạn.
+
+Trong hàng **Trang trả lời** của một client, bấm **Tạo liên kết** để đưa trang lên mạng và sao chép địa chỉ; hãy nhập địa chỉ công khai trước nếu có proxy đứng trước máy tính này.
+Ai có liên kết sẽ thấy các thẻ đang mở của dự án đó và bấm được nút của chúng, mỗi lần bấm được đánh dấu **Từ** tên của client; nút cần một trong các sự đồng ý của bạn vẫn chỉ bạn bấm được.
+**Sao chép liên kết** sao chép lại cùng địa chỉ, **Liên kết mới** thay thế và kết thúc liên kết cũ, còn **Kết thúc liên kết** đóng trang.
+
+## Liên kết nhật ký {#log-links}
+
+**Liên kết nhật ký**, trong cùng danh sách, cho phép một thiết bị khác đọc nhật ký của thuyền phó của bạn trong trình duyệt.
+Nhấn **Liên kết nhật ký mới**, đặt tên cho thiết bị, và liên kết được sao chép đúng một lần: mở nó trên thiết bị đó, trong tailnet của bạn, khi chế độ xem web đang bật.
+Trang hiển thị cuộc trò chuyện của thuyền phó và nhật ký máy chủ, mới nhất ở dưới, kèm bộ lọc; `1` hoặc `2` để chuyển tab, `/` để lọc và `End` để nhảy tới dòng mới nhất.
+**Kết thúc liên kết** dừng thiết bị đó ngay lập tức, và thiết bị có liên kết đã kết thúc sẽ không nhận được gì nữa.
+Thông tin xác thực được ẩn, nhưng lời của chính bạn, thẻ và đường dẫn vẫn hiển thị, nên chỉ tạo liên kết cho thiết bị bạn tin cậy.
 
 ## Trang riêng tư {#private-sites}
 

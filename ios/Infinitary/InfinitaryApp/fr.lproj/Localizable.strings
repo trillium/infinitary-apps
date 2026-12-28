@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "Carte";
 "phoneShortcutOpenDescription" = "Ouvre Infinitary sur une carte qui vous attend : la plus récente, ou celle que vous choisissez.";
 "phoneShortcutOpenTitle" = "Ouvrir une carte en attente";
+"phoneShortcutReadDescription" = "Ouvre la première carte en attente et la lit à voix haute.";
+"phoneShortcutReadTitle" = "Lire ma carte";

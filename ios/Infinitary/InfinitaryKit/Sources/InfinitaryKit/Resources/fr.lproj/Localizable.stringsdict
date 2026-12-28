@@ -147,6 +147,24 @@
       <string>Infinitary a utilisé une réinitialisation enregistrée de %1$@ pour que le travail en attente continue. Il en reste %2$ld.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>L’automatisation s’exécute désormais toutes les %4$@ minutes au lieu de toutes les %2$@, après %1$ld exécution calme d’affilée - %3$@</string>
+      <key>many</key>
+      <string>L’automatisation s’exécute désormais toutes les %4$@ minutes au lieu de toutes les %2$@, après %1$ld exécutions calmes d’affilée - %3$@</string>
+      <key>other</key>
+      <string>L’automatisation s’exécute désormais toutes les %4$@ minutes au lieu de toutes les %2$@, après %1$ld exécutions calmes d’affilée - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1587,6 +1605,38 @@
       <string>Le message pour %2$@ est conservé, mais %1$ld images après les quatre premières n’ont pas atteint son dossier. Renvoyez-les si elles sont utiles.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld action</string>
+      <key>other</key>
+      <string>%1$ld actions</string>
+    </dict>
+  </dict>
+  <key>dailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2595,6 +2645,22 @@
       <string>%2$@ : %1$ld</string>
     </dict>
   </dict>
+  <key>phoneDailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>phoneFilterWaitingElsewhere</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3061,6 +3127,60 @@
       <string>%1$ld au travail</string>
       <key>other</key>
       <string>%1$ld au travail</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jour, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>many</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld de jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>other</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jours, aucun compte ni modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jour, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>many</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld de jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>other</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jours, aucun compte utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jour, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>many</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld de jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
+      <key>other</key>
+      <string>En attente : jusqu’à %2$@, dans %1$ld jours, aucun modèle utilisable n’est autorisé à l’exécuter selon ses règles « Utiliser quand ». Elle démarre alors toute seule.</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -4485,6 +4605,22 @@
       <string>Chaque fois que de nouveaux événements arrivent. Infinitary vérifie toutes les %1$ld minutes.</string>
     </dict>
   </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
+    </dict>
+  </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -5581,6 +5717,42 @@
       <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
       <key>other</key>
       <string>%2$@ montre %1$ld chiffres, et le pic d’équipage vient toujours en tête. Appuyez sur l’un d’eux sur l’image pour le changer.</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>agent : au plus %1$ld</string>
+      <key>many</key>
+      <string>agents : au plus %1$ld</string>
+      <key>other</key>
+      <string>agents : au plus %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>sa limite de %1$ld agent à la fois est atteinte</string>
+      <key>many</key>
+      <string>sa limite de %1$ld agents à la fois est atteinte</string>
+      <key>other</key>
+      <string>sa limite de %1$ld agents à la fois est atteinte</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>

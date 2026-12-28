@@ -3,6 +3,7 @@
   "crewFirstmateLabel": "大副 - {state}",
   "crewLabelReview": "審查：{name}",
   "crewLabels": "船員標籤",
+  "crewModelNames": "船員的模型名稱",
   "crewNextComputers": "下一組電腦",
   "crewNextProjects": "下一組專案",
   "crewOrbitLabel": "船員 - {working} 位工作中，{idle} 位閒置",

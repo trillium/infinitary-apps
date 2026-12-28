@@ -142,6 +142,7 @@ Quando você aperta **Devolver o controle**, uma pergunta acima da página pede 
 - **Usar sem perguntar** vem primeiro e já vem escolhido para um site novo.
   Uma próxima tarefa abre o site com login feito, sem cartão, e a Atividade dela avisa isso a cada vez.
   Isso nunca vale para um pagamento ou um envio final.
+  Uma tarefa em um modelo que pode usar suas mensagens para melhorá-lo, como o Big Pickle, nunca faz isso e pergunta no cartão dela.
 - Com **Perguntar toda vez**, uma próxima tarefa que precise do site pergunta no cartão dela, que adiciona **Usar meu login em example.com** ao lado de **Fazer login eu mesmo**.
   Um clique deixa o navegador dessa tarefa usar o site, com login feito, sem você digitar nada.
 
@@ -166,7 +167,7 @@ Se um login guardado não fez o login na página, o próximo cartão traz primei
 
 Um site da rede do seu escritório, da sua casa ou da sua VPN só é alcançado depois que você o inclui na lista.
 Quando um tripulante precisa de um, seu imediato pergunta a você em um cartão, como “Permitir que os navegadores das tarefas alcancem wiki.corp.example?”.
-Aperte **Permitir** para adicioná-lo, ou **Agora não**; seu imediato nunca adiciona um por conta própria.
+Aperte **Permitir** para adicioná-lo, ou **Agora não**; seu imediato só adiciona um com o seu próprio clique ou as suas próprias palavras.
 
 A lista fica em **Sites privados**, em Ajustes → **Integrações**, e vale em todos os seus computadores.
 

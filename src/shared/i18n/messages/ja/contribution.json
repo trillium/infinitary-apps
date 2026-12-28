@@ -1,0 +1,9 @@
+{
+  "contributionAskEachChange": "変更ごとに尋ねる",
+  "contributionAskTaskBody": "{project} は、変更ごとの行き先を尋ねます: フォークからのプルリクエストとして {upstream} へ、{fork} に保持、またはこのコンピューターでプルリクエストなしでビルド。",
+  "contributionAskTaskPick": "一等航海士は{pick}を選びました。",
+  "contributionAskTaskReason": "理由：{reason}",
+  "contributionAskTaskTitle": "{task} はどこへ送りますか？",
+  "contributionKeepShort": "フォーク内に残す",
+  "contributionTargetAsk": "{project} の新しいタスクは、変更ごとに行き先を尋ねます。"
+}

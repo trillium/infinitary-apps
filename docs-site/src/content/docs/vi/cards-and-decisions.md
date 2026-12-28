@@ -43,11 +43,14 @@ Bạn cũng có thể nhờ thuyền phó chuyển giữa dạng danh sách và 
 Bộ chuyển có ba phần, **Danh sách**, **Xếp chồng** và **Cuộc trò chuyện**, và làm sáng chế độ xem bạn đang thấy; ⌥⌘← và ⌥⌘→ hiện chế độ xem ở bên trái hoặc bên phải của nó.
 Khi không dùng tới, nó chỉ hiện chế độ xem bạn đang ở; hai phần còn lại hiện ra khi con trỏ hoặc bàn phím đến nó.
 Mỗi thẻ trở thành một hàng, theo cùng thứ tự với chồng thẻ, với loại thẻ, mã tác vụ, tiêu đề và thời điểm thẻ đến; một chấm xanh lam đánh dấu thẻ bạn chưa đọc, và một chấm cam đánh dấu thẻ có thủy thủ đang làm việc lúc này (thay cho chấm xanh lam trong khi tiêu đề vẫn sáng và in đậm).
+Khi các thẻ thuộc về hai dự án trở lên, các hàng của mỗi dự án nằm chung dưới tên dự án đó, dự án có thẻ gấp nhất đứng trước, và các thẻ không thuộc dự án nào nằm dưới **Không thuộc dự án nào**; ↑ và ↓ đi qua các hàng theo thứ tự hiển thị.
 Nhấn vào một hàng, hoặc di chuyển tới nó bằng ↑ và ↓ rồi nhấn Enter, để mở thẻ của hàng đó.
 Khi bạn trả lời hoặc đặt thẻ sang một bên, danh sách trở lại với thẻ tiếp theo được chọn; Esc hoặc **Danh sách** trong bộ chuyển quay về mà không trả lời.
 Khi con trỏ chuột nằm trên một hàng, hàng đó có **Đặt sang một bên**, và một ghi chú còn có dấu kiểm riêng của nó, để bạn xử lý mà không cần mở ra.
 Dấu trừ ở góc trên bên phải thanh tiêu đề của danh sách đặt mọi thẻ sang một bên cùng lúc, như ⌥⇧⌘M (Ctrl+Alt+Shift+M trên Linux và Windows), để dọn trống phần giữa cửa sổ.
 Các thẻ bạn đã đặt sang một bên được gấp lại ở cuối danh sách.
+Bên dưới danh sách và cuộc trò chuyện, một con số như “66 thẻ” nằm ở chỗ các số thứ tự thẻ, cạnh một con số như “4 mới” cho các thẻ bạn chưa đọc.
+Nhấn “4 mới”, hoặc ⌥⇧⌘] (Ctrl+Alt+Shift+] trên Linux và Windows), để mở thẻ đầu tiên trong số đó, rồi thẻ tiếp theo; để chỉ giữ con số, hãy tắt **Mở thẻ mới từ số thẻ mới** trong Cài đặt, Giao diện.
 Nhấn **Xếp chồng** để quay lại xem từng thẻ một; ứng dụng ghi nhớ lựa chọn của bạn.
 
 ## Cạnh nhau trên cửa sổ rộng {#side-by-side-on-a-wide-window}
@@ -191,6 +194,14 @@ Thuyền phó của bạn chỉ đặt một thẻ sang một bên khi bạn yê
 Bạn có thể gọi thẻ bằng lời của mình, kể cả thẻ đã đóng, thẻ đó trở lại ở chế độ chỉ đọc; khi lời bạn khớp với nhiều thẻ, thuyền phó sẽ hỏi bạn muốn nói thẻ nào.
 Thẻ hiện bên trong thẻ của một tự động hóa sẽ di chuyển cùng thẻ đó.
 
+## Hoãn một thẻ {#snoozing-a-card}
+
+Nhấn giữ dấu trừ của thẻ hoặc bấm chuột phải vào đó, hoặc nhấn **Hoãn thẻ** (⌥⌘S, Ctrl+Alt+S trên Linux và Windows) để đặt thẻ sang một bên đến thời điểm bạn chọn: **1 giờ**, **Tối nay** lúc 21:00 (có đến 20:00) hoặc **Ngày mai** lúc 8:00.
+Ngày đổi lúc 4:00, nên Ngày mai lúc 1:00 nghĩa là chính buổi sáng đó, và giờ theo múi giờ của màn hình này.
+Thẻ rời khỏi chồng và chờ trong nhóm thẻ đặt sang một bên của danh sách và dưới Đang chờ bạn trong Tác vụ, đánh dấu **Hoãn đến** thời điểm đó.
+Đến giờ, thẻ quay lại trên cùng như thẻ mới, và mở sớm sẽ kết thúc việc hoãn.
+Trong terminal, `infinitary-axi card act <card id> snooze --until tomorrow` làm điều tương tự, và không có `--until` thì hoãn 1 giờ.
+
 ## Phóng to một thẻ {#maximizing-a-card}
 
 **Phóng to thẻ**, mũi tên ngay trước dấu trừ ở góc thẻ, cho thẻ toàn bộ chiều cao của cửa sổ để đọc nội dung dài; **Khôi phục kích thước thẻ** hoặc Esc trả thẻ về kích thước thường.
@@ -232,9 +243,14 @@ Tìm kiếm hoạt động giống vậy trong một thẻ đã qua, trong [toà
 Một địa chỉ web trong thẻ sẽ mở trong trình duyệt mặc định của bạn khi bạn nhấp, nhấp chuột giữa, chạm hoặc nhấn Enter vào nó.
 Điều đó bao gồm cả địa chỉ mà một thủy thủ viết dưới dạng chữ thường, chẳng hạn một bước bảo mở trang đăng nhập, trên máy tính của bạn và trên iPhone hoặc iPad của bạn.
 Nó nhận các địa chỉ bắt đầu bằng https://, và các địa chỉ http:// trên chính máy tính của bạn.
+Trên máy tính của bạn, một máy tính của bạn được viết bằng tên ngắn và một cổng, chẳng hạn `macbook:8300`, cũng mở như một địa chỉ http://.
+Một tên không phải của máy tính nào của bạn vẫn là chữ thường, và iPhone hoặc iPad của bạn để những tên này ở dạng chữ.
+**Link your computers' addresses in cards** trong [Cài đặt](/vi/settings/#appearance) tắt các liên kết này.
 Một địa chỉ dài sẽ xuống dòng bên trong thẻ.
 Một địa chỉ mà ứng dụng không mở được sẽ giữ nguyên là chữ, trong thẻ và trong chuỗi trao đổi, để không bao giờ trông như một liên kết không làm gì cả.
 Một địa chỉ trong chuỗi trao đổi của thẻ, trong câu trả lời của bạn và của thủy thủ đoàn, cũng mở theo cách đó.
+
+Mã của một thẻ trong chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, cũng là liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy: bấm vào hoặc nhấn Enter để mở thẻ.
 
 ## Sao chép văn bản từ thẻ {#copying-text-from-a-card}
 

@@ -242,6 +242,7 @@
   "integrationsMcpOwnAppCopy": "Копировать",
   "integrationsMcpOwnAppHint": "Для сервера, на котором приложения не могут зарегистрироваться сами. Зарегистрируйте там приложение с этим адресом возврата, затем введите его ID и секрет, если он есть. Infinitary хранит секрет в Секретах.",
   "integrationsMcpOwnAppId": "ID приложения",
+  "integrationsMcpOwnAppOtherSite": "Страница входа сервера {name} находится по адресу {page}, но его документы отправляют код и секрет вашего приложения по адресу {token} — на другой сайт. Infinitary не использует своё приложение, когда вход разделён между разными сайтами.",
   "integrationsMcpOwnAppReturn": "Адрес возврата",
   "integrationsMcpOwnAppSecret": "Секрет приложения, если он есть",
   "integrationsMcpOwnAppTokenAt": "Код и секрет вашего приложения уходят на {host}.",

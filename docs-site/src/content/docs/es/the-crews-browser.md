@@ -142,6 +142,7 @@ Cuando presionas **Devolver el control**, una pregunta sobre la página te pide 
 - **Usarla sin preguntar** va primero y está elegida para un sitio nuevo.
   Una tarea posterior abre el sitio con la sesión iniciada, sin tarjeta, y su Actividad lo dice cada vez.
   Nunca cubre un pago ni un envío final.
+  Una tarea en un modelo que puede usar tus mensajes para mejorarlo, como Big Pickle, nunca lo hace y pregunta en su tarjeta.
 - Con **Preguntarme cada vez**, una tarea posterior que necesita el sitio pregunta en su tarjeta, que agrega **Usar mi sesión de example.com** al lado de **Iniciar sesión yo**.
   Un clic permite que el navegador de esa tarea use el sitio, con la sesión iniciada, y no escribes nada.
 
@@ -166,7 +167,7 @@ Si una sesión guardada no inició la sesión en la página, la siguiente tarjet
 
 Un sitio de la red de tu oficina, de tu casa o de tu VPN solo se alcanza una vez que lo agregas a la lista.
 Cuando un tripulante necesita uno, tu primer oficial te pregunta en una tarjeta, como «¿Permitir que los navegadores de las tareas lleguen a wiki.corp.example?».
-Presiona **Permitir** para agregarlo, o **Ahora no**; tu primer oficial nunca agrega uno por su cuenta.
+Presiona **Permitir** para agregarlo, o **Ahora no**; tu primer oficial solo agrega uno con tu propio clic o tus propias palabras.
 
 La lista está en **Sitios privados**, en Configuración → **Integraciones**, y se aplica en todas tus computadoras.
 

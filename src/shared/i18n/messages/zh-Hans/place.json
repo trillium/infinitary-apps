@@ -61,6 +61,27 @@
   "placeUncomparedWait": "等待一台有空间可以开始的兼容电脑。已有的工作留在开始的地方。",
   "placeUseOnNoneHere": "这台电脑上没有账户可以运行这个项目的工作。在 设置 → 智能 中把这个项目加入某个账户的“用于”。",
   "placeUseOnWait": "等待中：可用的账户都不能运行 {project}。在 设置 → 智能 中把 {project} 加入某个账户的“用于”。",
+  "placeUseWhenWait": "等待中：在 {time} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitAny": "等待中：在 {time} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "other": "等待中：在 {count}天后的{time} 之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。"
+  },
+  "placeUseWhenWaitAnyLater": "等待中：在之后的某一天之前，可用的账户和模型按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitAnyOpen": "等待中：目前可用的账户和模型按“使用时机”规则都不允许运行此任务。一旦有账户或模型允许，会自动开始。",
+  "placeUseWhenWaitDays": {
+    "plural": "count",
+    "other": "等待中：在 {count}天后的{time} 之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。"
+  },
+  "placeUseWhenWaitLater": "等待中：在之后的某一天之前，可用的账户按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitModels": "等待中：在 {time} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "other": "等待中：在 {count}天后的{time} 之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。"
+  },
+  "placeUseWhenWaitModelsLater": "等待中：在之后的某一天之前，可用的模型按“使用时机”规则都不允许运行此任务。到时会自动开始。",
+  "placeUseWhenWaitModelsOpen": "等待中：目前可用的模型按“使用时机”规则都不允许运行此任务。一旦有模型允许，会自动开始。",
+  "placeUseWhenWaitOpen": "等待中：目前可用的账户按“使用时机”规则都不允许运行此任务。一旦有账户允许，会自动开始。",
   "placeWaitMoveAsked": "繁重运行已在 {from} 排队等待 {minutes} 分钟，将在本轮结束时从 {from} 移到 {to}。",
   "placeWaitMoved": "繁重运行已在 {from} 排队等待 {minutes} 分钟，已从 {from} 移到 {to}。",
   "placeWorkHoursMoveAsked": "{from} 接应用发给它的工作的时段已结束，将在本轮结束时从 {from} 移到 {to}。",

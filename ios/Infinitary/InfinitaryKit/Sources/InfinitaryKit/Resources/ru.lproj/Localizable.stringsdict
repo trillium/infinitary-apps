@@ -163,6 +163,26 @@
       <string>Infinitary использовал сохранённый сброс аккаунта %1$@, чтобы ожидающая работа могла продолжиться. Осталось %2$ld сброса.</string>
     </dict>
   </dict>
+  <key>automationPaceChanged</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойного запуска подряд - %3$@</string>
+      <key>few</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+      <key>many</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+      <key>other</key>
+      <string>Автоматизация теперь запускается раз в %4$@ мин вместо раза в %2$@ мин, после %1$ld спокойных запусков подряд - %3$@</string>
+    </dict>
+  </dict>
   <key>automationPanelActiveCount</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -1763,6 +1783,38 @@
       <string>Сообщение члену экипажа %2$@ сохранено, но %1$ld изображения сверх первых четырёх не попали в его папку. Отправьте их ещё раз, если они нужны.</string>
     </dict>
   </dict>
+  <key>cursorlessPanelCount</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld action</string>
+      <key>other</key>
+      <string>%1$ld actions</string>
+    </dict>
+  </dict>
+  <key>dailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>devicesCarryStayed</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -2883,6 +2935,22 @@
       <string>%1$ld %2$@</string>
     </dict>
   </dict>
+  <key>phoneDailyLockCrew</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Your crew keeps working: %1$ld task running</string>
+      <key>other</key>
+      <string>Your crew keeps working: %1$ld tasks running</string>
+    </dict>
+  </dict>
   <key>phoneFilterWaitingElsewhere</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -3401,6 +3469,66 @@
       <string>%1$ld в работе</string>
       <key>other</key>
       <string>%1$ld в работе</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitAnyDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт и ни одна подходящая модель не могут выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни один подходящий аккаунт не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+    </dict>
+  </dict>
+  <key>placeUseWhenWaitModelsDays</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>Ожидание: до %2$@, через %1$ld день ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>few</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>many</key>
+      <string>Ожидание: до %2$@, через %1$ld дней ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
+      <key>other</key>
+      <string>Ожидание: до %2$@, через %1$ld дня ни одна подходящая модель не может выполнять это по правилам «Использовать когда». Тогда задача начнётся сама.</string>
     </dict>
   </dict>
   <key>projectFilesFaultLongKey</key>
@@ -4983,6 +5111,22 @@
       <string>Каждый раз, когда приходят новые события. Infinitary проверяет их раз в %1$ld минуты.</string>
     </dict>
   </dict>
+  <key>settingsBuildContentsDescription</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>%1$ld change this build adds to Infinitary.</string>
+      <key>other</key>
+      <string>%1$ld changes this build adds to Infinitary, newest first.</string>
+    </dict>
+  </dict>
   <key>settingsDecisionsAnswerTagsFit</key>
   <dict>
     <key>NSStringLocalizedFormatKey</key>
@@ -6201,6 +6345,46 @@
       <string>Вид %2$@ показывает %1$ld чисел, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
       <key>other</key>
       <string>Вид %2$@ показывает %1$ld числа, и пиковый размер экипажа всегда идёт первым. Нажмите на одно из них на изображении, чтобы изменить.</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenSumAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@count@</string>
+    <key>count</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>агент: не более %1$ld</string>
+      <key>few</key>
+      <string>агента: не более %1$ld</string>
+      <key>many</key>
+      <string>агентов: не более %1$ld</string>
+      <key>other</key>
+      <string>агентов: не более %1$ld</string>
+    </dict>
+  </dict>
+  <key>settingsUseWhenWhyAgents</key>
+  <dict>
+    <key>NSStringLocalizedFormatKey</key>
+    <string>%1$#@max@</string>
+    <key>max</key>
+    <dict>
+      <key>NSStringFormatSpecTypeKey</key>
+      <string>NSStringPluralRuleType</string>
+      <key>NSStringFormatValueTypeKey</key>
+      <string>ld</string>
+      <key>one</key>
+      <string>достигнут его предел в %1$ld агент одновременно</string>
+      <key>few</key>
+      <string>достигнут его предел в %1$ld агента одновременно</string>
+      <key>many</key>
+      <string>достигнут его предел в %1$ld агентов одновременно</string>
+      <key>other</key>
+      <string>достигнут его предел в %1$ld агентов одновременно</string>
     </dict>
   </dict>
   <key>settleAgoDays</key>

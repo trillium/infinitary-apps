@@ -6915,6 +6915,256 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Use your Google AI plan`;
   }
+  function accountsClaudeSetupTokenLabel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عبر رمز إعداد Claude`;
+      case "de":
+        return `über ein Claude-Setup-Token`;
+      case "es":
+        return `con un token de configuración de Claude`;
+      case "fr":
+        return `avec un jeton de configuration Claude`;
+      case "ja":
+        return `Claude のセットアップトークン経由`;
+      case "ko":
+        return `Claude 설정 토큰 사용`;
+      case "pt-BR":
+        return `com um token de configuração do Claude`;
+      case "ru":
+        return `по токену настройки Claude`;
+      case "vi":
+        return `từ một mã thiết lập Claude`;
+      case "zh-Hans":
+        return `来自 Claude 设置令牌`;
+      case "zh-Hant":
+        return `來自 Claude 設定權杖`;
+      case "en-XA":
+        return `[ƒŕöɱ á Çļáûðé šéţûþ ţöķéñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮from a Claude setup token‬`;
+    }
+    return `from a Claude setup token`;
+  }
+  function accountsClaudeSetupTokenRefused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `توقف العمل مؤقتًا لأن Claude رفض رمز الإعداد. استبدل ملف الرمز، ثم اضغط «إعادة المحاولة».`;
+      case "de":
+        return `Die Arbeit ist pausiert, weil Claude das Setup-Token abgelehnt hat. Ersetze die Token-Datei und tippe dann auf „Erneut versuchen“.`;
+      case "es":
+        return `El trabajo está en pausa porque Claude rechazó el token de configuración. Reemplaza el archivo del token y pulsa Volver a intentar.`;
+      case "fr":
+        return `Le travail est en pause, car Claude a refusé le jeton de configuration. Remplacez le fichier de jeton, puis appuyez sur Réessayer.`;
+      case "ja":
+        return `Claude がセットアップトークンを拒否したため、作業は一時停止中です。トークンファイルを置き換えてから、「もう一度試す」を押してください。`;
+      case "ko":
+        return `Claude가 설정 토큰을 거부해서 작업이 일시 중지됐어요. 토큰 파일을 교체한 뒤 다시 시도를 눌러 주세요.`;
+      case "pt-BR":
+        return `O trabalho está em pausa porque o Claude recusou o token de configuração. Substitua o arquivo do token e clique em Tentar de novo.`;
+      case "ru":
+        return `Работа приостановлена, потому что Claude отклонил токен настройки. Замените файл токена, затем нажмите «Попробовать снова».`;
+      case "vi":
+        return `Công việc đang tạm dừng vì Claude đã từ chối mã thiết lập. Hãy thay tệp mã, rồi nhấn Thử lại.`;
+      case "zh-Hans":
+        return `工作已暂停，因为 Claude 拒绝了设置令牌。请替换令牌文件，然后点按“重试”。`;
+      case "zh-Hant":
+        return `工作已暫停，因為 Claude 拒絕了設定權杖。請替換權杖檔案，然後點一下「再試一次」。`;
+      case "en-XA":
+        return `[Ŵöŕķ îš þáûšéð ƀéçáûšé Çļáûðé ŕéƒûšéð ţĥé šéţûþ ţöķéñ. Ŕéþļáçé ţĥé ţöķéñ ƒîļé, ţĥéñ þŕéšš Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Work is paused because Claude refused the setup token. Replace the token file, then press Try again.‬`;
+    }
+    return `Work is paused because Claude refused the setup token. Replace the token file, then press Try again.`;
+  }
+  function accountsSetupTokenRow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رمز الإعداد`;
+      case "de":
+        return `Setup-Token`;
+      case "es":
+        return `Token de configuración`;
+      case "fr":
+        return `Jeton de configuration`;
+      case "ja":
+        return `セットアップトークン`;
+      case "ko":
+        return `설정 토큰`;
+      case "pt-BR":
+        return `Token de configuração`;
+      case "ru":
+        return `Токен настройки`;
+      case "vi":
+        return `Mã thiết lập`;
+      case "zh-Hans":
+        return `设置令牌`;
+      case "zh-Hant":
+        return `設定權杖`;
+      case "en-XA":
+        return `[Šéţûþ ţöķéñ ~~~~]`;
+      case "ar-XB":
+        return `‮Setup token‬`;
+    }
+    return `Setup token`;
+  }
+  function accountsTokenLogin(input) {
+    const login = input.login;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يسجّل الدخول باسم ${login}`;
+      case "de":
+        return `Meldet sich an als ${login}`;
+      case "es":
+        return `Inicia sesión como ${login}`;
+      case "fr":
+        return `Se connecte en tant que ${login}`;
+      case "ja":
+        return `${login} としてサインインします`;
+      case "ko":
+        return `${login}(으)로 로그인합니다`;
+      case "pt-BR":
+        return `Entra como ${login}`;
+      case "ru":
+        return `Входит как ${login}`;
+      case "vi":
+        return `Đăng nhập là ${login}`;
+      case "zh-Hans":
+        return `以 ${login} 登录`;
+      case "zh-Hant":
+        return `以 ${login} 登入`;
+      case "en-XA":
+        return `[Šîĝñš îñ áš ${login} ~~~~]`;
+      case "ar-XB":
+        return `‮Signs in as ‬${login}`;
+    }
+    return `Signs in as ${login}`;
+  }
+  function accountsTokenLoginTurn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قُرئت بدور قصير واحد`;
+      case "de":
+        return `durch einen kurzen Durchgang gelesen`;
+      case "es":
+        return `leído con un turno corto`;
+      case "fr":
+        return `lu par un court tour`;
+      case "ja":
+        return `短いターン 1 回で読み取り`;
+      case "ko":
+        return `짧은 턴 한 번으로 읽음`;
+      case "pt-BR":
+        return `lido por um turno curto`;
+      case "ru":
+        return `прочитан за один короткий ход`;
+      case "vi":
+        return `đọc bằng một lượt ngắn`;
+      case "zh-Hans":
+        return `通过一次简短对话读取`;
+      case "zh-Hant":
+        return `透過一次簡短對話讀取`;
+      case "en-XA":
+        return `[ŕéáð ƀý öñé šĥöŕţ ţûŕñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮read by one short turn‬`;
+    }
+    return `read by one short turn`;
+  }
+  function accountsTokenLoginUnread() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُقرأ بيانات تسجيل الدخول بعد`;
+      case "de":
+        return `Anmeldung noch nicht gelesen`;
+      case "es":
+        return `Inicio de sesión aún sin leer`;
+      case "fr":
+        return `Connexion pas encore lue`;
+      case "ja":
+        return `サインインはまだ読み取られていません`;
+      case "ko":
+        return `로그인을 아직 읽지 않았습니다`;
+      case "pt-BR":
+        return `Login ainda não lido`;
+      case "ru":
+        return `Вход пока не прочитан`;
+      case "vi":
+        return `Chưa đọc được thông tin đăng nhập`;
+      case "zh-Hans":
+        return `尚未读取登录信息`;
+      case "zh-Hant":
+        return `尚未讀取登入資訊`;
+      case "en-XA":
+        return `[Ļöĝîñ ñöţ ŕéáð ýéţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Login not read yet‬`;
+    }
+    return `Login not read yet`;
+  }
+  function accountsTokenLoginWarning(input) {
+    const login = input.login;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يحتوي الاسم على بريد إلكتروني ليس تسجيل دخول هذا الرمز (${login}).`;
+      case "de":
+        return `Der Name enthält eine E-Mail-Adresse, die nicht zur Anmeldung dieses Tokens gehört (${login}).`;
+      case "es":
+        return `El nombre contiene un correo que no es el inicio de sesión de este token (${login}).`;
+      case "fr":
+        return `Le nom contient une adresse e-mail qui n'est pas la connexion de ce jeton (${login}).`;
+      case "ja":
+        return `名前に、このトークンのサインイン (${login}) とは異なるメールアドレスが含まれています。`;
+      case "ko":
+        return `이름에 이 토큰의 로그인(${login})과 다른 이메일이 들어 있습니다.`;
+      case "pt-BR":
+        return `O nome contém um e-mail que não é o login deste token (${login}).`;
+      case "ru":
+        return `В имени указан адрес почты, который не совпадает со входом этого токена (${login}).`;
+      case "vi":
+        return `Tên chứa một email không phải đăng nhập của token này (${login}).`;
+      case "zh-Hans":
+        return `名称中包含的电子邮件与此令牌的登录（${login}）不一致。`;
+      case "zh-Hant":
+        return `名稱中的電子郵件與此權杖的登入（${login}）不一致。`;
+      case "en-XA":
+        return `[Ţĥé ñáɱé ĥöļðš áñ éɱáîļ ţĥáţ îš ñöţ ţĥîš ţöķéñ'š ļöĝîñ (${login}). ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The name holds an email that is not this token's login (‬${login}‮).‬`;
+    }
+    return `The name holds an email that is not this token's login (${login}).`;
+  }
+  function accountsTokenPaused() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متوقف مؤقتًا: تحقق من تسجيل الدخول ثم استأنفه`;
+      case "de":
+        return `Pausiert: prüfe die Anmeldung, dann setze es fort`;
+      case "es":
+        return `En pausa: comprueba su inicio de sesión y luego reanúdala`;
+      case "fr":
+        return `En pause : vérifiez sa connexion, puis reprenez-la`;
+      case "ja":
+        return `一時停止中: サインインを確認してから再開してください`;
+      case "ko":
+        return `일시 중지됨: 로그인을 확인한 다음 다시 시작하세요`;
+      case "pt-BR":
+        return `Pausado: confira o login e depois retome`;
+      case "ru":
+        return `Приостановлен: проверьте вход, затем возобновите`;
+      case "vi":
+        return `Tạm dừng: kiểm tra thông tin đăng nhập rồi tiếp tục`;
+      case "zh-Hans":
+        return `已暂停：先检查其登录信息，再恢复`;
+      case "zh-Hant":
+        return `已暫停：先檢查其登入資訊，再恢復`;
+      case "en-XA":
+        return `[Þáûšéð: çĥéçķ îţš ļöĝîñ, ţĥéñ ŕéšûɱé îţ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Paused: check its login, then resume it‬`;
+    }
+    return `Paused: check its login, then resume it`;
+  }
   function automationDaysEveryDay() {
     switch (currentLanguage()) {
       case "ar":
@@ -8299,6 +8549,68 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `${days} at ${times}`;
   }
+  function commandHatsTake() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `اختيار كلمة بقبعتها`;
+      case "de":
+        return `Wort über seinen Hut nehmen`;
+      case "es":
+        return `Tomar una palabra por su sombrero`;
+      case "fr":
+        return `Prendre un mot par son chapeau`;
+      case "ja":
+        return `帽子で単語を選ぶ`;
+      case "ko":
+        return `모자로 단어 선택`;
+      case "pt-BR":
+        return `Pegar uma palavra pelo chapéu`;
+      case "ru":
+        return `Взять слово по его шляпе`;
+      case "vi":
+        return `Lấy một từ bằng mũ của nó`;
+      case "zh-Hans":
+        return `通过帽子选取单词`;
+      case "zh-Hant":
+        return `透過帽子選取單字`;
+      case "en-XA":
+        return `[Ţáķé á ŵöŕð ƀý îţš ĥáţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take a word by its hat‬`;
+    }
+    return `Take a word by its hat`;
+  }
+  function commandHatsToggle() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات أو إخفاؤها`;
+      case "de":
+        return `Hüte zeigen oder verbergen`;
+      case "es":
+        return `Mostrar u ocultar sombreros`;
+      case "fr":
+        return `Afficher ou masquer les chapeaux`;
+      case "ja":
+        return `帽子を表示または非表示`;
+      case "ko":
+        return `모자 표시 또는 숨기기`;
+      case "pt-BR":
+        return `Mostrar ou ocultar chapéus`;
+      case "ru":
+        return `Показать или скрыть шляпы`;
+      case "vi":
+        return `Hiện hoặc ẩn mũ`;
+      case "zh-Hans":
+        return `显示或隐藏帽子`;
+      case "zh-Hant":
+        return `顯示或隱藏帽子`;
+      case "en-XA":
+        return `[Šĥöŵ öŕ ĥîðé ĥáţš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show or hide hats‬`;
+    }
+    return `Show or hide hats`;
+  }
   function devicesAwayRestarting() {
     switch (currentLanguage()) {
       case "ar":
@@ -8473,6 +8785,595 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Default‬`;
     }
     return `Default`;
+  }
+  function hatsColorBlue() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `blue`;
+      case "de":
+        return `blue`;
+      case "es":
+        return `blue`;
+      case "fr":
+        return `blue`;
+      case "ja":
+        return `blue`;
+      case "ko":
+        return `blue`;
+      case "pt-BR":
+        return `blue`;
+      case "ru":
+        return `blue`;
+      case "vi":
+        return `blue`;
+      case "zh-Hans":
+        return `blue`;
+      case "zh-Hant":
+        return `blue`;
+      case "en-XA":
+        return `[ƀļûé ~~]`;
+      case "ar-XB":
+        return `‮blue‬`;
+    }
+    return `blue`;
+  }
+  function hatsColorGreen() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `green`;
+      case "de":
+        return `green`;
+      case "es":
+        return `green`;
+      case "fr":
+        return `green`;
+      case "ja":
+        return `green`;
+      case "ko":
+        return `green`;
+      case "pt-BR":
+        return `green`;
+      case "ru":
+        return `green`;
+      case "vi":
+        return `green`;
+      case "zh-Hans":
+        return `green`;
+      case "zh-Hant":
+        return `green`;
+      case "en-XA":
+        return `[ĝŕééñ ~~]`;
+      case "ar-XB":
+        return `‮green‬`;
+    }
+    return `green`;
+  }
+  function hatsColorPink() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `pink`;
+      case "de":
+        return `pink`;
+      case "es":
+        return `pink`;
+      case "fr":
+        return `pink`;
+      case "ja":
+        return `pink`;
+      case "ko":
+        return `pink`;
+      case "pt-BR":
+        return `pink`;
+      case "ru":
+        return `pink`;
+      case "vi":
+        return `pink`;
+      case "zh-Hans":
+        return `pink`;
+      case "zh-Hant":
+        return `pink`;
+      case "en-XA":
+        return `[þîñķ ~~]`;
+      case "ar-XB":
+        return `‮pink‬`;
+    }
+    return `pink`;
+  }
+  function hatsColorRed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `red`;
+      case "de":
+        return `red`;
+      case "es":
+        return `red`;
+      case "fr":
+        return `red`;
+      case "ja":
+        return `red`;
+      case "ko":
+        return `red`;
+      case "pt-BR":
+        return `red`;
+      case "ru":
+        return `red`;
+      case "vi":
+        return `red`;
+      case "zh-Hans":
+        return `red`;
+      case "zh-Hant":
+        return `red`;
+      case "en-XA":
+        return `[ŕéð ~]`;
+      case "ar-XB":
+        return `‮red‬`;
+    }
+    return `red`;
+  }
+  function hatsColorUserColor1() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 1`;
+      case "de":
+        return `Benutzerfarbe 1`;
+      case "es":
+        return `Color propio 1`;
+      case "fr":
+        return `Couleur perso 1`;
+      case "ja":
+        return `ユーザー色 1`;
+      case "ko":
+        return `사용자 색 1`;
+      case "pt-BR":
+        return `Cor própria 1`;
+      case "ru":
+        return `Свой цвет 1`;
+      case "vi":
+        return `Màu riêng 1`;
+      case "zh-Hans":
+        return `自定义颜色 1`;
+      case "zh-Hant":
+        return `自訂顏色 1`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 1 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 1‬`;
+    }
+    return `User color 1`;
+  }
+  function hatsColorUserColor2() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 2`;
+      case "de":
+        return `Benutzerfarbe 2`;
+      case "es":
+        return `Color propio 2`;
+      case "fr":
+        return `Couleur perso 2`;
+      case "ja":
+        return `ユーザー色 2`;
+      case "ko":
+        return `사용자 색 2`;
+      case "pt-BR":
+        return `Cor própria 2`;
+      case "ru":
+        return `Свой цвет 2`;
+      case "vi":
+        return `Màu riêng 2`;
+      case "zh-Hans":
+        return `自定义颜色 2`;
+      case "zh-Hant":
+        return `自訂顏色 2`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 2 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 2‬`;
+    }
+    return `User color 2`;
+  }
+  function hatsColorUserColor3() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 3`;
+      case "de":
+        return `Benutzerfarbe 3`;
+      case "es":
+        return `Color propio 3`;
+      case "fr":
+        return `Couleur perso 3`;
+      case "ja":
+        return `ユーザー色 3`;
+      case "ko":
+        return `사용자 색 3`;
+      case "pt-BR":
+        return `Cor própria 3`;
+      case "ru":
+        return `Свой цвет 3`;
+      case "vi":
+        return `Màu riêng 3`;
+      case "zh-Hans":
+        return `自定义颜色 3`;
+      case "zh-Hant":
+        return `自訂顏色 3`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 3 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 3‬`;
+    }
+    return `User color 3`;
+  }
+  function hatsColorUserColor4() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لون مخصص 4`;
+      case "de":
+        return `Benutzerfarbe 4`;
+      case "es":
+        return `Color propio 4`;
+      case "fr":
+        return `Couleur perso 4`;
+      case "ja":
+        return `ユーザー色 4`;
+      case "ko":
+        return `사용자 색 4`;
+      case "pt-BR":
+        return `Cor própria 4`;
+      case "ru":
+        return `Свой цвет 4`;
+      case "vi":
+        return `Màu riêng 4`;
+      case "zh-Hans":
+        return `自定义颜色 4`;
+      case "zh-Hant":
+        return `自訂顏色 4`;
+      case "en-XA":
+        return `[Ûšéŕ çöļöŕ 4 ~~~~]`;
+      case "ar-XB":
+        return `‮User color 4‬`;
+    }
+    return `User color 4`;
+  }
+  function hatsColorYellow() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `yellow`;
+      case "de":
+        return `yellow`;
+      case "es":
+        return `yellow`;
+      case "fr":
+        return `yellow`;
+      case "ja":
+        return `yellow`;
+      case "ko":
+        return `yellow`;
+      case "pt-BR":
+        return `yellow`;
+      case "ru":
+        return `yellow`;
+      case "vi":
+        return `yellow`;
+      case "zh-Hans":
+        return `yellow`;
+      case "zh-Hant":
+        return `yellow`;
+      case "en-XA":
+        return `[ýéļļöŵ ~~]`;
+      case "ar-XB":
+        return `‮yellow‬`;
+    }
+    return `yellow`;
+  }
+  function hatsShapeBolt() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `bolt`;
+      case "de":
+        return `bolt`;
+      case "es":
+        return `bolt`;
+      case "fr":
+        return `bolt`;
+      case "ja":
+        return `bolt`;
+      case "ko":
+        return `bolt`;
+      case "pt-BR":
+        return `bolt`;
+      case "ru":
+        return `bolt`;
+      case "vi":
+        return `bolt`;
+      case "zh-Hans":
+        return `bolt`;
+      case "zh-Hant":
+        return `bolt`;
+      case "en-XA":
+        return `[ƀöļţ ~~]`;
+      case "ar-XB":
+        return `‮bolt‬`;
+    }
+    return `bolt`;
+  }
+  function hatsShapeCrosshairs() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `crosshairs`;
+      case "de":
+        return `crosshairs`;
+      case "es":
+        return `crosshairs`;
+      case "fr":
+        return `crosshairs`;
+      case "ja":
+        return `crosshairs`;
+      case "ko":
+        return `crosshairs`;
+      case "pt-BR":
+        return `crosshairs`;
+      case "ru":
+        return `crosshairs`;
+      case "vi":
+        return `crosshairs`;
+      case "zh-Hans":
+        return `crosshairs`;
+      case "zh-Hant":
+        return `crosshairs`;
+      case "en-XA":
+        return `[çŕöššĥáîŕš ~~~~]`;
+      case "ar-XB":
+        return `‮crosshairs‬`;
+    }
+    return `crosshairs`;
+  }
+  function hatsShapeCurve() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `curve`;
+      case "de":
+        return `curve`;
+      case "es":
+        return `curve`;
+      case "fr":
+        return `curve`;
+      case "ja":
+        return `curve`;
+      case "ko":
+        return `curve`;
+      case "pt-BR":
+        return `curve`;
+      case "ru":
+        return `curve`;
+      case "vi":
+        return `curve`;
+      case "zh-Hans":
+        return `curve`;
+      case "zh-Hant":
+        return `curve`;
+      case "en-XA":
+        return `[çûŕṽé ~~]`;
+      case "ar-XB":
+        return `‮curve‬`;
+    }
+    return `curve`;
+  }
+  function hatsShapeEx() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ex`;
+      case "de":
+        return `ex`;
+      case "es":
+        return `ex`;
+      case "fr":
+        return `ex`;
+      case "ja":
+        return `ex`;
+      case "ko":
+        return `ex`;
+      case "pt-BR":
+        return `ex`;
+      case "ru":
+        return `ex`;
+      case "vi":
+        return `ex`;
+      case "zh-Hans":
+        return `ex`;
+      case "zh-Hant":
+        return `ex`;
+      case "en-XA":
+        return `[éẋ ~]`;
+      case "ar-XB":
+        return `‮ex‬`;
+    }
+    return `ex`;
+  }
+  function hatsShapeEye() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `eye`;
+      case "de":
+        return `eye`;
+      case "es":
+        return `eye`;
+      case "fr":
+        return `eye`;
+      case "ja":
+        return `eye`;
+      case "ko":
+        return `eye`;
+      case "pt-BR":
+        return `eye`;
+      case "ru":
+        return `eye`;
+      case "vi":
+        return `eye`;
+      case "zh-Hans":
+        return `eye`;
+      case "zh-Hant":
+        return `eye`;
+      case "en-XA":
+        return `[éýé ~]`;
+      case "ar-XB":
+        return `‮eye‬`;
+    }
+    return `eye`;
+  }
+  function hatsShapeFox() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `fox`;
+      case "de":
+        return `fox`;
+      case "es":
+        return `fox`;
+      case "fr":
+        return `fox`;
+      case "ja":
+        return `fox`;
+      case "ko":
+        return `fox`;
+      case "pt-BR":
+        return `fox`;
+      case "ru":
+        return `fox`;
+      case "vi":
+        return `fox`;
+      case "zh-Hans":
+        return `fox`;
+      case "zh-Hant":
+        return `fox`;
+      case "en-XA":
+        return `[ƒöẋ ~]`;
+      case "ar-XB":
+        return `‮fox‬`;
+    }
+    return `fox`;
+  }
+  function hatsShapeFrame() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `frame`;
+      case "de":
+        return `frame`;
+      case "es":
+        return `frame`;
+      case "fr":
+        return `frame`;
+      case "ja":
+        return `frame`;
+      case "ko":
+        return `frame`;
+      case "pt-BR":
+        return `frame`;
+      case "ru":
+        return `frame`;
+      case "vi":
+        return `frame`;
+      case "zh-Hans":
+        return `frame`;
+      case "zh-Hant":
+        return `frame`;
+      case "en-XA":
+        return `[ƒŕáɱé ~~]`;
+      case "ar-XB":
+        return `‮frame‬`;
+    }
+    return `frame`;
+  }
+  function hatsShapeHole() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `hole`;
+      case "de":
+        return `hole`;
+      case "es":
+        return `hole`;
+      case "fr":
+        return `hole`;
+      case "ja":
+        return `hole`;
+      case "ko":
+        return `hole`;
+      case "pt-BR":
+        return `hole`;
+      case "ru":
+        return `hole`;
+      case "vi":
+        return `hole`;
+      case "zh-Hans":
+        return `hole`;
+      case "zh-Hant":
+        return `hole`;
+      case "en-XA":
+        return `[ĥöļé ~~]`;
+      case "ar-XB":
+        return `‮hole‬`;
+    }
+    return `hole`;
+  }
+  function hatsShapePlay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `play`;
+      case "de":
+        return `play`;
+      case "es":
+        return `play`;
+      case "fr":
+        return `play`;
+      case "ja":
+        return `play`;
+      case "ko":
+        return `play`;
+      case "pt-BR":
+        return `play`;
+      case "ru":
+        return `play`;
+      case "vi":
+        return `play`;
+      case "zh-Hans":
+        return `play`;
+      case "zh-Hant":
+        return `play`;
+      case "en-XA":
+        return `[þļáý ~~]`;
+      case "ar-XB":
+        return `‮play‬`;
+    }
+    return `play`;
+  }
+  function hatsShapeWing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `wing`;
+      case "de":
+        return `wing`;
+      case "es":
+        return `wing`;
+      case "fr":
+        return `wing`;
+      case "ja":
+        return `wing`;
+      case "ko":
+        return `wing`;
+      case "pt-BR":
+        return `wing`;
+      case "ru":
+        return `wing`;
+      case "vi":
+        return `wing`;
+      case "zh-Hans":
+        return `wing`;
+      case "zh-Hant":
+        return `wing`;
+      case "en-XA":
+        return `[ŵîñĝ ~~]`;
+      case "ar-XB":
+        return `‮wing‬`;
+    }
+    return `wing`;
   }
   function panelAllow() {
     switch (currentLanguage()) {
@@ -12926,6 +13827,442 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Custom API‬`;
     }
     return `Custom API`;
+  }
+  function settingsKeyboardCursorless() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `Cursorless`;
+      case "de":
+        return `Cursorless`;
+      case "es":
+        return `Cursorless`;
+      case "fr":
+        return `Cursorless`;
+      case "ja":
+        return `Cursorless`;
+      case "ko":
+        return `Cursorless`;
+      case "pt-BR":
+        return `Cursorless`;
+      case "ru":
+        return `Cursorless`;
+      case "vi":
+        return `Cursorless`;
+      case "zh-Hans":
+        return `Cursorless`;
+      case "zh-Hant":
+        return `Cursorless`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless‬`;
+    }
+    return `Cursorless`;
+  }
+  function settingsKeyboardCursorlessColors() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ألوان القبعات`;
+      case "de":
+        return `Hutfarben`;
+      case "es":
+        return `Colores de sombrero`;
+      case "fr":
+        return `Couleurs des chapeaux`;
+      case "ja":
+        return `帽子の色`;
+      case "ko":
+        return `모자 색`;
+      case "pt-BR":
+        return `Cores dos chapéus`;
+      case "ru":
+        return `Цвета шляп`;
+      case "vi":
+        return `Màu mũ`;
+      case "zh-Hans":
+        return `帽子颜色`;
+      case "zh-Hant":
+        return `帽子顏色`;
+      case "en-XA":
+        return `[Ĥáţ çöļöŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat colors‬`;
+    }
+    return `Hat colors`;
+  }
+  function settingsKeyboardCursorlessColorsDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الألوان التي يمكن أن تكون للقبعة. ألوان أقل تعني قبعات أقل في الشاشة الواحدة.`;
+      case "de":
+        return `Die Farben, die ein Hut haben darf. Weniger Farben bedeuten weniger Hüte auf einem Bildschirm.`;
+      case "es":
+        return `Los colores que puede tener un sombrero. Menos colores significan menos sombreros en una pantalla.`;
+      case "fr":
+        return `Les couleurs qu’un chapeau peut avoir. Moins de couleurs, c’est moins de chapeaux à l’écran.`;
+      case "ja":
+        return `帽子に使える色です。色が少ないと、1画面の帽子も少なくなります。`;
+      case "ko":
+        return `모자가 가질 수 있는 색입니다. 색이 적으면 한 화면의 모자도 적습니다.`;
+      case "pt-BR":
+        return `As cores que um chapéu pode ter. Menos cores significam menos chapéus em uma tela.`;
+      case "ru":
+        return `Какие цвета может иметь шляпа. Меньше цветов — меньше шляп на экране.`;
+      case "vi":
+        return `Các màu một chiếc mũ có thể có. Ít màu thì ít mũ trên một màn hình.`;
+      case "zh-Hans":
+        return `帽子可以使用的颜色。颜色越少，一屏上的帽子越少。`;
+      case "zh-Hant":
+        return `帽子可以使用的顏色。顏色越少，一個畫面上的帽子越少。`;
+      case "en-XA":
+        return `[Ţĥé çöļöŕš á ĥáţ ɱáý ĥáṽé. Ƒéŵéŕ çöļöŕš ɱéáñ ƒéŵéŕ ĥáţš öñ öñé šçŕééñ. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The colors a hat may have. Fewer colors mean fewer hats on one screen.‬`;
+    }
+    return `The colors a hat may have. Fewer colors mean fewer hats on one screen.`;
+  }
+  function settingsKeyboardCursorlessDescription(input) {
+    const take = input.take;
+    const toggle = input.toggle;
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضع قبعة ملونة فوق كلمات النافذة ويسمّي الكلمة بقبعتها. أوامرها هي ${toggle} و${take}.`;
+      case "de":
+        return `Setzt einen farbigen Hut über die Wörter im Fenster, damit du ein Wort über seinen Hut nennen kannst. Seine Befehle sind ${toggle} und ${take}.`;
+      case "es":
+        return `Pone un sombrero de color sobre las palabras de la ventana y nombra una palabra por su sombrero. Sus comandos son ${toggle} y ${take}.`;
+      case "fr":
+        return `Pose un chapeau coloré sur les mots que la fenêtre affiche et désigne un mot par son chapeau. Ses commandes sont ${toggle} et ${take}.`;
+      case "ja":
+        return `ウィンドウの単語に色付きの帽子を付け、帽子で単語を指定できるようにします。コマンドは ${toggle} と ${take} です。`;
+      case "ko":
+        return `창에 보이는 단어 위에 색깔 모자를 씌워 모자로 단어를 부를 수 있게 합니다. 명령은 ${toggle}과 ${take}입니다.`;
+      case "pt-BR":
+        return `Coloca um chapéu colorido sobre as palavras que a janela mostra e nomeia uma palavra pelo chapéu. Seus comandos são ${toggle} e ${take}.`;
+      case "ru":
+        return `Ставит цветную шляпу над словами в окне и называет слово по его шляпе. Его команды: ${toggle} и ${take}.`;
+      case "vi":
+        return `Đặt một chiếc mũ màu lên các từ cửa sổ hiện và gọi một từ bằng mũ của nó. Các lệnh của nó là ${toggle} và ${take}.`;
+      case "zh-Hans":
+        return `在窗口显示的单词上戴一顶彩色帽子，并通过帽子称呼单词。相关命令是 ${toggle} 和 ${take}。`;
+      case "zh-Hant":
+        return `在視窗顯示的單字上戴一頂彩色帽子，並透過帽子稱呼單字。相關命令是 ${toggle} 和 ${take}。`;
+      case "en-XA":
+        return `[Þûţ á çöļöŕéð ĥáţ öṽéŕ ţĥé ŵöŕðš ţĥé ŵîñðöŵ šĥöŵš, áñð ñáɱé á ŵöŕð ƀý îţš ĥáţ. Îţš çöɱɱáñðš áŕé ${toggle} áñð ${take}. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ‬${toggle}‮ and ‬${take}‮.‬`;
+    }
+    return `Put a colored hat over the words the window shows, and name a word by its hat. Its commands are ${toggle} and ${take}.`;
+  }
+  function settingsKeyboardCursorlessHeight() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `ارتفاع القبعة`;
+      case "de":
+        return `Huthöhe`;
+      case "es":
+        return `Altura del sombrero`;
+      case "fr":
+        return `Hauteur des chapeaux`;
+      case "ja":
+        return `帽子の高さ`;
+      case "ko":
+        return `모자 높이`;
+      case "pt-BR":
+        return `Altura do chapéu`;
+      case "ru":
+        return `Высота шляп`;
+      case "vi":
+        return `Độ cao mũ`;
+      case "zh-Hans":
+        return `帽子高度`;
+      case "zh-Hant":
+        return `帽子高度`;
+      case "en-XA":
+        return `[Ĥáţ ĥéîĝĥţ ~~~~]`;
+      case "ar-XB":
+        return `‮Hat height‬`;
+    }
+    return `Hat height`;
+  }
+  function settingsKeyboardCursorlessHeightDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار ارتفاع القبعات فوق حروفها، بالنسبة المئوية من حجم النص.`;
+      case "de":
+        return `Wie weit die Hüte über ihren Buchstaben schweben, in Prozent der Textgröße.`;
+      case "es":
+        return `Cuánto se elevan los sombreros sobre sus letras, en porcentaje del tamaño del texto.`;
+      case "fr":
+        return `De combien les chapeaux s’élèvent au-dessus de leurs lettres, en pourcentage de la taille du texte.`;
+      case "ja":
+        return `帽子が文字の上にどれだけ浮くか、文字サイズに対するパーセントです。`;
+      case "ko":
+        return `모자가 글자 위로 얼마나 떠오르는지 글자 크기의 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto os chapéus sobem acima das letras, em porcentagem do tamanho do texto.`;
+      case "ru":
+        return `Насколько шляпы приподняты над буквами, в процентах от размера текста.`;
+      case "vi":
+        return `Mũ nâng lên trên chữ bao xa, tính theo phần trăm cỡ chữ.`;
+      case "zh-Hans":
+        return `帽子高出字母多少，以文字大小的百分比计。`;
+      case "zh-Hant":
+        return `帽子高出字母多少，以文字大小的百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ƒáŕ ţĥé ĥáţš ŕîšé áƀöṽé ţĥéîŕ ļéţţéŕš, îñ þéŕçéñţ öƒ ţĥé ţéẋţ šîžé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How far the hats rise above their letters, in percent of the text size.‬`;
+    }
+    return `How far the hats rise above their letters, in percent of the text size.`;
+  }
+  function settingsKeyboardCursorlessShapes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أشكال القبعات`;
+      case "de":
+        return `Hutformen`;
+      case "es":
+        return `Formas de sombrero`;
+      case "fr":
+        return `Formes des chapeaux`;
+      case "ja":
+        return `帽子の形`;
+      case "ko":
+        return `모자 모양`;
+      case "pt-BR":
+        return `Formas dos chapéus`;
+      case "ru":
+        return `Формы шляп`;
+      case "vi":
+        return `Hình dạng mũ`;
+      case "zh-Hans":
+        return `帽子形状`;
+      case "zh-Hant":
+        return `帽子形狀`;
+      case "en-XA":
+        return `[Ĥáţ šĥáþéš ~~~~]`;
+      case "ar-XB":
+        return `‮Hat shapes‬`;
+    }
+    return `Hat shapes`;
+  }
+  function settingsKeyboardCursorlessShapesDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يضيف كل شكل قبعة أخرى لكل لون. الشكل العادي مفعّل دائمًا.`;
+      case "de":
+        return `Jede Form fügt pro Farbe einen weiteren Hut hinzu. Die schlichte Form ist immer an.`;
+      case "es":
+        return `Cada forma añade otro sombrero por color. La forma simple siempre está activa.`;
+      case "fr":
+        return `Chaque forme ajoute un chapeau par couleur. La forme simple est toujours active.`;
+      case "ja":
+        return `形を足すと、色ごとに帽子が増えます。シンプルな形は常にオンです。`;
+      case "ko":
+        return `모양을 더하면 색마다 모자가 늘어납니다. 기본 모양은 항상 켜져 있습니다.`;
+      case "pt-BR":
+        return `Cada forma acrescenta outro chapéu por cor. A forma simples fica sempre ligada.`;
+      case "ru":
+        return `Каждая форма добавляет ещё одну шляпу на цвет. Простая форма включена всегда.`;
+      case "vi":
+        return `Mỗi hình dạng thêm một mũ cho mỗi màu. Hình dạng trơn luôn bật.`;
+      case "zh-Hans":
+        return `每种形状为每种颜色多增加一顶帽子。普通形状始终开启。`;
+      case "zh-Hant":
+        return `每種形狀為每種顏色多增加一頂帽子。一般形狀永遠開啟。`;
+      case "en-XA":
+        return `[Éáçĥ šĥáþé áððš áñöţĥéŕ ĥáţ þéŕ çöļöŕ. Ţĥé þļáîñ šĥáþé îš áļŵáýš öñ. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each shape adds another hat per color. The plain shape is always on.‬`;
+    }
+    return `Each shape adds another hat per color. The plain shape is always on.`;
+  }
+  function settingsKeyboardCursorlessShowOnStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إظهار القبعات عند البدء`;
+      case "de":
+        return `Hüte beim Start zeigen`;
+      case "es":
+        return `Mostrar sombreros al inicio`;
+      case "fr":
+        return `Afficher les chapeaux au démarrage`;
+      case "ja":
+        return `起動時に帽子を表示`;
+      case "ko":
+        return `시작할 때 모자 표시`;
+      case "pt-BR":
+        return `Mostrar chapéus ao iniciar`;
+      case "ru":
+        return `Показывать шляпы при запуске`;
+      case "vi":
+        return `Hiện mũ khi bắt đầu`;
+      case "zh-Hans":
+        return `启动时显示帽子`;
+      case "zh-Hant":
+        return `啟動時顯示帽子`;
+      case "en-XA":
+        return `[Šĥöŵ ĥáţš áţ šţáŕţ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Show hats at start‬`;
+    }
+    return `Show hats at start`;
+  }
+  function settingsKeyboardCursorlessShowOnStartDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عند تشغيل Cursorless تظهر القبعات فورًا. وإلا تبقى مخفية حتى تظهرها.`;
+      case "de":
+        return `Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.`;
+      case "es":
+        return `Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.`;
+      case "fr":
+        return `Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.`;
+      case "ja":
+        return `Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。`;
+      case "ko":
+        return `Cursorless를 켜면 모자가 바로 표시됩니다. 아니면 표시할 때까지 숨겨져 있습니다.`;
+      case "pt-BR":
+        return `Quando o Cursorless liga, os chapéus aparecem na hora. Senão, ficam ocultos até você mostrá-los.`;
+      case "ru":
+        return `Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.`;
+      case "vi":
+        return `Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.`;
+      case "zh-Hans":
+        return `开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。`;
+      case "zh-Hant":
+        return `開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。`;
+      case "en-XA":
+        return `[Ŵĥéñ Çûŕšöŕļéšš ţûŕñš öñ, ţĥé ĥáţš šĥöŵ áţ öñçé. Öţĥéŕŵîšé ţĥéý šţáý ĥîððéñ ûñţîļ ýöû šĥöŵ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.‬`;
+    }
+    return `When Cursorless turns on, the hats show at once. Otherwise they stay hidden until you show them.`;
+  }
+  function settingsKeyboardCursorlessSize() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `حجم القبعة`;
+      case "de":
+        return `Hutgröße`;
+      case "es":
+        return `Tamaño del sombrero`;
+      case "fr":
+        return `Taille des chapeaux`;
+      case "ja":
+        return `帽子のサイズ`;
+      case "ko":
+        return `모자 크기`;
+      case "pt-BR":
+        return `Tamanho do chapéu`;
+      case "ru":
+        return `Размер шляп`;
+      case "vi":
+        return `Cỡ mũ`;
+      case "zh-Hans":
+        return `帽子大小`;
+      case "zh-Hant":
+        return `帽子大小`;
+      case "en-XA":
+        return `[Ĥáţ šîžé ~~~]`;
+      case "ar-XB":
+        return `‮Hat size‬`;
+    }
+    return `Hat size`;
+  }
+  function settingsKeyboardCursorlessSizeDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مقدار تكبير القبعات أو تصغيرها عن المعتاد، بالنسبة المئوية.`;
+      case "de":
+        return `Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.`;
+      case "es":
+        return `Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.`;
+      case "fr":
+        return `De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.`;
+      case "ja":
+        return `帽子を標準より大きく、または小さく描く割合（パーセント）です。`;
+      case "ko":
+        return `모자를 보통보다 얼마나 크거나 작게 그리는지 퍼센트로 정합니다.`;
+      case "pt-BR":
+        return `Quanto maiores ou menores que o normal os chapéus são desenhados, em porcentagem.`;
+      case "ru":
+        return `Насколько шляпы крупнее или мельче обычного, в процентах.`;
+      case "vi":
+        return `Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.`;
+      case "zh-Hans":
+        return `帽子比正常大小放大或缩小多少，以百分比计。`;
+      case "zh-Hant":
+        return `帽子比正常大小放大或縮小多少，以百分比計。`;
+      case "en-XA":
+        return `[Ĥöŵ ɱûçĥ ļáŕĝéŕ öŕ šɱáļļéŕ ţĥáñ ñöŕɱáļ ţĥé ĥáţš ðŕáŵ, îñ þéŕçéñţ. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
+    }
+    return `How much larger or smaller than normal the hats draw, in percent.`;
+  }
+  function settingsKeyboardCursorlessSummaryOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless متوقفة`;
+      case "de":
+        return `Cursorless-Hüte sind aus`;
+      case "es":
+        return `Los sombreros de Cursorless están desactivados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont désactivés`;
+      case "ja":
+        return `Cursorless の帽子はオフです`;
+      case "ko":
+        return `Cursorless 모자가 꺼져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão desativados`;
+      case "ru":
+        return `Шляпы Cursorless выключены`;
+      case "vi":
+        return `Mũ Cursorless đang tắt`;
+      case "zh-Hans":
+        return `Cursorless 帽子已关闭`;
+      case "zh-Hant":
+        return `Cursorless 帽子已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are off‬`;
+    }
+    return `Cursorless hats are off`;
+  }
+  function settingsKeyboardCursorlessSummaryOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless مفعّلة`;
+      case "de":
+        return `Cursorless-Hüte sind an`;
+      case "es":
+        return `Los sombreros de Cursorless están activados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont activés`;
+      case "ja":
+        return `Cursorless の帽子はオンです`;
+      case "ko":
+        return `Cursorless 모자가 켜져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão ativados`;
+      case "ru":
+        return `Шляпы Cursorless включены`;
+      case "vi":
+        return `Mũ Cursorless đang bật`;
+      case "zh-Hans":
+        return `Cursorless 帽子已开启`;
+      case "zh-Hant":
+        return `Cursorless 帽子已開啟`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are on‬`;
+    }
+    return `Cursorless hats are on`;
   }
   function settingsPhoneAccountsThere(input) {
     const home = input.home;
@@ -23586,6 +24923,623 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Each subtotal includes the model calls made for its tasks.`;
   }
+  function settingsUseWhenAlways() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `دائمًا`;
+      case "de":
+        return `immer`;
+      case "es":
+        return `siempre`;
+      case "fr":
+        return `toujours`;
+      case "ja":
+        return `常に`;
+      case "ko":
+        return `항상`;
+      case "pt-BR":
+        return `sempre`;
+      case "ru":
+        return `всегда`;
+      case "vi":
+        return `luôn luôn`;
+      case "zh-Hans":
+        return `始终`;
+      case "zh-Hant":
+        return `一律`;
+      case "en-XA":
+        return `[áļŵáýš ~~]`;
+      case "ar-XB":
+        return `‮always‬`;
+    }
+    return `always`;
+  }
+  function settingsUseWhenDaysEvery() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `كل يوم`;
+      case "de":
+        return `täglich`;
+      case "es":
+        return `todos los días`;
+      case "fr":
+        return `tous les jours`;
+      case "ja":
+        return `毎日`;
+      case "ko":
+        return `매일`;
+      case "pt-BR":
+        return `todos os dias`;
+      case "ru":
+        return `каждый день`;
+      case "vi":
+        return `mỗi ngày`;
+      case "zh-Hans":
+        return `每天`;
+      case "zh-Hant":
+        return `每天`;
+      case "en-XA":
+        return `[éṽéŕý ðáý ~~~]`;
+      case "ar-XB":
+        return `‮every day‬`;
+    }
+    return `every day`;
+  }
+  function settingsUseWhenDaysWeekdays() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أيام الأسبوع`;
+      case "de":
+        return `werktags`;
+      case "es":
+        return `entre semana`;
+      case "fr":
+        return `en semaine`;
+      case "ja":
+        return `平日`;
+      case "ko":
+        return `평일`;
+      case "pt-BR":
+        return `dias úteis`;
+      case "ru":
+        return `по будням`;
+      case "vi":
+        return `ngày thường`;
+      case "zh-Hans":
+        return `工作日`;
+      case "zh-Hant":
+        return `平日`;
+      case "en-XA":
+        return `[ŵééķðáýš ~~~]`;
+      case "ar-XB":
+        return `‮weekdays‬`;
+    }
+    return `weekdays`;
+  }
+  function settingsUseWhenDaysWeekends() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `عطلات نهاية الأسبوع`;
+      case "de":
+        return `am Wochenende`;
+      case "es":
+        return `fines de semana`;
+      case "fr":
+        return `le week-end`;
+      case "ja":
+        return `週末`;
+      case "ko":
+        return `주말`;
+      case "pt-BR":
+        return `fins de semana`;
+      case "ru":
+        return `по выходным`;
+      case "vi":
+        return `cuối tuần`;
+      case "zh-Hans":
+        return `周末`;
+      case "zh-Hant":
+        return `週末`;
+      case "en-XA":
+        return `[ŵééķéñðš ~~~]`;
+      case "ar-XB":
+        return `‮weekends‬`;
+    }
+    return `weekends`;
+  }
+  function settingsUseWhenMark(input) {
+    const rule = input.rule;
+    switch (currentLanguage()) {
+      case "ar":
+        return `الاستخدام عندما: ${rule}`;
+      case "de":
+        return `Verwenden wenn: ${rule}`;
+      case "es":
+        return `Usar cuando: ${rule}`;
+      case "fr":
+        return `Utiliser quand : ${rule}`;
+      case "ja":
+        return `使用条件: ${rule}`;
+      case "ko":
+        return `사용 조건: ${rule}`;
+      case "pt-BR":
+        return `Usar quando: ${rule}`;
+      case "ru":
+        return `Использовать когда: ${rule}`;
+      case "vi":
+        return `Dùng khi: ${rule}`;
+      case "zh-Hans":
+        return `使用时机：${rule}`;
+      case "zh-Hant":
+        return `使用時機：${rule}`;
+      case "en-XA":
+        return `[Ûšé ŵĥéñ: ${rule} ~~~~]`;
+      case "ar-XB":
+        return `‮Use when: ‬${rule}`;
+    }
+    return `Use when: ${rule}`;
+  }
+  function settingsUseWhenSay() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `فقط عندما أقول`;
+      case "de":
+        return `nur wenn ich es sage`;
+      case "es":
+        return `solo cuando yo lo diga`;
+      case "fr":
+        return `seulement quand je le dis`;
+      case "ja":
+        return `私が指示したときだけ`;
+      case "ko":
+        return `내가 말할 때만`;
+      case "pt-BR":
+        return `só quando eu disser`;
+      case "ru":
+        return `только когда я скажу`;
+      case "vi":
+        return `chỉ khi tôi nói`;
+      case "zh-Hans":
+        return `仅在我指定时`;
+      case "zh-Hant":
+        return `僅在我指定時`;
+      case "en-XA":
+        return `[öñļý ŵĥéñ Î šáý ~~~~~]`;
+      case "ar-XB":
+        return `‮only when I say‬`;
+    }
+    return `only when I say`;
+  }
+  function settingsUseWhenSumAgents(input) {
+    const count = formatNumber(input.count);
+    switch (currentLanguage()) {
+      case "ar":
+        switch (pluralCategory(input.count)) {
+          case "zero":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "one":
+            return `وكيل: ${count} كحد أقصى`;
+          case "two":
+            return `وكيلان: ${count} كحد أقصى`;
+          case "few":
+            return `الوكلاء: ${count} كحد أقصى`;
+          case "many":
+            return `الوكلاء: ${count} كحد أقصى`;
+          default:
+            return `الوكلاء: ${count} كحد أقصى`;
+        }
+      case "de":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `Agent: höchstens ${count}`;
+          default:
+            return `Agenten: höchstens ${count}`;
+        }
+      case "es":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: como máximo ${count}`;
+          case "many":
+            return `agentes: como máximo ${count}`;
+          default:
+            return `agentes: como máximo ${count}`;
+        }
+      case "fr":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agent : au plus ${count}`;
+          case "many":
+            return `agents : au plus ${count}`;
+          default:
+            return `agents : au plus ${count}`;
+        }
+      case "ja":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `エージェント: 最大${count}`;
+        }
+      case "ko":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `에이전트: 최대 ${count}`;
+        }
+      case "pt-BR":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `agente: no máximo ${count}`;
+          case "many":
+            return `agentes: no máximo ${count}`;
+          default:
+            return `agentes: no máximo ${count}`;
+        }
+      case "ru":
+        switch (pluralCategory(input.count)) {
+          case "one":
+            return `агент: не более ${count}`;
+          case "few":
+            return `агента: не более ${count}`;
+          case "many":
+            return `агентов: не более ${count}`;
+          default:
+            return `агентов: не более ${count}`;
+        }
+      case "vi":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `tác tử: tối đa ${count}`;
+        }
+      case "zh-Hans":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `智能体：最多 ${count}`;
+        }
+      case "zh-Hant":
+        switch (pluralCategory(input.count)) {
+          default:
+            return `代理：最多 ${count}`;
+        }
+      case "en-XA":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `[áĝéñţ: áţ ɱöšţ ${count} ~~~~~]`;
+          default:
+            return `[áĝéñţš: áţ ɱöšţ ${count} ~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input.count, "en")) {
+          case "one":
+            return `‮agent: at most ‬${count}`;
+          default:
+            return `‮agents: at most ‬${count}`;
+        }
+    }
+    switch (pluralCategory(input.count)) {
+      case "one":
+        return `agent: at most ${count}`;
+      default:
+        return `agents: at most ${count}`;
+    }
+  }
+  function settingsUseWhenSumAway(input) {
+    const minutes = input.minutes;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غياب ${minutes} دقيقة`;
+      case "de":
+        return `${minutes} Min. abwesend`;
+      case "es":
+        return `ausente ${minutes} min`;
+      case "fr":
+        return `absent ${minutes} min`;
+      case "ja":
+        return `不在${minutes}分`;
+      case "ko":
+        return `자리 비움 ${minutes}분`;
+      case "pt-BR":
+        return `ausente ${minutes} min`;
+      case "ru":
+        return `отсутствие ${minutes} мин`;
+      case "vi":
+        return `vắng mặt ${minutes} phút`;
+      case "zh-Hans":
+        return `离开 ${minutes} 分钟`;
+      case "zh-Hant":
+        return `離開 ${minutes} 分鐘`;
+      case "en-XA":
+        return `[áŵáý ${minutes} ɱîñ ~~~]`;
+      case "ar-XB":
+        return `‮away ‬${minutes}‮ min‬`;
+    }
+    return `away ${minutes} min`;
+  }
+  function settingsUseWhenSumCrew() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `للطاقم فقط`;
+      case "de":
+        return `nur Crew`;
+      case "es":
+        return `solo tripulación`;
+      case "fr":
+        return `équipage seulement`;
+      case "ja":
+        return `乗組員のみ`;
+      case "ko":
+        return `선원만`;
+      case "pt-BR":
+        return `só tripulação`;
+      case "ru":
+        return `только экипаж`;
+      case "vi":
+        return `chỉ thủy thủ đoàn`;
+      case "zh-Hans":
+        return `仅船员`;
+      case "zh-Hant":
+        return `僅船員`;
+      case "en-XA":
+        return `[çŕéŵ öñļý ~~~]`;
+      case "ar-XB":
+        return `‮crew only‬`;
+    }
+    return `crew only`;
+  }
+  function settingsUseWhenSumFirstMate() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان فقط`;
+      case "de":
+        return `nur erster Offizier`;
+      case "es":
+        return `solo primer oficial`;
+      case "fr":
+        return `second seulement`;
+      case "ja":
+        return `一等航海士のみ`;
+      case "ko":
+        return `일등항해사만`;
+      case "pt-BR":
+        return `só imediato`;
+      case "ru":
+        return `только старпом`;
+      case "vi":
+        return `chỉ thuyền phó`;
+      case "zh-Hans":
+        return `仅大副`;
+      case "zh-Hant":
+        return `僅大副`;
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé öñļý ~~~~~]`;
+      case "ar-XB":
+        return `‮first mate only‬`;
+    }
+    return `first mate only`;
+  }
+  function settingsUseWhenSumHours(input) {
+    const from = input.from;
+    const to = input.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}`;
+      case "de":
+        return `${from}–${to}`;
+      case "es":
+        return `${from}–${to}`;
+      case "fr":
+        return `${from}–${to}`;
+      case "ja":
+        return `${from}–${to}`;
+      case "ko":
+        return `${from}–${to}`;
+      case "pt-BR":
+        return `${from}–${to}`;
+      case "ru":
+        return `${from}–${to}`;
+      case "vi":
+        return `${from}–${to}`;
+      case "zh-Hans":
+        return `${from}–${to}`;
+      case "zh-Hant":
+        return `${from}–${to}`;
+      case "en-XA":
+        return `[${from}–${to} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}`;
+    }
+    return `${from}–${to}`;
+  }
+  function settingsUseWhenSumHoursDays(input) {
+    const days = input.days;
+    const from = input.from;
+    const to = input.to;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${from}–${to}، ${days}`;
+      case "de":
+        return `${from}–${to}, ${days}`;
+      case "es":
+        return `${from}–${to}, ${days}`;
+      case "fr":
+        return `${from}–${to}, ${days}`;
+      case "ja":
+        return `${from}–${to}、${days}`;
+      case "ko":
+        return `${from}–${to}, ${days}`;
+      case "pt-BR":
+        return `${from}–${to}, ${days}`;
+      case "ru":
+        return `${from}–${to}, ${days}`;
+      case "vi":
+        return `${from}–${to}, ${days}`;
+      case "zh-Hans":
+        return `${from}–${to}，${days}`;
+      case "zh-Hant":
+        return `${from}–${to}，${days}`;
+      case "en-XA":
+        return `[${from}–${to}, ${days} ~]`;
+      case "ar-XB":
+        return `${from}‮–‬${to}‮, ‬${days}`;
+    }
+    return `${from}–${to}, ${days}`;
+  }
+  function settingsUseWhenSumKeep(input) {
+    const pct = input.pct;
+    switch (currentLanguage()) {
+      case "ar":
+        return `أكثر من ${pct}% متبقٍ`;
+      case "de":
+        return `über ${pct} % übrig`;
+      case "es":
+        return `más del ${pct} % restante`;
+      case "fr":
+        return `plus de ${pct} % restant`;
+      case "ja":
+        return `残り${pct}%超`;
+      case "ko":
+        return `${pct}% 초과 남음`;
+      case "pt-BR":
+        return `mais de ${pct}% restante`;
+      case "ru":
+        return `остаток больше ${pct}%`;
+      case "vi":
+        return `còn trên ${pct}%`;
+      case "zh-Hans":
+        return `剩余超过 ${pct}%`;
+      case "zh-Hant":
+        return `剩餘超過 ${pct}%`;
+      case "en-XA":
+        return `[áƀöṽé ${pct}% ļéƒţ ~~~~]`;
+      case "ar-XB":
+        return `‮above ‬${pct}‮% left‬`;
+    }
+    return `above ${pct}% left`;
+  }
+  function settingsUseWhenSumStretchDay(input) {
+    const points = input.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل يوم`;
+      case "de":
+        return `bis zu ${points} % pro Tag`;
+      case "es":
+        return `hasta ${points} % por día`;
+      case "fr":
+        return `jusqu’à ${points} % par jour`;
+      case "ja":
+        return `1日あたり最大${points}%`;
+      case "ko":
+        return `하루 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por dia`;
+      case "ru":
+        return `до ${points}% в день`;
+      case "vi":
+        return `tối đa ${points}% mỗi ngày`;
+      case "zh-Hans":
+        return `每天最多 ${points}%`;
+      case "zh-Hant":
+        return `每天最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ðáý ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a day‬`;
+    }
+    return `up to ${points}% a day`;
+  }
+  function settingsUseWhenSumStretchNight(input) {
+    const points = input.points;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حتى ${points}% كل ليلة`;
+      case "de":
+        return `bis zu ${points} % pro Nacht`;
+      case "es":
+        return `hasta ${points} % por noche`;
+      case "fr":
+        return `jusqu’à ${points} % par nuit`;
+      case "ja":
+        return `1晩あたり最大${points}%`;
+      case "ko":
+        return `밤마다 최대 ${points}%`;
+      case "pt-BR":
+        return `até ${points}% por noite`;
+      case "ru":
+        return `до ${points}% за ночь`;
+      case "vi":
+        return `tối đa ${points}% mỗi đêm`;
+      case "zh-Hans":
+        return `每晚最多 ${points}%`;
+      case "zh-Hant":
+        return `每晚最多 ${points}%`;
+      case "en-XA":
+        return `[ûþ ţö ${points}% á ñîĝĥţ ~~~~~]`;
+      case "ar-XB":
+        return `‮up to ‬${points}‮% a night‬`;
+    }
+    return `up to ${points}% a night`;
+  }
+  function settingsUseWhenSumTool() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أداتي تقترحه`;
+      case "de":
+        return `mein Tool empfiehlt es`;
+      case "es":
+        return `mi herramienta la recomienda`;
+      case "fr":
+        return `mon outil le recommande`;
+      case "ja":
+        return `自分のツールが推奨`;
+      case "ko":
+        return `내 도구가 추천`;
+      case "pt-BR":
+        return `minha ferramenta recomenda`;
+      case "ru":
+        return `мой инструмент рекомендует`;
+      case "vi":
+        return `công cụ của tôi đề xuất`;
+      case "zh-Hans":
+        return `我的工具推荐`;
+      case "zh-Hant":
+        return `我的工具推薦`;
+      case "en-XA":
+        return `[ɱý ţööļ ŕéçöɱɱéñðš îţ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮my tool recommends it‬`;
+    }
+    return `my tool recommends it`;
+  }
+  function viewHatsUpdateThere(input) {
+    const mac = input.mac;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${mac} لقراءة قبعات Cursorless فيه وتغييرها من هنا.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${mac}, um seine Cursorless-Hüte von hier aus zu lesen und zu ändern.`;
+      case "es":
+        return `Actualiza Infinitary en ${mac} para leer y cambiar desde aquí sus sombreros de Cursorless.`;
+      case "fr":
+        return `Mettez Infinitary à jour sur ${mac} pour lire et modifier d’ici ses chapeaux Cursorless.`;
+      case "ja":
+        return `ここから Cursorless の帽子を読み取って変更するには、${mac} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `여기서 Cursorless 모자를 읽고 바꾸려면 ${mac}의 Infinitary를 업데이트하세요.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${mac} para ler e alterar daqui os chapéus do Cursorless dele.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${mac}, чтобы читать и менять его шляпы Cursorless отсюда.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${mac} để đọc và đổi mũ Cursorless của nó từ đây.`;
+      case "zh-Hans":
+        return `请更新 ${mac} 上的 Infinitary，才能从这里读取和更改它的 Cursorless 帽子。`;
+      case "zh-Hant":
+        return `請先更新 ${mac} 上的 Infinitary，才能從這裡讀取和更改它的 Cursorless 帽子。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ĥáţš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless hats from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless hats from here.`;
+  }
   const saidTimeSchema = strictObject({ time: number() });
   const leafFillSchema = union([string(), number(), saidTimeSchema]);
   const saidPartSchema = strictObject({
@@ -23957,6 +25911,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      */
     project: projectRunbookViewSchema().optional()
   });
+  strictObject({
+    id: string(),
+    name: string(),
+    files: array(strictObject({ path: string(), text: string().nullable() }))
+  });
   record(string(), boolean());
   strictObject({
     name: string().regex(/^[a-zA-Z0-9_-]+$/),
@@ -24170,6 +26129,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     projectId: string().optional(),
     /** Its standing answers to offers to start work; absent when it has none. */
     standingStarts: automationStandingStartsSchema.optional(),
+    /**
+     * The captain lets this every-N-minutes rule pace itself
+     * (docs/automation.md, "A paced rule"): its interval slows while its runs
+     * find nothing and goes back to 15 minutes on news. Absent on every other rule.
+     */
+    paced: literal(true).optional(),
     revision: number().int(),
     /** The next run; null unless the rule is enabled. */
     nextFire: number().nullable(),
@@ -24327,6 +26292,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * absent keeps them, so a view that never shows them never clears them.
      */
     standingStarts: automationStandingStartsSchema.optional(),
+    /**
+     * Whether the rule paces itself (docs/automation.md, "A paced rule"),
+     * only for an every-N-minutes rule; absent keeps what it had, so a view
+     * that never shows it never clears it.
+     */
+    paced: boolean().optional(),
     /**
      * The review's Turn on: the rule runs once saved. Without it a new rule
      * is saved as a draft, and an existing one keeps its state.
@@ -24572,6 +26543,68 @@ ${events}` : prompt;
     confirmed: string().optional(),
     reason: string().optional()
   });
+  const USE_WHEN_MAX_CONDITIONS = 8;
+  const USE_WHEN_MAX_AGENTS = 20;
+  const useWhenDays = ["every", "weekdays", "weekends"];
+  const useWhenConditionSchema = discriminatedUnion("k", [
+    /** Hours on days, in the first mate's computer's time; `from` after `to` runs past midnight. */
+    strictObject({
+      k: literal("hours"),
+      from: number().int().min(0).max(23),
+      to: number().int().min(0).max(23),
+      days: _enum(useWhenDays)
+    }),
+    /** More than `pct` percent of the account's longest window left. */
+    strictObject({ k: literal("keep"), pct: number().int().min(1).max(99) }),
+    /** At most `points` points of it used per stretch of the rule's hours, or per day without hours. */
+    strictObject({ k: literal("stretch"), points: number().int().min(1).max(100) }),
+    /** At most `max` agents working on the account at once, on every computer. */
+    strictObject({
+      k: literal("agents"),
+      max: number().int().min(1).max(USE_WHEN_MAX_AGENTS)
+    }),
+    /** Nobody at the captain's computers for `minutes` minutes. */
+    strictObject({ k: literal("away"), minutes: number().int().min(1).max(1440) }),
+    /** Only crew work, or only the first mate. */
+    strictObject({ k: literal("only"), who: _enum(["crew", "firstmate"]) }),
+    /** Only while the person's Recommendation tool names the account (docs/use-when.md, "Asking my tool"). */
+    strictObject({ k: literal("tool") })
+  ]);
+  const accountUseWhenSchema = strictObject({
+    use: _enum(["rules", "say"]),
+    when: array(useWhenConditionSchema).max(USE_WHEN_MAX_CONDITIONS)
+  });
+  record(string().min(1), accountUseWhenSchema);
+  const stretchBaselineSchema = strictObject({
+    /** When the stretch began, in ms; a later stretch is a new one. */
+    stretch: number(),
+    left: number()
+  });
+  record(string().min(1), stretchBaselineSchema);
+  _enum(["hour", "switched"]);
+  record(string().min(1), number());
+  const useWhenStateSchema = strictObject({
+    ok: boolean(),
+    by: union([useWhenConditionSchema, literal("say")]).optional(),
+    noReading: literal(true).optional(),
+    used: number().optional(),
+    tool: _enum(["unlisted", "silent", "unset"]).optional(),
+    until: number().optional(),
+    agents: number().int().min(0),
+    preferred: boolean()
+  });
+  record(string().min(1), useWhenStateSchema);
+  const MODEL_USE_WHEN_KINDS = ["hours", "agents", "away"];
+  const modelConditionSchema = useWhenConditionSchema.refine(
+    (condition) => MODEL_USE_WHEN_KINDS.includes(condition.k),
+    // i18n-exempt: a refusal for a first mate's tool or a script, not a person's screen.
+    { message: "A model rule reads hours, agents at once and nobody here only" }
+  );
+  const modelUseWhenSchema = strictObject({
+    when: array(modelConditionSchema).max(MODEL_USE_WHEN_KINDS.length)
+  });
+  record(string().min(1), modelUseWhenSchema);
+  const modelRuleStateSchema = useWhenStateSchema;
   const HERE = {
     this: "this computer"
   };
@@ -24707,6 +26740,7 @@ ${events}` : prompt;
       return ANTIGRAVITY_SIGN_IN_WORDS.notNow;
     }
   };
+  const OPENCODE_FREE_PROVIDER_ID = "opencode-free-models";
   const unavailableSchema = object({
     note: string(),
     detail: string(),
@@ -24789,7 +26823,7 @@ ${events}` : prompt;
     /** Set when this sign-in flow offered Pi's headless device_code method. */
     deviceCodeOption: boolean().optional()
   });
-  _enum(["pi", "claude", "antigravity"]);
+  _enum(["pi", "claude", "antigravity", "opencode"]);
   const CLAUDE_PROVIDER_ID = "anthropic-claude";
   const BEDROCK_PROVIDER_ID = "amazon-bedrock";
   const OPENCODE_GO_PROVIDER_ID = "opencode-go";
@@ -24915,6 +26949,20 @@ ${events}` : prompt;
       // i18n-exempt: a tool's own name
     },
     {
+      // The person's installed OpenCode, signed out, on the free models it
+      // lists; one whose provider trains on prompts takes only work on a public
+      // MIT project (docs/opencode-client.md). Crewmates only. No sign-in, no
+      // key, no first-mate seat, no allowance reading.
+      id: OPENCODE_FREE_PROVIDER_ID,
+      name: "OpenCode free models",
+      // i18n-exempt: a product's own name
+      tier: "subscription",
+      backend: "opencode",
+      roles: ["crewmate"],
+      accountMode: "one_active",
+      crewSearch: null
+    },
+    {
       id: "openrouter",
       name: "OpenRouter",
       tier: "key",
@@ -25000,7 +27048,15 @@ ${events}` : prompt;
      * "new" mark. Saved, so a later catalog read or a restart keeps the mark
      * until the person changes the model's levels or it has had a week.
      */
-    arrived: record(string(), number()).optional()
+    arrived: record(string(), number()).optional(),
+    /**
+     * Offerings kept to simple work (docs/routing.md, "Simple work only"),
+     * keyed provider/id like every other field, so any provider's model may
+     * carry it. An offering here sits only at `SIMPLE_ONLY_SLOT`. A build from
+     * before the fact drops it when it next writes the record, and still reads
+     * the offering at that one level, which is the narrower way to read it.
+     */
+    simpleOnly: array(string()).optional()
   });
   record(string(), array(string()));
   const CODEX_CLIENT_VERSION_PATTERN = /^\d{1,6}\.\d{1,6}\.\d{1,6}$/;
@@ -25022,6 +27078,8 @@ ${events}` : prompt;
     label: string(),
     /** empty = off (in no slot); may carry more than one. */
     slots: array(slotSchema),
+    /** Kept to simple work: the board places it only at Simple and routing never falls to it from another level. */
+    simpleOnly: boolean().optional(),
     reasoningCapabilities: reasoningCapabilitiesSchema.optional(),
     speed: crewSpeedSchema.optional(),
     /** Union of fresh account capabilities, not a promise about a routed account. */
@@ -25047,7 +27105,10 @@ ${events}` : prompt;
      */
     isNew: boolean().optional(),
     /** The computer the model runs on, when it is not this Mac's. */
-    place: string().min(1).max(64).optional()
+    place: string().min(1).max(64).optional(),
+    /** The model's own Use when rule, when it keeps one (`ModelRules`), and what it says now. */
+    useWhen: modelUseWhenSchema.optional(),
+    useWhenState: modelRuleStateSchema.optional()
   });
   object({
     /** The listed rows (docs/model-lists.md): what the board shows. */
@@ -25341,6 +27402,7 @@ ${events}` : prompt;
     "limits",
     "context-limit"
   ]);
+  const customOllamaIssueSchema = _enum(["old", "info", "window", "memory", "conflict"]);
   const customProtocolSchema = _enum([
     "openai-completions",
     "openai-responses",
@@ -25533,6 +27595,11 @@ ${events}` : prompt;
   });
   const customApiConnectInputSchema = customApiInputSchema.omit({ mode: true }).extend({
     /**
+     * The ids of lines kept to Simple work only (`docs/routing.md`, "Simple work only"),
+     * set on the saved connection's slot record at Save, never kept in the connection.
+     */
+    simpleOnlyModels: array(string().min(1).max(256)).max(100).optional(),
+    /**
      * On a computer that runs work, Use or Approve again from one of the first
      * mate's computer's connections: each model line whose check counts there,
      * as that computer holds it, with what its check found. Never a key, a
@@ -25606,6 +27673,11 @@ ${events}` : prompt;
     allowStorageDefault: boolean(),
     /** The person made an exception for this address's DNS answers. */
     addressException: boolean().optional(),
+    /**
+     * The server answers as Ollama: a draft's model lines take their sizes from
+     * the prepared model, so Save needs none typed.
+     */
+    ollama: literal(true).optional(),
     compaction: customCompactionSchema.optional(),
     /**
      * A connection approved from the connection file: its key there, and
@@ -25656,7 +27728,9 @@ ${events}` : prompt;
          */
         settingsRefused: literal(true).optional(),
         /** The check ran out of time at this reasoning level, after the ones before it passed. */
-        timedOutAt: customCheckTimeoutSchema.optional()
+        timedOutAt: customCheckTimeoutSchema.optional(),
+        /** The server answers as Ollama and refused this model on its native path. */
+        ollama: customOllamaIssueSchema.optional()
       })
     )
   });
@@ -25670,7 +27744,9 @@ ${events}` : prompt;
     /** A base address to offer instead, when the one entered ends in an operation. */
     suggestion: string().optional(),
     /** `address`: the address, key or form was refused; `list`: the server's model list failed. */
-    stage: _enum(["address", "list"])
+    stage: _enum(["address", "list"]),
+    /** The server answers as Ollama and this refusal is its own (an Ollama too old for the native path). */
+    ollama: customOllamaIssueSchema.optional()
   });
   object({
     view: customApiViewSchema.optional(),
@@ -25719,6 +27795,119 @@ ${events}` : prompt;
     get consents() {
       return settingsProjectsDecisionCardsConsents();
     }
+  };
+  const HAT_COLORS = [
+    "blue",
+    "green",
+    "red",
+    "pink",
+    "yellow",
+    "userColor1",
+    "userColor2",
+    "userColor3",
+    "userColor4"
+  ];
+  const HAT_DEFAULT_SHAPE = "default";
+  const HAT_SHAPES = [
+    HAT_DEFAULT_SHAPE,
+    "bolt",
+    "curve",
+    "fox",
+    "frame",
+    "play",
+    "wing",
+    "hole",
+    "ex",
+    "crosshairs",
+    "eye"
+  ];
+  const colorSwitches = object({
+    blue: boolean(),
+    green: boolean(),
+    red: boolean(),
+    pink: boolean(),
+    yellow: boolean(),
+    userColor1: boolean(),
+    userColor2: boolean(),
+    userColor3: boolean(),
+    userColor4: boolean()
+  });
+  const shapeSwitches = object({
+    bolt: boolean(),
+    curve: boolean(),
+    fox: boolean(),
+    frame: boolean(),
+    play: boolean(),
+    wing: boolean(),
+    hole: boolean(),
+    ex: boolean(),
+    crosshairs: boolean(),
+    eye: boolean()
+  });
+  const HAT_STABILITY_CHOICES = ["greedy", "balanced", "stable"];
+  const hatsSettingsSchema = strictObject({
+    enabled: boolean(),
+    showOnStart: boolean(),
+    colors: colorSwitches,
+    shapes: shapeSwitches,
+    /** Percent added to a hat's size; VS Code's own span is wider than anyone needs. */
+    sizeAdjustment: number().int().min(-90).max(300),
+    /** Percent of the font size the hat moves up; positive is up, as in VS Code. */
+    verticalOffset: number().int().min(-100).max(100),
+    /** Absent is `DEFAULT_HAT_STABILITY`; saved apart from the rest of the row (`settingsStore.ts`). */
+    stability: _enum(HAT_STABILITY_CHOICES).optional()
+  });
+  const DEFAULT_HATS = {
+    enabled: true,
+    showOnStart: true,
+    colors: {
+      blue: true,
+      green: true,
+      red: true,
+      pink: true,
+      yellow: true,
+      userColor1: false,
+      userColor2: false,
+      userColor3: false,
+      userColor4: false
+    },
+    shapes: {
+      bolt: false,
+      curve: false,
+      fox: false,
+      frame: false,
+      play: false,
+      wing: false,
+      hole: false,
+      ex: false,
+      crosshairs: false,
+      eye: false
+    },
+    sizeAdjustment: 0,
+    verticalOffset: 0
+  };
+  const HAT_COLOR_WORDS = {
+    blue: hatsColorBlue,
+    green: hatsColorGreen,
+    red: hatsColorRed,
+    pink: hatsColorPink,
+    yellow: hatsColorYellow,
+    userColor1: hatsColorUserColor1,
+    userColor2: hatsColorUserColor2,
+    userColor3: hatsColorUserColor3,
+    userColor4: hatsColorUserColor4
+  };
+  const HAT_SHAPE_WORDS = {
+    bolt: hatsShapeBolt,
+    curve: hatsShapeCurve,
+    fox: hatsShapeFox,
+    frame: hatsShapeFrame,
+    play: hatsShapePlay,
+    wing: hatsShapeWing,
+    hole: hatsShapeHole,
+    ex: hatsShapeEx,
+    crosshairs: hatsShapeCrosshairs,
+    eye: hatsShapeEye
   };
   const batchChangeSchema = object({
     taskId: string(),
@@ -26677,7 +28866,7 @@ ${events}` : prompt;
     fullName: string().min(1),
     origin: string().url()
   });
-  const contributionDestinationSchema = _enum(["upstream", "fork"]);
+  const contributionDestinationSchema = _enum(["upstream", "fork", "ask"]);
   const contributionRouteSchema = strictObject({
     upstream: contributionProjectSchema,
     fork: contributionProjectSchema.nullable(),
@@ -26904,6 +29093,13 @@ ${events}` : prompt;
       /** A Mac update downloads, verifies and restarts only after consent. */
       restarts: boolean().optional()
     }).optional(),
+    /**
+     * This build was made to take no update from the public release feed: it
+     * never checks, downloads or installs one, and changes only when the person
+     * installs a build of their own (docs/alpha.md, "A build that takes no
+     * updates"). Absent from an older core, and from a copy that updates.
+     */
+    off: literal(true).optional(),
     /**
      * A deb or rpm whose package ships Infinitary's own updater
      * (docs/linux-packages.md, "Updates with no password";
@@ -27245,6 +29441,18 @@ ${events}` : prompt;
       /** The home checks the steps this computer can run over its own SSH. */
       adminSteps: literal(true).optional(),
       /**
+       * The first mate's computer holds the switch Your words act like your
+       * clicks (`inf:settings:words-act:*`, the `words-act-switch` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      wordsActs: literal(true).optional(),
+      /**
+       * The first mate's computer keeps the project map and its Project map
+       * switch (`inf:settings:project-map:*`, the `project-stages` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      projectMap: literal(true).optional(),
+      /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
        * carry more than four (docs/composer.md, "Paste and limits").
@@ -27299,8 +29507,9 @@ ${events}` : prompt;
        * (`card-annotations`), a note's place (`card-note-places`), a button
        * that carries the field (`choice-attachments`), the Crewmate tab's
        * files (`crewmate-tab-files`), the exact update seen
-       * (`card-current-update-seen`), shared card drafts (`card-drafts`) and
-       * the model menu on a card's review buttons (`review-model-menu`).
+       * (`card-current-update-seen`), shared card drafts (`card-drafts`),
+       * snoozing a card (`card-snooze`) and the model menu on a card's review
+       * buttons (`review-model-menu`).
        */
       cardAnnotations: literal(true).optional(),
       notePlaces: literal(true).optional(),
@@ -27308,6 +29517,10 @@ ${events}` : prompt;
       crewmateFiles: literal(true).optional(),
       seenUpdates: literal(true).optional(),
       cardDrafts: literal(true).optional(),
+      /** The first mate there keeps which card each screen shows (`screens`, docs/screens.md). */
+      screens: literal(true).optional(),
+      /** The home keeps a card snoozed until a time (`card-snooze`): a view offers Snooze only then. */
+      cardSnooze: literal(true).optional(),
       reviewModelMenu: literal(true).optional(),
       heardAt: number().int().nonnegative().nullable(),
       caughtUp: number().int().nonnegative(),
@@ -28586,10 +30799,14 @@ ${events}` : prompt;
     return projectId !== null && useOn.includes(projectId);
   }
   const CUT_OFF_CLASSES = ["signed_out", "no_headroom", "refused"];
-  const CLAUDE_ACCESS_SOURCES = ["organization", "claude-settings"];
+  const CLAUDE_GATEWAY_SOURCES = ["organization", "claude-settings"];
+  const CLAUDE_ACCESS_SOURCES = [...CLAUDE_GATEWAY_SOURCES, "setup-token"];
   const CLAUDE_ACCESS_LABEL = {
     organization: "set up by your organization",
-    "claude-settings": "from your Claude Code settings"
+    "claude-settings": "from your Claude Code settings",
+    get "setup-token"() {
+      return accountsClaudeSetupTokenLabel();
+    }
   };
   const CLAUDE_GATEWAY_LABEL = {
     organization: "sent through your organization's address",
@@ -28598,7 +30815,10 @@ ${events}` : prompt;
   const CLAUDE_ACCESS_REASON = "claude_access";
   const CLAUDE_ACCESS_REFUSED_TEXT = {
     organization: "Work is paused because your organization's Claude sign-in was refused. Renew it the way your organization asks, then press Try again.",
-    "claude-settings": "Work is paused because the Claude sign-in in your Claude Code settings was refused. Renew it, then press Try again."
+    "claude-settings": "Work is paused because the Claude sign-in in your Claude Code settings was refused. Renew it, then press Try again.",
+    get "setup-token"() {
+      return accountsClaudeSetupTokenRefused();
+    }
   };
   const CLAUDE_ACCESS_TRY_AGAIN_LABEL = "Try again";
   const ACCOUNT_LABEL_MAX = 64;
@@ -28647,6 +30867,12 @@ ${events}` : prompt;
      * serve, by id. Absent is All projects.
      */
     useOn: useOnSchema.optional(),
+    /**
+     * Use when (`src/shared/accountUseWhen.ts`): the rule this account keeps for
+     * when it may serve, laid on by this Mac, which keeps it. Absent is By the
+     * rules with no condition.
+     */
+    useWhen: accountUseWhenSchema.optional(),
     createdAt: number(),
     lastConnectedAt: number().optional(),
     /**
@@ -28692,10 +30918,33 @@ ${events}` : prompt;
      */
     access: _enum(CLAUDE_ACCESS_SOURCES).optional(),
     /**
+     * This computer adopted the account from a setup-token file already in
+     * its own folder, and it did not sign in (`setup-tokens-on-work.md`).
+     * Absent for a subscription. An older home is not told it.
+     */
+    setupToken: boolean().optional(),
+    /**
+     * The Claude login a setup-token row's token signs in as, said in words
+     * (`setup-token-logins.md`). Absent while the login is unread. `viaTurn`:
+     * one short turn read it. `warning`: the row's name holds an email that is
+     * not the login's.
+     */
+    tokenLogin: object({
+      login: string().optional(),
+      viaTurn: boolean().optional(),
+      warning: boolean().optional()
+    }).optional(),
+    /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
+    /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
      */
-    gateway: _enum(CLAUDE_ACCESS_SOURCES).optional(),
+    gateway: _enum(CLAUDE_GATEWAY_SOURCES).optional(),
     /**
      * The host an Amazon Bedrock account's requests are sent through, when its
      * sign-in saved an organization address. Absent when they go to AWS.
@@ -28723,8 +30972,8 @@ ${events}` : prompt;
       credits: literal(true).optional()
     }).optional(),
     /**
-     * The models of this account held on a spent usage-credits allowance
-     * while it serves its others (docs/quota.md, "A hold on one model"):
+     * The models of this account held on spent usage credits or a spent free
+     * limit (`freeLimit`) while it serves its others (docs/quota.md, "A hold on one model"):
      * each model id, when the hold began and when it resets (epoch ms). A
      * computer that runs work tells its home this with its sign-ins, so a
      * task there on that model waits as one on the home's own accounts does.
@@ -28737,6 +30986,7 @@ ${events}` : prompt;
         model: string(),
         since: number(),
         resetsAt: number(),
+        freeLimit: literal(true).optional(),
         limit: string().optional()
       })
     ).optional()
@@ -28745,7 +30995,7 @@ ${events}` : prompt;
     return asksOwnFolderSignInOn({
       enabled: account.enabled,
       onTerminalLogin: account.claudeLogin === "terminal" || account.antigravityLogin === "terminal",
-      onAccess: account.access !== void 0
+      onAccess: account.access !== void 0 || account.setupToken === true
     });
   }
   function asksOwnFolderSignInOn(facts) {
@@ -29137,6 +31387,12 @@ ${events}` : prompt;
      */
     served: array(computerServedAccountSchema).max(64).optional(),
     /**
+     * It can make a setup token here: the contract change
+     * `setup-token-mint-on-work`, and a token folder this computer adopts from.
+     * Absent from a computer older than that change.
+     */
+    canAddToken: boolean().optional(),
+    /**
      * Each of its accounts a turn there was refused for its limit on while
      * that computer's run lasts, with when (`OwnAllowance.refusedForLimit`),
      * for the first mate's allowance line. Absent from a computer older than
@@ -29178,6 +31434,9 @@ ${events}` : prompt;
       error: string().optional()
     })
   ]);
+  const setupTokenMintSchema = object({
+    name: string().min(1).max(200)
+  });
   ({
     "inf:sign-ins:missing-clients": {
       request: tuple([])
@@ -29202,7 +31461,16 @@ ${events}` : prompt;
           type: _enum(["oauth", "api_key"]),
           accountId: string().min(1).max(256).optional(),
           enterpriseHost: string().min(1).max(253).optional(),
-          another: literal(true).optional()
+          another: literal(true).optional(),
+          /**
+           * Makes a Claude setup token there instead of signing in
+           * (`setup-token-mint-on-work`): the guided mint of
+           * `src/core/claude/claudeTokenMint.ts`, run on that computer. Its link
+           * and paste-back step come as `inf:work:sign-in` steps and the code
+           * goes back in `inf:sign-ins:answer`; the token goes from the client to
+           * `<name>.token` in that computer's token folder and nowhere else.
+           */
+          setupToken: setupTokenMintSchema.optional()
         })
       ])
     },
@@ -29377,6 +31645,15 @@ ${events}` : prompt;
       request: tuple([object({ accountId: string().min(1).max(256) })])
     },
     /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
+    },
+    /**
      * Check now in the allowance reader's sheet for one of that computer's
      * own accounts: runs the command once there and answers what it read,
      * saving nothing (the contract change `allowance-reader`).
@@ -29476,6 +31753,8 @@ ${events}` : prompt;
     providerId: string(),
     accountId: string().optional(),
     target: _enum(["account", "forge"]),
+    /** The sign-in makes a setup token for this name (`setup-token-mint-on-work`), not an account. */
+    setupToken: setupTokenMintSchema.optional(),
     notice: authNoticeSchema.optional(),
     link: string().optional()
   }).and(
@@ -29558,6 +31837,12 @@ ${events}` : prompt;
      */
     useOn: boolean().optional(),
     allowNewProject: boolean().optional(),
+    /**
+     * It makes a setup token for its own token folder from a code pasted back
+     * (the contract change `setup-token-mint-on-work`, and it said it can).
+     * Absent means it does not, so Add a token is not offered there.
+     */
+    setupTokenMint: boolean().optional(),
     /** Active sign-ins and failures awaiting Done; absent on an older home. */
     flows: array(deviceSignInFlowSchema).optional()
   });
@@ -30398,9 +32683,17 @@ ${events}` : prompt;
     return length > EMOTE_WORDS_MAX ? { kind: "too-long", length } : { kind: "words", text };
   }
   const THROUGH_THE_COMMAND = "command";
-  const throughSchema = literal(THROUGH_THE_COMMAND);
+  const CONNECTOR_NAME = /^(?!infinitary-axi$)[a-z0-9][a-z0-9._-]{0,39}$/i;
+  const CONNECTOR_PREFIX = "connector:";
+  const throughSchema = union([
+    literal(THROUGH_THE_COMMAND),
+    string().startsWith(CONNECTOR_PREFIX).refine((value) => CONNECTOR_NAME.test(value.slice(CONNECTOR_PREFIX.length)))
+  ]);
   const THROUGH_THE_VOICE = "voice";
-  _enum([THROUGH_THE_COMMAND, THROUGH_THE_VOICE]);
+  union([
+    throughSchema,
+    literal(THROUGH_THE_VOICE)
+  ]);
   const lastTurnEligibilitySchema = _enum(["completed", "queued"]);
   const lastTurnReplySchema = object({
     text: string(),
@@ -30438,7 +32731,7 @@ ${events}` : prompt;
     words: string().optional(),
     /** The Firstmate's reply line, or null while none has been given. */
     reply: lastTurnReplySchema.nullable(),
-    /** The message came from the captain's own command, `infinitary-axi`, not the window. */
+    /** The message came from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: literal(true).optional(),
@@ -30653,8 +32946,10 @@ ${events}` : prompt;
     class: _enum(CUT_OFF_CLASSES),
     provider: string(),
     resetsAt: number().optional(),
-    /** The model held for usage credits while the plan has room (`docs/quota.md`, "A hold on one model"). */
+    /** The one model held while the account's others serve (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional(),
     /**
      * Where the account is, for a task on a computer that runs work, which
      * runs on that computer's own sign-in ("on Mac mini", "as Builder");
@@ -30816,8 +33111,10 @@ ${events}` : prompt;
   const cutOffSchema = object({
     class: _enum(CUT_OFF_CLASSES),
     resetsAt: number().optional(),
-    /** The model a refusal for usage credits held, where the plan's allowance did not (`docs/quota.md`, "A hold on one model"). */
+    /** The one model the refusal holds, where the account's other models serve (`docs/quota.md`, "A hold on one model"). */
     model: string().min(1).optional(),
+    /** `model` spent its free limit; absent, it needs usage credits. */
+    freeLimit: literal(true).optional(),
     /** The model group whose own spent limit holds `model`, as the provider names it (`model-hold-limits.md`). */
     limit: string().min(1).optional()
   });
@@ -31325,7 +33622,7 @@ ${events}` : prompt;
     object({
       type: literal("user_turn"),
       text: string(),
-      /** Sent from the captain's own command, `infinitary-axi`, not the window. */
+      /** Sent from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
       through: throughSchema.optional(),
       /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
       spoken: literal(true).optional(),
@@ -31701,6 +33998,37 @@ ${events}` : prompt;
     const place = (account) => order2.get(account.providerId) ?? Number.MAX_SAFE_INTEGER;
     return [...accounts].sort((a, b) => place(a) - place(b) || a.createdAt - b.createdAt);
   }
+  const hourWords = (hour) => formatTime(new Date(2e3, 0, 1, hour), { hour: "numeric" });
+  const daysWords = (days) => days === "every" ? settingsUseWhenDaysEvery() : days === "weekdays" ? settingsUseWhenDaysWeekdays() : settingsUseWhenDaysWeekends();
+  const hoursOf = (rule) => rule?.when.find((c) => c.k === "hours");
+  function conditionSummary(condition, rule) {
+    switch (condition.k) {
+      case "hours": {
+        const from = hourWords(condition.from);
+        const to = hourWords(condition.to);
+        return condition.days === "every" ? settingsUseWhenSumHours({ from, to }) : settingsUseWhenSumHoursDays({ from, to, days: daysWords(condition.days) });
+      }
+      case "keep":
+        return settingsUseWhenSumKeep({ pct: formatNumber(condition.pct) });
+      case "stretch":
+        return hoursOf(rule) ? settingsUseWhenSumStretchNight({ points: formatNumber(condition.points) }) : settingsUseWhenSumStretchDay({ points: formatNumber(condition.points) });
+      case "agents":
+        return settingsUseWhenSumAgents({ count: condition.max });
+      case "away":
+        return settingsUseWhenSumAway({ minutes: formatNumber(condition.minutes) });
+      case "only":
+        return condition.who === "crew" ? settingsUseWhenSumCrew() : settingsUseWhenSumFirstMate();
+      case "tool":
+        return settingsUseWhenSumTool();
+    }
+  }
+  const isAlways = (rule) => !rule || rule.use === "rules" && rule.when.length === 0;
+  function ruleSummary(rule) {
+    if (!rule || isAlways(rule)) return settingsUseWhenAlways();
+    if (rule.use === "say") return settingsUseWhenSay();
+    return formatList(rule.when.map((condition) => conditionSummary(condition, rule)));
+  }
+  const markWords = (rule) => settingsUseWhenMark({ rule: ruleSummary(rule) });
   const PACE_TONES = {
     ahead: "warn",
     on_pace: "accent",
@@ -32110,10 +34438,15 @@ ${events}` : prompt;
     const kind = rowKind(account, row);
     const identity = account.identity ?? row?.account;
     const plan = account.plan ?? row?.plan;
-    const sub = account.access ? [
-      CLAUDE_ACCESS_LABEL[account.access],
-      account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0
-    ].filter(Boolean).join(" · ") : [
+    const readerAge = account.allowanceReader && kind === "ok" && row?.measuredAt !== void 0 ? measuredAgeText(row.measuredAt, now).replaceAll(" ", " ") : void 0;
+    const sub = account.setupToken ? [
+      accountsSetupTokenRow(),
+      account.tokenLogin?.login ? accountsTokenLogin({ login: account.tokenLogin.login }) : accountsTokenLoginUnread(),
+      account.tokenLogin?.viaTurn ? accountsTokenLoginTurn() : void 0,
+      account.tokenLogin?.warning ? accountsTokenLoginWarning({ login: account.tokenLogin.login ?? "" }) : void 0,
+      account.enabled ? void 0 : accountsTokenPaused(),
+      readerAge
+    ].filter(Boolean).join(" · ") : account.access ? [CLAUDE_ACCESS_LABEL[account.access], readerAge].filter(Boolean).join(" · ") : [
       plan ?? kindCopy(account.kind),
       // The row's name already says an identity it equals, such as a Claude
       // account named by its email; a renamed account still shows it here.
@@ -32135,7 +34468,7 @@ ${events}` : prompt;
       meters: [],
       signIn: false,
       retry: false,
-      ...account.access && account.allowanceReader ? { reader: true } : {}
+      ...(account.access || account.setupToken) && account.allowanceReader ? { reader: true } : {}
     };
     if (kind === "auth") {
       view.stateText = account.providerId === BEDROCK_PROVIDER_ID ? [settingsSubscriptionsSignInAgainState(), row?.detail].filter(Boolean).join(" ") : emptyQuotaText("auth_required");
@@ -32963,7 +35296,9 @@ ${events}` : prompt;
         ...account.pinned && !isOneActiveProvider(account.providerId) ? [CREW_PREFERRED_MARK] : [],
         ...firstmate ? [SUBSCRIPTIONS_WORDS.firstmateAccountTag] : [],
         // Use on's quiet tag, as the computer's row shows it: absent on All projects.
-        ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : []
+        ...account.useOn ? [settingsSubscriptionsUseOnCount({ count: account.useOn.length })] : [],
+        // Use when's words, read only: the rule as its row says it, absent on By the rules with no condition.
+        ...account.useWhen && !isAlways(account.useWhen) ? [markWords(account.useWhen)] : []
       ],
       meters: view.meters.map((meter) => {
         const look = quotaMicroMeterLook({
@@ -33576,13 +35911,71 @@ ${file.after}`);
       foot: settingsRunbooksFolderRemote({ computer: home })
     };
   }
+  function keyboardPage(input) {
+    if (input.hats === null) {
+      const update = viewHatsUpdateThere({ mac: input.home });
+      return { summary: update, update };
+    }
+    const parsed = hatsSettingsSchema.safeParse(input.hats);
+    const row = parsed.success ? parsed.data : DEFAULT_HATS;
+    const sizeRange = hatsSettingsSchema.shape.sizeAdjustment;
+    const heightRange = hatsSettingsSchema.shape.verticalOffset;
+    return {
+      summary: row.enabled ? settingsKeyboardCursorlessSummaryOn() : settingsKeyboardCursorlessSummaryOff(),
+      row,
+      cursorless: {
+        title: settingsKeyboardCursorless(),
+        description: settingsKeyboardCursorlessDescription({
+          toggle: commandHatsToggle(),
+          take: commandHatsTake()
+        }),
+        on: row.enabled
+      },
+      showOnStart: {
+        title: settingsKeyboardCursorlessShowOnStart(),
+        description: settingsKeyboardCursorlessShowOnStartDescription(),
+        on: row.showOnStart
+      },
+      colors: {
+        title: settingsKeyboardCursorlessColors(),
+        description: settingsKeyboardCursorlessColorsDescription(),
+        items: HAT_COLORS.map((color) => ({
+          id: color,
+          word: HAT_COLOR_WORDS[color](),
+          on: row.colors[color]
+        }))
+      },
+      shapes: {
+        title: settingsKeyboardCursorlessShapes(),
+        description: settingsKeyboardCursorlessShapesDescription(),
+        items: HAT_SHAPES.filter(
+          (shape) => shape !== HAT_DEFAULT_SHAPE
+        ).map((shape) => ({ id: shape, word: HAT_SHAPE_WORDS[shape](), on: row.shapes[shape] }))
+      },
+      size: {
+        title: settingsKeyboardCursorlessSize(),
+        description: settingsKeyboardCursorlessSizeDescription(),
+        value: row.sizeAdjustment,
+        min: sizeRange.minValue ?? 0,
+        max: sizeRange.maxValue ?? 0
+      },
+      height: {
+        title: settingsKeyboardCursorlessHeight(),
+        description: settingsKeyboardCursorlessHeightDescription(),
+        value: row.verticalOffset,
+        min: heightRange.minValue ?? 0,
+        max: heightRange.maxValue ?? 0
+      }
+    };
+  }
   const PHONE_PAGES = {
     intelligence: intelligencePage,
     automation: automationPage,
     automationRule: automationRulePage,
     usage: usagePage,
     projects: projectsPage,
-    runbooks: runbooksPage
+    runbooks: runbooksPage,
+    keyboard: keyboardPage
   };
   function phonePage(name, input) {
     const page2 = PHONE_PAGES[name];

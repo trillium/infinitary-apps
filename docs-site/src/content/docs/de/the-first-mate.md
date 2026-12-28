@@ -24,10 +24,11 @@ Siehe [Aufgaben und Crewmitglieder](/de/tasks-and-crewmates/).
 ## Mit deinem ersten Offizier sprechen {#talking-to-your-first-mate}
 
 Tipp in das Nachrichtenfeld unten im Fenster und sende es ab.
-Deine letzten zwei Nachrichten und die kurzen Antworten deines ersten Offiziers bleiben direkt über dem Feld.
+Die Unterhaltung öffnet sich mit deiner Nachricht ganz unten, und die Antwort deines ersten Offiziers folgt dort.
+Wenn du sie schließt, bleiben deine letzten zwei Nachrichten und die kurzen Antworten deines ersten Offiziers direkt über dem Feld.
 Auch eine Antwort, die du auf einer Karte gegeben hast, steht dort, neben einem kleinen Kartenzeichen und dem Titel der Karte.
 Die ältere der beiden verblasst nach ein paar Sekunden.
-Drück auf diese Zeilen, um [die ganze Unterhaltung](#the-whole-conversation) zu lesen.
+Drück auf diese Zeilen, um [die ganze Unterhaltung](#the-whole-conversation) wieder zu lesen.
 
 Ein paar Dinge helfen:
 
@@ -136,12 +137,12 @@ Siehe [Karten und Entscheidungen](/de/cards-and-decisions/).
 
 ### Die ganze Unterhaltung {#the-whole-conversation}
 
-Drück auf die Zeilen über dem Nachrichtenfeld, um die Ansicht **Unterhaltung** zu öffnen, neben der Liste und dem Kartenstapel.
-**Unterhaltung** im Umschalter links neben den Kartennummern oder **Unterhaltung öffnen** in der Befehlssuche öffnet sie auch.
+Eine Nachricht zu senden öffnet die Ansicht **Unterhaltung**, neben der Liste und dem Kartenstapel.
+Ein Druck auf die Zeilen über dem Nachrichtenfeld, **Unterhaltung** im Umschalter links neben den Kartennummern oder **Unterhaltung öffnen** in der Befehlssuche öffnet sie auch.
 
 Sie liest sich wie ein Chat, das Älteste oben, mit einer Zeile für jeden Tag:
 
-- deine Nachrichten und die ganzen Antworten deines ersten Offiziers;
+- deine Nachrichten und die ganzen Antworten deines ersten Offiziers, mit einer Kachel unter einer Antwort für jede Karte, die diese Antwort gezeigt, geändert oder beantwortet hat;
 - jede Karte, auf der du gewählt hast, als kleine Kachel mit der Schaltfläche, die du gedrückt hast;
 - jede Zeile, die du unter eine Karte geschrieben hast, mit der ersten Antwort ihres Verfassers.
 
@@ -151,9 +152,13 @@ Sie zeigt **Alles** oder **Karten**.
 Drück auf die Kachel einer Karte oder geh mit ↑ und ↓ zu ihr und drück Enter, um diese Karte zu öffnen.
 Wenn du sie beantwortest, beiseitelegst oder Esc drückst, kommt die Unterhaltung dorthin zurück, wo du gelesen hast.
 
-Eine Nachricht, die du sendest, während die Unterhaltung offen ist, kommt dazu, und die Antwort folgt.
+Eine Nachricht, die du sendest, kommt unten in der Unterhaltung dazu, und die Antwort folgt.
+Bringt die Antwort eine Karte mit, erscheint diese Karte vor der Unterhaltung, und Esc auf der Karte holt die Unterhaltung zurück.
 Esc schließt die Unterhaltung und zeigt wieder deine Karten.
 Sie zu öffnen und zu lesen sagt deinem ersten Offizier nichts.
+
+In den Antworten deines Ersten Offiziers sind auch eine Karten-ID wie `card-fm-165-fe1b84`, eine Webadresse und der Schlüssel einer Aufgabe Links: Klicke darauf oder drücke Enter, um sie zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
 
 ## Sein Modell wählen {#choosing-its-model}
 

@@ -11,7 +11,7 @@ Ein Punkt nach dem Namen eines Computers heißt, dass ein Konto dort deine Anmel
 ## Ein Abo hinzufügen {#add-a-subscription}
 
 1. Öffne die Einstellungen und wähl **Intelligenz**.
-2. Wähl am Ende von **KI-Abos** unter **Konto hinzufügen** deinen Anbieter: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter oder Amazon Bedrock.
+2. Wähl am Ende von **KI-Abos** unter **Konto hinzufügen** deinen Anbieter: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter oder Amazon Bedrock.
    Fehlt Claude Code oder die Codex CLI, starte mit **Installieren** neben dem Anbieter eine Aufgabe, die das Installationsprogramm des Anbieters auf dem genannten Computer ohne Administratorrechte ausführt.
 3. Melde dich so an, wie der Anbieter es verlangt.
    Manche öffnen deinen Browser, manche zeigen einen Code, den du auf ihrer Seite eingibst, und manche nehmen einen Schlüssel, den du einfügst.
@@ -98,6 +98,21 @@ Sein Kontingent wird alle fünf Minuten gelesen, solange deine Crew damit arbeit
 Google gibt jeder Gruppe von Modellen ein eigenes Wochenkontingent, deshalb zeigt die Zeile eine Anzeige für die Gemini-Modelle und eine für die Claude- und GPT-Modelle.
 Ist eine Gruppe aufgebraucht, pausieren nur die Crewmitglieder auf den Modellen dieser Gruppe, bis ihr Kontingent zurückgesetzt wird, und die andere Gruppe arbeitet weiter.
 
+## Die kostenlosen Modelle von OpenCode {#opencodes-free-models}
+
+Die kostenlosen Modelle von OpenCode brauchen keine Anmeldung.
+Infinitary führt das OpenCode-Programm aus, das du installiert hast, Version 2.5.1 oder neuer, und liefert keines aus und lädt keines herunter.
+Unter **Konto hinzufügen** wählst du **OpenCode free models**.
+Deine Crewmitglieder können dann mit den kostenlosen Modellen von OpenCode arbeiten, die bei Einfach starten.
+In jedem Projekt nutzen sie die kostenlosen Modelle, deren Anbieter deine Nachrichten nicht zum Trainieren nutzen.
+Big Pickle, Flint 1.1 Free und Iceman Free dürfen deine Nachrichten nutzen, um ihre Modelle zu verbessern, deshalb übernehmen sie nur Arbeit an einem öffentlichen Projekt, das GitHub oder GitLab als MIT-lizenziert führt.
+Sie erreichen nie deine Integrationen, etwa Gmail, und nutzen eine Website, bei der der Browser der Crew angemeldet bleibt, nur, wenn du es per Klick erlaubst.
+Arbeit, die schon über die Google-Integration von Infinitary aus deinem Google-Konto, aus Notizen von Infinitary Inbox oder von einem MCP-Server unter einer Webadresse gelesen hat, wechselt nie zu ihnen.
+Um sie auch von dieser Arbeit fernzuhalten, nimm sie auf der **Modelltafel** aus Einfach heraus.
+Dein erster Offizier sitzt nicht auf ihnen.
+Ohne installiertes OpenCode ist der Chip ausgegraut, und der Link daneben öffnet [OpenCodes Installationsseite](https://opencode.ai/download).
+Ein Computer, der Arbeit ausführt, kann das dort installierte OpenCode-Programm nutzen, nachdem beide Computer aktualisiert sind.
+
 ## Das Kontingent deines Tarifs ablesen {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Einstellungen, Bereich Intelligenz: zwei Konten in KI-Abos, Codex und Claude, jedes mit einer Sitzungsanzeige und einer Wochenanzeige, und ein gespeicherter Reset beim Codex-Konto, darunter die Schaltflächen „Konto hinzufügen“, die Zeile Verbindungsdatei und Modell des ersten Offiziers." width="1048" height="524" />
@@ -166,8 +181,23 @@ Seine Einstellungen stehen oben, jede mit einem Schalter, der zeigt, ob sie an i
 - **Pausiert** hält alle Arbeit auf diesem Konto an, solange sein Schalter an ist.
 - **Verwenden für** legt fest, welche Projekte dieses Konto nutzen dürfen: **Alle Projekte**, die Voreinstellung, oder **Ausgewählte Projekte**, die du in einer Liste unter der Zeile ankreuzt.
   Ein eingeschränktes Konto zeigt, wie viele es sind, etwa **2 Projekte**.
+- **Verwenden wenn** legt fest, wann dieses Konto arbeiten darf, in einer Zeile unter jeder Kontozeile auf diesem Computer und auf jedem Computer, der Arbeit ausführt: **Nach den Regeln unten** oder **Nur wenn ich es sage**.
+  Unter **Nach den Regeln unten** bietet **Bedingung hinzufügen** diese Arten an: **Zeiten und Tage**, **Anteil für dich zurückhalten**, **Bis zu einem Anteil pro Zeitraum**, **Agenten gleichzeitig**, **Niemand da**, **Wessen Arbeit**; ein Konto arbeitet nur, solange jede Bedingung erfüllt ist, und jede hat eine Schaltfläche zum Entfernen.
+  Außerdem bietet es **Nur wenn mein Tool es empfiehlt**; damit arbeitet ein Konto nur, solange dein Empfehlungs-Tool es nennt.
+  Das Etikett der Zeile sagt, was das Konto gerade hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und die Zeile nennt, wie viele Agenten darauf arbeiten.
+  Der Schalter **Für Crew-Arbeit bevorzugen** gilt, bis du ihn zurückschaltest, **Eine Stunde für Crew-Arbeit bevorzugen** gilt eine Stunde, und **Zu den Regeln zurückschalten** beendet beides.
+  **Warum dieses Konto** im Menü nennt die Regel, die das Konto übersprungen hat.
   Suche nach dem Namen oder Schlüssel eines Projekts, oder nimm **Alle angezeigten auswählen**.
 - **Trennen** entfernt das Konto aus Infinitary.
+
+Die Zeile **Empfehlungs-Tool** in den Einstellungen unter der Kontoliste nennt ein eigenes Programm oder eine eigene Adresse, die die Konten eines Anbieters ordnet, bevor Infinitary eines wählt: **Kein Tool**, **Eine Adresse** oder **Ein Befehl**.
+Infinitary sendet ihm den Anbieter, die Namen und Schlüssel der erlaubten Konten und wessen Arbeit es ist, nie eine Anmeldung.
+Es antwortet binnen 2 Sekunden mit einer Liste von Namen oder Schlüsseln, das Beste zuerst, und sein erstes erlaubtes Konto geht der üblichen Rangfolge vor.
+**Für Crew-Arbeit bevorzugen**, **Pausiert**, **Verwenden für** und die übrigen Bedingungen von **Verwenden wenn** jedes Kontos gelten weiterhin zuerst.
+Ein Tool, das schweigt, zu langsam ist oder ausfällt, lässt die übliche Rangfolge gelten, und **Warum dieses Konto** sagt das.
+Infinitary fragt höchstens alle 30 Sekunden je Anbieter.
+Eine einfache http-Adresse wird erst nach **Eine einfache http-Adresse erlauben** genutzt, und ein Befehl läuft als du vom angegebenen Pfad aus, ohne Shell.
+Unter Windows muss der Pfad des Befehls ein Programm sein (eine .exe-Datei), da eine .cmd- oder .bat-Datei ohne Shell nicht starten kann.
 
 Die Arbeit eines Projekts nutzt nur Konten mit **Alle Projekte** oder solche, die das Projekt nennen, auf dem Computer, auf dem dein erster Offizier lebt, und auf deinen anderen Computern.
 Arbeit, die zu keinem Projekt gehört, etwa die Unterhaltung deines ersten Offiziers, nutzt nur Konten mit **Alle Projekte**, und dein erster Offizier bleibt auf dem Konto, das du für ihn wählst.
@@ -202,6 +232,19 @@ Crew-Arbeit und ihre Gesprächszusammenfassungen nutzen die Wahl; dein erster Of
 
 Jede Antwort von Grok nennt das Tempo, mit dem sie bearbeitet wurde, und das Feld des Modells zeigt, welches Tempo Grok am letzten Tag zuletzt geliefert hat.
 Ist das gewählte Tempo nicht verfügbar, nutzt die Aufgabe **Standard** auf demselben Modell und Konto und erklärt den Grund in ihrer Aktivität.
+
+## Verwenden wenn bei einem Modell {#use-when-on-a-model}
+
+Jedes Modell in **Modelle** hat in seinem Fenster, das sich von seiner Schaltfläche aus öffnet, eine Zeile **Verwenden wenn**.
+Sie legt fest, wann das Routing Arbeit auf diesem Modell ablegen darf: **Zeiten und Tage**, **Agenten gleichzeitig** und **Niemand da**.
+**Agenten gleichzeitig** zählt jedes Crewmitglied und jedes Review, das auf diesem Modell arbeitet, über alle seine Konten und auf jedem Computer.
+Das Routing übergeht ein Modell, dessen Regel nicht gilt, wie es ein Modell übergeht, das es nicht nutzen kann; das nächste Modell derselben Stufe oder die nächste Stufe übernimmt die Arbeit.
+Das Etikett des Modells sagt, was es hält, etwa **wartet bis 23:00** oder **voll · 3 von 3**, und **Warum dieses Modell** nennt die Regel.
+Auch **Warum dieses Modell** im Eintrag einer Aufgabe nennt jedes Modell, das eine Regel übergangen hat.
+Eine Aufgabe, die schon auf einem Modell läuft, wechselt bei ihrem nächsten Zug zu einem anderen, sobald dessen **Zeiten und Tage** oder **Niemand da** nicht mehr gelten; ein volles **Agenten gleichzeitig** versetzt eine laufende Aufgabe nie.
+Ein Modell, das du für eine Aufgabe nennst oder auf **Zuerst versuchen** stellst, läuft trotzdem, was auch seine Regel sagt.
+Bleibt kein Modell übrig, wartet die Aufgabe und sagt, bis wann.
+Ein Anteil einer Zuteilung, den du zurückhalten willst, bleibt am Konto, unter **Verwenden wenn** in seiner Zeile.
 
 ## Persistent-Denkaufwand {#persistent-reasoning}
 
@@ -280,9 +323,30 @@ Betreibt deine Organisation einen eigenen KI-Server, wähl unter **Konto hinzuf�
 Gib ihr einen Namen, die Adresse des Servers, einen Schlüssel, falls er einen braucht, und die Modelle, die genutzt werden sollen.
 **Vom Server abrufen** listet die Modelle des Servers auf: Tipp in **Modelle filtern**, um die Liste einzugrenzen, drück ein Modell, um es hinzuzufügen, oder drück es noch einmal, um es wieder zu entfernen, oder drück **N angezeigte hinzufügen**, um jedes Chatmodell der Liste hinzuzufügen.
 Jedes Modell, das du aus der Liste hinzufügst, übernimmt die Kontext- und Ausgabegrößen, die der Server angibt. Nennt seine Modellliste keine, wie bei einem LiteLLM-Server, liest Infinitary für die Größen zusätzlich einmal die Modellinformationen von LiteLLM; eine Größe, die du eintippst, gilt immer.
+Bei einem Ollama-Server legt „Speichern“ die Größen selbst fest: Es richtet für jedes Modell ein Fenster von 65.536 Tokens ein, und eine eingetippte Größe ersetzt es nicht.
+„Speichern“ prüft das Modell über Ollamas eigene Schnittstelle, die einen langen Prompt vollständig lässt, statt ihn abzuschneiden.
+Dafür legt es in deinem Ollama für jedes Modell ein eigenes Modell an, dessen Name mit `fm3000-context-` beginnt, und prüft, ob es in deinen Grafikspeicher passt; ein Modell, das du angelegt hast, ändert oder entfernt es nie.
+Eine Verbindung, die du früher gespeichert hast, legt sie bei der ersten Nutzung ohne Speichern an, und dieser erste Zug wartet auf die Prüfung.
+Ein Modell, das für weniger als 65.536 Tokens trainiert wurde, wird abgelehnt, ebenso ein Ollama vor 0.34.2, bis du es aktualisierst.
 Nennt der Server gar keine Größen, bietet ein Modell, dessen Denkaufwand-Profil im Katalog Größen nennt, **Diese Größen verwenden** an: Das füllt beide Felder aus, und du kannst sie ändern; die eigenen Grenzen deines Servers können niedriger sein als die des Katalogs.
 **Speichern** prüft jedes Modell, bevor deine Crew es nutzen kann.
 Danach wählst du auf der **Modelltafel**, ob deine Crew diese Modelle nutzt.
+
+### Mit einem lokalen Server beginnen {#start-from-a-local-server}
+
+Läuft der Server auf deinem eigenen Computer, drücke über der Adresse **Ollama**, **llama.cpp server** oder **MLX server**, statt sie einzutippen.
+Die Schaltfläche trägt den Namen, die übliche Adresse des Servers, das Chat-Completions-Format und keinen Schlüssel ein und listet dann die Modelle des Servers wie **Vom Server abrufen**.
+Ollama nutzt `http://localhost:11434/v1`, llama.cpp nutzt `http://localhost:9931/v1` und MLX nutzt `http://localhost:8080/v1`; ältere llama.cpp-Builds und Docker-Beispiele nutzen stattdessen Port 8080, ändere die Adresse also, falls deiner das tut.
+Unverschlüsseltes HTTP braucht weiterhin deine Zustimmung, bevor etwas gesendet wird.
+Jedes Modell, das du danach hinzufügst, startet als **Kostenlos** und **Nur einfache Arbeit**: Ändere die Preise unter **Name und Preis** und **Nur einfache Arbeit** in der Zeile des gespeicherten Modells. **Speichern** setzt diese Modelle auf der **Modelltafel** auf **Einfach**.
+llama.cpp nennt sein Kontextfenster, das die Größe des Modells füllt; MLX nennt keines, also tippe die Größen ein oder nutze die, die **Speichern** anbietet. Bei Ollama setzt **Speichern** die Größen selbst, wie oben beschrieben.
+
+### Ein Modell auf einfache Arbeit beschränken {#keeping-a-model-to-simple-work}
+
+Schalte **Nur einfache Arbeit** in der Zeile eines Modells in seiner Verbindung oder in seinem Bereich auf der **Modelltafel** ein, um es auf deine einfachsten Aufgaben zu beschränken, etwa ein kostenloses Modell auf deinem eigenen Computer.
+Die Tafel setzt dieses Modell dann nur auf **Einfach** und lehnt **Normal**, **Schwer** und **Premium** dafür ab; dabei steht, wo du den Schalter ausschaltest.
+Fällt eine **Normal**- oder **Premium**-Aufgabe auf **Einfach** zurück, überspringt deine Crew dieses Modell; ein angeheftetes oder von dir genanntes Modell erreicht sie weiterhin.
+Schalte es an einer der beiden Stellen aus, um das Modell wieder überall zu platzieren.
 
 ### Die Zertifikate deiner Organisation {#your-organizations-certificates}
 

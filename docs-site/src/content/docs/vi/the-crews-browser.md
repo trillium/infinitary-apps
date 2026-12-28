@@ -142,6 +142,7 @@ Khi bạn nhấn **Trả lại quyền điều khiển**, một câu hỏi phía
 - **Dùng mà không cần hỏi** đứng đầu và được chọn sẵn cho một trang mới.
   Một tác vụ sau mở trang đó ở trạng thái đã đăng nhập, không có thẻ nào, và Hoạt động của tác vụ ghi lại điều đó mỗi lần.
   Quy tắc này không bao giờ áp dụng cho một lần thanh toán hay một lần gửi cuối cùng.
+  Một tác vụ chạy trên mô hình có thể dùng lời nhắn của bạn để cải thiện mô hình, như Big Pickle, không bao giờ làm vậy mà hỏi trên thẻ của nó.
 - **Hỏi tôi mỗi lần** khiến một tác vụ sau cần trang đó phải hỏi trên thẻ của nó, thẻ này thêm **Dùng đăng nhập example.com của tôi** bên cạnh **Tôi tự đăng nhập**.
   Một cú nhấp cho phép trình duyệt của tác vụ đó dùng trang, ở trạng thái đã đăng nhập, và bạn không phải gõ gì.
 
@@ -166,7 +167,7 @@ Nếu một đăng nhập đã giữ không đăng nhập được trang, thẻ 
 
 Một trang trên mạng văn phòng, mạng gia đình hoặc VPN của bạn chỉ truy cập được khi bạn đã liệt kê nó.
 Khi một thủy thủ cần một trang như vậy, thuyền phó hỏi bạn trên một thẻ, chẳng hạn “Cho phép trình duyệt tác vụ truy cập wiki.corp.example?”.
-Nhấn **Cho phép** để thêm, hoặc **Để sau**; thuyền phó không bao giờ tự thêm trang nào.
+Nhấn **Cho phép** để thêm, hoặc **Để sau**; thuyền phó chỉ thêm một trang khi chính bạn nhấn hoặc nói.
 
 Danh sách nằm dưới **Trang riêng tư** trong Cài đặt → **Tích hợp**, và áp dụng trên mọi máy tính của bạn.
 

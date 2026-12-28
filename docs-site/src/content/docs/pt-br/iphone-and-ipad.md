@@ -37,6 +37,13 @@ Ele aceita o endereço que você usa com SSH para esse computador, como `you@des
 Seu celular e seu computador precisam estar na mesma rede: o mesmo Wi-Fi, ou a mesma rede privada quando você está fora.
 Conecte-se só ao seu próprio computador.
 
+## Os ids de cartão são links {#card-ids-are-links}
+
+Quando o imediato cita um cartão pelo id na conversa ou no tópico de um cartão, como `card-fm-165-fe1b84`, o id vira um link enquanto o seu computador ainda guarda esse cartão.
+Toque nele para trazer um cartão para a frente, recuperar um que você deixou de lado ou abrir um que já terminou.
+Um id que o seu computador não guarda continua como texto simples.
+A chave de uma tarefa nessas palavras, como `FORK-26`, também é um link: toque nela para abrir o registro dessa tarefa.
+
 ## Conhecer um exemplo {#look-around-a-sample}
 
 Se você ainda não tem um computador para se conectar, toque em **Conhecer um exemplo** abaixo das três formas de entrar.
@@ -70,6 +77,10 @@ Quando seus painéis estão ativados, uma quarta aba, **Painéis**, mostra todos
 Os botões de um painel também funcionam ali, como **Começar agora** e **Pausar** no painel **Lotes**, ou o botão de um painel que inicia ou coloca uma tarefa na fila: toque em um e isso acontece no seu computador.
 Pelo celular, um painel não pode mudar a aparência do próprio computador, como o tema.
 Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou para aparecer só em outros projetos sai de **Painéis**, e **Todos os projetos** o traz de volta ao mesmo lugar; veja [Mostrar um painel só em alguns projetos](/pt-br/panels/#show-a-panel-only-in-some-projects).
+
+No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
+Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
+Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 
@@ -167,9 +178,24 @@ Ele se atualiza enquanto o Infinitary está aberto no seu celular; enquanto o In
 Os nomes de cartões e tarefas aparecem enquanto seu celular está desbloqueado.
 Quando você sai do computador mostrado ou o esquece, o widget se esvazia e pede que você abra o Infinitary.
 
+## Ouvir um cartão em voz alta {#read-a-card-aloud}
+
+**Ler cartões em voz alta** vem ativado para você ouvir um cartão em vez de lê-lo. Desative nos ajustes do celular se preferir.
+Enquanto estiver desligado, nada disto aparece.
+
+- Um botão de alto-falante em cada cartão, ou `⌥⌘S` com teclado, lê o cartão com a voz do seu celular: o título, depois o corpo como está desenhado e depois as opções, dizendo qual é a padrão.
+- Uma barra sob o cartão mostra a linha, Pausar ou Reproduzir, Parar, a linha anterior e a seguinte e a velocidade. Enquanto lê, toque em um parágrafo do corpo para pular até ele.
+- Toque no botão de alto-falante ao lado de uma resposta do primeiro imediato ou de uma mensagem da conversa de um cartão para ouvir só essa. Parar encerra a leitura.
+- Diga à Siri “Leia meu cartão do Infinitary” para ler o primeiro cartão em espera. O celular pede que você o desbloqueie antes.
+
+Você pode adicionar mais vozes em Ajustes > Acessibilidade > Conteúdo Falado > Vozes, no iOS.
+A leitura para quando você toca em Parar, chega ao fim, responde ou fecha o cartão, abre outro cartão, toca um clipe de som ou o cartão é revisado.
+Uma chamada, fones desconectados, bloquear o celular ou sair do Infinitary a pausam.
+A leitura nunca marca um cartão como visto.
+
 ## Atalhos e Siri {#shortcuts-and-siri}
 
-O Infinitary adiciona três ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
+O Infinitary adiciona quatro ações ao app Atalhos, que você também pode executar pela Siri ou pelo Spotlight.
 
 - **Escrever ao seu imediato** envia uma mensagem ao imediato do computador que seu celular mostra, sem abrir o Infinitary.
   Ela só diz que enviou quando seu computador já tem a mensagem; se seu computador continuar fora de alcance por 15 segundos, ela diz que nada foi enviado e não tenta de novo.
@@ -177,6 +203,7 @@ O Infinitary adiciona três ações ao app Atalhos, que você também pode execu
   Se seu computador estiver fora de alcance, ela responde com o que o Infinitary viu por último, e quando.
   Em um atalho, ela passa as contagens e os cartões em espera para a próxima ação.
 - **Abrir um cartão aguardando** abre o Infinitary no primeiro cartão em espera, ou em um que você escolher.
+- **Ler meu cartão** abre o primeiro cartão em espera e o lê em voz alta. Funciona enquanto **Ler cartões em voz alta** não estiver desativado nos Ajustes do celular.
 
 Quando seu celular está bloqueado, cada ação pede primeiro o Face ID ou seu código.
 Nenhuma ação responde a um cartão ou muda seu trabalho.
@@ -184,7 +211,7 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 ## Ajustes no celular {#settings-on-the-phone}
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
-**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
 A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
 **Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Depois que seu telefone entra em um computador, as palavras do próprio telefone chamam esse computador pelo nome, como em "Studio Mac mini está fora de alcance", em vez de dizer "seu computador".

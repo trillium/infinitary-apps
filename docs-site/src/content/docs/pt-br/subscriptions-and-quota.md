@@ -11,7 +11,7 @@ Um ponto depois do nome de um computador quer dizer que uma conta lá precisa qu
 ## Adicionar uma assinatura {#add-a-subscription}
 
 1. Abra os Ajustes e escolha **Inteligência**.
-2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter ou Amazon Bedrock.
+2. No pé de **Assinaturas de IA**, em **Adicionar conta**, escolha seu provedor: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter ou Amazon Bedrock.
    Se faltar o Claude Code ou a CLI do Codex, escolha **Instalar** ao lado do provedor para iniciar uma tarefa que executa o instalador dele no computador indicado sem direitos de administrador.
 3. Faça login do jeito que o provedor pedir.
    Alguns abrem seu navegador, alguns mostram um código para digitar no site deles, e alguns pedem uma chave que você cola.
@@ -98,6 +98,21 @@ A cota é lida a cada cinco minutos enquanto sua tripulação trabalha nela, e q
 O Google dá a cada grupo de modelos uma franquia semanal própria, então a linha mostra um medidor para os modelos Gemini e outro para os modelos Claude e GPT.
 Quando um grupo se esgota, só os tripulantes nos modelos desse grupo pausam até a renovação, e o outro grupo continua trabalhando.
 
+## Os modelos gratuitos do OpenCode {#opencodes-free-models}
+
+Os modelos gratuitos do OpenCode não precisam de login.
+O Infinitary executa o programa OpenCode que você instalou, versão 2.5.1 ou posterior, e não o inclui nem o baixa.
+Em **Adicionar conta**, escolha **OpenCode free models**.
+Seus tripulantes podem então trabalhar nos modelos gratuitos do OpenCode, que começam em Simples.
+Em qualquer projeto, eles usam os modelos gratuitos cujos provedores não treinam com suas mensagens.
+Big Pickle, Flint 1.1 Free e Iceman Free podem usar suas mensagens para melhorar seus modelos, então só pegam trabalho de um projeto público que o GitHub ou o GitLab lista com licença MIT.
+Eles nunca acessam suas integrações, como o Gmail, e só usam um site em que o navegador da tripulação mantém o login quando você permite com um clique.
+Um trabalho que já leu da sua conta Google pela integração Google do Infinitary, de notas do Infinitary Inbox ou de um servidor MCP em um endereço web nunca passa para eles.
+Para mantê-los fora desse trabalho também, tire-os de Simples no quadro **Modelos**.
+Seu imediato não se senta neles.
+Sem o OpenCode instalado, o chip fica cinza e o link ao lado abre [a página de instalação do OpenCode](https://opencode.ai/download).
+Um computador que executa trabalho pode usar o programa OpenCode instalado lá, depois que os dois computadores forem atualizados.
+
 ## Ver a franquia do seu plano {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Ajustes, seção Inteligência: duas contas em Assinaturas de IA, Codex e Claude, cada uma com um medidor da sessão e um medidor semanal, e uma redefinição salva na conta do Codex, depois os botões Adicionar conta, a linha Arquivo de conexões e Modelo do imediato." width="1048" height="524" />
@@ -166,8 +181,23 @@ As configurações vêm primeiro, cada uma com um interruptor que mostra se est�
 - **Pausada** para todo o trabalho nesta conta enquanto o interruptor estiver ligado.
 - **Usar em** define quais projetos podem usar esta conta: **Todos os projetos**, o padrão, ou **Projetos escolhidos**, que você marca numa lista que se abre embaixo da linha.
   Uma conta limitada mostra quantos são, por exemplo **2 projetos**.
+- **Usar quando** define quando esta conta pode servir, em uma linha sob cada linha de conta neste computador e em cada computador que executa trabalho: **Pelas regras abaixo** ou **Só quando eu disser**.
+  Em **Pelas regras abaixo**, **Adicionar uma condição** oferece estes tipos: **Horas e dias**, **Guardar uma parte para você**, **Até uma parte por período**, **Agentes ao mesmo tempo**, **Ninguém por perto**, **De quem é o trabalho**; uma conta só serve enquanto todas as condições valem, e cada uma tem um botão para removê-la.
+  Ela também oferece **Só quando minha ferramenta recomendar**, com a qual uma conta só serve enquanto a sua ferramenta de recomendação a nomeia.
+  A etiqueta da linha diz o que segura a conta agora, como **espera até 23:00** ou **cheia · 3 de 3**, e a linha mostra quantos agentes trabalham nela.
+  O interruptor **Preferir para o trabalho da tripulação** vale até você desligá-lo, **Preferir para o trabalho da tripulação por uma hora** vale por uma hora, e **Voltar às regras** encerra qualquer um dos dois.
+  **Por que esta conta** no menu diz qual regra pulou a conta.
   Busque pelo nome ou pela chave de um projeto, ou use **Escolher todos os mostrados**.
 - **Desconectar** remove a conta do Infinitary.
+
+A linha **Ferramenta de recomendação**, nas configurações sob a lista de contas, indica um programa ou endereço seu que ordena as contas de um provedor antes de o Infinitary escolher uma: **Nenhuma ferramenta**, **Um endereço** ou **Um comando**.
+O Infinitary envia a ele o provedor, os nomes e as chaves das contas permitidas e de quem é o trabalho, nunca um login.
+Ele responde em até 2 segundos com uma lista de nomes ou chaves, a melhor primeiro, e a primeira conta permitida dela vale mais que a ordem de sempre.
+**Preferir para o trabalho da tripulação**, **Pausada**, **Usar em** e as outras condições de **Usar quando** de cada conta continuam valendo primeiro.
+Uma ferramenta calada, lenta ou com falha mantém a ordem de sempre, e **Por que esta conta** diz isso.
+O Infinitary pergunta no máximo uma vez a cada 30 segundos por provedor.
+Um endereço http simples só é usado depois de **Permitir um endereço http simples**, e um comando roda como você a partir do caminho informado, sem shell.
+No Windows, o caminho do comando deve ser um programa (um arquivo .exe), porque um arquivo .cmd ou .bat não inicia sem shell.
 
 O trabalho de um projeto usa só contas em **Todos os projetos** ou que o incluem, no computador onde seu imediato mora e nos seus outros computadores.
 O trabalho que não é de nenhum projeto, como a conversa do seu imediato, usa só contas em **Todos os projetos**, e seu imediato fica na conta que você escolhe para ele.
@@ -202,6 +232,19 @@ O trabalho da tripulação e os resumos das conversas dela usam essa escolha; se
 
 Cada resposta do Grok informa a velocidade com que foi atendida, e o painel do modelo mostra qual velocidade o Grok atendeu por último no último dia.
 Quando a velocidade escolhida não está disponível, a tarefa usa **Standard** no mesmo modelo e conta e explica o motivo na Atividade dela.
+
+## Usar quando em um modelo {#use-when-on-a-model}
+
+Cada modelo em **Modelos** tem uma linha **Usar quando** no seu painel, que abre a partir do seu botão.
+Ela define quando o roteamento pode colocar trabalho nesse modelo: **Horas e dias**, **Agentes ao mesmo tempo** e **Ninguém por perto**.
+**Agentes ao mesmo tempo** conta cada tripulante e cada revisão que trabalha nesse modelo, em todas as contas dele e em todos os computadores.
+O roteamento pula um modelo cuja regra não vale, como pula um modelo que não pode usar, e o próximo modelo daquele nível, ou o próximo nível, fica com o trabalho.
+A etiqueta do modelo diz o que o segura, como **espera até 23:00** ou **cheia · 3 de 3**, e **Por que este modelo** nomeia a regra.
+O **Por que este modelo** do registro de uma tarefa também lista cada modelo que uma regra pulou.
+Uma tarefa que já roda em um modelo passa para outro na próxima vez dela quando as **Horas e dias** ou o **Ninguém aqui** desse modelo deixam de valer; um **Agentes ao mesmo tempo** cheio nunca move uma tarefa em andamento.
+Um modelo que você nomeia para uma tarefa, ou define como **Tentar primeiro**, ainda roda, seja qual for a regra dele.
+Quando não sobra nenhum modelo, a tarefa espera e diz até quando.
+A parte de uma franquia a reservar continua na conta, em **Usar quando** na linha dela.
 
 ## Raciocínio Persistent {#persistent-reasoning}
 
@@ -280,9 +323,30 @@ Se a sua organização tem o próprio servidor de IA, escolha **API personalizad
 Dê a ela um nome, o endereço do servidor, uma chave se ele precisar e os modelos a usar.
 **Buscar no servidor** lista os modelos do servidor: digite em **Filtrar modelos** para estreitar a lista, pressione um modelo para adicioná-lo ou pressione de novo para retirá-lo, ou pressione **Adicionar N exibidos** para adicionar cada modelo de chat que a lista mostra.
 Cada modelo adicionado da lista recebe os tamanhos de contexto e de saída que o servidor informa. Quando a lista de modelos dele não informa nenhum, como a de um servidor LiteLLM, o Infinitary também lê uma vez as informações de modelos do LiteLLM para obter os tamanhos; um tamanho que você digita sempre prevalece.
+Em um servidor Ollama, Salvar define os tamanhos por conta própria: prepara uma janela de 65.536 tokens para cada modelo, e um tamanho que você digitar não a substitui.
+Salvar verifica o modelo na interface própria do Ollama, que mantém um prompt longo inteiro em vez de cortá-lo.
+Para isso, cria no seu Ollama um modelo próprio para cada um, com nome que começa por `fm3000-context-`, e verifica se ele cabe na sua memória gráfica; nunca altera nem remove um modelo que você criou.
+Uma conexão que você salvou antes cria esses modelos no primeiro uso, sem salvar de novo, e esse primeiro turno espera pela verificação.
+Um modelo treinado para menos de 65.536 tokens é recusado, assim como um Ollama anterior à 0.34.2 até você atualizá-lo.
 Quando o servidor não informa nenhum tamanho, um modelo cujo perfil de raciocínio os informa no catálogo oferece **Usar estes tamanhos**, que preenche os dois para você mudar; os limites do seu servidor podem ser menores que os do catálogo.
 **Salvar** verifica cada modelo antes que sua tripulação possa usá-lo.
 Depois, você escolhe no quadro **Modelos** se sua tripulação usa esses modelos.
+
+### Começar com um servidor local {#start-from-a-local-server}
+
+Se o servidor roda no seu próprio computador, pressione **Ollama**, **llama.cpp server** ou **MLX server** acima do endereço em vez de digitá-lo.
+O botão preenche o nome, o endereço habitual do servidor, o formato Chat Completions e nenhuma chave, e depois lista os modelos do servidor como **Buscar no servidor** faz.
+O Ollama usa `http://localhost:11434/v1`, o llama.cpp usa `http://localhost:9931/v1` e o MLX usa `http://localhost:8080/v1`; builds antigos do llama.cpp e exemplos de Docker usam a porta 8080, então mude o endereço se for o seu caso.
+O HTTP sem criptografia ainda precisa da sua aprovação antes de enviar qualquer coisa.
+Cada modelo que você adiciona depois começa como **Grátis** e **Somente trabalho simples**: mude os preços em **Nome e preço** e **Somente trabalho simples** na linha do modelo salvo. **Salvar** coloca esses modelos em **Simples** no quadro **Modelos**.
+O llama.cpp informa sua janela de contexto, que preenche o tamanho do modelo; O MLX não informa nenhuma, então digite os tamanhos ou use os que **Salvar** oferece. No Ollama, **Salvar** define os tamanhos sozinho, como descrito acima.
+
+### Limitar um modelo a trabalho simples {#keeping-a-model-to-simple-work}
+
+Ative **Somente trabalho simples** na linha de um modelo dentro da conexão dele, ou no painel dele no quadro **Modelos**, para limitá-lo às suas tarefas mais simples, como um modelo gratuito no seu próprio computador.
+O quadro então o coloca somente em **Simples** e o recusa em **Normal**, **Difícil** e **Premium**, dizendo onde desativá-lo.
+Quando uma tarefa **Normal** ou **Premium** cai para **Simples**, sua tripulação pula esse modelo; um modelo que você fixe ou nomeie ainda o alcança.
+Desative-o em qualquer um dos dois lugares para colocar o modelo onde quiser de novo.
 
 ### Os certificados da sua organização {#your-organizations-certificates}
 

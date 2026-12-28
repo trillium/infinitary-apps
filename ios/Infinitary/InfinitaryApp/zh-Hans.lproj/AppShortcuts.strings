@@ -3,4 +3,5 @@
 "Message my first mate in ${applicationName}" = "在${applicationName}中给大副发消息";
 "Open my ${applicationName} card" = "打开我的${applicationName}卡片";
 "Open a waiting card in ${applicationName}" = "在${applicationName}中打开等待中的卡片";
+"Read my ${applicationName} card" = "朗读我的${applicationName}卡片";
 "What’s waiting in ${applicationName}" = "${applicationName}中有什么在等我";

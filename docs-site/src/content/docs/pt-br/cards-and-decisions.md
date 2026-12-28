@@ -43,11 +43,14 @@ Você também pode pedir ao seu imediato para alternar entre a lista e a pilha.
 O seletor tem três partes, **Lista**, **Pilha** e **Conversa**, e destaca a visualização que você vê; ⌥⌘← e ⌥⌘→ mostram a visualização à esquerda ou à direita dela.
 Em repouso, ele mostra só a visualização em que você está; as outras duas aparecem quando o ponteiro ou o teclado chega até ele.
 Cada cartão vira uma linha, na mesma ordem da pilha, com o tipo, a chave da tarefa, o título e quando chegou; um ponto azul marca um cartão que você ainda não leu, e um ponto laranja marca um cujo tripulante está trabalhando agora (substituindo o ponto azul enquanto o título continua claro e em negrito).
+Quando os cartões são de dois projetos ou mais, as linhas de cada projeto ficam juntas sob o nome dele, primeiro o projeto com o cartão mais urgente, e os cartões que não são de nenhum projeto ficam sob **Sem projeto**; ↑ e ↓ percorrem as linhas na ordem em que aparecem.
 Pressione uma linha, ou vá até ela com ↑ e ↓ e pressione Enter, para abrir o cartão.
 Depois que você responde ou deixa o cartão de lado, a lista volta com o próximo cartão selecionado; Esc ou **Lista** no seletor volta sem responder.
 Sob o ponteiro, uma linha oferece **Deixar de lado**, e uma nota oferece também a própria marca, para você resolvê-la sem abrir.
 O sinal de menos no canto superior direito da barra de título da lista deixa todos os cartões de lado de uma vez, como faz ⌥⇧⌘M (Ctrl+Alt+Shift+M no Linux e no Windows), para liberar o meio da janela.
 Os cartões deixados de lado ficam recolhidos no fim da lista.
+Abaixo da lista e da conversa, um número como “66 cartões” fica no lugar dos números dos cartões, ao lado de outro como “4 novos” com os cartões que você ainda não leu.
+Pressione “4 novos”, ou ⌥⇧⌘] (Ctrl+Alt+Shift+] no Linux e no Windows), para abrir o primeiro deles e depois o próximo; para deixar só o número, desative **Abrir os cartões novos pelo número de novos** em Ajustes, Aparência.
 Pressione **Pilha** para voltar a ver um cartão por vez; o app lembra a sua escolha.
 
 ## Lado a lado em uma janela larga {#side-by-side-on-a-wide-window}
@@ -191,6 +194,14 @@ Seu imediato só deixa um cartão de lado quando você pede, e pode trazer de vo
 Você pode citar o cartão com suas próprias palavras, até um cartão fechado, que volta só para leitura; quando suas palavras servem para mais de um cartão, ele pergunta qual você quer dizer.
 Um cartão mostrado dentro do cartão de uma automação se move junto com esse cartão.
 
+## Adiar um cartão {#snoozing-a-card}
+
+Mantenha pressionado o sinal de menos de um cartão ou clique nele com o botão direito, ou pressione **Adiar cartão** (⌥⌘S, Ctrl+Alt+S no Linux e no Windows), para deixá-lo de lado até o horário que escolher: **1 hora**, **Hoje à noite** às 21:00 (oferecido até as 20:00) ou **Amanhã** às 8:00.
+O dia vira às 4:00, então Amanhã à 1:00 significa a mesma manhã, e os horários seguem o fuso horário desta tela.
+O cartão sai da sua pilha e espera no grupo de cartões deixados de lado da lista e em Esperando por você em Tarefas, marcado com **Adiado até** o horário.
+Quando chega a hora, ele volta ao topo como um cartão novo, e abri-lo antes encerra o adiamento.
+No terminal, `infinitary-axi card act <card id> snooze --until tomorrow` faz o mesmo, e sem `--until` adia por 1 hora.
+
 ## Maximizar um cartão {#maximizing-a-card}
 
 **Maximizar o cartão**, as setas logo antes do menos no canto de um cartão, dá ao cartão toda a altura da janela para uma leitura longa; **Restaurar o cartão** ou Esc devolve o tamanho habitual.
@@ -232,9 +243,14 @@ Funciona do mesmo jeito em um cartão anterior, na [conversa inteira](/pt-br/the
 Um endereço da web em um cartão abre no seu navegador padrão quando você clica nele, clica nele com o botão do meio, toca nele ou pressiona Enter sobre ele.
 Isso inclui um endereço que um tripulante escreveu como texto comum, como um passo que diz para abrir uma página de login, no seu computador e no seu iPhone ou iPad.
 Vale para endereços que começam com https:// e para endereços http:// do seu próprio computador.
+No seu computador, um dos seus computadores escrito pelo nome curto e uma porta, como `macbook:8300`, também abre, como endereço http://.
+Um nome que não é de um dos seus computadores fica como texto comum, e o seu iPhone ou iPad deixa esses nomes como texto.
+**Link your computers' addresses in cards**, em [Ajustes](/pt-br/settings/#appearance), desativa esses links.
 Um endereço longo quebra a linha dentro do cartão.
 Um endereço que o app não consegue abrir fica como texto, no cartão e na conversa, para nunca parecer um link que não faz nada.
 Um endereço na conversa de um cartão, nas suas respostas e nas da tripulação, abre do mesmo jeito.
+
+O id de um cartão no tópico de outro, como `card-fm-165-fe1b84`, também é um link enquanto o seu computador guarda esse cartão: clique ou pressione Enter para abri-lo.
 
 ## Copiar texto de um cartão {#copying-text-from-a-card}
 

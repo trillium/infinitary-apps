@@ -31,6 +31,7 @@
     "other": "{count} 張卡片"
   },
   "uiCardListLabel": "等你處理的卡片",
+  "uiCardListNoProject": "沒有專案",
   "uiCardListShow": "清單",
   "uiCardListStack": "卡片堆",
   "uiCardListTitle": "等你處理",
@@ -41,6 +42,7 @@
   "uiCardPutEveryCardAside": "把所有卡片放到一旁",
   "uiCardPutEveryCardAsideRest": "把所有卡片放到一旁 · 每張都留在任務中，有變動時再回來",
   "uiCardRestore": "還原卡片",
+  "uiCardSnoozedUntil": "已延後到{when}",
   "uiCardStackMarkShownRead": "將此卡片標為已讀",
   "uiCardStackNew": {
     "plural": "count",
@@ -108,6 +110,10 @@
   "uiSlotLow": "簡單",
   "uiSlotMedium": "普通",
   "uiSlotPremium": "隨需",
+  "uiSnoozeHour": "1 小時",
+  "uiSnoozeMenuLabel": "將卡片延後到",
+  "uiSnoozeTomorrow": "明天",
+  "uiSnoozeTonight": "今晚",
   "uiSubscriptionPinModel": "釘選模型",
   "uiSubscriptionUnpinModel": "取消釘選模型",
   "uiTaskFactsAllDone": "全部完成",
@@ -125,6 +131,7 @@
     "other": "還有 {count} 項"
   },
   "uiTaskFactsModel": "模型",
+  "uiTaskFactsModelSkipped": "因「使用時機」規則被略過的模型",
   "uiTaskFactsNow": "目前",
   "uiTaskFactsOpen": "開啟",
   "uiTaskFactsPlanCount": "{done}/{total}",

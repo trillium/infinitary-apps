@@ -61,6 +61,27 @@
   "placeUncomparedWait": "시작할 여유가 있는 호환 컴퓨터를 기다리는 중이에요. 기존 작업은 시작한 곳에 그대로 있어요.",
   "placeUseOnNoneHere": "이 컴퓨터에는 이 프로젝트의 작업을 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 이 프로젝트를 추가하세요.",
   "placeUseOnWait": "대기 중: 쓸 수 있는 계정 가운데 {project}을(를) 실행할 수 있는 계정이 없습니다. 설정 → 지능에서 계정의 사용 범위에 {project}을(를) 추가하세요.",
+  "placeUseWhenWait": "대기 중: {time}까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitAny": "대기 중: {time}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitAnyDays": {
+    "plural": "count",
+    "other": "대기 중: {count}일 후 {time}까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그 시각이 되면 자동으로 시작합니다."
+  },
+  "placeUseWhenWaitAnyLater": "대기 중: 다른 날이 될 때까지 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 그날이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitAnyOpen": "대기 중: 지금은 쓸 수 있는 계정과 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 것이 없습니다. 가능한 계정이나 모델이 생기면 자동으로 시작합니다.",
+  "placeUseWhenWaitDays": {
+    "plural": "count",
+    "other": "대기 중: {count}일 후 {time}까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그 시각이 되면 자동으로 시작합니다."
+  },
+  "placeUseWhenWaitLater": "대기 중: 다른 날이 될 때까지 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 그날이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitModels": "대기 중: {time}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitModelsDays": {
+    "plural": "count",
+    "other": "대기 중: {count}일 후 {time}까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그 시각이 되면 자동으로 시작합니다."
+  },
+  "placeUseWhenWaitModelsLater": "대기 중: 다른 날이 될 때까지 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 그날이 되면 자동으로 시작합니다.",
+  "placeUseWhenWaitModelsOpen": "대기 중: 지금은 쓸 수 있는 모델 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 모델이 없습니다. 가능한 모델이 생기면 자동으로 시작합니다.",
+  "placeUseWhenWaitOpen": "대기 중: 지금은 쓸 수 있는 계정 중 '사용 조건' 규칙으로 이 작업을 실행할 수 있는 계정이 없습니다. 가능한 계정이 생기면 자동으로 시작합니다.",
   "placeWaitMoveAsked": "무거운 실행이 {from}의 대기열에서 {minutes}분째 기다리고 있어서 턴이 끝나면 {from}에서 {to}(으)로 옮겨요.",
   "placeWaitMoved": "무거운 실행이 {from}의 대기열에서 {minutes}분 동안 기다려서 {from}에서 {to}(으)로 옮겼어요.",
   "placeWorkHoursMoveAsked": "{from}이(가) 앱이 보내는 작업을 맡는 시간이 끝나서 턴이 끝나면 {from}에서 {to}(으)로 옮겨요.",

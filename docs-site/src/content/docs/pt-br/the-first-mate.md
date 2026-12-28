@@ -24,10 +24,11 @@ Veja [Tarefas e tripulantes](/pt-br/tasks-and-crewmates/).
 ## Falar com o seu imediato {#talking-to-your-first-mate}
 
 Digite na caixa de mensagem, na parte de baixo da janela, e envie.
-Suas duas últimas mensagens e as respostas curtas do seu imediato ficam logo acima da caixa.
+A conversa se abre com a sua mensagem embaixo, e a resposta do seu imediato vem em seguida ali.
+Quando você a fecha, suas duas últimas mensagens e as respostas curtas do seu imediato ficam logo acima da caixa.
 Uma resposta que você deu em um cartão também aparece ali, ao lado de uma pequena marca de cartão e do título do cartão.
 A mais antiga das duas some depois de alguns segundos.
-Pressione essas linhas para ler [a conversa inteira](#the-whole-conversation).
+Pressione essas linhas para ler [a conversa inteira](#the-whole-conversation) de novo.
 
 Algumas coisas ajudam:
 
@@ -136,12 +137,12 @@ Veja [Cartões e decisões](/pt-br/cards-and-decisions/).
 
 ### A conversa inteira {#the-whole-conversation}
 
-Pressione as linhas acima da caixa de mensagem para abrir a visualização **Conversa**, ao lado da lista e da pilha de cartões.
-**Conversa** no seletor à esquerda dos números dos cartões, ou **Abrir a conversa** na busca de comandos, também a abre.
+Enviar uma mensagem abre a visualização **Conversa**, ao lado da lista e da pilha de cartões.
+Pressionar as linhas acima da caixa de mensagem, **Conversa** no seletor à esquerda dos números dos cartões, ou **Abrir a conversa** na busca de comandos também a abre.
 
 Ela se lê como um chat, com o mais antigo no alto e uma linha para cada dia:
 
-- suas mensagens e as respostas inteiras do seu imediato;
+- suas mensagens e as respostas inteiras do seu imediato, com uma miniatura sob uma resposta para cada cartão que essa resposta mostrou, alterou ou respondeu;
 - cada cartão em que você escolheu, como uma miniatura com o botão que você pressionou;
 - cada linha que você digitou embaixo de um cartão, com a primeira resposta do autor.
 
@@ -151,9 +152,13 @@ Ela mostra **Tudo** ou **Cartões**.
 Pressione a miniatura de um cartão, ou vá até ela com ↑ e ↓ e pressione Enter, para abrir esse cartão.
 Quando você responde, o deixa de lado ou pressiona Esc, a conversa volta para onde você estava lendo.
 
-Uma mensagem que você envia com a conversa aberta entra nela, e a resposta vem em seguida.
+Uma mensagem que você envia entra no fim da conversa, e a resposta vem em seguida.
+Quando a resposta traz um cartão, esse cartão aparece na frente da conversa, e Esc no cartão traz a conversa de volta.
 Escape fecha a conversa e mostra seus cartões de novo.
 Abrir e ler a conversa não diz nada ao seu imediato.
+
+Nas respostas do seu imediato, o id de um cartão como `card-fm-165-fe1b84`, um endereço da web e a chave de uma tarefa também são links: clique ou pressione Enter para abri-los.
+Um id que o seu computador não guarda continua como texto simples.
 
 ## Escolher o modelo dele {#choosing-its-model}
 

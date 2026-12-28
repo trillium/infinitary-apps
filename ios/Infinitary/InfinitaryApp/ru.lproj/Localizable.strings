@@ -13,3 +13,5 @@
 "phoneShortcutOpenCard" = "Карточка";
 "phoneShortcutOpenDescription" = "Открывает Infinitary на карточке, которая ждёт вас: самой новой или выбранной вами.";
 "phoneShortcutOpenTitle" = "Открыть ожидающую карточку";
+"phoneShortcutReadDescription" = "Открывает первую ожидающую карточку и читает её вслух.";
+"phoneShortcutReadTitle" = "Прочитать мою карточку";

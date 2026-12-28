@@ -41,6 +41,7 @@
     "other": "{count} بطاقة"
   },
   "uiCardListLabel": "بطاقات تنتظرك",
+  "uiCardListNoProject": "بلا مشروع",
   "uiCardListShow": "القائمة",
   "uiCardListStack": "الكومة",
   "uiCardListTitle": "بانتظارك",
@@ -51,6 +52,7 @@
   "uiCardPutEveryCardAside": "وضع كل البطاقات جانبًا",
   "uiCardPutEveryCardAsideRest": "وضع كل البطاقات جانبًا · كلٌّ منها ينتظر في المهام ويعود عندما يتغيّر",
   "uiCardRestore": "استعادة البطاقة",
+  "uiCardSnoozedUntil": "مؤجلة حتى {when}",
   "uiCardStackMarkShownRead": "وضع علامة مقروءة على هذه البطاقة",
   "uiCardStackNew": {
     "plural": "count",
@@ -123,6 +125,10 @@
   "uiSlotLow": "بسيطة",
   "uiSlotMedium": "عادية",
   "uiSlotPremium": "عند الطلب",
+  "uiSnoozeHour": "ساعة واحدة",
+  "uiSnoozeMenuLabel": "تأجيل البطاقة حتى",
+  "uiSnoozeTomorrow": "غدًا",
+  "uiSnoozeTonight": "الليلة",
   "uiSubscriptionPinModel": "تثبيت النموذج",
   "uiSubscriptionUnpinModel": "إلغاء تثبيت النموذج",
   "uiTaskFactsAllDone": "اكتمل كل شيء",
@@ -150,6 +156,7 @@
     "other": "{count} أخرى"
   },
   "uiTaskFactsModel": "النموذج",
+  "uiTaskFactsModelSkipped": "تم تخطّيه بسبب قاعدة «الاستخدام عندما»",
   "uiTaskFactsNow": "الآن",
   "uiTaskFactsOpen": "فتح",
   "uiTaskFactsPlanCount": "{done} من {total}",

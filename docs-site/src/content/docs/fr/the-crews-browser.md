@@ -142,6 +142,7 @@ Quand vous appuyez sur **Rendre le contrôle**, une question au-dessus de la pag
 - **L’utiliser sans demander** vient en premier et est choisi pour un nouveau site.
   Une tâche suivante ouvre le site connecté, sans carte, et son Activité le signale à chaque fois.
   Cela ne couvre jamais un paiement ni un envoi final.
+  Une tâche sur un modèle qui peut utiliser vos messages pour s’améliorer, comme Big Pickle, ne le fait jamais et demande plutôt sur sa carte.
 - Avec **Me demander à chaque fois**, une tâche suivante qui a besoin du site le demande sur sa carte, qui ajoute **Utiliser ma connexion à example.com** à côté de **Me connecter moi-même**.
   Un clic permet au navigateur de cette tâche d’utiliser le site, connecté, sans que vous ne tapiez rien.
 
@@ -166,7 +167,7 @@ Si une connexion gardée n’a pas connecté la page, la carte suivante propose 
 
 Un site du réseau de votre bureau, de votre domicile ou de votre VPN n’est joint qu’une fois que vous l’avez listé.
 Quand un équipier en a besoin d’un, votre second vous le demande sur une carte, comme « Laisser les navigateurs des tâches joindre wiki.corp.example ? ».
-Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute jamais un lui-même.
+Appuyez sur **Autoriser** pour l’ajouter, ou sur **Pas maintenant** ; votre second n’en ajoute un que sur votre propre clic ou vos propres mots.
 
 La liste se trouve sous **Sites privés** dans Réglages → **Intégrations**, et s’applique sur tous vos ordinateurs.
 

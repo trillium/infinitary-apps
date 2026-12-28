@@ -11,7 +11,7 @@ Dấu chấm sau tên một máy tính nghĩa là một tài khoản ở đó c�
 ## Thêm một gói đăng ký {#add-a-subscription}
 
 1. Mở Cài đặt và chọn **Trí tuệ**.
-2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenRouter hoặc Amazon Bedrock.
+2. Ở cuối **Gói đăng ký AI**, dưới **Thêm tài khoản**, chọn nhà cung cấp của bạn: Codex, Grok, Claude, Kimi Code, Copilot, OpenCode Go, OpenCode free models, OpenRouter hoặc Amazon Bedrock.
    Nếu thiếu Claude Code hoặc Codex CLI, hãy chọn **Cài** cạnh nhà cung cấp để bắt đầu tác vụ chạy trình cài đặt của họ trên máy tính được chỉ định mà không cần quyền quản trị.
 3. Đăng nhập theo cách nhà cung cấp yêu cầu.
    Một số nhà cung cấp mở trình duyệt của bạn, một số hiển thị một mã để nhập trên trang của họ, và một số nhận một khóa bạn dán vào.
@@ -98,6 +98,21 @@ Hạn mức của nó được đọc mỗi năm phút khi đội của bạn l�
 Google cho mỗi nhóm mô hình một hạn mức hằng tuần riêng, nên hàng hiển thị một đồng hồ cho các mô hình Gemini và một đồng hồ cho các mô hình Claude và GPT.
 Khi một nhóm hết hạn mức, chỉ những thủy thủ đang dùng mô hình của nhóm đó tạm dừng cho đến khi hạn mức được đặt lại, còn nhóm kia vẫn tiếp tục làm việc.
 
+## Các mô hình miễn phí của OpenCode {#opencodes-free-models}
+
+Các mô hình miễn phí của OpenCode không cần đăng nhập.
+Infinitary chạy chương trình OpenCode bạn đã cài, phiên bản 2.5.1 trở lên, và không kèm theo cũng không tải chương trình đó.
+Trong **Thêm tài khoản**, chọn **OpenCode free models**.
+Thủy thủ có thể làm việc trên các mô hình miễn phí của OpenCode, bắt đầu ở Đơn giản.
+Ở mọi dự án, họ dùng các mô hình miễn phí mà nhà cung cấp không dùng lời nhắn của bạn để huấn luyện.
+Big Pickle, Flint 1.1 Free và Iceman Free có thể dùng lời nhắn của bạn để cải thiện mô hình của họ, nên chúng chỉ nhận công việc trên một dự án công khai mà GitHub hoặc GitLab ghi là giấy phép MIT.
+Chúng không bao giờ chạm tới các tích hợp của bạn, như Gmail, và chỉ dùng một trang mà trình duyệt của thủy thủ đoàn giữ đăng nhập khi bạn bấm cho phép.
+Công việc đã đọc từ tài khoản Google của bạn qua tích hợp Google của Infinitary, ghi chú Infinitary Inbox hoặc một máy chủ MCP ở một địa chỉ web không bao giờ chuyển sang chúng.
+Để giữ chúng khỏi cả công việc đó, hãy bỏ chúng khỏi Đơn giản trên bảng **Mô hình**.
+Thuyền phó không ngồi trên chúng.
+Khi chưa cài OpenCode, chip bị làm mờ và liên kết bên cạnh mở [trang cài đặt của OpenCode](https://opencode.ai/download).
+Máy tính chạy công việc có thể dùng chương trình OpenCode được cài ở đó, sau khi cả hai máy được cập nhật.
+
 ## Xem hạn mức gói của bạn {#read-your-plans-allowance}
 
 <img class="picture-dark" src="/pictures/subscriptions-dark.webp" alt="Cài đặt, mục Trí tuệ: hai tài khoản trong Gói đăng ký AI, Codex và Claude, mỗi tài khoản có một đồng hồ theo phiên và một đồng hồ theo tuần, cùng một lượt đặt lại đã lưu trên tài khoản Codex, tiếp theo là các nút Thêm tài khoản, hàng Tệp kết nối và Mô hình của thuyền phó." width="1048" height="524" />
@@ -166,8 +181,23 @@ Các cài đặt của tài khoản nằm đầu tiên, mỗi cài đặt có m�
 - **Đang tạm dừng** dừng mọi công việc trên tài khoản này trong lúc công tắc của nó bật.
 - **Dùng cho** đặt những dự án nào được dùng tài khoản này: **Tất cả dự án**, mặc định, hoặc **Dự án đã chọn**, được đánh dấu trong một danh sách mở ra dưới hàng.
   Một tài khoản bị giới hạn cho biết số dự án, chẳng hạn **2 dự án**.
+- **Dùng khi** đặt khi nào tài khoản này được phục vụ, trên một dòng dưới mỗi hàng tài khoản trên máy tính này và trên từng máy tính chạy công việc: **Theo các quy tắc bên dưới** hoặc **Chỉ khi tôi nói**.
+  Trong **Theo các quy tắc bên dưới**, **Thêm điều kiện** đưa ra các loại sau: **Giờ và ngày**, **Giữ lại một phần cho bạn**, **Tối đa một phần mỗi khoảng**, **Tác tử cùng lúc**, **Không có ai ở đây**, **Công việc của ai**; tài khoản chỉ phục vụ khi mọi điều kiện đều đúng, và mỗi điều kiện có nút để gỡ.
+  Nó cũng đưa ra **Chỉ khi công cụ của tôi đề xuất**, để tài khoản chỉ phục vụ khi công cụ đề xuất của bạn nêu tên nó.
+  Nhãn của hàng cho biết điều gì đang giữ tài khoản, như **chờ đến 23:00** hoặc **đầy · 3/3**, và hàng cho biết có bao nhiêu tác tử đang làm việc trên đó.
+  Công tắc **Ưu tiên cho công việc thủy thủ đoàn** giữ cho đến khi bạn tắt nó, **Ưu tiên cho công việc thủy thủ đoàn trong một giờ** giữ trong một giờ, và **Chuyển lại theo quy tắc** kết thúc cả hai.
+  **Vì sao tài khoản này** trong menu cho biết quy tắc nào đã bỏ qua tài khoản.
   Tìm theo tên hoặc mã của dự án, hoặc dùng **Chọn tất cả đang hiện**.
 - **Ngắt kết nối** gỡ tài khoản khỏi Infinitary.
+
+Hàng **Công cụ đề xuất**, trong phần cài đặt dưới danh sách tài khoản, nêu một chương trình hoặc địa chỉ của riêng bạn để xếp hạng các tài khoản của một nhà cung cấp trước khi Infinitary chọn một tài khoản: **Không có công cụ**, **Một địa chỉ** hoặc **Một lệnh**.
+Infinitary gửi cho nó nhà cung cấp, tên và khóa của các tài khoản được phép và công việc của ai, không bao giờ gửi thông tin đăng nhập.
+Nó trả lời trong 2 giây bằng một danh sách tên hoặc khóa, cái tốt nhất đứng đầu, và tài khoản được phép đầu tiên trong đó được ưu tiên hơn thứ tự thông thường.
+**Ưu tiên cho công việc thủy thủ đoàn**, **Đang tạm dừng**, **Dùng cho** và các điều kiện **Dùng khi** khác của mỗi tài khoản vẫn được áp dụng trước.
+Một công cụ im lặng, chậm hoặc lỗi sẽ để nguyên thứ tự thông thường, và **Vì sao tài khoản này** cho biết điều đó.
+Infinitary hỏi tối đa một lần mỗi 30 giây cho mỗi nhà cung cấp.
+Địa chỉ http thường chỉ được dùng sau khi bật **Cho phép địa chỉ http thường**, và một lệnh chạy với tư cách bạn từ đường dẫn bạn đưa ra, không có shell.
+Trên Windows, đường dẫn của lệnh phải là một chương trình (tệp .exe), vì tệp .cmd hoặc .bat không thể khởi chạy khi không có shell.
 
 Công việc của một dự án chỉ dùng những tài khoản được đặt **Tất cả dự án** hoặc có liệt kê dự án đó, trên máy tính nơi thuyền phó của bạn sống và trên các máy tính khác của bạn.
 Công việc không gắn với dự án nào, chẳng hạn cuộc trò chuyện của chính thuyền phó, chỉ dùng những tài khoản được đặt **Tất cả dự án**, và thuyền phó ở lại trên tài khoản bạn chọn cho nó.
@@ -202,6 +232,19 @@ Công việc của thủy thủ đoàn và phần tóm tắt cuộc trò chuyệ
 
 Mỗi câu trả lời của Grok cho biết tốc độ đã phục vụ, và bảng của mô hình cho biết tốc độ Grok phục vụ gần nhất trong một ngày qua.
 Khi tốc độ đã chọn không có sẵn, nhiệm vụ dùng **Standard** trên cùng mô hình và tài khoản, và giải thích lý do trong Hoạt động của nó.
+
+## Dùng khi cho một mô hình {#use-when-on-a-model}
+
+Mỗi mô hình trong **Mô hình** có một dòng **Dùng khi** trong bảng của nó, mở ra từ nút của nó.
+Dòng này đặt lúc nào định tuyến được giao việc cho mô hình đó: **Giờ và ngày**, **Tác tử cùng lúc** và **Không có ai ở đây**.
+**Tác tử cùng lúc** đếm mọi thủy thủ và lượt rà soát đang làm việc trên mô hình đó, trên mọi tài khoản của nó và trên mọi máy tính.
+Định tuyến bỏ qua mô hình có quy tắc không thỏa, như bỏ qua một mô hình nó không dùng được, và mô hình kế tiếp ở cấp đó, hoặc cấp kế tiếp, nhận việc.
+Nhãn của mô hình cho biết điều gì đang giữ nó, như **chờ đến 23:00** hoặc **đầy · 3/3**, và **Vì sao chọn mô hình này** nêu tên quy tắc.
+**Vì sao chọn mô hình này** trong hồ sơ của chính tác vụ cũng liệt kê từng mô hình mà một quy tắc đã bỏ qua.
+Một tác vụ đang chạy trên một mô hình sẽ chuyển sang mô hình khác ở lượt kế tiếp khi **Giờ và ngày** hoặc **Không có ai ở đây** của mô hình đó không còn thỏa; **Số tác nhân cùng lúc** đã đầy không bao giờ chuyển một tác vụ đang chạy.
+Mô hình bạn nêu tên cho một tác vụ, hoặc đặt ở **Thử trước**, vẫn chạy dù quy tắc của nó nói gì.
+Khi không còn mô hình nào, tác vụ chờ và nói chờ đến lúc nào.
+Phần hạn mức cần giữ lại vẫn nằm ở tài khoản, trong **Dùng khi** ở dòng của nó.
 
 ## Suy luận Persistent {#persistent-reasoning}
 
@@ -280,9 +323,30 @@ Nếu tổ chức của bạn chạy máy chủ AI riêng, hãy chọn **API tù
 Đặt cho nó một tên, địa chỉ của máy chủ, một khóa nếu cần, và các mô hình sẽ dùng.
 **Lấy từ máy chủ** liệt kê các mô hình của máy chủ: gõ vào **Lọc mô hình** để thu hẹp danh sách, nhấn một mô hình để thêm hoặc nhấn lần nữa để bỏ đi, hoặc nhấn **Thêm N mục đang hiện** để thêm mọi mô hình trò chuyện mà danh sách đang hiển thị.
 Mỗi mô hình bạn thêm từ danh sách sẽ nhận kích thước ngữ cảnh và đầu ra mà máy chủ nêu. Khi danh sách mô hình của máy chủ không nêu kích thước nào, như máy chủ LiteLLM, Infinitary đọc thêm thông tin mô hình của LiteLLM một lần để lấy kích thước; kích thước bạn tự nhập luôn được giữ nguyên.
+Trên máy chủ Ollama, Lưu tự đặt kích thước: nó chuẩn bị cửa sổ 65.536 token cho mỗi mô hình, và kích thước bạn gõ không thay thế được nó.
+Lưu kiểm tra mô hình trên giao diện riêng của Ollama, giao diện này giữ nguyên một prompt dài thay vì cắt bớt.
+Để làm vậy, nó tạo trong Ollama của bạn một mô hình riêng cho từng mô hình, tên bắt đầu bằng `fm3000-context-`, và kiểm tra xem nó có vừa bộ nhớ đồ họa của bạn không; nó không bao giờ đổi hay xóa mô hình do bạn tạo.
+Kết nối bạn đã lưu trước đó sẽ tạo chúng ở lần dùng đầu tiên mà không cần lưu lại, và lượt đầu tiên đó chờ việc kiểm tra.
+Mô hình được huấn luyện cho dưới 65.536 token bị từ chối, Ollama cũ hơn 0.34.2 cũng vậy cho đến khi bạn cập nhật.
 Khi máy chủ không nêu kích thước nào, mô hình có cấu hình suy luận nêu kích thước trong danh mục sẽ hiện **Dùng các kích thước này**, nút này điền cả hai để bạn thay đổi; giới hạn riêng của máy chủ bạn có thể thấp hơn của danh mục.
 **Lưu** kiểm tra từng mô hình trước khi thủy thủ đoàn có thể dùng.
 Sau đó bạn chọn trên bảng **Mô hình** xem thủy thủ đoàn có dùng các mô hình này hay không.
+
+### Bắt đầu từ máy chủ cục bộ {#start-from-a-local-server}
+
+Nếu máy chủ chạy trên chính máy tính của bạn, hãy nhấn **Ollama**, **llama.cpp server** hoặc **MLX server** phía trên địa chỉ thay vì gõ địa chỉ.
+Nút này điền tên, địa chỉ thường dùng của máy chủ, định dạng Chat Completions và không có khóa, rồi liệt kê các mô hình của máy chủ như **Lấy từ máy chủ** làm.
+Ollama dùng `http://localhost:11434/v1`, llama.cpp dùng `http://localhost:9931/v1` và MLX dùng `http://localhost:8080/v1`; các bản dựng llama.cpp cũ và ví dụ Docker dùng cổng 8080, nên hãy đổi địa chỉ nếu máy bạn dùng cổng đó.
+HTTP không mã hóa vẫn cần bạn chấp thuận trước khi gửi bất cứ thứ gì.
+Mỗi mô hình bạn thêm sau đó bắt đầu ở trạng thái **Miễn phí** và **Chỉ việc đơn giản**: đổi giá ở **Tên và giá**, và **Chỉ việc đơn giản** trên dòng của mô hình đã lưu. **Lưu** đặt các mô hình này ở **Đơn giản** trên bảng **Mô hình**.
+llama.cpp nêu cửa sổ ngữ cảnh nên kích thước mô hình được điền sẵn; MLX không nêu, nên hãy nhập kích thước hoặc dùng kích thước mà **Lưu** đề xuất. Với Ollama, **Lưu** tự đặt kích thước, như mô tả ở trên.
+
+### Giới hạn một mô hình ở việc đơn giản {#keeping-a-model-to-simple-work}
+
+Bật **Chỉ việc đơn giản** ở dòng của mô hình trong kết nối của nó, hoặc trong bảng của mô hình trên bảng **Mô hình**, để chỉ dùng nó cho các việc đơn giản nhất, chẳng hạn mô hình miễn phí trên máy của bạn.
+Bảng khi đó chỉ đặt mô hình này ở **Đơn giản** và từ chối **Thường**, **Khó** và **Cao cấp** cho nó, đồng thời nói nơi tắt công tắc.
+Khi một việc **Thường** hoặc **Cao cấp** rơi xuống **Đơn giản**, thủy thủ đoàn bỏ qua mô hình này; mô hình bạn ghim hoặc nêu tên vẫn dùng được.
+Tắt ở một trong hai nơi để lại đặt mô hình ở bất cứ đâu.
 
 ### Chứng chỉ của tổ chức bạn {#your-organizations-certificates}
 

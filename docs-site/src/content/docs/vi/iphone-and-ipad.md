@@ -37,6 +37,13 @@ Nó nhận địa chỉ bạn dùng với SSH cho máy đó, chẳng hạn `you@
 Điện thoại và máy tính của bạn cần dùng chung một mạng: cùng Wi-Fi, hoặc cùng mạng riêng khi bạn ở xa.
 Chỉ tham gia máy tính của chính bạn.
 
+## Mã thẻ là liên kết {#card-ids-are-links}
+
+Khi thuyền phó nhắc một thẻ bằng mã của nó trong cuộc trò chuyện hoặc chủ đề của thẻ, chẳng hạn `card-fm-165-fe1b84`, mã đó là một liên kết miễn là máy tính của bạn vẫn giữ thẻ ấy.
+Chạm vào mã để đưa một thẻ lên trước, đưa lại thẻ bạn đã đặt sang một bên, hoặc mở thẻ đã kết thúc.
+Mã mà máy tính của bạn không giữ vẫn là chữ thường.
+Khóa của một tác vụ trong những lời đó, chẳng hạn `FORK-26`, cũng là một liên kết: chạm vào để mở bản ghi của tác vụ ấy.
+
 ## Xem thử bản mẫu {#look-around-a-sample}
 
 Khi chưa có máy tính để tham gia, hãy chạm **Xem thử bản mẫu** bên dưới ba cách vào.
@@ -70,6 +77,10 @@ Khi các bảng của bạn đang bật, thẻ mục thứ tư, **Bảng**, hi�
 Các nút của bảng cũng hoạt động ở đó, chẳng hạn **Bắt đầu ngay** và **Tạm dừng** trong bảng **Lô**, hoặc nút của bảng để bắt đầu hay xếp hàng một tác vụ: chạm vào và việc đó diễn ra trên máy tính của bạn.
 Từ điện thoại, bảng không thể thay đổi giao diện riêng của máy tính, chẳng hạn chủ đề của nó.
 Khi **Lọc** đang giúp điện thoại tập trung vào một dự án, bảng bạn đặt chỉ hiện trong các dự án khác sẽ rời **Bảng**, và **Tất cả dự án** đưa nó về đúng chỗ cũ; xem [Chỉ hiện một bảng trong vài dự án](/vi/panels/#show-a-panel-only-in-some-projects).
+
+Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên bên dưới thẻ và ô tin nhắn sẽ ẩn đi để thẻ lấp đầy màn hình.
+Cuộn lên một chút, hoặc kéo xuống ở đầu thẻ, để chúng hiện lại.
+Để giữ chúng cố định, hãy tắt **Thêm chỗ cho thẻ** trong Cài đặt → **Giao diện**.
 
 ## Vuốt để quyết định {#swipe-to-decide}
 
@@ -167,9 +178,24 @@ Tiện ích cập nhật trong khi Infinitary đang mở trên điện thoại; 
 Tên thẻ và tác vụ hiển thị khi điện thoại của bạn đang mở khóa.
 Khi bạn rời khỏi hoặc quên máy tính đang hiển thị, tiện ích được xóa trống và nhắc bạn mở Infinitary.
 
+## Đọc to một thẻ {#read-a-card-aloud}
+
+**Đọc to thẻ** được bật sẵn để bạn nghe một thẻ thay vì đọc nó. Hãy tắt trong Cài đặt của điện thoại nếu bạn không muốn.
+Khi công tắc tắt, không có gì trong số này xuất hiện.
+
+- Một nút loa trên mỗi thẻ, hoặc `⌥⌘S` với bàn phím, đọc thẻ bằng giọng của chính điện thoại bạn: tiêu đề, rồi nội dung như được hiển thị, rồi các lựa chọn, kèm tên lựa chọn mặc định.
+- Một thanh dưới thẻ hiển thị dòng đang đọc, Tạm dừng hoặc Phát, Dừng, dòng trước và dòng sau, và tốc độ. Khi đang đọc, chạm vào một đoạn trong nội dung để nhảy tới đó.
+- Chạm vào nút loa bên cạnh một câu trả lời của thuyền phó hoặc một tin nhắn trong cuộc trò chuyện của thẻ để chỉ nghe riêng mục đó. Dừng sẽ kết thúc việc đọc.
+- Nói với Siri "Đọc thẻ Infinitary của tôi" để đọc thẻ đang chờ đầu tiên. Điện thoại sẽ yêu cầu bạn mở khóa trước.
+
+Bạn có thể thêm giọng đọc trong iOS tại Cài đặt > Trợ năng > Nội dung được đọc > Giọng nói.
+Việc đọc dừng lại khi bạn nhấn Dừng, đọc đến cuối, trả lời hoặc đóng thẻ, mở thẻ khác, phát một đoạn âm thanh, hoặc thẻ được sửa lại.
+Một cuộc gọi, tai nghe bị rút ra, khóa điện thoại hoặc rời khỏi Infinitary sẽ tạm dừng việc đọc.
+Việc đọc không bao giờ đánh dấu một thẻ là đã xem.
+
 ## Phím tắt và Siri {#shortcuts-and-siri}
 
-Infinitary thêm ba hành động vào ứng dụng Phím tắt, bạn cũng có thể chạy chúng từ Siri hoặc Spotlight.
+Infinitary thêm bốn hành động vào ứng dụng Phím tắt, bạn cũng có thể chạy chúng từ Siri hoặc Spotlight.
 
 - **Nhắn cho thuyền phó của bạn** gửi một tin nhắn tới thuyền phó trên máy tính mà điện thoại đang hiển thị, không cần mở Infinitary.
   Nó chỉ báo đã gửi khi máy tính của bạn đã nhận tin nhắn; nếu máy tính ở ngoài tầm với trong 15 giây, nó báo rằng chưa có gì được gửi và không thử lại.
@@ -177,6 +203,7 @@ Infinitary thêm ba hành động vào ứng dụng Phím tắt, bạn cũng có
   Nếu máy tính của bạn ở ngoài tầm với, nó trả lời bằng những gì Infinitary thấy gần nhất và thời điểm thấy.
   Trong một phím tắt, nó chuyển các con số và các thẻ đang chờ cho hành động tiếp theo.
 - **Mở thẻ đang chờ** mở Infinitary ở thẻ đầu tiên đang chờ, hoặc ở thẻ bạn chọn.
+- **Đọc thẻ của tôi** mở thẻ đang chờ đầu tiên và đọc to thẻ đó. Hành động này dùng được khi **Đọc to thẻ** chưa bị tắt trong Cài đặt của điện thoại.
 
 Khi điện thoại đang khóa, mỗi hành động sẽ yêu cầu Face ID hoặc mật mã của bạn trước.
 Không hành động nào trả lời thẻ hay thay đổi công việc của bạn.
@@ -184,7 +211,7 @@ Không hành động nào trả lời thẻ hay thay đổi công việc của b
 ## Cài đặt trên điện thoại {#settings-on-the-phone}
 
 Cài đặt của điện thoại có hai phía, chọn ở trên cùng.
-**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
+**Thuyền phó** chứa cài đặt của máy tính bạn: hàng của máy, rồi **Bàn phím**, **Dự án**, **Trí tuệ**, **Quy trình**, **Sử dụng**, **Tự động hóa** và **Tích hợp**, bằng chính ngôn từ của máy tính.
 Trang của máy tính bạn còn cho biết điện thoại này làm được gì ở đó, hiển thị Infinitary trên máy tính đó và chứa **Tailscale trong ứng dụng này**.
 **Điện thoại này** (**iPad này** trên iPad) chứa cài đặt của chính thiết bị: **Thông báo**, **Giao diện**, **Quyền duyệt Bí mật** và **Giới thiệu**, kèm phiên bản của ứng dụng và chính sách quyền riêng tư của chúng tôi.
 Khi điện thoại đã tham gia một máy tính, chính lời của điện thoại gọi máy tính đó bằng tên, như "Không kết nối được Studio Mac mini", thay vì nói "máy tính của bạn".

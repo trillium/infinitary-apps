@@ -43,11 +43,14 @@ Du kannst auch deinen ersten Offizier bitten, zwischen Liste und Stapel zu wechs
 Der Umschalter hat drei Teile, **Liste**, **Stapel** und **Unterhaltung**, und hebt die Ansicht hervor, die du siehst; ⌥⌘← und ⌥⌘→ zeigen die Ansicht links oder rechts davon.
 In Ruhe zeigt er nur die Ansicht, in der du bist; die anderen beiden erscheinen, sobald der Zeiger oder die Tastatur ihn erreicht.
 Jede Karte wird zu einer Zeile, in derselben Reihenfolge wie der Stapel, mit ihrer Art, ihrem Aufgabenschlüssel, ihrem Titel und wann sie ankam; ein blauer Punkt markiert eine Karte, die du noch nicht gelesen hast, und ein orangefarbener Punkt eine, an der gerade ein Crewmitglied arbeitet (er ersetzt den blauen Punkt, während der Titel hell und fett bleibt).
+Betreffen die Karten zwei oder mehr Projekte, stehen die Zeilen jedes Projekts zusammen unter seinem Namen, das Projekt mit der dringendsten Karte zuerst, und Karten, die zu keinem Projekt gehören, stehen unter **Kein Projekt**; ↑ und ↓ gehen die Zeilen in der Reihenfolge durch, in der sie stehen.
 Drücke eine Zeile oder geh mit ↑ und ↓ zu ihr und drücke Enter, um ihre Karte zu öffnen.
 Sobald du die Karte beantwortest oder beiseitelegst, kommt die Liste zurück, mit der nächsten Karte ausgewählt; Esc oder **Liste** im Umschalter kehrt zurück, ohne zu antworten.
 Unter dem Mauszeiger bietet eine Zeile **Beiseitelegen** an, und eine Notiz zusätzlich ihr eigenes Häkchen, sodass du sie erledigen kannst, ohne sie zu öffnen.
 Das Minus oben rechts in der Titelleiste der Liste legt alle Karten auf einmal beiseite, wie ⌥⇧⌘M (Ctrl+Alt+Shift+M unter Linux und Windows), und macht die Fenstermitte frei.
 Karten, die du beiseitegelegt hast, liegen zusammengeklappt am Ende der Liste.
+Unter der Liste und der Unterhaltung steht an der Stelle der Kartennummern eine Anzahl wie „66 Karten“, daneben eine Anzahl wie „4 neu“ für die Karten, die du noch nicht gelesen hast.
+Drücke „4 neu“ oder ⌥⇧⌘] (Ctrl+Alt+Shift+] unter Linux und Windows), um die erste davon zu öffnen, dann die nächste; soll es nur eine Anzahl bleiben, schalte **Neue Karten über die Anzahl neuer Karten öffnen** unter Einstellungen, Erscheinungsbild aus.
 Drücke **Stapel**, um wieder eine Karte nach der anderen zu sehen; die App merkt sich deine Wahl.
 
 ## Nebeneinander in einem breiten Fenster {#side-by-side-on-a-wide-window}
@@ -191,6 +194,14 @@ Dein erster Offizier legt eine Karte nur beiseite, wenn du ihn darum bittest, un
 Du kannst die Karte mit deinen eigenen Worten nennen, auch eine geschlossene, die dann nur zum Lesen zurückkommt; passen deine Worte zu mehr als einer Karte, fragt er, welche du meinst.
 Eine Karte, die in der Karte einer Automatisierung gezeigt wird, bewegt sich mit dieser Karte.
 
+## Eine Karte zurückstellen {#snoozing-a-card}
+
+Halte das Minus einer Karte gedrückt oder klicke mit der rechten Maustaste darauf, oder drücke **Karte zurückstellen** (⌥⌘S, Ctrl+Alt+S unter Linux und Windows), um sie bis zu einer gewählten Zeit beiseitezulegen: **1 Stunde**, **Heute Abend** um 21:00 Uhr (bis 20:00 Uhr wählbar) oder **Morgen** um 8:00 Uhr.
+Der Tag wechselt um 4:00 Uhr, daher meint Morgen um 1:00 Uhr denselben Morgen, und die Zeiten folgen der Zeitzone dieses Bildschirms.
+Die Karte verlässt deinen Stapel und wartet in der Beiseite-Gruppe der Liste und unter Wartet auf dich in Aufgaben, markiert mit **Zurückgestellt bis** ihrer Zeit.
+Sobald die Zeit da ist, kommt sie als neue Karte nach oben zurück; öffnest du sie früher, endet das Zurückstellen.
+Im Terminal macht `infinitary-axi card act <card id> snooze --until tomorrow` dasselbe, und ohne `--until` wird für 1 Stunde zurückgestellt.
+
 ## Eine Karte maximieren {#maximizing-a-card}
 
 **Karte maximieren**, die Pfeile direkt vor dem Minus in der Ecke einer Karte, gibt der Karte die volle Höhe des Fensters für einen langen Text; **Karte wiederherstellen** oder Esc gibt ihr die gewohnte Größe zurück.
@@ -232,9 +243,14 @@ Sie funktioniert genauso in einer früheren Karte, in [der ganzen Unterhaltung](
 Eine Webadresse in einer Karte öffnet sich in deinem Standardbrowser, wenn du sie anklickst, mit der mittleren Maustaste anklickst, antippst oder auf ihr Enter drückst.
 Das gilt auch für eine Adresse, die ein Crewmitglied als einfachen Text geschrieben hat, etwa in einem Schritt, der eine Anmeldeseite nennt, auf deinem Computer und auf deinem iPhone oder iPad.
 Das betrifft Adressen, die mit https:// beginnen, und http://-Adressen auf deinem eigenen Computer.
+Auf deinem Computer öffnet sich auch einer deiner Computer, der mit seinem Kurznamen und einem Port geschrieben ist, etwa `macbook:8300`, als http://-Adresse.
+Ein Name, der keiner deiner Computer ist, bleibt einfacher Text, und dein iPhone oder iPad lässt diese Namen als Text.
+**Link your computers' addresses in cards** in den [Einstellungen](/de/settings/#appearance) schaltet diese Links aus.
 Eine lange Adresse bricht innerhalb der Karte um.
 Eine Adresse, die die App nicht öffnen kann, bleibt als Text stehen, in der Karte und in ihrem Verlauf, damit sie nie wie ein Link aussieht, der nichts tut.
 Eine Adresse im Verlauf einer Karte, in deinen Antworten und in denen der Crew, öffnet sich genauso.
+
+Auch eine Karten-ID im Verlauf einer Karte, etwa `card-fm-165-fe1b84`, ist ein Link, solange dein Computer diese Karte führt: Klicke darauf oder drücke Enter, um die Karte zu öffnen.
 
 ## Text aus einer Karte kopieren {#copying-text-from-a-card}
 

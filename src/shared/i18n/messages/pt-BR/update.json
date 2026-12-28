@@ -14,6 +14,7 @@
   "updateMacNotStaged": "A atualização foi baixada, mas não foi possível prepará-la para substituir esta cópia, então nada mudou. Tente de novo ou baixe a imagem de disco na página de versões.",
   "updateNotFollowed": "Este app não segue mais essa versão, então nada foi instalado.",
   "updateNotInstalled": "Não foi possível instalar a atualização, então nada mudou.",
+  "updateOffByBuild": "As atualizações estão desativadas nesta versão. O Infinitary só muda quando você a recompila e a instala por conta própria.",
   "updatePasswordFreeAsk": "A partir de agora, instalar atualizações sem senha",
   "updatePasswordFreeAskHint": "Sua senha é pedida só desta vez. Isso permite que esta conta execute o atualizador do próprio Infinitary, que instala apenas um pacote mais novo publicado pelo Infinitary.",
   "updatePasswordFreeHelp": "Para que as atualizações sejam instaladas sem senha, execute isto uma vez. Sua senha é pedida só desta vez:",

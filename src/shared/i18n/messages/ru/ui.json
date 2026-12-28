@@ -37,6 +37,7 @@
     "other": "{count} карточки"
   },
   "uiCardListLabel": "Карточки, которые ждут вас",
+  "uiCardListNoProject": "Без проекта",
   "uiCardListShow": "Список",
   "uiCardListStack": "Стопка",
   "uiCardListTitle": "Ждут вас",
@@ -47,6 +48,7 @@
   "uiCardPutEveryCardAside": "Убрать все карточки в сторону",
   "uiCardPutEveryCardAsideRest": "Убрать все карточки в сторону · каждая ждёт в Задачах и вернётся, когда изменится",
   "uiCardRestore": "Восстановить размер карточки",
+  "uiCardSnoozedUntil": "Отложена до {when}",
   "uiCardStackMarkShownRead": "Отметить эту карточку как прочитанную",
   "uiCardStackNew": {
     "plural": "count",
@@ -117,6 +119,10 @@
   "uiSlotLow": "Простая",
   "uiSlotMedium": "Обычная",
   "uiSlotPremium": "По запросу",
+  "uiSnoozeHour": "1 час",
+  "uiSnoozeMenuLabel": "Отложить карточку до",
+  "uiSnoozeTomorrow": "Завтра",
+  "uiSnoozeTonight": "Сегодня вечером",
   "uiSubscriptionPinModel": "Закрепить модель",
   "uiSubscriptionUnpinModel": "Открепить модель",
   "uiTaskFactsAllDone": "Всё готово",
@@ -140,6 +146,7 @@
     "other": "ещё {count}"
   },
   "uiTaskFactsModel": "Модель",
+  "uiTaskFactsModelSkipped": "Пропущены правилом «Использовать когда»",
   "uiTaskFactsNow": "Сейчас",
   "uiTaskFactsOpen": "Открыть",
   "uiTaskFactsPlanCount": "{done} из {total}",

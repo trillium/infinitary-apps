@@ -102,7 +102,6 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
 - **Tamanho padrão dos cartões** escolhe como os cartões se abrem: **Normal**, **Largo**, **Completo** ou **Maximizado**.
   Você ainda pode redimensionar cada cartão.
 - **Manter os cartões maximizados** mantém todos os cartões maximizados depois que você maximiza um, até você restaurar um.
-- **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
 - **Rótulos da tripulação** escolhe o que o rótulo de cada tripulante mostra na animação da tripulação: **Modelo**, **Chave da tarefa**, **Título curto** (o padrão), poucas palavras que nomeiam a tarefa, ou **Desativado**.
   Os rótulos aparecem enquanto uma órbita tem 12 tripulantes ou menos, e apontar para um tripulante ainda abre o resumo dele.
 - **Agrupar a animação da tripulação** posiciona a tripulação na animação **Por computador**, o padrão, **Por projeto**, os tripulantes de cada projeto juntos seja qual for o computador que os executa, ou **Sem agrupar**, todos os tripulantes ao redor do seu imediato.
@@ -116,6 +115,21 @@ Com **Seus painéis** desativado, a lista aparece abaixo do interruptor em **Aju
   Para ter um tema seu, descreva-o ao seu imediato, como "um terminal verde antigo": ele salva o tema em **Seus** e o aplica na hora, e o Infinitary mantém todas as cores fáceis de ler.
   **Descrever o seu** começa essa mensagem, e **Remover** apaga o tema seu que está em uso.
   Seus temas estão em todos os seus computadores, então **Remover** tira um de todos, e um computador que o usava volta para **Escuro** ou **Claro**.
+- **Mostrar as visualizações lado a lado em janelas largas** vem ativado e mostra a lista de cartões, o cartão e a conversa como colunas em uma janela larga.
+- **Escrever as chaves de tarefa com o nome do projeto** vem desativado.
+  Ao ativar, uma chave de tarefa aparece como `lighthouse-4` em vez de `LIGH-4`; só muda a forma de escrever as chaves, e as duas formas encontram a tarefa.
+- **Abrir os cartões novos pelo número de novos** vem ativado.
+  Abaixo da conversa e da lista de cartões, pressionar “3 novos” ao lado de “66 cartões” abre o primeiro cartão novo e depois o próximo.
+  Ao desativar, “3 novos” ali é só um número.
+- **Ir para o próximo cartão assim que você escolher** vem ativado.
+  Quando você pressiona uma escolha em um cartão, o próximo cartão aparece enquanto a escolha é enviada, e uma escolha que falha volta para a frente com o motivo.
+  Desativado, o cartão continua na tela até a escolha ser respondida.
+- **Abrir a conversa ao enviar uma mensagem** vem ativado.
+  Uma mensagem que você envia pela caixa de mensagem abre a conversa com o seu imediato, e um cartão que a resposta traz aparece na frente dela.
+  Ao desativar, suas duas últimas mensagens e as respostas aparecem só acima da caixa de mensagem.
+- **Link your computers' addresses in cards** vem ativado.
+  Um dos seus computadores escrito em um cartão pelo nome e uma porta, como `macbook:8300`, abre essa página no seu navegador quando você clica nele.
+  Ao desativar, esses nomes ficam como texto comum.
 
 ### Fontes {#fonts}
 

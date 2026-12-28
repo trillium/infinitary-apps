@@ -93,7 +93,8 @@ Infinitary ne vous laisse pas désactiver **Demandes de tirage groupées** tant 
 ## Lire une procédure {#read-a-runbook}
 
 Appuyez sur **Voir** à côté d’une procédure intégrée.
-Cela ouvre une copie en lecture seule du dossier de la procédure sur votre ordinateur.
+Cela affiche les fichiers de la procédure dans les réglages, en lecture seule, et une procédure à plusieurs fichiers les liste pour que vous en choisissiez un.
+Appuyez sur **Afficher dans le dossier** pour ouvrir son dossier sur votre ordinateur.
 Pour changer le fonctionnement d’une procédure intégrée, demandez à votre second d’en faire la vôtre, comme ci-dessous.
 
 ## Créer les vôtres {#make-your-own}
@@ -176,7 +177,8 @@ Toute autre modification s’affiche sous la procédure avec chaque fichier modi
 ## Depuis un autre ordinateur {#from-another-computer}
 
 Sur un ordinateur qui pilote votre second depuis ailleurs, les interrupteurs changent les procédures là où vit votre second.
-**Voir** et **Ouvrir le dossier** affichent les fichiers de cet ordinateur pour vous permettre de les lire dans cette fenêtre sans les modifier.
+**Voir** affiche la procédure de cet ordinateur, et **Ouvrir le dossier** liste les fichiers de votre dossier de procédures là-bas, pour vous permettre de les lire dans cette fenêtre sans les modifier.
+**Afficher dans le dossier** ne fonctionne que sur cet ordinateur.
 Voir [Vos autres ordinateurs](/fr/your-other-computers/).
 
 ## Utiliser le clavier {#use-the-keyboard}

@@ -31,6 +31,7 @@
     "other": "카드 {count}개"
   },
   "uiCardListLabel": "기다리는 카드",
+  "uiCardListNoProject": "프로젝트 없음",
   "uiCardListShow": "목록",
   "uiCardListStack": "스택",
   "uiCardListTitle": "선장님을 기다림",
@@ -41,6 +42,7 @@
   "uiCardPutEveryCardAside": "모든 카드 치워 두기",
   "uiCardPutEveryCardAsideRest": "모든 카드 치워 두기 · 각 카드는 작업에서 기다리다가 바뀌면 다시 나와요",
   "uiCardRestore": "카드 복원",
+  "uiCardSnoozedUntil": "{when}까지 다시 알림",
   "uiCardStackMarkShownRead": "이 카드를 읽음으로 표시",
   "uiCardStackNew": {
     "plural": "count",
@@ -108,6 +110,10 @@
   "uiSlotLow": "간단",
   "uiSlotMedium": "보통",
   "uiSlotPremium": "온디맨드",
+  "uiSnoozeHour": "1시간",
+  "uiSnoozeMenuLabel": "카드를 다시 알릴 시간",
+  "uiSnoozeTomorrow": "내일",
+  "uiSnoozeTonight": "오늘 밤",
   "uiSubscriptionPinModel": "모델 고정",
   "uiSubscriptionUnpinModel": "모델 고정 해제",
   "uiTaskFactsAllDone": "모두 완료",
@@ -125,6 +131,7 @@
     "other": "{count}개 더"
   },
   "uiTaskFactsModel": "모델",
+  "uiTaskFactsModelSkipped": "사용 조건 규칙으로 건너뛴 모델",
   "uiTaskFactsNow": "지금",
   "uiTaskFactsOpen": "열기",
   "uiTaskFactsPlanCount": "{total}개 중 {done}개",

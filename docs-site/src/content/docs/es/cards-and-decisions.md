@@ -43,11 +43,14 @@ También puedes pedirle a tu primer oficial que cambie entre la lista y la pila.
 El selector tiene tres partes, **Lista**, **Pila** y **Conversación**, y resalta la vista que ves; ⌥⌘← y ⌥⌘→ muestran la vista de su izquierda o de su derecha.
 En reposo solo muestra la vista en la que estás; las otras dos aparecen cuando el puntero o el teclado llegan a él.
 Cada tarjeta se convierte en una fila, en el mismo orden que la pila, con su tipo, la clave de su tarea, su título y cuándo llegó; un punto azul marca una tarjeta que no has leído y un punto naranja marca una en la que su tripulante está trabajando ahora (sustituye al punto azul mientras el título sigue brillante y en negrita).
+Cuando las tarjetas tratan de dos proyectos o más, las filas de cada proyecto se agrupan bajo su nombre, primero el proyecto con la tarjeta más urgente, y las tarjetas que no son de ningún proyecto quedan bajo **Sin proyecto**; ↑ y ↓ recorren las filas en el orden en que aparecen.
 Pulsa una fila, o ve a ella con ↑ y ↓ y pulsa Enter, para abrir su tarjeta.
 Cuando respondes o apartas la tarjeta, vuelve la lista con la siguiente tarjeta seleccionada; Esc o **Lista** en el selector vuelve sin responder.
 Bajo el puntero, una fila ofrece **Apartar**, y una nota ofrece además su propia marca, para resolverla sin abrirla.
 El signo menos en la esquina superior derecha de la barra de título de la lista aparta todas las tarjetas a la vez, como hace ⌥⇧⌘M (Ctrl+Alt+Shift+M en Linux y Windows), para despejar el centro de la ventana.
 Las tarjetas que apartas quedan plegadas al pie de la lista.
+Bajo la lista y la conversación, un número como «66 tarjetas» ocupa el lugar de los números de tarjeta, junto a otro como «4 nuevas» con las tarjetas que aún no has leído.
+Pulsa «4 nuevas», o ⌥⇧⌘] (Ctrl+Alt+Shift+] en Linux y Windows), para abrir la primera de ellas y luego la siguiente; para que solo sea un número, desactiva **Abrir las tarjetas nuevas desde el número de nuevas** en Configuración, Apariencia.
 Pulsa **Pila** para volver a ver una tarjeta cada vez; la app recuerda tu elección.
 
 ## Lado a lado en una ventana ancha {#side-by-side-on-a-wide-window}
@@ -191,6 +194,14 @@ Tu primer oficial aparta una tarjeta solo cuando se lo pides, y puede traer de v
 Puedes nombrar la tarjeta con tus propias palabras, incluso una cerrada, que vuelve solo para leer; cuando tus palabras encajan con más de una tarjeta, te pregunta a cuál te refieres.
 Una tarjeta que se muestra dentro de la tarjeta de una automatización se mueve con esa tarjeta.
 
+## Posponer una tarjeta {#snoozing-a-card}
+
+Mantén pulsado el signo menos de una tarjeta o haz clic derecho en él, o pulsa **Posponer tarjeta** (⌥⌘S, Ctrl+Alt+S en Linux y Windows), para apartarla hasta la hora que elijas: **1 hora**, **Esta noche** a las 21:00 (se ofrece hasta las 20:00) o **Mañana** a las 8:00.
+El día cambia a las 4:00, así que Mañana a la 1:00 significa esa misma mañana, y las horas siguen la zona horaria de esta pantalla.
+La tarjeta sale de tu pila y espera en el grupo de apartadas de la lista y en Esperando tu respuesta de Tareas, marcada con **Pospuesta hasta** su hora.
+Cuando llega la hora vuelve arriba como tarjeta nueva, y abrirla antes termina el aplazamiento.
+En una terminal, `infinitary-axi card act <card id> snooze --until tomorrow` hace lo mismo, y sin `--until` pospone 1 hora.
+
 ## Maximizar una tarjeta {#maximizing-a-card}
 
 **Maximizar la tarjeta**, las flechas justo antes del menos en la esquina de una tarjeta, le da a la tarjeta toda la altura de la ventana para una lectura larga; **Restaurar la tarjeta** o Esc le devuelve su tamaño habitual.
@@ -232,9 +243,14 @@ Funciona igual en una tarjeta anterior, en [toda la conversación](/es/the-first
 Una dirección web en una tarjeta se abre en tu navegador predeterminado cuando haces clic en ella, haces clic en ella con el botón central, la tocas o pulsas Intro sobre ella.
 Eso incluye una dirección que un tripulante escribió como texto normal, como un paso que dice que abras una página de inicio de sesión, en tu computadora y en tu iPhone o iPad.
 Se aplica a las direcciones que empiezan por https:// y a las direcciones http:// de tu propia computadora.
+En tu computadora, también se abre una de tus computadoras escrita con su nombre corto y un puerto, como `macbook:8300`, como dirección http://.
+Un nombre que no es de una de tus computadoras queda como texto normal, y tu iPhone o iPad deja estos nombres como texto.
+**Link your computers' addresses in cards**, en [Configuración](/es/settings/#appearance), desactiva estos enlaces.
 Una dirección larga se ajusta dentro de la tarjeta.
 Una dirección que la app no puede abrir se queda como texto, en la tarjeta y en su hilo, para que nunca parezca un enlace que no hace nada.
 Una dirección en el hilo de una tarjeta, en tus respuestas y en las de la tripulación, se abre de la misma manera.
+
+El id de una tarjeta en el hilo de otra, como `card-fm-165-fe1b84`, también es un enlace mientras tu computadora guarde esa tarjeta: haz clic o pulsa Enter para abrirla.
 
 ## Copiar texto de una tarjeta {#copying-text-from-a-card}
 

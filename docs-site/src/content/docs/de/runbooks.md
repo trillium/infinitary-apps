@@ -93,7 +93,8 @@ Infinitary lässt dich **Gebündelte Pull Requests** nicht ausschalten, solange 
 ## Einen Leitfaden lesen {#read-a-runbook}
 
 Drück neben einem mitgelieferten Leitfaden auf **Ansehen**.
-Es öffnet eine schreibgeschützte Kopie des Ordners des Leitfadens auf deinem Computer.
+Es zeigt die Dateien des Leitfadens schreibgeschützt in den Einstellungen, und ein Leitfaden mit mehreren Dateien listet sie zur Auswahl auf.
+Drück stattdessen auf **Im Ordner zeigen**, um seinen Ordner auf deinem Computer zu öffnen.
 Um zu ändern, wie ein mitgelieferter Leitfaden arbeitet, bitte deinen ersten Offizier, ihn zu deinem eigenen zu machen, wie unten beschrieben.
 
 ## Eigene erstellen {#make-your-own}
@@ -176,7 +177,8 @@ Jede andere Änderung erscheint unter dem Leitfaden mit jeder geänderten Datei,
 ## Von einem anderen Computer {#from-another-computer}
 
 Auf einem Computer, der deinen ersten Offizier von anderswo steuert, ändern die Schalter die Leitfäden dort, wo dein erster Offizier lebt.
-**Ansehen** und **Ordner öffnen** zeigen die Dateien auf diesem Computer an, damit du sie in diesem Fenster lesen, aber nicht ändern kannst.
+**Ansehen** zeigt den Leitfaden von diesem Computer, und **Ordner öffnen** listet die Dateien in deinem Leitfadenordner dort auf, damit du sie in diesem Fenster lesen, aber nicht ändern kannst.
+**Im Ordner zeigen** funktioniert nur auf diesem Computer.
 Siehe [Deine anderen Computer](/de/your-other-computers/).
 
 ## Die Tastatur nutzen {#use-the-keyboard}

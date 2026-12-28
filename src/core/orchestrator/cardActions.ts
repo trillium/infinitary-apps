@@ -32,6 +32,7 @@ import { throughNow } from "../askedFromTheCommand";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
 import { CARD_DRAFTS_CHANGE } from "../connection/cardCompatibility";
+import { connectorCardGate, isPressCard } from "../connector/cardGate";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
 import type { IntegrationAskTaken } from "../integrations";
 import { MOVE_FROM_A_VIEW, SECRETS_FROM_A_VIEW } from "../secrets/fromAWindow";
@@ -69,7 +70,7 @@ import { MergeCardActions } from "./mergeCardActions";
 import { filesRefusal as taskFilesRefusal } from "./messageHandover";
 import { PlanCritiques } from "./planCritiques";
 import type { ProjectFilter } from "./projectFilter";
-import { reviewedTaskOf } from "./reviewCard";
+import { associatedTaskOf } from "./reviewCard";
 import { reviewHistory } from "./reviewHistory";
 import { ReviewModelMenu } from "./reviewModelMenu";
 import { decliningAction, parseRunCardArg, rowOwnAnswers } from "./runCards";
@@ -331,14 +332,8 @@ export class CardActions {
     const card = this.core.cards.shown(cardId);
     if (!card) return {};
     // A reviewer's question is the builder's to answer once its review closed.
-    const asked = reviewedTaskOf(card, this.core.options.tasks) ?? card.taskId;
-    const associated = asked
-      ? this.core.options.tasks.get(asked)
-      : (this.core.options.tasks.capture.openCardTaskFor(card.id) ??
-        this.core.options.tasks.capture.taskForCard(card.id));
-    const taskUnavailable = Boolean(
-      (asked && !associated) || (associated && TaskService.isClosed(associated)),
-    );
+    const { associated, gone } = associatedTaskOf(card, this.core.options.tasks);
+    const taskUnavailable = gone || Boolean(associated && TaskService.isClosed(associated));
     if (!onStage(card) || card.status !== "ready" || taskUnavailable) {
       throw new CardChoiceUnavailableError(taskUnavailable ? "task-closed" : "not-ready");
     }

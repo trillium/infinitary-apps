@@ -10,7 +10,7 @@ import { newerRound, sentAsMessage } from "@shared/conversation";
 import { formatDate, formatTime } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
 import type { LastTurn } from "@shared/lastTurn";
-import { CAPTAIN_COMMAND } from "@shared/through";
+import { type Through, throughName } from "@shared/through";
 import {
   type KeyboardEvent,
   useCallback,
@@ -24,6 +24,7 @@ import { useCallTurns } from "../call/callController";
 import { placeTurns, type TurnPart, turnKey, turnLine, turnWords } from "../call/callTurns";
 import { useCardFind } from "../cards/cardFind";
 import { useCardReadingPlace } from "../cards/cardReadingPlace";
+import { LinkedText } from "../cards/LinkedText";
 import { SentRows } from "../cards/SentRows";
 import { ResponseCard } from "../design/cards/ResponseCard";
 import { Badge, type BadgeTone } from "../design/core/Badge";
@@ -239,7 +240,7 @@ function You({
   parts?: readonly TurnPart[] | undefined;
   /** The captain is heard and no word of theirs is written yet: the mark's bars move. */
   hearing?: boolean;
-  through?: boolean;
+  through?: Through;
   /** The captain said it on a call (docs/live-voice.md): the voice mark stands before the words. */
   spoken?: boolean;
   /** The captain took it back: struck, after a quiet Reverted mark. */
@@ -256,7 +257,7 @@ function You({
       <div className="conversation-you">
         {through && (
           <span className="conversation-through">
-            {m.shellLastTurnFromCommand({ command: CAPTAIN_COMMAND })}
+            {m.shellLastTurnFromCommand({ command: throughName(through) })}
           </span>
         )}
         {takenBack && (
@@ -387,7 +388,7 @@ function RoundView({
       <>
         <You
           words={round.words ?? round.you}
-          through={round.through !== undefined}
+          through={round.through}
           spoken={round.spoken === true}
           takenBack={round.takenBack === true}
           replaces={round.replaces}

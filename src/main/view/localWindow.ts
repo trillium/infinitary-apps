@@ -13,6 +13,7 @@ import { answerKeyReminders, answerWindowAsk, type WindowKeyReminders } from "@s
 import { WINDOW_ASK_LIVE, WINDOW_ASK_WORDS, WINDOW_ONLY_CHANNELS } from "@shared/windowAsks";
 import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
 import { CallsOverLink } from "../callsHere";
+import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { taskUseReadArgsFor } from "./taskUseReadings";
 
@@ -55,6 +56,14 @@ export type LocalWindowOptions = {
   onWelcome?: () => void;
   /** This computer's key reminder, which the first mate may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** A window command asked from outside the window, which the shell page answers (`../windowRuns.ts`). */
+  windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
+  /**
+   * Whether the window shows another first mate than this door's (docs/view.md,
+   * "Several first mates"). What its page opens then goes to that one, so a
+   * program's press on a card of this one opens nothing.
+   */
+  showsAnother?: () => boolean;
   /** Opens the link; tests stand in their own. */
   link?: (options: HomeLinkOptions) => Link;
 };
@@ -143,6 +152,13 @@ export class LocalWindow {
             payload,
             LOCAL_CLIENT,
             async (asked, args) => {
+              if (isPageAsk(asked)) {
+                if (asked === "inf:window:open" && options.showsAnother?.())
+                  return { ran: false, message: WINDOW_RUN_WORDS.showsAnother };
+                if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
+                return options.windowRuns(askOf(asked, args));
+              }
+              if (asked === "inf:window:picture") return this.screens.picture(args);
               if (!WINDOW_ONLY_CHANNELS.has(asked)) throw new Error(WINDOW_ASK_WORDS.notAsked);
               return answerKeyReminders(options.keyReminders?.(), asked, args);
             },

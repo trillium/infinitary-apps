@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { useOnSchema } from "./accountUseOn";
+import { connectorServiceViewSchema } from "./connector";
 import { DISCORD_ID, DISCORD_NAME } from "./discord";
 import { isForgeSignInKey } from "./forgeAccounts";
 import {
@@ -630,6 +631,8 @@ export const integrationsViewSchema = z
         account: z.string().min(1).max(320),
       })
       .optional(),
+    /** The outside services the captain connected through `infinitary-axi mcp` (docs/connector.md). */
+    connectors: z.array(connectorServiceViewSchema).max(64).optional(),
   })
   .strict();
 export type IntegrationsView = z.infer<typeof integrationsViewSchema>;

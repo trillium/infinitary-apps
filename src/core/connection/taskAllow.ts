@@ -28,6 +28,14 @@ const CARD_OPEN_WRAPPED = contractChange("card-open-wrapped");
 
 /** The move-back offer's Stay button (`move-back-stay.md`). */
 const MOVE_BACK_STAY = contractChange("move-back-stay");
+/** The connect card's host operations and the connector mark (`connector-services.md`). */
+export const CONNECTOR_SERVICES = contractChange("connector-services");
+
+/** A Claude sign-in card's Use a setup token button (`setup-token-choice.md`). */
+const SETUP_TOKEN_CHOICE = contractChange("setup-token-choice");
+
+/** A Claude sign-in card's Use a setup token that makes the token on a computer (`setup-token-mint-on-work.md`). */
+const SETUP_TOKEN_MINT = contractChange("setup-token-mint-on-work");
 
 /** Declining an app-raised offer (`offer-answers.md`). */
 const OFFER_ANSWERS = contractChange("offer-answers");
@@ -139,6 +147,64 @@ export function readsOfferAnswers(changes?: readonly string[], system?: string):
 }
 
 /**
+ * Whether a view reads the connect card's host operations and the press
+ * card's buttons: a desktop view that lists `connector-services`, and a
+ * phone of any build, which reads a host effect's operation as text and
+ * sends the press to the home, as it does for `update-computer`. A phone
+ * still reads no service's mark nor the list of services (`readsConnector`).
+ */
+export function readsConnectorButtons(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, CONNECTOR_SERVICES);
+}
+
+/**
+ * Whether a view reads `update-computer` (`update-computer.md`): a desktop
+ * view that lists the change; the phone reads a host effect's operation as
+ * text and sends one it does not hold as a plain choice. One without it gets
+ * the buttons as open effects on Devices, which its own window runs.
+ */
+export function readsUpdateComputer(changes?: readonly string[], system?: string): boolean {
+  return isPhoneSystem(system) || listsChange(changes, UPDATE_COMPUTER);
+}
+
+/**
+ * Whether a view reads a connected service's mark and the list of services
+ * (`connector-services.md`): a view that lists the change. One without it
+ * reads a record's `through` as a closed set, so it gets the record without a
+ * service's mark. The card's buttons go by `readsConnectorButtons`, which a
+ * phone of any build reads.
+ */
+export function readsConnector(changes?: readonly string[]): boolean {
+  return listsChange(changes, CONNECTOR_SERVICES);
+}
+
+/**
+ * Whether a view reads the Use a setup token button (`setup-token-choice.md`):
+ * a view that lists the change; one without it gets the card with Sign in alone.
+ */
+export function readsSetupTokenChoice(changes?: readonly string[]): boolean {
+  return listsChange(changes, SETUP_TOKEN_CHOICE);
+}
+
+/**
+ * Whether a view reads the `mint-setup-token` operation and the `mintToken`
+ * field of an open effect (`setup-token-mint-on-work.md`): one without the
+ * change gets the card with Sign in alone.
+ */
+export function readsSetupTokenMint(changes?: readonly string[]): boolean {
+  return listsChange(changes, SETUP_TOKEN_MINT);
+}
+
+/**
+ * Whether a view reads a card page's note buttons and the answer to Open the
+ * page (`card-pages.md`): a view that lists the change. One without it reads
+ * a host operation as a closed set, so it gets the note with no buttons.
+ */
+export function readsCardPages(changes?: readonly string[]): boolean {
+  return listsChange(changes, CARD_PAGES);
+}
+
+/**
  * Whether a view reads the button of a setting's own card (`setting-press.md`):
  * a desktop view that lists the change; the phone reads a host effect's
  * operation as text. One without it gets the card with Not now alone and a
@@ -172,6 +238,18 @@ export interface ActionReads {
   moveBackStay?: boolean;
   /** Declining an app-raised offer (`readsOfferAnswers`); absent reads as true. */
   offerAnswers?: boolean;
+  /** A service's mark and the list of services (`readsConnector`); absent reads as true. */
+  connector?: boolean;
+  /** The connect card's and press card's buttons (`readsConnectorButtons`); absent reads as true. */
+  connectorButtons?: boolean;
+  /** Use a setup token on a Claude sign-in card (`readsSetupTokenChoice`); absent reads as true. */
+  setupTokenChoice?: boolean;
+  /** Use a setup token that makes the token (`readsSetupTokenMint`); absent reads as true. */
+  setupTokenMint?: boolean;
+  /** Update it and Match as `update-computer` (`readsUpdateComputer`); absent reads as true. */
+  updateComputer?: boolean;
+  /** A card page's Open the page and End the page (`readsCardPages`); absent reads as true. */
+  cardPages?: boolean;
   /** The button of a setting's own card (`readsSettingPress`); absent reads as true. */
   settingPress?: boolean;
 }
@@ -194,6 +272,12 @@ export function actionReadsFor(hello: {
     openWrapped: readsOpenWrapped(hello.changes),
     moveBackStay: readsMoveBackStay(hello.changes, hello.system),
     offerAnswers: readsOfferAnswers(hello.changes, hello.system),
+    connector: readsConnector(hello.changes),
+    connectorButtons: readsConnectorButtons(hello.changes, hello.system),
+    setupTokenChoice: readsSetupTokenChoice(hello.changes),
+    setupTokenMint: readsSetupTokenMint(hello.changes),
+    updateComputer: readsUpdateComputer(hello.changes, hello.system),
+    cardPages: readsCardPages(hello.changes),
     settingPress: readsSettingPress(hello.changes, hello.system),
   };
 }
@@ -210,6 +294,15 @@ const RUN_CARD_MARK = '"op":"answer-run-card"';
 const OPEN_WRAPPED_MARK = '"target":"wrapped"';
 const MOVE_BACK_STAY_MARK = '"op":"decline-move-back"';
 const OFFER_ANSWERS_MARK = '"op":"decline-offer"';
+const CONNECTOR_ALLOW_MARK = '"op":"connector-allow"';
+const CONNECTOR_DECLINE_MARK = '"op":"connector-decline"';
+const CONNECTOR_THROUGH_MARK = '"through":"connector:';
+const SETUP_TOKEN_MARK = '"op":"use-setup-token"';
+const SETUP_TOKEN_MINT_MARK = '"op":"mint-setup-token"';
+const UPDATE_COMPUTER_MARK = '"op":"update-computer"';
+const CARD_PAGE_MARKS = ['"op":"open-card-page"', '"op":"end-card-page"'];
+const CARD_PAGE_OPS = new Set(["open-card-page", "end-card-page"]);
+const CONNECTOR_OPS = new Set(["connector-allow", "connector-decline"]);
 const SETTING_PRESS_MARK = `"op":"${CHANGE_SETTING_OP}"`;
 
 function effectOf(action: unknown): {
@@ -245,6 +338,24 @@ function unread(action: unknown, reads: ActionReads): boolean {
   if (reads.openWrapped === false && effect.kind === "open" && effect.target === "wrapped")
     return true;
   if (reads.moveBackStay === false && effect.kind === "host" && effect.op === "decline-move-back")
+    return true;
+  if (
+    reads.connectorButtons === false &&
+    effect.kind === "host" &&
+    typeof effect.op === "string" &&
+    CONNECTOR_OPS.has(effect.op)
+  )
+    return true;
+  if (reads.setupTokenChoice === false && effect.kind === "host" && effect.op === "use-setup-token")
+    return true;
+  if (reads.setupTokenMint === false && effect.kind === "host" && effect.op === "mint-setup-token")
+    return true;
+  if (
+    reads.cardPages === false &&
+    effect.kind === "host" &&
+    typeof effect.op === "string" &&
+    CARD_PAGE_OPS.has(effect.op)
+  )
     return true;
   if (reads.settingPress === false && isSettingPressAction(action)) return true;
   return !reads.keepGoing && effect.kind === "host" && effect.op === "keep-going-on-credits";
@@ -323,6 +434,12 @@ export function frameWithoutUnreadActions(text: string, reads: ActionReads): str
     (reads.openWrapped === false && text.includes(OPEN_WRAPPED_MARK)) ||
     (reads.moveBackStay === false && text.includes(MOVE_BACK_STAY_MARK)) ||
     (reads.offerAnswers === false && text.includes(OFFER_ANSWERS_MARK)) ||
+    (reads.connectorButtons === false &&
+      (text.includes(CONNECTOR_ALLOW_MARK) || text.includes(CONNECTOR_DECLINE_MARK))) ||
+    (reads.setupTokenChoice === false && text.includes(SETUP_TOKEN_MARK)) ||
+    (reads.setupTokenMint === false && text.includes(SETUP_TOKEN_MINT_MARK)) ||
+    (reads.updateComputer === false && text.includes(UPDATE_COMPUTER_MARK)) ||
+    (reads.cardPages === false && CARD_PAGE_MARKS.some((mark) => text.includes(mark))) ||
     (reads.settingPress === false && text.includes(SETTING_PRESS_MARK));
   return carries ? JSON.stringify(withoutUnreadActions(JSON.parse(text), reads)) : text;
 }
@@ -333,4 +450,28 @@ export function withoutTaskAllow(value: unknown): unknown {
 
 export function frameWithoutTaskAllow(text: string): string {
   return frameWithoutUnreadActions(text, { taskAllow: false, keepGoing: true });
+}
+
+/**
+ * A value on any channel without a connected service's mark, for a view that
+ * does not read it: its `through` key is dropped, so a service's line is
+ * shown as the window's own, with no mark and no name.
+ */
+export function withoutConnectorMarks(value: unknown, reads: ActionReads): unknown {
+  if (reads.connector !== false) return value;
+  if (Array.isArray(value)) return value.map((entry) => withoutConnectorMarks(entry, reads));
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]) =>
+      key === "through" && typeof entry === "string" && entry.startsWith("connector:")
+        ? []
+        : [[key, withoutConnectorMarks(entry, reads)]],
+    ),
+  );
+}
+
+export function frameWithoutConnectorMarks(text: string, reads: ActionReads): string {
+  return reads.connector === false && text.includes(CONNECTOR_THROUGH_MARK)
+    ? JSON.stringify(withoutConnectorMarks(JSON.parse(text), reads))
+    : text;
 }

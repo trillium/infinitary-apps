@@ -8,24 +8,47 @@ import {
 } from "@shared/through";
 
 /**
- * Work the captain's own command, `infinitary-axi`, asked for
- * (docs/axi-commands.md, "Infinitary from your terminal"; INF-1895): the
- * command acts as the captain, and what it changes is recorded as the
- * captain's from the command, so the record and the first mate can tell it
- * from a click in the window. Only the command's door enters it.
+ * Work the captain's own command, `infinitary-axi`, or a service the captain
+ * connected asked for (docs/axi-commands.md, "Infinitary from your
+ * terminal"; docs/connector.md; INF-1895): each acts as the captain, and what
+ * it changes is recorded as the captain's from the command or the service, so
+ * the record and the first mate can tell it from a click in the window. Only
+ * the command's door enters either.
  *
  * A call's voice answering the card in front (docs/live-voice.md,
  * "Answering the card in front") acts as the captain's hand the same way,
  * and what it changes is recorded as through the voice. Only the call's
  * own press enters that.
  */
-const asking = new AsyncLocalStorage<MarkedThrough>();
+export type Asking =
+  | { kind: "command" }
+  | {
+      kind: "connector";
+      service: string;
+      /** Whether the service holds the grant for a consent kind (`@shared/connector`). */
+      holds: (kind: string) => boolean;
+      /** The one project a client is limited to; absent for a service with no limit. */
+      project?: string;
+    }
+  | { kind: "voice" };
+
+const asking = new AsyncLocalStorage<Asking>();
 
 /** The `through` an event the captain's command caused carries in its data. */
 export { THROUGH_THE_COMMAND, THROUGH_THE_VOICE };
 
 export function asTheCommand<T>(work: () => T): T {
-  return asking.run(THROUGH_THE_COMMAND, work);
+  return asking.run({ kind: "command" }, work);
+}
+
+/** Work a connected service asked for: recorded From the service, and pressing a consent only on its grant. */
+export function asTheConnector<T>(
+  service: string,
+  holds: (kind: string) => boolean,
+  work: () => T,
+  project?: string,
+): T {
+  return asking.run({ kind: "connector", service, holds, ...(project ? { project } : {}) }, work);
 }
 
 /** Runs `work` as a call's voice pressing for the captain. */

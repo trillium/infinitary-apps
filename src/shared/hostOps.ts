@@ -42,7 +42,17 @@ import { TERMINAL_STEP_OP } from "./terminalStep.ts";
  * with `change-setting` (`arg` = `SettingPressArg` as JSON;
  * primitives/app-actions.md, "A card whose press changes the setting"). A rule's run card answers
  * its rows with `answer-run-card` (`arg` = `send` or `decline` and the
- * rule's id, joined by a colon; docs/automation.md, "A run's card"). `plan-queue`
+ * rule's id, joined by a colon; docs/automation.md, "A run's card"). A
+ * computer's update card and Match run the update on the home with
+ * `update-computer` (`arg` = the computer's id; docs/devices.md, "From any
+ * view"). A
+ * service's connect card answers with `connector-allow` or `connector-decline`
+ * (`arg` = the service's name, and its press card's are `press:<name>` or
+ * `everything:<name>`, the ask number being in the card's button ids; docs/connector.md). A curated card page's note
+ * opens the page with `open-card-page` and ends it with `end-card-page` (`arg` =
+ * the page's id; docs/card-pages.md); the log's card opens it with the same
+ * `open-card-page` (`arg` = `LOG_PAGE_CARD_ARG`; docs/web-view.md, "The log
+ * page"). `plan-queue`
  * and `keep-delivery` are retired: a card saved by an earlier version may
  * still carry one, and it does nothing. An effect is
  * never declared to a body's frame, so only the captain's click on the
@@ -101,6 +111,11 @@ export const HOST_OPS = [
   "secrets-bring",
   CHANGE_SETTING_OP,
   "answer-run-card",
+  "connector-allow",
+  "connector-decline",
+  "update-computer",
+  "open-card-page",
+  "end-card-page",
   // Run in Terminal on a step's card (`arg` = `TerminalStepPress` as JSON; docs/required-actions.md).
   TERMINAL_STEP_OP,
 ] as const;

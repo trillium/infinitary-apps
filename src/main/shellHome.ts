@@ -21,6 +21,8 @@ export type ShellHomeHost = {
   preferences: SwitchablePreferences;
   now: () => number;
   firstMates: FirstMates;
+  /** Whether the window shows another kept first mate while this one runs. */
+  showsAnother: () => boolean;
   ownPush: (channel: PushChannel, payload: unknown) => void;
   readAgainHere: () => void;
   linkBackHere: () => void;

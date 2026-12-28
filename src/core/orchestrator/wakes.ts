@@ -32,7 +32,7 @@ import { SERVED_WORDS_MARK, type ServedOrigin, typedWords } from "@shared/served
 import type { Through } from "@shared/through";
 import { type AppToolWordsMode, appTool, seatTool } from "../axi/appToolWords";
 import type { CaptainInputPlace } from "../devices/captainPlaces";
-import { FROM_THE_COMMAND } from "../integrations/commandWords";
+import { FROM_THE_COMMAND, fromThrough } from "../integrations/commandWords";
 import type { MessageFile } from "../overflow";
 import type { InboxRow, WAKE_ENVELOPE_VERSION } from "../storage/inboxStore";
 import {
@@ -86,6 +86,12 @@ export const GUIDANCE_MARK_WORDS = guidanceMarkWords("tools");
 
 /** The line under the captain's words his own command sent (INF-3898 piece 2). */
 export const CAPTAIN_WORDS_FROM_THE_COMMAND = `Sent ${FROM_THE_COMMAND}.`;
+
+/** The same line for a mark, naming a connected service as it names the command. */
+export function captainWordsFrom(through: Through): string {
+  // i18n-exempt: a line in the first mate's turn, which reads English
+  return `Sent ${fromThrough(through)}.`;
+}
 
 /**
  * The line under words the captain spoke on a call (docs/live-voice.md):
@@ -384,7 +390,7 @@ const CARRIER_WORDS: KindWords<CarrierFacts> = {
     `${typeof facts.guidance === "string" ? facts.guidance : renderWake({ facts: facts.guidance, ways: wake.ways }, options)}\n\nResponse requested: ${facts.requestId}. In ${appTool("report")}.responses name request_id, a stable response_id, and status answered or not-yet-answered. The report text is your exact response. Submission saves it and queues the first mate immediately, even while work continues. Ordinary reports do not answer this request. When the answer belongs in your card's thread, write it there with ${appTool("reply")} and response instead: that line is your response and the captain's answer, which the first mate does not repeat; an interim line is neither.`,
   "captain-turn": (facts) =>
     `[user]\n${typedWords(facts.words)}${facts.imagesDropped ? `\n\n${ATTACHMENTS_DROPPED_NOTE}` : ""}${
-      facts.through ? `\n\n(${CAPTAIN_WORDS_FROM_THE_COMMAND})` : ""
+      facts.through ? `\n\n(${captainWordsFrom(facts.through)})` : ""
     }${facts.spoken ? `\n\n(${spokenOnACallNote()})` : ""}${isFeedbackRequest(facts.words) ? `\n\n${FEEDBACK_REQUEST_NOTE}` : ""}${
       facts.tagSuggestion ? `\n\n${tagSuggestionNote(facts.tagSuggestion)}` : ""
     }${

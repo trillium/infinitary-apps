@@ -64,6 +64,9 @@ import type {
   ClaudeTokenMintRequest,
 } from "./claudeTokenFolder";
 import type { SetupClient } from "./clientSetup";
+import type { ConnectorTick } from "./connector";
+import type { ConnectorBatch } from "./connectorBatch";
+import type { ConnectorZoom } from "./connectorZoom";
 import type { ConversationPage, ConversationPageRequest } from "./conversation";
 import type { AppCostLimitView, CostLimit } from "./costLimit";
 import type { CrewSpeed } from "./crewSpeed";

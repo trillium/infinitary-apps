@@ -140,6 +140,9 @@ const OBSOLETE_QUERY_INDEXES = ["task_contracts_issue"] as const;
  * their notes name, and a task's run notes in order, which a rule's round
  * reads for each Build row a standing answer files, instead of building
  * every task and reading every timeline (`runTaskIds`, INF-8306 part 1).
+ * The ended-order index holds what the card search tests every ended card
+ * on, so it walks them newest first without reading past their bodies,
+ * which come before the dates in the row (`selectEndedCards`).
  * The waiting-run index holds only the automation deliveries still
  * waiting, which the minute tick and each rule's due check read, and the
  * run-inbox index seeks the run a served inbox row carries, which each
@@ -432,6 +435,12 @@ export const QUERY_INDEXES: readonly QueryIndexDefinition[] = [
     name: "cards_resolved_at",
     table: "cards",
     sql: "CREATE INDEX cards_resolved_at ON cards (resolved_at)",
+  },
+  {
+    name: "cards_ended_order",
+    table: "cards",
+    sql: `CREATE INDEX cards_ended_order ON cards (resolved_at, id, task_id, title, created_at)
+      WHERE resolved_at IS NOT NULL`,
   },
   {
     name: "card_messages_at",

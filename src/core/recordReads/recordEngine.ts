@@ -1,5 +1,6 @@
 import { PlacedWorkScores } from "../routing/placedWork";
 import { selectCardSlice } from "../storage/cardSearch";
+import { selectEndedCards } from "../storage/cardSelection";
 import { CostLimitStore } from "../storage/costLimitStore";
 import type { AppDatabase } from "../storage/db";
 import { DecisionStore } from "../storage/decisionStore";
@@ -104,6 +105,8 @@ export class RecordReadEngine {
         return selectTasks(this.db, request.input);
       case "closed":
         return selectClosedTasks(this.db, request.input);
+      case "endedCards":
+        return selectEndedCards(this.db, request.input);
       case "cards":
         return selectCardSlice(this.db, request.input);
       case "placed":

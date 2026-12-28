@@ -9,6 +9,7 @@ import type {
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
 import type { CardSearchSlice, CardSearchSliceAnswer } from "../storage/cardSearch";
+import type { EndedCardRead, EndedCards } from "../storage/cardSelection";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type { SavedWorkPage } from "../storage/savedWork";
@@ -54,6 +55,7 @@ export type MergeQuestionAnswer = { rows: number };
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
+  | { kind: "endedCards"; input: EndedCardRead }
   | { kind: "cards"; input: CardSearchSlice }
   | { kind: "placed"; input: PlacedWorkRead }
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
@@ -70,6 +72,7 @@ export type RecordRead =
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
+  | EndedCards
   | CardSearchSliceAnswer
   | PlacedWorkAnswer
   | UsageSummary

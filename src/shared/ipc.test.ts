@@ -477,6 +477,10 @@ describe("ipc contract", () => {
       "inf:window:fence",
       // How long this computer went untouched, for a card's seen report (src/main/presence.ts).
       "inf:window:idle",
+      // What a connected program's press opens, asked only by the core (docs/connector.md, "Consents").
+      "inf:window:open",
+      // A picture of what one screen draws now, asked only by the core (docs/screens.md, "A picture of a screen").
+      "inf:window:picture",
       // Whether someone is at this computer, for the ambient music (src/main/presence.ts).
       "inf:window:presence",
       "inf:window:state",
@@ -628,6 +632,7 @@ describe("ipc contract", () => {
       "inf:cards:log",
       "inf:cards:media",
       "inf:cards:minimize",
+      "inf:cards:named",
       "inf:cards:note-done",
       "inf:cards:open-page",
       "inf:cards:past",
@@ -635,6 +640,7 @@ describe("ipc contract", () => {
       "inf:cards:places",
       "inf:cards:reply",
       "inf:cards:review-models",
+      "inf:cards:search",
       "inf:cards:seen",
       "inf:cards:seen-update",
       "inf:cards:show",
@@ -646,6 +652,16 @@ describe("ipc contract", () => {
       "inf:computers:directions",
       "inf:computers:presence",
       "inf:computers:resources",
+      "inf:connector:allowed",
+      "inf:connector:answer-link",
+      "inf:connector:batch:get",
+      "inf:connector:batch:set",
+      "inf:connector:pause",
+      "inf:connector:remove",
+      "inf:connector:usage:get",
+      "inf:connector:usage:set",
+      "inf:connector:zoom:get",
+      "inf:connector:zoom:set",
       "inf:conversation:last-turn",
       "inf:conversation:state",
       "inf:conversation:take-back",

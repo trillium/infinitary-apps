@@ -124,7 +124,12 @@ The move runs in this order, and writes its record, `folder-move.json`, before e
    A task held on another computer keeps its conversation file, which names that computer's file.
    Its project folder and working copy name this Mac's, and the move rewrites them with every other task's.
    A home that already moved, and so still names the older folder on those rows, is repaired once, the next time it opens, from the move's record (`docs/saved-data/moved-folder-repair.md`).
-   A home moved from another kind of computer before the arrive read the old home's paths in their own form, such as a Windows home on Linux, still names the old data folder on its personal workspace, its tasks' working copies and its settings; it is repaired the next time it opens, from the old data folder its personal workspace's record names (`repairForeignHomePaths`).
+   A home moved from another kind of computer before the arrive read the old home's paths in their own form,
+   such as a Windows home on Linux,
+   still names the old data folder on its personal workspace,
+   its tasks' working copies and its settings;
+   it is repaired the next time it opens,
+   from the old data folder its personal workspace's record names (`repairForeignHomePaths`).
    Projects that landed in a folder named after their whole old path keep that folder, which their records already name.
    That computer's own move leaves its conversation naming the older folder until the next turn there ends, and the computer names its new folder in its place each time the home opens the conversation there (`docs/helper.md`, "Holding a conversation").
    Before its Pi conversation resumes there, the computer brings into its copy any turns an earlier version wrote to the older folder's copy after the move (`docs/helper.md`, "Holding a conversation").
@@ -320,9 +325,22 @@ No database migration or saved-data format revision is needed.
 
 Each Discord bot is an entry in a file of its own, `integrations/discord.json`, which an older build never reads, so it shows no Discord row (`docs/integrations.md`, "Discord").
 The home reads the file once when it starts, off the main thread, and is its only writer, so later reads come from memory and each write lands in the order it was made.
-The file holds the bot's ids and name, its owner or team, its servers and whether Discord refused its token; the token itself is a hidden Secrets entry the file names by reference, and an older build leaves that entry alone.
-Its settings and approvals use the files every connection uses, under its connection id, `discord` or `discord-<n>`, in their existing shapes; an older build treats the bot as a removed connection and drops its approvals, so a newer build asks for those again.
-A file that is there but cannot be read whole, damaged or written by a newer build with a field this one does not know, shows no Discord row and is never written over: Connect fails while it cannot be read, so no other bot's row is lost and no token is left behind in Secrets.
+The file holds the bot's ids and name,
+its owner or team,
+its servers and whether Discord refused its token;
+the token itself is a hidden Secrets entry the file names by reference,
+and an older build leaves that entry alone.
+Its settings and approvals use the files every connection uses,
+under its connection id,
+`discord` or `discord-<n>`,
+in their existing shapes;
+an older build treats the bot as a removed connection and drops its approvals,
+so a newer build asks for those again.
+A file that is there but cannot be read whole,
+damaged or written by a newer build with a field this one does not know,
+shows no Discord row and is never written over:
+Connect fails while it cannot be read,
+so no other bot's row is lost and no token is left behind in Secrets.
 No database migration or saved-data format revision is needed.
 
 ## The reporting connection
@@ -753,7 +771,10 @@ A record export carries the same delivery facts as before, with no permission, s
 
 ## A skipped rule's type
 
-A review of a merge past the branch rules saves each rule it skips with GitHub's own rule type beside the English words and the rule set (`type` on `SkippedRule`, in `merge_reviews_json`), so its card names the rule in the reader's language (`docs/forge.md`, "A merge past the branch rules").
+A review of a merge past the branch rules saves each rule it skips with GitHub's own rule type beside the English words and the rule set (`type` on `SkippedRule`,
+in `merge_reviews_json`),
+so its card names the rule in the reader's language (`docs/forge.md`,
+"A merge past the branch rules").
 The English words stay saved: the review's answer to the crewmate and the fresh read before the send compare them, so a review saved before keeps merging as it did.
 A review saved before carries no type, and its card names its rules in the English it saved.
 An older build ignores the field and reads the rule as before.
@@ -860,7 +881,10 @@ No database migration or saved-data format revision is needed.
 
 ## A rebuilt change's place in line
 
-A project's `repos.batch_json` marks a change in line that came back after its crewmate was told to rebuild it (`BatchChange.rebuilt`), and names on a rebuild told while the change waited the carried changes whose own edits it clashes with (`BatchRebuild.settles`; `docs/forge.md`, "A change rebuilt while it waits").
+A project's `repos.batch_json` marks a change in line that came back after its crewmate was told to rebuild it (`BatchChange.rebuilt`),
+and names on a rebuild told while the change waited the carried changes whose own edits it clashes with (`BatchRebuild.settles`;
+`docs/forge.md`,
+"A change rebuilt while it waits").
 An entry an earlier build saved has neither: a change rebuilt then is placed by its `onBatch` mark, and one told then is told again once any change its version carries leaves or changes.
 An older build's schema strips both fields on read, so a line it saves orders a change brought up to date with the default branch by its approval time, and may tell a change to rebuild once more.
 No database migration or saved-data format revision is needed.
@@ -892,7 +916,12 @@ No database migration or saved-data format revision is needed; the settings tabl
 
 ## The panels the captain has pressed in
 
-The panels whose pages may start sound with no press of their own, since the captain pressed in them once, are kept in a settings row of their own, `pressed-panels`, as a list of panel keys (`PanelPresses`, `docs/live-prototype-security.md` "Sound").
+The panels whose pages may start sound with no press of their own,
+since the captain pressed in them once,
+are kept in a settings row of their own,
+`pressed-panels`,
+as a list of panel keys (`PanelPresses`,
+`docs/live-prototype-security.md` "Sound").
 A row that cannot be read holds no panel, so every panel's page then waits for a press.
 An older build ignores the row, so its panels' pages wait for a press on every load; a newer build reads the row as that older build left it.
 No database migration or saved-data format revision is needed; the settings table takes a new key as it is.
@@ -1291,17 +1320,111 @@ An app built before the engine key never reads or writes it and leaves it in pla
 A newer one reads it only for its own grant.
 No database migration or saved-data format boundary changes.
 
+## A connected program's one-project limit
+
+A connected program the person limits to one project, a client, keeps the project in an optional `project` field of its service in `connector/connector.json` (`docs/connector.md`, "A client of one project").
+Every build since the connector reads a service's `abilities` and `grants` and drops each field it does not know when it writes the file back, so a build from before the limit would read a client as a service allowed on every project's cards.
+So a client's own abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty.
+A build from before the limit reads it as a connected service allowed nothing: it lists the program no tool, refuses every call, and its Settings shows the service with nothing ticked, where the person may tick it again as any service.
+The limit's first build, which reads `project` but keeps a client's abilities in `abilities`, reads it as a client allowed nothing.
+This build reads a file that build wrote, with no `clientAbilities`, as a client with the abilities it kept.
+Once an older build writes the file, `project` and `clientAbilities` are gone, and this build reads a connected service allowed nothing, never one allowed on every project, so the person ticks its abilities or limits it to a project again.
+The format revision therefore stays at 1.
+
+## A connected program's newer consents
+
+A connected program's service in `connector/connector.json` may hold consents earlier builds do not know, `standing`, `app`, `secrets` and `connector`, and the later `spend`, `account`, `install` and `stop` (`docs/connector.md`, "Consents"), and a refused press that asked for one.
+An earlier build drops a consent it does not know from `grants` as it reads the file, so the program holds only the older ones there.
+It reads every entry of `picks` as it stands and cannot draw Settings, Integrations with a press for a consent it has no words for, so such a press is kept under `everyButtonPicks`, a field it ignores.
+Once an earlier build writes the file, the ticks it does not know and `everyButtonPicks` are gone, so the person ticks them again in this build; the older ticks and presses stay.
+A build that knows `app` but none of `spend`, `account`, `install` and `stop` opened those choices on `app`; this build opens each on its own consent, so a service ticked only for `app` there presses fewer buttons here until the person ticks the rest.
+This build reads a file with no `everyButtonPicks` as one with no such press, and leaves out a press for a consent it does not know itself.
+The format revision therefore stays at 1.
+
+## A connected program's press card
+
+A service in `connector/connector.json` may carry `everything`, the person's Allow everything, `noAsk`, the person's switch turning the press card off, and `pressAsk`, the refused press they are asked about and the presses they answered Not now to (`docs/connector.md`, "Allow everything" and "Asking when a press is refused").
+An earlier build drops these fields as it reads the file, so it reads the program as holding only its ticks, which stay beside `everything` as the person ticked them, and it asks about no press; its next write makes that permanent, so the person turns Allow everything on again.
+A press card the person left up reads to an earlier build as a card with host operations whose prefixed argument names no service there: a press on it closes the card as answered and changes nothing, so the program stays as it was and asks again on its next refused press only in a build that knows the card.
+This build reads a file with none of these fields as one where the program holds its ticks and no press is asked about.
+The format revision therefore stays at 1.
+
+## A connected program's zoom switch
+
+`connector/connector.json` may carry `zoomOff: true` beside `services`, the person's Let programs zoom your windows turned off (`docs/screens.md`, "Zoom"); it is written only while the switch is off, and a write with the switch on leaves it out.
+An earlier build serves no `zoom` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A connected program's batch switch
+
+`connector/connector.json` may carry `batchOff: true` beside `services`, the person's Let programs read and finish many cards at once turned off (`docs/connector.md`, "Many cards in one call"); it is written only while the switch is off.
+An earlier build serves no `read_cards` or `done_many`, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A connected program's usage switch
+
+`connector/connector.json` may carry `usageOff: true` beside `services`, the person's Serve crew and account use turned off (`docs/usage-now.md`); it is written only while the switch is off.
+An earlier build serves no `usage` tool, so the field changes nothing there; its next write drops it, so a later build reads the switch on again and the person turns it off again.
+This build reads a file without it, or with any value but `true`, as the switch on, and reads an edit of the field written while it runs as it reads an edited grant ("A grant written into the connector's file" below).
+The format revision therefore stays at 1.
+
+## A connected program's recorded ticks
+
+`connector/connector.json` may carry `recorded` beside `services`, what each connected program held at the app's last write, so an edit made while the app was closed gets its Activity line at the next start (`docs/connector.md`, "Writing a grant into the file").
+An earlier build ignores it and its next write drops it.
+This build reads a file without it as having nothing to compare, writes it at that start, and tells edits from then on, so an earlier build's own changes are never told as edits.
+The format revision therefore stays at 1.
+
+## A grant written into the connector's file
+
+This build reads what the person or their agent writes into `connector/connector.json` while it runs (`docs/connector.md`, "Writing a grant into the file").
+An earlier build reads the file only as it starts, and its next write replaces an edit made while it ran, so there an edit lasts only when it is made with the app closed.
+An entry may leave out every field but `name` and `state`, as earlier builds read it too, and the file's shape does not change.
+Whenever this build finds the file unreadable, at start or while it runs, it leaves a copy at `connector/connector.json.unreadable`, which no build reads; an earlier build leaves none.
+The format revision therefore stays at 1.
+
+## Simple work only
+
+A model kept to simple work (`docs/routing.md`, "Slots") is saved in an optional `simpleOnly` list of provider/id keys beside `assignments` in the `model-slots` settings row, which every earlier build reads with a schema that drops fields it does not know.
+The same write also narrows what an earlier build reads: a placed model's `assignments` entry is `["low"]`, so a build from before the fact reads the model at Simple only, the narrower way to read it, and routes it as any Simple model.
+Once an earlier build next writes the record, `simpleOnly` is gone and the model stays at Simple until the person places it elsewhere.
+This build reads a record with no `simpleOnly` as no model kept to simple work, and one an earlier build wrote as models at the levels they hold.
+The format revision stays at 1 and no database migration runs, so the build that was running before this one still opens the data after this one has run.
+
+## OpenCode's free models
+
+Turning on OpenCode's free models writes an ordinary account row whose provider id is `opencode-free-models`, plus `offered.json` in that account's folder (`docs/opencode-client.md`).
+`offered.json` keeps the models that do not train on prompts under `models` and those that do under `training`, so an earlier build, which reads only `models`, never offers a model that trains to any project.
+This build reads both fields, and a file with no `training` as no such model.
+No secret is stored, and the registry stays version 1.
+A task's OpenCode settings and database live in that task's own `opencode/` folder and are not part of the account row.
+A model held on a spent free limit adds an optional `freeLimit` to the row's model hold and to the failed turn's `cutOff`.
+An older build holds the model until the same reset and calls it spent usage credits.
+A placed conversation's backend may be `opencode` only when both sides list the change `opencode-free-models`; an older side never receives that value.
+An older build that opens the registry keeps the row as written, since its reader takes any provider id.
+It reads an id it does not know as a Pi provider, and lists no model for it, so no turn routes onto the account.
+A task's saved conversation there starts with `opencode:`, which an older build resumes on no backend, so the task starts a new conversation on the model it is then given.
+The format revision therefore stays at 1.
+
 ## A switch to another model that waits
 
 A started task's switch to another model that waits for its crewmate's turn is the shape's optional `model_switch`, kept in `task_placement_requests` beside `computer_move`, and the level a switch chose is the optional `level_ask`, kept in `task_routing_requests` (`docs/task-record.md`, "Switching a started task to another model").
 Both are optional fields in JSON the tables already hold, so no migration adds them, and a task saved before them has no switch waiting and routes as it did.
 An older build's shape schema strips both on read, so it neither shows nor runs a waiting switch and routes the task by its other fields; its next write of that table drops them.
-A waiting carry-on move adds the optional `carryOn` mark to `model_switch` (`docs/task-record.md`, "Carrying on at the same level"); a build before it strips only the mark, so it runs that switch as a move off the task's provider, which may serve a lower level.
+A waiting carry-on move adds the optional `carryOn` mark to `model_switch` (`docs/task-record.md`,
+"Carrying on at the same level");
+a build before it strips only the mark,
+so it runs that switch as a move off the task's provider,
+which may serve a lower level.
 The format revision therefore stays at 1.
 
 ## A change of effort that waits
 
-A started task's change of reasoning effort that waits for its crewmate's turn is the shape's optional `effort_switch`, kept in `task_placement_requests` beside `model_switch` (`docs/task-record.md`, "Changing a started task's effort").
+A started task's change of reasoning effort that waits for its crewmate's turn is the shape's optional `effort_switch`,
+kept in `task_placement_requests` beside `model_switch` (`docs/task-record.md`,
+"Changing a started task's effort").
 Its optional `opening` mark records an ask that landed while a reopen opened the conversation.
 It is an optional field in JSON the table already holds, so no migration adds it, and a task saved before it has no change waiting.
 An older build's shape schema strips it on read, so it neither shows the change nor reopens at the turn's end; the task's own effort is already written, so that build's next reopen opens at it.
@@ -1329,7 +1452,15 @@ A merge question's answer row in `decisions.facts_json` may carry an optional `c
 Both are optional keys in JSON the column already holds, so no migration adds them, and an answer saved before them asks again with nothing to compare: an approval the app took under a direction on such an answer ends when its facts change, in words saying its directions could not be read again (`MergeDirections.recheck`).
 An older build's receipt schema strips both on read and reads the row as before; the hash over all the facts that decides whether an answer is current is unchanged, so neither build asks again for an answer the other recorded at the same facts.
 The `card` may also carry `risk`, the risk radar the crewmate declared on that card, so a question asked again at the same version reads the same reading (INF-11293); an older build strips it, and a reading in a shape this build cannot read drops alone, leaving the rest of the row readable.
-An answer recorded before the question read the radar names the earlier question version, `merge1`, so it is never reused; the current version names the merge question's and the reading question's versions, such as `merge14+reading11`, the merge question's served-bytes hash beside the first, so a change to either asks again; raising the reading version from `reading5` leaves earlier kept readings unread, so each direction is read again.
+An answer recorded before the question read the radar names the earlier question version,
+`merge1`,
+so it is never reused;
+the current version names the merge question's and the reading question's versions,
+such as `merge14+reading11`,
+the merge question's served-bytes hash beside the first,
+so a change to either asks again;
+raising the reading version from `reading5` leaves earlier kept readings unread,
+so each direction is read again.
 The row may also carry an optional `answer`, the model's own option, outcome, source, failure word and detail before the readings were applied, and `stoppedBy`, the direction whose unclear or missing reading stopped a merge answer; an older build strips both on read, and a shape this build cannot read drops alone.
 A direction's kept risk radar reading is a `decisions` row of the new kind `merge-reading`: `wake` holds the direction's id, `rule` a hash of its words and the reading question's version, and `verdict` the reading (`MergeReadings`, `docs/decision-models.md`, "merge").
 It uses columns the table already has, so no migration adds it; an older build never reads that kind, and its own merge offers ask the reading question as before.

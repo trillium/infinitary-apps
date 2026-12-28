@@ -537,6 +537,354 @@ it("strips decline-offer effects for desktop views without offer-answers while k
   for (const view of [old, oldPhone, current]) await view.close();
 });
 
+// Intent: review R1 of the connector change (`connector-services.md`) - an older
+// desktop view decodes a host operation, a record's `through` and the
+// integrations view strictly, so the home leaves a connected service's shapes
+// off what it sends a view that does not list `connector-services`.
+it("leaves the connect card's buttons, a service's mark and the connectors list off a view that cannot read them", async () => {
+  const card = cardSchema.parse({
+    id: "card-connector-chatbot",
+    author: "host",
+    priority: 30,
+    title: "Allow chatbot to use Infinitary?",
+    meta: "firstmate",
+    body: "<p>Allow it?</p>",
+    actions: [
+      {
+        id: "allow",
+        label: "Allow",
+        effect: { kind: "host", op: "connector-allow", arg: "chatbot" },
+      },
+      {
+        id: "not-now",
+        label: "Not now",
+        effect: { kind: "host", op: "connector-decline", arg: "chatbot" },
+      },
+      { id: "later", label: "Later" },
+    ],
+    status: "ready",
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const turn = { you: "hello", reply: null, through: "connector:chatbot" };
+  const view = {
+    integrations: [],
+    addable: [],
+    connectors: [
+      {
+        name: "chatbot",
+        state: "connected",
+        paused: false,
+        abilities: ["read"],
+        grants: [],
+        picks: [],
+      },
+    ],
+  };
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      if (channel === "inf:conversation:last-turn") return turn;
+      if (channel === "inf:integrations:list") return view;
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["connector-services"],
+  });
+  const phone = await connectClient(grant, { system: { system: "ios" }, changes: [] });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["later"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "allow",
+    "not-now",
+    "later",
+  ]);
+  // FORK-667 part 1: a phone of any build presses the connect and press cards' buttons,
+  // yet reads neither a service's mark nor the list of services.
+  expect(ids((await phone.invoke("inf:cards:list", []))[0])).toEqual(["allow", "not-now", "later"]);
+  expect(await phone.invoke("inf:conversation:last-turn", [])).toEqual({
+    you: "hello",
+    reply: null,
+  });
+  expect(await phone.invoke("inf:integrations:list", [])).toEqual({
+    integrations: [],
+    addable: [],
+  });
+  expect(await old.invoke("inf:conversation:last-turn", [])).toEqual({ you: "hello", reply: null });
+  expect(await current.invoke("inf:conversation:last-turn", [])).toEqual(turn);
+  expect(await old.invoke("inf:integrations:list", [])).toEqual({ integrations: [], addable: [] });
+  expect(await current.invoke("inf:integrations:list", [])).toEqual(view);
+  at.events.emit("inf:cards", [card]);
+  expect(
+    ids(((await old.push((push) => push.channel === "inf:cards")).payload as unknown[])[0]),
+  ).toEqual(["later"]);
+  for (const one of [old, phone, current]) await one.close();
+});
+
+// Intent: INA-437's Use a setup token button (`setup-token-choice.md`) - an
+// older desktop view decodes a host operation strictly, so the home leaves the
+// button off what it sends a view that does not list the change.
+it("leaves Use a setup token off a view that cannot read it", async () => {
+  const card = cardSchema.parse({
+    id: "card-claude-own-folder-acct_max",
+    author: "host",
+    priority: 30,
+    title: "Sign in to alex@example.com once more",
+    meta: "firstmate",
+    body: "<p>Sign in.</p>",
+    actions: [
+      {
+        id: "sign-in",
+        label: "Sign in",
+        effect: { kind: "host", op: "restore-account", arg: "acct_max" },
+      },
+      {
+        id: "use-setup-token",
+        label: "Use a setup token",
+        effect: { kind: "host", op: "use-setup-token", arg: "acct_max" },
+      },
+    ],
+    status: "ready",
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["setup-token-choice"],
+  });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["sign-in"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "sign-in",
+    "use-setup-token",
+  ]);
+  for (const one of [old, current]) await one.close();
+});
+
+// Intent: INA-445's card button (`setup-token-mint-on-work.md`) - an older view decodes the
+// `mint-setup-token` host operation strictly, so it never gets a card carrying it.
+it("leaves a card whose button makes a setup token off a view that cannot read it", async () => {
+  const card = cardSchema.parse({
+    id: "card-claude-own-folder-acct_max",
+    author: "host",
+    priority: 30,
+    title: "Sign in to alex@example.com once more",
+    meta: "firstmate",
+    body: "<p>Sign in.</p>",
+    actions: [
+      {
+        id: "sign-in",
+        label: "Sign in",
+        effect: { kind: "host", op: "restore-account", arg: "acct_max" },
+      },
+      {
+        id: "use-setup-token",
+        label: "Use a setup token",
+        effect: { kind: "host", op: "mint-setup-token", arg: "acct_max" },
+      },
+    ],
+    status: "ready",
+    createdAt: 1000,
+  });
+  const ids = (value: unknown) =>
+    (value as { actions: { id: string }[] }).actions.map((action) => action.id);
+  const at = await home({
+    dispatch: (async (channel) => {
+      if (channel === "inf:cards:list") return [card];
+      throw new Error("Unexpected request");
+    }) as CoreDispatch,
+  });
+  const grant = await at.join();
+  const old = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["setup-token-choice"],
+  });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["setup-token-choice", "setup-token-mint-on-work"],
+  });
+  expect(ids((await old.invoke("inf:cards:list", []))[0])).toEqual(["sign-in"]);
+  expect(ids((await current.invoke("inf:cards:list", []))[0])).toEqual([
+    "sign-in",
+    "use-setup-token",
+  ]);
+  for (const one of [old, current]) await one.close();
+});
+
+it("drops a service's mark from a thread push and a captain-turn push for a view that cannot read it", async () => {
+  const thread = cardThreadSchema.parse({
+    cardId: "card-ask",
+    messages: [
+      {
+        id: 1,
+        cardId: "card-ask",
+        who: "captain",
+        text: "Ship it.",
+        at: 1,
+        through: "connector:chatbot",
+      },
+    ],
+  });
+  const turn = {
+    type: "user_turn",
+    text: "Status?",
+    through: "connector:chatbot",
+    askId: "ask-1",
+  } as const;
+  const at = await home({ dispatch: (async () => thread) as CoreDispatch });
+  const grant = await at.join();
+  const old = await connectClient(grant, { protocolVersion: PROTOCOL_VERSION, changes: [] });
+  const current = await connectClient(grant, {
+    protocolVersion: PROTOCOL_VERSION,
+    changes: ["connector-services"],
+  });
+  at.events.emit("inf:cards:thread", thread);
+  at.events.emit("inf:event", turn);
+  const threadOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:cards:thread")).payload as {
+      messages: { text: string; through?: string }[];
+    };
+  const turnOf = async (view: typeof old) =>
+    (await view.push((push) => push.channel === "inf:event")).payload as {
+      text: string;
+      through?: string;
+    };
+  expect((await threadOf(old)).messages[0]).toEqual(expect.objectContaining({ text: "Ship it." }));
+  expect((await threadOf(old)).messages[0]?.through).toBeUndefined();
+  expect((await threadOf(current)).messages[0]?.through).toBe("connector:chatbot");
+  expect((await turnOf(old)).through).toBeUndefined();
+  expect((await turnOf(old)).text).toBe("Status?");
+  expect((await turnOf(current)).through).toBe("connector:chatbot");
+  for (const one of [old, current]) await one.close();
+});
+
+// FORK-182: a Mac view whose hello lacks `update-computer` reads a card's host op as a closed set,
+// so it gets the buttons as the open effect its own window runs; a phone keeps the host op.
+describe("an update card for a view without update-computer", () => {
+  const card = {
+    id: "card-device-update-m1studio1",
+    actions: [
+      {
+        id: "update@0.8.17>0.8.16",
+        label: "Update it",
+        effect: { kind: "host", op: "update-computer", arg: "m1studio1" },
+      },
+      {
+        id: "update@source:c",
+        label: "Match",
+        effect: { kind: "host", op: "update-computer", arg: "mac-mini" },
+      },
+      { id: "not-now@0.8.17>0.8.16", label: "Not now" },
+    ],
+  };
+  const frame = JSON.stringify({ payload: [card] });
+  const effects = (text: string) =>
+    JSON.parse(text).payload[0].actions.map((action: { effect?: unknown }) => action.effect);
+
+  it("reads Update it and Match as the open effects that update on arrival", () => {
+    const reads = actionReadsFor({
+      protocolVersion: PROTOCOL_VERSION,
+      changes: [],
+      system: "macos",
+    });
+    expect(reads.updateComputer).toBe(false);
+    expect(effects(frameWithoutUnreadActions(frame, reads))).toEqual([
+      { kind: "open", target: "devices", update: "m1studio1" },
+      { kind: "open", target: "devices", update: "mac-mini" },
+      undefined,
+    ]);
+  });
+
+  it("keeps the host op for a desktop view that lists the change and for a phone", () => {
+    for (const hello of [
+      { changes: ["update-computer"], system: "macos" },
+      { changes: [], system: "ios" },
+      { changes: [], system: "android" },
+    ]) {
+      const reads = actionReadsFor({ protocolVersion: PROTOCOL_VERSION, ...hello });
+      expect(frameWithoutUnreadActions(frame, reads)).toBe(frame);
+    }
+  });
+});
+
+// FORK-495: a view that does not list `card-pages` reads a host operation as a
+// closed set, so it gets a card page's note with no buttons.
+describe("a card page's note for a view without the card-pages change", () => {
+  const note = JSON.stringify({
+    id: "card-page-pg-0123456789ab",
+    actions: [
+      {
+        id: "open-card-page",
+        effect: { kind: "host", op: "open-card-page", arg: "pg-0123456789ab" },
+      },
+      {
+        id: "end-card-page",
+        effect: { kind: "host", op: "end-card-page", arg: "pg-0123456789ab" },
+      },
+    ],
+  });
+
+  it("drops both buttons for an older view and keeps them for one that lists the change", () => {
+    expect(readsCardPages([])).toBe(false);
+    expect(readsCardPages(["card-pages"])).toBe(true);
+    expect(
+      JSON.parse(
+        frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: false }),
+      ).actions,
+    ).toEqual([]);
+    expect(
+      frameWithoutUnreadActions(note, { taskAllow: true, keepGoing: true, cardPages: true }),
+    ).toBe(note);
+  });
+});
+
+// FORK-441 piece 2: an ask's Keep offer carries a drop strip, scopes and file
+// marks. A view that lists `secrets-ask` but not `secrets-ask-file` reads the
+// offer strictly, so it gets the offer without them and still draws Keep.
+it("leaves the drop strip, scope and file marks off the Keep offer of a view that does not list them", () => {
+  const offer = {
+    drop: true,
+    template: true,
+    fields: [
+      { id: "s1", name: "Stripe key", scope: "Read charges", filled: "creds.env" },
+      { id: "s2", name: "Signing key", file: "AuthKey_*.p8" },
+    ],
+  };
+  const frame = JSON.stringify({
+    actions: [
+      { id: "pass", effect: { kind: "host", op: "secrets-keep", arg: JSON.stringify(offer) } },
+    ],
+  });
+  const read = (changes: string[]) => {
+    const out = JSON.parse(
+      frameWithoutUnreadActions(
+        frame,
+        actionReadsFor({ protocolVersion: PROTOCOL_VERSION, changes }),
+      ),
+    ) as { actions: { effect: { arg: string } }[] };
+    return JSON.parse(out.actions[0]?.effect.arg ?? "{}");
+  };
+  expect(read(["secrets-ask"])).toEqual({
+    fields: [
+      { id: "s1", name: "Stripe key" },
+      { id: "s2", name: "Signing key" },
+    ],
+  });
+  expect(read(["secrets-ask", "secrets-ask-file"])).toEqual(offer);
+});
+
 // Intent: the approved plan's "It works from every window and phone that can answer cards, or the
 // card says which cannot and why" (`setting-press.md`): an older desktop view cannot read the
 // press's operation, so it is sent the card with Not now and a line saying where to answer it.

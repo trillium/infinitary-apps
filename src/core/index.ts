@@ -224,6 +224,9 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
   let standbys: Standbys | undefined;
   // One set of window asks, so a window's answer reaches the move's asks and the first mate's alike.
   const viewWindows = homeViewWindows(services.workDevices);
+  services.connector.opensThrough(openHere(viewWindows));
+  services.connector.picturesThrough(screenPictures(services.screens, viewWindows));
+  services.firstmate.openWindowsThrough(openWindowOn(viewWindows));
   const homeMove = options.onHomeMoved
     ? outgoingHomeMove(
         services,

@@ -48,6 +48,7 @@ import { IntegrationNoticeAside, ReturnPaste } from "./IntegrationSignInAsides";
 import { splitIntegrations } from "./integrationSplit";
 import "./integrations.css";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
+import { ConnectorsSection } from "./ConnectorsSection";
 import { DeviceForgeRows } from "./DeviceForgeRows";
 import { DiscordRowDetail, DiscordSetup } from "./DiscordSetup";
 import { ForgeSignInStep, HostChip, plusIcon, useForgeHostSignIn } from "./ForgeSection";
@@ -1068,6 +1069,8 @@ export function IntegrationsTab() {
         )}
       </div>
       <SettingError error={error} />
+      {/* First, so a person who let a program in finds what it may do without scrolling past every computer's rows. */}
+      <ConnectorsSection services={view.connectors} onView={setView} />
       {/* Each computer's own sign-ins where projects live, the first mate's computer first (docs/forge.md, "A computer's own sign-in"). */}
       <section
         className="fm-forges-box"

@@ -741,7 +741,8 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     "inf:devices:custom:recheck": (deviceId, accountId) =>
       signInActions["inf:accounts:custom:recheck"](accountId, deviceId),
 
-    "inf:cards:list": () => services.supervisor.cards.ended.stack().map(withoutDisabledBrowser),
+    "inf:cards:list": (options) =>
+      services.supervisor.cards.ended.stack(options).map(withoutDisabledBrowser),
     "inf:cards:places": () => {
       const { places, rows } = services.supervisor.cards.places();
       return { places, rows: rows.map(withoutDisabledBrowser) };
@@ -845,7 +846,9 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
+    "inf:cards:named": (ids) => services.supervisor.cards.ended.named(ids),
     "inf:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
+    "inf:cards:search": (request) => services.cardSearch.search(request),
     "inf:cards:show-past": (cardId) => {
       const past = services.supervisor.cards.past(cardId);
       if (!past)

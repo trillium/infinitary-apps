@@ -1,3 +1,5 @@
+import type { NamedCard } from "@shared/cardRefs";
+import type { CardsListOptions } from "@shared/cardSearch";
 import { type Card, compareStack, onStage, withoutMergeClosesLine } from "@shared/cards";
 import {
   type CardEnded,
@@ -92,12 +94,13 @@ export class EndedCards {
   /**
    * The stack the views draw, and only they: the stage's snapshot, which
    * every reader in the crew reads, less the cards a run card lists, and
-   * the ended cards in their places.
+   * the ended cards in their places. `listed` keeps the cards a run card
+   * lists, for a reader that finds a card by its id or its words.
    */
-  stack(): Card[] {
+  stack({ listed = false }: CardsListOptions = {}): Card[] {
     const rows = this.open.runCardRows?.();
     const snapshot = this.open.snapshot();
-    const open = rows?.size ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
+    const open = rows?.size && !listed ? snapshot.filter((card) => !rows.has(card.id)) : snapshot;
     if (this.cards.size === 0) return open;
     const all = [...open, ...[...this.cards.values()].map(endedView)];
     return this.order ? this.order.sort(all) : all.sort(compareStack);
@@ -106,6 +109,29 @@ export class EndedCards {
   /** The ended cards as their authors ended them, for the order the stack draws them in. */
   values(): IterableIterator<Card> {
     return this.cards.values();
+  }
+
+  /**
+   * The cards among `ids` this computer keeps, with where each is: on the
+   * stage the views draw, put aside, or ended and so opened as a past card.
+   * An id that names no card, or a card held off the stage, is left out, so the words that wrote it stay
+   * plain. Read only.
+   */
+  named(ids: readonly string[]): NamedCard[] {
+    const shown = new Map(this.stack().map((card) => [card.id, card]));
+    const found: NamedCard[] = [];
+    for (const id of new Set(ids)) {
+      const card = shown.get(id);
+      if (card) {
+        // A card held off the stage until its author closes out is not one a tap could bring forward.
+        if (onStage(card))
+          found.push({ id, title: card.title, place: card.minimized ? "aside" : "stage" });
+        continue;
+      }
+      const kept = this.store.ref(id);
+      if (kept?.resolved) found.push({ id, title: kept.title, place: "ended" });
+    }
+    return found;
   }
 
   /**

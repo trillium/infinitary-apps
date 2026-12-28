@@ -528,6 +528,7 @@ A question whose one name a typed or hidden control shares with another kind, su
 Each name and id becomes a short alias drawn from the row's card, the offer of it drawn and the original name, and the row's choice one from the card and offer alone (`rowAlias`), so two rows may ask alike, no name passes the wire's bound, and a draft the views restore by name reaches only the offer of the card it was made on.
 A row keeps its own card on the record, so its thread, its task's captain gate and its evidence stay that card's; the views draw it only on the run card, and only while the run card is up and lists it.
 Every read of a row's place names it `inside` the run card, with the run card's place, so a row of a run card put aside reads as put aside (`docs/card-threads.md`, "Where a card is").
+A connected program's search finds that card, and its `card` tool opens it by its own id (`docs/connector.md`, "Searching cards").
 A shortcut to a row's card - a task's Waiting on you, Show the card - reaches the run card in its place: showing a card brings the run cards in step first, and a task view reads the card each row was last drawn on without redrawing any (`CardService.shownAs`).
 A later run of the rule adds its rows to the same card while the captain has not answered it.
 The first eight rows (`RUN_CARD_ROWS`) take an answer, fewer when the whole card would pass what the window's card frame opens (`cardWindowLength`, `FRAME_TEMPLATE_MAX_BYTES`) or the longest answers its fields can carry - each choice, every value a field may send with the label the frame sends beside it, each typed control at the most one value holds, since its own length limit binds neither a prefilled value nor a number field, written-in words, and the card's own field - would pass what one click may send (`CARD_MAX_ANSWERS`, `CARD_ANSWERS_MAX_BYTES`); the rest wait in a fold, named, and come up once those are answered, never dropped.
@@ -544,7 +545,9 @@ Each row the clicked offer drew is answered through a click on its own card at t
 A row gets only the answers to its own card's fields, mapped back to their own names, such as an approval card's ticks and offer rows, and words left in the run card's field go to the first mate.
 A row whose card refuses stays open on the next run card.
 The run card files no operation row of its own, since each row's task already waits on the captain.
-A run card that lists an unsafe data reader's card serves its words to agents marked as that card's are (`readerWroteCard`), and a reply typed under any run card reads marked on every task it reaches (`docs/agents-reach.md`, "An unsafe data reader").
+A run card that lists an unsafe data reader's card serves its words to agents marked as that card's are (`readerWroteCard`),
+and a reply typed under any run card reads marked on every task it reaches (`docs/agents-reach.md`,
+"An unsafe data reader").
 A desktop view whose hello does not list `run-card` is sent the card with neither button, and the captain answers its rows from a view that has the change; the phone draws the card's body and sends its buttons as any card choice.
 
 ## A rule's notes

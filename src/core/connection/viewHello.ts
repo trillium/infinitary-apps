@@ -1,6 +1,8 @@
 import { type FoldedInto16, hasSince16 } from "@shared/contractFeatures";
 import { isPhoneSystem } from "@shared/devices";
 import {
+  ALLOW_EVERYTHING_CHANGE,
+  ALLOW_EVERYTHING_UNREAD,
   AMBIENT_AWAY,
   AMBIENT_MUSIC,
   AMBIENT_OWN_STYLES,
@@ -17,6 +19,8 @@ import {
   COMPUTER_TAILNET,
   COMPUTER_UPDATING,
   COMPUTER_WORK_HOURS,
+  CONNECTOR_ADMIN_CHANGE,
+  CREW_FINISHES_DECLARED,
   CREW_GROUPING,
   CREW_GROUPING_NONE,
   CREW_GROUPING_NONE_UNREAD,
@@ -25,6 +29,9 @@ import {
   DEVICE_SAVED_NAMES,
   DISCORD_INTEGRATION,
   DISCORD_UNREAD,
+  EVERY_BUTTON_CHANGE,
+  EVERY_BUTTON_UNREAD,
+  FAST_PATH_PRESSES,
   FORGE_ACCOUNT_ADDRESS,
   FORGE_ACCOUNTS,
   FORGE_ACCOUNTS_UNREAD,
@@ -60,6 +67,7 @@ import {
 } from "./cardCompatibility";
 import { listsChange } from "./contractChanges";
 import { DEVICE_ABILITIES_CHANGE } from "./controlOff";
+import { readsConnector } from "./taskAllow";
 
 /**
  * The additions major 16 folded in that a home and a view still check of
@@ -191,10 +199,27 @@ export function unreadLook(hello: ViewHello): string[] {
     ...(listsChange(hello.changes, GOOGLE_ACCOUNTS) ? [] : [GOOGLE_ACCOUNTS_UNREAD]),
     // A browser sign-in's attempt, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, SIGN_IN_ATTEMPTS) ? [] : ["signInAttempt"]),
+    // The connected services list, which an older view's strict integrations view cannot read.
+    ...(readsConnector(hello.changes) ? [] : ["connectors"]),
+    // A service's screens ability, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, SCREENS_CHANGE) ? [] : [SCREENS_ABILITY_UNREAD]),
+    // A service's commands ability, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, COMMANDS_CHANGE) ? [] : [COMMANDS_ABILITY_UNREAD]),
+    // A service's newer consents, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, EVERY_BUTTON_CHANGE) ? [] : [EVERY_BUTTON_UNREAD]),
+    ...(listsChange(hello.changes, CONNECTOR_ADMIN_CHANGE) ? [] : [OWN_CHOICES_UNREAD]),
+    // A service's project limit, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, CLIENT_PROJECT_CHANGE) ? [] : [CLIENT_PROJECT_UNREAD]),
+    // A client's answer page, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ANSWER_PAGE_CHANGE) ? [] : [ANSWER_PAGE_UNREAD]),
     // The host an own app's secret goes to, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, MCP_OWN_APP_TOKEN_HOST) ? [] : ["signInTokenHost"]),
     // X's credits line, which an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, X_INTEGRATION) ? [] : ["outOfCredits"]),
+    // A service's switch for the press card, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ASK_ON_REFUSAL_CHANGE) ? [] : [ASK_ON_REFUSAL_UNREAD]),
+    // A service's Allow everything switch, which an older view's strict integrations view cannot read.
+    ...(listsChange(hello.changes, ALLOW_EVERYTHING_CHANGE) ? [] : [ALLOW_EVERYTHING_UNREAD]),
     // Discord's rows and chip, a kind an older view's strict integrations view cannot read.
     ...(listsChange(hello.changes, DISCORD_INTEGRATION) ? [] : [DISCORD_UNREAD]),
     // An Android phone's system word, which an older view's strict device list cannot read.

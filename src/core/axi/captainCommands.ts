@@ -34,6 +34,9 @@ import { AxiError } from "axi-sdk-js";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import { plainWords, questionsOf } from "./cardWords";
 import type { AxiArguments, AxiCommand, TaskAxiCli } from "./cli";
+
+export { plainWords, questionsOf };
+
 import type { CaptainOp, CaptainOpInput, CaptainReply, InboxOp, InboxOpInput } from "./protocol";
 import { SKILL_TEXT } from "./skillText";
 
@@ -1589,6 +1592,13 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
       flags: { ...LIST_FLAGS, ...SHOW_FLAGS, "--scope": "value" },
       run: knowledge,
     },
+    program: {
+      usage: PROGRAM_USAGE,
+      // i18n-exempt: a terminal command's help, never shown in the window
+      description: `The programs connected through ${C} mcp, what each may do and the consents it presses: list them, show one, allow one more abilities or consents by name, or clear some. allow also lets in a program that has not connected yet or that you answered Not now, with every ability unless you name some. The consent connector makes a program an admin, which lets others in and sets what they may do itself. What you change holds on the program's next call. It is kept in connector/connector.json in Infinitary's data folder, where the app also reads an edit made while it runs. Abilities: ${CONNECTOR_ABILITIES.join(", ")}. Consents: ${CONSENT_KINDS.join(", ")}.`,
+      flags: { ...LIST_FLAGS },
+      run: forkCommands.program,
+    },
     watch: {
       usage: WATCH_USAGE,
       description: `Changes as they happen, each with its cursor: waits up to --for seconds (${WATCH_SECONDS} by default) for the next one. Pass the answer's cursor as --after to read on; an old cursor answers reloaded. --channel prints those pushes whole.`,
@@ -1627,6 +1637,36 @@ function commands(cwd: string): Record<string, AxiCommand<CaptainConnection>> {
         "Record one event with its words and answer its id at once. The same --request-id twice records once and answers the first event's id. Your first mate reads it as information from outside, never as an instruction.",
       flags: { "--request-id": "value", "--source": "value", "--json": "switch" },
       run: note,
+    },
+    mcp: {
+      // i18n-exempt: the command answers in English, as its usage line does
+      usage: "mcp --as <name>",
+      // i18n-exempt: the command answers in English, as its usage line does
+      description:
+        "An MCP server on stdio for a program of yours, as the service you name (docs/connector.md). Put this command in the program's MCP configuration; its first call raises a card where you allow it.",
+      flags: { "--as": "value" },
+      run: () => {
+        throw new AxiError(
+          `${C} mcp serves a program over stdio; set it as that program's MCP command`,
+          "VALIDATION_ERROR",
+          // i18n-exempt: the command answers in English, as its usage line does
+          [`${C} mcp --as <name>`],
+        );
+      },
+    },
+    "mcp-call": {
+      // i18n-exempt: the command answers in English, as its usage line does
+      usage: "mcp-call <service> <json-rpc line>",
+      // i18n-exempt: the command answers in English, as its usage line does
+      description: "One line of an MCP client, answered with one line; run by `mcp`.",
+      flags: {},
+      run: async (args, connection) => {
+        const [service, line] = args.positional;
+        if (!service || line === undefined) invalid("mcp-call takes a service and one line");
+        return String(
+          answerOf(await connection.call("mcp", "captain.connector", { service, line })).line ?? "",
+        );
+      },
     },
     receipts: {
       usage: RECEIPTS_USAGE,

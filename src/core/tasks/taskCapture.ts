@@ -851,7 +851,7 @@ export class TaskCapture {
       acceptedAt: null,
       answeredAt: null,
       crewmateAskedAt: null,
-      // A message the captain's own command sent says so (INF-3898 piece 2).
+      // A message the captain's own command or a connected service sent says so (INF-3898 piece 2).
       ...(through ? { through } : {}),
       // A call's voice answering a card says its words, like a message said on the call.
       ...(input.spoken || throughNow() === THROUGH_THE_VOICE ? { spoken: true as const } : {}),

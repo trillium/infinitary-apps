@@ -94,11 +94,13 @@ import {
 import type { MacApproverHost } from "../../core/secrets/approverKey";
 import type { SecretClipboard } from "../../core/secrets/clipboard";
 import { CallsOverLink } from "../callsHere";
+import { askOf, isPageAsk } from "../windowRuns";
 import { BrowserPicks } from "./browserPicks";
 import { BrowserWatches, isBrowserWatchChannel } from "./browserWatches";
 import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { pressInputFor } from "./cardPressInput";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { hatsChangeMissing } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
 import { HomePages } from "./homePages";

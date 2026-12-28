@@ -14,6 +14,7 @@ import {
   cardQuestions,
   openingOptions,
   optionValue,
+  questionReadings,
   selectOptions,
 } from "@shared/cardQuestions";
 import {
@@ -438,16 +439,19 @@ export function cardChoiceQuestions(body: string): CardChoiceQuestion[] {
  */
 export function recommendedAnswers(body: string): CardAnswer[] | undefined {
   const answers: CardAnswer[] = [];
-  for (const [name, entry] of questions) {
+  for (const question of questionReadings(body)) {
     // A marked recommendation outranks what the body wrote picked, as the bridge reads it.
-    const values = entry.marked.length ? entry.marked.map((item) => item.value) : entry.values;
-    const labels = entry.marked.length ? entry.marked.map((item) => item.label) : entry.labels;
+    const marked = question.options.filter((option) => option.recommended);
+    const shown = marked.length ? marked : question.options.filter((option) => option.picked);
+    const prefilled = marked.length ? [] : question.prefilled;
+    const values = [...shown.map((option) => option.value), ...prefilled];
+    const labels = [...shown.map((option) => option.label), ...prefilled.map(() => "")];
     if (values.length === 0) {
-      if (entry.required) return undefined;
+      if (question.required) return undefined;
       continue;
     }
     answers.push({
-      name,
+      name: question.name,
       values,
       ...(labels.some((label) => label !== "") ? { labels } : {}),
       changed: false,

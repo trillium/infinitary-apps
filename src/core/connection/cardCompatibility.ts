@@ -5,6 +5,12 @@ import { type CardNote, markNumbers, noteText, noteTexts } from "@shared/cardNot
 import { CHOICE_ATTACHMENTS } from "@shared/choiceCarried";
 import type { Spelling } from "@shared/codeNames";
 import {
+  CONNECTOR_ADMIN,
+  CONNECTOR_EVERY_BUTTON,
+  EVERY_BUTTON_KINDS,
+  OWN_CHOICE_KINDS,
+} from "@shared/connector";
+import {
   type DecisionsView,
   decisionsViewBeforeCatalog,
   decisionsViewBeforeChecks,
@@ -26,7 +32,11 @@ import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";
-import { type ActionReads, frameWithoutUnreadActions } from "./taskAllow";
+import {
+  type ActionReads,
+  frameWithoutConnectorMarks,
+  frameWithoutUnreadActions,
+} from "./taskAllow";
 
 export const FORGE_COMMIT_IDENTITY = contractChange("forge-commit-identity");
 /** Several sign-ins on one code host, each by its key (`forge-accounts.md`). */
@@ -205,6 +215,54 @@ export const CARD_ANSWER_SKIPPED = contractChange("card-answer-skipped");
 
 /** Each open card's unsent draft, read and followed by every window (`card-drafts.md`). */
 export const CARD_DRAFTS_CHANGE = contractChange(CARD_DRAFTS);
+
+/** Which card each screen shows, and what a program asks of the screens (`screens.md`). */
+export const SCREENS_CHANGE = contractChange(SCREENS);
+
+/** What `unreadLook` names for a view that cannot read a service's `screens` ability. */
+export const SCREENS_ABILITY_UNREAD = "screensAbility";
+
+/** A service's `commands` ability, which came with running window commands on screens (`window-run-screens.md`). */
+export const COMMANDS_CHANGE = contractChange(WINDOW_RUN_SCREENS_CHANGE);
+
+/** What `unreadLook` names for a view that cannot read a service's `commands` ability. */
+export const COMMANDS_ABILITY_UNREAD = "commandsAbility";
+
+/** The consents that open every button of a card to a connected service (`connector-every-button.md`). */
+export const EVERY_BUTTON_CHANGE = contractChange(CONNECTOR_EVERY_BUTTON);
+
+/** What `unreadLook` names for a view that cannot read a service's newer consents. */
+export const EVERY_BUTTON_UNREAD = "everyButton";
+
+/** The consents that split the app's own choices (`connector-admin.md`). */
+export const CONNECTOR_ADMIN_CHANGE = contractChange(CONNECTOR_ADMIN);
+
+/** What `unreadLook` names for a view that cannot read those consents. */
+export const OWN_CHOICES_UNREAD = "ownChoices";
+
+/** A service limited to one project (`connector-client-project.md`). */
+export const CLIENT_PROJECT_CHANGE = contractChange("connector-client-project");
+
+/** What `unreadLook` names for a view that cannot read a service's `project`. */
+export const CLIENT_PROJECT_UNREAD = "clientProject";
+
+/** A client's answer page (`connector-answer-page.md`). */
+export const ANSWER_PAGE_CHANGE = contractChange("connector-answer-page");
+
+/** What `unreadLook` names for a view that cannot read a service's `answerLink`. */
+export const ANSWER_PAGE_UNREAD = "answerPage";
+
+/** The switch for the card a refused press raises (`connector-ask-on-refusal.md`). */
+export const ASK_ON_REFUSAL_CHANGE = contractChange("connector-ask-on-refusal");
+
+/** What `unreadLook` names for a view that cannot read a service's `asks`. */
+export const ASK_ON_REFUSAL_UNREAD = "askOnRefusal";
+
+/** The switch for Allow everything (`connector-allow-everything.md`). */
+export const ALLOW_EVERYTHING_CHANGE = contractChange("connector-allow-everything");
+
+/** What `unreadLook` names for a view that cannot read a service's `everything`. */
+export const ALLOW_EVERYTHING_UNREAD = "allowEverything";
 
 /** A note's place in a picture, and the page a note marks (`card-note-places.md`). */
 export const CARD_NOTE_PLACES = contractChange("card-note-places");
@@ -541,6 +599,18 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
               integrations: listed.integrations.map((row) => without(row, rowFields)),
             }
           : listed;
+      const named = unread.includes("connectors")
+        ? (without(rows, ["connectors"]) as Listed)
+        : unread.includes(SCREENS_ABILITY_UNREAD) ||
+            unread.includes(COMMANDS_ABILITY_UNREAD) ||
+            unread.includes(EVERY_BUTTON_UNREAD) ||
+            unread.includes(OWN_CHOICES_UNREAD) ||
+            unread.includes(CLIENT_PROJECT_UNREAD) ||
+            unread.includes(ANSWER_PAGE_UNREAD) ||
+            unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+            unread.includes(ALLOW_EVERYTHING_UNREAD)
+          ? withoutNewerServiceFields(rows as Listed & { connectors?: object[] }, unread)
+          : rows;
       const signInFields = [
         ...(unread.includes("signInAttempt") ? ["attempt"] : []),
         ...(unread.includes("signInTokenHost") ? ["tokenHost"] : []),
@@ -665,8 +735,68 @@ function integrationRowsRead(channel: string, unread: readonly string[]): boolea
       unread.includes("outOfCredits") ||
       INTEGRATION_USE_ON_FIELDS.some((field) => unread.includes(field)) ||
       unread.includes("signInAttempt") ||
-      unread.includes("signInTokenHost"))
+      unread.includes("signInTokenHost") ||
+      unread.includes("connectors") ||
+      unread.includes(SCREENS_ABILITY_UNREAD) ||
+      unread.includes(COMMANDS_ABILITY_UNREAD) ||
+      unread.includes(EVERY_BUTTON_UNREAD) ||
+      unread.includes(OWN_CHOICES_UNREAD) ||
+      unread.includes(CLIENT_PROJECT_UNREAD) ||
+      unread.includes(ANSWER_PAGE_UNREAD) ||
+      unread.includes(ASK_ON_REFUSAL_UNREAD) ||
+      unread.includes(ALLOW_EVERYTHING_UNREAD))
   );
+}
+
+/**
+ * The connected services as a view before `screens.md`, `window-run-screens.md`,
+ * `connector-client-project.md`, `connector-answer-page.md`,
+ * `connector-every-button.md` or `connector-admin.md` reads them: with no
+ * `screens` or `commands` ability, no `project`, no `answerLink`, no `asks`, no `everything`, and no newer
+ * consent or kept pick of one, which its strict list does not hold.
+ */
+function withoutNewerServiceFields<T extends { connectors?: object[] }>(
+  listed: T,
+  unread: readonly string[],
+): T {
+  if (!listed.connectors) return listed;
+  return {
+    ...listed,
+    connectors: listed.connectors.map((row) => {
+      const dropped = [
+        ...(unread.includes(CLIENT_PROJECT_UNREAD) ? ["project"] : []),
+        ...(unread.includes(ANSWER_PAGE_UNREAD) ? ["answerLink"] : []),
+        ...(unread.includes(ASK_ON_REFUSAL_UNREAD) ? ["asks"] : []),
+        ...(unread.includes(ALLOW_EVERYTHING_UNREAD) ? ["everything"] : []),
+      ];
+      const kept = dropped.length > 0 ? (without(row, dropped) as object) : row;
+      const { abilities, grants, picks } = kept as {
+        abilities?: unknown;
+        grants?: unknown;
+        picks?: unknown;
+      };
+      const unreadAbilities = [
+        ...(unread.includes(SCREENS_ABILITY_UNREAD) ? ["screens"] : []),
+        ...(unread.includes(COMMANDS_ABILITY_UNREAD) ? ["commands"] : []),
+      ];
+      const unreadKinds: readonly unknown[] = [
+        ...(unread.includes(EVERY_BUTTON_UNREAD) ? EVERY_BUTTON_KINDS : []),
+        ...(unread.includes(OWN_CHOICES_UNREAD) ? OWN_CHOICE_KINDS : []),
+      ];
+      return {
+        ...kept,
+        ...(unreadAbilities.length > 0 && Array.isArray(abilities)
+          ? { abilities: abilities.filter((one) => !unreadAbilities.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(grants)
+          ? { grants: grants.filter((one) => !unreadKinds.includes(one)) }
+          : {}),
+        ...(unreadKinds.length > 0 && Array.isArray(picks)
+          ? { picks: picks.filter((one) => !unreadKinds.includes(one?.kind)) }
+          : {}),
+      };
+    }),
+  };
 }
 
 function without(appearance: unknown, unread: readonly string[]): unknown {
@@ -888,9 +1018,12 @@ export function cardPushFor(
   unread: readonly string[] = [],
 ): string {
   const spelled = lookPushFor(entry, spelling, unread);
-  const text = entry.channel.startsWith("inf:cards")
-    ? frameWithoutUnreadActions(spelled, actionReads)
-    : spelled;
+  const text = frameWithoutConnectorMarks(
+    entry.channel.startsWith("inf:cards")
+      ? frameWithoutUnreadActions(spelled, actionReads)
+      : spelled,
+    actionReads,
+  );
   if (!readsEveryLineField(reads, sharedCards) && THREAD_CHANNELS.has(entry.channel)) {
     const frame = JSON.parse(text);
     const payload = threadAnswerFor(entry.channel, frame.payload, reads, sharedCards);

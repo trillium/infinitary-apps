@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "connector-card-search",
+      "kind": "improvement",
+      "area": "settings",
+      "title": "A program you connected can search past cards",
+      "body": "A program you connected in Settings, Integrations can now search open and past cards together: by words in the title or the card, by task or project, by who wrote the card, and by when it was raised, changed or closed. It reads a long list a page at a time, and a search it wrote wrong is refused with what to change. Before, it could list only open cards, or the cards of one task at a time. A program limited to one project still finds only that project's cards.",
+      "noPicture": "No screen changes: what a connected program can ask through the MCP command changes.",
+      "noDocsSite": "The Integrations page says a connected program reads your cards; how it asks for them is in the tool's own description, which the program reads.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

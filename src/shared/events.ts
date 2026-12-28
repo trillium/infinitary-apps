@@ -711,7 +711,7 @@ export const fmEventSchema = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("user_turn"),
     text: z.string(),
-    /** Sent from the captain's own command, `infinitary-axi`, not the window. */
+    /** Sent from the captain's own command, `infinitary-axi`, or a connected service, not the window. */
     through: throughSchema.optional(),
     /** Spoken on a call with the first mate (docs/live-voice.md), not typed. */
     spoken: z.literal(true).optional(),

@@ -60,6 +60,8 @@ export const WINDOW_ONLY_CHANNELS: ReadonlySet<string> = new Set([
   "inf:devices:local-tailscale:logout",
   "inf:devices:browser-files",
   "inf:devices:reach",
+  "inf:window:open",
+  "inf:window:picture",
   "inf:devices:confirm-move",
   "inf:devices:secret-recovery",
 ]);

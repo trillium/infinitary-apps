@@ -36,6 +36,7 @@ import type { CardLinks } from "./cardLinks/cardLinks";
 import type { ClaudeTokenFolders } from "./claude/claudeTokenFolders";
 import type { ComputerPort } from "./computers/computers";
 import type { HomeSource } from "./connection/connection";
+import type { Connector } from "./connector/connector";
 import type { DecisionModels } from "./decisions/decisionModel";
 import type { EventScreenOffer } from "./decisions/eventScreenOffer";
 import type { startCorrections } from "./decisions/startCorrections";
@@ -264,6 +265,8 @@ export type CoreServices = {
   /** The agents' own query process (docs/ui-plugins.md, "Agents' queries"). */
   agentSqlService: SqlService;
   recordReader: import("./recordReads/recordReader").RecordReader;
+  /** One search over open and ended cards (docs/connector.md, "Searching cards"). */
+  cardSearch: import("./orchestrator/cardSearch").CardSearch;
   /** Personal extensions (talk-to-personalize Step 2): the seeded workspace, compiled and served. */
   personal: PersonalExtensions;
   /** Removes one of the captain's own or added panels, as the first mate's remove does (`inf:plugins:remove`). */
@@ -310,6 +313,10 @@ export type CoreServices = {
   integrations: IntegrationsService;
   /** The inbox integration's door, key and receipts (docs/integrations.md, "The inbox"). */
   integrationInbox: Inbox;
+  /** The services connected through `infinitary-axi mcp` (docs/connector.md). */
+  connector: Connector;
+  /** Where a command run on a computer whose window controls this first mate is answered. */
+  commandRelay: CommandRelay;
   /** The Discord binding's own asks: a new token for a row, and which team member is the person. */
   integrationDiscord: DiscordBinding;
   /** Trusted Secrets controls; only its closed command facade reaches a crewmate. */

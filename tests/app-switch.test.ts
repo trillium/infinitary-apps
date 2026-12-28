@@ -1524,9 +1524,13 @@ describe.skipIf(!onMac)("scripts/app-switch.sh hold and kept fixes", () => {
       const { w, repo, bundle, base } = setup();
       expect(sh(w, ["fix", "add", "run-freeze", repo.b, "--pr", "322", ...base()]).status).toBe(0);
       expect(sh(w, ["fix", "add", "run-freeze", repo.d, ...base()]).status).toBe(0);
-      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`run-freeze: ${repo.b} pr=322 ${repo.d}\n`);
+      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(
+        `run-freeze: ${repo.b} pr=322 ${repo.d}\n`,
+      );
       expect(sh(w, ["fix", "add", "run-freeze", repo.b, "--pr", "330", ...base()]).status).toBe(0);
-      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(`run-freeze: ${repo.b} ${repo.d} pr=330\n`);
+      expect(readFileSync(join(w.apps, ".switch/fixes"), "utf8")).toBe(
+        `run-freeze: ${repo.b} ${repo.d} pr=330\n`,
+      );
       // The word is read by fixes_lacking as a commit that does not exist, which it skips.
       expect(sh(w, ["switch", bundle("0.8.17-pr", repo.c), "--dry-run", ...base()]).status).toBe(0);
       const lacking = sh(w, ["switch", bundle("0.8.17-root", repo.a), "--dry-run", ...base()]);

@@ -75,16 +75,39 @@ function world() {
   mkdirSync(stand);
   writeFileSync(join(stand, "forge"), FORGE);
   chmodSync(join(stand, "forge"), 0o755);
-  const pulls = (value: Record<string, unknown>) => writeFileSync(join(stand, "pulls.json"), JSON.stringify(value));
+  const pulls = (value: Record<string, unknown>) =>
+    writeFileSync(join(stand, "pulls.json"), JSON.stringify(value));
   pulls({});
   const fixes = (text: string) => writeFileSync(join(apps, ".switch/fixes"), text);
   const run = () =>
     spawnSync(
       process.execPath,
-      [SETTLE, "--repo", repo, "--forge", join(stand, "forge"), "--app-switch", SWITCH, "--app-dir", apps, "--side-dir", join(root, "side"), "--data-dir", join(root, "data")],
-      { encoding: "utf8", env: { ...GIT_ENV, STAND_IN_DIR: stand }, timeout: SCRIPT_MS, killSignal: "SIGKILL" },
+      [
+        SETTLE,
+        "--repo",
+        repo,
+        "--forge",
+        join(stand, "forge"),
+        "--app-switch",
+        SWITCH,
+        "--app-dir",
+        apps,
+        "--side-dir",
+        join(root, "side"),
+        "--data-dir",
+        join(root, "data"),
+      ],
+      {
+        encoding: "utf8",
+        env: { ...GIT_ENV, STAND_IN_DIR: stand },
+        timeout: SCRIPT_MS,
+        killSignal: "SIGKILL",
+      },
     );
-  const reads = () => (existsSync(join(stand, "reads.log")) ? readFileSync(join(stand, "reads.log"), "utf8").trim().split("\n") : []);
+  const reads = () =>
+    existsSync(join(stand, "reads.log"))
+      ? readFileSync(join(stand, "reads.log"), "utf8").trim().split("\n")
+      : [];
   const kept = () => readFileSync(join(apps, ".switch/fixes"), "utf8");
   return { base, hotfix, merge, pulls, fixes, run, reads, kept };
 }
@@ -121,8 +144,12 @@ describe("scripts/fork-settle-fixes.mjs", () => {
     w.pulls({ "7": { merged: false, state: "closed", sha: null } });
     const r = w.run();
     expect(r.status, r.stderr + r.stdout).toBe(10);
-    expect(r.stdout).toContain("closed-one: pull request 7 was closed without merging: open a new pull request");
-    expect(r.stdout).toContain("lone: keeps no pull request: record it with app-switch.sh fix add lone <hotfix commit> --pr <number>");
+    expect(r.stdout).toContain(
+      "closed-one: pull request 7 was closed without merging: open a new pull request",
+    );
+    expect(r.stdout).toContain(
+      "lone: keeps no pull request: record it with app-switch.sh fix add lone <hotfix commit> --pr <number>",
+    );
   });
 
   it("stops with a failure, not a wait, when the pull request cannot be read", () => {

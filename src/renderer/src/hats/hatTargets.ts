@@ -551,6 +551,9 @@ function emptyBoxLine(
   const label = emptyBoxLabel(field, noHint);
   if (!label) return null;
   const mirror = mirrorOf(field, label.text, false);
+  // The browser lays a hint out by the box's ::placeholder style, which may center it, as the message box does.
+  if (label.kind === "hint")
+    mirror.style.textAlign = getComputedStyle(field, "::placeholder").textAlign;
   document.body.append(mirror);
   const rect = field.getBoundingClientRect();
   const piece: HatSegment = {

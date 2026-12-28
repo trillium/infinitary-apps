@@ -209,6 +209,28 @@ test("an empty box with a hint is one line whose hat word is the hint's first wo
   expect(scan.lines.filter((line) => line.field?.id === "find")).toHaveLength(1);
 });
 
+/**
+ * Intent (the bug the PR 277 port's live pictures showed, where the empty
+ * message box's hat sat left of its centered hint): a hint the page centers
+ * with ::placeholder is measured where the box draws it.
+ */
+test("a hint centered by its ::placeholder style is measured where the box draws it", () => {
+  const box = "font:16px monospace;width:400px;padding:4px;border:1px solid;display:block";
+  mount(
+    `<style>#mid::placeholder { text-align: center; }</style>` +
+      `<textarea id="mid" placeholder="Say something" style="${box}"></textarea>` +
+      `<textarea id="start" placeholder="Say something" style="${box}"></textarea>`,
+  );
+  const scan = scanHatLines();
+  scan.release();
+  const leftOf = (id: string) =>
+    scan.lines.find((line) => line.field?.id === id)?.left ?? Number.NaN;
+  const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+  context.font = "16px monospace";
+  const half = (400 - context.measureText("Say something").width) / 2;
+  expect(Math.abs(leftOf("mid") - leftOf("start") - half)).toBeLessThan(1.5);
+});
+
 test("a box holding text keeps its word lines and is not an empty box", () => {
   mount(
     `<input id="held" placeholder="Search" value="alpha beta" style="font:16px monospace;width:240px">`,

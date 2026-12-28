@@ -1046,6 +1046,24 @@ test("with the empty-box switch off a card's page reads no empty box", async () 
   expect(lines.filter((line) => line.empty || line.secret)).toEqual([]);
 });
 
+/** Intent (the bug the PR 277 port's live pictures showed, where an empty box's hat sat left of its centered hint): a card's hint centered with ::placeholder is measured where the box draws it. */
+test("a card's hint centered by its ::placeholder style is measured where the box draws it", async () => {
+  const box = "font:16px monospace;width:300px;padding:4px;border:1px solid;display:block";
+  const host = await mounted(
+    `<style>#mid::placeholder { text-align: center; }</style>` +
+      `<textarea id="mid" placeholder="Say something" style="${box}"></textarea>` +
+      `<textarea id="start" placeholder="Say something" style="${box}"></textarea>`,
+    "",
+  );
+  const lines = (await read(host, 1, "name")) as EmptyLine[];
+  const hints = lines.filter((line) => line.empty === "hint").map((line) => line.left);
+  const context = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+  context.font = "16px monospace";
+  const half = (300 - context.measureText("Say something").width) / 2;
+  expect(hints).toHaveLength(2);
+  expect(Math.abs((hints[0] ?? 0) - (hints[1] ?? 0) - half)).toBeLessThan(1.5);
+});
+
 test("a disabled empty box wears no hat, as it cannot take the caret", async () => {
   const host = await mounted(
     `<input id="off" type="text" placeholder="Not here" disabled value=""><input id="on" type="text" placeholder="Here" value="">`,

@@ -161,9 +161,11 @@ export const FRAME_HATS_SCRIPT = `
     return { left: left, top: box.top, right: right, bottom: box.bottom };
   }
   // The copy sits as far up and to the side as the box is scrolled, so a character's rectangle in it is where the box draws that character.
-  function hatsMirror(field, words) {
+  function hatsMirror(field, words, kind) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
     ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
+    // The page lays a hint out by the box's ::placeholder style, which may center it.
+    if (kind === "hint") mirror.style.textAlign = getComputedStyle(field, "::placeholder").textAlign;
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
     mirror.style.position = "fixed"; // A hint is drawn unscrolled, even in a secret box whose hidden value is scrolled.
     var scrolled = typeof words !== "string";
@@ -357,7 +359,7 @@ export const FRAME_HATS_SCRIPT = `
       var clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
-        var mirror = hatsMirror(one.field, one.empty ? one.text : undefined); mirrors.push(mirror);
+        var mirror = hatsMirror(one.field, one.empty ? one.text : undefined, one.empty); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
         var sight = hatsSight(one.field);
         clip = { left: Math.max(view.left, sight.left), top: Math.max(view.top, sight.top), right: Math.min(view.right, sight.right), bottom: Math.min(view.bottom, sight.bottom) };
@@ -460,7 +462,7 @@ export const FRAME_HATS_SCRIPT = `
       if (line.field) {
         if (!line.field.isConnected) return;
         sight = hatsSight(line.field);
-        var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
+        var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined, line.empty);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
       }
@@ -498,7 +500,7 @@ export const FRAME_HATS_SCRIPT = `
         if (piece && line.field) {
           if (!line.field.isConnected) piece = null;
           else {
-            var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined);
+            var mirror = mirrors.get(line.field) || hatsMirror(line.field, line.empty ? line.text : undefined, line.empty);
             mirrors.set(line.field, mirror);
             node = mirror.firstChild;
           }

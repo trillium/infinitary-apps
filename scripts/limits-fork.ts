@@ -110,7 +110,7 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     ),
   },
   // One answer a card's page sends the window for the card mini-map (docs/renderer.md, "The card mini-map").
-  "src/shared/plugins/frameMapSketch.ts": {
+  "src/shared/plugins/fork_frameMapSketch.ts": {
     FRAME_MAP_SHAPES_MAX: physical(
       "none yet: a page past 8,000 shapes sends its first ones in reading order, so the map draws the rest of it blank; the card itself is whole",
     ),

@@ -1,4 +1,4 @@
-import type { FrameMapSketch } from "../../../../shared/plugins/frameMapSketch";
+import type { FrameMapSketch } from "../../../../shared/plugins/fork_frameMapSketch";
 
 /** How long the window waits for a page's sketch; the page is then read as silent. */
 export const MAP_ANSWER_TIMEOUT_MS = 1_000;

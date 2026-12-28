@@ -1,4 +1,4 @@
-/* The card mini-map (CardMiniMap.tsx): pinned over the padding at the body's
+/* The card mini-map (fork_CardMiniMap.tsx): pinned over the padding at the body's
    end, beside its scroller, by an anchor of no height right after the card's
    middle, so it adds nothing to the card's height or to its middle's parts. */
 [data-card-mini-map-anchor] {

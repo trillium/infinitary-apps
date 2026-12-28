@@ -7,8 +7,8 @@ import { ModelChip } from "../core/ModelChip";
 import { useRestLabel } from "../core/restLabel";
 import { useCardFindField } from "./CardFind";
 import { CardCorner } from "./CardSize";
-import { useCardMiniMap } from "./cardMiniMapSlot";
 import { useFindFieldRoom } from "./findFieldRoom";
+import { useCardMiniMap } from "./fork_cardMiniMapSlot";
 
 /**
  * The chrome a card wears, derived from what it is and never declared on
@@ -738,7 +738,7 @@ export function ResponseCard({
             // place and width whether or not bars take room.
             // Longhands, never the shorthand: the mini-map's room replaces
             // paddingInlineEnd while it shows, and React clears a longhand it
-            // drops without putting a shorthand's part back (cardMiniMapSlot.tsx).
+            // drops without putting a shorthand's part back (fork_cardMiniMapSlot.tsx).
             paddingInlineStart: 20,
             paddingInlineEnd: "calc(20px - var(--bar-room))",
             fontSize: "var(--text-base)",

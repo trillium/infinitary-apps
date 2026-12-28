@@ -4,7 +4,7 @@ import { z } from "zod";
  * What a card's page hands the window for the card's mini-map (docs/renderer.md,
  * "The card mini-map"): the shapes it draws and the names of its sections, in
  * the document's own pixels, never its markup. The bridge's half is
- * ./frameMapScript.ts; the window draws the map (src/renderer/src/cards/CardMiniMap.tsx).
+ * ./fork_frameMapScript.ts; the window draws the map (src/renderer/src/cards/fork_CardMiniMap.tsx).
  *
  * A shape is `[left, top, width, height, kind, color]`: `kind` is one of
  * FRAME_MAP_KINDS by its index, and `color` an index into the sketch's

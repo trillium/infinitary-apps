@@ -1,13 +1,13 @@
 import * as m from "@shared/i18n/messages.generated";
-import { FRAME_MAP_KINDS } from "@shared/plugins/frameMapSketch";
+import { FRAME_MAP_KINDS } from "@shared/plugins/fork_frameMapSketch";
 import type React from "react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
-import type { CardMiniMapProps } from "../design/cards/cardMiniMapSlot";
+import type { CardMiniMapProps } from "../design/cards/fork_cardMiniMapSlot";
 import { focusWithRing } from "../design/focus";
 import { controllerOf } from "../plugins/frames/frameFocus";
-import { type BodySketch, readBodySketch } from "./cardMiniMapRead";
-import "./cardMiniMap.css";
+import { type BodySketch, readBodySketch } from "./fork_cardMiniMapRead";
+import "./fork_cardMiniMap.css";
 
 /**
  * The card mini-map (docs/renderer.md, "The card mini-map"): a small drawing

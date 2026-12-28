@@ -3,7 +3,7 @@ import type { CrewLine } from "@shared/crewTranscript";
 import type { Appearance } from "@shared/preferences";
 import { expect, test } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import { MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/CardMiniMap";
+import { MAP_ROOM, MAP_WIDTH } from "../../src/renderer/src/cards/fork_CardMiniMap";
 import { fakeBridge } from "./bridge";
 import { seededHome, subscribed } from "./freshHome";
 import {
@@ -98,7 +98,7 @@ const CONVERSATION: ConversationRound[] = Array.from({ length: 40 }, (_, i) => {
   };
 });
 
-/** The task the home seeds (tests/helpers/browserHomes/card-mini-map.ts), whose Crewmate tab shows its session. */
+/** The task the home seeds (tests/helpers/browserHomes/fork_card-mini-map.ts), whose Crewmate tab shows its session. */
 const TASK = "export-files-task";
 /** The crewmate's session on the export: its brief, then rounds of reads, test runs and its own words. */
 const SESSION: CrewLine[] = Array.from({ length: 300 }, (_, i): CrewLine => {

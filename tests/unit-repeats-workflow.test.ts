@@ -14,6 +14,8 @@ const selected = (
   vars: Record<string, string> = {},
 ) =>
   Object.entries(jobs)
+    // cancel-run watches the run and holds no test cohort; release-workflows-pr-checks.test.ts owns it.
+    .filter(([name]) => name !== "cancel-run")
     .filter(
       ([, job]) =>
         job.if === undefined ||

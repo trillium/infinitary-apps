@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ci-cancel-run-after-failed-tests",
+      "reason": "Changes only how the project's own CI stops a run once a test job fails."
+    }
+  ]
+}

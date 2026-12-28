@@ -794,6 +794,77 @@ jobs:
     steps:
       - run: echo "Code checks failed; cancelled the change's journeys."
 
+  # Cancels the whole run once a test job a change reaches, a browser tests
+  # group or a journeys job fails. It watches the run's own jobs instead of
+  # needing them: a job with `needs` starts only after every listed job ends,
+  # and the called journeys' legs are not jobs this file can list. Each poll
+  # reads every job of this attempt, so a failed leg of a matrix or of the
+  # journeys call stops the run within about half a minute while the other legs
+  # still run. It ends once every job it stops on, and every job that starts them, has completed on three polls in a row, so a slow housekeeping job never holds its machine.
+  # A push under CI_PULL_REQUEST_ONLY holds only the journeys, so it watches those.
+  # A failure seen on a pull request also cancels the same version's push run, which
+  # holds the journeys under CI_PULL_REQUEST_ONLY (the captain's choice).
+  # The watch never decides the run: its script catches its own errors, since a
+  # failed job reads as a failed check. Hosted Ubuntu, never a queue: the fleet's light queue
+  # starts jobs minutes to hours late, after the run it should stop. An outside
+  # contributor's token is read-only and cannot cancel.
+  cancel-run:
+    if: ${{ !(github.event_name == 'pull_request' && (github.event.pull_request.head.repo.full_name != github.repository || startsWith(github.head_ref, 'infinitary-batch/'))) }}
+    name: ${{ github.event_name == 'pull_request' && 'Pull request · Cancel the run after failed tests' || github.event_name == 'push' && 'Branch push · Cancel the run after failed tests' || 'Manual request · Cancel the run after failed tests' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    permissions:
+      actions: write
+    env:
+      # Job names, which lead with the caller's trigger on every level of a called workflow's jobs.
+      # The journeys legs are named by their own level: journeys.yml's housekeeping jobs
+      # (replace-older-request, mark-the-change-proved) never decide whether the journeys passed.
+      STOP_ON: Tests a change reaches|Browser tests|Unit tests|Selected journeys|[Aa]pp journeys
+      # Jobs whose end can start more of the ones above.
+      STARTERS: Code checks|Journeys list|Choose and place app journeys
+    steps:
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b
+        with:
+          retries: 3
+          script: |
+            const stop = new RegExp(process.env.STOP_ON);
+            const starters = new RegExp(process.env.STARTERS);
+            const attempt = {...context.repo, run_id: context.runId, attempt_number: Number(process.env.GITHUB_RUN_ATTEMPT)};
+            // A refused or failed call ends the watch with a warning: this job's own failure
+            // would read as a failed check and hold a change whose tests may all pass.
+            try {
+              let quiet = 0;
+              for (;;) {
+                const all = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {...attempt, per_page: 100});
+                const jobs = all.filter((job) => !job.name.includes('Cancel the run after failed tests'));
+                const failed = jobs.find((job) => stop.test(job.name) && ['failure', 'timed_out'].includes(job.conclusion));
+                if (failed) {
+                  core.info(`${failed.name} ${failed.conclusion}; cancelling the run.`);
+                  // The push runs go first: GitHub ends this job moments after its own run is cancelled.
+                  // With CI_PULL_REQUEST_ONLY the tests run here and the long journeys in the
+                  // push run of the same head, so a failed test stops that run too.
+                  const head = context.payload.pull_request?.head.sha;
+                  if (head) {
+                    const pushes = await github.paginate(github.rest.actions.listWorkflowRuns, {...context.repo, workflow_id: 'ci.yml', event: 'push', head_sha: head, per_page: 100});
+                    for (const push of pushes.filter((found) => found.status !== 'completed')) {
+                      core.info(`Cancelling push run ${push.id} of the same version.`);
+                      await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: push.id}).catch((error) => core.warning(`Push run ${push.id} was not cancelled: ${error.message}`));
+                    }
+                  }
+                  await github.rest.actions.cancelWorkflowRun({...context.repo, run_id: context.runId});
+                  return;
+                }
+                // Housekeeping on a slow queue is not waited for: only the jobs that decide the run, and
+                // the ones that start the rest (the code checks, the journeys list and the chooser).
+                const watched = jobs.filter((job) => stop.test(job.name) || starters.test(job.name));
+                quiet = watched.every((job) => job.status === 'completed') ? quiet + 1 : 0;
+                if (quiet >= 3) return;
+                await new Promise((done) => setTimeout(done, 20_000));
+              }
+            } catch (error) {
+              core.warning(`The watch ended without cancelling: ${error.message}`);
+            }
+
   # Holds a pushed branch whose journeys have no proof yet: it posts the
   # commit status "Journeys the change requests" failed, naming how many, only
   # once every other branch check job passed, so the check watch wakes a

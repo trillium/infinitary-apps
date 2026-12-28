@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-phone-scope-exclusion",
+      "reason": "CI selection only: a generated phone words file whose change edits only its words starts no iPhone journey, and generated Android files start no Android journey, in the fork's checks. Nothing in the shipped app changes."
+    }
+  ]
+}

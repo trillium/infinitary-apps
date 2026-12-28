@@ -1815,6 +1815,8 @@ A pull request no longer starts `phone.yml` (INF-2139, captain: "let's pull jour
 INF-2539 removed its pull request selection; an affected request chooses parts, and the phone release runs every part ("Main's desktop release check").
 An affected request selects the device gates for `ios/`, the phone-card generator, the phone-contract generator with its shape guard, and the gate's own setup (`scripts/affected-phone.ts`).
 A change to the generated phone contract that touches only its `public static let version` line, a first-number change included, does not select it; `pnpm check` still verifies the file is current on every pull request.
+In the fork, a generated words file whose change edits only its words selects no part (`scripts/fork-phone-scope.ts`).
+A generated file whose change also edits code keeps the rules here.
 The setup inputs are `phone.yml`, the launcher `scripts/test-phone.ts` and every module it loads short of the app's own code and the test home `tests/helpers/phoneHome.ts`: among them `tests/helpers/phoneKeyboard.ts`, the Photos wait `tests/helpers/phonePhotos.ts`, the failure timers and load clock `tests/helpers/budgets.ts`, the scratch folders `tests/helpers/scratchDirs.ts`, the activity writer `scripts/phone-activity.ts`, the leftover sweep `scripts/phone-leftovers.ts`, the check runner `scripts/phone-checks.ts`, the command deadlines `scripts/phone-deadlines.ts`, the shared build `scripts/phone-build.ts`, the simulator selector `scripts/phone-simulator.ts`, the Duo's hinge helper `scripts/phone-hinge.ts` and the test plan helper `scripts/phone-test-plan.ts`.
 The test home is an input itself, and so are the helpers chosen for it one by one, such as the Google stand-in `tests/helpers/phoneGoogle.ts` and the journey stand-in `tests/e2e/mockProvider.ts`.
 `tests/phone-ci.test.ts` walks the launcher's imports, stopping at the app's code under `src/` and at the test home, and fails when a module it reaches is not an input (INF-1242).
@@ -1824,7 +1826,7 @@ Setup the device gates never run does not select it: the chooser itself, the loc
 Changes to general shared modules, connection/device code, packages or the lockfile alone do not select the native gate.
 The chooser runs in the Linux `request` job before a phone Mac is reserved; it reads the comparison of the request's branch with its base, and an unreadable comparison selects the gate rather than silently skipping it.
 That job publishes the selection, keeps `phone-placement` and deals the selection's passes into jobs, creating only jobs with passes to run.
-When the chooser selects no gate, as for a change only to the generated contract's version line, the job ends before it installs anything.
+When the chooser selects no gate, as for a change only to the generated contract's version line or to a generated words file's words alone in the fork, the job ends before it installs anything.
 A manual request that chooses its parts runs one `native-phone` job for each job the chooser dealt, each on its own phone Mac at once (INF-5387's plan, piece 2, after the captain's "how can we make them last <30m at max").
 The chooser builds the passes the request's devices run (`requestPasses` in `scripts/affected-phone.ts`), each a device, a part, a round and any named tests, and deals them into jobs of at most 20 recorded minutes (`dealPhonePasses` in `scripts/phone-test-plan.ts`, `PHONE_JOB_BUDGET_MS` in `scripts/phone-deadlines.ts`).
 A job's minutes are its passes' recorded minutes and 3 for each device past its first (`PHONE_DEVICE_START_MS`, `phoneJobMs`), since a phone Mac with one simulator starts each device after the last one's parts end and waits for its wallpaper prewarm before its first part (INF-5546, INF-6058).
@@ -1835,7 +1837,11 @@ A job may hold several devices, and its name gives its number and devices, such 
 `tests/phone-chooser.test.ts` holds, over generated selections, that the dealt jobs together hold exactly the passes a job of each of the request's devices would run, none lost and none doubled.
 The phone release's call, which names no device, is dealt the same way as a request of every part on every device, so its jobs of at most 20 recorded minutes run side by side on the phone Macs (INF-7079's fix 5).
 A call that names a device, and a wait-clock or tool request, keep one job of the device they name, or of every device, matrix device `every`, whose gate runs every device's lanes from one build (INF-4241 piece 8).
-Each runs the disposable `scripts/test-phone.ts` gate for its devices only on the required `MAC_QUEUES.phone` queue, on its `phone_small` queue for a request the chooser dealt into one or two jobs, on the twin of either that a request's priority names ("A check's place in line"), and on its `release_phone` queue for the phone release's jobs ("Each Mac job's kind and size"), without an override or a fallback to another label.
+Each runs the disposable `scripts/test-phone.ts` gate for its devices only on the required `MAC_QUEUES.phone` queue,
+on its `phone_small` queue for a request the chooser dealt into one or two jobs,
+on the twin of either that a request's priority names ("A check's place in line"),
+and on its `release_phone` queue for the phone release's jobs ("Each Mac job's kind and size"),
+without an override or a fallback to another label.
 When the job fails, or a run on request records, it keeps native result bundles, logs, published-client results and connection readings in the `phone-results` artifact.
 The same command logs also live in the smaller `phone-logs` artifact, independently of the result bundles.
 Each part's live simulator log lives in `phone-simulator-logs`, never in `phone-logs`, which keeps `phone-logs` within the app's 64 MiB artifact download.
@@ -1856,16 +1862,48 @@ An affected request runs every part the change reaches, by the chooser's distanc
 The chooser (`scripts/affected-phone.ts`) gives each part a distance: 0 when the change edits UI test code the part runs, 1 when it edits a file in the part's owner table (`PART_OWNERS`), and 2 for any other phone input.
 `scripts/phone-part-owners.ts` explicitly assigns production files to their consuming parts, including shared files with multiple owners.
 Only the launch path is owned by every part: what every part builds, signs, starts and draws from launch through joining to Home's first card, and the session it reads through.
-A file whose code runs only after a press, such as Settings' sheet, or only in one feature, such as a call's voice moves, names the parts whose journeys drive it, and what the build bundles but no part reads or draws, such as the license notices and the Home Screen widget, belongs to the `join-read` smoke part, whose build catches a broken one.
-The app's own `<tag>.lproj/` words, the permission prompts and the Shortcuts actions, belong to `join-read` and `rest`: a journey presses a prompt's system button and never reads its words, and `rest` runs the Shortcuts' app-hosted test.
+A file whose code runs only after a press,
+such as Settings' sheet,
+or only in one feature,
+such as a call's voice moves,
+names the parts whose journeys drive it,
+and what the build bundles but no part reads or draws,
+such as the license notices and the Home Screen widget,
+belongs to the `join-read` smoke part,
+whose build catches a broken one.
+The app's own `<tag>.lproj/` words,
+the permission prompts and the Shortcuts actions,
+belong to `join-read` and `rest`:
+a journey presses a prompt's system button and never reads its words,
+and `rest` runs the Shortcuts' app-hosted test.
 `pnpm check` refuses a new production phone file with no owner; UI and app-hosted test files use their declaration consumers below.
-It also refuses a production Swift file that declares an accessibility identifier a part's journey names while that part does not own the file (`scripts/phone-owner-witnesses.ts`), reading each part's journey by the declarations it runs, as below; identifiers built at run time, labels and an identifier a caller passes into a view are not read.
+It also refuses a production Swift file that declares an accessibility identifier a part's journey names while that part does not own the file (`scripts/phone-owner-witnesses.ts`),
+reading each part's journey by the declarations it runs,
+as below;
+identifiers built at run time,
+labels and an identifier a caller passes into a view are not read.
 Every part owns the generated contract and card words (`PhoneContract.generated.swift`, `PhoneCardWords.generated.swift`), but a change to either reaches only the owners of the Swift files that read a changed entry (`generatedReach`, INF-3379): a changed static member is read by a file naming both its type and its name, and a changed case, nested type or type by a file naming the type or one of its cases.
+In the fork, a change that edits only the words of the card and panel hosts, the messages, the string files or the generated words JSON selects no part (`scripts/fork-phone-scope.ts`).
+Any other change to a generated file is read by the rules here.
 A member of the generated file that reads a changed member changes with it, the UI tests never read either file, and a change to the header comment alone reaches nothing.
 An unreadable diff, a shape the reader does not know, a line outside every generated type or a reader nobody owns keeps every part.
-Every part also owns the phone's generated messages and their string files (`PhoneMessages.generated.swift`, `Resources/*.lproj/Localizable.strings` and `.stringsdict`), and the card parts own the card host (`CardHost.generated.js`) and the panels parts, `project-filter` and `languages` the panel host (`PanelHost.generated.js`), which both bundle the whole catalog; a change to these reaches only the parts whose code calls a changed message (`wordsReach`, INF-6223): the owners of each Swift file naming it through `PhoneMessages`, and a host's owners when the host's own code names it outside its function and the catalog's tables.
+Every part also owns the phone's generated messages and their string files (`PhoneMessages.generated.swift`,
+`Resources/*.lproj/Localizable.strings` and `.stringsdict`),
+and the card parts own the card host (`CardHost.generated.js`) and the panels parts,
+`project-filter` and `languages` the panel host (`PanelHost.generated.js`),
+which both bundle the whole catalog;
+a change to these reaches only the parts whose code calls a changed message (`wordsReach`,
+INF-6223):
+the owners of each Swift file naming it through `PhoneMessages`,
+and a host's owners when the host's own code names it outside its function and the catalog's tables.
 A message the phone words only from a saved fact, by its name at run time, reaches no part on a request; the phone release runs every part.
-A changed line that names no message, an unreadable diff or a reader nobody owns keeps every owner, except a host's own code (INF-16773): `scripts/generate-phone-cards.ts` records the repository files each host is built from in `scripts/phone-card-modules.generated.json`, and a host's changed code reaches no part when the change edits modules the host carries and none of them is card code (`hostCodeReach` in `scripts/phone-card-modules.ts`, which names card code), since a card break from other code shows at the phone release's run of every part.
+A changed line that names no message,
+an unreadable diff or a reader nobody owns keeps every owner,
+except a host's own code (INF-16773):
+`scripts/generate-phone-cards.ts` records the repository files each host is built from in `scripts/phone-card-modules.generated.json`,
+and a host's changed code reaches no part when the change edits modules the host carries and none of them is card code (`hostCodeReach` in `scripts/phone-card-modules.ts`,
+which names card code),
+since a card break from other code shows at the phone release's run of every part.
 A host change that edits no module the host carries, such as one from a dependency, keeps every owner.
 It reads a UI test change by its declarations: each changed line counts for the functions, computed properties, supported top-level structs and enums, or literal constants around it, added lines in the new version and removed ones in the old.
 Each part reaches its test and follows identifier references through bodies and signatures, including function values, helper types and constants; a helper type owns its methods.
@@ -1883,7 +1921,12 @@ Unsupported declarations, including aliases, attributed types and executable glo
 An affected request keeps every part at 0 or 1, and every part when an unowned production file or an unreadable comparison leaves its reach unknown; a part at 2 is checked by the next phone release.
 A change confined to scripts, helpers or the workflow runs the short `join-read` part as a smoke check.
 A package test fixture no part reads, the words fixture `PhoneWords.generated.json` (`PACKAGE_TEST_FIXTURES` in `scripts/phone-part-owners.ts`), reaches no part (INF-16773's fix 2).
-When a request's other phone inputs are only generated files read as reaching no part, such as the words a new desktop message regenerates, the chooser deals one job of no passes that runs that fixture's package tests (`PhoneWordsTests`) alone with `swift test` on a phone Mac, with no app build, simulator or smoke part; `scripts/test-phone.ts --package-test` fails when `swift test` started none of them.
+When a request's other phone inputs are only generated files read as reaching no part,
+such as the words a new desktop message regenerates,
+the chooser deals one job of no passes that runs that fixture's package tests (`PhoneWordsTests`) alone with `swift test` on a phone Mac,
+with no app build,
+simulator or smoke part;
+`scripts/test-phone.ts --package-test` fails when `swift test` started none of them.
 Any other phone input keeps its parts, or the smoke part, and that request's first job runs every package test.
 The six-minute placement of a pull request's gate, `placeParts` in the chooser with the `--times` reading of a full gate's `part-times.json`, has no workflow caller since INF-2539; `tests/phone-chooser.test.ts` still holds it.
 The job summary names each kept part with its distance and reason, and the `phone-placement` artifact keeps the same as JSON.
@@ -2016,6 +2059,8 @@ Status-only TestFlight requests start no phone or signing job.
 
 `android.yml` checks the Android app (`docs/android.md`, "CI and releases"; `docs/android-build.md`) on GitHub's hosted `ubuntu-24.04`, which costs this public project nothing a minute, and never on a phone Mac's queue (`tests/phone-pool-isolation.test.ts`).
 Like `phone.yml`, no pull request starts it (INF-2139): a task whose change touches `android/`, a phone generator or the check itself requests it once at its final version with `POST /repos/{owner}/{repo}/actions/workflows/android.yml/dispatches` and `{"ref":"<branch>","inputs":{"affected":"true"},"return_run_details":true}` ("What a task branch requests").
+In the fork, the Android check reads no generated file: a change whose Android files are all generated ones requests nothing (`scripts/fork-phone-scope.ts`).
+In the fork, `trillium/infinitary-apps`, every `android.yml` job skips, so a task there requests no Android check, whatever its Android files (`.capabilities/fork-skips-upstream-ci.md`).
 Its `checks` job runs `./gradlew :kit:build :app:assembleDebug :app:testDebugUnitTest` in `android/`: the build, the JVM tests of both modules in Robolectric, the screen pictures, and the kit's release build check, which reads saved facts and a board through the kit as R8 renames it for release (`docs/android-build.md`, "The release build check").
 It then runs `node scripts/android-alignment.ts` on the debug APK, which refuses a native library that would not load on a phone with 16 KB pages (`docs/android-build.md`, "Tailscale").
 Wherever it runs journeys, its `release-launch` job calls `android-release-launch.yml`, which builds `:app:bundleRelease` unsigned, installs it on an API 36 emulator as Play would split it, walks the sample's first steps and holds that the app keeps running (`docs/android-build.md`, "The release launch check").
@@ -2023,27 +2068,77 @@ Every job that builds the app first takes the Tailscale library from `.github/ac
 The pictures are Roborazzi's, each screen in `PICTURED_SCREENS` drawn in light, dark, Arabic, 200% font, a compact phone, a wide tablet and a book-style foldable's inner screen (`android/app/src/test/kotlin/com/getinfinitary/app/pictures/`), and the job keeps them as `android-pictures`, the before and after pictures an Android change's story takes ("Capturing pictures of a change").
 Its `journeys` jobs run the emulator journeys, instrumented test classes under `android/app/src/androidTest/`, each one a part in `ANDROID_PARTS` (`scripts/android-test-plan.ts`), on an API 36 x86_64 emulator that runs at full speed through the hosted image's KVM.
 `scripts/android-journeys.ts` first builds once with `:app:fetchJourneyInputs` and the app's two APKs, installs the instrumented test APK and pushes a copy of it for the loopback bridge.
-It runs each class on the emulator itself, detached from the adb link, so an adb drop leaves the class running (`scripts/android-instrument.ts`): the app is installed fresh, a script started in a session of its own runs `am instrument -r` into a file, and the runner asks each second whether it is done, waiting through a drop for the emulator to come back within three minutes, then writes the class's JUnit report from the raw output, which it keeps beside the report as `instrument.txt`.
+It runs each class on the emulator itself,
+detached from the adb link,
+so an adb drop leaves the class running (`scripts/android-instrument.ts`):
+the app is installed fresh,
+a script started in a session of its own runs `am instrument -r` into a file,
+and the runner asks each second whether it is done,
+waiting through a drop for the emulator to come back within three minutes,
+then writes the class's JUnit report from the raw output,
+which it keeps beside the report as `instrument.txt`.
 No class runs twice: a drop only fails the runner's own question or step, and a step the watch saw a drop under is sent again once the emulator is back, each one being safe to send twice.
-It gives each class its own test home, and the class reaches it over the emulator's network, never through adb: the bridge (`EmulatorLoopbackBridge` in the kit's test fixtures), run as the shell user with `app_process` from the test APK, listens on the emulator's 127.0.0.1 at each port the home names and carries each connection to the same port on the computer's loopback, which the emulator names 10.0.2.2.
+It gives each class its own test home,
+and the class reaches it over the emulator's network,
+never through adb:
+the bridge (`EmulatorLoopbackBridge` in the kit's test fixtures),
+run as the shell user with `app_process` from the test APK,
+listens on the emulator's 127.0.0.1 at each port the home names and carries each connection to the same port on the computer's loopback,
+which the emulator names 10.0.2.2.
 A connection that breaks, or whose dial the computer refuses, prints a line in the bridge's log, which the runner keeps beside the report as `bridge.log`.
-The emulator's network can drop under a control's ask, so an ask whose connection ends without a whole answer goes again under the same name within its minute (`HomeControl` in the kit's test fixtures), and the home runs each named ask once, however often its answer is lost, and prints `[control] asked again` (`controlListener`, `tests/helpers/phoneControlBody.ts`).
+The emulator's network can drop under a control's ask,
+so an ask whose connection ends without a whole answer goes again under the same name within its minute (`HomeControl` in the kit's test fixtures),
+and the home runs each named ask once,
+however often its answer is lost,
+and prints `[control] asked again` (`controlListener`,
+`tests/helpers/phoneControlBody.ts`).
 The shell user is outside Doze's network block, as adbd's `adb reverse` was, so the `push-doze` part's idle phone still reaches its home.
-A part marked `secondHome`, such as `homes`, has that home start its second computer (`tests/helpers/phoneSecondHome.ts`) first, so its ports are carried too; a part marked `standby`, such as `take-over`, has the bridge read `standby-state` (`tests/helpers/phoneTakeOver.ts`) each half second and carry each port it lists, and a part marked `reach`, such as `move-reach`, does the same with `reach-listens`.
+A part marked `secondHome`,
+such as `homes`,
+has that home start its second computer (`tests/helpers/phoneSecondHome.ts`) first,
+so its ports are carried too;
+a part marked `standby`,
+such as `take-over`,
+has the bridge read `standby-state` (`tests/helpers/phoneTakeOver.ts`) each half second and carry each port it lists,
+and a part marked `reach`,
+such as `move-reach`,
+does the same with `reach-listens`.
 A part marked `kit`, such as `weak-link`, is a JVM test of the phone's kit that drives no screen: the runner gives its class a test home's control address in `PHONE_TEST_HOME` and fails the part if a test skipped, and the `checks` job's own JVM tests, which have no home, skip it.
 The `request` job chooses the parts with `scripts/affected-android.ts`: every part by default, the named `parts`, or with `affected` the parts the change reaches since it left `base`.
 A part's own test file reaches that part, a path in a part's `owns` reaches its owners, any other JVM test reaches none, and any other change the check reads, an unreadable one included, reaches every part.
-The regenerated words files, the kit's `PhoneMessages.generated.kt` and `PhoneMessageFills.generated.tsv` and the card and panel hosts under `assets/cards/`, reach only what a change to each Kotlin or Java file calling a changed message would reach, as the iPhone's `wordsReach` does (`scripts/android-words.ts`): a call or a function reference (`PhoneMessages::name`) through `PhoneMessages` or an import's other name for it, or the message's name as a whole string.
-A host's change reaches its own reach only when its code calls a changed message, and a change the reader cannot place, such as a line naming no message or a file naming `PhoneMessages` another way, keeps the file's own reach.
+The regenerated words files,
+the kit's `PhoneMessages.generated.kt` and `PhoneMessageFills.generated.tsv` and the card and panel hosts under `assets/cards/`,
+reach only what a change to each Kotlin or Java file calling a changed message would reach,
+as the iPhone's `wordsReach` does (`scripts/android-words.ts`):
+a call or a function reference (`PhoneMessages::name`) through `PhoneMessages` or an import's other name for it,
+or the message's name as a whole string.
+A host's change reaches its own reach only when its code calls a changed message,
+and a change the reader cannot place,
+such as a line naming no message or a file naming `PhoneMessages` another way,
+keeps the file's own reach.
 Both choosers read the hosts with `scripts/words-diff.ts`.
+In the fork, generated phone files reach no journey part (`scripts/fork-phone-scope.ts`).
 `tests/android-lane-paths.test.ts` checks that a change to a script read by the Android workflow, its Tailscale action or its runner selects the batch check and affected emulator journeys.
 It follows literal inputs, including the runner's phone test-home entrypoint and live doze payload, but does not follow the shared desktop test home's own dependencies.
 It deals the parts longest first into jobs of about 10 recorded minutes from `scripts/android-part-times.json`, counting a part with no recorded time as five.
 Each part's recorded time is the median of the times the runner prints for it (`journey time`) in passing runs, its test home's start and Gradle's offline pass included, and `tests/affected-android.test.ts` holds that every part has one.
 A job's start before its first part, its checkout, installs, emulator boot and one build, takes up to 13 minutes, and a slow runner takes up to half as long again as its parts' recorded medians, so the test also holds that the start and one and a half times each job's recorded minutes fit the journeys job's 45-minute limit.
 The journeys run on six emulator shapes: `compact`, the default emulator, and five tiers, `phone-low`, `phone-mid`, `phone-high`, `foldable` and `tablet` (`scripts/android-devices.ts`, `docs/android.md` "The emulator tiers").
-Every journeys job restores the packages the emulator action installs, the system image and the emulator among them, from the Actions cache (`.github/actions/android-sdk`), which the `sdk` job of the same run fills first when no entry holds this version's package list, and which `check-images.yml` keeps (`docs/linux-packages.md`, "The images"); the fill runs `scripts/android-sdk-install.ts`, which tries an install that failed twice more: the action installs each with one sdkmanager call and no second try, so a download that arrives cut short ("Error on ZipFile unknown archive") would fail the job before the emulator boots.
-The next try fetches the whole file, since sdkmanager keeps none of the broken download, and the action's own install then finds each restored package current and downloads nothing; `EMULATOR_PACKAGES` copies the install list of the action's pinned commit, and `tests/android-sdk-install.test.ts` fails when android.yml names another commit.
+Every journeys job restores the packages the emulator action installs,
+the system image and the emulator among them,
+from the Actions cache (`.github/actions/android-sdk`),
+which the `sdk` job of the same run fills first when no entry holds this version's package list,
+and which `check-images.yml` keeps (`docs/linux-packages.md`,
+"The images");
+the fill runs `scripts/android-sdk-install.ts`,
+which tries an install that failed twice more:
+the action installs each with one sdkmanager call and no second try,
+so a download that arrives cut short ("Error on ZipFile unknown archive") would fail the job before the emulator boots.
+The next try fetches the whole file,
+since sdkmanager keeps none of the broken download,
+and the action's own install then finds each restored package current and downloads nothing;
+`EMULATOR_PACKAGES` copies the install list of the action's pinned commit,
+and `tests/android-sdk-install.test.ts` fails when android.yml names another commit.
 A tier's job then runs `scripts/android-emulator.ts`, which makes its AVD with avdmanager in `ANDROID_AVD_HOME`, sets memory and refresh rate and, for a phone, the screen, and prints the final `config.ini`; the emulator action then starts that AVD.
 After the journeys, whatever they ended with, `scripts/android-emulator-stop.ts` stops the emulator within a limit: the action's step lasts until the emulator and the programs it starts, `crashpad_handler` and `netsimd`, have exited, since they hold open the output the action reads, and the action's own stop asks once and waits for them with no limit.
 So the stop asks the same way (`adb emu kill`), waits a minute, then kills every program still running from the SDK's `emulator` folder and logs which, and the step keeps the journeys' result; an emulator that answers its kill and never exits would otherwise hold the job to its 45-minute limit.
@@ -2054,10 +2149,21 @@ It makes no Play edit and keeps the checked listing as an artifact (`packaging/p
 UiAutomator's `waitForIdle` waits for accessibility events to end, but Compose sends none while UiAutomator is the only listener.
 `CardNodes.awaitSettled` crosses the frame that consumes the input and reads the app's scroll, keyboard and sheet signals on the main thread (`docs/android.md`, "Home").
 Journeys with a Compose test rule pass it to the wait so its animation clock advances while the app scrolls.
-A swipe can stretch the drawing past the scroll's end without moving the accessibility bounds, so `CardsMergeJourney` also checks the control's bounds and pixels twice a quarter second apart through `whenStill`.
-Android takes a finger as stopped, and reads no fling, once 40 ms pass between the times of two of its touches, and `UiDevice.swipe` stamps each touch after the app has finished the one before, so a journey that needs a fling sends its own touches with a finger's times (`CardsMediaJourney`'s `flingDown`).
-A Compose long press counts from when the app's main thread reads the finger's down, and an up it reads before its long press timer runs makes the press a tap, while UiAutomator's `longClick` lifts one and a half long press timeouts after the down it sent, whatever the app is doing.
-So a task row's long press (`TalkJourney`'s `openMoves`) holds the finger down until the row's moves show and lifts then (`Journey`'s `longPressUntil`), since a main thread busy as the down arrives and until past a fixed lift, such as on frames of the tablet's stage that take most of a second, reads the down and the lift together and takes the press for a tap (INF-16624).
+A swipe can stretch the drawing past the scroll's end without moving the accessibility bounds,
+so `CardsMergeJourney` also checks the control's bounds and pixels twice a quarter second apart through `whenStill`.
+Android takes a finger as stopped,
+and reads no fling,
+once 40 ms pass between the times of two of its touches,
+and `UiDevice.swipe` stamps each touch after the app has finished the one before,
+so a journey that needs a fling sends its own touches with a finger's times (`CardsMediaJourney`'s `flingDown`).
+A Compose long press counts from when the app's main thread reads the finger's down,
+and an up it reads before its long press timer runs makes the press a tap,
+while UiAutomator's `longClick` lifts one and a half long press timeouts after the down it sent,
+whatever the app is doing.
+So a task row's long press (`TalkJourney`'s `openMoves`) holds the finger down until the row's moves show and lifts then (`Journey`'s `longPressUntil`),
+since a main thread busy as the down arrives and until past a fixed lift,
+such as on frames of the tablet's stage that take most of a second,
+reads the down and the lift together and takes the press for a tap (INF-16624).
 `TalkTasksJourney` keeps the app's main thread busy for two seconds as a row's down arrives, and the moves still show.
 A node a journey found is a reference to what the screen held at the find: UiAutomator reads it again, after waiting for the app to settle, at each read or press, and throws `StaleObjectException` once a redraw or a closing window has taken it away.
 So a journey reads or presses a control the app can draw again through `Journey`'s `withLatest`, which finds it again, and waits for a window it closed to go before reading what the next one shows, as `Journey`'s `launch` waits for the window a relaunch replaces.
@@ -2082,17 +2188,55 @@ A job that restores main's cache asks too: Gradle checks again for a file it rec
 So every job that sets Gradle up, in `android.yml` and `android-release.yml`, the fill's included, first writes Gradle's own `org.gradle.internal.repository.max.tentatives` and `initial.backoff` system properties into Gradle's home, which give a refused download seven tries over about five minutes.
 A fill that still fails is tried once more: once `discard` passed, since the failed fill's entry would hold the key the second try saves under, `refill` calls the same `checks` job on a new machine, never after a cancel, and `discard-refill` deletes what a failed second try saved.
 `tests/android-cache-workflow.test.ts` holds which runs write each cache and that every job that sets Gradle up gives that patience, runs each discard job's script against a stand-in for GitHub's cache list, and walks every result each job can end with, a newer push cancelling the run before or during any of them, to hold that a second fill starts only after the first failed and its entry was deleted, never after a cancel, and that no failed fill's entry stays once every discard passed.
-The `journeys` jobs write no Gradle cache and restore the `checks` job's from `main` through `setup-gradle`'s fallback key, so after a passing build the fill also runs `./gradlew :app:fetchJourneyInputs`, which builds and downloads every file `connectedDebugAndroidTest` reads with no device: the instrumented test APK's libraries and the Android Gradle plugin's test platform, which only that task resolves; a journeys job then builds its two APKs from what that fetched.
-The release bundle's build in `android-release-launch.yml` restores main's the same way and writes none either, so the same step also runs `:app:bundleRelease`, which resolves what only a release build reads: the Compose group mapping `produceReleaseComposeMapping` fetches and the lint `lintVitalAnalyzeRelease` runs; the test holds that the fill runs every Gradle task that build runs.
+The `journeys` jobs write no Gradle cache and restore the `checks` job's from `main` through `setup-gradle`'s fallback key,
+so after a passing build the fill also runs `./gradlew :app:fetchJourneyInputs`,
+which builds and downloads every file `connectedDebugAndroidTest` reads with no device:
+the instrumented test APK's libraries and the Android Gradle plugin's test platform,
+which only that task resolves;
+a journeys job then builds its two APKs from what that fetched.
+The release bundle's build in `android-release-launch.yml` restores main's the same way and writes none either,
+so the same step also runs `:app:bundleRelease`,
+which resolves what only a release build reads:
+the Compose group mapping `produceReleaseComposeMapping` fetches and the lint `lintVitalAnalyzeRelease` runs;
+the test holds that the fill runs every Gradle task that build runs.
 With no cache, each job downloads its plugins and libraries from Google, Maven Central and the Gradle Plugin Portal, any of which can refuse a burst of downloads with 429 Too Many Requests or miss a file for a moment and fail the job.
 A failed run keeps the JVM test reports as `android-test-reports` and each failed journey job's reports as `android-journeys-job-<n>`, for three days.
 So the job's log outlasts them, `scripts/android-journeys.ts` ends a failed job's log with each failed test's words from its JUnit report, its assertion message and the frames naming the journey's line, cutting a test's words past 12,000 characters at a line's end and saying how many lines it left out (`failureLines`).
-While a class runs on the emulator, the runner follows the adb server's device list (`adb track-devices`), which the server sends again each time a device's state changes, so a link that drops and comes back within a second still shows.
-A class whose run saw the emulator leave that list or go offline, or whose JUnit report holds the Android plugin's own `testRunFailed` test because its test run ended before every test reported, keeps an adb link record in `android/app/build/adb-link-records/<class>`, which the job keeps as `android-adb-link-job-<n>` for three days whether it passed or failed: the device lists with their times, the adb server's own log, and, once `adb wait-for-device` sees the emulator back within three minutes, the emulator's whole log since boot with its kernel lines (`adb logcat -d -b all`), whose buffers hold a whole job.
-The log then names when the link dropped, how long it was gone and where the record is kept (`linkLines`), and a failed class's failure lines start with the same words; the record changes no class's result, so a class that ran on through a drop passes, and one whose test broke still fails.
+While a class runs on the emulator,
+the runner follows the adb server's device list (`adb track-devices`),
+which the server sends again each time a device's state changes,
+so a link that drops and comes back within a second still shows.
+A class whose run saw the emulator leave that list or go offline,
+or whose JUnit report holds the Android plugin's own `testRunFailed` test because its test run ended before every test reported,
+keeps an adb link record in `android/app/build/adb-link-records/<class>`,
+which the job keeps as `android-adb-link-job-<n>` for three days whether it passed or failed:
+the device lists with their times,
+the adb server's own log,
+and,
+once `adb wait-for-device` sees the emulator back within three minutes,
+the emulator's whole log since boot with its kernel lines (`adb logcat -d -b all`),
+whose buffers hold a whole job.
+The log then names when the link dropped,
+how long it was gone and where the record is kept (`linkLines`),
+and a failed class's failure lines start with the same words;
+the record changes no class's result,
+so a class that ran on through a drop passes,
+and one whose test broke still fails.
 A journeys job that fails before its emulator step has no reports to keep, so it skips that step and ends; the step itself has five minutes, since an upload takes seconds (`tests/android-journeys-job.test.ts`).
-The Settings words bundle, `assets/SettingsWords.generated.js`, which `scripts/generate-phone-settings.ts` builds mostly from desktop code, is owned by every part whose journey opens Settings on a joined computer, since the sheet builds the computer's pages with it each time it opens there in reach; the sample's Settings builds none, so `sample` and `stylus` do not own it.
-`tests/affected-android.test.ts` holds the chooser's reach, that a changed journey helper chooses every part whose class extends it, that the Settings words bundle chooses every part whose journey on a joined computer opens Settings by its button or Ctrl+Comma, the dealing and the batch's reading, and `tests/android-parity.test.ts` requires an Android journey or kit test for every iPhone part, with no pending rows (`docs/android.md`, "The parity ledger").
+The Settings words bundle,
+`assets/SettingsWords.generated.js`,
+which `scripts/generate-phone-settings.ts` builds mostly from desktop code,
+is owned by every part whose journey opens Settings on a joined computer,
+since the sheet builds the computer's pages with it each time it opens there in reach;
+the sample's Settings builds none,
+so `sample` and `stylus` do not own it.
+`tests/affected-android.test.ts` holds the chooser's reach,
+that a changed journey helper chooses every part whose class extends it,
+that the Settings words bundle chooses every part whose journey on a joined computer opens Settings by its button or Ctrl+Comma,
+the dealing and the batch's reading,
+and `tests/android-parity.test.ts` requires an Android journey or kit test for every iPhone part,
+with no pending rows (`docs/android.md`,
+"The parity ledger").
 
 ## The installed browser policy check on request
 
@@ -2374,8 +2518,8 @@ So a journey the change only reaches some other way, by a word, a helper most jo
 | Other reached journeys | never | nothing: they wait for the swept batch; a journey the batch sent the change back for is named again after its repair |
 | The batch's Linux checks | the swept batch sent the change back ("A change sent back from its batch", below) | `verify.yml` with `linux_only`, task and reason |
 | The Linux sweep | never, outside a named exception ("When to request full verification") | `source-journeys.yml` with `suite: full`, task and reason |
-| The phone check | its change selects the phone gate ("Native phone checks") | `phone.yml` with `affected: "true"`, or named `parts`; every part only with `task` and `reason` |
-| The Android check | its change touches `android/`, a phone generator or the Android check ("The Android check on request") | `android.yml` with `affected: "true"` |
+| The phone check | its change selects the phone gate ("Native phone checks"), except that a generated words file whose change edits only its words does not (`scripts/fork-phone-scope.ts`: iOS's `*.lproj` strings, its generated messages and card and panel hosts, and the generated words JSON); a change whose phone files are all such words files requests nothing, since `pnpm check` proves them current | `phone.yml` with `affected: "true"`, or named `parts`; every part only with `task` and `reason` |
+| The Android check | its change touches `android/` other than generated files alone, a phone generator or the Android check ("The Android check on request"); a change whose Android files are all generated ones requests nothing (`scripts/fork-phone-scope.ts`); in the fork, none, since every `android.yml` job skips (`.capabilities/fork-skips-upstream-ci.md`) | `android.yml` with `affected: "true"` |
 | The installed browser policy check | its change edits `src/main/host/chrome/` or the check's own workflow ("The installed browser policy check on request") | `installed-browser-policy.yml` on the task's branch |
 | The Claude managed tier check | its change edits `src/core/claude/claudeOrganizationHooks.ts`, the managed tier's reading in `src/core/claude/claudePermissionMode.ts`, the Claude SDK's version or the check's own workflow ("The Claude managed tier check on request") | `claude-managed-tier.yml` on the task's branch |
 | The replay gate | its change touches a replay trigger (`docs/replay-harness.md`, "The gate") | `replay.yml` |

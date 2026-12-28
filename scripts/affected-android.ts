@@ -11,6 +11,7 @@ import {
   journeyReach,
   readAndroidPartTimes,
 } from "./android-test-plan.ts";
+import { withoutGeneratedPhoneFiles } from "./fork-phone-scope.ts";
 import { androidSource, androidWordsFile, androidWordsReach } from "./android-words.ts";
 import { commentOnly } from "./source-comments.ts";
 
@@ -131,7 +132,8 @@ function main(): void {
     summary.push(`The request names ${parts.join(", ")}.`);
   } else if (values.affected) {
     const from = leftAt(values.base);
-    const changed = changedSince(from);
+    // The fork's phone scope (scripts/fork-phone-scope.ts): generated phone files select no journey part.
+    const changed = withoutGeneratedPhoneFiles(changedSince(from));
     const quiet = from && changed ? commentOnlySince(from, changed) : [];
     const paths = changed?.filter((path) => !quiet.includes(path));
     const reach = journeyReach(paths, ANDROID_PARTS, from && paths ? wordsReached(from, paths) : undefined);

@@ -4,6 +4,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { PHONE_MESSAGES_PATH } from "./generate-messages.ts";
+import { isWordsTablePath, withoutWordOnlyPhoneFiles, wordsEntriesOnly } from "./fork-phone-scope.ts";
 import { HOST_MODULES, hostCodeReach } from "./phone-card-modules.ts";
 import { PACKAGE_TEST_FIXTURES, PART_OWNERS, phoneFileOwners } from "./phone-part-owners.ts";
 import { commentOnly } from "./source-comments.ts";
@@ -1500,6 +1501,15 @@ function main(): void {
     // edit the pass already proved reaches no part again.
     const changeDiff = (files: string[]) =>
       since ? since.diff(files) : git(["diff", "-U0", "--no-renames", range, "--", ...files]);
+    const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
+    // The fork's phone scope (scripts/fork-phone-scope.ts): a generated words file whose change edits only words selects no part.
+    paths = paths && withoutWordOnlyPhoneFiles(paths, (path) => {
+      try {
+        if (isWordsTablePath(path)) return true;
+        if (!phoneWordsFile(path)) return path.endsWith(".json") && wordsEntriesOnly(changeDiff([path]));
+        return wordsReach(changeDiff([path]), readFile(join(root, path)), new Map(), path) !== undefined;
+      } catch { return false; }
+    });
     let generatedDiff: string | undefined;
     if (paths?.includes(GENERATED_CONTRACT)) {
       try {
@@ -1508,7 +1518,6 @@ function main(): void {
     }
     const decision = phoneDecision(paths, generatedDiff, { virtualMac });
     const { partInputs, packageTests } = packageTestInputs(decision.reasons);
-    const readFile = (path: string) => { try { return readFileSync(path, "utf8"); } catch { return undefined; } };
     let placement: Placement[] = [];
     let alone = false;
     if (decision.run) {

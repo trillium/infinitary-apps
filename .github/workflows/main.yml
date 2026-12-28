@@ -19,6 +19,9 @@ name: main
 # parts at release"): ios-release.yml runs every part on iPhone and iPad
 # before each TestFlight upload.
 #
+# A fork's pushes to main start none of its push jobs (their conditions read
+# the owner, infinitary-labs only); the fork's nightly run dispatches this
+# workflow instead (fork-main-night.yml).
 # Runs queue and never cancel one another: with cancel-in-progress false
 # GitHub keeps the running run, holds at most one waiting run, and drops an
 # older waiting run when a newer push arrives, so a burst of merges is checked
@@ -79,6 +82,9 @@ jobs:
   # is a manual request, never a main push.
   alpha-wait:
     name: ${{ format('{0} · Alpha cut wait', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
+    # Only infinitary-labs checks each push to main here; a fork's main is
+    # checked by its night (fork-main-night.yml), so its pushes start nothing.
+    if: ${{ github.repository_owner == 'infinitary-labs' || github.event_name != 'push' }}
     uses: ./.github/workflows/alpha-wait.yml
     with:
       trigger: ${{ (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request') }}
@@ -108,6 +114,7 @@ jobs:
   # falls back to the full check, as any sort that fails does.
   sort:
     name: ${{ format('{0} · Compare with checked batches', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
+    if: ${{ github.repository_owner == 'infinitary-labs' || github.event_name != 'push' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -262,7 +269,7 @@ jobs:
   # named, with the same confirm, and none when it named none.
   verify:
     needs: [alpha-wait, sort]
-    if: ${{ !cancelled() && needs.sort.outputs.kind != 'covered' && needs.sort.outputs.kind != 'outside' && (needs.sort.outputs.kind != 'partial' || needs.sort.outputs.lanes != '[]') }}
+    if: ${{ !cancelled() && needs.sort.result != 'skipped' && needs.sort.outputs.kind != 'covered' && needs.sort.outputs.kind != 'outside' && (needs.sort.outputs.kind != 'partial' || needs.sort.outputs.lanes != '[]') }}
     name: ${{ format('{0} · Desktop checks', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
     uses: ./.github/workflows/verify.yml
     with:
@@ -284,7 +291,7 @@ jobs:
   # hosted Ubuntu; a covered push's batch ran them (batch-checks.yml).
   startup:
     needs: [alpha-wait, sort]
-    if: ${{ !cancelled() && needs.sort.outputs.kind != 'covered' && needs.sort.outputs.kind != 'outside' && (needs.sort.outputs.kind != 'partial' || needs.sort.outputs.startup == 'true') }}
+    if: ${{ !cancelled() && needs.sort.result != 'skipped' && needs.sort.outputs.kind != 'covered' && needs.sort.outputs.kind != 'outside' && (needs.sort.outputs.kind != 'partial' || needs.sort.outputs.startup == 'true') }}
     name: ${{ format('{0} · Linux startup', (github.event_name != 'workflow_dispatch' && 'Main push' || 'Manual request')) }}
     uses: ./.github/workflows/linux-startup.yml
     with:

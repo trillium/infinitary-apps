@@ -457,6 +457,23 @@ const SCENARIOS: { file: string; trigger: string; scenario: Scenario }[] = [
     scenario: { github: { event_name: "pull_request" } },
   },
   { file: "share-page.yml", trigger: "Branch push", scenario: { github: { event_name: "push" } } },
+  // The fork's night dispatches it on main (fork-main-night.yml).
+  {
+    file: "share-page.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch" } },
+  },
+  // The fork's night, on its schedule and by hand.
+  {
+    file: "fork-main-night.yml",
+    trigger: "Daily",
+    scenario: { github: { event_name: "schedule", repository_owner: "trillium" } },
+  },
+  {
+    file: "fork-main-night.yml",
+    trigger: "Manual request",
+    scenario: { github: { event_name: "workflow_dispatch", repository_owner: "trillium" } },
+  },
   // The docs site's publish run (docs/docs-site.md, "Publishing"), on main
   // by the operator it is limited to.
   {

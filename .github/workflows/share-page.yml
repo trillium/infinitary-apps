@@ -8,6 +8,8 @@ name: share-page
 # only on Linux, so this is where its containment measurement runs. It holds
 # no secret and publishes nothing.
 on:
+  # The fork's night dispatches this file on main (fork-main-night.yml).
+  workflow_dispatch:
   push:
     branches:
       - "inf/**"
@@ -50,7 +52,7 @@ concurrency:
 jobs:
   # Its name leads with what started it (scripts/ci-job-names.mjs).
   browsers:
-    name: ${{ github.event_name == 'pull_request' && 'Pull request · Shared card page in three browsers (Linux)' || 'Branch push · Shared card page in three browsers (Linux)' }}
+    name: ${{ github.event_name == 'pull_request' && 'Pull request · Shared card page in three browsers (Linux)' || github.event_name == 'workflow_dispatch' && 'Manual request · Shared card page in three browsers (Linux)' || 'Branch push · Shared card page in three browsers (Linux)' }}
     # With the repository variable CI_PULL_REQUEST_ONLY set to true, a push
     # skips this job and the branch's pull request runs it (.capabilities/ci-pull-request-only.md).
     if: ${{ !(github.event_name == 'push' && vars.CI_PULL_REQUEST_ONLY == 'true') }}

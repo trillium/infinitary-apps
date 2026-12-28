@@ -1,0 +1,8 @@
+{
+  "exclusions": [
+    {
+      "id": "fork-main-check-nightly",
+      "reason": "This change moves when the fork's own main check runs; it does not change Infinitary's behavior for a person."
+    }
+  ]
+}

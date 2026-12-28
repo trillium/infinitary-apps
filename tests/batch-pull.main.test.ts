@@ -515,7 +515,8 @@ describe("main's check leaving a push that merged an outside pull request to the
     // One that cancelled itself after its alpha wait, because main moved, or
     // a paused one, shows the wait's jobs and no left job.
     const waited = runJobNames("main.yml", {
-      github: { event_name: "push", sha: parent },
+      // infinitary-labs' push: a fork's push starts no alpha wait (main.yml).
+      github: { event_name: "push", repository_owner: "infinitary-labs", sha: parent },
       // It waited for the alpha cut from main run 204, as alpha-wait.yml names it.
       needs: {
         find: { outputs: { alphas: "[204]", waited: "true" } },

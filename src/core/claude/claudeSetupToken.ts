@@ -3,8 +3,8 @@ import { type HostProgram, runHostProgram } from "../hostProgram";
 
 /**
  * A Claude setup token: the long-lived token `claude setup-token` prints for
- * a Claude subscription, which a run hands to the client as
- * `CLAUDE_CODE_OAUTH_TOKEN` in place of an interactive sign-in
+ * a Claude subscription, which a run hands to the client on
+ * descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) in place of an interactive sign-in
  * (docs/claude-client.md, "A Claude setup token").
  *
  * Where it comes from is the person's own program, named in the run's
@@ -16,7 +16,7 @@ import { type HostProgram, runHostProgram } from "../hostProgram";
  *
  * `claudeEnvFor` removes `CLAUDE_CODE_OAUTH_TOKEN` from every client's
  * environment on purpose: an ambient token would silently serve a login the
- * person never connected here. This is the one sanctioned way back in, and
+ * person never connected here. Descriptor 3 is the one sanctioned way back in, and
  * it is per client: the session that asked for it gets it, nothing else.
  */
 

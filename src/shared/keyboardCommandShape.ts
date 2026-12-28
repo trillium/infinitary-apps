@@ -66,6 +66,8 @@ export type CommandRisk = "view" | "edit" | "navigate" | "close";
 export type CommandSection = "devices" | "secrets" | "secretsTab" | "calls";
 export type CommandSections = Partial<Record<CommandSection, boolean>> & {
   browserDisabled?: boolean;
+  /** Whether Zen mode's switch is on; Zen's command is not offered while it is off. */
+  zenOffered?: boolean;
 };
 
 export function isBrowserCommand(id: string): boolean {

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "working-tree-bare-add-guard",
+      "reason": "check:changed and test:repeats set the variable a git guard on some machines asks for before the bare git add of their scratch index, so both run on a Mac whose search path puts that guard before git; only how the project is checked changes."
+    }
+  ]
+}

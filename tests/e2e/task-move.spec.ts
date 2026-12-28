@@ -19,6 +19,7 @@ import { captainTurn, renderWake } from "../../src/core/orchestrator/wakes";
 import { catalogRefreshesSettled } from "../../src/core/pi/modelRuntime";
 import { MOVING_KEEPS_PLACE } from "../../src/core/placed/loadLine";
 import { HERE } from "../../src/shared/deviceNames";
+import { deviceSetupTitle } from "../../src/shared/deviceSetup";
 import { deviceLabel } from "../../src/shared/devices";
 import * as m from "../../src/shared/i18n/messages.generated";
 import {
@@ -28,6 +29,7 @@ import {
   moveOutOfReach,
 } from "../../src/shared/recordBar";
 import { RUNS_ON_THIS_MAC } from "../../src/shared/repos";
+import { signInPlace } from "../../src/shared/signIns";
 import type { TaskView } from "../../src/shared/tasks";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
@@ -153,6 +155,13 @@ async function homeAndComputer(options: { heavyRuns?: boolean } = {}) {
   apps.push(app);
   const { page } = app;
   const { deviceId, dataDir } = await joinComputer(app, "infinitary-e2e-computer-", options);
+  // The join raises the Mac mini's setup card (device-setup.spec.ts is its
+  // journey). Standing on the stage before the first message, it keeps each
+  // message's conversation up until `ask` closes it; on an empty stage, a
+  // card arriving during the turn would take the stage and close the
+  // conversation first (docs/composer.md, "The conversation").
+  const setup = deviceSetupTitle(signInPlace({ name: MINI, user: BUILDER.name, onThisMac: true }));
+  await expect(shownCard(page, setup)).toBeVisible();
   return { app, page, deviceId, dataDir };
 }
 
@@ -218,7 +227,9 @@ async function ask(app: LaunchedApp, words: string, calls: ScriptedCall[]): Prom
   await expect
     .poll(answer.outcome, { timeout: 30_000 })
     .toMatchObject({ state: "closed", results: calls.map(() => expect.any(String)) });
-  // The send brings the conversation up over the stage and the side panels the journeys read next.
+  // A reply in words leaves up the conversation the message brought up, and
+  // expanding Tasks while that wide card stands folds the side panels away:
+  // a row press racing the fold loses its focus or its Enter.
   await leaveConversation(app.page);
   return answer.outcome().results;
 }

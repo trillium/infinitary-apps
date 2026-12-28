@@ -38,6 +38,7 @@ class PhoneApp : Application() {
         PhoneFormats.skeletons = { skeleton, locale -> android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton) }
         appearance = PhoneAppearance(PreferencesSaved(this))
         foldPrefs = PhoneFoldPrefs(PreferencesSaved(this))
+        CardReader.use(this, PreferencesSaved(this))
         alerts = CardAlerts(this)
         val scope = MainScope()
         // Each write of the widget's record redraws the widget and offers its waiting cards as app shortcuts.

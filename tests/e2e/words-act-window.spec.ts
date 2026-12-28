@@ -176,4 +176,29 @@ test("words typed in a controlling window open the joining link there alone, and
     expect(await wordsLines(home.page)).toHaveLength(before);
     await expect(studio.page.locator("[data-device-link]")).toHaveCount(0);
   });
+
+  // FORK-1149: the Project map switch is drawn at the home and in the window that controls it, and the window's press reaches the home.
+  await test.step("the Project map row is on at the home and in the window, and the window turns it off and on", async () => {
+    await studio.page.keyboard.press("Escape");
+    for (const app of [home, studio]) {
+      await app.page.getByRole("button", { name: "Settings", exact: true }).click();
+      await app.page.getByRole("tab", { name: "General", exact: true }).click();
+      await expect(settingRow(app.page, "project-map").getByRole("switch")).toHaveAttribute(
+        "aria-checked",
+        "true",
+        { timeout: 30_000 },
+      );
+    }
+    const toggle = settingRow(studio.page, "project-map").getByRole("switch");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-checked", "false");
+    await expect
+      .poll(() => home.page.evaluate(() => window.infinitary.settings.getProjectMap()))
+      .toBe(false);
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-checked", "true");
+    await expect
+      .poll(() => home.page.evaluate(() => window.infinitary.settings.getProjectMap()))
+      .toBe(true);
+  });
 });

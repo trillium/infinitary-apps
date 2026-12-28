@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-home-install",
+      "reason": "Repo rule for the fork only: scripts/fork-home-install.sh builds fork main and switches the home to it, and docs/rebuild.md describes the nightly job; it changes nothing in the app a person opens."
+    }
+  ]
+}

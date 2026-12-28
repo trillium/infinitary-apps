@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-fork-home-install-f5877fea1",
+      "reason": "Names a landed commit in the fork's .capabilities/fork-home-install.md; it changes no code a person runs."
+    }
+  ]
+}

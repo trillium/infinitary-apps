@@ -12,8 +12,10 @@ vi.setConfig({ testTimeout: 30_000 });
  * A setup token reaches the installed client on descriptor 3 and is the
  * Bearer credential it sends, and an empty descriptor leaves it signed out.
  * The claim rests on the client, so the client runs here, started by the same
- * spawn the session uses. Confirmed on Claude Code 2.1.337. A machine with no
- * client skips; an older client fails.
+ * spawn the session uses. A crew session names its task, which on Linux starts
+ * the client through a shell that must pass the descriptor on (FORK-1599: the
+ * setup tokens are on all the systems). Confirmed on Claude Code 2.1.337. A
+ * machine with no client skips; an older client fails.
  */
 
 const TOKEN = "sk-ant-oat01-stand-in-for-the-descriptor";
@@ -23,6 +25,7 @@ let base = "";
 let executable: string | undefined;
 let version: string | undefined;
 const seen: string[] = [];
+let clientErrors = "";
 
 beforeAll(async () => {
   executable = resolveClaudeExecutable();
@@ -43,14 +46,25 @@ afterAll(async () => {
   await new Promise<void>((resolve) => server.close(() => resolve()));
 });
 
-async function runClient(token: string): Promise<string> {
+async function runClient(token: string, owner?: string): Promise<string> {
   if (!executable) throw new Error("The installed Claude client is missing.");
   const home = scratchDir("infinitary-setup-token-client-");
-  const child = claudeClientSpawn({ token })({
+  const child = claudeClientSpawn({ token, ...(owner ? { owner } : {}) })({
     command: executable,
     args: ["-p", "hi"],
     env: {
       PATH: process.env.PATH,
+      // SystemRoot is what a Windows program needs to open a socket; the home folders keep the client in the scratch folder and the temp folders are the runner's own.
+      ...(process.platform === "win32"
+        ? {
+            SystemRoot: process.env.SystemRoot,
+            USERPROFILE: home,
+            APPDATA: `${home}\\AppData`,
+            LOCALAPPDATA: `${home}\\AppData\\Local`,
+            TEMP: process.env.TEMP,
+            TMP: process.env.TMP,
+          }
+        : {}),
       HOME: home,
       CLAUDE_CONFIG_DIR: `${home}/c`,
       ANTHROPIC_BASE_URL: base,
@@ -63,6 +77,12 @@ async function runClient(token: string): Promise<string> {
   child.stdout.on("data", (chunk: string) => {
     output += chunk;
   });
+  // The spawn's declared type omits stderr, which the real child has.
+  const stderr = (child as { stderr?: NodeJS.ReadableStream }).stderr;
+  stderr?.setEncoding?.("utf8");
+  stderr?.on("data", (chunk: string) => {
+    clientErrors += chunk;
+  });
   const timer = setTimeout(() => child.kill("SIGKILL"), 25_000);
   await new Promise<void>((resolve) => child.on("exit", () => resolve()));
   clearTimeout(timer);
@@ -70,17 +90,16 @@ async function runClient(token: string): Promise<string> {
 }
 
 describe("the installed client and a setup token on descriptor 3", () => {
-  it.skipIf(!resolveClaudeExecutable())(
-    "sends the stand-in token as its Bearer credential",
-    async () => {
-      expect(compareVersions(version ?? "0.0.0", DESCRIPTOR_CLIENT_FLOOR)).toBeGreaterThanOrEqual(
-        0,
-      );
-      seen.length = 0;
-      await runClient(TOKEN);
-      expect(seen).toContain(`Bearer ${TOKEN}`);
-    },
-  );
+  it.skipIf(!resolveClaudeExecutable()).each([
+    ["a session of no task", undefined],
+    ["a crew session", "setup_token_check"],
+  ])("sends the stand-in token as its Bearer credential: %s", async (_session, owner) => {
+    expect(compareVersions(version ?? "0.0.0", DESCRIPTOR_CLIENT_FLOOR)).toBeGreaterThanOrEqual(0);
+    seen.length = 0;
+    clientErrors = "";
+    await runClient(TOKEN, owner);
+    expect(seen, `client stderr: ${clientErrors.slice(0, 2000)}`).toContain(`Bearer ${TOKEN}`);
+  });
 
   it.skipIf(!resolveClaudeExecutable())(
     "ends at Not logged in, sending no request, when the descriptor is empty",

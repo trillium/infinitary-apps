@@ -1146,6 +1146,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "bounds the open-external request a window may send; a thread keeps a longer address as words to select and copy",
     ),
   },
+  "src/shared/cardRefs.ts": {
+    CARD_ID_MAX_CHARS: record("a longer card-shaped word is left as words; real ids run to about 78 characters"),
+  },
   "src/shared/cardNotes.ts": {
     NOTE_LINE_POINTS_MAX: physical("a longer line is thinned evenly as it is drawn; its start and end are kept"),
     NOTE_PLACE_LINES_MAX: physical("refused as an invalid note; the window writes one line to a note"),
@@ -1367,6 +1370,8 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_HATS_LINES_MAX: physical("none yet: lines past the bound wear no hat, as with the window's own scan limit"),
     FRAME_HATS_LINE_MAX: physical("none yet: a line past the bound is cut, so its later words wear no hat"),
     FRAME_HATS_EDIT_MAX: physical("refused as locked: a word past the bound is not edited"),
+    FRAME_READ_LINES_MAX: physical("none yet: a body's lines past the bound are not read aloud"),
+    FRAME_READ_LINE_MAX: physical("none yet: a line's words past the bound are not read aloud"),
     FRAME_PICTURE_ALT_MAX: physical("none yet: the image message is dropped; the picture does not open"),
     FRAME_PICTURE_WHERE_MAX: physical("clipped by the bridge to fit the viewer's header; the card body keeps the whole header"),
     FRAME_EXPAND_STATE_MAX: physical("inf.expand returns false and posts nothing; the part opens its still picture"),
@@ -1379,6 +1384,9 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
     FRAME_COPY_TEXT_MAX: physical(
       "a card body's markup is at most 512 KiB (FRAME_TEMPLATE_MAX_BYTES), so a block's shown text never reaches 1 MiB; the frame's own copy still holds a longer one",
     ),
+  },
+  "src/shared/cursorlessWords.ts": {
+    SPOKEN_FORMS_MAX_BYTES: physical("none yet: the page shows Cursorless's own words and says the Talon file could not be read"),
   },
   "src/shared/plugins/frameDocument.ts": {
     FRAME_TEMPLATE_MAX_BYTES: physical(

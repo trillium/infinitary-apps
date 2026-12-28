@@ -23,6 +23,7 @@ import { CardLinksSection } from "./CardLinksSection";
 import { ClaudePolicySection } from "./ClaudePolicySection";
 import { CrewActionsRow } from "./CrewActionsRow";
 import { CrewFinishesDeclaredRow } from "./CrewFinishesDeclaredRow";
+import { DailyLockRow } from "./DailyLockRow";
 import { purgedTasksText, YOUR_PANELS_WORDS } from "./generalWords";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { HooksRow } from "./HooksRow";
@@ -30,6 +31,7 @@ import { KeptFilesRow } from "./KeptFilesRow";
 import { LocalSeatSection } from "./LocalSeatSection";
 import { OffPanelList } from "./OffPanelList";
 import { OrganizationSection } from "./OrganizationSection";
+import { ProjectMapRow } from "./ProjectMapRow";
 import { ResetRow } from "./ResetRow";
 import { ScreenStepsRow } from "./ScreenStepsRow";
 import { SharingSection } from "./SharingSection";
@@ -696,6 +698,8 @@ export function GeneralTab() {
         <CrewActionsRow />
         <CrewFinishesDeclaredRow />
         <ScreenStepsRow />
+        <DailyLockRow />
+        {(!remote || thisMac.projectMap === true) && <ProjectMapRow />}
         <HooksRow />
         {!remote && <DictationRow />}
         {!remote && <YourPanelsRow />}

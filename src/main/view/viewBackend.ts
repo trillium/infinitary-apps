@@ -40,9 +40,13 @@ import {
   holdsPrivateNetwork,
   tailscaleReport,
 } from "@core/tailscale/privateNetwork";
+import { sendDoorCall } from "@core/toolActivity/sendHome";
 import { AppFollowsHome } from "@core/update/appFollowsHome";
+import { followHomeCopy, type HomeCopyOptions } from "@core/update/homeCopyFollow";
 import type { UpdateChecker } from "@core/update/updateChecker";
+import { createUpdateSaving } from "@core/update/updateWork";
 import {
+  APP_FETCH_AS_VIEW,
   APP_FOLLOW_HOME_FIRST,
   APP_FOLLOWS_HOME,
   APP_UPDATE_LIVE,
@@ -80,6 +84,7 @@ import type { SecretBringInput } from "@shared/secretBring";
 import { SECRET_COPY_WORDS, type SecretsView, secretActionSchema } from "@shared/secrets";
 import { HOME_GOODBYE_LIVE } from "@shared/standby";
 import type { TailscaleStatus } from "@shared/tailscale";
+import type { SentToolCall } from "@shared/toolActivity";
 import {
   answerKeyReminders,
   answerLocalTailscale,
@@ -105,8 +110,10 @@ import { skippedAnswersFor } from "./cardAnswerSkipped";
 import { noteWordsUnheard, pressInputFor } from "./cardPressInput";
 import { crewmateFilesUnheard, crewmateLineTooLong } from "./crewmateTabFiles";
 import { crewTranscriptArgsFor } from "./crewTranscriptHeld";
+import { hatsChangeMissing } from "./hatsGate";
 import { HeardCards } from "./heardCards";
 import { homeCardReads } from "./homeCardReads";
+import { fetchHomeCopy } from "./homeCopyFetch";
 import { signInRequestForHome } from "./legacySignInChannels";
 import { MacApprover } from "./macApprover";
 import { namedHere, namedHereError } from "./namedHere";
@@ -124,6 +131,7 @@ import { WindowScreens } from "./windowScreens";
 /** A reset of the first mate's computer asked from here (`home-reset.md`, docs/reset.md). */
 const HOME_RESET = contractChange("home-reset");
 const WORDS_ACT_SWITCH = contractChange("words-act-switch");
+const PROJECT_STAGES = contractChange("project-stages");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
 /** The first mate takes any attached file up to 25 MB together in one message (docs/composer.md, "Files"). */
@@ -140,9 +148,14 @@ const CUSTOM_ALLOWANCE_READER = contractChange("custom-allowance-reader");
 const COMPUTER_SIGN_IN_ANOTHER = contractChange("computer-sign-in-another");
 /** Settings -> Secrets from a view (`secrets-from-a-view.md`). */
 const SECRETS_FROM_A_VIEW = contractChange("secrets-from-a-view");
-/** The Cursorless hats row a window reads and saves (`hats-settings.md`). */
-const HATS_SETTINGS = contractChange("hats-settings");
 const CURSORLESS_CHEATSHEET_SWITCH = contractChange("cursorless-cheatsheet-switch");
+/** Hat stability in the hats row (`hats-stability.md`). */
+const HATS_STABILITY = contractChange("hats-stability");
+/** Cursorless's word separators, a row beside the hats row (`cursorless-engine-settings.md`). */
+const CURSORLESS_ENGINE_SETTINGS = contractChange("cursorless-engine-settings");
+/** Settings → Keyboard → Line enders, read and saved there (`line-enders-settings.md`). */
+const LINE_ENDERS_SETTINGS = contractChange("line-enders-settings");
+const CARD_BUTTON_WORDS_SWITCH = contractChange("card-button-words");
 const PAIRED_SECRET_COPY = contractChange("paired-secret-copy");
 const SIGNED_SECRET_REMOVALS = contractChange("signed-secret-removals");
 const SECRET_APPROVER_FROM_CONTROLLER = contractChange("secret-approver-from-controller");
@@ -230,19 +243,33 @@ export const VIEW_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
   "inf:secrets:changed",
   // The Cursorless row, whole, after every write there, so this Mac's window draws hats by the first mate's switch.
   "inf:settings:hats",
+  // One confirmation on the first mate's computer opens this window too.
+  "inf:daily-lock:changed",
   "inf:settings:cursorless-cheatsheet",
+  "inf:settings:cursorless-engine",
+  "inf:settings:line-enders",
+  "inf:settings:card-button-words",
   // The captain's panels, drawn here from the first mate's own files.
   "inf:plugins:personal",
   "inf:plugins:db",
 ]);
 
-/** The requests of the Cursorless hats row. */
-const HATS_CHANNELS: ReadonlySet<string> = new Set(
-  ["get", "set"].map((verb) => `inf:settings:hats:${verb}`),
-);
 // The Cheatsheet panel switch beside the hats row (`cursorless-cheatsheet-switch.md`).
 const CHEATSHEET_CHANNELS: ReadonlySet<string> = new Set(
   ["get", "set"].map((verb) => `inf:settings:cursorless-cheatsheet:${verb}`),
+);
+
+// Word separators beside the hats row (`cursorless-engine-settings.md`).
+const ENGINE_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:cursorless-engine:${verb}`),
+);
+
+const LINE_ENDERS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:line-enders:${verb}`),
+);
+// The switch for saying a card's button (`card-button-words.md`).
+const CARD_BUTTON_WORDS_CHANNELS: ReadonlySet<string> = new Set(
+  ["get", "set"].map((verb) => `inf:settings:card-button-words:${verb}`),
 );
 
 /** A panel being built shows only in a window on the first mate's own computer. */
@@ -287,6 +314,12 @@ export type ViewBackendOptions = {
   onMovedHere?: () => void;
   /** This Mac's own installed app's update checker. */
   updates: UpdateChecker;
+  /**
+   * A fork build whose updates are off follows its home from the home's own
+   * copy (docs/view.md, "A fork build follows the home's own copy"); absent,
+   * `updates` follows alone.
+   */
+  homeCopy?: Omit<HomeCopyOptions, "fetch" | "saving"> & Partial<Pick<HomeCopyOptions, "fetch">>;
   /**
    * Opens a page in this computer's browser: one the first mate would have
    * opened there (`inf:app:open-page`). Absent, such a page is not opened.
@@ -460,6 +493,7 @@ function macAuthentication(host: MacApproverHost | undefined) {
 
 const POLICY_LOCKED_VALUES = contractChange("policy-locked-values");
 const HOME_FIRST = contractChange(APP_FOLLOW_HOME_FIRST);
+const FETCH_AS_VIEW = contractChange(APP_FETCH_AS_VIEW);
 
 export class ViewBackend {
   readonly look: ViewLook;
@@ -585,7 +619,27 @@ export class ViewBackend {
         : null;
     this.taking?.watchReach();
     this.follows = new AppFollowsHome({
-      updates: options.updates,
+      updates: options.homeCopy
+        ? followHomeCopy(options.updates, {
+            ...options.homeCopy,
+            saving: createUpdateSaving(undefined),
+            fetch: async (into, signal) => {
+              // A home from before `app-fetch-as-view` refuses the request's field.
+              if (
+                !options.homeCopy?.fetch &&
+                !listsChange(this.link.state().homeChanges, FETCH_AS_VIEW)
+              )
+                throw Object.assign(new Error(m.updateHomeCopyOlderHome()), { refused: "older" });
+              await (
+                options.homeCopy?.fetch ??
+                fetchHomeCopy(options.record.grant, {
+                  ...(options.find ? { find: options.find } : {}),
+                  ...(options.dialTailscale ? { dialTailscale: options.dialTailscale } : {}),
+                })
+              )(into, signal);
+            },
+          })
+        : options.updates,
       homeVersion: () => this.homeAppVersion(),
       tell: (report) => {
         const { homeVersion, homeChanges } = this.link.state();
@@ -880,6 +934,11 @@ export class ViewBackend {
     return this.commands.on;
   }
 
+  /** Sends a command this computer's own door ran to that first mate's tool-call feed (docs/tool-activity.md). */
+  sendToolActivity(call: SentToolCall): Promise<void> {
+    return sendDoorCall(this.link, call);
+  }
+
   thisMac(): ThisMac {
     const state = this.link.state();
     return {
@@ -903,6 +962,7 @@ export class ViewBackend {
         : {}),
       ...(listsChange(state.homeChanges, HOME_RESET) ? { homeResets: true as const } : {}),
       ...(listsChange(state.homeChanges, WORDS_ACT_SWITCH) ? { wordsActs: true as const } : {}),
+      ...(listsChange(state.homeChanges, PROJECT_STAGES) ? { projectMap: true as const } : {}),
       ...(listsChange(state.homeChanges, PICTURE_SETS) ? { pictureSets: true as const } : {}),
       ...(listsChange(state.homeChanges, ANY_FILES) ? { anyFiles: true as const } : {}),
       ...(listsChange(state.homeChanges, PANEL_SETTINGS) ? { panelSettings: true as const } : {}),
@@ -1009,14 +1069,37 @@ export class ViewBackend {
     }
     if (!isViewInvokeChannel(channel))
       throw new Error(`${channel} is answered only on ${HOME.the}.`);
-    // A home without the change has no hats row to read or save, so nothing is sent.
-    if (HATS_CHANNELS.has(channel) && !listsChange(this.link.state().homeChanges, HATS_SETTINGS))
+    if (hatsChangeMissing(channel, this.link.state().homeChanges))
+      throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
+    // A home without hat stability reads a saved hats row strictly, so a row carrying it is not sent.
+    if (
+      channel === "inf:settings:hats:set" &&
+      typeof rawArgs[0] === "object" &&
+      rawArgs[0] !== null &&
+      "stability" in rawArgs[0] &&
+      !listsChange(this.link.state().homeChanges, HATS_STABILITY)
+    )
       throw new Error(m.viewHatsUpdateThere({ mac: this.homeName() }));
     if (
       CHEATSHEET_CHANNELS.has(channel) &&
       !listsChange(this.link.state().homeChanges, CURSORLESS_CHEATSHEET_SWITCH)
     )
       throw new Error(m.viewCheatsheetUpdateThere({ mac: this.homeName() }));
+    if (
+      ENGINE_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CURSORLESS_ENGINE_SETTINGS)
+    )
+      throw new Error(m.viewCursorlessEngineUpdateThere({ mac: this.homeName() }));
+    if (
+      LINE_ENDERS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, LINE_ENDERS_SETTINGS)
+    )
+      throw new Error(m.viewLineEndersUpdateThere({ mac: this.homeName() }));
+    if (
+      CARD_BUTTON_WORDS_CHANNELS.has(channel) &&
+      !listsChange(this.link.state().homeChanges, CARD_BUTTON_WORDS_SWITCH)
+    )
+      throw new Error(m.viewCardButtonWordsUpdateThere({ mac: this.homeName() }));
     // A home without the change keeps no trail to read (docs/interaction-trail.md).
     if (
       channel === "inf:trail:records" &&

@@ -51,6 +51,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 في **الإعدادات**، تحت **لوحة المفاتيح**، تبدأ مجموعة **Cursorless** قيد التشغيل، وتظهر قبعة فوق حرف واحد من كل كلمة في النافذة.
 أوقفها هناك فلا تُرسَم أي قبعة.
 أما **الإعدادات** نفسها فلا تضع قبعة إلا فوق ما يمكنك الضغط عليه أو اختياره، مثل قسم أو زر أو سمة.
+ولا قبعة فوق أول أربعة خيارات في البطاقة، فلكل منها مفتاحه، ولا فوق **جارٍ العمل…**.
 **اختيار كلمة بقبعتها** يبدأ وضع القبعات: اكتب الحرف الذي تحت قبعة رمادية لتسمّي كلمتها، أو اضغط <kbd>⇧</kbd> (<kbd>Shift</kbd>) مع حرف لون أولًا، مثل <kbd>⇧B</kbd> للأزرق.
 اضغط <kbd>⌃</kbd> (<kbd>Ctrl</kbd>) مع <kbd>C</kbd> للنسخ، أو <kbd>B</kbd> لإحضار الكلمة إلى مربع الرسالة الذي كنت فيه، أو <kbd>O</kbd> لفتح رابط أو زر، أو <kbd>X</kbd> لرميها، أو <kbd>G</kbd> لتغييرها.
 مفتاح Backspace يتراجع عن مفتاح، ومفتاح Escape يخرج.
@@ -101,7 +102,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧H</kbd> في غير أثناء الكتابة, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧L</kbd> في غير أثناء الكتابة, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
@@ -134,6 +135,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -148,6 +150,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>G T</kbd> في غير أثناء الكتابة, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> في غير أثناء الكتابة |
 | علامة التبويب السابقة | <kbd>G ⇧T</kbd> في غير أثناء الكتابة, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> في غير أثناء الكتابة |
@@ -187,6 +190,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيقاف كل عمليات الأتمتة مؤقت&#1611;ا | — | — |
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -261,7 +265,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⌃X ←</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+X ←</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⌃X →</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+X →</kbd> في غير أثناء الكتابة, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
@@ -294,6 +298,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -308,6 +313,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>⌃⇥</kbd> | <kbd>Ctrl+Tab</kbd> |
 | علامة التبويب السابقة | <kbd>⌃⇧⇥</kbd> | <kbd>Ctrl+Shift+Tab</kbd> |
@@ -347,6 +353,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيقاف كل عمليات الأتمتة مؤقت&#1611;ا | — | — |
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -421,7 +428,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
@@ -454,6 +461,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -468,6 +476,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>⌃⇥</kbd> | — |
 | علامة التبويب السابقة | <kbd>⌃⇧⇥</kbd> | — |
@@ -507,6 +516,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيقاف كل عمليات الأتمتة مؤقت&#1611;ا | — | — |
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -581,7 +591,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧H</kbd> في غير أثناء الكتابة, <kbd>⌃B P</kbd>, <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Shift+H</kbd> في غير أثناء الكتابة, <kbd>Ctrl+B P</kbd>, <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧L</kbd> في غير أثناء الكتابة, <kbd>⌃B N</kbd>, <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Shift+L</kbd> في غير أثناء الكتابة, <kbd>Ctrl+B N</kbd>, <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
@@ -614,6 +624,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>⌘&#92;</kbd> | <kbd>Z A</kbd> في غير أثناء الكتابة, <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -628,6 +639,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | <kbd>G T</kbd> في غير أثناء الكتابة, <kbd>⌃⇥</kbd> | <kbd>G T</kbd> في غير أثناء الكتابة |
 | علامة التبويب السابقة | <kbd>G ⇧T</kbd> في غير أثناء الكتابة, <kbd>⌃⇧⇥</kbd> | <kbd>G Shift+T</kbd> في غير أثناء الكتابة |
@@ -667,6 +679,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيقاف كل عمليات الأتمتة مؤقت&#1611;ا | — | — |
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |
@@ -741,7 +754,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | عرض البطاقة السابقة | <kbd>⇧⌘&#91;</kbd>, <kbd>⇧⌘&#123;</kbd> | <kbd>Ctrl+Shift+&#91;</kbd>, <kbd>Ctrl+Shift+&#123;</kbd> |
 | عرض البطاقة التالية | <kbd>⇧⌘&#93;</kbd>, <kbd>⇧⌘&#125;</kbd> | <kbd>Ctrl+Shift+&#93;</kbd>, <kbd>Ctrl+Shift+&#125;</kbd> |
 | عرض البطاقة الجديدة التالية | <kbd>⌥⇧⌘&#93;</kbd>, <kbd>⌥⇧⌘&#125;</kbd> | <kbd>Ctrl+Alt+Shift+&#93;</kbd>, <kbd>Ctrl+Alt+Shift+&#125;</kbd> |
-| Screen steps | <kbd>⌥⇧⌘S</kbd> | <kbd>Ctrl+Alt+Shift+S</kbd> |
+| Go back to the last card you used | <kbd>⌥⌘B</kbd> | <kbd>Ctrl+Alt+B</kbd> |
 | التبديل بين كومة البطاقات وقائمة البطاقات | <kbd>⇧⌘U</kbd> | <kbd>Ctrl+Shift+U</kbd> |
 | إظهار العرض على اليسار | <kbd>⌥⌘←</kbd> | — |
 | إظهار العرض على اليمين | <kbd>⌥⌘→</kbd> | — |
@@ -774,6 +787,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إظهار سلسلة البطاقة أو إخفاؤها | <kbd>⌘&#92;</kbd> | <kbd>Ctrl+&#92;</kbd> |
 | الانتقال إلى رسائل السلسلة الجديدة | — | — |
 | تشغيل صوت البطاقة أو إيقافه مؤقت&#1611;ا | — | — |
+| Read the shown card aloud | <kbd>⌥⌘R</kbd> | <kbd>Ctrl+Alt+R</kbd> |
 | عرض المعلومات | — | — |
 | عرض الخط الزمني | — | — |
 | عرض البطاقات | — | — |
@@ -788,6 +802,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | تبديل نموذج المهمة | — | — |
 | إغلاق المهمة كمنجزة | — | — |
 | تعديل وسوم المهمة | — | — |
+| Fast path or leave fast path for the task | <kbd>⌥⇧⌘F</kbd> | <kbd>Ctrl+Alt+Shift+F</kbd> |
 | عرض المتصفح | — | — |
 | علامة التبويب التالية | — | — |
 | علامة التبويب السابقة | — | — |
@@ -827,6 +842,7 @@ import { TabItem, Tabs } from '@astrojs/starlight/components';
 | إيقاف كل عمليات الأتمتة مؤقت&#1611;ا | — | — |
 | تشغيل الموسيقى الهادئة أو إيقافها | <kbd>⌥⌘P</kbd> | <kbd>Ctrl+Alt+P</kbd> |
 | اختيار الموسيقى الهادئة | — | — |
+| Enter or leave Zen mode | <kbd>⌥⌘Z</kbd> | <kbd>Ctrl+Alt+Z</kbd> |
 | تجميع رسوم الطاقم المتحركة حسب الحاسوب | — | — |
 | تجميع رسوم الطاقم المتحركة حسب المشروع | — | — |
 | بلا تجميع في رسوم الطاقم المتحركة | — | — |

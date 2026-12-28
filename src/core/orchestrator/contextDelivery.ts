@@ -16,6 +16,8 @@ import { createHash } from "node:crypto";
  * that complete one went out, while the same turn runs, carries only what
  * changed since it, since a session reads its inputs in the order they
  * went (FORK-1089: two complete copies in one request after a summary).
+ * Once the session refuses an input that view rests on, or the turn ends
+ * with it unread, the next input is complete again.
  */
 
 /** One section of a context: rows by a stable id, or one value. */
@@ -64,6 +66,8 @@ export class ContextDelivery {
    * built meanwhile is rendered against it, so it carries only its changes.
    */
   private sent: View | undefined;
+  /** The digests of the exact inputs `sent` rests on. */
+  private sentBy = new Set<string>();
   private generation = 0;
   private offers = new Map<string, Offer>();
   private expected = new Map<string, Offer[]>();
@@ -79,17 +83,31 @@ export class ContextDelivery {
    */
   reset(): void {
     this.view = undefined;
-    this.sent = undefined;
+    this.forgetSent();
     this.generation += 1;
   }
 
   /**
-   * The turn that sent the inputs ended: one it did not read may never be
-   * read (a held steer is taken back, a failed turn's words go again), so
-   * an input built from now on rests only on a witnessed read.
+   * The turn that sent the inputs ended, the app's own or one the client ran
+   * on its own: one it did not read may never be read (a held steer is taken
+   * back, a failed turn's words go again), so an input built from now on
+   * rests only on a witnessed read.
    */
   turnEnded(): void {
+    this.forgetSent();
+  }
+
+  /**
+   * The session refused this exact input, so the model never reads it: an
+   * unread base that rests on it is gone, and the next input is complete.
+   */
+  refused(framedText: string): void {
+    if (this.sentBy.has(sha256(framedText))) this.forgetSent();
+  }
+
+  private forgetSent(): void {
     this.sent = undefined;
+    this.sentBy.clear();
   }
 
   /**
@@ -189,12 +207,14 @@ export class ContextDelivery {
   expect(framedText: string): void {
     const carried = [...this.offers].filter(([body]) => framedText.includes(body));
     if (carried.length === 0) return;
+    const sha = sha256(framedText);
     for (const [, offer] of carried) {
       if (this.view !== undefined || offer.generation !== this.generation) continue;
       // A changes-only input extends a complete one still unread, never starts a chain.
-      if (offer.complete || this.sent !== undefined) this.sent = offer.view;
+      if (!offer.complete && this.sent === undefined) continue;
+      this.sent = offer.view;
+      this.sentBy.add(sha);
     }
-    const sha = sha256(framedText);
     this.expected.set(sha, [...(this.expected.get(sha) ?? []), ...carried.map(([, o]) => o)]);
     while (this.expected.size > OFFERS_KEPT) {
       const oldest = this.expected.keys().next().value;

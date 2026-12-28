@@ -11,6 +11,12 @@ type Rests = Record<"record" | "outside" | "physical", (way: string) => LimitEnt
 
 /** Takes the ledger's own words for a fact: reading them from limits.ts would meet them before that file has set them. */
 export const forkLimits = ({ record, outside, physical }: Rests): Record<string, Record<string, LimitEntry>> => ({
+  // One batch call's answer travels back through the connector's door (docs/connector.md, "Many cards in one call").
+  "src/core/connector/batchTools.ts": {
+    BATCH_MAX: physical(
+      "a longer list is refused naming 50, and nothing is read or pressed; the program sends the rest in another call",
+    ),
+  },
   // Talon's command-server protocol (docs/talon-door.md): the client writes the request and reads the answer within its own timeout.
   "src/main/commandServer/commandServerIo.ts": {
     REQUEST_MAX_AGE_MS: outside(
@@ -26,6 +32,17 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
   "src/core/decisions/botCommentScreen.ts": {
     LIMIT: physical(
       "a longer comment goes to the model with its first 7,500 and last 2,500 characters and a mark where the middle is left out, so a review's closing summary still shows",
+    ),
+  },
+  // The stale card check (docs/stale-cards.md).
+  "src/shared/staleCards.ts": {
+    STALE_DETAIL_LIMIT: physical(
+      "the captain's words, or a card's title and button, go to the model as their first 300 characters with a mark where the rest is left out",
+    ),
+  },
+  "src/core/decisions/staleCardCheck.ts": {
+    STALE_WORDS_LIMIT: physical(
+      "a longer card goes to the model with its first 3,000 and last 1,000 characters and a mark where the middle is left out, so its closing question still shows",
     ),
   },
   // The interaction trail (docs/interaction-trail.md): what one side keeps on
@@ -131,6 +148,9 @@ export const forkLimits = ({ record, outside, physical }: Rests): Record<string,
     MAX_FRAME_BYTES: physical("a larger frame closes that page's socket; send a smaller request"),
     MAX_WAITING_BYTES: physical("a page that reads nothing is disconnected; it reloads by itself when it is back"),
     LOG_BUDGET: physical("the rest of a page's lines in that window are dropped and counted in one line; read them again with ?refresh=1"),
+  },
+  "src/main/toolActivity/feedServer.ts": {
+    STREAMS_MAX: physical("one more page following the stream is answered 503; it reads /live/recent every 2 seconds instead"),
   },
   "src/shared/logLinks.ts": {
     LOG_LINK_NAME_MAX: physical("a longer device name is refused; use a shorter one"),

@@ -199,6 +199,8 @@ export type TurnFacts =
        */
       kind: "conversation-restart";
       restart: CrewmateRestart;
+      /** Earlier restarts no turn was told of, folded into this one (`foldRestarts.ts`). */
+      also?: CrewmateRestart[];
       /** The task's key, which `tasks` reads its record by. */
       taskKey: string;
       /** The brief its first turn served, when the record holds it. */
@@ -383,6 +385,7 @@ export const TURN_WORDS: KindWords<TurnFacts> = {
   "conversation-restart": (facts) =>
     crewmateRestartText({
       restart: facts.restart,
+      ...(facts.also ? { also: facts.also } : {}),
       taskKey: facts.taskKey,
       ...(facts.brief ? { brief: facts.brief } : {}),
       ...(facts.reviewRest ? { reviewRest: true as const } : {}),

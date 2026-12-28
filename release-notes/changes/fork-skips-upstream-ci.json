@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-skips-upstream-ci",
+      "reason": "Internal: the fork's own repository skips upstream's Android and Windows checks and disables two cache-filling workflows; nothing a person sees in the app changes."
+    }
+  ]
+}

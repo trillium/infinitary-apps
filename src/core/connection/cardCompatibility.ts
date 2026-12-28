@@ -62,8 +62,12 @@ export const SIDE_BY_SIDE_VIEWS = contractChange("side-by-side-views");
 export const NEW_OPENS_CARDS = contractChange("new-opens-cards");
 /** A choice leaving its card at once, in the look (`choice-leaves-at-once.md`). */
 export const CHOICE_LEAVES_AT_ONCE = contractChange("choice-leaves-at-once");
+/** Going back to the last card used, in the look (`card-back.md`). */
+export const CARD_BACK = contractChange("card-back");
 /** The app finishing what a crewmate declared, in the look (`crew-finishes-declared.md`). */
 export const CREW_FINISHES_DECLARED = contractChange("crew-finishes-declared");
+/** A card's Read aloud, in the look (`read-cards-aloud.md`). */
+export const READ_CARDS_ALOUD = contractChange("read-cards-aloud");
 /** The list of what a build adds, in the look (`build-contents.md`). */
 export const BUILD_CONTENTS = contractChange("build-contents");
 /** A sent message opening the conversation, in the look (`send-opens-conversation.md`). */
@@ -72,8 +76,21 @@ export const SEND_OPENS_CONVERSATION = contractChange("send-opens-conversation")
 export const HATS_LINE_HEIGHT = contractChange("hats-line-height");
 /** The card cursor under Cursorless, in the look (`cursorless-card-cursor.md`). */
 export const CURSORLESS_CARD_CURSOR = contractChange("cursorless-card-cursor");
+/** The Fast path presses on a task's record, rows and tiles, in the look (`fast-path-presses.md`). */
+export const FAST_PATH_PRESSES = contractChange("fast-path-presses");
+/** The window title naming the view, in the look (`window-title-names-view.md`). */
+export const WINDOW_TITLE_NAMES_VIEW = contractChange("window-title-names-view");
+/** Next tab following the view, in the look (`next-tab-follows-view.md`). */
+export const NEXT_TAB_FOLLOWS_VIEW = contractChange("next-tab-follows-view");
+
+/** Computers' short names linked in cards, in the look (`computer-links.md`). */
+export const COMPUTER_LINKS = contractChange("computer-links");
+/** Zen mode's switch and a window's state in the look (`zen-mode.md`). */
+export const ZEN_MODE = contractChange("zen-mode");
 /** Task keys drawn as project names in the look (`task-key-names.md`). */
 export const TASK_KEY_NAMES = contractChange("task-key-names");
+/** How tradeoff tables are drawn, in the look (`tradeoff-chart.md`). */
+export const TRADEOFF_CHART = contractChange("tradeoff-chart");
 /** Sizes below 100 in the look (`smaller-sizes.md`). */
 export const SMALLER_SIZES = contractChange("smaller-sizes");
 /**
@@ -124,6 +141,17 @@ export const HOME_ADDED_ADDRESSES = contractChange("home-added-addresses");
 export const PHONE_TAILSCALE = contractChange(PHONE_TAILSCALE_CHANGE);
 /** The answers and push of where devices find a home, which an older desktop reads strictly. */
 const ADDRESS_CHANNELS = new Set(["inf:devices:addresses", "inf:devices:address:set"]);
+
+/** Hat stability in the Cursorless hats row (`hats-stability.md`). */
+export const HATS_STABILITY = contractChange("hats-stability");
+/** What `unreadLook` names for a view that reads the hats row without hat stability. */
+export const HATS_STABILITY_UNREAD = "hatsStability";
+/** The hats row's read, its write's answer and its push, which a view reads strictly. */
+const HATS_ROW_CHANNELS = new Set([
+  "inf:settings:hats",
+  "inf:settings:hats:get",
+  "inf:settings:hats:set",
+]);
 
 /** A view that can edit a local MCP command reads the row’s capability flag. */
 export const MCP_COMMAND_EDIT = contractChange("mcp-command-edit");
@@ -490,6 +518,8 @@ export function lookFor(channel: string, value: unknown, unread: readonly string
   )
     return (value as { grouping?: unknown }).grouping === "none" ? { grouping: "computer" } : value;
   if (ADDRESS_CHANNELS.has(channel)) return without(value, unread);
+  if (HATS_ROW_CHANNELS.has(channel))
+    return unread.includes(HATS_STABILITY_UNREAD) ? without(value, ["stability"]) : value;
   if (devicesRead(channel, unread)) {
     const fields = DEVICE_FIELDS.filter((field) => unread.includes(field));
     // An update's question for the address carries the line by hand, and a
@@ -1059,6 +1089,7 @@ function lookPushFor(entry: JournalEntry, spelling: Spelling, unread: readonly s
     entry.channel === "inf:shell:preferences" ||
     entry.channel === "inf:plugins:personal" ||
     ADDRESS_CHANNELS.has(entry.channel) ||
+    HATS_ROW_CHANNELS.has(entry.channel) ||
     integrationRowsRead(entry.channel, unread) ||
     devicesRead(entry.channel, unread);
   if (unread.length === 0 || !looks) return spelled;

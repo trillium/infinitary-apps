@@ -475,7 +475,7 @@ private fun LastRounds(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(PhoneTheme.space3)) {
         older?.let {
             Round(it, "last-turn-older", Modifier.alpha(olderAlpha), busy = false, sending = false, open = if (faded) null else open,
-                report = report.takeIf { _ -> !faded && PhoneOutputReport.reportable(it.reply) })
+                report = report.takeIf { _ -> !faded && PhoneOutputReport.reportable(it.reply) }, speaks = !faded)
         }
         val moves = revertible?.takeIf { sending == null && newest.card == null && it == newest.askId }
             ?.let { ask -> TakeBackMoves(revert = { revert(ask) }, edit = { edit(newest, ask) }) }
@@ -502,6 +502,8 @@ private fun Round(
     open: (() -> Unit)?,
     moves: TakeBackMoves? = null,
     report: (() -> Unit)? = null,
+    /** Whether the reply's speaker shows: a dissolved older round keeps its room but offers nothing. */
+    speaks: Boolean = true,
 ) {
     val palette = LocalPalette.current
     var menu by remember { mutableStateOf(false) }
@@ -551,7 +553,7 @@ private fun Round(
             Row(Modifier.fillMaxWidth().heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(10.dp).background(if (working) palette.hot else palette.accent, CircleShape))
                 Spacer(Modifier.size(PhoneTheme.space2))
-                Box {
+                Box(Modifier.weight(1f)) {
                     val tap by rememberUpdatedState(open)
                     // A long press on words a model wrote offers Report; a tap still opens the Conversation.
                     val reports = if (report == null) Modifier else Modifier
@@ -570,7 +572,9 @@ private fun Round(
                     )
                     report?.let { ReplyMenu(replyMenu, { replyMenu = false }, it, tag) }
                 }
+                if (speaks) reply?.let { MessageReadButton(listOf(it.shown), tag = "read-aloud-reply") }
             }
+            if (tag == "last-turn") MessageReadingStrip()
         } else if (card == null) {
             Spacer(Modifier.fillMaxWidth().height(24.dp))
         }

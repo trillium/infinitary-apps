@@ -7,7 +7,7 @@ When the card should change too, the author revises it and passes the answer as 
 Captain-approved on the Lavish board on 2026-09-20 ("cards-as-threads over a decision model - ship it"); the decided design is section R4 of `fm3000-card-close-decision-model-s1/report.md`, R1-R3 carry the review rounds in the captain's own words, and `board/thread-prototype.html` is the shell prototype the captain reviewed.
 This file is the one home for the feature as built (phase 1 and phase 2).
 
-Only a card's own author withdraws it.
+Only a card's own author withdraws it, with one exception: the stale card check ends a card the facts overtook ("A card that no longer applies" below).
 Minus puts decisions and pending notes aside and reads ordinary completed notes; it never chooses or ends work.
 The first mate does not close someone else's card to relay the captain's words (`CardService.close` refuses that and names the door).
 
@@ -24,8 +24,15 @@ Delivery is not awaited, exactly as a card click's round-trip is not: the messag
 A line the captain types in a task's Crewmate tab rides the same lane as the captain's own steer, stamped `via: "crewmate-tab"`, with no card and no thread (`docs/task-card-tabs.md`, "Typing").
 While the captain's kept merge approval stands on the task, the captain's reply, like the captain's line in the Crewmate tab, is guidance that holds that merge until the crewmate declares its impact (`docs/delivery-rigor.md`, "A kept merge approval").
 
+## A card that no longer applies
+
+The stale card check (`docs/stale-cards.md`) reads each open crewmate or first mate card when a typed fact behind it moves, and asks one question of the decision model.
+An answer of overtaken ends the card in place: the row resolves as an author's withdrawal, so its task's gate lifts, and a card the captain had seen stays drawn as an ended card with the line "No longer applies:", the fact and its time.
+The author is woken once with the fact, in words about the captain in the third person.
+An answer of unclear puts one app line at the top of the body and leaves the buttons; the author's next revision, which replaces the body, clears it, and an ended card never shows it.
+
 A reply resolves nothing, except a line its author signs off ("Signing off" below) or marks as settling its decision ("Settled by your reply" below).
-The buttons stay pinned; explicit choices, task endings and author withdrawals retire cards, while minus puts them away.
+The buttons stay pinned; explicit choices, task endings, author withdrawals and the stale card check retire cards, while minus puts them away.
 
 The captain’s minimize corner is presentation only (INF-1879): a decision or a note stays open, and a note is read only by its own Done or Got it (INF-2794).
 A minimized decision or pending note sends no close steer, and consent waits rather than becoming a refusal.
@@ -528,8 +535,9 @@ The rails keep their panels while folded, which is why `--rail-docked-*` (what t
 In place is the last rung - a segmented control in the card's head swaps the body for the message list - and needs a stage under 720px: the window's 960px minimum never gives one, and the card overlay's narrow panel always does (`docs/card-overlay.md`).
 A line that arrives after the thread's first read - the captain's own reply, or its author's answer - turns the control to the thread, as it opens a collapsed thread beside the card.
 
-A message's words link every recorded task's key (`KeyedText`) and every address the safe opener takes, an https address anywhere or an http one to this computer, written as words (INF-7045's plan, part 2; `LinkedText`).
+A message's words link every recorded task's key (`KeyedText`) and every address the safe opener takes, an https address anywhere or an http one to this computer, written as words (INF-7045's plan, part 2; `LinkedText`), and a short name and port of one of the person's own computers, such as `macbook:8300`, to its http address (`docs/card-authoring.md`, "Style").
 The split is `splitCardBodyUrls` in `src/shared/linkify.ts`, so trailing punctuation and an unmatched closing bracket stay outside the link, and a key inside an address stays part of it.
+A card id the computer keeps (`card-fm-165-fe1b84`) in those words is a link too: the window reads `cards.named` (the preload's window API, not a plugin read, since the read catalog names nothing card-shaped), and a click or Enter opens the card by the Conversation tile's path.
 A click or Enter on the address, only the captain's own, opens it in the default browser through the app's opener; the phone's thread splits a message the same way (`docs/ios.md`, "Cards on the phone").
 
 A request card for the captain's help in a task's browser has a second place: beside the page in the browser view opened from it, as a column of its own with the card on top, its thread under it and its field at the foot (`docs/task-browser.md`, "The request beside the page").
@@ -798,7 +806,7 @@ A view without the body bridge says “This part cannot be shown in this view”
 Edit in that view explains that editing is unavailable, rather than silently doing nothing.
 The author reads a Pointed at block after the captain's words, with the kind, excerpt, range offsets, body line and optional comment.
 Each note on a card's part also names its place in words, so a reader can tell which of many like words it marks: the label or line holding the picked words, the question legend or else the heading above them, and on a rule's run card (`docs/automation.md`, "A run's card") the row's task, card title and card id, as `body line 1, in "Start a plan now", under question "What happens with #406?", in the row for INF-12 "Plans for this round's issues" (card card-1)`.
-The host reads that place when the note is sent, from the card's body as the captain saw it and as the card's frame draws it (`cardBodyMarkup` over `cardBodyHtml`, whose part text the frame counts a note's characters in), with the app's own words in English or in the app's language, whichever holds the quoted words, and saves it on the note as `where` (`src/shared/cardNoteWhere.ts`), replacing any a view sent.
+The host reads that place when the note is sent, from the card's body as the captain saw it and as the card's frame draws it (`cardBodyMarkup` over `cardBodyHtml`, whose part text the frame counts a note's characters in), with the app's own words in English or in the app's language and its tradeoff tables drawn as bars or as the radar, whichever holds the quoted words, and saves it on the note as `where` (`src/shared/cardNoteWhere.ts`), replacing any a view sent.
 A line longer than `NOTE_WHERE_PHRASE_MAX` characters is cut around the picked words, and every other phrase at its end.
 When the note's part is not in that body, or its characters no longer hold the note's words, the line says the place was not found and why, and names nothing else.
 The first mate is told to give a note only to the task or item that place names, to ask in the card's thread when the place leaves it open, and to read where a note was written before telling a task to drop it, then search the tasks for the note's words and take it out of every task that place does not name (`HANDOFF`, `src/core/prompts/cardContract.ts`); `scripts/evals/notePlace.ts` checks it on a live turn (`docs/account-evaluation.md`, "Note place evaluation").
@@ -851,7 +859,7 @@ A view whose hello does not list it, the phone included, reads each such note fo
 A draft's notes are never folded: a desktop view that keeps card drafts and does not list the change reads a waiting note without its place or page, and once it changes that card's notes every window reads that note with no mark (`src/shared/contract-changes/card-note-places.md`).
 
 `cardNoteMarks.test.ts` holds a mark's geometry as a pointer or the keys make it, and where each number is drawn.
-`tests/cardNotes.test.ts` holds the place's bounds, the numbering and the author's lines, `src/core/orchestrator/cardNoteWhere.test.ts` a note's place in words on a run card and a plain card, and `cardCompatibility.test.ts` the fold for a view that reads no place.
+`tests/cardNotes.test.ts` holds the place's bounds, the numbering and the author's lines, `src/core/orchestrator/cardNoteWhere.test.ts` a note's place in words on a run card and a plain card, `src/shared/tradeoffBars.test.ts` a note's place under either tradeoff drawing, and `cardCompatibility.test.ts` the fold for a view that reads no place.
 `tests/browser/card-picture-marks.test.tsx` marks a drawing by keys in the real viewer, marks over the note being written, opens the viewer from the queued note, reads the note of a replaced picture, and reads the pictures a reply carries: one per marked picture, at its own size, with its marks drawn in.
 A journey in `tests/e2e/card-annotations.spec.ts` marks a card's picture by pointer and its drawing by keys, and reads the crewmate's side: each numbered place and one picture per marked picture.
 

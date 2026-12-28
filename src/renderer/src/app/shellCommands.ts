@@ -1,4 +1,6 @@
+import { PRESS_CARD_BUTTON } from "@shared/cardButtonWords";
 import type { SnoozeChoice } from "@shared/cardSnooze";
+import { CONFIRM_DAILY_LOCK_COMMAND, DAILY_LOCK_ANSWERS } from "@shared/dailyLock";
 import { FEEDBACK_DRAFT } from "@shared/feedback";
 import * as m from "@shared/i18n/messages.generated";
 import {
@@ -49,6 +51,7 @@ import {
   tabTaskOf,
 } from "../cards/taskTabs";
 import { crewOrbit } from "../character/crew/crewSignal";
+import { followTalonState, pressSaidButton } from "../commandServer/talonState";
 import { SAVE_PICTURE_EVENT } from "../design/cards/PictureViewer";
 import { thisDesktop } from "../design/core/desktop";
 import { installedKeymap } from "../design/core/installedKeys";
@@ -66,11 +69,14 @@ import { homeNoticeParts } from "../settings/homeUpdateWords";
 import { checkModels, offersModelCheck } from "../settings/modelChecks";
 import { startSecretsMove } from "../settings/secretsMove";
 import { askWrapped } from "../settings/wrappedAsk";
+import { areaTabStep } from "./areaTabs";
+import { canGoBack, goBackToCard } from "./cardBack";
 import { cardReadyForCommands, cardStage } from "./cardStage";
 import { windowCommandLabels } from "./commandLabels";
 import { commandRefusal, FIND_A_TASK, type WindowFacts } from "./commandRefusals";
 import { commandOffered, commandRows } from "./commandRows";
 import { callRefusal, mainMessageRefusal } from "./composer";
+import { confirmDailyLockByWord, dailyLocked } from "./dailyLockState";
 import { landLostFocus, typingWhereFocusRested } from "./focusLanding";
 import { available, modalOpen } from "./focusRecovery";
 import { goToPlace, noPlaceWords, placeExists, taskNamed } from "./goTo";
@@ -219,6 +225,9 @@ const moveComputerButton = (entryId: string) =>
 /** The shown record's Model value, a button where its model menu may switch the task. */
 const modelMenuButton = (entryId: string) => shownPart(entryId, "[data-record-model-menu]");
 
+/** The shown record's Fast path or Leave fast path, drawn while the press is on and the work is open. */
+const fastPathButton = (entryId: string) => shownPart(entryId, "[data-record-fast-path]");
+
 const closeDoneButton = (entryId: string) => shownPart(entryId, "[data-record-close-done]:enabled");
 
 /** The shown record's Edit tags, on its Info tab while its project has tags. */
@@ -252,6 +261,10 @@ const threadJumpButton = (entryId: string) => shownPart(entryId, "[data-thread-j
 /** The shown card's sound strip's Play or Pause (docs/card-authoring.md, "Sound clips"). */
 const soundToggle = (entryId: string) =>
   shownPart(entryId, "[data-card-sound] button[data-sound-toggle]:not(:disabled)");
+
+/** The shown card's speaker: Read aloud, or Stop reading while it reads (docs/card-authoring.md, "Reading a card aloud"). */
+const readAloudButton = (entryId: string) =>
+  shownPart(entryId, "button[data-card-read-aloud]:not(:disabled)");
 
 /**
  * The shown card's Done or Got it, or on the resting list the lit row's
@@ -525,6 +538,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const [first] = stackOf(useShellStore.getState());
     if (first && !isHeldEntry(first)) useShellStore.getState().focusCard(first.id);
   },
+  "cards.back": () => void goBackToCard(useShellStore),
   "cards.view": () => {
     const s = useShellStore.getState();
     // Side by side it moves the keyboard between the list and the card,
@@ -600,6 +614,7 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "cards.thread": () => onShownCard((stage) => stage.thread?.()),
   "cards.thread-new": () => toShownPart(threadJumpButton, (button) => button.click()),
   "cards.sound": () => toShownPart(soundToggle, (button) => button.click()),
+  "cards.read-aloud": () => toShownPart(readAloudButton, (button) => button.click()),
   "cards.show-info": () => toTab("cards.show-info"),
   "cards.show-timeline": () => toTab("cards.show-timeline"),
   "cards.show-cards": () => toTab("cards.show-cards"),
@@ -624,9 +639,12 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
   "task.close-done": () => toShownPart(closeDoneButton, (button) => button.click()),
   // The click itself: the menu opens with focus on its first tag.
   "task.edit-tags": editTags,
+  "task.fast-path": () => toShownPart(fastPathButton, (button) => button.click()),
   "cards.show-browser": () => toTab("cards.show-browser"),
-  "cards.next-tab": () => toTab("cards.next-tab"),
-  "cards.previous-tab": () => toTab("cards.previous-tab"),
+  "cards.next-tab": () =>
+    (areaTabStep(useShellStore.getState(), 1) ?? (() => toTab("cards.next-tab")))(),
+  "cards.previous-tab": () =>
+    (areaTabStep(useShellStore.getState(), -1) ?? (() => toTab("cards.previous-tab")))(),
   "settings.open": () => useShellStore.getState().setView("settings"),
   "settings.keyboard": () =>
     openSettingsAt("keyboard", KEYBOARD_SEARCH, (search) => search.focus({ preventScroll: true })),
@@ -755,6 +773,11 @@ const SHELL_COMMANDS: Readonly<Record<ShellCommandId, (via: CommandVia) => void>
     const s = useShellStore.getState();
     s.setAmbientMusic(!s.ambientMusic);
   },
+  // Refused while Zen mode is not offered (commandRefusals.ts), so this never runs then.
+  "window.zen": () => {
+    const s = useShellStore.getState();
+    s.setZen(!s.zen);
+  },
   "ambient.style": () => openStyleList(),
   "crew-grouping.computer": () => useShellStore.getState().setCrewGrouping("computer"),
   "crew-grouping.project": () => useShellStore.getState().setCrewGrouping("project"),
@@ -871,6 +894,7 @@ function windowFacts(s: ShellState): WindowFacts {
   const entryId = shownEntry(s)?.id;
   return {
     cardArriving: entryId !== undefined && !cardReadyForCommands(s, entryId),
+    cardBack: canGoBack(s),
     dialogOpen: modalOpen(),
     onCall: callOn(useCallStore.getState()),
     viewerPointAt: viewerPointAt() !== null,
@@ -924,6 +948,10 @@ function windowFacts(s: ShellState): WindowFacts {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && soundToggle(id) !== null;
     })(),
+    readAloud: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && readAloudButton(id) !== null;
+    })(),
     taskMove: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && moveComputerButton(id) !== null;
@@ -935,6 +963,11 @@ function windowFacts(s: ShellState): WindowFacts {
     taskCloseDone: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
       return !!id && closeDoneButton(id) !== null;
+    })(),
+    fastPathPressesOff: useShellStore.getState().fastPathPresses === false,
+    taskFastPath: (() => {
+      const id = shownEntry(useShellStore.getState())?.id;
+      return !!id && fastPathButton(id) !== null;
     })(),
     taskEditTags: (() => {
       const id = shownEntry(useShellStore.getState())?.id;
@@ -1033,7 +1066,8 @@ export function focusPanelCard(entryId: string): void {
  * ran. Command search closes itself before it runs what was chosen in it.
  */
 export function runWindowCommand(id: WindowCommandId | PanelCommandId, via: CommandVia): boolean {
-  if (windowCommandRefusal(id) !== null) return false;
+  // Under the daily lock no command acts on what the cover hides (docs/daily-lock.md).
+  if (dailyLocked() || windowCommandRefusal(id) !== null) return false;
   if (isPanelCommandId(id)) runPanelCommand(pluginHost, id, focusPanelCard);
   else if (isShellCommand(id)) SHELL_COMMANDS[id](via);
   else void window.infinitary.keyboard.run(id).catch(() => {});
@@ -1144,6 +1178,10 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   // Talon's command client: the engine loads only now, never with the window.
   if (ask.kind === "command-server") {
+    // The captain's word for the daily lock needs no Cursorless (docs/daily-lock.md).
+    if (ask.commandId === CONFIRM_DAILY_LOCK_COMMAND) return confirmDailyLockByWord();
+    // A said button needs no hats, so it is answered whatever the Cursorless switch says.
+    if (ask.commandId === PRESS_CARD_BUTTON) return pressSaidButton(ask.args);
     // With the Cursorless switch off nothing loads the engine, whoever asks.
     if (!hatsView().settings.enabled) return { ran: false, message: CURSORLESS_OFF_WORDS };
     const { runCommandServerRequest } = await import("../commandServer/runRequest");
@@ -1163,6 +1201,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
     devices: s.devicesShown,
     secrets: s.secretsShown,
     secretsTab: s.secretsShown || s.secretsSitesOnly,
+    zenOffered: s.zenOffered,
   };
   if (ask.kind === "list") {
     const rows = commandRows(
@@ -1203,6 +1242,7 @@ export async function answerWindowRun(ask: WindowRunAsk): Promise<WindowRunAnswe
   }
   const refusal = windowRunRefusal(ask.command, panels);
   if (refusal) return { ran: false, why: "unknown", message: refusal };
+  if (dailyLocked()) return { ran: false, message: DAILY_LOCK_ANSWERS.shows };
   const mistaken = unknownRun(ask);
   if (mistaken) return mistaken;
   const target = windowTargetOf(ask.command);
@@ -1265,6 +1305,7 @@ export function followShellCommands(): () => void {
   const stopMoves = window.infinitary.keyboard.onMove(({ key, frame }) => {
     if (!handleFrameCursorMove(key, frame)) moveInFrame(key, frame);
   });
+  const stopTalonState = followTalonState();
   // A command asked from outside the window answers by the ask's id.
   const stopRuns = window.infinitary.keyboard.onRunAsked(({ id, ask }) => {
     void answerWindowRun(ask)
@@ -1281,6 +1322,7 @@ export function followShellCommands(): () => void {
     stopCommands();
     stopMoves();
     stopRuns();
+    stopTalonState();
   };
   void window.infinitary.keyboard
     .keymap()

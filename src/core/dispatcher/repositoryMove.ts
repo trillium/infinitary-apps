@@ -9,7 +9,7 @@ import {
 } from "../workspace/repositoryMove";
 
 type MoveServices = Pick<CoreServices, "repos" | "tasks" | "scheduler"> &
-  Partial<Pick<CoreServices, "projectRunbooks" | "projectPanels">>;
+  Partial<Pick<CoreServices, "projectRunbooks" | "projectPanels" | "projectStages">>;
 
 function impactOf(
   services: Pick<MoveServices, "tasks" | "scheduler" | "projectRunbooks" | "projectPanels">,
@@ -60,7 +60,10 @@ export function moveRepositories(
       // otherwise leave them nothing to follow.
       for (const repo of move.repos) services.scheduler.followRepository(repo.id, project.id);
       for (const source of move.sources)
-        if (source.empties) services.scheduler.moveProject(source.id, project.id);
+        if (source.empties) {
+          services.scheduler.moveProject(source.id, project.id);
+          services.projectStages?.service.carryMap(source.id, project.id);
+        }
       joined = project;
       return project;
     },

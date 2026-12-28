@@ -64,7 +64,7 @@ import { PROTOCOL_VERSION } from "@shared/ipc";
 import { macVersionArgument, majorVersion, platformArgument } from "@shared/platform";
 import { FRAME_FOCUS_BLINK_FEATURE } from "@shared/plugins/containment";
 import type { ReleaseNotesView } from "@shared/releaseTracking";
-import { remoteAllowed } from "@shared/remoteAccess";
+import { NETWORK_KINDS, remoteAllowed, someRemoteAllowed } from "@shared/remoteAccess";
 import { app, BrowserWindow, dialog, Menu, nativeTheme, powerMonitor, session } from "electron";
 import { hostDesktop, hostPlatform, hostSystemVersion } from "../core/platform";
 import { relaunchInstalledCopy } from "./appImageRestart";
@@ -98,6 +98,7 @@ import {
   startAtLoginFor,
 } from "./host/electronHost";
 import { createElectronKeychainFile } from "./host/electronKeychain";
+import { homeCopyFor } from "./host/homeCopyFor";
 import {
   approverCustodyForMoves,
   nativeApproverForView,
@@ -148,6 +149,7 @@ import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
 import { windowRuns } from "./shellWindowRuns";
 import { ownStartEntry } from "./startAtBootContext";
+import { startToolActivityFeed, toolActivityFeedPlace } from "./toolActivity/feedServer";
 import { showTrayIcon } from "./trayIcon";
 import {
   chooseUserDataDir,
@@ -159,7 +161,8 @@ import {
 import { createVoiceHelper, speechPlace } from "./voice/voiceHelper";
 import { VoiceModelService } from "./voice/voiceModelService";
 import { handleVoiceModelProtocol } from "./voice/voiceProtocol";
-import { webViewControlFor } from "./webView/start";
+import type { WebViewControl, WebViewSwitch } from "./webView/control";
+import { webViewBesideCommand, webViewControlFor, webViewSwitchKind } from "./webView/start";
 import { WindowDoor } from "./windowDoor";
 import { appWindows, confirmationWindow, mainWindowOpen, startWindowsOver } from "./windows";
 import { ensureWindowsGit, GIT_SETUP_WORDS, windowsGitDeps } from "./windowsGitSetup";
@@ -914,11 +917,22 @@ export async function startApp(
           ...(standbyLock ? { standbyLock: standbyLock.custody } : {}),
           ...(approver ? { approver } : {}),
         });
-      // The web view's switch is made further down; the log page's address reads it when asked.
-      let webViewSwitch: ReturnType<typeof webViewControlFor> | null = null;
+      // The web view this process serves is made further down; the log page's address reads it when asked.
+      const serving: { current: WebViewControl | null } = { current: null };
+      const servedWebView = () => {
+        if (!serving.current) throw new Error("This first mate serves no web view.");
+        return serving.current;
+      };
       const host = createElectronHost({
-        webViewPage: () => webViewSwitch?.logPage() ?? null,
+        webViewPage: () => serving.current?.logPage() ?? null,
         resetForController: resets.forController,
+        // The control exists once the shell does; a window beside this process asks it then.
+        webView: {
+          state: () => servedWebView().state(),
+          set: (on) => servedWebView().set(on),
+          setReach: (reach) => servedWebView().setReach(reach),
+          setKeyless: (on) => servedWebView().setKeyless(on),
+        },
         // Beside a command's first mate, that first mate ends first, with its
         // crew's work saved, before this window's update replaces the copy.
         prepareUpdateRestart: async () => {
@@ -1363,6 +1377,22 @@ export async function startApp(
           // (docs/managed-policy.md, "The update channel").
           policy: channelPolicyOf(policy),
         }),
+        // A fork build follows its home from the home's own copy; never beside a run,
+        // whose bundle the run itself is started from (AGENTS.md, scripts/app-switch.sh).
+        ...(() => {
+          const homeCopy = besideRun
+            ? undefined
+            : homeCopyFor({
+                env: process.env,
+                packaged: app.isPackaged,
+                updatesOff: host.app.updatesOff === true,
+                platform: hostPlatform(),
+                executable: process.execPath,
+                dataDir,
+                quit: () => app.quit(),
+              });
+          return homeCopy ? { homeCopy } : {};
+        })(),
       });
       if (besideRun && starter)
         void moveLoginToCommand(starter, host.presence, commandStart ?? Promise.resolve(true));
@@ -1495,20 +1525,39 @@ export async function startApp(
         ...(overlayMarks ? { mark: (line: string) => console.info(`[card overlay] ${line}`) } : {}),
       });
       cardOverlay.controller.subscribe((value) => broadcast("inf:overlay:settings", value));
-      const webView = webViewControlFor({
-        shell,
-        mainDir,
-        dataDir,
-        keyReminders: reminders,
-        cardOverlay,
+      // The web view serves by default from the one process that runs an installed home's own
+      // first mate, on the account's own data folder (docs/web-view.md, "Turning it on"). A window
+      // beside a command serves nothing: it shows and sets the command's. A development run, an
+      // isolated home, a view of another computer, a computer that only runs work and a home whose
+      // organization leaves no network kind open stay off unless asked.
+      const networkOpen = someRemoteAllowed(policy.current().effective, NETWORK_KINDS);
+      const switchKind = webViewSwitchKind({
+        packaged: app.isPackaged,
+        isolated: Boolean(isolatedUserDataDir),
+        ownDataFolder: userDataChoice.kind === "flavor",
+        runsFirstMate: Boolean(shell.core()),
+        besideRun,
+        networkOpen,
       });
+      const served =
+        switchKind === "beside"
+          ? null
+          : webViewControlFor({
+              shell,
+              mainDir,
+              dataDir,
+              keyReminders: reminders,
+              cardOverlay,
+              defaultOn: switchKind === "default",
+            });
+      serving.current = served;
+      const webView: WebViewSwitch = served ?? webViewBesideCommand(shell, dataDir, networkOpen);
       // The yes of the work this computer runs for another first mate, read and answered here.
       const workLocalYes = new WorkLocalYes({
         workDir: work.place.dataDir,
         broadcast: (state) => broadcast("inf:local-yes:work", state),
       });
       workLocalYes.start();
-      webViewSwitch = webView;
       registerIpc({
         workLocalYes,
         rendererSource,
@@ -1527,6 +1576,15 @@ export async function startApp(
         .open()
         .catch((caught) => console.warn("[infinitary] web view did not start:", caught));
       app.once("will-quit", () => void webView.close());
+      // Each tool call and command, for a sidecar display (docs/tool-activity.md): it listens while
+      // its setting is on where the core runs, and on loopback alone where the organization leaves
+      // no network kind open, as the rest of the home does (docs/managed-policy.md).
+      const feedPlace = toolActivityFeedPlace(process.env);
+      const toolActivityFeed = startToolActivityFeed({
+        ...feedPlace,
+        tailnet: feedPlace.tailnet && networkOpen,
+      });
+      app.once("will-quit", () => void toolActivityFeed.stop());
       handleVoiceModelProtocol(voiceModel);
       handleFrameProtocol({
         mounts: frameMounts,

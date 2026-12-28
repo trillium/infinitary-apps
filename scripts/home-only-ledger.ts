@@ -89,6 +89,12 @@ export const LEDGER: Ledger = {
   // screen the run names.
   "inf:window:run": tool,
   "inf:window:commands": tool,
+  // The fork's web view beside a background run (docs/web-view.md, "A window beside a command"):
+  // the window shows and sets the web view of its own computer, which the run there serves.
+  "inf:run-web-view:state": windowOnly,
+  "inf:run-web-view:set": windowOnly,
+  "inf:run-web-view:reach": windowOnly,
+  "inf:run-web-view:keyless": windowOnly,
 
   "secret:copy": secrets,
   "secret:clear-copy": secrets,

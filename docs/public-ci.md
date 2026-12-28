@@ -232,6 +232,7 @@ The check-file flag, the agreement check and the Careful review check all start 
 The project keeps one repository Actions policy, "From-main pull request checks", whose body is `.github/actions-event-policy.json`: active, targeting those three workflow files by exact path, and allowing only the events they start on, `pull_request_target`, `issue_comment` and `workflow_dispatch`.
 A policy is an allowlist: a workflow it targets starts only on an event it names, and every other start fails at GitHub with nothing in the workflow file to show why.
 So a new trigger on one of those files, or a new workflow on `pull_request_target`, changes the file and the policy on GitHub in the same change; `tests/actions-event-policy.test.ts` holds the file to the workflows.
+In the fork, `trillium/infinitary-apps`, the file also lists `fork_ci-listed.yml` (`.capabilities/fork-ci-listed.md`), and the fork's own policy on GitHub allows every event on every workflow, so the policy there needs no change for it.
 Update the policy from the file with `PUT /repos/{owner}/{repo}/actions/policies/{policy_id}`, or under Settings, Actions, Policies, and read it back with `GET /repos/{owner}/{repo}/actions/policies`, which also lists any policy set above the project.
 GitHub's evaluate mode, which only records what a policy would block, is for Enterprise plans alone, so the policy is active from its creation.
 Workflows the policy does not target stay unrestricted, and none of them starts on `pull_request_target`.

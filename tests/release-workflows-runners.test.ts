@@ -611,6 +611,8 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
   // INF-5387's plan, piece 1: the phone request's chooser takes the journeys' chooser's fast line.
   const gate = ["journeys.yml:choose-journeys", "phone.yml:request"];
   const hostedAlways = [
+    // It must start at once to stop a failed run, which a fleet queue's wait defeats.
+    "ci.yml:cancel-run",
     "release.yml:resolve",
     "release.yml:notes",
     "release.yml:phone",
@@ -619,7 +621,8 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     "release.yml:upload",
     // INF-14511's goal: the shared card page's archive, built beside the release's other Linux jobs.
     "release.yml:share-page",
-    // Its browsers' system libraries install with sudo, which only GitHub's hosted machines give.
+    // Its browsers' system libraries install with root: LINUX_QUEUES's browsers kind takes
+    // this job, not LINUX_RUNNER, so it stays here (.capabilities/share-page-browsers-kind.md).
     "share-page.yml:browsers",
     "ios-release.yml:resolve",
     // The Apple readiness job must not bring its credentials onto the fleet.
@@ -761,6 +764,9 @@ it("sends every Linux job to LINUX_RUNNER, and hosted Ubuntu when it is unset, u
     // pull request check runs a few Git reads (.capabilities/README.md).
     "fork-ledger.yml:name-landed",
     "fork-ledger.yml:entry",
+    // The fork's wait for a pull request's ci run (.capabilities/fork-ci-listed.md):
+    // it may hold its machine for minutes, so it stays off the fleet's few places.
+    "fork_ci-listed.yml:wait",
   ];
   // INF-9050 (arm64-build-check): ARM64 Linux package jobs always run on
   // GitHub's free ubuntu-24.04-arm runner, never on x64 LINUX_RUNNER.

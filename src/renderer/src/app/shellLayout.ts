@@ -81,9 +81,13 @@ export function useShellLayout(): ShellLayout {
 /**
  * What folds the docked rails: a card that needs their room, the main
  * message, or Settings, which keeps its own centred composition while the
- * rails' panels keep their pages behind it.
+ * rails' panels keep their pages behind it. The daily lock folds them as
+ * Settings does (`App.tsx`).
+/**
+ * message, Settings, which keeps its own centred composition while the
+ * rails' panels keep their pages behind it, or Zen mode.
  */
-export type RailFold = "card" | "prompt" | "settings";
+export type RailFold = "card" | "prompt" | "settings" | "zen";
 
 const folding = new Set<RailFold>();
 const foldListeners = new Set<() => void>();

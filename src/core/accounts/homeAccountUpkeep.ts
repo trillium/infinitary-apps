@@ -10,6 +10,7 @@ import type { FirstmateAgent } from "../orchestrator/firstmateAgent";
 import type { Flagship } from "../orchestrator/flagship";
 import { TICK_PERIOD_MS, type Ticker } from "../orchestrator/ticker";
 import { accountKey, accountOnKey } from "../placed/placedAccounts";
+import { earlyResets } from "../quota/earlyReset";
 import type { startHomeCredits } from "../quota/homeCredits";
 import type { QuotaService } from "../quota/quotaService";
 import type { HomeRouting } from "../routing/homeRouting";
@@ -76,8 +77,8 @@ export function startHomeAccountUpkeep({
   reconcileFirstRun: () => void;
   step: StepRunner;
   selectors: HomeRouting["selectors"];
-  settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd">;
-  /** This Mac's setup-token folder adoption, when the installed app adopts it. */
+  settings: Pick<SettingsStore, "preferEnds" | "setPreferEnd" | "getEarlyReset">;
+  /** The home's setup-token folder adoption; absent where it adopts none (`installedTokenFolder`). */
   adoptTokens?: () => Promise<void>;
 }) {
   const { vault, served, refreshCatalogs, antigravity } = own;
@@ -95,13 +96,12 @@ export function startHomeAccountUpkeep({
   });
   // A token file placed in the folder is adopted within a tick, so the sign-in
   // card's Use a setup token needs no restart.
-  if (adoptTokens) {
-    ticker.register("setup-token-adopt", TICK_PERIOD_MS, async () => {
-      if (vault.setupTokens.busy()) return;
-      await adoptTokens();
-      syncClaudeCards();
-    });
-  }
+  const adoptTokenFiles = async () => {
+    if (!adoptTokens || vault.setupTokens.busy()) return;
+    await adoptTokens();
+    syncClaudeCards();
+  };
+  if (adoptTokens) ticker.register("setup-token-adopt", TICK_PERIOD_MS, adoptTokenFiles);
   // Models a read brought in or took away, seeded and said once each
   // (modelNews.ts), over every computer's read lists.
   const reconcileActivation = async () =>
@@ -115,6 +115,14 @@ export function startHomeAccountUpkeep({
       providerName: (providerId) => flagship.providerNameOf(providerId),
       note: (text) => broadcastEvent({ type: "firstmate_note", text }),
     });
+  // A limit a newer reading shows has reset ends its hold, on whichever
+  // computer holds it (docs/quota.md, "A limit that resets early").
+  const early = earlyResets({
+    computers: { ids: () => deviceSignIns.deviceIds(), at: (id) => computerPort.at(id) },
+    on: () => settings.getEarlyReset(),
+    now: ticker.now,
+    log: (line) => console.warn(`[quota] ${line}`),
+  });
   homeDevices.attachSignIns(
     computerReported({
       lastSaid: (deviceId) => deviceSignIns.lastSaid(deviceId),
@@ -128,6 +136,7 @@ export function startHomeAccountUpkeep({
       syncCards: () => {
         syncClaudeCards();
         syncSignInAgain();
+        void early.read();
       },
       sweepGates: (now) => supervisor.watch.sweepGates(now),
       modelNews: reconcileActivation,
@@ -160,8 +169,11 @@ export function startHomeAccountUpkeep({
         // A refresh may clear a quota-reset gate (R1).
         void supervisor.watch.sweepGates(ticker.now());
         void reconcileActivation();
+        void early.read();
       };
       void reconcileActivation();
+      // The token files the start left: new ones, and those with an unread login. Never awaited.
+      void adoptTokenFiles();
       // A settled read moved what an account serves: the catalog routing walks
       // is rebuilt over the last snapshot (no fetch), then the lists and news.
       const onCatalogSettled = () => {

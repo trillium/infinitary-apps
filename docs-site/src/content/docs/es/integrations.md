@@ -33,7 +33,7 @@ source:
   "#the-infinitary-command":
     "61175b3078ca0a47"
   "#connect-a-program-as-a-service":
-    "56b9f2d0f7215d9a"
+    "8636c7949522bdf8"
   "#log-links":
     "4f1113f25381eb61"
   "#private-sites":
@@ -482,6 +482,8 @@ También puede hacer más grande o más pequeño todo lo que hay en la ventana d
 Nombra la computadora y pide 80, 90, 100, 110, 125 o 150 %, o un paso más grande o más pequeño.
 **Let programs zoom your windows**, en **Servicios conectados**, impide que cualquier programa lo haga; está activado hasta que lo desactives.
 Un iPhone o iPad mantiene su propio Tamaño del texto, así que ningún programa lo cambia.
+Un programa con permiso para leer tus tarjetas puede leer hasta 50 en una sola petición, y uno con permiso para responder puede pulsar Entendido o Hecho en hasta 50 notas en una sola petición, así que no necesita una petición por tarjeta.
+**Let programs read and finish many cards at once**, en **Servicios conectados**, detiene ambas cosas; está activado hasta que lo desactives.
 Cuando un programa pulsa una opción en una tarjeta que muestra una pantalla, ese botón aparece pulsado allí antes de que la tarjeta se vaya, y los demás botones de la tarjeta esperan.
 Un programa con permiso para ver tus pantallas y leer tus tarjetas también puede tomar una imagen de una ventana tal como se ve en este momento, en esta computadora o en una ventana de Mac vinculada.
 El programa mira la imagen por sí mismo o la envía con sus palabras a tu primer oficial o al tripulante de una tarea.

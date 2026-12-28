@@ -423,7 +423,11 @@ describe("asking the captain when a connected program's press is refused", () =>
     await captainPresses(h, buttonOf(h, "allow-everything"));
 
     expect(call.connector.store.get("svc")?.everything).toBe(true);
-    expect(call.lines).toEqual(["Allowed svc to do everything, kinds added later included"]);
+    // The first line is the edit's own: every grant the file gives is told (docs/connector.md, "Writing a grant into the file").
+    expect(call.lines).toEqual([
+      "Gave svc: Merge",
+      "Allowed svc to do everything, kinds added later included",
+    ]);
   });
 
   it("tells the program the earlier words, not the card's, while the switch is off", async () => {

@@ -6,12 +6,14 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -35,7 +37,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -80,6 +82,13 @@ Wenn die Kamera nicht erlaubt ist, füg stattdessen den Link ein.
 Dein Telefon und dein Computer müssen im selben Netzwerk sein: im selben WLAN oder, wenn du unterwegs bist, im selben privaten Netzwerk.
 Verbinde dich nur mit deinem eigenen Computer.
 
+## Karten-IDs sind Links {#card-ids-are-links}
+
+Wenn der Erste Offizier im Gespräch oder im Verlauf einer Karte eine Karte mit ihrer ID nennt, etwa `card-fm-165-fe1b84`, ist die ID ein Link, solange dein Computer diese Karte noch führt.
+Tippe darauf, um eine Karte nach vorn zu holen, eine zur Seite gelegte Karte zurückzuholen oder eine beendete zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
+Auch der Schlüssel einer Aufgabe in diesen Worten, etwa `FORK-26`, ist ein Link: Tippe darauf, um den Eintrag dieser Aufgabe zu öffnen.
+
 ## Ein Beispiel ansehen {#look-around-a-sample}
 
 Wenn du noch keinen Computer zum Verbinden hast, tipp unter den drei Wegen auf **Ein Beispiel ansehen**.
@@ -113,6 +122,10 @@ Wenn deine Panels eingeschaltet sind, zeigt ein vierter Tab, **Panels**, sie unt
 Die Tasten eines Panels funktionieren dort auch, etwa **Jetzt starten** und **Pausieren** im Panel **Bündel** oder die Taste eines Panels, die eine Aufgabe startet oder einreiht: Tippe darauf, und es geschieht auf deinem Computer.
 Vom Telefon aus kann ein Panel das eigene Aussehen deines Computers, etwa sein Design, nicht ändern.
 Solange **Filter** das Telefon auf ein Projekt konzentriert, verlässt ein Panel, das du nur in anderen Projekten zeigst, **Panels**, und **Alle Projekte** bringt es an dieselbe Stelle zurück; siehe [Ein Panel nur in manchen Projekten zeigen](/de/panels/#show-a-panel-only-in-some-projects).
+
+Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile unter der Karte und das Nachrichtenfeld aus, sodass die Karte den Bildschirm füllt.
+Scrolle ein Stück zurück nach oben oder zieh am Anfang der Karte nach unten, um sie zurückzuholen.
+Damit sie stehen bleiben, schalte **Mehr Platz für Karten** unter Einstellungen → **Erscheinungsbild** aus.
 
 ## Wischen zum Entscheiden {#swipe-to-decide}
 
@@ -243,7 +256,7 @@ Keine Aktion beantwortet eine Karte oder ändert deine Arbeit.
 ## Einstellungen auf dem Telefon {#settings-on-the-phone}
 
 Die Einstellungen des Telefons haben zwei Seiten, oben gewählt.
-**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung** und **Integrationen**, in den eigenen Worten deines Computers.
+**Erster Offizier** enthält die Einstellungen deines Computers: seine Zeile, dann **Tastatur**, **Projekte**, **Intelligenz**, **Leitfäden**, **Nutzung**, **Automatisierung** und **Integrationen**, in den eigenen Worten deines Computers.
 Die Seite deines Computers sagt außerdem, was dieses Telefon dort tun kann, zeigt Infinitary auf diesem Computer und enthält **Tailscale in dieser App**.
 **Dieses Telefon** (**Dieses iPad** auf einem iPad) enthält die Einstellungen des Geräts selbst: **Mitteilungen**, **Erscheinungsbild**, **Geheimnisfreigaben** und **Über**, mit der Version der App und unserer Datenschutzerklärung.
 Sobald dein Telefon einem Computer beigetreten ist, nennt das Telefon diesen Computer in seinen eigenen Worten beim Namen, etwa „Studio Mac mini ist nicht erreichbar“, statt „dein Computer“ zu sagen.

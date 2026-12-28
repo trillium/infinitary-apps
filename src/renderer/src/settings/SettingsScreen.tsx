@@ -2,6 +2,7 @@ import type { ThisMac } from "@shared/devices";
 import * as m from "@shared/i18n/messages.generated";
 import type { CommandId } from "@shared/keyboard";
 import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { useSettingsAreaTabs } from "../app/areaTabs";
 import { useCommandKeys } from "../app/keyHints";
 import { useShellStore } from "../app/store";
 import { useRestLabel } from "../design";
@@ -11,6 +12,7 @@ import { sectionWaitsForUpdate, showsSection, updateThereWords } from "../device
 import type { SettingsSectionContribution } from "../plugins/contributions";
 import { FrameMount } from "../plugins/frames/FrameMount";
 import { orderSettingsSections, pluginHost, useContributions } from "../plugins/host";
+import { isWebViewPage } from "../webView/webViewPage";
 import { HomeUpdateRow } from "./HomeUpdateRow";
 import { SettingsFindField } from "./SettingsFindField";
 import { SharingAsk } from "./SharingSection";
@@ -125,7 +127,12 @@ export function SettingsScreen() {
     useOfferedSections(useContributions(pluginHost.settingsSections)),
     thisMac,
   );
-  const phone = usePhoneWidth();
+  // Only a browser page through the web view takes the phone's layout. The
+  // Mac window is never narrower than SMALLEST_WINDOW, yet while a screenshot
+  // captures past its edge Chromium reads every max-width query as matching
+  // for a moment, and the list would then end the shown section with its
+  // state, such as an open project's page (docs/web-view.md, "A phone's width").
+  const phone = usePhoneWidth() && isWebViewPage();
   const touchOnly = useTouchOnly();
   const pageOpen = useShellStore((s) => s.settingsPage);
   const requestedSection = useShellStore((s) => s.settingsSection);
@@ -172,6 +179,11 @@ export function SettingsScreen() {
     setTabId(section.id);
     tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(section.id))}`)?.focus();
   };
+  // Next tab and Previous tab step these tabs as the arrows do (docs/view-follow.md).
+  useSettingsAreaTabs(offered, tab?.id, phone, (id) => {
+    setTabId(id);
+    tabList.current?.querySelector<HTMLElement>(`#${CSS.escape(tabDomId(id))}`)?.focus();
+  });
   if (phone && !pageOpen) {
     return (
       <SettingsList

@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "phone-job-limit-shared-mac-wait",
+      "reason": "Raise the phone check job's GitHub time limit so a job queued behind another project's check on the same phone Mac still has time to run; only how the project's own checks are timed changes."
+    }
+  ]
+}

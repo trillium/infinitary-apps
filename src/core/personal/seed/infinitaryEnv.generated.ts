@@ -86,7 +86,8 @@ declare module "@infinitary/contracts" {
     | "knowledge.entry"
     | "knowledge.directions"
     | "knowledge.direction"
-    | "settings.current";
+    | "settings.current"
+    | "cursorless.cheatsheet";
 
   /**
    * Physical-system observations, not task limits or available scheduling capacity.
@@ -133,7 +134,35 @@ declare module "@infinitary/contracts" {
       computerId: string | null;
       label: string;
       reading: PanelComputerResourceReading;
+      /** Absent from an older window: unknown, never an empty line. */
+      load?: PanelComputerLoad;
     }[];
+  };
+
+  /**
+   * One computer's line of declared heavy runs (\`docs/heavy-runs.md\`). \`unknown\`
+   * means the computer sent no line or the link is down: a \`runs\` it carries is
+   * the last one seen, stale. No \`runs\` means nothing is known, never an empty line.
+   */
+  export type PanelComputerLoad = {
+    status: "fresh" | "unknown";
+    runs?: PanelComputerLoadRun[];
+  };
+
+  export type PanelComputerLoadRun = {
+    taskId: string;
+    state: "waiting" | "running";
+    /** Runs waiting ahead of it; running runs are not counted. */
+    ahead: number;
+    /** 0 urgent, 1 high, 3 low; absent means normal (2). */
+    priority?: number;
+    demand: { cpu: number; memoryBytes: number };
+    /** \`disk\`: the line holds it because its task's disk reads under the floor; the free bytes stay out. */
+    reason?: "line" | "capacity" | "pressure" | "unavailable" | "disk";
+    /** Milliseconds since it joined the line, on the owning computer's own clock. */
+    ageMs?: number;
+    /** Milliseconds since admission; absent when none was saved. */
+    runningMs?: number;
   };
 
   /** One window of one account's quota, as the app's own sensor reads it. */
@@ -1065,6 +1094,49 @@ declare module "@infinitary/contracts" {
     [K in N]: PanelSettingValues[K];
   };
 
+  /** One spoken form of the Cursorless cheatsheet and what it does. */
+  export type PanelCheatsheetVariation = { spokenForm: string; description: string };
+
+  export type PanelCheatsheetItem = {
+    id: string;
+    type?: string;
+    variations: PanelCheatsheetVariation[];
+  };
+
+  export type PanelCheatsheetSection = { id: string; name: string; items: PanelCheatsheetItem[] };
+
+  /** One hat mode key and what it does, by the name of its action. */
+  export type PanelCheatsheetHatKey = { keys: string; action: string };
+
+  /** The Cursorless cheatsheet's data, in the words of the person's Talon file or Cursorless's own. */
+  export type PanelCheatsheetData = {
+    /** Cursorless's sections, kept to what the window answers, in Cursorless's order. */
+    sections: PanelCheatsheetSection[];
+    /** Actions that need a message box, listed after the ones that work on any word. */
+    boxActions: PanelCheatsheetItem[];
+    /** The count of actions that work, anywhere and in a message box. */
+    working: { any: number; box: number; refused: number };
+    /** Hat colors and shapes by Cursorless's own id, with the spoken form each has. */
+    colors: PanelCheatsheetItem[];
+    shapes: PanelCheatsheetItem[];
+    hatModeKeys: PanelCheatsheetHatKey[];
+    /**
+     * Each action's spoken form by Cursorless's action id, the first one as the rows show it,
+     * for a note that names an action the page does not list; an action with no words is absent.
+     */
+    actionWords: Record<string, string>;
+  };
+
+  /**
+   * \`cursorless.cheatsheet\`: the person's own Talon words as the cheatsheet's data,
+   * read on the computer whose window shows the panel; or, when that computer has
+   * no readable \`~/.cursorless/state.json\`, that it has none, and the panel keeps
+   * Cursorless's own words.
+   */
+  export type PanelCursorlessCheatsheet =
+    | { words: "own"; data: PanelCheatsheetData }
+    | { words: "default"; reason: "missing" | "unreadable" };
+
   /** The value each read delivers. */
   export type PanelReadValue<N extends PanelReadName> = N extends "computers.resources"
     ? PanelComputerResources
@@ -1100,7 +1172,9 @@ declare module "@infinitary/contracts" {
                                   ? PanelKnowledgeDirectionRead
                                   : N extends "settings.current"
                                     ? PanelSettings
-                                    : PanelFeedLine[];
+                                    : N extends "cursorless.cheatsheet"
+                                      ? PanelCursorlessCheatsheet
+                                      : PanelFeedLine[];
 
   // --- the app's own record, through SQL -------------------------------------
 
@@ -1476,6 +1550,11 @@ declare module "@infinitary/contracts" {
      * null for every project. A panel that lists tasks narrows to it.
      */
     focusedProjectId: string | null;
+    /**
+     * Whether the window draws the Fast path presses (Settings, Appearance):
+     * set only on a desktop window while they are on, never on a phone.
+     */
+    fastPath?: boolean;
   };
 
   /**
@@ -1525,6 +1604,14 @@ declare module "@infinitary/contracts" {
      * like a move. A refusal comes back as the app's words.
      */
     pin: (taskId: string, pinned: boolean) => Promise<PanelMoveResult>;
+    /**
+     * The captain's fast path (\`on\` false leaves it): priority 0, which every
+     * computer's heavy-run line starts first, or the priority the press found
+     * back. Written on the captain's own click or key in this page, like a
+     * move; a refusal comes back as the app's words. Set only on a desktop
+     * window, never on a phone.
+     */
+    fastPath?: (taskId: string, on: boolean) => Promise<PanelMoveResult>;
   };
 
   /** An app setting a panel may change (\`manifest.json\` \`"actions"\`): a line of the app's action catalog, the same one the first mate changes it through. */
@@ -1541,8 +1628,10 @@ declare module "@infinitary/contracts" {
     | "automation-pause-all"
     | "automation-state"
     | "build-contents"
+    | "card-back"
     | "card-size"
     | "choice-leaves-at-once"
+    | "computer-links"
     | "copy-stop"
     | "cost-limit"
     | "crew-finishes-declared"
@@ -1555,6 +1644,7 @@ declare module "@infinitary/contracts" {
     | "crew-slots-reset"
     | "model-use-when"
     | "crew-speed"
+    | "cursorless-engine"
     | "custom-connection-file"
     | "decision-model"
     | "decision-use-off"
@@ -1563,12 +1653,14 @@ declare module "@infinitary/contracts" {
     | "device-rename"
     | "device-try-again"
     | "dictation"
+    | "early-reset"
     | "firstmate-account"
     | "firstmate-model"
     | "font"
     | "hats"
     | "hats-line-height"
     | "cursorless-card-cursor"
+    | "hats-type-at-cursor"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"
@@ -1578,6 +1670,7 @@ declare module "@infinitary/contracts" {
     | "model-pins"
     | "models-check"
     | "new-opens-cards"
+    | "next-tab-follows-view"
     | "notifications"
     | "panel"
     | "panel-collapse"
@@ -1590,11 +1683,13 @@ declare module "@infinitary/contracts" {
     | "project-runs-on"
     | "project-settings"
     | "projects-folder"
+    | "read-cards-aloud"
     | "refresh-usage"
     | "release-page"
     | "runbook"
     | "runbook-copy"
     | "screen-steps"
+    | "fast-path-presses"
     | "send-opens-conversation"
     | "show-in-dock"
     | "show-whats-new"
@@ -1603,12 +1698,16 @@ declare module "@infinitary/contracts" {
     | "summary-point"
     | "task-key-names"
     | "theme"
+    | "tradeoff-chart"
     | "update-channel"
     | "update-check"
     | "usage-unit"
     | "voice-model"
     | "window-size"
-    | "window-wash";
+    | "window-title-names-view"
+    | "window-wash"
+    | "zen-mode"
+    | "zen-mode-offered";
 
   /**
    * The settings a panel that names them (\`manifest.json\` \`"actions"\`) changes,

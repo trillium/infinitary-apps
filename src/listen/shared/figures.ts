@@ -4,7 +4,8 @@ import { hasHook } from "@shared/codeNames";
 import { APP_FRAME_SCHEME } from "@shared/csp";
 import * as m from "@shared/i18n/messages.generated";
 import { RISK_DIMENSIONS, RISK_LABELS, riskStep, riskTone } from "@shared/risk";
-import { withTradeoffCharts } from "@shared/tradeoffChart";
+import { withChosenTradeoffCharts } from "@shared/tradeoffBars";
+import { DEFAULT_TRADEOFF_CHART } from "@shared/tradeoffChartStyle";
 import { DomUtils, parseDocument } from "htmlparser2";
 import {
   RISK_CHART_HEIGHT,
@@ -125,7 +126,9 @@ function riskFigure(risk: RiskAssessment): string {
 }
 
 function figureNodes(body: string): { nodes: Element[]; captions: Map<Element, string> } {
-  const document = parseDocument(withTradeoffCharts(body), { decodeEntities: false });
+  const document = parseDocument(withChosenTradeoffCharts(body, DEFAULT_TRADEOFF_CHART), {
+    decodeEntities: false,
+  });
   const nodes: Element[] = [];
   const captions = new Map<Element, string>();
   const walk = (children: AnyNode[], legend: string | undefined) => {

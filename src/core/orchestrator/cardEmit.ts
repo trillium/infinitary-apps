@@ -18,6 +18,7 @@ import { readyPresentation } from "@shared/changePresentation";
 import { mergeActionsOf, withoutHeldMark } from "@shared/mergeHeld";
 import { PANEL_READ_NAMES } from "@shared/personal/manifest";
 import { isPublishedView } from "@shared/sql";
+import { hasStaleMark, withoutStaleMark } from "@shared/staleCards";
 import { appTool, seatTool } from "../axi/appToolWords";
 import { parseStableCardId, resolveFirstmateCardId } from "../pi/cardTool";
 import { decidedCardWidth } from "../pi/cardWidth";
@@ -316,6 +317,8 @@ export class CardEmits {
     let input = raw.body.includes(MERGE_HELD_MARK)
       ? { ...raw, body: withoutHeldMark(raw.body) }
       : raw;
+    // Likewise the stale check's line: an author resending a body keeps no line the app wrote about the old one.
+    if (hasStaleMark(input.body)) input = { ...input, body: withoutStaleMark(input.body) };
     // The two structural checks every emit boundary holds (P1): the host's
     // own effect is no agent's to declare, and a settle effect must know
     // its task or the button can settle nothing. Each lint already refuses

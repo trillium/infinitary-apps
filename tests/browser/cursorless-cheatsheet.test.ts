@@ -1,3 +1,4 @@
+import * as m from "@shared/i18n/messages.generated";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { applyCheatsheet, resetCheatsheet } from "../../src/renderer/src/hats/cheatsheetState";
@@ -96,6 +97,20 @@ function fixtureOf(name: string, where: string) {
 
 const ACTIONS = Object.keys(ACTION_SUPPORT);
 
+/** What each action that acts on a card, section or task answers on a page with none of them under the hat. */
+const CARD_NEEDS: Record<string, string> = {
+  foldRegion: m.hatsAnswerNoSection(),
+  unfoldRegion: m.hatsAnswerNoSection(),
+  followLinkAside: m.hatsAnswerNoCard(),
+  revealDefinition: m.hatsAnswerNoCard(),
+  revealTypeDefinition: m.hatsAnswerNoTask(),
+  showDebugHover: m.hatsAnswerNoCard(),
+  showHover: m.hatsAnswerNoLabel(),
+  showQuickFix: m.hatsAnswerNoCard(),
+  showReferences: m.hatsAnswerNoCard(),
+  toggleLineComment: m.hatsAnswerAnnotateUnreachable(),
+};
+
 describe("every action of Cursorless's grammar", () => {
   test.each(ACTIONS)("%s is run or refused as the support table says", async (name) => {
     const row = ACTION_SUPPORT[name as keyof typeof ACTION_SUPPORT];
@@ -110,6 +125,10 @@ describe("every action of Cursorless's grammar", () => {
     if (row.where === "none") {
       expect(answer.ran).toBe(false);
       expect(answer.message).toBe(refusalOf(name));
+    } else if (row.where === "card") {
+      // The page holds no card, section or task, so each card row says in its own words what it needs; running on a card is `tests/browser/cursorless-action-map.test.ts`.
+      expect(answer.ran, name).toBe(false);
+      expect(answer.message, name).toBe(CARD_NEEDS[name]);
     } else {
       expect(answer.message, `${name} on ${row.where}`).not.toBe(refusalOf(name));
       expect(answer.ran, `${name}: ${answer.message}`).toBe(true);

@@ -7,7 +7,7 @@ source:
   "#general":
     "0b527c3fb40bd1dd"
   "#appearance":
-    "0c4162f994912117"
+    "79aaf6bb6821ef84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -134,6 +134,9 @@ Không có gì ở đó có thể thay đổi trong ứng dụng; xem [Quản l�
 - **Mở cuộc trò chuyện khi bạn gửi tin nhắn** bật sẵn.
   Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.
   Khi tắt, hai tin nhắn gần nhất của bạn và các câu trả lời chỉ hiện phía trên ô tin nhắn.
+- **Link your computers' addresses in cards** bật sẵn.
+  Một máy tính của bạn được viết trong thẻ bằng tên và một cổng, chẳng hạn `macbook:8300`, sẽ mở trang đó trong trình duyệt của bạn khi bạn nhấp vào.
+  Khi tắt, những tên này vẫn là chữ thường.
 
 ### Phông chữ {#fonts}
 

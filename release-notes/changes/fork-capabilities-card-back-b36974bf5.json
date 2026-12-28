@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-card-back-b36974bf5",
+      "reason": "Names a landed commit in the fork's .capabilities/card-back.md; it changes no code a person runs."
+    }
+  ]
+}

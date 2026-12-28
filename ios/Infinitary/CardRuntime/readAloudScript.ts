@@ -1,4 +1,4 @@
-import { readBody, type ReadMap } from "../../../src/shared/readAloud";
+import { lineAt, readBody, type ReadMap } from "../../../src/shared/readAloud";
 
 /**
  * The script the phone injects into every frame of a card's page, in a content world of its own
@@ -8,8 +8,6 @@ import { readBody, type ReadMap } from "../../../src/shared/readAloud";
 type Reading = { current: ReadMap | undefined; on: boolean };
 type Handler = { postMessage(message: unknown): void };
 type Bridge = { messageHandlers?: { cardRead?: Handler } };
-
-const INTERACTIVE = "a, button, input, select, textarea, label, [role=button]";
 
 function install(win: Window & { infRead?: unknown; webkit?: Bridge }): void {
   if (win === win.top) return;
@@ -25,11 +23,8 @@ function install(win: Window & { infRead?: unknown; webkit?: Bridge }): void {
   // A tap while reading only names its line; it never stops the tap doing what it does without reading.
   win.document.addEventListener("click", (event) => {
     if (!state.on || !state.current || !(event.target instanceof Element)) return;
-    if (event.target.closest(INTERACTIVE)) return;
-    for (let at: Element | null = event.target; at; at = at.parentElement) {
-      const index = state.current.owners.indexOf(at);
-      if (index >= 0) { handler?.postMessage({ jump: index }); return; }
-    }
+    const index = lineAt(state.current, event.target);
+    if (index >= 0) handler?.postMessage({ jump: index });
   }, true);
   const hello = () => handler?.postMessage({ hello: true });
   if (win.document.readyState === "loading") win.document.addEventListener("DOMContentLoaded", hello);

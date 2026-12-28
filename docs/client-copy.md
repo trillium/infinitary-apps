@@ -40,7 +40,7 @@ The home renders the page from its own stores, so the pictures and tasks never l
 
 ## The page
 
-The page is one self-contained HTML file in the app's look: the design tokens and the card frame's base style, handed to the core by `HostCapabilities.clientCopyStyle` because the core imports no renderer file.
+The page is one self-contained HTML file in the app's look: the design tokens, the card frame's base style and its tradeoff bars style, handed to the core by `HostCapabilities.clientCopyStyle` because the core imports no renderer file.
 It loads nothing: its policy is `default-src 'none'` with inline styles, `data:` pictures, and the one script of its own pinned by its hash, which sizes each card's frame to its body, and again whenever the body's drawing changes size, such as a fold opening.
 Each card body draws in a sandboxed frame with a policy of its own that allows no script and no network, so a body the crew wrote can draw and do no more.
 Pictures a card kept are inlined as `data:` addresses (a picture is read only from its own task's folder); every other address of the app's frame scheme is emptied.

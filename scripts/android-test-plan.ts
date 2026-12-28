@@ -59,6 +59,7 @@ const TASK_LIST_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/
 const KEYBOARD_PROBE = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/KeyboardJourney.kt";
 const CARD_BODY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/CardBodyJourney.kt";
 const TALK_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/TalkJourney.kt";
+const RECORD_PIN_JOURNEY = "android/app/src/androidTest/kotlin/com/getinfinitary/app/journeys/RecordPinJourney.kt";
 
 export const ANDROID_PARTS = [
   // The words a count is told in on Android's own ICU, and Arabic's direction: an Android-only device check.
@@ -99,7 +100,7 @@ export const ANDROID_PARTS = [
   { name: "task-updates-finish-short", test: "com.getinfinitary.app.journeys.TaskListFamilyFinishesToFitJourney", iphone: "task-updates-finish-short", owns: [TASK_LIST_JOURNEY] },
   { name: "pick", test: "com.getinfinitary.app.journeys.PickJourney", iphone: "pick" },
   { name: "cards-form", test: "com.getinfinitary.app.journeys.CardsFormJourney", iphone: "cards-form" },
-  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks", owns: [TALK_JOURNEY], devices: ["tablet"], why: "a tablet's natural pose is the wide layout, where Home counts a new card beside its pager, and on its side the strip comes back with the notice" },
+  { name: "talk-tasks", test: "com.getinfinitary.app.journeys.TalkTasksJourney", iphone: "talk-tasks", owns: [TALK_JOURNEY, RECORD_PIN_JOURNEY], devices: ["tablet"], why: "a tablet's natural pose is the wide layout, where Home counts a new card beside its pager, and on its side the strip comes back with the notice" },
   { name: "cards-media", test: "com.getinfinitary.app.journeys.CardsMediaJourney", iphone: "cards-media" },
   { name: "cards-top-bar", test: "com.getinfinitary.app.journeys.CardsTopBarJourney", iphone: "cards-top-bar" },
   { name: "cards-revised-scroll", test: "com.getinfinitary.app.journeys.CardsRevisedScrollJourney", iphone: "cards-revised-scroll" },
@@ -198,6 +199,10 @@ export const IPHONE_PARTS_WITHOUT_ANDROID: readonly { part: string; why: string 
     part: "screens",
     why: "a program reads the front card of a screen, and docs/screens.md defines a screen as a desktop window or an iPhone or iPad app; the Android app has no screen of that kind yet",
   },
+  {
+    part: "hats",
+    why: "Cursorless hats ship on iPhone and iPad only (docs/hats.md, \"On the iPhone\"); the Android app draws no hats, so it has nothing for the part to check",
+  },
 ];
 
 /** The rows with every optional field in view, for code that reads a field only some rows carry. */
@@ -227,6 +232,7 @@ export const ANDROID_LANE_FILES = [
   ".github/workflows/android-release-launch.yml",
   "scripts/android-test-plan.ts",
   "scripts/affected-android.ts",
+  "scripts/fork-phone-scope.ts",
   "scripts/android-part-times.json",
   "scripts/android-journeys.ts",
   "scripts/android-emulator-stop.ts",

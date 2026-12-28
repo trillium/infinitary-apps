@@ -37,6 +37,13 @@ If the camera is not allowed, paste the link instead.
 Your phone and your computer need to share a network: the same Wi-Fi, or the same private network when you are away.
 Only join your own computer.
 
+## Card ids are links
+
+When the first mate names a card by its id in the conversation or in a card's thread, such as `card-fm-165-fe1b84`, the id is a link while your computer still keeps that card.
+Tap it to bring a card forward, bring a card you put aside back, or open one that has ended.
+An id your computer does not keep stays plain words.
+A task's key in those words, such as `FORK-26`, is a link too: tap it to open that task's record.
+
 ## Look around a sample
 
 Without a computer to join yet, tap **Look around a sample** under the three ways in.
@@ -70,6 +77,10 @@ When your panels are on, a fourth tab, **Panels**, shows them one under another.
 A panel's buttons work there too, such as **Start now** and **Pause** in the **Batches** panel, or a panel's button that starts or queues a task: tap one and it happens on your computer.
 From your phone, a panel cannot change your computer's own look, such as its theme.
 While **Filter** focuses your phone on one project, a panel you set to show only in other projects leaves **Panels**, and **All projects** brings it back in the same place; see [Show a panel only in some projects](/panels/#show-a-panel-only-in-some-projects).
+
+On an iPhone, scrolling down a card hides the top bar, the arrows under the card and the message box, so the card fills the screen.
+Scroll back up a little, or pull down at the card's top, to bring them back.
+To keep them in place, turn off **More room for cards** under Settings → **Appearance**.
 
 ## Swipe to decide
 
@@ -183,6 +194,15 @@ Reading stops when you press Stop, reach the end, answer or close the card, open
 A call, unplugged headphones, locking the phone or leaving Infinitary pauses it.
 Reading never marks a card as seen.
 
+## Pin a task from its record
+
+Open a task in **Tasks** and tap the pin at the top right of its record. The task moves under **Pinned**, at the top of **Tasks**, on your phone and on your computer.
+Tap the filled pin to unpin it.
+
+You can also touch and hold a task in **Tasks** and choose **Pin** or **Unpin**.
+
+To hide the pin on records, turn off **Show a pin on each task** under **Appearance** in the phone's Settings.
+
 ## Shortcuts and Siri
 
 Infinitary adds four actions to the Shortcuts app, which you can also run from Siri or Spotlight.
@@ -201,12 +221,21 @@ No action answers a card or changes your work.
 ## Settings on the phone
 
 The phone's Settings has two sides, chosen at its top.
-**First mate** holds your computer's settings: its row, then **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
+**First mate** holds your computer's settings: its row, then **Keyboard**, **Projects**, **Intelligence**, **Runbooks**, **Usage**, **Automation** and **Integrations**, in your computer's own words.
 Your computer's page also says what this phone can do there, shows Infinitary on that computer and holds **Tailscale in this app**.
 **This phone** (**This iPad** on an iPad) holds the device's own: **Notifications**, **Appearance**, **Secrets approvals** and **About**, with the app's version and our privacy policy.
 Once your phone has joined a computer, the phone's own words name that computer, as in "Studio Mac mini is out of reach", instead of saying "your computer".
 When your computer has an update ready, the phone can start it, after it asks you first.
 See [Update and remove Infinitary](/update-and-remove/#your-other-computers-and-your-phone).
+
+## Cursorless hats
+
+Infinitary puts a Cursorless hat over one letter of each word on your iPhone or iPad's screen, as it does in your computer's window, and moves the hats to what is in view once you scroll or open something.
+They follow the Cursorless switch on your computer, which is on from the start: open the phone's Settings → **Keyboard** to turn it off or change the hats' colors, shapes, size and height, for your computer and your phone at once.
+With a hardware keyboard, press ⌃⌘H for hat mode and type the letter under a grey hat to take its word, or hold ⌃ with an action's letter first: ⌃C copies the word, ⌃O follows a card's choice, a link or button in a card, or a tab whose name shows, as in the iPad's sidebar, and ⌃X, ⌃G and ⌃B chuck, change and bring words in the message box.
+The iPhone's tabs show icons, which wear no hats, so ⌘1 to ⌘4 switch them.
+Escape leaves hat mode, and ⌃⌥H hides or shows the hats.
+Your phone reads the words on its own screen; nothing is sent anywhere for it.
 
 ## When your computer is out of reach
 

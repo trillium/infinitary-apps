@@ -2,13 +2,17 @@ import { DEFAULT_HATS } from "@shared/hats";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, expect, test } from "vitest";
+import { runCommandServerRequest } from "../../src/renderer/src/commandServer/runRequest";
 import { HatsOverlay } from "../../src/renderer/src/hats/HatsOverlay";
 import {
   applyHats,
+  clearHatNotice,
   releaseRescan,
   rescanHats,
   resetHats,
+  showHatNotice,
   startTaking,
+  toggleHats,
 } from "../../src/renderer/src/hats/hatsState";
 import { trackFrame } from "../../src/renderer/src/plugins/frames/frameFocus";
 
@@ -71,7 +75,12 @@ beforeEach(async () => {
           };
         },
       },
-      settings: { onHats: () => () => {}, getHats: () => new Promise(() => {}) },
+      settings: {
+        onHats: () => () => {},
+        getHats: () => new Promise(() => {}),
+        onCursorlessEngine: () => () => {},
+        getCursorlessEngine: () => new Promise(() => {}),
+      },
     },
   });
   document.body.innerHTML = `<p style="font:16px monospace;margin:8px">alpha beta</p>
@@ -197,4 +206,50 @@ test("a window change after a recompute request starts a new read without a rele
   await act(async () => reads.at(-1)?.resolve(answer(8)));
   await settle();
   expect(reads.length).toBeGreaterThan(asked);
+});
+
+/**
+ * Intent (the captain's Dec 17 words, "refusals show in the hat status line"):
+ * a refused spoken command says why in the status line, hats showing or hidden.
+ */
+test("a refused command shows its words in the status line, with hats hidden too", async () => {
+  await settle();
+  await act(async () => showHatNotice("Annotate reaches the words in a card's body"));
+  expect(document.querySelector("[data-hats-status]")?.textContent).toBe(
+    "Annotate reaches the words in a card's body",
+  );
+  await act(async () => toggleHats(false));
+  await act(async () => showHatNotice("That word moved; say it again"));
+  expect(document.querySelector("[data-hats-status]")?.textContent).toBe(
+    "That word moved; say it again",
+  );
+  await act(async () => clearHatNotice());
+  expect(document.querySelector("[data-hats-status]")).toBeNull();
+});
+
+/**
+ * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position"): hats rank
+ * from the cursor, so a hat read just after the cursor moves can be one the next round gives away. Talon's
+ * recompute answers only once the read it started has landed, so a hat read after its answer is the one a
+ * command then names.
+ */
+test("a recompute request answers once the read it started has landed", async () => {
+  await settle();
+  await act(async () => reads.at(-1)?.resolve(answer(9)));
+  await settle();
+  const asked = reads.length;
+  let answered = false;
+  const request = runCommandServerRequest("cursorless.recomputeDecorations", [], async () => ({
+    ran: false,
+    message: "no window command here",
+  })).then((result) => {
+    answered = true;
+    return result;
+  });
+  await settle();
+  expect(reads.length).toBe(asked + 1);
+  expect(answered).toBe(false);
+  await act(async () => reads.at(-1)?.resolve(answer(10)));
+  expect(await request).toEqual({ ran: true, message: "Done" });
+  expect(answered).toBe(true);
 });

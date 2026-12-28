@@ -1,6 +1,7 @@
 import type React from "react";
 import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { flushSync } from "react-dom";
+import { sayDictated } from "../design/core/dictated";
 import { type DictationField, offerDictationField } from "../voice/dictationFields";
 import { insertVoiceTranscript } from "../voice/voiceInput";
 import { isDictationKey } from "./dictationKey";
@@ -46,6 +47,7 @@ export function useDictationField(
           own?.selectionStart ?? null,
           words,
         );
+        sayDictated(next.text);
         flushSync(() => latest.current.write(next.text));
         if (!own) return;
         own.focus();

@@ -15,6 +15,11 @@ import {
 } from "@shared/allowanceReader";
 import { ownStylesSchema } from "@shared/ambientOwn";
 import { type ApprovalMode, approvalModeSchema, DEFAULT_APPROVAL_MODE } from "@shared/approvalMode";
+import {
+  type CardButtonWordsSettings,
+  cardButtonWordsSettingsSchema,
+  DEFAULT_CARD_BUTTON_WORDS,
+} from "@shared/cardButtonWords";
 import { colorThemeSchema } from "@shared/colorThemes";
 import { type CostLimit, costLimitSchema, DEFAULT_COST_LIMIT } from "@shared/costLimit";
 import {
@@ -22,6 +27,11 @@ import {
   cheatsheetSettingsSchema,
   DEFAULT_CHEATSHEET,
 } from "@shared/cursorlessCheatsheet";
+import {
+  type CursorlessEngineSettings,
+  cursorlessEngineSchema,
+  DEFAULT_CURSORLESS_ENGINE,
+} from "@shared/cursorlessEngine";
 import {
   DEFAULT_DECISIONS,
   type DecisionModelId,
@@ -40,7 +50,12 @@ import {
 } from "@shared/dictation";
 import { EMPTY_FIRST_RUN, type FirstRunRecord, firstRunRecordSchema } from "@shared/firstRun";
 import { fontChoicesSchema } from "@shared/fonts";
-import { DEFAULT_HATS, type HatsSettings, hatsSettingsSchema } from "@shared/hats";
+import {
+  DEFAULT_HATS,
+  HAT_STABILITY_CHOICES,
+  type HatsSettings,
+  hatsSettingsSchema,
+} from "@shared/hats";
 import {
   approvedHookSchema,
   type SavedHooks,
@@ -56,6 +71,11 @@ import {
   keptFilesThereSchema,
 } from "@shared/keptFiles";
 import { readSavedKeymap, type SavedKeymap, type SavedKeymapRead } from "@shared/keymap";
+import {
+  DEFAULT_LINE_ENDERS,
+  type LineEnderSettings,
+  lineEnderSettingsSchema,
+} from "@shared/lineEnders";
 import {
   DEFAULT_LIVE_VOICE,
   EARLIER_GPT_LIVE_MODEL,
@@ -213,6 +233,7 @@ const ambientMusicRowSchema = z.strictObject({ on: z.boolean(), volume: ambientV
 
 /** The `ambient-style` row: which style the ambient music plays (docs/ambient-music.md). */
 const ambientStyleRowSchema = z.strictObject({ style: ambientStyleSchema });
+const hatStabilityRowSchema = z.strictObject({ stability: z.enum(HAT_STABILITY_CHOICES) });
 /** The `ambient-own-styles` row: the person's own styles (docs/ambient-music.md, "Your own styles"). */
 const ambientOwnRowSchema = z.strictObject({ styles: ownStylesSchema });
 /**
@@ -456,6 +477,28 @@ export class SettingsStore {
         "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       )
       .run(key, JSON.stringify(value));
+  }
+
+  /**
+   * The rows under one prefix, for a fork feature that keeps its own facts in
+   * the settings table (the project map, docs/project-stages.md), so this
+   * class stays the table's one writer. A row is present or absent apart from
+   * whether it parses: `has` says it exists, `get` its JSON or undefined.
+   */
+  prefixed(prefix: string) {
+    return {
+      has: (key: string) => this.has(prefix + key),
+      get: (key: string) => this.get(prefix + key),
+      set: (key: string, value: unknown) => this.set(prefix + key, value),
+      remove: (key: string) => this.remove(prefix + key),
+      keys: () =>
+        (
+          this.db
+            // i18n-exempt: SQL
+            .prepare("SELECT key FROM settings WHERE key >= ? AND key < ?")
+            .all(prefix, `${prefix}\u{10ffff}`) as { key: string }[]
+        ).map((row) => row.key.slice(prefix.length)),
+    };
   }
 
   private remove(key: string): void {
@@ -807,13 +850,22 @@ export class SettingsStore {
       ...(this.get("side-by-side-views") === false ? { sideBySideViews: false } : {}),
       ...(this.get("new-opens-cards") === false ? { newOpensCards: false } : {}),
       ...(this.get("choice-leaves-at-once") === false ? { choiceLeavesAtOnce: false } : {}),
+      ...(this.get("card-back") === false ? { cardBack: false } : {}),
+      ...(this.get("read-cards-aloud") === false ? { readCardsAloud: false } : {}),
       ...(this.get("build-contents") === false ? { buildContents: false } : {}),
       ...(this.get("crew-finishes-declared") === false ? { crewFinishesDeclared: false } : {}),
       ...(this.get("screen-steps") === false ? { screenSteps: false } : {}),
       ...(this.get("send-opens-conversation") === false ? { sendOpensConversation: false } : {}),
       ...(this.get("hats-line-height") === false ? { hatsLineHeight: false } : {}),
       ...(this.get("cursorless-card-cursor") === false ? { cursorlessCardCursor: false } : {}),
+      ...(this.get("fast-path-presses") === false ? { fastPathPresses: false } : {}),
+      ...(this.get("window-title-names-view") === false ? { windowTitleNamesView: false } : {}),
+      ...(this.get("next-tab-follows-view") === false ? { nextTabFollowsView: false } : {}),
+      ...(this.get("computer-links") === false ? { computerLinks: false } : {}),
+      ...(this.get("zen-mode-offered") === false ? { zenOffered: false } : {}),
+      ...(this.get("zen-mode") === true ? { zen: true } : {}),
       ...(this.get("task-key-names") === true ? { taskKeyNames: true } : {}),
+      ...(this.get("tradeoff-chart") === "radar" ? { tradeoffChart: "radar" as const } : {}),
       ...(ambient.success
         ? { ambientMusic: ambient.data.on, ambientVolume: ambient.data.volume }
         : {}),
@@ -851,12 +903,23 @@ export class SettingsStore {
    * other choice, which an older build reads (`crewLabelsOf`), as the list view is
    * `card-view`, and side-by-side views are `side-by-side-views`, kept only
    * while off, as "N new" opening cards is `new-opens-cards`, a choice
-   * leaving at once `choice-leaves-at-once`, the list of what a build
+   * leaving at once `choice-leaves-at-once`, going back to the last card
+   * used `card-back`, Read aloud on cards `read-cards-aloud`, the list
+   * of what a build
    * adds `build-contents`, the app finishing what a crewmate declared
    * `crew-finishes-declared`, the screen steps tag and command `screen-steps`, a sent message opening the conversation
    * `send-opens-conversation` and the line height for Cursorless hats
+   * `crew-finishes-declared`, a sent message opening the conversation
+   * `send-opens-conversation`, the line height for Cursorless hats
    * `hats-line-height`, the card cursor under Cursorless
-   * `cursorless-card-cursor`, and task keys as project names are
+   * `cursorless-card-cursor`, the window title naming the view
+   * `window-title-names-view`, Next tab following the view
+   * `next-tab-follows-view`, and task keys as project names are
+   * `task-key-names`, kept only while on, and drawing tradeoff tables as
+   * the plane and radar is `tradeoff-chart`, kept only while chosen, a row
+   * an older build never reads. A look saved paused, by this
+   * `cursorless-card-cursor`, computers' short names as links in cards
+   * `computer-links`, and task keys as project names are
    * `task-key-names`, kept only while on. A look saved paused, by this
    * build's read of the old `ambient-paused` row or by an older view, is
    * saved off and the row removed (`foldAmbientPause`). The person's own
@@ -897,13 +960,22 @@ export class SettingsStore {
       sideBySideViews,
       newOpensCards,
       choiceLeavesAtOnce,
+      cardBack,
+      readCardsAloud,
       buildContents,
       crewFinishesDeclared,
       screenSteps,
       sendOpensConversation,
       hatsLineHeight,
       cursorlessCardCursor,
+      fastPathPresses,
+      windowTitleNamesView,
+      nextTabFollowsView,
+      computerLinks,
+      zenOffered,
+      zen,
       taskKeyNames,
+      tradeoffChart,
       usageWrapped,
       usageWrappedOpened,
       size: chosenSize,
@@ -944,6 +1016,10 @@ export class SettingsStore {
     else this.remove("new-opens-cards");
     if (choiceLeavesAtOnce === false) this.set("choice-leaves-at-once", false);
     else this.remove("choice-leaves-at-once");
+    if (cardBack === false) this.set("card-back", false);
+    else this.remove("card-back");
+    if (readCardsAloud === false) this.set("read-cards-aloud", false);
+    else this.remove("read-cards-aloud");
     if (buildContents === false) this.set("build-contents", false);
     else this.remove("build-contents");
     if (crewFinishesDeclared === false) this.set("crew-finishes-declared", false);
@@ -956,8 +1032,23 @@ export class SettingsStore {
     else this.remove("hats-line-height");
     if (cursorlessCardCursor === false) this.set("cursorless-card-cursor", false);
     else this.remove("cursorless-card-cursor");
+    if (fastPathPresses === false) this.set("fast-path-presses", false);
+    else this.remove("fast-path-presses");
+    if (windowTitleNamesView === false) this.set("window-title-names-view", false);
+    else this.remove("window-title-names-view");
+    if (nextTabFollowsView === false) this.set("next-tab-follows-view", false);
+    else this.remove("next-tab-follows-view");
+    if (computerLinks === false) this.set("computer-links", false);
+    else this.remove("computer-links");
+    if (zenOffered === false) this.set("zen-mode-offered", false);
+    else this.remove("zen-mode-offered");
+    // Off means no Zen however it was left, so a window never opens in a mode it cannot leave.
+    if (zen === true && zenOffered !== false) this.set("zen-mode", true);
+    else this.remove("zen-mode");
     if (taskKeyNames === true) this.set("task-key-names", true);
     else this.remove("task-key-names");
+    if (tradeoffChart === "radar") this.set("tradeoff-chart", "radar");
+    else this.remove("tradeoff-chart");
     if (colorTheme === undefined) this.remove("color-theme");
     else this.set("color-theme", { theme: colorTheme, base: look.theme });
     if (language === undefined) this.remove("language");
@@ -1152,14 +1243,36 @@ export class SettingsStore {
     this.set("dictation", setting);
   }
 
-  /** Settings → Keyboard's Cursorless group; a row this build cannot read is the shipped defaults, on. */
+  /**
+   * Settings → Keyboard's Cursorless group; a row this build cannot read is the
+   * shipped defaults, on. Hat stability is kept in a row of its own, so a build
+   * from before it still reads the hats row it strictly knows, and a row written
+   * without it, as a view from before it writes one, keeps the saved pick.
+   */
   getHats(): HatsSettings {
     const parsed = hatsSettingsSchema.safeParse(this.get("hats"));
-    return parsed.success ? parsed.data : { ...DEFAULT_HATS };
+    const stability = hatStabilityRowSchema.safeParse(this.get("hats-stability"));
+    return {
+      ...(parsed.success ? parsed.data : DEFAULT_HATS),
+      ...(stability.success ? { stability: stability.data.stability } : {}),
+    };
   }
 
   setHats(setting: HatsSettings): void {
-    this.set("hats", setting);
+    const { stability, ...row } = setting;
+    this.set("hats", row);
+    if (stability !== undefined) this.set("hats-stability", { stability });
+  }
+
+  /** Whether Cursorless commands type at the cursor in an input box: on unless the row says off. */
+  getTypeAtCursor(): boolean {
+    return this.get("type-at-cursor") !== false;
+  }
+
+  /** Written only while off, so a profile that never turned it off has no row for an older build to meet. */
+  setTypeAtCursor(on: boolean): void {
+    if (on) this.remove("type-at-cursor");
+    else this.set("type-at-cursor", false);
   }
 
   /** The Cheatsheet panel switch, a row of its own beside `hats`; a row this build cannot read is on. */
@@ -1170,6 +1283,36 @@ export class SettingsStore {
 
   setCursorlessCheatsheet(setting: CheatsheetSettings): void {
     this.set("cursorlessCheatsheet", setting);
+  }
+
+  /** Cursorless's word separators, a row of its own beside `hats`; a row this build cannot read is VS Code's default. */
+  getCursorlessEngine(): CursorlessEngineSettings {
+    const parsed = cursorlessEngineSchema.safeParse(this.get("cursorlessEngine"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CURSORLESS_ENGINE };
+  }
+
+  setCursorlessEngine(setting: CursorlessEngineSettings): void {
+    this.set("cursorlessEngine", setting);
+  }
+
+  /** Settings → Keyboard → Line enders; a row this build cannot read is the shipped words, on. */
+  getLineEnders(): LineEnderSettings {
+    const parsed = lineEnderSettingsSchema.safeParse(this.get("lineEnders"));
+    return parsed.success ? parsed.data : { ...DEFAULT_LINE_ENDERS };
+  }
+
+  setLineEnders(setting: LineEnderSettings): void {
+    this.set("lineEnders", setting);
+  }
+
+  /** The switch for saying a card's button; a row this build cannot read is on. */
+  getCardButtonWords(): CardButtonWordsSettings {
+    const parsed = cardButtonWordsSettingsSchema.safeParse(this.get("cardButtonWords"));
+    return parsed.success ? parsed.data : { ...DEFAULT_CARD_BUTTON_WORDS };
+  }
+
+  setCardButtonWords(setting: CardButtonWordsSettings): void {
+    this.set("cardButtonWords", setting);
   }
 
   getRunbookStates(): Record<string, boolean> {
@@ -1503,6 +1646,15 @@ export class SettingsStore {
     this.set("task-cost-limit", costLimitSchema.parse(limit));
   }
 
+  /** Whether a limit a newer reading shows has reset restarts the work it stopped (`earlyResets`): default on. */
+  getEarlyReset(): boolean {
+    return this.get("early-reset") !== false;
+  }
+
+  setEarlyReset(enabled: boolean): void {
+    this.set("early-reset", enabled);
+  }
+
   /**
    * The check of existing tasks under way (docs/task-tags.md, "Checking
    * existing tasks"), kept so a restart resumes it; null once it ends or
@@ -1540,6 +1692,35 @@ export class SettingsStore {
 
   setWordsActLikeClicks(enabled: boolean): void {
     this.set("words-act-like-clicks", enabled);
+  }
+
+  /** The daily lock's switch (docs/daily-lock.md): default on, its row written only while off. */
+  getDailyLockOn(): boolean {
+    return this.get("daily-lock") !== false;
+  }
+
+  setDailyLockOn(on: boolean): void {
+    if (on) this.remove("daily-lock");
+    else this.set("daily-lock", false);
+  }
+
+  /** The last day the captain confirmed, `YYYY-MM-DD` (`src/core/dailyLock/`). */
+  getDailyLockConfirmed(): string | null {
+    const value = this.get("daily-lock-confirmed");
+    return typeof value === "string" ? value : null;
+  }
+
+  setDailyLockConfirmed(day: string): void {
+    this.set("daily-lock-confirmed", day);
+  }
+
+  /** Whether tool calls and commands show on the live feed (docs/tool-activity.md): default on. */
+  getToolActivity(): boolean {
+    return this.get("tool-activity") !== false;
+  }
+
+  setToolActivity(enabled: boolean): void {
+    this.set("tool-activity", enabled);
   }
 
   /** Notifications when the window is not front (P2): default on. */

@@ -1,0 +1,19 @@
+{
+  "entries": [
+    {
+      "id": "phone-bars-recede",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "Cards fill the iPhone's screen while you read them",
+      "body": "On an iPhone, scrolling down a card on Home now hides the top bar, the arrows under the card and the message box, so the card fills the screen. Scroll back up a little, or pull down at the card's top, to bring them back; another card, another view or the keyboard brings them back too, and your draft stays. Swipe to decide no longer shows the next cards' edges above the card you decide. On an iPad and with VoiceOver on, the bars stay. Both come with More room for cards, on by default under Settings → Appearance; turn it off to keep the bars and the card edges as they were.",
+      "picture": {
+        "dark": "phone-bars-recede-dark.webp",
+        "light": "phone-bars-recede-light.webp",
+        "alt": "The top of an iPhone screen with a long card scrolled down: the card starts right under the clock and battery, with no top bar above it"
+      },
+      "docsSite": ["iphone-and-ipad"],
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

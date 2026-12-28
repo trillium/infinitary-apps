@@ -333,6 +333,9 @@ func phoneTargetCrop(frame: CGRect, screen: CGRect, scale: CGFloat, orientation:
 /// focused it). Such a field waits to show enabled and whole on screen, takes its tap at its centre, and the focus check
 /// below proves the tap reached it.
 @MainActor func focusForPhoneTyping(_ input: XCUIElement, in app: XCUIApplication, overWebContent: Bool = false) {
+    // FORK-734: the message box stands back while the card's scroll keeps the bars away, still in the tree but out of
+    // reach; a field in the card stays in reach, and its keyboard brings the bars back without moving the card.
+    if !input.exists || (!overWebContent && !input.isHittable) { bringPhoneBarsBack(in: app) }
     XCTAssertTrue(input.waitForPresence(timeout: 10), app.debugDescription)
     let window = app.windows.firstMatch
     let reachable = { overWebContent ? window.frame.contains(input.frame) : input.isHittable }

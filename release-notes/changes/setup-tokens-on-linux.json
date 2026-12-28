@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "setup-tokens-on-linux",
+      "kind": "improvement",
+      "area": "subscriptions",
+      "title": "Linux computers use your Claude setup tokens",
+      "body": "A Claude setup token saved in the token folder on a Linux computer is now its own Claude account there, as on a Mac. It starts paused in Settings → Intelligence until you resume it, and Add a token works for that computer too.",
+      "noPicture": "A Linux computer's token row and Add a token look exactly as a Mac's already do; only one sentence in Settings names Linux.",
+      "noDocsSite": "No docs site page covers setup tokens, which only this fork reads; docs/claude-client.md is where they are written.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

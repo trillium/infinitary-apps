@@ -191,6 +191,53 @@ describe("ContextDelivery", () => {
     expect(delivery.completeNext).toBe(true);
   });
 
+  // FORK-1208: an input the session refused never reaches the model, so an
+  // unread base that rests on it is nothing the model will read.
+  it("serves everything after the session refuses the complete input the unread base starts from", () => {
+    const delivery = new ContextDelivery();
+    const sections = { crew: crew([{ task_id: "t1", status: "running" }]) };
+    serve(delivery, sections);
+    delivery.reset();
+    const fold = delivery.render(sections);
+    const foldBody = JSON.stringify(fold.payload);
+    delivery.offer(foldBody, fold.offer);
+    delivery.expect(`[fold]\n${foldBody}`);
+    expect(delivery.completeNext).toBe(false);
+    delivery.refused(`[fold]\n${foldBody}`);
+    expect(delivery.completeNext).toBe(true);
+    expect(serve(delivery, sections)).toEqual({ crew: [{ task_id: "t1", status: "running" }] });
+  });
+
+  it("serves everything after the session refuses a changes-only input built on the unread base", () => {
+    const delivery = new ContextDelivery();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) });
+    delivery.reset();
+    serve(delivery, { crew: crew([{ task_id: "t1", status: "running" }]) }, false);
+    const late = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    expect(late.complete).toBe(false);
+    const lateBody = JSON.stringify(late.payload);
+    delivery.offer(lateBody, late.offer);
+    delivery.expect(`[captain]\n${lateBody}`);
+    delivery.refused(`[captain]\n${lateBody}`);
+    expect(delivery.completeNext).toBe(true);
+  });
+
+  // FORK-1159's one complete copy per reset: a refused input the base does
+  // not rest on leaves it, so no second complete copy goes out.
+  it("keeps the unread base when the session refuses an input sent before the reset", () => {
+    const delivery = new ContextDelivery();
+    const sections = { crew: crew([{ task_id: "t1", status: "running" }]) };
+    serve(delivery, sections);
+    const early = delivery.render({ crew: crew([{ task_id: "t1", status: "idle" }]) });
+    const earlyBody = JSON.stringify(early.payload);
+    delivery.offer(earlyBody, early.offer);
+    delivery.expect(`[captain]\n${earlyBody}`);
+    delivery.reset();
+    serve(delivery, sections, false);
+    delivery.refused(`[captain]\n${earlyBody}`);
+    expect(delivery.completeNext).toBe(false);
+  });
+
   // A complete input built before a second reset may be bound for the
   // session that reset replaced, so it is no base for the next input.
   it("serves everything after a reset when the only input sent since was built before it", () => {

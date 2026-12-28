@@ -242,11 +242,14 @@ fun ConversationSheet(session: PhoneSession, focus: ProjectFocus, frosted: Boole
                     ) { Text(label, style = PhoneFonts.subheadline) }
                 }
             }
-            if (kept.cards) {
-                CardsView(cards, focus, shown, openCard)
-            } else {
-                Everything(session, shown, partial, more, read || turn == null, busy, ::readEarlier, openCard)
+            Box(Modifier.weight(1f)) {
+                if (kept.cards) {
+                    CardsView(cards, focus, shown, openCard)
+                } else {
+                    Everything(session, shown, partial, more, read || turn == null, busy, ::readEarlier, openCard)
+                }
             }
+            MessageReadingStrip()
         }
     }
 }
@@ -432,6 +435,7 @@ private fun Mate(words: String?, problem: Boolean, crewmate: Boolean, working: B
                 modifier = Modifier.testTag("conversation-words"),
             )
         }
+        if (!crewmate && words != null) MessageReadButton(listOf(words))
     }
 }
 

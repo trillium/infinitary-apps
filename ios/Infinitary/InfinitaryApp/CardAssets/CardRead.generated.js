@@ -217,7 +217,15 @@
     run(root);
     return { lines, owners };
   }
-  const INTERACTIVE = "a, button, input, select, textarea, label, [role=button]";
+  const CONTROLS = "a, button, input, select, textarea, label, [role=button]";
+  function lineAt(map, target) {
+    if (target.closest(CONTROLS)) return -1;
+    for (let at = target; at; at = at.parentElement) {
+      const index = map.owners.indexOf(at);
+      if (index >= 0) return index;
+    }
+    return -1;
+  }
   function install(win) {
     if (win === win.top) return;
     const handler = win.webkit?.messageHandlers?.cardRead;
@@ -233,14 +241,8 @@
     };
     win.document.addEventListener("click", (event) => {
       if (!state.on || !state.current || !(event.target instanceof Element)) return;
-      if (event.target.closest(INTERACTIVE)) return;
-      for (let at = event.target; at; at = at.parentElement) {
-        const index = state.current.owners.indexOf(at);
-        if (index >= 0) {
-          handler?.postMessage({ jump: index });
-          return;
-        }
-      }
+      const index = lineAt(state.current, event.target);
+      if (index >= 0) handler?.postMessage({ jump: index });
     }, true);
     const hello = () => handler?.postMessage({ hello: true });
     if (win.document.readyState === "loading") win.document.addEventListener("DOMContentLoaded", hello);

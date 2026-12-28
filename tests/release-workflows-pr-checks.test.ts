@@ -333,9 +333,9 @@ describe("local packaging identity (electron-builder.dev.yml)", () => {
     expect(setup).toHaveLength(5 * (BRANCH_CHECK.length + 3) + 5);
     gated.push(...setup);
     for (const [id, job] of Object.entries(ci.jobs)) {
-      // Neither hold-for-journeys nor cancel-journeys runs a gate step: both
-      // are covered in "the journeys the change requests" below.
-      if (id === "hold-for-journeys" || id === "cancel-journeys") continue;
+      // None of hold-for-journeys, cancel-journeys and cancel-run runs a gate step:
+      // all three are covered in "the journeys the change requests" below.
+      if (id === "hold-for-journeys" || id === "cancel-journeys" || id === "cancel-run") continue;
       // INF-5493, INF-8593: the parts past the ones that start at once alone
       // wait, for the code checks' count of them, which says whether they
       // start: the wide machines below.
@@ -1257,7 +1257,13 @@ describe("public CI admission", () => {
   });
 
   it("keeps the ordinary and swept internal PR routes, and starts no contributor job", () => {
-    expect(admitted(repository, "inf/ordinary")).toEqual([STARTED, ["build-and-check"], [], []]);
+    // cancel-run watches an own pull request's jobs and starts with them; it is skipped on a batch's.
+    expect(admitted(repository, "inf/ordinary")).toEqual([
+      [...STARTED, "cancel-run"],
+      ["build-and-check"],
+      [],
+      [],
+    ]);
     expect(admitted(repository, "infinitary-batch/reviewed")).toEqual([
       [],
       ["build-and-check"],
@@ -1628,6 +1634,64 @@ describe("the journeys the change requests (ci.yml, journeys.yml)", () => {
     expect(cancels("success", "3")).toBe(false);
     expect(cancels("failure", "")).toBe(false);
     expect(cancels("failure", "3", true)).toBe(false);
+    // cancel-run watches the run's jobs, since a job with needs starts only after the journeys end.
+    const stop = ci.jobs["cancel-run"];
+    expect(stop?.needs).toBeUndefined();
+    expect(stop?.permissions).toEqual({ actions: "write" });
+    const stopJob: Record<string, unknown> = { ...stop };
+    expect(stopJob["runs-on"]).toBe("ubuntu-24.04");
+    expect(stopJob["continue-on-error"]).toBeUndefined();
+    const stopOn = new RegExp(String((stopJob.env as Record<string, string> | undefined)?.STOP_ON));
+    for (const name of [
+      "Branch push · Tests a change reaches (Linux)",
+      "Pull request · Tests a change reaches (Linux; part 3)",
+      "Pull request · Browser tests (Linux; group 2/3)",
+      "Manual request · Unit tests (Linux)",
+      "Branch push · Journeys the change requests / Branch push · Selected journeys (Linux; part 1)",
+      "Branch push · Journeys the change requests / Branch push · Selected app journeys (Mac)",
+    ])
+      expect(stopOn.test(name), name).toBe(true);
+    for (const name of [
+      "Branch push · Code checks (Linux)",
+      "Branch push · Build and critical path (Linux)",
+      "Branch push · Hold for the journeys the change requests",
+      "Branch push · Journeys list (Linux)",
+      "Branch push · Journeys the change requests / Manual request · Replace an older request of the same journeys",
+      "Branch push · Journeys the change requests / Manual request · Mark the change's journeys proved",
+    ])
+      expect(stopOn.test(name), name).toBe(false);
+    // The watch ends once these and the jobs that start them have ended, never waiting for housekeeping.
+    const starters = new RegExp(
+      String((stopJob.env as Record<string, string> | undefined)?.STARTERS),
+    );
+    for (const name of [
+      "Branch push · Code checks (Linux)",
+      "Branch push · Journeys list (Linux)",
+      "Branch push · Journeys the change requests / Branch push · Choose and place app journeys",
+    ])
+      expect(starters.test(name), name).toBe(true);
+    for (const name of [
+      "Branch push · Journeys the change requests / Manual request · Replace an older request of the same journeys",
+      "Branch push · Hold for the journeys the change requests",
+    ])
+      expect(starters.test(name) || stopOn.test(name), name).toBe(false);
+    const stops = (github: Record<string, unknown>) =>
+      workflowValue(
+        stop?.if ?? "",
+        { github },
+        { success: false, failure: false, always: true, cancelled: false },
+      );
+    const pull = (repo: string, headRef: string) => ({
+      event_name: "pull_request",
+      repository: "fork/apps",
+      head_ref: headRef,
+      event: { pull_request: { head: { repo: { full_name: repo } } } },
+    });
+    expect(stops({ event_name: "push" })).toBe(true);
+    expect(stops(pull("fork/apps", "inf/task"))).toBe(true);
+    // An outside contributor's token is read-only, and a batch's pull request holds no test job.
+    expect(stops(pull("someone/apps", "feature"))).toBe(false);
+    expect(stops(pull("fork/apps", "infinitary-batch/1"))).toBe(false);
     // The covering run's status is read on the push the call runs under.
     const covers = chooserSteps().find((step) => step.id === "covers");
     // INF-11579: the chooser reads the list from the base journeys-list

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
+import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
 import {
   claudeTokenChangedSchema,
@@ -10,10 +11,13 @@ import {
 } from "../claudeTokenFolder";
 import { appCostLimitViewSchema, costLimitSchema } from "../costLimit";
 import { cheatsheetSettingsSchema } from "../cursorlessCheatsheet";
+import { cursorlessEngineSchema } from "../cursorlessEngine";
+import { spokenFormsAnswerSchema } from "../cursorlessWords";
 import { dictationSettingsSchema } from "../dictation";
 import { hatsSettingsSchema } from "../hats";
 import { hookFileTextSchema, hooksChangeSchema, hooksViewSchema } from "../hooks";
 import { imageGenerationRowSchema, imageGenerationViewSchema } from "../imageGeneration";
+import { lineEnderSettingsSchema } from "../lineEnders";
 import { managedPolicySchema } from "../managedPolicy";
 import {
   outputReportAnswerSchema,
@@ -371,6 +375,22 @@ export const settingsChannels = {
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
   },
+  // Whether Cursorless commands type at the cursor in an input box
+  // (docs/talon-door.md): a row of its own, kept only while off.
+  "inf:settings:type-at-cursor:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:type-at-cursor:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // The Cheatsheet panel switch beside it (docs/hats.md, "The cheatsheet"): a row of its own.
   "inf:settings:cursorless-cheatsheet:get": {
     effect: "read",
@@ -379,12 +399,65 @@ export const settingsChannels = {
     request: z.tuple([]),
     response: cheatsheetSettingsSchema,
   },
+  // The person's own Talon words, read from the computer whose window asks: a file of
+  // that computer's, so no first mate on another computer answers it (docs/hats.md, "The cheatsheet").
+  "inf:cursorless:spoken-forms": {
+    effect: "read",
+    surface: "host",
+    request: z.tuple([]),
+    response: spokenFormsAnswerSchema,
+  },
   "inf:settings:cursorless-cheatsheet:set": {
     effect: "change",
     surface: "core",
     reach: "views",
     request: z.tuple([cheatsheetSettingsSchema]),
     response: cheatsheetSettingsSchema,
+  },
+  // Word separators (docs/hats.md, "The setting"): a row of its own too.
+  "inf:settings:cursorless-engine:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cursorlessEngineSchema,
+  },
+  "inf:settings:cursorless-engine:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cursorlessEngineSchema]),
+    response: cursorlessEngineSchema,
+  },
+  // Saying a card's button (docs/talon-door.md): a row of its own.
+  "inf:settings:card-button-words:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardButtonWordsSettingsSchema,
+  },
+  "inf:settings:card-button-words:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardButtonWordsSettingsSchema]),
+    response: cardButtonWordsSettingsSchema,
+  },
+  // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
+  "inf:settings:line-enders:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: lineEnderSettingsSchema,
+  },
+  "inf:settings:line-enders:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([lineEnderSettingsSchema]),
+    response: lineEnderSettingsSchema,
   },
   "inf:settings:runbooks:get": {
     effect: "read",
@@ -656,6 +729,21 @@ export const settingsChannels = {
     request: z.tuple([z.boolean()]),
     response: z.boolean(),
   },
+  // Whether a limit that reset early restarts the work it stopped (docs/quota.md, "A limit that resets early").
+  "inf:settings:early-reset:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:early-reset:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // Whether the captain's words carry their click's authority (primitives/app-actions.md, "Your words").
   "inf:settings:words-act:get": {
     effect: "read",
@@ -665,6 +753,21 @@ export const settingsChannels = {
     response: z.boolean(),
   },
   "inf:settings:words-act:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
+  // Whether tool calls and commands show on the live feed a sidecar display reads (docs/tool-activity.md).
+  "inf:settings:tool-activity:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:tool-activity:set": {
     effect: "change",
     surface: "core",
     reach: "views",

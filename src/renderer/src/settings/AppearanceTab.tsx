@@ -165,6 +165,8 @@ export function AppearanceTab() {
   const sideBySideViews = useShellStore((s) => s.sideBySideViews);
   const taskKeyNames = useShellStore((s) => s.taskKeyNames);
   const setTaskKeyNames = useShellStore((s) => s.setTaskKeyNames);
+  const tradeoffChart = useShellStore((s) => s.tradeoffChart);
+  const setTradeoffChart = useShellStore((s) => s.setTradeoffChart);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
   const newOpensCards = useShellStore((s) => s.newOpensCards);
   const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
@@ -172,8 +174,18 @@ export function AppearanceTab() {
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const choiceLeavesAtOnce = useShellStore((s) => s.choiceLeavesAtOnce);
   const setChoiceLeavesAtOnce = useShellStore((s) => s.setChoiceLeavesAtOnce);
+  const cardBack = useShellStore((s) => s.cardBack);
+  const setCardBack = useShellStore((s) => s.setCardBack);
+  const readCardsAloud = useShellStore((s) => s.readCardsAloud);
+  const setReadCardsAloud = useShellStore((s) => s.setReadCardsAloud);
   const sendOpensConversation = useShellStore((s) => s.sendOpensConversation);
+  const fastPathPresses = useShellStore((s) => s.fastPathPresses);
   const setSendOpensConversation = useShellStore((s) => s.setSendOpensConversation);
+  const setFastPathPresses = useShellStore((s) => s.setFastPathPresses);
+  const computerLinks = useShellStore((s) => s.computerLinks);
+  const setComputerLinks = useShellStore((s) => s.setComputerLinks);
+  const zenOffered = useShellStore((s) => s.zenOffered);
+  const setZenOffered = useShellStore((s) => s.setZenOffered);
   const crewGrouping = useShellStore((s) => s.crewGrouping);
   const setCrewGrouping = useShellStore((s) => s.setCrewGrouping);
   const groupingShown = useCrewGroupingShown();
@@ -347,6 +359,24 @@ export function AppearanceTab() {
           }
         />
         <SettingRow
+          id="tradeoff-chart"
+          error={errorFor("tradeoffChart")}
+          title={m.settingsAppearanceTradeoffChart()}
+          description={m.settingsAppearanceTradeoffChartDescription()}
+          control={
+            <GroupedPills
+              name={m.settingsAppearanceTradeoffChart()}
+              htmlName="tradeoff-chart"
+              value={tradeoffChart}
+              options={[
+                { value: "bars", label: m.settingsAppearanceTradeoffChartBars() },
+                { value: "radar", label: m.settingsAppearanceTradeoffChartRadar() },
+              ]}
+              onChange={setTradeoffChart}
+            />
+          }
+        />
+        <SettingRow
           id="new-opens-cards"
           error={errorFor("newOpensCards")}
           title={m.settingsAppearanceNewOpensCards()}
@@ -373,6 +403,32 @@ export function AppearanceTab() {
           }
         />
         <SettingRow
+          id="card-back"
+          error={errorFor("cardBack")}
+          title={m.settingsAppearanceCardBack()}
+          description={m.settingsAppearanceCardBackDescription()}
+          control={
+            <Switch
+              checked={cardBack}
+              aria-label={m.settingsAppearanceCardBack()}
+              onChange={setCardBack}
+            />
+          }
+        />
+        <SettingRow
+          id="read-cards-aloud"
+          error={errorFor("readCardsAloud")}
+          title={m.settingsAppearanceReadCardsAloud()}
+          description={m.settingsAppearanceReadCardsAloudDescription()}
+          control={
+            <Switch
+              checked={readCardsAloud}
+              aria-label={m.settingsAppearanceReadCardsAloud()}
+              onChange={setReadCardsAloud}
+            />
+          }
+        />
+        <SettingRow
           id="send-opens-conversation"
           error={errorFor("sendOpensConversation")}
           title={m.settingsAppearanceSendOpensConversation()}
@@ -382,6 +438,45 @@ export function AppearanceTab() {
               checked={sendOpensConversation}
               aria-label={m.settingsAppearanceSendOpensConversation()}
               onChange={setSendOpensConversation}
+            />
+          }
+        />
+        <SettingRow
+          id="fast-path-presses"
+          error={errorFor("fastPathPresses")}
+          title={m.settingsAppearanceFastPathPresses()}
+          description={m.settingsAppearanceFastPathPressesDescription()}
+          control={
+            <Switch
+              checked={fastPathPresses}
+              aria-label={m.settingsAppearanceFastPathPresses()}
+              onChange={setFastPathPresses}
+            />
+          }
+        />
+        <SettingRow
+          id="computer-links"
+          error={errorFor("computerLinks")}
+          title={m.settingsAppearanceComputerLinks()}
+          description={m.settingsAppearanceComputerLinksDescription()}
+          control={
+            <Switch
+              checked={computerLinks}
+              aria-label={m.settingsAppearanceComputerLinks()}
+              onChange={setComputerLinks}
+            />
+          }
+        />
+        <SettingRow
+          id="zen-mode-offered"
+          error={errorFor("zenOffered")}
+          title={m.settingsAppearanceZenMode()}
+          description={m.settingsAppearanceZenModeDescription()}
+          control={
+            <Switch
+              checked={zenOffered}
+              aria-label={m.settingsAppearanceZenMode()}
+              onChange={setZenOffered}
             />
           }
         />

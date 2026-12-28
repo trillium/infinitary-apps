@@ -89,7 +89,8 @@ A session the sign-in finds open, the first mate's or a crewmate's, keeps its co
 A carry that fails leaves the session reading the old folder, and its turn fails; the next attach tries again.
 Retry on the first mate's "Your first mate hit a problem" card lets go of an idle seat's session (`FirstmateSeat.reopenForRetry`), so the retried words run on the same conversation opened again from its saved id, whose open carries the transcript as a restart's does, and nothing an open session still holds can repeat the failure.
 A sign-in that leaves the account on the Terminal's login, refused, cancelled or timed out, raises the card again, since the click answered it and nothing else offers that sign-in (`ClaudeAccountCards.signInEnded`).
-On a Mac app that adopts setup-token files (this fork, "A folder of setup tokens"), including a Mac that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
+On a computer that adopts setup-token files (this fork, "A folder of setup tokens"), the home or one that runs work, the card of a Claude account also offers Use a setup token beside Sign in; Sign in stays the primary and the default.
+The home knows whether it adopts them by its own start, another computer says so with its sign-ins (`canAddToken`), and a Mac counts without saying it (`readsTokenFiles`).
 The choice is the host operation `use-setup-token` (`setup-token-choice`; a view that does not list that change gets Sign in alone): `CardActions` closes the card and wakes the first mate with a `card-choice` wake whose title names the account and the computer and whose words (`SETUP_TOKEN_WORDS`, `captainWakes.ts`) say what to do in general terms.
 The click depends on whether another computer already holds a token for the account's login (`tokenElsewhere`, `startClaudeAccountCards`): an enabled token row whose login email equals the account's login email (its label when none is known), and whose organization matches when both rows name one, the home's own rows included.
 When one does, the button's label names that computer (`cardClaudeOwnFolderUseTokenFrom`) and the click is `use-setup-token` as above.
@@ -133,7 +134,7 @@ What waited for the spent account's reset goes to the other account at once; a w
 When no account its project allows has room, the task waits, and the first mate's card ("Move waiting Claude work to …?") offers only an account with room that the waiting tasks' projects allow and lists the work it moves in two counted groups, the tasks whose lane holds a turn waiting to run (`CrewFacts.servesTurn`), stopped until the reset, then the idle tasks that move along with the click; the captain's click moves each listed task still idle on the spent account to that account on the same model, and a card raised by an earlier version, whose Move carries no task list, moves nothing and says the offer is outdated.
 `ClaudeAccountCards` (`syncSwitch` on a spent active account, and `syncNoActiveProviderSwitch` whenever no account is active) and `claudeSwitchCard` also serve one-active providers (`accountMode: "one_active"`, such as Antigravity): on a run-out (`no_headroom`) with work waiting and another account with room, or whenever no account is active (paused, removed, or resumed without an active pin) with work waiting and an account with room, the card asks "Make B the active Antigravity account?" with `Make B active` and `Keep waiting` (while none is active, one card per provider lists all its waiting work, bound and unbound, and withdraws with "Nothing waits on it now" once an account becomes active).
 Clicking `Make B active` sets the active pin, moves the first mate's seat at its next idle boundary, and moves started tasks on other accounts via `TaskMoves.switchAccount` into a new conversation (idle now, mid-turn after their turn, re-routing at their level when the new account lacks their model); when every listed task is already bound to the offered account, the card says waiting work carries on there rather than starting a new conversation, and a signed-out active account keeps its Sign in card.
-The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; one the client swept from every folder starts fresh.
+The conversation's transcript is in the folder it last ran in, so before resuming, at open and at a client attach that finds its account's folder moved, the session copies the copy written last, across every login folder, over the new account's own (`carryTranscript`): copies left in folders the conversation ran in earlier, the Terminal's included, are older and never win; one that took turns and was swept from every folder starts fresh, while one that never took a turn keeps its id.
 
 Never let a test or probe start a real Claude sign-in.
 The sign-in leg of `claudeLoginProbe.test.ts` is opt-in with `INFINITARY_CLAUDE_LOGIN_PROBE=1` and stubs the platform opener even then; no test asks a person to authorize a sign-in.
@@ -301,7 +302,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
     Known-path copies start at once; attachment, explicit refresh and retirement wait for discovery and their pass, so a new task never walks all Claude project folders on the main thread.
     A crew task read looks the same way (`src/core/observe/transcriptSource.ts`): it checks the folders the client names after the worktree, its real path's included, and walks the project folders for a session under any other name once per session and account folder, after the read, so a task whose file is gone never walks them again.
     Beside it, `<id>.served.jsonl` stamps the contract (version, prompt, instructions, tools shas) and each prompt's acknowledged uuids (`docs/provenance-capture.md`).
-    A resume reads the client's own transcript; an id it has none for (a crash before the first turn, or the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    A resume reads the client's own transcript; an id it has none for (the client's 30-day sweep) starts fresh under a new id, and the app's copy of the old session stays.
+    One that never took a turn, with no app copy and no served prompt, starts under its own id, with no note and no restart message.
     A crewmate's session that opens under another id than the one it was asked to resume, with no renewal to say why, is carried as one that could not be reopened (`CrewSessions.openCrewmate`).
     The Settings purge removes that copy with the rest of the first mate's transcripts (`docs/task-retention.md`); the client's own file is not the app's to delete.
   - **Not the SDK's session store.**
@@ -368,6 +370,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So does one whose task gained or lost a tool, since the client would serve the tool list it recorded, offering the lost tool and never the new one (`claudeCrewContract.integration.test.ts`).
   The supervisor notes the move on the task's timeline and records the new conversation at once.
   Why, the task's key, where the earlier transcript is saved and the brief its first turn served are a once-named wake on the task's lane (`conversation-restart`, rendered by `renderWake` from `crewmateRestartText`).
+  Several waiting on one lane become one (`foldRestarts.ts`), so a turn reads one copy of the brief, with the transcript of the newest earlier conversation that took a turn and whatever an older one alone said: a repair's rules, what a move left behind, a crash's warning.
   Why comes first and names what moved, from the typed comparison its record made (`SessionRenewal.parts`): "the app was updated" only when the app builds stamped at its start and now (`ContractStamp.build`) are both known and differ, "without an app update" only when both are known to be the same, and otherwise the tools or the instructions that changed with no cause claimed; a computer that runs work sends the same parts in its held conversation's `renewal` (`renewal-parts.md`).
   The captain's computers are not part of what it starts under: the paragraph naming them rides its turns (`docs/helper.md`, "What each side is told"), so a computer joining or leaving never starts it over.
   Nor is the captain's time zone: its line rides its turns too (`docs/card-authoring.md`, "Copy rules"), so a daylight saving shift never starts it over.
@@ -378,7 +381,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   So is a repair of an approved change whose builder rested (`repair`, `docs/forge.md` "A repair of an approved change"): its wake also names the approved version, that the saved story stands, and the `conflictRepair` rules that keep or end the approval.
   A conversation on a computer that runs work is carried the same way whether the home opens it there or reopens it after that computer restarted (`docs/helper.md`, "That computer restarts").
   `claudeProjectResources.integration.test.ts` holds this on the SDK's own client, boxed, with a working copy under the box's HOME.
-  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for the old one, and bare tool names.
+  It shares every rule above - the `next` steer that folds after the tool in flight, the idle settle, uuid acknowledgements and `takeUndeliveredSteers`, the lease per client attach (nothing is leased before the first prompt), the resume that starts fresh under a new id when the client has no transcript for an old one that took turns, and bare tool names.
   Its record is the app's copy too, in its task's `crewmates/<taskId>/sessions/` beside a Pi crewmate's file, with a sidecar of served stamps and the crewmate's contract (the session contract's step 6): the prompt exactly as served, the tool surface and each tool's own sha (`crewmateContractStamp`).
   Its client stays attached between prompts, so the tail the client writes after a turn's `idle` is copied on the host's next tick rather than at an exit, until it has waited long enough to let go (below).
 - **A waiting client lets go.**
@@ -594,8 +597,13 @@ A run can sign a Claude account in from a setup token, the long-lived token `cla
 The person names the program that prints it in the run's settings file (`claudeSetupTokenCommand`, `docs/run.md`, "A settings file"), such as their Keychain's reader, so the token never sits in a file of ours, in the environment of the app or in a log.
 `src/core/claude/claudeSetupToken.ts` runs that program (a list with no shell, `hostEnv()` for its environment, ten seconds to answer, 8 KiB of output at most) and keeps what it printed for thirty seconds, since health is asked for often; a program that fails, times out or prints anything but one token reads as no token.
 
-The token reaches a client one way: `CLAUDE_CODE_OAUTH_TOKEN` in the environment of the client a session starts (`claudeSessionOptions`, the session deps' `setupToken`, read as each rolling or one-shot client starts).
+The token reaches a client one way: written to descriptor 3 of the client a session starts, named by `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` (never `CLAUDE_CODE_OAUTH_TOKEN`) (`claudeSessionOptions`, the session deps' `setupToken`, read as each rolling or one-shot client starts).
 `claudeEnvFor` still removes that variable from every client's environment, so an ambient token never serves a login the person did not connect here; this is the one way back in, per client, and the session that asked for it gets it and nothing else.
+The client reads the descriptor and puts the token back into the environment of each shell it starts, so a crewmate's shell prefix (`resources/axi-bin/infinitary-crew-shell`) unsets both `CLAUDE_CODE_OAUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR` before the command runs, so no program a command starts inherits either.
+That holds wherever the app sets the prefix (`withCrewShell`).
+It does not hold where a person's own `CLAUDE_CODE_SHELL_PREFIX` is kept, where the prefix program's path holds ` -` and none is set, or on a computer where no bash or zsh is found.
+A program, pool or file token needs Claude Code 2.1.337 or newer (`DESCRIPTOR_CLIENT_FLOOR`): an older client, or one whose version cannot be read, is refused every session and its row reads degraded, never started with no token.
+Windows is refused the same way: on a hosted Windows runner the real client, started as a session starts it, never received the token from descriptor 3 (Linux and macOS did), and its row and refusal say a setup token is not used with Claude Code on Windows yet (a fork-only English message), never the "too old" sentence.
 A line the client writes to its stderr has the token taken out before it is logged (`redactSetupToken`).
 Claude Code's own precedence applies in the client: a token command (`apiKeyHelper`) outranks the token, and the backend reads them in the same order.
 
@@ -627,13 +635,13 @@ A run names a pool or `claudeSetupTokenCommand`, not both, and a pool is read th
   A source that is down leaves the last reading in use and then unmetered, so a turn is never held for a reading.
 - **The pick is kept for thirty seconds**, like a program's answer, so the account's identity and the launch see one token.
   Nothing keeps a turn on an account across picks: a turn that lands on another account starts its prompt cache over.
-- **Nothing here logs**, and the token goes to the client only as `CLAUDE_CODE_OAUTH_TOKEN` in its environment, as above.
+- **Nothing here logs**, and the token goes to the client only on descriptor 3, as above.
 
 `src/core/claude/claudeTokenPool.test.ts` holds the pick, the passed-over files, the hand-off to the client and the row.
 
 ## A folder of setup tokens
 
-A person who already keeps setup tokens on this Mac needs no step in the app for them to be used: `claude setup-token` output saved as `<account>.token` in one folder is read by the app on its own (`src/core/claude/claudeTokenFolder.ts`).
+A person who already keeps setup tokens on this computer needs no step in the app for them to be used: `claude setup-token` output saved as `<account>.token` in one folder is read by the app on its own (`src/core/claude/claudeTokenFolder.ts`).
 
 - **Where.**
   `~/.config/claude-tokens/`, or the folder a run's settings file names with `claudeTokenFolder` (`docs/run.md`, "A settings file").
@@ -643,7 +651,11 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   A `.bak`, `.new` or `.meta` copy never matches, so a revoked or half-written token is never read.
   A file that fails these is passed over and named in Settings, never read.
 - **When.**
-  An installed Mac app adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
+  An installed app on macOS or Linux (`installedTokenFolder`) adopts the folder a run names with `claudeTokenFolder`, or `~/.config/claude-tokens` when none is named, when it starts and again on each tick (once a minute), on this computer and on a computer that runs work.
+  Windows adopts none, since Claude Code there never receives the descriptor a token file is handed on, and a run from source adopts none, so it never takes the person's own tokens.
+  The start waits for no client ("Which login a token file is"): it keeps the accounts files already have and adds none, and an adoption right after it reads the unread files, so with no network the app opens at its usual speed.
+  A file with no row yet becomes an account once that adoption's reads end: in seconds when Claude answers, and after the client's two time limits, 30 and 60 seconds, when nothing does.
+  An unread file that already has a row keeps it from the open, with no login shown until its read ends.
   A tick adopts nothing while an adoption is running or waiting, and until the new reads land the rows keep the names and logins they showed.
   A file added or made private in Settings becomes an account then.
   A file placed in the folder another way is an account within a minute, with no restart.
@@ -658,16 +670,16 @@ A person who already keeps setup tokens on this Mac needs no step in the app for
   The home uses the same rule.
   It does not pick one file for every account.
   A token the person's terminal sets (`CLAUDE_CODE_OAUTH_TOKEN`) is never used: `claudeEnvFor` strips it, so a Dock launch never lands on a stale login by default.
-  A file token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
-  An older client, or one whose version cannot be read, is refused the file rather than started with no token.
-  The token is never put in the environment.
-  A program or pool token stays on `CLAUDE_CODE_OAUTH_TOKEN`.
+  On macOS and Linux a file, program or pool token is written to descriptor 3 (`CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR`) when the installed client is Claude Code 2.1.337 or newer, the version confirmed to read that descriptor.
+  An older client, or one whose version cannot be read, is refused the token rather than started with no token.
+  The app never puts the token in the client's environment.
   Each token account runs in an empty Claude Code folder beside the terminal's, so a login stored there does not win over the file.
   No idle client starts for it, and nothing renews it.
   With no reader, each turn's `rate_limit_event` is that account's reading, and nothing asks Anthropic for it.
   The computer's existing account rule picks, Prefer for crew work first.
 - **Its allowance.**
   A token file's account is not asked of Anthropic and holds no store login, so with no reader its allowance is the one its own turns record.
+  Held for its limit it runs no turns, so a reset before the named time is learned from another account of the same login (`docs/quota.md`, "A limit that resets early").
   The person may save an allowance reader on its row, as on Claude Code access (`docs/quota.md`, "An allowance reader"): the row offers it, shows a Reader tag and its reading's age, and a 429 asks it (`tokenReaderOf`, `ownAllowance`, `src/core/accounts/ownAccounts.ts`).
   With a reader, its reading is the account's one row and a turn's reading adds no second one, unless a run's settings name a quota source that answers first (`docs/quota.md`, "A reading from outside").
   A reader is saved per account row and runs with no input naming the account, so each token row takes a command that asks the person's quota server for that row's account; the home sends it to a computer that runs work.
@@ -711,11 +723,11 @@ Each file is its own account row, and the row says which Claude login its token 
 - **Settings.**
   The folder section lists each file with its row's name, login, whether one short turn read it, and whether it is paused, unused or carries the warning.
 
-`src/core/pi/setupTokenLogins.test.ts` holds the matching and first-use rules, `src/core/helper/accountsTokenLogins.integration.test.ts` the same rule on a computer that runs work, and `claudeTokenLoginRead.test.ts` the order, against a stand-in client and a policy answer in the client's own shape with made-up ids.
+`src/core/pi/setupTokenLogins.test.ts` holds the matching and first-use rules, `src/core/helper/accountsTokenLogins.integration.test.ts` the same rule on a computer that runs work, `src/core/core.boot.tokenFiles.test.ts` a home that opens before a new file is read, and `claudeTokenLoginRead.test.ts` the order, against a stand-in client and a policy answer in the client's own shape with made-up ids.
 
 ### A token made on any computer
 
-A computer that runs work and adopts token files (an installed Mac app) makes a setup token itself, from a code pasted at the home: the same guided mint as above (`TokenMints`), driven as a sign-in so the home draws it with `SignInStep` (`src/core/helper/signIns.ts`, `SignInHost.mint`; contract change `setup-token-mint-on-work`).
+A computer that runs work and adopts token files (an installed app on macOS or Linux) makes a setup token itself, from a code pasted at the home: the same guided mint as above (`TokenMints`), driven as a sign-in so the home draws it with `SignInStep` (`src/core/helper/signIns.ts`, `SignInHost.mint`; contract change `setup-token-mint-on-work`).
 
 - **The order.**
   `inf:sign-ins:start` carries `setupToken` (`{ name }`) in place of a provider's sign-in.
@@ -748,7 +760,7 @@ Settings → Intelligence shows the folder (`ClaudeTokenFolderSection`, `src/ren
 - **What it says.**
   When a run's token program or pool comes first, it says the folder is not used.
   When the app's environment sets a terminal token, it says that token is ignored.
-  It says that token-file accounts need the Mac app: a home run from source or on Linux adopts no file.
+  It says that token-file accounts need the Mac or Linux app: a home run from source or on Windows adopts no file.
   The folder section picks no file and pins none.
   Prefer for crew work, already on the account row, is how you choose.
 - **The guided add.**
@@ -774,5 +786,5 @@ They stay through every upstream merge until the captain retires them, and an up
   Retiring them also waits on a way to mint or send a login with no browser, which is the one thing the pool does that upstream's accounts do not.
   The captain makes the call; until then a merge keeps them working.
 - **What retiring removes.**
-  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `claudeTokenLoginRead`, `claudeTokenLoginClient`, `tokenLogin`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests, `src/main/claudeTokenPoolKept.test.ts`, `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts`, and the token hooks in `ownAccounts.ts`, `homeAccountStartup.ts`, `homeQuota.ts`, `helper/accounts.ts`, `accountRows.ts` and `offersReader`; the Use a setup token choice on the once-more sign-in card (`setupToken` on `claudeOwnFolderCard`, `adoptsSetupTokens`, the wait `tokenChosen`, `TOKEN_PATH_WAIT_MS` and `setSetupTokenChosen`, the `use-setup-token` and `mint-setup-token` host operations in `HOST_OPS` (with `tokenElsewhere`, `tokenPathEnded`, `mintEnded` and `claudeOwnFolderCard`'s `tokenFrom`), `HOST_OP_PLACE`, `HostOps` and the `CardActions` branch, `readsSetupTokenChoice` and `readsSetupTokenMint` in `src/core/connection/taskAllow.ts`, and `SETUP_TOKEN_WORDS` with the `setupToken` wake fact in `src/core/orchestrator/captainWakes.ts`; the operation and its `setup-token-choice` contract change name stay until a major, as `src/shared/contract-changes/README.md` requires) and the tick re-adoption of token files (`setup-token-adopt` in `src/core/accounts/homeAccountUpkeep.ts`, `adoptTokenFiles` in `src/core/helper/accounts.ts`); the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section and each computer's Add a token (`DeviceTokenAdd`, `SignInHost.mint`, `mintProblemWords`); `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
+  `claudeSetupToken`, `claudeTokenPool`, `claudeTokenFolder(s)`, `claudeTokenMint`, `claudeTokenLoginRead`, `claudeTokenLoginClient`, `tokenLogin`, `setupTokens` and `setupTokenAccounts` in `src/core/claude/` and `src/core/pi/`, with their tests, `src/core/core.boot.tokenFiles.test.ts`, `src/main/claudeTokenPoolKept.test.ts`, `src/core/quota/setupTokenReaderKept.integration.test.ts` and `src/renderer/src/settings/offersReader.test.ts`, and the token hooks in `ownAccounts.ts`, `homeAccountStartup.ts`, `homeQuota.ts`, `helper/accounts.ts`, `accountRows.ts` and `offersReader`; the Use a setup token choice on the once-more sign-in card (`setupToken` on `claudeOwnFolderCard`, `adoptsSetupTokens`, the wait `tokenChosen`, `TOKEN_PATH_WAIT_MS` and `setSetupTokenChosen`, the `use-setup-token` and `mint-setup-token` host operations in `HOST_OPS` (with `tokenElsewhere`, `tokenPathEnded`, `mintEnded` and `claudeOwnFolderCard`'s `tokenFrom`), `HOST_OP_PLACE`, `HostOps` and the `CardActions` branch, `readsSetupTokenChoice` and `readsSetupTokenMint` in `src/core/connection/taskAllow.ts`, and `SETUP_TOKEN_WORDS` with the `setupToken` wake fact in `src/core/orchestrator/captainWakes.ts`; the operation and its `setup-token-choice` contract change name stay until a major, as `src/shared/contract-changes/README.md` requires) and the adoption of token files at the start, right after it and on the tick (`adoptTokenAccounts` in `services.ts`, `adoptTokenFiles` and `setup-token-adopt` in `src/core/accounts/homeAccountUpkeep.ts`, `adoptTokenFiles` in `src/core/helper/accounts.ts`); the run settings `claudeSetupTokenCommand`, `claudeTokenPool` and `claudeTokenFolder`; Settings → Intelligence's token section and each computer's Add a token (`DeviceTokenAdd`, `SignInHost.mint`, `mintProblemWords`); `scripts/claude-token.ts`, `scripts/mint-setup-token.ts`, `scripts/setup-token-*.ts` and the token steps of `scripts/setup-remote.sh`; and these sections with `docs/agent-authentication.md`.
   Upstream's accounts take over, so the person signs each account in once in the browser and nothing else changes.

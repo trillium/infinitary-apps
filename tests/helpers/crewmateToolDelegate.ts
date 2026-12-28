@@ -104,6 +104,7 @@ export function crewmateToolDelegate(): Required<
     onIntegrations: async (input) => answer("onIntegrations", "integrations listed")(input),
     onUseIntegration: async (input) => answer("onUseIntegration", "integration answered")(input),
     onWebRead: async (input) => answer("onWebRead", "page read")(input),
+    onProjectGates: async (input) => answer("onProjectGates", "gates read")(input),
     onWebSearch: async (input) => answer("onWebSearch", "searched")(input),
     onPrepareChange: async (input) => answer("onPrepareChange", "story prepared")(input),
     onOpenChange: async (input) => answer("onOpenChange", "change opened")(input),

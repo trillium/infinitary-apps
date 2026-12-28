@@ -37,6 +37,14 @@ has() {
 log_args "$INFINITARY_FAKE_CODESIGN_LOG" "$@"
 
 if has --verify "$@"; then
+  # INFINITARY_FAKE_VERIFY_FAIL_WHEN names text: a verification whose
+  # requirement argument holds it fails, so a test can tell which identity a
+  # bundle "carries".
+  if [ -n "$INFINITARY_FAKE_VERIFY_FAIL_WHEN" ]; then
+    for arg in "$@"; do
+      case "$arg" in *"$INFINITARY_FAKE_VERIFY_FAIL_WHEN"*) exit 1 ;; esac
+    done
+  fi
   seen=$(cat "$INFINITARY_FAKE_VERIFY_COUNT")
   seen=${seen:-0}
   echo $((seen + 1)) >"$INFINITARY_FAKE_VERIFY_COUNT"
@@ -66,6 +74,12 @@ if has --sign "$@"; then
     echo "signing failed" >&2
     exit 1
   fi
+  exit 0
+fi
+
+if has --verbose=2 "$@"; then
+  [ -n "$INFINITARY_FAKE_TEAM_ID" ] && printf 'TeamIdentifier=%s\n' "$INFINITARY_FAKE_TEAM_ID" >&2
+  [ -z "$INFINITARY_FAKE_TEAM_ID" ] && printf 'TeamIdentifier=not set\n' >&2
   exit 0
 fi
 

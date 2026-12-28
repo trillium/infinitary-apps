@@ -1,7 +1,7 @@
 # The connector
 
 Programs on the first mate's computer connect to Infinitary through `infinitary-axi mcp --as <name>`, an MCP server on stdio, after the captain allows them on a connect card.
-Through 29 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
+Through 33 tools a service does what the captain does in the window: decides cards, talks to the first mate, steers the crew, runs tasks, relays chats that have no threads, reads and moves the cards each screen shows, takes a picture of a screen and zooms a computer's window (`docs/screens.md`), runs the window's own commands on any screen by id, and, as an admin, says what other programs may do.
 `src/core/connector/` owns it, `src/shared/connector.ts` holds its shapes, `src/core/dispatcher/connectorHandlers.ts` answers its Settings requests, and the two commands that reach it run in `src/core/axi/captainCommands.ts` (`mcp`) and `src/core/axi/windowProgramCommands.ts` (`program`).
 
 ## How a line travels
@@ -21,20 +21,20 @@ Allow connects it with what stayed ticked (the host ops `connector-allow` and `c
 Until the captain answers, every call is refused naming the card.
 A program is let in with no card when an admin program, the captain's command or an edit of the file says so first ("An admin program" and "Writing a grant into the file"), and a card already up comes down.
 
-## The 29 tools
+## The 33 tools
 
 | Ability | Tools |
 | --- | --- |
-| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge` |
-| answer | `choose`, `done`, `close_card` |
+| read | `home`, `cards`, `card`, `card_media`, `conversation`, `tasks`, `task`, `activity`, `knowledge`, `read_cards`, `usage` |
+| answer | `choose`, `done`, `done_many`, `close_card` |
 | talk | `talk_to_first_mate`, `reply`, `take_back`, `steer_task`, `interrupt_task`, `chat_send`, `chat_updates` |
-| run | `task_button` |
+| run | `task_button`, `new_task` |
 | notes | `note` |
 | screens | `screens`, `show_card`, `screenshot`, `zoom` |
 | commands | `window_commands`, `window_run` |
 | the `connector` consent | `programs`, `allow_program` |
 
-A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 27 at most.
+A tool is served only when its ability is ticked, and the last two only on their consent, so a program that is no admin is served 31 at most.
 A grant binds only a program that goes through `mcp`: a program that runs `infinitary-axi` directly still has the window's authority, including over a connect card's Allow.
 Every tool calls the published contract's own requests as the captain's command does (`inf:cards:act`, `inf:converse`, `inf:task:steer`, and so on), so a window's rules apply unchanged.
 `choose` names the card version the service read and is refused when the card was redrawn or closed since; the refusal is a version conflict carrying the card as it is now (`ToolConflict`).
@@ -65,6 +65,29 @@ With a `filter` it searches open and ended cards ("Searching cards" below).
 `window_run` of `size.larger`, `size.smaller` or `size.reset` is refused while Let programs zoom your windows is off (`docs/screens.md`, "Zoom").
 A service ticked before `commands` existed does not hold it until Settings ticks it; Settings offers that tick only when the home lists the `window-run-screens` change, since an older home refuses it (`abilitiesToTick` in `ConnectorsSection.tsx`), and a view that does not list it reads the services without `commands` (`withoutNewerServiceFields` in `cardCompatibility.ts`).
 A service keeps 32 chat channels; opening one more drops the one read least recently and says so in the new channel's first item.
+
+
+## Crew and account use
+
+`usage` (read) answers `inf:usage:now` (`docs/usage-now.md`): the crew working now and each inference account's newest call, model, task and computer.
+A program limited to one project is not served it, since it names every project's tasks (`CLIENT_TOOLS` is unchanged).
+Settings, Integrations, Connected services shows Serve crew and account use (`ConnectorUsageRow.tsx`), on until the person turns it off; off, the tool is not listed and a call is refused naming the setting.
+
+## Many cards in one call
+
+`read_cards` (read) takes up to 50 card ids and answers `{ cards }` in the order asked: each row is what `card` answers for that id, with `full` and `thread` applied to every card, or `{ id, error }` for a card that cannot be read, such as an id that names no card, so one failing card never hides the rest.
+It reads the open cards once for the whole call, where `card` reads them once for each id.
+`done_many` (answer) takes up to 50 `{ card, version, words? }` and presses Got it or Done on each as `done` does, one after another.
+Each note answers on its own: `{ card, done: "yes", now }`, or `{ card, done: "no", error }`, with `now` the card as it stands when it was redrawn or closed since the program read it.
+A note that fails never stops the rest.
+Both come from the MCP usage review, where one conversation read 681 cards one call at a time and Duet pressed Done 54 times in 8 minutes.
+A program limited to one project is served neither (`CLIENT_TOOLS` is unchanged).
+
+Settings, Integrations, Connected services shows Let programs read and finish many cards at once (`ConnectorBatchRow.tsx`), on until the person turns it off.
+While it is off, `tools/list` leaves both tools out and a call is refused in words naming the setting and pointing at `card` and `done`.
+`inf:connector:batch:get` and `inf:connector:batch:set` read and set it, and `ConnectorStore` keeps it in `connector/connector.json` as `batchOff: true` only while it is off (`docs/saved-data-compatibility.md`, "A connected program's batch switch").
+Words typed to the first mate can turn it (`connector-batch` in `wordsSettingsActions.ts`), but never words that came through a connected program (`WORDS_ABOUT_PROGRAMS`), and a panel cannot.
+A home from before the switch refuses both requests, and the row stays hidden there (`src/shared/contract-changes/connector-batch.md`).
 
 ## Searching cards
 
@@ -160,6 +183,16 @@ A validation approval is the button of a task's requested validation permission,
 `task_button` stop needs the `stop` or the `danger` grant and drop needs `danger`, and the host refuses them to a service without it (`lacksToEnd` in `grants.ts`).
 `close_card` closes only a card its author ended, never a live one, which the window's minus would put aside without telling its author.
 
+## Starting a task
+
+`new_task` files one task and starts a crewmate on it, with no turn of the first mate (`newTaskTool.ts`).
+It calls `TaskIntake.commission`, the door the first mate's own `spawn_crewmate` uses, so the project's delivery, merging and rigor, the routing, the accounts' Use when rules and the waits for allowance or room all apply unchanged.
+It takes a title, a goal, the captain's own words, a project by name, constraints, `read_only` and a priority; a project the home does not know is refused with the names it does know, and nothing starts.
+`computer` puts it on one computer by name, or `this-mac` on the first mate's own, as spawn's `runs_on_ask` does; left out or `project`, the project's own Runs on decides, and a computer the crew does not know or that takes no new work is refused before a task is recorded.
+The brief says which program started the task and that the program wrote its goal, and carries `words` as the captain's own.
+It answers with the new task's key once the task is recorded, before the start has run: what a start waits on, or why it failed, is on the task.
+It is under the run ability with `task_button`, so a program limited to one project is never served it.
+
 ## Allow everything
 
 `everything` is a field of a service in `connector/connector.json`, set by the captain's Allow everything on the connect card or on the press card, by the Allow everything switch in Settings, or by a program holding `connector` that presses either card's Allow everything button.
@@ -179,7 +212,8 @@ Every program that connects under one name shares it, such as every client behin
 `Connector.tick` carries a tick in Settings, the command's `program allow` and `program clear`, and an admin's `allow_program`, and writes one Activity line naming the program and the permission, worded from the ticks the program held before and after (`saidChange`): `feedConnectorGave`, `feedConnectorTook` or `feedConnectorGaveTook` for ticks, `feedConnectorAllowedEverything` for the switch turned on and `feedConnectorEverythingOff` whenever it ends, beside the tick's own line when a tick ended it.
 A project limit writes its line too, compared with what the program held (every ability and consent while Allow everything is on), so it names all that the limit takes away and never says the kept ticks count again, because it replaces them with read and answer.
 The press card's two Allow buttons write theirs by their own host operation (`allowPress`, `allowEverything`), so do not pass through `Connector.tick`.
-The connect card's plain Allow, an edit of the file, Pause, Remove and the press-card switch write no such line.
+An edit of the file writes the same lines, from what the program held before and after it ("Writing a grant into the file").
+The connect card's plain Allow, Pause, Remove and the press-card switch write no such line.
 A change that changes nothing writes no line, and a refused one throws before it changes anything.
 
 ## Asking when a press is refused
@@ -267,9 +301,16 @@ A service the edit leaves out stays, since Settings' Remove or the command is ho
 A name it does not know is skipped, and a file that does not read whole, such as one that is not valid JSON, changes nothing until it does.
 The app's next write replaces such a file, so the app first copies it to `connector.json.unreadable` beside it, where the edit can be mended and written again; the copy holds the last file the app could not read.
 At start there is nothing to fall back on, so no program is connected until the file reads again.
+
+An edit that changes what a connected program holds writes the Activity lines of "Allow everything" above, naming the program and each ability or consent.
+A program let in by the edit is given everything it holds, and one the edit disconnects has it all taken, every ability and consent where Allow everything was on.
+A kept tick dropped while Allow everything stays on takes nothing away, so it writes no line.
+The app then writes the file at once, so one edit is told once.
+An edit made while the app was closed is told at the next start, against `recorded`, what each connected program held at the app's last write, which the app keeps in the same file.
+A file with no `recorded`, such as one an earlier build wrote last, gives nothing to compare: an edit made to it before this build's first write is told by no line.
 Settings already open shows an edit once something reads the list, such as the program's next call.
 
-The file is mode 0600, so any program of the captain's own account, a crewmate's shell included, can write it, and nothing records who did; `program` above goes through the app instead, and refuses a name it does not know.
+The file is mode 0600, so any program of the captain's own account, a crewmate's shell included, can write it, and nothing records who did; the Activity lines say what changed, not who changed it, and an edit that also rewrites `recorded` to match gets no line after a restart; `program` above goes through the app instead, and refuses a name it does not know.
 
 ## A client of one project
 
@@ -346,6 +387,7 @@ Read items are trimmed to the last 200 and unread items are kept up to 1,000 per
 
 `connector/connector.json` in the data folder, mode 0600: each service's state, abilities, grants, project, last use, the presses its grants did not cover, and its channels.
 `ConnectorStore` is its one writer in the app, and reads back what the captain writes there ("Writing a grant into the file"), `everything` included.
+`recorded`, what each connected program held at the app's last write, is how an edit made while the app was closed is told; an older build drops it (`docs/saved-data-compatibility.md`, "A connected program's recorded ticks").
 `everything` and `pressAsk` are fields an older build drops when it writes the file (`docs/saved-data-compatibility.md`, "A connected program's press card").
 A client's abilities are kept under `clientAbilities`, and its `abilities` and `grants` are written empty, so a build from before the limit, which drops `project`, serves it nothing (`docs/saved-data-compatibility.md`, "A connected program's one-project limit").
 A refused press on one of the eight newer consents, `standing` and those after it in `CONSENT_KINDS`, is kept under `everyButtonPicks`, apart from the `picks` an earlier build words in its own Settings ("A connected program's newer consents" there).

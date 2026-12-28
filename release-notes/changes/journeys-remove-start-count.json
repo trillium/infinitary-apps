@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "journeys-remove-start-count",
+      "reason": "A test's scratch folder takes the start count an app left beside it, so a journey that stops early fails once and not a second time in the leak check; only how the project is checked changes."
+    }
+  ]
+}

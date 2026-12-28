@@ -833,7 +833,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
           this.note(redactSetupToken((costReports?.redact(data) ?? data).trimEnd(), handed?.token)),
         exit,
         ...(access ? { access } : {}),
-        ...(handed ? { setupToken: handed.token, setupTokenHandoff: handed.handoff } : {}),
+        ...(handed ? { setupToken: handed.token } : {}),
         mode: requested,
         ...(approval.autoReview ? { autoReview: approval.autoReview } : {}),
         attachment: {

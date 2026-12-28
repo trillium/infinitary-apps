@@ -13,7 +13,7 @@ import { readClaudeBedrockSetup } from "../claude/claudeAccess";
 import { ClaudeAuthBackend } from "../claude/claudeAuth";
 import type { ClaudeRateLimit } from "../claude/claudeEvents";
 import { defaultClaudeConfigDir } from "../claude/claudeQuota";
-import { adoptedTokenFolder } from "../claude/claudeTokenFolder";
+import { installedTokenFolder } from "../claude/claudeTokenFolder";
 import { clientProbe } from "../claude/claudeTokenLoginClient";
 import type { ClientProbe } from "../claude/claudeTokenLoginRead";
 import { servedLists } from "../computers/signInsReport";
@@ -25,7 +25,6 @@ import type { AccountVault } from "../pi/accountVault";
 import { PiAccountBackend } from "../pi/piAccountBackend";
 import { PiAuthService } from "../pi/piAuth";
 import { standInProviders } from "../pi/providerAddress";
-import { hostPlatform } from "../platform";
 import { quotaEntryForPiProvider } from "../quota/auth";
 import { stampSnapshot } from "../quota/creditsSwitch";
 import { createQuotaHttp, type QuotaHttp } from "../quota/http";
@@ -120,8 +119,8 @@ export type ComputerAccounts = {
   accountList?: (accountId: string) => readonly string[] | undefined;
   /**
    * The folder of setup-token files this computer adopts accounts from, or
-   * undefined where it adopts none (only an installed Mac app does): a token
-   * is made here only when this is set.
+   * undefined where it adopts none (`installedTokenFolder`): a token is made
+   * here only when this is set.
    */
   tokenDir?: string | undefined;
   /** Adopts the token folder now, so a token just made is an account without waiting for the minute's tick. */
@@ -134,6 +133,13 @@ export type ComputerAccounts = {
    * names it.
    */
   refusedForLimit?: () => readonly LimitRefusal[];
+  /**
+   * The home read this account's login with room again (`earlyResets`): the
+   * spent allowance held since `since` ends, with the readings its refused
+   * turn left, which say 0% until the reset that did not wait. Settles once
+   * the allowance was read without them.
+   */
+  endSpentHold?: (accountId: string, since: number) => Promise<void>;
   /** Stops the clock that reads the allowance and renews what is expiring. */
   close: () => void;
   /**
@@ -169,8 +175,8 @@ export type ComputerAccountsOptions = {
   log?: (line: string) => void;
   now?: () => number;
   /**
-   * The setup-token folder to adopt. Production uses this Mac's own on
-   * macOS when the app is installed. A test names a scratch folder.
+   * The setup-token folder to adopt; absent, this computer's own
+   * (`installedTokenFolder`). A test names a scratch folder.
    */
   tokenDir?: string;
   /** A test's stand-in for the installed client that reads a token file's login. */
@@ -198,12 +204,7 @@ export async function startComputerAccounts(
   // home folder, with a code pasted back at the home, never a browser here.
   // A sign-in asks macOS nothing: the allowance read after it is the same
   // silent read as every other.
-  // Only an installed app reads the person's own token folder. Only macOS
-  // adopts: the client reads the token from a descriptor the SDK's client
-  // cannot open on Linux, and Windows is not verified.
-  const tokenDir =
-    options.tokenDir ??
-    (options.packaged && hostPlatform() === "darwin" ? adoptedTokenFolder() : undefined);
+  const tokenDir = options.tokenDir ?? installedTokenFolder(options.packaged ?? false);
   const claude = new ClaudeAuthBackend({
     keychain,
     renewalRecord: appPathsFor(options.dataDir).claudeRenewalRecordPath,
@@ -407,7 +408,7 @@ export async function startComputerAccounts(
       setInterval(() => void health.tick().catch(() => undefined), 60_000),
       // A token file placed in the folder is an account within a minute, with no restart.
       setInterval(() => {
-        if (!vault.setupTokens.busy()) void adoptTokenFiles(true);
+        if (!vault.setupTokens.busy()) void adoptTokenFiles();
       }, 60_000),
       // As the home's own: a model published since reaches these lists too.
       setInterval(() => void refreshCatalogs(), CATALOG_REFRESH_EVERY_MS),
@@ -416,7 +417,7 @@ export async function startComputerAccounts(
     ];
     for (const timer of timers) timer.unref();
   }
-  const adoptTokenFiles = async (reportChange: boolean): Promise<void> => {
+  const adoptTokenFiles = async (start = true): Promise<void> => {
     if (!tokenDir) return;
     const served = () =>
       vault
@@ -426,9 +427,9 @@ export async function startComputerAccounts(
         .join();
     const before = served();
     try {
-      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir());
+      const skipped = await vault.setupTokens.adopt(tokenDir, claudeDir(), { start });
       // The home learns of a changed account now, not at the next allowance report.
-      if (reportChange && served() !== before) void readAllowance("account-changed");
+      if (start && served() !== before) void readAllowance("account-changed");
       if (skipped.length > 0) {
         // i18n-exempt: an operator log, not a window string
         options.log?.(
@@ -441,6 +442,9 @@ export async function startComputerAccounts(
       options.log?.(`setup-token files were not adopted: ${messageOf(error)}`);
     }
   };
+  // A file no client has read yet waits for its read behind the start: offline
+  // that read runs to the client's time limits, and every other account here
+  // would wait with it.
   await adoptTokenFiles(false);
   const recordTokenReading = (accountId: string, reading: ClaudeRateLimit): void => {
     if (!reading.windowId || !vault.setupTokens.has(accountId)) return;
@@ -493,6 +497,7 @@ export async function startComputerAccounts(
   };
   await vault.warm().catch(() => undefined);
   if (vault.list().length > 0) void readAntigravity("startup");
+  void adoptTokenFiles();
   return {
     vault,
     antigravitySessions: antigravity.sessions(options.clientVersion ?? "0.0.0", served),
@@ -510,6 +515,11 @@ export async function startComputerAccounts(
     },
     checkReader: (command) => sensor.checkReader(command),
     refusedForLimit: () => sensor.refusedForLimit(),
+    endSpentHold: async (accountId, since) => {
+      if (!vault.endSpentHold(accountId, since)) return;
+      pushed.forget(accountId);
+      await readAllowance("pushed");
+    },
     setAllowanceReader: (accountId, command) => {
       vault.setAllowanceReader(accountId, command);
       sensor.forget(accountId);
@@ -523,7 +533,7 @@ export async function startComputerAccounts(
     readAllowance: readAntigravity,
     recordTokenReading,
     tokenDir,
-    adoptTokens: () => adoptTokenFiles(true),
+    adoptTokens: () => adoptTokenFiles(),
     close: () => {
       for (const timer of timers) clearInterval(timer);
       timers = [];

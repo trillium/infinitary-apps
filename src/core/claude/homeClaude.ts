@@ -7,17 +7,19 @@ import { readSetupToken, setupTokenRoute } from "./claudeSetupToken";
  * Claude client before anything asks (F14): where Claude Code is, on the
  * person's own search path once it is known, so the Claude chip and the first
  * health read never wait on it. The setup tokens the person already keeps in
- * a folder on this Mac are adopted first, so a launch that no shell answered
+ * a folder on this computer are adopted first, so a launch that no shell answered
  * still runs on them (docs/claude-client.md).
  */
 export function startHomeClaude(deps: {
   loginPath: Promise<unknown>;
   keychain: ClaudeAuthBackendOptions["keychain"];
   renewalRecord: string | undefined;
-  /** This Mac's setup-token folder, when the installed app adopts it. */
+  /** The home's setup-token folder; absent where it adopts none (`installedTokenFolder`). */
   tokenDir?: string;
   /** A test's stand-in for the client probe. Production omits it. */
   available?: () => boolean;
+  /** A test's stand-in for the client's version, which a program or pool token's health reads. */
+  client?: ClaudeAuthBackendOptions["client"];
   /** A test's stand-in for the settings reader. Production omits it. */
   access?: ClaudeAuthBackendOptions["access"];
 }): ClaudeAuthBackend {
@@ -37,5 +39,6 @@ export function startHomeClaude(deps: {
     ...(deps.tokenDir ? { setupTokenDir: deps.tokenDir } : {}),
     ...(deps.available ? { available: deps.available } : {}),
     ...(deps.access ? { access: deps.access } : {}),
+    ...(deps.client ? { client: deps.client } : {}),
   });
 }

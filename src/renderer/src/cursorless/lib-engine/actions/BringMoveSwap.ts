@@ -18,6 +18,7 @@ import type { EditWithRangeUpdater } from "../typings/Types";
 import {
   flashTargets,
   runForEachEditor,
+  takenText,
   toGeneralizedRange,
 } from "../util/targetUtils";
 import { unifyRemovalTargets } from "../util/unifyRanges";
@@ -86,7 +87,7 @@ abstract class BringMoveSwap {
         if (shouldJoinSources) {
           text = sources
             .map((source, i) => {
-              const text = source.contentText;
+              const text = takenText(source);
               const delimiter =
                 (destination.isRaw ? null : destination.insertionDelimiter) ??
                 (source.isRaw ? null : source.insertionDelimiter);
@@ -94,7 +95,7 @@ abstract class BringMoveSwap {
             })
             .join("");
         } else {
-          text = source.contentText;
+          text = takenText(source);
         }
 
         // Add destination edit

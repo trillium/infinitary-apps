@@ -21,6 +21,7 @@
   "hatsNoTextBox": "Não há caixa de mensagem para trazer a palavra",
   "hatsNotEditable": "Chuck e change só funcionam nas caixas de mensagem",
   "hatsNothingToFollow": "Essa palavra não é um link nem um botão",
+  "hatsPhoneOnlyLit": "Este texto não pode ser selecionado, então a palavra foi destacada",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

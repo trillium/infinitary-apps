@@ -49,6 +49,7 @@ const DEVICES: { id: string; asker: PanelChangeAsker; windowOf: WindowOfView }[]
 const VALUES: Partial<Record<(typeof PANEL_CHANGE_NAMES)[number], Record<string, unknown>>> = {
   panel: { reset: true },
   "ambient-music": { on: true },
+  "zen-mode-offered": { on: true },
   "card-size": { keepMaximized: true },
 };
 

@@ -30,9 +30,9 @@ import { createClaudeSessionFactory } from "./session";
 /**
  * A Claude setup token (docs/claude-client.md, "A Claude setup token"): the
  * program that prints it, what its answer is checked against, how long it is
- * kept, and that a session hands a program or pool token to its own client
- * alone as `CLAUDE_CODE_OAUTH_TOKEN`. A file token is handed on descriptor 3
- * instead. An ambient one still never reaches any client.
+ * kept, and that a session hands a program, pool or file token to its own
+ * client alone, on descriptor 3 and never in its environment. An ambient one
+ * never reaches any client.
  */
 
 const TOKEN = "sk-ant-oat01-setup-token-not-a-real-token-0123456789";
@@ -149,12 +149,17 @@ describe("a session's client and the setup token", () => {
       onInput: answering(() => [result({ cost: 0.01, input: 10, output: 2 })]),
     });
     const session = await createClaudeSession(
-      { ...baseSpec, model: "claude-opus-5-5", setupToken: async () => TOKEN },
+      { ...baseSpec, model: "claude-opus-5-5", setupToken: async () => ({ token: TOKEN }) },
       factory,
     );
     await session.prompt("go");
     const options = harness().options;
-    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBe(TOKEN);
+    // FORK: a crew shell inherits the client's environment, so no token source may put the token there.
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(
+      String(CLIENT_TOKEN_DESCRIPTOR),
+    );
+    expect(Object.values(options.env ?? {})).not.toContain(TOKEN);
     // Nothing else of an ambient credential comes with it.
     expect(options.env?.ANTHROPIC_API_KEY).toBeUndefined();
     expect(options.env?.ANTHROPIC_AUTH_TOKEN).toBeUndefined();
@@ -186,7 +191,7 @@ describe("a session's client and the setup token", () => {
       model: { provider: CLAUDE_MODEL_PROVIDER, id: CLAUDE_MODELS[0]?.id ?? "claude-haiku-4-5" },
       instruction: "Answer with exactly one of: left, right.",
     });
-    const depsFor = (setupToken?: () => Promise<string | undefined>) =>
+    const depsFor = (setupToken?: () => Promise<{ token: string } | undefined>) =>
       createClaudeSessionFactory({
         configDir: "/home/person/.claude",
         env: () => ambient,
@@ -203,9 +208,12 @@ describe("a session's client and the setup token", () => {
     without.dispose();
     resetStoreLeasesForTest();
 
-    const withToken = await depsFor(async () => TOKEN).open(spec);
+    const withToken = await depsFor(async () => ({ token: TOKEN })).open(spec);
     await withToken.prompt("Which way?");
-    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBe(TOKEN);
+    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(
+      String(CLIENT_TOKEN_DESCRIPTOR),
+    );
     withToken.dispose();
   });
 
@@ -225,6 +233,7 @@ describe("a session's client and the setup token", () => {
     );
     await session.prompt("go");
     expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
+    expect(harness().options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBeUndefined();
     session.dispose();
   });
 
@@ -240,7 +249,6 @@ describe("a session's client and the setup token", () => {
       executable: process.execPath,
       stderr: () => {},
       setupToken: TOKEN,
-      setupTokenHandoff: "descriptor",
     });
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN).toBeUndefined();
     expect(options.env?.CLAUDE_CODE_OAUTH_TOKEN_FILE_DESCRIPTOR).toBe(

@@ -284,7 +284,9 @@ it("keeps Secrets' requests from a first mate there without the change, and send
 
 // FORK-742: a window on another Mac reads and saves the Cursorless row of the first mate it views, and hears its
 // pushes, so that Mac's switch is the one it draws hats by; a first mate without `hats-settings` is sent nothing.
-it("sends the hats row's requests to a first mate there that lists hats-settings, and says to update one that does not", async () => {
+// FORK-909 (hats-stability.md): one from before Hat stability reads a saved row strictly, so a row naming the
+// choice goes only to a first mate that lists `hats-stability`.
+it("sends the hats row's requests to a first mate there that lists hats-settings, a row naming hat stability only to one that lists hats-stability, and says to update the others", async () => {
   let changes: HomeLinkState["homeChanges"] = [];
   const row = { ...DEFAULT_HATS };
   const invoke = vi.fn(async () => row);
@@ -314,11 +316,96 @@ it("sends the hats row's requests to a first mate there that lists hats-settings
   await expect(
     view.dispatch("inf:settings:hats:set", [{ ...row, enabled: false }]),
   ).resolves.toEqual(row);
+  await expect(
+    view.dispatch("inf:settings:hats:set", [{ ...row, stability: "balanced" }]),
+  ).rejects.toThrow(m.viewHatsUpdateThere({ mac: "MacBook Pro" }));
+
+  changes = ["hats-settings", "hats-stability"];
+  await expect(
+    view.dispatch("inf:settings:hats:set", [{ ...row, stability: "balanced" }]),
+  ).resolves.toEqual(row);
   expect(invoke.mock.calls).toEqual([
     ["inf:settings:hats:get", []],
     ["inf:settings:hats:set", [{ ...row, enabled: false }]],
+    ["inf:settings:hats:set", [{ ...row, stability: "balanced" }]],
   ]);
   expect(VIEW_PUSHES.has("inf:settings:hats")).toBe(true);
+});
+
+// FORK-1661, the plan's one press opens every screen together (docs/daily-lock.md): a window on another computer
+// hears the first mate's computer's push of the lock.
+it("passes the first mate's daily lock push on to a window here", () => {
+  expect(VIEW_PUSHES.has("inf:daily-lock:changed")).toBe(true);
+});
+
+// FORK-860 part 1: the type-at-cursor switch is a row of its own, asked of a first mate that lists
+// `hats-type-at-cursor`; one without it is sent nothing, so its strict hats row is never touched.
+it("sends the type-at-cursor requests only to a first mate there that lists hats-type-at-cursor", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings"];
+  const invoke = vi.fn(async () => false);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  await expect(view.dispatch("inf:settings:type-at-cursor:get", [])).rejects.toThrow(
+    m.viewHatsUpdateThere({ mac: "MacBook Pro" }),
+  );
+  await expect(view.dispatch("inf:settings:type-at-cursor:set", [false])).rejects.toThrow(
+    m.viewHatsUpdateThere({ mac: "MacBook Pro" }),
+  );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["hats-type-at-cursor"];
+  await expect(view.dispatch("inf:settings:type-at-cursor:set", [false])).resolves.toBe(false);
+  expect(invoke.mock.calls).toEqual([["inf:settings:type-at-cursor:set", [false]]]);
+});
+
+// docs/hats.md, word separators: a window that views another Mac's first mate asks that first mate for them,
+// and says to update there when it does not list `cursorless-engine-settings`.
+it("sends the word separators' requests only to a first mate there that lists cursorless-engine-settings", async () => {
+  let changes: HomeLinkState["homeChanges"] = ["hats-settings", "hats-stability"];
+  const separators = { wordSeparators: ["_", "-"] };
+  const invoke = vi.fn(async () => separators);
+  const state: HomeLinkState = {
+    contact: "in-reach",
+    access: "full",
+    homeVersion: PROTOCOL_VERSION,
+    homeChanges: [],
+    name: "MacBook Pro",
+    takesWork: null,
+    onHomeMac: null,
+    heardAt: null,
+    removed: false,
+  };
+  const view = viewOf(() => ({ ...state, homeChanges: changes }), invoke);
+  for (const [channel, args] of [
+    ["inf:settings:cursorless-engine:get", []],
+    ["inf:settings:cursorless-engine:set", [separators]],
+  ] as const)
+    await expect(view.dispatch(channel, args as never)).rejects.toThrow(
+      m.viewCursorlessEngineUpdateThere({ mac: "MacBook Pro" }),
+    );
+  expect(invoke).not.toHaveBeenCalled();
+
+  changes = ["cursorless-engine-settings"];
+  await expect(view.dispatch("inf:settings:cursorless-engine:get", [])).resolves.toEqual(
+    separators,
+  );
+  await expect(view.dispatch("inf:settings:cursorless-engine:set", [separators])).resolves.toEqual(
+    separators,
+  );
+  expect(invoke.mock.calls).toEqual([
+    ["inf:settings:cursorless-engine:get", []],
+    ["inf:settings:cursorless-engine:set", [separators]],
+  ]);
 });
 
 // INF-3750's option D: the home sends streamed reply pieces and tool starts and ends as `live` frames, and the

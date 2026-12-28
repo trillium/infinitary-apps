@@ -5,7 +5,12 @@ It is a second transport for the window's API beside Electron's IPC: the same re
 
 ## Turning it on
 
-Off unless the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
+On by default in the one process that runs an installed home's own first mate on the account's own data folder: the windowless run, or a window that runs the first mate itself (`webViewSwitchKind`, `src/main/webView/start.ts`).
+With nothing saved it listens on `tailnet` and a page acts as the person (`full`), so an install, a restart, a crash or Start it here never leaves it off.
+A person's Off in Settings is saved and stays off across starts.
+Every other process serves nothing unless asked: `pnpm dev` and other runs from source, an isolated or test home, a window that views another computer's home, a computer that only runs work, and a window beside a command (below), so no journey listens on the port unasked.
+A home whose organization's managed policy leaves no network kind open at launch listens on loopback alone (`docs/managed-policy.md`, "Remote access by kind"), so its web view also serves only when asked, and a window beside its command reads nothing saved as off.
+It then starts when the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
 
 - Settings → General → Web view starts and stops it while the app keeps running ("The setting").
 - `tailnet` serves loopback and every Tailscale address on this Mac's interfaces, IPv4 and IPv6, so a short name such as `http://m1studio0:47624/` works whichever family it resolves to (`webViewAsksAllTailnet`, `tailnetInterfaceAddresses`).
@@ -16,18 +21,33 @@ Off unless the Settings switch is on or the run sets `INFINITARY_WEB_VIEW`:
   The address then goes through `listenAddresses` (`docs/connection.md`, "When and where it listens"), so it must be on one of this Mac's own interfaces now.
 
 `INFINITARY_WEB_VIEW_PORT` names the port (47624 by default).
-`INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach; without it a page watches ("What a page may ask").
-The environment variable wins at launch and starts the web view with its own value; the switch then stops and restarts it with that value.
+`INFINITARY_WEB_VIEW_REACH=full` gives a page the captain's full reach, `watch` only reads; with neither and nothing saved a page acts as the person where the web view is on by default, and watches elsewhere ("What a page may ask").
+The environment variables win at launch: a value that asks for it starts the web view with its own address, and `0`, `false`, `off` or `no` keeps it off for the run, whatever is saved.
+The switch then stops and restarts it with that value.
 
 ## The setting
 
 Settings → General → Web view is a switch with, while it is on, each link with a Copy button and a QR code of the Tailscale link a phone reads.
 Turning it on starts the web view at once with `tailnet`, unless the run set `INFINITARY_WEB_VIEW`, whose value is used instead.
 Turning it off closes it, and every open page is dropped.
-The choice is saved in `<user data>/web-view.json` (`{"on": true, "keyless": true}`), written by `src/main/webView/control.ts` alone, and a saved on starts it at launch; a start that fails leaves the switch off and says why.
-Under it, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off drops every page opened with no key at once and refuses every keyless device, with the running links unchanged; a saved choice that cannot be read is off, and a file with no choice in it is on.
+Under the switch, Page reach is a saved pick between Watch and Act as you.
+Picking one saves it and, while the web view listens, starts it again with it, so its links change.
+Under them, "Open with no link from your own devices" (`keyless`, on by default, and on for a file from before it existed) decides whether a device signed in as you opens the page with no link ("No key on the tailnet"); turning it off drops every page opened with no key at once and refuses every keyless device, with the running links unchanged.
+The choices are saved in `<user data>/web-view.json` (`{"on": true, "reach": "full", "keyless": true}`, `on` and `reach` only once a person chose them), written by `src/main/webView/control.ts` alone.
+A field not saved reads as its default, so a file from before the reach pick, holding `on` alone, keeps its on or off and takes the default reach; a file that cannot be read is off, keyless devices too, since every doubt refuses.
+A saved on starts it at launch; a start that fails leaves the switch off and says why.
 The run token changes at every start, so the links change too; the section reads them again after each change.
-`inf:webview:state`, `inf:webview:set` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
+`inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set` are window-only host channels, so a page in a browser is refused them and never sees a link.
+
+## A window beside a command
+
+A window opened beside a command (`docs/run.md`) runs no first mate and starts no second server on the port.
+Its Settings → General → Web view shows and sets the command's: the switch, Page reach, Open with no link from your own devices, each link and the phone's code.
+The window asks the command's first mate over its local door, through `inf:run-web-view:state`, `inf:run-web-view:set`, `inf:run-web-view:reach` and `inf:run-web-view:keyless` (`reach: "home"`, answered by `webViewHandlers` from the command's own control, `src/core/dispatcher/webViewHandlers.ts`).
+They are program-only core channels (`PROGRAM_ONLY_CHANNELS`): neither a page of the web view, the window's own page nor `infinitary-axi` is served them, and a paired view is refused as for every home channel.
+So the run's token stays in the command's memory, behind the checks the local door already makes, and is written nowhere.
+The window's page reaches them through `inf:webview:state`, `inf:webview:set`, `inf:webview:reach` and `inf:webview:keyless:set`, host channels of this computer's own window, so a browser page is refused and never sees a link.
+While no command answers, the section shows the web view as not listening, with the saved reach and no-link switch.
 
 ## The link
 
@@ -60,12 +80,18 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   A browser that refuses the page storage keeps nothing, and a reload there needs the link again.
   A socket that has not said hello with the right token in 10 seconds, or says it wrong, is closed; the comparison does not depend on how much matched.
 - **No key on the tailnet.**
-  A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
+  A hello with no token is let in only from a tailnet peer (never loopback) that the owner check admits: a device signed in to Tailscale as the same user as this Mac, with no tags, that is not this Mac itself (`src/main/webView/tailnetOwner.ts`, `ownedAsYou`).
+  This Mac's own tailnet addresses are refused, since a program on it reaches them and would act as the person: `status --json` `Self.ID` equal to `whois --json` `Node.StableID` names this Mac for both address families, and a missing id on either side is a no.
+  A browser on this Mac opens the page by its link, like any keyed page.
   The check asks Tailscale's command line on this Mac (the program on the host's search path, which includes the Homebrew and installer folders, then the Mac app's or Windows install), `status --json` for this Mac's user and `whois --json` for the device, through a child process with `hostEnv()` and `TAILSCALE_BE_CLI=1`, each for at most 2 seconds, and concurrent asks for one address share one check; a missing command, a failed or slow one, or an answer that does not read is a no, and each definitive answer stands for a minute.
   A no, or an error, closes the socket with 4401 as a wrong token does.
   A page with neither a link nor a kept token says hello with no token once; refused, it shows the no-link words.
   Every other device, and every keyed hello, keeps the token as above.
   The Settings switch "Open with no link from your own devices" must be on for the check to run: off, every keyless hello is closed with 4401 whatever the check would answer (`keylessPeerFor`), and the switch is read at each ask, so it reaches a running page at once.
+- **Usage on the tailnet.**
+  `GET /usage.json` answers the crew and account use read (`docs/usage-now.md`) as JSON to a device the same keyless owner check admits: a tailnet peer, never loopback, signed in as the same user with no tags, while "Open with no link from your own devices" is on (`keylessPeerFor`).
+  A request that carries an `Origin`, any other peer, or a read refused because Settings, Integrations, Serve crew and account use is off, answers 403.
+  It serves one read-only document and nothing else, a request another site's page can read carries an `Origin` and is refused, so no such page reads it, and no token is involved.
 - **The page is the app's own public bundle**, served to anyone who can reach the port; it carries nothing of the person's.
 - **Host and Origin.**
   A request whose `Host` is not an address, `localhost`, a one-label name or a `.ts.net` name is refused (421), which stops a page of another site reaching the port by a name of its own.
@@ -76,8 +102,8 @@ The door answers it only from this Mac's loopback, only with no `Origin` (so no 
   Once more than 32 MiB of pushes wait for one page, the server drops its connection, as the home's connection does for a device (`docs/connection.md`, close code 4408); the page reloads when it is back ("How it is built").
   Answers do not count, so a page on a slow link keeps its connection while it reads the large pictures sent with a message.
 - **What a page may ask.**
-  A page watches by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
-  `INFINITARY_WEB_VIEW_REACH=full` lifts that, so the page acts as the captain.
+  A page watches unless its reach is full, which is the default where the web view is on by default: it is answered the core's read requests (`effect: "read"` in the contract) and refused every change with "This web view only watches" (`reachAllows`), and the window's own answers that change this Mac, such as which panels are open, are refused too (`localChanges`).
+  Reach `full`, from `INFINITARY_WEB_VIEW_REACH=full` or the saved Page reach, lifts that, so the page acts as the captain.
   A watching page refuses Snooze as it refuses Put aside (`inf:cards:snooze` under `reachAllows`); a page that changes things reaches it through the same minus and key as the Mac.
 - **Only the core's channels.**
   `src/main/webView/webView.ts` forwards a request only if its channel is in `CORE_INVOKE_CHANNELS` and not in `PROGRAM_ONLY_CHANNELS`, to `shell.dispatch`, which validates it against the contract as the desktop window's does.
@@ -98,6 +124,8 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
   A row opens that section's page at the full width, and Back, the top bar's button and Escape, returns to the list before it leaves Settings (`settingsBack`, `settingsPage` in the shell store).
   A screen that asks for a section, such as a card's sign-in, opens its page directly.
   At 640 px and up the tabs stand beside the page as before.
+  Only a browser page through the web view takes the list (`isWebViewPage`): the Mac window, never narrower than 960 px, keeps its tabs at any width it reads.
+  While a screenshot captures past the window's edge, as a journey's picture of a section taller than the window does, Chromium reads every max-width query as matching for a moment, and the list would then end the shown section with its state, such as an open project's page.
   A row's control wraps below its words at phone width, so the words keep a readable column (`SettingRow`).
   A control on the title's line, Version's update buttons, wraps under the title at the row's end when the two do not fit on one line, and two buttons too wide for the row wrap under one another, so the row ends with the other rows instead of past them.
 - **No key hints where there is no keyboard.**
@@ -124,14 +152,14 @@ The rules extend the iPhone app's (design skill `components/devices/PhoneView.pr
 - **The conversation's head** draws its heading and its Everything and Cards pills as the head line's own items, not one pair (`conversation.css`).
   Beside the card's corner buttons the line has about 220 px at 402 px, less than the pair needs, so the heading stays level with the corner and the pills move under it whole, on one line.
 - **The find field takes a line of its own.**
-  Beside the conversation's heading and pills, a card's kind chip, or the status pill of a task's record or Crewmate tab, a head at 402 px has less than the 240 px the find field asks for, so Find in this card puts the field under them at the head's whole width, under the corner's buttons too, with room for the words and its buttons clear of the pin, the card menu, Maximize and Hide (design skill `components/cards/ResponseCard.prompt.md`, "Find in this card"; `findFieldRoom.ts`, which `ResponseCard.tsx` and `RecordPaneChrome.tsx` call).
+  Beside the conversation's heading and pills, a card's kind chip, or the status pill of a task's record or Crewmate tab, a head at 402 px has less than the 240 px the find field asks for, so Find in this card puts the field under them at the head's whole width, under the corner's buttons too, with room for the words and its buttons clear of Fast path, the pin, the card menu, Maximize and Hide (design skill `components/cards/ResponseCard.prompt.md`, "Find in this card"; `findFieldRoom.ts`, which `ResponseCard.tsx` and `RecordPaneChrome.tsx` call).
 - **A task record's head wraps.**
-  Beside a task record's pin and corner buttons the line holds about 200 px at 402 px, and a Waiting on you pill takes about 135 of it, so a status reason that does not fit beside the pill whole, with less than 240 px there to wrap in, moves under the pill onto a row of its own and wraps there by words, and the task key follows it whole or takes the next row, the pill level with the corner (`RecordPaneChrome.tsx`, design skill `components/cards/TaskRecord.prompt.md`).
+  Beside a task record's Fast path and pin buttons and the corner buttons the line holds about 170 px at 402 px (worked out from the buttons' widths, not measured), and a Waiting on you pill takes about 135 of it, so a status reason that does not fit beside the pill whole, with less than 240 px there to wrap in, moves under the pill onto a row of its own and wraps there by words, and the task key follows it whole or takes the next row, the pill level with the corner (`RecordPaneChrome.tsx`, design skill `components/cards/TaskRecord.prompt.md`).
   The Crewmate tab's head is the same.
 - **A task record's action bar wraps whole buttons.**
   Drop task, Close as done and Show the card, or Continue or Start, are wider together than a record at 402 px, so the bar keeps Drop task at its left edge and moves Close as done down with the next step to the right edge of a line of their own, inside the card (`RecordPaneFooter`, design skill `components/cards/TaskRecord.prompt.md`).
 
-`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/record-head-phone.test.tsx` a task record's head, `tests/browser/record-find-phone.test.tsx` the find field in a task's record and Crewmate tab, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/record-bar-phone.test.tsx` a task record's action bar, `tests/browser/project-focus-phone.test.tsx`, `project-focus-phone-aside.test.tsx` and `project-focus-phone-direction.test.tsx` the open project row, `tests/browser/project-focus-long-menu.test.tsx` its +N pill's menu of more projects than the page's height holds, `tests/browser/card-list-room.test.tsx` a long card list with its put-aside fold open staying above the pager there and in the smallest window, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest on a page whose device answers no fine pointer and no hover.
+`tests/e2e/web-view.spec.ts` opens the page with an iPhone user agent at 402 x 874 and answers a card by tap; `tests/browser/settings-phone.test.tsx` holds the list, the page and Back, `tests/browser/settings-keeps-project-page.test.tsx` the Mac window's open project page through a moment it reads a phone's width, `tests/browser/setting-row-phone.test.tsx` a row's control and Version's buttons, `tests/browser/conversation-filter-phone.test.tsx` the conversation's pills, `tests/browser/conversation-find-phone.test.tsx` its find field, `tests/browser/record-head-phone.test.tsx` a task record's head, `tests/browser/record-find-phone.test.tsx` the find field in a task's record and Crewmate tab, `tests/browser/card-list-phone.test.tsx` the card list's rows, `tests/browser/record-bar-phone.test.tsx` a task record's action bar, `tests/browser/project-focus-phone.test.tsx`, `project-focus-phone-aside.test.tsx` and `project-focus-phone-direction.test.tsx` the open project row, `tests/browser/project-focus-long-menu.test.tsx` its +N pill's menu of more projects than the page's height holds, `tests/browser/card-list-room.test.tsx` a long card list with its put-aside fold open staying above the pager there and in the smallest window, `tests/browser/view-switch-quiet.test.tsx` the view switch resting open on a page that reads no fine pointer and no hover, and `tests/browser/card-list-touch.test.tsx` a list row's quick actions at rest on a page whose device answers no fine pointer and no hover.
 
 ## The project focus
 
@@ -185,7 +213,7 @@ The page and its reads take `GET` only, and the swap of a pass `POST` only (`405
   Settings, Integrations, Log links lists each device with when its link was made and last read, and **End link**; **New log link** names a device (40 characters at most) and copies `http://<computer>:<port>/log#key=<key>` once.
   The computer that keeps the links builds the whole address from its own web view (`HostCapabilities.webViewPage`, `changeLogLinks`), so a link made from any window, a paired view or a home window showing another kept first mate opens on the computer that holds it; with that web view off the section says so and makes no link.
   `LogLinkStore` (`src/core/logLinks/store.ts`) is the one writer of `log-links.json` in the data folder (mode 0600) and keeps each link's id, name, times, the id of the paired device whose browser took it from a pass, and the SHA-256 digest of a 192-bit base64url key; the key is never stored, logged, listed, or put in a card, tool answer or record.
-  A link copied by hand comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach lets it change anything (`INFINITARY_WEB_VIEW_REACH=full`), and the connector and the crew never do.
+  A link copied by hand comes only from a press in Settings (`inf:log-links:change`, a core channel with reach views): a window or a paired view makes one, a web page only where its reach is Act as you (`full`), whether Page reach, `INFINITARY_WEB_VIEW_REACH` or the home's default set it, and the connector and the crew never do.
 - **Opened for the person.**
   Nobody has to make or copy a link: asked in the person's own words, the first mate's `open-log` (`src/shared/logActions.ts`) opens the log in the browser of the computer they name, or of the one they spoke from, and that browser takes a link of its own.
   - The address it is handed carries a one-time pass, `http://<computer>:<port>/log#open=<pass>` (`LogPasses`, `src/core/logLinks/passes.ts`).

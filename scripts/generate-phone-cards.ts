@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { Script } from "node:vm";
 import { build } from "vite";
 import { openModuleRunner, REPO_ROOT } from "./moduleRunner.ts";
 import { staleGeneratedFile } from "./github-errors.ts";
@@ -32,8 +33,11 @@ async function bundle(entry: string, name: string, file: string, target = "safar
       entry: join(REPO_ROOT, "ios/Infinitary/CardRuntime", entry), name, formats: ["iife"],
     } },
   });
-  if (Array.isArray(result) && result[0]?.output[0]?.type === "chunk") keep(file, result[0].output[0].code, into);
-  else throw new Error(`The phone bundle ${file} produced no script`);
+  const chunk = Array.isArray(result) ? result[0]?.output[0] : undefined;
+  if (chunk?.type !== "chunk") throw new Error(`The phone bundle ${file} produced no script`);
+  // A bundle the phone cannot parse draws no card or panel at all, and no other check reads these files as script.
+  new Script(chunk.code, { filename: relative(REPO_ROOT, join(into, file)) });
+  keep(file, chunk.code, into);
 }
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js");
 // Reading a card aloud: the script the phone injects in a content world of its own into the body's frame.
@@ -42,6 +46,8 @@ await bundle("readAloudScript.ts", "PhoneCardRead", "CardRead.generated.js");
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js");
 await bundle("cardHost.ts", "PhoneCardHost", "CardHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 await bundle("panelHost.ts", "PhonePanelHost", "PanelHost.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
+// Reading a card aloud on Android: the script the card body starts in its frame, which answers the trusted page by message.
+await bundle("../../../src/shared/readAloudFrame.ts", "PhoneCardRead", "CardRead.generated.js", ANDROID_WEBVIEW_TARGET, androidDirectory);
 const runner = await openModuleRunner();
 try {
   const { frameFontFileNames } = await runner.import<{ frameFontFileNames(): string[] }>(join(REPO_ROOT, "src/renderer/src/plugins/frames/frameStylesheet.ts"));

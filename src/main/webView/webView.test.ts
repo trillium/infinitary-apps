@@ -10,7 +10,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { terminalCode } from "../linkCommand";
-import { keylessPeerFor, ownerCheck } from "./tailnetOwner";
+import {
+  keylessPeerFor,
+  OWNER_COMMAND_MS,
+  ownerCheck,
+  runTailscale,
+  tailscaleCli,
+} from "./tailnetOwner";
 import {
   hostIsOurs,
   keylessAdmitted,
@@ -902,11 +908,19 @@ describe("a page with no key", () => {
   });
 
   // The real socket from this Mac's own Tailscale address, with the real `tailscale` answers.
-  // A device on the tailnet, as the captain's own, is admitted with no key; the check's refusal closes it.
+  // A program on this Mac reaches its own tailnet address, so the owner check refuses it; another device of the captain's is covered in tailnetOwner.test.ts.
   const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
   it.skipIf(tailnet === undefined)(
-    "lets this Mac's own tailnet device in with no key when the owner check admits it",
-    async () => {
+    "closes a keyless hello from this Mac's own tailnet address even though it is the captain's user",
+    async (ctx) => {
+      // Read the real answers first, so a refusal from a broken or missing
+      // Tailscale command cannot pass for the refusal of this Mac itself.
+      const cli = tailscaleCli();
+      if (!cli) return ctx.skip();
+      const status = JSON.parse(await runTailscale(cli, ["status", "--json"]));
+      const whois = JSON.parse(await runTailscale(cli, ["whois", "--json", tailnet as string]));
+      expect(whois.Node.User).toBe(status.Self.UserID);
+      expect(whois.Node.StableID).toBe(status.Self.ID);
       const { web } = await serve(
         {},
         { reach: "full", setting: tailnet, keylessPeer: ownerCheck() },
@@ -916,10 +930,12 @@ describe("a page with no key", () => {
         headers: { origin: `http://${address}` },
       });
       await opened(ws);
+      const code = closedWith(ws);
       ws.send(JSON.stringify({ kind: "hello" }));
-      expect(await next(ws)).toEqual({ kind: "welcome" });
-      ws.close();
+      expect(await code).toBe(4401);
     },
+    // Four Tailscale commands in a row, each allowed OWNER_COMMAND_MS, plus the socket.
+    4 * OWNER_COMMAND_MS + 5000,
   );
 
   // The Settings switch off: a device the check would admit is still refused with no key.
@@ -1040,5 +1056,87 @@ describe("stopping the web view", () => {
     await web.close();
     expect(await closed).toBeDefined();
     expect(Date.now() - started).toBeLessThan(1000);
+  });
+});
+
+// Source: the captain's yes to serving the crew and account use read at /usage.json on the
+// tailnet with no key (FORK-1812, question 1): only the keyless owner check admits it.
+describe("GET /usage.json", () => {
+  const read = { at: "2026-12-26T17:44:29-08:00", crew: { working: 4 }, accounts: [] };
+  const tailnet = tailnetInterfaceAddresses(networkInterfaces())[0];
+
+  /** One request from this Mac, with the headers a caller gives. */
+  function ask(address: string, headers: Record<string, string> = {}) {
+    return new Promise<{ status: number; body: string }>((resolve, reject) => {
+      const req = httpRequest(`http://${address}/usage.json`, { headers }, (res) => {
+        let body = "";
+        res.on("data", (chunk) => {
+          body += chunk;
+        });
+        res.on("end", () => resolve({ status: res.statusCode ?? 0, body }));
+      });
+      req.on("error", reject);
+      req.end();
+    });
+  }
+
+  it("refuses loopback and never reads, whatever the owner check says", async () => {
+    const usage = vi.fn(async () => read);
+    const { web } = await serve({}, { reach: "full", keylessPeer: async () => true, usage });
+    const answer = await ask(web.addresses[0] as string);
+    expect(answer.status).toBe(403);
+    expect(usage).not.toHaveBeenCalled();
+  });
+
+  it.skipIf(tailnet === undefined)(
+    "answers the read to an owned tailnet peer with no key",
+    async () => {
+      const { web } = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true, usage: async () => read },
+      );
+      const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+      const answer = await ask(address);
+      expect(answer.status).toBe(200);
+      expect(JSON.parse(answer.body)).toEqual(read);
+    },
+  );
+
+  it.skipIf(tailnet === undefined)(
+    "refuses a tailnet peer the owner check refuses, and any request carrying an Origin",
+    async () => {
+      const usage = vi.fn(async () => read);
+      const refused = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => false, usage },
+      );
+      const a = refused.web.addresses.find((one) => one.startsWith(tailnet as string)) as string;
+      expect((await ask(a)).status).toBe(403);
+      const admitted = await serve(
+        {},
+        { reach: "full", setting: tailnet, keylessPeer: async () => true, usage },
+      );
+      const b = admitted.web.addresses.find((one) => one.startsWith(tailnet as string)) as string;
+      expect((await ask(b, { origin: `http://${b}` })).status).toBe(403);
+      expect(usage).not.toHaveBeenCalled();
+    },
+  );
+
+  it.skipIf(tailnet === undefined)("answers 403 naming the switch while it is off", async () => {
+    const { web } = await serve(
+      {},
+      {
+        reach: "full",
+        setting: tailnet,
+        keylessPeer: async () => true,
+        usage: async () => {
+          throw new Error("Crew and account use is turned off in Settings, Integrations");
+        },
+      },
+    );
+    const address = web.addresses.find((a) => a.startsWith(tailnet as string)) as string;
+    const answer = await ask(address);
+    expect(answer.status).toBe(403);
+    expect(answer.body).toContain("turned off in Settings, Integrations");
   });
 });

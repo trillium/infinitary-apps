@@ -48,8 +48,9 @@ export const WINDOW_CREW_REFUSED = `${INFINITARY_COMMAND} is for you, and a prog
  *
  * It runs each command in a command process of its own, as the first mate's
  * door does (`AxiChannel.person`), so every verb prints the same words. The
- * operations that reach this computer's own screens (`window run` and
- * `window commands`, here or for the browser page) are answered by this
+ * operations that reach this computer's own screens (`window run`,
+ * `window commands` and the window run `card open --newest` sends, here or
+ * for the browser page) are answered by this
  * window's own program; the listing of requests is read from the contract;
  * and every other operation goes to the first mate over the window's
  * connection, as the captain at this computer (`inf:command:op`).

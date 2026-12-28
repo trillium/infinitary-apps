@@ -34,6 +34,7 @@ const JOIN_HERE = "a first mate started beside its own computer's work service t
 
 export const LEDGER: Ledger = {
   branches: {
+    "src/core/dispatcher/usageNowHandlers.ts": [stands("one record", NULL_IS_HOME, 1)],
     "src/core/orchestrator/arriveOnWords.ts": [stands("link", WORDS_WINDOW, 1)],
     "src/core/antigravity/session.ts": [stands("owns", OWN_SESSION, 1)],
     "src/core/homeMove/joinHere.ts": [stands("link", JOIN_HERE, 1)],
@@ -572,7 +573,10 @@ export const LEDGER: Ledger = {
         "src/core/sharing/homeSharing.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/tailscale/homeTailscale.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/usageReport/homeUsageReport.ts": [stands("owns", OWN_POLICY, 2)],
-        "src/main/app.ts": [stands("owns", OWN_POLICY, 1)],
+        "src/main/app.ts": [
+          stands("owns", OWN_POLICY, 1),
+          stands("owns", "the web view listens on this computer's own interfaces, so this computer's own policy decides whether it serves by default", 1),
+        ],
         "src/main/shellHomeNetwork.ts": [stands("owns", OWN_POLICY, 1)],
       },
     },

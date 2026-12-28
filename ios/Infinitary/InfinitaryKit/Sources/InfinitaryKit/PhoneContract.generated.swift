@@ -15,6 +15,8 @@ public enum PhoneContract {
     public static let cardAnnotations = "card-annotations"
     public static let boardWithoutClosed = "board-without-closed"
     public static let secretsAsk = "secrets-ask"
+    public static let secretsAskFile = "secrets-ask-file"
+    public static let secretFileMaxBytes = 8388608
     public static let secretsBring = "secrets-bring"
     public static let secretBringCardPrefix = "card-secrets-bring-"
     public static let cardAnswerSkipped = "card-answer-skipped"
@@ -51,6 +53,7 @@ public enum PhoneContract {
     public static let ownThemesWorked = "own-themes-worked"
     public static let crewGrouping = "crew-grouping"
     public static let crewGroupingNone = "crew-grouping-none"
+    public static let hatsSettings = "hats-settings"
     public static let automationSeveralTimes = "automation-several-times"
     public static let automationPreviewRule = "automation-preview-rule"
     public static let projectFileRules = "project-file-rules"
@@ -66,6 +69,7 @@ public enum PhoneContract {
     public static let connectionPort = 47623
     public static let homeAddedAddresses = "home-added-addresses"
     public static let planStepsInBody = "plan-steps-in-body"
+    public static let cardIdLinks = "card-id-links"
     public static let outputReport = "output-report"
     public static let cardLinks = "card-links"
     public static let cardLinkInput = "card-link-input"
@@ -75,6 +79,7 @@ public enum PhoneContract {
     public static let shareHiddenWord = 200
     public static let shareName = 60
     public static let cardPages = "card-pages"
+    public static let dailyLock = "daily-lock"
     public static let takeBackWindowMs: Double = 60000
     public static let cards = "inf:cards:list"
     public static let feed = "inf:feed:recent"
@@ -117,6 +122,7 @@ public enum PhoneCardRequest: String, Sendable {
     case `seenUpdate` = "inf:cards:seen-update"
     case `thread` = "inf:cards:thread"
     case `past` = "inf:cards:past"
+    case `named` = "inf:cards:named"
     case `reply` = "inf:cards:reply"
     case `picture` = "inf:cards:picture"
     case `typeface` = "inf:cards:typeface"
@@ -149,12 +155,15 @@ public enum PhoneRequest: String, Sendable {
     case steer = "inf:task:steer"
     case interrupt = "inf:task:interrupt"
     case notifications = "inf:settings:notifications:get"
+    case dailyLock = "inf:daily-lock:get"
+    case dailyLockConfirm = "inf:daily-lock:confirm"
     case conversationState = "inf:conversation:state"
     case computers = "inf:computers:presence"
     case secretApprovals = "inf:secrets:approvals"
     case secretEnroll = "inf:secrets:enroll"
     case secretDecide = "inf:secrets:decide"
     case secretKeep = "inf:secrets:keep"
+    case secretKeepFile = "inf:secrets:keep-file"
     case secretBring = "inf:secrets:bring"
     case integrations = "inf:integrations:list"
     case signIn = "inf:integrations:sign-in"
@@ -217,8 +226,10 @@ public enum PhoneRequest: String, Sendable {
     case cardLinkCounts = "inf:card-link-input:counts"
     case cardLinkInput = "inf:card-link-input:card"
     case cardLinkRemove = "inf:card-link-input:remove"
+    case hats = "inf:settings:hats:get"
+    case hatsSet = "inf:settings:hats:set"
     public var changes: Bool {
-        switch self { case .converse, .run, .pin, .steer, .interrupt, .secretEnroll, .secretDecide, .secretKeep, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove: true; default: false }
+        switch self { case .converse, .run, .pin, .steer, .interrupt, .dailyLockConfirm, .secretEnroll, .secretDecide, .secretKeep, .secretKeepFile, .secretBring, .signIn, .signInReturn, .signInCancel, .integrationRemove, .keepClient, .integrationCheck, .otherAccount, .automationApply, .automationState, .automationPauseAll, .automationSave, .projectConfigure, .runbookSet, .runbookApply, .homeUpdateInstall, .homeUpdateLater, .homeUpdateCheck, .devicesPush, .takeBack, .callStart, .callAudio, .callCard, .callEnd, .callMoved, .viewAnswer, .devicesAddedAddressAdd, .report, .cardLinkCreate, .cardLinkUpdate, .cardLinkEnd, .cardLinkDecision, .cardLinkRemove, .hatsSet: true; default: false }
     }
 }
 
@@ -514,6 +525,16 @@ public enum PhoneAddressRule {
     public static let openMax = 4096
 }
 
+public enum PhoneCardIdRule {
+    public static let pattern = "(?<![A-Za-z0-9_-])card-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])"
+    public static let maxChars = 128
+    public static let perRead = 64
+}
+
+public enum PhoneTaskKeyRule {
+    public static let pattern = "(?<![A-Za-z0-9_-])[A-Z0-9]{2,4}-[0-9]{1,9}(?![A-Za-z0-9_-])"
+}
+
 public enum PhoneDiagnosticEvent: String, Sendable, CaseIterable {
     case `launch` = "ios_launch"
     case `opened` = "ios_opened"
@@ -600,6 +621,7 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
     case `cardsList` = "inf:cards:list"
     case `computersResources` = "inf:computers:resources"
     case `crewCounts` = "inf:crew:counts"
+    case `dailyLockGet` = "inf:daily-lock:get"
     case `feedRecent` = "inf:feed:recent"
     case `forgesChanges` = "inf:forges:changes"
     case `knowledgeCollections` = "inf:knowledge:collections"
@@ -650,14 +672,14 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
         switch self { case .pluginsAllow, .pluginsAskAgain, .pluginsAskFirstmate, .pluginsDb, .pluginsFetch, .pluginsIntegrations, .pluginsInvoke, .pluginsRetry, .pluginsSettingsChange, .pluginsUpdate, .taskPin, .taskRun: true; default: false }
     }
     /// The pushes a panel's page hears: what its reads re-read on, and its store's and the panel list's own.
-    public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
+    public static let pushes: Set<String> = ["inf:cards", "inf:computers:resources", "inf:daily-lock:changed", "inf:event", "inf:forges", "inf:plugins:app-panels", "inf:plugins:db", "inf:plugins:personal", "inf:quota", "inf:settings:hats", "inf:shell:preferences", "inf:tasks", "inf:tasks:delta"]
     /// The asks a crewmate card's page may make for its live reads: only reads, never a panel's store, files or work.
     public static let cardReads: Set<PhonePanelRequest> = [.automationKept, .automationList, .batchesList, .cardsList, .computersResources, .feedRecent, .forgesChanges, .knowledgeCollections, .knowledgeConcepts, .knowledgeDirection, .knowledgeDirections, .knowledgeEntry, .knowledgeFindings, .knowledgeGraph, .quotaSnapshot, .settingsCurrent, .sqlQuery, .tasksBoard, .tasksDetail, .tasksSearch]
     public static let change = "panels-on-the-phone"
     public static let appPanelsChange = "app-panels-on-the-phone"
     public static let settingsChange = "panel-settings-from-a-view"
     /// The settings a panel may be granted that a phone may change: those that live with the first mate.
-    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "account-use-when", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-simple-only", "crew-slots", "crew-slots-reset", "crew-speed", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "firstmate-account", "firstmate-model", "hats", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "model-use-when", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
+    public static let sharedChanges: Set<String> = ["account-pause", "account-prefer", "account-rename", "account-use-on", "account-use-when", "automation-edit", "automation-pause-all", "automation-state", "copy-stop", "cost-limit", "crew-reasoning", "crew-simple-only", "crew-slots", "crew-slots-reset", "crew-speed", "cursorless-engine", "custom-connection-file", "decision-model", "decision-use-off", "device-fix-work", "device-keep", "device-rename", "device-try-again", "early-reset", "firstmate-account", "firstmate-model", "hats", "hats-type-at-cursor", "home-move-cancel", "inbox-link", "integration-check", "integration-settings", "kept-job-check", "model-pins", "model-use-when", "models-check", "notifications", "personal-resources", "private-site-remove", "project-batch-answer", "project-batch-control", "project-move", "project-name", "project-runs-on", "project-settings", "projects-folder", "refresh-usage", "runbook", "runbook-copy", "summary-point"]
 }
 
 public enum PhonePanelWords {

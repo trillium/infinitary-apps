@@ -304,10 +304,7 @@ function feedClock(at: number): string {
 
 /** A provider line without its "try again", which the app does on its own. */
 function withoutTryAgain(line: string): string {
-  return line.replace(
-    / - (?:try again(?: shortly)?|the app tries again on its own|it goes on in a new conversation)$/,
-    "",
-  );
+  return line.replace(/ - (?:try again(?: shortly)?|it goes on in a new conversation)$/, "");
 }
 
 /**

@@ -6,12 +6,14 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -35,7 +37,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -80,6 +82,13 @@ Si l’appareil photo n’est pas autorisé, collez plutôt le lien.
 Votre téléphone et votre ordinateur doivent partager un réseau : le même Wi-Fi, ou le même réseau privé quand vous êtes ailleurs.
 Ne rejoignez que votre propre ordinateur.
 
+## Les identifiants de carte sont des liens {#card-ids-are-links}
+
+Quand le second nomme une carte par son identifiant dans la conversation ou dans le fil d'une carte, comme `card-fm-165-fe1b84`, l'identifiant devient un lien tant que ton ordinateur garde cette carte.
+Touche-le pour amener une carte devant, rappeler une carte mise de côté ou ouvrir une carte terminée.
+Un identifiant que ton ordinateur ne garde pas reste du texte simple.
+La clé d'une tâche dans ces mots, comme `FORK-26`, est aussi un lien : touche-la pour ouvrir le dossier de cette tâche.
+
 ## Découvrir un exemple {#look-around-a-sample}
 
 Si vous n’avez pas encore d’ordinateur à rejoindre, touchez **Découvrir un exemple** sous les trois façons d’entrer.
@@ -113,6 +122,10 @@ Quand vos panneaux sont activés, un quatrième onglet, **Panneaux**, les affich
 Les boutons d'un panneau y fonctionnent aussi, comme **Démarrer maintenant** et **Mettre en pause** dans le panneau **Lots**, ou le bouton d'un panneau qui démarre une tâche ou la met en file : touchez-en un et l'action a lieu sur votre ordinateur.
 Depuis votre téléphone, un panneau ne peut pas changer l'apparence propre de votre ordinateur, comme son thème.
 Tant que **Filtre** concentre votre téléphone sur un projet, un panneau que vous affichez seulement dans d'autres projets quitte **Panneaux**, et **Tous les projets** le remet à la même place ; voir [Afficher un panneau seulement dans certains projets](/fr/panels/#show-a-panel-only-in-some-projects).
+
+Sur un iPhone, faire défiler une carte vers le bas masque la barre du haut, les flèches sous la carte et la zone de message, pour que la carte occupe l’écran.
+Faites défiler un peu vers le haut, ou tirez vers le bas en haut de la carte, pour les faire revenir.
+Pour les garder en place, désactivez **Plus de place pour les cartes** dans Réglages → **Apparence**.
 
 ## Balayer pour décider {#swipe-to-decide}
 
@@ -243,7 +256,7 @@ Aucune action ne répond à une carte ni ne change votre travail.
 ## Les réglages sur le téléphone {#settings-on-the-phone}
 
 Les Réglages du téléphone ont deux côtés, à choisir en haut.
-**Second** contient les réglages de votre ordinateur : sa ligne, puis **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation** et **Intégrations**, avec les mots de votre ordinateur.
+**Second** contient les réglages de votre ordinateur : sa ligne, puis **Clavier**, **Projets**, **Intelligence**, **Procédures**, **Utilisation**, **Automatisation** et **Intégrations**, avec les mots de votre ordinateur.
 La page de votre ordinateur dit aussi ce que ce téléphone peut y faire, affiche Infinitary sur cet ordinateur et contient **Tailscale dans cette app**.
 **Ce téléphone** (**Cet iPad** sur un iPad) contient ceux de l’appareil lui-même : **Notifications**, **Apparence**, **Approbations des secrets** et **À propos**, avec la version de l’app et notre politique de confidentialité.
 Une fois votre téléphone associé à un ordinateur, les textes du téléphone nomment cet ordinateur, comme dans « Studio Mac mini est hors de portée », au lieu de dire « votre ordinateur ».

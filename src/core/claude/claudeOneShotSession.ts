@@ -115,7 +115,7 @@ export class ClaudeOneShotSession extends ClaudeQueryCore<SessionEvent> implemen
         stderr: (data) => this.deps.log?.(redactSetupToken(data.trimEnd(), handed?.token)),
         exit,
         ...(this.access ? { access: this.access } : {}),
-        ...(handed ? { setupToken: handed.token, setupTokenHandoff: handed.handoff } : {}),
+        ...(handed ? { setupToken: handed.token } : {}),
         mode: claudeRequestedMode(policy, "app-tools"),
       });
       query = (this.deps.query ?? sdkQuery)({ prompt: input, options });

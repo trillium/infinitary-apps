@@ -119,8 +119,8 @@ export type ComposerSlice = {
   attachImages: (items: ImageAttachment[]) => void;
   removeAttachment: (id: string) => void;
   clearAttachments: () => void;
-  /** Holds a long paste as a chip (`shouldChip`). */
-  attachPastedText: (text: string, name?: string) => void;
+  /** Holds a long paste as a chip (`shouldChip`). False when the chip was refused. */
+  attachPastedText: (text: string, name?: string) => boolean;
   removePaste: (id: string) => void;
   /** Takes non-text / >5 MB files that fit `MESSAGE_FILES_MAX_BYTES`; returns any that did not fit. */
   attachFiles: (items: AttachedFile[]) => AttachedFile[];
@@ -336,9 +336,11 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
     removeAttachment: (id: string) =>
       set((s) => ({ attachments: s.attachments.filter((a) => a.id !== id) })),
     clearAttachments: () => set({ attachments: [] }),
-    attachPastedText: (text, name) =>
+    attachPastedText: (text, name) => {
+      let taken = false;
       set((s) => {
         const refusal = pasteRefusal(text, s.pastes.length);
+        taken = !refusal;
         return refusal
           ? { composerNotice: refusal }
           : {
@@ -347,7 +349,9 @@ export function composerSlice(set: ShellSet, get: ShellGet): ComposerSlice {
                 { id: Math.random().toString(36).slice(2), text, ...(name ? { name } : {}) },
               ],
             };
-      }),
+      });
+      return taken;
+    },
     removePaste: (id) => set((s) => ({ pastes: s.pastes.filter((p) => p.id !== id) })),
     attachFiles: (items) => {
       const { taken, leftOver } = takeFilesWithinBudget(get().attachedFiles, items);

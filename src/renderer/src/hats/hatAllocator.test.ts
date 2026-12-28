@@ -1,7 +1,8 @@
-import { DEFAULT_HATS } from "@shared/hats";
-import { describe, expect, it } from "vitest";
+import { type CursorlessEngineSettings, DEFAULT_CURSORLESS_ENGINE } from "@shared/cursorlessEngine";
+import { DEFAULT_HATS, type HatsSettings } from "@shared/hats";
+import { afterEach, describe, expect, it } from "vitest";
 import type { TokenHat } from "../cursorless/lib-common/index";
-import { allocateOver, editorsOver, forgetHats } from "./hatAllocator";
+import { allocateOver, configureEngine, editorsOver, forgetHats } from "./hatAllocator";
 import type { HatLine } from "./hatTargets";
 
 /** Read-only lines as the scan makes them; `owner` stands for the box the line's slots belong to. */
@@ -18,9 +19,16 @@ function linesOf(texts: string[], owners: object[] = texts.map(() => ({}))): Hat
     shown: { from: 0, to: text.length },
     top: at * 20,
     left: 0,
-    yShift: 0,
   }));
 }
+
+/**
+ * VS Code's own default stability, under which a word keeps a hat that is not
+ * much worse than the best one free; the tests of a word keeping its hat through
+ * an edit use it, since greedy, this window's default, gives the best hat to the
+ * word nearest the cursor.
+ */
+const BALANCED: HatsSettings = { ...DEFAULT_HATS, stability: "balanced" };
 
 function describeHats(hats: readonly TokenHat[]) {
   return hats.map((hat) => `${hat.token.text}: ${hat.hatStyle} ${hat.grapheme}`);
@@ -80,7 +88,7 @@ describe("the hat allocator, through the window adapter", () => {
   });
 });
 
-/** Intent: hats match what a person sees in VS Code (FORK-25 plan card; review of the hat engine): a word keeps its hat when text above it is edited. */
+/** Intent: hats match what a person sees in VS Code (FORK-25 plan card; review of the hat engine): a word keeps its hat when text above it is edited, under VS Code's balanced stability. */
 describe("hats while the text above them is edited", () => {
   /** One text node holding `text`, as the scan reads it: a line for each of its lines. */
   function nodeLines(owner: { data: string }): HatLine[] {
@@ -103,10 +111,10 @@ describe("hats while the text above them is edited", () => {
         .filter((hat) => hat.token.text === "aa")
         .map((hat) => `${hat.token.range.start.line}: ${hat.hatStyle}`)
         .sort();
-    const first = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 0 }));
+    const first = byLine(allocateOver(nodeLines(owner), BALANCED, { x: 0, y: 0 }));
     expect(first).toEqual(["0: default", "1: blue", "2: green"]);
     owner.data = "aa xx\naa\naa";
-    const edited = byLine(allocateOver(nodeLines(owner), DEFAULT_HATS, { x: 0, y: 40 }));
+    const edited = byLine(allocateOver(nodeLines(owner), BALANCED, { x: 0, y: 40 }));
     expect(edited).toEqual(first);
   });
 
@@ -115,7 +123,7 @@ describe("hats while the text above them is edited", () => {
     const gone = { data: "aa" };
     const text = { data: "aa\nxx\naa" };
     const hatsOf = (owners: { data: string }[], skip: number) =>
-      allocateOver(owners.flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+      allocateOver(owners.flatMap(nodeLines), BALANCED, { x: 0, y: 0 })
         .filter((hat) => hat.token.text === "aa" && hat.token.range.start.line >= skip)
         .map((hat) => `${hat.token.range.start.line - skip}:${hat.hatStyle}`)
         .sort();
@@ -129,13 +137,55 @@ describe("hats while the text above them is edited", () => {
     const gone = { data: "aa" };
     const text = { data: "aa\naa\naa" };
     const hatsOf = (owners: { data: string }[], skip: number) =>
-      allocateOver(owners.flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+      allocateOver(owners.flatMap(nodeLines), BALANCED, { x: 0, y: 0 })
         .filter((hat) => hat.token.range.start.line >= skip)
         .map((hat) => `${hat.token.range.start.line - skip}:${hat.hatStyle}`)
         .sort();
     expect(hatsOf([gone, text], 1)).toEqual(["0:blue", "1:green", "2:red"]);
     text.data = "aa\n\naa\naa";
     expect(hatsOf([text], 0)).toEqual(["0:blue", "2:green", "3:red"]);
+  });
+
+  /** Intent (FORK-959): offsets count through the page's text, so the next line's word lands where the shorter line's lost word was. */
+  it("holds the next line's hat when the line above it loses the word whose place that hat moves to", () => {
+    forgetHats();
+    const above = { data: "aa aa" };
+    const below = { data: "aa" };
+    const hatsNow = () =>
+      allocateOver([above, below].flatMap(nodeLines), DEFAULT_HATS, { x: 0, y: 0 })
+        .map(
+          ({ token: { range }, hatStyle }) =>
+            `${range.start.line}:${range.start.character} ${hatStyle}`,
+        )
+        .sort();
+    expect(hatsNow()).toEqual(["0:0 default", "0:3 blue", "1:0 green"]);
+    above.data = "aa";
+    expect(hatsNow()).toEqual(["0:0 default", "1:0 green"]);
+  });
+});
+
+/**
+ * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position ... I like greedy
+ * hat reallocation in cursorless"): with greedy stability, Settings' default, the words nearest the cursor
+ * take the best hats again whenever the cursor moves; VS Code's balanced keeps a hat nearly as good. The
+ * expected hats follow Cursorless's documented rules: a gray dot costs 0, a colored one 1, greedy always
+ * takes the cheapest hat free, and balanced counts the two as one.
+ */
+describe("hats as the cursor moves", () => {
+  const nearest = (settings: HatsSettings) => {
+    forgetHats();
+    const lines = linesOf(["aa", "aa", "aa"]);
+    allocateOver(lines, settings, { x: 0, y: 0 });
+    const moved = allocateOver(lines, settings, { x: 0, y: 40 });
+    return moved.filter((hat) => hat.token.range.start.line === 2).map((hat) => hat.hatStyle);
+  };
+
+  it("gives the gray hat to the word the cursor moved to, by default", () => {
+    expect(nearest(DEFAULT_HATS)).toEqual(["default"]);
+  });
+
+  it("leaves that word its colored hat with balanced stability", () => {
+    expect(nearest(BALANCED)).toEqual(["green"]);
   });
 });
 
@@ -212,5 +262,37 @@ describe("hats written down from Cursorless's documented rules", () => {
     }
     const editors = editorsOver(lines, { x: 0, y: 20 });
     expect(editors.nearest).toBe(editors.page);
+  });
+});
+
+/**
+ * Intent: word separators are a setting, so hats can match VS Code (the captain's answer on the Cursorless hats card,
+ * Dec 17). Each expected hat is written down from VS Code's own words for `cursorless.wordSeparators`: a separator
+ * keeps an identifier one word.
+ */
+describe("Settings' word separators", () => {
+  afterEach(() => configureEngine(DEFAULT_CURSORLESS_ENGINE));
+
+  function engine(change: Partial<CursorlessEngineSettings>): void {
+    configureEngine({ ...DEFAULT_CURSORLESS_ENGINE, ...change });
+  }
+
+  /** The words that wear a hat over `text`. */
+  function hatWords(text: string): string[] {
+    return allocate([text])
+      .map((hat) => hat.slice(0, hat.indexOf(": ")))
+      .sort();
+  }
+
+  it("splits a hyphenated identifier at VS Code's default, and keeps it one word under one hat once - is a separator", () => {
+    expect(hatWords("alpha-beta")).toEqual(["-", "alpha", "beta"]);
+    engine({ wordSeparators: ["_", "-"] });
+    expect(hatWords("alpha-beta")).toEqual(["alpha-beta"]);
+  });
+
+  it("splits a snake_case identifier once _ is no longer a separator", () => {
+    expect(hatWords("gamma_delta")).toEqual(["gamma_delta"]);
+    engine({ wordSeparators: ["-"] });
+    expect(hatWords("gamma_delta")).toEqual(["_", "delta", "gamma"]);
   });
 });

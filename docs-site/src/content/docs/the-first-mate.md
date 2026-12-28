@@ -141,6 +141,9 @@ When the reply brings a card, that card comes in front of the conversation, and 
 Escape closes the conversation and shows your cards again.
 Opening and reading it tells your first mate nothing.
 
+In your first mate's replies, a card's id such as `card-fm-165-fe1b84`, a web address and a task's key are links too: click one or press Enter to open it.
+An id your computer does not keep stays plain words.
+
 ## Choosing its model
 
 Your first mate answers through one of your subscriptions.

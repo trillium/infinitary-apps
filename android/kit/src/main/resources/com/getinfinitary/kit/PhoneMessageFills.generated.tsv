@@ -435,6 +435,7 @@ accountsSavedResetUsedChecking	account
 accountsSetupTokenClient		
 accountsSetupTokenMissing		
 accountsSetupTokenRow		
+accountsSetupTokenWindows		
 accountsSignInNoAnswer	name	
 accountsTokenLogin	login	
 accountsTokenLoginAccount		
@@ -980,6 +981,7 @@ cardLeaveAsideRest
 cardLeaveHide		
 cardLeaveHidePanelRest		
 cardLeaveHideRest		
+cardLinkGone		
 cardLinkInputEmpty		
 cardLinkInputLead		
 cardLinkInputOpen	counts	
@@ -1074,6 +1076,17 @@ cardPlanCritiqueRunning	model
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadAloud		
+cardReadAloudChoices		
+cardReadAloudDefault	label	
+cardReadAloudLines	count,current	
+cardReadAloudNext		
+cardReadAloudPrevious		
+cardReadAloudRecommended	words	
+cardReadAloudSays	who	
+cardReadAloudSpeed	rate	
+cardReadAloudStop		
+cardReadAloudWord		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -1295,6 +1308,16 @@ cardSpentStartWait	provider
 cardSpentStartWaitLine	provider,time	
 cardSpentStartWaitUnread	provider	
 cardSpentTryOnce	provider	
+cardStaleEndedLine	fact	
+cardStaleFactChose	task,time	
+cardStaleFactDay	time	
+cardStaleFactNamedClosed	task,time	
+cardStaleFactNamedStarted	task,time	
+cardStaleFactNewerCard	time	
+cardStaleFactTaskClosed	time	
+cardStaleFactWrote	time	
+cardStaleFactWroteTask	task,time	
+cardStaleMarkLine	fact	
 cardStallCrashHeld		
 cardStallPullRequest	pullRequest	
 cardStandingStripLead	button	
@@ -1405,6 +1428,8 @@ commandCallToggle
 commandCallToggleWords		
 commandCancel		
 commandCancelWords		
+commandCardsBack		
+commandCardsBackWords		
 commandCardsChoice1		
 commandCardsChoice1Words		
 commandCardsChoice2		
@@ -1448,6 +1473,8 @@ commandCardsPreviousQuestion
 commandCardsPreviousTab		
 commandCardsPreviousTabWords		
 commandCardsQuestionWords		
+commandCardsReadAloud		
+commandCardsReadAloudWords		
 commandCardsSelectWords		
 commandCardsSelectWordsWords		
 commandCardsShare		
@@ -1643,6 +1670,8 @@ commandTaskCloseDone
 commandTaskCloseDoneWords		
 commandTaskEditTags		
 commandTaskEditTagsWords		
+commandTaskFastPath		
+commandTaskFastPathWords		
 commandTaskMoveComputer		
 commandTaskMoveComputerWords		
 commandTaskSwitchModel		
@@ -1669,6 +1698,8 @@ commandViewsRight
 commandViewsRightWords		
 commandWhatsNewShow		
 commandWhatsNewShowWords		
+commandWindowZen		
+commandWindowZenWords		
 composerContinueWriting		
 composerFileOver1gb		
 composerFilePickerWebView		
@@ -1841,7 +1872,7 @@ cursorlessPanelCardLegendTarget
 cursorlessPanelCardMeaning		
 cursorlessPanelCardNoMatch		
 cursorlessPanelCardNote1		
-cursorlessPanelCardNote2		
+cursorlessPanelCardNote2	form	
 cursorlessPanelCardNote3		
 cursorlessPanelCardNote4		
 cursorlessPanelCardNote5		
@@ -1849,9 +1880,17 @@ cursorlessPanelCardNotes
 cursorlessPanelCardShapes		
 cursorlessPanelCardSpokenForm		
 cursorlessPanelCardSubtitle		
+cursorlessPanelCardSubtitleMissing		
+cursorlessPanelCardSubtitleOwn		
+cursorlessPanelCardSubtitleUnreadable		
 cursorlessPanelCardTitle		
 cursorlessPanelCount	count	count
 cursorlessPanelOpenRow	form	
+dailyLockBody		
+dailyLockConfirm		
+dailyLockCrew	count	count
+dailyLockHint		
+dailyLockTitle		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -2544,6 +2583,30 @@ hatsActionCopy
 hatsActionFollow		
 hatsActionPoint		
 hatsActionTake		
+hatsAnswerActionNotRun	id	
+hatsAnswerAnnotateNoBox		
+hatsAnswerAnnotateUnreachable		
+hatsAnswerCardPage		
+hatsAnswerCheatsheetOff		
+hatsAnswerControl	id	
+hatsAnswerFindEmpty		
+hatsAnswerMoved		
+hatsAnswerNeedsInput	id	
+hatsAnswerNoCard		
+hatsAnswerNoCaret		
+hatsAnswerNoHats		
+hatsAnswerNoLabel		
+hatsAnswerNoSection		
+hatsAnswerNoTask		
+hatsAnswerNoWindow		
+hatsAnswerNotAvailable		
+hatsAnswerNotInWindow	what	
+hatsAnswerNothingToFollow		
+hatsAnswerOneSelection		
+hatsAnswerReadOnly		
+hatsAnswerUnknown	id	
+hatsAnswerUnknownCommand	id	
+hatsAnswerWebView		
 hatsColorBlue		
 hatsColorGreen		
 hatsColorPink		
@@ -2559,6 +2622,7 @@ hatsNoHat	keys
 hatsNoTextBox		
 hatsNotEditable		
 hatsNothingToFollow		
+hatsPhoneOnlyLit		
 hatsShapeBolt		
 hatsShapeCrosshairs		
 hatsShapeCurve		
@@ -2569,6 +2633,12 @@ hatsShapeFrame
 hatsShapeHole		
 hatsShapePlay		
 hatsShapeWing		
+hatsWhatCopy		
+hatsWhatCursor		
+hatsWhatEditor		
+hatsWhatInsertLine		
+hatsWhatNotebook		
+hatsWhatPaste		
 hatsWordMoved		
 integrationsAheadAllow		
 integrationsAheadExact	path	
@@ -3172,6 +3242,8 @@ menuResetAllKeys
 menuSendFeedback		
 menuSettings		
 menuWhatsNew		
+menuZenEnter		
+menuZenLeave		
 mergeButtonAfterFixing		
 mergeButtonBatch		
 mergeButtonBranch		
@@ -3321,12 +3393,15 @@ nowPanelBoardAskStart	key
 nowPanelBoardAskStartAgain	key	
 nowPanelBoardBroughtCard		
 nowPanelBoardCancel		
+nowPanelBoardCannotFastPath		
 nowPanelBoardCannotMove		
 nowPanelBoardCannotPin		
 nowPanelBoardCardGone		
 nowPanelBoardDoneCardShown	key	
 nowPanelBoardDoneContinued	key	
 nowPanelBoardDoneDropped	key	
+nowPanelBoardDoneFastPath	key	
+nowPanelBoardDoneLeftFastPath	key	
 nowPanelBoardDonePinned	key	
 nowPanelBoardDoneQueued	key	
 nowPanelBoardDoneStartedAgain	key	
@@ -3348,6 +3423,7 @@ nowPanelBoardEmptyLanded
 nowPanelBoardEmptyQueued		
 nowPanelBoardEmptyWaiting		
 nowPanelBoardEmptyWorking		
+nowPanelBoardFastPathDetail		
 nowPanelBoardFindLabel		
 nowPanelBoardFindPlaceholder		
 nowPanelBoardHint	enter,space	
@@ -3356,6 +3432,7 @@ nowPanelBoardLabel
 nowPanelBoardLandedAsks		
 nowPanelBoardLaneDropped		
 nowPanelBoardLaneEarlier		
+nowPanelBoardLeaveFastPathDetail		
 nowPanelBoardListLabel	count,lane	count
 nowPanelBoardMenuContinue		
 nowPanelBoardMenuContinueDetail		
@@ -3485,8 +3562,10 @@ panelChangeAutomationEdit
 panelChangeAutomationPauseAll		
 panelChangeAutomationState		
 panelChangeBuildContents		
+panelChangeCardBack		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
+panelChangeComputerLinks		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewFinishesDeclared		
@@ -3499,6 +3578,7 @@ panelChangeCrewSlots
 panelChangeCrewSlotsReset		
 panelChangeCrewSpeed		
 panelChangeCursorlessCardCursor		
+panelChangeCursorlessEngine		
 panelChangeCustomConnectionFile		
 panelChangeDecisionModel		
 panelChangeDecisionUseOff		
@@ -3507,11 +3587,14 @@ panelChangeDeviceKeep
 panelChangeDeviceRename		
 panelChangeDeviceTryAgain		
 panelChangeDictation		
+panelChangeEarlyReset		
+panelChangeFastPathPresses		
 panelChangeFirstmateAccount		
 panelChangeFirstmateModel		
 panelChangeFont		
 panelChangeHats		
 panelChangeHatsLineHeight		
+panelChangeHatsTypeAtCursor		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -3523,6 +3606,7 @@ panelChangeModelPins
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNewOpensCards		
+panelChangeNextTabFollowsView		
 panelChangeNoDelete		
 panelChangeNotAsked		
 panelChangeNotGranted	setting	
@@ -3540,6 +3624,7 @@ panelChangeProjectName
 panelChangeProjectRunsOn		
 panelChangeProjectSettings		
 panelChangeProjectsFolder		
+panelChangeReadCardsAloud		
 panelChangeRefreshUsage		
 panelChangeReleasePage		
 panelChangeRunbook		
@@ -3553,12 +3638,16 @@ panelChangeStartAtLogin
 panelChangeSummaryPoint		
 panelChangeTaskKeyNames		
 panelChangeTheme		
+panelChangeTradeoffChart		
 panelChangeUpdateChannel		
 panelChangeUpdateCheck		
 panelChangeUsageUnit		
 panelChangeVoiceModel		
 panelChangeWindowSize		
+panelChangeWindowTitleNamesView		
 panelChangeWindowWash		
+panelChangeZenMode		
+panelChangeZenModeOffered		
 panelCollapse	title	
 panelCommandGone		
 panelCommandHidden	title	
@@ -3832,6 +3921,10 @@ phoneComputerNotAnswering
 phoneComputerShowHint		
 phoneComputerTitle		
 phoneCrewSummaryOpenTask		
+phoneDailyLockBody		
+phoneDailyLockConfirm		
+phoneDailyLockCrew	count	count
+phoneDailyLockTitle		
 phoneFilterCounts	idle,waiting,working	
 phoneFilterProject		
 phoneFilterTitle		
@@ -4085,6 +4178,8 @@ phoneRecordParts
 phoneRecordPartsClosed	closed,total	
 phoneRecordPartsDo	count	count
 phoneRecordPartsProgress	closed,open	
+phoneRecordPinSetting		
+phoneRecordPinSettingScope	device	
 phoneRecordPlanCount	done,total	
 phoneRecordPlanSkipped		
 phoneRecordProgress		
@@ -4235,6 +4330,8 @@ phoneSceneSelected	words
 phoneSceneWaitingBatchCheck		
 phoneSceneWaitingChecks		
 phoneSceneWorking		
+phoneSecretsAskFileICloud		
+phoneSecretsAskFileUnread		
 phoneSecretsAskNoteMany		
 phoneSecretsAskNoteOne		
 phoneSecretsAskPlace	place	
@@ -4274,6 +4371,8 @@ phoneSettingsBack
 phoneSettingsBackTo	place	
 phoneSettingsCapabilityFull	computer	
 phoneSettingsCapabilityRead	update	
+phoneSettingsCardsRoom		
+phoneSettingsCardsRoomScope	device	
 phoneSettingsComputerSummary	computer,reach	
 phoneSettingsConversationStays	computer	
 phoneSettingsCrewGrouping		
@@ -4561,6 +4660,7 @@ placeUseWhenWaitModelsDays	count,time	count
 placeUseWhenWaitModelsLater		
 placeUseWhenWaitModelsOpen		
 placeUseWhenWaitOpen		
+placeUseWhenWaitSpent		
 planNeedEvent	event	
 planNeedPartApproved	part	
 planNeedPartDone	part	
@@ -4930,6 +5030,7 @@ refuseACardCoversTheProjects
 refuseARecordingIsRunning		
 refuseBrowserTabCannotBeFound		
 refuseCallsAreNotInThisBuild		
+refuseCardBackIsOff		
 refuseCardIsComingUp		
 refuseCloseTheOpenDialogFirst		
 refuseCommandSearchIsOpen		
@@ -4937,6 +5038,7 @@ refuseCursorlessIsOff
 refuseDevicesOn	home	
 refuseEachNewCardWasAlreadyShown		
 refuseEveryProjectIsShown		
+refuseFastPathButtonsAreOff		
 refuseFirstMateCannotControl		
 refuseFirstMateShownNow		
 refuseHatsAreHidden		
@@ -4947,6 +5049,7 @@ refuseNoCardIsNew
 refuseNoCardIsShown		
 refuseNoCardIsShownOrPutAside		
 refuseNoCardThreadIsReadAboveIts		
+refuseNoCardToGoBackTo		
 refuseNoCardsAreOpen		
 refuseNoKeyForCommand		
 refuseNoMessageFieldFocused		
@@ -4964,6 +5067,7 @@ refuseNothingIsBeingFound
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
 refuseProjectFocusedNow		
+refuseReadCardsAloudIsOff		
 refuseRunbooksFolderOn	computer	
 refuseScreenStepsOff		
 refuseSecretsIsNotInThisBuild		
@@ -4979,6 +5083,7 @@ refuseShowAStartedTaskThatCanMove
 refuseShowAStartedTaskThatCanSwitchModel		
 refuseShowAStartedTasksRecordFirst		
 refuseShowATaggableTasksRecordFirst		
+refuseShowAnOpenTasksRecordFirst		
 refuseTabIsOnComputer	computer,tab	
 refuseThatTabIsAlreadyShown		
 refuseThereIsNoOtherTabToGo		
@@ -4989,6 +5094,7 @@ refuseTheseAreTheLastComputers
 refuseTheseAreTheLastProjects		
 refuseThisCardAsksNoQuestions		
 refuseThisCardCannotBeFound		
+refuseThisCardCannotBeReadAloud		
 refuseThisCardCannotBeShared		
 refuseThisCardHasNoBodyToSelect		
 refuseThisCardHasNoButtons		
@@ -5007,6 +5113,7 @@ refuseThisCardWasNeverShared
 refuseThisIsTheOnlyCard		
 refuseTonightIsOfferedUntil8		
 refuseUpdatesAreOffInThisBuild		
+refuseZenModeIsOff		
 resetCommandDone		
 resetCommandHelp		
 resetCommandKept		
@@ -5303,6 +5410,8 @@ settingsAddRepositoryLabel	project
 settingsAddRepositoryNew		
 settingsAddRepositoryNext	key,project	
 settingsAddRepositoryTitle		
+settingsAppearanceCardBack		
+settingsAppearanceCardBackDescription		
 settingsAppearanceCardFull		
 settingsAppearanceCardMaximized		
 settingsAppearanceCardSize		
@@ -5311,6 +5420,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceComputerLinks		
+settingsAppearanceComputerLinksDescription		
 settingsAppearanceCrewFinishesDeclared		
 settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		
@@ -5329,12 +5440,16 @@ settingsAppearanceCrewLabelsShort
 settingsAppearanceCrewModelNames		
 settingsAppearanceCrewModelNamesDescription		
 settingsAppearanceCrewNotGrouped		
+settingsAppearanceFastPathPresses		
+settingsAppearanceFastPathPressesDescription		
 settingsAppearanceHeading		
 settingsAppearanceKeepMaximized		
 settingsAppearanceKeepMaximizedDescription		
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
+settingsAppearanceReadCardsAloud		
+settingsAppearanceReadCardsAloudDescription		
 settingsAppearanceScreenSteps		
 settingsAppearanceScreenStepsDescription		
 settingsAppearanceSendOpensConversation		
@@ -5357,9 +5472,15 @@ settingsAppearanceThemeOwnRemove
 settingsAppearanceThemeOwnRemoveNamed	name	
 settingsAppearanceThemeYours		
 settingsAppearanceThemeYoursNote		
+settingsAppearanceTradeoffChart		
+settingsAppearanceTradeoffChartBars		
+settingsAppearanceTradeoffChartDescription		
+settingsAppearanceTradeoffChartRadar		
 settingsAppearanceWash		
 settingsAppearanceWashDescription		
 settingsAppearanceWashValue	percent	
+settingsAppearanceZenMode		
+settingsAppearanceZenModeDescription		
 settingsAutomationAddTime		
 settingsAutomationBack		
 settingsAutomationBroughtNote		
@@ -5653,6 +5774,8 @@ settingsConnectorAnswerNew
 settingsConnectorAnswerNote		
 settingsConnectorAnswerPage		
 settingsConnectorAsks		
+settingsConnectorBatch		
+settingsConnectorBatchNote		
 settingsConnectorCardAllow		
 settingsConnectorCardFrom	service	
 settingsConnectorCardIntro	service	
@@ -5700,6 +5823,8 @@ settingsConnectorRefused
 settingsConnectorRemove		
 settingsConnectorResume		
 settingsConnectorTitle		
+settingsConnectorUsage		
+settingsConnectorUsageNote		
 settingsConnectorWaiting		
 settingsConnectorZoom		
 settingsConnectorZoomNote		
@@ -5741,6 +5866,8 @@ settingsCrewActionsAuto
 settingsCrewActionsDescription		
 settingsCrewActionsFull		
 settingsCrewActionsRunsAs	mode	
+settingsDailyLockDescription		
+settingsDailyLockTitle		
 settingsDecisionUseActionReviewName		
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		
@@ -5774,6 +5901,8 @@ settingsDecisionUseReviewerName
 settingsDecisionUseReviewerReads		
 settingsDecisionUseSavedResetName		
 settingsDecisionUseSavedResetReads		
+settingsDecisionUseStaleCardsName		
+settingsDecisionUseStaleCardsReads		
 settingsDecisionUseTagsName		
 settingsDecisionUseTagsReads		
 settingsDecisionsActions		
@@ -5811,6 +5940,8 @@ settingsDecisionsAnswerReviewerWait
 settingsDecisionsAnswerSentencesLong		
 settingsDecisionsAnswerSentencesShort		
 settingsDecisionsAnswerSentencesUnsure		
+settingsDecisionsAnswerStaleCurrent		
+settingsDecisionsAnswerStaleOvertaken		
 settingsDecisionsAnswerTagsFit	count	count
 settingsDecisionsAnswerTagsNone		
 settingsDecisionsAnswerUnsure		
@@ -6265,6 +6396,8 @@ settingsDevicesWorkOtherHome	device
 settingsDevicesWorkRemovalUnfinished	device	
 settingsDevicesWorkStarting	device	
 settingsDevicesWorksOnce	left	
+settingsEarlyResetDescription		
+settingsEarlyResetTitle		
 settingsFirstMatesLabel		
 settingsFirstMatesListedAsWork	name	
 settingsFirstMatesRunsWork		
@@ -6394,6 +6527,7 @@ settingsGeneralStartAtLogin
 settingsGeneralStartAtLoginDescription		
 settingsGeneralTasksPurged	count	count
 settingsGeneralWebView		
+settingsGeneralWebViewBeside		
 settingsGeneralWebViewCode		
 settingsGeneralWebViewCopied		
 settingsGeneralWebViewCopy		
@@ -6407,6 +6541,10 @@ settingsGeneralWebViewListeningFull	addresses
 settingsGeneralWebViewListeningWatch	addresses	
 settingsGeneralWebViewNoTailnet		
 settingsGeneralWebViewProblem	reason	
+settingsGeneralWebViewReach		
+settingsGeneralWebViewReachDescription		
+settingsGeneralWebViewReachFull		
+settingsGeneralWebViewReachWatch		
 settingsGeneralWordsAct		
 settingsGeneralWordsActDescription		
 settingsGeneralYourPanels		
@@ -6608,6 +6746,8 @@ settingsKeepHomeWaits
 settingsKeyboardAddBeside		
 settingsKeyboardAnywhere		
 settingsKeyboardCancel		
+settingsKeyboardCardButtonWords		
+settingsKeyboardCardButtonWordsDescription		
 settingsKeyboardCardOverlay		
 settingsKeyboardCardOverlayArm		
 settingsKeyboardCardOverlayChange		
@@ -6644,12 +6784,23 @@ settingsKeyboardCursorlessHeight
 settingsKeyboardCursorlessHeightDescription		
 settingsKeyboardCursorlessLineHeight		
 settingsKeyboardCursorlessLineHeightDescription		
+settingsKeyboardCursorlessSeparators		
+settingsKeyboardCursorlessSeparatorsDescription		
 settingsKeyboardCursorlessShapes		
 settingsKeyboardCursorlessShapesDescription		
 settingsKeyboardCursorlessShowOnStart		
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
+settingsKeyboardCursorlessStability		
+settingsKeyboardCursorlessStabilityBalanced		
+settingsKeyboardCursorlessStabilityDescription		
+settingsKeyboardCursorlessStabilityGreedy		
+settingsKeyboardCursorlessStabilityStable		
+settingsKeyboardCursorlessSummaryOff		
+settingsKeyboardCursorlessSummaryOn		
+settingsKeyboardCursorlessTypeAtCursor		
+settingsKeyboardCursorlessTypeAtCursorDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	
@@ -6687,6 +6838,12 @@ settingsKeyboardJobUndoes	key
 settingsKeyboardKeysAnywhereCtrl		
 settingsKeyboardKeysAnywhereMac		
 settingsKeyboardKeysCommandMac		
+settingsKeyboardLineEnderWords		
+settingsKeyboardLineEnderWordsDescription		
+settingsKeyboardLineEnders		
+settingsKeyboardLineEndersDescription		
+settingsKeyboardNextTabFollowsView		
+settingsKeyboardNextTabFollowsViewDescription		
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		
@@ -6763,6 +6920,8 @@ settingsKeyboardWarningClose
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
 settingsKeyboardWhereLabel	command,key	
+settingsKeyboardWindowTitleNamesView		
+settingsKeyboardWindowTitleNamesViewDescription		
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		
@@ -7136,6 +7295,8 @@ settingsPrivateSitesEmpty
 settingsPrivateSitesLead		
 settingsPrivateSitesOpen		
 settingsPrivateSitesTitle		
+settingsProjectMap		
+settingsProjectMapDescription		
 settingsProjectsAccounts		
 settingsProjectsAccountsDescription		
 settingsProjectsAccountsLine	accounts	
@@ -7909,6 +8070,28 @@ settingsTakeOverQuit	name
 settingsTakeOverSay	name,when	
 settingsTakeOverSlept	name	
 settingsTakeOverTaking		
+settingsToolActivityIntro		
+settingsToolActivityOff		
+settingsToolActivityPageConnecting		
+settingsToolActivityPageCrew		
+settingsToolActivityPageCut		
+settingsToolActivityPageError		
+settingsToolActivityPageFirstMate		
+settingsToolActivityPageLive		
+settingsToolActivityPageNothing		
+settingsToolActivityPageOffline		
+settingsToolActivityPageOk		
+settingsToolActivityPagePictures		
+settingsToolActivityPagePolling		
+settingsToolActivityPageRan		
+settingsToolActivityPageRecent		
+settingsToolActivityPageReturned		
+settingsToolActivityPageTitle		
+settingsToolActivityPageWaiting		
+settingsToolActivityPageYou		
+settingsToolActivityTitle		
+settingsToolActivityToggle		
+settingsToolActivityWhere	port	
 settingsTwoHomes		
 settingsTwoHomesNamed	other	
 settingsTwoHomesStay	name	
@@ -8615,6 +8798,7 @@ shellTopBarMinimize
 shellTopBarRestore		
 shellTopBarSettings		
 shellTopBarWrapped	year	
+shellTopBarZen		
 shellTranscribeFailed		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
@@ -8673,6 +8857,8 @@ taskBrowserStoppedQuit
 taskBrowserStoppedTaskClosed		
 taskChecksRequiredNotReported		
 taskChecksWaitingForBatch		
+taskFastPathOff		
+taskFastPathOn		
 taskFilesListen		
 taskFilesNone		
 taskFilesOpenPicture	alt	
@@ -9021,6 +9207,14 @@ updateDownloadNoWrite	folder
 updateDownloadRefused	status	
 updateDownloadStopped		
 updateDownloadUnreachable		
+updateHomeCopyNoIdentity		
+updateHomeCopyNoStart		
+updateHomeCopyNotSwapped	version	
+updateHomeCopyNotWhole		
+updateHomeCopyNotWritable	folder	
+updateHomeCopyOlderHome		
+updateHomeCopyOtherIdentity	mine,theirs	
+updateHomeCopyOtherVersion	found,wanted	
 updateInstallerNoStart		
 updateLinuxInstallerNeeds	needs	
 updateMacNotStaged		
@@ -9068,8 +9262,10 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCardButtonWordsUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
+viewCursorlessEngineUpdateThere	mac	
 viewDevicesAddAbilitiesUpdateThere	mac	
 viewFromHomeOnly	mac	
 viewFromHomeOnlyThere		
@@ -9103,6 +9299,7 @@ viewHomeUpdateStarting	name
 viewHomeUpdateTryAgain		
 viewHomeUpdateWaitingFor	tasks	
 viewLineControlOff		
+viewLineEndersUpdateThere	mac	
 viewModelCheckUpdateThere	mac	
 viewOwnListOutOfReach	mac	
 viewOwnUpdatePastHome	version	

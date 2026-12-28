@@ -44,7 +44,8 @@ export async function taskNamed(target: string): Promise<TaskView | undefined> {
       taskKeyIndex.task(key.toUpperCase()) ??
       taskKeyIndex.rows().find((row) => sameKey(row.key, key));
     const until = Date.now() + TASK_WAIT_MS;
-    while (!found() && Date.now() < until) await new Promise((done) => setTimeout(done, 50));
+    while (!found() && !taskKeyIndex.answered(key.toUpperCase()) && Date.now() < until)
+      await new Promise((done) => setTimeout(done, 50));
     return found();
   } finally {
     stop();

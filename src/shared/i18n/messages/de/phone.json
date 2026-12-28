@@ -714,6 +714,8 @@
   "phoneSettingsBackTo": "Zurück zu {place}",
   "phoneSettingsCapabilityFull": "Beantwortet Karten, sendet Nachrichten und steuert Aufgaben auf {computer}.",
   "phoneSettingsCapabilityRead": "Liest Karten, Aktivität und Aufgaben. {update}",
+  "phoneSettingsCardsRoom": "Mehr Platz für Karten",
+  "phoneSettingsCardsRoomScope": "Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile und das Nachrichtenfeld aus, bis du wieder nach oben scrollst, und Wischen zum Entscheiden zeigt keine Kartenkanten über der Karte. Nur auf diesem {device} eingestellt.",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "Die Unterhaltung bleibt auf {computer}.",
   "phoneSettingsCrewGrouping": "Crew-Animation gruppieren",

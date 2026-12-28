@@ -73,6 +73,7 @@ import { isRunCard, RunCards } from "./runCards";
 import { type OpenMergeAction, openMergeActionIn } from "./settleHost";
 import { seenMergeOf } from "./sinceSeen";
 import { StackOrder } from "./stackRanks";
+import { StaleCards } from "./staleCards";
 
 /**
  * The card stack (the primitives review's P4 and P6, docs/card-threads.md):
@@ -125,6 +126,8 @@ export class CardService {
   private readonly cards = new Map<string, Card>();
   /** Cards ended while the captain had seen them, which only the views' stack draws (INF-3071). */
   readonly ended: EndedCards;
+  /** Ending and marking the cards the stale card check judged (docs/stale-cards.md). */
+  readonly stale: StaleCards;
   /** Each automation rule's one card, listing the crew's asks its runs led to (docs/automation.md, "A run's card"). */
   readonly runs: RunCards;
   /** What the stage holds back on each open card (`CardStage`). */
@@ -192,6 +195,20 @@ export class CardService {
       push: () => this.scheduleBroadcast(),
     });
     this.ended = new EndedCards(host.cardStore, this, this.order);
+    this.stale = new StaleCards(
+      host,
+      this.cards,
+      this.stage,
+      this.evidence,
+      this.ended,
+      this.resolutions,
+      {
+        drop: (id) => this.drop(id),
+        left: (card) => this.left(card),
+        snapshot: () => this.snapshot(),
+        scheduleBroadcast: () => this.scheduleBroadcast(),
+      },
+    );
     this.runs = new RunCards({
       cards: () => this.cards.values(),
       shown: (id) => this.shown(id),

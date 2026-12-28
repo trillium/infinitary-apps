@@ -194,6 +194,18 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "credential",
     `One step of joining another ${COMPUTER.one} by its address on the captain's click, asked only by the window's own program of the command it started; the link it answers never reaches a page or a command`,
   ],
+  "inf:run-web-view:set": [
+    "window",
+    "The web view switch of the command's first mate, which hands out links holding the run's token; set by the window's own program where the person sees the links, never by a page or a command",
+  ],
+  "inf:run-web-view:reach": [
+    "window",
+    "The web view reach of the command's first mate, which decides whether a page may act as the person; set by the window's own program, never by a page or a command",
+  ],
+  "inf:run-web-view:keyless": [
+    "window",
+    "The command's first mate's switch for opening its web view with no link from the person's own tailnet devices; set by the window's own program where the person sees it, never by a page or a command",
+  ],
   "inf:devices:update": [
     "credential",
     `Updates Infinitary on a ${COMPUTER.one} added by its address on the captain's click; device-update only offers the card, and the feed says each step`,
@@ -261,6 +273,10 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:task:pin": [
     "window",
     "The captain's own pin in Tasks, on the task board or on the record; what the Tasks panel lists first, never an app setting",
+  ],
+  "inf:task:fast-path": [
+    "window",
+    "The captain's own Fast path press on a task's record, row or board tile; a task's priority, which the first mate sets with update_task, never an app setting",
   ],
   "inf:task:tags": [
     "window",
@@ -373,6 +389,11 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
     "A command a program the captain runs sends from the computer their window controls this one through; it asks the same requests the window does, never a setting of its own",
   ],
+  "inf:tool-activity:ran": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A command a computer whose window controls this first mate ran there for the person, for its tool-call feed; asked only by that computer's program, never a page, a phone or a command, and nothing is set",
+  ],
   "inf:window:front": [
     "window",
     // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
@@ -413,6 +434,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:close-card": WORK_REQUEST,
   "inf:work:gather-cards": WORK_REQUEST,
   "inf:work:followup": WORK_REQUEST,
+  "inf:work:project-gates": WORK_REQUEST,
   "inf:work:start-program": WORK_REQUEST,
   "inf:work:progress": WORK_REQUEST,
   "inf:work:speed-note": WORK_REQUEST,
@@ -438,6 +460,7 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
   "inf:work:job-exit": WORK_REQUEST,
   "inf:work:events": WORK_REQUEST,
   "inf:work:browser": WORK_REQUEST,
+  "inf:work:tool-activity": WORK_REQUEST,
   "inf:work:browser-frame": WORK_REQUEST,
   "inf:work:browser-event": WORK_REQUEST,
   "inf:work:secret-use": WORK_REQUEST,
@@ -768,6 +791,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
     "window",
     "The window's answer to a command asked from outside it (infinitary-axi window run), sent back by the ask's id",
   ],
+  "inf:keyboard:talon-state": [
+    "window",
+    "What this window's card shows, told to its own computer so Talon can press a button by its label",
+  ],
   "inf:keyboard:save": [
     "window",
     "The keys installed in this computer's window, saved and installed whole there (docs/keyboard.md)",
@@ -799,6 +826,10 @@ export const HOST_ACTION_EXCEPTIONS: Partial<Record<HostInvokeChannel, ActionExc
   "inf:overlay:settings:set": [
     "window",
     "This computer's system-wide key for the card overlay, held by this computer's keyboard and set where the person presses it",
+  ],
+  "inf:webview:reach": [
+    "window",
+    "This computer's web view reach, which decides whether a page may act as the person; set where the person sees the web view's links, never by a page or a command",
   ],
   "inf:webview:set": [
     "window",

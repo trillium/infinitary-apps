@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CHOSEN_FILES_MAX, chosenFileSchema, droppedPathSchema } from "../attachments";
+import { talonStateSchema } from "../cardButtonWords";
 import {
   cardOverlaySchema,
   cardOverlaySetSchema,
@@ -22,7 +23,7 @@ import {
   voiceClipSchema,
   voiceStatusSchema,
 } from "../voice";
-import { webViewStateSchema } from "../webViewSetting";
+import { webViewReachSchema, webViewStateSchema } from "../webViewSetting";
 import { windowRunAnswerSchema, windowRunAskedSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
 import { runbookFolderRequestSchema } from "./ownWindow";
@@ -245,6 +246,45 @@ export const shellChannels = {
     request: z.tuple([z.boolean()]),
     response: webViewStateSchema,
   },
+  // The reach a page of the web view gets, saved and, while it listens, applied by starting it again.
+  "inf:webview:reach": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  // The web view of the first mate a command runs, for the window's own program beside it
+  // (docs/web-view.md, "A window beside a command"): the command serves it, the window shows
+  // and sets it here. The state holds the run's links and token, so only that program asks
+  // these, never the window's page nor the command (`PROGRAM_ONLY_CHANNELS`).
+  "inf:run-web-view:state": {
+    effect: "read",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:set": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:reach": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([webViewReachSchema]),
+    response: webViewStateSchema,
+  },
+  "inf:run-web-view:keyless": {
+    effect: "change",
+    surface: "core",
+    reach: "home",
+    request: z.tuple([z.boolean()]),
+    response: webViewStateSchema,
+  },
   // The overlay's page starts: the card the newest notification was about, never taken from the
   // click, and this opening's message - the window's unsent one, words kept from an earlier overlay,
   // or an empty one (docs/card-overlay.md, "The message box").
@@ -352,6 +392,13 @@ export const shellChannels = {
     effect: "change",
     surface: "host",
     request: z.tuple([windowRunAskedSchema.shape.id, windowRunAnswerSchema]),
+    response: okSchema,
+  },
+  // What Talon may say of the shown card, for this window's own `talon-state.json`.
+  "inf:keyboard:talon-state": {
+    effect: "change",
+    surface: "host",
+    request: z.tuple([talonStateSchema]),
     response: okSchema,
   },
   // While recording, keys go only to Keyboard settings, never to a command.

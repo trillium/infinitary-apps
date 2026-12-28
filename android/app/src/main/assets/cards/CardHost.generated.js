@@ -21714,6 +21714,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Setup token`;
   }
+  function accountsSetupTokenWindows() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å šéţûþ ţöķéñ îš ñöţ ûšéð ŵîţĥ Çļáûðé Çöðé öñ Ŵîñðöŵš ýéţ, ƀéçáûšé ţĥé çļîéñţ ţĥéŕé ðöéš ñöţ ŕéçéîṽé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.‬`;
+    }
+    return `A setup token is not used with Claude Code on Windows yet, because the client there does not receive it.`;
+  }
   function accountsSignInNoAnswer(input2) {
     const name = input2.name;
     switch (currentLanguage()) {
@@ -36799,6 +36808,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Hide · the task goes on`;
   }
+  function cardLinkGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد هذه البطاقة موجودة.`;
+      case "de":
+        return `Diese Karte gibt es nicht mehr.`;
+      case "es":
+        return `Esa tarjeta ya no está.`;
+      case "fr":
+        return `Cette carte n’existe plus.`;
+      case "ja":
+        return `そのカードはもうありません。`;
+      case "ko":
+        return `그 카드는 더 이상 없어요.`;
+      case "pl":
+        return `Tej karty już tu nie ma.`;
+      case "pt-BR":
+        return `Esse cartão não existe mais.`;
+      case "ru":
+        return `Этой карточки больше нет.`;
+      case "vi":
+        return `Thẻ đó không còn nữa.`;
+      case "zh-Hans":
+        return `该卡片已不存在。`;
+      case "zh-Hant":
+        return `該卡片已不存在。`;
+      case "en-XA":
+        return `[Ţĥáţ çáŕð îš ñö ļöñĝéŕ ĥéŕé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That card is no longer here.‬`;
+    }
+    return `That card is no longer here.`;
+  }
   function cardLinkInputEmpty() {
     switch (currentLanguage()) {
       case "ar":
@@ -40447,6 +40489,111 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Quick answer‬`;
     }
     return `Quick answer`;
+  }
+  function cardReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð áļöûð ~~~~]`;
+      case "ar-XB":
+        return `‮Read aloud‬`;
+    }
+    return `Read aloud`;
+  }
+  function cardReadAloudChoices() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥöîçéš ~~~]`;
+      case "ar-XB":
+        return `‮Choices‬`;
+    }
+    return `Choices`;
+  }
+  function cardReadAloudDefault(input2) {
+    const label = input2.label;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${label}, ţĥé ðéƒáûļţ ~~~~~]`;
+      case "ar-XB":
+        return `${label}‮, the default‬`;
+    }
+    return `${label}, the default`;
+  }
+  function cardReadAloudLines(input2) {
+    const count = input2.count;
+    const current = input2.current;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé ${current} öƒ ${count} ~~~]`;
+      case "ar-XB":
+        return `‮Line ‬${current}‮ of ‬${count}`;
+    }
+    return `Line ${current} of ${count}`;
+  }
+  function cardReadAloudNext() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ļîñé ~~~]`;
+      case "ar-XB":
+        return `‮Next line‬`;
+    }
+    return `Next line`;
+  }
+  function cardReadAloudPrevious() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þŕéṽîöûš ļîñé ~~~~~]`;
+      case "ar-XB":
+        return `‮Previous line‬`;
+    }
+    return `Previous line`;
+  }
+  function cardReadAloudRecommended(input2) {
+    const words2 = input2.words;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${words2}, ŕéçöɱɱéñðéð ~~~~~]`;
+      case "ar-XB":
+        return `${words2}‮, recommended‬`;
+    }
+    return `${words2}, recommended`;
+  }
+  function cardReadAloudSays(input2) {
+    const who = input2.who;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${who}: ~]`;
+      case "ar-XB":
+        return `${who}‮:‬`;
+    }
+    return `${who}:`;
+  }
+  function cardReadAloudSpeed(input2) {
+    const rate = input2.rate;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šþééð ${rate} ~~]`;
+      case "ar-XB":
+        return `‮Speed ‬${rate}`;
+    }
+    return `Speed ${rate}`;
+  }
+  function cardReadAloudStop() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šţöþ ŕéáðîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Stop reading‬`;
+    }
+    return `Stop reading`;
+  }
+  function cardReadAloudWord() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáðîñĝ ~~~]`;
+      case "ar-XB":
+        return `‮Reading‬`;
+    }
+    return `Reading`;
   }
   function cardReaderAsksTitle(input2) {
     const place = input2.place;
@@ -45025,126 +45172,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Open the usage page on ${site}`;
   }
-  function cardScreenStep(input2) {
-    const where = input2.where;
-    switch (currentLanguage()) {
-      case "ar":
-        return `خطوة على الشاشة · ${where}`;
-      case "de":
-        return `Schritt am Bildschirm · ${where}`;
-      case "es":
-        return `Paso en pantalla · ${where}`;
-      case "fr":
-        return `Étape à l'écran · ${where}`;
-      case "ja":
-        return `画面での操作 · ${where}`;
-      case "ko":
-        return `화면 작업 · ${where}`;
-      case "pl":
-        return `Krok na ekranie · ${where}`;
-      case "pt-BR":
-        return `Etapa na tela · ${where}`;
-      case "ru":
-        return `Шаг на экране · ${where}`;
-      case "vi":
-        return `Bước trên màn hình · ${where}`;
-      case "zh-Hans":
-        return `屏幕操作 · ${where}`;
-      case "zh-Hant":
-        return `螢幕操作 · ${where}`;
-      case "en-XA":
-        return `[Šçŕééñ šţéþ · ${where} ~~~~~]`;
-      case "ar-XB":
-        return `‮Screen step · ‬${where}`;
-    }
-    return `Screen step · ${where}`;
-  }
-  function cardScreenStepOpenPane() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Öþéñ îñ Šýšţéɱ Šéţţîñĝš ~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Open in System Settings‬`;
-    }
-    return `Open in System Settings`;
-  }
-  function cardScreenStepWhereBrowser() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `متصفح المهمة`;
-      case "de":
-        return `Aufgabenbrowser`;
-      case "es":
-        return `navegador de la tarea`;
-      case "fr":
-        return `navigateur de la tâche`;
-      case "ja":
-        return `タスクのブラウザ`;
-      case "ko":
-        return `작업 브라우저`;
-      case "pl":
-        return `przeglądarka zadania`;
-      case "pt-BR":
-        return `navegador da tarefa`;
-      case "ru":
-        return `браузер задачи`;
-      case "vi":
-        return `trình duyệt của tác vụ`;
-      case "zh-Hans":
-        return `任务浏览器`;
-      case "zh-Hant":
-        return `任務瀏覽器`;
-      case "en-XA":
-        return `[ţášķ ƀŕöŵšéŕ ~~~~]`;
-      case "ar-XB":
-        return `‮task browser‬`;
-    }
-    return `task browser`;
-  }
-  function cardScreenStepWherePhone() {
-    switch (currentLanguage()) {
-      case "ar":
-        return `الهاتف`;
-      case "de":
-        return `Telefon`;
-      case "es":
-        return `teléfono`;
-      case "fr":
-        return `téléphone`;
-      case "ja":
-        return `スマートフォン`;
-      case "ko":
-        return `휴대폰`;
-      case "pl":
-        return `telefon`;
-      case "pt-BR":
-        return `celular`;
-      case "ru":
-        return `телефон`;
-      case "vi":
-        return `điện thoại`;
-      case "zh-Hans":
-        return `手机`;
-      case "zh-Hant":
-        return `手機`;
-      case "en-XA":
-        return `[þĥöñé ~~]`;
-      case "ar-XB":
-        return `‮phone‬`;
-    }
-    return `phone`;
-  }
-  function cardScreenStepsBanner(input2) {
-    const count = input2.count;
-    const position = input2.position;
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Šçŕééñ šţéþš · ${position} öƒ ${count}. Éšçáþé šĥöŵš éṽéŕý çáŕð. ~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Screen steps · ‬${position}‮ of ‬${count}‮. Escape shows every card.‬`;
-    }
-    return `Screen steps · ${position} of ${count}. Escape shows every card.`;
-  }
   function cardShareAllowance(input2) {
     const inUse = input2.inUse;
     const links = input2.links;
@@ -48932,6 +48959,110 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮If your first mate reaches ‬${provider}‮ on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.‬`;
     }
     return `If your first mate reaches ${provider} on another sign-in, such as a token your own setup passes, trying again sends your messages once; if the allowance is still used up, it pauses again.`;
+  }
+  function cardStaleEndedLine(input2) {
+    const fact = input2.fact;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö ļöñĝéŕ áþþļîéš: ${fact}. Ñöţĥîñĝ öñ îţ ŵáîţš öñ ýöû. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No longer applies: ‬${fact}‮. Nothing on it waits on you.‬`;
+    }
+    return `No longer applies: ${fact}. Nothing on it waits on you.`;
+  }
+  function cardStaleFactChose(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû çĥöšé öñ áñöţĥéŕ çáŕð öƒ ${task} áţ ${time2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you chose on another card of ‬${task}‮ at ‬${time2}`;
+    }
+    return `you chose on another card of ${task} at ${time2}`;
+  }
+  function cardStaleFactDay(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš ļášţ ŕéṽîšîöñ, áţ ${time2}, ŵáš öṽéŕ á ðáý áĝö ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its last revision, at ‬${time2}‮, was over a day ago‬`;
+    }
+    return `its last revision, at ${time2}, was over a day ago`;
+  }
+  function cardStaleFactNamedClosed(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${task}, ŵĥîçĥ îţ ñáɱéš, çļöšéð áţ ${time2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮, which it names, closed at ‬${time2}`;
+    }
+    return `${task}, which it names, closed at ${time2}`;
+  }
+  function cardStaleFactNamedStarted(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${task}, ŵĥîçĥ îţ ñáɱéš, šţáŕţéð áţ ${time2} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${task}‮, which it names, started at ‬${time2}`;
+    }
+    return `${task}, which it names, started at ${time2}`;
+  }
+  function cardStaleFactNewerCard(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš áûţĥöŕ šĥöŵéð á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ áţ ${time2} ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮its author showed a newer card on the same task at ‬${time2}`;
+    }
+    return `its author showed a newer card on the same task at ${time2}`;
+  }
+  function cardStaleFactTaskClosed(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[îţš ţášķ çļöšéð áţ ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮its task closed at ‬${time2}`;
+    }
+    return `its task closed at ${time2}`;
+  }
+  function cardStaleFactWrote(input2) {
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ŵŕöţé áƀöûţ ţĥé šáɱé ŵöŕķ áţ ${time2} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮you wrote about the same work at ‬${time2}`;
+    }
+    return `you wrote about the same work at ${time2}`;
+  }
+  function cardStaleFactWroteTask(input2) {
+    const task = input2.task;
+    const time2 = input2.time;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ŵŕöţé áƀöûţ ${task} áţ ${time2} ~~~~~~~]`;
+      case "ar-XB":
+        return `‮you wrote about ‬${task}‮ at ‬${time2}`;
+    }
+    return `you wrote about ${task} at ${time2}`;
+  }
+  function cardStaleMarkLine(input2) {
+    const fact = input2.fact;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð ɱáý ñö ļöñĝéŕ áþþļý: ${fact}. Îţš ƀûţţöñš šţîļļ ŵöŕķ; ŕéáð îţ ŵîţĥ ţĥáţ îñ ɱîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card may no longer apply: ‬${fact}‮. Its buttons still work; read it with that in mind.‬`;
+    }
+    return `This card may no longer apply: ${fact}. Its buttons still work; read it with that in mind.`;
   }
   function cardStallCrashHeld() {
     switch (currentLanguage()) {
@@ -52789,6 +52920,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `escape, esc, close, back`;
   }
+  function commandCardsBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function commandCardsBackWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƀáçķ, þŕéṽîöûš, ļášţ, ĥîšţöŕý, ŕéţûŕñ, ûñðö ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮back, previous, last, history, return, undo‬`;
+    }
+    return `back, previous, last, history, return, undo`;
+  }
   function commandCardsChoice1() {
     switch (currentLanguage()) {
       case "ar":
@@ -54207,6 +54356,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮decision, pick, option, answer, jump‬`;
     }
     return `decision, pick, option, answer, jump`;
+  }
+  function commandCardsReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð ţĥé šĥöŵñ çáŕð áļöûð ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read the shown card aloud‬`;
+    }
+    return `Read the shown card aloud`;
+  }
+  function commandCardsReadAloudWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çáŕð, ŕéáð, áļöûð, šþéáķ, ṽöîçé, šþééçĥ, šţöþ ŕéáðîñĝ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮card, read, aloud, speak, voice, speech, stop reading‬`;
+    }
+    return `card, read, aloud, speak, voice, speech, stop reading`;
   }
   function commandCardsSelectWords() {
     switch (currentLanguage()) {
@@ -59627,24 +59794,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `directory, guidance, customize`;
   }
-  function commandScreenSteps() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Šçŕééñ šţéþš ~~~~]`;
-      case "ar-XB":
-        return `‮Screen steps‬`;
-    }
-    return `Screen steps`;
-  }
-  function commandScreenStepsWords() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[šçŕééñ šţéþ, ǫûéûé, ĥáñðš, šîĝñ îñ, þáššŵöŕð, çöðé, þŕîṽáçý, šéçŕéţš, ţéŕɱîñáļ, öñé ƀý öñé ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one‬`;
-    }
-    return `screen step, queue, hands, sign in, password, code, privacy, secrets, terminal, one by one`;
-  }
   function commandSecretsMove() {
     switch (currentLanguage()) {
       case "ar":
@@ -60469,6 +60618,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮tags, tag, label, labels, category, kind, record, task‬`;
     }
     return `tags, tag, label, labels, category, kind, record, task`;
+  }
+  function commandTaskFastPath() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ öŕ ļéáṽé ƒášţ þáţĥ ƒöŕ ţĥé ţášķ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path or leave fast path for the task‬`;
+    }
+    return `Fast path or leave fast path for the task`;
+  }
+  function commandTaskFastPathWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒášţ þáţĥ, ûŕĝéñţ, þŕîöŕîţý, ƒîŕšţ, ǫûéûé, ļîñé, ĥéáṽý ŕûñ, ţášķ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮fast path, urgent, priority, first, queue, line, heavy run, task‬`;
+    }
+    return `fast path, urgent, priority, first, queue, line, heavy run, task`;
   }
   function commandTaskMoveComputer() {
     switch (currentLanguage()) {
@@ -61319,6 +61486,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮release, notes, changes, version‬`;
     }
     return `release, notes, changes, version`;
+  }
+  function commandWindowZen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ öŕ ļéáṽé Žéñ ɱöðé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter or leave Zen mode‬`;
+    }
+    return `Enter or leave Zen mode`;
+  }
+  function commandWindowZenWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[žéñ, ƒûļļ šçŕééñ, ƒûļļšçŕééñ, ƒöçûš, ǫûîéţ, ðîšţŕáçţîöñ, ƒîļļ, ĥîðé, ţöþ ƀáŕ, þáñéļš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels‬`;
+    }
+    return `zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels`;
   }
   function composerContinueWriting() {
     switch (currentLanguage()) {
@@ -67051,6 +67236,67 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Working…‬`;
     }
     return `Working…`;
+  }
+  function dailyLockBody() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţáķé ýöûŕ 3 ɱîñûţéš, ţĥéñ çöñƒîŕɱ ţö öþéñ ţöðáý. ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Take your 3 minutes, then confirm to open today.‬`;
+    }
+    return `Take your 3 minutes, then confirm to open today.`;
+  }
+  function dailyLockConfirm() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Î ðîð îţ ~~~]`;
+      case "ar-XB":
+        return `‮I did it‬`;
+    }
+    return `I did it`;
+  }
+  function dailyLockCrew(input2) {
+    const count = formatNumber(input2.count);
+    switch (currentLanguage()) {
+      case "en-XA":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `[Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ: ${count} ţášķ ŕûññîñĝ ~~~~~~~~~~~~~]`;
+          default:
+            return `[Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ: ${count} ţášķš ŕûññîñĝ ~~~~~~~~~~~~~]`;
+        }
+      case "ar-XB":
+        switch (pluralCategory(input2.count, "en")) {
+          case "one":
+            return `‮Your crew keeps working: ‬${count}‮ task running‬`;
+          default:
+            return `‮Your crew keeps working: ‬${count}‮ tasks running‬`;
+        }
+    }
+    switch (pluralCategory(input2.count)) {
+      case "one":
+        return `Your crew keeps working: ${count} task running`;
+      default:
+        return `Your crew keeps working: ${count} tasks running`;
+    }
+  }
+  function dailyLockHint() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý “ṽîšûáļîžéð” öŕ þŕéšš Ŕéţûŕñ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Say “visualized” or press Return‬`;
+    }
+    return `Say “visualized” or press Return`;
+  }
+  function dailyLockTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ṁöñéý ṽîšûáļîžáţîöñ ƒîŕšţ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Money visualization first‬`;
+    }
+    return `Money visualization first`;
   }
   function devicesAbilityCardControlOff() {
     switch (currentLanguage()) {
@@ -91534,6 +91780,228 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Take`;
   }
+  function hatsAnswerActionNotRun(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} çáññöţ ŕûñ ƒŕöɱ á šþöķéñ çöɱɱáñð: îţ ñééðš ŵöŕðš, á çĥöîçé öŕ á ƒîļé, öŕ îţ îš ñöţ á çöɱɱáñð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ cannot run from a spoken command: it needs words, a choice or a file, or it is not a command‬`;
+    }
+    return `${id2} cannot run from a spoken command: it needs words, a choice or a file, or it is not a command`;
+  }
+  function hatsAnswerAnnotateNoBox() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åññöţáţé ðîð ñöţ öþéñ á ñöţé ƀöẋ ƒöŕ ţĥöšé ŵöŕðš îñ ţîɱé; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Annotate did not open a note box for those words in time; say it again‬`;
+    }
+    return `Annotate did not open a note box for those words in time; say it again`;
+  }
+  function hatsAnswerAnnotateUnreachable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Åññöţáţé ŕéáçĥéš ţĥé ŵöŕðš îñ á çáŕð'š ƀöðý, áñð ţĥáţ ţéẋţ îš ñöţ îñ öñé ~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Annotate reaches the words in a card's body, and that text is not in one‬`;
+    }
+    return `Annotate reaches the words in a card's body, and that text is not in one`;
+  }
+  function hatsAnswerCardPage() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ šéļéçţîöñ ŕûñš öṽéŕ ɱöŕé ţĥáñ öñé ļîñé öƒ á çáŕð'š öŵñ þáĝé, ŵĥîçĥ á Ţáļöñ çöɱɱáñð çáññöţ šéļéçţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That selection runs over more than one line of a card's own page, which a Talon command cannot select‬`;
+    }
+    return `That selection runs over more than one line of a card's own page, which a Talon command cannot select`;
+  }
+  function hatsAnswerCheatsheetOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé Çûŕšöŕļéšš çĥéáţšĥééţ îš öƒƒ îñ Šéţţîñĝš, Ķéýƀöáŕð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Cursorless cheatsheet is off in Settings, Keyboard‬`;
+    }
+    return `The Cursorless cheatsheet is off in Settings, Keyboard`;
+  }
+  function hatsAnswerControl(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} îš á çöñţŕöļ öñ ţĥé þáĝé; ţáķé îţš ĥáţ ţö þŕéšš îţ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ is a control on the page; take its hat to press it‬`;
+    }
+    return `${id2} is a control on the page; take its hat to press it`;
+  }
+  function hatsAnswerFindEmpty() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé Ţášķš þáñéļ'š ƒîñð öþéñéð éɱþţý, šîñçé îţš ƀöẋ ðîð ñöţ ţáķé ţĥé ŵöŕðš ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Tasks panel's find opened empty, since its box did not take the words‬`;
+    }
+    return `The Tasks panel's find opened empty, since its box did not take the words`;
+  }
+  function hatsAnswerMoved() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ţéẋţ ɱöṽéð ƀéƒöŕé ţĥé çöɱɱáñð ŕáñ; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That text moved before the command ran; say it again‬`;
+    }
+    return `That text moved before the command ran; say it again`;
+  }
+  function hatsAnswerNeedsInput(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${id2} ñééðš ŵöŕðš, á çĥöîçé öŕ á ƒîļé ţĥáţ á šþöķéñ çöɱɱáñð ðöéš ñöţ çáŕŕý ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${id2}‮ needs words, a choice or a file that a spoken command does not carry‬`;
+    }
+    return `${id2} needs words, a choice or a file that a spoken command does not carry`;
+  }
+  function hatsAnswerNoCard() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö çáŕð ûñðéŕ ţĥáţ ĥáţ ţö ƀŕîñĝ ƒöŕŵáŕð ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no card under that hat to bring forward‬`;
+    }
+    return `There is no card under that hat to bring forward`;
+  }
+  function hatsAnswerNoCaret() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çáŕð'š ŕéáð-öñļý ŵöŕðš ĥáṽé ñö çáŕéţ ţö þûţ ţĥéŕé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A card's read-only words have no caret to put there‬`;
+    }
+    return `A card's read-only words have no caret to put there`;
+  }
+  function hatsAnswerNoHats() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥáð ðŕáŵñ ñö ĥáţš ŵĥéñ ýöû ƀéĝáñ šþéáķîñĝ; šáý îţ áĝáîñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary had drawn no hats when you began speaking; say it again‬`;
+    }
+    return `Infinitary had drawn no hats when you began speaking; say it again`;
+  }
+  function hatsAnswerNoLabel() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ŵöŕð ĥáš ñö ļáƀéļ ţö šĥöŵ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That word has no label to show‬`;
+    }
+    return `That word has no label to show`;
+  }
+  function hatsAnswerNoSection() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö šéçţîöñ ûñðéŕ ţĥáţ ĥáţ ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no section under that hat‬`;
+    }
+    return `There is no section under that hat`;
+  }
+  function hatsAnswerNoTask() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ţášķ ûñðéŕ ţĥáţ ĥáţ ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no task under that hat‬`;
+    }
+    return `There is no task under that hat`;
+  }
+  function hatsAnswerNoWindow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö ŵîñðöŵ ţö ŕûñ îţ îñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No window to run it in‬`;
+    }
+    return `No window to run it in`;
+  }
+  function hatsAnswerNotAvailable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ƀûţţöñ çáññöţ ƀé þŕéššéð ŕîĝĥţ ñöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That button cannot be pressed right now‬`;
+    }
+    return `That button cannot be pressed right now`;
+  }
+  function hatsAnswerNotInWindow(input2) {
+    const what = input2.what;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[${what} ĥáš ñö ɱéáñîñĝ öñ Îñƒîñîţáŕý'š ŵîñðöŵ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${what}‮ has no meaning on Infinitary's window‬`;
+    }
+    return `${what} has no meaning on Infinitary's window`;
+  }
+  function hatsAnswerNothingToFollow() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥéŕé îš ñö ļîñķ öŕ ƀûţţöñ ţĥéŕé ţö ƒöļļöŵ ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮There is no link or button there to follow‬`;
+    }
+    return `There is no link or button there to follow`;
+  }
+  function hatsAnswerOneSelection() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ŵîñðöŵ ĥáš öñé šéļéçţîöñ, šö á çöɱɱáñð çáññöţ áðð áñöţĥéŕ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The window has one selection, so a command cannot add another‬`;
+    }
+    return `The window has one selection, so a command cannot add another`;
+  }
+  function hatsAnswerReadOnly() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ ţéẋţ îš ŕéáð-öñļý; öñļý ţĥé ɱéššáĝé ƀöẋéš áñð ţĥé ţéẋţ ƀöẋéš öƒ çáŕðš çáñ ƀé éðîţéð ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮That text is read-only; only the message boxes and the text boxes of cards can be edited‬`;
+    }
+    return `That text is read-only; only the message boxes and the text boxes of cards can be edited`;
+  }
+  function hatsAnswerUnknown(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ĥáš ñö çöɱɱáñð ${id2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary has no command ‬${id2}`;
+    }
+    return `Infinitary has no command ${id2}`;
+  }
+  function hatsAnswerUnknownCommand(input2) {
+    const id2 = input2.id;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý ðöéš ñöţ áñšŵéŕ ${id2} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary does not answer ‬${id2}`;
+    }
+    return `Infinitary does not answer ${id2}`;
+  }
+  function hatsAnswerWebView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ðöéš ñöţ ŕûñ îñ á ƀŕöŵšéŕ'š þáĝé ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless does not run in a browser's page‬`;
+    }
+    return `Cursorless does not run in a browser's page`;
+  }
   function hatsColorBlue() {
     switch (currentLanguage()) {
       case "ar":
@@ -92001,6 +92469,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `That word is not a link or a button`;
   }
+  function hatsPhoneOnlyLit() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا يمكن تحديد هذا النص، لذا أُضيئت الكلمة بدلًا من ذلك`;
+      case "de":
+        return `Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben`;
+      case "es":
+        return `Este texto no se puede seleccionar, así que se resalta la palabra`;
+      case "fr":
+        return `Ce texte ne peut pas être sélectionné, le mot est donc mis en évidence`;
+      case "ja":
+        return `このテキストは選択できないため、代わりに単語を強調表示しました`;
+      case "ko":
+        return `이 텍스트는 선택할 수 없어 대신 단어를 강조했습니다`;
+      case "pt-BR":
+        return `Este texto não pode ser selecionado, então a palavra foi destacada`;
+      case "ru":
+        return `Этот текст нельзя выделить, поэтому слово подсвечено`;
+      case "vi":
+        return `Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó`;
+      case "zh-Hans":
+        return `无法选中这段文字，因此改为突出显示该词`;
+      case "zh-Hant":
+        return `無法選取這段文字，因此改為醒目顯示該詞`;
+      case "en-XA":
+        return `[Ţĥîš ţéẋţ çáññöţ ƀé šéļéçţéð, šö ţĥé ŵöŕð îš ļîţ îñšţéáð ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This text cannot be selected, so the word is lit instead‬`;
+    }
+    return `This text cannot be selected, so the word is lit instead`;
+  }
   function hatsShapeBolt() {
     switch (currentLanguage()) {
       case "ar":
@@ -92310,6 +92809,60 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮wing‬`;
     }
     return `wing`;
+  }
+  function hatsWhatCopy() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöþýîñĝ ţĥŕöûĝĥ ţĥé éðîţöŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Copying through the editor‬`;
+    }
+    return `Copying through the editor`;
+  }
+  function hatsWhatCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñáɱîñĝ ţĥé çûŕšöŕ ţĥáţ ŵáý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Naming the cursor that way‬`;
+    }
+    return `Naming the cursor that way`;
+  }
+  function hatsWhatEditor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥáţ éðîţöŕ ~~~~]`;
+      case "ar-XB":
+        return `‮That editor‬`;
+    }
+    return `That editor`;
+  }
+  function hatsWhatInsertLine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñšéŕţ ļîñé ~~~~]`;
+      case "ar-XB":
+        return `‮Insert line‬`;
+    }
+    return `Insert line`;
+  }
+  function hatsWhatNotebook() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţéƀööķ çéļļš ~~~~~]`;
+      case "ar-XB":
+        return `‮Notebook cells‬`;
+    }
+    return `Notebook cells`;
+  }
+  function hatsWhatPaste() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þášţîñĝ ţĥŕöûĝĥ ţĥé éðîţöŕ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Pasting through the editor‬`;
+    }
+    return `Pasting through the editor`;
   }
   function hatsWordMoved() {
     switch (currentLanguage()) {
@@ -103971,6 +104524,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What’s New in Infinitary`;
   }
+  function menuZenEnter() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ Žéñ Ṁöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Enter Zen Mode‬`;
+    }
+    return `Enter Zen Mode`;
+  }
+  function menuZenLeave() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéáṽé Žéñ Ṁöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Leave Zen Mode‬`;
+    }
+    return `Leave Zen Mode`;
+  }
   function mergeButtonAfterFixing() {
     switch (currentLanguage()) {
       case "ar":
@@ -109396,6 +109967,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `What's in this build`;
   }
+  function panelChangeCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
   function panelChangeCardSize() {
     switch (currentLanguage()) {
       case "ar":
@@ -109459,6 +110039,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Move to the next card as soon as you choose‬`;
     }
     return `Move to the next card as soon as you choose`;
+  }
+  function panelChangeComputerLinks() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñķ ýöûŕ çöɱþûţéŕš' áððŕéššéš îñ çáŕðš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Link your computers' addresses in cards‬`;
+    }
+    return `Link your computers' addresses in cards`;
   }
   function panelChangeCopyStop() {
     switch (currentLanguage()) {
@@ -109806,6 +110395,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cursorless uses the card cursor`;
   }
+  function panelChangeCursorlessEngine() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless word separators‬`;
+    }
+    return `Cursorless word separators`;
+  }
   function panelChangeCustomConnectionFile() {
     switch (currentLanguage()) {
       case "ar":
@@ -110070,6 +110668,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Dictation`;
   }
+  function panelChangeEarlyReset() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
+  function panelChangeFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ ƀûţţöñš öñ ţášķš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path buttons on tasks‬`;
+    }
+    return `Show Fast path buttons on tasks`;
+  }
   function panelChangeFirstmateAccount() {
     switch (currentLanguage()) {
       case "ar":
@@ -110208,6 +110824,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Line height for hats‬`;
     }
     return `Line height for hats`;
+  }
+  function panelChangeHatsTypeAtCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţýþîñĝ áţ ţĥé çûŕšöŕ îñ îñþûţ ƀöẋéš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Typing at the cursor in input boxes‬`;
+    }
+    return `Typing at the cursor in input boxes`;
   }
   function panelChangeHomeMoveCancel() {
     switch (currentLanguage()) {
@@ -110568,6 +111193,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Open new cards from the new count‬`;
     }
     return `Open new cards from the new count`;
+  }
+  function panelChangeNextTabFollowsView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ ƒöļļöŵš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab follows the view‬`;
+    }
+    return `Next tab follows the view`;
   }
   function panelChangeNoDelete() {
     switch (currentLanguage()) {
@@ -111132,6 +111766,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `The projects folder`;
   }
+  function panelChangeReadCardsAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
+      case "ar-XB":
+        return `‮Read cards aloud‬`;
+    }
+    return `Read cards aloud`;
+  }
   function panelChangeRefreshUsage() {
     switch (currentLanguage()) {
       case "ar":
@@ -111263,15 +111906,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Make your own copy of a runbook‬`;
     }
     return `Make your own copy of a runbook`;
-  }
-  function panelChangeScreenSteps() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Šĥöŵ šçŕééñ šţéþš ~~~~~~]`;
-      case "ar-XB":
-        return `‮Show screen steps‬`;
-    }
-    return `Show screen steps`;
   }
   function panelChangeSendOpensConversation() {
     switch (currentLanguage()) {
@@ -111533,6 +112167,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Theme`;
   }
+  function panelChangeTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ţŕáðéöƒƒ çĥáŕţš áŕé ðŕáŵñ ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How tradeoff charts are drawn‬`;
+    }
+    return `How tradeoff charts are drawn`;
+  }
   function panelChangeUpdateChannel() {
     switch (currentLanguage()) {
       case "ar":
@@ -111698,6 +112341,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Text size`;
   }
+  function panelChangeWindowTitleNamesView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîñðöŵ ţîţļé ñáɱéš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Window title names the view‬`;
+    }
+    return `Window title names the view`;
+  }
   function panelChangeWindowWash() {
     switch (currentLanguage()) {
       case "ar":
@@ -111730,6 +112382,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Window wash‬`;
     }
     return `Window wash`;
+  }
+  function panelChangeZenMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éñţéŕ öŕ ļéáṽé Žéñ ɱöðé ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Enter or leave Zen mode‬`;
+    }
+    return `Enter or leave Zen mode`;
+  }
+  function panelChangeZenModeOffered() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒéŕ Žéñ ɱöðé ~~~~~]`;
+      case "ar-XB":
+        return `‮Offer Zen mode‬`;
+    }
+    return `Offer Zen mode`;
   }
   function panelCollapse(input2) {
     const title = input2.title;
@@ -116758,6 +117428,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.‬`;
     }
     return `Waiting: no account it could use is allowed to run this by its Use when rules right now. It starts by itself once one is.`;
+  }
+  function placeUseWhenWaitSpent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ: éṽéŕý áççöûñţ îţ çöûļð ûšé îš ĥéļð ƀý îţš Ûšé ŵĥéñ ŕûļé öŕ ĥáš ñö áļļöŵáñçé ļéƒţ. Îţ šţáŕţš ƀý îţšéļƒ öñçé öñé çáñ ŕûñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.‬`;
+    }
+    return `Waiting: every account it could use is held by its Use when rule or has no allowance left. It starts by itself once one can run it.`;
   }
   function planNeedEvent(input2) {
     const event = input2.event;
@@ -132323,6 +133002,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Calls are not in this build`;
   }
+  function refuseCardBackIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝöîñĝ ƀáçķ ţö ţĥé ļášţ çáŕð îš öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Going back to the last card is off in Settings, Appearance‬`;
+    }
+    return `Going back to the last card is off in Settings, Appearance`;
+  }
   function refuseCardIsComingUp() {
     switch (currentLanguage()) {
       case "ar":
@@ -132552,6 +133240,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Every project is shown‬`;
     }
     return `Every project is shown`;
+  }
+  function refuseFastPathButtonsAreOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš áŕé öƒƒ îñ Šéţţîñĝš, Åþþéáŕáñçé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons are off in Settings, Appearance‬`;
+    }
+    return `Fast path buttons are off in Settings, Appearance`;
   }
   function refuseFirstMateCannotControl() {
     switch (currentLanguage()) {
@@ -132877,6 +133574,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No card thread is read above its latest message`;
   }
+  function refuseNoCardToGoBackTo() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñö éáŕļîéŕ çáŕð ţö ĝö ƀáçķ ţö ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮No earlier card to go back to‬`;
+    }
+    return `No earlier card to go back to`;
+  }
   function refuseNoCardsAreOpen() {
     switch (currentLanguage()) {
       case "ar":
@@ -133168,15 +133874,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `No release notes yet`;
   }
-  function refuseNoScreenSteps() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Ñö çáŕð ñééðš ýöûŕ šçŕééñ ñöŵ ~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮No card needs your screen now‬`;
-    }
-    return `No card needs your screen now`;
-  }
   function refuseNoTrailInABrowser() {
     switch (currentLanguage()) {
       case "ar":
@@ -133402,6 +134099,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `It is focused now`;
   }
+  function refuseReadCardsAloudIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéáð çáŕðš áļöûð îš öƒƒ îñ Šéţţîñĝš ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Read cards aloud is off in Settings‬`;
+    }
+    return `Read cards aloud is off in Settings`;
+  }
   function refuseRunbooksFolderOn(input2) {
     const computer = input2.computer;
     switch (currentLanguage()) {
@@ -133435,15 +134141,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Your runbooks folder is on ‬${computer}`;
     }
     return `Your runbooks folder is on ${computer}`;
-  }
-  function refuseScreenStepsOff() {
-    switch (currentLanguage()) {
-      case "en-XA":
-        return `[Šçŕééñ šţéþš îš öƒƒ îñ Šéţţîñĝš, Ĝéñéŕáļ ~~~~~~~~~~~~~~]`;
-      case "ar-XB":
-        return `‮Screen steps is off in Settings, General‬`;
-    }
-    return `Screen steps is off in Settings, General`;
   }
   function refuseSecretsIsNotInThisBuild() {
     switch (currentLanguage()) {
@@ -133874,6 +134571,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Show the record of a task whose project has tags first`;
   }
+  function refuseShowAnOpenTasksRecordFirst() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţĥé ŕéçöŕð öƒ áñ öþéñ öŕ áçţîṽé ţášķ ƒîŕšţ ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show the record of an open or active task first‬`;
+    }
+    return `Show the record of an open or active task first`;
+  }
   function refuseTabIsOnComputer(input2) {
     const computer = input2.computer;
     const tab = input2.tab;
@@ -134205,6 +134911,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Words are found in a card, a past card or a task's record‬`;
     }
     return `Words are found in a card, a past card or a task's record`;
+  }
+  function refuseThisCardCannotBeReadAloud() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš çáŕð çáññöţ ƀé ŕéáð áļöûð ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This card cannot be read aloud‬`;
+    }
+    return `This card cannot be read aloud`;
   }
   function refuseThisCardCannotBeShared() {
     switch (currentLanguage()) {
@@ -134795,6 +135510,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Updates are off in this build‬`;
     }
     return `Updates are off in this build`;
+  }
+  function refuseZenModeIsOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé îš ţûŕñéð öƒƒ îñ Šéţţîñĝš → Åþþéáŕáñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Zen mode is turned off in Settings → Appearance‬`;
+    }
+    return `Zen mode is turned off in Settings → Appearance`;
   }
   function resetCommandDone() {
     switch (currentLanguage()) {
@@ -145265,6 +145989,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Add a repository`;
   }
+  function settingsAppearanceCardBack() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝö ƀáçķ ţö ţĥé ļášţ çáŕð ýöû ûšéð ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Go back to the last card you used‬`;
+    }
+    return `Go back to the last card you used`;
+  }
+  function settingsAppearanceCardBackDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îţš ķéý šĥöŵš ţĥé ļášţ çáŕð ýöû þŕéššéð, ŕéþļîéð öñ öŕ öþéñéð îñ ţĥîš ŵîñðöŵ, áñð öñé çáŕð éáŕļîéŕ éáçĥ ţîɱé. Öƒƒ, ţĥé ķéý ðöéš ñöţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.‬`;
+    }
+    return `Its key shows the last card you pressed, replied on or opened in this window, and one card earlier each time. Off, the key does nothing.`;
+  }
   function settingsAppearanceCardFull() {
     switch (currentLanguage()) {
       case "ar":
@@ -145524,6 +146266,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.‬`;
     }
     return `After you press a choice on a card, the next card comes up while it is sent. A choice that fails comes back with the reason.`;
+  }
+  function settingsAppearanceComputerLinks() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñķ ýöûŕ çöɱþûţéŕš' áððŕéššéš îñ çáŕðš ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Link your computers' addresses in cards‬`;
+    }
+    return `Link your computers' addresses in cards`;
+  }
+  function settingsAppearanceComputerLinksDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öñé öƒ ýöûŕ çöɱþûţéŕš ŵŕîţţéñ îñ á çáŕð ƀý îţš ñáɱé áñð á þöŕţ, šûçĥ áš ɱáçƀööķ:8300, öþéñš ţĥáţ þáĝé îñ ýöûŕ ƀŕöŵšéŕ ŵĥéñ ýöû çļîçķ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.‬`;
+    }
+    return `One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.`;
   }
   function settingsAppearanceCrewFinishesDeclared() {
     switch (currentLanguage()) {
@@ -146068,6 +146828,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Crew animation not grouped`;
   }
+  function settingsAppearanceFastPathPresses() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ƀûţţöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Fast path buttons‬`;
+    }
+    return `Fast path buttons`;
+  }
+  function settingsAppearanceFastPathPressesDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ Ƒášţ þáţĥ öñ á ţášķ'š ŕéçöŕð, îţš Ţášķš ŕöŵ áñð îţš ƀöáŕð ţîļé. Îţ šţáŕţš ţĥé ţášķ'š ŵáîţîñĝ ĥéáṽý ŕûñš ƒîŕšţ îñ éáçĥ çöɱþûţéŕ'š ļîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.‬`;
+    }
+    return `Show Fast path on a task's record, its Tasks row and its board tile. It starts the task's waiting heavy runs first in each computer's line.`;
+  }
   function settingsAppearanceHeading() {
     switch (currentLanguage()) {
       case "ar":
@@ -146264,23 +147042,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Set on ${place} only. ${computer} keeps its own.`;
   }
-  function settingsAppearanceScreenSteps() {
+  function settingsAppearanceReadCardsAloud() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Šĥöŵ šçŕééñ šţéþš ~~~~~~]`;
+        return `[Ŕéáð çáŕðš áļöûð ~~~~~~]`;
       case "ar-XB":
-        return `‮Show screen steps‬`;
+        return `‮Read cards aloud‬`;
     }
-    return `Show screen steps`;
+    return `Read cards aloud`;
   }
-  function settingsAppearanceScreenStepsDescription() {
+  function settingsAppearanceReadCardsAloudDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å çáŕð ţĥáţ ñééðš ýöûŕ ĥáñðš öñ á šçŕééñ šĥöŵš á Šçŕééñ šţéþ ţáĝ îñ îţš ĥéáð, áñð ţĥé Šçŕééñ šţéþš çöɱɱáñð þáĝéš ţĥŕöûĝĥ öñļý ţĥöšé çáŕðš, öñé áţ á ţîɱé. Ţûŕñéð öƒƒ, çáŕðš ļööķ áš ƀéƒöŕé; ţĥé çöññéçţöŕ šţîļļ ŕéáðš ţĥé ɱáŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åððš á Ŕéáð áļöûð ƀûţţöñ ţö éáçĥ çáŕð, ŵĥîçĥ ŕéáðš îţ îñ ţĥîš çöɱþûţéŕ'š öŵñ ṽöîçé. Ŕéáðîñĝ šţöþš ŵĥéñ ýöû áñšŵéŕ öŕ ļéáṽé ţĥé çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.‬`;
+        return `‮Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.‬`;
     }
-    return `A card that needs your hands on a screen shows a Screen step tag in its head, and the Screen steps command pages through only those cards, one at a time. Turned off, cards look as before; the connector still reads the mark.`;
+    return `Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.`;
   }
   function settingsAppearanceSendOpensConversation() {
     switch (currentLanguage()) {
@@ -146938,6 +147716,42 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your own themes are on every computer. Removing one takes it off all of them, and a computer wearing it goes back to Dark or Light.`;
   }
+  function settingsAppearanceTradeoffChart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţŕáðéöƒƒ çĥáŕţš ~~~~~]`;
+      case "ar-XB":
+        return `‮Tradeoff charts‬`;
+    }
+    return `Tradeoff charts`;
+  }
+  function settingsAppearanceTradeoffChartBars() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓáŕš ~~]`;
+      case "ar-XB":
+        return `‮Bars‬`;
+    }
+    return `Bars`;
+  }
+  function settingsAppearanceTradeoffChartDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ á çáŕð ðŕáŵš ţĥé çĥáŕţ ţĥáţ çöɱþáŕéš á ǫûéšţîöñ'š öþţîöñš: á ƀáŕ ƒöŕ éáçĥ ǫûáļîţý, öŕ á þļáñé öŕ ŕáðáŕ šĥáþé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.‬`;
+    }
+    return `How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.`;
+  }
+  function settingsAppearanceTradeoffChartRadar() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáðáŕ ~~]`;
+      case "ar-XB":
+        return `‮Radar‬`;
+    }
+    return `Radar`;
+  }
   function settingsAppearanceWash() {
     switch (currentLanguage()) {
       case "ar":
@@ -147037,6 +147851,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `${percent}‮% opacity‬`;
     }
     return `${percent}% opacity`;
+  }
+  function settingsAppearanceZenMode() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Zen mode‬`;
+    }
+    return `Zen mode`;
+  }
+  function settingsAppearanceZenModeDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒéŕš Žéñ ɱöðé: ţĥé ŵĥöļé šçŕééñ, ŵîţĥ ţĥé ţöþ ƀáŕ áñð šîðé þáñéļš öûţ öƒ ţĥé ŵáý. Ţûŕñîñĝ ţĥîš öƒƒ ŕéɱöṽéš îţš ƀûţţöñ, ķéý áñð ŵöŕðš, áñð ļéáṽéš Žéñ ɱöðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.‬`;
+    }
+    return `Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.`;
   }
   function settingsAutomationAddTime() {
     switch (currentLanguage()) {
@@ -154932,33 +155764,33 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsClaudeTokensDescription() {
     switch (currentLanguage()) {
       case "ar":
-        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac.`;
+        return `كل ملف في هذا المجلد حساب Claude خاص به، قبل تسجيل الدخول في المتصفح. «التفضيل لعمل الطاقم» على الحساب يختار أي حساب يستخدمه الطاقم أولاً. لا حاجة إلى استيراد أي شيء. حسابات ملفات الرموز تحتاج تطبيق Mac أو Linux.`;
       case "de":
-        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac-App.`;
+        return `Jede Datei in diesem Ordner ist ein eigenes Claude-Konto, vor einer Anmeldung im Browser. Für Crew-Arbeit bevorzugen am Konto wählt, welches die Crew zuerst nutzt. Es muss nichts importiert werden. Konten aus Token-Dateien brauchen die Mac- oder Linux-App.`;
       case "es":
-        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac.`;
+        return `Cada archivo de esta carpeta es su propia cuenta de Claude, antes de un inicio de sesión en el navegador. Preferir para el trabajo de la tripulación en la cuenta elige cuál usa primero la tripulación. No hay nada que importar. Las cuentas de archivo de token necesitan la app para Mac o Linux.`;
       case "fr":
-        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac.`;
+        return `Chaque fichier de ce dossier est son propre compte Claude, avant une connexion dans le navigateur. Privilégier pour le travail de l’équipage sur le compte choisit celui que l’équipage utilise en premier. Rien à importer. Les comptes issus de fichiers de jeton demandent l’app Mac ou Linux.`;
       case "ja":
-        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac アプリが必要です。`;
+        return `このフォルダの各ファイルは、ブラウザーでのサインインより先に、それぞれ独自の Claude アカウントです。アカウントの「乗組員の作業で優先」が、乗組員が最初に使うアカウントを選びます。取り込みは不要です。トークンファイルのアカウントには Mac または Linux アプリが必要です。`;
       case "ko":
-        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 앱이 필요합니다.`;
+        return `이 폴더의 각 파일은 브라우저 로그인보다 먼저 쓰이는 별도의 Claude 계정입니다. 계정의 「선원 작업에 우선 사용」이 선원이 먼저 쓸 계정을 고릅니다. 가져올 것은 없습니다. 토큰 파일 계정에는 Mac 또는 Linux 앱이 필요합니다.`;
       case "pt-BR":
-        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac.`;
+        return `Cada arquivo desta pasta é sua própria conta Claude, antes de um login no navegador. Preferir para o trabalho da tripulação na conta escolhe qual a tripulação usa primeiro. Não há nada para importar. Contas de arquivo de token precisam do app para Mac ou Linux.`;
       case "ru":
-        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac.`;
+        return `Каждый файл в этой папке — свой аккаунт Claude, раньше входа через браузер. «Предпочитать для экипажа» у аккаунта выбирает, какой экипаж использует первым. Ничего импортировать не нужно. Аккаунтам из файлов токенов нужно приложение для Mac или Linux.`;
       case "vi":
-        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac.`;
+        return `Mỗi tệp trong thư mục này là một tài khoản Claude riêng, trước khi đăng nhập bằng trình duyệt. Ưu tiên cho công việc thủy thủ đoàn trên tài khoản chọn tài khoản thủy thủ đoàn dùng trước. Không cần nhập gì. Tài khoản từ tệp mã cần ứng dụng Mac hoặc Linux.`;
       case "zh-Hans":
-        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 应用。`;
+        return `此文件夹中的每个文件都是各自的 Claude 账户，优先于浏览器登录。账户上的“优先用于船员工作”决定船员先用哪一个。无需导入。令牌文件账户需要 Mac 或 Linux 应用。`;
       case "zh-Hant":
-        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 應用程式。`;
+        return `此資料夾中的每個檔案都是各自的 Claude 帳號，優先於瀏覽器登入。帳號上的「優先用於船員工作」決定船員先用哪一個。無需匯入。權杖檔案帳號需要 Mac 或 Linux 應用程式。`;
       case "en-XA":
-        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Éáçĥ ƒîļé îñ ţĥîš ƒöļðéŕ îš îţš öŵñ Çļáûðé áççöûñţ, áĥéáð öƒ á ƀŕöŵšéŕ šîĝñ-îñ. Þŕéƒéŕ ƒöŕ çŕéŵ ŵöŕķ öñ ţĥé áççöûñţ çĥööšéš ŵĥîçĥ öñé ţĥé çŕéŵ ûšéš ƒîŕšţ. Ñöţĥîñĝ ñééðš îɱþöŕţîñĝ. Ţöķéñ-ƒîļé áççöûñţš ñééð ţĥé Ṁáç öŕ Ļîñûẋ áþþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.‬`;
+        return `‮Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.‬`;
     }
-    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac app.`;
+    return `Each file in this folder is its own Claude account, ahead of a browser sign-in. Prefer for crew work on the account chooses which one the crew uses first. Nothing needs importing. Token-file accounts need the Mac or Linux app.`;
   }
   function settingsClaudeTokensDigest(input2) {
     const digest = input2.digest;
@@ -156811,6 +157643,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Ask me on a card when this program presses a button it may not`;
   }
+  function settingsConnectorBatch() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéţ þŕöĝŕáɱš ŕéáð áñð ƒîñîšĥ ɱáñý çáŕðš áţ öñçé ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Let programs read and finish many cards at once‬`;
+    }
+    return `Let programs read and finish many cards at once`;
+  }
+  function settingsConnectorBatchNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ ɱáý ŕéáð ɱáñý çáŕðš, öŕ þŕéšš Ðöñé öñ ɱáñý ñöţéš, îñ öñé çáļļ îñšţéáð öƒ öñé çáļļ ƒöŕ éáçĥ çáŕð. Ţûŕñ îţ öƒƒ ţö šéŕṽé öñļý ţĥé öñé-çáŕð ţööļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.‬`;
+    }
+    return `A connected program may read many cards, or press Done on many notes, in one call instead of one call for each card. Turn it off to serve only the one-card tools.`;
+  }
   function settingsConnectorCardAllow() {
     switch (currentLanguage()) {
       case "ar":
@@ -158284,6 +159134,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Connected services`;
   }
+  function settingsConnectorUsage() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šéŕṽé çŕéŵ áñð áççöûñţ ûšé ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Serve crew and account use‬`;
+    }
+    return `Serve crew and account use`;
+  }
+  function settingsConnectorUsageNote() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Å çöññéçţéð þŕöĝŕáɱ, ţĥé ûšáĝé çöɱɱáñð áñð á ƀŕöŵšéŕ öñ ýöûŕ öŵñ ţáîļñéţ ðéṽîçéš ɱáý ŕéáð ĥöŵ ɱáñý çŕéŵɱáţéš áŕé ŵöŕķîñĝ ñöŵ áñð ŵĥéñ éáçĥ áççöûñţ ļášţ ɱáðé á çáļļ, ŵîţĥ îţš ɱöðéļ. Ţûŕñ îţ öƒƒ ţö šéŕṽé ñöñé öƒ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.‬`;
+    }
+    return `A connected program, the usage command and a browser on your own tailnet devices may read how many crewmates are working now and when each account last made a call, with its model. Turn it off to serve none of them.`;
+  }
   function settingsConnectorWaiting() {
     switch (currentLanguage()) {
       case "ar":
@@ -159612,6 +160480,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Your crew runs under ${mode}, the nearest mode your organization allows.`;
   }
+  function settingsDailyLockDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ðáý ƒŕöɱ 4:00 ÅṀ, éṽéŕý Îñƒîñîţáŕý ŵîñðöŵ, ţĥé ŵéƀ ṽîéŵ áñð ýöûŕ îÞĥöñé šţáý ļöçķéð ûñţîļ ýöû çöñƒîŕɱ ýöûŕ 3-ɱîñûţé ɱöñéý ṽîšûáļîžáţîöñ. Ýöûŕ çŕéŵ ķééþš ŵöŕķîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.‬`;
+    }
+    return `Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.`;
+  }
+  function settingsDailyLockTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļöçķ ûñţîļ ţöðáý'š ɱöñéý ṽîšûáļîžáţîöñ ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Lock until today's money visualization‬`;
+    }
+    return `Lock until today's money visualization`;
+  }
   function settingsDecisionUseActionReviewName() {
     switch (currentLanguage()) {
       case "ar":
@@ -160652,6 +161538,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.‬`;
     }
     return `When work waits on a Codex account whose Use saved resets on their own is on, it weighs using one of its saved resets against waiting for the allowance to refill. It reads the account's plan, how much of each allowance is left and when it refills, how many saved resets it holds, and which work waits.`;
+  }
+  function settingsDecisionUseStaleCardsName() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çáŕðš ţĥáţ ñö ļöñĝéŕ áþþļý ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cards that no longer apply‬`;
+    }
+    return `Cards that no longer apply`;
+  }
+  function settingsDecisionUseStaleCardsReads() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ šöɱéţĥîñĝ ƀéĥîñð áñ öþéñ çáŕð ƒŕöɱ á çŕéŵɱáţé öŕ ýöûŕ ƒîŕšţ ɱáţé ɱöṽéš, šûçĥ áš îţš ţášķ çļöšîñĝ, á ñéŵéŕ çáŕð öñ ţĥé šáɱé ţášķ, ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ öŕ á ðáý þáššîñĝ, öñé ǫûéšţîöñ ášķš ŵĥéţĥéŕ ţĥé çáŕð šţîļļ áþþļîéš. Îţ šéñðš ţĥé çáŕð'š ţîţļé, îţš ŵöŕðš, îţš ƀûţţöñš' ļáƀéļš, ŵĥéţĥéŕ á çŕéŵɱáţé öŕ ţĥé ƒîŕšţ ɱáţé ŵŕöţé îţ, áñð ŵĥáţ ɱöṽéð, ŵîţĥ ŵĥéñ. Ŵĥáţ ɱöṽéð îñçļûðéš ýöûŕ öŵñ ŵöŕðš áƀöûţ ţĥé ŵöŕķ ƒŕöɱ ûþ ţö šîẋ ĥöûŕš ƀéƒöŕé ţĥé çáŕð ŵáš ŵŕîţţéñ, ţĥé ţîţļé áñð ƀûţţöñ öƒ áñöţĥéŕ çáŕð ýöû çĥöšé öñ, áñð á ñéŵéŕ çáŕð'š ţîţļé, éáçĥ çûţ ţö 300 çĥáŕáçţéŕš; ûšé áñ áñšŵéŕîñĝ ɱöðéļ ýöû ŵöûļð ţŕûšţ ŵîţĥ ţĥéɱ. Å çáŕð îţ ƒîñðš öṽéŕţáķéñ éñðš îñ þļáçé ŵîţĥ ţĥé ŕéášöñ áñð îţš áûţĥöŕ îš ţöļð öñçé; öñé îţ çáññöţ ĵûðĝé ĝéţš á ļîñé áţ îţš ţöþ šáýîñĝ ŵĥáţ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.‬`;
+    }
+    return `When something behind an open card from a crewmate or your first mate moves, such as its task closing, a newer card on the same task, your own words about the work or a day passing, one question asks whether the card still applies. It sends the card's title, its words, its buttons' labels, whether a crewmate or the first mate wrote it, and what moved, with when. What moved includes your own words about the work from up to six hours before the card was written, the title and button of another card you chose on, and a newer card's title, each cut to 300 characters; use an answering model you would trust with them. A card it finds overtaken ends in place with the reason and its author is told once; one it cannot judge gets a line at its top saying what changed.`;
   }
   function settingsDecisionUseTagsName() {
     switch (currentLanguage()) {
@@ -161825,6 +162729,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮sentences: can't tell‬`;
     }
     return `sentences: can't tell`;
+  }
+  function settingsDecisionsAnswerStaleCurrent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[šţîļļ áþþļîéš ~~~~~]`;
+      case "ar-XB":
+        return `‮still applies‬`;
+    }
+    return `still applies`;
+  }
+  function settingsDecisionsAnswerStaleOvertaken() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ñö ļöñĝéŕ áþþļîéš ~~~~~~]`;
+      case "ar-XB":
+        return `‮no longer applies‬`;
+    }
+    return `no longer applies`;
   }
   function settingsDecisionsAnswerTagsFit(input2) {
     const count = formatNumber(input2.count);
@@ -177889,6 +178811,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `works once · ${left} left`;
   }
+  function settingsEarlyResetDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ áñöţĥéŕ áççöûñţ öƒ ţĥé šáɱé ļöĝîñ šĥöŵš ţĥáţ á ļîɱîţ ĥáš ŕéšéţ ƀéƒöŕé ţĥé ţîɱé îţš þŕöṽîðéŕ ĝáṽé, ţĥé ŵöŕķ ţĥáţ ļîɱîţ šţöþþéð ĝöéš öñ ƀý îţšéļƒ. Öƒƒ, öñļý ţĥé šţöþþéð áççöûñţ'š öŵñ ŕéáðîñĝ çáñ ŕéšţáŕţ îţš ŵöŕķ ƀéƒöŕé ţĥáţ ţîɱé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.‬`;
+    }
+    return `When another account of the same login shows that a limit has reset before the time its provider gave, the work that limit stopped goes on by itself. Off, only the stopped account's own reading can restart its work before that time.`;
+  }
+  function settingsEarlyResetTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéšţáŕţ ŵöŕķ ŵĥéñ á ļîɱîţ ŕéšéţš éáŕļý ~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Restart work when a limit resets early‬`;
+    }
+    return `Restart work when a limit resets early`;
+  }
   function settingsFirstMatesLabel() {
     switch (currentLanguage()) {
       case "ar":
@@ -182717,6 +183657,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Web view`;
   }
+  function settingsGeneralWebViewBeside() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `نائب القبطان يعمل في الخلفية على هذا الكمبيوتر، لذا تعرض هذه النافذة عرض الويب لذلك التشغيل وروابطه.`;
+      case "de":
+        return `Dein erster Offizier läuft im Hintergrund auf diesem Computer, daher zeigt dieses Fenster die Webansicht dieses Laufs und deren Links.`;
+      case "es":
+        return `Tu primer oficial se ejecuta en segundo plano en este ordenador, así que esta ventana muestra la vista web de esa ejecución y sus enlaces.`;
+      case "fr":
+        return `Votre second tourne en arrière-plan sur cet ordinateur ; cette fenêtre montre donc la vue web de cette exécution et ses liens.`;
+      case "ja":
+        return `一等航海士はこのコンピュータでバックグラウンド実行されているため、このウィンドウにはその実行のWebビューとリンクが表示されます。`;
+      case "ko":
+        return `일등항해사가 이 컴퓨터에서 백그라운드로 실행되고 있으므로, 이 창에는 그 실행의 웹 보기와 링크가 표시됩니다.`;
+      case "pt-BR":
+        return `Seu imediato roda em segundo plano neste computador, então esta janela mostra a visualização web dessa execução e seus links.`;
+      case "ru":
+        return `Ваш старпом работает в фоне на этом компьютере, поэтому в этом окне показан веб-вид этого запуска и его ссылки.`;
+      case "vi":
+        return `Thuyền phó của bạn chạy nền trên máy tính này, nên cửa sổ này hiển thị chế độ xem web của lần chạy đó và các liên kết của nó.`;
+      case "zh-Hans":
+        return `你的大副在这台电脑上于后台运行，所以此窗口显示的是该次运行的网页视图和链接。`;
+      case "zh-Hant":
+        return `你的大副在這台電腦上於背景執行，所以此視窗顯示的是該次執行的網頁檢視與連結。`;
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ŕûñš îñ ţĥé ƀáçķĝŕöûñð öñ ţĥîš çöɱþûţéŕ, šö ţĥîš ŵîñðöŵ šĥöŵš ţĥáţ ŕûñ'š ŵéƀ ṽîéŵ áñð ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate runs in the background on this computer, so this window shows that run's web view and links.‬`;
+    }
+    return `Your first mate runs in the background on this computer, so this window shows that run's web view and links.`;
+  }
   function settingsGeneralWebViewCode() {
     switch (currentLanguage()) {
       case "ar":
@@ -182853,11 +183824,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewKeylessDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Ţĥîš çöɱþûţéŕ'š öŵñ áððŕéšš áñð öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.‬`;
+        return `‮Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.‬`;
     }
-    return `A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.`;
+    return `Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.`;
   }
   function settingsGeneralWebViewLaunch() {
     switch (currentLanguage()) {
@@ -183079,6 +184050,130 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮The web view did not start: ‬${reason}`;
     }
     return `The web view did not start: ${reason}`;
+  }
+  function settingsGeneralWebViewReach() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صلاحية الصفحة`;
+      case "de":
+        return `Reichweite der Seite`;
+      case "es":
+        return `Alcance de la página`;
+      case "fr":
+        return `Portée de la page`;
+      case "ja":
+        return `ページの権限`;
+      case "ko":
+        return `페이지 권한`;
+      case "pt-BR":
+        return `Alcance da página`;
+      case "ru":
+        return `Доступ страницы`;
+      case "vi":
+        return `Quyền của trang`;
+      case "zh-Hans":
+        return `页面权限`;
+      case "zh-Hant":
+        return `頁面權限`;
+      case "en-XA":
+        return `[Þáĝé ŕéáçĥ ~~~~]`;
+      case "ar-XB":
+        return `‮Page reach‬`;
+    }
+    return `Page reach`;
+  }
+  function settingsGeneralWebViewReachDescription() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `«المشاهدة» تتيح للصفحة القراءة فقط. «التصرف كأنك أنت» تتيح للصفحة فعل كل ما تستطيعه. تغييرها أثناء تشغيل عرض الويب يعيد تشغيله بروابط جديدة.`;
+      case "de":
+        return `Zusehen lässt eine Seite nur lesen. Wie du handeln lässt eine Seite alles tun, was du kannst. Eine Änderung bei laufender Webansicht startet sie neu, mit neuen Links.`;
+      case "es":
+        return `Observar deja que una página solo lea. Actuar como tú deja que una página haga todo lo que tú puedes. Cambiarlo con la vista web activa la reinicia, con enlaces nuevos.`;
+      case "fr":
+        return `Observer laisse une page seulement lire. Agir comme vous laisse une page faire tout ce que vous pouvez. Le changer pendant que la vue web est active la relance, avec de nouveaux liens.`;
+      case "ja":
+        return `「見るだけ」では、ページは読み取りだけができます。「あなたとして操作」では、あなたができることをすべてページが行えます。Webビューがオンのときに変更すると、新しいリンクで再起動します。`;
+      case "ko":
+        return `보기만은 페이지가 읽기만 하게 합니다. 나처럼 실행은 페이지가 내가 할 수 있는 모든 일을 하게 합니다. 웹 보기가 켜진 동안 바꾸면 새 링크로 다시 시작됩니다.`;
+      case "pt-BR":
+        return `Observar deixa uma página apenas ler. Agir como você deixa uma página fazer tudo o que você pode. Mudar isso com a visualização web ativa a reinicia, com novos links.`;
+      case "ru":
+        return `«Наблюдать» позволяет странице только читать. «Действовать как вы» позволяет странице делать всё, что можете вы. Если изменить это при включённом веб-виде, он запустится заново с новыми ссылками.`;
+      case "vi":
+        return `Quan sát cho phép trang chỉ đọc. Hành động như bạn cho phép trang làm mọi việc bạn làm được. Đổi khi chế độ xem web đang bật sẽ khởi động lại với các liên kết mới.`;
+      case "zh-Hans":
+        return `“只看”让页面只能读取。“以你的身份操作”让页面能做你能做的一切。网页视图开启时更改会重新启动它，并生成新链接。`;
+      case "zh-Hant":
+        return `「只看」讓頁面只能讀取。「以你的身分操作」讓頁面能做你能做的一切。網頁檢視開啟時更改會重新啟動，並產生新連結。`;
+      case "en-XA":
+        return `[Ŵáţçĥ ļéţš á þáĝé öñļý ŕéáð. Åçţ áš ýöû ļéţš á þáĝé ðö ŵĥáţéṽéŕ ýöû çáñ. Çĥáñĝîñĝ îţ ŵĥîļé ţĥé ŵéƀ ṽîéŵ îš öñ šţáŕţš îţ áĝáîñ, ŵîţĥ ñéŵ ļîñķš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.‬`;
+    }
+    return `Watch lets a page only read. Act as you lets a page do whatever you can. Changing it while the web view is on starts it again, with new links.`;
+  }
+  function settingsGeneralWebViewReachFull() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `التصرف كأنك أنت`;
+      case "de":
+        return `Wie du handeln`;
+      case "es":
+        return `Actuar como tú`;
+      case "fr":
+        return `Agir comme vous`;
+      case "ja":
+        return `あなたとして操作`;
+      case "ko":
+        return `나처럼 실행`;
+      case "pt-BR":
+        return `Agir como você`;
+      case "ru":
+        return `Действовать как вы`;
+      case "vi":
+        return `Hành động như bạn`;
+      case "zh-Hans":
+        return `以你的身份操作`;
+      case "zh-Hant":
+        return `以你的身分操作`;
+      case "en-XA":
+        return `[Åçţ áš ýöû ~~~~]`;
+      case "ar-XB":
+        return `‮Act as you‬`;
+    }
+    return `Act as you`;
+  }
+  function settingsGeneralWebViewReachWatch() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشاهدة`;
+      case "de":
+        return `Zusehen`;
+      case "es":
+        return `Observar`;
+      case "fr":
+        return `Observer`;
+      case "ja":
+        return `見るだけ`;
+      case "ko":
+        return `보기만`;
+      case "pt-BR":
+        return `Observar`;
+      case "ru":
+        return `Наблюдать`;
+      case "vi":
+        return `Quan sát`;
+      case "zh-Hans":
+        return `只看`;
+      case "zh-Hant":
+        return `只看`;
+      case "en-XA":
+        return `[Ŵáţçĥ ~~]`;
+      case "ar-XB":
+        return `‮Watch‬`;
+    }
+    return `Watch`;
   }
   function settingsGeneralWordsAct() {
     switch (currentLanguage()) {
@@ -190521,6 +191616,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Cancel`;
   }
+  function settingsKeyboardCardButtonWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šáý çáŕð ƀûţţöñš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Say card buttons‬`;
+    }
+    return `Say card buttons`;
+  }
+  function settingsKeyboardCardButtonWordsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîţĥ Ţáļöñ, šáýîñĝ á ƀûţţöñ'š ŵöŕðš éẋáçţļý, šûçĥ áš ñöţ ñöŵ, þŕéššéš îţ öñ ţĥé çáŕð îñ ƒŕöñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮With Talon, saying a button's words exactly, such as not now, presses it on the card in front.‬`;
+    }
+    return `With Talon, saying a button's words exactly, such as not now, presses it on the card in front.`;
+  }
   function settingsKeyboardCardOverlay() {
     switch (currentLanguage()) {
       case "ar":
@@ -191582,6 +192695,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `While hats show, space lines apart so each hat sits above its word, not over the line above.`;
   }
+  function settingsKeyboardCursorlessSeparators() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵöŕð šéþáŕáţöŕš ~~~~~]`;
+      case "ar-XB":
+        return `‮Word separators‬`;
+    }
+    return `Word separators`;
+  }
+  function settingsKeyboardCursorlessSeparatorsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥáŕáçţéŕš ţĥáţ ĵöîñ ŵöŕðš îñţö öñé îðéñţîƒîéŕ, áš _ ðöéš îñ ĥéļļö_ŵöŕļð, šö ţĥé ŵĥöļé îðéñţîƒîéŕ ŵéáŕš öñé ĥáţ. Ţýþé éáçĥ çĥáŕáçţéŕ, ŵîţĥ öŕ ŵîţĥöûţ šþáçéš ƀéţŵééñ ţĥéɱ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.‬`;
+    }
+    return `Characters that join words into one identifier, as _ does in hello_world, so the whole identifier wears one hat. Type each character, with or without spaces between them.`;
+  }
   function settingsKeyboardCursorlessShapes() {
     switch (currentLanguage()) {
       case "ar":
@@ -191767,6 +192898,131 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮How much larger or smaller than normal the hats draw, in percent.‬`;
     }
     return `How much larger or smaller than normal the hats draw, in percent.`;
+  }
+  function settingsKeyboardCursorlessStability() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥáţ šţáƀîļîţý ~~~~~]`;
+      case "ar-XB":
+        return `‮Hat stability‬`;
+    }
+    return `Hat stability`;
+  }
+  function settingsKeyboardCursorlessStabilityBalanced() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ɓáļáñçéð ~~~]`;
+      case "ar-XB":
+        return `‮Balanced‬`;
+    }
+    return `Balanced`;
+  }
+  function settingsKeyboardCursorlessStabilityDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĥöŵ ŕéáðîļý á ŵöŕð ĝîṽéš ûþ îţš ĥáţ áš ţĥé çûŕšöŕ ɱöṽéš. Ĝŕééðý ĝîṽéš ţĥé ŵöŕðš ñéáŕéšţ ţĥé çûŕšöŕ ţĥé ƀéšţ ĥáţš éáçĥ ţîɱé; Šţáƀļé ķééþš éáçĥ ĥáţ áš ļöñĝ áš îţ çáñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.‬`;
+    }
+    return `How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.`;
+  }
+  function settingsKeyboardCursorlessStabilityGreedy() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ĝŕééðý ~~]`;
+      case "ar-XB":
+        return `‮Greedy‬`;
+    }
+    return `Greedy`;
+  }
+  function settingsKeyboardCursorlessStabilityStable() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šţáƀļé ~~]`;
+      case "ar-XB":
+        return `‮Stable‬`;
+    }
+    return `Stable`;
+  }
+  function settingsKeyboardCursorlessSummaryOff() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless متوقفة`;
+      case "de":
+        return `Cursorless-Hüte sind aus`;
+      case "es":
+        return `Los sombreros de Cursorless están desactivados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont désactivés`;
+      case "ja":
+        return `Cursorless の帽子はオフです`;
+      case "ko":
+        return `Cursorless 모자가 꺼져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão desativados`;
+      case "ru":
+        return `Шляпы Cursorless выключены`;
+      case "vi":
+        return `Mũ Cursorless đang tắt`;
+      case "zh-Hans":
+        return `Cursorless 帽子已关闭`;
+      case "zh-Hant":
+        return `Cursorless 帽子已關閉`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öƒƒ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are off‬`;
+    }
+    return `Cursorless hats are off`;
+  }
+  function settingsKeyboardCursorlessSummaryOn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قبعات Cursorless مفعّلة`;
+      case "de":
+        return `Cursorless-Hüte sind an`;
+      case "es":
+        return `Los sombreros de Cursorless están activados`;
+      case "fr":
+        return `Les chapeaux Cursorless sont activés`;
+      case "ja":
+        return `Cursorless の帽子はオンです`;
+      case "ko":
+        return `Cursorless 모자가 켜져 있습니다`;
+      case "pt-BR":
+        return `Os chapéus do Cursorless estão ativados`;
+      case "ru":
+        return `Шляпы Cursorless включены`;
+      case "vi":
+        return `Mũ Cursorless đang bật`;
+      case "zh-Hans":
+        return `Cursorless 帽子已开启`;
+      case "zh-Hant":
+        return `Cursorless 帽子已開啟`;
+      case "en-XA":
+        return `[Çûŕšöŕļéšš ĥáţš áŕé öñ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Cursorless hats are on‬`;
+    }
+    return `Cursorless hats are on`;
+  }
+  function settingsKeyboardCursorlessTypeAtCursor() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţýþé áţ ţĥé çûŕšöŕ îñ îñþûţ ƀöẋéš ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Type at the cursor in input boxes‬`;
+    }
+    return `Type at the cursor in input boxes`;
+  }
+  function settingsKeyboardCursorlessTypeAtCursorDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ ţĥé çûŕšöŕ îš îñ áñ îñþûţ ƀöẋ šûçĥ áš á çáŕð'š ƒîñð ƀöẋ, çöɱɱáñðš ļîķé "ƀŕîñĝ çáþ" ĥáñð ƀáçķ ţö Ţáļöñ, ŵĥîçĥ ţýþéš ţĥé ŵöŕð áţ ţĥé çûŕšöŕ. Þáššŵöŕð ƀöẋéš ñéṽéŕ ţáķé ţýþéð ŵöŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When the cursor is in an input box such as a card's find box, commands like "bring cap" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.‬`;
+    }
+    return `When the cursor is in an input box such as a card's find box, commands like "bring cap" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.`;
   }
   function settingsKeyboardFree() {
     switch (currentLanguage()) {
@@ -193020,6 +194276,60 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮⌘ or ⌃‬`;
     }
     return `⌘ or ⌃`;
+  }
+  function settingsKeyboardLineEnderWords() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕ ŵöŕðš ~~~~~~]`;
+      case "ar-XB":
+        return `‮Line ender words‬`;
+    }
+    return `Line ender words`;
+  }
+  function settingsKeyboardLineEnderWordsDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šîñĝļé ŵöŕðš, šéþáŕáţéð ƀý çöɱɱáš. Öñļý ţĥé ļášţ ŵöŕð öƒ á ɱéššáĝé çöûñţš. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Single words, separated by commas. Only the last word of a message counts.‬`;
+    }
+    return `Single words, separated by commas. Only the last word of a message counts.`;
+  }
+  function settingsKeyboardLineEnders() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîñé éñðéŕš ~~~~]`;
+      case "ar-XB":
+        return `‮Line enders‬`;
+    }
+    return `Line enders`;
+  }
+  function settingsKeyboardLineEndersDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵĥéñ á ɱéššáĝé ƀöẋ éñðš ŵîţĥ öñé öƒ ţĥéšé ŵöŕðš, ţĥé ƀöẋ ţîñţš ƒöŕ á šéçöñð, ţĥé ŵöŕð îš ŕéɱöṽéð áñð ţĥé ŕéšţ îš šéñţ. Ķééþ ţýþîñĝ öŕ þŕéšš Éšçáþé ţö šţöþ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.‬`;
+    }
+    return `When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.`;
+  }
+  function settingsKeyboardNextTabFollowsView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ ƒöļļöŵš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab follows the view‬`;
+    }
+    return `Next tab follows the view`;
+  }
+  function settingsKeyboardNextTabFollowsViewDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñéẋţ ţáƀ áñð Þŕéṽîöûš ţáƀ ɱöṽé ƀéţŵééñ ţĥé ţáƀš öƒ ţĥé ṽîéŵ ýöû áŕé îñ, šûçĥ áš ţĥé çöñṽéŕšáţîöñ'š Éṽéŕýţĥîñĝ áñð Çáŕðš öŕ ţĥé Šéţţîñĝš ţáƀš. Öƒƒ, ţĥéý ɱöṽé öñļý ƀéţŵééñ á ţášķ'š ţáƀš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.‬`;
+    }
+    return `Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.`;
   }
   function settingsKeyboardNoKey() {
     switch (currentLanguage()) {
@@ -195559,6 +196869,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Where ‬${key}‮ for ‬${command}‮ works‬`;
     }
     return `Where ${key} for ${command} works`;
+  }
+  function settingsKeyboardWindowTitleNamesView() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵîñðöŵ ţîţļé ñáɱéš ţĥé ṽîéŵ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Window title names the view‬`;
+    }
+    return `Window title names the view`;
+  }
+  function settingsKeyboardWindowTitleNamesViewDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé ŵîñðöŵ'š ţîţļé šáýš ŵĥîçĥ ṽîéŵ áñð ţáƀ ýöû áŕé îñ, šûçĥ áš Îñƒîñîţáŕý - Çöñṽéŕšáţîöñ - Çáŕðš, šö á ṽöîçé ţööļ çáñ çĥööšé îţš çöɱɱáñðš ƀý îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.‬`;
+    }
+    return `The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.`;
   }
   function settingsLanguage() {
     switch (currentLanguage()) {
@@ -208324,6 +209652,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮Private sites‬`;
     }
     return `Private sites`;
+  }
+  function settingsProjectMap() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Þŕöĵéçţ ɱáþ ~~~~]`;
+      case "ar-XB":
+        return `‮Project map‬`;
+    }
+    return `Project map`;
+  }
+  function settingsProjectMapDescription() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ýöûŕ ƒîŕšţ ɱáţé ķééþš éáçĥ þŕöĵéçţ'š ŕéļéášé šţáĝé, ĝöáļ áñð ĝáţéš, šö ýöû çáñ šéé ŵĥéŕé îţ îš ĝöîñĝ. Å ñéŵ ţášķ öƒ á þŕöĵéçţ ŵîţĥ á ĝöáļ îš ɱáţçĥéð ţö á ĝáţé ûñðéŕ Ţáĝ ţášķš áûţöɱáţîçáļļý. Ţûŕñîñĝ ţĥîš öƒƒ ĥîðéš ţĥéɱ áñð ķééþš ŵĥáţ ŵáš ŕéçöŕðéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.‬`;
+    }
+    return `Your first mate keeps each project's release stage, goal and gates, so you can see where it is going. A new task of a project with a goal is matched to a gate under Tag tasks automatically. Turning this off hides them and keeps what was recorded.`;
   }
   function settingsProjectsAccounts() {
     switch (currentLanguage()) {
@@ -235658,6 +237004,205 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Taking over...`;
   }
+  function settingsToolActivityIntro() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Éáçĥ ţööļ çáļļ ýöûŕ ƒîŕšţ ɱáţé, ýöûŕ çŕéŵ áñð çöññéçţéð þŕöĝŕáɱš ɱáķé, áñð éáçĥ çöɱɱáñð ŕûñ ţĥŕöûĝĥ Îñƒîñîţáŕý, šĥöŵš öñ á ļîṽé þáĝé ŵîţĥ ŵĥáţ ŕáñ áñð ŵĥáţ çáɱé ƀáçķ, ƒöŕ á šîðéçáŕ ðîšþļáý. Ţĥîš çöɱþûţéŕ áñð ýöûŕ öŵñ ðéṽîçéš öñ ýöûŕ ţáîļñéţ çáñ öþéñ îţ, áñð šéçŕéţš îñ îţ áŕé ĥîððéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.‬`;
+    }
+    return `Each tool call your first mate, your crew and connected programs make, and each command run through Infinitary, shows on a live page with what ran and what came back, for a sidecar display. This computer and your own devices on your tailnet can open it, and secrets in it are hidden.`;
+  }
+  function settingsToolActivityOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Öƒƒ, ñöţĥîñĝ îš ķéþţ áñð ţĥé þáĝé ðöéš ñöţ áñšŵéŕ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Off, nothing is kept and the page does not answer.‬`;
+    }
+    return `Off, nothing is kept and the page does not answer.`;
+  }
+  function settingsToolActivityPageConnecting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çöññéçţîñĝ ~~~~]`;
+      case "ar-XB":
+        return `‮Connecting‬`;
+    }
+    return `Connecting`;
+  }
+  function settingsToolActivityPageCrew() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çŕéŵ ~~]`;
+      case "ar-XB":
+        return `‮crew‬`;
+    }
+    return `crew`;
+  }
+  function settingsToolActivityPageCut() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[çĥáŕáçţéŕš ñöţ šĥöŵñ ~~~~~~~]`;
+      case "ar-XB":
+        return `‮characters not shown‬`;
+    }
+    return `characters not shown`;
+  }
+  function settingsToolActivityPageError() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[éŕŕöŕ ~~]`;
+      case "ar-XB":
+        return `‮error‬`;
+    }
+    return `error`;
+  }
+  function settingsToolActivityPageFirstMate() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ƒîŕšţ ɱáţé ~~~~]`;
+      case "ar-XB":
+        return `‮first mate‬`;
+    }
+    return `first mate`;
+  }
+  function settingsToolActivityPageLive() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļîṽé ~~]`;
+      case "ar-XB":
+        return `‮Live‬`;
+    }
+    return `Live`;
+  }
+  function settingsToolActivityPageNothing() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţĥîñĝ çáɱé ƀáçķ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Nothing came back.‬`;
+    }
+    return `Nothing came back.`;
+  }
+  function settingsToolActivityPageOffline() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ñöţ ŕéáçĥéð; ţŕýîñĝ áĝáîñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Not reached; trying again‬`;
+    }
+    return `Not reached; trying again`;
+  }
+  function settingsToolActivityPageOk() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[öķ ~]`;
+      case "ar-XB":
+        return `‮ok‬`;
+    }
+    return `ok`;
+  }
+  function settingsToolActivityPagePictures() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[þîçţûŕéš ~~~]`;
+      case "ar-XB":
+        return `‮pictures‬`;
+    }
+    return `pictures`;
+  }
+  function settingsToolActivityPagePolling() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Çĥéçķîñĝ éṽéŕý 2 šéçöñðš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Checking every 2 seconds‬`;
+    }
+    return `Checking every 2 seconds`;
+  }
+  function settingsToolActivityPageRan() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕáñ ~]`;
+      case "ar-XB":
+        return `‮Ran‬`;
+    }
+    return `Ran`;
+  }
+  function settingsToolActivityPageRecent() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéçéñţ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Recent calls‬`;
+    }
+    return `Recent calls`;
+  }
+  function settingsToolActivityPageReturned() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŕéţûŕñéð ~~~]`;
+      case "ar-XB":
+        return `‮Returned‬`;
+    }
+    return `Returned`;
+  }
+  function settingsToolActivityPageTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš ~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls‬`;
+    }
+    return `Tool calls`;
+  }
+  function settingsToolActivityPageWaiting() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ŵáîţîñĝ ƒöŕ ţĥé ƒîŕšţ çáļļ. Éáçĥ Îñƒîñîţáŕý ţööļ çáļļ áñð çöɱɱáñð šĥöŵš ĥéŕé ŵĥéñ îţ éñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Waiting for the first call. Each Infinitary tool call and command shows here when it ends.‬`;
+    }
+    return `Waiting for the first call. Each Infinitary tool call and command shows here when it ends.`;
+  }
+  function settingsToolActivityPageYou() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[ýöû ~]`;
+      case "ar-XB":
+        return `‮you‬`;
+    }
+    return `you`;
+  }
+  function settingsToolActivityTitle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Tool calls on a display‬`;
+    }
+    return `Tool calls on a display`;
+  }
+  function settingsToolActivityToggle() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Šĥöŵ ţööļ çáļļš öñ á ðîšþļáý ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Show tool calls on a display‬`;
+    }
+    return `Show tool calls on a display`;
+  }
+  function settingsToolActivityWhere(input2) {
+    const port = input2.port;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé þáĝé îš /ļîṽé öñ þöŕţ ${port} öƒ ţĥé ƒîŕšţ ɱáţé'š çöɱþûţéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The page is /live on port ‬${port}‮ of the first mate's computer.‬`;
+    }
+    return `The page is /live on port ${port} of the first mate's computer.`;
+  }
   function settingsTwoHomes() {
     switch (currentLanguage()) {
       case "ar":
@@ -260334,6 +261879,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Wrapped ${year}`;
   }
+  function shellTopBarZen() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Žéñ ɱöðé ~~~]`;
+      case "ar-XB":
+        return `‮Zen mode‬`;
+    }
+    return `Zen mode`;
+  }
   function shellTranscribeFailed() {
     switch (currentLanguage()) {
       case "ar":
@@ -262261,6 +263815,24 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮waiting for its batch‬`;
     }
     return `waiting for its batch`;
+  }
+  function taskFastPathOff() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ļéáṽé ƒášţ þáţĥ ~~~~~]`;
+      case "ar-XB":
+        return `‮Leave fast path‬`;
+    }
+    return `Leave fast path`;
+  }
+  function taskFastPathOn() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ƒášţ þáţĥ ~~~]`;
+      case "ar-XB":
+        return `‮Fast path‬`;
+    }
+    return `Fast path`;
   }
   function taskFilesListen() {
     switch (currentLanguage()) {
@@ -274857,6 +276429,84 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Infinitary could not reach the download. Check your connection and try again.`;
   }
+  function updateHomeCopyNoIdentity() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥîš áþþ öŕ ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ ĥáš ñö šîĝñîñĝ îðéñţîţý ţö çöɱþáŕé, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮This app or the copy from the other computer has no signing identity to compare, so nothing was installed.‬`;
+    }
+    return `This app or the copy from the other computer has no signing identity to compare, so nothing was installed.`;
+  }
+  function updateHomeCopyNoStart() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çöûļð ñöţ šţáŕţ ŕéþļáçîñĝ ţĥîš áþþ, šö ñöţĥîñĝ çĥáñĝéð. ~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary could not start replacing this app, so nothing changed.‬`;
+    }
+    return `Infinitary could not start replacing this app, so nothing changed.`;
+  }
+  function updateHomeCopyNotSwapped(input2) {
+    const version2 = input2.version;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý šţáŕţéð ŕéþļáçîñĝ ţĥîš áþþ ŵîţĥ ṽéŕšîöñ ${version2}, ƀûţ ţĥîš áþþ îš šţîļļ ţĥé öļðéŕ öñé, šö îţ šţöþþéð ţŕýîñĝ. Îñšţáļļ ţĥáţ ṽéŕšîöñ ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary started replacing this app with version ‬${version2}‮, but this app is still the older one, so it stopped trying. Install that version by hand.‬`;
+    }
+    return `Infinitary started replacing this app with version ${version2}, but this app is still the older one, so it stopped trying. Install that version by hand.`;
+  }
+  function updateHomeCopyNotWhole() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ ðîð ñöţ áŕŕîṽé ŵĥöļé, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer did not arrive whole, so nothing was installed.‬`;
+    }
+    return `The copy from the other computer did not arrive whole, so nothing was installed.`;
+  }
+  function updateHomeCopyNotWritable(input2) {
+    const folder = input2.folder;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Îñƒîñîţáŕý çáññöţ ŕéþļáçé ţĥîš áþþ îñ ${folder}. Ṁöṽé îţ ţö á ƒöļðéŕ ýöû öŵñ, öŕ îñšţáļļ ţĥé öţĥéŕ çöɱþûţéŕ'š ƀûîļð ƀý ĥáñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Infinitary cannot replace this app in ‬${folder}‮. Move it to a folder you own, or install the other computer's build by hand.‬`;
+    }
+    return `Infinitary cannot replace this app in ${folder}. Move it to a folder you own, or install the other computer's build by hand.`;
+  }
+  function updateHomeCopyOlderHome() {
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé öţĥéŕ çöɱþûţéŕ'š Îñƒîñîţáŕý îš ţöö öļð ţö šéñð îţš çöþý ţö ţĥîš áþþ, šö ûþðáţé îţ ţĥéŕé ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The other computer's Infinitary is too old to send its copy to this app, so update it there first.‬`;
+    }
+    return `The other computer's Infinitary is too old to send its copy to this app, so update it there first.`;
+  }
+  function updateHomeCopyOtherIdentity(input2) {
+    const mine = input2.mine;
+    const theirs = input2.theirs;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš šîĝñéð ŵîţĥ á ðîƒƒéŕéñţ çéŕţîƒîçáţé ţĥáñ ţĥîš áþþ (${theirs} áĝáîñšţ ${mine}), šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer is signed with a different certificate than this app (‬${theirs}‮ against ‬${mine}‮), so nothing was installed.‬`;
+    }
+    return `The copy from the other computer is signed with a different certificate than this app (${theirs} against ${mine}), so nothing was installed.`;
+  }
+  function updateHomeCopyOtherVersion(input2) {
+    const found = input2.found;
+    const wanted = input2.wanted;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ţĥé çöþý ƒŕöɱ ţĥé öţĥéŕ çöɱþûţéŕ îš ṽéŕšîöñ ${found}, ñöţ ${wanted}, šö ñöţĥîñĝ ŵáš îñšţáļļéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The copy from the other computer is version ‬${found}‮, not ‬${wanted}‮, so nothing was installed.‬`;
+    }
+    return `The copy from the other computer is version ${found}, not ${wanted}, so nothing was installed.`;
+  }
   function updateInstallerNoStart() {
     switch (currentLanguage()) {
       case "ar":
@@ -276606,6 +278256,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return `Update Infinitary on ${mac} before opening a site over http here.`;
   }
+  function viewCardButtonWordsUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö šáý á çáŕð'š ƀûţţöñš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to say a card's buttons from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to say a card's buttons from here.`;
+  }
   function viewCheatsheetUpdateThere(input2) {
     const mac = input2.mac;
     switch (currentLanguage()) {
@@ -276649,6 +278309,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮This computer can control your first mate on ‬${name}‮ again.‬`;
     }
     return `This computer can control your first mate on ${name} again.`;
+  }
+  function viewCursorlessEngineUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš Çûŕšöŕļéšš ŵöŕð šéþáŕáţöŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its Cursorless word separators from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its Cursorless word separators from here.`;
   }
   function viewDevicesAddAbilitiesUpdateThere(input2) {
     const mac = input2.mac;
@@ -277760,6 +279430,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         return `‮cannot be controlled from here‬`;
     }
     return `cannot be controlled from here`;
+  }
+  function viewLineEndersUpdateThere(input2) {
+    const mac = input2.mac;
+    switch (currentLanguage()) {
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${mac} ţö ŕéáð áñð çĥáñĝé îţš ļîñé éñðéŕš ƒŕöɱ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${mac}‮ to read and change its line enders from here.‬`;
+    }
+    return `Update Infinitary on ${mac} to read and change its line enders from here.`;
   }
   function viewModelCheckUpdateThere(input2) {
     const mac = input2.mac;
@@ -281690,6 +283370,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     accountsSetupTokenClient,
     accountsSetupTokenMissing,
     accountsSetupTokenRow,
+    accountsSetupTokenWindows,
     accountsSignInNoAnswer,
     accountsTokenLogin,
     accountsTokenLoginAccount,
@@ -282073,6 +283754,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardLeaveHide,
     cardLeaveHidePanelRest,
     cardLeaveHideRest,
+    cardLinkGone,
     cardLinkInputEmpty,
     cardLinkInputLead,
     cardLinkInputOpen,
@@ -282167,6 +283849,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardPlanCritiqueStarting,
     cardPlanCritiqueStopped,
     cardQuickAnswer,
+    cardReadAloud,
+    cardReadAloudChoices,
+    cardReadAloudDefault,
+    cardReadAloudLines,
+    cardReadAloudNext,
+    cardReadAloudPrevious,
+    cardReadAloudRecommended,
+    cardReadAloudSays,
+    cardReadAloudSpeed,
+    cardReadAloudStop,
+    cardReadAloudWord,
     cardReaderAsksTitle,
     cardReaderCallChanges,
     cardReaderCallReads,
@@ -282283,11 +283976,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSavedResetCrewWaitsThere,
     cardSavedResetsNow,
     cardSavedResetsOpenPage,
-    cardScreenStep,
-    cardScreenStepOpenPane,
-    cardScreenStepWhereBrowser,
-    cardScreenStepWherePhone,
-    cardScreenStepsBanner,
     cardShareAllowance,
     cardShareChanged,
     cardShareClose,
@@ -282388,6 +284076,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     cardSpentStartWaitLine,
     cardSpentStartWaitUnread,
     cardSpentTryOnce,
+    cardStaleEndedLine,
+    cardStaleFactChose,
+    cardStaleFactDay,
+    cardStaleFactNamedClosed,
+    cardStaleFactNamedStarted,
+    cardStaleFactNewerCard,
+    cardStaleFactTaskClosed,
+    cardStaleFactWrote,
+    cardStaleFactWroteTask,
+    cardStaleMarkLine,
     cardStallCrashHeld,
     cardStallPullRequest,
     cardStandingStripLead,
@@ -282498,6 +284196,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCallToggleWords,
     commandCancel,
     commandCancelWords,
+    commandCardsBack,
+    commandCardsBackWords,
     commandCardsChoice1,
     commandCardsChoice1Words,
     commandCardsChoice2,
@@ -282541,6 +284241,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandCardsPreviousTab,
     commandCardsPreviousTabWords,
     commandCardsQuestionWords,
+    commandCardsReadAloud,
+    commandCardsReadAloudWords,
     commandCardsSelectWords,
     commandCardsSelectWordsWords,
     commandCardsShare,
@@ -282709,8 +284411,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandRegionsUpWords,
     commandRunbooksOpenFolder,
     commandRunbooksOpenFolderWords,
-    commandScreenSteps,
-    commandScreenStepsWords,
     commandSecretsMove,
     commandSecretsMoveWords,
     commandSettingsAutomation,
@@ -282736,6 +284436,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandTaskCloseDoneWords,
     commandTaskEditTags,
     commandTaskEditTagsWords,
+    commandTaskFastPath,
+    commandTaskFastPathWords,
     commandTaskMoveComputer,
     commandTaskMoveComputerWords,
     commandTaskSwitchModel,
@@ -282762,6 +284464,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     commandViewsRightWords,
     commandWhatsNewShow,
     commandWhatsNewShowWords,
+    commandWindowZen,
+    commandWindowZenWords,
     composerContinueWriting,
     composerFileOver1gb,
     composerFilePickerWebView,
@@ -282921,6 +284625,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     crewmateWaitsForUpdate,
     crewmateWaitsForUpdateByRule,
     crewmateWorking,
+    dailyLockBody,
+    dailyLockConfirm,
+    dailyLockCrew,
+    dailyLockHint,
+    dailyLockTitle,
     devicesAbilityCardControlOff,
     devicesAbilityCardControlOffTitle,
     devicesAbilityCardControlOn,
@@ -283613,6 +285322,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsActionFollow,
     hatsActionPoint,
     hatsActionTake,
+    hatsAnswerActionNotRun,
+    hatsAnswerAnnotateNoBox,
+    hatsAnswerAnnotateUnreachable,
+    hatsAnswerCardPage,
+    hatsAnswerCheatsheetOff,
+    hatsAnswerControl,
+    hatsAnswerFindEmpty,
+    hatsAnswerMoved,
+    hatsAnswerNeedsInput,
+    hatsAnswerNoCard,
+    hatsAnswerNoCaret,
+    hatsAnswerNoHats,
+    hatsAnswerNoLabel,
+    hatsAnswerNoSection,
+    hatsAnswerNoTask,
+    hatsAnswerNoWindow,
+    hatsAnswerNotAvailable,
+    hatsAnswerNotInWindow,
+    hatsAnswerNothingToFollow,
+    hatsAnswerOneSelection,
+    hatsAnswerReadOnly,
+    hatsAnswerUnknown,
+    hatsAnswerUnknownCommand,
+    hatsAnswerWebView,
     hatsColorBlue,
     hatsColorGreen,
     hatsColorPink,
@@ -283628,6 +285361,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsNoTextBox,
     hatsNotEditable,
     hatsNothingToFollow,
+    hatsPhoneOnlyLit,
     hatsShapeBolt,
     hatsShapeCrosshairs,
     hatsShapeCurve,
@@ -283638,6 +285372,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     hatsShapeHole,
     hatsShapePlay,
     hatsShapeWing,
+    hatsWhatCopy,
+    hatsWhatCursor,
+    hatsWhatEditor,
+    hatsWhatInsertLine,
+    hatsWhatNotebook,
+    hatsWhatPaste,
     hatsWordMoved,
     integrationsAheadAllow,
     integrationsAheadExact,
@@ -284007,6 +285747,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     menuSendFeedback,
     menuSettings,
     menuWhatsNew,
+    menuZenEnter,
+    menuZenLeave,
     mergeButtonAfterFixing,
     mergeButtonBatch,
     mergeButtonBranch,
@@ -284167,8 +285909,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeAutomationPauseAll,
     panelChangeAutomationState,
     panelChangeBuildContents,
+    panelChangeCardBack,
     panelChangeCardSize,
     panelChangeChoiceLeavesAtOnce,
+    panelChangeComputerLinks,
     panelChangeCopyStop,
     panelChangeCostLimit,
     panelChangeCrewFinishesDeclared,
@@ -284181,6 +285925,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeCrewSlotsReset,
     panelChangeCrewSpeed,
     panelChangeCursorlessCardCursor,
+    panelChangeCursorlessEngine,
     panelChangeCustomConnectionFile,
     panelChangeDecisionModel,
     panelChangeDecisionUseOff,
@@ -284189,11 +285934,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeDeviceRename,
     panelChangeDeviceTryAgain,
     panelChangeDictation,
+    panelChangeEarlyReset,
+    panelChangeFastPathPresses,
     panelChangeFirstmateAccount,
     panelChangeFirstmateModel,
     panelChangeFont,
     panelChangeHats,
     panelChangeHatsLineHeight,
+    panelChangeHatsTypeAtCursor,
     panelChangeHomeMoveCancel,
     panelChangeHomeOnly,
     panelChangeInboxLink,
@@ -284205,6 +285953,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeModelUseWhen,
     panelChangeModelsCheck,
     panelChangeNewOpensCards,
+    panelChangeNextTabFollowsView,
     panelChangeNoDelete,
     panelChangeNotAsked,
     panelChangeNotGranted,
@@ -284222,11 +285971,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeProjectRunsOn,
     panelChangeProjectSettings,
     panelChangeProjectsFolder,
+    panelChangeReadCardsAloud,
     panelChangeRefreshUsage,
     panelChangeReleasePage,
     panelChangeRunbook,
     panelChangeRunbookCopy,
-    panelChangeScreenSteps,
     panelChangeSendOpensConversation,
     panelChangeShowInDock,
     panelChangeShowWhatsNew,
@@ -284235,12 +285984,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     panelChangeSummaryPoint,
     panelChangeTaskKeyNames,
     panelChangeTheme,
+    panelChangeTradeoffChart,
     panelChangeUpdateChannel,
     panelChangeUpdateCheck,
     panelChangeUsageUnit,
     panelChangeVoiceModel,
     panelChangeWindowSize,
+    panelChangeWindowTitleNamesView,
     panelChangeWindowWash,
+    panelChangeZenMode,
+    panelChangeZenModeOffered,
     panelCollapse,
     panelCommandGone,
     panelCommandHidden,
@@ -284379,6 +286132,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     placeUseWhenWaitModelsLater,
     placeUseWhenWaitModelsOpen,
     placeUseWhenWaitOpen,
+    placeUseWhenWaitSpent,
     planNeedEvent,
     planNeedPartApproved,
     planNeedPartDone,
@@ -284748,6 +286502,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseARecordingIsRunning,
     refuseBrowserTabCannotBeFound,
     refuseCallsAreNotInThisBuild,
+    refuseCardBackIsOff,
     refuseCardIsComingUp,
     refuseCloseTheOpenDialogFirst,
     refuseCommandSearchIsOpen,
@@ -284755,6 +286510,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseDevicesOn,
     refuseEachNewCardWasAlreadyShown,
     refuseEveryProjectIsShown,
+    refuseFastPathButtonsAreOff,
     refuseFirstMateCannotControl,
     refuseFirstMateShownNow,
     refuseHatsAreHidden,
@@ -284765,6 +286521,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoCardIsShown,
     refuseNoCardIsShownOrPutAside,
     refuseNoCardThreadIsReadAboveIts,
+    refuseNoCardToGoBackTo,
     refuseNoCardsAreOpen,
     refuseNoKeyForCommand,
     refuseNoMessageFieldFocused,
@@ -284774,7 +286531,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseNoPanelsToGoTo,
     refuseNoPictureIsOpen,
     refuseNoReleaseNotesYet,
-    refuseNoScreenSteps,
     refuseNoTrailInABrowser,
     refuseNoUpdateIsAvailable,
     refuseNoUpdateIsSavingWorkNow,
@@ -284782,8 +286538,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseOnlyAnOpenCardCanBeSnoozed,
     refuseOnlyOneFirstMate,
     refuseProjectFocusedNow,
+    refuseReadCardsAloudIsOff,
     refuseRunbooksFolderOn,
-    refuseScreenStepsOff,
     refuseSecretsIsNotInThisBuild,
     refuseSecretsTab,
     refuseSettingsIsAlreadyOpen,
@@ -284797,6 +286553,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseShowAStartedTaskThatCanSwitchModel,
     refuseShowAStartedTasksRecordFirst,
     refuseShowATaggableTasksRecordFirst,
+    refuseShowAnOpenTasksRecordFirst,
     refuseTabIsOnComputer,
     refuseThatTabIsAlreadyShown,
     refuseThereIsNoOtherTabToGo,
@@ -284807,6 +286564,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseTheseAreTheLastProjects,
     refuseThisCardAsksNoQuestions,
     refuseThisCardCannotBeFound,
+    refuseThisCardCannotBeReadAloud,
     refuseThisCardCannotBeShared,
     refuseThisCardHasNoBodyToSelect,
     refuseThisCardHasNoButtons,
@@ -284825,6 +286583,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     refuseThisIsTheOnlyCard,
     refuseTonightIsOfferedUntil8,
     refuseUpdatesAreOffInThisBuild,
+    refuseZenModeIsOff,
     resetCommandDone,
     resetCommandHelp,
     resetCommandKept,
@@ -285121,6 +286880,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAddRepositoryNew,
     settingsAddRepositoryNext,
     settingsAddRepositoryTitle,
+    settingsAppearanceCardBack,
+    settingsAppearanceCardBackDescription,
     settingsAppearanceCardFull,
     settingsAppearanceCardMaximized,
     settingsAppearanceCardSize,
@@ -285129,6 +286890,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCardWide,
     settingsAppearanceChoiceLeavesAtOnce,
     settingsAppearanceChoiceLeavesAtOnceDescription,
+    settingsAppearanceComputerLinks,
+    settingsAppearanceComputerLinksDescription,
     settingsAppearanceCrewFinishesDeclared,
     settingsAppearanceCrewFinishesDeclaredDescription,
     settingsAppearanceCrewGroupedByComputer,
@@ -285147,14 +286910,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceCrewModelNames,
     settingsAppearanceCrewModelNamesDescription,
     settingsAppearanceCrewNotGrouped,
+    settingsAppearanceFastPathPresses,
+    settingsAppearanceFastPathPressesDescription,
     settingsAppearanceHeading,
     settingsAppearanceKeepMaximized,
     settingsAppearanceKeepMaximizedDescription,
     settingsAppearanceNewOpensCards,
     settingsAppearanceNewOpensCardsDescription,
     settingsAppearanceOwnLook,
-    settingsAppearanceScreenSteps,
-    settingsAppearanceScreenStepsDescription,
+    settingsAppearanceReadCardsAloud,
+    settingsAppearanceReadCardsAloudDescription,
     settingsAppearanceSendOpensConversation,
     settingsAppearanceSendOpensConversationDescription,
     settingsAppearanceSideBySide,
@@ -285175,9 +286940,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsAppearanceThemeOwnRemoveNamed,
     settingsAppearanceThemeYours,
     settingsAppearanceThemeYoursNote,
+    settingsAppearanceTradeoffChart,
+    settingsAppearanceTradeoffChartBars,
+    settingsAppearanceTradeoffChartDescription,
+    settingsAppearanceTradeoffChartRadar,
     settingsAppearanceWash,
     settingsAppearanceWashDescription,
     settingsAppearanceWashValue,
+    settingsAppearanceZenMode,
+    settingsAppearanceZenModeDescription,
     settingsAutomationAddTime,
     settingsAutomationBack,
     settingsAutomationBroughtNote,
@@ -285471,6 +287242,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorAnswerNote,
     settingsConnectorAnswerPage,
     settingsConnectorAsks,
+    settingsConnectorBatch,
+    settingsConnectorBatchNote,
     settingsConnectorCardAllow,
     settingsConnectorCardFrom,
     settingsConnectorCardIntro,
@@ -285518,6 +287291,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsConnectorRemove,
     settingsConnectorResume,
     settingsConnectorTitle,
+    settingsConnectorUsage,
+    settingsConnectorUsageNote,
     settingsConnectorWaiting,
     settingsConnectorZoom,
     settingsConnectorZoomNote,
@@ -285559,6 +287334,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsCrewActionsDescription,
     settingsCrewActionsFull,
     settingsCrewActionsRunsAs,
+    settingsDailyLockDescription,
+    settingsDailyLockTitle,
     settingsDecisionUseActionReviewName,
     settingsDecisionUseActionReviewReads,
     settingsDecisionUseAwakeName,
@@ -285592,6 +287369,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionUseReviewerReads,
     settingsDecisionUseSavedResetName,
     settingsDecisionUseSavedResetReads,
+    settingsDecisionUseStaleCardsName,
+    settingsDecisionUseStaleCardsReads,
     settingsDecisionUseTagsName,
     settingsDecisionUseTagsReads,
     settingsDecisionsActions,
@@ -285629,6 +287408,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDecisionsAnswerSentencesLong,
     settingsDecisionsAnswerSentencesShort,
     settingsDecisionsAnswerSentencesUnsure,
+    settingsDecisionsAnswerStaleCurrent,
+    settingsDecisionsAnswerStaleOvertaken,
     settingsDecisionsAnswerTagsFit,
     settingsDecisionsAnswerTagsNone,
     settingsDecisionsAnswerUnsure,
@@ -286083,6 +287864,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsDevicesWorkRemovalUnfinished,
     settingsDevicesWorkStarting,
     settingsDevicesWorksOnce,
+    settingsEarlyResetDescription,
+    settingsEarlyResetTitle,
     settingsFirstMatesLabel,
     settingsFirstMatesListedAsWork,
     settingsFirstMatesRunsWork,
@@ -286212,6 +287995,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralStartAtLoginDescription,
     settingsGeneralTasksPurged,
     settingsGeneralWebView,
+    settingsGeneralWebViewBeside,
     settingsGeneralWebViewCode,
     settingsGeneralWebViewCopied,
     settingsGeneralWebViewCopy,
@@ -286225,6 +288009,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsGeneralWebViewListeningWatch,
     settingsGeneralWebViewNoTailnet,
     settingsGeneralWebViewProblem,
+    settingsGeneralWebViewReach,
+    settingsGeneralWebViewReachDescription,
+    settingsGeneralWebViewReachFull,
+    settingsGeneralWebViewReachWatch,
     settingsGeneralWordsAct,
     settingsGeneralWordsActDescription,
     settingsGeneralYourPanels,
@@ -286426,6 +288214,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardAddBeside,
     settingsKeyboardAnywhere,
     settingsKeyboardCancel,
+    settingsKeyboardCardButtonWords,
+    settingsKeyboardCardButtonWordsDescription,
     settingsKeyboardCardOverlay,
     settingsKeyboardCardOverlayArm,
     settingsKeyboardCardOverlayChange,
@@ -286462,12 +288252,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardCursorlessHeightDescription,
     settingsKeyboardCursorlessLineHeight,
     settingsKeyboardCursorlessLineHeightDescription,
+    settingsKeyboardCursorlessSeparators,
+    settingsKeyboardCursorlessSeparatorsDescription,
     settingsKeyboardCursorlessShapes,
     settingsKeyboardCursorlessShapesDescription,
     settingsKeyboardCursorlessShowOnStart,
     settingsKeyboardCursorlessShowOnStartDescription,
     settingsKeyboardCursorlessSize,
     settingsKeyboardCursorlessSizeDescription,
+    settingsKeyboardCursorlessStability,
+    settingsKeyboardCursorlessStabilityBalanced,
+    settingsKeyboardCursorlessStabilityDescription,
+    settingsKeyboardCursorlessStabilityGreedy,
+    settingsKeyboardCursorlessStabilityStable,
+    settingsKeyboardCursorlessSummaryOff,
+    settingsKeyboardCursorlessSummaryOn,
+    settingsKeyboardCursorlessTypeAtCursor,
+    settingsKeyboardCursorlessTypeAtCursorDescription,
     settingsKeyboardFree,
     settingsKeyboardHeading,
     settingsKeyboardJobChangesInputSource,
@@ -286505,6 +288306,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardKeysAnywhereCtrl,
     settingsKeyboardKeysAnywhereMac,
     settingsKeyboardKeysCommandMac,
+    settingsKeyboardLineEnderWords,
+    settingsKeyboardLineEnderWordsDescription,
+    settingsKeyboardLineEnders,
+    settingsKeyboardLineEndersDescription,
+    settingsKeyboardNextTabFollowsView,
+    settingsKeyboardNextTabFollowsViewDescription,
     settingsKeyboardNoKey,
     settingsKeyboardNoMatch,
     settingsKeyboardNotTyping,
@@ -286581,6 +288388,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsKeyboardWarningOption,
     settingsKeyboardWarningOptionTypes,
     settingsKeyboardWhereLabel,
+    settingsKeyboardWindowTitleNamesView,
+    settingsKeyboardWindowTitleNamesViewDescription,
     settingsLanguage,
     settingsLanguageDefault,
     settingsLanguageDescription,
@@ -286954,6 +288763,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsPrivateSitesLead,
     settingsPrivateSitesOpen,
     settingsPrivateSitesTitle,
+    settingsProjectMap,
+    settingsProjectMapDescription,
     settingsProjectsAccounts,
     settingsProjectsAccountsDescription,
     settingsProjectsAccountsLine,
@@ -287727,6 +289538,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     settingsTakeOverSay,
     settingsTakeOverSlept,
     settingsTakeOverTaking,
+    settingsToolActivityIntro,
+    settingsToolActivityOff,
+    settingsToolActivityPageConnecting,
+    settingsToolActivityPageCrew,
+    settingsToolActivityPageCut,
+    settingsToolActivityPageError,
+    settingsToolActivityPageFirstMate,
+    settingsToolActivityPageLive,
+    settingsToolActivityPageNothing,
+    settingsToolActivityPageOffline,
+    settingsToolActivityPageOk,
+    settingsToolActivityPagePictures,
+    settingsToolActivityPagePolling,
+    settingsToolActivityPageRan,
+    settingsToolActivityPageRecent,
+    settingsToolActivityPageReturned,
+    settingsToolActivityPageTitle,
+    settingsToolActivityPageWaiting,
+    settingsToolActivityPageYou,
+    settingsToolActivityTitle,
+    settingsToolActivityToggle,
+    settingsToolActivityWhere,
     settingsTwoHomes,
     settingsTwoHomesNamed,
     settingsTwoHomesStay,
@@ -288433,6 +290266,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     shellTopBarRestore,
     shellTopBarSettings,
     shellTopBarWrapped,
+    shellTopBarZen,
     shellTranscribeFailed,
     shellUpdateAlpha,
     shellUpdateAvailable,
@@ -288491,6 +290325,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     taskBrowserStoppedTaskClosed,
     taskChecksRequiredNotReported,
     taskChecksWaitingForBatch,
+    taskFastPathOff,
+    taskFastPathOn,
     taskFilesListen,
     taskFilesNone,
     taskFilesOpenPicture,
@@ -288839,6 +290675,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateDownloadRefused,
     updateDownloadStopped,
     updateDownloadUnreachable,
+    updateHomeCopyNoIdentity,
+    updateHomeCopyNoStart,
+    updateHomeCopyNotSwapped,
+    updateHomeCopyNotWhole,
+    updateHomeCopyNotWritable,
+    updateHomeCopyOlderHome,
+    updateHomeCopyOtherIdentity,
+    updateHomeCopyOtherVersion,
     updateInstallerNoStart,
     updateLinuxInstallerNeeds,
     updateMacNotStaged,
@@ -288886,8 +290730,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     updateWindowsShutdownTimeout,
     viewBrowserAddressUpdateThere,
     viewBrowserHttpUpdateThere,
+    viewCardButtonWordsUpdateThere,
     viewCheatsheetUpdateThere,
     viewControlOnAgain,
+    viewCursorlessEngineUpdateThere,
     viewDevicesAddAbilitiesUpdateThere,
     viewFromHomeOnly,
     viewFromHomeOnlyThere,
@@ -288921,6 +290767,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     viewHomeUpdateTryAgain,
     viewHomeUpdateWaitingFor,
     viewLineControlOff,
+    viewLineEndersUpdateThere,
     viewModelCheckUpdateThere,
     viewOwnListOutOfReach,
     viewOwnUpdatePastHome,
@@ -289462,6 +291309,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "accountsSetupTokenClient": [],
     "accountsSetupTokenMissing": [],
     "accountsSetupTokenRow": [],
+    "accountsSetupTokenWindows": [],
     "accountsSignInNoAnswer": ["name"],
     "accountsTokenLogin": ["login"],
     "accountsTokenLoginAccount": [],
@@ -289845,6 +291693,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardLeaveHide": [],
     "cardLeaveHidePanelRest": [],
     "cardLeaveHideRest": [],
+    "cardLinkGone": [],
     "cardLinkInputEmpty": [],
     "cardLinkInputLead": [],
     "cardLinkInputOpen": ["counts"],
@@ -289939,6 +291788,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardPlanCritiqueStarting": [],
     "cardPlanCritiqueStopped": [],
     "cardQuickAnswer": [],
+    "cardReadAloud": [],
+    "cardReadAloudChoices": [],
+    "cardReadAloudDefault": ["label"],
+    "cardReadAloudLines": ["count", "current"],
+    "cardReadAloudNext": [],
+    "cardReadAloudPrevious": [],
+    "cardReadAloudRecommended": ["words"],
+    "cardReadAloudSays": ["who"],
+    "cardReadAloudSpeed": ["rate"],
+    "cardReadAloudStop": [],
+    "cardReadAloudWord": [],
     "cardReaderAsksTitle": ["place"],
     "cardReaderCallChanges": [],
     "cardReaderCallReads": [],
@@ -290055,11 +291915,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSavedResetCrewWaitsThere": ["where"],
     "cardSavedResetsNow": ["account", "count"],
     "cardSavedResetsOpenPage": ["site"],
-    "cardScreenStep": ["where"],
-    "cardScreenStepOpenPane": [],
-    "cardScreenStepWhereBrowser": [],
-    "cardScreenStepWherePhone": [],
-    "cardScreenStepsBanner": ["count", "position"],
     "cardShareAllowance": ["inUse", "links"],
     "cardShareChanged": [],
     "cardShareClose": [],
@@ -290160,6 +292015,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "cardSpentStartWaitLine": ["provider", "time"],
     "cardSpentStartWaitUnread": ["provider"],
     "cardSpentTryOnce": ["provider"],
+    "cardStaleEndedLine": ["fact"],
+    "cardStaleFactChose": ["task", "time"],
+    "cardStaleFactDay": ["time"],
+    "cardStaleFactNamedClosed": ["task", "time"],
+    "cardStaleFactNamedStarted": ["task", "time"],
+    "cardStaleFactNewerCard": ["time"],
+    "cardStaleFactTaskClosed": ["time"],
+    "cardStaleFactWrote": ["time"],
+    "cardStaleFactWroteTask": ["task", "time"],
+    "cardStaleMarkLine": ["fact"],
     "cardStallCrashHeld": [],
     "cardStallPullRequest": ["pullRequest"],
     "cardStandingStripLead": ["button"],
@@ -290270,6 +292135,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCallToggleWords": [],
     "commandCancel": [],
     "commandCancelWords": [],
+    "commandCardsBack": [],
+    "commandCardsBackWords": [],
     "commandCardsChoice1": [],
     "commandCardsChoice1Words": [],
     "commandCardsChoice2": [],
@@ -290313,6 +292180,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandCardsPreviousTab": [],
     "commandCardsPreviousTabWords": [],
     "commandCardsQuestionWords": [],
+    "commandCardsReadAloud": [],
+    "commandCardsReadAloudWords": [],
     "commandCardsSelectWords": [],
     "commandCardsSelectWordsWords": [],
     "commandCardsShare": [],
@@ -290481,8 +292350,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandRegionsUpWords": [],
     "commandRunbooksOpenFolder": [],
     "commandRunbooksOpenFolderWords": [],
-    "commandScreenSteps": [],
-    "commandScreenStepsWords": [],
     "commandSecretsMove": [],
     "commandSecretsMoveWords": [],
     "commandSettingsAutomation": [],
@@ -290508,6 +292375,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandTaskCloseDoneWords": [],
     "commandTaskEditTags": [],
     "commandTaskEditTagsWords": [],
+    "commandTaskFastPath": [],
+    "commandTaskFastPathWords": [],
     "commandTaskMoveComputer": [],
     "commandTaskMoveComputerWords": [],
     "commandTaskSwitchModel": [],
@@ -290534,6 +292403,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "commandViewsRightWords": [],
     "commandWhatsNewShow": [],
     "commandWhatsNewShowWords": [],
+    "commandWindowZen": [],
+    "commandWindowZenWords": [],
     "composerContinueWriting": [],
     "composerFileOver1gb": [],
     "composerFilePickerWebView": [],
@@ -290693,6 +292564,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "crewmateWaitsForUpdate": ["computer", "left"],
     "crewmateWaitsForUpdateByRule": ["computer", "left"],
     "crewmateWorking": [],
+    "dailyLockBody": [],
+    "dailyLockConfirm": [],
+    "dailyLockCrew": ["count"],
+    "dailyLockHint": [],
+    "dailyLockTitle": [],
     "devicesAbilityCardControlOff": [],
     "devicesAbilityCardControlOffTitle": ["device"],
     "devicesAbilityCardControlOn": [],
@@ -291385,6 +293261,30 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsActionFollow": [],
     "hatsActionPoint": [],
     "hatsActionTake": [],
+    "hatsAnswerActionNotRun": ["id"],
+    "hatsAnswerAnnotateNoBox": [],
+    "hatsAnswerAnnotateUnreachable": [],
+    "hatsAnswerCardPage": [],
+    "hatsAnswerCheatsheetOff": [],
+    "hatsAnswerControl": ["id"],
+    "hatsAnswerFindEmpty": [],
+    "hatsAnswerMoved": [],
+    "hatsAnswerNeedsInput": ["id"],
+    "hatsAnswerNoCard": [],
+    "hatsAnswerNoCaret": [],
+    "hatsAnswerNoHats": [],
+    "hatsAnswerNoLabel": [],
+    "hatsAnswerNoSection": [],
+    "hatsAnswerNoTask": [],
+    "hatsAnswerNoWindow": [],
+    "hatsAnswerNotAvailable": [],
+    "hatsAnswerNotInWindow": ["what"],
+    "hatsAnswerNothingToFollow": [],
+    "hatsAnswerOneSelection": [],
+    "hatsAnswerReadOnly": [],
+    "hatsAnswerUnknown": ["id"],
+    "hatsAnswerUnknownCommand": ["id"],
+    "hatsAnswerWebView": [],
     "hatsColorBlue": [],
     "hatsColorGreen": [],
     "hatsColorPink": [],
@@ -291400,6 +293300,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsNoTextBox": [],
     "hatsNotEditable": [],
     "hatsNothingToFollow": [],
+    "hatsPhoneOnlyLit": [],
     "hatsShapeBolt": [],
     "hatsShapeCrosshairs": [],
     "hatsShapeCurve": [],
@@ -291410,6 +293311,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "hatsShapeHole": [],
     "hatsShapePlay": [],
     "hatsShapeWing": [],
+    "hatsWhatCopy": [],
+    "hatsWhatCursor": [],
+    "hatsWhatEditor": [],
+    "hatsWhatInsertLine": [],
+    "hatsWhatNotebook": [],
+    "hatsWhatPaste": [],
     "hatsWordMoved": [],
     "integrationsAheadAllow": [],
     "integrationsAheadExact": ["path"],
@@ -291779,6 +293686,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "menuSendFeedback": [],
     "menuSettings": [],
     "menuWhatsNew": [],
+    "menuZenEnter": [],
+    "menuZenLeave": [],
     "mergeButtonAfterFixing": [],
     "mergeButtonBatch": [],
     "mergeButtonBranch": [],
@@ -291939,8 +293848,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeAutomationPauseAll": [],
     "panelChangeAutomationState": [],
     "panelChangeBuildContents": [],
+    "panelChangeCardBack": [],
     "panelChangeCardSize": [],
     "panelChangeChoiceLeavesAtOnce": [],
+    "panelChangeComputerLinks": [],
     "panelChangeCopyStop": [],
     "panelChangeCostLimit": [],
     "panelChangeCrewFinishesDeclared": [],
@@ -291953,6 +293864,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeCrewSlotsReset": [],
     "panelChangeCrewSpeed": [],
     "panelChangeCursorlessCardCursor": [],
+    "panelChangeCursorlessEngine": [],
     "panelChangeCustomConnectionFile": [],
     "panelChangeDecisionModel": [],
     "panelChangeDecisionUseOff": [],
@@ -291961,11 +293873,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeDeviceRename": [],
     "panelChangeDeviceTryAgain": [],
     "panelChangeDictation": [],
+    "panelChangeEarlyReset": [],
+    "panelChangeFastPathPresses": [],
     "panelChangeFirstmateAccount": [],
     "panelChangeFirstmateModel": [],
     "panelChangeFont": [],
     "panelChangeHats": [],
     "panelChangeHatsLineHeight": [],
+    "panelChangeHatsTypeAtCursor": [],
     "panelChangeHomeMoveCancel": [],
     "panelChangeHomeOnly": ["setting"],
     "panelChangeInboxLink": [],
@@ -291977,6 +293892,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeModelUseWhen": [],
     "panelChangeModelsCheck": [],
     "panelChangeNewOpensCards": [],
+    "panelChangeNextTabFollowsView": [],
     "panelChangeNoDelete": [],
     "panelChangeNotAsked": [],
     "panelChangeNotGranted": ["setting"],
@@ -291994,11 +293910,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeProjectRunsOn": [],
     "panelChangeProjectSettings": [],
     "panelChangeProjectsFolder": [],
+    "panelChangeReadCardsAloud": [],
     "panelChangeRefreshUsage": [],
     "panelChangeReleasePage": [],
     "panelChangeRunbook": [],
     "panelChangeRunbookCopy": [],
-    "panelChangeScreenSteps": [],
     "panelChangeSendOpensConversation": [],
     "panelChangeShowInDock": [],
     "panelChangeShowWhatsNew": [],
@@ -292007,12 +293923,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "panelChangeSummaryPoint": [],
     "panelChangeTaskKeyNames": [],
     "panelChangeTheme": [],
+    "panelChangeTradeoffChart": [],
     "panelChangeUpdateChannel": [],
     "panelChangeUpdateCheck": [],
     "panelChangeUsageUnit": [],
     "panelChangeVoiceModel": [],
     "panelChangeWindowSize": [],
+    "panelChangeWindowTitleNamesView": [],
     "panelChangeWindowWash": [],
+    "panelChangeZenMode": [],
+    "panelChangeZenModeOffered": [],
     "panelCollapse": ["title"],
     "panelCommandGone": [],
     "panelCommandHidden": ["title"],
@@ -292151,6 +294071,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "placeUseWhenWaitModelsLater": [],
     "placeUseWhenWaitModelsOpen": [],
     "placeUseWhenWaitOpen": [],
+    "placeUseWhenWaitSpent": [],
     "planNeedEvent": ["event"],
     "planNeedPartApproved": ["part"],
     "planNeedPartDone": ["part"],
@@ -292520,6 +294441,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseARecordingIsRunning": [],
     "refuseBrowserTabCannotBeFound": [],
     "refuseCallsAreNotInThisBuild": [],
+    "refuseCardBackIsOff": [],
     "refuseCardIsComingUp": [],
     "refuseCloseTheOpenDialogFirst": [],
     "refuseCommandSearchIsOpen": [],
@@ -292527,6 +294449,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseDevicesOn": ["home"],
     "refuseEachNewCardWasAlreadyShown": [],
     "refuseEveryProjectIsShown": [],
+    "refuseFastPathButtonsAreOff": [],
     "refuseFirstMateCannotControl": [],
     "refuseFirstMateShownNow": [],
     "refuseHatsAreHidden": [],
@@ -292537,6 +294460,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoCardIsShown": [],
     "refuseNoCardIsShownOrPutAside": [],
     "refuseNoCardThreadIsReadAboveIts": [],
+    "refuseNoCardToGoBackTo": [],
     "refuseNoCardsAreOpen": [],
     "refuseNoKeyForCommand": [],
     "refuseNoMessageFieldFocused": [],
@@ -292546,7 +294470,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseNoPanelsToGoTo": [],
     "refuseNoPictureIsOpen": [],
     "refuseNoReleaseNotesYet": [],
-    "refuseNoScreenSteps": [],
     "refuseNoTrailInABrowser": [],
     "refuseNoUpdateIsAvailable": [],
     "refuseNoUpdateIsSavingWorkNow": [],
@@ -292554,8 +294477,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseOnlyAnOpenCardCanBeSnoozed": [],
     "refuseOnlyOneFirstMate": [],
     "refuseProjectFocusedNow": [],
+    "refuseReadCardsAloudIsOff": [],
     "refuseRunbooksFolderOn": ["computer"],
-    "refuseScreenStepsOff": [],
     "refuseSecretsIsNotInThisBuild": [],
     "refuseSecretsTab": [],
     "refuseSettingsIsAlreadyOpen": [],
@@ -292569,6 +294492,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseShowAStartedTaskThatCanSwitchModel": [],
     "refuseShowAStartedTasksRecordFirst": [],
     "refuseShowATaggableTasksRecordFirst": [],
+    "refuseShowAnOpenTasksRecordFirst": [],
     "refuseTabIsOnComputer": ["computer", "tab"],
     "refuseThatTabIsAlreadyShown": [],
     "refuseThereIsNoOtherTabToGo": [],
@@ -292579,6 +294503,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseTheseAreTheLastProjects": [],
     "refuseThisCardAsksNoQuestions": [],
     "refuseThisCardCannotBeFound": [],
+    "refuseThisCardCannotBeReadAloud": [],
     "refuseThisCardCannotBeShared": [],
     "refuseThisCardHasNoBodyToSelect": [],
     "refuseThisCardHasNoButtons": [],
@@ -292597,6 +294522,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "refuseThisIsTheOnlyCard": [],
     "refuseTonightIsOfferedUntil8": [],
     "refuseUpdatesAreOffInThisBuild": [],
+    "refuseZenModeIsOff": [],
     "resetCommandDone": [],
     "resetCommandHelp": [],
     "resetCommandKept": [],
@@ -292893,6 +294819,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAddRepositoryNew": [],
     "settingsAddRepositoryNext": ["key", "project"],
     "settingsAddRepositoryTitle": [],
+    "settingsAppearanceCardBack": [],
+    "settingsAppearanceCardBackDescription": [],
     "settingsAppearanceCardFull": [],
     "settingsAppearanceCardMaximized": [],
     "settingsAppearanceCardSize": [],
@@ -292901,6 +294829,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCardWide": [],
     "settingsAppearanceChoiceLeavesAtOnce": [],
     "settingsAppearanceChoiceLeavesAtOnceDescription": [],
+    "settingsAppearanceComputerLinks": [],
+    "settingsAppearanceComputerLinksDescription": [],
     "settingsAppearanceCrewFinishesDeclared": [],
     "settingsAppearanceCrewFinishesDeclaredDescription": [],
     "settingsAppearanceCrewGroupedByComputer": [],
@@ -292919,14 +294849,16 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceCrewModelNames": [],
     "settingsAppearanceCrewModelNamesDescription": [],
     "settingsAppearanceCrewNotGrouped": [],
+    "settingsAppearanceFastPathPresses": [],
+    "settingsAppearanceFastPathPressesDescription": [],
     "settingsAppearanceHeading": [],
     "settingsAppearanceKeepMaximized": [],
     "settingsAppearanceKeepMaximizedDescription": [],
     "settingsAppearanceNewOpensCards": [],
     "settingsAppearanceNewOpensCardsDescription": [],
     "settingsAppearanceOwnLook": ["computer", "place"],
-    "settingsAppearanceScreenSteps": [],
-    "settingsAppearanceScreenStepsDescription": [],
+    "settingsAppearanceReadCardsAloud": [],
+    "settingsAppearanceReadCardsAloudDescription": [],
     "settingsAppearanceSendOpensConversation": [],
     "settingsAppearanceSendOpensConversationDescription": [],
     "settingsAppearanceSideBySide": [],
@@ -292947,9 +294879,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsAppearanceThemeOwnRemoveNamed": ["name"],
     "settingsAppearanceThemeYours": [],
     "settingsAppearanceThemeYoursNote": [],
+    "settingsAppearanceTradeoffChart": [],
+    "settingsAppearanceTradeoffChartBars": [],
+    "settingsAppearanceTradeoffChartDescription": [],
+    "settingsAppearanceTradeoffChartRadar": [],
     "settingsAppearanceWash": [],
     "settingsAppearanceWashDescription": [],
     "settingsAppearanceWashValue": ["percent"],
+    "settingsAppearanceZenMode": [],
+    "settingsAppearanceZenModeDescription": [],
     "settingsAutomationAddTime": [],
     "settingsAutomationBack": [],
     "settingsAutomationBroughtNote": [],
@@ -293243,6 +295181,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorAnswerNote": [],
     "settingsConnectorAnswerPage": [],
     "settingsConnectorAsks": [],
+    "settingsConnectorBatch": [],
+    "settingsConnectorBatchNote": [],
     "settingsConnectorCardAllow": [],
     "settingsConnectorCardFrom": ["service"],
     "settingsConnectorCardIntro": ["service"],
@@ -293290,6 +295230,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsConnectorRemove": [],
     "settingsConnectorResume": [],
     "settingsConnectorTitle": [],
+    "settingsConnectorUsage": [],
+    "settingsConnectorUsageNote": [],
     "settingsConnectorWaiting": [],
     "settingsConnectorZoom": [],
     "settingsConnectorZoomNote": [],
@@ -293331,6 +295273,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsCrewActionsDescription": [],
     "settingsCrewActionsFull": [],
     "settingsCrewActionsRunsAs": ["mode"],
+    "settingsDailyLockDescription": [],
+    "settingsDailyLockTitle": [],
     "settingsDecisionUseActionReviewName": [],
     "settingsDecisionUseActionReviewReads": [],
     "settingsDecisionUseAwakeName": [],
@@ -293364,6 +295308,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionUseReviewerReads": [],
     "settingsDecisionUseSavedResetName": [],
     "settingsDecisionUseSavedResetReads": [],
+    "settingsDecisionUseStaleCardsName": [],
+    "settingsDecisionUseStaleCardsReads": [],
     "settingsDecisionUseTagsName": [],
     "settingsDecisionUseTagsReads": [],
     "settingsDecisionsActions": [],
@@ -293401,6 +295347,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDecisionsAnswerSentencesLong": [],
     "settingsDecisionsAnswerSentencesShort": [],
     "settingsDecisionsAnswerSentencesUnsure": [],
+    "settingsDecisionsAnswerStaleCurrent": [],
+    "settingsDecisionsAnswerStaleOvertaken": [],
     "settingsDecisionsAnswerTagsFit": ["count"],
     "settingsDecisionsAnswerTagsNone": [],
     "settingsDecisionsAnswerUnsure": [],
@@ -293855,6 +295803,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsDevicesWorkRemovalUnfinished": ["device"],
     "settingsDevicesWorkStarting": ["device"],
     "settingsDevicesWorksOnce": ["left"],
+    "settingsEarlyResetDescription": [],
+    "settingsEarlyResetTitle": [],
     "settingsFirstMatesLabel": [],
     "settingsFirstMatesListedAsWork": ["name"],
     "settingsFirstMatesRunsWork": [],
@@ -293984,6 +295934,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralStartAtLoginDescription": [],
     "settingsGeneralTasksPurged": ["count"],
     "settingsGeneralWebView": [],
+    "settingsGeneralWebViewBeside": [],
     "settingsGeneralWebViewCode": [],
     "settingsGeneralWebViewCopied": [],
     "settingsGeneralWebViewCopy": [],
@@ -293997,6 +295948,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsGeneralWebViewListeningWatch": ["addresses"],
     "settingsGeneralWebViewNoTailnet": [],
     "settingsGeneralWebViewProblem": ["reason"],
+    "settingsGeneralWebViewReach": [],
+    "settingsGeneralWebViewReachDescription": [],
+    "settingsGeneralWebViewReachFull": [],
+    "settingsGeneralWebViewReachWatch": [],
     "settingsGeneralWordsAct": [],
     "settingsGeneralWordsActDescription": [],
     "settingsGeneralYourPanels": [],
@@ -294198,6 +296153,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardAddBeside": [],
     "settingsKeyboardAnywhere": [],
     "settingsKeyboardCancel": [],
+    "settingsKeyboardCardButtonWords": [],
+    "settingsKeyboardCardButtonWordsDescription": [],
     "settingsKeyboardCardOverlay": [],
     "settingsKeyboardCardOverlayArm": [],
     "settingsKeyboardCardOverlayChange": [],
@@ -294234,12 +296191,23 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardCursorlessHeightDescription": [],
     "settingsKeyboardCursorlessLineHeight": [],
     "settingsKeyboardCursorlessLineHeightDescription": [],
+    "settingsKeyboardCursorlessSeparators": [],
+    "settingsKeyboardCursorlessSeparatorsDescription": [],
     "settingsKeyboardCursorlessShapes": [],
     "settingsKeyboardCursorlessShapesDescription": [],
     "settingsKeyboardCursorlessShowOnStart": [],
     "settingsKeyboardCursorlessShowOnStartDescription": [],
     "settingsKeyboardCursorlessSize": [],
     "settingsKeyboardCursorlessSizeDescription": [],
+    "settingsKeyboardCursorlessStability": [],
+    "settingsKeyboardCursorlessStabilityBalanced": [],
+    "settingsKeyboardCursorlessStabilityDescription": [],
+    "settingsKeyboardCursorlessStabilityGreedy": [],
+    "settingsKeyboardCursorlessStabilityStable": [],
+    "settingsKeyboardCursorlessSummaryOff": [],
+    "settingsKeyboardCursorlessSummaryOn": [],
+    "settingsKeyboardCursorlessTypeAtCursor": [],
+    "settingsKeyboardCursorlessTypeAtCursorDescription": [],
     "settingsKeyboardFree": [],
     "settingsKeyboardHeading": [],
     "settingsKeyboardJobChangesInputSource": ["key"],
@@ -294277,6 +296245,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardKeysAnywhereCtrl": [],
     "settingsKeyboardKeysAnywhereMac": [],
     "settingsKeyboardKeysCommandMac": [],
+    "settingsKeyboardLineEnderWords": [],
+    "settingsKeyboardLineEnderWordsDescription": [],
+    "settingsKeyboardLineEnders": [],
+    "settingsKeyboardLineEndersDescription": [],
+    "settingsKeyboardNextTabFollowsView": [],
+    "settingsKeyboardNextTabFollowsViewDescription": [],
     "settingsKeyboardNoKey": [],
     "settingsKeyboardNoMatch": [],
     "settingsKeyboardNotTyping": [],
@@ -294353,6 +296327,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsKeyboardWarningOption": ["key"],
     "settingsKeyboardWarningOptionTypes": ["character", "key"],
     "settingsKeyboardWhereLabel": ["command", "key"],
+    "settingsKeyboardWindowTitleNamesView": [],
+    "settingsKeyboardWindowTitleNamesViewDescription": [],
     "settingsLanguage": [],
     "settingsLanguageDefault": ["language"],
     "settingsLanguageDescription": [],
@@ -294726,6 +296702,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsPrivateSitesLead": [],
     "settingsPrivateSitesOpen": [],
     "settingsPrivateSitesTitle": [],
+    "settingsProjectMap": [],
+    "settingsProjectMapDescription": [],
     "settingsProjectsAccounts": [],
     "settingsProjectsAccountsDescription": [],
     "settingsProjectsAccountsLine": ["accounts"],
@@ -295499,6 +297477,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "settingsTakeOverSay": ["name", "when"],
     "settingsTakeOverSlept": ["name"],
     "settingsTakeOverTaking": [],
+    "settingsToolActivityIntro": [],
+    "settingsToolActivityOff": [],
+    "settingsToolActivityPageConnecting": [],
+    "settingsToolActivityPageCrew": [],
+    "settingsToolActivityPageCut": [],
+    "settingsToolActivityPageError": [],
+    "settingsToolActivityPageFirstMate": [],
+    "settingsToolActivityPageLive": [],
+    "settingsToolActivityPageNothing": [],
+    "settingsToolActivityPageOffline": [],
+    "settingsToolActivityPageOk": [],
+    "settingsToolActivityPagePictures": [],
+    "settingsToolActivityPagePolling": [],
+    "settingsToolActivityPageRan": [],
+    "settingsToolActivityPageRecent": [],
+    "settingsToolActivityPageReturned": [],
+    "settingsToolActivityPageTitle": [],
+    "settingsToolActivityPageWaiting": [],
+    "settingsToolActivityPageYou": [],
+    "settingsToolActivityTitle": [],
+    "settingsToolActivityToggle": [],
+    "settingsToolActivityWhere": ["port"],
     "settingsTwoHomes": [],
     "settingsTwoHomesNamed": ["other"],
     "settingsTwoHomesStay": ["name"],
@@ -296205,6 +298205,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "shellTopBarRestore": [],
     "shellTopBarSettings": [],
     "shellTopBarWrapped": ["year"],
+    "shellTopBarZen": [],
     "shellTranscribeFailed": [],
     "shellUpdateAlpha": [],
     "shellUpdateAvailable": ["version"],
@@ -296263,6 +298264,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "taskBrowserStoppedTaskClosed": [],
     "taskChecksRequiredNotReported": [],
     "taskChecksWaitingForBatch": [],
+    "taskFastPathOff": [],
+    "taskFastPathOn": [],
     "taskFilesListen": [],
     "taskFilesNone": [],
     "taskFilesOpenPicture": ["alt"],
@@ -296611,6 +298614,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateDownloadRefused": ["status"],
     "updateDownloadStopped": [],
     "updateDownloadUnreachable": [],
+    "updateHomeCopyNoIdentity": [],
+    "updateHomeCopyNoStart": [],
+    "updateHomeCopyNotSwapped": ["version"],
+    "updateHomeCopyNotWhole": [],
+    "updateHomeCopyNotWritable": ["folder"],
+    "updateHomeCopyOlderHome": [],
+    "updateHomeCopyOtherIdentity": ["mine", "theirs"],
+    "updateHomeCopyOtherVersion": ["found", "wanted"],
     "updateInstallerNoStart": [],
     "updateLinuxInstallerNeeds": ["needs"],
     "updateMacNotStaged": [],
@@ -296658,8 +298669,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "updateWindowsShutdownTimeout": [],
     "viewBrowserAddressUpdateThere": ["mac"],
     "viewBrowserHttpUpdateThere": ["mac"],
+    "viewCardButtonWordsUpdateThere": ["mac"],
     "viewCheatsheetUpdateThere": ["mac"],
     "viewControlOnAgain": ["name"],
+    "viewCursorlessEngineUpdateThere": ["mac"],
     "viewDevicesAddAbilitiesUpdateThere": ["mac"],
     "viewFromHomeOnly": ["mac"],
     "viewFromHomeOnlyThere": [],
@@ -296693,6 +298706,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     "viewHomeUpdateTryAgain": [],
     "viewHomeUpdateWaitingFor": ["tasks"],
     "viewLineControlOff": [],
+    "viewLineEndersUpdateThere": ["mac"],
     "viewModelCheckUpdateThere": ["mac"],
     "viewOwnListOutOfReach": ["mac"],
     "viewOwnUpdatePastHome": ["version"],
@@ -297941,25 +299955,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     text: string().trim().min(1).max(4e3),
     action: findingActionSchema
   });
-  const SCREEN_STEP_KINDS = [
-    "sign-in",
-    "code",
-    "password",
-    "privacy-switch",
-    "secrets",
-    "terminal",
-    "by-hand",
-    "look"
-  ];
-  const SCREEN_STEP_WHERE_MAX = 64;
-  const SCREEN_STEP_OPEN_MAX = 2048;
-  const SCREEN_STEP_WHY_MAX = 160;
-  const screenStepSchema = strictObject({
-    where: string().trim().min(1).max(SCREEN_STEP_WHERE_MAX),
-    kind: _enum(SCREEN_STEP_KINDS),
-    open: string().trim().min(1).max(SCREEN_STEP_OPEN_MAX).optional(),
-    whyOnlyYou: string().trim().min(1).max(SCREEN_STEP_WHY_MAX).regex(/^[^\r\n\u2028\u2029]+$/)
-  });
   const SPELLINGS = ["fm", "inf"];
   const OWN_SPELLING = "inf";
   function hookAttributes(name) {
@@ -298233,8 +300228,6 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * labeled door to its task's browser. Absent on every other card.
      */
     attachment: liveAttachmentSchema.optional(),
-    /** What the card needs from the captain's hands on a screen (`cards.screen_step_json`; screenStep.ts). */
-    screenStep: screenStepSchema.optional(),
     /** The live reads its crewmate declared (`cards.live_reads_json`; cardReads.ts). */
     ...cardLiveReadsShape,
     /**
@@ -299202,10 +301195,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }),
     unavailableSchema$1
   ]);
+  const HERE = {
+    this: "this computer"
+  };
+  const HERE_IN = {
+    en: [HERE.this],
+    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
+    es: ["esta computadora", "este ordenador", "este equipo"],
+    fr: ["cet ordinateur"],
+    ja: ["このコンピューター", "このコンピュータ"],
+    ko: ["이 컴퓨터"],
+    "pt-BR": [
+      "este computador",
+      "esse computador",
+      ["neste computador", "em {name}"],
+      ["nesse computador", "em {name}"],
+      ["deste computador", "de {name}"],
+      ["desse computador", "de {name}"]
+    ],
+    ru: [
+      "этот компьютер",
+      "этом компьютере",
+      "этого компьютера",
+      "этому компьютеру",
+      "этим компьютером"
+    ],
+    vi: ["máy tính này"],
+    "zh-Hans": ["这台电脑", "此电脑"],
+    "zh-Hant": ["這台電腦", "此電腦"],
+    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
+    pl: [
+      ["ten komputer", "komputer {name}"],
+      ["tego komputera", "komputera {name}"],
+      ["temu komputerowi", "komputerowi {name}"],
+      ["tym komputerze", "komputerze {name}"],
+      ["tym komputerem", "komputerem {name}"]
+    ]
+  };
+  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  const HERE_FORMS = new Map(
+    Object.values(HERE_IN).flat().flatMap((form) => {
+      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
+      return [
+        [said, around],
+        [capitalized(said), capitalized(around)]
+      ];
+    }).sort(([a], [b]) => b.length - a.length)
+  );
+  new RegExp(
+    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
+    "g"
+  );
   const FRAME_LINK_HREF_MAX = 2048;
   const OPEN_EXTERNAL_HREF_MAX = 4096;
+  const NO_COMPUTERS = /* @__PURE__ */ new Set();
   const URL_IN_TEXT = "https?:\\/\\/[^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]+";
   const URL_RE = new RegExp(URL_IN_TEXT, "gi");
+  const COMPUTER_ADDRESS_IN_TEXT = "[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?:[0-9]{1,5}(?![0-9a-z_-])(?:[/?#][^\\s<>\"'`\\u3000-\\u303f\\uff01-\\uff0f\\uff1a-\\uff20\\uff3b-\\uff40\\uff5b-\\uff65]*)?";
+  const COMPUTER_ADDRESS_RE = new RegExp(COMPUTER_ADDRESS_IN_TEXT, "gi");
+  const COMPUTER_NAME_JOINED_AFTER = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:/@%";
   const URL_TRAILING_PUNCTUATION = ".,;:!?'";
   const URL_CLOSERS = { ")": "(", "]": "[", "}": "{" };
   const LOOPBACK_HOSTS = ["localhost", "127.0.0.1", "::1", "[::1]"];
@@ -299232,31 +301280,58 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return { url, trailing };
   }
-  function isSafeCardHref(value) {
+  function isSafeCardHref(value, computers = NO_COMPUTERS) {
     try {
       const url = new URL(value);
       if (url.protocol === "https:") return true;
       if (url.protocol === "http:") {
         const host = url.hostname.toLowerCase();
-        return LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX);
+        return LOOPBACK_HOSTS.includes(host) || host.endsWith(LOCALHOST_SUFFIX) || computers.has(host);
       }
       return false;
     } catch {
       return false;
     }
   }
-  function splitCardBodyUrls(body, max = OPEN_EXTERNAL_HREF_MAX) {
+  function computerAddressHref(words2) {
+    return `http://${words2}`;
+  }
+  function addressesIn(text, computers) {
+    const found = [];
+    const covered = [];
+    for (const match of text.matchAll(URL_RE)) {
+      const start = match.index ?? 0;
+      covered.push([start, start + match[0].length]);
+      const { url } = trimTrailingUrlPunctuation(match[0]);
+      if (url && isSafeCardHref(url, computers)) found.push({ start, words: url, href: url });
+    }
+    if (computers.size > 0) {
+      for (const match of text.matchAll(COMPUTER_ADDRESS_RE)) {
+        const start = match.index ?? 0;
+        const before = start > 0 ? text.charAt(start - 1) : "";
+        if (before && COMPUTER_NAME_JOINED_AFTER.includes(before)) continue;
+        if (covered.some(([from, to]) => start < to && start + match[0].length > from)) continue;
+        const { url: words2 } = trimTrailingUrlPunctuation(match[0]);
+        const href = computerAddressHref(words2);
+        const name = words2.slice(0, words2.indexOf(":")).toLowerCase();
+        if (computers.has(name) && isSafeCardHref(href, computers))
+          found.push({ start, words: words2, href });
+      }
+    }
+    return found.sort((a, b) => a.start - b.start);
+  }
+  function splitCardBodyUrls(body, max = OPEN_EXTERNAL_HREF_MAX, computers = NO_COMPUTERS) {
     const parts = [];
     let cursor = 0;
-    for (const match of body.matchAll(URL_RE)) {
-      const start = match.index ?? 0;
-      const { url } = trimTrailingUrlPunctuation(match[0]);
-      if (!url || url.length > max || !isSafeCardHref(url)) continue;
+    for (const { start, words: words2, href } of addressesIn(body, computers)) {
+      if (href.length > max) continue;
       if (start > cursor) {
         parts.push({ type: "text", value: body.slice(cursor, start) });
       }
-      parts.push({ type: "url", value: url });
-      cursor = start + url.length;
+      parts.push(
+        href === words2 ? { type: "url", value: words2 } : { type: "url", value: words2, href }
+      );
+      cursor = start + words2.length;
     }
     if (cursor < body.length) {
       parts.push({ type: "text", value: body.slice(cursor) });
@@ -299337,6 +301412,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_HATS_LINES_MAX = 600;
   const FRAME_HATS_LINE_MAX = 2e3;
   const FRAME_HATS_EDIT_MAX = 2e3;
+  const FRAME_READ_LINES_MAX = 2e3;
+  const FRAME_READ_LINE_MAX = 8192;
   const FRAME_PICTURE_ALT_MAX = 4096;
   const FRAME_PICTURE_WHERE_MAX = 60;
   const FRAME_EXPAND_STATE_MAX = 4096;
@@ -299581,6 +301658,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       text: string().max(FRAME_FIND_TEXT_MAX)
     }),
     /**
+     * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
+     * reading rule (`src/shared/readAloud.ts`; docs/card-authoring.md, "Reading a card aloud"), and the
+     * document's own language.
+     */
+    object({
+      fm: fmMarker,
+      type: literal("read-lines"),
+      document: string(),
+      seq: correlationId,
+      lines: array(
+        strictObject({
+          text: string().min(1).max(FRAME_READ_LINE_MAX),
+          recommended: literal(true).optional()
+        })
+      ).max(FRAME_READ_LINES_MAX),
+      language: string().max(64)
+    }),
+    /** While the host reads aloud, a click on a body line that is not a control: the line, counted from 0. */
+    object({
+      fm: fmMarker,
+      type: literal("read-jump"),
+      document: string(),
+      line: number().int().nonnegative().max(FRAME_READ_LINES_MAX)
+    }),
+    /**
      * The matches of the host's `find-mark` of that number are drawn: the
      * current one's box in the document, absent when none is current there.
      */
@@ -299626,7 +301728,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         })
       ).max(FRAME_HATS_LINES_MAX),
       /** The whole value of each text box in `lines`, by owner, which keeps hats on an edited box's later lines. */
-      values: array(tuple([number().int().nonnegative(), string().max(FRAME_HATS_LINE_MAX * 8)])).max(64)
+      values: array(tuple([number().int().nonnegative(), string().max(FRAME_HATS_LINE_MAX * 8)])).max(64),
+      /** Where the page's cursor is, as an index in `lines` and a place in that line's text, which the window ranks hats from; absent when it is on none of them. */
+      cursor: tuple([
+        number().int().nonnegative().max(FRAME_HATS_LINES_MAX - 1),
+        number().int().nonnegative().max(FRAME_HATS_LINE_MAX)
+      ]).optional()
     }),
     /** Where each hat of the host's `hats-place` of that number sits: its character's middle and top, or null. */
     object({
@@ -301598,11 +303705,22 @@ ${FRAME_TAG_SCRIPT}
     }
     return hatsShadow;
   }
+  // The part of a text box its words show in: Chromium cuts a one-line box's words off inside its padding, and shows a box of many lines' words in its padding too.
+  function hatsSight(field) {
+    var box = field.getBoundingClientRect(), left = box.left, right = box.right;
+    if (field.localName === "input") {
+      var style = getComputedStyle(field);
+      left = box.left + field.clientLeft + (Number.parseFloat(style.paddingLeft) || 0);
+      right = box.left + field.clientLeft + field.clientWidth - (Number.parseFloat(style.paddingRight) || 0);
+    }
+    return { left: left, top: box.top, right: right, bottom: box.bottom };
+  }
+  // The copy sits as far up and to the side as the box is scrolled, so a character's rectangle in it is where the box draws that character.
   function hatsMirror(field) {
     var style = getComputedStyle(field), rect = field.getBoundingClientRect(), mirror = document.createElement("div");
-    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize"].forEach(function (name) { mirror.style[name] = style[name]; });
+    ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "lineHeight", "textTransform", "textIndent", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth", "tabSize", "direction"].forEach(function (name) { mirror.style[name] = style[name]; });
     var borders = Number.parseFloat(style.borderLeftWidth) + Number.parseFloat(style.borderRightWidth);
-    mirror.style.position = "fixed"; mirror.style.left = rect.left + "px"; mirror.style.top = rect.top + "px";
+    mirror.style.position = "fixed"; mirror.style.left = (rect.left - field.scrollLeft) + "px"; mirror.style.top = (rect.top - field.scrollTop) + "px";
     mirror.style.boxSizing = "border-box"; mirror.style.width = (field.clientWidth + (Number.isFinite(borders) ? borders : 0)) + "px";
     mirror.style.visibility = "hidden"; mirror.style.pointerEvents = "none";
     mirror.style.whiteSpace = field.localName === "textarea" ? "pre-wrap" : "pre"; mirror.style.overflowWrap = "break-word";
@@ -301629,9 +303747,9 @@ ${FRAME_TAG_SCRIPT}
     return pieces;
   }
   // The characters of a line that show inside its clip and the box of the first one; null when none shows.
-  function hatsShownOf(pieces, clipFor, shift, range) {
+  function hatsShownOf(pieces, clipFor, range) {
     var fits = function (rect, clip) {
-      var x = rect.left + rect.width / 2, y = rect.top + shift + rect.height / 2;
+      var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
       return x >= clip.left && x <= clip.right && y >= clip.top && y <= clip.bottom;
     };
     var from = -1, to = -1, first = null;
@@ -301640,8 +303758,8 @@ ${FRAME_TAG_SCRIPT}
       range.setStart(piece.node, piece.from); range.setEnd(piece.node, piece.to);
       var whole = range.getBoundingClientRect();
       if (!whole.width && !whole.height) return;
-      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top + shift >= clip.top && whole.bottom + shift <= clip.bottom;
-      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom + shift < clip.top || whole.top + shift > clip.bottom)) return;
+      var inside = whole.left >= clip.left && whole.right <= clip.right && whole.top >= clip.top && whole.bottom <= clip.bottom;
+      if (!inside && (whole.right < clip.left || whole.left > clip.right || whole.bottom < clip.top || whole.top > clip.bottom)) return;
       for (var k = piece.from; k < piece.to; k++) {
         if (!inside) {
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
@@ -301653,7 +303771,7 @@ ${FRAME_TAG_SCRIPT}
           range.setStart(piece.node, k); range.setEnd(piece.node, k + 1);
           var char = range.getBoundingClientRect();
           if (!/\\S/.test(piece.node.data.charAt(k)) || (!char.width && !char.height)) continue;
-          from = line; first = { left: char.left, width: char.width, top: char.top + shift, height: char.height, element: piece.element };
+          from = line; first = { left: char.left, width: char.width, top: char.top, height: char.height, element: piece.element };
         }
         to = line + 1;
       }
@@ -301669,8 +303787,8 @@ ${FRAME_TAG_SCRIPT}
       post({ type: "hats-moved", document: documentId });
     }, 150);
   }
-  // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll.
-  ["scroll", "input", "transitionend", "animationend", "load"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
+  // Typing, a picture that loads and a transition or animation that ends move words without a mutation or a scroll; a cursor that moves ranks the hats from somewhere else.
+  ["scroll", "input", "transitionend", "animationend", "load", "selectionchange", "focusin", "focusout"].forEach(function (name) { window.addEventListener(name, hatsTellMoved, true); });
   // The window hears only its own load; an element's load stops at the document.
   document.addEventListener("load", hatsTellMoved, true);
   var hatsWatch = new MutationObserver(hatsTellMoved);
@@ -301776,14 +303894,13 @@ ${FRAME_TAG_SCRIPT}
     runs.forEach(function (one) {
       var owner = hatsIdOf(one.field || one.unit);
       var code = one.field ? null : hatsCodeOf(one.unit);
-      var shift = 0, clip = null, element, clipFor;
+      var clip = null, element, clipFor;
       if (one.field) {
         element = one.field;
         var mirror = hatsMirror(one.field); mirrors.push(mirror);
         one.segments = [{ node: mirror.firstChild, at: 0, length: one.text.length, element: one.field }];
-        shift = -one.field.scrollTop;
-        var box = one.field.getBoundingClientRect();
-        clip = { left: Math.max(view.left, box.left), top: Math.max(view.top, box.top), right: Math.min(view.right, box.right), bottom: Math.min(view.bottom, box.bottom) };
+        var sight = hatsSight(one.field);
+        clip = { left: Math.max(view.left, sight.left), top: Math.max(view.top, sight.top), right: Math.min(view.right, sight.right), bottom: Math.min(view.bottom, sight.bottom) };
         clipFor = function () { return clip; };
         if (values.length < 64) values.push([owner, one.text.slice(0, ${FRAME_HATS_LINE_MAX} * 8)]);
       } else {
@@ -301795,11 +303912,11 @@ ${FRAME_TAG_SCRIPT}
         var text = one.text.slice(cut[0], Math.min(cut[1], cut[0] + ${FRAME_HATS_LINE_MAX}));
         if (!/\\S/.test(text)) return;
         var pieces = hatsPieces(one, cut[0], cut[0] + text.length);
-        var shown = hatsShownOf(pieces, clipFor, shift, range);
+        var shown = hatsShownOf(pieces, clipFor, range);
         if (!shown) return;
         var hit = document.elementFromPoint(shown.first.left + shown.first.width / 2, shown.first.top + shown.first.height / 2);
         if (!hit || !(element.contains(hit) || hit.contains(element) || shown.first.element.contains(hit) || hit.contains(shown.first.element))) return;
-        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], shift: shift, pre: one.pre, code: code });
+        flat.push({ pieces: pieces, text: text, field: one.field || null, base: cut[0], pre: one.pre, code: code });
         lines.push({
           owner: owner, base: (one.index || 0) * 10000000 + (one.field || one.pre ? cut[0] : 0), text: text, from: shown.from, to: Math.min(shown.to, text.length),
           top: shown.first.top, left: shown.first.left, font: Number.parseFloat(getComputedStyle(shown.first.element).fontSize) || 14,
@@ -301813,18 +303930,73 @@ ${FRAME_TAG_SCRIPT}
     hatsRound.until = now;
     hatsPast = hatsPast.concat(hatsRound).filter(function (past) { return now - past.until < HATS_PAST_MS; }).slice(-HATS_PAST_MAX);
     hatsRound = { seq: data.seq, lines: flat };
-    post({ type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values });
+    var cursor = hatsCursor(flat), read = { type: "hats-lines", document: documentId, seq: data.seq, lines: lines, values: values };
+    if (cursor) read.cursor = cursor;
+    post(read);
   }
-  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for.
+  // Where the page's cursor is, as a line of the read and a place in it, which the window ranks hats from: the caret of the text box that holds focus, the card cursor's character while it is drawn, the caret of the text box the page last focused, or the end a selection was made toward. None in a secret box, or off the lines read.
+  function hatsCursor(flat) {
+    var active = document.activeElement;
+    var box = active && (active.localName === "input" || active.localName === "textarea");
+    // A caret put in a box leaves the card cursor drawn, so the box wins while the page holds focus; once focus goes back to the card, the page still names the box active, and the card cursor wins. The card cursor draws no selection, so only its own place says where it is (FRAME_VISUAL_SCRIPT).
+    if (visual.mode === "cursor" && !(box && document.hasFocus())) return visual.c ? hatsTextPlace(flat, visual.c.node, visual.c.offset) : null;
+    if (box) {
+      var field = hatsFieldOf(active);
+      var at = field && (field.selectionDirection === "backward" ? field.selectionStart : field.selectionEnd);
+      if (!field || !Number.isSafeInteger(at)) return null;
+      for (var i = 0; i < flat.length; i++) {
+        if (flat[i].field === field && at >= flat[i].base && at <= flat[i].base + flat[i].text.length) return [i, at - flat[i].base];
+      }
+      return null;
+    }
+    var selection = window.getSelection();
+    return selection ? hatsTextPlace(flat, selection.focusNode, selection.focusOffset) : null;
+  }
+  function hatsTextPlace(flat, node, offset) {
+    if (!node || node.nodeType !== 3) return null;
+    for (var j = 0; j < flat.length; j++) {
+      if (flat[j].field) continue;
+      for (var k = 0; k < flat[j].pieces.length; k++) {
+        var piece = flat[j].pieces[k], place = piece.at + offset - piece.from;
+        if (piece.node === node && offset >= piece.from && offset <= piece.to && place <= flat[j].text.length) return [j, place];
+      }
+    }
+    return null;
+  }
+  // The page's own scrollers that hold an element, nearest first, then the page itself when it scrolls.
+  function hatsScrollers(element) {
+    var out = [], page = document.scrollingElement;
+    for (var at = element.parentElement; at && at !== document.body && at !== document.documentElement; at = at.parentElement) {
+      var overflow = getComputedStyle(at).overflowY;
+      if ((overflow === "auto" || overflow === "scroll") && at.scrollHeight > at.clientHeight) out.push(at);
+    }
+    if (page && page.scrollHeight > page.clientHeight) out.push(page);
+    return out;
+  }
+  // Puts the box from TOP to BOTTOM at BLOCK of what each scroller of the page shows, less the reading margin the window's own bringIntoView keeps (the --space-6 token, at most a quarter of the sight); with no block, a box out of sight moves only as far as its nearer edge. The page never scrolls the window: the window measures the words and moves its own.
+  function hatsScrollTo(element, top, bottom, block) {
+    hatsScrollers(element).forEach(function (scroller) {
+      var start = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
+      var end = start + scroller.clientHeight, context = parseFloat(getComputedStyle(scroller).getPropertyValue("--space-6")) || 24, margin = Math.min(context, Math.max(0, (end - start) / 4));
+      start += margin; end -= margin;
+      if (!block && top >= start && bottom <= end) return;
+      var move = block === "start" ? top - start : block === "end" ? bottom - end : block === "center" ? (top + bottom - start - end) / 2 : top < start || bottom - top > end - start ? top - start : bottom - end;
+      var before = scroller.scrollTop;
+      scroller.scrollTop += move;
+      top -= scroller.scrollTop - before; bottom -= scroller.scrollTop - before;
+    });
+  }
+  // The rectangles of characters AT to TO of a line, which the window draws a flash or highlight over; none when no end was asked for. A text box's are cut to the part of it that shows: the words it has scrolled out of sight lie outside it, over other text.
   function hatsBoxes(line, at, to, mirrors, range) {
     var out = [];
     if (!line || !Number.isSafeInteger(at) || !Number.isSafeInteger(to) || at < 0 || to <= at || to > line.text.length) return out;
     line.pieces.forEach(function (piece) {
       var start = Math.max(at, piece.at), end = Math.min(to, piece.at + (piece.to - piece.from));
-      var node = piece.node;
+      var node = piece.node, sight = null;
       if (end <= start || out.length >= 64) return;
       if (line.field) {
         if (!line.field.isConnected) return;
+        sight = hatsSight(line.field);
         var mirror = mirrors.get(line.field) || hatsMirror(line.field);
         mirrors.set(line.field, mirror);
         node = mirror.firstChild;
@@ -301832,16 +304004,31 @@ ${FRAME_TAG_SCRIPT}
       if (!node || !node.isConnected) return;
       try {
         range.setStart(node, piece.from + start - piece.at); range.setEnd(node, piece.from + end - piece.at);
-        Array.prototype.forEach.call(range.getClientRects(), function (rect) { if (out.length < 64) out.push([rect.left, rect.top, rect.width, rect.height]); });
+        Array.prototype.forEach.call(range.getClientRects(), function (rect) {
+          var left = rect.left, top = rect.top, width = rect.width, height = rect.height;
+          if (sight) {
+            left = Math.max(left, sight.left); top = Math.max(top, sight.top);
+            width = Math.min(rect.right, sight.right) - left; height = Math.min(rect.bottom, sight.bottom) - top;
+            if (width <= 0 || height <= 0) return;
+          }
+          if (out.length < 64) out.push([left, top, width, height]);
+        });
       } catch (e) { return; }
     });
     return out;
   }
+  // The read of that number: the newest, or one kept for 30 seconds after a newer one replaced it.
+  function hatsRoundOf(seq) {
+    return seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === seq; })[0];
+  }
   function hatsPlace(data) {
     var mirrors = new Map(), points = [], boxes = [], range = document.createRange();
-    if (data.seq !== hatsRound.seq || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
+    // A spoken phrase measures in the read it began with, as hatsAct acts in it; a kept read's words are measured only while they still read as they did.
+    var round = hatsRoundOf(data.seq);
+    if (!round || !Array.isArray(data.at)) { post({ type: "hats-placed", document: documentId, seq: data.seq, points: [], boxes: [] }); return; }
     data.at.slice(0, ${FRAME_HATS_LINES_MAX} * 64).forEach(function (hat) {
-      var line = Array.isArray(hat) ? hatsRound.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
+      var line = Array.isArray(hat) ? round.lines[hat[0]] : null, at = Array.isArray(hat) ? hat[1] : -1, point = null;
+      if (line && round !== hatsRound && !hatsStill(line, at, Array.isArray(hat) && hat[2] !== undefined ? hat[2] : at + 1)) line = null;
       if (line && Number.isSafeInteger(at) && at >= 0 && at < line.text.length) {
         var piece = line.pieces.filter(function (one) { return at >= one.at && at < one.at + (one.to - one.from); })[0];
         var node = piece && piece.node;
@@ -301857,7 +304044,7 @@ ${FRAME_TAG_SCRIPT}
           try {
             range.setStart(node, piece.from + at - piece.at); range.setEnd(node, piece.from + at - piece.at + 1);
             var rect = range.getBoundingClientRect();
-            point = [rect.left + rect.width / 2, rect.top + line.shift];
+            point = [rect.left + rect.width / 2, rect.top];
           } catch (e) { point = null; }
         }
       }
@@ -301886,6 +304073,12 @@ ${FRAME_TAG_SCRIPT}
       var live = piece.node.data.slice(piece.from + start - piece.at, piece.from + end - piece.at);
       return (line.pre ? live : live.replace(/\\n/g, " ")) === line.text.slice(start, end);
     });
+  }
+  // The characters FROM to TO of a line, a text box's included, still read as they did at the read.
+  function hatsStill(line, from, to) {
+    if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to) || from < 0 || to <= from || to > line.text.length) return false;
+    if (line.field) return line.field.isConnected && line.field.value.slice(line.base + from, line.base + to) === line.text.slice(from, to);
+    return hatsLive(line, from, to);
   }
   // Writes into the text box the page holds focus in, never a secret one: the window's bring from a card's box.
   function hatsInsert(data) {
@@ -301941,17 +304134,17 @@ ${FRAME_TAG_SCRIPT}
   function hatsAct(data) {
     if (data.act === "insert") { hatsInsert(data); return; }
     // A spoken phrase names the hats drawn when it began, which an earlier read may hold; each line is still checked live below.
-    var round = data.seq === hatsRound.seq ? hatsRound : hatsPast.filter(function (past) { return past.seq === data.seq; })[0];
+    var round = hatsRoundOf(data.seq);
     var line = round && Number.isSafeInteger(data.line) ? round.lines[data.line] : null;
     var reply = function (result) { post({ type: "hats-acted", document: documentId, seq: data.seq, result: result }); };
     if (!line) { reply("moved"); return; }
     var from = data.from, to = data.to, word = typeof data.word === "string" ? data.word : "";
-    // A take of one block of code may run on to a later line of the same block; the later line is checked as the first is.
+    // A take may run on to a later line, both in one block of code or both in none; the later line is checked as the first is.
     var tail = null;
     if (data.lineEnd !== undefined && data.act === "take") {
       tail = data.act === "take" && Number.isSafeInteger(data.lineEnd) && data.lineEnd > data.line ? round.lines[data.lineEnd] : null;
       var endWord = typeof data.endWord === "string" ? data.endWord : "";
-      if (!tail || tail.field || line.field || !line.code || !tail.code || tail.code[0] !== line.code[0] || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
+      if (!tail || tail.field || line.field || !line.code !== !tail.code || (line.code && tail.code[0] !== line.code[0]) || !Number.isSafeInteger(data.endTo) || data.endTo < 1 || data.endTo > tail.text.length || to !== line.text.length || !endWord || tail.text.slice(0, data.endTo) !== endWord || !hatsLive(tail, 0, data.endTo)) { reply("moved"); return; }
     }
     // A caret, or an insertion, is a place between characters: the word names the characters beside it.
     var empty = from === to && (data.act === "caret" || data.act === "edit");
@@ -301984,8 +304177,22 @@ ${FRAME_TAG_SCRIPT}
     if (data.act === "scroll") {
       var target = line.field || (first && first.element);
       if (!target) { reply("moved"); return; }
-      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : "nearest";
-      target.scrollIntoView({ block: block, behavior: "instant" });
+      var block = data.block === "start" || data.block === "center" || data.block === "end" ? data.block : null;
+      var mirrors = new Map(), rects = hatsBoxes(line, from, to, mirrors, document.createRange());
+      mirrors.forEach(function (mirror) { mirror.remove(); });
+      var box = target.getBoundingClientRect(), top = box.top, bottom = box.bottom;
+      if (rects.length) {
+        top = Math.min.apply(null, rects.map(function (rect) { return rect[1]; }));
+        bottom = Math.max.apply(null, rects.map(function (rect) { return rect[1] + rect[3]; }));
+      }
+      hatsScrollTo(target, top, bottom, block);
+      reply("done");
+      return;
+    }
+    if (data.act === "fold") {
+      var section = first && first.element.closest("details");
+      if (!section) { reply("none"); return; }
+      section.open = typeof data.open === "boolean" ? data.open : !section.open;
       reply("done");
       return;
     }
@@ -302311,6 +304518,9 @@ ${FRAME_TAG_SCRIPT}
     }
     return depth < 0;
   }
+  function computer(name) {
+    return addresses.computers !== null && Object.prototype.hasOwnProperty.call(addresses.computers, name);
+  }
   // The safe opener's rule (linkify's isSafeCardHref), and the bridge's length cap: an address either would refuse stays words.
   function opens(address) {
     if (address.length > ADDRESS_MAX) return false;
@@ -302319,7 +304529,50 @@ ${FRAME_TAG_SCRIPT}
     if (url.protocol === "https:") return true;
     if (url.protocol !== "http:") return false;
     var host = url.hostname.toLowerCase();
-    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX;
+    return LOOPBACK_HOSTS.indexOf(host) >= 0 || host.slice(-LOCALHOST_SUFFIX.length) === LOCALHOST_SUFFIX || computer(host);
+  }
+  // Every address the words write that the opener takes, in order and apart
+  // (linkify's addressesIn): each scheme-anchored one, then each computer's
+  // short name and port that no scheme-anchored match covers.
+  function addressesFound(text) {
+    var found = [];
+    var covered = [];
+    var match;
+    ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = ADDRESS_IN_TEXT.exec(text))) {
+      covered.push([match.index, match.index + match[0].length]);
+      var address = addressIn(match[0]);
+      if (address && opens(address)) found.push({ start: match.index, words: address, href: address });
+    }
+    if (addresses.computers === null) return found;
+    COMPUTER_ADDRESS_IN_TEXT.lastIndex = 0;
+    while ((match = COMPUTER_ADDRESS_IN_TEXT.exec(text))) {
+      var start = match.index;
+      var end = start + match[0].length;
+      if (start > 0 && COMPUTER_NAME_JOINED_AFTER.indexOf(text.charAt(start - 1)) >= 0) continue;
+      if (covered.some(function (range) { return start < range[1] && end > range[0]; })) continue;
+      var words = addressIn(match[0]);
+      var href = "http://" + words;
+      if (computer(words.slice(0, words.indexOf(":")).toLowerCase()) && opens(href)) found.push({ start: start, words: words, href: href });
+    }
+    return found.sort(function (a, b) { return a.start - b.start; });
+  }
+  // An address linked to a computer the host no longer names goes back to
+  // words: the person turned computer links off, or the computer left the list.
+  function unlinkAddresses() {
+    var parents = [];
+    document.querySelectorAll("a[data-inf-address]").forEach(function (link) {
+      if (opens(link.getAttribute("href") || "")) return;
+      var parent = link.parentNode;
+      parent.replaceChild(document.createTextNode(link.textContent), link);
+      if (parents.indexOf(parent) < 0) parents.push(parent);
+    });
+    if (!parents.length) return;
+    parents.forEach(function (parent) { parent.normalize(); });
+    // The same words in the same place: unlinking is not the body changing.
+    sizeWatch.takeRecords();
+    keyWatch.takeRecords();
+    resize();
   }
   // Links the addresses in a text node; answers the text nodes left around them.
   function linkAddresses(node) {
@@ -302327,20 +304580,16 @@ ${FRAME_TAG_SCRIPT}
     var parts = null;
     var rest = [];
     var at = 0;
-    var match;
-    ADDRESS_IN_TEXT.lastIndex = 0;
-    while ((match = ADDRESS_IN_TEXT.exec(text))) {
-      var address = addressIn(match[0]);
-      if (!address || !opens(address)) continue;
+    addressesFound(text).forEach(function (found) {
       parts = parts || document.createDocumentFragment();
-      if (match.index > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, match.index))));
+      if (found.start > at) rest.push(parts.appendChild(document.createTextNode(text.slice(at, found.start))));
       var link = document.createElement("a");
-      link.setAttribute("href", address);
+      link.setAttribute("href", found.href);
       link.setAttribute("data-inf-address", "");
-      link.textContent = address;
+      link.textContent = found.words;
       parts.appendChild(link);
-      at = match.index + address.length;
-    }
+      at = found.start + found.words.length;
+    });
     if (!parts) return [node];
     if (at < text.length) rest.push(parts.appendChild(document.createTextNode(text.slice(at))));
     node.parentNode.replaceChild(parts, node);
@@ -302483,7 +304732,7 @@ ${FRAME_TAG_SCRIPT}
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (var node = walker.nextNode(); node; node = walker.nextNode()) {
       var words = node.nodeValue;
-      if (!(named && (words.indexOf("-") >= 0 || words.indexOf("–") >= 0)) && !(addresses.on && words.indexOf("://") >= 0)) continue;
+      if (!(named && (words.indexOf("-") >= 0 || words.indexOf("–") >= 0)) && !(addresses.on && words.indexOf(addresses.computers ? ":" : "://") >= 0)) continue;
       if (!node.parentElement || node.parentElement.closest(UNLINKED)) continue;
       found.push(node);
     }
@@ -303051,6 +305300,259 @@ ${FRAME_TAG_SCRIPT}
     event.stopImmediatePropagation();
   }, true);
   window.addEventListener("keydown", function () { press.acted = false; }, true);
+`;
+  const FRAME_READ_RULE = `var infReadAloud = (function(exports) {
+  'use strict';
+  const INLINE = /* @__PURE__ */ new Set([
+    "a",
+    "abbr",
+    "b",
+    "bdi",
+    "bdo",
+    "cite",
+    "code",
+    "data",
+    "del",
+    "dfn",
+    "em",
+    "i",
+    "ins",
+    "kbd",
+    "mark",
+    "q",
+    "s",
+    "samp",
+    "small",
+    "span",
+    "strong",
+    "sub",
+    "sup",
+    "time",
+    "u",
+    "var",
+    "wbr",
+    "br",
+    "label"
+  ]);
+  const SKIPPED = /* @__PURE__ */ new Set([
+    "script",
+    "style",
+    "template",
+    "noscript",
+    "svg",
+    "canvas",
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "option",
+    "datalist",
+    "audio",
+    "video",
+    "iframe",
+    "object",
+    "embed",
+    "head",
+    "meta",
+    "link",
+    "title"
+  ]);
+  const BLOCK_TEXT = /* @__PURE__ */ new Set([
+    "p",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "h5",
+    "h6",
+    "blockquote",
+    "pre",
+    "dt",
+    "dd",
+    "li",
+    "figcaption",
+    "summary",
+    "legend"
+  ]);
+  const OPTION_INPUTS = "input[type=radio], input[type=checkbox]";
+  const squash = (text) => (text ?? "").replace(/\\s+/g, " ").trim();
+  function hidden(element) {
+    if (element.hasAttribute("hidden") || element.getAttribute("aria-hidden") === "true") return true;
+    const style = element.ownerDocument.defaultView?.getComputedStyle(element);
+    return style?.display === "none" || style?.visibility === "hidden";
+  }
+  function words(node) {
+    if (node.nodeType === 3) return node.textContent ?? "";
+    if (!(node instanceof Element) || hidden(node)) return "";
+    const name = node.localName;
+    if (SKIPPED.has(name)) return "";
+    if (name === "br") return " ";
+    if (name === "img") return node.getAttribute("alt") ?? "";
+    return Array.from(node.childNodes, words).join("");
+  }
+  function hasBlock(element) {
+    return Array.from(element.children).some((child) => {
+      const name = child.localName;
+      if (SKIPPED.has(name) || hidden(child)) return false;
+      return !INLINE.has(name) && name !== "img";
+    });
+  }
+  function optionWords(input) {
+    const own = input.closest("label");
+    if (own) return squash(words(own));
+    const id = input.getAttribute("id");
+    const named = id ? input.ownerDocument.querySelector(\`label[for="\${CSS.escape(id)}"]\`) : null;
+    return squash(named ? words(named) : input.getAttribute("aria-label"));
+  }
+  function readBody(root) {
+    const lines = [];
+    const owners = [];
+    const say = (text, owner, extra = {}) => {
+      const spoken = squash(text);
+      if (!spoken) return;
+      lines.push({ text: spoken, ...extra });
+      owners.push(owner);
+    };
+    function walk(element) {
+      if (element.localName === "select") {
+        choose(element);
+        return;
+      }
+      if (hidden(element) || SKIPPED.has(element.localName) || element.hasAttribute("data-inf-revision-offer"))
+        return;
+      const name = element.localName;
+      if (name === "figure") figure(element);
+      else if (name === "details") details(element);
+      else if (name === "fieldset") fieldset(element);
+      else if (name === "table") table(element);
+      else if (name === "img") say(element.getAttribute("alt") ?? "", element);
+      else if (BLOCK_TEXT.has(name) && !hasBlock(element)) {
+        say(words(element), element);
+        chooseWithin(element);
+      } else if (name === "label" && element.querySelector(OPTION_INPUTS) === null) {
+        say(words(element), element);
+        chooseWithin(element);
+      } else run(element);
+    }
+    function run(element) {
+      let pending = "";
+      const flush = () => {
+        say(pending, element);
+        pending = "";
+      };
+      for (const child of Array.from(element.childNodes)) {
+        if (child instanceof Element && !INLINE.has(child.localName) && child.localName !== "img") {
+          flush();
+          walk(child);
+        } else if (child instanceof Element && child.localName === "img") {
+          flush();
+          walk(child);
+        } else {
+          pending += words(child);
+          if (child instanceof Element && !hidden(child)) {
+            if (child.querySelector("select")) {
+              flush();
+              chooseWithin(child);
+            }
+          }
+        }
+      }
+      flush();
+    }
+    function figure(element) {
+      say(element.getAttribute("aria-label") ?? "", element);
+      for (const child of Array.from(element.children)) {
+        if (child.localName === "figcaption") continue;
+        walk(child);
+      }
+      const caption = element.querySelector(":scope > figcaption");
+      if (caption && !hidden(caption)) say(words(caption), caption);
+    }
+    function details(element) {
+      const summary = element.querySelector(":scope > summary");
+      if (element.hasAttribute("data-inf-tradeoff-table")) {
+        for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+        return;
+      }
+      if (summary) say(words(summary), summary);
+      if (!element.hasAttribute("open")) return;
+      for (const child of Array.from(element.children)) if (child !== summary) walk(child);
+    }
+    function fieldset(element) {
+      for (const child of Array.from(element.children)) {
+        if (child.localName === "legend") say(words(child), child);
+        else if (child.matches(OPTION_INPUTS) || child.localName === "label" || child.querySelector(OPTION_INPUTS))
+          options(child);
+        else walk(child);
+      }
+    }
+    function options(box) {
+      const inputs = box.matches(OPTION_INPUTS) ? [box] : Array.from(box.querySelectorAll(OPTION_INPUTS));
+      for (const input of inputs) {
+        if (hidden(input.closest("label") ?? input)) continue;
+        const label = input.closest("label");
+        const marked = input.hasAttribute("data-inf-recommended") || label?.hasAttribute("data-inf-recommended");
+        say(optionWords(input), label ?? input, marked ? { recommended: true } : {});
+      }
+      chooseWithin(box);
+    }
+    function chooseWithin(element) {
+      for (const select of Array.from(element.querySelectorAll("select"))) choose(select);
+    }
+    function choose(select) {
+      for (let up = select; up; up = up.parentElement) if (hidden(up)) return;
+      for (const option of Array.from(select.querySelectorAll("option"))) {
+        if (option.getAttribute("value") === "" || hidden(option)) continue;
+        say(
+          option.textContent ?? "",
+          option,
+          option.hasAttribute("data-inf-recommended") ? { recommended: true } : {}
+        );
+      }
+    }
+    function table(element) {
+      for (const row of Array.from(element.querySelectorAll("tr"))) {
+        if (hidden(row)) continue;
+        const cells = Array.from(row.children).map((cell) => squash(words(cell))).filter(Boolean);
+        say(cells.join(", "), row);
+      }
+    }
+    run(root);
+    return { lines, owners };
+  }
+  const CONTROLS = "a, button, input, select, textarea, label, [role=button]";
+  function lineAt(map, target) {
+    if (target.closest(CONTROLS)) return -1;
+    for (let at = target; at; at = at.parentElement) {
+      const index = map.owners.indexOf(at);
+      if (index >= 0) return index;
+    }
+    return -1;
+  }
+  exports.lineAt = lineAt;
+  exports.readBody = readBody;
+  Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+  return exports;
+})({});`;
+  const FRAME_READ_SCRIPT = `
+  ${FRAME_READ_RULE}
+  // The last read's owners, which a click names a line by, and whether the host reads them now. Named apart from
+  // the bridge's own reading function, the height it reports, which a var of that name would replace.
+  var aloud = { map: null, on: false };
+  function readLines(seq) {
+    var map = infReadAloud.readBody(document.body || document.documentElement);
+    aloud.map = map;
+    var lines = map.lines.slice(0, ${FRAME_READ_LINES_MAX}).map(function (line) {
+      var text = line.text.slice(0, ${FRAME_READ_LINE_MAX});
+      return line.recommended ? { text: text, recommended: true } : { text: text };
+    });
+    post({ type: "read-lines", seq: seq, lines: lines, language: (document.documentElement.lang || "").slice(0, 64) });
+  }
+  document.addEventListener("click", function (event) {
+    if (!aloud.on || !aloud.map || !(event.target instanceof Element)) return;
+    var line = infReadAloud.lineAt(aloud.map, event.target);
+    if (line >= 0 && line < ${FRAME_READ_LINES_MAX}) post({ type: "read-jump", line: line });
+  }, true);
 `;
   const FRAME_SOUND_SCRIPT = `  // A clip's length as the strip's clock shows it, m:ss, and in words.
   var soundClock = function (ms) {
@@ -303930,6 +306432,7 @@ ${FRAME_TAG_SCRIPT}
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_READ_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -303955,9 +306458,11 @@ ${FRAME_TAG_SCRIPT}
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
   var ADDRESS_MAX = ${FRAME_LINK_HREF_MAX};
+  var COMPUTER_ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(COMPUTER_ADDRESS_IN_TEXT)}, "gi");
+  var COMPUTER_NAME_JOINED_AFTER = ${JSON.stringify(COMPUTER_NAME_JOINED_AFTER)};
   var keys = { known: null, rested: null, quiet: null, lit: null, labels: null, named: false, nameRe: null, byName: {} };
   var entries = { known: null };
-  var addresses = { on: false };
+  var addresses = { on: false, computers: null };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
@@ -304255,6 +306760,19 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
         relabel();
         linkWords();
       }
+    } else if (data.type === "computers") {
+      var names = {};
+      var listed = false;
+      (Array.isArray(data.names) ? data.names : []).forEach(function (name) {
+        if (typeof name === "string") { names[name.toLowerCase()] = true; listed = true; }
+      });
+      addresses.computers = listed ? names : null;
+      if (!addresses.on) return;
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
+      else {
+        unlinkAddresses();
+        linkWords();
+      }
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -304327,8 +306845,8 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
       if (data.document !== documentId) return;
       cursorStepQuestion(data.step === -1 ? -1 : 1, data.fromButtons === true, data.top);
     } else if (data.type === "annotate-selection") {
-      // The phone's own Annotate in the selection's menu: the words selected now open the popover with its comment ready.
-      if (data.document === documentId) selectedAnnotation(true);
+      // The phone's own Annotate in the selection's menu, and Cursorless's comment: the words selected now open the popover with its comment ready. Visual mode or the cursor ends with the words kept, or the box taking focus would end it and clear them.
+      if (data.document === documentId && selectedAnnotation(true)) visualEnd(true, true);
     } else if (data.type === "reveal") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || !Number.isSafeInteger(data.start)) return;
       var stamp = document.querySelector("[data-inf-revision-offer]");
@@ -304361,6 +306879,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
+    } else if (data.type === "read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      readLines(data.seq);
+    } else if (data.type === "reading") {
+      if (data.document !== documentId) return;
+      aloud.on = data.on === true;
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
@@ -304762,7 +307286,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-s9ArOFEJ4rVVesBp5mordBMyGAusrd8lVTLjsudrUXA=";
+  const FRAME_BRIDGE_SHA256 = "sha256-O3lCXbG7G1ErYbphi4xTCGAUi871hDEweiw9mt0PqAA=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -305717,20 +308241,20 @@ ${FRAME_KEYBOARD_SCRIPT}
         { key: "}", meta: true, alt: true, shift: true }
       ]
     },
-    // The queue of cards that need the captain's hands on a screen
-    // (docs/keyboard.md, "Screen steps"); run again it shows the next one.
-    "cards.screen-steps": {
+    // A letter, not the next new card's bracket mirrored: with ⌥ held a Mac reports a bracket as
+    // the quote it types, which no chord matches, while a letter falls back to its physical key.
+    "cards.back": {
       get label() {
-        return commandScreenSteps();
+        return commandCardsBack();
       },
       get searchWords() {
-        return searchWords(commandScreenStepsWords());
+        return searchWords(commandCardsBackWords());
       },
       scope: "window",
       runs: "shell",
       repeat: false,
       risk: "navigate",
-      keys: [{ key: "s", meta: true, alt: true, shift: true }]
+      keys: [{ key: "b", meta: true, alt: true }]
     },
     // The list view of the main stage (docs/renderer.md, "The list view"),
     // shared by every window; the key is the switch beside the pager's.
@@ -306137,6 +308661,22 @@ ${FRAME_KEYBOARD_SCRIPT}
         return searchWords(commandCardsSoundWords());
       }
     },
+    // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
+    // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+    // key the phone reads on.
+    "cards.read-aloud": {
+      get label() {
+        return commandCardsReadAloud();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "r", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandCardsReadAloudWords());
+      }
+    },
     // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
     // Activity (INF-2261), the crewmate's session and the browser's pages,
     // and on a card about a task its way to them (INF-358). No key of their
@@ -306338,6 +308878,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [],
       get searchWords() {
         return searchWords(commandTaskEditTagsWords());
+      }
+    },
+    // The shown task record's Fast path or Leave fast path (docs/task-graph.md,
+    // "Priority"): presses the record's own button, so a task at Urgent goes
+    // back to the priority it had.
+    "task.fast-path": {
+      get label() {
+        return commandTaskFastPath();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "edit",
+      keys: [{ key: "f", meta: true, alt: true, shift: true }],
+      get searchWords() {
+        return searchWords(commandTaskFastPathWords());
       }
     },
     "cards.show-browser": {
@@ -306742,6 +309298,22 @@ ${FRAME_KEYBOARD_SCRIPT}
       keys: [],
       get searchWords() {
         return searchWords(commandAmbientStyleWords());
+      }
+    },
+    // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes
+    // the whole screen, hides the top bar and folds the side panels, or goes back.
+    // Offered only while Settings → Appearance's Zen mode switch is on.
+    "window.zen": {
+      get label() {
+        return commandWindowZen();
+      },
+      scope: "window",
+      runs: "shell",
+      repeat: false,
+      risk: "view",
+      keys: [{ key: "z", meta: true, alt: true }],
+      get searchWords() {
+        return searchWords(commandWindowZenWords());
       }
     },
     // Settings → Appearance's Group crew animation, one command for each of its
@@ -307257,6 +309829,11 @@ ${FRAME_KEYBOARD_SCRIPT}
       "not-a-setting",
       "Starts or stops a run of decision model requests; nothing is set"
     ],
+    "project-stages": [
+      "not-a-setting",
+      "Changes the project map's saved goals, tracks and links; nothing a panel sets"
+    ],
+    "project-map": ["ruling", "The Project map switch is the captain's own, in Settings → General"],
     "project-runs-on": true,
     "device-invite": ["credential", "Makes a joining link for a new computer"],
     "private-site-allow": ["consent", "Widens what every task browser may reach"],
@@ -307325,12 +309902,24 @@ ${FRAME_KEYBOARD_SCRIPT}
     "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
     dictation: true,
     hats: true,
+    "hats-type-at-cursor": true,
     "cursorless-cheatsheet": [
       "ruling",
       "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless"
     ],
+    "card-button-words": [
+      "ruling",
+      "The switch for saying a card's button is the captain's own, in Settings → Keyboard"
+    ],
     "hats-line-height": true,
+    "line-enders": [
+      "ruling",
+      "Line enders are the captain's own, in Settings → Keyboard, since they send messages"
+    ],
     "cursorless-card-cursor": true,
+    "cursorless-engine": true,
+    "window-title-names-view": true,
+    "next-tab-follows-view": true,
     "firstmate-model": true,
     "firstmate-account": true,
     "crew-slots": true,
@@ -307369,6 +309958,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     "project-batch-control": true,
     "cost-limit": true,
     "summary-point": true,
+    "early-reset": true,
     "crew-actions": [
       "consent",
       "Crew actions is the captain's choice of how much the crew does without a yes"
@@ -307385,6 +309975,18 @@ ${FRAME_KEYBOARD_SCRIPT}
       "consent",
       "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's"
     ],
+    "daily-lock": [
+      "consent",
+      "Whether the captain's screens lock until their daily confirmation is their own choice, never a panel's"
+    ],
+    "daily-lock-confirm": [
+      "consent",
+      "Only the captain says they did the day's money visualization, never a panel"
+    ],
+    "tool-activity": [
+      "consent",
+      "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's"
+    ],
     "window-wash": true,
     "window-size": true,
     "crew-model-names": true,
@@ -307393,11 +309995,17 @@ ${FRAME_KEYBOARD_SCRIPT}
     "side-by-side-views": true,
     "new-opens-cards": true,
     "choice-leaves-at-once": true,
+    "card-back": true,
+    "read-cards-aloud": true,
     "build-contents": true,
     "crew-finishes-declared": true,
-    "screen-steps": true,
     "send-opens-conversation": true,
+    "fast-path-presses": true,
+    "computer-links": true,
+    "zen-mode": true,
+    "zen-mode-offered": true,
     "task-key-names": true,
+    "tradeoff-chart": true,
     "ambient-music": true,
     // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
     "ambient-own-style": true,
@@ -307547,6 +310155,14 @@ ${FRAME_KEYBOARD_SCRIPT}
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
     "connector-zoom": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-batch": [
+      "consent",
+      "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
+    ],
+    "connector-usage": [
       "consent",
       "Answers a consent or runs an act the captain's click or typed words give; never a panel's"
     ],
@@ -307879,7 +310495,8 @@ ${FRAME_KEYBOARD_SCRIPT}
     "knowledge.findings",
     "knowledge.entry",
     "knowledge.direction",
-    "settings.current"
+    "settings.current",
+    "cursorless.cheatsheet"
   ];
   const panelReadNameSchema = _enum(PANEL_READ_NAMES);
   const panelSettingNameSchema$1 = _enum(
@@ -311243,13 +313860,13 @@ ${FRAME_KEYBOARD_SCRIPT}
     return `<div data-inf-tradeoff-chart="scatter" aria-hidden="true"><div data-inf-tradeoff-axis="up">${escapeHtml(up)}</div><div data-inf-tradeoff-plane>${cells.join("")}</div><div data-inf-tradeoff-axis="across">${escapeHtml(across)}</div></div>`;
   }
   const CHARTED = " data-inf-tradeoff-charted";
-  function withTradeoffCharts(html) {
+  function withTradeoffCharts(html, draw) {
     const tables = tradeoffTables(html);
     if (tables.length === 0) return html;
     const edits = [];
     for (const table of tables) {
       const own2 = table.rows.every((row) => row.placed);
-      const chart = table.headings.length === 2 ? scatterChart(table, own2) : radarChart(table, own2);
+      const chart = draw ? draw(table, own2) : table.headings.length === 2 ? scatterChart(table, own2) : radarChart(table, own2);
       const written = html.slice(table.start, table.end);
       const fold = `<details data-inf-tradeoff-table><summary>${escapeHtml(cardTradeoffTable())}</summary>${written}</details>`;
       if (!own2) {
@@ -311279,6 +313896,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     for (const edit of edits) out = `${out.slice(0, edit.at)}${edit.put}${out.slice(edit.end)}`;
     return out;
   }
+  const barsChart = (table, own2) => {
+    const options = table.rows.map((row) => {
+      const bars = table.headings.map(
+        (heading, i) => `<div data-inf-tradeoff-bar-name>${escapeHtml(heading)}</div><span data-inf-tradeoff-bar="${row.levels[i] ?? "low"}"><i></i><i></i><i></i></span>`
+      );
+      return `<div${pickAttributes(row)}><p>${optionWords(row, own2)}</p><div data-inf-tradeoff-bars>${bars.join("")}</div></div>`;
+    });
+    return `<div data-inf-tradeoff-chart="bars" aria-hidden="true"><div data-inf-tradeoff-rows>${options.join("")}</div></div>`;
+  };
+  function withChosenTradeoffCharts(html, chart) {
+    return withTradeoffCharts(html, chart === "bars" ? barsChart : void 0);
+  }
+  const TRADEOFF_CHARTS = ["bars", "radar"];
+  _enum(TRADEOFF_CHARTS);
+  const DEFAULT_TRADEOFF_CHART = "bars";
   const WORDING_MARKS_MAX_PIECES = 600;
   const WORDING_MARKS_MIN_SHARED = 0.25;
   const SEGMENTER = new Intl.Segmenter("en", { granularity: "word" });
@@ -311453,7 +314085,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     }).join("");
     return linked2.split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replaceAll("\n", "<br>")}</p>`).join("");
   }
-  function cardBodyMarkup(body, marks = []) {
+  function cardBodyMarkup(body, marks = [], chart = DEFAULT_TRADEOFF_CHART) {
     const html = cardBodyHtml(body);
     if (html !== body) return { html, marked: false };
     const parts = cardNavigationParts(body);
@@ -311470,16 +314102,16 @@ ${FRAME_KEYBOARD_SCRIPT}
       marked = `${marked.slice(0, at)}${targets.includes(start) ? ` data-inf-target="${start}"` : ""}${changed ? ` data-inf-changed="${n}"` : ""}${marked.slice(at)}`;
       if (changed) bars.push(n);
     }
-    if (bars.length === 0) return { html: drawnParts(marked), marked: false };
+    if (bars.length === 0) return { html: drawnParts(marked, chart), marked: false };
     const anchors = bars.map((n) => `[data-inf-changed="${n}"]{anchor-name:--fm-new-${n}}`).join("");
     const drawn = bars.map((n) => `<i data-inf-bar="" style="position-anchor:--fm-new-${n}"></i>`).join("");
     return {
-      html: `${drawnParts(marked)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
+      html: `${drawnParts(marked, chart)}<style>${anchors}</style><div data-inf-bars="" aria-hidden="true">${drawn}</div>`,
       marked: true
     };
   }
-  function drawnParts(html) {
-    return withWordings(withTradeoffCharts(withAppParts(html)));
+  function drawnParts(html, chart) {
+    return withWordings(withChosenTradeoffCharts(withAppParts(html), chart));
   }
   const revealsCss = `/* Shared by the shell and frame documents; no geometry or close choreography. */
 [data-in-place-reveal="drift"] {
@@ -311746,6 +314378,38 @@ a:hover {
 :root:lang(ar) body * {
   letter-spacing: 0;
 }
+`;
+  const TRADEOFF_BARS_STYLE = `
+  [data-inf-tradeoff-chart="bars"] { container-type: inline-size; }
+  [data-inf-tradeoff-rows] {
+    display: grid; row-gap: var(--space-2);
+    grid-template-columns: minmax(0, 5fr) max-content minmax(0, 4fr);
+  }
+  [data-inf-tradeoff-rows] > [data-inf-tradeoff-pick] {
+    grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+    column-gap: var(--space-3); row-gap: var(--space-1); align-items: center;
+    padding: var(--space-2) var(--space-3);
+  }
+  [data-inf-tradeoff-rows] p { grid-column: 1; margin: 0; }
+  [data-inf-tradeoff-bars] {
+    grid-column: 2 / -1; display: grid; grid-template-columns: subgrid;
+    column-gap: var(--space-3); row-gap: var(--space-1); align-items: center;
+  }
+  [data-inf-tradeoff-bar-name] {
+    font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--fg-3);
+    white-space: nowrap;
+  }
+  [data-inf-tradeoff-bar] { display: flex; gap: 2px; height: 8px; }
+  [data-inf-tradeoff-bar] > i { flex: 1; border-radius: 2px; background: var(--line-1); }
+  [data-inf-tradeoff-bar] > i:first-child, [data-inf-tradeoff-bar="medium"] > i:nth-child(2),
+  [data-inf-tradeoff-bar="high"] > i { background: var(--fg-2); }
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar] > i:first-child,
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="medium"] > i:nth-child(2),
+  :is([data-inf-tradeoff-recommended], [data-inf-tradeoff-default]) [data-inf-tradeoff-bar="high"] > i { background: var(--accent); }
+  @container (max-width: 600px) {
+    [data-inf-tradeoff-rows] { grid-template-columns: max-content minmax(0, 1fr); }
+    [data-inf-tradeoff-rows] p, [data-inf-tradeoff-bars] { grid-column: 1 / -1; }
+  }
 `;
   const FONT_URL = /url\(\s*['"]?\.\.\/assets\/fonts\/([A-Za-z0-9._-]+)['"]?\s*\)/g;
   function frameFontFaces(css = fontsCss) {
@@ -312266,11 +314930,12 @@ a:hover {
   [data-inf-as-built] { margin-top: var(--space-1); margin-inline-end: var(--space-1); }
   /* The tradeoff chart (docs/card-authoring.md, "The tradeoff chart"),
      drawn from the author's table marked data-inf-tradeoff: each option one
-     mark that a press picks, the question's own option picked with it. Two
-     headings are one plane, the first up and the second across; three or
-     more are a small radar on each option. Outward, up and right are always
-     more of a heading. The recommended option's mark takes the accent, and
-     the picked one its ring filled and an accent border. */
+     mark that a press picks, the question's own option picked with it. Bars
+     are the default (TRADEOFF_BARS_STYLE); under Radar two headings are one
+     plane, the first up and the second across, and three or more a small
+     radar on each option. Outward, up and right are always more of a
+     heading. The recommended option's mark takes the accent, and the picked
+     one its ring filled and an accent border. */
   [data-inf-tradeoff-chart] { margin: var(--space-2) 0; }
   /* A charted option shows once, on the chart: its label and control leave
      view but stay in the form, so the keyboard still reaches and picks it,
@@ -312424,7 +315089,8 @@ a:hover {
       effectsCss,
       revealsCss,
       frameFontFaces(),
-      FRAME_BASE_STYLE
+      FRAME_BASE_STYLE,
+      TRADEOFF_BARS_STYLE
     ].join("\n");
     return cached;
   }
@@ -313055,57 +315721,6 @@ ${startersHtml()}`;
     object({ ok: literal(true) }),
     object({ ok: literal(false), text: string() })
   ]);
-  const HERE = {
-    this: "this computer"
-  };
-  const HERE_IN = {
-    en: [HERE.this],
-    de: ["diesem Computer", "dieser Computer", "diesen Computer", ["dieses Computers", "von {name}"]],
-    es: ["esta computadora", "este ordenador", "este equipo"],
-    fr: ["cet ordinateur"],
-    ja: ["このコンピューター", "このコンピュータ"],
-    ko: ["이 컴퓨터"],
-    "pt-BR": [
-      "este computador",
-      "esse computador",
-      ["neste computador", "em {name}"],
-      ["nesse computador", "em {name}"],
-      ["deste computador", "de {name}"],
-      ["desse computador", "de {name}"]
-    ],
-    ru: [
-      "этот компьютер",
-      "этом компьютере",
-      "этого компьютера",
-      "этому компьютеру",
-      "этим компьютером"
-    ],
-    vi: ["máy tính này"],
-    "zh-Hans": ["这台电脑", "此电脑"],
-    "zh-Hant": ["這台電腦", "此電腦"],
-    ar: ["هذا الحاسوب", "هذا الكمبيوتر"],
-    pl: [
-      ["ten komputer", "komputer {name}"],
-      ["tego komputera", "komputera {name}"],
-      ["temu komputerowi", "komputerowi {name}"],
-      ["tym komputerze", "komputerze {name}"],
-      ["tym komputerem", "komputerem {name}"]
-    ]
-  };
-  const capitalized = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  const HERE_FORMS = new Map(
-    Object.values(HERE_IN).flat().flatMap((form) => {
-      const [said, around] = typeof form === "string" ? [form, "{name}"] : form;
-      return [
-        [said, around],
-        [capitalized(said), capitalized(around)]
-      ];
-    }).sort(([a], [b]) => b.length - a.length)
-  );
-  new RegExp(
-    [...HERE_FORMS.keys()].map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"),
-    "g"
-  );
   const appFollowStepSchema = _enum(["getting", "waiting", "restarting", "cannot", "failed"]);
   const appFollowReasonSchema = _enum([
     "package-manager",
@@ -313592,6 +316207,12 @@ ${startersHtml()}`;
        * change), so Settings → General offers that row on this Mac too.
        */
       wordsActs: literal(true).optional(),
+      /**
+       * The first mate's computer keeps the project map and its Project map
+       * switch (`inf:settings:project-map:*`, the `project-stages` contract
+       * change), so Settings → General offers that row on this Mac too.
+       */
+      projectMap: literal(true).optional(),
       /**
        * The first mate takes a whole set of pictures in one message (the
        * `message-picture-sets` contract change), so a message from this Mac may
@@ -314476,6 +317097,12 @@ ${startersHtml()}`;
       viaTurn: boolean().optional(),
       warning: boolean().optional()
     }).optional(),
+    /**
+     * The ids of the login a Claude account, or its setup token, signs in as,
+     * for a home to tell whether two accounts are one login
+     * (`early-limit-reset.md`). Compared, never shown, and no credential.
+     */
+    loginIds: object({ account: string(), organization: string() }).optional(),
     /**
      * Who set the address a Claude subscription's requests go to, when Claude
      * Code's settings name an address and no token command. Absent otherwise.
@@ -316077,6 +318704,22 @@ ${startersHtml()}`;
       })
     }
   });
+  function panelComputerLoad(load) {
+    if (!load) return { status: "unknown" };
+    return {
+      status: load.status,
+      runs: load.runs.map((run) => ({
+        taskId: run.taskId,
+        state: run.state,
+        ahead: run.ahead,
+        ...run.priority === void 0 ? {} : { priority: run.priority },
+        demand: { cpu: run.demand.cpu, memoryBytes: run.demand.memoryBytes },
+        ...run.diskFreeBytes !== void 0 ? { reason: "disk" } : run.reason === void 0 ? {} : { reason: run.reason },
+        ...run.ageMs === void 0 ? {} : { ageMs: run.ageMs },
+        ...run.runningMs === void 0 ? {} : { runningMs: run.runningMs }
+      }))
+    };
+  }
   const RESOURCE_SAMPLE_MS = 250;
   const RESOURCE_MAX_SAMPLE_MS = 5e3;
   const RESOURCE_MAX_AGE_MS = 1e4;
@@ -316268,7 +318911,8 @@ ${startersHtml()}`;
       computers: view.computers.map((computer) => ({
         computerId: computer.computerId,
         label: computer.label,
-        reading: panelReading(computer.reading)
+        reading: panelReading(computer.reading),
+        load: panelComputerLoad(computer.load)
       }))
     };
   }
@@ -317512,6 +320156,15 @@ ${startersHtml()}`;
     /** Ends a refusal on one of that computer's own accounts on the captain's word (`AccountVault.tryAgain`). */
     "inf:sign-ins:try-again": {
       request: tuple([object({ accountId: string().min(1).max(256) })])
+    },
+    /**
+     * Ends the spent allowance held since `since` on one of that computer's
+     * own accounts before its named reset (`AccountVault.endSpentHold`), from
+     * the contract change `early-limit-reset`: the home read the same login
+     * with room again. A hold that began later stays.
+     */
+    "inf:sign-ins:limit-reset": {
+      request: tuple([object({ accountId: string().min(1).max(256), since: number() })])
     },
     /**
      * Check now in the allowance reader's sheet for one of that computer's
@@ -321298,6 +323951,14 @@ ${startersHtml()}`;
      */
     package: literal("deb").optional(),
     /**
+     * The asking app is open on this home as a view, not a computer that runs
+     * its work: a listed key of a computer that controls this home gets the
+     * home's own bundle, so a fork build can follow the home's version
+     * (docs/view.md, "A fork build follows the home's own copy"). A home from
+     * before refuses the field, and that app cannot follow.
+     */
+    view: literal(true).optional(),
+    /**
      * Asks only whether the code is still open, and sends nothing (from
      * protocol 8.15): the home answers 204, or the same refusal. A command
      * asks it before it downloads Firstmate from its published release
@@ -324054,6 +326715,16 @@ ${startersHtml()}`;
       invalidate: { events: (event) => KNOWLEDGE_EVENTS.has(event.type) },
       description: "What one task's work declared it used: each revision it relied on beside the current one."
     }),
+    // Whether the daily lock covers the screen (docs/daily-lock.md). Every
+    // confirmation, switch change and new day pushes the whole state.
+    "daily-lock.state": entry({
+      channel: "inf:daily-lock:get",
+      args: noArgs,
+      toRequest: () => [],
+      invalidate: { valueFromPush: "inf:daily-lock:changed" },
+      // i18n-exempt: told to a panel's author and the crew, never shown in the window
+      description: "Whether the daily lock covers the screen, and when the next day starts."
+    }),
     // The captain's preferences (talk-to-personalize Step 1): the theme and
     // the rail layout the host applies to the window. Written by the window's
     // own controls and by the Firstmate's `personalize` tool alike; every
@@ -324080,6 +326751,22 @@ ${startersHtml()}`;
       },
       // i18n-exempt: told to a panel's author and the crew, never shown in the window
       description: "The current value of each named app setting a panel may read: look, sound and a few switches."
+    }),
+    // The person's own Talon words, from this window's own computer (docs/hats.md,
+    // "The cheatsheet"): a host channel, so a window that shows another computer's
+    // first mate still reads the file on the computer Talon presses keys on. The
+    // window turns the answer into the page's data (`presentCheatsheet`).
+    "cursorless.cheatsheet": entry({
+      channel: "inf:cursorless:spoken-forms",
+      args: noArgs,
+      toRequest: () => [],
+      // The file changes when Talon reloads its words, with no event the app hears.
+      invalidate: {
+        pollMs: 5e3,
+        sameValue: (current, next2) => JSON.stringify(current) === JSON.stringify(next2)
+      },
+      // i18n-exempt: told to a panel's author and the crew, never shown in the window
+      description: "The Cursorless cheatsheet's data: Cursorless's own spoken forms, or the person's own Talon words read on the window's computer."
     }),
     // The record, through SQL (plugin data surface, Phase B; src/shared/sql.ts):
     // a read-only query over the published views the plugin's grant names -
@@ -324620,6 +327307,79 @@ ${startersHtml()}`;
   }
   function sharePreviewPage(preview) {
     return `<div data-share-preview-page data-inf-target="${PREVIEW_PAGE_PART}" style="padding:var(--space-3);display:flow-root"><h1 data-share-preview-title style="font-size:var(--text-md);font-weight:500;margin:0 0 var(--space-3)">${escapeText(preview.title)}</h1>${preview.html}</div>`;
+  }
+  const HATS_ANSWER_TIMEOUT_MS = 1e3;
+  class FrameHatsAsk {
+    seq = 0;
+    /** The number of the read the page last answered: rectangles kept for a flash or highlight are dropped once the page has read again (`cardRectsNow`). */
+    lastRead = 0;
+    waiting = /* @__PURE__ */ new Map();
+    next() {
+      return ++this.seq;
+    }
+    ask(seq, kind, send2) {
+      return new Promise((resolve) => {
+        const finish = (answer) => {
+          globalThis.clearTimeout(timer);
+          if (this.waiting.get(seq) === finish) this.waiting.delete(seq);
+          resolve(
+            answer?.type === kind ? answer : void 0
+          );
+        };
+        const timer = globalThis.setTimeout(() => finish(void 0), HATS_ANSWER_TIMEOUT_MS);
+        this.waiting.get(seq)?.(void 0);
+        this.waiting.set(seq, finish);
+        send2();
+      });
+    }
+    /**
+     * The lines of words the page shows inside `view`, with the number the next
+     * place and act name this read by; the page first sets `leading`, Line
+     * height for hats' spacing or null for its own (docs/hats.md).
+     */
+    async read(send2, view, leading) {
+      if (!send2) return void 0;
+      const seq = this.next();
+      const answer = await this.ask(
+        seq,
+        "hats-lines",
+        () => send2({ type: "hats-read", seq, view, leading })
+      );
+      if (answer) this.lastRead = seq;
+      return answer ? { seq, lines: answer.lines, values: answer.values, cursor: answer.cursor } : void 0;
+    }
+    async place(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.points;
+    }
+    /** The rectangles of each `[line, from, to]` of a read, in the page's pixels. */
+    async measure(send2, seq, at) {
+      if (!send2) return void 0;
+      return (await this.ask(seq, "hats-placed", () => send2({ type: "hats-place", seq, at })))?.boxes;
+    }
+    async act(send2, ask) {
+      if (!send2) return void 0;
+      return (await this.ask(ask.seq, "hats-acted", () => send2({ type: "hats-act", ...ask })))?.result;
+    }
+    async insert(send2, text) {
+      return this.act(send2, {
+        seq: this.next(),
+        act: "insert",
+        line: 0,
+        from: 0,
+        to: 0,
+        word: text,
+        text
+      });
+    }
+    /** Hands a page's answer to the ask for its sequence number, if one is waiting. */
+    answer(message) {
+      this.waiting.get(message.seq)?.(message);
+    }
+    /** Lets every waiting ask go with no answer, as when the frame is gone. */
+    clear() {
+      for (const finish of [...this.waiting.values()]) finish(void 0);
+    }
   }
   function recordBarOf(task) {
     if (task.status === "done") return null;
@@ -325406,6 +328166,9 @@ svg { ${pinned} }
   const questionings = /* @__PURE__ */ new Map();
   const questioned = (message) => message.end === true ? "end" : message.top === void 0 || message.height === void 0 ? "none" : { top: message.top, height: message.height };
   const pressed = () => document.hasFocus() && navigator.userActivation.isActive;
+  let following = false;
+  const hats = new FrameHatsAsk();
+  const hatsSend = (message) => send({ ...message, document: documentID });
   let next = 0;
   const collections = /* @__PURE__ */ new Map();
   const send = (message) => frame?.contentWindow?.postMessage({ fm: 2, ...message }, "*");
@@ -325561,11 +328324,11 @@ svg { ${pinned} }
         break;
       // INF-1524: a link opens in the phone's own browser, a draft goes to the message box and a key opens its record.
       case "link":
-        if (pressed() && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
+        if ((pressed() || following) && isSafeCardHref(message.href)) void native({ type: "link", href: message.href }).catch(() => {
         });
         break;
       case "draft":
-        if (pressed()) void native({ type: "draft", text: message.text }).catch(() => {
+        if (pressed() || following) void native({ type: "draft", text: message.text }).catch(() => {
         });
         break;
       // A block's Copy whose copy the web view refused: the device's clipboard takes its text on the captain's own press.
@@ -325611,6 +328374,11 @@ svg { ${pinned} }
         done(questioned(message));
         break;
       }
+      case "hats-lines":
+      case "hats-placed":
+      case "hats-acted":
+        hats.answer(message);
+        break;
       case "revealed": {
         const done = reveals.get(message.seq);
         if (!done) break;
@@ -325828,6 +328596,29 @@ svg { ${pinned} }
       if (input.expanded || typeof state !== "string") return;
       if (bodyDrawn) send({ type: "expanded", document: documentID, index, state });
       else handedBack = { index, state };
+    },
+    // The body's own lines beside the hat, the places of the hat's word in them, then the act on the place under the hat;
+    // the phone read the word from the screen, so a place counts only where its characters are drawn under the hat. The
+    // read is a band around the hat, since a long body holds more lines than one read hands out.
+    async hat(ask) {
+      if (!documentID || !frame || input.expanded || ask.act !== "take" && ask.act !== "follow" || typeof ask.word !== "string" || !ask.word) return "moved";
+      const box = frame.getBoundingClientRect(), x = ask.x - box.left, y = ask.y - box.top;
+      const read = await hats.read(hatsSend, { left: 0, top: y - 48, right: box.width, bottom: y + 48 }, null);
+      if (!read) return "moved";
+      const places = [];
+      read.lines.forEach((line22, index) => {
+        for (let at = line22.text.indexOf(ask.word); at >= 0 && places.length < 256; at = line22.text.indexOf(ask.word, at + 1)) places.push([index, at, at + ask.word.length]);
+      });
+      if (!places.length) return "moved";
+      const boxes = await hats.measure(hatsSend, read.seq, places) ?? [];
+      const under = places.find((_, index) => (boxes[index] ?? []).some(([left, top, width, height]) => x >= left - 4 && x <= left + width + 4 && y >= top - 4 && y <= top + height + 4));
+      if (!under) return "moved";
+      const [line2, from, to] = under;
+      if (ask.act === "take") frame.focus({ preventScroll: true });
+      following = ask.act === "follow";
+      const acted = await hats.act(hatsSend, { seq: read.seq, act: ask.act, line: line2, from, to, word: ask.word });
+      following = false;
+      return acted ?? "moved";
     },
     reveal(value) {
       const note = cardNoteSchema.safeParse(value);

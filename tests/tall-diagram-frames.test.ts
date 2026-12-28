@@ -5,6 +5,7 @@ import { drawCardDiagrams } from "../src/shared/cardDiagram";
 import { FRAME_BRIDGE_VERSION } from "../src/shared/plugins/bridge";
 import { FRAME_CSP } from "../src/shared/plugins/containment";
 import { buildFrameDocument } from "../src/shared/plugins/frameDocument";
+import { ENGINE_INSTALL_BUDGET, installEngines } from "./helpers/playwrightEngines";
 
 // FORK-115, part tall-step-diagrams: a step diagram draws top to bottom in a phone's
 // column and left to right in the Mac's usual card, in both engines the phones use
@@ -57,6 +58,8 @@ const ENGINES: [string, BrowserType][] = [
   ["webkit", webkit],
 ];
 
+beforeAll(() => installEngines(ENGINES.map(([, engine]) => engine)), ENGINE_INSTALL_BUDGET);
+
 describe.each(
   ENGINES.flatMap(([name, engine]) =>
     CARDS.map(([card, diagram]) => [card, name, engine, diagram] as const),
@@ -68,7 +71,8 @@ describe.each(
     browser = await engine.launch();
   });
   afterAll(async () => {
-    await browser.close();
+    // A launch that failed leaves no browser, and its own error is the one to read.
+    await browser?.close();
   });
 
   // A phone's column, an iPad held upright's, and the Mac's usual card.

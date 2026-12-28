@@ -9,14 +9,18 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.getinfinitary.app.CardReader
+import com.getinfinitary.app.ClockSpeech
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiObject2
 import org.json.JSONObject
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.util.regex.Pattern
@@ -30,11 +34,15 @@ import kotlin.math.min
  * picture opens the picture viewer; a tapped diagram opens with its caption, a double-tap enlarges it, a second fits it
  * again and a swipe down while fitted closes it; a proof log opens in the log reader with its text drawn; the body's
  * Play plays a recording to its end and Play again plays it once more; a clip plays in the strip under the body only on
- * its Listen press, holds on Pause and pauses when the app leaves; a reply turns the card over to its thread on the back,
- * where the first mate's answer joins it, and an answer that lands while the face shows neither moves nor turns the card;
- * out of reach the card's own controls are off, the body's choice is refused and
- * nothing is replayed; a body choice leaves at the tap; a refused put-aside brings the card back with the computer's
- * words; a note's Got it closes it; a picture card that arrived while the phone was away asks for its picture once in
+ * its Listen press, holds on Pause and pauses when the app leaves; the speaker reads the card aloud in a strip that steps
+ * with a stand-in speech clock, jumps to a tapped body line, goes back and forward, pauses, changes speed, pauses when
+ * the app leaves and stops, a clip and a reading taking the sound in turn, Ctrl+Alt+S starting and stopping it and Read cards aloud turned off
+ * ending it and taking the speaker away; a reply turns the card over to its thread on the back, where the first mate's
+ * answer joins it, a thread message and the message box's reply each read aloud from their own speaker, and an answer
+ * that lands while the face shows neither moves nor turns the card;
+ * out of reach the card's own controls are off, the body's choice is refused and nothing is replayed; a body choice
+ * leaves at the tap and ends the card's reading; a refused put-aside brings the card back with the computer's words; a
+ * note's Got it closes it; a picture card that arrived while the phone was away asks for its picture once in
  * reach; the body follows the system's dark theme; the choices sit at the trailing edge with the default last; and a
  * card minimized on the computer waits in Tasks, whose row brings it back on Home and on the computer.
  *
@@ -45,6 +53,11 @@ import kotlin.math.min
  */
 @RunWith(AndroidJUnit4::class)
 class CardsMediaJourney : Journey() {
+    // An emulator in CI has no voice installed and no sound device, so a clock ends each line (`ClockSpeech`).
+    @Before fun speechClock() = instrumentation.runOnMainSync { CardReader.speech = ClockSpeech(LINE_MS) }
+
+    @After fun ownSpeech() = instrumentation.runOnMainSync { CardReader.stop(); CardReader.enable(true); CardReader.speech = null }
+
     // One test: the join link works once, so every step reads the one home the first step joined.
     @Test fun cardMediaAndBody() {
         launchFresh()
@@ -64,6 +77,7 @@ class CardsMediaJourney : Journey() {
         readTheLog(fixture.getString("log"))
         playTheDemo()
         playTheClip()
+        readTheCardAloud()
         replyInTheThread(chart, fixture.getString("replyAnswer"))
         refuseOutOfReach()
         chooseFromTheBody(chartColumn)
@@ -184,6 +198,130 @@ class CardsMediaJourney : Journey() {
         toggleReads(PLAY, "Leaving the app stopped the clip")
     }
 
+    /**
+     * The iPhone's `verifyCardReading` ("Reading a card aloud", docs/android.md): the speaker reads the shown card in a
+     * strip with its line count, which steps with the stand-in clock, jumps to a tapped body line, goes back and forward,
+     * pauses, changes speed, pauses when the app leaves and stops; a clip and a reading take the sound in turn, one
+     * stopping the other.
+     */
+    private fun readTheCardAloud() {
+        assertFalse("Nothing reads before the press\n${dump()}", exists(reading()))
+        val speaker = cardSpeaker()
+        assertEquals(READ_ALOUD, speaker.contentDescription)
+        speaker.click()
+        val count = reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
+        assertTrue("The strip starts at the title: ${count.text}", count.text.startsWith("Line 1 of "))
+        speakerReads(STOP_READING, "The speaker now stops the reading")
+        assertTrue("A reading takes the sound from the clip that was playing\n${dump()}", waitForGone(soundStrip()))
+        // Pause at once, so the checks below drive a reading that holds still.
+        readingControl("card-reading-toggle").click()
+        readingToggleReads(PLAY, "Pause holds the reading")
+        // Step on to a later line first, so the jump below has somewhere to come back from whatever line the pause caught.
+        readingControl("card-reading-forward").click()
+        readingControl("card-reading-forward").click()
+        val stepped = readingCount()
+        assertFalse("Two lines forward leave the first two: $stepped", stepped.startsWith("Line 1 of ") || stepped.startsWith("Line 2 of "))
+        // A tap on the body's own first line, the reading's second after the title, jumps the reading there.
+        reveal("the body's first line", By.text(BODY_FIRST_LINE)).click()
+        eventually("A tap on a body line jumps the reading to it") { readingCount().startsWith("Line 2 of ") }
+        readingToggleReads(PLAY, "A jump keeps a paused reading paused")
+        val held = readingCount()
+        readingControl("card-reading-forward").click()
+        eventually("A line forward moves the paused reading") { readingCount() != held }
+        readingControl("card-reading-back").click()
+        eventually("A line back moves it again") { readingCount() == held }
+        assertEquals("Speed 1\u00D7", readingControl("card-reading-speed").contentDescription)
+        readingControl("card-reading-speed").click()
+        eventually("The speed button steps the speed") { readingControl("card-reading-speed").contentDescription == "Speed 1.25\u00D7" }
+        // Play goes on, and the stand-in clock ends the line so the reading moves on by itself.
+        readingControl("card-reading-toggle").click()
+        readingToggleReads(PAUSE, "Play goes on")
+        eventually("The speech clock ends the line and the reading moves on by itself", READ_START_MS) { readingCount().startsWith("Line 3 of ") }
+        picture("card-reading")
+        // Leaving the app pauses the reading, as it pauses a clip, and it waits paused on the card when the app comes back.
+        device.pressHome()
+        waitForStop()
+        bringBack()
+        reveal("the reading strip after coming back", reading())
+        readingToggleReads(PLAY, "Leaving the app paused the reading")
+        // A sound clip takes the sound back and stops the reading.
+        reveal("the clip's Listen button", By.text(LISTEN), By.desc(LISTEN)).click()
+        reveal("the sound strip's toggle", soundToggle(), timeout = PLAYER_MS)
+        assertTrue("A clip stops the reading\n${dump()}", waitForGone(reading()))
+        speakerReads(READ_ALOUD, "A clip stops the reading")
+        // Stop ends a reading and leaves the card as it was.
+        cardSpeaker().click()
+        reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
+        readingControl("card-reading-stop").click()
+        assertTrue("Stop ends the reading\n${dump()}", waitForGone(reading()))
+        speakerReads(READ_ALOUD, "The speaker reads Read aloud again")
+        // Ctrl+Alt+S starts a reading of the shown card and, pressed again, stops it.
+        readKey()
+        reveal("the reading Ctrl+Alt+S started", By.res("card-reading-count"), timeout = READ_START_MS)
+        readKey()
+        assertTrue("Ctrl+Alt+S pressed again stops it\n${dump()}", waitForGone(reading()))
+        speakerReads(READ_ALOUD, "Ctrl+Alt+S pressed again stops it")
+        // Read cards aloud turned off, as Settings' switch does (PhoneSettingsScreensTest presses it), stops a reading
+        // and takes the speaker away; on again brings the speaker back.
+        cardSpeaker().click()
+        reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
+        instrumentation.runOnMainSync { CardReader.enable(false) }
+        assertTrue("Turning Read cards aloud off stops the reading\n${dump()}", waitForGone(reading()))
+        assertTrue("Turning Read cards aloud off takes the speaker away\n${dump()}", waitForGone(By.res("read-aloud-card")))
+        instrumentation.runOnMainSync { CardReader.enable(true) }
+        speakerReads(READ_ALOUD, "Turned on again, the speaker comes back")
+    }
+
+    private fun readKey() = device.pressKeyCode(
+        KeyEvent.KEYCODE_S, KeyEvent.META_CTRL_ON or KeyEvent.META_CTRL_LEFT_ON or KeyEvent.META_ALT_ON or KeyEvent.META_ALT_LEFT_ON,
+    )
+
+    private fun reading(): BySelector = By.res("card-reading")
+
+    private fun readingControl(tag: String): UiObject2 = reveal("the reading strip's $tag", By.res(tag))
+
+    private fun readingCount(): String = readingControl("card-reading-count").text
+
+    /** A tap on a body line can leave the strip below the column's edge, so the toggle is scrolled to before it is read. */
+    private fun readingToggleReads(word: String, why: String) {
+        eventually("$why: the reading's toggle never read $word") { revealOrNull(listOf(By.res("card-reading-toggle")))?.contentDescription == word }
+    }
+
+    private fun speakerReads(word: String, why: String) {
+        eventually("$why: the speaker never read $word") { shownSpeaker()?.contentDescription == word }
+    }
+
+    private fun cardSpeaker(): UiObject2 = eventually("Never showed in the card's bar: the card's speaker") { shownSpeaker() }
+
+    /**
+     * The shown card's speaker. It sits in the card's bar, above the scrolling column `reveal` looks in, so it is found by
+     * that column's width instead, which also leaves out a speaker on the next card's bar.
+     */
+    private fun shownSpeaker(): UiObject2? = runCatching {
+        val column = shownColumn()?.visibleBounds ?: return@runCatching null
+        device.findObjects(By.res("read-aloud-card")).firstOrNull { node ->
+            val bounds = node.visibleBounds
+            !bounds.isEmpty && bounds.centerX() in column.left until column.right
+        }
+    }.getOrNull()
+
+    /**
+     * The iPhone's thread steps: a first mate message in the thread reads from its own speaker in the strip, and the
+     * message box's reply from its own, each ended by Stop, with the card still turned over.
+     */
+    private fun readFromTheThread() {
+        reveal("a thread message's speaker", By.res("read-aloud-message")).click()
+        // The back's strip sits in its foot, under the thread's own scroll that `reveal` looks in, and stays on screen.
+        requireVisible(reading(), "the thread message's reading strip", timeout = READ_START_MS)
+        requireVisible(By.res("card-reading-stop"), "the thread message strip's Stop").click()
+        assertTrue("Stop ends a message's reading\n${dump()}", waitForGone(reading()))
+        requireVisible(By.res("read-aloud-reply"), "the message box reply's speaker").click()
+        requireVisible(reading(), "the reply's reading strip", timeout = READ_START_MS)
+        requireVisible(By.res("card-reading-stop"), "the reply strip's Stop").click()
+        assertTrue("Stop ends the reply's reading\n${dump()}", waitForGone(reading()))
+        requireVisible(By.res("card-back"), "The card stays turned over")
+    }
+
     private fun replyInTheThread(chart: String, answer: String) {
         reveal("the reply field", By.res("card-reply")).text = REPLY
         // Send takes a press only once the card's draft holds the words, a recomposition after the field shows them.
@@ -210,6 +348,7 @@ class CardsMediaJourney : Journey() {
         reveal("the thread's latest line on the face", By.res("thread-cue")).click()
         reveal("the answer that landed in the thread", line)
         picture("card-thread")
+        readFromTheThread()
         // Back to the face, where the body and its choice are.
         turnTheCard()
         assertTrue("The face hides the back\n${dump()}", waitForGone(By.res("card-back")))
@@ -243,10 +382,16 @@ class CardsMediaJourney : Journey() {
         val before = actWrites()
         home("hold-card-action")
         requireVisible(chartColumn, "the chart card on the stage")
+        // A reading stops with the card's answer.
+        cardSpeaker().click()
+        reveal("the reading's line count", By.res("card-reading-count"), timeout = READ_START_MS)
         reveal("the body's choice", By.text(BODY_CHOICE)).click()
         home("card-action-held")
         assertTrue("A body choice shows at the tap, before the computer answers\n${dump()}", waitForGone(chartColumn))
         picture("card-choice-at-tap")
+        var reads = true
+        instrumentation.runOnMainSync { reads = CardReader.isReading }
+        assertFalse("An answer stops the reading with the card", reads)
         home("release-card-action")
         requireAbsent(chartColumn, "The computer's answer leaves the choice as shown")
         val ending = eventually("The computer recorded the body's choice") {
@@ -598,6 +743,10 @@ class CardsMediaJourney : Journey() {
         /** The phone says Out of reach after its 20-second grace, and coming back can take a reconnect's backoff. */
         const val REACH_CHANGE_MS = 40_000L
         const val PLAYER_MS = 15_000L
+        /** One line at speed 1 on the stand-in clock, long enough that a press lands before the line ends. */
+        const val LINE_MS = 2_000L
+        /** A reading starts once the body answers its lines, at most its own three seconds. */
+        const val READ_START_MS = 20_000L
         const val LOG_MS = 20_000L
         const val POLL_MS = 250L
         const val HELD_PRESS_MS = 1_500L
@@ -626,6 +775,9 @@ class CardsMediaJourney : Journey() {
         const val LISTEN_LABEL = "Listen, 20 seconds"
         const val SOUND_CAPTION = "The harbour bell at the north entrance."
         const val PLAY = "Play"
+        const val READ_ALOUD = "Read aloud"
+        const val STOP_READING = "Stop reading"
+        const val BODY_FIRST_LINE = "The survey is ready for your reply."
         const val PAUSE = "Pause"
         const val REPLY = "Keep the northern entrance clear."
         const val BODY_CHOICE = "Choose from the body"

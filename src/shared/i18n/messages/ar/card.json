@@ -469,6 +469,7 @@
   "cardLeaveHide": "إخفاء",
   "cardLeaveHidePanelRest": "إخفاء · يبقى العرض متاحًا",
   "cardLeaveHideRest": "إخفاء · تستمر المهمة",
+  "cardLinkGone": "لم تعد هذه البطاقة موجودة.",
   "cardLinkInputEmpty": "لم يصل شيء من الرابط بعد.",
   "cardLinkInputLead": "كتب هذا أشخاص لديهم الرابط. الأسماء هي ما كتبوه، ولم يتحقق منها أحد.",
   "cardLinkInputOpen": "من الرابط: {counts}",

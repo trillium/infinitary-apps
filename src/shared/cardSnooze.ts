@@ -22,7 +22,7 @@ const TOMORROW_AT = 8;
 /** A snooze this far out is a typo, not a plan. */
 export const SNOOZE_LONGEST_MS = 366 * 24 * HOUR_MS;
 
-type Wall = { year: number; month: number; day: number; hour: number; minute: number };
+export type Wall = { year: number; month: number; day: number; hour: number; minute: number };
 
 /** Whether `zone` names a time zone this runtime knows. */
 export function isTimeZone(zone: string): boolean {
@@ -34,7 +34,7 @@ export function isTimeZone(zone: string): boolean {
   }
 }
 
-function wallOf(ms: number, zone: string): Wall {
+export function wallOf(ms: number, zone: string): Wall {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: zone,
     hourCycle: "h23",
@@ -55,7 +55,7 @@ function wallOf(ms: number, zone: string): Wall {
 }
 
 /** The instant a wall clock reads in `zone`; a gap in the clock lands just after it. */
-function instantOf(wall: Wall, zone: string): number {
+export function instantOf(wall: Wall, zone: string): number {
   const asUtc = Date.UTC(wall.year, wall.month - 1, wall.day, wall.hour, wall.minute);
   let guess = asUtc;
   // The offset at the guess may differ from the offset at the answer across a

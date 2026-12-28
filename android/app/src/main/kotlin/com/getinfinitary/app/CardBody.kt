@@ -134,6 +134,8 @@ class CardBody(
         fun annotationIdle() {}
         /** Escape in the body turned Point at off. */
         fun pointExit() {}
+        /** While this card's body is read aloud, a tap landed in its line `line` (`CardBodyRead`). */
+        fun readJump(line: Int) {}
     }
 
     /** Where a picked part or range of words sits in the body view, in dp from its top left. */
@@ -223,6 +225,7 @@ class CardBody(
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             WebViewCompat.addDocumentStartJavaScript(this, CLAIMS, setOf("*"))
             WebViewCompat.addDocumentStartJavaScript(this, FOCUS, setOf("*"))
+            CardBodyRead.script(context)?.let { WebViewCompat.addDocumentStartJavaScript(this, it, setOf("*")) }
         }
         // Chromium's Android accessibility (System WebView 133 among others) remembers which nodes it shows as leaves by
         // their memory address, and forgets only when a node's children change in a WebView whose accessibility has
@@ -255,6 +258,13 @@ class CardBody(
         super.onFocusChanged(gainFocus, direction, previouslyFocusedRect)
         if (!closed) events.focus(pageBox?.takeIf { gainFocus })
     }
+
+    private val read = CardBodyRead(this) { line -> if (!closed) events.readJump(line) }
+
+    /** Reading aloud: the drawn body's lines in drawn order, or null while it cannot answer. */
+    suspend fun readLines() = if (closed || covering != null || !ready) null else read.lines()
+
+    fun readingOn(on: Boolean) { if (!closed && covering == null) read.on(on) }
 
     /** The body's own sideways controls, as its frame last reported them, and the touch on them (`CardBodyTouches`). */
     private val touches = CardBodyTouches(ViewConfiguration.get(context).scaledTouchSlop)
@@ -557,6 +567,7 @@ class CardBody(
                 answer(null)
             }
             "image", "demo", "log" -> { payload?.let(events::present); answer(null) }
+            "read" -> { read.heard(payload["read"]); answer(null) }
             "sound" -> {
                 // The page checked the clip is one this card's body names; this checks it is a minted clip's name once more.
                 val src = payload["src"].text
@@ -809,6 +820,7 @@ class CardBody(
             window.addEventListener("message",function(event){var frame=document.querySelector("iframe");if(!frame||event.source!==frame.contentWindow)return;
             var box=event.data&&event.data.cardFocus;if(!Array.isArray(box))return;if(box.length===4){var at=frame.getBoundingClientRect();box=[box[0]+at.left,box[1]+at.top,box[2],box[3]];}
             window.webkit.messageHandlers.cardHost.postMessage({type:"focus",box:box}).catch(function(){});});})();</script>
+            ${CardBodyRead.PAGE}
             <script src="${PhoneCardPage.RUNTIME}"></script></head><body></body></html>
         """.trimIndent()
     }

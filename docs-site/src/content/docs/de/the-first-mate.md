@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "fb91b4ea095a405d"
+    "344f7b5ab7c5fffb"
   "#choosing-its-model":
     "1c170c380fa1cb10"
   "#keep-its-computer-on":
@@ -164,6 +164,9 @@ Eine Nachricht, die du sendest, kommt unten in der Unterhaltung dazu, und die An
 Bringt die Antwort eine Karte mit, erscheint diese Karte vor der Unterhaltung, und Esc auf der Karte holt die Unterhaltung zurück.
 Esc schließt die Unterhaltung und zeigt wieder deine Karten.
 Sie zu öffnen und zu lesen sagt deinem ersten Offizier nichts.
+
+In den Antworten deines Ersten Offiziers sind auch eine Karten-ID wie `card-fm-165-fe1b84`, eine Webadresse und der Schlüssel einer Aufgabe Links: Klicke darauf oder drücke Enter, um sie zu öffnen.
+Eine ID, die dein Computer nicht führt, bleibt einfacher Text.
 
 ## Sein Modell wählen {#choosing-its-model}
 

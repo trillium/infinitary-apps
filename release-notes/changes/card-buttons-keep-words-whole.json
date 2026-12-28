@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "card-buttons-keep-words-whole",
+      "kind": "fix",
+      "area": "cards",
+      "title": "Card buttons keep their words whole",
+      "body": "On a narrower card, a long recommended button could squeeze the buttons beside it until a word broke in two, such as \"chang\" over \"e\". The buttons now move onto more rows instead, so every word that fits stays whole. On Linux and Windows, where the keys shown in the buttons are longer, words broke at many more card widths.",
+      "picture": {
+        "dark": "card-buttons-keep-words-whole-dark.webp",
+        "light": "card-buttons-keep-words-whole-light.webp",
+        "alt": "A narrow card with Keep changes in my fork and Ask on each change on rows of their own above a long recommended button and Chat, every word whole"
+      },
+      "noDocsSite": "No page describes how a card's buttons share rows.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

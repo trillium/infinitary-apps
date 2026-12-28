@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { markWebViewPage } from "../webView/webViewPage";
 import {
   applyHats,
+  applyTypeAtCursor,
   hatsActive,
   hatsView,
   rereadHats,
@@ -41,6 +42,14 @@ describe("the hats state", () => {
   it("draws hats from the start, as the switch ships on", () => {
     applyHats(DEFAULT_HATS);
     expect(hatsActive(hatsView())).toBe(true);
+  });
+
+  // FORK-860 part 1: the switch is saved apart from the row, so a pushed row must not forget it.
+  it("keeps the saved type-at-cursor switch when the hats row is pushed again", () => {
+    expect(hatsView().typeAtCursor).toBeNull();
+    applyTypeAtCursor(false);
+    applyHats(DEFAULT_HATS);
+    expect(hatsView().typeAtCursor).toBe(false);
   });
 
   it("counts a row not yet read as off: no hats and no toggle until the saved row arrives", () => {

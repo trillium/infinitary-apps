@@ -1,7 +1,7 @@
 import type { GetTextActionOptions, IDE } from "../../lib-common/index";
 import { FlashStyle } from "../../lib-common/index";
 import type { Target } from "../typings/target.types";
-import { ensureSingleTarget, flashTargets } from "../util/targetUtils";
+import { ensureSingleTarget, flashTargets, takenText } from "../util/targetUtils";
 import type { ActionReturnValue } from "./actions.types";
 
 export class GetText {
@@ -25,7 +25,7 @@ export class GetText {
     }
 
     return {
-      returnValue: targets.map((target) => target.contentText),
+      returnValue: targets.map(takenText),
       thatTargets: targets,
     };
   }

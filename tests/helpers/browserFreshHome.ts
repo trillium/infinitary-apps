@@ -19,6 +19,7 @@ import { openDatabase } from "../../src/core/storage/db";
 import { SettingsStore } from "../../src/core/storage/settingsStore";
 import { seedTask } from "../../src/core/tasks/seedTask";
 import type { CrewStory, FreshHomeAnswers, StoryPush } from "./browserProvided";
+import { seedCheatsheetOff } from "./phoneCheatsheetOff";
 
 /**
  * The fresh home (docs/testing.md, "The browser layer"): once per run, before
@@ -104,6 +105,16 @@ function saveHatsLineHeightOff(home: string): void {
   }
 }
 
+/** The daily lock ships on and would cover the window a test draws, so each home saves it off. */
+function saveDailyLockOff(home: string): void {
+  const db = openDatabase(home);
+  try {
+    new SettingsStore(db).setDailyLockOn(false);
+  } finally {
+    db.close();
+  }
+}
+
 /** The boot under way; one core boots at a time, as it sets the environment it reads. */
 let booting: Promise<unknown> = Promise.resolve();
 
@@ -169,6 +180,12 @@ async function bootAndRead<T>(
       { recursive: true },
     );
     saveHatsLineHeightOff(home);
+    saveDailyLockOff(home);
+    // The Cursorless panel ships on and stands on the right rail once its gate
+    // opens (docs/hats.md, "The cheatsheet"): its frame, which never loads in a
+    // page, asks main whether it runs, and its rail room narrows every layout a
+    // test measures.
+    seedCheatsheetOff(home);
     await seed?.(home);
     const core = await startCore({
       app: {

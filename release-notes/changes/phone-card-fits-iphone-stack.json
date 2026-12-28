@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "id": "phone-card-fits-iphone-stack",
+      "kind": "fix",
+      "area": "devices",
+      "title": "The iPhone alpha opens again instead of closing at launch",
+      "body": "A build of Infinitary α made from the newest code closed about two seconds after it opened on an iPhone, before its first card showed. Drawing a card needed more working memory than an iPhone gives an app for that. A card now needs far less, so the app opens and stays open.",
+      "noPicture": "Cards look as they did; the app no longer closes before the first one shows.",
+      "noDocsSite": "No docs site page describes the fork's own alpha build of the phone app.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}

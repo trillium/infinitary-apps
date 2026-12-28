@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "row-controls-comments-name-fast-path",
+      "reason": "Names the Fast path bolt beside Start and the pin in two code comments about a Tasks row's hover controls; it changes no code a person runs."
+    }
+  ]
+}

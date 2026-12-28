@@ -1,5 +1,6 @@
 package com.getinfinitary.kit
 
+import java.text.NumberFormat
 import java.time.Instant
 import java.time.ZoneId
 import java.time.chrono.IsoChronology
@@ -61,6 +62,10 @@ object PhoneFormats {
 
     /** A whole number with no grouping, as the Mac writes one inside an age or a duration. */
     internal fun whole(number: Long): String = number.toString()
+
+    /** A number with up to two decimals and no grouping, in the phone's own decimal mark: `1.25` is `1,25` on a German phone. */
+    fun decimal(number: Double, locale: Locale = this.locale): String =
+        NumberFormat.getNumberInstance(locale).apply { isGroupingUsed = false; minimumFractionDigits = 0; maximumFractionDigits = 2 }.format(number)
 
     /** A short age beside a fact, as the feed writes it: `now`, `5m`, `2h`, `3d` (`feedRelativeAge`, src/shared/relativeAge.ts). */
     fun relativeAge(at: Double, now: Double): String {

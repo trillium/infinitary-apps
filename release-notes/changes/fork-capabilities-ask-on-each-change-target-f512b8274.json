@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "fork-capabilities-ask-on-each-change-target-f512b8274",
+      "reason": "Names a landed commit in the fork's .capabilities/ask-on-each-change-target.md; it changes no code a person runs."
+    }
+  ]
+}

@@ -27,6 +27,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -189,6 +190,8 @@ internal fun CardBack(
     modifier: Modifier,
     /** The card the back turns from, which Report beside the size names. */
     card: PhoneCard? = null,
+    /** Read aloud, which reads the title and the thread, while the card offers it. */
+    onRead: (() -> Unit)? = null,
     foot: @Composable () -> Unit,
 ) {
     val palette = LocalPalette.current
@@ -224,6 +227,7 @@ internal fun CardBack(
                 Spacer(Modifier.weight(1f))
                 Text(PhoneCardWords.threadCount(messages.size).uppercase(), style = PhoneFonts.micro, color = palette.muted,
                     modifier = Modifier.testTag("thread-count"))
+                if (card != null) onRead?.let { CardReadButton(card.id, "read-aloud-thread", it) }
                 CardSizeButton()
                 card?.let { CardReportButton(session, it) }
                 // A tap the back's scroll or the row took still puts the card aside, as on the face (`tapThroughScroll`).
@@ -253,12 +257,15 @@ internal fun CardBack(
                 modifier = Modifier.fillMaxWidth().verticalScroll(whole, reverseScrolling = true),
                 content = {
                     if (headStays) Box(Modifier) else head()
-                    ThreadScroller(session, messages, working, onNote)
+                    CompositionLocalProvider(LocalReadingCard provides card?.id) { ThreadScroller(session, messages, working, onNote) }
                     Column(
                         Modifier.fillMaxWidth().drawBehind { drawRect(palette.line, size = size.copy(height = 1.dp.toPx())) }
                             .padding(top = PhoneTheme.space2, bottom = PhoneTheme.space3),
                         verticalArrangement = Arrangement.spacedBy(PhoneTheme.space2),
-                    ) { foot() }
+                    ) {
+                        if (card != null && CardReader.isReading(card.id)) CardReadingStrip()
+                        foot()
+                    }
                 },
             ) { (top, thread, footer), limits ->
                 val loose = limits.copy(minHeight = 0, maxHeight = Constraints.Infinity)
@@ -396,7 +403,7 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
     val text = PhoneSentLine.words(message)
     val notes = message["notes"].list
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(PhoneTheme.space2)) {
             Text(PhoneCardWords.threadWho[who] ?: who, style = PhoneFonts.mono, color = whoColor(who), modifier = Modifier.alignByBaseline())
             if (message["sending"].flag) {
                 Text(PhoneMessages.`phoneCommonSendingEllipsis`(), style = PhoneFonts.micro, color = palette.muted,
@@ -404,6 +411,9 @@ private fun ThreadLine(session: PhoneSession, message: JsonElement, onNote: (sus
             } else message["at"].numeric?.let {
                 Text(PhoneFormats.time(it), style = PhoneFonts.micro, color = palette.muted, modifier = Modifier.alignByBaseline())
             }
+            Spacer(Modifier.weight(1f))
+            // A button, not a long-press menu: the words below keep their own long press for selecting text.
+            LocalReadingCard.current?.let { MessageReadButton(threadReadLines(message), it) }
         }
         if (text.isNotEmpty() || (notes.isEmpty() && sent == null && files.isEmpty())) {
             Text(linkedWords(text, palette.accent), style = PhoneFonts.callout, color = if (who == "host") palette.secondary else palette.text,

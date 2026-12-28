@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "upstream-release-own-notes",
+      "reason": "The docs site's What's new on a fork credits each upstream release the fork took in as one squashed commit with its own changes, and each fork build with only what the fork added; upstream's own releases list what they did before, the fork does not publish its docs site, and the app's own What's new card is unchanged."
+    }
+  ]
+}

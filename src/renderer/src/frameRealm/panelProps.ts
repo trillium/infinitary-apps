@@ -220,6 +220,8 @@ function frameTasks(bridge: FrameBridgeApi): PanelTasks {
         .then((result) => result as PanelMoveResult),
     pin: (taskId, pinned) =>
       bridge.action("tasks.pin", { taskId, pinned }).then((result) => result as PanelMoveResult),
+    fastPath: (taskId, on) =>
+      bridge.action("tasks.fastPath", { taskId, on }).then((result) => result as PanelMoveResult),
   };
 }
 
@@ -241,6 +243,7 @@ export function frameView(state: unknown): PanelView {
         shownTaskId?: unknown;
         litTaskId?: unknown;
         focusedProjectId?: unknown;
+        fastPath?: unknown;
       };
     } | null
   )?.view;
@@ -251,7 +254,13 @@ export function frameView(state: unknown): PanelView {
   const litTaskId = typeof view?.litTaskId === "string" ? view.litTaskId : null;
   const focusedProjectId =
     typeof view?.focusedProjectId === "string" ? view.focusedProjectId : null;
-  return { openTaskIds, shownTaskId, litTaskId, focusedProjectId };
+  return {
+    openTaskIds,
+    shownTaskId,
+    litTaskId,
+    focusedProjectId,
+    ...(view?.fastPath === true ? { fastPath: true } : {}),
+  };
 }
 
 /**

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { FakeIDE, Position, type ScopeType } from "../cursorless/lib-common/index";
 import { LanguageDefinition } from "../cursorless/lib-engine/languages/LanguageDefinition";
 import type { HatLine } from "../hats/hatTargets";
-import { SLOT_SPAN, WindowEditor } from "../hats/windowEditor";
+import { WindowEditor } from "../hats/windowEditor";
 import { WebTreeSitter } from "./webTreeSitter";
 
 const require = createRequire(import.meta.url);
@@ -49,12 +49,11 @@ function codeEditor(languageId: string, code: string): WindowEditor {
       shown: { from: 0, to: text.length },
       top: at * 20,
       left: 0,
-      yShift: 0,
     }),
   );
   return new WindowEditor(
     lines,
-    lines.map((_, at) => at * SLOT_SPAN),
+    lines.map((_, at) => at),
     0,
     "code:test",
     languageId,

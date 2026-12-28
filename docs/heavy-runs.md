@@ -100,6 +100,13 @@ Both operations carry stable operation identities and clear the shell cap and sh
 A timeout is an unknown outcome, not evidence that the host did nothing.
 Windows starts no supervisor and sends no receipt; the line takes a run's launch from its own process table there instead ("On Windows").
 
+## The captain's fast path
+
+A task at priority 0 (Urgent) starts its waiting runs before any other waiting run, in the home's line and, through the home's order, in each work computer's line.
+The captain's Fast path press writes that priority (`docs/task-graph.md`, "The captain's fast path"), and Leave fast path puts back the one it had.
+The fast path never stops or pauses a running run, and never skips the room or memory-pressure checks below: a fast-path run still waits for room and for pressure to ease.
+While a fast-path run waits for room, normal runs stop passing it once its passing window ends.
+
 ## Capacity and pressure
 
 Admission consumes the existing completed resource sample, not another CPU sampling loop.
@@ -539,6 +546,8 @@ The home reads standing overrides through `TaskService.passingOverridesForComput
 Closed tasks remain eligible because a declared process group can survive its task closing; `overridePasses` retains the recorded hold and version scope.
 Every computer that takes work runs the home's contract major, so the home asks each one for its load and grants it the load capability.
 The iPhone and iPad app retains its existing surface and ignores these optional facts.
+A panel reads each computer's line through `computers.resources` (`load` on each computer, `panelComputerLoad` in `src/shared/panelLoad.ts`): task id, state, runs ahead, priority, demand, reason, `ageMs` and `runningMs`, with no run id, process count, free room, disk figure, command or path.
+A computer that sends no line reads `unknown` with no runs, never an empty line (`personal-panels.md`).
 
 ## Checks
 

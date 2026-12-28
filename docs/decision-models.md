@@ -200,7 +200,7 @@ Settings words each row from the catalog in the window's language (`DecisionsGro
 Each entry has a kind:
 
 - `always-on`: Infinitary needs it to work; its switch shows on and locked (task classification).
-- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question, the action review and, in this fork, the bot comment screen).
+- `default-on`: on until the person turns it off (reply checks, which Settings names Propose standing direction, the computer question, the awake question, the reviewer question, the saved-reset question, the merge question, the action review and, in this fork, the bot comment screen and cards that no longer apply).
 - `needs-ok`: off until the person agrees to its own disclosure in the consent dialog, once (the event screen, the reader check and requests inside a job, below).
 
 The person's switches are their own settings row, `decision-uses`, holding only the uses they switched.
@@ -221,12 +221,15 @@ The listed uses are:
   Its disclosure names what leaves: each event's summary, such as an email's sender and subject, which anyone who can email the person writes.
 - `bot-comments`, Screen bot comments: before a pull request comment wake, each new comment a bot wrote is asked `work`, `nothing` or `unclear` from the bot's name, the comment's kind, its file and line and its words with HTML comments and images taken out, kept to 10,000 characters with both ends (`src/core/decisions/botCommentScreen.ts`), and only `nothing` keeps it out of the wake (`docs/forge.md`, "Comments on a pull request").
   The fork ships it on, as it does every feature it adds, and a failed or doubtful answer changes nothing, because only `nothing` leaves a comment out.
+- `stale-cards`, Cards that no longer apply: when a typed fact behind an open crewmate or first mate card moves, one question asks `current`, `overtaken` or `unclear` from the card's title, buttons, clipped words and the facts with their times, and an answered `overtaken` ends the card in place while the abstention marks it (`docs/stale-cards.md`).
+  The fork ships it on, as it does every feature it adds.
 - `card-reader`, Reader check on cards: two readings of a crewmate's card once it is up, told to its author as facts (`docs/card-authoring.md`, "The reader check").
   It needs the person's OK because it asks four questions on every crewmate card, which on the person's own models costs a few seconds and some allowance each time.
 - `saved-reset`, Use a saved reset or wait: when work waits on a Codex account whose Use saved resets on their own is on, and no account at that level has room, the question reads the account's plan, each allowance's percent left and hours until it refills, its saved resets and which work waits, and answers `use` or `wait`; an abstention waits (`docs/quota.md`, "Saved resets on their own").
   It is asked once per spent allowance and only for an account whose switch the person turned on, and its facts are allowance numbers, so it is on by default like the reviewer question.
 - `tags`, Tag tasks automatically: each new task in a project with tags is asked, one request per task, which of the project's tags fit it, reading its project, title, goal, the person's words and its parent's title, and Check existing tasks asks older tasks the same way (`docs/task-tags.md`, "Automatic tagging").
-  It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag.
+  It is on by default like task classification, whose facts it reads, and asks nothing while no project has a tag or a goal.
+  The same switch also lets each new task of a project with a goal be asked which gate or stage it serves (`docs/project-stages.md`, "Tasks").
 - `inside-job`, Screen approval requests: when a crewmate's ordinary add or change in a project would raise a card and its task already holds the person's Allow for this task on adds and changes in another project, the question reads one such yes at a time, its lines and the reason on the card it was given on, and the new request's method, project and path, never its own reason, and answers `inside`, `outside` or `unsure` within one 15-second screening; only `inside` runs the call, once, after the captain's checks are read again (`docs/integrations.md`, "Inside a job you allowed").
   It needs the person's OK because a yes they gave then reaches a request they never saw.
 - `merge`, Merge under your directions: at a merge offer the app compares the card’s account with the status and added and deleted line counts of every changed file, and for a changed test file how many tests the change added, removed and newly skipped there, the task’s recorded origin, care and review at the offered version, the risk radar the crewmate declared on the card, the person’s words and the applicable standing directions.

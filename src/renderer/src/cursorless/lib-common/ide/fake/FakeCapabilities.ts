@@ -1,7 +1,7 @@
-import type { Capabilities } from "../types/Capabilities";
+import type { Capabilities, CommandCapabilityMap } from "../types/Capabilities";
 
 export class FakeCapabilities implements Capabilities {
-  commands = {
+  commands: CommandCapabilityMap = {
     clipboardPaste: undefined,
     clipboardCopy: undefined,
     toggleLineComment: undefined,

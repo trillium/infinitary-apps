@@ -1,6 +1,14 @@
-import { type HatsSettings, hatStyleMap } from "@shared/hats";
+import type { CursorlessEngineSettings } from "@shared/cursorlessEngine";
+import {
+  DEFAULT_HAT_STABILITY,
+  type HatStabilityChoice,
+  type HatsSettings,
+  hatStyleMap,
+} from "@shared/hats";
+import { useCardVisual } from "../cards/cardVisual";
 import {
   HatStability,
+  Position,
   Range,
   type TextEditor,
   type Token,
@@ -14,8 +22,8 @@ import {
 import { tokenize } from "../cursorless/lib-engine/tokenizer/index";
 import { allocateHats } from "../cursorless/lib-engine/util/allocateHats";
 import type { SharedRanking } from "../cursorless/lib-engine/util/allocateHats/getRankedTokens";
-import { type HatLine, type HatScan, pointIn } from "./hatTargets";
-import { BoxEditor, type EditLogEntry, SLOT_SPAN, WindowEditor } from "./windowEditor";
+import { type HatLine, type HatScan, offsetIn, pointIn } from "./hatTargets";
+import { BoxEditor, type EditLogEntry, WindowEditor } from "./windowEditor";
 import { forgetHighlights, redrawHighlights } from "./windowFlash";
 import { type WindowEditors, WindowIde } from "./windowIde";
 
@@ -42,21 +50,46 @@ export type PlacedHat = {
 /** A hat on a word of a card's page, whose place only that page can measure. */
 export type FramedHat = { hat: TokenHat; line: HatLine };
 
+/** Cursorless's own stability for each choice of Settings' Hat stability row. */
+const HAT_STABILITY: Record<HatStabilityChoice, HatStability> = {
+  greedy: HatStability.greedy,
+  balanced: HatStability.balanced,
+  stable: HatStability.stable,
+};
+
 /** The IDE the allocator and the engine share (`windowIde.ts`). */
 export const windowIde = new WindowIde();
 const splitter = new TokenGraphemeSplitter(windowIde, new DisabledTalonSpokenForms());
+
+/**
+ * Gives the engine Settings' word separators as its own configuration, which
+ * its tokenizer reads, so a spoken command finds the same words the hats sit
+ * on. Separators already set are left alone: each change tells the engine's
+ * configuration listeners.
+ */
+export function configureEngine(settings: CursorlessEngineSettings): void {
+  const configuration = windowIde.configuration;
+  const separators = configuration.getOwnConfiguration("wordSeparators");
+  if (
+    separators.length !== settings.wordSeparators.length ||
+    separators.some((separator, index) => separator !== settings.wordSeparators[index])
+  ) {
+    configuration.mockConfiguration("wordSeparators", [...settings.wordSeparators]);
+  }
+}
 
 /** The previous allocation, which the engine keeps hats stable against. */
 let previous: readonly TokenHat[] = [];
 
 /**
- * Each page line's offsets start at a slot that belongs to the line itself,
+ * Each page line has a slot, a number that belongs to the line itself,
  * the run of a paragraph, bullet or row it came from (or a card page's own numbering) plus where in it the line starts, never to its
  * place among the lines in view. The engine recognises a word's old hat by the
- * word's offsets, so scrolling, or text above changing, must not move them;
- * when the owner's text changes the slots of the lines after the edit follow
- * their lines to their new starts (`carried`). A text box is its own document
- * with plain offsets, and its old hats move by its edit (`movedByEdit`).
+ * word's offsets, which scrolling, or text above changing, moves; so before
+ * each allocation the old hats move with their lines' slots (`movedWithLines`).
+ * When the owner's text changes the slots of the lines after the edit follow
+ * their lines to their new starts (`carried`). A text box has no slots, and its
+ * old hats move by its edit (`movedByEdit`).
  */
 type Kept = { text: string; slots: Map<number, number> };
 let kept = new WeakMap<object, Kept>();
@@ -204,6 +237,31 @@ function movedByEdit(old: readonly TokenHat[], boxes: readonly BoxEditor[]): rea
   return hats;
 }
 
+/** The old hats of the page and its blocks of code at the offsets their words have now; a word whose line left the view loses its hat. */
+function movedWithLines(
+  old: readonly TokenHat[],
+  editors: readonly WindowEditor[],
+): readonly TokenHat[] {
+  const byId = new Map(
+    editors.map(({ id, slots, document }) => [
+      id,
+      { document, lineOf: new Map(slots.map((slot, line) => [slot, line])) },
+    ]),
+  );
+  return old.flatMap((hat) => {
+    const { editor: before, range } = hat.token;
+    if (!(before instanceof WindowEditor)) return [hat];
+    const now = byId.get(before.id);
+    const line = now?.lineOf.get(before.slots[range.start.line] ?? -1);
+    if (!now || line === undefined) return [];
+    const offsets = {
+      start: now.document.offsetAt(new Position(line, range.start.character)),
+      end: now.document.offsetAt(new Position(line, range.end.character)),
+    };
+    return [{ ...hat, token: { ...hat.token, offsets } }];
+  });
+}
+
 /** The text of each box now, which a later command carries hats from. */
 export function textsOf(boxes: readonly BoxEditor[]): ReadonlyMap<string, string> {
   return new Map(boxes.map((box) => [box.id, box.document.text]));
@@ -283,6 +341,53 @@ type Field = HTMLTextAreaElement | HTMLInputElement;
 const boxEditors = new WeakMap<Field, BoxEditor>();
 
 /**
+ * Where the cursor is among the window's read-only lines, which hats are ranked from as
+ * VS Code ranks them from an editor's cursor: in the card or panel that holds
+ * focus, where its page said its caret, selection or card cursor is; otherwise
+ * the window's own selection. Null while a text box of the window holds focus,
+ * which ranks from its own caret, or when no line holds the cursor.
+ */
+function cursorIn(lines: readonly HatLine[]): Position | null {
+  if (typeof document === "undefined") return null;
+  const focused = document.activeElement;
+  const frame = focused instanceof HTMLIFrameElement ? focused : cardCursorFrame(focused);
+  if (frame) {
+    const index = lines.findIndex(
+      (line) => line.inFrame?.frame === frame && line.inFrame.cursor !== undefined,
+    );
+    const at = lines[index]?.inFrame?.cursor;
+    return at === undefined ? null : new Position(index, at);
+  }
+  if (focused instanceof HTMLTextAreaElement || focused instanceof HTMLInputElement) return null;
+  const selection = window.getSelection();
+  const node = selection?.focusNode;
+  if (!selection || !node) return null;
+  for (const [index, line] of lines.entries()) {
+    if (line.inFrame) continue;
+    const at = offsetIn(line, node, selection.focusOffset);
+    if (at !== null) return new Position(index, at);
+  }
+  return null;
+}
+
+/**
+ * The body a card's cursor is drawn in, while focus stays on the card or its
+ * body around that frame, as the cursor keeps it (`cards/cardVisual.ts`).
+ */
+function cardCursorFrame(focused: Element | null): HTMLIFrameElement | null {
+  const { frame, mode } = useCardVisual.getState();
+  return mode === "cursor" && frame && focused?.contains(frame) ? frame : null;
+}
+
+/** Where a text box's cursor is: the end its selection was made toward, as VS Code's `active`. */
+function caretOf(field: Field): number | null {
+  const start = field.selectionStart;
+  const end = field.selectionEnd;
+  if (start === null || end === null) return null;
+  return field.selectionDirection === "backward" ? start : end;
+}
+
+/**
  * The window's text as the editors Cursorless's allocator ranks tokens in and
  * its commands run on: the page's read-only prose as one, each named block of code as one of its own, and each text box
  * over its whole value, a message box that holds nothing yet included, so a
@@ -292,24 +397,43 @@ const boxEditors = new WeakMap<Field, BoxEditor>();
 function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): WindowEditors {
   const round = new Set<object>();
   const readOnly = lines.filter((line) => !line.field);
-  const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round) * SLOT_SPAN]));
+  const slotted = new Map(readOnly.map((line) => [line, slotFor(line, round)]));
   // A block of code is a file of its own, so the language's scopes read it and not the prose around it.
   const blocks = new Map<object, HatLine[]>();
   for (const line of readOnly)
     if (line.code) blocks.set(line.code.block, [...(blocks.get(line.code.block) ?? []), line]);
   const pageLines = readOnly.filter((line) => !line.code);
-  const starts = pageLines.map((line) => slotted.get(line) ?? 0);
+  // A take over several lines of the window's own text selects in the page, across the editors its lines are split into.
+  const windowOwn = readOnly.filter((line) => !line.inFrame);
+  const slotsOf = (own: readonly HatLine[]) => own.map((line) => slotted.get(line) ?? 0);
   const distanceTo = (line: HatLine) => (line.left - at.x) ** 2 + (line.top - at.y) ** 2;
   let nearestLine: HatLine | undefined;
   for (const line of lines)
     if (!nearestLine || distanceTo(line) < distanceTo(nearestLine)) nearestLine = line;
-  // The cursor sits on a line of the window's own text: a card's page cannot be selected in.
+  // A command's cursor sits on a line of the window's own text: a card's page cannot be selected in.
   const nearestPage = pageLines.reduce((best, line, index) => {
     if (line.inFrame) return best;
     const held = pageLines[best];
     return !held || held.inFrame || distanceTo(line) < distanceTo(held) ? index : best;
   }, 0);
-  const page = pageLines.length ? new WindowEditor(pageLines, starts, nearestPage) : null;
+  // The cursor's place among the read-only lines, which the page or a block of code holds.
+  const cursorAt = cursorIn(readOnly);
+  const cursorLine = cursorAt ? readOnly[cursorAt.line] : undefined;
+  const cursorFor = (own: readonly HatLine[]): Position | undefined => {
+    const index = cursorLine ? own.indexOf(cursorLine) : -1;
+    return cursorAt && index >= 0 ? new Position(index, cursorAt.character) : undefined;
+  };
+  const page = pageLines.length
+    ? new WindowEditor(
+        pageLines,
+        slotsOf(pageLines),
+        nearestPage,
+        "window",
+        "plaintext",
+        windowOwn,
+        cursorFor(pageLines),
+      )
+    : null;
   const code = [...blocks].map(([block, own]) => {
     const near = own.reduce(
       (best, line, index) => (distanceTo(line) < distanceTo(own[best] ?? line) ? index : best),
@@ -317,10 +441,12 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
     );
     return new WindowEditor(
       own,
-      own.map((line) => slotted.get(line) ?? 0),
+      slotsOf(own),
       near,
       codeEditorId(block),
       own[0]?.code?.language,
+      windowOwn,
+      cursorFor(own),
     );
   });
   const byBox = new Map<Field, HatLine[]>();
@@ -341,45 +467,54 @@ function editorsOf(lines: readonly HatLine[], at: { x: number; y: number }): Win
       (best, line) => (!best || distanceTo(line) < distanceTo(best) ? line : best),
       undefined,
     );
-    editor.place(scanned, near?.ownerBase ?? null);
+    const focused = typeof document !== "undefined" && document.activeElement === field;
+    editor.place(scanned, near?.ownerBase ?? null, focused ? caretOf(field) : null);
     return editor;
   });
   const anchor = readOnly.reduce<HatLine | undefined>(
     (best, line) => (line.inFrame || (best && distanceTo(line) >= distanceTo(best)) ? best : line),
     undefined,
   );
-  // The cursor stays on the window's own text, a block of code in it included, never on a card's page.
+  // A command's cursor stays on the window's own text, a block of code in it included, never on a card's page.
   const inBlock = anchor?.code
     ? code.find((editor) => editor.id === codeEditorId(anchor.code?.block ?? {}))
     : undefined;
-  // Cursorless ranks from the editor that holds focus, so a box being typed in keeps its
-  // words' hats when other words join the window, such as a panel's that answer later.
-  // Distance alone cannot find it: a tall box's lines start at its left edge, and a
-  // button's corner above it can be nearer the box's middle than any of them.
-  const focused = typeof document === "undefined" ? null : document.activeElement;
-  const focusedBox = boxes.find(
-    (box) => box.field === focused && (byBox.get(box.field)?.length ?? 0) > 0,
-  );
+  const reading = [...(page ? [page] : []), ...code];
+  const withCursor = cursorLine
+    ? reading.find((editor) => editor.lines.includes(cursorLine))
+    : undefined;
+  // The editor the cursor is in comes first, as VS Code's active editor does
+  // and as the IDE answers a command (`windowIde.ts`): the text box that holds
+  // focus, or the page or block of code its cursor is in, in a card's page or
+  // the window's text. A focused box that holds text and shows none of it does
+  // not come first: its words wear no hats, so ranked first they would take the
+  // cheapest hats from the words on screen.
   const nearest: TextEditor | undefined =
-    focusedBox ??
+    boxes.find(
+      (box) =>
+        typeof document !== "undefined" && document.activeElement === box.field && !box.hidden,
+    ) ??
+    withCursor ??
     (nearestLine?.field
       ? boxes.find((box) => box.field === nearestLine?.field)
       : (inBlock ?? page)) ??
     page ??
     boxes[0];
-  // The page and its blocks of code are one column of text to a person, so their words rank by distance down it.
+  // The page and its blocks of code are one column of text to a person, so their words rank by
+  // distance down it from the cursor, as one editor's words rank from its cursor (`getTokenComparator`).
   const order = new Map(readOnly.map((line, index) => [line, index]));
-  const reading = [...(page ? [page] : []), ...code];
   const lineOf = (token: Token) =>
     order.get((token.editor as WindowEditor).lines[token.range.start.line] as HatLine) ?? 0;
-  const away = anchor ? (order.get(anchor) ?? 0) : 0;
+  const from = cursorLine ?? anchor;
+  const away = from ? (order.get(from) ?? 0) : 0;
+  const column = cursorAt?.character ?? 0;
   const sharedRanking: SharedRanking | undefined =
     code.length > 0 && page
       ? {
           editors: reading,
           compare: (a, b) =>
             Math.abs(lineOf(a) - away) - Math.abs(lineOf(b) - away) ||
-            a.range.start.character - b.range.start.character,
+            Math.abs(a.range.start.character - column) - Math.abs(b.range.start.character - column),
         }
       : undefined;
   return {
@@ -468,8 +603,11 @@ export function allocateOver(
     tokenGraphemeSplitter: splitter,
     enabledHatStyles: hatStyleMap(settings),
     forceTokenHats: undefined,
-    oldTokenHats: movedByEdit(previous, editors.boxes),
-    hatStability: HatStability.balanced,
+    oldTokenHats: movedWithLines(movedByEdit(previous, editors.boxes), [
+      ...(editors.page ? [editors.page] : []),
+      ...(editors.code ?? []),
+    ]),
+    hatStability: HAT_STABILITY[settings.stability ?? DEFAULT_HAT_STABILITY],
     activeTextEditor: editors.nearest,
     visibleTextEditors: visible,
     sharedRanking: editors.sharedRanking,
@@ -518,9 +656,7 @@ export function placeAllHats(
     range.setStart(point.node, point.offset);
     range.setEnd(point.node, point.offset + 1);
     const rect = range.getBoundingClientRect();
-    placed.push(
-      placedHat(hat, line, rect.left + rect.width / 2, rect.top + line.yShift, line.fontPx),
-    );
+    placed.push(placedHat(hat, line, rect.left + rect.width / 2, rect.top, line.fontPx));
   }
   return { placed, framed };
 }
@@ -542,8 +678,14 @@ export function placedHat(
   fontPx: number,
 ): PlacedHat {
   const from = hat.token.range.start.character;
+  const { editor, offsets, range } = hat.token;
+  // A page word's offsets move as lines above it come into view; its line's slot does not.
+  const place =
+    editor instanceof WindowEditor
+      ? `${editor.slots[range.start.line]}:${from}:${range.end.character}`
+      : `${offsets.start}:${offsets.end}`;
   return {
-    id: `${hat.token.editor.id}:${hat.token.offsets.start}:${hat.token.offsets.end}`,
+    id: `${editor.id}:${place}`,
     style: hat.hatStyle,
     grapheme: hat.grapheme,
     x,

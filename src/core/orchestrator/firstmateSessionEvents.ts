@@ -89,6 +89,8 @@ export class FirstmateSessionEvents {
       }
       return;
     }
+    // A turn the client ran on its own ended: a steer it left unread is no base for the next input.
+    if (event.type === "continuation_ended") this.host.context.delivery.turnEnded();
     if (event.type === "request_started") {
       this.marks.restart();
       this.writingFrom = 0;

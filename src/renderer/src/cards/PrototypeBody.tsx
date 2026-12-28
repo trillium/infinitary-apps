@@ -42,6 +42,7 @@ import {
 import { themeFrameStyle } from "../app/colorTheme";
 import { available } from "../app/focusRecovery";
 import { fontFrameStyle, useFontsDrawn } from "../app/fonts";
+import { useShellStore } from "../app/store";
 import { Button } from "../design";
 import type { ViewerLog } from "../design/cards/LogReader";
 import type { ViewerDemo } from "../design/cards/PictureViewer";
@@ -64,6 +65,7 @@ import {
 } from "./annotationBridge";
 import { CARD_BODY_WORDS } from "./cardBodyWords";
 import { closeCardFindFrom } from "./cardFind";
+import { computerNames, useComputerNames } from "./computerNames";
 import { useDraftFill } from "./draftFill";
 import { DrawnAtWidth } from "./drawnAtWidth";
 import { ExpandPartContext } from "./expandPart";
@@ -189,6 +191,12 @@ type BodyProps = {
    * press. Absent, the body draws no Listen button.
    */
   onSound?: (sound: FrameSound) => void;
+  /**
+   * While the card is read aloud, the captain's tap on a line of the body
+   * (docs/card-authoring.md, "Reading a card aloud"): its index among the
+   * body's read lines.
+   */
+  onReadJump?: (line: number) => void;
   /** A part of the body asked to open full screen; absent, the part opens what it would without. */
   onExpand?: (open: Omit<ExpandRequest, "body">, opener: HTMLIFrameElement | null) => void;
   /** The body is a part's full-screen copy: it fills what holds it and takes no actions. */
@@ -463,8 +471,12 @@ export function HtmlCardBody({ inset: chrome, lead, trail, ...saved }: BodyProps
       : body;
   const whole = chromed(given);
   const wholeMarks = whole.marks?.join(",") ?? "";
+  const chart = useShellStore((s) => s.tradeoffChart);
   // biome-ignore lint/correctness/useExhaustiveDependencies: wholeMarks stands for marks, a new array on every push
-  const vehicle = useMemo(() => cardBodyVehicle(whole.body, whole.marks), [whole.body, wholeMarks]);
+  const vehicle = useMemo(
+    () => cardBodyVehicle(whole.body, whole.marks, chart),
+    [whole.body, wholeMarks, chart],
+  );
   // A body too large for its mount opens with its words, under one line
   // saying its drawings are off (INF-3887); nothing to retry.
   const props = vehicle === "words" ? chromed(leadBody(given, drawingsOffLine())) : whole;
@@ -658,6 +670,7 @@ function cardFrameSpec(
         whenFocused: (then, otherwise) => whenFrameHeld(() => frameRef.current, then, otherwise),
         focusedOn: () => describeFocus(document.activeElement),
         open: (address) => window.infinitary.app.openExternal(address),
+        computers: computerNames,
         onRefused: props.onRefusedLink,
         onOpened: props.onOpenedLink,
       }),
@@ -703,6 +716,15 @@ function cardFrameSpec(
             if (!windowGesture() || !admitted()) return;
             if (!playableSoundKind(sound.src) || !soundSources(props.body).has(sound.src)) return;
             props.onSound?.(sound);
+          },
+        }
+      : {}),
+    // A tap that moves the reading is the captain's own, as a clip's press is.
+    ...(props.onReadJump
+      ? {
+          onReadJump: (line: number) => {
+            if (!windowGesture() || !admitted()) return;
+            props.onReadJump?.(line);
           },
         }
       : {}),
@@ -1041,6 +1063,7 @@ function SrcdocCardBody(props: SrcdocProps) {
   const marksKey = props.marks?.join(",") ?? "";
   // A change of font builds the document again in the new fonts (docs/fonts.md).
   const fontsDrawn = useFontsDrawn();
+  const chart = useShellStore((s) => s.tradeoffChart);
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push; fontsDrawn moves with fontFrameStyle
   const srcdoc = useMemo(
     // The color theme rides the bridge after birth, so it builds nothing again.
@@ -1051,8 +1074,9 @@ function SrcdocCardBody(props: SrcdocProps) {
         props.marks,
         `${fontFrameStyle()}\n${themeFrameStyle(theme)}`,
         shared,
+        chart,
       ),
-    [body, theme, marksKey, fontsDrawn, shared],
+    [body, theme, marksKey, fontsDrawn, shared, chart],
   );
 
   // A new frame keeps its first document until that document has loaded. A
@@ -1066,8 +1090,8 @@ function SrcdocCardBody(props: SrcdocProps) {
   const shown = loaded && !props.inPlace ? srcdoc : firstDocument;
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push
   const markup = useMemo(
-    () => (props.inPlace ? cardBodyMarkup(body, props.marks).html : undefined),
-    [props.inPlace, body, marksKey],
+    () => (props.inPlace ? cardBodyMarkup(body, props.marks, chart).html : undefined),
+    [props.inPlace, body, marksKey, chart],
   );
 
   const [fadeDocument] = useState(srcdoc);
@@ -1075,9 +1099,11 @@ function SrcdocCardBody(props: SrcdocProps) {
   const fade = reveal && fadeDocument === shown;
 
   const drawing = useDrawnAtWidth(frameRef, shown);
+  const computers = useComputerNames();
   const controllerRef = useFrameController(
     frameRef,
     {
+      computers: [...computers],
       ...cardFrameSpec(
         props,
         frameRef,
@@ -1177,12 +1203,13 @@ function ScriptedCardBody(props: SrcdocProps) {
     setAttempt((n) => n + 1);
   }, [active]);
   const marksKey = props.marks?.join(",") ?? "";
+  const chart = useShellStore((s) => s.tradeoffChart);
   // The bars ride the served markup as they ride srcdoc: an attribute on each
   // new part and a style block after the body, so no script's text changes.
   // biome-ignore lint/correctness/useExhaustiveDependencies: marksKey stands for marks, a new array on every push
   const template = useMemo(
-    () => ({ html: cardBodyMarkup(body, props.marks).html }),
-    [body, marksKey],
+    () => ({ html: cardBodyMarkup(body, props.marks, chart).html }),
+    [body, marksKey, chart],
   );
 
   // One mount per body (and per retry). The theme at mount time seeds the
@@ -1238,33 +1265,37 @@ function ScriptedCardBody(props: SrcdocProps) {
 
   const documentKey = state.phase === "mounted" ? state.mount.url : undefined;
   const drawing = useDrawnAtWidth(frameRef, documentKey);
+  const computers = useComputerNames();
   const controllerRef = useFrameController(
     frameRef,
-    cardFrameSpec(
-      props,
-      frameRef,
-      setHeight,
-      drawing,
-      () => {
-        // Removing the iframe detaches the wedged document; the browser reaps
-        // its dedicated process. The served document goes with it.
-        const mountId = mountIdRef.current;
-        mountIdRef.current = null;
-        if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
-        failed("stopped");
-      },
-      (held) => {
-        if (held) {
-          setHeldDrawn(true);
-          props.onHeld?.(false);
-          return;
-        }
-        if (revealDocument.current === null) revealDocument.current = mountIdRef.current;
-        setDrawn(true);
-        props.onDrawn?.();
-      },
-      () => controllerRef.current,
-    ),
+    {
+      computers: [...computers],
+      ...cardFrameSpec(
+        props,
+        frameRef,
+        setHeight,
+        drawing,
+        () => {
+          // Removing the iframe detaches the wedged document; the browser reaps
+          // its dedicated process. The served document goes with it.
+          const mountId = mountIdRef.current;
+          mountIdRef.current = null;
+          if (mountId) void window.infinitary.plugins.unmountFrame(mountId).catch(() => {});
+          failed("stopped");
+        },
+        (held) => {
+          if (held) {
+            setHeldDrawn(true);
+            props.onHeld?.(false);
+            return;
+          }
+          if (revealDocument.current === null) revealDocument.current = mountIdRef.current;
+          setDrawn(true);
+          props.onDrawn?.();
+        },
+        () => controllerRef.current,
+      ),
+    },
     theme,
     documentKey,
   );

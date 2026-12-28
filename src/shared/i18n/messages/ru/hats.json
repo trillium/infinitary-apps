@@ -21,6 +21,7 @@
   "hatsNoTextBox": "Нет поля сообщения, куда можно перенести слово",
   "hatsNotEditable": "Chuck и change работают только в полях сообщений",
   "hatsNothingToFollow": "Это слово не ссылка и не кнопка",
+  "hatsPhoneOnlyLit": "Этот текст нельзя выделить, поэтому слово подсвечено",
   "hatsShapeBolt": "bolt",
   "hatsShapeCrosshairs": "crosshairs",
   "hatsShapeCurve": "curve",

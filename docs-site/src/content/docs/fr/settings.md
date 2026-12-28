@@ -7,7 +7,7 @@ source:
   "#general":
     "0b527c3fb40bd1dd"
   "#appearance":
-    "0c4162f994912117"
+    "79aaf6bb6821ef84"
   "#fonts":
     "1aabbfb466bd221d"
   "#language":
@@ -136,6 +136,9 @@ Quand **Vos panneaux** est désactivé, la liste apparaît sous l’interrupteur
 - **Ouvrir la conversation à l’envoi d’un message** est activé par défaut.
   Un message que vous envoyez depuis la zone de message ouvre la conversation avec votre second, et une carte apportée par la réponse passe devant elle.
   Une fois désactivé, vos deux derniers messages et les réponses s’affichent seulement au-dessus de la zone de message.
+- **Link your computers' addresses in cards** est activé par défaut.
+  L’un de vos ordinateurs écrit dans une carte par son nom et un port, comme `macbook:8300`, ouvre cette page dans votre navigateur quand vous cliquez dessus.
+  Une fois désactivé, ces noms restent du texte simple.
 
 ### Polices {#fonts}
 

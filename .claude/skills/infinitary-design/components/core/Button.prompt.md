@@ -26,6 +26,7 @@ Close/commit the surface immediately when possible.
 If it must remain while waiting, set `pending` synchronously before starting the request, disable competing actions, and clear it on completion.
 No pending-paint delay or spinning chrome.
 A pending Button is disabled and `aria-busy`, immediately dimmed, with a static `pendingLabel` (default "Working...").
+In a button squeezed below that word, as in a narrow card's footer, the word runs on into the padding, where the hidden key stood: it is never broken, and the press moves nothing.
 Reserve both labels in the same grid cell so neither the button nor its row shifts; the hidden label is excluded from accessibility.
 Only opt in where an asynchronous wait actually exists, not on local toggles or navigation.
 

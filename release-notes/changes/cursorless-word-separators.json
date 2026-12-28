@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-word-separators",
+      "kind": "feature",
+      "title": "Set Cursorless word separators as in VS Code",
+      "body": "Settings → Keyboard → Cursorless has a new Word separators row from VS Code's Cursorless settings: the characters that join words into one identifier. Add - and alpha-beta wears one hat instead of three. It starts at VS Code's default, _.",
+      "area": "settings",
+      "provenance": {
+        "origin": "change"
+      },
+      "picture": {
+        "dark": "cursorless-word-separators-dark.webp",
+        "light": "cursorless-word-separators-light.webp",
+        "alt": "Settings, Keyboard, Cursorless: below the Hat shapes, Hat size and Hat height rows, the new Word separators row holds _ and -."
+      },
+      "noDocsSite": "The Keyboard page's Cursorless hats section describes the switch and hat mode, not the group's rows such as hat colors or size, so this row needs no change there."
+    }
+  ],
+  "exclusions": []
+}

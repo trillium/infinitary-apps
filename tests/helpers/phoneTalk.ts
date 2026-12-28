@@ -12,6 +12,7 @@ export const TALK_WRITES: readonly string[] = [
   "inf:task:run",
   "inf:task:steer",
   "inf:task:interrupt",
+  "inf:task:pin",
 ];
 
 /**

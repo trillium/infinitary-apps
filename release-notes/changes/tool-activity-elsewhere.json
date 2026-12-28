@@ -1,0 +1,23 @@
+{
+  "entries": [
+    {
+      "id": "tool-activity-elsewhere",
+      "kind": "improvement",
+      "area": "devices",
+      "title": "See tool calls from your other computers on the tool call page",
+      "body": "The live tool call page now also shows the calls a crewmate makes while it works on another of your computers, and the Infinitary commands you run on a computer whose window controls your first mate, each with that computer's name. The same switch in Settings → Integrations decides.",
+      "picture": {
+        "dark": "tool-activity-elsewhere-dark.webp",
+        "light": "tool-activity-elsewhere-light.webp",
+        "alt": "The tool call page with a crewmate's report from the Mac mini large, its task key and the computer's name beside it, and its command from the same computer in the list below"
+      },
+      "docsSite": [
+        "integrations"
+      ],
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

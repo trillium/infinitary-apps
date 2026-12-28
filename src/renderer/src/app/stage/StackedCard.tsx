@@ -42,6 +42,14 @@ import { answersLine } from "../../cards/answersLine";
 import { bridgeActionIds } from "../../cards/bridgeActions";
 import { CardAttachment } from "../../cards/CardAttachment";
 import { CardFiles } from "../../cards/CardFiles";
+import {
+  CardReadingStrip,
+  cardBodyDrawn,
+  ReadAloudButton,
+  useCardReadAloud,
+  useReadingCard,
+  useReadJump,
+} from "../../cards/CardReadAloud";
 import { CardRefusedLink } from "../../cards/CardRefusedLink";
 import { CardSound } from "../../cards/CardSound";
 import { ChatButton, LiveMessageList, ThreadSegments } from "../../cards/CardThread";
@@ -318,6 +326,7 @@ export function StackedCard({
     if (!bodyPending && showThread) {
       bodyEntrance.onDrawn();
       onDrawn?.();
+      cardBodyDrawn();
     }
   }, [bodyPending, showThread, bodyEntrance.onDrawn, onDrawn]);
   // A settle card's fact strip stands above its buttons, in view however
@@ -413,6 +422,24 @@ export function StackedCard({
   const found = useCardTask(card);
   const task = firstmate ? null : found;
   const groups = footerGroups(card.actions);
+  // Read aloud reads the choices as the footer draws them, naming the default.
+  const readAloud = useCardReadAloud({
+    cardId: card.id,
+    active,
+    title: shownTitle,
+    bodyElement,
+    showThread,
+    messages,
+    choices: groups.flatMap((group) =>
+      group.actions.map((action) => ({
+        label: wordedCardText(action.label, card.body),
+        isDefault: action.default === true,
+      })),
+    ),
+    revision: card.offerId ?? card.body,
+  });
+  const readingHere = useReadingCard(card.id);
+  const readJump = useReadJump(card.id);
   // Beside the card's own field, never under an open thread's (`useFooterLift`).
   const lift = useFooterLift(bodyElement, reply !== undefined && !choicesIn && !bare);
   const wholeWords = useWholeWordGroups(bodyElement, !choicesIn && !bare);
@@ -437,13 +464,12 @@ export function StackedCard({
       <ChatButton key="chat" cardId={card.id} collect={collect} />
     ) : null;
   // The last choices move down together (design skill ResponseCard footer
-  // rule): the default keeps its left-hand neighbour on its row, and Chat
-  // follows them, dropping to the next row first when the three do not fit.
-  const pairLast = (nodes: React.ReactNode[], count: number): React.ReactNode[] =>
+  // rule): the default keeps its left-hand neighbour on its row while they fit.
+  const pairLast = (nodes: React.ReactNode[]): React.ReactNode[] =>
     nodes.length < 2
       ? nodes
       : [
-          ...nodes.slice(0, -count),
+          ...nodes.slice(0, -2),
           <span
             key="footer-pair"
             data-card-footer-pair=""
@@ -455,20 +481,21 @@ export function StackedCard({
               maxWidth: "100%",
             }}
           >
-            {nodes.slice(-count)}
+            {nodes.slice(-2)}
           </span>,
         ];
   // Under the thread's narrow field the default keeps Chat beside it on the
   // last line (withFooterEnd). On the card's own row, a group that wraps
-  // whole buttons (`useWholeWordGroups`) keeps its last choices together.
+  // whole buttons (`useWholeWordGroups`) binds Chat to the default first, so
+  // when the last three do not fit, the neighbour leaves the row, never Chat.
   const withChat = (
     lastGroup: boolean,
     whole: boolean,
     buttons: React.ReactNode[],
   ): React.ReactNode[] => {
     if (choicesIn) return lastGroup ? withFooterEnd(buttons, chat) : buttons;
-    const withChatButton = lastGroup && chat ? [...buttons, chat] : buttons;
-    return whole ? pairLast(withChatButton, lastGroup && chat ? 3 : 2) : withChatButton;
+    if (!whole) return lastGroup && chat ? [...buttons, chat] : buttons;
+    return pairLast(lastGroup && chat ? withFooterEnd(buttons, chat) : buttons);
   };
   // The footer's queue group: the stepper, or the answers' count.
   const queueNode =
@@ -561,10 +588,11 @@ export function StackedCard({
                 style={{
                   minWidth: choicesIn ? undefined : 0,
                   maxWidth: "100%",
-                  flexShrink: whole ? 0 : 1,
+                  flexShrink: 1,
                   whiteSpace: "normal",
                   // A whole button wraps at spaces and breaks inside a word
-                  // only when one word alone is wider than the card.
+                  // only when one word alone is wider than the card, or, on
+                  // the default, than the room Chat leaves beside it.
                   overflowWrap: choicesIn || whole ? "break-word" : "anywhere",
                   ...(unanswered && action.default
                     ? {
@@ -810,6 +838,11 @@ export function StackedCard({
             />
           ) : undefined
         }
+        readAloud={
+          readAloud.offered && !bare ? (
+            <ReadAloudButton cardId={card.id} onStart={readAloud.start} />
+          ) : undefined
+        }
         actions={choicesIn ? undefined : footer}
         comment={reply}
         commentEnd={lifted}
@@ -827,6 +860,7 @@ export function StackedCard({
             (screenStepsOn && card.screenStep) ||
             card.files?.length ||
             sound ||
+            readingHere ||
             secretAsk ||
             secretBring) ? (
             <>
@@ -835,6 +869,7 @@ export function StackedCard({
                 <CardRefusedLink href={refusedLink} onDismiss={clearRefusedLink} />
               )}
               {sound && <CardSound key={sound.press} sound={sound} />}
+              {readingHere && <CardReadingStrip cardId={card.id} />}
               {card.answerDone && !card.noteDone && <AnswerDone done={card.answerDone} />}
               {secretAsk && (
                 <SecretAskFields
@@ -915,6 +950,7 @@ export function StackedCard({
             onDrawn={() => {
               bodyEntrance.onDrawn();
               onDrawn?.();
+              cardBodyDrawn();
             }}
             onInteraction={onInteraction}
             admit={() => admitted.current}
@@ -945,6 +981,7 @@ export function StackedCard({
             onOpenedLink={clearRefusedLink}
             onPicture={onPicture}
             onSound={(clip) => playCardSound(card.id, clip)}
+            onReadJump={readJump}
             // A starter's words go to the main message box without sending;
             // the welcome's folder and kunchenguid/firstmate starters open
             // the system's folder picker instead on the first mate's own computer.

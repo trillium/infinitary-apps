@@ -5,6 +5,7 @@ import type { SecretsDesktop } from "@shared/secrets";
 import type { TaskBrowserInput } from "@shared/taskBrowser";
 import type { BuildFlavor } from "@shared/userDataFolders";
 import type { VoiceDownloadProgress } from "@shared/voice";
+import type { WebViewReachChoice, WebViewState } from "@shared/webViewSetting";
 import type { BrowserKey } from "./browser/keys";
 import type { BrowserNode } from "./browser/outline";
 import type { MediaProbe, TypefaceProbe } from "./pi/cardImages";
@@ -794,6 +795,17 @@ export type HostCapabilities = {
    * Resolves once the reset is set to start. Absent where no program can.
    */
   resetForController?: () => Promise<void>;
+  /**
+   * This process's web view, which a window beside it shows and sets through
+   * `inf:run-web-view:*` (docs/web-view.md, "A window beside a command").
+   * Absent where this process serves none.
+   */
+  webView?: {
+    state: () => WebViewState;
+    set: (on: boolean) => Promise<WebViewState>;
+    setReach: (reach: WebViewReachChoice) => Promise<WebViewState>;
+    setKeyless: (on: boolean) => Promise<WebViewState>;
+  };
   /** Signed Mac update effects; absent outside an installed release. */
   macUpdates?: MacUpdateDriver;
   readonly notifications: HostNotifications;

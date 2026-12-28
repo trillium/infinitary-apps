@@ -1,28 +1,13 @@
-import {
-  HAT_ACTION_KEYS,
-  HAT_ACTIONS,
-  HAT_COLOR_KEYS,
-  HAT_COLORS,
-  HAT_DEFAULT_SHAPE,
-  HAT_FONT_SHARE,
-  HAT_SHAPE_KEYS,
-  HAT_SHAPES,
-  type HatAction,
-  type HatColor,
-  type HatShape,
-  hatKeyOf,
-  hatLift,
-  hatSize,
-  parseHatStyle,
-  resolveHatKeys,
-} from "@shared/hats";
+import { HAT_FONT_SHARE, hatLift, hatModeStep, hatSize, parseHatStyle } from "@shared/hats";
+import { HAT_ACTION_WORDS, hatLegend } from "@shared/hatWords";
 import * as m from "@shared/i18n/messages.generated";
 import type { RecordedKey } from "@shared/ipc";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
+import { useCursorlessEngine } from "./cursorlessEngineState";
 import { runHatAction } from "./hatActions";
-import { forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import { configureEngine, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
 import {
   hasFramePages,
   pageIsLive,
@@ -32,6 +17,7 @@ import {
 } from "./hatFrames";
 import { type LineSpacing, spaceLinesForHats } from "./hatsLineHeight";
 import {
+  clearHatNotice,
   followRescan,
   type HatsView,
   hatReturnField,
@@ -40,46 +26,11 @@ import {
   setTaking,
   useHats,
 } from "./hatsState";
-import { type HatLine, scanHatLines } from "./hatTargets";
+import { type HatLine, inReadingOrder, scanHatLines } from "./hatTargets";
 import "./hats.css";
 
 /** How soon after the page changes the hats are measured again, so typing and scrolling stay smooth. */
 const RESCAN_MS = 120;
-
-const ACTION_WORDS: Record<HatAction, () => string> = {
-  take: m.hatsActionTake,
-  copy: m.hatsActionCopy,
-  bring: m.hatsActionBring,
-  point: m.hatsActionPoint,
-  follow: m.hatsActionFollow,
-  chuck: m.hatsActionChuck,
-  change: m.hatsActionChange,
-};
-
-const COLOR_WORDS: Record<HatColor, () => string> = {
-  blue: m.hatsColorBlue,
-  green: m.hatsColorGreen,
-  red: m.hatsColorRed,
-  pink: m.hatsColorPink,
-  yellow: m.hatsColorYellow,
-  userColor1: m.hatsColorUserColor1,
-  userColor2: m.hatsColorUserColor2,
-  userColor3: m.hatsColorUserColor3,
-  userColor4: m.hatsColorUserColor4,
-};
-
-const SHAPE_WORDS: Record<Exclude<HatShape, "default">, () => string> = {
-  bolt: m.hatsShapeBolt,
-  curve: m.hatsShapeCurve,
-  fox: m.hatsShapeFox,
-  frame: m.hatsShapeFrame,
-  play: m.hatsShapePlay,
-  wing: m.hatsShapeWing,
-  hole: m.hatsShapeHole,
-  ex: m.hatsShapeEx,
-  crosshairs: m.hatsShapeCrosshairs,
-  eye: m.hatsShapeEye,
-};
 
 /** Whether a mutation is the overlay's own, or the scanner's measuring copy of a text box. */
 function isOwn(record: MutationRecord): boolean {
@@ -103,10 +54,13 @@ function isOwn(record: MutationRecord): boolean {
  */
 export function HatsOverlay() {
   const view = useHats();
+  const engine = useCursorlessEngine().settings;
   const active = hatsActive(view);
   const spaced = useShellStore((s) => s.hatsLineHeight);
   const [hats, setHatsState] = useState<PlacedHat[]>([]);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [keyNotice, setNotice] = useState<string | null>(null);
+  const commandNotice = view.notice;
+  const notice = keyNotice ?? commandNotice?.words ?? null;
   const isTaking = view.taking !== null;
   const hatsRef = useRef<PlacedHat[]>([]);
   /** The page lines and hats of the last round that landed, kept on screen and in the allocation while the next round waits for the pages. */
@@ -149,6 +103,8 @@ export function HatsOverlay() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a change of spacing moves every word, so the hats are scanned again at once.
   useEffect(() => {
+    // Before the hidden case returns: spoken commands run on the same engine while hats are hidden.
+    configureEngine(engine);
     if (!active) {
       forgetHats();
       pagesRef.current = { lines: [], hats: [] };
@@ -168,13 +124,7 @@ export function HatsOverlay() {
           : { x: window.innerWidth / 2, y: window.innerHeight / 2 };
       const scan = scanHatLines();
       try {
-        return placeAllHats(
-          [...scan.lines, ...framed].sort(
-            (left, right) => left.top - right.top || left.left - right.left,
-          ),
-          view.settings,
-          at,
-        );
+        return placeAllHats(inReadingOrder([...scan.lines, ...framed]), view.settings, at);
       } finally {
         scan.release();
       }
@@ -300,6 +250,10 @@ export function HatsOverlay() {
     // Transitions and animations move words without touching the document.
     document.addEventListener("transitionend", soon, true);
     document.addEventListener("animationend", soon, true);
+    // Hats rank from the cursor, so a cursor that moves or a focus that moves ranks them again.
+    document.addEventListener("selectionchange", soon);
+    document.addEventListener("focusin", soon, true);
+    document.addEventListener("focusout", soon, true);
     return () => {
       followRescan(null, null);
       stopped = true;
@@ -311,9 +265,12 @@ export function HatsOverlay() {
       document.removeEventListener("input", soon, true);
       document.removeEventListener("transitionend", soon, true);
       document.removeEventListener("animationend", soon, true);
+      document.removeEventListener("selectionchange", soon);
+      document.removeEventListener("focusin", soon, true);
+      document.removeEventListener("focusout", soon, true);
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [active, view.settings, isTaking, setHats, spaced]);
+  }, [active, view.settings, engine, isTaking, setHats, spaced]);
 
   useEffect(() => {
     if (!isTaking) return;
@@ -328,36 +285,23 @@ export function HatsOverlay() {
     const handle = (press: RecordedKey) => {
       const now = takingRef.current;
       if (!now) return;
-      if (press.key === "Escape") {
+      const step = hatModeStep(now, press, hatsRef.current);
+      if (step.kind === "ignore") return;
+      if (step.kind === "leave") {
         set(null);
         return;
       }
-      if (press.key === "Backspace") {
-        set({ ...now, typed: [...now.typed].slice(0, -1).join("") });
+      if (step.kind === "wait") {
+        set(step.taking);
         return;
       }
-      const key = hatKeyOf(press);
-      if (!key) return;
-      if (key.kind === "action") {
-        const action = HAT_ACTIONS.find(
-          (a) => HAT_ACTION_KEYS[a] !== "" && HAT_ACTION_KEYS[a] === key.letter,
-        );
-        if (action && now.typed === "") set({ action, typed: "" });
-        return;
-      }
-      const typed = now.typed + key.char;
-      const found = resolveHatKeys(typed, hatsRef.current);
-      if (found.kind === "more") {
-        set({ ...now, typed });
-        return;
-      }
-      if (found.kind === "none") {
-        setNotice(m.hatsNoHat({ keys: typed }));
-        set({ ...now, typed: "" });
+      if (step.kind === "none") {
+        setNotice(m.hatsNoHat({ keys: step.keys }));
+        set(step.taking);
         return;
       }
       set(null);
-      const outcome = runHatAction(now.action, found.hat, hatReturnField());
+      const outcome = runHatAction(step.action, step.hat, hatReturnField());
       if ("refused" in outcome) setNotice(outcome.refused);
       else outcome.later?.then((failed) => failed && setNotice(failed));
     };
@@ -380,28 +324,26 @@ export function HatsOverlay() {
 
   useEffect(() => {
     if (!notice) return;
-    const timer = window.setTimeout(() => setNotice(null), 4000);
+    const version = commandNotice?.version;
+    const timer = window.setTimeout(() => {
+      setNotice(null);
+      clearHatNotice(version);
+    }, 4000);
     return () => window.clearTimeout(timer);
-  }, [notice]);
+  }, [notice, commandNotice?.version]);
 
-  const legend = useMemo(
-    () => [
-      ...HAT_COLORS.filter((color) => view.settings.colors[color]).map((color) => ({
-        keys: HAT_COLOR_KEYS[color].toUpperCase(),
-        word: COLOR_WORDS[color](),
-      })),
-      ...HAT_SHAPES.filter(
-        (shape): shape is Exclude<HatShape, "default"> =>
-          shape !== HAT_DEFAULT_SHAPE && view.settings.shapes[shape],
-      ).map((shape) => ({
-        keys: HAT_SHAPE_KEYS[shape].toUpperCase(),
-        word: SHAPE_WORDS[shape](),
-      })),
-    ],
-    [view.settings.colors, view.settings.shapes],
-  );
+  const legend = useMemo(() => hatLegend(view.settings), [view.settings]);
 
-  if (!active) return null;
+  // A refused command still says so with its hats hidden: Cursorless is on and its scopes work.
+  if (!active && !commandNotice) return null;
+  if (!active)
+    return (
+      <div className="hats-overlay" data-hats-overlay="">
+        <div className="hats-status" data-hats-status="" role="status">
+          <div>{notice}</div>
+        </div>
+      </div>
+    );
   const { sizeAdjustment, verticalOffset } = view.settings;
   return (
     <div className="hats-overlay" data-hats-overlay="" aria-hidden={taking ? undefined : true}>
@@ -429,7 +371,7 @@ export function HatsOverlay() {
       {(taking || notice) && (
         <div className="hats-status" data-hats-status="" role="status">
           <div>
-            {notice ?? m.hatsModeLine({ action: ACTION_WORDS[taking?.action ?? "take"]() })}
+            {notice ?? m.hatsModeLine({ action: HAT_ACTION_WORDS[taking?.action ?? "take"]() })}
           </div>
           {taking && (
             <div className="hats-legend" data-hats-legend="">

@@ -10,6 +10,7 @@ import type { ComputerSignIns } from "@shared/signIns";
 import { TERMINAL_HOME_ID } from "@shared/terminalStep";
 import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
+import { readsTokenFiles } from "./accounts/readsTokenFiles";
 import { initAttachmentsDir } from "./attachments";
 import { CommandRelay } from "./axi/commandRelay";
 import { afterDueTimers, recoverAtBoot, tellFirstmateJobEnd } from "./bootRecovery";
@@ -32,6 +33,7 @@ import { botCommentScreen } from "./decisions/botCommentScreen";
 import { CORRECTION_CASES, CORRECTION_QUESTIONS } from "./decisions/correctionConsumer";
 import { startHomeQuestions } from "./decisions/homeQuestions";
 import { startCorrections } from "./decisions/startCorrections";
+import { startStaleCards } from "./decisions/startStaleCards";
 import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
@@ -109,6 +111,7 @@ import { policyChangeRecordPath } from "./policy/policyChangeRecord";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
 import { listPanelFolders } from "./projectFiles/panelFolders";
 import { listRunbookFolders } from "./projectFiles/runbookFolders";
+import { startProjectStages } from "./projectStages/start";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf, startHomeQuota } from "./quota/homeQuota";
@@ -243,7 +246,9 @@ export async function createServices(
   });
   const { vault, served, checkAccount, readStale, antigravity, opencode } = own;
   const adoptTokenAccounts = setupTokenAdopter(vault.setupTokens, tokenDir);
-  await adoptTokenAccounts();
+  // Offline, a client start on an unread file runs to its time limits, so the
+  // upkeep adopts those once this start's wiring stands (`startSweeps`).
+  await adoptTokenAccounts({ start: false });
   startTimings.mark("pi-accounts");
   await vault.warm();
   startTimings.mark("account-warm");
@@ -944,7 +949,15 @@ export async function createServices(
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
+  const projectStages = startProjectStages({
+    settings,
+    tasks,
+    models: decisions,
+    repos,
+    now: ticker.now,
+  });
   const supervisor: CrewSupervisor = startHomeCrew({
+    projectStages: projectStages.service,
     actionGate,
     webSearch,
     images,
@@ -1108,6 +1121,7 @@ export async function createServices(
   const { connector, screens } = startHomeConnector({
     dataDir: paths.userData,
     note: (text, source) => integrationInbox.door.note({ text, source }),
+    startTask: (task) => supervisor.intake.commission(task),
     record: { cards: supervisor.cards, options: { tasks } },
     raiseCard: (card) => supervisor.cards.hostCards.raiseHostCard(card),
     withdrawCard: (id, why) => supervisor.cards.hostCards.withdrawHostCard(id, why),
@@ -1289,6 +1303,15 @@ export async function createServices(
     repos,
   });
   const tagging = startTaskTagger({ ...decisionUses, broadcastEvent });
+  const staleCards = startStaleCards({
+    db,
+    tasks,
+    cards: cardStore,
+    supervisor,
+    models: decisions,
+    drafts: cardDrafts,
+    ticker,
+  });
   // The first mate's allowance line names every computer's accounts; the port is built after it.
   const firstmate = startHomeFirstmate({
     connectorHolds: (service, kind) => connector.holds(service, kind),
@@ -1504,9 +1527,12 @@ export async function createServices(
     offerAnswers,
     homeWho: homeName,
     adoptsSetupTokens: (computer) =>
-      computer === null
-        ? tokenDir !== undefined
-        : devices.list().some((device) => device.id === computer && device.system === "macos"),
+      readsTokenFiles(computer, {
+        home: tokenDir !== undefined,
+        says: (id) => deviceSignIns.canMintToken(id),
+        isMac: (id) =>
+          devices.list().some((device) => device.id === id && device.system === "macos"),
+      }),
     vault,
     homeQuota,
     firstmate,
@@ -1670,6 +1696,8 @@ export async function createServices(
     eventScreenOffer,
     corrections,
     tagging,
+    staleCards,
+    projectStages,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

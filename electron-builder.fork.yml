@@ -1,7 +1,9 @@
 # A fork's local build that keeps the Infinitary name and the infinitary data
-# folder and takes no updates. It extends the local dev overlay only for its
-# local signing hook (scripts/sign-local-mac.mjs), which pins the bundle id to
-# the dev id, so the fork's build keeps that id under the release flavor. The
+# folder and takes no updates. It extends the local dev overlay for its bundle
+# id (the dev id, which the fork's build keeps under the release flavor) and
+# signs with its own hook, scripts/sign-fork-mac.mjs: the owner's Apple-team
+# certificate once installed, the local certificate (scripts/sign-local-mac.mjs)
+# before. The
 # data folder follows the flavor, not the id, so the release flavor below keeps
 # the infinitary data folder. The fork's version is not in this file: the build
 # passes it on the command line, as the release does (docs/alpha.md, "Two
@@ -26,5 +28,8 @@ extraMetadata:
   infinitaryBuildFlavor: release
   infinitaryUpdates: "off"
 mac:
+  # Signs with the owner's Apple-team certificate once one is installed
+  # (scripts/team-codesign.mjs), the local certificate before.
+  sign: ./scripts/sign-fork-mac.mjs
   extendInfo:
     CFBundleDisplayName: Infinitary

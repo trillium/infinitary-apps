@@ -5,6 +5,7 @@ import { keptFilesOrders } from "./keptFiles";
 import { keptJobOrders } from "./keptJobs";
 import { leftBehindOrders } from "./leftoverPrograms";
 import { computerLoadReadingSchema, loadOrders } from "./load";
+import { panelComputerLoad } from "./panelLoad";
 import type { PanelComputerResourceReading, PanelComputerResources } from "./personal/contracts";
 
 /** Resource facts are observations, never a promise or an enforced process limit. */
@@ -300,7 +301,7 @@ export function validMemoryUsedBytes(
 
 /**
  * What a panel is given for `computers.resources`: installed memory, the one
- * figure and Mac pressure. The raw counts stay on the published reading and
+ * figure, Mac pressure and each line's runs (`panelLoad.ts`). The raw counts stay on the published reading and
  * never reach a panel, so a panel cannot compute its own RAM used.
  */
 export function panelComputerResources(view: ComputerResourcesView): PanelComputerResources {
@@ -309,6 +310,7 @@ export function panelComputerResources(view: ComputerResourcesView): PanelComput
       computerId: computer.computerId,
       label: computer.label,
       reading: panelReading(computer.reading),
+      load: panelComputerLoad(computer.load),
     })),
   };
 }

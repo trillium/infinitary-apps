@@ -109,6 +109,7 @@ It names a reachable shown ready decision on a live task, or null (including hid
 The generated workspace declarations carry both; update them only with `pnpm generate:personal-env`.
 These are read-time projections, not stored readiness or permission to start held work.
 
+`cursorless.cheatsheet` delivers the Cursorless cheatsheet's data in the person's own Talon words, read on the computer whose window shows the panel, or `{ words: "default", reason }` when that computer has no readable `~/.cursorless/state.json` (`PanelCursorlessCheatsheet`; `docs/hats.md`, "The cheatsheet").
 `settings.current` reads the app settings a panel may show, by their action catalog names, `reads.subscribe("settings.current", { names }, listener)`: the music's state (on, paused, style and volume), the look and a few switches (`PanelSettingValues`).
 Each catalog line has a panel value or a ground from a closed set for having none (`PANEL_SETTINGS`, `src/shared/panelSettings.ts`), and a name without a value is refused before anything is read.
 It re-reads when the preferences are pushed or a catalog change leaves its `personalized` line.
@@ -120,6 +121,9 @@ A fresh reading gives a panel installed memory, the one memory-used figure and, 
 Show the figure as RAM used, and installed memory minus the figure as free.
 A missing figure is unknown, never zero and never a panel's own math.
 Render unknown as unavailable, never zero usage or spare capacity.
+Each computer also carries `load`, its line of declared heavy runs (`PanelComputerLoad`, `src/shared/panelLoad.ts`, `docs/heavy-runs.md`): per run its task id, state, runs ahead (`ahead`), priority (absent means normal), declared demand, reason for waiting (`disk` when the line holds it for disk space), time waited (`ageMs`) and time running (`runningMs`).
+Run ids, process facts, launch commands and paths stay out.
+`status: "unknown"` with no `runs` means the computer sent no line, as an older work computer does, and a window older than this field shows no `load`; render both as unknown, never as an empty line.
 The values are physical-system facts rather than process limits or scheduling capacity, and must not be written into the panel store as live history.
 
 `batches.list` reads each project on batched pull requests from the app's own record: its line, its open batch with the checks the batch pass last read, the changes left out and the batches that ended in the last day (`PanelBatchRepo`; `docs/forge.md`, "The Batches panel").
@@ -235,7 +239,7 @@ That window answers for every panel it knows (`startPanelMounts`, `src/renderer/
 Its states are `drawn`, `collapsed`, `folded`, `gathered`, `loading`, `stopped`, `off`, `hidden` and `refused`, each with its version, its rail and the reason (`src/shared/personal/mounts.ts`).
 `folded` is a panel the rail folded to its header because it is too short for its body, and `gathered` one it gathered into its More row because it is too short even for its header; a gathered panel reads gathered whatever its collapse choice, since nothing of it is on the rail.
 A body that stopped reads stopped wherever it sits, and a panel out of sight reads by where it went even before its frame drew, since a frame out of sight may not draw until it is shown again; only a panel in sight whose body has not spoken for its version reads `loading`.
-A row whose state puts something on a rail also says when the rails themselves are out of sight (`away`, `RAILS_AWAY`): `folded` while they are folded away for a card that needs their room, a maximized card short of a Full card's width between them or with no panel expanded, or the main message (`foldRails`, `src/renderer/src/app/shellLayout.ts`), and `settings` while Settings is open, which folds the rails away too, out of its own centred composition.
+A row whose state puts something on a rail also says when the rails themselves are out of sight (`away`, `RAILS_AWAY`): `folded` while they are folded away for a card that needs their room, a maximized card short of a Full card's width between them or with no panel expanded, the main message, or the daily lock (`foldRails`, `src/renderer/src/app/shellLayout.ts`), and `settings` while Settings is open, which folds the rails away too, out of its own centred composition.
 A folded rail keeps its panels at their size, so a docked panel is still photographed, with Settings open as well.
 A frame on a folded rail is out of sight and throttled, so its height report never comes and a version placed there keeps the earlier one's height; the capture sizes each auto-height frame from its own document instead (`readFrames` in `src/main/host/panelCapture.ts`), so the picture is the panel as it draws once the rails come back, and the live window is never touched.
 Each panel is named by its kind - the app's own, the captain's own, or one the captain added - as well as its id, since a refused panel of the captain's and the app's panel holding its id share the id, and every reader matches both (`mountOf`).

@@ -81,7 +81,7 @@ test("an installed build shows its name and what landed in it, and keeps the lis
 });
 
 /**
- * The three fork rows a card's show-settings or a command search lands on (src/shared/settingsPlaces.ts):
+ * The four fork rows a card's show-settings or a command search lands on (src/shared/settingsPlaces.ts):
  * each opens its own section, rings its row and marks it (`data-setting-landed`), reached by the
  * panel's point.openSettings (the same landing as a card's show-settings) and by command search.
  * Upstream's settings-place-coverage rule and d:d-3s8tgh require it; a person finds them this way.
@@ -93,12 +93,13 @@ const LANDING_ROWS = [
     title: m.settingsAppearanceSendOpensConversation,
   },
   { section: "general", item: "build-contents", title: m.settingsBuildContentsTitle },
+  { section: "general", item: "web-view-reach", title: m.settingsGeneralWebViewReach },
   { section: "general", item: "web-view-keyless", title: m.settingsGeneralWebViewKeyless },
 ] as const;
 const POINTER = "settings-pointer";
 const POINTER_FIXTURE = join(process.cwd(), "tests", "fixtures", "panel-cards", POINTER);
 
-test("the settings-pointer panel's point and command search each land on the three fork Settings rows", async () => {
+test("the settings-pointer panel's point and command search each land on the four fork Settings rows", async () => {
   const userDataDir = scratchDir("settings-rows-land-");
   seedPersonalWorkspace(userDataDir, POINTER_FIXTURE, POINTER);
   const launched = await launchApp({

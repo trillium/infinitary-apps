@@ -11,7 +11,7 @@ import {
   saveIntoDownloads,
 } from "@core/files/downloadsSave";
 import type { HostCapabilities } from "@core/index";
-import { isAllowedOpenExternalUrl } from "@core/openExternal";
+import { isAllowedWindowOpenUrl, linkedComputerNames } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
 import { hostPlatform } from "@core/platform";
 import { recordStarPageOpened } from "@core/releaseNotes/starAsk";
@@ -44,6 +44,8 @@ import { copyInWindow, showBrowserMenu } from "../browserMenu";
 import { ownBuildContents } from "../buildContents";
 import { callsHere } from "../callsHere";
 import type { CardOverlayHost } from "../cardOverlayWindow";
+import { reportTalonState } from "../commandServer/talonState";
+import { readSpokenForms } from "../cursorless/spokenForms";
 import type { FileViews } from "../frames/fileViews";
 import type { FrameMountRegistry } from "../frames/frameMounts";
 import {
@@ -63,7 +65,7 @@ import type { Shell } from "../shell";
 import { windowRuns } from "../shellWindowRuns";
 import { windowPicture } from "../view/windowPicture";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
-import type { WebViewControl } from "../webView/control";
+import type { WebViewSwitch } from "../webView/control";
 import { controlWindow, windowState } from "../windowControls";
 import { pushWindows } from "../windows";
 import { markDownload } from "./downloadMark";
@@ -130,7 +132,7 @@ export type IpcOptions = {
   /** The card overlay's switch, key and panel (docs/card-overlay.md). */
   cardOverlay: CardOverlayHost;
   /** The web view's switch (docs/web-view.md, "The setting"). */
-  webView: WebViewControl;
+  webView: WebViewSwitch;
   host: HostCapabilities;
   frameMounts: FrameMountRegistry;
   /** The file viewer's open views (`../frames/fileViews`). */
@@ -268,6 +270,9 @@ export function registerIpc(options: IpcOptions): void {
   // What this app is on its Mac, joining another with a pasted link, and
   // leaving it (docs/view.md).
   handleInvoke("inf:devices:this-mac", rendererSource, () => shell.thisMac());
+  // The person's own Talon words, from this computer's home folder whatever first mate
+  // the window shows (docs/hats.md, "The cheatsheet").
+  handleInvoke("inf:cursorless:spoken-forms", rendererSource, () => readSpokenForms(homedir()));
   handleInvoke("inf:devices:local-tailscale:get", rendererSource, () => shell.tailscale.status());
   handleInvoke("inf:devices:local-tailscale:set", rendererSource, (_event, args) =>
     shell.tailscale.setEnabled(args.enabled),
@@ -349,6 +354,7 @@ export function registerIpc(options: IpcOptions): void {
   handleInvoke("inf:webview:state", rendererSource, () => webView.state());
   handleInvoke("inf:webview:set", rendererSource, (_event, on) => webView.set(on));
   handleInvoke("inf:webview:keyless:set", rendererSource, (_event, on) => webView.setKeyless(on));
+  handleInvoke("inf:webview:reach", rendererSource, (_event, reach) => webView.setReach(reach));
   handleInvoke("inf:overlay:settings", rendererSource, () => cardOverlay.controller.current());
   handleInvoke("inf:overlay:settings:set", rendererSource, (_event, next) => cardOverlay.set(next));
   // The rest are the overlay page's alone: any other page asking changes nothing.
@@ -407,6 +413,10 @@ export function registerIpc(options: IpcOptions): void {
     windowRuns.answered(id, answer);
     return { ok: true as const };
   });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
+    return { ok: true as const };
+  });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({
     sent: sendQuestionKey(event.sender, press, frame, asked),
   }));
@@ -426,6 +436,15 @@ export function registerIpc(options: IpcOptions): void {
     // A System Settings pane is a Mac's alone: a card's screen step links one (`isSystemSettingsPaneAddress`).
     const pane = hostPlatform() === "darwin" && isSystemSettingsPaneAddress(url);
     if (!isAllowedOpenExternalUrl(url) && !pane) {
+    // The person's computer names come from the first mate this window
+    // shows, as the window's own link gate read them.
+    const computers = () =>
+      linkedComputerNames({
+        look: () => shell.dispatch("inf:settings:appearance:get", []),
+        devices: () => shell.dispatch("inf:devices:list", []),
+        own: () => shell.dispatch("inf:devices:own-name", []),
+      });
+    if (!(await isAllowedWindowOpenUrl(url, computers))) {
       // A card page's address carries its key in the fragment, so a refused link is logged by its host alone.
       console.warn(
         `[infinitary] link ${logHost(url)}: not opened, it is not an address the app opens`,

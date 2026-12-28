@@ -49,6 +49,16 @@ class PhoneKeyCommandTest {
         assertNull(PhoneKeyCommand.of(press(NativeKeyEvent.KEYCODE_LEFT_BRACKET)))
     }
 
+    /** Reading a card aloud (docs/android.md): Ctrl+Alt+S, or Meta+Alt+S, as Option-Command-S on the iPhone; Ctrl+S alone is none. */
+    @Test fun ctrlAltSReadsTheShownCardAloud() {
+        assertEquals(PhoneKeyCommand.ReadCard, PhoneKeyCommand.of(press(NativeKeyEvent.KEYCODE_S, ctrl, alt)))
+        assertEquals(PhoneKeyCommand.ReadCard, PhoneKeyCommand.of(press(NativeKeyEvent.KEYCODE_S, meta, alt)))
+        assertNull(PhoneKeyCommand.of(press(NativeKeyEvent.KEYCODE_S, ctrl)))
+        val read = PhoneKeyCommand.group("Infinitary").items[PhoneKeyCommand.ReadCard.ordinal]
+        assertEquals("Read aloud", read.label)
+        assertEquals(NativeKeyEvent.META_CTRL_ON or NativeKeyEvent.META_ALT_ON, read.modifiers)
+    }
+
     @Test fun noTwoCommandsShareAChord() {
         val chords = PhoneKeyCommand.entries.groupBy { listOf(it.key, it.shift, it.alt) }.filterValues { it.size > 1 }
         // Stop's Ctrl+C and Browse crew's Ctrl+Shift+C differ by Shift, so only a chord named twice would show here.

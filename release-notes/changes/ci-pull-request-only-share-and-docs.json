@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "ci-pull-request-only-share-and-docs",
+      "reason": "Internal: with the repository variable CI_PULL_REQUEST_ONLY set, a push of a task branch skips the shared card page and docs site checks, which its pull request runs once; nothing a person sees in the app changes."
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import type { TaskView } from "@shared/tasks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { lendTaskTabs, taskTabsOf } from "../cards/taskTabs";
 import { applyHats, hatsView, resetHats } from "../hats/hatsState";
+import { lendAreaTabs } from "./areaTabs";
 import { cardReadyForCommands } from "./cardStage";
 import { commandRefusal, type RefusalState, type WindowFacts } from "./commandRefusals";
 import { newKey } from "./stack";
@@ -477,6 +478,19 @@ describe("why a window command cannot run now", () => {
     );
   });
 
+  // The captain's ask for a "card back" command, behind the fork's rule that a feature asked for
+  // has a switch: from Settings too, as Go to a card, and each refusal says what is in the way.
+  it("goes back to a card used before from anywhere, unless none was used or the switch is off", () => {
+    const settings = { ...HOME, view: "settings" as const };
+    const usedOne = { ...CLEAR, cardBack: true };
+    expect(commandRefusal("cards.back", HOME, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", settings, usedOne)).toBeNull();
+    expect(commandRefusal("cards.back", HOME, CLEAR)).toBe("No earlier card to go back to");
+    expect(commandRefusal("cards.back", { ...HOME, cardBack: false }, usedOne)).toBe(
+      "Going back to the last card is off in Settings, Appearance",
+    );
+  });
+
   it("holds every shell command while the dictation key is picked, and all but its own while search is open", () => {
     const picking = { ...HOME, pickingDictationKey: true, view: "settings" as const };
     expect(commandRefusal("commands.search", picking, CLEAR)).toBe(
@@ -576,6 +590,37 @@ describe("why a window command cannot run now", () => {
       );
     } finally {
       unlend();
+    }
+  });
+
+  // The captain's ask that Next tab and Previous tab move between the tabs of the area the
+  // keyboard is in, the conversation's Everything and Cards counting as two: command search offers
+  // them there while the area lends its tabs, and refuses them as before with the switch off.
+  it("offers Next tab and Previous tab where the area lends tabs, unless the switch is off", () => {
+    const conversation = { ...HOME, conversation: { view: "everything" as const } };
+    const settings = { ...HOME, view: "settings" as const };
+    const tabs = (ids: string[]) => ({
+      tabs: ids.map((id) => ({ id, label: id })),
+      shown: 0,
+      choose: () => {},
+    });
+    const unlend = [
+      lendAreaTabs("conversation", tabs(["everything", "cards"])),
+      lendAreaTabs("settings", tabs(["appearance", "keyboard"])),
+    ];
+    try {
+      for (const command of ["cards.next-tab", "cards.previous-tab"] as const) {
+        expect(commandRefusal(command, conversation, CLEAR)).toBeNull();
+        expect(commandRefusal(command, settings, CLEAR)).toBeNull();
+        expect(commandRefusal(command, { ...conversation, nextTabFollowsView: false }, CLEAR)).toBe(
+          "This card has no tabs",
+        );
+        expect(commandRefusal(command, { ...settings, nextTabFollowsView: false }, CLEAR)).toBe(
+          "Settings is open",
+        );
+      }
+    } finally {
+      for (const each of unlend) each();
     }
   });
 
@@ -916,5 +961,18 @@ describe("the line height for hats command", () => {
     expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBe(m.refuseCursorlessIsOff());
     applyHats({ ...DEFAULT_HATS, enabled: true });
     expect(commandRefusal("hats.line-height", HOME, CLEAR)).toBeNull();
+  });
+});
+
+/** Intent: FORK-1268, the Fast path command says why it cannot run: no open task's record shown, or the Settings switch off. */
+describe("the Fast path command", () => {
+  it("asks for an open task's record, and says when the buttons are off in Settings", () => {
+    expect(commandRefusal("task.fast-path", HOME, CLEAR)).toBe(
+      m.refuseShowAnOpenTasksRecordFirst(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, fastPathPressesOff: true })).toBe(
+      m.refuseFastPathButtonsAreOff(),
+    );
+    expect(commandRefusal("task.fast-path", HOME, { ...CLEAR, taskFastPath: true })).toBeNull();
   });
 });

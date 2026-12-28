@@ -100,6 +100,8 @@ export const WORDS_ABOUT_PROGRAMS: ReadonlySet<string> = new Set([
   "connector-remove",
   "connector-answer-link",
   "connector-zoom",
+  "connector-batch",
+  "connector-usage",
 ]);
 
 /**

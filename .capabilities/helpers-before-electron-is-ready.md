@@ -1,7 +1,7 @@
 # A Mac nobody is logged in to copies files and runs task commands
 
 - Status: kept (compared with upstream main 31016ebd7; upstream still forks both helpers as utility processes only)
-- Commits: `5696eb882`
+- Commits: `5696eb882` `b19b4760b`
 - Upstream change: none
 
 ## What
@@ -22,4 +22,4 @@ Upstream main 31016ebd7 still calls `utilityProcess.fork` in src/main/host/setAs
 
 ## For the merge
 
-Keep. Move 09559d22b's `stopsWithoutWaiting` wrap into the ready branch of `startHelperProcess` in helperProcess.ts, where both spawners now fork their utility process; the app's own program started before ready already stops with a plain signal from Node's `child_process`, which never blocks the main thread.
+Keep. The ready branch of `startHelperProcess` in helperProcess.ts, where both spawners fork their utility process, passes that fork straight to 09559d22b's `stopsWithoutWaiting`, as upstream's main-thread waits check requires of every utility fork; the app's own program started before ready stops with a plain signal from Node's `child_process`, which never blocks the main thread.

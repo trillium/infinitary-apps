@@ -340,4 +340,23 @@ describe("a tile's ⋯ menu", () => {
       detail: "Lists it under its state in Tasks again · at once",
     });
   });
+
+  // FORK-1268: Fast path and Leave fast path on open or active tiles' menus, only while the window's presses are on.
+  it("offers Fast path on an open tile, Leave fast path at Urgent, and none on closed work or with the presses off", () => {
+    const fastOf = (entries: BoardMenuEntry[]) =>
+      entries.find((entry) => "id" in entry && entry.id === "fast-path");
+    expect(fastOf(boardMenuOf(backlog, "backlog", NO_CARD, true))).toMatchObject({
+      label: "Fast path",
+      detail: "Starts its waiting heavy runs first · at once",
+    });
+    expect(
+      fastOf(boardMenuOf({ ...working, priority: 0 }, "working", NO_CARD, true)),
+    ).toMatchObject({
+      label: "Leave fast path",
+      detail: "Puts its priority back · at once",
+    });
+    expect(fastOf(boardMenuOf(backlog, "backlog", NO_CARD, false))).toBeUndefined();
+    expect(fastOf(boardMenuOf(done, "landed", NO_CARD, true))).toBeUndefined();
+    expect(fastOf(boardMenuOf(dropped, "dropped", NO_CARD, true))).toBeUndefined();
+  });
 });

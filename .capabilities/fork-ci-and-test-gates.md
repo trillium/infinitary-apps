@@ -1,11 +1,13 @@
 # Fork CI and test gate fixes
 
 - Status: kept (compared with upstream main 9eb601623 and release v0.8.17 df7f49162)
-- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f`
+- Commits: `81fd22ad2` `4e95ac94e` `5de13f60f` `9f74feec5` `de5951fe4` `1bb475368` `7bba73384` `a52e8fc56` `995920204` `e69a0c98c` `64455da0d` `d0f89c149` `4f2f52db7` `0cdb56f14` `baa85ff1f` `6735a842a` `54c0a13cd` `5d14adba6` `24fe9e2c8` `1ba99113c` `43c34b89f` `01f905e9e` `d5552ec46`
 - Upstream change: none
-- Present in the tree: `scripts/limits-fork.ts`
+- Present in the tree: `.github/workflows/ci.yml` `scripts/limits-fork.ts` `tests/helpers/playwrightEngines.ts`
 
 ## What
+
+When a test job a change reaches, a browser tests group, a requested sweep's unit tests or a journeys job fails, the `cancel-run` job in `ci.yml` cancels the run, and on a pull request also the same version's push run, so the journeys stop instead of running on. It runs on hosted Ubuntu and skips an outside contributor's pull request.
 
 Linux journey jobs install Playwright's headless Chromium, and the Mac-only gate test lists only test files.
 
@@ -19,7 +21,11 @@ The person-word integration test starts its stand-in copies with Node's default 
 
 The release-notes test's fixture sets `GIT_ALLOW_BARE_ADD=1` on the git commands it runs in its scratch repository, so its `git add -A` passes a git guard on the search path that refuses a bare whole-tree add without that variable.
 
+`workingTree` in scripts/rebase-recheck.ts, which `pnpm check:changed` and `pnpm test:repeats` read the working copy's tree through, sets `GIT_ALLOW_BARE_ADD=1` on its one `git add --all`, the add that stages a scratch copy of the index, so such a guard lets that add through and still refuses a bare add on a repository's own index. The rebase-recheck test's fixture sets the same variable on its own git commands, whose commits stage its whole scratch repository.
+
 The fresh-home and phone-scene tests run the git their homes' boots chain at the test run's own priority (`tests/helpers/unclampedQos.ts`), and the fresh-home file waits for a boot that outlived its test before it takes its environment stubs off, so the next test starts with the HOME and Claude client it found.
+
+A test's scratch folder takes the start count an app left beside it (`<folder>.start-attempts`) when the run removes the folder.
 
 The phone journeys' checks that something never comes, panels-files' cancelled Show and homes' notification question asked once, hold their 3 seconds on the wall clock and read every half second (`staysAway` in PhoneWaits.swift).
 The rest part's check that a tap on Got it while the reply types leaves the note in place holds its 2 seconds the same way (`phoneStaysUnsatisfied` on the button's absence).
@@ -32,6 +38,17 @@ Every unit test file that mocks a module runs in `unit-isolated`, and the shared
 On a GitHub-hosted Linux runner, a job that passes `webkit: "true"` to `browser-chromium` restores WebKit's browser folder and its Ubuntu packages from one Actions cache keyed by the Playwright version and the runner image, restored before Chromium's install and saved once the WebKit install passed. A hit installs the saved packages without refreshing apt's index. Keep this at an upstream merge: a conflict in `.github/actions/browser-chromium/action.yml` keeps the restore before Chromium and the direct install on a hit.
 
 The branch check runs `src/core/axi/connectorLauncher.test.ts` as a part of its own, on a machine no other test shares, past the parts the other tests a change reaches take. Each of those parts starts at most two integration files at once.
+
+The three tests that install from a stand-in npm registry start the pinned pnpm itself: `tests/helpers/pinnedPnpm.ts` asks the computer's pnpm, with its own settings, for the file the pinned version runs from.
+
+The installed-update fixtures reach `@electron/asar` through `app-builder-lib`, the package that depends on it, instead of the copy pnpm lifts.
+
+The phone check's dealt jobs are stopped at 94 minutes, and job 1 of a check of several at 106, where they were 34 and 46: the 60 added is the wait behind another project's make check, whose step is stopped at 60 minutes. An undealt job keeps 345.
+main.yml's `alpha` job runs only in the `infinitary-labs` owner (`github.repository_owner == 'infinitary-labs'`), so a fork main run that passes its checks no longer dispatches upstream's alpha cut through release.yml, which never passed on the fork. release.yml and its fork version gate are unchanged, so it can still be dispatched by hand.
+
+The tall step diagram test installs Chromium's headless shell and WebKit into Playwright's cache before launching them, where they are missing, with the project's own Playwright and without its cleanup of other copies' browsers, and closes only a browser it launched.
+
+`test-times.yml`'s daily run skips its job on the fork; a run started by hand still looks for a passed merge batch. The workflow is also disabled in the fork's Actions settings, and the `if` keeps it quiet if someone re-enables it.
 
 ## Why
 
@@ -46,6 +63,8 @@ In phone run 48783585962 backboardd logged the app's new deferring rules, routin
 
 A module mock in the shared projects applied or leaked depending on which file its worker ran first: `shellHome.windowRuns.test.ts` beside `shell.localWindow.test.ts` failed in both orders on the fork's main, and 29 other shared files mocked modules too.
 
+The daily refresh of the measured test times reads the newest passed merge batch, and the fork lands none, so all 15 of its daily runs there failed.
+
 The latency check's doc named a `journeys.yml` request with `perf` on as a way to grade it, but that request's Mac job runs on GitHub's `macos-15`: on untouched main 4df0843cc, run 50460322156's trace read a three-core VirtualMac2,1 with its graphics disabled and `--disable-gpu`, and the check missed five of its bar's measures there, among them 15 stalls of 50 ms or more against under one, a key's round trip p95 257 ms against 17, core cost max 65 ms against 5, so anyone sent to that request got a run they could not pass. The fork has no Mac runner that draws on its own graphics card, and lowering the bar would weaken the check.
 
 Node 26 bundles OpenSSL 4, whose TLS server lists 33 client-certificate signature algorithms. A Mac's LibreSSL 3.3.6 curl refuses more than 32 with a decode error, so `cardAdds.test.ts` and about 100 TLS and remote-login tests failed on a Mac under Node 26 while passing under Node 24.
@@ -54,15 +73,30 @@ Node 26 refuses `--experimental-transform-types` and exits before running anythi
 
 The release-notes fixture runs git with only `PATH`, `HOME` and its own git settings, so the app's git launcher, finding no `INFINITARY_GIT_DIR`, steps aside to the next git on the search path; on a Mac where that is a guard refusing a bare `git add -A` unless `GIT_ALLOW_BARE_ADD` is set, all 46 cases failed at `Fixture.commit`. Staging only the files a case writes would not do: `pin` commits the files the CLI's `manifest --write` wrote.
 
+From a shell whose search path puts that guard before the app's git launcher, `pnpm check:changed` and `pnpm test:repeats` both stopped before checking anything: the guard refused `workingTree`'s `git add --all`, though it stages only a scratch copy of the index and leaves the person's staging alone. The variable goes on that one command, as the guard asks, and the guard itself is unchanged.
+
 On a busy Mac, in a run of the tests that read a change, the fresh-home boot spent 12.7 s of 15.5 s seeding the personal workspace, a chain of git the product runs below the UI, so `the fresh home on a computer with Claude Code reads as one without, and never runs it` and `a disposable home publishes the scene facts without device-management data` ran out their 5 s limits. The timed-out boot kept running with its own throwaway HOME, so the file's next test took that HOME as its own and failed too.
 
 `src/core/axi/connectorLauncher.test.ts` runs for minutes, but with no time on record the split into parts weighed it as a typical 4 seconds and put it beside the heaviest integration files. That part lost a hosted runner of 16 GB in three runs of a pull request and in one of two measured rounds of run 51258577925. By itself the file leaves 8.2 GB free there.
 
 The part it left ran as short of memory without it: 653 MiB free with four integration files at once, and 622 MiB with three. `integrationWorkers` counts 2 GiB for each file with its programs, but `recordReader.integration.test.ts` holds 3.6 to 4.3 GB and a child of 1 GB, `placedCallbacks.test.ts` 2.5 to 3.4 GB and `signInResume.test.ts` 2.4 to 2.8 GB. Memory was lowest while those three were at work together.
 
+The fork's Macs carry nixpkgs' pnpm 12.9.0 while the project pins 11.1.2. Pointed at the tests' stand-in registry, that pnpm asked it for pnpm 11.1.2 first and got a 404, so 4 cases of tests/pnpm-action.test.ts, tests/check-installed-packages.test.ts and tests/apply-skipped-patches.test.ts failed on such a Mac, while CI, whose pnpm is the pinned one, passed them.
+
+pnpm 11.1.2 drops the lifted `@electron/asar` link when it installs the 0.8.20 lockfile, which moved the package from 3.4.1 to 4.3.4, over an older install, and no later install brings it back. A clean install, as CI's is, has the link, while tests/installed-update-fixtures.test.ts could not find the package in the fork's older working copies.
+
+The fork's dealt phone jobs ran with 34 and 46 minutes and a job that waited behind another project's 60-minute make check had nothing left for its own checks.
+
+On a Mac whose Playwright cache held no `webkit-2336`, since only CI installs it, both WebKit groups of `tall-diagram-frames.test.ts` failed at launch on untouched main 7c2e9e2857, and the close after them then threw on a browser that never started. Where the cache also lacked Chromium's headless shell, at 43febfb51d, all four groups failed, and the failed WebKit launches left two temporary profiles that the run's end refused. `pnpm test:repeats` selects the file as a direct reader of many changes, so its first round failed before an edited file's rounds ran. Installing on first use keeps every case running, as the demo recorder installs Playwright's FFmpeg, where skipping a missing engine would weaken the test. Playwright's install also deletes each cached browser that no Playwright copy it has seen install still uses, which can be one another working copy launches, so the test's install skips that.
+
+A window start counts itself beside its data folder and clears the count once it gets through, so an app a failed journey stopped earlier left the file, and the run's leak check failed the job a second time: at least 14 Linux journey jobs on six branches between 15 and 22 December 2026.
+
 ## Where it lives
 
 .github/actions/browser-chromium/action.yml
+
+.github/workflows/main.yml (alpha job's `if`; the push guards on `alpha-wait`, `sort`, `verify` and `startup`)
+.github/workflows/fork-main-night.yml, .github/workflows/share-page.yml (`workflow_dispatch`)
 
 .github/workflows/source-journeys.yml, scripts/unit-reach.ts, tests/mac-unit-gates.test.ts
 
@@ -80,11 +114,37 @@ docs/testing.md ("The latency check"), tests/e2e/latency.check.spec.ts (its skip
 
 src/main/personWord.integration.test.ts (`NODE_SOURCE`), tests/helpers/sourceImports.preload.mjs, release-notes/changes/person-word-test-node-26.json
 
+.github/workflows/test-times.yml (the `refresh` job's `if`), tests/ci-job-names.test.ts, docs/test-cohorts.md, release-notes/changes/fork-test-times-daily-skip.json
+
 tests/release-notes.test.ts (`Fixture.git`'s environment), release-notes/changes/release-notes-test-bare-add-guard.json
+
+scripts/rebase-recheck.ts (`workingTree`'s `git add --all`), tests/rebase-recheck.test.ts (the bare-add guard case and `repository`'s git environment), release-notes/changes/working-tree-bare-add-guard.json
 
 tests/browser-fresh-home.test.ts (its own `readHome` and `afterEach`), tests/phone-scene-projection.test.ts, docs/test-cohorts.md ("Budgets"), release-notes/changes/boot-tests-busy-mac.json
 
 scripts/reach-own-part.ts, scripts/reach.vitest.config.ts, scripts/unit-repeats.ts (`reachParts`, `sharedParts`, the summary's `ownPartLines` and the `--config` of `reachArgs`), scripts/unit-reach-links.ts (the split owners' row lists tests/reach-own-part.test.ts), tests/reach-own-part.test.ts, tests/unit-repeats.test.ts (the split tests' files leave out `OWN_PART_FILES`), docs/testing.md ("Notes"), docs/test-cohorts.md, release-notes/changes/launcher-test-own-part.json
+
+tests/helpers/pinnedPnpm.ts, tests/helpers/npmRegistryStandIn.ts (`pnpmInstall`), docs/testing.md ("pnpm's own download"), release-notes/changes/stand-in-registry-pinned-pnpm.json
+
+tests/fixtures/installed-updates/readVersion.ts, tests/installed-update-fixtures.test.ts (`asarPath`), release-notes/changes/installed-update-asar-lookup.json
+
+.github/workflows/phone.yml (native-phone's `timeout-minutes`), tests/phone-ci.test.ts, tests/phone-release-dealing.test.ts, release-notes/changes/phone-job-limit-shared-mac-wait.json
+
+tests/helpers/playwrightEngines.ts (installEngines), tests/tall-diagram-frames.test.ts, docs/testing.md ("The browser layer"), docs/test-cohorts.md ("Budgets"), release-notes/changes/tall-diagram-test-installs-engines.json
+
+tests/helpers/scratchDirs.ts (`removeAll`), src/main/reset/startAttempts.test.ts, docs/testing.md ("Test temp directories"), release-notes/changes/journeys-remove-start-count.json
+
+## The fork's nightly main check
+
+Main's full check no longer runs on each push to the fork's main. The push jobs of `main.yml` (`alpha-wait`, `sort`, `verify`, `startup`) start only in infinitary-labs; `alpha-wait` and `sort` read the owner in their own `if`, and `verify` and `startup` also require the sort not to have been skipped.
+
+The fork's night, `.github/workflows/fork-main-night.yml`, runs at 06:17 UTC, which is 10:17 PM Pacific standard time and 11:17 PM daylight time, outside ultra's 1 to 6:30 AM hold. It reads main's head and the newest run of `main.yml` on `main` that finished with a result (`success` or `failure`). If they match, it skips the night and says so. Otherwise it dispatches two runs on `main`:
+- `main.yml`, a manual request, which runs the full check's lanes and no alpha cut (the alpha job is infinitary-labs only).
+- `share-page.yml`, which `workflow_dispatch` now also starts; it runs the shared card page's browsers job in its own run, not inside `main.yml`.
+
+A run whose checks all skipped, as a fork push's does, finished nothing and does not count. A red run counts as finished, so the next night runs only once main moves again.
+
+The night's red result is a failed `main.yml` or `share-page.yml` run; recording it on a task is FORK-1628, not this workflow.
 
 ## Checked against upstream
 
@@ -104,6 +164,10 @@ Upstream main 9a0b34be08 still starts the person-word stand-in copies with `--ex
 
 Upstream main 012f7b43ac runs the release-notes fixture's git with the same stripped environment and no `GIT_ALLOW_BARE_ADD` (tests/release-notes.test.ts, `Fixture.git`), so it fails the same way under such a guard; the fix can be offered upstream.
 
+Upstream main a66274774b runs the same `git add --all` in `workingTree` with no `GIT_ALLOW_BARE_ADD` (scripts/rebase-recheck.ts), so its `check:changed` and `test:repeats` stop the same way behind such a guard; the fix can be offered upstream.
+
+Upstream release v0.8.20 (205dcebba) has the same start count and the same scratch cleanup without this removal; the fix can be offered upstream.
+
 Upstream main 529cddca9 has no module-mock refusal: its tests/helpers/pureProject.ts leaves vi.mock alone, and its shared unit project still runs files that call vi.mock, among them three the fork does not have yet: src/core/orchestrator/firstmateAgent.actionAuthority.test.ts, src/core/orchestrator/turnAuthority.bounded.test.ts and tests/note-place-eval.test.ts.
 
 Upstream main bbaf6e999 still names `journeys.yml` and `verify.yml` with `perf` as the latency check's routes, in docs/testing.md and the spec's skip reason; the doc fix can be offered upstream.
@@ -112,7 +176,15 @@ Upstream main c6e78e76da still runs the git of tests/browser-fresh-home.test.ts 
 
 Upstream main 8bc38014de has no `src/core/axi/connectorLauncher.test.ts`, which came with the fork's MCP connector, so the part of its own is fork-only. It has the three files above and the same `integrationWorkers`, so its branch check can run as short of memory on a hosted 16 GB runner.
 
+Upstream main 89478f18fb still starts whichever `pnpm` is on the search path in tests/helpers/npmRegistryStandIn.ts, the same file as v0.8.20's, so the three tests fail the same way on a computer whose pnpm is not the pinned one; the fix can be offered upstream.
+The same commit still asks for `@electron/asar` from `electron-builder` in both installed-update files, so that test fails the same way in a working copy installed before its lockfile moved the package; the fix can be offered upstream.
+
 ## For the merge
+
+Keep the dealt phone limits at 94 and 106 (job 1 of several at 106) and the 60 in phone.yml's comment; upstream's 34 and 46 return otherwise.
+Keep the alpha job's `infinitary-labs` owner condition in .github/workflows/main.yml through an upstream conflict there: without it, a fork main run dispatches release.yml again and fails at its proof step.
+
+Keep the push guards in main.yml (`alpha-wait` and `sort` by `github.repository_owner`; `verify` and `startup` by `needs.sort.result != 'skipped'`) through a conflict there: without them, a fork's push starts the full check again. Keep `workflow_dispatch` in share-page.yml beside its push trigger, which the night uses.
 
 Re-check at the merge: upstream's CI regrouping may already cover Chromium.
 
@@ -126,7 +198,13 @@ Keep `--experimental-transform-types` out of `NODE_SOURCE` in src/main/personWor
 
 Keep `GIT_ALLOW_BARE_ADD` in the release-notes fixture's git environment through a conflict in tests/release-notes.test.ts: without it, every case fails again on a Mac whose search path holds that guard.
 
+Keep `GIT_ALLOW_BARE_ADD` on `workingTree`'s `git add --all` through a conflict in scripts/rebase-recheck.ts: without it, `check:changed` and `test:repeats` stop again behind that guard. Keep it in the rebase-recheck fixture's git environment through a conflict in tests/rebase-recheck.test.ts: without it, every case there fails behind that guard.
+
+Keep the start count's removal in `removeAll` (tests/helpers/scratchDirs.ts) through a conflict there: without it, a journey stopped early fails the leak check too.
+
 Keep the refusal in tests/helpers/pureProject.ts, and list in vitest.config.ts's isolatedUnit every upstream test file that calls vi.mock or vi.doMock outside it, those three included; a file the merge misses fails with the refusal's message.
+
+Keep the `if` on test-times.yml's `refresh` job through a conflict there: without it, a re-enabled workflow fails on the fork every day (the workflow is also disabled in the fork's Actions settings).
 
 The fork's own rows of the limits ledger live in scripts/limits-fork.ts, so take upstream's scripts/limits.ts whole and keep only the fork's import, its two spread lines and the `CLIENT_COPY_PAGE_MAX_CHARS` row in upstream's entry for src/shared/work.ts. A new limit in a file upstream's ledger does not name goes in scripts/limits-fork.ts. The file is there because both sides' rows together pass the 1,800-line size line.
 
@@ -135,3 +213,23 @@ Keep the latency check's run by hand in docs/testing.md and its skip reason thro
 Keep the `vi.mock` of `utilityQos` in tests/browser-fresh-home.test.ts and tests/phone-scene-projection.test.ts, and the fresh-home `afterEach` that waits for `boot` before `vi.unstubAllEnvs()`, through a conflict there. Keep the helper's `readHome` imported under another name, so every test's `readHome` call, the Chromium test upstream's f1ce1b8766 added included, reaches the file's own `readHome`, whose boot the `afterEach` waits for.
 
 Keep `reachParts` handing its files to `withOwnParts` through a conflict in scripts/unit-repeats.ts, with upstream's own split as the body of `sharedParts`; the list of files stays in scripts/reach-own-part.ts. Keep the `--config` of `reachArgs` too, unless upstream's own limit starts no more than two integration files on a 16 GB runner. Keep tests/reach-own-part.test.ts in the row of scripts/unit-reach-links.ts that owns scripts/unit-reach-split-links.ts, and the split tests' files in tests/unit-repeats.test.ts free of `OWN_PART_FILES`.
+
+Keep `pinnedPnpm` in `pnpmInstall` through a conflict in tests/helpers/npmRegistryStandIn.ts: without it, the three tests fail again on a Mac whose own pnpm is not the pinned version.
+
+Keep the `app-builder-lib` lookup of `@electron/asar` in tests/installed-update-fixtures.test.ts and tests/fixtures/installed-updates/readVersion.ts through a conflict there, unless upstream's version also asks a package that depends on it.
+
+## Why: cancel-run
+
+A failed fork run kept running about 44 minutes. With `CI_PULL_REQUEST_ONLY` on, the tests run in the pull request's run and the journeys in the push run, so `cancel-journeys` never fires there and a failed test left the journeys running.
+
+## Where it lives: cancel-run
+
+.github/workflows/ci.yml (`cancel-run`), docs/testing.md ("What a task branch requests"), tests/release-workflows-pr-checks.test.ts, tests/release-workflows-runners.test.ts, tests/helpers/releaseWorkflows.ts
+
+## Checked against upstream: cancel-run
+
+Upstream main a5f3b9c006 has no such job; its `cancel-journeys` stops journeys only after failed code checks.
+
+## For the merge: cancel-run
+
+Keep the `cancel-run` job in `ci.yml` and its `docs/testing.md` paragraph, which follows the sentence beginning "It runs on every push whose list has no earlier proof", through a conflict. `tests/release-workflows-pr-checks.test.ts` fails when the job loses its permission, runner or name patterns.

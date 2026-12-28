@@ -29,11 +29,15 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   Not walked here: the window closed answer ("no page"), which the window
  *   command's unit tests cover.
  * - Also walked: a card gone to by its id with `window run cards.go-to --target`, and
- *   its Done pressed from the command (`cards.done`); an unknown id exits 2 and an
+ *   its Done pressed from the command (`cards.done`), then gone back to with `cards.back`,
+ *   which exits 1 with the window's reason while no card was used; an unknown id exits 2 and an
  *   unknown screen exits 2, a screen with no live connection exits 1.
+ * - Also walked: `card open --newest` shows the card created last, which the stack
+ *   would show last, the captain's one command for the most recently created card.
  * - Also walked: the Subscriptions tab draws the Claude setup-token folder section,
  *   one of the fork's own features.
- * - Data: two host notes, seeded for the card gone to by its id.
+ * - Data: two host notes, seeded for the card gone to by its id, and three made
+ *   minutes apart for the newest card.
  * - Completion signal: the shell's answers, read from the command's output.
  * - Platform prerequisites: `/bin/sh`; the hermetic launcher only.
  * - Shared resources: none; the link goes into a scratch folder through
@@ -46,8 +50,10 @@ import { focusOn, pressKey, runFromSearch } from "./windowKeys";
  *   answered by that window alone, other verbs and `mcp-call` by the first
  *   mate, every verb is refused while the first mate's switch is off, and the
  *   same line answers again after a restart and once the computer runs its own
- *   first mate.
- * - Data: two fresh scratch apps and one invite link.
+ *   first mate. `card open --newest` there opens the card created last in that
+ *   computer's window, as from a MacBook whose window controls the first mate.
+ * - Data: two scratch apps, the first mate's holding three notes made minutes
+ *   apart, and one invite link.
  * - Completion signal: the shell's exit codes and output, which page shows
  *   the Settings section the run opened, the door folder's absence after quit,
  *   and the service's connect card in the window.
@@ -118,38 +124,55 @@ test("the outside command runs a window command with the window open", async () 
   ).toBeVisible();
 });
 
-/** Two notes the first mate shows; the second is the one a run goes to by its id. */
-function seededNotes(): { userDataDir: string; first: string; second: string } {
+type SeededNote = { id: string; title: string; createdAt: number };
+
+/** A data folder whose first mate shows `notes` as host notes. */
+function seededNotes(notes: readonly SeededNote[]): string {
   const userDataDir = scratchDir("infinitary-window-notes-");
   const db = openDatabase(userDataDir);
-  const first = { id: "note-first", title: "A note shown first" };
-  const second = { id: "note-second", title: "A note gone to by its id" };
   try {
     const store = new CardStore(db);
-    for (const [at, note] of [first, second].entries())
+    for (const note of notes)
       store.upsert({
-        id: note.id,
+        ...note,
         author: "host",
         priority: HOST_CARD_PRIORITY,
-        title: note.title,
         meta: "Infinitary",
         body: `<p>${note.title}.</p>`,
         actions: [],
         status: "ready",
-        createdAt: Date.now() + at,
       });
   } finally {
     db.close();
   }
-  return { userDataDir, first: first.title, second: second.title };
+  return userDataDir;
+}
+
+/**
+ * Three notes made minutes apart. The stack shows cards of one priority
+ * oldest first, so the newest is the one it would show last.
+ */
+function minutesApart(): { notes: SeededNote[]; newest: string } {
+  const now = Date.now();
+  const newest = { id: "note-upstream", title: "Upstream 0.8.21 is in the fork" };
+  const notes = [
+    { id: "note-allowance", title: "Weekly allowance summary", createdAt: now - 30 * 60_000 },
+    { id: "note-talon", title: "Talon log review finished", createdAt: now - 12 * 60_000 },
+    { ...newest, createdAt: now - 2 * 60_000 },
+  ];
+  return { notes, newest: newest.title };
 }
 
 test("the outside command goes to a card by its id and presses its Done", async () => {
   const linkDir = scratchDir("infinitary-window-link-");
-  const seeded = seededNotes();
+  const now = Date.now();
+  const seeded = { first: "A note shown first", second: "A note gone to by its id" };
   launched = await launchApp({
     withMockProvider: true,
-    userDataDir: seeded.userDataDir,
+    userDataDir: seededNotes([
+      { id: "note-first", title: seeded.first, createdAt: now },
+      { id: "note-second", title: seeded.second, createdAt: now + 1 },
+    ]),
     env: { INFINITARY_INBOX_LINK_DIR: linkDir },
   });
   const { app, page } = launched;
@@ -173,6 +196,11 @@ test("the outside command goes to a card by its id and presses its Done", async 
   expect(shut.exitCode, shut.stdout).toBe(1);
   expect(shut.stdout).toContain("Infinitary is not open on iphone.");
 
+  // No card was used in this window yet, so there is none to go back to.
+  const early = await run(line, ["window", "run", "cards.back"]);
+  expect(early.exitCode, early.stdout).toBe(1);
+  expect(early.stdout).toContain(m.refuseNoCardToGoBackTo());
+
   // The second card is gone to by its id, and its Done leaves it while the first stays.
   const went = await run(line, ["window", "run", "cards.go-to", "--target", "note-second"]);
   expect(went.exitCode, went.stdout).toBe(0);
@@ -183,6 +211,28 @@ test("the outside command goes to a card by its id and presses its Done", async 
   expect(done.exitCode, done.stdout).toBe(0);
   await expectNoCard(page, seeded.second);
   await expect(shownCard(page, seeded.first)).toBeVisible();
+
+  // Going back shows the card just finished, closed, in front of the one that was up.
+  await cardsArrived(app);
+  const back = await run(line, ["window", "run", "cards.back"]);
+  expect(back.exitCode, back.stdout).toBe(0);
+  await expect(page.locator('[data-past-card="note-second"]')).toBeVisible();
+});
+
+test("the outside command opens the card created last", async () => {
+  const linkDir = scratchDir("infinitary-window-link-");
+  const seeded = minutesApart();
+  launched = await launchApp({
+    withMockProvider: true,
+    userDataDir: seededNotes(seeded.notes),
+    env: { INFINITARY_INBOX_LINK_DIR: linkDir },
+  });
+  const line = await setSwitch(launched, true, linkDir);
+
+  const opened = await run(line, ["card", "open", "--newest"]);
+  expect(opened.exitCode, opened.stdout).toBe(0);
+  expect(opened.stdout).toContain("opened: note-upstream");
+  await expect(shownCard(launched.page, seeded.newest)).toBeVisible();
 });
 
 /** The command's switch in Settings -> Integrations of `shown`'s app, set to `on`; the answer is its link line while on; with a `linkDir` it also links the command there. */
@@ -210,8 +260,10 @@ async function setSwitch(shown: LaunchedApp, on: boolean, linkDir?: string): Pro
 test("the outside command runs from a computer whose window controls another, and keeps working once it runs its own", async () => {
   test.setTimeout(240_000);
   const linkDir = scratchDir("infinitary-window-link-");
+  const seeded = minutesApart();
   const home = await launchApp({
     withMockProvider: true,
+    userDataDir: seededNotes(seeded.notes),
     env: { INFINITARY_INBOX_LINK_DIR: linkDir, INFINITARY_DEVICE_NAME: "Home Mac" },
   });
   let joined: LaunchedApp | undefined;
@@ -248,6 +300,12 @@ test("the outside command runs from a computer whose window controls another, an
     expect(shown.exitCode, shown.stdout).toBe(0);
     await expect(settingsSection(first, "keyboard")).toBeVisible();
     await expect(settingsSection(home.page, "keyboard")).toHaveCount(0);
+
+    // card open --newest reads the cards from the first mate and opens the newest here alone.
+    const opened = await run(windowLine, ["card", "open", "--newest"]);
+    expect(opened.exitCode, opened.stdout).toBe(0);
+    await expect(shownCard(first, seeded.newest)).toBeVisible();
+    await expect(settingsSection(home.page, "integrations")).toBeVisible();
 
     // Any other verb is the first mate's, sent over the window's own connection, mcp included.
     const relayed = await run(windowLine, ["allowance"]);

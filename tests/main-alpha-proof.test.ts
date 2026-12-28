@@ -855,10 +855,16 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
         .sort(),
     );
     const condition = alpha.if!.replace(/^\$\{\{\s*|\s*\}\}$/g, "");
-    const decide = (event_name: string, kind: string, failed = false, cancelled = false) =>
+    const decide = (
+      event_name: string,
+      kind: string,
+      failed = false,
+      cancelled = false,
+      repository_owner = "infinitary-labs",
+    ) =>
       workflowValue(
         condition,
-        { github: { event_name }, needs: { sort: { outputs: { kind } } } },
+        { github: { event_name, repository_owner }, needs: { sort: { outputs: { kind } } } },
         { success: !failed && !cancelled, failure: failed, always: true, cancelled },
       );
     // The sort's two answers: main's own full check ran, or a batch's run
@@ -870,6 +876,9 @@ describe("automatic alpha workflow handoff (INF-2259)", () => {
     // A sort that failed named no kind, and its failure cuts nothing.
     expect(decide("push", "", true)).toBe(false);
     expect(decide("workflow_dispatch", "full")).toBe(false);
+    // A fork's own main runs cut no alpha: release.yml stays for a hand dispatch.
+    expect(decide("push", "full", false, false, "trillium")).toBe(false);
+    expect(decide("push", "covered", false, false, "trillium")).toBe(false);
   });
 
   // The captain on INF-2508: "Keep every journey in the batch, and let an

@@ -145,7 +145,15 @@ export function posixWrapper(input: WrapperInput): string {
     `  if [ -z "$code" ]; then finish unknown; else finish "ran $code"; fi`,
     ...(direct
       ? [
-          `  if [ "$code" = 0 ]; then return; fi`,
+          // Terminal.app keeps a finished window open unless its profile says otherwise, so a clean exit closes its own window by tty.
+          `  if [ "$code" = 0 ]; then`,
+          `    if [ "$TERM_PROGRAM" = Apple_Terminal ] && [ -s "$dir/tty" ]; then`,
+          `      read -r tty_name < "$dir/tty"`,
+          `      /usr/bin/osascript -e 'on run argv' -e 'tell application "Terminal" to close (every window whose tty of selected tab is item 1 of argv)' -e 'end run' "$tty_name" >/dev/null 2>&1 &`,
+          `      sleep 1`,
+          "    fi",
+          "    return",
+          "  fi",
           `  printf '\\n%s %s\\n' "$w_exited" "$code"`,
           "  close_prompt",
         ]

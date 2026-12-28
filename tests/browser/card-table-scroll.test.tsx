@@ -98,6 +98,10 @@ test("a table wider than the card scrolls sideways inside it at its usual and ma
   const bridge = fakeBridge(await seededHome({ title: TITLE, body: BODY }));
   await page.viewport(1118, 737);
   await openWindow(bridge);
+  // This test measures a table against the one centered reading column; two columns widen that body past
+  // the table's breakout, so the switch is off here and the two-column table has its own test (magazine-columns).
+  const { useShellStore } = await import("../../src/renderer/src/app/store");
+  useShellStore.setState({ magazineColumns: false });
   await expect.element(page.getByRole("region", { name: TITLE, exact: true })).toBeVisible();
   await bodyDrawn(TITLE);
 

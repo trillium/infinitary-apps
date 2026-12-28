@@ -18,7 +18,12 @@ This project adds six rulings of the captain, which win over that default:
 - A phone journey never waits for XCTest's animation reply: it skips that wait and keeps the app's run loop wait, and each tap waits until its own target, and the screen inside it, holds still (INF-1541, "The test code skips Apple's animation wait and checks each target itself"; `docs/ios.md`).
 - Phone journeys wait on the app's draw signal, never the presence, height or words of a web view, and on the app's scroll and keyboard state before reading a settled layout.
   A missing expected draw fails the step; the Share preview and the merge card's facts have their own draws.
-  `scripts/phone-taps.ts` checks Swift and Kotlin journeys, listing pictures included: send touches through the steady-target helpers (`docs/ios.md`, `docs/android.md`), never use a bare idle wait and keep timing inside the shared polls, gestures and tests that deliberately stall a thread.
+  `scripts/phone-taps.ts` checks Swift and Kotlin journeys,
+  listing pictures included:
+  send touches through the steady-target helpers (`docs/ios.md`,
+  `docs/android.md`),
+  never use a bare idle wait and keep timing inside the shared polls,
+  gestures and tests that deliberately stall a thread.
   Poll the test home's record for the end of a swipe hold; only a negative observation uses `staysTrue`, which checks the condition through the whole window.
 - A phone part's display change sets the text size once more only when the app's own log proves it read the old size after the simulator saved the new one, and never sets an appearance twice (INF-1785, "Confirm each change from the simulator's log, and set it once more only when the log proves the phone missed it"; `docs/ios.md`).
 - A phone part puts back a caret a key put in a text field only when the app's own log proves the system's keyboard took it back, and never presses that key a second time (INF-6074, "Check only"; `docs/ios.md`).
@@ -29,7 +34,13 @@ This project adds six rulings of the captain, which win over that default:
 
 Before merge, prove the change with the smallest relevant checks, counted once for the current version and required platform (INF-2259's accepted hybrid process).
 Opening a pull request may start that proof; there is no duplicate complete local pre-push gate when CI owns it.
-The PR's Linux check owns typecheck, lint and build, and its code checks are a push's proof ("A push's proof"); the adherence lint, whose rules only warn, runs in the swept batch and main's full check, never on a pull request.
+The PR's Linux check owns typecheck,
+lint and build,
+and its code checks are a push's proof ("A push's proof");
+the adherence lint,
+whose rules only warn,
+runs in the swept batch and main's full check,
+never on a pull request.
 A small local diagnostic run is allowed, not an additional mandatory gate.
 Passing checks never grants merge permission.
 
@@ -40,7 +51,10 @@ Edited test files that stay in the change require three total successful runs: o
 For a pending journey, the feature's task supplies those runs when it adds the test.
 An affected unedited phone part runs once, on the iPhone, and a change to the phone app's screens adds the iPad's and the iPhone Duo's short passes (INF-2582 as INF-4241 amends it, "The phone check on request"); an unedited journey the change only reaches runs in the swept batch, never on the task branch ("What a task branch requests").
 Failed, skipped, cancelled and incomplete outcomes are not passing proof.
-A pass at an earlier version counts only for the tests that nothing changed since reaches, by the same selector that chose them, as a re-check after a rebase ("After a rebase") and a phone request after its last pass (`editsSince`) already count it; every other test runs again at the current version.
+A pass at an earlier version counts only for the tests that nothing changed since reaches,
+by the same selector that chose them,
+as a re-check after a rebase ("After a rebase") and a phone request after its last pass (`editsSince`) already count it;
+every other test runs again at the current version.
 A failed or interrupted round stops later repetitions without retries.
 Record the version, selection reasons, files or parts, required platforms or devices, rounds and outcomes in the existing task/check evidence; this adds no host gate or second selector.
 
@@ -51,6 +65,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
 - Selected Mac-required cases run locally through `node scripts/local-mac-journeys.ts <file>... [--base <ref>]`, even while this computer remains in CI mode.
   The route requires explicit existing files with native cases, filters to `@mac-only`, rebuilds from current source and dependencies, and admits build through cleanup under one declared load.
   Nested launchers reuse that hold, with the existing two-worker default and measured memory declaration.
+  Under a hold, the route starts its build's `prebuild` steps and the build, and `scripts/journey-runs.ts` and the run-alone pass start Playwright, as the project's own commands, not through `pnpm build` or `pnpm exec`: pnpm 12 starts each command in a process group of its own, outside the hold's, where the line refuses the nested ask and measures none of the run (`scripts/held-pnpm.ts`, FORK-1263, FORK-1278).
   It uses Electron's supplied signature for isolated source tests, not custom development-signing preparation.
   Genuine signing, Keychain, microphone and quiet-host performance checks retain their own prerequisites and consent.
   Mixed files retain Linux coverage and their Mac-required cases: those prove different platform behavior.
@@ -69,7 +84,10 @@ Record the version, selection reasons, files or parts, required platforms or dev
   or reference a changed file's literal path run once (INF-2394 measure 3).
   The branch check runs every other unedited reader once, a probe included, so the local command leaves those to it and sizes its place from what stays.
   The selector resolves relative imports and the node and renderer compilers' aliases, literal paths relative to the project or test file, joined literal path segments, and template directory prefixes such as workflow readers use.
-  What a test reads through `node:fs` is chosen by the read ledger instead of by rows ("The read ledger", below), which replaced the path-constant folding, the folder-size rule and the rows for the owners split out of a file.
+  What a test reads through `node:fs` is chosen by the read ledger instead of by rows ("The read ledger",
+  below),
+  which replaced the path-constant folding,
+  the folder-size rule and the rows for the owners split out of a file.
   A data file a module imports, such as a runbook's JSON in `src/core/pi/piResources.ts` or a stylesheet read as text, is part of that module's text, so a test that imports that module directly reads the data directly too, with no importer cap (INF-2426).
   Served text, a runbook under `resources/runbooks/` or the generated runbook fallback `src/core/runbooks/fallback.generated.ts`, is carried the same way, so a change to it selects the tests that import `src/core/pi/piResources.ts`, among them the crew prompt's budget test and the prompt contract tests (INF-2925).
   A test naming a folder that holds a runbook, as the runbook loaders' tests do, reads that runbook too.
@@ -90,7 +108,11 @@ Record the version, selection reasons, files or parts, required platforms or dev
   The mid-December audit adds links from both timing files to the unit repeats test, from the app tools and crew action channels to the first mate handoff and address tests, from the work and work tools channels to the action and IPC inventories, and from the card thread and mutation text owners to the two thread tests.
   The installed-update fixture test also runs when the branch's lockfile diff changes an `@electron/asar` entry or resolution, not for unrelated dependency updates.
   These links add no readers for unrelated changes and leave edited tests to their three rounds.
-  `src/core/pi/cardLint.ts` selects the tests that pin its refusals and reach it only through a harness: the first mate's refusal of a card beside a crewmate's card (`firstmateAgent.actions.test.ts`, `firstmateAgent.delivery.test.ts` and `firstmateAgent.deliveryCards.test.ts`), its note and unknown task refusals (`firstmateAgent.capture.test.ts`), and the crew's merge-looking action and action count refusals (`cardActions.merge.test.ts` and `crewmateCards.completion.test.ts`).
+  `src/core/pi/cardLint.ts` selects the tests that pin its refusals and reach it only through a harness:
+  the first mate's refusal of a card beside a crewmate's card (`firstmateAgent.actions.test.ts`,
+  `firstmateAgent.delivery.test.ts` and `firstmateAgent.deliveryCards.test.ts`),
+  its note and unknown task refusals (`firstmateAgent.capture.test.ts`),
+  and the crew's merge-looking action and action count refusals (`cardActions.merge.test.ts` and `crewmateCards.completion.test.ts`).
   `src/core/orchestrator/cardDecisionActions.ts` selects the automatic decision tests, which drive it through the crew harness.
   So is the reply side split out of `CardActions`,
   `src/core/orchestrator/cardReplies.ts`,
@@ -1241,6 +1263,8 @@ A turn ends as the run becomes that bare waiter, and with a run that ends or is 
 Turns go to whichever run asks next, not in the line's order; the line itself puts a run it knew before the restart back in its place.
 On Windows, which has no `process.execve`, the run still waits in the process that sized it, and takes no turn, since it would keep the turn for as long as it waits.
 The phone gate and a journey run still hold their place with a group that keeps only a place-keeping program beside the run's work, which the line cannot measure.
+On macOS and Linux, what they would start through `pnpm` under a hold, `check:changed`'s Biome and adherence ESLint steps and `test:repeats`' Vitest rounds, starts as the project's own command in that group instead, since pnpm 12 starts each command in a process group of its own (`scripts/held-pnpm.ts`, FORK-1278); on Windows they keep going through `pnpm`.
+On a computer whose pnpm is pnpm 12, work under a hold still runs outside its group in a `pnpm` command a test starts itself, in the install the local Mac route's `pnpm exec true` runs before its build when the install no longer matches the lockfile, and under a `pnpm` command wrapped in `infinitary-load-axi run`, such as an install: the hold's group holds pnpm alone, so the line counts the rest only through its credit for growth outside held groups (`docs/heavy-runs.md`), and a cancel ends it only because pnpm 12 ends its command's group when pnpm itself ends.
 Repo rule: `.infinitary/settings.json` lists these self-placing commands as `ownPlaceCommands`, in the forms this page names them, so `infinitary-load-axi run` starts a listed one at once with no hold of its own, and the command asks the line for its own size (`docs/heavy-runs.md`, "A listed command"): run it bare or wrapped.
 A command that comes to take its own place joins that list in the same change; `tests/own-place-commands.test.ts` holds the list to the commands `scripts/heavy-run-place.ts` names.
 Run a self-placing command in a form the list does not name, such as `node scripts/check-changed.ts`, bare: wrapped, it rides the outer declaration, which is usually larger than its own, and waits longer for it (INF-9787 fix 2).
@@ -1254,7 +1278,11 @@ A hold one of them passed on is marked with `INFINITARY_HEAVY_RUN_PASSED_HOLD`; 
 Where the shell has this computer's load line, the run declares its needs there through `infinitary-load-axi run` and holds them until it ends (`docs/heavy-runs.md`).
 Repo rule: on a computer whose System resource scheduler is off, a self-placing check's place starts at once, so it waits for nothing (`docs/heavy-runs.md`, "When the scheduler is off").
 The supervisor preserves the gate's input pipe on a separate descriptor before starting background children, including under dash; closing that pipe hangs up the place's group, which ends an admitted hold or a still-waiting group.
-Where a run keeps its place beside its work (the phone gate, a journey run), the work stays in the gate's process and the programs it starts, outside that group, so the program that keeps the place (`scripts/heavy-run-hold.sh`) takes the gate's process number.
+Where a run keeps its place beside its work (the phone gate,
+a journey run),
+the work stays in the gate's process and the programs it starts,
+outside that group,
+so the program that keeps the place (`scripts/heavy-run-hold.sh`) takes the gate's process number.
 Where the run's work is the hold's own program (`rerun`, above), the place's group is the work: a cancel stops it whole, and the gate's end hangs it up.
 When `infinitary-load-axi cancel` stops the place, that program pauses the gate and every program under it, sends them a termination signal, kills any still running about two seconds later, and ends only once they have, so the line lets the place go only after the work has stopped (INF-11464).
 A hangup, as the gate's own end sends, ends it alone.

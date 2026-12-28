@@ -355,6 +355,7 @@ describe("running a command on a screen by its id", () => {
         window: { deviceId: "mini" },
         channel: "inf:window:run",
         args: ["cards.next", false, "page-remote"],
+        options: { change: contractChange(PAGE_SCREENS) },
       },
     ]);
   });

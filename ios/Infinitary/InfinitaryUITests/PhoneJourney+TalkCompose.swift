@@ -408,17 +408,26 @@ extension PhoneJourney {
         XCTAssertTrue(cardHeading(try XCTUnwrap(card["title"] as? String)).waitForPresence(timeout: 10), app.debugDescription)
         let reply = app.textFields["card-reply"]
         let kept = "Hold it until Friday"
-        let beforeWrites = (try await home("talk-state", method: "GET"))["writes"] as? [Any]
-        reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(kept + " bravely")
-        var sent: String?
-        for _ in 0..<20 where sent != kept {
-            try await Task.sleep(for: .milliseconds(500))
-            let state = try await home("talk-state", method: "GET")
-            sent = (state["lastTurn"] as? [String: Any])?["you"] as? String
+        func replies() async throws -> [[String: Any]] {
+            let calls = try await home("talk-state", method: "GET")["cardCalls"] as? [[String: Any]] ?? []
+            return calls.filter { $0["channel"] as? String == "inf:cards:reply" }
         }
-        XCTAssertEqual(sent, kept, "A reply ending in bravely goes without the word: \(app.debugDescription)")
-        let after = (try await home("talk-state", method: "GET"))["writes"] as? [Any]
-        XCTAssertEqual(after?.count, (beforeWrites?.count ?? 0) + 1, "The line ender sends the reply once")
+        let before = try await replies().count
+        reveal(reply); focusForPhoneTyping(reply, in: app); reply.typeText(kept)
+        // The reply's line ender stays blocked until the card's body has drawn, so the word goes in once Send is enabled.
+        let send = app.buttons["send-reply"]
+        reveal(send)
+        XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "isEnabled == true"), object: send, timeout: 20), .completed,
+                       app.debugDescription)
+        reply.typeText(" bravely")
+        var seen = before
+        for _ in 0..<20 where seen == before {
+            try await Task.sleep(for: .milliseconds(500))
+            seen = try await replies().count
+        }
+        XCTAssertEqual(seen, before + 1, "A reply ending in bravely goes once: \(app.debugDescription)")
+        let args = try XCTUnwrap(try await replies().last?["args"] as? [Any])
+        XCTAssertEqual(args[1] as? String, kept, "The reply goes without the word")
         _ = try await home("empty-cards")
     }
 

@@ -9,13 +9,12 @@ extension PhoneJourney {
         try await tasksAndSteer(fixture)
     }
 
-    /// INF-2935: the record's status pill, which reads the Mac's word for the task.
     /// FORK-1505, line enders in a task's message box: a steer left ending in `bravely` loses the word after a second and
     /// arrives as one more steer without it, as the Steer button sends it, and the box keeps the keyboard. Data: the
     /// default words on this part's test home. Resources: this part's simulator.
     private func verifyLineEnderSteer(_ steerField: XCUIElement) async throws {
         func steers() async throws -> [[String: Any]] {
-            let state = try await home("talk-steered")
+            let state = try await home("talk-state", method: "GET")
             return try XCTUnwrap(state["writes"] as? [[String: Any]]).filter { $0["channel"] as? String == "inf:task:steer" }
         }
         let before = try await steers().count
@@ -32,6 +31,7 @@ extension PhoneJourney {
         XCTAssertEqual(steerField.value(forKey: "hasKeyboardFocus") as? Bool, true, "The task's box keeps the keyboard, as its Steer button does")
     }
 
+    /// INF-2935: the record's status pill, which reads the Mac's word for the task.
     private func recordReads(_ word: String) -> XCUIElement {
         app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "task-record-status", word)).firstMatch
     }

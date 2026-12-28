@@ -9,15 +9,21 @@ import Testing
         private let home = PhoneSampleHome(), socket: PhoneSampleSocket
         private let changes: [String]
         nonisolated(unsafe) var words = ["bravely", "lap"]
+        private let lock = NSLock()
+        private var greetings = 0, questions = 0
+        var greeted: Bool { lock.withLock { greetings > 0 } }
+        var askedOfLineEnders: Bool { lock.withLock { questions > 0 } }
         init(changes: [String]) { self.changes = changes; socket = home.connect() }
 
         func send(_ message: URLSessionWebSocketTask.Message) async throws {
             guard case .string(let text) = message,
                   let frame = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any] else { return }
             if frame["t"] as? String == "hello" {
+                lock.withLock { greetings += 1 }
                 say(["t": "welcome", "epoch": "enders", "seq": 0, "catchUp": "reload", "access": "full",
                      "protocolVersion": PhoneContract.version, "changes": changes])
             } else if frame["channel"] as? String == PhoneRequest.lineEnders.rawValue {
+                lock.withLock { questions += 1 }
                 say(["t": "result", "id": frame["id"] ?? 0, "ok": true, "value": ["enabled": true, "words": words]])
             } else { try await socket.send(message) }
         }
@@ -62,7 +68,14 @@ import Testing
         let session = session(computer)
         session.start()
         defer { session.stop() }
-        try await Task.sleep(for: .seconds(1))
+        let deadline = ContinuousClock.now + .seconds(20)
+        while !computer.greeted || session.contact != "in-reach" {
+            try #require(ContinuousClock.now < deadline, "The phone never reached the computer")
+            try await Task.sleep(for: .milliseconds(1))
+        }
+        // Answers come in order, so a read of the sample's photo answered means any read of line enders has been sent too.
+        _ = try await session.ask(.thread, [.string("sample-photo")])
+        #expect(!computer.askedOfLineEnders, "The phone asked a computer that does not list the change")
         #expect(session.lineEnders == nil)
     }
 }

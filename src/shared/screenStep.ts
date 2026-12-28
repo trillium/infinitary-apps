@@ -263,22 +263,31 @@ export function hostScreenStep(
 }
 
 /**
- * The queue's order (`Screen steps`): by where, with the task browser first,
- * then the first mate's computer, then the other computers by name, and the
- * phone last, so the captain moves from screen to screen once; within a place
- * the card whose task unblocks more tasks first; then the older.
+ * The queue's order (`Screen steps`): by where, with the window's own
+ * computer first (the screen the captain is at), then the task browser, then
+ * the first mate's computer, then the other computers by name, and the phone
+ * last, so the captain moves from screen to screen once; within a place the
+ * card whose task unblocks more tasks first; then the older. `own` holds the
+ * names the window's computer goes by; on the first mate's own window that is
+ * the first mate's computer.
  */
 export function screenStepQueue<
   Item extends { id: string; createdAt: number; screenStep: ScreenStep; taskId?: string },
->(items: readonly Item[], unblocks: (taskId: string) => number, home?: string): Item[] {
+>(
+  items: readonly Item[],
+  unblocks: (taskId: string) => number,
+  places: { own?: readonly string[]; home?: string } = {},
+): Item[] {
   const rank = (where: string) =>
-    where === SCREEN_STEP_TASK_BROWSER
+    places.own?.includes(where)
       ? 0
-      : home !== undefined && where === home
+      : where === SCREEN_STEP_TASK_BROWSER
         ? 1
-        : where === SCREEN_STEP_PHONE
-          ? 3
-          : 2;
+        : places.home !== undefined && where === places.home
+          ? 2
+          : where === SCREEN_STEP_PHONE
+            ? 4
+            : 3;
   const counted = (item: Item) => (item.taskId ? unblocks(item.taskId) : 0);
   return [...items].sort(
     (a, b) =>

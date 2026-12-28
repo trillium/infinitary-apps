@@ -144,7 +144,7 @@ describe("the queue's order", () => {
     ...(taskId ? { taskId } : {}),
   });
 
-  it("goes by where, then tasks unblocked, then age: the task browser, the first mate's computer, the others, the phone", () => {
+  it("goes by where, then tasks unblocked, then age: the window's own computer, the task browser, the first mate's computer, the others, the phone", () => {
     const unblocks = new Map([
       ["t-many", 3],
       ["t-one", 1],
@@ -160,7 +160,7 @@ describe("the queue's order", () => {
         at("macbook-old", "MacBook", 2),
       ],
       (taskId) => unblocks.get(taskId) ?? 0,
-      "MacBook",
+      { home: "MacBook" },
     ).map((one) => one.id);
     expect(order).toEqual([
       "browser-old",
@@ -171,5 +171,19 @@ describe("the queue's order", () => {
       "ultra-new",
       "phone",
     ]);
+  });
+
+  it("puts the window's own computer before the task browser and the first mate's computer", () => {
+    const order = screenStepQueue(
+      [
+        at("macbook", "MacBook", 1),
+        at("browser", "task browser", 1),
+        at("studio", "m1studio1", 1),
+        at("ultra", "ultra", 1),
+      ],
+      () => 0,
+      { own: ["m1studio1", "Studio"], home: "MacBook" },
+    ).map((one) => one.id);
+    expect(order).toEqual(["studio", "browser", "macbook", "ultra"]);
   });
 });

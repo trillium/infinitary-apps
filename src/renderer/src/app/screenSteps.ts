@@ -3,7 +3,7 @@ import { screenStepQueue } from "@shared/screenStep";
 import type { TaskBoard } from "@shared/tasks";
 import { appReadExecutor } from "../plugins/reads/appExecutor";
 import { visibleCards } from "./stack";
-import type { ShellGet } from "./store";
+import { useShellStore, type ShellGet } from "./store";
 
 /**
  * The Screen steps queue (docs/keyboard.md, "Screen steps"): while it is on,
@@ -19,8 +19,10 @@ import type { ShellGet } from "./store";
 let on = false;
 /** How many tasks wait on each task, from the board as last read; empty until it is. */
 let unblocks: ReadonlyMap<string, number> = new Map();
-/** The first mate's computer by name, as last read; the queue ranks its steps after the task browser's. */
+/** The first mate's computer by name, as last read. */
 let homeName: string | undefined;
+/** The names this window's own computer goes by: the first mate's computer on its own window, else its entry in the computer list. */
+let ownNames: readonly string[] = [];
 let stopBoard: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
@@ -28,11 +30,28 @@ function notify(): void {
   for (const listener of listeners) listener();
 }
 
+function readOwnEntry(): void {
+  const thisMac = useShellStore.getState().thisMac;
+  if (thisMac?.role !== "view" || thisMac.deviceId === undefined) return;
+  const id = thisMac.deviceId;
+  window.infinitary.devices.list().then(
+    (devices) => {
+      const entry = devices.find((device) => device.id === id);
+      if (!entry) return;
+      ownNames = [entry.name, ...(entry.ownName !== undefined ? [entry.ownName] : [])];
+      if (on) notify();
+    },
+    () => {},
+  );
+}
+
 function readBoard(): void {
   if (stopBoard) return;
   window.infinitary.devices.ownName().then(
     (read) => {
       homeName = read.chosen ?? read.name;
+      ownNames = [homeName];
+      readOwnEntry();
       if (on) notify();
     },
     () => {},
@@ -93,7 +112,7 @@ export function inQueueOrder(cards: Card[]): Card[] {
   const marked = screenStepQueue(
     cards.flatMap((card) => (card.screenStep ? [{ ...card, screenStep: card.screenStep }] : [])),
     (taskId) => unblocks.get(taskId) ?? 0,
-    homeName,
+    { own: ownNames, ...(homeName !== undefined ? { home: homeName } : {}) },
   );
   const order = new Map(marked.map((card, index) => [card.id, index]));
   const byId = new Map(cards.map((card) => [card.id, card]));

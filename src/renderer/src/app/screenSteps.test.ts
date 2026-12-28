@@ -22,6 +22,7 @@ const step = (where: string): ScreenStep => ({ where, kind: "look", whyOnlyYou: 
 const ready = (id: string, createdAt: number, extra: Partial<Card> = {}) =>
   card({ id, status: "ready", body: id, createdAt, ...extra });
 
+const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
 let stop: () => void = () => {};
 beforeEach(() => {
   vi.stubGlobal("window", {
@@ -48,17 +49,17 @@ describe("the Screen steps queue", () => {
   ];
   const paged = () => stackOf(state()).map((entry) => entry.id);
 
-  it("pages through only the marked cards, by where (the task browser first) and then age, and Escape's leave returns the full stack", () => {
+  it("pages through only the marked cards, by where (this window's computer first) and then age, and Escape's leave returns the full stack", async () => {
     state().applyCards(cards());
     expect(paged()).toHaveLength(6);
 
     screenStepsMode.enter();
-    expect(paged()).toEqual(["browser", "macbook-early", "macbook-late", "ultra"]);
+    await settled();
+    expect(paged()).toEqual(["macbook-early", "macbook-late", "browser", "ultra"]);
     state().focusCard("macbook-early");
     expect(shownEntry(state())?.id).toBe("macbook-early");
     state().nextCard();
     expect(shownEntry(state())?.id).toBe("macbook-late");
-    state().nextCard();
     state().nextCard();
     expect(shownEntry(state())?.id).toBe("browser");
 
@@ -67,15 +68,16 @@ describe("the Screen steps queue", () => {
     expect(shownEntry(state())?.id).toBe("browser");
   });
 
-  it("holds an arriving unmarked card back, and shows a marked one in its place in the queue", () => {
+  it("holds an arriving unmarked card back, and shows a marked one in its place in the queue", async () => {
     state().applyCards(cards());
     screenStepsMode.enter();
+    await settled();
     state().applyCards([
       ...cards(),
       ready("plain-arrival", 95),
       ready("macbook-first", 1, { screenStep: step("MacBook") }),
     ]);
-    expect(paged()).toEqual(["browser", "macbook-first", "macbook-early", "macbook-late", "ultra"]);
+    expect(paged()).toEqual(["macbook-first", "macbook-early", "macbook-late", "browser", "ultra"]);
   });
 
   it("ends by itself when the last marked card goes", () => {

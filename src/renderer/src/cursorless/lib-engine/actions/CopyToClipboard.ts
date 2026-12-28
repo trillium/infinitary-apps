@@ -2,7 +2,7 @@ import type { IDE } from "../../lib-common/index";
 import { FlashStyle } from "../../lib-common/index";
 import type { RangeUpdater } from "../core/updateSelections/RangeUpdater";
 import type { Target } from "../typings/target.types";
-import { flashTargets } from "../util/targetUtils";
+import { flashTargets, takenText } from "../util/targetUtils";
 import type { Actions } from "./Actions";
 import type { ActionReturnValue, SimpleAction } from "./actions.types";
 import { CopyToClipboardSimple } from "./SimpleIdeCommandActions";
@@ -38,9 +38,7 @@ export class CopyToClipboard implements SimpleAction {
 
     // FIXME: We should really keep track of the number of targets from the
     // original copy, as is done in VSCode.
-    const text = targets
-      .map((t) => t.editor.takenText?.(t.contentRange) ?? t.contentText)
-      .join("\n");
+    const text = targets.map(takenText).join("\n");
 
     await this.ide.clipboard.writeText(text);
 

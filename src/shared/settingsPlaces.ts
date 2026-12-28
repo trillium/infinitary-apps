@@ -203,6 +203,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceKeepMaximized,
   },
   { section: "appearance", item: "side-by-side-views", title: m.settingsAppearanceSideBySide },
+  { section: "appearance", item: "zen-mode-offered", title: m.settingsAppearanceZenMode },
   {
     section: "appearance",
     item: "crew-labels",
@@ -268,6 +269,17 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   { section: "keyboard", item: "keyboard-typing-mark", title: m.settingsKeyboardTypingMark },
   { section: "keyboard", item: "line-enders", title: m.settingsKeyboardLineEnders },
   { section: "keyboard", item: "line-ender-words", title: m.settingsKeyboardLineEnderWords },
+  {
+    section: "keyboard",
+    item: "window-title-names-view",
+    title: m.settingsKeyboardWindowTitleNamesView,
+  },
+  {
+    section: "keyboard",
+    item: "next-tab-follows-view",
+    title: m.settingsKeyboardNextTabFollowsView,
+  },
+  { section: "keyboard", item: "card-button-words", title: m.settingsKeyboardCardButtonWords },
   { section: "keyboard", item: "cursorless", title: m.settingsKeyboardCursorless },
   {
     section: "keyboard",
@@ -289,12 +301,22 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "cursorless-card-cursor",
     title: m.settingsKeyboardCursorlessCardCursor,
   },
+  {
+    section: "keyboard",
+    item: "cursorless-type-at-cursor",
+    title: m.settingsKeyboardCursorlessTypeAtCursor,
+  },
   { section: "keyboard", item: "cursorless-colors", title: m.settingsKeyboardCursorlessColors },
   { section: "keyboard", item: "cursorless-shapes", title: m.settingsKeyboardCursorlessShapes },
   {
     section: "keyboard",
     item: "cursorless-separators",
     title: m.settingsKeyboardCursorlessSeparators,
+  },
+  {
+    section: "keyboard",
+    item: "cursorless-stability",
+    title: m.settingsKeyboardCursorlessStability,
   },
   // Drawn only where this computer supports the cards overlay, which Keyboard reads.
   {
@@ -335,6 +357,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
   },
   // The fork's rows, drawn in the tabs that hold them (AppearanceTab, SubscriptionsTab, GeneralTab).
   { section: "appearance", item: "task-key-names", title: m.settingsAppearanceTaskKeyNames },
+  { section: "appearance", item: "tradeoff-chart", title: m.settingsAppearanceTradeoffChart },
   { section: "appearance", item: "new-opens-cards", title: m.settingsAppearanceNewOpensCards },
   {
     section: "appearance",
@@ -342,6 +365,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     title: m.settingsAppearanceChoiceLeavesAtOnce,
   },
   { section: "appearance", item: "card-back", title: m.settingsAppearanceCardBack },
+  { section: "appearance", item: "read-cards-aloud", title: m.settingsAppearanceReadCardsAloud },
   {
     section: "appearance",
     item: "send-opens-conversation",
@@ -352,6 +376,7 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     item: "fast-path-presses",
     title: m.settingsAppearanceFastPathPresses,
   },
+  { section: "appearance", item: "computer-links", title: m.settingsAppearanceComputerLinks },
   { section: "subscriptions", item: "claude-token-folder", title: m.settingsClaudeTokensTitle },
   { section: "subscriptions", item: "recommendation-tool", title: m.settingsRecToolTitle },
   { section: "subscriptions", item: "early-reset", title: m.settingsEarlyResetTitle },
@@ -368,6 +393,12 @@ export const SETTINGS_PLACES: readonly SettingsPlace[] = [
     section: "general",
     item: "crew-finishes-declared",
     title: m.settingsAppearanceCrewFinishesDeclared,
+  },
+  {
+    section: "general",
+    item: "daily-lock",
+    title: m.settingsDailyLockTitle,
+    drawnOn: "home",
   },
   // A computer that controls the home draws it too, but only once that home's build has the switch.
   {

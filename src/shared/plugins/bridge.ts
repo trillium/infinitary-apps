@@ -58,6 +58,12 @@ export const FRAME_HATS_LINES_MAX = 600;
 export const FRAME_HATS_LINE_MAX = 2_000;
 /** The words one hat edit writes into a card's text box. */
 export const FRAME_HATS_EDIT_MAX = 2_000;
+/**
+ * The lines one `read-lines` message carries, and the words of each (docs/card-authoring.md, "Reading a card
+ * aloud"): room for the longest card written; a longer body is read up to here.
+ */
+export const FRAME_READ_LINES_MAX = 2_000;
+export const FRAME_READ_LINE_MAX = 8_192;
 /** A picture's alt in an `image` message. */
 export const FRAME_PICTURE_ALT_MAX = 4_096;
 /** A picture's `where` in an `image` message: a column's header or a heading, never a passage. */
@@ -291,6 +297,9 @@ export type FrameDemo = {
 /** A `sound` message's fields, as the host hands them on (`FrameMountSpec.onSound`). */
 export type FrameSound = { src: string; caption: string; durationMs: number };
 
+/** What a `read-lines` message carries to the host: the body's lines to read aloud, and the document's language. */
+export type FrameReadLines = { lines: { text: string; recommended?: true }[]; language: string };
+
 /** What a `log` message carries to the host: a kept proof log the log reader opens. */
 export type FrameLog = { src: string; name: string; bytes: number };
 
@@ -458,6 +467,33 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     text: z.string().max(FRAME_FIND_TEXT_MAX),
   }),
   /**
+   * The body's lines to read aloud, in drawn order, answering the host's `read` of that number, by the shared
+   * reading rule (`src/shared/readAloud.ts`; docs/card-authoring.md, "Reading a card aloud"), and the
+   * document's own language.
+   */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("read-lines"),
+    document: z.string(),
+    seq: correlationId,
+    lines: z
+      .array(
+        z.strictObject({
+          text: z.string().min(1).max(FRAME_READ_LINE_MAX),
+          recommended: z.literal(true).optional(),
+        }),
+      )
+      .max(FRAME_READ_LINES_MAX),
+    language: z.string().max(64),
+  }),
+  /** While the host reads aloud, a click on a body line that is not a control: the line, counted from 0. */
+  z.object({
+    fm: fmMarker,
+    type: z.literal("read-jump"),
+    document: z.string(),
+    line: z.number().int().nonnegative().max(FRAME_READ_LINES_MAX),
+  }),
+  /**
    * The matches of the host's `find-mark` of that number are drawn: the
    * current one's box in the document, absent when none is current there.
    */
@@ -508,6 +544,17 @@ export const frameMessageSchema = z.discriminatedUnion("type", [
     values: z
       .array(z.tuple([z.number().int().nonnegative(), z.string().max(FRAME_HATS_LINE_MAX * 8)]))
       .max(64),
+    /** Where the page's cursor is, as an index in `lines` and a place in that line's text, which the window ranks hats from; absent when it is on none of them. */
+    cursor: z
+      .tuple([
+        z
+          .number()
+          .int()
+          .nonnegative()
+          .max(FRAME_HATS_LINES_MAX - 1),
+        z.number().int().nonnegative().max(FRAME_HATS_LINE_MAX),
+      ])
+      .optional(),
   }),
   /** Where each hat of the host's `hats-place` of that number sits: its character's middle and top, or null. */
   z.object({
@@ -858,6 +905,10 @@ export type HostMessage =
     }
   /** Hand out the words the page shows for finding in the card (`find-text`); never the words looked for. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "find-read"; document: string; seq: number }
+  /** Hand out the body's lines to read aloud (`read-lines`). */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "read"; document: string; seq: number }
+  /** Whether the host reads this body aloud now: only then does a click on a line name it (`read-jump`). */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "reading"; document: string; on: boolean }
   /**
    * Where the matches are in the words of the `find-read` of the same number,
    * as `[start, end]` offsets, and which one is current (-1 for none here):
@@ -1099,6 +1150,12 @@ export type HostMessage =
       /** Whether keys are drawn with their project's name part (the Task keys setting). */
       named?: true;
     }
+  /**
+   * The short names of the person's own computers (`computerLinkNames`,
+   * src/shared/linkify.ts): a card body's bridge links each one's name and
+   * port written as words, such as `macbook:8300`.
+   */
+  | { fm: typeof FRAME_BRIDGE_VERSION; type: "computers"; names: string[] }
   /** The linked key a rest elsewhere in the window lights (INF-237), or null: the bridge marks `data-inf-lit` on each split key with it (`[data-inf-key]`) and on each lone link an author wrote to it. */
   | { fm: typeof FRAME_BRIDGE_VERSION; type: "lit"; key: string | null }
   /** The knowledge entries the body names that the window reads, with each reference's words. */

@@ -111,9 +111,14 @@ export const PANEL_CHANGES = {
   "panels-switch": ["consent", "The panels switch is the captain's consent to run panels at all"],
   dictation: true,
   hats: true,
+  "hats-type-at-cursor": true,
   "cursorless-cheatsheet": [
     "ruling",
     "The Cheatsheet panel switch is the captain's own, in Settings → Keyboard → Cursorless",
+  ],
+  "card-button-words": [
+    "ruling",
+    "The switch for saying a card's button is the captain's own, in Settings → Keyboard",
   ],
   "hats-line-height": true,
   "line-enders": [
@@ -122,6 +127,8 @@ export const PANEL_CHANGES = {
   ],
   "cursorless-card-cursor": true,
   "cursorless-engine": true,
+  "window-title-names-view": true,
+  "next-tab-follows-view": true,
   "firstmate-model": true,
   "firstmate-account": true,
   "crew-slots": true,
@@ -177,6 +184,14 @@ export const PANEL_CHANGES = {
     "consent",
     "Whether the captain's words carry their click's authority is the captain's own screen or words, never a panel's",
   ],
+  "daily-lock": [
+    "consent",
+    "Whether the captain's screens lock until their daily confirmation is their own choice, never a panel's",
+  ],
+  "daily-lock-confirm": [
+    "consent",
+    "Only the captain says they did the day's money visualization, never a panel",
+  ],
   "tool-activity": [
     "consent",
     "Whether tool calls show on a page the captain's devices can open is the captain's own choice, never a panel's",
@@ -190,11 +205,16 @@ export const PANEL_CHANGES = {
   "new-opens-cards": true,
   "choice-leaves-at-once": true,
   "card-back": true,
+  "read-cards-aloud": true,
   "build-contents": true,
   "crew-finishes-declared": true,
   "send-opens-conversation": true,
   "fast-path-presses": true,
+  "computer-links": true,
+  "zen-mode": true,
+  "zen-mode-offered": true,
   "task-key-names": true,
+  "tradeoff-chart": true,
   "ambient-music": true,
   // Saves only: panelChange.ts refuses a panel's `remove`, since a panel never deletes.
   "ambient-own-style": true,

@@ -6,12 +6,14 @@ source:
     "bdcf9aaa5370aeb3"
   "#join-your-computer":
     "980a5ef60c911993"
+  "#card-ids-are-links":
+    "15e4c28139908e0d"
   "#look-around-a-sample":
     "1b8a8ac29e9d0ee5"
   "#more-than-one-computer":
     "3a759e701433a8cc"
   "#what-it-shows":
-    "d1dac04ffb8c65a6"
+    "c63b08d307d4e6b5"
   "#swipe-to-decide":
     "e09f1059c2e57852"
   "#open-a-cards-files":
@@ -35,7 +37,7 @@ source:
   "#shortcuts-and-siri":
     "433e58fd1774c87e"
   "#settings-on-the-phone":
-    "554e13f8183ecd46"
+    "ff2edcb36129747d"
   "#when-your-computer-is-out-of-reach":
     "1d0d31fff0d1c4de"
   "#tailscale-in-this-app":
@@ -80,6 +82,13 @@ Se a câmera não tiver permissão, cole o link no lugar.
 Seu celular e seu computador precisam estar na mesma rede: o mesmo Wi-Fi, ou a mesma rede privada quando você está fora.
 Conecte-se só ao seu próprio computador.
 
+## Os ids de cartão são links {#card-ids-are-links}
+
+Quando o imediato cita um cartão pelo id na conversa ou no tópico de um cartão, como `card-fm-165-fe1b84`, o id vira um link enquanto o seu computador ainda guarda esse cartão.
+Toque nele para trazer um cartão para a frente, recuperar um que você deixou de lado ou abrir um que já terminou.
+Um id que o seu computador não guarda continua como texto simples.
+A chave de uma tarefa nessas palavras, como `FORK-26`, também é um link: toque nela para abrir o registro dessa tarefa.
+
 ## Conhecer um exemplo {#look-around-a-sample}
 
 Se você ainda não tem um computador para se conectar, toque em **Conhecer um exemplo** abaixo das três formas de entrar.
@@ -113,6 +122,10 @@ Quando seus painéis estão ativados, uma quarta aba, **Painéis**, mostra todos
 Os botões de um painel também funcionam ali, como **Começar agora** e **Pausar** no painel **Lotes**, ou o botão de um painel que inicia ou coloca uma tarefa na fila: toque em um e isso acontece no seu computador.
 Pelo celular, um painel não pode mudar a aparência do próprio computador, como o tema.
 Enquanto **Filtro** foca o celular em um projeto, um painel que você configurou para aparecer só em outros projetos sai de **Painéis**, e **Todos os projetos** o traz de volta ao mesmo lugar; veja [Mostrar um painel só em alguns projetos](/pt-br/panels/#show-a-panel-only-in-some-projects).
+
+No iPhone, rolar um cartão para baixo esconde a barra superior, as setas abaixo do cartão e a caixa de mensagem, para o cartão ocupar a tela.
+Role um pouco para cima, ou puxe para baixo no topo do cartão, para trazê-los de volta.
+Para mantê-los no lugar, desative **Mais espaço para os cartões** em Ajustes → **Aparência**.
 
 ## Deslizar para decidir {#swipe-to-decide}
 
@@ -243,7 +256,7 @@ Nenhuma ação responde a um cartão ou muda seu trabalho.
 ## Ajustes no celular {#settings-on-the-phone}
 
 Os Ajustes do celular têm dois lados, escolhidos no topo.
-**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
+**Imediato** reúne os ajustes do seu computador: a linha dele, depois **Teclado**, **Projetos**, **Inteligência**, **Manuais**, **Uso**, **Automação** e **Integrações**, com as mesmas palavras do seu computador.
 A página do seu computador também diz o que este celular pode fazer lá, mostra o Infinitary naquele computador e traz **Tailscale neste app**.
 **Este celular** (**Este iPad** em um iPad) reúne os do próprio aparelho: **Notificações**, **Aparência**, **Aprovações de Segredos** e **Sobre**, com a versão do app e nossa política de privacidade.
 Depois que seu telefone entra em um computador, as palavras do próprio telefone chamam esse computador pelo nome, como em "Studio Mac mini está fora de alcance", em vez de dizer "seu computador".

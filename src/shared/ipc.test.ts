@@ -423,6 +423,8 @@ describe("ipc contract", () => {
       "inf:keyboard:run-answer",
       "inf:keyboard:save",
       "inf:keyboard:send",
+      // FORK-1454: the window tells its own main process what Talon may say; no home hears it.
+      "inf:keyboard:talon-state",
       // INF-10846's approved plan: the yes a person gives at a work computer's own window, which
       // that computer's helper keeps, so no home's protocol carries it.
       "inf:local-yes:work-answer",
@@ -622,6 +624,7 @@ describe("ipc contract", () => {
       "inf:cards:log",
       "inf:cards:media",
       "inf:cards:minimize",
+      "inf:cards:named",
       "inf:cards:note-done",
       "inf:cards:open-page",
       "inf:cards:past",
@@ -657,6 +660,9 @@ describe("ipc contract", () => {
       "inf:conversation:thread",
       "inf:converse",
       "inf:crew:counts",
+      "inf:daily-lock:confirm",
+      "inf:daily-lock:get",
+      "inf:daily-lock:set",
       "inf:decisions:key:remove",
       "inf:decisions:key:set",
       "inf:decisions:use:set",
@@ -840,6 +846,8 @@ describe("ipc contract", () => {
       "inf:screens:shown",
       ...pairedSecretsChannels,
       "inf:settings:appearance:get",
+      "inf:settings:card-button-words:get",
+      "inf:settings:card-button-words:set",
       "inf:settings:claude-tokens:change",
       "inf:settings:claude-tokens:get",
       "inf:settings:claude-tokens:mint",
@@ -907,6 +915,8 @@ describe("ipc contract", () => {
       "inf:settings:summary-point:set",
       "inf:settings:tool-activity:get",
       "inf:settings:tool-activity:set",
+      "inf:settings:type-at-cursor:get",
+      "inf:settings:type-at-cursor:set",
       "inf:settings:usage-connection:get",
       "inf:settings:usage-connection:remove",
       "inf:settings:usage-connection:save",
@@ -947,6 +957,8 @@ describe("ipc contract", () => {
       "inf:tasks:keys",
       "inf:tasks:opened",
       "inf:tasks:search",
+      // A window's door sends what it ran to that first mate's tool-call feed (docs/tool-activity.md).
+      "inf:tool-activity:ran",
       // A view's export reads the first mate's interaction trail (docs/interaction-trail.md).
       "inf:trail:records",
       "inf:usage:now",
@@ -1036,6 +1048,7 @@ describe("ipc contract", () => {
       "inf:work:tailscale",
       "inf:work:task-command-facts",
       "inf:work:tasks",
+      "inf:work:tool-activity",
       "inf:work:typeface",
       "inf:work:use-integration",
       "inf:work:web-read",

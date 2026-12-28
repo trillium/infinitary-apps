@@ -40,6 +40,7 @@ import { type BrowserViewer, BrowserViews } from "./browser/browserViews";
 import { prepareComposerTurn } from "./composerTurn";
 import { contractChange, listsChange } from "./connection/contractChanges";
 import type { CoreServices } from "./coreServices";
+import { createDailyLock } from "./dailyLock/dailyLock";
 import { setDeviceAbility } from "./devices/abilityChanges";
 import { isCaptainInput } from "./devices/captainPlaces";
 import { RemoteLoginRefusedError } from "./devices/remoteLogin";
@@ -66,6 +67,7 @@ import { projectHandlers } from "./dispatcher/projectHandlers";
 import { moveRepositories } from "./dispatcher/repositoryMove";
 import { resetHandlers } from "./dispatcher/resetHandlers";
 import { signInActionHandlers } from "./dispatcher/signInActions";
+import { typeAtCursorHandlers } from "./dispatcher/typeAtCursorHandlers";
 import { usageNowHandlers } from "./dispatcher/usageNowHandlers";
 import { VIEWER_CHANNELS } from "./dispatcher/viewerChannels";
 import { webViewHandlers } from "./dispatcher/webViewHandlers";
@@ -78,6 +80,7 @@ import { changeLogLinks } from "./logLinks/change";
 import { isAllowedOpenExternalUrl } from "./openExternal";
 import { CardChoiceUnavailableError } from "./orchestrator/cardActions";
 import { projectFilterOf } from "./orchestrator/projectFilter";
+import { TICK_PERIOD_MS } from "./orchestrator/ticker";
 import type { OwnWindow } from "./ownWindow";
 import {
   appPanelChangeGrant,
@@ -106,7 +109,7 @@ import { DeviceTailscaleHub } from "./tailscale/deviceTailscale";
 import { ProjectKeyRefusal } from "./tasks/projectKey";
 import { recentFeed } from "./tasks/taskFeed";
 import { taskRowChannels } from "./tasks/taskRowChannels";
-import { setToolActivity } from "./toolActivity/toolActivity";
+import { keepSentToolActivity, PERSON_CALLER, setToolActivity } from "./toolActivity/toolActivity";
 import { dispatcherHomeUpdates } from "./update/homeUpdateWiring";
 import { createUpdateHold } from "./update/updateHold";
 import { homeViewWindows, type ViewWindows } from "./viewWindows";
@@ -241,6 +244,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
   services.devices?.subscribe?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onViewDevice?.(() => deviceTailscale.devicesChanged());
   services.workDevices?.onWorkDevice?.(() => deviceTailscale.devicesChanged());
+  const dailyLock = createDailyLock({
+    settings: services.settings,
+    now: () => services.ticker?.now() ?? Date.now(),
+    changed: (state) => emit("inf:daily-lock:changed", state),
+  });
+  services.ticker?.register("daily-lock", TICK_PERIOD_MS, () => dailyLock.tick());
   /** The panel library as this run read it, which its build fixed (`inf:plugins:library`). */
   let panelLibrary: Promise<PanelLibraryFile[]> | undefined;
   /**
@@ -844,6 +853,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     },
 
     "inf:cards:file": (cardId, fileId, offset) => services.cardFiles.piece(cardId, fileId, offset),
+    "inf:cards:named": (ids) => services.supervisor.cards.ended.named(ids),
     "inf:cards:past": (cardId) => services.supervisor.cards.past(cardId) ?? null,
     "inf:cards:search": (request) => services.cardSearch.search(request),
     "inf:cards:show-past": (cardId) => {
@@ -936,6 +946,12 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       return { ok: true as const };
     },
     "inf:command:op": (op, input) => services.commandRelay.run(op, input),
+    "inf:tool-activity:ran": ({ call }) => {
+      const view = askingView();
+      const computer = services.devices.list().find((one) => one.id === view)?.name;
+      keepSentToolActivity(call, PERSON_CALLER, computer);
+      return { ok: true as const };
+    },
     ...windowRunChannels(viewWindows, {
       devices: () => services.devices.list(),
       ownName: () => services.ownComputerName,
@@ -1195,6 +1211,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:hats", services.settings.getHats());
       return services.settings.getHats();
     },
+    ...typeAtCursorHandlers(services, emit),
     "inf:settings:cursorless-cheatsheet:get": () => services.settings.getCursorlessCheatsheet(),
     "inf:settings:cursorless-cheatsheet:set": (setting) => {
       services.settings.setCursorlessCheatsheet(setting);
@@ -1213,12 +1230,21 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
       emit("inf:settings:line-enders", services.settings.getLineEnders());
       return services.settings.getLineEnders();
     },
+    "inf:settings:card-button-words:get": () => services.settings.getCardButtonWords(),
+    "inf:settings:card-button-words:set": (setting) => {
+      services.settings.setCardButtonWords(setting);
+      emit("inf:settings:card-button-words", services.settings.getCardButtonWords());
+      return services.settings.getCardButtonWords();
+    },
     ...plainSettingsChannels(services),
     "inf:settings:words-act:get": () => services.settings.getWordsActLikeClicks(),
     "inf:settings:words-act:set": (enabled) => {
       services.settings.setWordsActLikeClicks(enabled);
       return services.settings.getWordsActLikeClicks();
     },
+    "inf:daily-lock:get": () => dailyLock.get(),
+    "inf:daily-lock:confirm": () => dailyLock.confirm(),
+    "inf:daily-lock:set": (on) => dailyLock.setOn(on),
     "inf:settings:tool-activity:get": () => services.settings.getToolActivity(),
     "inf:settings:tool-activity:set": (enabled) => {
       services.settings.setToolActivity(enabled);

@@ -21,7 +21,7 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { seedMockModelCatalog } from "./accountFixtures";
 import { keysWaitForCards } from "./cardArrival";
 import { CLOSED_PROVIDERS_ENV, closedProvidersScript } from "./closedProviders";
-import { seedHatsOff } from "./hatsOff";
+import { seedDailyLockOff, seedHatsOff } from "./hatsOff";
 import { launchDiagnostics } from "./launchDiagnostics";
 import { readInMain, rememberApp } from "./mainProcess";
 import { type MockClaudeTurns, writeMockClaudeClient } from "./mockClaudeClient";
@@ -322,6 +322,11 @@ export type LaunchOptions = {
    * journey is about hats and names `true` (docs/hats.md).
    */
   hats?: boolean;
+  /**
+   * The daily lock ships on and would cover the window, so a launch saves it off
+   * unless the journey is about it and names `true` (docs/daily-lock.md).
+   */
+  dailyLock?: boolean;
 };
 
 /** Where the default Claude stub lives in a run's userData (its Keychain record too). */
@@ -708,6 +713,8 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
   const diagnostics = launchDiagnostics(userDataDir, mockProvider);
   const hatsOff =
     options.shell !== false && options.hats !== true ? seedHatsOff(userDataDir) : "kept";
+  const dailyLockOff =
+    options.shell !== false && options.dailyLock !== true ? seedDailyLockOff(userDataDir) : "kept";
   const opening = electron.launch({
     // Playwright otherwise inserts --no-sandbox on Linux. Exercise the
     // same sandbox a normal desktop launch uses.
@@ -822,6 +829,13 @@ export async function launchApp(options: LaunchOptions = {}): Promise<LaunchedAp
     if (options.frameFocus !== false) emulateFocusInFrames(page);
     if (process.platform === "linux") await paintLikeAMac(app);
     await page.waitForLoadState("domcontentloaded");
+    // Under an older seed's migration the cover may already stand; it is turned off before the shell is waited for.
+    if (dailyLockOff === "ask")
+      await page.evaluate(async () => {
+        try {
+          await window.infinitary.dailyLock.set(false);
+        } catch {}
+      });
     // The page loads before the shell has drawn, and the key of a command
     // the shell runs does nothing until the shell follows the window's
     // commands: the launch is ready once the shell marks the keys as its own.

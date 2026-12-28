@@ -1631,6 +1631,7 @@ declare module "@infinitary/contracts" {
     | "card-back"
     | "card-size"
     | "choice-leaves-at-once"
+    | "computer-links"
     | "copy-stop"
     | "cost-limit"
     | "crew-finishes-declared"
@@ -1659,6 +1660,7 @@ declare module "@infinitary/contracts" {
     | "hats"
     | "hats-line-height"
     | "cursorless-card-cursor"
+    | "hats-type-at-cursor"
     | "home-move-cancel"
     | "inbox-link"
     | "integration-check"
@@ -1668,6 +1670,7 @@ declare module "@infinitary/contracts" {
     | "model-pins"
     | "models-check"
     | "new-opens-cards"
+    | "next-tab-follows-view"
     | "notifications"
     | "panel"
     | "panel-collapse"
@@ -1680,6 +1683,7 @@ declare module "@infinitary/contracts" {
     | "project-runs-on"
     | "project-settings"
     | "projects-folder"
+    | "read-cards-aloud"
     | "refresh-usage"
     | "release-page"
     | "runbook"
@@ -1693,12 +1697,16 @@ declare module "@infinitary/contracts" {
     | "summary-point"
     | "task-key-names"
     | "theme"
+    | "tradeoff-chart"
     | "update-channel"
     | "update-check"
     | "usage-unit"
     | "voice-model"
     | "window-size"
-    | "window-wash";
+    | "window-title-names-view"
+    | "window-wash"
+    | "zen-mode"
+    | "zen-mode-offered";
 
   /**
    * The settings a panel that names them (\`manifest.json\` \`"actions"\`) changes,

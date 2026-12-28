@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { cardButtonWordsSettingsSchema } from "./cardButtonWords";
 import { cardDraftSchema } from "./cardDrafts";
 import { cardLinkInputCountsSchema } from "./cardLinkInput";
 import { cardLinksViewSchema } from "./cardLinks";
@@ -8,6 +9,7 @@ import { activityChannels } from "./channels/activity";
 import { callChannels } from "./channels/call";
 import { cardChannels } from "./channels/cards";
 import { type ChannelDeclaration, okSchema } from "./channels/common";
+import { dailyLockChannels } from "./channels/dailyLock";
 import { deviceChannels } from "./channels/devices";
 import { knowledgeChannels } from "./channels/knowledge";
 import { modelChannels } from "./channels/models";
@@ -28,6 +30,7 @@ import { upkeepChannels } from "./channels/upkeep";
 import { workChannels } from "./channels/work";
 import { cheatsheetSettingsSchema } from "./cursorlessCheatsheet";
 import { cursorlessEngineSchema } from "./cursorlessEngine";
+import { dailyLockStateSchema } from "./dailyLock";
 import {
   computerPresenceSchema,
   deviceAddressesSchema,
@@ -153,6 +156,7 @@ type InvokeContract = typeof healthcheckChannels &
   typeof knowledgeChannels &
   typeof taskChannels &
   typeof settingsChannels &
+  typeof dailyLockChannels &
   typeof secretsChannels &
   typeof shellChannels &
   typeof activityChannels &
@@ -172,6 +176,7 @@ export const invokeContract: InvokeContract = {
   ...knowledgeChannels,
   ...taskChannels,
   ...settingsChannels,
+  ...dailyLockChannels,
   ...secretsChannels,
   ...shellChannels,
   ...activityChannels,
@@ -247,8 +252,10 @@ export const PERSON_HERE_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Core
  * process (docs/view.md, "Joining by its address"), and a reset's undoing
  * and a reset asked by a computer that controls this one, which each only
  * follow the system's own confirmation (docs/reset.md), setting up an
- * approving device confirmed on such a computer (docs/secrets.md), and the
- * command's web view, whose links hold its token (docs/web-view.md). The desktop adapter
+ * approving device confirmed on such a computer (docs/secrets.md), the
+ * command's web view, whose links hold its token (docs/web-view.md), and a
+ * command such a computer's own door ran, which only its door's record
+ * writes (docs/tool-activity.md). The desktop adapter
  * serves the page none of them (`src/main/ipc/index.ts`), and
  * `infinitary-axi` reaches none (`commandReaches`).
  */
@@ -262,6 +269,7 @@ export const PROGRAM_ONLY_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<Cor
   "inf:run-web-view:set",
   "inf:run-web-view:reach",
   "inf:run-web-view:keyless",
+  "inf:tool-activity:ran",
 ]);
 
 /**
@@ -402,10 +410,13 @@ export const pushContract = {
   "inf:settings:hats": { payload: hatsSettingsSchema, surface: "core" },
   // Settings → Keyboard → Line enders, whole, after every write (docs/composer.md, "Line enders").
   "inf:settings:line-enders": { payload: lineEnderSettingsSchema, surface: "core" },
+  "inf:daily-lock:changed": { payload: dailyLockStateSchema, surface: "core" },
   // The Cheatsheet panel switch, whole, after every write (docs/hats.md, "The cheatsheet").
   "inf:settings:cursorless-cheatsheet": { payload: cheatsheetSettingsSchema, surface: "core" },
   // Word separators, whole, after every write (docs/hats.md, "The setting").
   "inf:settings:cursorless-engine": { payload: cursorlessEngineSchema, surface: "core" },
+  // The switch for saying a card's button, whole, after every write (docs/talon-door.md).
+  "inf:settings:card-button-words": { payload: cardButtonWordsSettingsSchema, surface: "core" },
   // The captain's preferences, whole, after every write: the value of the
   // `shell.preferences` read, so the window applies a change the Firstmate
   // made the moment it lands (talk-to-personalize Step 1).

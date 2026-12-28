@@ -100,7 +100,7 @@ const readKick = () => useShellStore.getState().kick;
  * Character, window-centred, painted behind the rails and cards, with its
  * crew in orbit around it; the mounted frame fades to hidden under cards.
  */
-export const HomeMate = memo(function HomeMate() {
+export const HomeMate = memo(function HomeMate({ covered = false }: { covered?: boolean }) {
   const orbit = crewOrbit();
   const thisMac = useShellStore((s) => s.thisMac);
   const homeName = thisMac?.role === "view" ? thisMac.name : HERE.This;
@@ -138,7 +138,9 @@ export const HomeMate = memo(function HomeMate() {
   const firstmateBusy = useShellStore((s) => s.firstmateBusy);
   const firstmateFolding = useShellStore((s) => s.firstmateFolding);
   const firstmateFoldStarts = useShellStore((s) => s.firstmateFoldStarts);
-  const showCards = useCardUp();
+  // Under the daily lock no card is drawn over the crew, and no crewmate opens (docs/daily-lock.md).
+  const cardUp = useCardUp();
+  const showCards = cardUp && !covered;
   const crewLabels = useShellStore((s) => s.crewLabels);
   const { names, facts } = useCrewBoard(crewLabels);
   // The project in light (docs/project-focus.md): the pill a pointer or the
@@ -234,7 +236,7 @@ export const HomeMate = memo(function HomeMate() {
           onOpen={openRecord}
           summaryRoom={crewSummaryRoom}
           observeSummaryRoom={observeCrewSummaryRoom}
-          interactive={!showCards}
+          interactive={!showCards && !covered}
           theme={theme}
           teach={teach}
           focus={crewFocus}

@@ -108,6 +108,14 @@ export const fetchAppRequestSchema = z.strictObject({
    */
   package: z.literal("deb").optional(),
   /**
+   * The asking app is open on this home as a view, not a computer that runs
+   * its work: a listed key of a computer that controls this home gets the
+   * home's own bundle, so a fork build can follow the home's version
+   * (docs/view.md, "A fork build follows the home's own copy"). A home from
+   * before refuses the field, and that app cannot follow.
+   */
+  view: z.literal(true).optional(),
+  /**
    * Asks only whether the code is still open, and sends nothing (from
    * protocol 8.15): the home answers 204, or the same refusal. A command
    * asks it before it downloads Firstmate from its published release

@@ -1489,6 +1489,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.",
   "settingsKeyboardCursorlessSize": "Hutgröße",
   "settingsKeyboardCursorlessSizeDescription": "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.",
+  "settingsKeyboardCursorlessSummaryOff": "Cursorless-Hüte sind aus",
+  "settingsKeyboardCursorlessSummaryOn": "Cursorless-Hüte sind an",
   "settingsKeyboardFree": "Kein anderer Befehl nutzt sie.",
   "settingsKeyboardHeading": "Tastatur",
   "settingsKeyboardJobChangesInputSource": "{key} wechselt die Eingabequelle",

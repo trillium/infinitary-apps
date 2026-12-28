@@ -172,6 +172,9 @@ export const PHONE_PARTS = [
   // INF-3675 piece 4: the phone in each catalog language, Arabic right to left, Apple's pseudo-languages on Settings →
   // Appearance and its Language row opening iOS Settings by keys.
   { name: "languages", test: "testLanguages", photos: false },
+  // Cursorless hats on the phone (docs/hats.md, "On the iPhone"): drawn over what is in frame and placed again as it
+  // moves, Settings → Keyboard's switch, and hat mode's take, chuck, change and follow from a hardware keyboard.
+  { name: "hats", test: "testHatsOverWhatIsInFrame", photos: false, keys: true },
   // The first screen's sample: made-up cards, tasks and Activity on the app's own views, with no computer joined.
   { name: "sample", test: "testSample", photos: false, devices: ["ipad"], why: "the sample's line under the bar and its Settings show in the iPad's layout too" },
   // INF-9687's plan, part panel-files-phone: a panel's files.show reads the file its server kept into the system viewer.

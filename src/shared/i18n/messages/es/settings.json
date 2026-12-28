@@ -1519,6 +1519,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.",
   "settingsKeyboardCursorlessSize": "Tamaño del sombrero",
   "settingsKeyboardCursorlessSizeDescription": "Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.",
+  "settingsKeyboardCursorlessSummaryOff": "Los sombreros de Cursorless están desactivados",
+  "settingsKeyboardCursorlessSummaryOn": "Los sombreros de Cursorless están activados",
   "settingsKeyboardFree": "Ningún otro comando la usa.",
   "settingsKeyboardHeading": "Teclado",
   "settingsKeyboardJobChangesInputSource": "{key} cambia la fuente de entrada",

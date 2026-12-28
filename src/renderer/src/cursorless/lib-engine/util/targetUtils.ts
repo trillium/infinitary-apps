@@ -110,6 +110,15 @@ export function createThatMark(
   return thatMark;
 }
 
+/**
+ * Infinitary: the words a take of the target selects, which its editor can
+ * lay out other than as the document's lines between the target's two ends
+ * (`TextEditor.takenText`); the document's text otherwise.
+ */
+export function takenText(target: Target): string {
+  return target.editor.takenText?.(target.contentRange) ?? target.contentText;
+}
+
 export function toGeneralizedRange(
   target: Target,
   range: Range,

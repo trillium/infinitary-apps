@@ -14,7 +14,7 @@ import {
   providerSignInNote,
 } from "@shared/providers";
 import type React from "react";
-import { Fragment, useEffect, useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useShellStore } from "../app/store";
 import { Button, Input } from "../design";
 import { useRestLabel } from "../design/core/restLabel";
@@ -326,8 +326,10 @@ export function ProviderChips({
     if (!install) return chipElement;
     // Where to install what is missing sits beside the chip, never inside
     // it: the chip is a button, and a link inside a button is never reached.
+    // The two wrap as one: the link starts a line only right under its own
+    // chip, when the two are wider than the line.
     return (
-      <Fragment key={provider.id}>
+      <span key={provider.id} className="fm-connect-pair">
         {chipElement}
         <a
           href={install.url}
@@ -340,7 +342,7 @@ export function ProviderChips({
         >
           {install.label}
         </a>
-      </Fragment>
+      </span>
     );
   };
   return (
@@ -377,12 +379,15 @@ export function ProviderChips({
         </CustomApiDialog>
       )}
       {groups.crew.length > 0 && (
-        // The label and its chips wrap as one unit, so "crew only" never
-        // ends a line with its group on the next.
+        // The hairline and the label wrap as one with the first crew chip, so
+        // "crew only" never ends a line of first-mate chips with its own on the next.
         <span className="fm-connect-group" data-connect-group="crew">
-          {groups.firstmate.length > 0 && <span className="fm-connect-sep" aria-hidden="true" />}
-          <span className="fm-connect-label">{m.accountsConnectCrewOnly()}</span>
-          {groups.crew.map(chip)}
+          <span className="fm-connect-lead">
+            {groups.firstmate.length > 0 && <span className="fm-connect-sep" aria-hidden="true" />}
+            <span className="fm-connect-label">{m.accountsConnectCrewOnly()}</span>
+            {groups.crew.slice(0, 1).map(chip)}
+          </span>
+          {groups.crew.slice(1).map(chip)}
         </span>
       )}
     </div>

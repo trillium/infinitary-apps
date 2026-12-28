@@ -637,7 +637,9 @@ Each row names a different option, and none names the write-in, so each mark on 
 High is always better: high is the most of what the heading names, so a heading is named positively for what the person wants more of: save cost, never cost; easy to undo, never hard to undo; ship fast, never work now.
 
 Every reader - the window, a view of another computer and the phone - draws the table when it builds the body's markup (`withTradeoffCharts`, `src/shared/tradeoffChart.ts`, from `cardBodyMarkup`), so a revision's refresh keeps the drawing and the core measures the drawn size.
-Two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
+The window's look chooses the drawing, Bars or Radar (`tradeoffChart`, `src/shared/tradeoffChartStyle.ts`; Settings, Appearance, Tradeoff charts); a reader without that look, a phone, a shared page, a client copy or Infinitary Listen, draws Bars, and the core measures a body drawn the longer way.
+Bars, the default, list each option once in the table's order, its words beside one bar per heading, each bar three steps filled up to the option's level after its heading's name, the recommended option's in the accent, for any number of headings (`src/shared/tradeoffBars.ts`); a chart 600px wide or less puts the bars under the words.
+Under Radar, two headings draw one plane, the first heading up and the second across, with each option a mark in the cell its two levels name; three or more draw a small radar on each option, its outer ring high.
 Each option shows once, on the chart: when every row's option has a label, the chart stands where the first option's row stood (the label itself, or the element around it such as a `div.inf-row`, so a flex row never narrows the chart), each mark in its label's own words, and the labels and their controls leave view (`data-inf-tradeoff-charted`) while staying in the form.
 A write-in or any option without a row keeps its own row, after the chart.
 The As built pill sits on the option marked `data-inf-current` and the Recommended pill, or Default on a question the captain may skip, on the one marked `data-inf-recommended`, whose shape takes the accent.
@@ -715,10 +717,16 @@ The vocabulary beyond plain text:
 - Old and new wording: a `<figure data-inf-wording>` holding a `<blockquote data-inf-before>` and a `<blockquote data-inf-after>`, which every reader draws marked (Old and new wording, above).
 - Sizing: whatever units the body needs; relative ones follow the card.
 
-Links open through the app's safe external opener: https anywhere, plus http to loopback (`localhost`, `127.0.0.1`, `[::1]`) and to genuine `.localhost` subdomains, single-level or nested (`http://app.localhost:1355`, `http://task-1.soapbox.localhost:1355`).
-Public http, lookalikes such as `localhost.example.com` or `evillocalhost`, other schemes and addresses without a scheme are ignored without feedback.
+Links open through the app's safe external opener: https anywhere, plus http to loopback (`localhost`, `127.0.0.1`, `[::1]`), to genuine `.localhost` subdomains, single-level or nested (`http://app.localhost:1355`, `http://task-1.soapbox.localhost:1355`), and to the person's own computers by their short names (`http://macbook:8300`).
+Those names are `computerLinkNames`'s: each computer on the device list by the name it shows, its own name and the host of the address it was added at, and this computer by its own name and the one chosen for it, each only when it is one DNS label, such as a private network's resolver answers for, never a phone's.
+The window reads them from the first mate it shows, and main's open-external gate reads them again before it opens plain http to one.
+Public http, lookalikes such as `localhost.example.com` or `evillocalhost`, a name that is not one of the person's computers, other schemes and addresses without a scheme never open; a press on one shows a short notice on the card naming the address, with Copy (`docs/ui-plugins.md`, "A frame's links").
 An address written as words in a card's body is a link too (INF-7045): the card frame's bridge wraps each one the opener would take in `<a href data-inf-address>`, at load and whenever the body changes, on the computer and the phone alike (`src/shared/plugins/frameLinkScript.ts`).
-The data behind which words count as an address, the trailing punctuation and unmatched closing bracket it leaves outside, and which addresses the opener takes has one owner, `src/shared/linkify.ts`, which the bridge's text splices in and the phone's contract carries; the bridge's own `addressIn`, `unmatched` and `opens`, and the phone's `PhoneLinkedWords` for a thread's messages, mirror its trimming and opener logic, so a change to that logic changes all three.
+A computer's short name and port written with no scheme, such as `macbook:8300` or `macbook:8300/status`, is an address the same way, linked to its http address, for a name of the person's own computers alone; one joined to a longer word, host, path or user (`sam@macbook:22`, `a.macbook:80`) stays words.
+The window hands the frame those names in the bridge's `computers` message; the phone reads no device list and sends none, so it links no short name.
+Settings, Appearance, "Link your computers' addresses in cards" (`computerLinks`, on by default) turns this off and on: off, the window hands the frame no names, the bridge turns each address it linked to a computer back into words on a body already shown, a thread's words link none, and main's gate opens plain http to none.
+A page in a browser (`docs/web-view.md`) opens such an address in its own browser, as the window's card links read the names (`src/renderer/src/webView/pageComputers.ts`).
+The data behind which words count as an address, the trailing punctuation and unmatched closing bracket it leaves outside, and which addresses the opener takes has one owner, `src/shared/linkify.ts`, which the bridge's text splices in and the phone's contract carries; the bridge's own `addressIn`, `unmatched`, `opens` and `addressesFound`, and the phone's `PhoneLinkedWords` for a thread's messages, mirror its trimming, finding (`addressesIn`) and opener logic, so a change to that logic changes all three.
 A card's thread links the addresses in its messages the same way, on the computer and the phone (`docs/card-threads.md`, "The shell").
 An address stays words inside a link, button, summary, form field, option, `data-inf-action` or `data-inf-draft` element, `role=button` element, editable area, script, style or drawing; inside a choice's label it links, and a press on it opens it and leaves the choice as it was.
 A panel's words are not a card's: its frame links no address.
@@ -1227,6 +1235,29 @@ The host draws Done on the newest crewmate note marked `answering`, and in its t
 Done closes the answer task `done/answered`; the saved note supplies the same operation after a restart or after it was put away.
 No timer completes a put-away answer, and its task remains Waiting on you with the answer's recorded age.
 So the card carries the answer itself rather than a pointer to it: a builder spawned with `basis` naming that task receives this body verbatim, saved whole in a file its brief names, and any agent can read it back with the `tasks` query by key.
+
+## Reading a card aloud
+
+The Mac window reads its shown card aloud in the computer's own voice, behind the Read cards aloud switch (INA-167's approved plan, its Mac part; the phone's part is in `docs/ios.md`, "Reading a card aloud").
+The switch is on Settings → Appearance and starts on (`readCardsAloud`, kept as described in `docs/saved-data-compatibility.md`, "Read cards aloud"); with it off a card draws no speaker, ⌥⌘R is refused, and turning it off stops a reading.
+An author writes nothing for it: every card offers it.
+
+- **What is read** is the rule the phone runs, `src/shared/readAloud.ts`: `readBody` gives the body's lines in drawn order (a figure's label then its sentence, a table by row, a question's legend then each option, the recommended ones marked, a folded section by its name only; a drawing's own labels, controls and hidden parts never), and `lineAt` names the line a click lands in.
+  `scripts/generate-frame-read.ts` bundles it into `src/shared/plugins/frameRead.generated.ts`, which the frame bridge carries inside its closure (`src/shared/plugins/frameReadScript.ts`), so a body's scripts never reach it.
+  The host asks with `read` and the bridge answers `read-lines`: each line's words, whether its option is recommended, and the document's `lang`.
+  The window says the title first and the choices last, in the footer's order with the default named (`cardLines`, `src/renderer/src/cards/cardReading.ts`); with the card's thread shown in place of its body, it says the title, then each message's writer and words (`threadLines`).
+- **Where it starts**: the speaker in the card's head (`ReadAloudButton`, `src/renderer/src/cards/CardReadAloud.tsx`), which reads Read aloud, or Stop reading while that card reads, and `cards.read-aloud` (⌥⌘R, `docs/keyboard.md`), which presses it.
+  Nothing starts a reading by itself.
+- **The strip** stands where the sound strip does, under the body (`CardReadingStrip`; the design skill's `ResponseCard.prompt.md`, "A reading strip"): Reading, the line count, Pause or Play, Stop, the previous and next line, and the speed, 1×, 1.25×, 1.5× and 2× in turn.
+  Pause then Play, and a new speed, say the current line again; a line moved to while paused waits for Play; the speed stays for the next reading.
+  While a reading is on, a click on a body line that is not a control moves the reading there (`read-jump`, taken only on the window's own gesture), and the click still does what it does.
+- **What stops it** (`cardReading.ts`, the rules the phone's `CardReading` keeps): Stop, the card's end, a press of one of its choices, the card closing, being put aside or another card coming in front, a sound clip or a demo with sound starting (and a reading started stops a clip), a revision of the card (a new offer), and the switch turned off.
+  A hidden window keeps reading, as a sound clip keeps playing, until the card leaves the front.
+  A late end of a line already left is let go by a turn token, and the ambient music hushes while a card is read (`docs/ambient-music.md`).
+- **The voice** is the Web Speech API's (`speechSynthesis`), in the card's language, which is the body document's `lang`, the window's own, and in the engine's voice for that language, the system's default voice where it speaks it.
+  It stands behind `CardSpeech` (`src/renderer/src/cards/cardReader.ts`), so another voice can take its place.
+  Chromium on a Mac first lists a provisional set of voices, alphabetical with Albert as its default, and the system's own set about a second later; a line spoken before then is spoken in Albert, so the window asks for the voices as soon as a card's body has drawn, and not before: asked as the card mounted, their loading held the first card body back by about a second.
+- `tests/browser/card-read-aloud.test.tsx` holds the reading, the strip, the jumps, each stop, and INA-167's plan card read in the same lines as the phone's rule reads it; `tests/e2e/card-read-aloud.spec.ts` holds ⌥⌘R through the main process and the switch across a restart.
 
 ## Replying to a card
 

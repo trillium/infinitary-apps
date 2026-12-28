@@ -1,0 +1,2 @@
+Adds the work request `inf:work:tool-activity`, one tool call or command of a placed task for the home's tool-call feed (`docs/tool-activity.md`), and the request `inf:tool-activity:ran`, one command the door of a computer whose window controls the first mate ran there for the person.
+A computer that runs work, or a window, sends neither to a home that does not list this change, and its calls show on no feed.

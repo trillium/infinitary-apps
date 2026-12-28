@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { approvalModeSchema, crewActionsViewSchema } from "../approvalMode";
+import { cardButtonWordsSettingsSchema } from "../cardButtonWords";
 import { claudeCrewModeSchema } from "../claudeCrewMode";
 import {
   claudeTokenChangedSchema,
@@ -374,6 +375,22 @@ export const settingsChannels = {
     request: z.tuple([hatsSettingsSchema]),
     response: hatsSettingsSchema,
   },
+  // Whether Cursorless commands type at the cursor in an input box
+  // (docs/talon-door.md): a row of its own, kept only while off.
+  "inf:settings:type-at-cursor:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: z.boolean(),
+  },
+  "inf:settings:type-at-cursor:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.boolean()]),
+    response: z.boolean(),
+  },
   // The Cheatsheet panel switch beside it (docs/hats.md, "The cheatsheet"): a row of its own.
   "inf:settings:cursorless-cheatsheet:get": {
     effect: "read",
@@ -411,6 +428,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([cursorlessEngineSchema]),
     response: cursorlessEngineSchema,
+  },
+  // Saying a card's button (docs/talon-door.md): a row of its own.
+  "inf:settings:card-button-words:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: cardButtonWordsSettingsSchema,
+  },
+  "inf:settings:card-button-words:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([cardButtonWordsSettingsSchema]),
+    response: cardButtonWordsSettingsSchema,
   },
   // Settings → Keyboard → Line enders (docs/composer.md, "Line enders"): a row of its own.
   "inf:settings:line-enders:get": {

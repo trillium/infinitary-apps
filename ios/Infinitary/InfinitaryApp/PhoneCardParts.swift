@@ -315,6 +315,8 @@ struct PhoneThreadScroller: View {
     let bounce: ScrollBounceBehavior
     let onHeight: (CGFloat) -> Void
     let onPhase: (ScrollPhase) -> Void
+    /// FORK-734: the shown card's touch, so the thread's scroll takes the bars away or brings them back as the face's does.
+    var scrollTouch: PhoneScrollTouch? = nil
     var onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Whether the thread follows: true at its foot, false once the captain leaves it or a long reply opens at its start.
@@ -383,6 +385,7 @@ struct PhoneThreadScroller: View {
                 if phase == .idle { follows = atFoot }
                 onPhase(phase)
             }
+            .phoneReadsBars("thread", touch: scrollTouch)
             .onChange(of: messages.count, initial: true) { old, count in
                 taken = count
                 arrived(from: old, to: count, scroller)
@@ -467,6 +470,7 @@ private struct PhoneThreadMessage: View {
     let card: String
     let onNote: ((PhoneJSON) async -> CardWebHost.NoteReveal)?
     @State private var settingsOpen = false
+    @Environment(\.phoneSentSession) private var session
 
     private var who: String { message["who"].text ?? "host" }
     private var color: Color { PhoneCardThread.color(who) }
@@ -494,7 +498,7 @@ private struct PhoneThreadMessage: View {
             let files = who == "captain" ? PhoneSentFile.list(message["files"]) : []
             let words = PhoneSentLine.words(message)
             if !words.isEmpty || (message["notes"].list.isEmpty && sent == nil && files.isEmpty) {
-                Text(Self.linkedWords(words)).textSelection(.enabled)
+                PhoneLinkedLine(text: words, session: session).textSelection(.enabled)
                     .foregroundStyle(who == "host" ? PhoneTheme.secondary : PhoneTheme.text)
             }
             if !message["notes"].list.isEmpty { PhoneThreadNotes(notes: message["notes"].list, onReveal: onNote) }
@@ -521,23 +525,6 @@ private struct PhoneThreadMessage: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
-    }
-
-    /// INF-7045's plan, part 2: the reply's words with each address the safe opener takes a link, split where the Mac
-    /// splits them (`PhoneLinkedWords`); a tap opens it in the phone's default browser, as a body's link does.
-    static func linkedWords(_ text: String) -> AttributedString {
-        PhoneLinkedWords.parts(text).reduce(into: AttributedString()) { words, part in
-            switch part {
-            case .text(let value):
-                words += AttributedString(value)
-            case .address(let value):
-                var link = AttributedString(value)
-                link.link = URL(string: value)
-                link.foregroundColor = PhoneTheme.accent
-                link.underlineStyle = .single
-                words += link
-            }
-        }
     }
 
     /// The Mac's settingsRows: a question reads as what was picked and the words written in; a staged snapshot opens

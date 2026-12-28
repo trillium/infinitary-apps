@@ -40,6 +40,9 @@ function savedSound(userDataDir: string) {
 
 const settings = (page: Page) =>
   page.getByRole("button", { name: m.shellTopBarSettings(), exact: true });
+// Zen mode's button sits between the sound button and Settings (docs/renderer.md, "Zen mode").
+const zenButton = (page: Page) =>
+  page.getByRole("button", { name: m.shellTopBarZen(), exact: true });
 // The sound button itself, never the style name in its rest pill.
 const sound = (page: Page) => page.locator("[data-ambient-control] > button");
 const appearance = (page: Page) =>
@@ -75,6 +78,8 @@ test("the sound button shows while off and turns the music on and off with Setti
     await pressKey(appearance(page), "Escape");
     await focusOn(settings(page), { focusVisible: true });
     await pressKey(settings(page), "Shift+Tab");
+    await expect(zenButton(page)).toBeFocused();
+    await pressKey(zenButton(page), "Shift+Tab");
     await expect(sound(page)).toBeFocused();
     await pressKey(sound(page), "Enter");
     await expect.poll(() => player(page)).toBe("off");
@@ -157,6 +162,8 @@ test("the toolbar volume track shares its value with Settings", async () => {
     await expect(sound(page)).toBeFocused();
     await expect(closedTrack).toHaveCount(1);
     await pressKey(sound(page), "Tab");
+    await expect(zenButton(page)).toBeFocused();
+    await pressKey(zenButton(page), "Tab");
     await expect(settings(page)).toBeFocused();
 
     await sound(page).hover();

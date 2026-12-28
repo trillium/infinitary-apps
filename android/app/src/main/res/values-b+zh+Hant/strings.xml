@@ -1093,6 +1093,7 @@
     <string name="cardLeaveHide">隱藏</string>
     <string name="cardLeaveHidePanelRest">隱藏 · 這個檢視仍可使用</string>
     <string name="cardLeaveHideRest">隱藏 · 任務繼續進行</string>
+    <string name="cardLinkGone">該卡片已不存在。</string>
     <string name="cardLinkInputEmpty">連結那邊還沒有任何內容。</string>
     <string name="cardLinkInputLead">這些是持有連結的人寫的。名字是他們自己輸入的，沒有人核實過。</string>
     <string name="cardLinkInputOpen">來自連結：%1$s</string>
@@ -1199,6 +1200,17 @@
     <string name="cardPlanCritiqueStarting">評審：正在開始。</string>
     <string name="cardPlanCritiqueStopped">評審：未進行，因為它在報告前停止了。</string>
     <string name="cardQuickAnswer">快速回答</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">允許在 %1$s 上寫入並開啟網頁嗎？</string>
     <string name="cardReaderCallChanges">變更你專案之外的內容。</string>
     <string name="cardReaderCallReads">只讀取，不變更任何內容。</string>
@@ -1612,6 +1624,8 @@
     <string name="commandCardsPreviousTab">上一個分頁</string>
     <string name="commandCardsPreviousTabWords">任務, 分頁</string>
     <string name="commandCardsQuestionWords">決定, 選擇, 選項, 回答, 跳轉</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">選取卡片中的文字</string>
     <string name="commandCardsSelectWordsWords">可視, vim, 選取, 醒目, 拷貝, 加註</string>
     <string name="commandCardsShare">以連結分享卡片</string>
@@ -1833,6 +1847,8 @@
     <string name="commandViewsRightWords">清單, 卡片堆, 對話, 檢視, 右</string>
     <string name="commandWhatsNewShow">顯示新功能</string>
     <string name="commandWhatsNewShowWords">發布, 說明, 變更, 版本</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">繼續輸入</string>
     <string name="composerFileOver1gb">該檔案超過 1 GB，已超出船員可複製的上限。</string>
     <string name="composerFilePickerWebView">網頁檢視中無法使用檔案選擇器。請在提供它的電腦上使用 Infinitary。</string>
@@ -2032,6 +2048,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">在那裡開啟的 Infinitary 不再顯示你的大副。它仍會接工作。</string>
     <string name="devicesAbilityCardControlOffTitle">不再允許 %1$s 控制你的大副？</string>
     <string name="devicesAbilityCardControlOn">在那裡開啟的 Infinitary 會重新顯示你的大副和它的卡片，不需要新連結。</string>
@@ -2789,6 +2813,7 @@
     <string name="hatsNoTextBox">沒有可放入該單字的訊息方塊</string>
     <string name="hatsNotEditable">chuck 和 change 只能在訊息方塊中使用</string>
     <string name="hatsNothingToFollow">該單字不是連結或按鈕</string>
+    <string name="hatsPhoneOnlyLit">無法選取這段文字，因此改為醒目顯示該詞</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -3452,6 +3477,8 @@
     <string name="menuSendFeedback">傳送意見回饋…</string>
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary 的新功能</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">修正錯誤後合併</string>
     <string name="mergeButtonBatch">隨下一個批次合併</string>
     <string name="mergeButtonBranch">合併分支</string>
@@ -3797,6 +3824,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">卡片大小</string>
     <string name="panelChangeChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">停止在另一台電腦上保留副本</string>
     <string name="panelChangeCostLimit">任務何時在多花之前詢問</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -3825,6 +3853,7 @@
     <string name="panelChangeFont">字體</string>
     <string name="panelChangeHats">Cursorless 帽子設定</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">取消記錄的遷移</string>
     <string name="panelChangeHomeOnly">%1$s屬於執行大副的那台電腦。請在那台電腦的 Infinitary 視窗中變更。沒有任何更改。</string>
     <string name="panelChangeInboxLink">連結收件匣</string>
@@ -3836,6 +3865,7 @@
     <string name="panelChangeModelUseWhen">模型何時可以使用</string>
     <string name="panelChangeModelsCheck">檢查新模型</string>
     <string name="panelChangeNewOpensCards">從新卡片數打開新卡片</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">面板從不刪除你的任何內容。沒有任何更改。</string>
     <string name="panelChangeNotAsked">只有你在此面板中親自點按或按鍵才會變更設定。沒有任何變更。</string>
     <string name="panelChangeNotGranted">此面板不能變更 %1$s。沒有任何變更。</string>
@@ -3853,6 +3883,7 @@
     <string name="panelChangeProjectRunsOn">執行專案任務的電腦</string>
     <string name="panelChangeProjectSettings">專案的設定</string>
     <string name="panelChangeProjectsFolder">專案資料夾</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">重新整理用量</string>
     <string name="panelChangeReleasePage">開啟版本的發行頁面</string>
     <string name="panelChangeRunbook">啟用的作業手冊</string>
@@ -3865,12 +3896,16 @@
     <string name="panelChangeSummaryPoint">長對話何時摘要</string>
     <string name="panelChangeTaskKeyNames">以專案名稱書寫任務鍵</string>
     <string name="panelChangeTheme">主題</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">接收哪些更新</string>
     <string name="panelChangeUpdateCheck">檢查更新</string>
     <string name="panelChangeUsageUnit">用量的計量方式</string>
     <string name="panelChangeVoiceModel">語音模型</string>
     <string name="panelChangeWindowSize">文字大小</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">視窗底色</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">收合 %1$s</string>
     <string name="panelCommandGone">它的面板目前不在這裡</string>
     <string name="panelCommandHidden">「%1$s」面板已隱藏</string>
@@ -4156,6 +4191,13 @@
     <string name="phoneComputerShowHint">顯示這台電腦</string>
     <string name="phoneComputerTitle">你的電腦</string>
     <string name="phoneCrewSummaryOpenTask">開啟任務</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s 項等你處理 · %3$s 項進行中 · %1$s 項閒置</string>
     <string name="phoneFilterProject">專案</string>
     <string name="phoneFilterTitle">篩選</string>
@@ -4638,6 +4680,8 @@
     <string name="phoneSettingsBackTo">返回 %1$s</string>
     <string name="phoneSettingsCapabilityFull">在 %1$s 上回答卡片、傳送訊息並控制任務。</string>
     <string name="phoneSettingsCapabilityRead">讀取卡片、動態和任務。%1$s</string>
+    <string name="phoneSettingsCardsRoom">給卡片更多空間</string>
+    <string name="phoneSettingsCardsRoomScope">在 iPhone 上，向下捲動卡片時，頂端列、箭頭和訊息框會隱藏，直到你再向上捲動；滑動決定不會在卡片上方顯示其他卡片的邊緣。只套用在這台 %1$s 上。</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">對話會留在 %1$s 上。</string>
     <string name="phoneSettingsCrewGrouping">分組船員動畫</string>
@@ -5425,6 +5469,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">只能延後未結束的卡片</string>
     <string name="refuseOnlyOneFirstMate">這裡只有一位大副</string>
     <string name="refuseProjectFocusedNow">已在聚焦</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">你的作業手冊資料夾在 %1$s 上</string>
     <string name="refuseSecretsIsNotInThisBuild">這個版本沒有機密功能</string>
     <string name="refuseSecretsTab">機密</string>
@@ -5450,6 +5495,7 @@
     <string name="refuseTheseAreTheLastProjects">這已經是最後面的專案</string>
     <string name="refuseThisCardAsksNoQuestions">這張卡片沒有提問</string>
     <string name="refuseThisCardCannotBeFound">只能在卡片、過去的卡片或任務紀錄中尋找文字</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">這張卡片無法分享</string>
     <string name="refuseThisCardHasNoBodyToSelect">這張卡片沒有可選取文字的內文</string>
     <string name="refuseThisCardHasNoButtons">這張卡片沒有按鈕</string>
@@ -5468,6 +5514,7 @@
     <string name="refuseThisIsTheOnlyCard">這是唯一一張卡片</string>
     <string name="refuseTonightIsOfferedUntil8">「今晚」可在凌晨 4:00 到晚上 8:00 之間選擇</string>
     <string name="refuseUpdatesAreOffInThisBuild">此版本已關閉更新</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Infinitary 已重設。下次開啟時會顯示歡迎畫面。</string>
     <string name="resetCommandHelp">確認是你本人後，刪除 Infinitary 在這裡保存的一切。</string>
     <string name="resetCommandKept">你沒有確認，所以沒有重設任何內容。</string>
@@ -5802,6 +5849,8 @@
     <string name="settingsAppearanceCardWide">寬</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選擇後立即前往下一張卡片</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">在卡片上按下一個選項後，下一張卡片會在傳送期間出現。失敗的選擇會帶著原因回來。</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">船員動畫已按電腦分組</string>
@@ -5828,6 +5877,8 @@
     <string name="settingsAppearanceNewOpensCards">從新卡片數打開新卡片</string>
     <string name="settingsAppearanceNewOpensCardsDescription">在對話和卡片清單下方，按「66 張卡片」旁的「3 張新的」會打開第一張新卡片，再按一次打開下一張。</string>
     <string name="settingsAppearanceOwnLook">只在 %2$s 上設定。%1$s 保留自己的設定。</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">送出訊息時打開對話</string>
     <string name="settingsAppearanceSendOpensConversationDescription">從訊息框送出訊息會打開與大副的對話，回覆帶來的卡片會出現在對話前面。</string>
     <string name="settingsAppearanceSideBySide">在寬視窗中並排顯示檢視</string>
@@ -5848,9 +5899,15 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">移除 %1$s</string>
     <string name="settingsAppearanceThemeYours">你的</string>
     <string name="settingsAppearanceThemeYoursNote">你自己的主題在每台電腦上都有。移除一個會從所有電腦上移除它，正在使用它的電腦會回到深色或淺色。</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">視窗底色</string>
     <string name="settingsAppearanceWashDescription">主題顏色覆蓋模糊背景的程度。預設為 40%%。</string>
     <string name="settingsAppearanceWashValue">%1$s%% 不透明度</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">新增時間</string>
     <string name="settingsAutomationBack">返回</string>
     <string name="settingsAutomationBroughtNote">隨 Heartbeat 作業手冊提供。若要變更或移除，請在設定的作業手冊中關閉該手冊。</string>
@@ -6245,6 +6302,8 @@
     <string name="settingsCrewActionsDescription">你的船員在沒有你同意時能做多少。「完整存取」會執行每個指令和每次編輯。「自動審查」會先讓審查者依你組織的規則逐一檢查。「先問過你」只有在你於卡片上同意後，才會執行指令或工作副本之外的編輯。</string>
     <string name="settingsCrewActionsFull">完整存取</string>
     <string name="settingsCrewActionsRunsAs">你的船員以「%1$s」執行，這是你的組織允許的最接近模式。</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">審查船員操作</string>
     <string name="settingsDecisionUseActionReviewReads">在自動審查下，船員即將執行的每個命令、網路請求或工作副本之外的編輯都會在執行前檢查，有風險的會被攔下。它讀取該操作、任務目標、你的原話、船員最近的工作以及你所屬組織的審查規則。</string>
     <string name="settingsDecisionUseAwakeName">工作時讓電腦保持喚醒</string>
@@ -7173,6 +7232,8 @@
     <string name="settingsKeyboardAddBeside">加在其他按鍵旁</string>
     <string name="settingsKeyboardAnywhere">任何地方</string>
     <string name="settingsKeyboardCancel">取消</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">在其他 App 上方顯示卡片</string>
     <string name="settingsKeyboardCardOverlayArm">在其他 App 上方顯示卡片暫不支援 Arm 版 Windows 電腦，所以此開關保持關閉。</string>
     <string name="settingsKeyboardCardOverlayChange">更改按鍵</string>
@@ -7217,6 +7278,15 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">開啟 Cursorless 時立即顯示帽子。否則帽子保持隱藏，直到你顯示它們。</string>
     <string name="settingsKeyboardCursorlessSize">帽子大小</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子比正常大小放大或縮小多少，以百分比計。</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless 帽子已關閉</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless 帽子已開啟</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">沒有其他指令使用它。</string>
     <string name="settingsKeyboardHeading">鍵盤</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s 用於切換輸入方式</string>
@@ -7258,6 +7328,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">沒有按鍵</string>
     <string name="settingsKeyboardNoMatch">沒有符合的指令</string>
     <string name="settingsKeyboardNotTyping">沒在打字時</string>
@@ -7334,6 +7406,8 @@
     <string name="settingsKeyboardWarningOption">設為快速鍵後，%1$s 將無法再在任何文字欄位中輸入。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s 會輸入「%1$s」，設為快速鍵後，任何文字欄位都無法再透過這個鍵輸入它。</string>
     <string name="settingsKeyboardWhereLabel">%1$s 的 %2$s 在哪裡有效</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">語言</string>
     <string name="settingsLanguageDefault">%1$s（預設）</string>
     <string name="settingsLanguageDescription">Infinitary 顯示的文字，以及你的大副和船員寫給你時使用的語言。</string>
@@ -9288,6 +9362,7 @@
     <string name="shellTopBarRestore">還原</string>
     <string name="shellTopBarSettings">設定</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">無法轉成文字。你仍然可以用打字的。</string>
     <string name="shellUpdateAlpha">Alpha 版更新</string>
     <string name="shellUpdateAvailable">有可用的更新：%1$s</string>
@@ -9718,6 +9793,14 @@
     <string name="updateDownloadRefused">下載未能開始（伺服器回應 %1$s）。請稍後再試。</string>
     <string name="updateDownloadStopped">下載在完成前中斷。請再試一次。</string>
     <string name="updateDownloadUnreachable">Infinitary 無法連線到下載位址。請檢查網路連線後再試一次。</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotSwapped">Infinitary started replacing this app with version %1$s, but this app is still the older one, so it stopped trying. Install that version by hand.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed with a different certificate than this app (%2$s against %1$s), so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">安裝程式無法啟動，因此未安裝任何內容。</string>
     <string name="updateLinuxInstallerNeeds">系統的安裝程式已停止，所以沒有任何變更。它無法安裝此版本需要的以下項目：%1$s。</string>
     <string name="updateMacNotStaged">更新已下載，但無法準備好取代這份副本，所以沒有任何變化。請再試一次，或從發行頁面下載磁碟映像檔。</string>
@@ -9769,6 +9852,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary 關閉花了超過五分鐘，因此更新已停止，未安裝任何內容。</string>
     <string name="viewBrowserAddressUpdateThere">請先更新 %1$s 上的 Infinitary，才能在這裡輸入位址。</string>
     <string name="viewBrowserHttpUpdateThere">請先更新 %1$s 上的 Infinitary，才能在這裡透過 http 開啟網站。</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">這部電腦又可以控制 %1$s 上的大副了。</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

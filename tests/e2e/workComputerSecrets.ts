@@ -98,9 +98,10 @@ function grokModels(port: number): string {
  * The home, launched with `scenarios`, and the Mac mini joined to it as a
  * computer that runs work, in reach. The Mac mini's data folder is a real
  * path, as an app's own folder is, so the folder its roster names for its
- * working copies is where their files really are.
+ * working copies is where their files really are. `env` adds to the home's
+ * environment, such as the tool-call feed's port.
  */
-export async function homeAndComputer(scenarios: Scenario[]) {
+export async function homeAndComputer(scenarios: Scenario[], env: Record<string, string> = {}) {
   process.env.PI_OFFLINE = "1";
   const userDataDir = scratchDir("infinitary-e2e-work-computer-secrets-home-");
   seedGrokKey(userDataDir);
@@ -118,7 +119,7 @@ export async function homeAndComputer(scenarios: Scenario[]) {
     userDataDir,
     scenarios,
     modelsJson: grokModels,
-    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota },
+    env: { INFINITARY_QUOTA_FIXTURE_DIR: quota, ...env },
   });
   apps.push(app);
   const port = app.mockProvider?.port;

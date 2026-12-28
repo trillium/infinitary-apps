@@ -8,9 +8,11 @@ import {
   hatSize,
   hatStyleKeys,
   hatStyleMap,
+  hatsSettingsSchema,
   parseHatStyle,
   resolveHatKeys,
 } from "./hats";
+import { hatsLines } from "./hatsActions";
 
 /** Intent: the hats copy VS Code's Cursorless settings (FORK-25 plan card, FORK-70 review): a grey default hat at penalty 0, the colours on by default at 1, each shape one more. */
 describe("the hat style map", () => {
@@ -201,5 +203,31 @@ describe("the key a press is in hat mode", () => {
     expect(hatKeyOf(press({ alt: true }))).toBeNull();
     expect(hatKeyOf(press({ meta: true }))).toBeNull();
     expect(hatKeyOf(press({ key: "Dead", code: "Quote" }))).toBeNull();
+  });
+});
+
+/** Intent: FORK-860 part 1 and the captain's choice to save the type-at-cursor switch as a row of its own: the hats row stays as older builds read it, and the first mate switches it through its own line. */
+describe("the type-at-cursor switch's catalog line", () => {
+  const line = hatsLines["hats-type-at-cursor"];
+
+  it("leaves the hats row without the switch, so an older build reads it as before", () => {
+    expect(hatsSettingsSchema.safeParse({ ...DEFAULT_HATS, typeAtCursor: false }).success).toBe(
+      false,
+    );
+    expect(Object.keys(hatsLines.hats.value.parse({ enabled: false }))).toEqual(["enabled"]);
+  });
+
+  it("sends the switch alone to its own request and reads the saved boolean back", () => {
+    expect(line.change).toBe("inf:settings:type-at-cursor:set");
+    expect(line.toRequest({ on: false })).toEqual([false]);
+    expect(line.toRequest({ on: true })).toEqual([true]);
+    expect(line.readValue(false)).toEqual({ on: false });
+    expect(line.readValue(true)).toEqual({ on: true });
+  });
+
+  it("names what changed and undoes to the value before", () => {
+    expect(line.done({ on: false })).toBe("type at the cursor in input boxes off");
+    expect(line.done({ on: true })).toBe("type at the cursor in input boxes on");
+    expect(line.reverse?.({ on: false }, { on: true })).toEqual({ on: true });
   });
 });

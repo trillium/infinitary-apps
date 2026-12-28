@@ -14,7 +14,7 @@ Simple crew work can use those free models without a subscription. Open-source M
 
 ## Where it lives
 
-src/core/opencode/, src/shared/opencode.ts, src/shared/contract-changes/opencode-free-models.md, src/shared/contract-changes/opencode-open-source-models.md, src/core/forge/openProjects.ts, the router's project gate in src/core/routing/router.ts, the integrations withhold in src/core/integrations/withheld.ts, the signed-in sites check in src/core/browser/savedSignInGrants.ts, docs/opencode-client.md
+src/core/opencode/, src/shared/opencode.ts, the crew-only group's wrap in src/renderer/src/accounts/ConnectChips.tsx and connectChips.css (tests/browser/welcome-crew-row.test.tsx), src/shared/contract-changes/opencode-free-models.md, src/shared/contract-changes/opencode-open-source-models.md, src/core/forge/openProjects.ts, the router's project gate in src/core/routing/router.ts, the integrations withhold in src/core/integrations/withheld.ts, the signed-in sites check in src/core/browser/savedSignInGrants.ts, docs/opencode-client.md
 
 ## Checked against upstream
 
@@ -23,5 +23,7 @@ Upstream has no OpenCode free-models backend, no `opencode` session backend and 
 ## For the merge
 
 Keep. No saved-data migration: an ordinary account row, a `training` field in `offered.json` that earlier builds ignore, and two named contract changes. See docs/saved-data-compatibility.md, "OpenCode's free models". When upstream's `Forge` or `Router` changes, carry `projectLicense` and the `openProjects` and `outsideRead` options across; when its `IntegrationsService` changes, carry the `training` option and `Withheld`; when its `TaskBrowsers` or `ComputerBrowsers` change, carry their `training` option, the grant's `trains`, and `SavedSignInGrants.holdTrained` with the `byCaptain` marks it reads.
+
+The OpenCode chip and its install link made upstream's crew-only group, held to one line, wider than the welcome band. The fork wraps it with the row instead: `.fm-connect-group` is `display: contents`, its hairline, label and first chip sit in a `.fm-connect-lead` span, and each chip with an install link sits in a `.fm-connect-pair` span in place of upstream's fragment. When upstream's `ProviderChips` or connectChips.css changes, keep those three hooks, and keep the crew chips' tone selector reading `.fm-connect-group .fm-connect-chip`, since the chips are no longer the label's siblings.
 
 Whether the first mate's computer takes OpenCode is `homeTakesOpenCode` in src/core/opencode/placedContract.ts, which src/core/helper/sessionHost.ts calls: upstream's size check refuses a change that grows a code file past 1,800 lines, and sessionHost.ts reached it after the merge of upstream's v0.8.20.

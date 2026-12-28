@@ -13,6 +13,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 
 - `principles.md`: the captain's standing product and build principles, in full.
 - `architecture.md`: the decided architecture, its decision record (§14), the fences between layers and the sharp edges already paid for.
+- `daily-lock.md`: the cover every screen shows until the day's money visualization is confirmed, its switch, its day and how it is confirmed.
 - `delivery-rigor.md`: rigor levels, the holds, how a change is delivered and repaired, the default rule on tests and the final report's five headings.
 - `agents-reach.md`: keeping the agent's reach, the limits ledger, the override counts per hold kind and the weekly audit.
 - `required-actions.md`: what only the captain can do after a merge, and after-merge steps on a change's story.
@@ -82,6 +83,7 @@ Markdown in `docs/`, `primitives/` and the design skill is one sentence per line
 - `composer.md`: the composer's keys, growth, paste and recall.
 - `hats.md`: the Cursorless group in Settings → Keyboard, hats over the window's words, and hat mode's keys.
 - `talon-door.md`: Talon's command client driving Cursorless in the window through the command server's files and key.
+- `view-follow.md`: the window title naming the view, and Next tab and Previous tab stepping the tabs of the area the keyboard is in.
 - `keyboard.md`: keyboard commands, the catalog, scopes, the resolver, command search, key hints and a new feature's keys.
 - `card-overlay.md`: the card overlay, a system-wide key on a Mac and on Windows that shows the card stack over a full-screen app or game.
 - `card-pages.md`: the curated page of cards an agent gathers for the captain, its key, its note and when it ends.

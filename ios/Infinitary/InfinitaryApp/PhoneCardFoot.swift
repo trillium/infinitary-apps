@@ -97,6 +97,7 @@ extension PhoneCardPane {
                     }
                     .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : .primary))
                     .disabled(host.changing || !session.canChange || !footReady || carry.holds)
+                    .phoneHatFollows(when: !(host.changing || !session.canChange || !footReady || carry.holds)) { if !endsTypingInstead() { pressNote() } }
                     .accessibilityHint(rest(noteDone.rest))
                     .accessibilityIdentifier("note-done")
                 }
@@ -121,6 +122,8 @@ extension PhoneCardPane {
                     ForEach(Array(footerOrder.filter { !savesFromBack($0) }.enumerated()), id: \.offset) { _, action in
                         let lit = armed(action)
                         let pressed = programPress != nil && programPress == action["id"].text
+                        let off = card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
+                            || (programPress != nil && !pressed)
                         Button { if programPress == nil && !endsTypingInstead() { choose(action) } } label: {
                             HStack(spacing: 6) {
                                 Text(card.label(of: action) ?? PhoneMessages.phoneCardsChooseFallback())
@@ -129,8 +132,9 @@ extension PhoneCardPane {
                         }
                         .buttonStyle(PhoneChoiceStyle(replyTyping ? .muted : footerKind(action), chosen: chosenID == action["id"], armed: lit,
                                                       programPress: pressed))
-                        .disabled(card.isPast || host.changing || !session.canChange || !host.revealed || carry.holds || bringsNothing(action)
-                                  || (programPress != nil && !pressed))
+                        .disabled(off)
+                        // Hat mode's follow presses the choice under a hat as a tap would (docs/hats.md, "On the iPhone").
+                        .phoneHatFollows(when: !off) { if programPress == nil && !endsTypingInstead() { choose(action) } }
                         .accessibilityValue(lit ? PhoneMessages.uiCallArmed() : chosenID == action["id"] ? PhoneMessages.phoneCardsChosen() : "")
                         .accessibilityAddTraits(pressed ? .isSelected : [])
                         .accessibilityIdentifier("card-action-\(action["id"].text ?? "")")
@@ -259,6 +263,7 @@ extension PhoneCardPane {
                     // A copied picture goes in as Add photos' do, and not while the card is changing.
                     .pastesPhotos(when: !host.changing) { pictures in Task { await pastePhotos(pictures) } }
                     .tabReachesPhotos(photos, $look) { replyFocus = nil }
+                    .phoneHatMessageBox()
                 // INF-3746: the message box's own 32-point send circle, in a 44-point touch area.
                 Button(action: sendReply) {
                     Image(systemName: "arrow.up").font(.system(size: 15, weight: .semibold))

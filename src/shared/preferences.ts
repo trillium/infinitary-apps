@@ -5,6 +5,7 @@ import { colorThemeSchema } from "./colorThemes";
 import { fontChoicesSchema } from "./fonts";
 import { ownColorThemesSchema } from "./ownColorThemes";
 import { type SidePanelPlacement, sidePanelPlacementSchema } from "./plugins/manifest";
+import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { usageUnitSchema } from "./usage";
 import { usageWrappedSavedSchema } from "./wrappedPicture";
 
@@ -271,6 +272,13 @@ export const appearanceSchema = z.strictObject({
    */
   cardBack: z.boolean().optional(),
   /**
+   * Whether a card offers Read aloud, which reads it in this computer's own
+   * voice (docs/card-authoring.md, "Reading a card aloud"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  readCardsAloud: z.boolean().optional(),
+  /**
    * Whether Settings lists what this build adds to the upstream version it
    * stands on (docs/alpha.md, "Fork versions"). Missing means on, on a fresh
    * install and an older one. The core keeps it in a row of its own, written
@@ -315,12 +323,58 @@ export const appearanceSchema = z.strictObject({
    */
   fastPathPresses: z.boolean().optional(),
   /**
+   * Whether the window's title names the view and tab the keyboard is in,
+   * `Infinitary - Conversation - Cards`, so a voice tool can choose its
+   * commands by it (docs/view-follow.md, "The window title"). Missing means on,
+   * on a fresh install and an older one. The core keeps it in a row of its
+   * own, written only while off, so an older build never meets it.
+   */
+  windowTitleNamesView: z.boolean().optional(),
+  /**
+   * Whether Next tab and Previous tab step the tabs of the area the keyboard
+   * is in, the conversation's Everything and Cards and the Settings tabs,
+   * before a task card's own (docs/view-follow.md, "Next tab and Previous
+   * tab"). Missing means on, on a fresh install and an older one. The core
+   * keeps it in a row of its own, written only while off, so an older build
+   * never meets it.
+   */
+  nextTabFollowsView: z.boolean().optional(),
+  /**
+   * Whether one of the person's computers written by its short name and a
+   * port in a card's words, `macbook:8300`, is a link to that computer
+   * (docs/card-authoring.md, "Style"). Missing means on, on a
+   * fresh install and an older one. The core keeps it in a row of its own,
+   * written only while off, so an older build never meets it.
+   */
+  computerLinks: z.boolean().optional(),
+  /**
+   * Whether Zen mode is offered at all: its Settings switch, top bar button,
+   * key, menu item and words (docs/renderer.md, "Zen mode"). Missing means
+   * on. The core keeps it in a row of its own, written only while off, so an
+   * older build never meets it.
+   */
+  zenOffered: z.boolean().optional(),
+  /**
+   * Whether this computer's window is in Zen mode, kept like `size`, which
+   * each computer keeps for itself. Missing means off. The core keeps it in
+   * a row of its own, written only while on, so an older build never meets
+   * it. It reads as off while `zenOffered` is off.
+   */
+  zen: z.boolean().optional(),
+  /**
    * Whether the window draws a task key's project part as the project's
    * name, `lighthouse-4` for `LIGH-4` (docs/task-keys.md). Missing means
    * off, on a fresh install and an older one. The core keeps it in a row of
    * its own, written only while on, so an older build never meets it.
    */
   taskKeyNames: z.boolean().optional(),
+  /**
+   * How this window draws a card's tradeoff tables, as bars or as the plane
+   * and radar (docs/card-authoring.md, "The tradeoff chart"). Missing means
+   * bars, on a fresh install and an older one. The core keeps it in a row of
+   * its own, written only while radar, so an older build never meets it.
+   */
+  tradeoffChart: tradeoffChartSchema.optional(),
   /**
    * Whether the ambient music plays in this window (docs/ambient-music.md);
    * missing means off, as on a fresh install. The core keeps it and

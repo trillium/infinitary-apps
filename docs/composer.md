@@ -261,6 +261,9 @@ A round is one thing the captain did and what came back: a message and the reply
   A home that cannot answer the read shows the two rounds the strip holds and says only those could be read.
   The iPhone and iPad app reads the same rounds and draws the conversation as a sheet over Home, with the same two views and no field of its own (`docs/ios.md`, "Talk and tasks").
   Open the conversation (`firstmate.reply`, `docs/keyboard.md`) shows it as the Conversation segment does, at its newest round or back over the card a tile opened, from command search, after the lines have faded too, and comes home from Settings first; it keeps the reply note's id, so a key bound to it keeps working.
+  The first mate's words in the conversation link each card id the computer keeps (`LinkedText`, `useCardLinks`): the id reads as a link with the card's title on rest, and a click or Enter opens the card by the tile's path (`openCardFromConversation`); the strip's reply line stays a door, so its ids are links one press later.
+  The same words also link each web address the safe opener takes and each recorded task's key, as a card thread's words do, so the conversation's Mac links for addresses and keys are kept beside the card ids.
+  An id in a card's thread opens its card with the thread's card to come back to, so a past card opened there returns to it on close.
 - **Motion.**
   A new round rises 6 px into place over `--dur-med`, the rounds that stay glide up to their new places over `--dur-med`, the newest eases to the older round's strength, and the round pushed out leaves over `--dur-fast`; the working words leave over `--dur-fast` and the reply rises 4 px in over `--dur-med`.
   Under reduced motion the durations are zero, so every move is a cut, and the working mark turns ember and stands still.

@@ -31,6 +31,8 @@ import UIKit
     /// INF-14053: Group crew animation (`PhoneCrewGrouping`), saved on this device only; nil until this device chooses
     /// or first hears the computer's own choice.
     var crewGrouping: String? { didSet { if let crewGrouping { PhoneCrewGrouping.save(crewGrouping) } } }
+    /// FORK-734: More room for cards (`PhoneCardsRoom`), on until the person turns it off, saved on this device only.
+    var cardsRoom: Bool { didSet { PhoneCardsRoom.save(cardsRoom) } }
 
     init() {
         look = PhoneLook.saved()
@@ -45,6 +47,7 @@ import UIKit
         pencilSeen = PhonePencilTop.pencilSeen()
         swipeToDecide = PhoneSwipeToDecide.saved()
         crewGrouping = PhoneCrewGrouping.saved()
+        cardsRoom = PhoneCardsRoom.saved()
         duoPanelsShown = UserDefaults.standard.bool(forKey: Self.duoPanelsKey)
     }
 
@@ -152,14 +155,28 @@ struct PhoneWindowLook: UIViewRepresentable {
         override func didMoveToWindow() { super.didMoveToWindow(); apply() }
         private func apply() {
             guard let window else { return }
-            if window.overrideUserInterfaceStyle != drawn.style { window.overrideUserInterfaceStyle = drawn.style }
-            // UIKit raises on reading an override that was never set, so ask whether it is there first.
-            let overrides = window.traitOverrides, set = overrides.contains(PhoneColorThemeTrait.self)
-            if let theme = drawn.theme {
-                if !set || overrides[PhoneColorThemeTrait.self] != theme { window.traitOverrides[PhoneColorThemeTrait.self] = theme }
-            } else if set {
-                window.traitOverrides.remove(PhoneColorThemeTrait.self)
-            }
+            drawn.apply(to: window)
+        }
+    }
+}
+
+extension PhoneWindowLook.Marker.Drawn {
+    /// The look a window wears now, which the hats' window over it wears too (`PhoneHats`).
+    @MainActor init(of window: UIWindow) {
+        // UIKit raises on reading an override that was never set, so ask whether it is there first.
+        let overrides = window.traitOverrides
+        self.init(style: window.overrideUserInterfaceStyle,
+                  theme: overrides.contains(PhoneColorThemeTrait.self) ? overrides[PhoneColorThemeTrait.self] : nil)
+    }
+
+    /// Dresses the window in this look, setting only what differs.
+    @MainActor func apply(to window: UIWindow) {
+        if window.overrideUserInterfaceStyle != style { window.overrideUserInterfaceStyle = style }
+        let overrides = window.traitOverrides, set = overrides.contains(PhoneColorThemeTrait.self)
+        if let theme {
+            if !set || overrides[PhoneColorThemeTrait.self] != theme { window.traitOverrides[PhoneColorThemeTrait.self] = theme }
+        } else if set {
+            window.traitOverrides.remove(PhoneColorThemeTrait.self)
         }
     }
 }

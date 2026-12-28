@@ -1093,6 +1093,7 @@
     <string name="cardLeaveHide">隠す</string>
     <string name="cardLeaveHidePanelRest">隠す · ビューは引き続き使えます</string>
     <string name="cardLeaveHideRest">隠す · タスクは続行します</string>
+    <string name="cardLinkGone">そのカードはもうありません。</string>
     <string name="cardLinkInputEmpty">リンクからはまだ何も届いていません。</string>
     <string name="cardLinkInputLead">リンクを持つ人が書いたものです。名前は本人が入力したもので、確認されていません。</string>
     <string name="cardLinkInputOpen">リンクから: %1$s</string>
@@ -1199,6 +1200,17 @@
     <string name="cardPlanCritiqueStarting">批評：開始中。</string>
     <string name="cardPlanCritiqueStopped">批評：未実行。報告の前に止まりました。</string>
     <string name="cardQuickAnswer">クイック回答</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">%1$s への書き込みと Web ページを許可しますか？</string>
     <string name="cardReaderCallChanges">プロジェクトの外にあるものを変更します。</string>
     <string name="cardReaderCallReads">読み取るだけで、何も変更しません。</string>
@@ -1612,6 +1624,8 @@
     <string name="commandCardsPreviousTab">前のタブ</string>
     <string name="commandCardsPreviousTabWords">タスク, タブ</string>
     <string name="commandCardsQuestionWords">判断, 選択, 選択肢, 回答, ジャンプ</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">カード内の言葉を選択</string>
     <string name="commandCardsSelectWordsWords">ビジュアル, vim, 選択, ハイライト, コピー, 注釈</string>
     <string name="commandCardsShare">カードをリンクで共有</string>
@@ -1833,6 +1847,8 @@
     <string name="commandViewsRightWords">リスト, スタック, 会話, 表示, 右</string>
     <string name="commandWhatsNewShow">新機能を表示</string>
     <string name="commandWhatsNewShowWords">リリース, ノート, 変更, バージョン</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">入力を続ける</string>
     <string name="composerFileOver1gb">このファイルは1 GBを超えています。クルーメイトがコピーできる上限は1 GBです。</string>
     <string name="composerFilePickerWebView">ファイル選択はWebビューでは使えません。Webビューを提供しているコンピューターで Infinitary を使ってください。</string>
@@ -2032,6 +2048,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">そこで開いた Infinitary に一等航海士が表示されなくなります。作業は引き続き引き受けます。</string>
     <string name="devicesAbilityCardControlOffTitle">%1$s から一等航海士を操作できないようにしますか？</string>
     <string name="devicesAbilityCardControlOn">そこで開いた Infinitary に、新しいリンクなしで一等航海士とそのカードが再び表示されます。</string>
@@ -2789,6 +2813,7 @@
     <string name="hatsNoTextBox">単語を持ってくるメッセージ欄がありません</string>
     <string name="hatsNotEditable">chuck と change はメッセージ欄でのみ使えます</string>
     <string name="hatsNothingToFollow">その単語はリンクでもボタンでもありません</string>
+    <string name="hatsPhoneOnlyLit">このテキストは選択できないため、代わりに単語を強調表示しました</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -3452,6 +3477,8 @@
     <string name="menuSendFeedback">フィードバックを送信…</string>
     <string name="menuSettings">設定…</string>
     <string name="menuWhatsNew">Infinitary の新機能</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">エラーを修正してからマージ</string>
     <string name="mergeButtonBatch">次の一括プルリクエストでマージ</string>
     <string name="mergeButtonBranch">ブランチをマージ</string>
@@ -3797,6 +3824,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">カードのサイズ</string>
     <string name="panelChangeChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">別のコンピュータでのコピー保持をやめる</string>
     <string name="panelChangeCostLimit">タスクが追加の支出前に確認するタイミング</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -3825,6 +3853,7 @@
     <string name="panelChangeFont">フォント</string>
     <string name="panelChangeHats">Cursorless の帽子の設定</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">記録の移動を取り消す</string>
     <string name="panelChangeHomeOnly">%1$sは一等航海士が動いているコンピュータのものです。そのコンピュータのInfinitaryのウインドウで変更してください。何も変更されていません。</string>
     <string name="panelChangeInboxLink">受信トレイをリンク</string>
@@ -3836,6 +3865,7 @@
     <string name="panelChangeModelUseWhen">モデルを使える時間と条件</string>
     <string name="panelChangeModelsCheck">新しいモデルを確認</string>
     <string name="panelChangeNewOpensCards">新着の数から新しいカードを開く</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">パネルがあなたのものを削除することはありません。何も変更されていません。</string>
     <string name="panelChangeNotAsked">設定を変更できるのは、このパネル内でのあなた自身のクリックやキー操作だけです。何も変更していません。</string>
     <string name="panelChangeNotGranted">このパネルは %1$s を変更できません。何も変更していません。</string>
@@ -3853,6 +3883,7 @@
     <string name="panelChangeProjectRunsOn">プロジェクトのタスクを実行するコンピュータ</string>
     <string name="panelChangeProjectSettings">プロジェクトの設定</string>
     <string name="panelChangeProjectsFolder">プロジェクトフォルダ</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">使用量を更新</string>
     <string name="panelChangeReleasePage">バージョンのリリースページを開く</string>
     <string name="panelChangeRunbook">有効なランブック</string>
@@ -3865,12 +3896,16 @@
     <string name="panelChangeSummaryPoint">長い会話を要約するタイミング</string>
     <string name="panelChangeTaskKeyNames">タスクキーをプロジェクト名で表示</string>
     <string name="panelChangeTheme">テーマ</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">受け取るアップデート</string>
     <string name="panelChangeUpdateCheck">アップデートを確認</string>
     <string name="panelChangeUsageUnit">使用量の単位</string>
     <string name="panelChangeVoiceModel">音声モデル</string>
     <string name="panelChangeWindowSize">文字サイズ</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">ウインドウの色合い</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">%1$s を折りたたむ</string>
     <string name="panelCommandGone">そのパネルは今ここにありません</string>
     <string name="panelCommandHidden">%1$s パネルは非表示です</string>
@@ -4156,6 +4191,13 @@
     <string name="phoneComputerShowHint">このコンピューターを表示します</string>
     <string name="phoneComputerTitle">コンピューター</string>
     <string name="phoneCrewSummaryOpenTask">タスクを開く</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s件があなた待ち · %3$s件が作業中 · %1$s件がアイドル</string>
     <string name="phoneFilterProject">プロジェクト</string>
     <string name="phoneFilterTitle">フィルタ</string>
@@ -4638,6 +4680,8 @@
     <string name="phoneSettingsBackTo">%1$s に戻る</string>
     <string name="phoneSettingsCapabilityFull">%1$s 上のカードに答え、メッセージを送信し、タスクを操作します。</string>
     <string name="phoneSettingsCapabilityRead">カード、アクティビティ、タスクを読み込みます。%1$s</string>
+    <string name="phoneSettingsCardsRoom">カードの表示領域を広げる</string>
+    <string name="phoneSettingsCardsRoomScope">iPhone では、カードを下にスクロールすると、上にスクロールし直すまで上部のバー、矢印、メッセージ欄が隠れます。スワイプで決定では、カードの上に他のカードの縁が表示されません。この %1$s でのみ設定されます。</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">会話は %1$s に残ります。</string>
     <string name="phoneSettingsCrewGrouping">乗組員のアニメーションのまとめ方</string>
@@ -5425,6 +5469,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">スヌーズできるのは開いているカードだけです</string>
     <string name="refuseOnlyOneFirstMate">ここにある一等航海士は1人だけです</string>
     <string name="refuseProjectFocusedNow">すでに絞り込み中です</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">ランブックのフォルダは %1$s にあります</string>
     <string name="refuseSecretsIsNotInThisBuild">このビルドにはシークレットがありません</string>
     <string name="refuseSecretsTab">シークレット</string>
@@ -5450,6 +5495,7 @@
     <string name="refuseTheseAreTheLastProjects">最後のプロジェクトを表示しています</string>
     <string name="refuseThisCardAsksNoQuestions">このカードには質問がありません</string>
     <string name="refuseThisCardCannotBeFound">言葉を検索できるのはカード、過去のカード、タスクの記録です</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">このカードは共有できません</string>
     <string name="refuseThisCardHasNoBodyToSelect">このカードには言葉を選択できる本文がありません</string>
     <string name="refuseThisCardHasNoButtons">このカードにはボタンがありません</string>
@@ -5468,6 +5514,7 @@
     <string name="refuseThisIsTheOnlyCard">カードはこれだけです</string>
     <string name="refuseTonightIsOfferedUntil8">「今夜」は午前4:00から午後8:00まで選べます</string>
     <string name="refuseUpdatesAreOffInThisBuild">このビルドではアップデートが無効です</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Infinitary をリセットしました。次に開くとようこそ画面が表示されます。</string>
     <string name="resetCommandHelp">本人であることを確認すると、Infinitary がここに保存しているものをすべて削除します。</string>
     <string name="resetCommandKept">確認されなかったため、何もリセットしていません。</string>
@@ -5802,6 +5849,8 @@
     <string name="settingsAppearanceCardWide">ワイド</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">選んだらすぐ次のカードへ進む</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">カードで選択肢を押すと、送信中に次のカードが表示されます。失敗した選択は理由とともに戻ります。</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">乗組員のアニメーションをコンピューターごとにまとめました</string>
@@ -5828,6 +5877,8 @@
     <string name="settingsAppearanceNewOpensCards">新着の数から新しいカードを開く</string>
     <string name="settingsAppearanceNewOpensCardsDescription">会話とカードリストの下で「66枚のカード」の横にある「3件の新着」を押すと、最初の新しいカードが開き、もう一度押すと次のカードが開きます。</string>
     <string name="settingsAppearanceOwnLook">%2$s だけの設定です。%1$s は独自の設定を保ちます。</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">メッセージを送ったら会話を開く</string>
     <string name="settingsAppearanceSendOpensConversationDescription">メッセージ欄から送ると一等航海士との会話が開き、返事が伴うカードは会話の手前に表示されます。</string>
     <string name="settingsAppearanceSideBySide">広いウィンドウでビューを並べて表示</string>
@@ -5848,9 +5899,15 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">%1$s を削除</string>
     <string name="settingsAppearanceThemeYours">あなたのテーマ</string>
     <string name="settingsAppearanceThemeYoursNote">自分のテーマはすべてのコンピュータにあります。削除するとすべてから消え、そのテーマを使っているコンピュータはダークまたはライトに戻ります。</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">ウインドウの色合い</string>
     <string name="settingsAppearanceWashDescription">ぼかした背景をテーマの色がどれだけ覆うかを設定します。標準は40%%です。</string>
     <string name="settingsAppearanceWashValue">不透明度%1$s%%</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">時刻を追加</string>
     <string name="settingsAutomationBack">戻る</string>
     <string name="settingsAutomationBroughtNote">ランブック「Heartbeat」に付属しています。変更や削除をするには、設定のランブックでこのランブックをオフにしてください。</string>
@@ -6245,6 +6302,8 @@
     <string name="settingsCrewActionsDescription">あなたの承認なしに乗組員がどこまで行うかを決めます。「フルアクセス」はすべてのコマンドと編集を実行します。「自動レビュー」では、レビュー担当が組織のルールに照らして一つずつ先に確認します。「先に確認」は、コマンドや作業コピー外の編集を、カードであなたが承認してから実行します。</string>
     <string name="settingsCrewActionsFull">フルアクセス</string>
     <string name="settingsCrewActionsRunsAs">乗組員は、組織が許可するモードのうち最も近い「%1$s」で動きます。</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">乗組員の操作をレビュー</string>
     <string name="settingsDecisionUseActionReviewReads">自動レビューでは、乗組員が実行しようとするコマンド、ウェブリクエスト、作業コピー外の編集を実行前に一つずつ確かめ、危険なものを止めます。その操作、タスクの目標、あなたの言葉、乗組員の最近の作業、組織のレビュールールを読み取ります。</string>
     <string name="settingsDecisionUseAwakeName">作業中はコンピューターをスリープさせない</string>
@@ -7173,6 +7232,8 @@
     <string name="settingsKeyboardAddBeside">ほかのキーに追加</string>
     <string name="settingsKeyboardAnywhere">どこでも</string>
     <string name="settingsKeyboardCancel">キャンセル</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">ほかのアプリの上にカードを表示</string>
     <string name="settingsKeyboardCardOverlayArm">ほかのアプリの上のカードは Arm の Windows PC ではまだ使えないため、このスイッチはオフのままです。</string>
     <string name="settingsKeyboardCardOverlayChange">キーを変更</string>
@@ -7217,6 +7278,15 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Cursorless をオンにするとすぐ帽子が表示されます。オフの場合は表示するまで隠れたままです。</string>
     <string name="settingsKeyboardCursorlessSize">帽子のサイズ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">帽子を標準より大きく、または小さく描く割合（パーセント）です。</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Cursorless の帽子はオフです</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Cursorless の帽子はオンです</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">ほかのコマンドでは使われていません。</string>
     <string name="settingsKeyboardHeading">キーボード</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s は入力ソースを切り替えます</string>
@@ -7258,6 +7328,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">キーなし</string>
     <string name="settingsKeyboardNoMatch">一致するコマンドはありません</string>
     <string name="settingsKeyboardNotTyping">入力中以外</string>
@@ -7334,6 +7406,8 @@
     <string name="settingsKeyboardWarningOption">ショートカットにすると、%1$s ではどのテキスト欄にも入力できなくなります。</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s では「%1$s」が入力されますが、ショートカットにすると、どのテキスト欄でもこのキーからは入力できなくなります。</string>
     <string name="settingsKeyboardWhereLabel">%1$s の %2$s が使える場所</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">言語</string>
     <string name="settingsLanguageDefault">%1$s（既定）</string>
     <string name="settingsLanguageDescription">Infinitary に表示される言葉と、一等航海士と乗組員があなたに書く言語です。</string>
@@ -9288,6 +9362,7 @@
     <string name="shellTopBarRestore">元に戻す</string>
     <string name="shellTopBarSettings">設定</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">文字に起こせませんでした。入力はできます。</string>
     <string name="shellUpdateAlpha">アルファ版のアップデート</string>
     <string name="shellUpdateAvailable">アップデートがあります：%1$s</string>
@@ -9718,6 +9793,14 @@
     <string name="updateDownloadRefused">ダウンロードを開始できませんでした（サーバーの応答: %1$s）。しばらくしてからもう一度お試しください。</string>
     <string name="updateDownloadStopped">ダウンロードが途中で止まりました。もう一度お試しください。</string>
     <string name="updateDownloadUnreachable">Infinitary がダウンロード先に接続できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotSwapped">Infinitary started replacing this app with version %1$s, but this app is still the older one, so it stopped trying. Install that version by hand.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed with a different certificate than this app (%2$s against %1$s), so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">インストーラーを起動できなかったため、何もインストールしませんでした。</string>
     <string name="updateLinuxInstallerNeeds">システムのインストーラーが止まったため、何も変更されていません。このバージョンに必要な次のものをインストールできませんでした：%1$s。</string>
     <string name="updateMacNotStaged">アップデートはダウンロードされましたが、このコピーを置き換える準備ができなかったため、何も変わっていません。もう一度お試しいただくか、リリースページからディスクイメージをダウンロードしてください。</string>
@@ -9769,6 +9852,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary の終了に5分以上かかったため、アップデートを中止し、何もインストールしませんでした。</string>
     <string name="viewBrowserAddressUpdateThere">ここにアドレスを入力するには、%1$s の Infinitary をアップデートしてください。</string>
     <string name="viewBrowserHttpUpdateThere">ここで http のサイトを開くには、%1$s の Infinitary をアップデートしてください。</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">このコンピューターから %1$s の一等航海士をまた操作できます。</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

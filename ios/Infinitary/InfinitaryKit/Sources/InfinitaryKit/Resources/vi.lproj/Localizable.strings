@@ -928,6 +928,7 @@
 "cardLeaveHide" = "Ẩn";
 "cardLeaveHidePanelRest" = "Ẩn · chế độ xem vẫn có thể mở lại";
 "cardLeaveHideRest" = "Ẩn · tác vụ vẫn tiếp tục";
+"cardLinkGone" = "Thẻ đó không còn nữa.";
 "cardLinkInputEmpty" = "Chưa có gì đến từ liên kết.";
 "cardLinkInputLead" = "Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.";
 "cardLinkInputOpen" = "Từ liên kết: %1$@";
@@ -1016,6 +1017,17 @@
 "cardPlanCritiqueStarting" = "Phản biện: đang bắt đầu.";
 "cardPlanCritiqueStopped" = "Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.";
 "cardQuickAnswer" = "Trả lời nhanh";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Cho phép ghi lên %1$@ và mở trang web?";
 "cardReaderCallChanges" = "Thay đổi nội dung bên ngoài dự án của bạn.";
 "cardReaderCallReads" = "Chỉ đọc và không thay đổi gì.";
@@ -1381,6 +1393,8 @@
 "commandCardsPreviousTab" = "Thẻ mục trước";
 "commandCardsPreviousTabWords" = "tác vụ, tab, thẻ mục";
 "commandCardsQuestionWords" = "quyết định, chọn, tùy chọn, trả lời, nhảy tới";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Chọn từ trong thẻ";
 "commandCardsSelectWordsWords" = "visual, vim, chọn, tô sáng, sao chép, chú thích";
 "commandCardsShare" = "Chia sẻ thẻ dưới dạng liên kết";
@@ -1602,6 +1616,8 @@
 "commandViewsRightWords" = "danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, phải";
 "commandWhatsNewShow" = "Xem có gì mới";
 "commandWhatsNewShowWords" = "phát hành, ghi chú, thay đổi, phiên bản";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Tiếp tục viết";
 "composerFileOver1gb" = "Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.";
 "composerFilePickerWebView" = "Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.";
@@ -1782,6 +1798,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.";
 "devicesAbilityCardControlOffTitle" = "Ngừng cho %1$@ điều khiển thuyền phó của bạn?";
 "devicesAbilityCardControlOn" = "Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.";
@@ -2500,6 +2520,7 @@
 "hatsNoTextBox" = "Không có ô tin nhắn để đưa từ vào";
 "hatsNotEditable" = "Chuck và change chỉ dùng được trong các ô tin nhắn";
 "hatsNothingToFollow" = "Từ đó không phải liên kết hay nút";
+"hatsPhoneOnlyLit" = "Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -3097,6 +3118,8 @@
 "menuSendFeedback" = "Gửi phản hồi…";
 "menuSettings" = "Cài đặt…";
 "menuWhatsNew" = "Có gì mới trong Infinitary";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Gộp sau khi sửa các sự cố";
 "mergeButtonBatch" = "Gộp trong lô tiếp theo";
 "mergeButtonBranch" = "Gộp nhánh";
@@ -3406,6 +3429,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kích thước thẻ";
 "panelChangeChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Ngừng giữ bản sao trên máy tính khác";
 "panelChangeCostLimit" = "Khi nào tác vụ hỏi trước khi chi thêm";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -3434,6 +3458,7 @@
 "panelChangeFont" = "Phông chữ";
 "panelChangeHats" = "Cài đặt mũ Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Hủy việc chuyển hồ sơ";
 "panelChangeHomeOnly" = "%1$@ thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.";
 "panelChangeInboxLink" = "Liên kết hộp thư đến";
@@ -3445,6 +3470,7 @@
 "panelChangeModelUseWhen" = "Khi nào được dùng một mô hình";
 "panelChangeModelsCheck" = "Kiểm tra mô hình mới";
 "panelChangeNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.";
 "panelChangeNotAsked" = "Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.";
 "panelChangeNotGranted" = "Bảng này không được phép thay đổi %1$@. Không có gì thay đổi.";
@@ -3462,6 +3488,7 @@
 "panelChangeProjectRunsOn" = "Máy tính chạy các tác vụ của một dự án";
 "panelChangeProjectSettings" = "Cài đặt của một dự án";
 "panelChangeProjectsFolder" = "Thư mục dự án";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Làm mới mức sử dụng";
 "panelChangeReleasePage" = "Mở trang phát hành của một phiên bản";
 "panelChangeRunbook" = "Những quy trình đang bật";
@@ -3474,12 +3501,16 @@
 "panelChangeSummaryPoint" = "Thời điểm tóm tắt các cuộc trò chuyện dài";
 "panelChangeTaskKeyNames" = "Viết khóa tác vụ bằng tên dự án";
 "panelChangeTheme" = "Chủ đề";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Loại bản cập nhật bạn nhận";
 "panelChangeUpdateCheck" = "Kiểm tra bản cập nhật";
 "panelChangeUsageUnit" = "Cách tính mức sử dụng";
 "panelChangeVoiceModel" = "Mô hình giọng nói";
 "panelChangeWindowSize" = "Cỡ chữ";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Lớp phủ cửa sổ";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Thu gọn %1$@";
 "panelCommandGone" = "Bảng của lệnh này hiện không có ở đây";
 "panelCommandHidden" = "Bảng %1$@ đang bị ẩn";
@@ -3747,6 +3778,9 @@
 "phoneComputerShowHint" = "Hiển thị máy tính này";
 "phoneComputerTitle" = "Máy tính của bạn";
 "phoneCrewSummaryOpenTask" = "Mở tác vụ";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ đang chờ bạn · %3$@ đang làm · %1$@ đang nghỉ";
 "phoneFilterProject" = "Dự án";
 "phoneFilterTitle" = "Lọc";
@@ -4175,6 +4209,8 @@
 "phoneSettingsBackTo" = "Quay lại %1$@";
 "phoneSettingsCapabilityFull" = "Trả lời thẻ, gửi tin nhắn và điều khiển tác vụ trên %1$@.";
 "phoneSettingsCapabilityRead" = "Đọc thẻ, Hoạt động và tác vụ. %1$@";
+"phoneSettingsCardsRoom" = "Thêm chỗ cho thẻ";
+"phoneSettingsCardsRoomScope" = "Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên và ô tin nhắn sẽ ẩn đi cho đến khi bạn cuộn lên lại, và Vuốt để quyết định không hiện mép thẻ nào phía trên thẻ. Chỉ áp dụng trên %1$@ này.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Cuộc trò chuyện vẫn nằm trên %1$@.";
 "phoneSettingsCrewGrouping" = "Nhóm hoạt ảnh thủy thủ đoàn";
@@ -4821,6 +4857,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Chỉ có thể hoãn thẻ đang mở";
 "refuseOnlyOneFirstMate" = "Ở đây chỉ giữ một thuyền phó";
 "refuseProjectFocusedNow" = "Dự án này đang được tập trung";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Thư mục quy trình của bạn nằm trên %1$@";
 "refuseSecretsIsNotInThisBuild" = "Bí mật không có trong bản dựng này";
 "refuseSecretsTab" = "Bí mật";
@@ -4846,6 +4883,7 @@
 "refuseTheseAreTheLastProjects" = "Đây là các dự án cuối cùng";
 "refuseThisCardAsksNoQuestions" = "Thẻ này không hỏi câu nào";
 "refuseThisCardCannotBeFound" = "Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Không thể chia sẻ thẻ này";
 "refuseThisCardHasNoBodyToSelect" = "Thẻ này không có nội dung để chọn từ";
 "refuseThisCardHasNoButtons" = "Thẻ này không có nút nào";
@@ -4864,6 +4902,7 @@
 "refuseThisIsTheOnlyCard" = "Đây là thẻ duy nhất";
 "refuseTonightIsOfferedUntil8" = "Lựa chọn tối nay có từ 4:00 đến 20:00";
 "refuseUpdatesAreOffInThisBuild" = "Cập nhật đã tắt trong bản dựng này";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.";
 "resetCommandHelp" = "Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.";
 "resetCommandKept" = "Bạn chưa xác nhận, nên chưa có gì bị đặt lại.";
@@ -5156,6 +5195,8 @@
 "settingsAppearanceCardWide" = "Rộng";
 "settingsAppearanceChoiceLeavesAtOnce" = "Chuyển sang thẻ tiếp theo ngay khi bạn chọn";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Hình động thủy thủ đoàn nhóm theo máy tính";
@@ -5182,6 +5223,8 @@
 "settingsAppearanceNewOpensCards" = "Mở thẻ mới từ số thẻ mới";
 "settingsAppearanceNewOpensCardsDescription" = "Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.";
 "settingsAppearanceOwnLook" = "Chỉ đặt trên %2$@. %1$@ giữ cài đặt riêng.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Mở cuộc trò chuyện khi bạn gửi tin nhắn";
 "settingsAppearanceSendOpensConversationDescription" = "Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.";
 "settingsAppearanceSideBySide" = "Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng";
@@ -5202,9 +5245,15 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "Gỡ bỏ %1$@";
 "settingsAppearanceThemeYours" = "Của bạn";
 "settingsAppearanceThemeYoursNote" = "Các chủ đề của riêng bạn có trên mọi máy tính. Gỡ bỏ một chủ đề sẽ xóa nó khỏi tất cả máy tính, và máy tính đang dùng chủ đề đó sẽ quay lại Tối hoặc Sáng.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Lớp phủ cửa sổ";
 "settingsAppearanceWashDescription" = "Mức độ màu chủ đề phủ lên nền mờ. Mặc định là 40%%.";
 "settingsAppearanceWashValue" = "Độ mờ %1$@%%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Thêm giờ";
 "settingsAutomationBack" = "Quay lại";
 "settingsAutomationBroughtNote" = "Đi kèm với quy trình Heartbeat. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, Quy trình.";
@@ -5586,6 +5635,8 @@
 "settingsCrewActionsDescription" = "Thủy thủ đoàn của bạn được làm đến đâu khi chưa có sự đồng ý của bạn. “Toàn quyền” chạy mọi lệnh và mọi chỉnh sửa. Với “Rà soát tự động”, một trình rà soát kiểm tra trước từng lệnh và chỉnh sửa theo quy tắc của tổ chức bạn. “Hỏi trước” chỉ chạy một lệnh, hay một chỉnh sửa ngoài bản làm việc, sau khi bạn đồng ý trên một thẻ.";
 "settingsCrewActionsFull" = "Toàn quyền";
 "settingsCrewActionsRunsAs" = "Thủy thủ đoàn của bạn chạy ở chế độ “%1$@”, chế độ gần nhất mà tổ chức của bạn cho phép.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Rà soát thao tác của thủy thủ đoàn";
 "settingsDecisionUseActionReviewReads" = "Khi bật Rà soát tự động, mỗi lệnh, yêu cầu web hay chỉnh sửa ngoài bản làm việc mà một thủy thủ sắp thực hiện đều được kiểm tra trước khi chạy, và thao tác rủi ro sẽ bị chặn. Nó đọc thao tác, mục tiêu của tác vụ, lời của bạn, công việc gần đây của thủy thủ và quy tắc rà soát của tổ chức bạn.";
 "settingsDecisionUseAwakeName" = "Giữ máy tính thức khi đang làm việc";
@@ -6439,6 +6490,8 @@
 "settingsKeyboardAddBeside" = "Thêm cạnh các phím khác";
 "settingsKeyboardAnywhere" = "Mọi nơi";
 "settingsKeyboardCancel" = "Hủy";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "Hiện thẻ phía trên ứng dụng khác";
 "settingsKeyboardCardOverlayArm" = "Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.";
 "settingsKeyboardCardOverlayChange" = "Đổi phím";
@@ -6483,6 +6536,15 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.";
 "settingsKeyboardCursorlessSize" = "Cỡ mũ";
 "settingsKeyboardCursorlessSizeDescription" = "Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
+"settingsKeyboardCursorlessSummaryOff" = "Mũ Cursorless đang tắt";
+"settingsKeyboardCursorlessSummaryOn" = "Mũ Cursorless đang bật";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Không có lệnh nào khác dùng phím này.";
 "settingsKeyboardHeading" = "Bàn phím";
 "settingsKeyboardJobChangesInputSource" = "%1$@ đổi nguồn nhập";
@@ -6524,6 +6586,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Không có phím";
 "settingsKeyboardNoMatch" = "Không có lệnh nào khớp";
 "settingsKeyboardNotTyping" = "Khi không gõ";
@@ -6600,6 +6664,8 @@
 "settingsKeyboardWarningOption" = "Khi đã thành phím tắt, %1$@ sẽ không còn gõ được vào ô nhập văn bản nào nữa.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ gõ ra “%1$@”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.";
 "settingsKeyboardWhereLabel" = "Nơi phím %2$@ cho %1$@ hoạt động";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Ngôn ngữ";
 "settingsLanguageDefault" = "%1$@ (mặc định)";
 "settingsLanguageDescription" = "Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.";
@@ -8434,6 +8500,7 @@
 "shellTopBarRestore" = "Khôi phục";
 "shellTopBarSettings" = "Cài đặt";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.";
 "shellUpdateAlpha" = "Cập nhật bản thử nghiệm";
 "shellUpdateAvailable" = "Có bản cập nhật: %1$@";
@@ -8831,6 +8898,14 @@
 "updateDownloadRefused" = "Bản tải xuống không bắt đầu (máy chủ trả lời %1$@). Hãy thử lại sau.";
 "updateDownloadStopped" = "Bản tải xuống đã dừng trước khi hoàn tất. Hãy thử lại.";
 "updateDownloadUnreachable" = "Infinitary không thể liên lạc với bản tải xuống. Hãy kiểm tra kết nối của bạn rồi thử lại.";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotSwapped" = "Infinitary started replacing this app with version %1$@, but this app is still the older one, so it stopped trying. Install that version by hand.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed with a different certificate than this app (%2$@ against %1$@), so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.";
 "updateLinuxInstallerNeeds" = "Trình cài đặt của hệ thống đã dừng nên không có gì thay đổi. Nó không cài được những gì phiên bản này cần: %1$@.";
 "updateMacNotStaged" = "Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.";
@@ -8876,6 +8951,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary mất hơn năm phút để đóng, nên bản cập nhật đã dừng và chưa có gì được cài đặt.";
 "viewBrowserAddressUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi nhập địa chỉ ở đây.";
 "viewBrowserHttpUpdateThere" = "Cập nhật Infinitary trên %1$@ trước khi mở trang qua http ở đây.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$@.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

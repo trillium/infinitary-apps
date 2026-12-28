@@ -25,6 +25,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Terminal token and a Claude accounts list in Settings (reverted)](claude-terminal-token-and-accounts-settings.md) | superseded | `2198f4f73` `b8266b83c` `66bb79797` `27ae84bbc` |
 | [A refused Claude login clears after a sign-in (superseded earlier)](claude-refused-login-clears.md) | superseded | `63df9b21d` `2586070cc` `bf36e392b` |
 | [Web view on the tailnet and in a phone's browser](web-view.md) | kept | none |
+| [Zen mode takes this computer's window to the whole screen](zen-mode.md) | kept | none |
 | [infinitary-axi window run and the spare command process](axi-window-run.md) | kept | none |
 | [The captain's typed words run the Settings acts their click runs](your-words-act-like-clicks.md) | kept | none |
 | [The captain's typed words run the Settings buttons that were their click alone](words-run-settings-buttons.md) | kept | none |
@@ -65,14 +66,18 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list's waiting rows show the keyboard's focus whole](card-list-waiting-rows-focus.md) | kept | none |
 | [Use when rules in the one account pick](use-when-rules.md) | kept | none |
 | [The app switch keeps a hold and the fixes a Mac must keep](app-switch-hold-and-kept-fixes.md) | kept | none |
+| [A fork build open as a view follows its fork home's own copy](view-follows-fork-home.md) | kept | none |
 | [A hotfix lane builds a reviewed outage fix onto the running commit](app-hotfix-lane.md) | kept | none |
 | [The load line recovers from a failed save or unreadable holds file](load-line-recovers-from-failed-save.md) | kept | none |
 | [A Claude client file that cannot run reads as an unusable client](unrunnable-claude-client.md) | kept | none |
 | [An interaction trail of each press, exported from the Help menu](interaction-trail.md) | kept | none |
 | [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` `2a8c0616a` |
+| [Card ids in the Conversation and card threads open their card](card-id-links.md) | kept | none |
+| [Upstream catch-up and its fix-ups](upstream-catch-up-fixups.md) | partly superseded | `5722a7047` `9c0f2a891` `9194a0b66` `7062dd69e` `0819078be` `42fea9674` `b63a2f111` |
 | [A custom API check accepts a reply that repeats its one call](custom-api-check-repeated-call.md) | kept | none |
 | [A Custom API connection to Ollama runs on native chat with a window that never cuts a prompt](ollama-native-window.md) | kept | none |
 | [A narrow tradeoff chart lists its options at the body's size](tradeoff-chart-narrow-list.md) | kept | none |
+| [Tradeoff charts drawn as bars, or as the plane and radar](tradeoff-chart-bars.md) | kept | none |
 | [The merge helper for the nightly upstream merge](merge-helper.md) | kept | none |
 | [The ACP client, tool server and readings shared outside Antigravity](acp-shared-client.md) | kept | none |
 | [A reply in the Conversation keeps a tile for each card it acted on](reply-card-tiles.md) | kept | none |
@@ -99,6 +104,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [The card list groups its rows by project, and a web view page keeps its own project pick](card-list-project-groups.md) | kept | none |
 | [The local door answers every action over HTTP](axi-http-commands.md) | kept | none |
 | [Tool calls on a display](tool-activity.md) | kept | none |
+| [A daily lock until the money visualization is confirmed](daily-lock.md) | kept | none |
 | [A push to main names its landed commits in this ledger](landed-commit-naming.md) | kept | none |
 | [One script upgrades the fork build on every Mac of the fleet](fleet-upgrade-script.md) | kept | none |
 | [A build is named by its upstream version and the time it was built, and lists what landed in it](builds-named-by-time.md) | kept | none |
@@ -107,10 +113,12 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [A Mac nobody is logged in to copies files and runs task commands](helpers-before-electron-is-ready.md) | kept | none |
 | [A choice moves to the next card at once and comes back when refused](choice-leaves-at-once.md) | kept | none |
 | [A command goes back to the last card you used](card-back.md) | kept | none |
+| [The window title names the view, and Next tab steps the view's own tabs](window-title-and-next-tab.md) | kept | none |
 | [The app finishes a crewmate's standing merge card call and starts the review it declared ready](crew-finishes-declared.md) | kept | none |
 | [Cursorless hats over the window's words, on by default with a switch](cursorless-hats.md) | kept | none |
 | [A Cursorless panel and card list what the window's spoken commands do](cursorless-cheatsheet.md) | kept | none |
 | [Line enders send a dictated message](line-enders.md) | kept | none |
+| [Saying a card button's label presses it](card-button-words.md) | kept | none |
 | [One loop for the computers' readings, and a limit on what waits for a web view page](one-readings-loop.md) | partly superseded | `e8824c959` |
 | [Talon's command client drives Cursorless in the window](talon-door.md) | kept | none |
 | [Every app write of a repository's git config waits its turn](repository-config-writes-queued.md) | partly superseded | `d0e8c437d` |
@@ -138,6 +146,9 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [What's new lists each upstream release's own changes, and each fork build only the fork's](upstream-releases-credit-their-own-notes.md) | kept | none |
 | [A self-hosted runner's journeys checkout keeps main's history between jobs](kept-journey-history.md) | kept | none |
 | [A nightly script brings the home to fork main's newest build](fork-home-install.md) | kept | none |
+| [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
+| [The Mac window reads a card aloud in the computer's own voice](mac-read-a-card-aloud.md) | kept | none |
+| [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
 
 ## How it was checked
 

@@ -46,8 +46,11 @@ export const BATCH_GENERATORS = [
   "scripts/generate-phone-contract.ts",
   "scripts/generate-phone-theme.ts",
   "scripts/generate-phone-scene.ts",
+  // The card frame bridge carries the shared reading rule, and the phone's card bundle carries the bridge.
+  "scripts/generate-frame-read.ts",
   "scripts/generate-phone-cards.ts",
   "scripts/generate-phone-settings.ts",
+  "scripts/generate-phone-hats.ts",
 ] as const;
 
 /**

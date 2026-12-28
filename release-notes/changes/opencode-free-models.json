@@ -9,7 +9,7 @@
       "picture": {
         "dark": "opencode-free-models-dark.webp",
         "light": "opencode-free-models-light.webp",
-        "alt": "The first-run Add account row: OpenCode free models is greyed out under crew only, with an Install OpenCode link beside it"
+        "alt": "The first-run Add account row: under crew only, Antigravity and OpenCode free models are greyed out, each with its install link beside it, and OpenCode free models with Install OpenCode takes the last line"
       },
       "docsSite": ["subscriptions-and-quota"],
       "provenance": { "origin": "change" }

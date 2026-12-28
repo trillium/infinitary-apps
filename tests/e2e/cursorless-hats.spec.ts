@@ -35,7 +35,14 @@ import {
 
 const CARD_TITLE = "Name the export file";
 
-/** Seeds the card both journeys show, whose Approve button is the window's one control with a word on it. */
+/**
+ * The button the hat-mode steps bring, chuck and follow: the seeded card's
+ * fifth choice, which keeps its hats, since the four choices ⌘1 to ⌘4 press
+ * wear none (docs/hats.md, "Where hats are left out").
+ */
+const BUTTON_WORD = "Approve";
+
+/** Seeds the card both journeys show, with Approve as its fifth choice. */
 function seedHatsCard(userDataDir: string): void {
   const db = openDatabase(userDataDir);
   try {
@@ -45,7 +52,13 @@ function seedHatsCard(userDataDir: string): void {
       meta: "firstmate",
       title: CARD_TITLE,
       body: `<p>Which name should the file take?</p><input type="text" name="file" aria-label="File name">`,
-      actions: [{ id: "approve", label: "Approve", variant: "primary", default: true }],
+      actions: [
+        { id: "approve", label: BUTTON_WORD, variant: "primary" },
+        { id: "hold", label: "Hold" },
+        { id: "later", label: "Later" },
+        { id: "skip", label: "Skip" },
+        { id: "wait", label: "Wait", default: true },
+      ],
       priority: 30,
       status: "ready",
       createdAt: Date.now(),
@@ -144,7 +157,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
     });
 
-    await test.step("turn Cursorless off in Settings, Keyboard: no hats, then turn it on again", async () => {
+    await test.step("turn Cursorless off in Settings, Keyboard: no hats, then turn it on again and pick Balanced hat stability", async () => {
       await pressWindowKey(app, "k", ["meta"]);
       const search = commandSearch(page);
       await search.field.fill("keyboard");
@@ -165,6 +178,12 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect(search.dialog).toHaveCount(0);
       await row.getByRole("switch").click();
       await expect.poll(() => hats(page).count()).toBeGreaterThan(0);
+      // FORK-909: hat stability starts at Greedy, as the captain likes it; the scroll step below is about
+      // VS Code's Balanced, under which a word keeps its hat, so it is picked here and Greedy comes back after it.
+      const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
+      await expect(stability).toHaveValue("greedy");
+      await stability.selectOption("balanced");
+      await expect(stability).toHaveValue("balanced");
     });
 
     await test.step("Line height for hats spaces the lines while hats show, and its switch and command turn it off and on by keys", async () => {
@@ -199,7 +218,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
-    await test.step("a word keeps its hat when the message scrolls by a line", async () => {
+    await test.step("a word keeps its hat when the message scrolls by a line, under Balanced hat stability", async () => {
       const lines = Array.from({ length: 14 }, (_, n) => `row${n} river${n} stone${n}`);
       await promptInput(page).fill(lines.join("\n"));
       const hatsByWord = () =>
@@ -225,6 +244,23 @@ test("hats are on from the start, Settings turns them off and on, and they name 
       expect(kept.length).toBeGreaterThan(2);
       for (const word of kept) expect(after[word], word).toBe(before[word]);
       await promptInput(page).fill("alpha beta gamma");
+    });
+
+    await test.step("pick Greedy hat stability again, the default the rest of this journey runs under", async () => {
+      // Under Balanced a word elsewhere in the window keeps a hat it had, such as "quick" in the
+      // Cursorless panel's "quick fix", so the rarer-letter step below ranks the message's words
+      // from the caret only under Greedy, as Cursorless's hat assignment page describes.
+      await pressWindowKey(app, "k", ["meta"]);
+      const search = commandSearch(page);
+      await search.field.fill("keyboard");
+      await pressWindowKey(app, "Enter");
+      const stability = page.locator('[data-setting="cursorless-stability"]').getByRole("combobox");
+      await expect(stability).toHaveValue("balanced");
+      await stability.selectOption("greedy");
+      await expect(stability).toHaveValue("greedy");
+      await pressWindowKey(app, "Escape");
+      await expect(promptInput(page)).toBeVisible();
+      await expect(page.locator('[data-setting="cursorless"]')).toHaveCount(0);
     });
 
     await test.step("a grey hat is named by its character alone", async () => {
@@ -285,24 +321,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     await test.step("bring writes a word of a button into the message box that had focus", async () => {
       await promptInput(page).fill("");
       await focusOn(promptInput(page));
-      const buttonWord = () =>
-        page.evaluate(() => {
-          for (const hat of document.querySelectorAll<HTMLElement>(
-            "[data-hats-overlay] [data-hat]",
-          )) {
-            const at = hat.getBoundingClientRect();
-            const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-            if (
-              under?.closest("button, a[href], [role='button']") &&
-              !under.closest("[data-composer-field]")
-            )
-              return hat.dataset.hatWord ?? "";
-          }
-          return "";
-        });
-      await expect.poll(buttonWord).not.toBe("");
-      const word = await buttonWord();
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       const hat = await untilHat(page, word, "button");
@@ -334,21 +353,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
     });
 
     await test.step("chuck refuses in words on text that is not a message box", async () => {
-      const word = await page.evaluate(() => {
-        for (const hat of document.querySelectorAll<HTMLElement>(
-          "[data-hats-overlay] [data-hat]",
-        )) {
-          const at = hat.getBoundingClientRect();
-          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-          if (
-            under?.closest("button, a[href], [role='button']") &&
-            !under.closest("[data-composer-field]")
-          )
-            return hat.dataset.hatWord ?? "";
-        }
-        return "";
-      });
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       const before = await page.locator("body").innerText();
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
@@ -374,23 +379,7 @@ test("hats are on from the start, Settings turns them off and on, and they name 
           true,
         );
       });
-      const word = await page.evaluate(() => {
-        for (const hat of document.querySelectorAll<HTMLElement>(
-          "[data-hats-overlay] [data-hat]",
-        )) {
-          const at = hat.getBoundingClientRect();
-          const under = document.elementFromPoint(at.left + at.width / 2, at.bottom + 4);
-          const control = under?.closest("button, a[href], [role='button']");
-          if (
-            control &&
-            !control.closest("[data-hats-overlay]") &&
-            !control.hasAttribute("disabled")
-          )
-            return hat.dataset.hatWord ?? "";
-        }
-        return "";
-      });
-      expect(word).not.toBe("");
+      const word = BUTTON_WORD;
       await runCommand(app, page, ...TAKE);
       await expect(page.locator("[data-hats-status]")).toBeVisible();
       const hat = await untilHat(page, word, "button");

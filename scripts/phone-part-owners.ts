@@ -56,6 +56,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/zh-Hant.lproj/",
     "ios/Infinitary/InfinitaryApp/InfinitaryApp.swift",
     "ios/Infinitary/InfinitaryApp/MessageComposer.swift",
+    // The daily lock covers whatever a part draws, once its computer's lock is on (ReadOnlySession.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneDailyLockView.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneDailyLock.swift",
     // What every part's message box, card field and steer box takes from the photo picker, and the photos waiting in it.
     "ios/Infinitary/InfinitaryApp/PhonePhotoPicking.swift",
     "ios/Infinitary/InfinitaryApp/PhoneWaitingPhotos.swift",
@@ -102,6 +105,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     // session (PhoneCards.swift, MessageComposer.swift).
     "ios/Infinitary/InfinitaryApp/PhoneReportSheet.swift",
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneReport.swift",
+    // Card ids in the Conversation and a thread link to their cards (PhoneLinkedLine, openCard).
+    "ios/Infinitary/InfinitaryApp/PhoneCardLinks.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
     // Command-backslash turns the shown card over on every part's card pane (PhoneCards.swift).
@@ -137,6 +142,9 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryApp/PhoneSymbol.swift",
     "ios/Infinitary/InfinitaryApp/PhoneTheme.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneWorkspace.swift",
+    // FORK-734: the bars every part's Home takes away while its card scrolls down (PhoneWorkspace.swift, PhoneCards.swift).
+    "ios/Infinitary/InfinitaryApp/PhoneRecedingBars.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneBarsRecede.swift",
     "ios/Infinitary/InfinitaryKit/Package.resolved",
     "ios/Infinitary/InfinitaryKit/Package.swift",
     // The version its hello tells its computer, which every part's connection says.
@@ -421,6 +429,24 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
   { parts: family("pick"), files: [
     "ios/Infinitary/InfinitaryApp/PhoneMenuTapProbe.swift",
   ] },
+  // Cursorless hats on the phone (docs/hats.md, "On the iPhone"): every other part's computer keeps them off, so the
+  // hats part alone draws them and presses their keys; their Keyboard page is a row on the settings parts' list too.
+  { parts: ["hats"], files: [
+    "ios/Infinitary/HatsRuntime/hatsEngine.ts",
+    "ios/Infinitary/InfinitaryApp/HatsEngine.generated.js",
+    "ios/Infinitary/InfinitaryApp/PhoneHatColors.generated.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHats.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsBoxes.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsKeys.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsLayer.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsScanner.swift",
+    "ios/Infinitary/InfinitaryApp/PhoneHatsWatch.swift",
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneHatsEngine.swift",
+    // The computer's Cursorless row as the session reads and saves it; other parts' welcomes read it off and draw nothing.
+    "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/ReadOnlySession+Hats.swift",
+  ] },
+  { parts: ["hats", ...family("settings")], files: ["ios/Infinitary/InfinitaryApp/PhoneKeyboardPage.swift"] },
+  { parts: ["hats"], files: ["scripts/generate-phone-hats.ts", "tests/helpers/phoneHats.ts"] },
   // The Files tab journey reads its own fixture, never the task list's.
   { parts: family("task").filter((part) => part !== "task-files"), files: ["tests/helpers/phoneTaskFixtures.ts"] },
   // INF-9315 part files-place-phone: a task record's Files tab and the list it draws. The same record's Timeline tab

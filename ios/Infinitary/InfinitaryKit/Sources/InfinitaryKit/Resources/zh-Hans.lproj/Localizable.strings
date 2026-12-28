@@ -928,6 +928,7 @@
 "cardLeaveHide" = "隐藏";
 "cardLeaveHidePanelRest" = "隐藏 · 视图仍可使用";
 "cardLeaveHideRest" = "隐藏 · 任务继续进行";
+"cardLinkGone" = "该卡片已不存在。";
 "cardLinkInputEmpty" = "链接那边还没有任何内容。";
 "cardLinkInputLead" = "这些是持有链接的人写的。名字是他们自己输入的，没有人核实过。";
 "cardLinkInputOpen" = "来自链接：%1$@";
@@ -1016,6 +1017,17 @@
 "cardPlanCritiqueStarting" = "评审：正在开始。";
 "cardPlanCritiqueStopped" = "评审：未进行，因为它在报告前停止了。";
 "cardQuickAnswer" = "快速回答";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "允许在 %1$@ 上写入并打开网页吗？";
 "cardReaderCallChanges" = "更改你项目之外的内容。";
 "cardReaderCallReads" = "只读取，不更改任何内容。";
@@ -1381,6 +1393,8 @@
 "commandCardsPreviousTab" = "上一个标签页";
 "commandCardsPreviousTabWords" = "任务, 标签页";
 "commandCardsQuestionWords" = "决定, 选择, 选项, 回答, 跳转";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "选择卡片中的文字";
 "commandCardsSelectWordsWords" = "可视, vim, 选择, 高亮, 拷贝, 批注";
 "commandCardsShare" = "以链接分享卡片";
@@ -1602,6 +1616,8 @@
 "commandViewsRightWords" = "列表, 卡片堆, 对话, 视图, 右";
 "commandWhatsNewShow" = "显示新功能";
 "commandWhatsNewShowWords" = "发布, 说明, 更新内容, 版本";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "继续输入";
 "composerFileOver1gb" = "该文件超过 1 GB，已超出船员可复制的上限。";
 "composerFilePickerWebView" = "网页视图中无法使用文件选择器。请在提供它的电脑上使用 Infinitary。";
@@ -1782,6 +1798,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "在那里打开的 Infinitary 不再显示你的大副。它仍会接工作。";
 "devicesAbilityCardControlOffTitle" = "不再允许 %1$@ 控制你的大副？";
 "devicesAbilityCardControlOn" = "在那里打开的 Infinitary 会重新显示你的大副和它的卡片，无需新链接。";
@@ -2500,6 +2520,7 @@
 "hatsNoTextBox" = "没有可放入该单词的消息框";
 "hatsNotEditable" = "chuck 和 change 只能在消息框中使用";
 "hatsNothingToFollow" = "该单词不是链接或按钮";
+"hatsPhoneOnlyLit" = "无法选中这段文字，因此改为突出显示该词";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -3097,6 +3118,8 @@
 "menuSendFeedback" = "发送反馈…";
 "menuSettings" = "设置…";
 "menuWhatsNew" = "Infinitary 新功能";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "修复错误后合并";
 "mergeButtonBatch" = "随下一批改动合并";
 "mergeButtonBranch" = "合并分支";
@@ -3406,6 +3429,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "卡片大小";
 "panelChangeChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "停止在另一台电脑上保留副本";
 "panelChangeCostLimit" = "任务何时在多花之前询问";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -3434,6 +3458,7 @@
 "panelChangeFont" = "字体";
 "panelChangeHats" = "Cursorless 帽子设置";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "取消记录的迁移";
 "panelChangeHomeOnly" = "%1$@属于运行大副的那台电脑。请在那台电脑的 Infinitary 窗口中更改。没有任何更改。";
 "panelChangeInboxLink" = "关联收件箱";
@@ -3445,6 +3470,7 @@
 "panelChangeModelUseWhen" = "模型何时可以使用";
 "panelChangeModelsCheck" = "检查新模型";
 "panelChangeNewOpensCards" = "从新卡片数打开新卡片";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "面板从不删除你的任何内容。没有任何更改。";
 "panelChangeNotAsked" = "只有你在此面板中亲自点按或按键才会更改设置。没有任何更改。";
 "panelChangeNotGranted" = "此面板不能更改 %1$@。没有任何更改。";
@@ -3462,6 +3488,7 @@
 "panelChangeProjectRunsOn" = "运行项目任务的电脑";
 "panelChangeProjectSettings" = "项目的设置";
 "panelChangeProjectsFolder" = "项目文件夹";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "刷新用量";
 "panelChangeReleasePage" = "打开版本的发布页面";
 "panelChangeRunbook" = "启用的操作手册";
@@ -3474,12 +3501,16 @@
 "panelChangeSummaryPoint" = "长对话何时总结";
 "panelChangeTaskKeyNames" = "用项目名称书写任务键";
 "panelChangeTheme" = "主题";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "接收哪些更新";
 "panelChangeUpdateCheck" = "检查更新";
 "panelChangeUsageUnit" = "用量的计量方式";
 "panelChangeVoiceModel" = "语音模型";
 "panelChangeWindowSize" = "文字大小";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "窗口底色";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "收起 %1$@";
 "panelCommandGone" = "它的面板现在不在这里";
 "panelCommandHidden" = "%1$@ 面板已隐藏";
@@ -3747,6 +3778,9 @@
 "phoneComputerShowHint" = "显示这台电脑";
 "phoneComputerTitle" = "你的电脑";
 "phoneCrewSummaryOpenTask" = "打开任务";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ 个等你处理 · %3$@ 个进行中 · %1$@ 个空闲";
 "phoneFilterProject" = "项目";
 "phoneFilterTitle" = "筛选";
@@ -4175,6 +4209,8 @@
 "phoneSettingsBackTo" = "返回 %1$@";
 "phoneSettingsCapabilityFull" = "在 %1$@ 上回答卡片、发送消息并控制任务。";
 "phoneSettingsCapabilityRead" = "读取卡片、动态和任务。%1$@";
+"phoneSettingsCardsRoom" = "给卡片更多空间";
+"phoneSettingsCardsRoomScope" = "在 iPhone 上，向下滚动卡片时，顶部栏、箭头和消息框会隐藏，直到你再向上滚动；滑动决定不会在卡片上方显示其他卡片的边缘。仅在这台 %1$@ 上设置。";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "对话保留在 %1$@ 上。";
 "phoneSettingsCrewGrouping" = "分组船员动画";
@@ -4821,6 +4857,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "只能推迟未结束的卡片";
 "refuseOnlyOneFirstMate" = "这里只有一位大副";
 "refuseProjectFocusedNow" = "已在聚焦";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "你的操作手册文件夹在 %1$@ 上";
 "refuseSecretsIsNotInThisBuild" = "此版本不包含机密功能";
 "refuseSecretsTab" = "机密";
@@ -4846,6 +4883,7 @@
 "refuseTheseAreTheLastProjects" = "这已是最后一组项目";
 "refuseThisCardAsksNoQuestions" = "这张卡片没有提问";
 "refuseThisCardCannotBeFound" = "只能在卡片、过去的卡片或任务记录中查找文字";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "这张卡片无法分享";
 "refuseThisCardHasNoBodyToSelect" = "此卡片没有可选择文字的正文";
 "refuseThisCardHasNoButtons" = "这张卡片没有按钮";
@@ -4864,6 +4902,7 @@
 "refuseThisIsTheOnlyCard" = "这是唯一一张卡片";
 "refuseTonightIsOfferedUntil8" = "「今晚」可在凌晨 4:00 到晚上 8:00 之间选择";
 "refuseUpdatesAreOffInThisBuild" = "此版本已关闭更新";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary 已重置。下次打开时会显示欢迎界面。";
 "resetCommandHelp" = "确认是你本人后，删除 Infinitary 在这里保存的一切。";
 "resetCommandKept" = "你没有确认，所以没有重置任何内容。";
@@ -5156,6 +5195,8 @@
 "settingsAppearanceCardWide" = "宽";
 "settingsAppearanceChoiceLeavesAtOnce" = "选择后立即转到下一张卡片";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "在卡片上按下一个选项后，下一张卡片会在发送期间出现。失败的选择会带着原因回来。";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "船员动画已按电脑分组";
@@ -5182,6 +5223,8 @@
 "settingsAppearanceNewOpensCards" = "从新卡片数打开新卡片";
 "settingsAppearanceNewOpensCardsDescription" = "在对话和卡片列表下方，按“66 张卡片”旁的“3 张新卡片”会打开第一张新卡片，再按一次打开下一张。";
 "settingsAppearanceOwnLook" = "仅在 %2$@ 上设置。%1$@ 保留自己的设置。";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "发送消息时打开对话";
 "settingsAppearanceSendOpensConversationDescription" = "从消息框发送消息会打开与大副的对话，回复带来的卡片会出现在对话前面。";
 "settingsAppearanceSideBySide" = "在宽窗口中并排显示视图";
@@ -5202,9 +5245,15 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "移除 %1$@";
 "settingsAppearanceThemeYours" = "你的";
 "settingsAppearanceThemeYoursNote" = "你自己的主题在每台电脑上都有。移除一个会从所有电脑上移除它，正在使用它的电脑会回到深色或浅色。";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "窗口底色";
 "settingsAppearanceWashDescription" = "主题颜色覆盖模糊背景的程度。默认为 40%%。";
 "settingsAppearanceWashValue" = "%1$@%% 不透明度";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "添加时间";
 "settingsAutomationBack" = "返回";
 "settingsAutomationBroughtNote" = "随 Heartbeat 操作手册提供。要更改或移除它，请在设置的操作手册中关闭该手册。";
@@ -5586,6 +5635,8 @@
 "settingsCrewActionsDescription" = "你的船员在没有你同意时能做多少。“完全访问”会执行每条命令和每次编辑。“自动审查”会先让审查者按你组织的规则逐一检查。“先询问”只有在你于卡片上同意后，才会执行命令或工作副本之外的编辑。";
 "settingsCrewActionsFull" = "完全访问";
 "settingsCrewActionsRunsAs" = "你的船员以“%1$@”运行，这是你的组织允许的最接近的模式。";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "审查船员操作";
 "settingsDecisionUseActionReviewReads" = "在自动审查下，船员即将执行的每条命令、网络请求或工作副本之外的编辑都会在运行前检查，有风险的会被拦下。它读取该操作、任务目标、你的原话、船员最近的工作以及你所在组织的审查规则。";
 "settingsDecisionUseAwakeName" = "工作时让电脑保持唤醒";
@@ -6439,6 +6490,8 @@
 "settingsKeyboardAddBeside" = "添加到其他按键旁";
 "settingsKeyboardAnywhere" = "任何地方";
 "settingsKeyboardCancel" = "取消";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "在其他应用上方显示卡片";
 "settingsKeyboardCardOverlayArm" = "在其他应用上方显示卡片暂不支持 Arm 版 Windows 电脑，所以此开关保持关闭。";
 "settingsKeyboardCardOverlayChange" = "更改按键";
@@ -6483,6 +6536,15 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "开启 Cursorless 时立即显示帽子。否则帽子保持隐藏，直到你显示它们。";
 "settingsKeyboardCursorlessSize" = "帽子大小";
 "settingsKeyboardCursorlessSizeDescription" = "帽子比正常大小放大或缩小多少，以百分比计。";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless 帽子已关闭";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless 帽子已开启";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "没有其他命令使用它。";
 "settingsKeyboardHeading" = "键盘";
 "settingsKeyboardJobChangesInputSource" = "%1$@ 用于切换输入法";
@@ -6524,6 +6586,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "无按键";
 "settingsKeyboardNoMatch" = "没有匹配的命令";
 "settingsKeyboardNotTyping" = "不在打字时";
@@ -6600,6 +6664,8 @@
 "settingsKeyboardWarningOption" = "设为快捷键后，%1$@ 将无法再在任何文本框中输入。";
 "settingsKeyboardWarningOptionTypes" = "%2$@ 会输入“%1$@”，设为快捷键后，任何文本框都无法再通过这个键输入它。";
 "settingsKeyboardWhereLabel" = "%1$@ 的 %2$@ 在哪里生效";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "语言";
 "settingsLanguageDefault" = "%1$@（默认）";
 "settingsLanguageDescription" = "Infinitary 显示的文字，以及你的大副和船员给你写信时使用的语言。";
@@ -8434,6 +8500,7 @@
 "shellTopBarRestore" = "还原";
 "shellTopBarSettings" = "设置";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "无法转写这段话。你仍然可以打字。";
 "shellUpdateAlpha" = "Alpha 版更新";
 "shellUpdateAvailable" = "有可用更新：%1$@";
@@ -8831,6 +8898,14 @@
 "updateDownloadRefused" = "下载未能开始（服务器返回 %1$@）。请稍后重试。";
 "updateDownloadStopped" = "下载在完成前中断了。请重试。";
 "updateDownloadUnreachable" = "Infinitary 无法连接到下载地址。请检查网络连接后重试。";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotSwapped" = "Infinitary started replacing this app with version %1$@, but this app is still the older one, so it stopped trying. Install that version by hand.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed with a different certificate than this app (%2$@ against %1$@), so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "安装程序无法启动，因此未安装任何内容。";
 "updateLinuxInstallerNeeds" = "系统的安装程序已停止，所以没有任何更改。它无法安装此版本需要的以下内容：%1$@。";
 "updateMacNotStaged" = "更新已下载，但无法准备好替换这份副本，所以没有任何变化。请重试，或从发布页面下载磁盘映像。";
@@ -8876,6 +8951,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary 关闭用了超过五分钟，因此更新已停止，未安装任何内容。";
 "viewBrowserAddressUpdateThere" = "请先更新 %1$@ 上的 Infinitary，才能在这里输入地址。";
 "viewBrowserHttpUpdateThere" = "请先更新 %1$@ 上的 Infinitary，才能在这里通过 http 打开网站。";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "这台电脑又可以控制 %1$@ 上的大副了。";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

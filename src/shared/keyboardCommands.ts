@@ -878,6 +878,22 @@ export const KEYBOARD_COMMANDS = {
       return searchWords(m.commandCardsSoundWords());
     },
   },
+  // The shown card read aloud (docs/card-authoring.md, "Reading a card aloud"): its speaker's Read aloud, or Stop
+  // reading while it reads. ⌥⌘R, which no other command takes where this one works: Snooze card holds ⌥⌘S here, the
+  // key the phone reads on.
+  "cards.read-aloud": {
+    get label() {
+      return m.commandCardsReadAloud();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "r", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandCardsReadAloudWords());
+    },
+  },
   // The shown task card's tabs (docs/task-card-tabs.md): Info, Cards,
   // Activity (INF-2261), the crewmate's session and the browser's pages,
   // and on a card about a task its way to them (INF-358). No key of their
@@ -1499,6 +1515,22 @@ export const KEYBOARD_COMMANDS = {
     keys: [],
     get searchWords() {
       return searchWords(m.commandAmbientStyleWords());
+    },
+  },
+  // Zen mode, entered or left (docs/renderer.md, "Zen mode"): this window takes
+  // the whole screen, hides the top bar and folds the side panels, or goes back.
+  // Offered only while Settings → Appearance's Zen mode switch is on.
+  "window.zen": {
+    get label() {
+      return m.commandWindowZen();
+    },
+    scope: "window",
+    runs: "shell",
+    repeat: false,
+    risk: "view",
+    keys: [{ key: "z", meta: true, alt: true }],
+    get searchWords() {
+      return searchWords(m.commandWindowZenWords());
     },
   },
   // Settings → Appearance's Group crew animation, one command for each of its

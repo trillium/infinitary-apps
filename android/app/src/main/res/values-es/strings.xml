@@ -1201,6 +1201,7 @@
     <string name="cardLeaveHide">Ocultar</string>
     <string name="cardLeaveHidePanelRest">Ocultar · la vista sigue disponible</string>
     <string name="cardLeaveHideRest">Ocultar · la tarea sigue</string>
+    <string name="cardLinkGone">Esa tarjeta ya no está.</string>
     <string name="cardLinkInputEmpty">Todavía no ha llegado nada desde el enlace.</string>
     <string name="cardLinkInputLead">Esto lo escribieron personas con el enlace. Los nombres son los que escribieron y nadie los comprobó.</string>
     <string name="cardLinkInputOpen">Desde el enlace: %1$s</string>
@@ -1319,6 +1320,17 @@
     <string name="cardPlanCritiqueStarting">Crítica: empezando.</string>
     <string name="cardPlanCritiqueStopped">Crítica: no se hizo, porque se detuvo antes de informar.</string>
     <string name="cardQuickAnswer">Respuesta rápida</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">¿Permitir escrituras en %1$s y páginas web?</string>
     <string name="cardReaderCallChanges">Cambia algo fuera de tu proyecto.</string>
     <string name="cardReaderCallReads">Solo lee y no cambia nada.</string>
@@ -1764,6 +1776,8 @@
     <string name="commandCardsPreviousTab">Pestaña anterior</string>
     <string name="commandCardsPreviousTabWords">tarea, pestaña</string>
     <string name="commandCardsQuestionWords">decisión, elegir, opción, respuesta, saltar</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Seleccionar palabras en la tarjeta</string>
     <string name="commandCardsSelectWordsWords">visual, vim, seleccionar, resaltar, copiar, anotar</string>
     <string name="commandCardsShare">Compartir tarjeta como enlace</string>
@@ -1985,6 +1999,8 @@
     <string name="commandViewsRightWords">lista, pila, conversación, vista, derecha</string>
     <string name="commandWhatsNewShow">Mostrar las novedades</string>
     <string name="commandWhatsNewShowWords">lanzamiento, notas, cambios, versión</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Seguir escribiendo</string>
     <string name="composerFileOver1gb">Ese archivo supera 1 GB, el máximo que un compañero puede copiar.</string>
     <string name="composerFilePickerWebView">El selector de archivos no está disponible en la vista web. Usa Infinitary en la computadora que la ofrece.</string>
@@ -2194,6 +2210,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">Infinitary abierto allí deja de mostrar a tu primer oficial. Sigue aceptando trabajo.</string>
     <string name="devicesAbilityCardControlOffTitle">¿Dejar que %1$s deje de controlar a tu primer oficial?</string>
     <string name="devicesAbilityCardControlOn">Infinitary abierto allí vuelve a mostrar a tu primer oficial y sus tarjetas, sin un enlace nuevo.</string>
@@ -2977,6 +3001,7 @@
     <string name="hatsNoTextBox">No hay un cuadro de mensaje donde traer la palabra</string>
     <string name="hatsNotEditable">Chuck y change solo funcionan en los cuadros de mensaje</string>
     <string name="hatsNothingToFollow">Esa palabra no es un enlace ni un botón</string>
+    <string name="hatsPhoneOnlyLit">Este texto no se puede seleccionar, así que se resalta la palabra</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -3684,6 +3709,8 @@
     <string name="menuSendFeedback">Enviar comentarios…</string>
     <string name="menuSettings">Configuración…</string>
     <string name="menuWhatsNew">Novedades de Infinitary</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Fusionar tras corregir los errores</string>
     <string name="mergeButtonBatch">Fusionar en el próximo lote</string>
     <string name="mergeButtonBranch">Fusionar la rama</string>
@@ -4053,6 +4080,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Tamaño de las tarjetas</string>
     <string name="panelChangeChoiceLeavesAtOnce">Pasar a la siguiente tarjeta en cuanto eliges</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Dejar de guardar una copia en otra computadora</string>
     <string name="panelChangeCostLimit">Cuándo una tarea pregunta antes de gastar más</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -4081,6 +4109,7 @@
     <string name="panelChangeFont">Fuentes</string>
     <string name="panelChangeHats">Ajustes de los sombreros de Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Cancelar un traslado del registro</string>
     <string name="panelChangeHomeOnly">%1$s pertenece al ordenador donde se ejecuta tu primer oficial. Cámbialo en la ventana de Infinitary de ese ordenador. No se cambió nada.</string>
     <string name="panelChangeInboxLink">Vincular una bandeja de entrada</string>
@@ -4092,6 +4121,7 @@
     <string name="panelChangeModelUseWhen">Cuándo se puede usar un modelo</string>
     <string name="panelChangeModelsCheck">Buscar modelos nuevos</string>
     <string name="panelChangeNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Un panel nunca borra nada tuyo. No se cambió nada.</string>
     <string name="panelChangeNotAsked">Solo tu propio clic o pulsación de tecla en este panel cambia un ajuste. No se cambió nada.</string>
     <string name="panelChangeNotGranted">Este panel no puede cambiar %1$s. No se cambió nada.</string>
@@ -4109,6 +4139,7 @@
     <string name="panelChangeProjectRunsOn">Qué computadora ejecuta las tareas de un proyecto</string>
     <string name="panelChangeProjectSettings">Los ajustes de un proyecto</string>
     <string name="panelChangeProjectsFolder">La carpeta de proyectos</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Actualizar el uso</string>
     <string name="panelChangeReleasePage">Abrir la página de una versión</string>
     <string name="panelChangeRunbook">Qué manuales están activados</string>
@@ -4121,12 +4152,16 @@
     <string name="panelChangeSummaryPoint">Cuándo se resumen las conversaciones largas</string>
     <string name="panelChangeTaskKeyNames">Escribir las claves de tareas con el nombre del proyecto</string>
     <string name="panelChangeTheme">Tema</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Qué actualizaciones recibes</string>
     <string name="panelChangeUpdateCheck">Buscar actualizaciones</string>
     <string name="panelChangeUsageUnit">Cómo se cuenta el uso</string>
     <string name="panelChangeVoiceModel">Modelo de voz</string>
     <string name="panelChangeWindowSize">Tamaño del texto</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Velo de la ventana</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">Contraer %1$s</string>
     <string name="panelCommandGone">Su panel no está aquí ahora</string>
     <string name="panelCommandHidden">El panel %1$s está oculto</string>
@@ -4424,6 +4459,13 @@
     <string name="phoneComputerShowHint">Muestra esta computadora</string>
     <string name="phoneComputerTitle">Tu computadora</string>
     <string name="phoneCrewSummaryOpenTask">Abrir tarea</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s esperándote · %3$s trabajando · %1$s en reposo</string>
     <string name="phoneFilterProject">Proyecto</string>
     <string name="phoneFilterTitle">Filtro</string>
@@ -4942,6 +4984,8 @@
     <string name="phoneSettingsBackTo">Volver a %1$s</string>
     <string name="phoneSettingsCapabilityFull">Responde tarjetas, envía mensajes y controla tareas en %1$s.</string>
     <string name="phoneSettingsCapabilityRead">Lee tarjetas, Actividad y tareas. %1$s</string>
+    <string name="phoneSettingsCardsRoom">Más espacio para las tarjetas</string>
+    <string name="phoneSettingsCardsRoomScope">En un iPhone, al desplazarte hacia abajo en una tarjeta se ocultan la barra superior, las flechas y el cuadro de mensaje hasta que vuelves a subir, y Deslizar para decidir no muestra bordes de tarjetas sobre la tarjeta. Solo se aplica en este %1$s.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">La conversación se queda en %1$s.</string>
     <string name="phoneSettingsCrewGrouping">Agrupar la animación de la tripulación</string>
@@ -5823,6 +5867,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Solo se puede posponer una tarjeta abierta</string>
     <string name="refuseOnlyOneFirstMate">Aquí solo hay un primer oficial</string>
     <string name="refuseProjectFocusedNow">Ya está enfocado</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Tu carpeta de manuales está en %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Secretos no está en esta compilación</string>
     <string name="refuseSecretsTab">Secretos</string>
@@ -5848,6 +5893,7 @@
     <string name="refuseTheseAreTheLastProjects">Estos son los últimos proyectos</string>
     <string name="refuseThisCardAsksNoQuestions">Esta tarjeta no hace preguntas</string>
     <string name="refuseThisCardCannotBeFound">Las palabras se buscan en una tarjeta, una tarjeta anterior o el registro de una tarea</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Esta tarjeta no se puede compartir</string>
     <string name="refuseThisCardHasNoBodyToSelect">Esta tarjeta no tiene un cuerpo donde seleccionar palabras</string>
     <string name="refuseThisCardHasNoButtons">Esta tarjeta no tiene botones</string>
@@ -5866,6 +5912,7 @@
     <string name="refuseThisIsTheOnlyCard">Esta es la única tarjeta</string>
     <string name="refuseTonightIsOfferedUntil8">Esta noche se ofrece de 4:00 a 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">Las actualizaciones están desactivadas en esta compilación</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Infinitary se restableció. La próxima vez se abre en la pantalla de bienvenida.</string>
     <string name="resetCommandHelp">Elimina todo lo que Infinitary guarda aquí, una vez que confirmes que eres tú.</string>
     <string name="resetCommandKept">No lo confirmaste, así que no se restableció nada.</string>
@@ -6228,6 +6275,8 @@
     <string name="settingsAppearanceCardWide">Ancha</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Pasar a la siguiente tarjeta en cuanto eliges</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Cuando pulsas una opción en una tarjeta, aparece la siguiente mientras se envía. Una opción que falla vuelve con el motivo.</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Animación de la tripulación agrupada por computadora</string>
@@ -6254,6 +6303,8 @@
     <string name="settingsAppearanceNewOpensCards">Abrir las tarjetas nuevas desde el número de nuevas</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bajo la conversación y la lista de tarjetas, pulsar «3 nuevas» junto a «66 tarjetas» abre la primera tarjeta nueva y luego la siguiente.</string>
     <string name="settingsAppearanceOwnLook">Solo se aplica en %2$s. %1$s conserva el suyo.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Abrir la conversación al enviar un mensaje</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Un mensaje que envías desde el cuadro de mensaje abre la conversación con tu primer oficial, y una tarjeta que trae la respuesta aparece delante de ella.</string>
     <string name="settingsAppearanceSideBySide">Mostrar las vistas lado a lado en ventanas anchas</string>
@@ -6274,9 +6325,15 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Quitar %1$s</string>
     <string name="settingsAppearanceThemeYours">Tuyos</string>
     <string name="settingsAppearanceThemeYoursNote">Tus temas propios están en todos los ordenadores. Al quitar uno, desaparece de todos, y un ordenador que lo use vuelve a Oscuro o Claro.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Velo de la ventana</string>
     <string name="settingsAppearanceWashDescription">Cuánto del color del tema cubre el fondo desenfocado. 40 %% es el valor predeterminado.</string>
     <string name="settingsAppearanceWashValue">%1$s %% de opacidad</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">Añadir una hora</string>
     <string name="settingsAutomationBack">Atrás</string>
     <string name="settingsAutomationBroughtNote">Viene con el manual Heartbeat. Para cambiarla o quitarla, desactiva el manual en Configuración, Manuales.</string>
@@ -6677,6 +6734,8 @@
     <string name="settingsCrewActionsDescription">Cuánto hace tu tripulación sin tu sí. «Acceso total» ejecuta cada comando y cada edición. Con «Revisión automática», un revisor comprueba antes cada uno según las reglas de tu organización. «Preguntar antes» ejecuta un comando, o una edición fuera de la copia de trabajo, solo después de tu sí en una tarjeta.</string>
     <string name="settingsCrewActionsFull">Acceso total</string>
     <string name="settingsCrewActionsRunsAs">Tu tripulación trabaja en «%1$s», el modo más cercano que permite tu organización.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Revisar las acciones de la tripulación</string>
     <string name="settingsDecisionUseActionReviewReads">Con Revisión automática, cada comando, solicitud web o edición fuera de la copia de trabajo que un tripulante va a hacer se comprueba antes de ejecutarse, y se detiene si es arriesgado. Lee la acción, el objetivo de la tarea, tus palabras, el trabajo reciente del tripulante y las reglas de revisión de tu organización.</string>
     <string name="settingsDecisionUseAwakeName">Mantener una computadora despierta mientras trabaja</string>
@@ -7655,6 +7714,8 @@
     <string name="settingsKeyboardAddBeside">Agregar junto a las demás</string>
     <string name="settingsKeyboardAnywhere">En cualquier lugar</string>
     <string name="settingsKeyboardCancel">Cancelar</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Mostrar tarjetas sobre otras apps</string>
     <string name="settingsKeyboardCardOverlayArm">Las tarjetas sobre otras apps aún no funcionan en un PC con Windows en Arm, así que este interruptor sigue apagado.</string>
     <string name="settingsKeyboardCardOverlayChange">Cambiar tecla</string>
@@ -7699,6 +7760,15 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Al activar Cursorless, los sombreros se muestran de inmediato. Si no, siguen ocultos hasta que los muestres.</string>
     <string name="settingsKeyboardCursorlessSize">Tamaño del sombrero</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Cuánto más grandes o pequeños que lo normal se dibujan los sombreros, en porcentaje.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Los sombreros de Cursorless están desactivados</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Los sombreros de Cursorless están activados</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Ningún otro comando la usa.</string>
     <string name="settingsKeyboardHeading">Teclado</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s cambia la fuente de entrada</string>
@@ -7740,6 +7810,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Sin tecla</string>
     <string name="settingsKeyboardNoMatch">Ningún comando coincide</string>
     <string name="settingsKeyboardNotTyping">Cuando no escribes</string>
@@ -7816,6 +7888,8 @@
     <string name="settingsKeyboardWarningOption">%1$s dejará de escribir en cualquier campo de texto en cuanto sea un atajo.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s escribe «%1$s», y ningún campo de texto lo aceptará de esta tecla en cuanto sea un atajo.</string>
     <string name="settingsKeyboardWhereLabel">Dónde funciona %2$s para %1$s</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Idioma</string>
     <string name="settingsLanguageDefault">%1$s (predeterminado)</string>
     <string name="settingsLanguageDescription">Las palabras que muestra Infinitary y el idioma en que te escriben tu primer oficial y tu tripulación.</string>
@@ -9850,6 +9924,7 @@
     <string name="shellTopBarRestore">Restaurar</string>
     <string name="shellTopBarSettings">Configuración</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">No se pudo transcribir. Puedes seguir escribiendo.</string>
     <string name="shellUpdateAlpha">Actualizaciones alfa</string>
     <string name="shellUpdateAvailable">Actualización disponible: %1$s</string>
@@ -10302,6 +10377,14 @@
     <string name="updateDownloadRefused">La descarga no empezó (el servidor respondió %1$s). Inténtalo de nuevo más tarde.</string>
     <string name="updateDownloadStopped">La descarga se detuvo antes de terminar. Inténtalo de nuevo.</string>
     <string name="updateDownloadUnreachable">Infinitary no pudo acceder a la descarga. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotSwapped">Infinitary started replacing this app with version %1$s, but this app is still the older one, so it stopped trying. Install that version by hand.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed with a different certificate than this app (%2$s against %1$s), so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">El instalador no pudo iniciarse, así que no se instaló nada.</string>
     <string name="updateLinuxInstallerNeeds">El instalador del sistema se detuvo, así que nada cambió. No pudo instalar lo que necesita esta versión: %1$s.</string>
     <string name="updateMacNotStaged">La actualización se descargó, pero no se pudo preparar para reemplazar esta copia, así que no cambió nada. Inténtalo de nuevo o descarga la imagen de disco desde la página de versiones.</string>
@@ -10357,6 +10440,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary tardó más de cinco minutos en cerrarse, así que la actualización se detuvo y no se instaló nada.</string>
     <string name="viewBrowserAddressUpdateThere">Actualiza Infinitary en %1$s antes de escribir una dirección aquí.</string>
     <string name="viewBrowserHttpUpdateThere">Actualiza Infinitary en %1$s antes de abrir un sitio por http aquí.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Esta computadora puede volver a controlar a tu primer oficial en %1$s.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

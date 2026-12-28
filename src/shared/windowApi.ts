@@ -20,6 +20,7 @@ import type {
 import type { BatchAnswer } from "./batches";
 import type { AccountBudget } from "./budget";
 import type { BuildContents } from "./buildContents";
+import type { CardButtonWordsSettings, TalonState } from "./cardButtonWords";
 import type { CardDraft, CardDraftChange, CardDraftChanged } from "./cardDrafts";
 import type {
   CardFileSaved,
@@ -40,6 +41,7 @@ import type {
   SharePreviewResult,
 } from "./cardLinks";
 import type { CardNote } from "./cardNotes";
+import type { NamedCard } from "./cardRefs";
 import type {
   Card,
   CardActionSource,
@@ -87,6 +89,7 @@ import type {
   CustomListedModel,
 } from "./customApi";
 import type { CustomApiFileView } from "./customApiFile";
+import type { DailyLockState } from "./dailyLock";
 import type { DecisionModelId, DecisionsSettings, DecisionsView } from "./decisions";
 import type { DecisionUseRequest } from "./decisionUses";
 import type { AbilityAnswer, DeviceAbility } from "./deviceAbilities";
@@ -559,6 +562,8 @@ export type FirstmateApi = {
     /** A window command asked from outside the window (`infinitary-axi window`), which the page answers by its id. */
     onRunAsked: (listener: (asked: WindowRunAsked) => void) => () => void;
     answerRun: (id: string, answer: WindowRunAnswer) => Promise<{ ok: true }>;
+    /** What Talon may say of the shown card, told whenever it changes (docs/talon-door.md). */
+    reportTalonState: (state: TalonState) => Promise<unknown>;
     /** A movement command's key for the frame named, which the page hands to it while it holds focus. */
     onMove: (
       listener: (heard: { key: import("./keyboard").MoveKey; frame: string }) => void,
@@ -939,6 +944,8 @@ export type FirstmateApi = {
     onNotified: (listener: () => void) => () => void;
     /** A closed card as the captain last saw it; null while it is open or unknown. */
     past: (cardId: string) => Promise<PastCard | null>;
+    /** Which of these card ids (at most `CARD_IDS_PER_READ`) this computer keeps a card for, and where; an id with no card is left out. */
+    named: (ids: readonly string[]) => Promise<NamedCard[]>;
     /** Bring a closed card forward as the read-only past card (the shared show-card door). */
     showPast: (cardId: string) => Promise<PastCard>;
     /**
@@ -1162,6 +1169,9 @@ export type FirstmateApi = {
     onLineEnders: (listener: (setting: LineEnderSettings) => void) => () => void;
     getLineEnders: () => Promise<LineEnderSettings>;
     setLineEnders: (setting: LineEnderSettings) => Promise<LineEnderSettings>;
+    /** Whether Cursorless commands type at the cursor in an input box; a row of its own (docs/talon-door.md). */
+    getTypeAtCursor: () => Promise<boolean>;
+    setTypeAtCursor: (on: boolean) => Promise<boolean>;
     /** The Cheatsheet panel switch of the same group, pushed whole after every write (docs/hats.md, "The cheatsheet"). */
     onCursorlessCheatsheet: (listener: (setting: CheatsheetSettings) => void) => () => void;
     getCursorlessCheatsheet: () => Promise<CheatsheetSettings>;
@@ -1170,6 +1180,10 @@ export type FirstmateApi = {
     onCursorlessEngine: (listener: (setting: CursorlessEngineSettings) => void) => () => void;
     getCursorlessEngine: () => Promise<CursorlessEngineSettings>;
     setCursorlessEngine: (setting: CursorlessEngineSettings) => Promise<CursorlessEngineSettings>;
+    /** The switch for saying a card's button, pushed whole after every write (docs/talon-door.md). */
+    onCardButtonWords: (listener: (setting: CardButtonWordsSettings) => void) => () => void;
+    getCardButtonWords: () => Promise<CardButtonWordsSettings>;
+    setCardButtonWords: (setting: CardButtonWordsSettings) => Promise<CardButtonWordsSettings>;
     getRunbooks: () => Promise<RunbookView[]>;
     /** A runbook's files for the viewer, read-only (docs/runbooks.md, "Viewing a runbook"). */
     readRunbook: (id: string) => Promise<RunbookFiles>;
@@ -1329,6 +1343,13 @@ export type FirstmateApi = {
       /** Sets the first mate's computer's update channel, which every computer follows. */
       setChannel: (channel: UpdateChannel) => Promise<HomeUpdate>;
     };
+  };
+  /** The daily lock (docs/daily-lock.md): the first mate's computer's, on every screen. */
+  dailyLock: {
+    get: () => Promise<DailyLockState>;
+    confirm: () => Promise<DailyLockState>;
+    set: (on: boolean) => Promise<DailyLockState>;
+    onChange: (listener: (state: DailyLockState) => void) => () => void;
   };
   /** The release notes the app showed (docs/release-notes.md "Reading a note again"). */
   releaseNotes: {

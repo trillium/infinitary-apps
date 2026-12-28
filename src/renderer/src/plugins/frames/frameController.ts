@@ -28,6 +28,7 @@ import {
   type FrameLog,
   type FramePicture,
   type FrameQuestioned,
+  type FrameReadLines,
   type FrameRequest,
   type FrameSound,
   type FrameTaskPoint,
@@ -41,6 +42,7 @@ import type { ReadGrant } from "@shared/reads";
 import type { ReadExecutor } from "../reads/executor";
 import { FrameHatsAsk, type HatsSend, notifyHatsMoved } from "./frameHatsAsk";
 import { noteDroppedLinkMessage, noteFrameLink } from "./frameLink";
+import { FrameReadAloud } from "./frameReadAloud";
 import { type FrameReadRefusal, FrameSubscriptions, type LiveRead } from "./frameSubscriptions";
 import { StoreSeen } from "./storeSeen";
 
@@ -172,6 +174,11 @@ export type FrameMountSpec = {
    */
   onSound?: (sound: FrameSound) => void;
   /**
+   * While the host reads this document aloud (`setReading`), a click on a body line that is not a control: the
+   * line of the last `readLines`, counted from 0 (docs/card-authoring.md, "Reading a card aloud").
+   */
+  onReadJump?: (line: number) => void;
+  /**
    * The task keys a card body or a task's record writes that name recorded
    * tasks (FI3-594, FI3-1271): pushed to every document after its `ready`
    * and again on every change, so the bridge links each one. A mount
@@ -187,6 +194,13 @@ export type FrameMountSpec = {
    * (INF-7045), where a panel's words stay as written.
    */
   addresses?: true;
+  /**
+   * The short names of the person's own computers, for a card body's mount:
+   * the bridge links each one's name and port written as words, such as
+   * `macbook:8300` (src/shared/linkify.ts). Pushed before the `keys` message
+   * that starts the linking, and again on every change.
+   */
+  computers?: readonly string[];
   /**
    * The one of those keys a rest elsewhere in the window lights (INF-237),
    * or null: pushed with the keys and again to every new document.
@@ -525,6 +539,13 @@ export class FrameController {
     mark?: (box: { top: number; height: number } | undefined) => void;
     markId?: number;
   };
+  private readonly reading = new FrameReadAloud(
+    {
+      post: (message) => this.port.post(message),
+      document: () => (this.disposed || !this.ready ? undefined : this.documentId),
+    },
+    FRAME_COLLECT_TIMEOUT_MS,
+  );
   private collectSeq = 0;
   private questionSeq = 0;
   private questioning?: { seq: number; resolve: (where: FrameQuestioned | undefined) => void };
@@ -654,6 +675,12 @@ export class FrameController {
     };
   }
 
+  /** Pushes the computer names a card body links; a document not yet born gets them on its `ready`. */
+  setComputers(names: readonly string[] | undefined): void {
+    this.spec = { ...this.spec, computers: names };
+    if (this.ready && names) this.port.post({ fm: V, type: "computers", names: [...names] });
+  }
+
   /** Pushes the key a rest elsewhere lights; a document not yet born gets it on its `ready`. */
   setLitKey(key: string | null): void {
     if ((this.spec.litKey ?? null) === key) return;
@@ -747,6 +774,9 @@ export class FrameController {
         if (this.spec.inset) this.port.post({ fm: V, type: "inset", ...this.spec.inset });
         if (this.spec.markup !== undefined)
           this.port.post({ fm: V, type: "markup", html: this.spec.markup });
+        if (this.spec.computers) {
+          this.port.post({ fm: V, type: "computers", names: [...this.spec.computers] });
+        }
         // The keys the host hears from this document: a picture's, for a
         // mount that opens pictures, and an Escape that leaves it. Before the
         // task keys and references: a card's addresses link first, so a key
@@ -778,6 +808,7 @@ export class FrameController {
         if (message.document)
           this.port.post({ fm: V, type: "initialize", document: message.document });
         if (this.activated) this.port.post({ fm: V, type: "activate" });
+        this.reading.born();
         this.armWatchdog();
         this.listenToStore();
         this.spec.onBorn?.();
@@ -853,6 +884,10 @@ export class FrameController {
         if (message.document === this.documentId) notifyHatsMoved();
         return;
       }
+      case "read-lines":
+      case "read-jump":
+        this.reading.answer(message, this.spec.onReadJump);
+        return;
       case "found": {
         if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
           this.finding.mark?.(
@@ -1112,6 +1147,19 @@ export class FrameController {
       this.finding = { seq, read: finish };
       this.port.post({ fm: V, type: "find-read", document: this.documentId!, seq });
     });
+  }
+
+  /**
+   * The body's lines to read aloud and the document's language
+   * (`FrameReadAloud.lines`; docs/card-authoring.md, "Reading a card aloud").
+   */
+  readLines(): Promise<FrameReadLines | undefined> {
+    return this.reading.lines();
+  }
+
+  /** Whether the host reads this mount aloud now: only then does a click on a body line come back as `onReadJump`. */
+  setReading(on: boolean): void {
+    this.reading.set(on);
   }
 
   /**

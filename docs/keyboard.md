@@ -45,6 +45,7 @@ The captain chose complete keyboard access with conventional controls and custom
 
 Every feature works from the keyboard.
 The short rule is in `AGENTS.md`; the record is `docs/principles.md` ("Standing product principle (captain, 2026-10-04)").
+A card id the Conversation shows is a link: on the Mac each is a Tab stop and Enter opens it, and on the phone a link opens by a tap, and an iPad's keyboard does not reach a link inside a line yet (`PhoneLinkedLine`; `.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
 A new control is reached with Tab, or the arrows inside a list, and draws the focus ring.
 A list is one Tab stop and the arrows move through it ("Lists and Settings"); a control that is not in a list is its own Tab stop.
 A focus a key moves goes through `focusWithRing` (`src/renderer/src/design/focus.ts`), which asks for the ring, and the window and every frame draw that ring on whatever the keyboard reaches.
@@ -130,7 +131,8 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `cards.thread`, Show or hide the card's thread | window, run by the shell page | ⌘\ (collapse, expand, chat, replies and messages find it too) |
 | `cards.thread-new`, Go to the thread's new messages | window, run by the shell page | none: chosen by name; the shown card's jump down, while the captain reads above the thread's foot (`docs/card-threads.md`, "Keeping your place") |
 | `cards.sound`, Play or pause the card's sound | window, run by the shell page | none: chosen by name (sound, audio, listen and narration find it too); the shown card's sound strip ("Sound clips" in `docs/card-authoring.md`) |
-| `cards.show-info`, Show Info; `cards.show-timeline`, Show Timeline; `cards.show-cards`, Show Cards; `cards.show-files`, Show Files; `cards.show-activity`, Show Activity; `cards.show-crewmate`, Show Crewmate; `cards.show-browser`, Show Browser; `cards.next-tab`, Next tab; `cards.previous-tab`, Previous tab | window, run by the shell page | none: chosen by name (open and task record find Show Info too); on a card about a task, each Show command opens that task's tab in front of the card |
+| `cards.read-aloud`, Read the shown card aloud | window, run by the shell page | ⌥⌘R (Ctrl+Alt+R on Linux and Windows; read, aloud, speak, voice, speech and stop reading find it too); the shown card's speaker, while Read cards aloud is on ("Reading a card aloud" in `docs/card-authoring.md`) |
+| `cards.show-info`, Show Info; `cards.show-timeline`, Show Timeline; `cards.show-cards`, Show Cards; `cards.show-files`, Show Files; `cards.show-activity`, Show Activity; `cards.show-crewmate`, Show Crewmate; `cards.show-browser`, Show Browser; `cards.next-tab`, Next tab; `cards.previous-tab`, Previous tab | window, run by the shell page | none: chosen by name (open and task record find Show Info too); on a card about a task, each Show command opens that task's tab in front of the card; Next tab and Previous tab also step the conversation's and Settings' tabs (`docs/view-follow.md`) |
 | `browser.control`, Take or return browser control | window, run by the shell page | none: chosen by name; the shown browser uses the same control and shows an assigned key hint |
 | `browser.address`, Go to the browser's address | window, run by the shell page | ⌥⌘L: the shown browser's address field while you hold its page, with the address selected; ⌘L stays Go to the main message, so a browser's ⌘L, ⌘V, Enter never sends a link to the first mate (`docs/task-browser.md`, "Typing an address") |
 | `browser.page`, Go to the browser page | window, run by the shell page | none: chosen by name; from the request docked beside the page back to the page, which `focus.card-reply` (⇧⌘L) leaves for the request's field |
@@ -159,6 +161,7 @@ Every reader takes the installed map ("The installed map"), never the catalog's 
 | `automation.pause-all`, Pause all automations | window, run by the shell page | none: chosen by name (schedule, recurring and stop find it too) |
 | `ambient.toggle`, Play or stop ambient music | window, run by the shell page | ⌥⌘P |
 | `ambient.style`, Choose ambient music | window, run by the shell page | none: chosen by name (music, style, lofi, sound, ambience, pick and change find it too) |
+| `window.zen`, Enter or leave Zen mode | window, run by the shell page | ⌥⌘Z |
 | `crew-grouping.computer`, Group crew animation by computer; `crew-grouping.project`, Group crew animation by project; `crew-grouping.none`, No grouping in crew animation | window, run by the shell page | none |
 | `usage.unit`, Switch Usage units | window, run by the shell page | none: chosen by name (tokens, cost, dollars and estimate find it too) |
 | `usage.wrapped`, Open Wrapped | window, run by the shell page | none: chosen by name (wrapped, share, picture, year in review and post find it too) |
@@ -347,6 +350,7 @@ The main process's own commands, the size keys, are never refused by the page.
   They refuse in Settings, while a recording runs, while the card is still being written, when nothing is shown, when that place has no button, and while the other Mac is out of reach.
   A held key presses once.
   The button shows the installed key, and a person may change it in Keyboard settings.
+- With Talon, saying a footer button's whole label presses it as its choice key would, past the fourth button and Chat included (`docs/talon-door.md`, "Saying a button's label").
 - `regions.next` and `regions.previous`, Go to the next or previous part of the window, move focus between the window's parts ("Parts of the window"); they refuse only while a recording runs.
   The four directional part commands go the same way by where each part is drawn, and refuse only while a recording runs too.
 - The movement commands and Cancel press ←, ↓, ↑, →, Home, End, Page Up, Page Down or Escape where focus is ("Moving by a key of your own").
@@ -379,6 +383,7 @@ The main process's own commands, the size keys, are never refused by the page.
   They work on the home screen only, and an arrow refuses at the stack's end.
 - `cards.show-info`, `cards.show-timeline`, `cards.show-cards`, `cards.show-files`, `cards.show-activity`, `cards.show-crewmate`, `cards.show-browser`, `cards.next-tab` and `cards.previous-tab` switch the shown task card's tab (`docs/task-card-tabs.md`).
   The card's strip lends itself to them while it is mounted, and they refuse when the shown card has no tabs, when it has no such tab, when the tab is already shown and when there is no other tab to go to.
+  While Next tab follows the view is on, `cards.next-tab` and `cards.previous-tab` step the conversation's Everything and Cards and the Settings tabs first, where the keyboard is in them (`docs/view-follow.md`).
   A tab a command chose takes focus, with its ring, on the strip the swap draws.
   On a card about a task - a crewmate's, the app's own, or a first mate decision whose buttons act on a task - each Show command opens that task's tab in front of the card, which Hide or Esc returns to (`docs/task-card-tabs.md`, "From a card"); the key in a crewmate's or the app's card's head is the same door for the pointer, and two Tab stops with Enter, its project part then its number part (#311), while a first mate card names its tasks only in its words (INF-2714).
   They refuse on a card about no task ("This card is not about a task"), and Show Crewmate while no crewmate has run the task.
@@ -398,6 +403,7 @@ The main process's own commands, the size keys, are never refused by the page.
   It refuses on a card that takes no reply or has no thread yet, and while a recording runs; a focused reply field keeps the focus, and otherwise focus lands, ringed, on what undoes it.
 - `cards.thread-new`, Go to the thread's new messages, presses the shown card's jump down in its thread (`docs/card-threads.md`, "Keeping your place"); it is refused while the thread shows its foot.
 - `cards.sound`, Play or pause the card's sound, presses the shown card's sound strip's Play, Pause or Replay; it is refused until a clip's Listen draws the strip ("This card is not playing a sound").
+- `cards.read-aloud`, Read the shown card aloud, presses the shown card's speaker: Read aloud, or Stop reading while that card reads; it is refused while Read cards aloud is off in Settings ("Read cards aloud is off in Settings") and on a card that draws no speaker ("This card cannot be read aloud").
 - `settings.open`, Open Settings, is the gear's own step; it refuses in Settings.
   The app menu's Settings… item shows its key and tells the page the same command when clicked.
 - `settings.keyboard`, Open Keyboard settings, opens Settings at its Keyboard tab, with the caret in the tab's search; it works from Settings too.
@@ -436,6 +442,9 @@ The main process's own commands, the size keys, are never refused by the page.
 - `automation.pause-all`, Pause all automations, opens the same tab and pauses every running automation, as its Pause all button does; drafts, paused and done ones stay as they are.
 - `ambient.toggle`, Play or stop ambient music (⌥⌘P, INF-5053), turns Settings → Appearance's Ambient music switch on or off, as the top bar's sound button does (`docs/ambient-music.md`).
 - `ambient.style`, Choose ambient music (INF-5610), turns the music on if it was off and opens the sound button's style list with focus on the chosen style (`docs/ambient-music.md`, "Turning it on").
+- `window.zen`, Enter or leave Zen mode (⌥⌘Z, Ctrl+Alt+Z on Linux and Windows, FORK-905), takes this computer's window to the whole screen with the top bar hidden and the side panels folded, or back (`docs/renderer.md`, "Zen mode").
+  While Settings → Appearance's Zen mode switch is off its key is refused, its button and words go from command search, Keyboard settings and the `window run` list, and its View menu item is greyed out.
+  The View menu's Enter Zen Mode, which reads Leave Zen Mode while the window is in Zen, and the top bar's Zen button before Settings run it too, and `infinitary-axi window run window.zen` or a connected program's `window_run` reach it.
 - `crew-grouping.computer`, `crew-grouping.project` and `crew-grouping.none` (INF-6955, INF-14053) pick By computer, By project or No grouping in Settings → Appearance's Group crew animation on this computer (`docs/crew-orbits.md`, "Grouping the crew").
   They replace `crew-grouping.toggle`, whose saved key carries to `crew-grouping.project` (`RETIRED_COMMANDS`).
   While the crew sit by project, command search shows `computers.previous` and `computers.next` as Previous projects and Next projects, found by those words, and their refusals say projects (`commandRows`' `labels`).
@@ -760,7 +769,7 @@ Task records, panels, Settings pages and the conversation are not in it, and the
 The words a card shows are found from the keyboard, as a browser finds words in its page (the captain: "cmd + f search functionality within cards").
 One finding runs at a time, in whichever entry the stage shows: a card, a past card, the conversation, or a task's record or Crewmate tab.
 
-- ⌘F, or Find in this card, the first row of the head's ⋯ menu between Point at and Maximize, opens a find field in the head in place of the meta line, the task's key and the model chip (`CardFindField.tsx`).
+- ⌘F, or Find in this card, the first row of the head's ⋯ menu after Point at and before Read aloud and Maximize, opens a find field in the head in place of the meta line, the task's key and the model chip (`CardFindField.tsx`).
   Nothing under the head moves, except where a head's line has less than the field's room beside its chips or a record's status pill (`FIND_FIELD_ROOM`), as beside the conversation's heading and pills, or a task record's or Crewmate tab's status pill, at a phone's width: there the field takes a line of its own under them, as wide as the whole head, under the corner's buttons too.
   Focus goes into the field with its words selected; ⌘F while it is open selects them again.
 - Matching starts as the person types and ignores case, accents and curly quotes, reads a Greek final sigma (ς) as σ, since a capital Σ alone lowercases to σ, and reads a run of spaces, in the words and in what was typed, as the one space a page draws (`findMatches` in `src/shared/cardFind.ts`); the field counts "2 of 7" in reading order, title, body, facts strip and thread, or says there are no matches.

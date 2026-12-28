@@ -928,6 +928,7 @@
 "cardLeaveHide" = "Скрыть";
 "cardLeaveHidePanelRest" = "Скрыть · вид остаётся доступен";
 "cardLeaveHideRest" = "Скрыть · задача продолжается";
+"cardLinkGone" = "Этой карточки больше нет.";
 "cardLinkInputEmpty" = "По ссылке пока ничего не пришло.";
 "cardLinkInputLead" = "Это написали люди со ссылкой. Имена — то, что они ввели сами, их никто не проверял.";
 "cardLinkInputOpen" = "Пришло по ссылке: %1$@";
@@ -1016,6 +1017,17 @@
 "cardPlanCritiqueStarting" = "Критика: запускается.";
 "cardPlanCritiqueStopped" = "Критика: не выполнена, потому что остановилась до отчёта.";
 "cardQuickAnswer" = "Быстрый ответ";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Разрешить запись на %1$@ и открытие веб-страниц?";
 "cardReaderCallChanges" = "Меняет что-то за пределами вашего проекта.";
 "cardReaderCallReads" = "Читает и ничего не меняет.";
@@ -1381,6 +1393,8 @@
 "commandCardsPreviousTab" = "Перейти на предыдущую вкладку";
 "commandCardsPreviousTabWords" = "задача, вкладка";
 "commandCardsQuestionWords" = "решение, выбрать, вариант, ответ, перейти";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Выделить текст в карточке";
 "commandCardsSelectWordsWords" = "визуальный, vim, выделить, подсветить, копировать, пометка";
 "commandCardsShare" = "Поделиться карточкой по ссылке";
@@ -1602,6 +1616,8 @@
 "commandViewsRightWords" = "список, стопка, разговор, вид, справа";
 "commandWhatsNewShow" = "Показать, что нового";
 "commandWhatsNewShowWords" = "выпуск, заметки, изменения, версия";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Продолжить писать";
 "composerFileOver1gb" = "Этот файл больше 1 ГБ — это максимум, который может скопировать член экипажа.";
 "composerFilePickerWebView" = "Окно выбора файла недоступно в веб-виде. Используйте Infinitary на компьютере, который его предоставляет.";
@@ -1782,6 +1798,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Infinitary, открытый там, перестанет показывать вашего старпома. Задачи он по-прежнему берёт.";
 "devicesAbilityCardControlOffTitle" = "Запретить компьютеру %1$@ управлять вашим старпомом?";
 "devicesAbilityCardControlOn" = "Infinitary, открытый там, снова покажет вашего старпома и его карточки, без новой ссылки.";
@@ -2500,6 +2520,7 @@
 "hatsNoTextBox" = "Нет поля сообщения, куда можно перенести слово";
 "hatsNotEditable" = "Chuck и change работают только в полях сообщений";
 "hatsNothingToFollow" = "Это слово не ссылка и не кнопка";
+"hatsPhoneOnlyLit" = "Этот текст нельзя выделить, поэтому слово подсвечено";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -3097,6 +3118,8 @@
 "menuSendFeedback" = "Отправить отзыв…";
 "menuSettings" = "Настройки…";
 "menuWhatsNew" = "Что нового в Infinitary";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Слить после исправления ошибок";
 "mergeButtonBatch" = "Слить в следующем пакете";
 "mergeButtonBranch" = "Слить ветку";
@@ -3406,6 +3429,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Размер карточек";
 "panelChangeChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Перестать хранить копию на другом компьютере";
 "panelChangeCostLimit" = "Когда задача спрашивает, прежде чем потратить больше";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -3434,6 +3458,7 @@
 "panelChangeFont" = "Шрифты";
 "panelChangeHats" = "Настройки шляп Cursorless";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Отменить перенос журнала";
 "panelChangeHomeOnly" = "%1$@ относится к компьютеру, на котором работает ваш старпом. Измените это в окне Infinitary на нём. Ничего не изменено.";
 "panelChangeInboxLink" = "Создать ссылку на команду Infinitary";
@@ -3445,6 +3470,7 @@
 "panelChangeModelUseWhen" = "Когда можно использовать модель";
 "panelChangeModelsCheck" = "Проверить наличие новых моделей";
 "panelChangeNewOpensCards" = "Открывать новые карточки по их числу";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Панель никогда не удаляет ваши данные. Ничего не изменено.";
 "panelChangeNotAsked" = "Настройку меняет только ваш собственный клик или нажатие клавиши в этой панели. Ничего не изменено.";
 "panelChangeNotGranted" = "Эта панель не может менять настройку %1$@. Ничего не изменено.";
@@ -3462,6 +3488,7 @@
 "panelChangeProjectRunsOn" = "Какой компьютер выполняет задачи проекта";
 "panelChangeProjectSettings" = "Настройки проекта";
 "panelChangeProjectsFolder" = "Папка проектов";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Обновить данные об использовании";
 "panelChangeReleasePage" = "Открыть страницу выпуска версии";
 "panelChangeRunbook" = "Какие руководства включены";
@@ -3474,12 +3501,16 @@
 "panelChangeSummaryPoint" = "Когда длинные разговоры сжимаются в сводку";
 "panelChangeTaskKeyNames" = "Писать ключи задач с названием проекта";
 "panelChangeTheme" = "Тема";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Какие обновления вы получаете";
 "panelChangeUpdateCheck" = "Проверить наличие обновлений";
 "panelChangeUsageUnit" = "Как считается использование";
 "panelChangeVoiceModel" = "Голосовая модель";
 "panelChangeWindowSize" = "Размер текста";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Тонировка окна";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "Свернуть панель %1$@";
 "panelCommandGone" = "Панели этой команды сейчас нет";
 "panelCommandHidden" = "Панель %1$@ скрыта";
@@ -3747,6 +3778,9 @@
 "phoneComputerShowHint" = "Показывает этот компьютер";
 "phoneComputerTitle" = "Ваш компьютер";
 "phoneCrewSummaryOpenTask" = "Открыть задачу";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "ждут вас: %2$@ · в работе: %3$@ · простаивают: %1$@";
 "phoneFilterProject" = "Проект";
 "phoneFilterTitle" = "Фильтр";
@@ -4175,6 +4209,8 @@
 "phoneSettingsBackTo" = "Назад: %1$@";
 "phoneSettingsCapabilityFull" = "Отвечает на карточки, отправляет сообщения и управляет задачами на компьютере %1$@.";
 "phoneSettingsCapabilityRead" = "Читает карточки, Активность и задачи. %1$@";
+"phoneSettingsCardsRoom" = "Больше места для карточек";
+"phoneSettingsCardsRoomScope" = "На iPhone при прокрутке карточки вниз верхняя панель, стрелки и поле сообщения скрываются, пока вы не прокрутите обратно вверх, а в режиме «Смахивание для выбора» над карточкой не видны края других карточек. Действует только на этом %1$@.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Разговор остаётся на компьютере %1$@.";
 "phoneSettingsCrewGrouping" = "Группировать анимацию экипажа";
@@ -4821,6 +4857,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Отложить можно только открытую карточку";
 "refuseOnlyOneFirstMate" = "Здесь хранится только один старпом";
 "refuseProjectFocusedNow" = "Он уже показан один";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Папка ваших руководств находится на компьютере %1$@";
 "refuseSecretsIsNotInThisBuild" = "Раздела «Секреты» нет в этой сборке";
 "refuseSecretsTab" = "Секреты";
@@ -4846,6 +4883,7 @@
 "refuseTheseAreTheLastProjects" = "Это последние проекты";
 "refuseThisCardAsksNoQuestions" = "В этой карточке нет вопросов";
 "refuseThisCardCannotBeFound" = "Искать текст можно в карточке, прошлой карточке или журнале задачи";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Этой карточкой нельзя поделиться";
 "refuseThisCardHasNoBodyToSelect" = "В этой карточке нет текста, в котором можно выделить слова";
 "refuseThisCardHasNoButtons" = "В этой карточке нет кнопок";
@@ -4864,6 +4902,7 @@
 "refuseThisIsTheOnlyCard" = "Это единственная карточка";
 "refuseTonightIsOfferedUntil8" = "«Сегодня вечером» доступно с 4:00 до 20:00";
 "refuseUpdatesAreOffInThisBuild" = "В этой сборке обновления выключены";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Приложение Infinitary сброшено. В следующий раз оно откроется на экране приветствия.";
 "resetCommandHelp" = "Удаляет всё, что Infinitary хранит здесь, после того как вы подтвердите, что это вы.";
 "resetCommandKept" = "Вы не подтвердили, поэтому ничего не сброшено.";
@@ -5156,6 +5195,8 @@
 "settingsAppearanceCardWide" = "Широкий";
 "settingsAppearanceChoiceLeavesAtOnce" = "Сразу переходить к следующей карточке после выбора";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Когда вы нажимаете вариант на карточке, следующая карточка появляется, пока выбор отправляется. Выбор, который не удался, возвращается с причиной.";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Анимация экипажа сгруппирована по компьютерам";
@@ -5182,6 +5223,8 @@
 "settingsAppearanceNewOpensCards" = "Открывать новые карточки по их числу";
 "settingsAppearanceNewOpensCardsDescription" = "Под разговором и списком карточек нажатие на «3 новые» рядом с «66 карточек» открывает первую новую карточку, затем следующую.";
 "settingsAppearanceOwnLook" = "Задано только для одного компьютера: %2$@. У компьютера %1$@ своё оформление.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Открывать разговор при отправке сообщения";
 "settingsAppearanceSendOpensConversationDescription" = "Сообщение, отправленное из поля сообщения, открывает разговор со старпомом, а карточка, которую приносит ответ, появляется поверх разговора.";
 "settingsAppearanceSideBySide" = "Показывать виды рядом в широких окнах";
@@ -5202,9 +5245,15 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "Удалить тему %1$@";
 "settingsAppearanceThemeYours" = "Ваши";
 "settingsAppearanceThemeYoursNote" = "Ваши собственные темы есть на каждом компьютере. Удалённая тема исчезает со всех, а компьютер, где она выбрана, возвращается к тёмной или светлой.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Тонировка окна";
 "settingsAppearanceWashDescription" = "Насколько цвет темы закрывает размытый фон. По умолчанию — 40 %%.";
 "settingsAppearanceWashValue" = "Непрозрачность %1$@ %%";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Добавить время";
 "settingsAutomationBack" = "Назад";
 "settingsAutomationBroughtNote" = "Появилась вместе с руководством Heartbeat. Чтобы изменить или удалить её, выключите это руководство в разделе Настройки → Руководства.";
@@ -5586,6 +5635,8 @@
 "settingsCrewActionsDescription" = "Сколько ваш экипаж делает без вашего согласия. «Полный доступ» выполняет каждую команду и каждую правку. В режиме «Автоматическое ревью» ревьюер сначала проверяет каждую из них по правилам вашей организации. «Сначала спрашивать» выполняет команду или правку вне рабочей копии только после вашего согласия на карточке.";
 "settingsCrewActionsFull" = "Полный доступ";
 "settingsCrewActionsRunsAs" = "Ваш экипаж работает в режиме «%1$@» — ближайшем, который разрешает ваша организация.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Проверять действия экипажа";
 "settingsDecisionUseActionReviewReads" = "При автоматическом ревью каждая команда, веб-запрос или правка вне рабочей копии, которую собирается сделать член экипажа, проверяется до запуска, а рискованная останавливается. Читает действие, цель задачи, ваши слова, недавнюю работу члена экипажа и правила ревью вашей организации.";
 "settingsDecisionUseAwakeName" = "Не давать компьютеру уснуть, пока он работает";
@@ -6439,6 +6490,8 @@
 "settingsKeyboardAddBeside" = "Добавить к остальным";
 "settingsKeyboardAnywhere" = "Везде";
 "settingsKeyboardCancel" = "Отменить";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "Показывать карточки поверх других приложений";
 "settingsKeyboardCardOverlayArm" = "Карточки поверх других приложений пока не работают на компьютере с Windows на Arm, поэтому этот переключатель остаётся выключенным.";
 "settingsKeyboardCardOverlayChange" = "Изменить клавишу";
@@ -6483,6 +6536,15 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Когда Cursorless включается, шляпы появляются сразу. Иначе они скрыты, пока вы их не покажете.";
 "settingsKeyboardCursorlessSize" = "Размер шляп";
 "settingsKeyboardCursorlessSizeDescription" = "Насколько шляпы крупнее или мельче обычного, в процентах.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
+"settingsKeyboardCursorlessSummaryOff" = "Шляпы Cursorless выключены";
+"settingsKeyboardCursorlessSummaryOn" = "Шляпы Cursorless включены";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Другие команды это сочетание не используют.";
 "settingsKeyboardHeading" = "Клавиатура";
 "settingsKeyboardJobChangesInputSource" = "Сочетание %1$@ меняет источник ввода";
@@ -6524,6 +6586,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Нет клавиши";
 "settingsKeyboardNoMatch" = "Нет подходящих команд";
 "settingsKeyboardNotTyping" = "Не во время набора";
@@ -6600,6 +6664,8 @@
 "settingsKeyboardWarningOption" = "Как только %1$@ станет сочетанием для команды, в текстовых полях оно больше ничего не напечатает.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ печатает «%1$@»; как только это сочетание станет командой, ни одно текстовое поле больше не получит от него этот символ.";
 "settingsKeyboardWhereLabel" = "Где работает %2$@ для команды «%1$@»";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Язык";
 "settingsLanguageDefault" = "%1$@ (по умолчанию)";
 "settingsLanguageDescription" = "Язык надписей Infinitary и язык, на котором вам пишут старпом и экипаж.";
@@ -8434,6 +8500,7 @@
 "shellTopBarRestore" = "Восстановить";
 "shellTopBarSettings" = "Настройки";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Не удалось распознать речь. Вы по-прежнему можете печатать.";
 "shellUpdateAlpha" = "Альфа-обновления";
 "shellUpdateAvailable" = "Доступно обновление: %1$@";
@@ -8831,6 +8898,14 @@
 "updateDownloadRefused" = "Загрузка не началась (сервер ответил кодом %1$@). Попробуйте позже.";
 "updateDownloadStopped" = "Загрузка остановилась, не завершившись. Попробуйте снова.";
 "updateDownloadUnreachable" = "Infinitary не удалось получить доступ к загрузке. Проверьте подключение и попробуйте снова.";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotSwapped" = "Infinitary started replacing this app with version %1$@, but this app is still the older one, so it stopped trying. Install that version by hand.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed with a different certificate than this app (%2$@ against %1$@), so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "Не удалось запустить установщик, поэтому ничего не установлено.";
 "updateLinuxInstallerNeeds" = "Системный установщик остановился, поэтому ничего не изменилось. Ему не удалось установить то, что нужно этой версии: %1$@.";
 "updateMacNotStaged" = "Обновление загружено, но его не удалось подготовить к замене этой копии, поэтому ничего не изменилось. Попробуйте снова или скачайте образ диска со страницы выпусков.";
@@ -8876,6 +8951,7 @@
 "updateWindowsShutdownTimeout" = "Закрытие Infinitary заняло больше пяти минут, поэтому обновление остановлено и ничего не установлено.";
 "viewBrowserAddressUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы вводить адрес здесь.";
 "viewBrowserHttpUpdateThere" = "Обновите Infinitary на компьютере %1$@, чтобы открывать здесь сайты по http.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Этот компьютер снова может управлять вашим старпомом на компьютере %1$@.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

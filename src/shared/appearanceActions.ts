@@ -20,19 +20,26 @@ import {
   buildContentsValue,
   cardBackValue,
   choiceLeavesAtOnceValue,
+  computerLinksValue,
   crewFinishesDeclaredValue,
   crewGroupingValue,
   crewLabelsValue,
   crewModelNamesValue,
   fastPathPressesValue,
   newOpensCardsValue,
+  readCardsAloudValue,
   sendOpensConversationValue,
   sideBySideValue,
   sizeValue,
   taskKeyNamesValue,
+  tradeoffChartValue,
   washValue,
+  zenOfferedValue,
+  zenValue,
 } from "./settingValues";
+import { tradeoffChartSchema } from "./tradeoffChartStyle";
 import { DEFAULT_USAGE_UNIT, usageUnitSchema } from "./usage";
+import { viewFollowLines } from "./viewFollowActions";
 
 /** What a crew labels change's Activity line says each choice shows. */
 // i18n-exempt: a catalog action's Activity line without doneSaid stays English (docs/i18n.md, "Saved facts")
@@ -51,6 +58,7 @@ const CREW_LABEL_DONE: Record<CrewLabels, string> = {
 export const appearanceLines = {
   ...hatsLines,
   ...lineEnderLines,
+  ...viewFollowLines,
   "window-wash": {
     fields: ["washStrength"],
     area: "appearance",
@@ -189,6 +197,20 @@ export const appearanceLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the app ${v.on ? "finishes" : "leaves"} what a crewmate declared`,
   },
+  "read-cards-aloud": {
+    fields: ["readCardsAloud"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Read cards aloud, when asked: on (the default) puts a Read aloud button on each card in this window, which reads the card in this computer's own voice with Pause, Stop, line steps and speed; off removes the button and stops any reading. It changes only this window, never a card or another device.",
+    toRequest: (v, current) => [{ ...(current as Appearance), readCardsAloud: v.on }],
+    readValue: readCardsAloudValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `cards ${v.on ? "offer Read aloud" : "are not read aloud"}`,
+  },
   "build-contents": {
     fields: ["buildContents"],
     area: "general",
@@ -231,6 +253,62 @@ export const appearanceLines = {
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `the Fast path presses ${v.on ? "drawn" : "hidden"}`,
   },
+  "computer-links": {
+    fields: ["computerLinks"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Link the person's computers' addresses in cards, when asked: on (the default) makes one of the person's computers written in a card or its thread by its short name and a port, such as macbook:8300, a link that opens that computer's page over plain http in their browser; off leaves those words plain and opens none of them. Addresses with https:// and this computer's own addresses link either way. It changes only how cards are drawn and opened, never a card's words.",
+    toRequest: (v, current) => [{ ...(current as Appearance), computerLinks: v.on }],
+    readValue: computerLinksValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `computer addresses in cards ${v.on ? "linked" : "left as words"}`,
+  },
+  "zen-mode-offered": {
+    fields: ["zenOffered", "zen"],
+    sets: (v) => (v.on ? ["zenOffered"] : ["zenOffered", "zen"]),
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Offer Zen mode, when asked: on (the default) offers Zen mode's top bar button, its key, its View menu item and its words in command search; off removes the button, key and words, greys out the View menu item, and leaves Zen mode if this computer's window was in it. It changes only what this computer's window offers, never any card.",
+    toRequest: (v, current) => [
+      {
+        ...(current as Appearance),
+        zenOffered: v.on,
+        // A window left in Zen when the switch goes off would have no way back, so it leaves.
+        ...(v.on ? {} : { zen: false }),
+      },
+    ],
+    readValue: zenOfferedValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Zen mode ${v.on ? "offered" : "not offered"}`,
+  },
+  "zen-mode": {
+    fields: ["zen"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ on: z.boolean() }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "Zen mode, when asked, \"zen mode\": on takes this computer's window to the whole screen, hides the top bar until the pointer rests on the top edge and folds the side panels; off brings the usual window back. It works only while Zen mode is offered (the zen-mode-offered line). Its key, the View menu and command search turn it too. It changes only how this computer's window looks, never any card.",
+    toRequest: (v, current) => {
+      if (v.on && (current as Appearance).zenOffered === false)
+        throw new Error(
+          "Zen mode is not offered, so this window cannot enter it. Turn the zen-mode-offered line on first, if the captain asked for that.",
+        );
+      return [{ ...(current as Appearance), zen: v.on }];
+    },
+    readValue: zenValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `Zen mode ${v.on ? "on" : "off"}`,
+  },
   "task-key-names": {
     fields: ["taskKeyNames"],
     area: "appearance",
@@ -244,6 +322,20 @@ export const appearanceLines = {
     readValue: taskKeyNamesValue,
     // i18n-exempt: served to the first mate, a model, never shown
     done: (v) => `task keys ${v.on ? "as project names" : "as short codes"}`,
+  },
+  "tradeoff-chart": {
+    fields: ["tradeoffChart"],
+    area: "appearance",
+    tier: "asked",
+    change: "inf:settings:appearance:set",
+    current: "inf:settings:appearance:get",
+    value: z.strictObject({ chart: tradeoffChartSchema }),
+    // i18n-exempt: served to the first mate, a model, never shown
+    line: "How this window draws a card's tradeoff tables, when asked: bars (the default) draws each option once, with a bar of three steps for each heading; radar draws two headings as a plane and three or more as a small radar for each option. It changes only how this window draws the chart: write tradeoff tables as before, and a phone or a shared page draws bars.",
+    toRequest: (v, current) => [{ ...(current as Appearance), tradeoffChart: v.chart }],
+    readValue: tradeoffChartValue,
+    // i18n-exempt: served to the first mate, a model, never shown
+    done: (v) => `tradeoff charts drawn as ${v.chart === "radar" ? "the radar" : "bars"}`,
   },
   "crew-grouping": {
     fields: ["crewGrouping"],

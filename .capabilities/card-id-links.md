@@ -1,0 +1,25 @@
+# Card ids in the Conversation and card threads open their card
+
+- Status: kept (compared with upstream main ca8c765a7 and release v0.8.17 df7f49162)
+- Commits: named by the docs commit that follows the landing
+- Upstream change: none
+
+## What
+
+A card id the first mate or a crewmate writes in a Conversation reply or a card's thread, such as `card-fm-13-dd1cb9`, becomes a link on the iPhone, iPad, Mac and web view once the computer confirms it keeps that card (the `inf:cards:named` read). An id it does not keep, such as `card-in-front`, stays text. A tap, click or Enter opens the card as the Conversation's tile does: one on the stage comes forward, one put aside comes back, an ended one opens as a past card, and a past card opened from a thread returns to that thread on Hide. On the phone, the task keys of the board's tasks in those words link too and open the task's record. The reply line above the message box stays a door to the Conversation.
+
+## Why
+
+Cards were named in words people could not follow without searching for them. The captain asked for card references to turn into links "so I can navigate to them easier" (FORK-157's plan, approved with every question as proposed: keys yes, words as the id written).
+
+## Where it lives
+
+src/shared/cardRefs.ts (the id rule), the `inf:cards:named` read (`EndedCards.named` in src/core/orchestrator/endedCards.ts, reached from src/core/dispatcher.ts) and its contract change, src/renderer/src/cards/LinkedText.tsx and cardLinks.ts, `openCardFromConversation` in src/renderer/src/app/stackActions.ts, ios/Infinitary/InfinitaryApp/PhoneCardLinks.swift, PhoneLinkedWords.swift in the phone kit, `PhoneMessageContext.openCard` in PhoneWorkspace.swift, the design skill's Card ids rule, docs/composer.md, docs/ios.md, docs/card-threads.md, docs/keyboard.md, release-notes/changes/card-ids-as-links.json
+
+## Checked against upstream
+
+Upstream main's Conversation and card threads draw card ids as plain text, and it has no `inf:cards:named` read.
+
+## For the merge
+
+Keep, unless upstream links card ids itself; then keep upstream's read and rule and drop this one. The fork's phone words and the Mac's `LinkedText` share one id rule, so a change to the rule on either side changes both and the generated phone fixtures.

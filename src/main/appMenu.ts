@@ -47,6 +47,10 @@ export type AppMenuActions = {
   whatsNew: () => boolean;
   /** Whether this copy can check for updates: Check for Updates… is greyed out on one that cannot. */
   checksUpdates: () => boolean;
+  /** Whether Zen mode is offered: its View item is greyed out while it is not. */
+  zenOffered: () => boolean;
+  /** Whether this computer's window is in Zen mode, which names the View item Enter or Leave. */
+  zenOn: () => boolean;
 };
 
 const DEVELOPER_ROLES = new Set(["reload", "forcereload", "toggledevtools"]);
@@ -88,6 +92,17 @@ function settingsItems(bindings: Bindings, actions: AppMenuActions): MenuItemCon
     },
     { id: "keyboard-reset-all", label: m.menuResetAllKeys(), click: () => actions.resetAllKeys() },
   ];
+}
+
+/** The View menu's Enter Zen Mode or Leave Zen Mode, which tells the page the command its key would. */
+function zenItem(bindings: Bindings, actions: AppMenuActions): MenuItemConstructorOptions {
+  return {
+    id: "window-zen",
+    label: actions.zenOn() ? m.menuZenLeave() : m.menuZenEnter(),
+    accelerator: menuAccelerator("window.zen", bindings),
+    enabled: actions.zenOffered(),
+    click: () => actions.shell("window.zen"),
+  };
 }
 
 /** The Help menu's What’s New, which tells the page the same command its key would. */
@@ -198,6 +213,8 @@ export function appMenuTemplate(
           },
         ];
       const submenu = item.submenu ? copy(item.submenu) : undefined;
+      if (submenu && role === "viewmenu")
+        submenu.push({ type: "separator" }, zenItem(bindings, actions));
       if (submenu && role === "appmenu") {
         const at = submenu.findIndex((entry) => entry.role?.toLowerCase() === "about") + 1;
         submenu.splice(at, 0, ...settingsItems(bindings, actions));

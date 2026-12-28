@@ -1079,6 +1079,10 @@
             "type": "string",
             "const": "deb"
           },
+          "view": {
+            "type": "boolean",
+            "const": true
+          },
           "check": {
             "type": "boolean",
             "const": true
@@ -46757,6 +46761,57 @@
             "type": "null"
           }
         ]
+      }
+    },
+    "inf:cards:named": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "minItems": 1,
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "title": {
+              "type": "string"
+            },
+            "place": {
+              "type": "string",
+              "enum": [
+                "stage",
+                "aside",
+                "ended"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "place"
+          ]
+        }
       }
     },
     "inf:cards:search": {
@@ -123540,6 +123595,9 @@
           "cardBack": {
             "type": "boolean"
           },
+          "readCardsAloud": {
+            "type": "boolean"
+          },
           "buildContents": {
             "type": "boolean"
           },
@@ -123558,8 +123616,30 @@
           "fastPathPresses": {
             "type": "boolean"
           },
+          "windowTitleNamesView": {
+            "type": "boolean"
+          },
+          "nextTabFollowsView": {
+            "type": "boolean"
+          },
+          "computerLinks": {
+            "type": "boolean"
+          },
+          "zenOffered": {
+            "type": "boolean"
+          },
+          "zen": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
+          },
+          "tradeoffChart": {
+            "type": "string",
+            "enum": [
+              "bars",
+              "radar"
+            ]
           },
           "ambientMusic": {
             "type": "boolean"
@@ -136430,6 +136510,9 @@
               "cardBack": {
                 "type": "boolean"
               },
+              "readCardsAloud": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -136448,8 +136531,30 @@
               "fastPathPresses": {
                 "type": "boolean"
               },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
+                "type": "boolean"
+              },
+              "computerLinks": {
+                "type": "boolean"
+              },
+              "zenOffered": {
+                "type": "boolean"
+              },
+              "zen": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
+              },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
               },
               "ambientMusic": {
                 "type": "boolean"
@@ -138458,6 +138563,9 @@
           "cardBack": {
             "type": "boolean"
           },
+          "readCardsAloud": {
+            "type": "boolean"
+          },
           "buildContents": {
             "type": "boolean"
           },
@@ -138476,8 +138584,30 @@
           "fastPathPresses": {
             "type": "boolean"
           },
+          "windowTitleNamesView": {
+            "type": "boolean"
+          },
+          "nextTabFollowsView": {
+            "type": "boolean"
+          },
+          "computerLinks": {
+            "type": "boolean"
+          },
+          "zenOffered": {
+            "type": "boolean"
+          },
+          "zen": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
+          },
+          "tradeoffChart": {
+            "type": "string",
+            "enum": [
+              "bars",
+              "radar"
+            ]
           },
           "ambientMusic": {
             "type": "boolean"
@@ -141143,6 +141273,9 @@
               "cardBack": {
                 "type": "boolean"
               },
+              "readCardsAloud": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -141161,8 +141294,30 @@
               "fastPathPresses": {
                 "type": "boolean"
               },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
+                "type": "boolean"
+              },
+              "computerLinks": {
+                "type": "boolean"
+              },
+              "zenOffered": {
+                "type": "boolean"
+              },
+              "zen": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
+              },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
               },
               "ambientMusic": {
                 "type": "boolean"
@@ -144741,6 +144896,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [
@@ -144867,6 +145030,14 @@
                 "type": "integer",
                 "minimum": -100,
                 "maximum": 100
+              },
+              "stability": {
+                "type": "string",
+                "enum": [
+                  "greedy",
+                  "balanced",
+                  "stable"
+                ]
               }
             },
             "required": [
@@ -144992,6 +145163,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [
@@ -145002,6 +145181,36 @@
           "sizeAdjustment",
           "verticalOffset"
         ]
+      }
+    },
+    "inf:settings:type-at-cursor:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "boolean"
+      }
+    },
+    "inf:settings:type-at-cursor:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "boolean"
       }
     },
     "inf:settings:cursorless-cheatsheet:get": {
@@ -145122,6 +145331,61 @@
         },
         "required": [
           "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:card-button-words:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      }
+    },
+    "inf:settings:card-button-words:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },
@@ -149643,6 +149907,120 @@
       },
       "response": {
         "type": "boolean"
+      }
+    },
+    "inf:daily-lock:get": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
+    "inf:daily-lock:confirm": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
+    "inf:daily-lock:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "boolean"
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
       }
     },
     "inf:secrets:approvals": {
@@ -165638,9 +166016,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -165677,11 +166058,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -166364,9 +166750,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -166403,11 +166792,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -167310,9 +167704,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -167349,11 +167746,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -169279,6 +169681,109 @@
               "text"
             ]
           }
+        ]
+      }
+    },
+    "inf:tool-activity:ran": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "call": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "tool",
+                      "command"
+                    ]
+                  },
+                  "tool": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "ran": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "error"
+                    ]
+                  },
+                  "durationMs": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "args": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "argsOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "returned": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "returnedOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "pictures": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "at",
+                  "kind",
+                  "tool",
+                  "ran",
+                  "outcome",
+                  "durationMs",
+                  "args",
+                  "argsOmitted",
+                  "returned",
+                  "returnedOmitted",
+                  "pictures"
+                ]
+              }
+            },
+            "required": [
+              "call"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
         ]
       }
     },
@@ -181784,6 +182289,114 @@
               "ok"
             ]
           }
+        ]
+      }
+    },
+    "inf:work:tool-activity": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "call": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "tool",
+                      "command"
+                    ]
+                  },
+                  "tool": {
+                    "type": "string",
+                    "maxLength": 200
+                  },
+                  "ran": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "ok",
+                      "error"
+                    ]
+                  },
+                  "durationMs": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "args": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "argsOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "returned": {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "returnedOmitted": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "pictures": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "at",
+                  "kind",
+                  "tool",
+                  "ran",
+                  "outcome",
+                  "durationMs",
+                  "args",
+                  "argsOmitted",
+                  "returned",
+                  "returnedOmitted",
+                  "pictures"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "call"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
         ]
       }
     },
@@ -201421,9 +202034,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -201460,11 +202076,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -202147,9 +202768,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202186,11 +202810,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -202953,9 +203582,12 @@
                       "integration-check",
                       "dictation",
                       "hats",
+                      "hats-type-at-cursor",
                       "hats-line-height",
                       "cursorless-card-cursor",
                       "cursorless-engine",
+                      "window-title-names-view",
+                      "next-tab-follows-view",
                       "firstmate-model",
                       "firstmate-account",
                       "crew-slots",
@@ -202992,11 +203624,16 @@
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
+                      "read-cards-aloud",
                       "build-contents",
                       "crew-finishes-declared",
                       "send-opens-conversation",
                       "fast-path-presses",
+                      "computer-links",
+                      "zen-mode",
+                      "zen-mode-offered",
                       "task-key-names",
+                      "tradeoff-chart",
                       "ambient-music",
                       "ambient-own-style",
                       "ambient-away",
@@ -203324,6 +203961,14 @@
             "type": "integer",
             "minimum": -100,
             "maximum": 100
+          },
+          "stability": {
+            "type": "string",
+            "enum": [
+              "greedy",
+              "balanced",
+              "stable"
+            ]
           }
         },
         "required": [
@@ -203357,6 +204002,35 @@
         ]
       }
     },
+    "inf:daily-lock:changed": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "locked": {
+            "type": "boolean"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "day": {
+            "type": "string"
+          },
+          "nextChangeAt": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "on",
+          "locked",
+          "confirmed",
+          "day",
+          "nextChangeAt"
+        ]
+      }
+    },
     "inf:settings:cursorless-cheatsheet": {
       "payload": {
         "type": "object",
@@ -203384,6 +204058,19 @@
         },
         "required": [
           "wordSeparators"
+        ]
+      }
+    },
+    "inf:settings:card-button-words": {
+      "payload": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
         ]
       }
     },
@@ -203560,6 +204247,9 @@
               "cardBack": {
                 "type": "boolean"
               },
+              "readCardsAloud": {
+                "type": "boolean"
+              },
               "buildContents": {
                 "type": "boolean"
               },
@@ -203578,8 +204268,30 @@
               "fastPathPresses": {
                 "type": "boolean"
               },
+              "windowTitleNamesView": {
+                "type": "boolean"
+              },
+              "nextTabFollowsView": {
+                "type": "boolean"
+              },
+              "computerLinks": {
+                "type": "boolean"
+              },
+              "zenOffered": {
+                "type": "boolean"
+              },
+              "zen": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
+              },
+              "tradeoffChart": {
+                "type": "string",
+                "enum": [
+                  "bars",
+                  "radar"
+                ]
               },
               "ambientMusic": {
                 "type": "boolean"

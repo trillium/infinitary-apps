@@ -244,6 +244,9 @@ export function useFrameController(
         ...(specRef.current.onSound
           ? { onSound: (sound) => specRef.current.onSound?.(sound) }
           : {}),
+        ...(specRef.current.onReadJump
+          ? { onReadJump: (line) => specRef.current.onReadJump?.(line) }
+          : {}),
         onTask: (point) => specRef.current.onTask?.(point, frameRef.current),
         onEntry: (id) => specRef.current.onEntry?.(id),
         ...(specRef.current.onEscape ? { onEscape: () => specRef.current.onEscape?.() } : {}),
@@ -372,6 +375,13 @@ export function useFrameController(
       taskNamed,
     );
   }, [taskKeys, taskLabels, taskNamed]);
+
+  const computers = spec.computers?.join(" ");
+  useEffect(() => {
+    controllerRef.current?.setComputers(
+      computers === undefined ? undefined : computers.split(" ").filter(Boolean),
+    );
+  }, [computers]);
 
   const litKey = spec.litKey ?? null;
   useEffect(() => {

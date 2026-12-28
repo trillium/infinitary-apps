@@ -1304,6 +1304,7 @@ export type PanelChangeSetting =
   | "card-back"
   | "card-size"
   | "choice-leaves-at-once"
+  | "computer-links"
   | "copy-stop"
   | "cost-limit"
   | "crew-finishes-declared"
@@ -1332,6 +1333,7 @@ export type PanelChangeSetting =
   | "hats"
   | "hats-line-height"
   | "cursorless-card-cursor"
+  | "hats-type-at-cursor"
   | "home-move-cancel"
   | "inbox-link"
   | "integration-check"
@@ -1341,6 +1343,7 @@ export type PanelChangeSetting =
   | "model-pins"
   | "models-check"
   | "new-opens-cards"
+  | "next-tab-follows-view"
   | "notifications"
   | "panel"
   | "panel-collapse"
@@ -1353,6 +1356,7 @@ export type PanelChangeSetting =
   | "project-runs-on"
   | "project-settings"
   | "projects-folder"
+  | "read-cards-aloud"
   | "refresh-usage"
   | "release-page"
   | "runbook"
@@ -1366,12 +1370,16 @@ export type PanelChangeSetting =
   | "summary-point"
   | "task-key-names"
   | "theme"
+  | "tradeoff-chart"
   | "update-channel"
   | "update-check"
   | "usage-unit"
   | "voice-model"
   | "window-size"
-  | "window-wash";
+  | "window-title-names-view"
+  | "window-wash"
+  | "zen-mode"
+  | "zen-mode-offered";
 
 /**
  * The settings a panel that names them (`manifest.json` `"actions"`) changes,

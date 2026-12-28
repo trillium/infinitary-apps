@@ -3,6 +3,8 @@ import { OWN_SPELLING, SPELLINGS } from "../codeNames";
 import { TYPING_CONTROL_SELECTOR } from "../keyboardOffer";
 import { KNOWLEDGE_ID_IN_TEXT } from "../knowledge";
 import {
+  COMPUTER_ADDRESS_IN_TEXT,
+  COMPUTER_NAME_JOINED_AFTER,
   FRAME_LINK_HREF_MAX,
   LOCALHOST_SUFFIX,
   LOOPBACK_HOSTS,
@@ -24,6 +26,7 @@ import { FRAME_KEYBOARD_SCRIPT } from "./frameKeyboardScript";
 import { FRAME_LINK_SCRIPT } from "./frameLinkScript";
 import { FRAME_PICTURE_SCRIPT } from "./framePictureScript";
 import { FRAME_PRESS_SCRIPT } from "./framePressScript";
+import { FRAME_READ_SCRIPT } from "./frameReadScript";
 import { FRAME_SOUND_SCRIPT } from "./frameSoundScript";
 import { FRAME_VISUAL_SCRIPT } from "./frameVisualScript";
 import { CLASSIC_WEBRTC_GUARD } from "./frameWebRtc";
@@ -150,7 +153,8 @@ import { READ_VALUE_DECODER } from "./readTransfer";
  * once the host names them (`tasks`, `entries`): `FRAME_LINK_SCRIPT`
  * (./frameLinkScript.ts) posts the one-way `task` and `entry` messages. Its
  * ADDRESSES written as words are linked once a card's host says so
- * (`addresses` on `keys`), and open as any link does.
+ * (`addresses` on `keys`), a computer's short name and port among them for
+ * the names its `computers` message holds, and open as any link does.
  *
  * A finger's PRESS held from 0.12 s up, and in Point at any press on a part,
  * acts on its own release: `FRAME_PRESS_SCRIPT` (./framePressScript.ts)
@@ -223,6 +227,7 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   ${FRAME_ANNOTATION_SCRIPT}
   ${FRAME_FIND_SCRIPT}
   ${FRAME_HATS_SCRIPT}
+  ${FRAME_READ_SCRIPT}
   ${FRAME_VISUAL_SCRIPT}
   var nextId = 1;
   var pending = {};
@@ -248,9 +253,11 @@ export const FRAME_BRIDGE_SCRIPT = `${CLASSIC_WEBRTC_GUARD}(function () {
   var LOOPBACK_HOSTS = ${JSON.stringify(LOOPBACK_HOSTS)};
   var LOCALHOST_SUFFIX = ${JSON.stringify(LOCALHOST_SUFFIX)};
   var ADDRESS_MAX = ${FRAME_LINK_HREF_MAX};
+  var COMPUTER_ADDRESS_IN_TEXT = new RegExp(${JSON.stringify(COMPUTER_ADDRESS_IN_TEXT)}, "gi");
+  var COMPUTER_NAME_JOINED_AFTER = ${JSON.stringify(COMPUTER_NAME_JOINED_AFTER)};
   var keys = { known: null, rested: null, quiet: null, lit: null, labels: null, named: false, nameRe: null, byName: {} };
   var entries = { known: null };
-  var addresses = { on: false };
+  var addresses = { on: false, computers: null };
   var caps = { pictures: false, escape: false, expand: false, sound: false };
   var held = { element: null, start: null, end: null, direction: null };
   var listen = EventTarget.prototype.addEventListener;
@@ -548,6 +555,19 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
         relabel();
         linkWords();
       }
+    } else if (data.type === "computers") {
+      var names = {};
+      var listed = false;
+      (Array.isArray(data.names) ? data.names : []).forEach(function (name) {
+        if (typeof name === "string") { names[name.toLowerCase()] = true; listed = true; }
+      });
+      addresses.computers = listed ? names : null;
+      if (!addresses.on) return;
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", linkWords, { once: true });
+      else {
+        unlinkAddresses();
+        linkWords();
+      }
     } else if (data.type === "lit") {
       keys.lit = typeof data.key === "string" ? data.key : null;
       markLit();
@@ -654,6 +674,12 @@ ${FRAME_EXPAND_SCRIPT}${FRAME_SOUND_SCRIPT}${FRAME_CANVAS_SCRIPT}
     } else if (data.type === "find-read") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
       readFind(data.seq);
+    } else if (data.type === "read") {
+      if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1) return;
+      readLines(data.seq);
+    } else if (data.type === "reading") {
+      if (data.document !== documentId) return;
+      aloud.on = data.on === true;
     } else if (data.type === "find-mark") {
       if (data.document !== documentId || !Number.isSafeInteger(data.seq) || data.seq < 1 || !Number.isSafeInteger(data.mark) || data.mark < 1) return;
       markFind(data);
@@ -1062,4 +1088,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-L7HbYna1Bf/tWyrlb8EsEt98xnNYeIZbYwZP7I4NRgY=";
+export const FRAME_BRIDGE_SHA256 = "sha256-O3lCXbG7G1ErYbphi4xTCGAUi871hDEweiw9mt0PqAA=";

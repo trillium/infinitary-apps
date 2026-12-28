@@ -1519,6 +1519,8 @@
   "settingsKeyboardCursorlessShowOnStartDescription": "Quand Cursorless s’active, les chapeaux s’affichent aussitôt. Sinon ils restent masqués jusqu’à ce que vous les affichiez.",
   "settingsKeyboardCursorlessSize": "Taille des chapeaux",
   "settingsKeyboardCursorlessSizeDescription": "De combien les chapeaux sont plus grands ou plus petits que la normale, en pourcentage.",
+  "settingsKeyboardCursorlessSummaryOff": "Les chapeaux Cursorless sont désactivés",
+  "settingsKeyboardCursorlessSummaryOn": "Les chapeaux Cursorless sont activés",
   "settingsKeyboardFree": "Aucune autre commande ne l’utilise.",
   "settingsKeyboardHeading": "Clavier",
   "settingsKeyboardJobChangesInputSource": "{key} change de source de saisie",

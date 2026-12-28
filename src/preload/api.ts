@@ -308,6 +308,7 @@ export function createApi(
       onCommand: (listener) => subscribe("inf:keyboard:command", listener),
       onRunAsked: (listener) => subscribe("inf:keyboard:run-asked", listener),
       answerRun: (id, answer) => invoke("inf:keyboard:run-answer", id, answer),
+      reportTalonState: (state) => invoke("inf:keyboard:talon-state", state),
       onMove: (listener) => subscribe("inf:keyboard:move", listener),
       onTaken: (listener) => subscribe("inf:keyboard:taken", () => listener()),
       run: (command) => invoke("inf:keyboard:run", command),
@@ -508,6 +509,7 @@ export function createApi(
       draft: (cardId, change) => invoke("inf:cards:draft", cardId, change),
       screenShown: (shown) => invoke("inf:screens:shown", shown),
       past: (cardId) => invoke("inf:cards:past", cardId),
+      named: (ids) => invoke("inf:cards:named", [...ids]),
       showPast: (cardId) => invoke("inf:cards:show-past", cardId),
       openPage: (cardId) => invoke("inf:cards:open-page", cardId),
       data: (name) => invoke("inf:cards:data", name),
@@ -671,6 +673,11 @@ export function createApi(
         readableRequest("inf:settings:line-enders:set", () =>
           invoke("inf:settings:line-enders:set", setting),
         ),
+      getTypeAtCursor: () => invoke("inf:settings:type-at-cursor:get"),
+      setTypeAtCursor: (on) =>
+        readableRequest("inf:settings:type-at-cursor:set", () =>
+          invoke("inf:settings:type-at-cursor:set", on),
+        ),
       onCursorlessCheatsheet: (listener) =>
         subscribe("inf:settings:cursorless-cheatsheet", listener),
       getCursorlessCheatsheet: () =>
@@ -689,6 +696,15 @@ export function createApi(
       setCursorlessEngine: (setting) =>
         readableRequest("inf:settings:cursorless-engine:set", () =>
           invoke("inf:settings:cursorless-engine:set", setting),
+        ),
+      onCardButtonWords: (listener) => subscribe("inf:settings:card-button-words", listener),
+      getCardButtonWords: () =>
+        readableRequest("inf:settings:card-button-words:get", () =>
+          invoke("inf:settings:card-button-words:get"),
+        ),
+      setCardButtonWords: (setting) =>
+        readableRequest("inf:settings:card-button-words:set", () =>
+          invoke("inf:settings:card-button-words:set", setting),
         ),
       getRunbooks: () => invoke("inf:settings:runbooks:get"),
       readRunbook: (id) => invoke("inf:settings:runbooks:files", id),
@@ -867,6 +883,13 @@ export function createApi(
             invoke("inf:home-update:channel", channel),
           ),
       },
+    },
+    dailyLock: {
+      get: () => invoke("inf:daily-lock:get"),
+      confirm: () =>
+        readableRequest("inf:daily-lock:confirm", () => invoke("inf:daily-lock:confirm")),
+      set: (on) => readableRequest("inf:daily-lock:set", () => invoke("inf:daily-lock:set", on)),
+      onChange: (listener) => subscribe("inf:daily-lock:changed", listener),
     },
     releaseNotes: {
       list: () => invoke("inf:release-notes:list"),

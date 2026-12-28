@@ -1,3 +1,4 @@
+import { DEFAULT_HATS } from "@shared/hats";
 import { expect, test, vi } from "vitest";
 import {
   Position,
@@ -6,7 +7,7 @@ import {
   Selection,
 } from "../../src/renderer/src/cursorless/lib-common/index";
 import { cardRectsNow } from "../../src/renderer/src/hats/frameActs";
-import { editorsOver } from "../../src/renderer/src/hats/hatAllocator";
+import { allocateOver, editorsOver } from "../../src/renderer/src/hats/hatAllocator";
 import type { HatLine } from "../../src/renderer/src/hats/hatTargets";
 import { scanHatLines } from "../../src/renderer/src/hats/hatTargets";
 import {
@@ -28,6 +29,8 @@ installDoorPage();
  * Intent (the captain's answer on the review of FORK-57, "build Talon on card
  * words into this change"): a Talon command on a card word runs through the
  * card's own page, which reads, selects, scrolls to, follows and edits it.
+ * Crown names the word itself to the page, not its line's start (the captain:
+ * "I can crown jury ... that will move the screens area to ... the J token").
  */
 /** The read of the card page the stand-in has last answered, which a card's measured places belong to. */
 let readSeq = 7;
@@ -76,6 +79,7 @@ test("a card page's word is selected, followed, scrolled to and edited through i
     await editor.openLink(new Range(1, 0, 1, 4));
     await editor.revealRange(new Range(1, 5, 1, 10));
     await editor.revealLine(1, RevealLineAt.bottom);
+    await editor.revealRangeAt(new Range(1, 5, 1, 10), RevealLineAt.top);
     await editor.edit([{ range: new Range(1, 0, 1, 5), text: "" }]);
     expect(
       asked.map(({ act, from, to, word, block, text, seq, line }) => ({
@@ -119,7 +123,26 @@ test("a card page's word is selected, followed, scrolled to and edited through i
         seq: 7,
         line: 3,
       },
-      { act: "scroll", from: 0, to: 1, word: "C", block: "end", text: undefined, seq: 7, line: 3 },
+      {
+        act: "scroll",
+        from: 0,
+        to: 10,
+        word: "Card words",
+        block: "end",
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
+      {
+        act: "scroll",
+        from: 5,
+        to: 10,
+        word: "words",
+        block: "start",
+        text: undefined,
+        seq: 7,
+        line: 3,
+      },
       { act: "edit", from: 0, to: 5, word: "Card ", block: undefined, text: "", seq: 7, line: 3 },
     ]);
   });
@@ -291,6 +314,48 @@ test("a selection over window text and a card page keeps the window's, and one o
   });
 });
 
+/**
+ * Intent (FORK-909, the captain: "I can crown jury, for example, and that will move the screens area to the
+ * center of the J token"): Talon names the hats drawn when its phrase began, and the card may be read again
+ * before the crown lands, so the window still moves its own list to where the page just measured the word:
+ * the word's top at the list's top less its --space-6 reading margin, 32 pixels here.
+ */
+test("crown on a card word of a read the page has since replaced still moves the window's list", async () => {
+  const root = mount(
+    `<p>Window words here.</p><div id="list" style="height:200px;overflow:auto;--space-6:32px"><div style="height:400px"></div><div id="slot"></div><div style="height:900px"></div></div>`,
+  );
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const list = root.querySelector("#list") as HTMLElement;
+  const frame = document.createElement("iframe");
+  frame.style.cssText = "display:block;height:300px;border:0";
+  root.querySelector("#slot")?.append(frame);
+  const stop = trackFrame({ current: frame }, {
+    hatsAct: async () => "done",
+    // The page measures the word 20 pixels down its own view.
+    hatsMeasure: async () => [[[10, 20, 30, 12]]],
+    // The line below belongs to read 7, and the page has answered read 8 since.
+    hatsReadSeq: () => 8,
+    returnFocus: () => {},
+  } as never);
+  const cardLine = {
+    ...windowLine,
+    text: "Card words",
+    segments: [],
+    inFrame: { frame, seq: 7, index: 3, scale: 1, writable: 0 },
+  } as unknown as HatLine;
+  try {
+    const editor = new WindowEditor([windowLine, cardLine], [0, 2 ** 24], 0);
+    editor.goLive();
+    await editor.revealRangeAt(new Range(1, 5, 1, 10), RevealLineAt.top);
+    const wordTop = frame.getBoundingClientRect().top + 20;
+    expect(Math.abs(wordTop - (list.getBoundingClientRect().top + 32))).toBeLessThanOrEqual(1);
+  } finally {
+    stop();
+    scan.release();
+  }
+});
+
 /** Intent (the review of FORK-57): with a card focused, the cursor hats are ranked from stays on a line of the window's own text. */
 test("the reference cursor stays off a card page's line even when it is the nearest", () => {
   mount(`<p>Window words here.</p>`);
@@ -308,4 +373,125 @@ test("the reference cursor stays off a card page's line even when it is the near
   const { page } = editorsOver([cardLine, windowLine], { x: cardLine.left, y: cardLine.top });
   expect(page?.selections[0]?.active.line).toBe(1);
   scan.release();
+});
+
+/**
+ * Intent (FORK-909, the captain: "we will need to recalculate hats based on cursor position ... I like
+ * greedy hat reallocation in cursorless"): hats rank from the cursor. While a card holds focus, that is
+ * where its page said its cursor is, so the word there wears the gray hat; with no cursor in the page,
+ * the window's own text nearest the focused control does.
+ */
+test("while a card holds focus, the word at its page's cursor wears the gray hat", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  // Each card line is its own text, as the page reads it, so it takes its own place in the window's document.
+  const owners = [{}, {}, {}];
+  const cardLine = (index: number, cursor?: number) =>
+    ({
+      ...windowLine,
+      owner: owners[index],
+      ownerBase: 0,
+      ownerText: "aa",
+      text: "aa",
+      segments: [],
+      inFrame: {
+        frame,
+        seq: 7,
+        index,
+        scale: 1,
+        writable: 0,
+        ...(cursor === undefined ? {} : { cursor }),
+      },
+    }) as unknown as HatLine;
+  const grayOn = (lines: HatLine[]) =>
+    allocateOver(lines, DEFAULT_HATS, { x: windowLine.left, y: windowLine.top })
+      .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
+      .map((hat) => hat.token.range.start.line);
+  try {
+    frame.focus();
+    expect(document.activeElement).toBe(frame);
+    expect(grayOn([windowLine, cardLine(0), cardLine(1), cardLine(2, 1)])).toEqual([3]);
+    expect(grayOn([windowLine, cardLine(0), cardLine(1), cardLine(2)])).toEqual([1]);
+  } finally {
+    frame.remove();
+    scan.release();
+  }
+});
+
+/**
+ * Intent (FORK-909, as above): a card's block of code is a file of its own (docs/hats.md, "Code scopes"),
+ * and its words still rank from the page's cursor beside the window's prose, so the word at the cursor in
+ * the block wears the gray hat, not the block's word nearest the window's text.
+ */
+test("while a card holds focus, the word at its page's cursor in a block of code wears the gray hat", () => {
+  mount(`<p>Window words here.</p>`);
+  const scan = scanHatLines();
+  const [windowLine] = scan.lines as [HatLine];
+  const frame = document.createElement("iframe");
+  document.body.append(frame);
+  const block = {};
+  const owners = [{}, {}, {}];
+  const codeLine = (index: number, cursor?: number) =>
+    ({
+      ...windowLine,
+      owner: owners[index],
+      ownerBase: 0,
+      ownerText: "aa",
+      text: "aa",
+      segments: [],
+      code: { block, language: "typescript" },
+      inFrame: {
+        frame,
+        seq: 7,
+        index,
+        scale: 1,
+        writable: 0,
+        ...(cursor === undefined ? {} : { cursor }),
+      },
+    }) as unknown as HatLine;
+  try {
+    frame.focus();
+    expect(document.activeElement).toBe(frame);
+    const gray = allocateOver(
+      [windowLine, codeLine(0), codeLine(1), codeLine(2, 1)],
+      DEFAULT_HATS,
+      { x: windowLine.left, y: windowLine.top },
+    )
+      .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
+      .map(
+        (hat) =>
+          `${hat.token.editor.id.startsWith("code") ? "code" : "page"} ${hat.token.range.start.line}`,
+      );
+    expect(gray).toEqual(["code 2"]);
+  } finally {
+    frame.remove();
+    scan.release();
+  }
+});
+
+/**
+ * Intent (FORK-909, as above): while a text box holds focus, its hats rank from its caret, not from its
+ * first line, and its words come before the window's, even when a line of the window is nearer.
+ */
+test("while a text box holds focus, the word at its caret wears the gray hat", () => {
+  mount(`<p>aa</p><textarea rows="4" style="width:300px">aa\naa\naa</textarea>`);
+  const box = document.querySelector("textarea") as HTMLTextAreaElement;
+  box.focus();
+  // The third line starts at character 6 of "aa\naa\naa".
+  box.setSelectionRange(7, 7);
+  const scan = scanHatLines();
+  try {
+    const paragraph = document.querySelector("p")?.getBoundingClientRect() as DOMRect;
+    const gray = allocateOver(scan.lines, DEFAULT_HATS, { x: paragraph.left, y: paragraph.top })
+      .filter((hat) => hat.hatStyle === "default" && hat.token.text === "aa")
+      .map(
+        (hat) => `${"field" in hat.token.editor ? "box" : "page"} ${hat.token.range.start.line}`,
+      );
+    expect(gray).toEqual(["box 2"]);
+  } finally {
+    scan.release();
+  }
 });

@@ -1093,6 +1093,7 @@
     <string name="cardLeaveHide">Ẩn</string>
     <string name="cardLeaveHidePanelRest">Ẩn · chế độ xem vẫn có thể mở lại</string>
     <string name="cardLeaveHideRest">Ẩn · tác vụ vẫn tiếp tục</string>
+    <string name="cardLinkGone">Thẻ đó không còn nữa.</string>
     <string name="cardLinkInputEmpty">Chưa có gì đến từ liên kết.</string>
     <string name="cardLinkInputLead">Những người có liên kết đã viết những điều này. Tên là do họ tự nhập và chưa ai kiểm tra.</string>
     <string name="cardLinkInputOpen">Từ liên kết: %1$s</string>
@@ -1199,6 +1200,17 @@
     <string name="cardPlanCritiqueStarting">Phản biện: đang bắt đầu.</string>
     <string name="cardPlanCritiqueStopped">Phản biện: chưa chạy, vì nó đã dừng trước khi báo cáo.</string>
     <string name="cardQuickAnswer">Trả lời nhanh</string>
+    <string name="cardReadAloud">Read aloud</string>
+    <string name="cardReadAloudChoices">Choices</string>
+    <string name="cardReadAloudDefault">%1$s, the default</string>
+    <string name="cardReadAloudLines">Line %2$s of %1$s</string>
+    <string name="cardReadAloudNext">Next line</string>
+    <string name="cardReadAloudPrevious">Previous line</string>
+    <string name="cardReadAloudRecommended">%1$s, recommended</string>
+    <string name="cardReadAloudSays">%1$s:</string>
+    <string name="cardReadAloudSpeed">Speed %1$s</string>
+    <string name="cardReadAloudStop">Stop reading</string>
+    <string name="cardReadAloudWord">Reading</string>
     <string name="cardReaderAsksTitle">Cho phép ghi lên %1$s và mở trang web?</string>
     <string name="cardReaderCallChanges">Thay đổi nội dung bên ngoài dự án của bạn.</string>
     <string name="cardReaderCallReads">Chỉ đọc và không thay đổi gì.</string>
@@ -1612,6 +1624,8 @@
     <string name="commandCardsPreviousTab">Thẻ mục trước</string>
     <string name="commandCardsPreviousTabWords">tác vụ, tab, thẻ mục</string>
     <string name="commandCardsQuestionWords">quyết định, chọn, tùy chọn, trả lời, nhảy tới</string>
+    <string name="commandCardsReadAloud">Read the shown card aloud</string>
+    <string name="commandCardsReadAloudWords">card, read, aloud, speak, voice, speech, stop reading</string>
     <string name="commandCardsSelectWords">Chọn từ trong thẻ</string>
     <string name="commandCardsSelectWordsWords">visual, vim, chọn, tô sáng, sao chép, chú thích</string>
     <string name="commandCardsShare">Chia sẻ thẻ dưới dạng liên kết</string>
@@ -1833,6 +1847,8 @@
     <string name="commandViewsRightWords">danh sách, xếp chồng, cuộc trò chuyện, chế độ xem, phải</string>
     <string name="commandWhatsNewShow">Xem có gì mới</string>
     <string name="commandWhatsNewShowWords">phát hành, ghi chú, thay đổi, phiên bản</string>
+    <string name="commandWindowZen">Enter or leave Zen mode</string>
+    <string name="commandWindowZenWords">zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels</string>
     <string name="composerContinueWriting">Tiếp tục viết</string>
     <string name="composerFileOver1gb">Tệp đó lớn hơn 1 GB, mức tối đa mà một thủy thủ có thể sao chép.</string>
     <string name="composerFilePickerWebView">Trình chọn tệp không dùng được trong chế độ xem web. Hãy dùng Infinitary trên máy tính đang cung cấp chế độ xem này.</string>
@@ -2032,6 +2048,14 @@
         <item quantity="other">%1$s actions</item>
     </plurals>
     <string name="cursorlessPanelOpenRow">%1$s: open the full page</string>
+    <string name="dailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="dailyLockConfirm">I did it</string>
+    <plurals name="dailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="dailyLockHint">Say “visualized” or press Return</string>
+    <string name="dailyLockTitle">Money visualization first</string>
     <string name="devicesAbilityCardControlOff">Infinitary mở ở đó không còn hiện thuyền phó. Máy đó vẫn nhận công việc.</string>
     <string name="devicesAbilityCardControlOffTitle">Ngừng cho %1$s điều khiển thuyền phó của bạn?</string>
     <string name="devicesAbilityCardControlOn">Infinitary mở ở đó lại hiện thuyền phó và các thẻ của nó, không cần liên kết mới.</string>
@@ -2789,6 +2813,7 @@
     <string name="hatsNoTextBox">Không có ô tin nhắn để đưa từ vào</string>
     <string name="hatsNotEditable">Chuck và change chỉ dùng được trong các ô tin nhắn</string>
     <string name="hatsNothingToFollow">Từ đó không phải liên kết hay nút</string>
+    <string name="hatsPhoneOnlyLit">Không thể chọn văn bản này, nên từ được làm nổi bật thay vào đó</string>
     <string name="hatsShapeBolt">bolt</string>
     <string name="hatsShapeCrosshairs">crosshairs</string>
     <string name="hatsShapeCurve">curve</string>
@@ -3452,6 +3477,8 @@
     <string name="menuSendFeedback">Gửi phản hồi…</string>
     <string name="menuSettings">Cài đặt…</string>
     <string name="menuWhatsNew">Có gì mới trong Infinitary</string>
+    <string name="menuZenEnter">Enter Zen Mode</string>
+    <string name="menuZenLeave">Leave Zen Mode</string>
     <string name="mergeButtonAfterFixing">Gộp sau khi sửa các sự cố</string>
     <string name="mergeButtonBatch">Gộp trong lô tiếp theo</string>
     <string name="mergeButtonBranch">Gộp nhánh</string>
@@ -3797,6 +3824,7 @@
     <string name="panelChangeCardBack">Go back to the last card you used</string>
     <string name="panelChangeCardSize">Kích thước thẻ</string>
     <string name="panelChangeChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
+    <string name="panelChangeComputerLinks">Link your computers\' addresses in cards</string>
     <string name="panelChangeCopyStop">Ngừng giữ bản sao trên máy tính khác</string>
     <string name="panelChangeCostLimit">Khi nào tác vụ hỏi trước khi chi thêm</string>
     <string name="panelChangeCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
@@ -3825,6 +3853,7 @@
     <string name="panelChangeFont">Phông chữ</string>
     <string name="panelChangeHats">Cài đặt mũ Cursorless</string>
     <string name="panelChangeHatsLineHeight">Line height for hats</string>
+    <string name="panelChangeHatsTypeAtCursor">Typing at the cursor in input boxes</string>
     <string name="panelChangeHomeMoveCancel">Hủy việc chuyển hồ sơ</string>
     <string name="panelChangeHomeOnly">%1$s thuộc về máy tính nơi thuyền phó của bạn chạy. Hãy thay đổi trong cửa sổ Infinitary trên máy đó. Không có gì thay đổi.</string>
     <string name="panelChangeInboxLink">Liên kết hộp thư đến</string>
@@ -3836,6 +3865,7 @@
     <string name="panelChangeModelUseWhen">Khi nào được dùng một mô hình</string>
     <string name="panelChangeModelsCheck">Kiểm tra mô hình mới</string>
     <string name="panelChangeNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
+    <string name="panelChangeNextTabFollowsView">Next tab follows the view</string>
     <string name="panelChangeNoDelete">Bảng không bao giờ xóa bất kỳ dữ liệu nào của bạn. Không có gì thay đổi.</string>
     <string name="panelChangeNotAsked">Chỉ thao tác nhấp hoặc nhấn phím của chính bạn trong bảng này mới đổi được cài đặt. Không có gì thay đổi.</string>
     <string name="panelChangeNotGranted">Bảng này không được phép thay đổi %1$s. Không có gì thay đổi.</string>
@@ -3853,6 +3883,7 @@
     <string name="panelChangeProjectRunsOn">Máy tính chạy các tác vụ của một dự án</string>
     <string name="panelChangeProjectSettings">Cài đặt của một dự án</string>
     <string name="panelChangeProjectsFolder">Thư mục dự án</string>
+    <string name="panelChangeReadCardsAloud">Read cards aloud</string>
     <string name="panelChangeRefreshUsage">Làm mới mức sử dụng</string>
     <string name="panelChangeReleasePage">Mở trang phát hành của một phiên bản</string>
     <string name="panelChangeRunbook">Những quy trình đang bật</string>
@@ -3865,12 +3896,16 @@
     <string name="panelChangeSummaryPoint">Thời điểm tóm tắt các cuộc trò chuyện dài</string>
     <string name="panelChangeTaskKeyNames">Viết khóa tác vụ bằng tên dự án</string>
     <string name="panelChangeTheme">Chủ đề</string>
+    <string name="panelChangeTradeoffChart">How tradeoff charts are drawn</string>
     <string name="panelChangeUpdateChannel">Loại bản cập nhật bạn nhận</string>
     <string name="panelChangeUpdateCheck">Kiểm tra bản cập nhật</string>
     <string name="panelChangeUsageUnit">Cách tính mức sử dụng</string>
     <string name="panelChangeVoiceModel">Mô hình giọng nói</string>
     <string name="panelChangeWindowSize">Cỡ chữ</string>
+    <string name="panelChangeWindowTitleNamesView">Window title names the view</string>
     <string name="panelChangeWindowWash">Lớp phủ cửa sổ</string>
+    <string name="panelChangeZenMode">Enter or leave Zen mode</string>
+    <string name="panelChangeZenModeOffered">Offer Zen mode</string>
     <string name="panelCollapse">Thu gọn %1$s</string>
     <string name="panelCommandGone">Bảng của lệnh này hiện không có ở đây</string>
     <string name="panelCommandHidden">Bảng %1$s đang bị ẩn</string>
@@ -4156,6 +4191,13 @@
     <string name="phoneComputerShowHint">Hiển thị máy tính này</string>
     <string name="phoneComputerTitle">Máy tính của bạn</string>
     <string name="phoneCrewSummaryOpenTask">Mở tác vụ</string>
+    <string name="phoneDailyLockBody">Take your 3 minutes, then confirm to open today.</string>
+    <string name="phoneDailyLockConfirm">I did it</string>
+    <plurals name="phoneDailyLockCrew">
+        <item quantity="one">Your crew keeps working: %1$s task running</item>
+        <item quantity="other">Your crew keeps working: %1$s tasks running</item>
+    </plurals>
+    <string name="phoneDailyLockTitle">Money visualization first</string>
     <string name="phoneFilterCounts">%2$s đang chờ bạn · %3$s đang làm · %1$s đang nghỉ</string>
     <string name="phoneFilterProject">Dự án</string>
     <string name="phoneFilterTitle">Lọc</string>
@@ -4638,6 +4680,8 @@
     <string name="phoneSettingsBackTo">Quay lại %1$s</string>
     <string name="phoneSettingsCapabilityFull">Trả lời thẻ, gửi tin nhắn và điều khiển tác vụ trên %1$s.</string>
     <string name="phoneSettingsCapabilityRead">Đọc thẻ, Hoạt động và tác vụ. %1$s</string>
+    <string name="phoneSettingsCardsRoom">Thêm chỗ cho thẻ</string>
+    <string name="phoneSettingsCardsRoomScope">Trên iPhone, khi cuộn một thẻ xuống, thanh trên cùng, các mũi tên và ô tin nhắn sẽ ẩn đi cho đến khi bạn cuộn lên lại, và Vuốt để quyết định không hiện mép thẻ nào phía trên thẻ. Chỉ áp dụng trên %1$s này.</string>
     <string name="phoneSettingsComputerSummary">%1$s · %2$s</string>
     <string name="phoneSettingsConversationStays">Cuộc trò chuyện vẫn nằm trên %1$s.</string>
     <string name="phoneSettingsCrewGrouping">Nhóm hoạt ảnh thủy thủ đoàn</string>
@@ -5425,6 +5469,7 @@
     <string name="refuseOnlyAnOpenCardCanBeSnoozed">Chỉ có thể hoãn thẻ đang mở</string>
     <string name="refuseOnlyOneFirstMate">Ở đây chỉ giữ một thuyền phó</string>
     <string name="refuseProjectFocusedNow">Dự án này đang được tập trung</string>
+    <string name="refuseReadCardsAloudIsOff">Read cards aloud is off in Settings</string>
     <string name="refuseRunbooksFolderOn">Thư mục quy trình của bạn nằm trên %1$s</string>
     <string name="refuseSecretsIsNotInThisBuild">Bí mật không có trong bản dựng này</string>
     <string name="refuseSecretsTab">Bí mật</string>
@@ -5450,6 +5495,7 @@
     <string name="refuseTheseAreTheLastProjects">Đây là các dự án cuối cùng</string>
     <string name="refuseThisCardAsksNoQuestions">Thẻ này không hỏi câu nào</string>
     <string name="refuseThisCardCannotBeFound">Chỉ có thể tìm từ trong một thẻ, thẻ trước đây hoặc hồ sơ tác vụ</string>
+    <string name="refuseThisCardCannotBeReadAloud">This card cannot be read aloud</string>
     <string name="refuseThisCardCannotBeShared">Không thể chia sẻ thẻ này</string>
     <string name="refuseThisCardHasNoBodyToSelect">Thẻ này không có nội dung để chọn từ</string>
     <string name="refuseThisCardHasNoButtons">Thẻ này không có nút nào</string>
@@ -5468,6 +5514,7 @@
     <string name="refuseThisIsTheOnlyCard">Đây là thẻ duy nhất</string>
     <string name="refuseTonightIsOfferedUntil8">Lựa chọn tối nay có từ 4:00 đến 20:00</string>
     <string name="refuseUpdatesAreOffInThisBuild">Cập nhật đã tắt trong bản dựng này</string>
+    <string name="refuseZenModeIsOff">Zen mode is turned off in Settings → Appearance</string>
     <string name="resetCommandDone">Đã đặt lại Infinitary. Ứng dụng sẽ mở ở màn hình chào mừng vào lần tới.</string>
     <string name="resetCommandHelp">Xóa mọi thứ Infinitary lưu tại đây, sau khi bạn xác nhận chính là bạn.</string>
     <string name="resetCommandKept">Bạn chưa xác nhận, nên chưa có gì bị đặt lại.</string>
@@ -5802,6 +5849,8 @@
     <string name="settingsAppearanceCardWide">Rộng</string>
     <string name="settingsAppearanceChoiceLeavesAtOnce">Chuyển sang thẻ tiếp theo ngay khi bạn chọn</string>
     <string name="settingsAppearanceChoiceLeavesAtOnceDescription">Khi bạn nhấn một lựa chọn trên thẻ, thẻ tiếp theo hiện ra trong lúc lựa chọn được gửi. Lựa chọn không thành công sẽ quay lại kèm lý do.</string>
+    <string name="settingsAppearanceComputerLinks">Link your computers\' addresses in cards</string>
+    <string name="settingsAppearanceComputerLinksDescription">One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.</string>
     <string name="settingsAppearanceCrewFinishesDeclared">Let the app finish what a crewmate declared</string>
     <string name="settingsAppearanceCrewFinishesDeclaredDescription">When a crewmate\'s merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.</string>
     <string name="settingsAppearanceCrewGroupedByComputer">Hình động thủy thủ đoàn nhóm theo máy tính</string>
@@ -5828,6 +5877,8 @@
     <string name="settingsAppearanceNewOpensCards">Mở thẻ mới từ số thẻ mới</string>
     <string name="settingsAppearanceNewOpensCardsDescription">Bên dưới cuộc trò chuyện và danh sách thẻ, nhấn “3 mới” cạnh “66 thẻ” sẽ mở thẻ mới đầu tiên, rồi thẻ tiếp theo.</string>
     <string name="settingsAppearanceOwnLook">Chỉ đặt trên %2$s. %1$s giữ cài đặt riêng.</string>
+    <string name="settingsAppearanceReadCardsAloud">Read cards aloud</string>
+    <string name="settingsAppearanceReadCardsAloudDescription">Adds a Read aloud button to each card, which reads it in this computer\'s own voice. Reading stops when you answer or leave the card.</string>
     <string name="settingsAppearanceSendOpensConversation">Mở cuộc trò chuyện khi bạn gửi tin nhắn</string>
     <string name="settingsAppearanceSendOpensConversationDescription">Tin nhắn bạn gửi từ ô tin nhắn sẽ mở cuộc trò chuyện với thuyền phó, và thẻ mà câu trả lời mang theo hiện ra phía trước cuộc trò chuyện.</string>
     <string name="settingsAppearanceSideBySide">Hiển thị các chế độ xem cạnh nhau trên cửa sổ rộng</string>
@@ -5848,9 +5899,15 @@
     <string name="settingsAppearanceThemeOwnRemoveNamed">Gỡ bỏ %1$s</string>
     <string name="settingsAppearanceThemeYours">Của bạn</string>
     <string name="settingsAppearanceThemeYoursNote">Các chủ đề của riêng bạn có trên mọi máy tính. Gỡ bỏ một chủ đề sẽ xóa nó khỏi tất cả máy tính, và máy tính đang dùng chủ đề đó sẽ quay lại Tối hoặc Sáng.</string>
+    <string name="settingsAppearanceTradeoffChart">Tradeoff charts</string>
+    <string name="settingsAppearanceTradeoffChartBars">Bars</string>
+    <string name="settingsAppearanceTradeoffChartDescription">How a card draws the chart that compares a question\'s options: a bar for each quality, or a plane or radar shape.</string>
+    <string name="settingsAppearanceTradeoffChartRadar">Radar</string>
     <string name="settingsAppearanceWash">Lớp phủ cửa sổ</string>
     <string name="settingsAppearanceWashDescription">Mức độ màu chủ đề phủ lên nền mờ. Mặc định là 40%%.</string>
     <string name="settingsAppearanceWashValue">Độ mờ %1$s%%</string>
+    <string name="settingsAppearanceZenMode">Zen mode</string>
+    <string name="settingsAppearanceZenModeDescription">Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.</string>
     <string name="settingsAutomationAddTime">Thêm giờ</string>
     <string name="settingsAutomationBack">Quay lại</string>
     <string name="settingsAutomationBroughtNote">Đi kèm với quy trình Heartbeat. Để thay đổi hoặc gỡ bỏ, hãy tắt quy trình này trong Cài đặt, Quy trình.</string>
@@ -6245,6 +6302,8 @@
     <string name="settingsCrewActionsDescription">Thủy thủ đoàn của bạn được làm đến đâu khi chưa có sự đồng ý của bạn. “Toàn quyền” chạy mọi lệnh và mọi chỉnh sửa. Với “Rà soát tự động”, một trình rà soát kiểm tra trước từng lệnh và chỉnh sửa theo quy tắc của tổ chức bạn. “Hỏi trước” chỉ chạy một lệnh, hay một chỉnh sửa ngoài bản làm việc, sau khi bạn đồng ý trên một thẻ.</string>
     <string name="settingsCrewActionsFull">Toàn quyền</string>
     <string name="settingsCrewActionsRunsAs">Thủy thủ đoàn của bạn chạy ở chế độ “%1$s”, chế độ gần nhất mà tổ chức của bạn cho phép.</string>
+    <string name="settingsDailyLockDescription">Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.</string>
+    <string name="settingsDailyLockTitle">Lock until today\'s money visualization</string>
     <string name="settingsDecisionUseActionReviewName">Rà soát thao tác của thủy thủ đoàn</string>
     <string name="settingsDecisionUseActionReviewReads">Khi bật Rà soát tự động, mỗi lệnh, yêu cầu web hay chỉnh sửa ngoài bản làm việc mà một thủy thủ sắp thực hiện đều được kiểm tra trước khi chạy, và thao tác rủi ro sẽ bị chặn. Nó đọc thao tác, mục tiêu của tác vụ, lời của bạn, công việc gần đây của thủy thủ và quy tắc rà soát của tổ chức bạn.</string>
     <string name="settingsDecisionUseAwakeName">Giữ máy tính thức khi đang làm việc</string>
@@ -7173,6 +7232,8 @@
     <string name="settingsKeyboardAddBeside">Thêm cạnh các phím khác</string>
     <string name="settingsKeyboardAnywhere">Mọi nơi</string>
     <string name="settingsKeyboardCancel">Hủy</string>
+    <string name="settingsKeyboardCardButtonWords">Say card buttons</string>
+    <string name="settingsKeyboardCardButtonWordsDescription">With Talon, saying a button\'s words exactly, such as not now, presses it on the card in front.</string>
     <string name="settingsKeyboardCardOverlay">Hiện thẻ phía trên ứng dụng khác</string>
     <string name="settingsKeyboardCardOverlayArm">Tính năng hiện thẻ phía trên ứng dụng khác chưa hoạt động trên máy tính Windows dùng Arm, nên công tắc này vẫn tắt.</string>
     <string name="settingsKeyboardCardOverlayChange">Đổi phím</string>
@@ -7217,6 +7278,15 @@
     <string name="settingsKeyboardCursorlessShowOnStartDescription">Khi bật Cursorless, các mũ hiện ngay. Nếu không, chúng ẩn cho đến khi bạn hiện chúng.</string>
     <string name="settingsKeyboardCursorlessSize">Cỡ mũ</string>
     <string name="settingsKeyboardCursorlessSizeDescription">Mũ được vẽ lớn hơn hoặc nhỏ hơn bình thường bao nhiêu, tính theo phần trăm.</string>
+    <string name="settingsKeyboardCursorlessStability">Hat stability</string>
+    <string name="settingsKeyboardCursorlessStabilityBalanced">Balanced</string>
+    <string name="settingsKeyboardCursorlessStabilityDescription">How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.</string>
+    <string name="settingsKeyboardCursorlessStabilityGreedy">Greedy</string>
+    <string name="settingsKeyboardCursorlessStabilityStable">Stable</string>
+    <string name="settingsKeyboardCursorlessSummaryOff">Mũ Cursorless đang tắt</string>
+    <string name="settingsKeyboardCursorlessSummaryOn">Mũ Cursorless đang bật</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursor">Type at the cursor in input boxes</string>
+    <string name="settingsKeyboardCursorlessTypeAtCursorDescription">When the cursor is in an input box such as a card\'s find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.</string>
     <string name="settingsKeyboardFree">Không có lệnh nào khác dùng phím này.</string>
     <string name="settingsKeyboardHeading">Bàn phím</string>
     <string name="settingsKeyboardJobChangesInputSource">%1$s đổi nguồn nhập</string>
@@ -7258,6 +7328,8 @@
     <string name="settingsKeyboardLineEnderWordsDescription">Single words, separated by commas. Only the last word of a message counts.</string>
     <string name="settingsKeyboardLineEnders">Line enders</string>
     <string name="settingsKeyboardLineEndersDescription">When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.</string>
+    <string name="settingsKeyboardNextTabFollowsView">Next tab follows the view</string>
+    <string name="settingsKeyboardNextTabFollowsViewDescription">Next tab and Previous tab move between the tabs of the view you are in, such as the conversation\'s Everything and Cards or the Settings tabs. Off, they move only between a task\'s tabs.</string>
     <string name="settingsKeyboardNoKey">Không có phím</string>
     <string name="settingsKeyboardNoMatch">Không có lệnh nào khớp</string>
     <string name="settingsKeyboardNotTyping">Khi không gõ</string>
@@ -7334,6 +7406,8 @@
     <string name="settingsKeyboardWarningOption">Khi đã thành phím tắt, %1$s sẽ không còn gõ được vào ô nhập văn bản nào nữa.</string>
     <string name="settingsKeyboardWarningOptionTypes">%2$s gõ ra “%1$s”, nhưng khi phím này đã thành phím tắt, sẽ không ô nhập văn bản nào nhận ký tự đó từ phím này nữa.</string>
     <string name="settingsKeyboardWhereLabel">Nơi phím %2$s cho %1$s hoạt động</string>
+    <string name="settingsKeyboardWindowTitleNamesView">Window title names the view</string>
+    <string name="settingsKeyboardWindowTitleNamesViewDescription">The window\'s title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.</string>
     <string name="settingsLanguage">Ngôn ngữ</string>
     <string name="settingsLanguageDefault">%1$s (mặc định)</string>
     <string name="settingsLanguageDescription">Ngôn ngữ hiển thị trên Infinitary, và ngôn ngữ thuyền phó cùng thủy thủ đoàn dùng để viết cho bạn.</string>
@@ -9288,6 +9362,7 @@
     <string name="shellTopBarRestore">Khôi phục</string>
     <string name="shellTopBarSettings">Cài đặt</string>
     <string name="shellTopBarWrapped">Wrapped %1$s</string>
+    <string name="shellTopBarZen">Zen mode</string>
     <string name="shellTranscribeFailed">Không thể chuyển lời nói thành chữ. Bạn vẫn có thể gõ.</string>
     <string name="shellUpdateAlpha">Cập nhật bản thử nghiệm</string>
     <string name="shellUpdateAvailable">Có bản cập nhật: %1$s</string>
@@ -9718,6 +9793,14 @@
     <string name="updateDownloadRefused">Bản tải xuống không bắt đầu (máy chủ trả lời %1$s). Hãy thử lại sau.</string>
     <string name="updateDownloadStopped">Bản tải xuống đã dừng trước khi hoàn tất. Hãy thử lại.</string>
     <string name="updateDownloadUnreachable">Infinitary không thể liên lạc với bản tải xuống. Hãy kiểm tra kết nối của bạn rồi thử lại.</string>
+    <string name="updateHomeCopyNoIdentity">This app or the copy from the other computer has no signing identity to compare, so nothing was installed.</string>
+    <string name="updateHomeCopyNoStart">Infinitary could not start replacing this app, so nothing changed.</string>
+    <string name="updateHomeCopyNotSwapped">Infinitary started replacing this app with version %1$s, but this app is still the older one, so it stopped trying. Install that version by hand.</string>
+    <string name="updateHomeCopyNotWhole">The copy from the other computer did not arrive whole, so nothing was installed.</string>
+    <string name="updateHomeCopyNotWritable">Infinitary cannot replace this app in %1$s. Move it to a folder you own, or install the other computer\'s build by hand.</string>
+    <string name="updateHomeCopyOlderHome">The other computer\'s Infinitary is too old to send its copy to this app, so update it there first.</string>
+    <string name="updateHomeCopyOtherIdentity">The copy from the other computer is signed with a different certificate than this app (%2$s against %1$s), so nothing was installed.</string>
+    <string name="updateHomeCopyOtherVersion">The copy from the other computer is version %1$s, not %2$s, so nothing was installed.</string>
     <string name="updateInstallerNoStart">Trình cài đặt không thể khởi chạy, nên chưa có gì được cài đặt.</string>
     <string name="updateLinuxInstallerNeeds">Trình cài đặt của hệ thống đã dừng nên không có gì thay đổi. Nó không cài được những gì phiên bản này cần: %1$s.</string>
     <string name="updateMacNotStaged">Bản cập nhật đã tải xuống nhưng không thể chuẩn bị để thay thế bản sao này, nên không có gì thay đổi. Hãy thử lại, hoặc tải ảnh đĩa từ trang phát hành.</string>
@@ -9769,6 +9852,7 @@
     <string name="updateWindowsShutdownTimeout">Infinitary mất hơn năm phút để đóng, nên bản cập nhật đã dừng và chưa có gì được cài đặt.</string>
     <string name="viewBrowserAddressUpdateThere">Cập nhật Infinitary trên %1$s trước khi nhập địa chỉ ở đây.</string>
     <string name="viewBrowserHttpUpdateThere">Cập nhật Infinitary trên %1$s trước khi mở trang qua http ở đây.</string>
+    <string name="viewCardButtonWordsUpdateThere">Update Infinitary on %1$s to say a card\'s buttons from here.</string>
     <string name="viewCheatsheetUpdateThere">Update Infinitary on %1$s to read and change its Cursorless cheatsheet switch from here.</string>
     <string name="viewControlOnAgain">Máy tính này lại có thể điều khiển thuyền phó của bạn trên %1$s.</string>
     <string name="viewCursorlessEngineUpdateThere">Update Infinitary on %1$s to read and change its Cursorless word separators from here.</string>

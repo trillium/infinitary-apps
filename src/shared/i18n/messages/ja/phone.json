@@ -692,6 +692,8 @@
   "phoneSettingsBackTo": "{place} に戻る",
   "phoneSettingsCapabilityFull": "{computer} 上のカードに答え、メッセージを送信し、タスクを操作します。",
   "phoneSettingsCapabilityRead": "カード、アクティビティ、タスクを読み込みます。{update}",
+  "phoneSettingsCardsRoom": "カードの表示領域を広げる",
+  "phoneSettingsCardsRoomScope": "iPhone では、カードを下にスクロールすると、上にスクロールし直すまで上部のバー、矢印、メッセージ欄が隠れます。スワイプで決定では、カードの上に他のカードの縁が表示されません。この {device} でのみ設定されます。",
   "phoneSettingsComputerSummary": "{computer} · {reach}",
   "phoneSettingsConversationStays": "会話は {computer} に残ります。",
   "phoneSettingsCrewGrouping": "乗組員のアニメーションのまとめ方",

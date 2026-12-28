@@ -928,6 +928,7 @@
 "cardLeaveHide" = "Ausblenden";
 "cardLeaveHidePanelRest" = "Ausblenden · die Ansicht bleibt verfügbar";
 "cardLeaveHideRest" = "Ausblenden · die Aufgabe geht weiter";
+"cardLinkGone" = "Diese Karte gibt es nicht mehr.";
 "cardLinkInputEmpty" = "Über den Link ist noch nichts gekommen.";
 "cardLinkInputLead" = "Das haben Personen mit dem Link geschrieben. Namen sind, was sie eingegeben haben, und niemand hat sie geprüft.";
 "cardLinkInputOpen" = "Über den Link: %1$@";
@@ -1016,6 +1017,17 @@
 "cardPlanCritiqueStarting" = "Kritik: startet.";
 "cardPlanCritiqueStopped" = "Kritik: nicht gelaufen, weil sie vor ihrem Bericht anhielt.";
 "cardQuickAnswer" = "Schnelle Antwort";
+"cardReadAloud" = "Read aloud";
+"cardReadAloudChoices" = "Choices";
+"cardReadAloudDefault" = "%1$@, the default";
+"cardReadAloudLines" = "Line %2$@ of %1$@";
+"cardReadAloudNext" = "Next line";
+"cardReadAloudPrevious" = "Previous line";
+"cardReadAloudRecommended" = "%1$@, recommended";
+"cardReadAloudSays" = "%1$@:";
+"cardReadAloudSpeed" = "Speed %1$@";
+"cardReadAloudStop" = "Stop reading";
+"cardReadAloudWord" = "Reading";
 "cardReaderAsksTitle" = "Schreibzugriffe auf %1$@ und Webseiten erlauben?";
 "cardReaderCallChanges" = "Ändert etwas außerhalb deines Projekts.";
 "cardReaderCallReads" = "Liest nur und ändert nichts.";
@@ -1381,6 +1393,8 @@
 "commandCardsPreviousTab" = "Vorheriger Tab";
 "commandCardsPreviousTabWords" = "Aufgabe, Tab";
 "commandCardsQuestionWords" = "Entscheidung, wählen, Option, Antwort, springen";
+"commandCardsReadAloud" = "Read the shown card aloud";
+"commandCardsReadAloudWords" = "card, read, aloud, speak, voice, speech, stop reading";
 "commandCardsSelectWords" = "Wörter in der Karte auswählen";
 "commandCardsSelectWordsWords" = "visuell, vim, auswählen, markieren, kopieren, anmerken";
 "commandCardsShare" = "Karte als Link teilen";
@@ -1602,6 +1616,8 @@
 "commandViewsRightWords" = "Liste, Stapel, Unterhaltung, Ansicht, rechts";
 "commandWhatsNewShow" = "Neuigkeiten anzeigen";
 "commandWhatsNewShowWords" = "Versionshinweise, Neuigkeiten, Änderungen, Version";
+"commandWindowZen" = "Enter or leave Zen mode";
+"commandWindowZenWords" = "zen, full screen, fullscreen, focus, quiet, distraction, fill, hide, top bar, panels";
 "composerContinueWriting" = "Weiterschreiben";
 "composerFileOver1gb" = "Diese Datei ist größer als 1 GB, das Maximum, das ein Crewmate kopieren kann.";
 "composerFilePickerWebView" = "Die Dateiauswahl ist in der Webansicht nicht verfügbar. Nutze Infinitary auf dem Computer, der sie bereitstellt.";
@@ -1782,6 +1798,10 @@
 "cursorlessPanelCardSubtitleUnreadable" = "What Cursorless does in Infinitary's window, in Cursorless's own words: the Talon file of your own words on this computer could not be read";
 "cursorlessPanelCardTitle" = "Cursorless cheatsheet";
 "cursorlessPanelOpenRow" = "%1$@: open the full page";
+"dailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"dailyLockConfirm" = "I did it";
+"dailyLockHint" = "Say “visualized” or press Return";
+"dailyLockTitle" = "Money visualization first";
 "devicesAbilityCardControlOff" = "Dort geöffnetes Infinitary zeigt deinen ersten Offizier nicht mehr. Es übernimmt weiter Arbeit.";
 "devicesAbilityCardControlOffTitle" = "Soll %1$@ deinen ersten Offizier nicht mehr steuern?";
 "devicesAbilityCardControlOn" = "Dort geöffnetes Infinitary zeigt deinen ersten Offizier und seine Karten wieder, ohne neuen Link.";
@@ -2500,6 +2520,7 @@
 "hatsNoTextBox" = "Es gibt kein Nachrichtenfeld, in das das Wort kommen könnte";
 "hatsNotEditable" = "Löschen und Ändern funktionieren nur in den Nachrichtenfeldern";
 "hatsNothingToFollow" = "Dieses Wort ist kein Link und keine Schaltfläche";
+"hatsPhoneOnlyLit" = "Dieser Text lässt sich nicht auswählen, deshalb wird das Wort stattdessen hervorgehoben";
 "hatsShapeBolt" = "bolt";
 "hatsShapeCrosshairs" = "crosshairs";
 "hatsShapeCurve" = "curve";
@@ -3097,6 +3118,8 @@
 "menuSendFeedback" = "Feedback senden …";
 "menuSettings" = "Einstellungen …";
 "menuWhatsNew" = "Neu in Infinitary";
+"menuZenEnter" = "Enter Zen Mode";
+"menuZenLeave" = "Leave Zen Mode";
 "mergeButtonAfterFixing" = "Nach dem Beheben der Fehler zusammenführen";
 "mergeButtonBatch" = "Im nächsten Bündel zusammenführen";
 "mergeButtonBranch" = "Branch zusammenführen";
@@ -3406,6 +3429,7 @@
 "panelChangeCardBack" = "Go back to the last card you used";
 "panelChangeCardSize" = "Kartengröße";
 "panelChangeChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
+"panelChangeComputerLinks" = "Link your computers' addresses in cards";
 "panelChangeCopyStop" = "Kopie auf einem anderen Computer nicht mehr führen";
 "panelChangeCostLimit" = "Wann eine Aufgabe fragt, bevor sie mehr ausgibt";
 "panelChangeCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
@@ -3434,6 +3458,7 @@
 "panelChangeFont" = "Schriften";
 "panelChangeHats" = "Einstellungen der Cursorless-Hüte";
 "panelChangeHatsLineHeight" = "Line height for hats";
+"panelChangeHatsTypeAtCursor" = "Typing at the cursor in input boxes";
 "panelChangeHomeMoveCancel" = "Umzug der Aufzeichnung abbrechen";
 "panelChangeHomeOnly" = "%1$@ gehört zu dem Computer, auf dem dein erster Offizier läuft. Ändere es dort im Fenster von Infinitary. Nichts wurde geändert.";
 "panelChangeInboxLink" = "Postfach verknüpfen";
@@ -3445,6 +3470,7 @@
 "panelChangeModelUseWhen" = "Wann ein Modell eingesetzt werden darf";
 "panelChangeModelsCheck" = "Nach neuen Modellen suchen";
 "panelChangeNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
+"panelChangeNextTabFollowsView" = "Next tab follows the view";
 "panelChangeNoDelete" = "Ein Panel löscht nie etwas von dir. Nichts wurde geändert.";
 "panelChangeNotAsked" = "Nur dein eigener Klick oder Tastendruck in diesem Panel ändert eine Einstellung. Nichts wurde geändert.";
 "panelChangeNotGranted" = "Dieses Panel darf %1$@ nicht ändern. Nichts wurde geändert.";
@@ -3462,6 +3488,7 @@
 "panelChangeProjectRunsOn" = "Welcher Computer die Aufgaben eines Projekts ausführt";
 "panelChangeProjectSettings" = "Einstellungen eines Projekts";
 "panelChangeProjectsFolder" = "Projektordner";
+"panelChangeReadCardsAloud" = "Read cards aloud";
 "panelChangeRefreshUsage" = "Nutzung aktualisieren";
 "panelChangeReleasePage" = "Release-Seite einer Version öffnen";
 "panelChangeRunbook" = "Welche Leitfäden aktiv sind";
@@ -3474,12 +3501,16 @@
 "panelChangeSummaryPoint" = "Wann lange Unterhaltungen zusammengefasst werden";
 "panelChangeTaskKeyNames" = "Aufgabenschlüssel mit dem Namen des Projekts schreiben";
 "panelChangeTheme" = "Design";
+"panelChangeTradeoffChart" = "How tradeoff charts are drawn";
 "panelChangeUpdateChannel" = "Welche Updates du bekommst";
 "panelChangeUpdateCheck" = "Nach Updates suchen";
 "panelChangeUsageUnit" = "Wie die Nutzung gezählt wird";
 "panelChangeVoiceModel" = "Sprachmodell";
 "panelChangeWindowSize" = "Textgröße";
+"panelChangeWindowTitleNamesView" = "Window title names the view";
 "panelChangeWindowWash" = "Fenstertönung";
+"panelChangeZenMode" = "Enter or leave Zen mode";
+"panelChangeZenModeOffered" = "Offer Zen mode";
 "panelCollapse" = "%1$@ einklappen";
 "panelCommandGone" = "Sein Panel ist gerade nicht da";
 "panelCommandHidden" = "Das Panel %1$@ ist ausgeblendet";
@@ -3747,6 +3778,9 @@
 "phoneComputerShowHint" = "Zeigt diesen Computer";
 "phoneComputerTitle" = "Dein Computer";
 "phoneCrewSummaryOpenTask" = "Aufgabe öffnen";
+"phoneDailyLockBody" = "Take your 3 minutes, then confirm to open today.";
+"phoneDailyLockConfirm" = "I did it";
+"phoneDailyLockTitle" = "Money visualization first";
 "phoneFilterCounts" = "%2$@ warten auf dich · %3$@ in Arbeit · %1$@ im Leerlauf";
 "phoneFilterProject" = "Projekt";
 "phoneFilterTitle" = "Filter";
@@ -4175,6 +4209,8 @@
 "phoneSettingsBackTo" = "Zurück zu %1$@";
 "phoneSettingsCapabilityFull" = "Beantwortet Karten, sendet Nachrichten und steuert Aufgaben auf %1$@.";
 "phoneSettingsCapabilityRead" = "Liest Karten, Aktivität und Aufgaben. %1$@";
+"phoneSettingsCardsRoom" = "Mehr Platz für Karten";
+"phoneSettingsCardsRoomScope" = "Auf einem iPhone blendet das Herunterscrollen einer Karte die obere Leiste, die Pfeile und das Nachrichtenfeld aus, bis du wieder nach oben scrollst, und Wischen zum Entscheiden zeigt keine Kartenkanten über der Karte. Nur auf diesem %1$@ eingestellt.";
 "phoneSettingsComputerSummary" = "%1$@ · %2$@";
 "phoneSettingsConversationStays" = "Die Unterhaltung bleibt auf %1$@.";
 "phoneSettingsCrewGrouping" = "Crew-Animation gruppieren";
@@ -4821,6 +4857,7 @@
 "refuseOnlyAnOpenCardCanBeSnoozed" = "Nur eine offene Karte kann zurückgestellt werden";
 "refuseOnlyOneFirstMate" = "Hier gibt es nur einen ersten Offizier";
 "refuseProjectFocusedNow" = "Darauf liegt gerade der Fokus";
+"refuseReadCardsAloudIsOff" = "Read cards aloud is off in Settings";
 "refuseRunbooksFolderOn" = "Dein Leitfäden-Ordner ist auf %1$@";
 "refuseSecretsIsNotInThisBuild" = "Geheimnisse ist in diesem Build nicht enthalten";
 "refuseSecretsTab" = "Geheimnisse";
@@ -4846,6 +4883,7 @@
 "refuseTheseAreTheLastProjects" = "Das sind die letzten Projekte";
 "refuseThisCardAsksNoQuestions" = "Diese Karte stellt keine Fragen";
 "refuseThisCardCannotBeFound" = "Wörter werden in einer Karte, einer früheren Karte oder der Akte einer Aufgabe gefunden";
+"refuseThisCardCannotBeReadAloud" = "This card cannot be read aloud";
 "refuseThisCardCannotBeShared" = "Diese Karte kann nicht geteilt werden";
 "refuseThisCardHasNoBodyToSelect" = "Diese Karte hat keinen Inhalt, in dem sich Wörter auswählen lassen";
 "refuseThisCardHasNoButtons" = "Diese Karte hat keine Tasten";
@@ -4864,6 +4902,7 @@
 "refuseThisIsTheOnlyCard" = "Das ist die einzige Karte";
 "refuseTonightIsOfferedUntil8" = "Heute Abend gibt es von 4:00 bis 20:00 Uhr";
 "refuseUpdatesAreOffInThisBuild" = "Updates sind in diesem Build ausgeschaltet";
+"refuseZenModeIsOff" = "Zen mode is turned off in Settings → Appearance";
 "resetCommandDone" = "Infinitary ist zurückgesetzt. Beim nächsten Mal öffnet es sich mit dem Willkommensbildschirm.";
 "resetCommandHelp" = "Löscht alles, was Infinitary hier aufbewahrt, sobald du bestätigst, dass du es bist.";
 "resetCommandKept" = "Du hast nicht bestätigt, also wurde nichts zurückgesetzt.";
@@ -5156,6 +5195,8 @@
 "settingsAppearanceCardWide" = "Breit";
 "settingsAppearanceChoiceLeavesAtOnce" = "Nach einer Wahl sofort zur nächsten Karte";
 "settingsAppearanceChoiceLeavesAtOnceDescription" = "Wenn du auf einer Karte etwas auswählst, erscheint die nächste Karte, während deine Wahl gesendet wird. Schlägt sie fehl, kommt die Karte mit dem Grund zurück.";
+"settingsAppearanceComputerLinks" = "Link your computers' addresses in cards";
+"settingsAppearanceComputerLinksDescription" = "One of your computers written in a card by its name and a port, such as macbook:8300, opens that page in your browser when you click it.";
 "settingsAppearanceCrewFinishesDeclared" = "Let the app finish what a crewmate declared";
 "settingsAppearanceCrewFinishesDeclaredDescription" = "When a crewmate's merge card call stopped on running checks, the app shows that card itself once they pass at the same version, and starts the review a builder declared ready. Turned off, your first mate and the crewmate are woken as before.";
 "settingsAppearanceCrewGroupedByComputer" = "Crew-Animation nach Computer gruppiert";
@@ -5182,6 +5223,8 @@
 "settingsAppearanceNewOpensCards" = "Neue Karten über die Anzahl neuer Karten öffnen";
 "settingsAppearanceNewOpensCardsDescription" = "Unter der Unterhaltung und der Kartenliste öffnet ein Druck auf „3 neu“ neben „66 Karten“ die erste neue Karte, dann die nächste.";
 "settingsAppearanceOwnLook" = "Nur auf %2$@ eingestellt. %1$@ behält seine eigene Einstellung.";
+"settingsAppearanceReadCardsAloud" = "Read cards aloud";
+"settingsAppearanceReadCardsAloudDescription" = "Adds a Read aloud button to each card, which reads it in this computer's own voice. Reading stops when you answer or leave the card.";
 "settingsAppearanceSendOpensConversation" = "Unterhaltung öffnen, wenn du eine Nachricht sendest";
 "settingsAppearanceSendOpensConversationDescription" = "Eine Nachricht, die du im Nachrichtenfeld sendest, öffnet die Unterhaltung mit deinem ersten Offizier, und eine Karte, die die Antwort mitbringt, erscheint davor.";
 "settingsAppearanceSideBySide" = "Ansichten in breiten Fenstern nebeneinander zeigen";
@@ -5202,9 +5245,15 @@
 "settingsAppearanceThemeOwnRemoveNamed" = "%1$@ entfernen";
 "settingsAppearanceThemeYours" = "Deine";
 "settingsAppearanceThemeYoursNote" = "Deine eigenen Designs gibt es auf jedem Computer. Wenn du eines entfernst, verschwindet es von allen, und ein Computer, der es trägt, kehrt zu Dunkel oder Hell zurück.";
+"settingsAppearanceTradeoffChart" = "Tradeoff charts";
+"settingsAppearanceTradeoffChartBars" = "Bars";
+"settingsAppearanceTradeoffChartDescription" = "How a card draws the chart that compares a question's options: a bar for each quality, or a plane or radar shape.";
+"settingsAppearanceTradeoffChartRadar" = "Radar";
 "settingsAppearanceWash" = "Fenstertönung";
 "settingsAppearanceWashDescription" = "Wie stark die Designfarbe den unscharfen Hintergrund überdeckt. 40 %% ist der Standard.";
 "settingsAppearanceWashValue" = "%1$@ %% Deckkraft";
+"settingsAppearanceZenMode" = "Zen mode";
+"settingsAppearanceZenModeDescription" = "Offers Zen mode: the whole screen, with the top bar and side panels out of the way. Turning this off removes its button, key and words, and leaves Zen mode.";
 "settingsAutomationAddTime" = "Uhrzeit hinzufügen";
 "settingsAutomationBack" = "Zurück";
 "settingsAutomationBroughtNote" = "Gehört zum Leitfaden Heartbeat. Um sie zu ändern oder zu entfernen, schalte den Leitfaden unter Einstellungen, Leitfäden aus.";
@@ -5586,6 +5635,8 @@
 "settingsCrewActionsDescription" = "Wie viel deine Crew ohne dein Ja tut. „Voller Zugriff“ führt jeden Befehl und jede Bearbeitung aus. Bei „Automatisches Review“ prüft vorher ein Reviewer jeden Schritt anhand der Regeln deiner Organisation. „Vorher fragen“ führt einen Befehl oder eine Bearbeitung außerhalb der Arbeitskopie erst nach deinem Ja auf einer Karte aus.";
 "settingsCrewActionsFull" = "Voller Zugriff";
 "settingsCrewActionsRunsAs" = "Deine Crew arbeitet unter „%1$@“, dem nächstgelegenen Modus, den deine Organisation erlaubt.";
+"settingsDailyLockDescription" = "Each day from 4:00 AM, every Infinitary window, the web view and your iPhone stay locked until you confirm your 3-minute money visualization. Your crew keeps working.";
+"settingsDailyLockTitle" = "Lock until today's money visualization";
 "settingsDecisionUseActionReviewName" = "Crew-Aktionen prüfen";
 "settingsDecisionUseActionReviewReads" = "Beim Automatischen Review wird jeder Befehl, jede Webanfrage und jede Änderung außerhalb der Arbeitskopie eines Crewmitglieds geprüft, bevor sie läuft, und eine riskante wird gestoppt. Gelesen werden die Aktion, das Ziel der Aufgabe, deine Worte, die letzte Arbeit des Crewmitglieds und die Review-Regeln deiner Organisation.";
 "settingsDecisionUseAwakeName" = "Einen Computer wach halten, während er arbeitet";
@@ -6439,6 +6490,8 @@
 "settingsKeyboardAddBeside" = "Neben den anderen hinzufügen";
 "settingsKeyboardAnywhere" = "Überall";
 "settingsKeyboardCancel" = "Abbrechen";
+"settingsKeyboardCardButtonWords" = "Say card buttons";
+"settingsKeyboardCardButtonWordsDescription" = "With Talon, saying a button's words exactly, such as not now, presses it on the card in front.";
 "settingsKeyboardCardOverlay" = "Karten über anderen Apps zeigen";
 "settingsKeyboardCardOverlayArm" = "Karten über anderen Apps funktionieren auf einem Windows-PC mit Arm noch nicht, darum bleibt dieser Schalter aus.";
 "settingsKeyboardCardOverlayChange" = "Taste ändern";
@@ -6483,6 +6536,15 @@
 "settingsKeyboardCursorlessShowOnStartDescription" = "Beim Einschalten von Cursorless erscheinen die Hüte sofort. Sonst bleiben sie verborgen, bis du sie zeigst.";
 "settingsKeyboardCursorlessSize" = "Hutgröße";
 "settingsKeyboardCursorlessSizeDescription" = "Wie viel größer oder kleiner als normal die Hüte gezeichnet werden, in Prozent.";
+"settingsKeyboardCursorlessStability" = "Hat stability";
+"settingsKeyboardCursorlessStabilityBalanced" = "Balanced";
+"settingsKeyboardCursorlessStabilityDescription" = "How readily a word gives up its hat as the cursor moves. Greedy gives the words nearest the cursor the best hats each time; Stable keeps each hat as long as it can.";
+"settingsKeyboardCursorlessStabilityGreedy" = "Greedy";
+"settingsKeyboardCursorlessStabilityStable" = "Stable";
+"settingsKeyboardCursorlessSummaryOff" = "Cursorless-Hüte sind aus";
+"settingsKeyboardCursorlessSummaryOn" = "Cursorless-Hüte sind an";
+"settingsKeyboardCursorlessTypeAtCursor" = "Type at the cursor in input boxes";
+"settingsKeyboardCursorlessTypeAtCursorDescription" = "When the cursor is in an input box such as a card's find box, commands like \"bring cap\" hand back to Talon, which types the word at the cursor. Password boxes never take typed words.";
 "settingsKeyboardFree" = "Kein anderer Befehl nutzt sie.";
 "settingsKeyboardHeading" = "Tastatur";
 "settingsKeyboardJobChangesInputSource" = "%1$@ wechselt die Eingabequelle";
@@ -6524,6 +6586,8 @@
 "settingsKeyboardLineEnderWordsDescription" = "Single words, separated by commas. Only the last word of a message counts.";
 "settingsKeyboardLineEnders" = "Line enders";
 "settingsKeyboardLineEndersDescription" = "When a message box ends with one of these words, the box tints for a second, the word is removed and the rest is sent. Keep typing or press Escape to stop it.";
+"settingsKeyboardNextTabFollowsView" = "Next tab follows the view";
+"settingsKeyboardNextTabFollowsViewDescription" = "Next tab and Previous tab move between the tabs of the view you are in, such as the conversation's Everything and Cards or the Settings tabs. Off, they move only between a task's tabs.";
 "settingsKeyboardNoKey" = "Keine Taste";
 "settingsKeyboardNoMatch" = "Kein Befehl passt";
 "settingsKeyboardNotTyping" = "Außer beim Tippen";
@@ -6600,6 +6664,8 @@
 "settingsKeyboardWarningOption" = "%1$@ tippt in keinem Textfeld mehr, sobald die Taste ein Tastenkürzel ist.";
 "settingsKeyboardWarningOptionTypes" = "%2$@ tippt „%1$@“, doch sobald die Taste ein Tastenkürzel ist, nimmt kein Textfeld dieses Zeichen mehr von ihr an.";
 "settingsKeyboardWhereLabel" = "Wo %2$@ für %1$@ wirkt";
+"settingsKeyboardWindowTitleNamesView" = "Window title names the view";
+"settingsKeyboardWindowTitleNamesViewDescription" = "The window's title says which view and tab you are in, such as Infinitary - Conversation - Cards, so a voice tool can choose its commands by it.";
 "settingsLanguage" = "Sprache";
 "settingsLanguageDefault" = "%1$@ (Standard)";
 "settingsLanguageDescription" = "Die Wörter, die Infinitary anzeigt, und die Sprache, in der dein erster Offizier und deine Crew dir schreiben.";
@@ -8434,6 +8500,7 @@
 "shellTopBarRestore" = "Wiederherstellen";
 "shellTopBarSettings" = "Einstellungen";
 "shellTopBarWrapped" = "Wrapped %1$@";
+"shellTopBarZen" = "Zen mode";
 "shellTranscribeFailed" = "Das konnte nicht umgewandelt werden. Du kannst trotzdem tippen.";
 "shellUpdateAlpha" = "Alpha-Updates";
 "shellUpdateAvailable" = "Update verfügbar: %1$@";
@@ -8831,6 +8898,14 @@
 "updateDownloadRefused" = "Der Download hat nicht begonnen (der Server antwortete %1$@). Versuche es später erneut.";
 "updateDownloadStopped" = "Der Download brach vor dem Ende ab. Versuche es erneut.";
 "updateDownloadUnreachable" = "Infinitary konnte den Download nicht erreichen. Prüfe deine Verbindung und versuche es erneut.";
+"updateHomeCopyNoIdentity" = "This app or the copy from the other computer has no signing identity to compare, so nothing was installed.";
+"updateHomeCopyNoStart" = "Infinitary could not start replacing this app, so nothing changed.";
+"updateHomeCopyNotSwapped" = "Infinitary started replacing this app with version %1$@, but this app is still the older one, so it stopped trying. Install that version by hand.";
+"updateHomeCopyNotWhole" = "The copy from the other computer did not arrive whole, so nothing was installed.";
+"updateHomeCopyNotWritable" = "Infinitary cannot replace this app in %1$@. Move it to a folder you own, or install the other computer's build by hand.";
+"updateHomeCopyOlderHome" = "The other computer's Infinitary is too old to send its copy to this app, so update it there first.";
+"updateHomeCopyOtherIdentity" = "The copy from the other computer is signed with a different certificate than this app (%2$@ against %1$@), so nothing was installed.";
+"updateHomeCopyOtherVersion" = "The copy from the other computer is version %1$@, not %2$@, so nothing was installed.";
 "updateInstallerNoStart" = "Das Installationsprogramm konnte nicht starten, daher wurde nichts installiert.";
 "updateLinuxInstallerNeeds" = "Das Installationsprogramm des Systems hat angehalten, daher hat sich nichts geändert. Es konnte nicht installieren, was diese Version braucht: %1$@.";
 "updateMacNotStaged" = "Das Update wurde heruntergeladen, konnte aber nicht vorbereitet werden, um diese Kopie zu ersetzen, daher hat sich nichts geändert. Versuche es erneut oder lade das Disk-Image von der Release-Seite herunter.";
@@ -8876,6 +8951,7 @@
 "updateWindowsShutdownTimeout" = "Infinitary brauchte mehr als fünf Minuten zum Beenden, daher wurde das Update abgebrochen und nichts installiert.";
 "viewBrowserAddressUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier eine Adresse eingibst.";
 "viewBrowserHttpUpdateThere" = "Aktualisiere Infinitary auf %1$@, bevor du hier eine Seite über http öffnest.";
+"viewCardButtonWordsUpdateThere" = "Update Infinitary on %1$@ to say a card's buttons from here.";
 "viewCheatsheetUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless cheatsheet switch from here.";
 "viewControlOnAgain" = "Dieser Computer kann deinen ersten Offizier auf %1$@ wieder steuern.";
 "viewCursorlessEngineUpdateThere" = "Update Infinitary on %1$@ to read and change its Cursorless word separators from here.";

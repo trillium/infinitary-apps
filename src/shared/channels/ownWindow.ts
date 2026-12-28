@@ -15,6 +15,7 @@ import {
   updateAskedSchema,
 } from "../ownWindow";
 import { screenIdSchema } from "../screens";
+import { sentToolCallSchema } from "../toolActivity";
 import { updateInstallOptionsSchema, updateLetGoSchema, updateWorkSchema } from "../update";
 import { windowCommandsSchema, windowRunResultSchema, windowScreenSchema } from "../windowRun";
 import { type ChannelDeclaration, okSchema } from "./common";
@@ -109,6 +110,19 @@ export const ownWindowChannels = {
     reach: "views",
     request: z.tuple([z.enum(COMMAND_RELAY_OPS), z.record(z.string(), z.unknown())]),
     response: commandRelayAnswerSchema,
+  },
+  /**
+   * A command the door of a computer whose window controls this first mate
+   * ran there for the person, for this first mate's tool-call feed
+   * (docs/tool-activity.md, "Calls on other computers"): said once, and kept
+   * only while the feed's switch is on.
+   */
+  "inf:tool-activity:ran": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([z.object({ call: sentToolCallSchema })]),
+    response: okSchema,
   },
   /** The commands `inf:window:run` takes, each with why it cannot run now. */
   "inf:window:commands": {

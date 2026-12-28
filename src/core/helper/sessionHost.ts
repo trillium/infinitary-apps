@@ -89,6 +89,7 @@ import { APP_TOOL_REQUESTS } from "../session/toolCrossing";
 import { bindTools, OutcomeUnknownError } from "../session/tools";
 import { changeRecoveryCheck, sameNames } from "../session/workRecovery";
 import { HANDOVER_IN_DIR_NAME } from "../tasks/handoverFiles";
+import { watchTools } from "../toolActivity/toolActivity";
 import { withCommitName } from "../workspace/commitName";
 import { conversationHostedTools } from "./besideHosted";
 import { homeActionGate, homeCrewHooks } from "./homeActionGate";
@@ -949,7 +950,9 @@ export class SessionHost {
         : spec.fenced
           ? [heldTool]
           : serveAnswerFiles([heldTool], folders.temp);
-      const tools = split ? [...split.kept, ...carried] : bound;
+      // Each call goes to the home's live feed under the task's key, as a
+      // crewmate's there does (docs/tool-activity.md, "Calls on other computers").
+      const tools = watchTools(split ? [...split.kept, ...carried] : bound, { task: held.task });
       // Grant the forwarded bound app tools to this computer's AxiChannel so
       // the bridged task commands work here too (panel tools stay home-only);
       // commands its command tool runs are granted to no shell.

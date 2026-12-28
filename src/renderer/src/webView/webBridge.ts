@@ -1,3 +1,4 @@
+import type { ComputerNames } from "@shared/linkify";
 import { isAllowedOpenExternalUrl } from "@shared/openExternal";
 import {
   WEB_VIEW_NO_LINK_WORDS,
@@ -10,6 +11,7 @@ import {
 import type { FirstmateApi } from "@shared/windowApi";
 import { type BridgeIpc, createApi } from "../../../preload/api";
 import { type ClientLog, startClientLog } from "./clientLog";
+import { pageComputerNames } from "./pageComputers";
 import { markWebViewPage } from "./webViewPage";
 
 /**
@@ -125,9 +127,14 @@ async function firstSocket(
  * browser, in a new tab, never on the computer serving the page. It runs
  * before the request's first await, inside the press that made it, because
  * Mobile Safari blocks a tab opened after the press's gesture has passed.
+ * One of the person's computers by its short name opens as the window's
+ * card links read them.
  */
-export function openInThisBrowser(url: unknown): { ok: true } | { ok: false; refused: true } {
-  if (typeof url !== "string" || !isAllowedOpenExternalUrl(url))
+export function openInThisBrowser(
+  url: unknown,
+  computers: ComputerNames = pageComputerNames(),
+): { ok: true } | { ok: false; refused: true } {
+  if (typeof url !== "string" || !isAllowedOpenExternalUrl(url, computers))
     return { ok: false, refused: true };
   const tab = window.open(url, "_blank");
   // A tab the browser refused to open rejects. The home's own sign-in step then offers the address to copy; a computer's Open the link shows nothing.

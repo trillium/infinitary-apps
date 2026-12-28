@@ -981,6 +981,7 @@ cardLeaveAsideRest
 cardLeaveHide		
 cardLeaveHidePanelRest		
 cardLeaveHideRest		
+cardLinkGone		
 cardLinkInputEmpty		
 cardLinkInputLead		
 cardLinkInputOpen	counts	
@@ -1075,6 +1076,17 @@ cardPlanCritiqueRunning	model
 cardPlanCritiqueStarting		
 cardPlanCritiqueStopped		
 cardQuickAnswer		
+cardReadAloud		
+cardReadAloudChoices		
+cardReadAloudDefault	label	
+cardReadAloudLines	count,current	
+cardReadAloudNext		
+cardReadAloudPrevious		
+cardReadAloudRecommended	words	
+cardReadAloudSays	who	
+cardReadAloudSpeed	rate	
+cardReadAloudStop		
+cardReadAloudWord		
 cardReaderAsksTitle	place	
 cardReaderCallChanges		
 cardReaderCallReads		
@@ -1456,6 +1468,8 @@ commandCardsPreviousQuestion
 commandCardsPreviousTab		
 commandCardsPreviousTabWords		
 commandCardsQuestionWords		
+commandCardsReadAloud		
+commandCardsReadAloudWords		
 commandCardsSelectWords		
 commandCardsSelectWordsWords		
 commandCardsShare		
@@ -1677,6 +1691,8 @@ commandViewsRight
 commandViewsRightWords		
 commandWhatsNewShow		
 commandWhatsNewShowWords		
+commandWindowZen		
+commandWindowZenWords		
 composerContinueWriting		
 composerFileOver1gb		
 composerFilePickerWebView		
@@ -1863,6 +1879,11 @@ cursorlessPanelCardSubtitleUnreadable
 cursorlessPanelCardTitle		
 cursorlessPanelCount	count	count
 cursorlessPanelOpenRow	form	
+dailyLockBody		
+dailyLockConfirm		
+dailyLockCrew	count	count
+dailyLockHint		
+dailyLockTitle		
 devicesAbilityCardControlOff		
 devicesAbilityCardControlOffTitle	device	
 devicesAbilityCardControlOn		
@@ -2594,6 +2615,7 @@ hatsNoHat	keys
 hatsNoTextBox		
 hatsNotEditable		
 hatsNothingToFollow		
+hatsPhoneOnlyLit		
 hatsShapeBolt		
 hatsShapeCrosshairs		
 hatsShapeCurve		
@@ -3213,6 +3235,8 @@ menuResetAllKeys
 menuSendFeedback		
 menuSettings		
 menuWhatsNew		
+menuZenEnter		
+menuZenLeave		
 mergeButtonAfterFixing		
 mergeButtonBatch		
 mergeButtonBranch		
@@ -3534,6 +3558,7 @@ panelChangeBuildContents
 panelChangeCardBack		
 panelChangeCardSize		
 panelChangeChoiceLeavesAtOnce		
+panelChangeComputerLinks		
 panelChangeCopyStop		
 panelChangeCostLimit		
 panelChangeCrewFinishesDeclared		
@@ -3562,6 +3587,7 @@ panelChangeFirstmateModel
 panelChangeFont		
 panelChangeHats		
 panelChangeHatsLineHeight		
+panelChangeHatsTypeAtCursor		
 panelChangeHomeMoveCancel		
 panelChangeHomeOnly	setting	
 panelChangeInboxLink		
@@ -3573,6 +3599,7 @@ panelChangeModelPins
 panelChangeModelUseWhen		
 panelChangeModelsCheck		
 panelChangeNewOpensCards		
+panelChangeNextTabFollowsView		
 panelChangeNoDelete		
 panelChangeNotAsked		
 panelChangeNotGranted	setting	
@@ -3590,6 +3617,7 @@ panelChangeProjectName
 panelChangeProjectRunsOn		
 panelChangeProjectSettings		
 panelChangeProjectsFolder		
+panelChangeReadCardsAloud		
 panelChangeRefreshUsage		
 panelChangeReleasePage		
 panelChangeRunbook		
@@ -3602,12 +3630,16 @@ panelChangeStartAtLogin
 panelChangeSummaryPoint		
 panelChangeTaskKeyNames		
 panelChangeTheme		
+panelChangeTradeoffChart		
 panelChangeUpdateChannel		
 panelChangeUpdateCheck		
 panelChangeUsageUnit		
 panelChangeVoiceModel		
 panelChangeWindowSize		
+panelChangeWindowTitleNamesView		
 panelChangeWindowWash		
+panelChangeZenMode		
+panelChangeZenModeOffered		
 panelCollapse	title	
 panelCommandGone		
 panelCommandHidden	title	
@@ -3881,6 +3913,10 @@ phoneComputerNotAnswering
 phoneComputerShowHint		
 phoneComputerTitle		
 phoneCrewSummaryOpenTask		
+phoneDailyLockBody		
+phoneDailyLockConfirm		
+phoneDailyLockCrew	count	count
+phoneDailyLockTitle		
 phoneFilterCounts	idle,waiting,working	
 phoneFilterProject		
 phoneFilterTitle		
@@ -4327,6 +4363,8 @@ phoneSettingsBack
 phoneSettingsBackTo	place	
 phoneSettingsCapabilityFull	computer	
 phoneSettingsCapabilityRead	update	
+phoneSettingsCardsRoom		
+phoneSettingsCardsRoomScope	device	
 phoneSettingsComputerSummary	computer,reach	
 phoneSettingsConversationStays	computer	
 phoneSettingsCrewGrouping		
@@ -5020,6 +5058,7 @@ refuseNothingIsBeingFound
 refuseOnlyAnOpenCardCanBeSnoozed		
 refuseOnlyOneFirstMate		
 refuseProjectFocusedNow		
+refuseReadCardsAloudIsOff		
 refuseRunbooksFolderOn	computer	
 refuseSecretsIsNotInThisBuild		
 refuseSecretsTab		
@@ -5045,6 +5084,7 @@ refuseTheseAreTheLastComputers
 refuseTheseAreTheLastProjects		
 refuseThisCardAsksNoQuestions		
 refuseThisCardCannotBeFound		
+refuseThisCardCannotBeReadAloud		
 refuseThisCardCannotBeShared		
 refuseThisCardHasNoBodyToSelect		
 refuseThisCardHasNoButtons		
@@ -5063,6 +5103,7 @@ refuseThisCardWasNeverShared
 refuseThisIsTheOnlyCard		
 refuseTonightIsOfferedUntil8		
 refuseUpdatesAreOffInThisBuild		
+refuseZenModeIsOff		
 resetCommandDone		
 resetCommandHelp		
 resetCommandKept		
@@ -5369,6 +5410,8 @@ settingsAppearanceCardUsual
 settingsAppearanceCardWide		
 settingsAppearanceChoiceLeavesAtOnce		
 settingsAppearanceChoiceLeavesAtOnceDescription		
+settingsAppearanceComputerLinks		
+settingsAppearanceComputerLinksDescription		
 settingsAppearanceCrewFinishesDeclared		
 settingsAppearanceCrewFinishesDeclaredDescription		
 settingsAppearanceCrewGroupedByComputer		
@@ -5395,6 +5438,8 @@ settingsAppearanceKeepMaximizedDescription
 settingsAppearanceNewOpensCards		
 settingsAppearanceNewOpensCardsDescription		
 settingsAppearanceOwnLook	computer,place	
+settingsAppearanceReadCardsAloud		
+settingsAppearanceReadCardsAloudDescription		
 settingsAppearanceSendOpensConversation		
 settingsAppearanceSendOpensConversationDescription		
 settingsAppearanceSideBySide		
@@ -5415,9 +5460,15 @@ settingsAppearanceThemeOwnRemove
 settingsAppearanceThemeOwnRemoveNamed	name	
 settingsAppearanceThemeYours		
 settingsAppearanceThemeYoursNote		
+settingsAppearanceTradeoffChart		
+settingsAppearanceTradeoffChartBars		
+settingsAppearanceTradeoffChartDescription		
+settingsAppearanceTradeoffChartRadar		
 settingsAppearanceWash		
 settingsAppearanceWashDescription		
 settingsAppearanceWashValue	percent	
+settingsAppearanceZenMode		
+settingsAppearanceZenModeDescription		
 settingsAutomationAddTime		
 settingsAutomationBack		
 settingsAutomationBroughtNote		
@@ -5803,6 +5854,8 @@ settingsCrewActionsAuto
 settingsCrewActionsDescription		
 settingsCrewActionsFull		
 settingsCrewActionsRunsAs	mode	
+settingsDailyLockDescription		
+settingsDailyLockTitle		
 settingsDecisionUseActionReviewName		
 settingsDecisionUseActionReviewReads		
 settingsDecisionUseAwakeName		
@@ -6681,6 +6734,8 @@ settingsKeepHomeWaits
 settingsKeyboardAddBeside		
 settingsKeyboardAnywhere		
 settingsKeyboardCancel		
+settingsKeyboardCardButtonWords		
+settingsKeyboardCardButtonWordsDescription		
 settingsKeyboardCardOverlay		
 settingsKeyboardCardOverlayArm		
 settingsKeyboardCardOverlayChange		
@@ -6725,6 +6780,15 @@ settingsKeyboardCursorlessShowOnStart
 settingsKeyboardCursorlessShowOnStartDescription		
 settingsKeyboardCursorlessSize		
 settingsKeyboardCursorlessSizeDescription		
+settingsKeyboardCursorlessStability		
+settingsKeyboardCursorlessStabilityBalanced		
+settingsKeyboardCursorlessStabilityDescription		
+settingsKeyboardCursorlessStabilityGreedy		
+settingsKeyboardCursorlessStabilityStable		
+settingsKeyboardCursorlessSummaryOff		
+settingsKeyboardCursorlessSummaryOn		
+settingsKeyboardCursorlessTypeAtCursor		
+settingsKeyboardCursorlessTypeAtCursorDescription		
 settingsKeyboardFree		
 settingsKeyboardHeading		
 settingsKeyboardJobChangesInputSource	key	
@@ -6766,6 +6830,8 @@ settingsKeyboardLineEnderWords
 settingsKeyboardLineEnderWordsDescription		
 settingsKeyboardLineEnders		
 settingsKeyboardLineEndersDescription		
+settingsKeyboardNextTabFollowsView		
+settingsKeyboardNextTabFollowsViewDescription		
 settingsKeyboardNoKey		
 settingsKeyboardNoMatch		
 settingsKeyboardNotTyping		
@@ -6842,6 +6908,8 @@ settingsKeyboardWarningClose
 settingsKeyboardWarningOption	key	
 settingsKeyboardWarningOptionTypes	character,key	
 settingsKeyboardWhereLabel	command,key	
+settingsKeyboardWindowTitleNamesView		
+settingsKeyboardWindowTitleNamesViewDescription		
 settingsLanguage		
 settingsLanguageDefault	language	
 settingsLanguageDescription		
@@ -8716,6 +8784,7 @@ shellTopBarMinimize
 shellTopBarRestore		
 shellTopBarSettings		
 shellTopBarWrapped	year	
+shellTopBarZen		
 shellTranscribeFailed		
 shellUpdateAlpha		
 shellUpdateAvailable	version	
@@ -9124,6 +9193,14 @@ updateDownloadNoWrite	folder
 updateDownloadRefused	status	
 updateDownloadStopped		
 updateDownloadUnreachable		
+updateHomeCopyNoIdentity		
+updateHomeCopyNoStart		
+updateHomeCopyNotSwapped	version	
+updateHomeCopyNotWhole		
+updateHomeCopyNotWritable	folder	
+updateHomeCopyOlderHome		
+updateHomeCopyOtherIdentity	mine,theirs	
+updateHomeCopyOtherVersion	found,wanted	
 updateInstallerNoStart		
 updateLinuxInstallerNeeds	needs	
 updateMacNotStaged		
@@ -9171,6 +9248,7 @@ updateWindowsNoCopy	page
 updateWindowsShutdownTimeout		
 viewBrowserAddressUpdateThere	mac	
 viewBrowserHttpUpdateThere	mac	
+viewCardButtonWordsUpdateThere	mac	
 viewCheatsheetUpdateThere	mac	
 viewControlOnAgain	name	
 viewCursorlessEngineUpdateThere	mac	

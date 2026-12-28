@@ -19,7 +19,7 @@ source:
   "#answer-it-on-a-card":
     "677d2fa50dbf1d37"
   "#the-whole-conversation":
-    "fb91b4ea095a405d"
+    "344f7b5ab7c5fffb"
   "#choosing-its-model":
     "1c170c380fa1cb10"
   "#keep-its-computer-on":
@@ -164,6 +164,9 @@ Un message que vous envoyez s’ajoute en bas de la conversation, et la réponse
 Quand la réponse apporte une carte, cette carte passe devant la conversation, et Échap sur la carte fait revenir la conversation.
 Échap ferme la conversation et affiche de nouveau vos cartes.
 L’ouvrir et la lire ne dit rien à votre second.
+
+Dans les réponses de ton second, l'identifiant d'une carte comme `card-fm-165-fe1b84`, une adresse web et la clé d'une tâche sont aussi des liens : clique dessus ou appuie sur Entrée pour les ouvrir.
+Un identifiant que ton ordinateur ne garde pas reste du texte simple.
 
 ## Choisir son modèle {#choosing-its-model}
 

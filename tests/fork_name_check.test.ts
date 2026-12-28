@@ -1,17 +1,10 @@
 import { execFileSync } from "node:child_process";
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync as read,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, readFileSync as read, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkScripts } from "../scripts/check-changed.ts";
 import { mayKeepName, newFileProblems, upstreamFiles } from "../scripts/fork_name_check.ts";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
  * The new-file name check (scripts/fork_name_check.ts). The captain's words: "I think
@@ -99,33 +92,29 @@ describe("a clone that lacks the upstream commit", () => {
           GIT_COMMITTER_EMAIL: "t@example.com",
         },
       }).trim();
-    const dir = mkdtempSync(join(tmpdir(), "fork-name-check-test-"));
-    try {
-      const remote = join(dir, "upstream");
-      const clone = join(dir, "clone");
-      for (const root of [remote, clone]) {
-        mkdirSync(root);
-        run(root, "init", "-q", "-b", "main");
-      }
-      run(remote, "config", "uploadpack.allowAnySHA1InWant", "true");
-      run(remote, "config", "uploadpack.allowFilter", "true");
-      mkdirSync(join(remote, "src"));
-      writeFileSync(join(remote, "src/a.ts"), "export const a = 1;\n");
-      run(remote, "add", "-A");
-      run(remote, "commit", "-q", "-m", "upstream");
-      const commit = run(remote, "rev-parse", "HEAD");
-      const config = read(join(clone, ".git/config"), "utf8");
-      const cwd = process.cwd();
-      process.chdir(clone);
-      try {
-        expect(upstreamFiles(commit, `file://${remote}`)).toEqual({ files: new Set(["src/a.ts"]) });
-      } finally {
-        process.chdir(cwd);
-      }
-      expect(read(join(clone, ".git/config"), "utf8")).toBe(config);
-      expect(() => run(clone, "cat-file", "-e", commit)).toThrow();
-    } finally {
-      rmSync(dir, { recursive: true, force: true });
+    const dir = scratchDir("fork-name-check-test-");
+    const remote = join(dir, "upstream");
+    const clone = join(dir, "clone");
+    for (const root of [remote, clone]) {
+      mkdirSync(root);
+      run(root, "init", "-q", "-b", "main");
     }
+    run(remote, "config", "uploadpack.allowAnySHA1InWant", "true");
+    run(remote, "config", "uploadpack.allowFilter", "true");
+    mkdirSync(join(remote, "src"));
+    writeFileSync(join(remote, "src/a.ts"), "export const a = 1;\n");
+    run(remote, "add", "-A");
+    run(remote, "commit", "-q", "-m", "upstream");
+    const commit = run(remote, "rev-parse", "HEAD");
+    const config = read(join(clone, ".git/config"), "utf8");
+    const cwd = process.cwd();
+    process.chdir(clone);
+    try {
+      expect(upstreamFiles(commit, `file://${remote}`)).toEqual({ files: new Set(["src/a.ts"]) });
+    } finally {
+      process.chdir(cwd);
+    }
+    expect(read(join(clone, ".git/config"), "utf8")).toBe(config);
+    expect(() => run(clone, "cat-file", "-e", commit)).toThrow();
   });
 });

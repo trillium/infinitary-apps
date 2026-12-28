@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { forkName, forkPath, forkRename, RENAME_MAP } from "../scripts/fork_rename.ts";
+import { scratchDir } from "./helpers/scratchDirs.ts";
 
 /**
  * The fork's rename tool (scripts/fork_rename.ts). The captain's words: "I think
@@ -19,7 +19,6 @@ const IDENTITY = {
   GIT_COMMITTER_NAME: "Test",
   GIT_COMMITTER_EMAIL: "test@example.com",
 };
-const roots: string[] = [];
 
 const git = (root: string, ...args: string[]) =>
   execFileSync("git", args, {
@@ -36,8 +35,7 @@ const read = (root: string, path: string) => readFileSync(join(root, path), "utf
 
 /** A repository whose first commit is upstream's copy and whose second is the fork's. */
 function forkRepo(): string {
-  const root = mkdtempSync(join(tmpdir(), "fork-rename-"));
-  roots.push(root);
+  const root = scratchDir("fork-rename-");
   git(root, "init", "-q", "-b", "main");
   write(root, "src/core/shared.ts", 'import { a } from "./other";\nexport const shared = a;\n');
   git(root, "add", "-A");
@@ -72,7 +70,19 @@ function forkRepo(): string {
     "docs/tools.md",
     "See `src/core/gadgetTools.ts`, and fork-gadget.mjs beside scripts/run.mjs.\n",
   );
-  write(root, "tests/pattern.test.ts", "const re = /src\\/core\\/gadgetTools\\.ts/;\n");
+  write(
+    root,
+    "tests/pattern.test.ts",
+    "const re = /src\\/core\\/gadgetTools\\.ts/;\nconst bare = /fork-gadget\\.mjs$/;\n",
+  );
+  write(root, "scripts/gadget-run.mjs", "export const run = 1;\n");
+  write(root, "src/other/gadget-run.mjs", "export const run = 2;\n");
+  write(
+    root,
+    "scripts/notes.md",
+    "Start with gadget-run.mjs, then see /home/x/checkout/scripts/fork-gadget.mjs.\n",
+  );
+  write(root, "src/other/notes.md", "Start with gadget-run.mjs.\n");
   write(root, "release-notes/changes/note.json", '{"path":"src/core/gadgetTools.ts"}\n');
   write(root, "android/app/Notes.kt", "// src/core/gadgetTools.ts\n");
   write(root, "src/shared/Gen.generated.ts", "// src/core/gadgetTools.ts\n");
@@ -88,10 +98,6 @@ function forkRepo(): string {
   return root;
 }
 
-afterEach(() => {
-  for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
-});
-
 describe("the names a fork file takes", () => {
   it("puts fork_ before a name and swaps a separate fork word for it", () => {
     expect(forkName("gadgetTools.ts")).toBe("fork_gadgetTools.ts");
@@ -99,7 +105,7 @@ describe("the names a fork file takes", () => {
     expect(forkName("fork.config.ts")).toBe("fork_config.ts");
     expect(forkName("gadget-fork.ts")).toBe("fork_gadget.ts");
     expect(forkName("builder.fork.yml")).toBe("fork_builder.yml");
-    expect(forkName("sign-fork-mac.mjs")).toBe("fork_sign-mac.mjs");
+    expect(forkName("gadget-fork-mac.mjs")).toBe("fork_gadget-mac.mjs");
     expect(forkName("forklift.ts")).toBe("fork_forklift.ts");
     expect(forkName("fork_done.ts")).toBe("fork_done.ts");
     expect(forkPath("src/core/gadgetTools.ts")).toBe("src/core/fork_gadgetTools.ts");
@@ -116,11 +122,12 @@ describe("renaming files and a folder", () => {
         "src/core/gadgetTools.ts",
         "src/core/gadgetTools.test.ts",
         "scripts/fork-gadget.mjs",
+        "scripts/gadget-run.mjs",
         "vendor/engine/",
       ],
       fix: false,
     });
-    expect(said).toContain("moved 5 files (1 folders)");
+    expect(said).toContain("moved 6 files (1 folders)");
     expect(existsSync(join(root, "src/core/fork_gadgetTools.ts"))).toBe(true);
     expect(existsSync(join(root, "src/core/gadgetTools.ts"))).toBe(false);
     expect(existsSync(join(root, "scripts/fork_gadget.mjs"))).toBe(true);
@@ -136,6 +143,11 @@ describe("renaming files and a folder", () => {
       "See `src/core/fork_gadgetTools.ts`, and fork_gadget.mjs beside scripts/run.mjs.\n",
     );
     expect(read(root, "tests/pattern.test.ts")).toContain("src\\/core\\/fork_gadgetTools\\.ts");
+    expect(read(root, "tests/pattern.test.ts")).toContain("/fork_gadget\\.mjs$/");
+    expect(read(root, "scripts/notes.md")).toBe(
+      "Start with fork_gadget-run.mjs, then see /home/x/checkout/scripts/fork_gadget.mjs.\n",
+    );
+    expect(read(root, "src/other/notes.md")).toBe("Start with gadget-run.mjs.\n");
     expect(read(root, "release-notes/changes/note.json")).toContain("src/core/gadgetTools.ts");
     expect(read(root, "android/app/Notes.kt")).toContain("src/core/gadgetTools.ts");
     expect(read(root, "src/shared/Gen.generated.ts")).toContain("src/core/gadgetTools.ts");
@@ -143,11 +155,6 @@ describe("renaming files and a folder", () => {
 
   it("leaves a line upstream's own copy of the file has", () => {
     const root = forkRepo();
-    write(
-      root,
-      "src/core/shared.ts",
-      'import { a } from "./other";\nimport { tools } from "./gadgetTools";\nexport const shared = a + tools;\n',
-    );
     forkRename({ root, paths: ["src/core/other.ts"], fix: false });
     expect(read(root, "src/core/shared.ts")).toContain('import { a } from "./other";');
     expect(existsSync(join(root, "src/core/fork_other.ts"))).toBe(true);

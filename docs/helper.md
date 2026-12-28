@@ -1890,7 +1890,8 @@ The sign-ins a first mate kept on this same computer before it moved away become
   The session writes that file to descriptor 3 when Claude Code is 2.1.337 or newer, and runs in an empty Claude Code folder beside the terminal's, so a stored login does not win.
   A second file for the same email is left unused, and the start log names it.
   A run from source or on Windows adopts none of these files, and Settings says token-file accounts need the Mac or Linux app.
-  Nothing starts an idle client or renews it.
+  Nothing renews it.
+  Its model list is read on this computer's list schedule by an idle client in its own folder, handed the token on descriptor 3 (`docs/claude-client.md`, "A folder of setup tokens", its model list).
   Each turn's rate limit event is that account's reading, unless the person saved an allowance reader on it, which then is its reading ("Claude's allowance, never asking").
   The same account rule picks, Prefer for crew work first.
   The same Claude account cannot connect twice: a sign-in another account here already holds is signed out and its folder removed.

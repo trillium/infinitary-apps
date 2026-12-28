@@ -1,0 +1,32 @@
+# The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones
+
+- Status: kept
+- Commits: none yet (named once it lands on the fork's main)
+- Upstream change: none
+- Present in the tree: `scripts/fork_rename.ts` `scripts/fork_name_check.ts` `tests/fork_rename.test.ts` `tests/fork_name_check.test.ts` `release-notes/changes/fork-prefix-names.json`
+
+## What
+
+Every file the fork adds is named with a `fork_` prefix (`fork_connectorTools.ts`), so the fork's own files are plain at a glance and never collide with a file upstream later adds under the same name. A name that carries a separate fork word drops it: `fork-release.mjs` becomes `fork_release.mjs`. A copied folder takes the prefix and keeps the names inside it.
+
+`node scripts/fork_rename.ts <path>...` (or `--list <file>`) renames those files and folders, rewrites every import specifier from the importer's new place, every full, relative and regex-escaped path and each file name that sits beside its own file, then runs Biome's safe fixes and every generator, and appends each move to `.capabilities/fork-renames.txt`. `node scripts/fork_rename.ts --repair` reads that map and rewrites a branch's leftover old names after a rebase onto a rename.
+
+It leaves release notes, contract changes, prompt revisions, generated files and every Android file as written, and every line upstream's own copy of a file has, so the rename adds no conflict there.
+
+`node scripts/fork_name_check.ts` runs in `pnpm check`, `pnpm check:changed` and the branch check. A file a branch adds that upstream's tree at the commit `upstream-sync.md` names lacks fails unless its name starts with `fork_` or it is a record or a fixed name; its message names the `fork_` name and the one command that renames it.
+
+## Why
+
+The captain's words: "I think that we should make a code change to all of our fork additions that we should name them explicitly with the fork prefix". This change builds the tool and the check; it renames no existing file. The parts that rename the fork's 845 existing files follow it, each after the one before merges.
+
+## Where it lives
+
+scripts/fork_rename.ts, scripts/fork_name_check.ts, .capabilities/fork-renames.txt (written by the tool), tests/fork_rename.test.ts, tests/fork_name_check.test.ts, package.json (the `check` command), docs/testing.md ("The fork's file names")
+
+## Checked against upstream
+
+Upstream main has no file with a `fork_` name and neither tool.
+
+## For the merge
+
+None: both scripts are new files, and the only edit to a file upstream has is one added step in the `check` command in package.json.

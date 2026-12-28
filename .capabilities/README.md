@@ -150,6 +150,7 @@ No feature the fork still carries is replaced by upstream main or v0.8.17. Two e
 | [Cards link the person's computers by their short names, on by default with a switch](computer-short-name-links.md) | kept | none |
 | [The Mac window reads a card aloud in the computer's own voice](mac-read-a-card-aloud.md) | kept | none |
 | [The iPhone's bars recede while a card scrolls down, and the deck shows no peeking edges](phone-bars-recede.md) | kept | none |
+| [The fork's own files take a fork_ prefix, with a tool that renames them and a check on new ones](fork-prefix-names.md) | kept | none |
 
 ## How it was checked
 

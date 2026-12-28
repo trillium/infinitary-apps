@@ -8,6 +8,11 @@ export function spokenParts(form: string): { text: string; capture: boolean }[] 
     .map((part) => ({ text: part, capture: part.startsWith("<") && part.endsWith(">") }));
 }
 
+/** A spoken form that opens a sentence: Talon's words are lower case, so only the first letter changes. */
+export function sentenceStart(form: string): string {
+  return form.charAt(0).toUpperCase() + form.slice(1);
+}
+
 /** True when the item, one of its spoken forms or its meaning holds every word of the query. */
 export function itemMatches(item: CheatsheetItem, query: string): boolean {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);

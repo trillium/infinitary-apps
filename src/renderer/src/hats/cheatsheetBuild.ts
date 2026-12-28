@@ -134,6 +134,15 @@ export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): Cheatshe
     },
   ];
 
+  // Every action of the support table, the refused ones too, so a note can name one in the person's words.
+  const actionWords = Object.fromEntries(
+    Object.keys(ACTION_SUPPORT).flatMap((id) => {
+      const word = entries.find((entry) => entry.type === "action" && entry.id === id)
+        ?.spokenForms[0];
+      return word ? [[id, word]] : [];
+    }),
+  );
+
   // The counts are of Cursorless's listed actions, the ones a person can say.
   const sayable = (where: string) =>
     actions.filter(
@@ -150,5 +159,6 @@ export function buildCheatsheetData(own?: readonly SpokenFormsEntry[]): Cheatshe
       keys: HAT_ACTION_KEYS[action] === "" ? "" : `⌃${HAT_ACTION_KEYS[action].toUpperCase()}`,
       action,
     })),
+    actionWords,
   };
 }

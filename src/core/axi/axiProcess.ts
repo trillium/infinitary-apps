@@ -1,3 +1,4 @@
+import { CLIENT_COPY_COMMAND } from "@shared/clientCopy";
 import { FEEDBACK_COMMAND } from "@shared/feedback";
 import { INBOX_COMMAND, INFINITARY_COMMAND } from "../integrations/commandWords";
 import { type AppToolOp, appToolAxi } from "./appToolCommands";
@@ -6,6 +7,7 @@ import { withAppToolWords } from "./appToolWords";
 import { browserAxi } from "./browserCommands";
 import { captainAxi, withRenamedNotice } from "./captainCommands";
 import { runTaskAxiCli, type TaskAxiCli } from "./cli";
+import { type ClientCopyOp, clientCopyAxi } from "./clientCopyCommands";
 import { type FeedbackOp, feedbackAxi } from "./feedbackCommands";
 import { type FilesOp, filesAxi } from "./fileCommands";
 import { integrationsAxi } from "./integrationCommands";
@@ -83,6 +85,7 @@ type Connection = {
       | FilesOp
       | StopsOp
       | FeedbackOp
+      | ClientCopyOp
       | AppToolOp,
     input: unknown,
   ) => Promise<never>;
@@ -102,6 +105,7 @@ const TOOLS: Record<
   "infinitary-files-axi": filesAxi as never,
   "infinitary-stops-axi": stopsAxi as never,
   [FEEDBACK_COMMAND]: feedbackAxi as never,
+  [CLIENT_COPY_COMMAND]: clientCopyAxi as never,
 };
 
 const port = parentPort();

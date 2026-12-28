@@ -383,6 +383,8 @@ jobs:
       # tests/run-temp-root.test.ts (the integration groups install it too).
       - uses: ./.github/actions/browser-chromium
         if: ${{ steps.base.outputs.batch == '' }}
+        with:
+          webkit: "true"
       - uses: ./.github/actions/linux-test-tools
         if: ${{ steps.base.outputs.batch == '' }}
       # The swept batch's test checkout holds no origin/main (batch-checks.yml,
@@ -547,6 +549,8 @@ jobs:
       # files a part runs.
       - uses: ./.github/actions/browser-chromium
         if: ${{ steps.count.outputs.run == 'true' }}
+        with:
+          webkit: "true"
       - uses: ./.github/actions/linux-test-tools
         if: ${{ steps.count.outputs.run == 'true' }}
       # The swept batch's test checkout holds no origin/main (batch-checks.yml,
@@ -610,6 +614,8 @@ jobs:
       # files a part runs.
       - uses: ./.github/actions/browser-chromium
         if: ${{ steps.base.outputs.batch == '' }}
+        with:
+          webkit: "true"
       - uses: ./.github/actions/linux-test-tools
         if: ${{ steps.base.outputs.batch == '' }}
       # The swept batch's test checkout holds no origin/main (batch-checks.yml,
@@ -1427,6 +1433,8 @@ jobs:
           NPM_PACKAGE_CONFIG_NODE_GYP_NODEDIR: ${{ env.INFINITARY_NODE_HEADERS }}
       # The run-root regression starts real Vitest Chromium too.
       - uses: ./.github/actions/browser-chromium
+        with:
+          webkit: "true"
       - uses: ./.github/actions/linux-test-tools
       - run: pnpm test --project integration --shard="$SHARD/$SHARDS"
         env:

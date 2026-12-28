@@ -854,6 +854,13 @@ async function buildServices(
     timeline,
     githubGateway,
   });
+  // What the client copy command writes (docs/client-copy.md).
+  const clientCopy = clientCopyExport({
+    tasks,
+    cards: cardStore,
+    paths,
+    style: () => host.clientCopyStyle?.() ?? "",
+  });
   // A call's voice reads the card in front with its picks, so a change to its draft reaches the call too.
   let draftChanged = () => {};
   const cardDrafts = new CardDrafts(db, (draft) => {
@@ -961,6 +968,7 @@ async function buildServices(
     crewApproval,
     taskCommands,
     feedback: feedbackHost,
+    clientCopy,
     leftBehind,
     loadLine,
     loadScheduler,

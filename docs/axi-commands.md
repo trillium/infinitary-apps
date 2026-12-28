@@ -23,7 +23,7 @@ They are copies, not links, because a Windows checkout writes a link as a text f
 The folder also holds `infinitary-crew-shell`, no command of a crewmate's but the program Claude's client and the Windows `.cmd` task command launchers run through ("Never the crew's" below).
 On Windows, each crew task command (`infinitary-browser-axi`, `infinitary-card-axi`, `infinitary-change-axi`, `infinitary-feedback-axi`, `infinitary-files-axi`, `infinitary-forge-axi`, `infinitary-integrations-axi`, `infinitary-knowledge-axi`, `infinitary-load-axi`, `infinitary-panel-axi`, `infinitary-secrets-axi`, `infinitary-stops-axi` and `infinitary-task-axi`) also has an identical `.cmd` launcher beside it, found by name through `PATHEXT` from PowerShell and Command Prompt.
 The `.cmd` launcher reads `!cmdcmdline!` with delayed expansion so the batch file passes that raw line through `infinitary-crew-shell --exec` into `infinitary-win-launch` in the app's chosen Git Bash (`INFINITARY_AXI_BASH`, set from `windowsBash()`) without a second `cmd.exe` parse (`cmd.exe` itself still parses the `/c` line before the batch runs), and ends the `/c` path with `exit %ERRORLEVEL%` rather than `exit /b` so `cmd.exe` stops before any chained command.
-Starting Git Bash directly on `infinitary-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `infinitary-win-launch` runs; `infinitary-win-launch` accepts only those thirteen crew command names (never `infinitary-axi` or `infinitary-inbox-axi`), refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2, `VALIDATION_ERROR`), refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`, `|`, `<` or `>` outside quotes (exit 2, `VALIDATION_ERROR`; a redirection or pipe still acts before the batch runs), reconstructs arguments from the `/c` line, and runs the target script inside that claimed job.
+Starting Git Bash directly on `infinitary-crew-shell` keeps its Windows parent chain unbroken from `cmd.exe` so it claims its shell's Windows job before `infinitary-win-launch` runs; `infinitary-win-launch` accepts only those fourteen crew command names (never `infinitary-axi` or `infinitary-inbox-axi`), refuses an outer `cmd.exe` `/c` line whose first token does not name the invoked tool (exit 2, `VALIDATION_ERROR`), refuses a `/c` line whose `cmd.exe` quote pairing leaves `&`, `|`, `<` or `>` outside quotes (exit 2, `VALIDATION_ERROR`; a redirection or pipe still acts before the batch runs), reconstructs arguments from the `/c` line, and runs the target script inside that claimed job.
 `infinitary-axi` and `infinitary-inbox-axi` get no `.cmd` launcher.
 The packaged app ships the folder outside its archive (`electron-builder.yml`), and an unpackaged run uses the checkout's.
 The packaged app's run-as-node fuse is off, so a shell has no Node to run: the launcher uses only shell builtins and the system's curl (`/usr/bin/curl`, read with `-q` so no `~/.curlrc` adds options, and with no proxy).
@@ -174,7 +174,11 @@ A refusal is typed by `TaskBrowsers`, never read off its words (`BrowserAnswer.r
 ## The integrations command
 
 `infinitary-integrations-axi` (`src/core/axi/integrationCommands.ts`) reaches the integrations the captain connected (`docs/integrations.md`): discover, then call (the captain's q1 on INF-775).
-The bare command lists them with who each is signed in as and its actions, each with its rule and the input names its schema requires, `show <name>` lists one's actions with what each does, its rule and its input's JSON Schema, and `call <name> <action> '<json input>' --reason 'what it does and why'` calls one.
+The bare command lists them with who each is signed in as and its actions,
+each with its rule and the input names its schema requires,
+`show <name>` lists one's actions with what each does,
+its rule and its input's JSON Schema,
+and `call <name> <action> '<json input>' --reason 'what it does and why'` calls one.
 The input is one JSON object, checked before it is sent, and a malformed one exits 2.
 Every decision stays `IntegrationsService`'s: a paused integration, an action turned off and an action that asks the captain each print the service's words as an error with exit 1 (`REFUSED`).
 For an action at Asks you, a missing reason exits 2 before any card; with a reason, `REFUSED` means the held call has not run yet and the app has raised its own approval card.
@@ -201,6 +205,12 @@ On a computer that runs work, a call waits on this Mac at most until 750 millise
 `diagnostics` prints the typed facts a report carries, `similar <words>` lists the project's matching issues once its words pass the guard, and `draft` reads its body from the file it names, relative to the shell's folder, at most 256 KB, runs the guard and keeps the draft for the captain's click, or answers a filled-in link without a GitHub sign-in.
 A missing or malformed flag exits 2 before reaching the app; a guard refusal names each match and its kind with exit 1 (`REFUSED`).
 It never sends anything itself.
+
+## The client copy command
+
+`infinitary-client-copy-axi` (`src/core/axi/clientCopyCommands.ts`) goes to every task on this Mac, and to every task on a computer that runs work and lists the `client-copy-command` change, and writes one project's client copy (`docs/client-copy.md`).
+`export "<project name>" --out <file>.html [--title "<heading>"]` answers the file written and the number of tasks on it; the file stays inside the folder the shell was in.
+A missing name or `--out`, a file that is not `.html`, and an unknown or ambiguous project exit 2 (`VALIDATION_ERROR`); Scratch, the personal workspace and a path out of the shell's folder exit 1 (`REFUSED`).
 
 ## Infinitary from your terminal
 
@@ -718,7 +728,61 @@ holds a running heavy run's program,
 in its run's own job,
 as the crew's to the caller check,
 with the door's own inputs and with no app above it.
-`appToolCommands.integration.test.ts` holds the bridged app-tool command table: fixed-seed property round-trips over all 27 schemas written as flags (each boolean in every form), as one inline `--input` object and split between the two, and with each small object written as a flag per field, through bash and PowerShell quoting for each command a launcher runs, verbatim tool and field descriptions in each verb's `--full` help, `--input`/`-file`/`@file`/`--no-`/boolean value parsing, refusals and malformed exit codes, and repetition/transcript attribution; `appToolRefusals.test.ts` holds the forgiving calls: a lone required text as one argument and its refusals, underscore flags on the bridged commands only, a refusal's flag lines with required first, the 80-character quote, a success with no help line, the prompt's `;` line, and a small object's fields given a flag each, refused beside its JSON or with a value of the wrong kind and named in the refusal's flag list and help, and a `--<flag>-json` value written `@<file>` read from that file; `appToolHelp.test.ts` reads every flag's help back for all 27 tools as a crewmate on commands is served them, at every depth, concise and `--full`, and holds that it gives each field, required ones first, whether it is required, each allowed value and each limit, that `merge-card`'s story shape is `prepare`'s, that a command's `--help` is one usage line per verb, that `--full` gives every description whole, that concise help cuts each description at its first sentence, never at the stop of `e.g.` or `i.e.`, and names `--full` only when it cut one, that each verb's examples are calls its tool's schema check accepts, and that the 27 verbs' concise help stays within 0.6 times the typed tools' text; `appToolAnswers.test.ts` holds AXI output shaping for `tasks`, `read_workflow`, `check_change`, `github_read`, `github_write`, `download_artifact`, `knowledge`, `note_progress` and `sql`, verifying preserved facts, omitted long-field sizes and `--field` follow-ups, definitive empty-list lines, and unchanged direct tool output; `channel.test.ts` also runs all 24 bridged verbs a launcher runs through the real POSIX launchers, including forged-key refusal, `validateToolArgs` enforcement, slow-verb parking and home-only panel refusal; `appToolWords.test.ts` and `tests/served-app-tool-words.test.ts` hold the words helper in both modes and refuse bare bridged tool names in served crewmate text when commands mode is active, the Already allowed list, the standing override and the kept write's hold among it.
+`appToolCommands.integration.test.ts` holds the bridged app-tool command table:
+fixed-seed property round-trips over all 27 schemas written as flags (each boolean in every form),
+as one inline `--input` object and split between the two,
+and with each small object written as a flag per field,
+through bash and PowerShell quoting for each command a launcher runs,
+verbatim tool and field descriptions in each verb's `--full` help,
+`--input`/`-file`/`@file`/`--no-`/boolean value parsing,
+refusals and malformed exit codes,
+and repetition/transcript attribution;
+`appToolRefusals.test.ts` holds the forgiving calls:
+a lone required text as one argument and its refusals,
+underscore flags on the bridged commands only,
+a refusal's flag lines with required first,
+the 80-character quote,
+a success with no help line,
+the prompt's `;` line,
+and a small object's fields given a flag each,
+refused beside its JSON or with a value of the wrong kind and named in the refusal's flag list and help,
+and a `--<flag>-json` value written `@<file>` read from that file;
+`appToolHelp.test.ts` reads every flag's help back for all 27 tools as a crewmate on commands is served them,
+at every depth,
+concise and `--full`,
+and holds that it gives each field,
+required ones first,
+whether it is required,
+each allowed value and each limit,
+that `merge-card`'s story shape is `prepare`'s,
+that a command's `--help` is one usage line per verb,
+that `--full` gives every description whole,
+that concise help cuts each description at its first sentence,
+never at the stop of `e.g.` or `i.e.`,
+and names `--full` only when it cut one,
+that each verb's examples are calls its tool's schema check accepts,
+and that the 27 verbs' concise help stays within 0.6 times the typed tools' text;
+`appToolAnswers.test.ts` holds AXI output shaping for `tasks`,
+`read_workflow`,
+`check_change`,
+`github_read`,
+`github_write`,
+`download_artifact`,
+`knowledge`,
+`note_progress` and `sql`,
+verifying preserved facts,
+omitted long-field sizes and `--field` follow-ups,
+definitive empty-list lines,
+and unchanged direct tool output;
+`channel.test.ts` also runs all 24 bridged verbs a launcher runs through the real POSIX launchers,
+including forged-key refusal,
+`validateToolArgs` enforcement,
+slow-verb parking and home-only panel refusal;
+`appToolWords.test.ts` and `tests/served-app-tool-words.test.ts` hold the words helper in both modes and refuse bare bridged tool names in served crewmate text when commands mode is active,
+the Already allowed list,
+the standing override and the kept write's hold among it.
+`tests/release-contract.test.ts` holds the launcher, its identical POSIX copies, `infinitary-win-launch`, the fourteen crew `.cmd` launchers and the absence of `.cmd` launchers for `infinitary-axi` and `infinitary-inbox-axi` shipped outside the archive.
+`appToolCommands.integration.test.ts` holds the bridged app-tool command table: fixed-seed property round-trips over all 26 schemas written as flags (each boolean in every form), as one inline `--input` object and split between the two, and with each small object written as a flag per field, through bash and PowerShell quoting for each command a launcher runs, verbatim tool and field descriptions in each verb's `--full` help, `--input`/`-file`/`@file`/`--no-`/boolean value parsing, refusals and malformed exit codes, and repetition/transcript attribution; `appToolRefusals.test.ts` holds the forgiving calls: a lone required text as one argument and its refusals, underscore flags on the bridged commands only, a refusal's flag lines with required first, the 80-character quote, a success with no help line, the prompt's `;` line, and a small object's fields given a flag each, refused beside its JSON or with a value of the wrong kind and named in the refusal's flag list and help, and a `--<flag>-json` value written `@<file>` read from that file; `appToolHelp.test.ts` reads every flag's help back for all 26 tools as a crewmate on commands is served them, at every depth, concise and `--full`, and holds that it gives each field, required ones first, whether it is required, each allowed value and each limit, that `merge-card`'s story shape is `prepare`'s, that a command's `--help` is one usage line per verb, that `--full` gives every description whole, that concise help cuts each description at its first sentence, never at the stop of `e.g.` or `i.e.`, and names `--full` only when it cut one, that each verb's examples are calls its tool's schema check accepts, and that the 26 verbs' concise help stays within 0.6 times the typed tools' text; `appToolAnswers.test.ts` holds AXI output shaping for `tasks`, `read_workflow`, `check_change`, `github_read`, `github_write`, `download_artifact`, `knowledge`, and `note_progress`, verifying preserved facts, omitted long-field sizes and `--field` follow-ups, definitive empty-list lines, and unchanged direct tool output; `channel.test.ts` also runs all 23 bridged verbs a launcher runs through the real POSIX launchers, including forged-key refusal, `validateToolArgs` enforcement, slow-verb parking and home-only panel refusal; `appToolWords.test.ts` and `tests/served-app-tool-words.test.ts` hold the words helper in both modes and refuse bare bridged tool names in served crewmate text when commands mode is active, the Already allowed list, the standing override and the kept write's hold among it.
 `projectReads.test.ts` holds the reads: a file's numbered lines, a range, the cap, names and text found and the folders skipped, and a bounded check that no read or search under any path of up to four parts, relative or absolute, through `..` or a link out of the folder, prints a byte from outside it; `firstmateAgent.appToolWords.test.ts` holds that a first mate on commands lists both verbs and reads a real project through them, and one without commands is served neither.
 `seatCommands.test.ts` holds the first mate's command tool over its real tools:
 every tool is one verb or `read_more`,

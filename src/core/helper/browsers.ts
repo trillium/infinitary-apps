@@ -28,6 +28,7 @@ import { keptPagesIn } from "../browser/keptPages";
 import { PageStarts } from "../browser/pageStarts";
 import { type BrowserFrameSink, type CrewmateBrowser, TaskBrowsers } from "../browser/taskBrowsers";
 import { WebSignIns } from "../browser/webSignIns";
+import type { TaskClientCopy } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import { writePrivate } from "../devices/identity";
 import type { TaskFiles } from "../files/taskFiles";
@@ -464,6 +465,8 @@ export class ComputerBrowsers {
       integrations?: TaskIntegrations;
       load?: boolean;
       files?: TaskFiles;
+      /** The client copy command: its page asked of the home, written here (docs/client-copy.md). */
+      clientCopy?: TaskClientCopy;
       secretsCatalog?: SecretsCatalog;
       /** Its uses, asked of the home and run here (docs/secrets.md, "On a computer that runs work"). */
       secrets?: SecretsCommand;
@@ -479,6 +482,7 @@ export class ComputerBrowsers {
       ...(browser ? { browser } : {}),
       ...(tools.integrations ? { integrations: tools.integrations } : {}),
       ...(tools.files ? { files: tools.files } : {}),
+      ...(tools.clientCopy ? { clientCopy: tools.clientCopy } : {}),
       ...(tools.secretsCatalog ? { secretsCatalog: tools.secretsCatalog } : {}),
       ...(tools.secrets ? { secrets: tools.secrets } : {}),
       // Its stops are kept in its folder here, beside its shell (docs/leftover-programs.md).

@@ -240071,6 +240071,9 @@
                     "files": {
                       "type": "boolean"
                     },
+                    "clientCopy": {
+                      "type": "boolean"
+                    },
                     "load": {
                       "type": "boolean"
                     },

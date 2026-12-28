@@ -24,6 +24,7 @@ import { appWindows, frontWindows } from "../windows";
 import { askNotification } from "./askNotification";
 import { type AutostartEntry, readAutostart, writeAutostart } from "./autostartEntry";
 import { createAxiProcessSpawner } from "./axiProcess";
+import { clientCopyStyle } from "./clientCopyStyle";
 import { createDarwinSecretClipboard } from "./darwinSecretClipboard";
 import { diskDiscovery } from "./diskDiscovery";
 import { createDesktopKeychain } from "./electronKeychain";
@@ -267,6 +268,7 @@ export function createElectronHost(options: ElectronHostOptions = {}): HostCapab
     ...(options.frameLib ? { frameLib: options.frameLib } : {}),
     openExternal,
     temporaryDir: () => app.getPath("temp"),
+    clientCopyStyle,
     processesGone: (hear) => {
       followProcessesGone(app, hear);
     },

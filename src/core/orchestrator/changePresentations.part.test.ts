@@ -188,4 +188,66 @@ describe("a story's free-form part", () => {
       stageChangePresentation({ ...at.draft, whatChangedPart: file }, at.pictureRoot),
     ).rejects.toThrow(/Story part refused: the part is pictures and words only/);
   });
+
+  // FORK-99: a diagram block in a part is drawn as in a card body, and a fault refuses the part.
+  const diagram = (boxes: unknown[]) =>
+    `<figure aria-label="Flow"><script type="application/json" data-inf-diagram>${JSON.stringify({ boxes })}</script></figure>`;
+  const apart = [
+    { id: "a", title: "A", place: { at: [40, 40] }, width: 200 },
+    { id: "b", title: "B", place: { at: [300, 40] }, width: 200 },
+  ];
+  const covering = [
+    { id: "a", title: "A", place: { at: [40, 40] }, width: 200 },
+    { id: "b", title: "B", place: { at: [80, 50] }, width: 200 },
+  ];
+
+  it("draws a diagram block in the part and in a free section, and refuses a fault in either", async () => {
+    const at = await arrange();
+    const write = (name: string, html: string) => {
+      const file = join(at.evidence, name);
+      writeFileSync(file, html);
+      return file;
+    };
+    const staged = await stageChangePresentation(
+      {
+        ...at.draft,
+        whatChangedPart: write("diagram-part.html", diagram(apart)),
+        sections: [
+          {
+            title: "Flow",
+            place: "checked",
+            body: write("diagram-section.html", diagram(apart)),
+            text: ["Two boxes."],
+          },
+        ],
+      } as ChangePresentationDraft,
+      at.pictureRoot,
+    );
+    expect(staged.whatChangedPart).toMatch(/^<figure aria-label="Flow"><svg viewBox=/);
+    expect(JSON.stringify(staged.sections)).toContain("<svg viewBox=");
+    expect(JSON.stringify(staged)).not.toContain("data-inf-diagram");
+
+    await expect(
+      stageChangePresentation(
+        { ...at.draft, whatChangedPart: write("covering-part.html", diagram(covering)) },
+        at.pictureRoot,
+      ),
+    ).rejects.toThrow(/Story part refused: Diagram "Flow": box a overlaps box b/);
+    await expect(
+      stageChangePresentation(
+        {
+          ...at.draft,
+          sections: [
+            {
+              title: "Flow",
+              place: "checked",
+              body: write("covering-section.html", diagram(covering)),
+              text: ["Two boxes."],
+            },
+          ],
+        } as ChangePresentationDraft,
+        at.pictureRoot,
+      ),
+    ).rejects.toThrow(/Story part refused: Diagram "Flow": box a overlaps box b/);
+  });
 });

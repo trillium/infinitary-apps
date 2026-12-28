@@ -446,6 +446,11 @@ export type CrewMachines = {
    */
   takesFiles?(machine: string): boolean;
   /**
+   * Whether the computer gives its crewmates `infinitary-client-copy-axi`, the
+   * page asked of the home (docs/client-copy.md); false while the home cannot tell.
+   */
+  takesClientCopy?(machine: string): boolean;
+  /**
    * Whether the computer gives its crewmates `infinitary-stops-axi` and runs
    * their stops at the close (docs/leftover-programs.md); false while the home
    * cannot tell.
@@ -463,6 +468,11 @@ export type CrewMachines = {
    * cannot tell.
    */
   takesCardFiles?(machine: string): boolean;
+  /**
+   * Whether the computer's emit_card draws a figure written as data
+   * (docs/card-authoring.md "Diagrams"); false while the home cannot tell.
+   */
+  takesCardDiagrams?(machine: string): boolean;
   /**
    * Whether this computer reaches the computer with the captain's own SSH
    * key, as one added by its address where that key was let in

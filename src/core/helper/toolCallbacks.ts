@@ -14,9 +14,15 @@ import { changesStoryAround, keepsCardTypefaces } from "@shared/contractFeatures
 import { HOME } from "@shared/deviceNames";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { sqlRefusal } from "@shared/sql";
-import { PLACED_COPY_CHUNK_BYTES, placedCardAnswerSchema, placedSecretsSchema } from "@shared/work";
+import {
+  PLACED_COPY_CHUNK_BYTES,
+  placedCardAnswerSchema,
+  placedSecretsSchema,
+  workRequests,
+} from "@shared/work";
 import { toolTextSchema, WORK_TOOL_REQUESTS, type WorkToolChannel } from "@shared/workTools";
 import { appTool } from "../axi/appToolWords";
+import type { ClientCopyPageOfHome } from "../clientCopy/export";
 import { contractChange, listsChange } from "../connection/contractChanges";
 import type { ProtectedPlaces } from "../files/fileReach";
 import { filesAskedOfHome, type TaskFiles } from "../files/taskFiles";
@@ -598,6 +604,21 @@ export function filesCommand(asks: TaskAsks): TaskFiles {
     read: (input, signal) => ask("inf:work:files", input, signal),
     copy: (target, signal) => ask("inf:work:copy-file", { target }, signal),
   });
+}
+
+/** The client copy page asked of the home (docs/client-copy.md); the page is written here by the command. */
+export function clientCopyCommand(asks: TaskAsks): ClientCopyPageOfHome {
+  return {
+    page: async (input, signal) =>
+      workRequests["inf:work:client-copy"].response.parse(
+        await asks.withDeadline(
+          "inf:work:client-copy",
+          (deadline) =>
+            asks.call("inf:work:client-copy", { callId: randomUUID(), input }, deadline),
+          signal,
+        ),
+      ),
+  };
 }
 
 export function integrationsCommand(

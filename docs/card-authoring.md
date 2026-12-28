@@ -560,6 +560,7 @@ The frame does, and only the frame (`docs/live-prototype-security.md` is the sec
   A first mate card names one only from a task it names ("A first mate card's files", above).
 - **Groups.**
   Several `<img>` inside `<figure class="inf-pictures">` are one group, laid out by the frame stylesheet alone (`FRAME_BASE_STYLE`): the first leads under the plain `img` rule (never past the body's width; over 360 px tall, shrunk to fit 360 px and letterboxed on `--bg-1`, whole), the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile counting the rest, and the author's `<figcaption>` is the group's caption.
+  The line break after the lead is the group's `::before`, or its `::after` when the group is marked `data-inf-new`, whose `::before` is the New tag; a marked group of seven or more pictures needs its `::after` for the `+N` tile, so it has no break and its first thumbnails sit beside a lead narrow enough to leave them room.
   A lone picture is a group of its own; a card holds as many groups as the answer needs.
   Because it is only the stylesheet, a body's own `data:` pictures in the same figure look identical.
 - **The viewer.**
@@ -846,10 +847,21 @@ A script is for behavior - drawing a `<canvas>`, toggling a view, wiring a contr
   A card, the crewmate's or the first mate's, may also read live app data while it is open: `inf.subscribe(read, args, onValue, onError?)` answers the reads its `emit_card` names in `reads` (a custom panel's list) and the `sql` read over the views it names in `sql`, and nothing else; a closed card stops updating and keeps what it last drew (`docs/ui-plugins.md`, "A card's reads").
   A button that starts the captain's message needs no script: `data-inf-draft` (above) is the bridge's own.
   Height follows the document on its own; there is nothing to call to resize.
-  There is no drawing helper: a script that wants a figure writes the SVG itself.
+  A script that wants a figure of boxes and wires writes it as data instead (Diagrams, below); any other figure it draws as SVG itself.
 - The card must still read without its script: the frame renders the markup first, and a script that fails leaves only the markup.
-- A script that moves a figure sits inside that `<figure>`, one per figure in its own scope (`document.currentScript.closest("figure")` finds it), and the card stays prose; a script anywhere else makes the card a playable preview (The preview is the decision, above).
-  It may start on arrival, a press or a drag, and may play once or loop; it reads `--dur-med` or `--dur-slow`, which the frame zeroes under reduced motion, so every move is then a cut and a loop or arrival motion rests on its resting markup; a duration written into the script is not zeroed (Figures, below).
+- A script that moves a figure sits inside that `<figure>`,
+  one per figure in its own scope (`document.currentScript.closest("figure")` finds it),
+  and the card stays prose;
+  a script anywhere else makes the card a playable preview (The preview is the decision,
+  above).
+  It may start on arrival,
+  a press or a drag,
+  and may play once or loop;
+  it reads `--dur-med` or `--dur-slow`,
+  which the frame zeroes under reduced motion,
+  so every move is then a cut and a loop or arrival motion rests on its resting markup;
+  a duration written into the script is not zeroed (Figures,
+  below).
 - A script that never yields (a tight loop, an animation that blocks) is stopped after a few seconds: the body shows "This card stopped responding." with a Retry, and the rest of the app is unaffected.
 - When too many cards with scripts are already open, the body says so and offers a Retry, which works once one of them closes.
 - Body size, script included, is capped at 64KB; an app part the body names by reference does not count (Parts by reference, above).
@@ -895,18 +907,79 @@ The design skill states the whole rule (`.claude/skills/infinitary-design/compon
 - **Weight.**
   Thin strokes, generous space, no chart junk.
 - **Motion.**
-  A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places, as a card moving through a stack or crew arriving on a ring, or more states than panels would fit.
+  A figure moves only when motion shows what one still drawing cannot hold - the same thing in two places,
+  as a card moving through a stack or crew arriving on a ring,
+  or more states than panels would fit.
   A figure with one value the reader would vary takes one control that redraws it.
   Every other figure stays still, a timeline, a chart, numbered steps and a flow among them; a cursor or highlight sweeping a drawing that already shows every state adds nothing.
   Previews are exempt: they draw something that does not exist yet.
-  It may start on arrival, a press or a drag, and may play one pass from one state to the next or loop, through a stepper for arrivals, a scrubber for a moment, one pass for a move, or one control for a value; under reduced motion a loop or arrival motion rests on its resting markup.
+  It may start on arrival,
+  a press or a drag,
+  and may play one pass from one state to the next or loop,
+  through a stepper for arrivals,
+  a scrubber for a moment,
+  one pass for a move,
+  or one control for a value;
+  under reduced motion a loop or arrival motion rests on its resting markup.
   Its controls are unnamed buttons and ranges inside the figure, so the footer never sends them as answers.
   The resting markup is the whole explanation without the script, its labels SVG text in the markup where the 11px check reads them; the check does not read what a script draws.
   Its script, and any `<canvas>` it draws on, sit inside the figure.
   `CARD_AUTHORING` carries the rule; the recipe is the design skill's Motion section.
 
-There is no helper to call.
-Every mark is ordinary SVG that any body - scripted or not - can carry.
+No figure has a helper except a box-and-wire figure, which may be written as data and drawn by the app ("Diagrams" below).
+Every other mark is ordinary SVG that any body - scripted or not - can carry.
+
+### Diagrams
+
+A figure of boxes and wires may be written as data and drawn by the app (FORK-99).
+It is for box-and-wire figures only and never a default shape: no figure shape is prescribed, and a chart, a timeline or a picture of the thing itself stays the author's own SVG.
+
+The block sits directly in a `<figure>` with an `aria-label`:
+
+```html
+<figure aria-label="How a card is drawn">
+  <script type="application/json" data-inf-diagram>
+    {"boxes":[{"id":"agent","title":"Agent","lines":["writes the data"],"place":{"at":[40,40]},"width":180},
+              {"id":"app","title":"App","place":{"near":{"of":"agent","side":"right","gap":90}},"width":180,"lit":true,"state":"ok"}],
+     "wires":[{"from":"agent","to":"app","label":"emit"}]}
+  </script>
+</figure>
+```
+
+- **Boxes.**
+  `id`, `title`, up to six `lines`, and `place`: `{"at":[x,y]}`, `{"near":{"of","side","gap"}}`, `"aside"` (to the right of the others) or `"step"` (a numbered band, ordered by the wires' dependencies).
+  Optional `width` (default 220), `lit` (on one box at most; it takes the figure's one accent), `state` (`ok`, `warn`, `danger` or `idle`, drawn as a status dot) and `covers` (ids of boxes or frames it overlaps on purpose).
+- **Frames.**
+  `id`, `title`, `contains` (box ids); the frame grows around its boxes and the wires that stay inside it.
+- **Wires.**
+  `from`, `to` (box ids), optional `label`, `dashed` and `sides` (`[fromSide, toSide]`, each `left`, `right`, `top` or `bottom`).
+
+`emit_card`'s body step (`src/core/pi/cardTool.ts`, after `verifyCardImages`) replaces each block with inline SVG in theme tokens through `drawCardDiagrams` (`src/shared/cardDiagram.ts`), so the shape lint and the size and 11 px checks read the drawing, every reader sees a still figure and a phone needs no update.
+A merge card's free-form part and free sections draw their diagram blocks the same way and refuse a fault as a part refusal (`src/core/pi/changePresentation.ts`).
+The layout is the pure module of `src/shared/glimmervoidLayout/`: text is budgeted in a mono face at 0.6 em a character, and a frame's edges are obstacles for wires and labels.
+
+Two kinds of finding come back from the layout:
+
+- **Faults refuse the card**, each with its fix: a box over a box, a box over a frame's title, a wire through a box, a frame title wider than its frame, a title cut mid-word, a wire label with no clear spot, and a drawing wider than 750 units, whose type would draw under 11 px.
+  A box that overlaps another on purpose names it in `covers`.
+  A block that is not JSON, names a box that is not there, reuses an id, or lights two boxes is refused the same way, with the field list.
+- **Notes refuse nothing**: wire crossings and overlaps, a wire with no clear route or with many bends, and a crowded side are named in the `emit_card` answer.
+
+#### Narrow cards
+
+A diagram whose boxes are all `"step"` or `"aside"` and whose left-to-right drawing is wider than 327 units is also drawn top to bottom (FORK-115), so a phone held upright reads it at full size.
+`drawCardDiagrams` writes both drawings in the figure, marked `data-inf-drawing="wide"` and `"tall"`, the tall one with an inline `display:none`, and one `<style data-inf-host-style>` whose `@media` rule shows the tall drawing and hides the wide one when the frame is narrower than 0.88 times the wide drawing's width, where its 12.5 px labels fall under 11 px.
+The Mac's usual card and an iPad held upright keep the wide drawing; a reader that ignores the rule keeps it too, since only the tall drawing is hidden inline.
+The tall drawing runs dependency levels downward; a level's steps sit side by side at one shared height when each gets at least 120 units, and otherwise stack in order as 2a, 2b; aside boxes stack below the steps; it is at most 320 units wide, so its labels draw at 11.3 px in a 288 px column (`tallLayoutOf`, `src/shared/glimmervoidLayout/layout.ts`).
+Wire `sides` written for the wide drawing are not applied to the tall one.
+The top-to-bottom column leaves 19 units free on each side of its boxes, so a wire that skips a level or goes around a box stays inside the 320 units.
+A fault in the left-to-right drawing refuses the card and names the drawing, `(left-to-right drawing)` or `(top-to-bottom drawing)` when both have one; crossings, bends and crowded sides are noted for both.
+A fault only in the top-to-bottom drawing never refuses a card that draws today: the card keeps its left-to-right drawing alone, and the emit answer says why.
+A diagram with an `at` or `near` box keeps one drawing, and the `emit_card` answer says why.
+`isPreviewBody` ignores only the host-marked style, the emit boundary refuses a body that carries one of its own, and `textOf` skips the hidden drawing (`cardWords` already skips every drawing).
+`tests/tall-diagram-frames.test.ts` renders a card in Chromium and WebKit, both themes, in a 330 px, a 288 px and a 750 px frame.
+
+Only a computer whose build lists the `card-diagrams` contract change (`src/shared/contract-changes/card-diagrams.md`) draws a block, and only a crewmate on such a computer is served the sentence that offers it (`CREWMATE_CARD_AUTHORING_WITHOUT_DIAGRAMS`).
 
 ### Card width
 
@@ -939,7 +1012,12 @@ The host's stored width and the author's width hints do not change.
 A maximized card in a wide window keeps the author's measure and scales nothing (`docs/renderer.md`, "Maximized cards").
 Prose, questions, panels and folded sections read in a centered 66-character column.
 Drawings placed directly in the body, or in a plain section or article directly in it, keep their own width, centered, and tables, code and pictures there take more room, centered, up to 2,400 px, a table wider than that room scrolling sideways in its box; inside a folded section, a panel, a grid, a row, a list item, a table cell or any section with a class or style of its own, each keeps to its box.
-A body that holds its own `<style>`, or a `<canvas>` or a script outside every figure, lays out as a preview (`isPreviewBody`): maximized, the whole body is centered at the Full card's 1,040 px, with the layout its author wrote.
+A body that holds its own `<style>`,
+or a `<canvas>` or a script outside every figure,
+lays out as a preview (`isPreviewBody`):
+maximized,
+the whole body is centered at the Full card's 1,040 px,
+with the layout its author wrote.
 The body's document carries `data-inf-maximized`, `reading` or `preview`, while its card is maximized, which a preview's own style sheet may read.
 
 Default-wide cards yield to docked panels, up to 800px, folding panels only when less than 560px remains.

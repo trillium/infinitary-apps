@@ -133,6 +133,7 @@ Give each SVG a `viewBox`, 750 units wide with `width="100%"` when it is full wi
 A picture never reaches past the body's width; one that would stand taller than 360 px shrinks to fit 360 px, whole, letterboxed on `--bg-1` - never cropped.
 Several in a `figure.inf-pictures` are a group, lead and strip: the first leads, the rest are 88 x 60 thumbnails cropped to their top, five shown and a mono `+N` tile for the rest, the `figcaption` under them; the frame stylesheet draws all of it, so a group of the body's own `data:` pictures looks the same.
 A click on any picture, or on a group's `+N` tile, opens the picture viewer over the window, paging every picture of the card (`PictureViewer.prompt.md`).
+Where no viewer opens, on a client copy page, every picture draws whole at the body's width, or its own when narrower, and a group's pictures stack in order above its caption.
 
 **A Before and After pair.**
 A changed view's two still pictures, or a `figure[data-inf-compare]` of two, draw as one picture split by a line, Before on the left and After on the right (`docs/card-authoring.md`, "Before and After pictures").

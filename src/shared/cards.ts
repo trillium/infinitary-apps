@@ -24,6 +24,7 @@ import { automaticChoiceRecordSchema } from "./decisionCards.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
+import { HOST_STYLE_OPENING } from "./hostStyle.ts";
 import * as m from "./i18n/messages.generated.ts";
 import { englishOf, said, saidMark, saidPartSchema, saidSchema, wordSaid } from "./i18n/said.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
@@ -100,7 +101,8 @@ const PREVIEW_TAGS =
   /<!--[\s\S]*?(?:-->|$)|<(script|style)(?=[\s>/])[^>]*>(?:[\s\S]*?<\/\1\s*>|[\s\S]*$)|<(\/?)(figure|canvas)(?=[\s>/])[^>]*>/gi;
 
 /**
- * What a body brings of its own: a style sheet, and controls of its own (a
+ * What a body brings of its own: a style sheet (not the host's own size
+ * rule), and controls of its own (a
  * `<canvas>` or a `<script>` outside every `<figure>`). A script inside a
  * figure only makes that figure move (FI3-796, the captain's yes), and a
  * canvas there only draws it (INF-16969).
@@ -108,9 +110,9 @@ const PREVIEW_TAGS =
 function bodyShape(body: string): { styled: boolean; playable: boolean } {
   let figures = 0;
   let styled = false;
-  for (const [, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
+  for (const [whole, raw, close, tag] of body.matchAll(PREVIEW_TAGS)) {
     const name = (raw ?? tag ?? "").toLowerCase();
-    if (name === "style") styled = true;
+    if (name === "style" && !whole.startsWith(HOST_STYLE_OPENING)) styled = true;
     if (figures === 0 && ((name === "canvas" && !close) || name === "script")) {
       return { styled, playable: true };
     }

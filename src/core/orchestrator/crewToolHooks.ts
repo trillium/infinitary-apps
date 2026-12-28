@@ -416,6 +416,7 @@ export class CrewToolHooks {
     | "load"
     | "schedulerOff"
     | "files"
+    | "clientCopyPage"
     | "secrets"
     | "secretsCatalog"
     | "secretUses"
@@ -431,6 +432,7 @@ export class CrewToolHooks {
       secrets,
       stops,
       feedback,
+      clientCopy,
     } = this.core.options;
     const browsers = this.core.options.browserDisabled?.(task.id) ? undefined : availableBrowsers;
     const hasLoad = load?.available(machine) === true;
@@ -479,7 +481,8 @@ export class CrewToolHooks {
       !otherFiles &&
       !secretRequests &&
       !taskStops &&
-      !taskFeedback
+      !taskFeedback &&
+      !clientCopy
     )
       return {};
     return {
@@ -498,6 +501,7 @@ export class CrewToolHooks {
         ...(secretRequests ? { secrets: secretRequests } : {}),
         ...(taskStops ? { stops: taskStops } : {}),
         ...(taskFeedback ? { feedback: taskFeedback } : {}),
+        ...(clientCopy ? { clientCopy } : {}),
       }),
     };
   }

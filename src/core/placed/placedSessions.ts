@@ -130,6 +130,8 @@ const SECRET_BRINGS_ELSEWHERE = contractChange("secret-brings-elsewhere");
 
 /** Jobs the captain asked to keep running past a close (`kept-jobs.md`). */
 const KEPT_JOBS = contractChange("kept-jobs");
+const CARD_DIAGRAMS = contractChange("card-diagrams");
+const CLIENT_COPY_COMMAND = contractChange("client-copy-command");
 /** A move's rehearsal there (`landing-rehearsal.md`). */
 const LANDING_REHEARSAL = contractChange("landing-rehearsal");
 
@@ -515,6 +517,17 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   }
 
   /**
+   * The client copy command rides the computer's task channel too, and only a
+   * computer that lists its request is asked for the page (docs/client-copy.md).
+   */
+  takesClientCopy(machine: string): boolean {
+    return (
+      this.takesIntegrations(machine) &&
+      listsChange(this.options.devices.version(machine)?.changes, CLIENT_COPY_COMMAND)
+    );
+  }
+
+  /**
    * The stops command rides the computer's task channel too, and the close
    * order there runs the stops and answers what it did (docs/leftover-programs.md).
    */
@@ -546,6 +559,11 @@ export class PlacedSessions implements PlacedWork, CrewMachines {
   /** Whether the computer's emit_card takes files for the captain (docs/card-authoring.md). */
   takesCardFiles(machine: string): boolean {
     return this.options.devices.takesCurrentWork(machine);
+  }
+
+  /** Whether the computer's emit_card draws a figure written as data (docs/card-authoring.md, "Diagrams"). */
+  takesCardDiagrams(machine: string): boolean {
+    return listsChange(this.options.devices.version(machine)?.changes, CARD_DIAGRAMS);
   }
 
   /** Whether the computer's close order runs the task's stops and answers its report. */

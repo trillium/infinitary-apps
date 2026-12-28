@@ -60,7 +60,7 @@ import {
   NOT_ANSWERING_IN_REPLY,
   WHO_ALLOWS,
 } from "./connectorConsentWords";
-import { FAST_PATH_BUTTONS, fastPathButton } from "./fastPathButton";
+import { FAST_PATH_BUTTONS, fastPathButton } from "./fork_fastPathButton";
 import { ConnectorGrantRefused, lacksToEnd, needsWindow } from "./grants";
 import { type NewTask, newTaskTool } from "./newTaskTool";
 import {

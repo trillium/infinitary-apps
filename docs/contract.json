@@ -123631,6 +123631,9 @@
           "zen": {
             "type": "boolean"
           },
+          "magazineColumns": {
+            "type": "boolean"
+          },
           "taskKeyNames": {
             "type": "boolean"
           },
@@ -136546,6 +136549,9 @@
               "zen": {
                 "type": "boolean"
               },
+              "magazineColumns": {
+                "type": "boolean"
+              },
               "taskKeyNames": {
                 "type": "boolean"
               },
@@ -138597,6 +138603,9 @@
             "type": "boolean"
           },
           "zen": {
+            "type": "boolean"
+          },
+          "magazineColumns": {
             "type": "boolean"
           },
           "taskKeyNames": {
@@ -141307,6 +141316,9 @@
                 "type": "boolean"
               },
               "zen": {
+                "type": "boolean"
+              },
+              "magazineColumns": {
                 "type": "boolean"
               },
               "taskKeyNames": {
@@ -166055,6 +166067,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -166789,6 +166802,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -167743,6 +167757,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -203174,6 +203189,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -203908,6 +203924,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -204722,6 +204739,7 @@
                       "crew-labels",
                       "crew-grouping",
                       "side-by-side-views",
+                      "magazine-columns",
                       "new-opens-cards",
                       "choice-leaves-at-once",
                       "card-back",
@@ -205382,6 +205400,9 @@
                 "type": "boolean"
               },
               "zen": {
+                "type": "boolean"
+              },
+              "magazineColumns": {
                 "type": "boolean"
               },
               "taskKeyNames": {

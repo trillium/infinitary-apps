@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { decisionCardsSchema, handleMerges } from "./decisionCards";
+import { decisionCardsSchema } from "./decisionCards";
+import { handleMerges } from "./fork_decisionHandle";
 import * as m from "./i18n/messages.generated.ts";
 import { autonomyForRecord, deliveryForRecord, type RepoView, repoDeliverySchema } from "./repos";
 import { rigorFor, rigorSchema } from "./rigor";
@@ -44,7 +45,14 @@ export type PolicyRepo = Pick<RepoView, "delivery"> &
   Partial<
     Pick<
       RepoView,
-      "autonomy" | "rigor" | "kind" | "decisionCards" | "workingBranch" | "contribution"
+      "autonomy"
+      | "rigor"
+      | "kind"
+      | "decisionCards"
+      | "workingBranch"
+      | "contribution"
+      | "contributionOwned"
+      | "origin"
     >
   >;
 export type PolicyRecord = {

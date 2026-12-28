@@ -5,7 +5,7 @@
       "kind": "feature",
       "area": "cards",
       "title": "Say \"just handle it\" and the crew stops handing you routine cards",
-      "body": "Decision cards has a fourth choice, Just handle it, which you can also ask for on one request, such as \"do not hand me a card for this, just handle it\". The crewmate then makes routine calls itself and lists each one on its task. It brings you a card only for a choice that is yours, with its reason in the card's head and its recommended answers already picked. In your own projects, green and reviewed work from such a task merges on its own. Sign-ins, secrets, spending and other consents still ask you.",
+      "body": "Decision cards has a fourth choice, Just handle it, which you can also ask for on one request, such as \"do not hand me a card for this, just handle it\". The crewmate then makes routine calls itself and lists each one on its task. It brings you a card only for a choice that is yours, with its reason in the card's head and its recommended answers already picked. A task started on it merges green, reviewed work in your own projects on its own. Sign-ins, secrets, spending and other consents still ask you.",
       "noPicture": "The change is a fourth value on a setting row and a reason line in a card's head; the hero picture waits for a card that shows its reason.",
       "docsSite": [
         "projects"

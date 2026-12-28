@@ -6,7 +6,7 @@
 
 ## What
 
-Decision cards in Settings → Projects, on the phone's project page and on a task has a fourth value, Just handle it. A request that says "do not hand me a card for this, just handle it" starts the task on it, and its follow-ups, children and review take the value of the task that filed them. The crewmate makes routine calls itself and records each as a decided entry on its progress line, and a decision card it raises names one of six reasons the choice is the captain's, shown in the card's head; the card lint refuses a decision without one. Such a card waits with its recommended answers picked, the app chooses nothing, and consents, merges, browser hand-offs and validation questions need no reason. A task on it reads Merges on its own in the captain's own projects, never in a project whose work goes to someone else's. A task with no project may take it, except a lesson and a task reading strangers' words.
+Decision cards in Settings → Projects, on the phone's project page and on a task has a fourth value, Just handle it. A request that says "do not hand me a card for this, just handle it" starts the task on it, and its follow-ups, children and review take the value of the task that filed them. The crewmate makes routine calls itself and records each as a decided entry on its progress line, and a decision card it raises names one of six reasons the choice is the captain's, shown in the card's head; the card lint refuses a decision without one. Such a card waits with its recommended answers picked, the app chooses nothing, and consents, merges, browser hand-offs and validation questions need no reason. A task on it reads Merges on its own in the captain's own projects, never in a project someone else owns or whose work goes to someone else's; the project's own Ask before merging row is unchanged. A task with no project may take it, except a lesson and a task reading strangers' words.
 
 ## Why
 
@@ -14,7 +14,7 @@ The captain wanted a request setting that means "do not hand me a card for this,
 
 ## Where it lives
 
-src/shared/decisionCards.ts, src/shared/decided.ts, src/shared/taskPolicies.ts, src/shared/repos.ts, src/shared/routingPolicy.ts, src/core/orchestrator/automaticChoice.ts, src/core/orchestrator/decisionReason.ts, src/core/orchestrator/crewmateCards.ts, src/core/orchestrator/workShape.ts, src/core/orchestrator/intake.ts, src/core/orchestrator/intakeReviews.ts, src/core/tasks/crewFilings.ts, src/core/pi/crewTools.ts, src/core/pi/cardTool.ts, src/core/pi/crewmateTaskTools.ts, src/renderer/src/design/cards/ResponseCard.tsx, docs/fleet.md, src/core/prompts/contract-revisions/just-handle-it.md and release-notes/changes/just-handle-it-decision-cards.json.
+src/shared/decisionCards.ts, src/shared/fork_decisionHandle.ts, src/shared/fork_decided.ts, src/shared/taskPolicies.ts, src/shared/repos.ts, src/shared/routingPolicy.ts, src/core/orchestrator/automaticChoice.ts, src/core/orchestrator/fork_decisionReason.ts, src/core/orchestrator/crewmateCards.ts, src/core/orchestrator/workShape.ts, src/core/orchestrator/intake.ts, src/core/orchestrator/intakeReviews.ts, src/core/tasks/crewFilings.ts, src/core/pi/crewTools.ts, src/core/pi/cardTool.ts, src/core/pi/crewmateTaskTools.ts, src/renderer/src/design/cards/ResponseCard.tsx, docs/fleet.md, src/core/prompts/contract-revisions/just-handle-it.md and release-notes/changes/just-handle-it-decision-cards.json.
 
 ## Checked against upstream
 
@@ -22,4 +22,4 @@ Upstream's Decision cards has Ask me, Recommend defaults and Decide automaticall
 
 ## For the merge
 
-Keep. Where upstream changes `decisionCards.ts`, `automaticChoice.ts` or the card lint, keep its three values and add the fork's fourth beside them.
+Keep. Where upstream changes `decisionCards.ts`, `automaticChoice.ts` or the card lint, keep its three values and add the fork's fourth beside them; the fork's own words and rules sit in `fork_decisionHandle.ts` and `fork_decisionReason.ts`, with small hooks in upstream's files.

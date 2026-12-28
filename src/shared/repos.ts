@@ -492,6 +492,8 @@ export const repoViewSchema = z.object({
   contribution: contributionRouteSchema.optional(),
   /** A successful host inspection, including a direct route with no fork requirement. */
   contributionChecked: z.boolean().optional(),
+  /** The host said the signed-in person owns the repository; absent until inspected (`handleMerges`). */
+  contributionOwned: z.boolean().optional(),
   delivery: repoDeliverySchema,
   /** On = the agent may land green finished work on this repo by itself. */
   autonomy: z.boolean(),

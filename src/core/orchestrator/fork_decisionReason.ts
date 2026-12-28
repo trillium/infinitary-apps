@@ -2,7 +2,7 @@ import {
   DECISION_REASON_ENGLISH,
   DECISION_REASONS,
   type DecisionReason,
-} from "@shared/decisionCards";
+} from "@shared/fork_decisionHandle";
 
 /**
  * What a crewmate's card declares that makes it something other than a
@@ -46,3 +46,6 @@ export function decisionReasonRefusal(card: DecisionCardFacts): string | undefin
   // i18n-exempt: a refusal served to the crewmate, never shown to a person
   return `this task is set to Just handle it, so a decision card names why the choice is the user's: pass reason as one of ${reasons}. If none of them fits, the choice is routine: decide it yourself, record it with progress's decided entry (question, choice, why, how to change it) and go on without a card. A consent, merge, browser hand-off or validation card needs no reason.`;
 }
+
+// i18n-exempt: served to the crewmate, never shown to a person
+export const BRIEF_HANDLE = `Make routine calls yourself instead of raising a card, and record each with progress's decided entry: question, choice, why, and how to change it. A choice is the user's, and the only kind you raise on a decision card, for one of these reasons: ${DECISION_REASONS.map((reason) => `${reason} (${DECISION_REASON_ENGLISH[reason]})`).join("; ")}. Everything else is routine: how to build it, names, libraries, test layer, computer and model, fixing your own failures, a cheap reading of an unclear detail, splitting work, review findings with a clear fix, and approving your own plan inside the ask. Name the reason in the card's reason field; a decision card without one is refused, and a consent, merge, browser hand-off or validation card needs none. Foresee the harder choices and consents at the start and ask them together on one early card, asking ahead for each consent you foresee, then work without the user. A decision card with a reason waits for them with your recommended answers picked; the app chooses nothing for them, and its choice is never their consent.`;

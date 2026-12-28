@@ -291,7 +291,17 @@ describe("live task policies", () => {
       shape: { kind: "fix", decision_cards_ask: "handle" },
     });
     expect(tasks.decisionCardsOf(own)).toEqual({ value: "handle", source: "task" });
-    expect(tasks.policiesOf(own)?.autonomy).toEqual({ value: true, source: "task" });
+    // A project whose host has not said the sign-in owns it, such as a client's
+    // repository the sign-in can push to, is not the captain's own.
+    project.origin = "https://github.com/client/site.git";
+    expect(tasks.policiesOf(own)?.autonomy.value).toBe(false);
+    project.contributionOwned = false;
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+    project.contributionOwned = true;
+    expect(tasks.policiesOf(current(tasks, own.id))?.autonomy).toEqual({
+      value: true,
+      source: "task",
+    });
     // An explicit ask-first wins over what Just handle it reads.
     const asked = seedTask(tasks, {
       id: "asked",
@@ -304,8 +314,8 @@ describe("live task policies", () => {
     // A project whose work goes to someone else's keeps asking.
     (project as { contribution?: unknown }).contribution = {
       upstream: {},
-      fork: null,
-      destination: null,
+      fork: {},
+      destination: "upstream",
     };
     expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
     // The captain's reset to the project takes the start-time value away.
@@ -316,6 +326,30 @@ describe("live task policies", () => {
       source: "project",
     });
     expect(tasks.policiesOf(current(tasks, own.id))?.autonomy.value).toBe(false);
+  });
+
+  it("moves a policy revision when Just handle it flips what the task's merging reads", () => {
+    const { tasks, project } = setup();
+    project.origin = null;
+    const work = seedTask(tasks, {
+      id: "flip",
+      title: "Flip",
+      repoId: "project",
+      status: "running",
+      shape: { kind: "fix" },
+    });
+    const before = tasks.policiesOf(work)?.revision ?? 0;
+    tasks.updateFields(work.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    const on = tasks.policiesOf(current(tasks, work.id));
+    expect(on?.autonomy.value).toBe(true);
+    expect(on?.revision).toBe(before + 1);
+    tasks.updateFields(work.id, { policies: { decisionCards: "ask" } }, "firstmate");
+    const off = tasks.policiesOf(current(tasks, work.id));
+    expect(off?.autonomy.value).toBe(false);
+    expect(off?.revision).toBe(before + 2);
+    // A change that flips nothing leaves the revision alone.
+    tasks.updateFields(work.id, { policies: { decisionCards: "choose" } }, "firstmate");
+    expect(tasks.policiesOf(current(tasks, work.id))?.revision).toBe(before + 2);
   });
 
   it("lets a task with no project take Just handle it, but never a lesson or a reader of strangers' words", () => {
@@ -329,6 +363,14 @@ describe("live task policies", () => {
     expect(() =>
       tasks.updateFields(loose.id, { policies: { decisionCards: "choose" } }, "firstmate"),
     ).toThrow("Decision cards can only change on an open task in a project");
+    // It has nothing to merge, so it never reads Merges on its own.
+    expect(tasks.policiesOf(current(tasks, loose.id))?.autonomy.value).not.toBe(false);
+    // Nobody is stuck on it: Ask me and the project's value set it back.
+    tasks.updateFields(loose.id, { policies: { decisionCards: "ask" } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id)).value).toBe("ask");
+    tasks.updateFields(loose.id, { policies: { decisionCards: "handle" } }, "firstmate");
+    tasks.updateFields(loose.id, { policies: { decisionCards: null } }, "firstmate");
+    expect(tasks.decisionCardsOf(current(tasks, loose.id)).value).toBe("ask");
     const lesson = seedTask(tasks, {
       id: "lesson",
       title: "Fractions",

@@ -8,7 +8,7 @@ import {
   riskDeclarationSchema,
 } from "./cards";
 import { screenStepSchema } from "./fork_screenStep";
-import { decisionReasonSchema } from "./decisionCards";
+import { decisionReasonSchema } from "./fork_decisionHandle";
 import { planPartsSchema } from "./planParts";
 import { putOffUntilSchema } from "./putOff";
 import { requiredActionsSchema } from "./requiredActions";

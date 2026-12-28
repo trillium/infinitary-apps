@@ -1,10 +1,6 @@
 import type { ChangeRecord } from "@shared/change";
-import {
-  type DecisionCards,
-  decisionCardsFor,
-  handleExempt,
-  taskDecisionCards,
-} from "@shared/decisionCards";
+import { type DecisionCards, decisionCardsFor, taskDecisionCards } from "@shared/decisionCards";
+import { handleExempt } from "@shared/fork_decisionHandle";
 import type { OverridableHold } from "@shared/holds";
 import type { ReasoningChoice } from "@shared/modelSlots";
 import type { PlacementRequirements } from "@shared/placement";

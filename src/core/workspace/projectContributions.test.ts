@@ -288,6 +288,8 @@ describe("approved once-per-project contribution consent", () => {
         contributionChecked: true,
       });
       expect(world.repos.get(world.repo.id)?.contribution).toBeUndefined();
+      // The host said the sign-in does not own it, which Just handle it reads as not the captain's.
+      expect(world.repos.get(world.repo.id)?.contributionOwned).toBe(false);
       inspect.mockRejectedValue(new Error("The host is offline after discovery"));
       const tasks = new TaskService({ db: world.db, strict: true });
       const task = seedTask(tasks, {
@@ -306,6 +308,20 @@ describe("approved once-per-project contribution consent", () => {
       expect(world.repos.get(world.repo.id)?.contributionChecked).toBeUndefined();
     },
   );
+
+  // The captain's words on Just handle it: merge on its own in their own projects only (INA-482).
+  it("keeps that the sign-in owns a project checked before ownership was kept", async () => {
+    const world = await fixture(false);
+    const inspect = vi
+      .spyOn(world.operations, "inspect")
+      .mockResolvedValue({ project: world.upstream, canPush: true, owned: true });
+    const repos = new RepoRegistry(world.db, world.paths.fleetDir);
+    repos.markContributionChecked(world.repo.id);
+    expect(repos.get(world.repo.id)?.contributionOwned).toBeUndefined();
+    await world.make().discover(world.repo.id);
+    expect(repos.get(world.repo.id)).toMatchObject({ contributionChecked: true, contributionOwned: true });
+    expect(inspect).toHaveBeenCalledTimes(1);
+  });
 
   // Regression: a transport rewrite alone does not make ordinary local commits lose dispatch precedence.
   it("keeps local-branch-wins with pushInsteadOf and no explicit push address", async () => {

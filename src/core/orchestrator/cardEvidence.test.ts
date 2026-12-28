@@ -86,6 +86,17 @@ describe("CardService evidence", () => {
         return observation.kind === kind;
       });
 
+  // The approved plan (INA-482): a decision card's reason is part of what it shows, so a revision that changes only it is a new offer.
+  it("keeps a decision card's reason in its offer and mints a new offer when only the reason changes", () => {
+    const { tasks, cardStore, make } = setup();
+    seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });
+    const cards = make();
+    const id = cards.emitCrewmateCard("t1", { ...decision, reason: "irreversible" }, "m");
+    cards.emitCrewmateCard("t1", { ...decision, id, reason: "no-clear-winner" }, "m");
+    const offers = only(cardStore, id, "offer");
+    expect(offers.map((offer) => offer.payload.reason)).toEqual(["irreversible", "no-clear-winner"]);
+  });
+
   it("records the offer the stage showed, not the newer head its author wrote meanwhile", () => {
     const { tasks, cardStore, make } = setup();
     seedTask(tasks, { id: "t1", title: "Build it", status: "idle" });

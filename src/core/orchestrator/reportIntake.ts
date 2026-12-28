@@ -8,7 +8,7 @@ import {
   type ResponseCard,
 } from "@shared/crewResponses";
 import type { CrewStopOwner } from "@shared/crewStopOwners";
-import { cleanDecided, DECIDED_NOTE_KEY, type DecidedEntry } from "@shared/decided";
+import { cleanDecided, DECIDED_NOTE_KEY, type DecidedEntry } from "@shared/fork_decided";
 import { STANDING_WORDS_FROM } from "@shared/holds";
 import {
   checkApproval,

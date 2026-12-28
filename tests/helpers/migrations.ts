@@ -222,8 +222,11 @@ export const REVERSE_MIGRATION_66 = `${REVERSE_USAGE_REQUEST_FACTS}
 `;
 /** Migration 65's live attachment, undone: the `cards` column. */
 export const REVERSE_MIGRATION_65 = "ALTER TABLE cards DROP COLUMN attachment_json;\n";
-/** A project's working branch, the newest project column, undone first. */
-export const REVERSE_PROJECT_WORKING_BRANCH = "ALTER TABLE repos DROP COLUMN working_branch;\n";
+/** Whether the sign-in owns a project's repository (docs/saved-data-compatibility.md), the newest project column, undone first. */
+export const REVERSE_PROJECT_CONTRIBUTION_OWNED =
+  "ALTER TABLE repos DROP COLUMN contribution_owned;\n";
+/** A project's working branch, undone after the later ownership column. */
+export const REVERSE_PROJECT_WORKING_BRANCH = `${REVERSE_PROJECT_CONTRIBUTION_OWNED}ALTER TABLE repos DROP COLUMN working_branch;\n`;
 /** Who answers a repository's decision cards (docs/fleet.md, "Decision cards"), undone after the later working branch. */
 export const REVERSE_PROJECT_DECISION_CARDS = `${REVERSE_PROJECT_WORKING_BRANCH}ALTER TABLE repos DROP COLUMN decision_cards;\n`;
 /** Whether a project's merges need a review (docs/forge.md, "A project whose merges need a review"), undone after the later decision cards. */

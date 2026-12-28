@@ -2,11 +2,10 @@ import { escapeHtml } from "@shared/cardBodyMarkup";
 import type { Card, CardAction, CardAnswer } from "@shared/cards";
 import {
   DECISION_CARDS_ENGLISH,
-  DECISION_REASON_ENGLISH,
-  DECISION_REASONS,
   type DecisionCards,
 } from "@shared/decisionCards";
 import * as m from "@shared/i18n/messages.generated";
+import { BRIEF_HANDLE } from "./fork_decisionReason";
 import { cardChoiceQuestions, recommendedAnswers } from "../pi/cardLint";
 import type { TaskRecord } from "../storage/taskRecords";
 import { hostCard } from "./hostCards";
@@ -101,7 +100,7 @@ export type AutomaticChoice = {
 /**
  * The card's default action and every proposed answer, or undefined when
  * the card is not one the app may pick on: a crewmate's ready card on an
- * active work task in a repository, carrying no consent and no effect, with
+ * active work task, in a repository unless it is under Just handle it, carrying no consent and no effect, with
  * one default and a proposal for every required question. Every check reads
  * a typed fact; the setting is the callers'.
  */
@@ -174,8 +173,6 @@ const BRIEF_RECOMMEND =
 const BRIEF_CHOOSE =
   "When a decision card of yours reaches the user, the app takes its default action and every recommended answer at once, as the app's choice, never the user's, and you hear it as a card choice.";
 
-// i18n-exempt: served to the crewmate, never shown to a person
-const BRIEF_HANDLE = `Make routine calls yourself instead of raising a card, and record each with progress's decided entry: question, choice, why, and how to change it. A choice is the user's, and the only kind you raise on a decision card, for one of these reasons: ${DECISION_REASONS.map((reason) => `${reason} (${DECISION_REASON_ENGLISH[reason]})`).join("; ")}. Everything else is routine: how to build it, names, libraries, test layer, computer and model, fixing your own failures, a cheap reading of an unclear detail, splitting work, review findings with a clear fix, and approving your own plan inside the ask. Name the reason in the card's reason field; a decision card without one is refused, and a consent, merge, browser hand-off or validation card needs none. Foresee the harder choices and consents at the start and ask them together on one early card, asking ahead for each consent you foresee, then work without the user. A decision card with a reason waits for them with your recommended answers picked; the app chooses nothing for them, and its choice is never their consent.`;
 
 /**
  * The brief's line for a task whose cards the app may choose on, in the

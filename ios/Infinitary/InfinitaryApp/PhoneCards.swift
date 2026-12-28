@@ -1573,6 +1573,18 @@ struct PhoneCardPane: View {
         .accessibilityIdentifier("thread-cue")
     }
 
+    static func reasonWords(_ reason: String) -> String? {
+        switch reason {
+        case "captain-only": return PhoneMessages.cardReasonCaptainOnly()
+        case "outside": return PhoneMessages.cardReasonOutside()
+        case "irreversible": return PhoneMessages.cardReasonIrreversible()
+        case "changes-earlier": return PhoneMessages.cardReasonChangesEarlier()
+        case "beyond-ask": return PhoneMessages.cardReasonBeyondAsk()
+        case "no-clear-winner": return PhoneMessages.cardReasonNoClearWinner()
+        default: return nil
+        }
+    }
+
     /// INF-6136, the captain: the one row that stays in place, on one centre line: the kind of card, its marks, its task's
     /// key and computer, which shortens first, then the size control and the minus.
     var bar: some View {
@@ -1587,6 +1599,14 @@ struct PhoneCardPane: View {
                     .padding(.horizontal, 6).padding(.vertical, 2)
                     .overlay { Capsule().strokeBorder(PhoneTheme.line) }
                     .accessibilityIdentifier("card-quick")
+            }
+            // Just handle it: the closed reason this decision is the captain's (`DECISION_REASONS`).
+            if let reason = card.value["reason"].text, let words = Self.reasonWords(reason) {
+                Text(words).font(PhoneFont.micro).foregroundStyle(PhoneTheme.secondary).lineLimit(1)
+                    .padding(.horizontal, 6).padding(.vertical, 2)
+                    .overlay { Capsule().strokeBorder(PhoneTheme.line) }
+                    .accessibilityLabel("\(PhoneMessages.cardReasonTitle()): \(words)")
+                    .accessibilityIdentifier("card-reason")
             }
             if let task {
                 Button(task.key) { onTask(task.key) }

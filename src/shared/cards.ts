@@ -20,7 +20,8 @@ import { cardNotesSchema, pointedAtLines } from "./cardNotes.ts";
 import { cardLiveReadsShape } from "./cardReads.ts";
 import { cardWidthSchema } from "./cardWidth.ts";
 import { type ChoiceCarriedRecord, choiceCarriedRecordSchema } from "./choiceCarriedRecord.ts";
-import { automaticChoiceRecordSchema, decisionReasonSchema } from "./decisionCards.ts";
+import { automaticChoiceRecordSchema } from "./decisionCards.ts";
+import { decisionReasonSchema } from "./fork_decisionHandle.ts";
 import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
@@ -739,6 +740,7 @@ export const cardSchema = z.strictObject({
    * The planner declared this card still asks a question and is not the
    * ready plan. Absent means it did not. The host does not infer it.
    */
+  asking: z.literal(true).optional(),
   /**
    * The reason a decision card on a task under Just handle it is the
    * captain's to answer, one of the closed list (`DECISION_REASONS`),
@@ -746,7 +748,6 @@ export const cardSchema = z.strictObject({
    * and a decision without one is refused (`decisionReasonRefusal`).
    */
   reason: decisionReasonSchema.optional(),
-  asking: z.literal(true).optional(),
   /**
    * The planner declared this offer design-only. Absent means it did not.
    * The host does not infer it from the card's sentences.

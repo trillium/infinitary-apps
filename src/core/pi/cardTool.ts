@@ -19,7 +19,7 @@ import {
   LIVE_ATTACHMENT_LABEL_MAX,
 } from "@shared/cards";
 import { readScreenStep, type ScreenStep } from "@shared/fork_screenStep";
-import { DECISION_REASONS, type DecisionReason } from "@shared/decisionCards";
+import { DECISION_REASONS, type DecisionReason } from "@shared/fork_decisionHandle";
 import { servedNumber } from "@shared/i18n/format";
 import { integrationSignIn, isIntegrationSignIn } from "@shared/integrations";
 import type { SqlViewName } from "@shared/personal/contracts";

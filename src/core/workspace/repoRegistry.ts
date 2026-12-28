@@ -152,6 +152,7 @@ type Row = {
   runs_on: string | null;
   placement_requirements_json?: string | null;
   contribution_json?: string | null;
+  contribution_owned?: number | null;
   batch_json?: string | null;
   no_checks_json?: string | null;
   batch_gap_minutes?: number | null;
@@ -169,7 +170,7 @@ type Into = { key?: string | undefined; project?: string | undefined };
 const CLONE_TIMEOUT_MS = 60 * 60 * 1000;
 
 const ROW_COLUMNS =
-  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, batch_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch";
+  "id, name, path, setup_kind, kind, origin, forge_kind, forge_host, delivery, autonomy, rigor, runs_on, placement_requirements_json, scope, contribution_json, contribution_owned, batch_json, no_checks_json, batch_gap_minutes, contributor_disclosure, file_settings_json, review_gate_json, decision_cards, working_branch";
 
 /** A project's id, name and folder (`RepoRegistry.nameAndPath`). */
 type RepoNaming = Pick<RepoView, "id" | "name" | "path">;
@@ -192,6 +193,7 @@ function fromRow(
     name: row.name,
     scope: row.scope,
     ...(row.contribution_json != null ? { contributionChecked: true } : {}),
+    ...(row.contribution_owned != null ? { contributionOwned: row.contribution_owned === 1 } : {}),
     ...(contribution ? { contribution: contributionRouteSchema.parse(contribution) } : {}),
     path: row.path,
     setupKind: row.setup_kind,
@@ -866,6 +868,12 @@ export class RepoRegistry {
     return { ...repo, contribution, contributionChecked: true };
   }
 
+  /** Whether the host says the signed-in person owns the project's repository, for Just handle it's merging. */
+  setContributionOwned(id: string, owned: boolean): void {
+    this.db.prepare("UPDATE repos SET contribution_owned = ? WHERE id = ?").run(owned ? 1 : 0, id);
+    this.projection?.delete(id);
+  }
+
   /** JSON null records a successful inspection without a contribution route; SQL null is undiscovered. */
   markContributionChecked(id: string): RepoView {
     this.db.prepare("UPDATE repos SET contribution_json = 'null' WHERE id = ?").run(id);
@@ -957,7 +965,7 @@ export class RepoRegistry {
               (project) => project && contributionOriginMatches(project, origin, where.kind),
             ))
         )
-          this.db.prepare("UPDATE repos SET contribution_json = NULL WHERE id = ?").run(id);
+          this.db.prepare("UPDATE repos SET contribution_json = NULL, contribution_owned = NULL WHERE id = ?").run(id);
         if (changes.costLimit !== undefined)
           this.costLimits.setLimit("project", id, changes.costLimit, Date.now());
         // Off keeps a record already there, with the task and evidence that started it.

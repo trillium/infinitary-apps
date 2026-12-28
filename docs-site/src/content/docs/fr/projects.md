@@ -257,7 +257,7 @@ Même si ce réglage est désactivé, vous pouvez envoyer un brouillon existant 
 **Me demander**, le réglage par défaut, vous attend sur chaque carte.
 **Proposer les choix par défaut** vous attend toujours, avec les réponses recommandées de chaque carte déjà cochées : un clic sur son option proposée les accepte.
 **Décider automatiquement** prend aussitôt l’option proposée et les réponses recommandées de chaque carte, et une note montre ce qui a été décidé ; répondez dessous pour changer de cap.
-**Gérer sans moi** laisse l’équipier trancher lui-même les choix de routine et les lister sur sa tâche ; seul un choix qui vous revient vous parvient sous forme de carte, avec son motif en en-tête et les réponses recommandées déjà cochées, et le travail vert et relu de vos propres projets fusionne tout seul.
+**Gérer sans moi** laisse l’équipier trancher lui-même les choix de routine et les lister sur sa tâche ; seul un choix qui vous revient vous parvient sous forme de carte, avec son motif en en-tête et les réponses recommandées déjà cochées; une tâche lancée avec elle fusionne toute seule le travail vert et relu de vos propres projets, et le réglage de fusion du projet ne change pas.
 La fusion, les secrets, les dépenses, les connexions et les autres consentements vous sont toujours demandés.
 Pour le régler sur une seule tâche, demandez à votre second.
 

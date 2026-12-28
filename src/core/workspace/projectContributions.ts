@@ -268,6 +268,9 @@ export class ProjectContributions {
   private async discoverOnce(repoId: string): Promise<void> {
     const repo = this.options.repos.get(repoId);
     if (!repo?.origin || repo.kind !== "project") return;
+    // A project read before ownership was kept reads it once more; an unread one is read below.
+    if (repo.contributionOwned === undefined && (repo.contribution || repo.contributionChecked))
+      await this.readOwnership(repo);
     if (!repo.contribution && repo.contributionChecked) return;
     if (repo.contribution) {
       if (!repo.contribution.fork && (await this.canPushNow(repo))) this.release(repo);
@@ -285,6 +288,7 @@ export class ProjectContributions {
     const contributions = this.options.forgeFor(repo).contributions;
     if (!contributions) return;
     const facts = await contributions.inspect();
+    this.options.repos.setContributionOwned(repo.id, facts.owned);
     let route: ContributionRoute;
     if (facts.owned && facts.parent) {
       route = { upstream: facts.parent, fork: facts.project, destination: null };
@@ -306,6 +310,20 @@ export class ProjectContributions {
     const saved = this.saveRoute(repo.id, route);
     if (route.destination && route.fork) await this.choose(repo.id, route.destination);
     else this.offer(saved);
+  }
+
+  /**
+   * Keeps the host's word on whether the sign-in owns the repository: Just
+   * handle it merges on its own only in the captain's own projects, and no
+   * route is saved for a project someone else owns where the sign-in can
+   * push. A host that cannot be read leaves it unknown, which reads as not theirs.
+   */
+  private async readOwnership(repo: RepoView): Promise<void> {
+    const facts = await this.options
+      .forgeFor(repo)
+      .contributions?.inspect()
+      .catch(() => undefined);
+    if (facts) this.options.repos.setContributionOwned(repo.id, facts.owned);
   }
 
   /**

@@ -15,7 +15,7 @@ import {
   splitMergeClosesLine,
 } from "@shared/cards";
 import { carriedWithChoiceWords } from "@shared/choiceCarried";
-import { DECISION_REASON_WORDS } from "@shared/decisionCards";
+import { DECISION_REASON_WORDS } from "@shared/fork_decisionHandle";
 import * as m from "@shared/i18n/messages.generated";
 import { wordedCardText } from "@shared/i18n/said";
 import { CARD_CHOICE_COMMANDS } from "@shared/keyboard";

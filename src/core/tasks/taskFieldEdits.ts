@@ -1,4 +1,5 @@
-import { DECISION_CARDS_ENGLISH, decisionCardsFor, handleExempt } from "@shared/decisionCards";
+import { DECISION_CARDS_ENGLISH, decisionCardsFor } from "@shared/decisionCards";
+import { handleExempt } from "@shared/fork_decisionHandle";
 import { fixedHoldWords } from "@shared/holds";
 import { placementRequirementsSchema } from "@shared/placement";
 import { reasoningWordInEnglish } from "@shared/reasoning";
@@ -548,18 +549,23 @@ export function updateTaskFields(
     }
     // Decision cards (docs/fleet.md, "Decision cards") follow a task of any
     // kind in a project, an answer's plan card included, so its own setting
-    // is not one of the merge policies below and moves no policy revision,
-    // which only invalidates merge attempts.
+    // is not one of the merge policies below. It moves a policy revision only
+    // when it flips what the task's merging reads (Just handle it makes it
+    // read on), which invalidates merge attempts as an autonomy edit does.
     const { decisionCards, ...mergePolicies } = patch.policies ?? {};
+    let handleMoved = false;
     if (decisionCards !== undefined) {
       const repo = record.repoId ? service.repoOf(record.repoId) : undefined;
       const projectless = !repo || repo.kind === "personal";
-      if (service.isClosed(record) || (projectless && decisionCards !== "handle"))
+      if (
+        service.isClosed(record) ||
+        (projectless && decisionCards !== null && !["handle", "ask"].includes(decisionCards))
+      )
         throw new TaskGraphRefusal(
           // i18n-exempt: a tool answer served to the first mate, not shown to a person
-          "Decision cards can only change on an open task in a project; the personal workspace and tasks with no project always ask, except that Just handle it (handle) may be set on them.",
+          "Decision cards can only change on an open task in a project; the personal workspace and tasks with no project always ask, except that Just handle it (handle) may be set on them and Ask me (ask) or the project's (null) set back.",
         );
-      if (projectless && handleExempt(record))
+      if (projectless && decisionCards === "handle" && handleExempt(record))
         throw new TaskGraphRefusal(
           // i18n-exempt: a tool answer served to the first mate, not shown to a person
           "Just handle it never reaches a lesson, a task in the personal panels or one that reads strangers' words; those always ask.",
@@ -568,12 +574,15 @@ export function updateTaskFields(
       const own = shape.policies ?? { revision: 0 };
       update.shape = { ...shape, policies: { ...own, decisionCards } };
       const next = decisionCardsFor({ task: decisionCards, repo, exempt: handleExempt(record) });
+      const wasOn = service.policiesOf(record)?.autonomy.value;
+      const nowOn = service.policiesOf({ ...record, shape: update.shape })?.autonomy.value;
+      handleMoved = wasOn !== undefined && nowOn !== undefined && wasOn !== nowOn;
       changes.push(
         // i18n-exempt: the update_task answer the first mate reads, in the English of every policy line here
         `Decision cards: ${DECISION_CARDS_ENGLISH[next.value]} (${POLICY_SOURCE_WORDS[next.source]})${from}`,
       );
     }
-    if (Object.keys(mergePolicies).length > 0) {
+    if (Object.keys(mergePolicies).length > 0 || handleMoved) {
       if (service.isClosed(record) || !service.policiesOf(record)) {
         throw new TaskGraphRefusal(
           `Policies can only change on open work that ships a change; answers, reviews and the personal workspace have no merge policy. ${fixedHoldWords("nothing-to-merge")}`,
@@ -608,7 +617,7 @@ export function updateTaskFields(
       // invalidates attempts already reading asynchronous checks.
       const cancel =
         mergePolicies.delivery !== undefined ||
-        (mergePolicies.autonomy !== undefined && !next.autonomy.value);
+        ((mergePolicies.autonomy !== undefined || handleMoved) && !next.autonomy.value);
       const approval = record.delivery?.mergeAuthorization;
       if (cancel) {
         update.pendingSettle = null;

@@ -1743,4 +1743,10 @@ export const MIGRATIONS: readonly Migration[] = [
   (db) => addColumn(db, "usage_events", "question", "TEXT"),
   // What a card needs from the captain's screen; its own comment says what and how to undo it.
   addCardScreenStep,
+  // Whether the signed-in person owns a project's repository, read at the
+  // host's inspection (docs/saved-data-compatibility.md, "Decision cards on a
+  // repository and a task"): 1 owned, 0 not, null unread on every existing row,
+  // which Just handle it reads as not the captain's. `RepoRegistry` is the
+  // only writer; no published view reads it. Dropping the column reverses it.
+  (db) => addColumn(db, "repos", "contribution_owned", "INTEGER"),
 ];

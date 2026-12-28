@@ -3,14 +3,17 @@ import { homedir } from "node:os";
 import type { ActionName } from "@shared/actions";
 import type { AttachmentRef } from "@shared/attachments";
 import { shownToCaptain } from "@shared/cardPlace";
+import type { ShellEffect } from "@shared/cards";
 import { type CardMutation, TURN_IMAGES_MAX, type TurnImage } from "@shared/cards";
 import { deviceUpdateCardOfOffer } from "@shared/deviceUpdateNudge";
 import type { HostReplyEmote } from "@shared/emotes";
 import { cardWordsMark, saidMark } from "@shared/i18n/said";
 import { isSettingPress } from "@shared/settingPress";
 import { shortTaskTitle } from "@shared/taskTitle";
+import { WORDS_SWITCH_ACTIONS, type WordsPassed } from "@shared/wordsAuthority";
 import { loadImages } from "../attachments";
 import { seatTool, seatWords } from "../axi/appToolWords";
+import { readCardPress } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import { protectedPlaces } from "../files/fileReach";
 import { hostEnv } from "../hostEnv";
@@ -1068,6 +1071,65 @@ export function buildFirstmateTools(
         return appDispatch(channel, args, actor);
       },
       heard: (change) => heardDirection(host.authority(), change, supervisor.overrides),
+      words: (cite, action) =>
+        citedWordsForAct(
+          {
+            ...host.authority(),
+            seq: host.turn.seq,
+            throughs: host.turn.throughs,
+            askId: () =>
+              host.asks.namedAsks().find((id) => host.holdsWords(id)) ?? host.turn.askId?.(),
+            place: host.turn.place,
+          },
+          cite,
+          supervisor.overrides,
+          WORDS_SWITCH_ACTIONS.has(action) || (host.options.wordsActOn?.() ?? true),
+        ),
+      ...(host.options.connectorHolds ? { connectorHolds: host.options.connectorHolds } : {}),
+      wordsSeq: () => host.turn.seq,
+      press: (value, words) =>
+        readCardPress(
+          {
+            gate: { cards: supervisor.cards, options: { tasks: host.options.tasks } },
+            showOpenCard: (id) => supervisor.cards.showOpenCard(id),
+            holds: host.options.connectorHolds ?? (() => false),
+            windowTakes: async (said) => {
+              const result = await host.options.openWindow?.(windowOf(said), null);
+              return {
+                ran: result?.ran === true,
+                message: result?.message ?? "No window is connected.",
+              };
+            },
+          },
+          value,
+          words,
+        ),
+      openPressed: async (effect, words) => {
+        const device = windowOf(words);
+        const result = await host.options.openWindow?.(device, effect as ShellEffect);
+        // i18n-exempt: an answer served to the first mate's tool, never shown
+        return result?.ran
+          ? `This button opened ${effect.target} in the window on ${device.name}.`
+          : result?.unsure
+            ? `This button may have opened ${effect.target} in the window on ${device.name}: ${result.message} Ask the captain to look before pressing again.`
+            : `This button also opens ${effect.target}, and no window took it: ${result?.message ?? "No window is connected."} The captain opens it there.`;
+      },
+      arrive: async (target, offer, facts) => {
+        const words = {
+          openWindow: host.options.openWindow,
+          tasks: host.options.tasks,
+          broadcast: host.options.broadcastEvent,
+          recorded: (id: string, action: ActionName) => host.appActionRecorded(id, action),
+        };
+        if (!offer.opensLog) return arriveOnWords(words, target, offer, facts);
+        const { logs } = host.options;
+        // i18n-exempt: an answer served to the first mate's tool, never shown
+        if (!logs) return { opened: false, message: "No log page is connected." };
+        return openLogOnWords({ ...words, ...logs }, offer.opensLog.on, facts);
+      },
+      // The newest act run on their words, read from its saved operation, so
+      // "undo that" survives a new session and a restart.
+      lastWordsAct: () => latestWordsAct(host.options.tasks),
       unheard: (change) =>
         unheardDirectionNotice(
           host.authority(),

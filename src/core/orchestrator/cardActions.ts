@@ -29,6 +29,7 @@ import type { MarkedThrough } from "@shared/through";
 import { ACTION_VALUE_MAX_BYTES } from "../../shared/plugins/bridge";
 import { askedFromAView, askingViewLists } from "../askedFromAView";
 import { throughNow } from "../askedFromTheCommand";
+import { wordsNow } from "../askedOnWords";
 import { browserPolicyResult, isOpenBrowser } from "../browser/browserPolicy";
 import type { BrowserReturned, BrowserSlotFree, PageUnanswered } from "../browser/taskBrowsers";
 import { CARD_DRAFTS_CHANGE } from "../connection/cardCompatibility";
@@ -474,6 +475,7 @@ export class CardActions {
       ...(submission !== undefined ? { submission } : {}),
       ...(valueJson !== undefined ? { frameValue: valueJson } : {}),
       ...(context ? { context } : { contextGap: decisionTaskId ? "task-missing" : "no-task" }),
+      ...(source === "chrome" && wordsNow() ? { fromWords: wordsNow() } : {}),
     };
     const by = captains ? "captain" : scriptChooser(card.author);
     // Resolution records the choice and its true source, not operation

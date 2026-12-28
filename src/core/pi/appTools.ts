@@ -42,6 +42,7 @@ import { parseWithZodRefusal } from "@shared/zodRefusal";
 import { Type } from "typebox";
 import { seatTool, seatWords } from "../axi/appToolWords";
 import { LOCAL_CLIENT } from "../connection/connection";
+import type { CardPressRead } from "../connector/cardPress";
 import type { CoreDispatch } from "../dispatcher";
 import { renderSignInRefusal, SignInRequiredError } from "../forge";
 import { DIRECTION_HEARD_FIELD_REFUSAL } from "../orchestrator/captainOverrides";
@@ -786,6 +787,21 @@ export function createAppTools(delegate: AppToolsDelegate) {
                 },
               })
             : await asked(line.change as CoreInvokeChannel, args);
+          // A change its own channel refused ran nothing and keeps no undo.
+          const refused = (answer as { ok?: unknown; refused?: unknown } | null)?.refused;
+          if ((answer as { ok?: unknown } | null)?.ok === false && typeof refused === "string")
+            return {
+              text: `Nothing changed: ${ABILITY_REFUSED[refused] ?? `the app refused it (${refused})`}`,
+            };
+          // A press the card refused ran nothing: say only that.
+          if (action === "card-press" && (answer as { refusal?: string } | null)?.refusal)
+            return { text: `Nothing was pressed: ${(answer as { refusal: string }).refusal}` };
+          // A pressed button that opens a page does it in the window they spoke from.
+          const pressedEffect = (answer as { effect?: { target?: string } } | null)?.effect;
+          const opened =
+            action === "card-press" && pressedEffect && words
+              ? await delegate.openPressed?.(pressedEffect, words)
+              : undefined;
           // A window answers its whole value with the change, checked as it
           // arrives, so a change it made is never lost to a read after it.
           const result =
@@ -799,6 +815,9 @@ export function createAppTools(delegate: AppToolsDelegate) {
             text: JSON.stringify({
               ...(notice ? { notice } : {}),
               action,
+              ...(words ? { onYourWords: true } : {}),
+              ...(pressLabel ? { pressed: pressLabel } : {}),
+              ...(opened ? { window: opened } : {}),
               ...(line.answers ? { answer: line.answers(answer) } : {}),
               ...((action === "integration-settings" &&
                 (result as IntegrationsView).refreshPending) ||

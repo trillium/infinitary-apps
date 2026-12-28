@@ -90,6 +90,7 @@
   "src/core/core.freezeWrites.integration.test.ts": 8.6,
   "src/core/core.homeSettings.test.ts": 1.9,
   "src/core/core.intelligence.test.ts": 0.5,
+  "src/core/core.cardPress.test.ts": 2,
   "src/core/core.lastRun.integration.test.ts": 0.3,
   "src/core/core.lineOwners.integration.test.ts": 7.5,
   "src/core/core.lineWait.test.ts": 6.2,

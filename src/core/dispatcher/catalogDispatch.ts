@@ -41,6 +41,9 @@ import {
   WINDOW_VALUE_OF,
   type WindowChannel,
 } from "@shared/windowAsks";
+import { wordsScreenName } from "@shared/wordsAuthority";
+import { asTheCommand } from "../askedFromTheCommand";
+import { onTheWords } from "../askedOnWords";
 import { addedPrivateSite } from "../browser/privateSites";
 import { keepSeveralTimes } from "../connection/automationCompatibility";
 import { contractChange } from "../connection/contractChanges";
@@ -211,8 +214,30 @@ export function createCatalogDispatch({
                       services.scheduler.saved(id),
                     );
                   }
-                  return (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
-                    ...callArgs,
+                  const run = () =>
+                    (handlers[asked as keyof CoreHandlers] as (...a: unknown[]) => unknown)(
+                      ...callArgs,
+                    );
+                  // A press on the captain's typed words is recorded as theirs.
+                  if (asked !== "inf:cards:act" || actor.kind !== "firstmate" || !actor.words)
+                    return run();
+                  // Run in the words' own origin, so the record names the program or command
+                  // and the connector gate meets the same ticks again.
+                  const screen = actor.words.screen;
+                  const inOrigin = () =>
+                    screen.kind === "connector"
+                      ? services.connector.as(screen.service, run)
+                      : screen.kind === "command"
+                        ? asTheCommand(run)
+                        : run();
+                  return onTheWords(
+                    {
+                      from: actor.words.from,
+                      ...(actor.words.askId ? { askId: actor.words.askId } : {}),
+                      screen: wordsScreenName(screen, actor.words.place),
+                    },
+                    actor.words.place,
+                    inOrigin,
                   );
                 },
                 { tally: true },

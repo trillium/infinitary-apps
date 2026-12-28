@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { DEFAULT_HATS } from "@shared/hats";
+import { describe, expect, it } from "vitest";
 import type { PlacedHat } from "./hatAllocator";
 import { fitHats, type TextBox } from "./hatFit";
 
@@ -7,9 +7,20 @@ const VIEW = { width: 400, height: 400 };
 const FLOATING = {} as Element;
 
 /** A hat on a word whose own text starts just below it, at (8, 66). */
-const hat = { id: "h", style: "default", x: 8, y: 66, fontPx: 14, line: null } as unknown as PlacedHat;
+const hat = {
+  id: "h",
+  style: "default",
+  x: 8,
+  y: 66,
+  fontPx: 14,
+  line: null,
+} as unknown as PlacedHat;
 
-const ownLine: TextBox = { line: null, layer: null, box: { left: 0, top: 66, right: 60, bottom: 82 } };
+const ownLine: TextBox = {
+  line: null,
+  layer: null,
+  box: { left: 0, top: 66, right: 60, bottom: 82 },
+};
 
 /** A line of text 50 to 66.5 px down: it reaches the hat but does not hold the point just below the hat's anchor. */
 function lineAbove(layer: Element | null): TextBox {
@@ -26,6 +37,8 @@ describe("the fit pass and floating layers", () => {
   });
 
   it("keeps a hat under a floating box's text", () => {
-    expect(fitHats([hat], DEFAULT_HATS, VIEW, [ownLine, lineAbove(FLOATING)]).bare.has("h")).toBe(false);
+    expect(fitHats([hat], DEFAULT_HATS, VIEW, [ownLine, lineAbove(FLOATING)]).bare.has("h")).toBe(
+      false,
+    );
   });
 });

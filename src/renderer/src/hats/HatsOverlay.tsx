@@ -22,7 +22,13 @@ import { useShellStore } from "../app/store";
 import { onHatsMoved } from "../plugins/frames/frameHatsAsk";
 import { useCursorlessEngine } from "./cursorlessEngineState";
 import { runHatAction } from "./hatActions";
-import { configureEngine, dropHats, forgetHats, type PlacedHat, placeAllHats } from "./hatAllocator";
+import {
+  configureEngine,
+  dropHats,
+  forgetHats,
+  type PlacedHat,
+  placeAllHats,
+} from "./hatAllocator";
 import { fitHats, lineBoxes } from "./hatFit";
 import {
   hasFramePages,

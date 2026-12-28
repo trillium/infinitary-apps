@@ -1,7 +1,7 @@
 # Cards link the person's computers by their short names, on by default with a switch
 
 - Status: kept (compared with upstream release v0.8.20 205dcebba, the commit the fork carries)
-- Commits: `342632777` `2febb3742` `92a5c4408` `d6fadded8` `0e1b6b55e`
+- Commits: `342632777` `2febb3742` `92a5c4408` `0e1b6b55e`
 - Upstream change: none
 - Present in the tree: `src/renderer/src/cards/computerNames.ts` `src/renderer/src/webView/pageComputers.ts` `src/shared/contract-changes/computer-links.md`
 

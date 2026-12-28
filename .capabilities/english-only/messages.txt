@@ -156,6 +156,7 @@ crewmateWaitsForModelByRule
 crewmateWaitsForUpdateByRule
 cursorlessPanelCardBoxActions
 cursorlessPanelCardBoxOnly
+cursorlessPanelCardBoxOnlyUnnamed
 cursorlessPanelCardColors
 cursorlessPanelCardFind
 cursorlessPanelCardFindLabel
@@ -164,6 +165,7 @@ cursorlessPanelCardHatKeysStart
 cursorlessPanelCardLegend
 cursorlessPanelCardLegendDestination
 cursorlessPanelCardLegendTarget
+cursorlessPanelCardList
 cursorlessPanelCardMeaning
 cursorlessPanelCardNoMatch
 cursorlessPanelCardNote1

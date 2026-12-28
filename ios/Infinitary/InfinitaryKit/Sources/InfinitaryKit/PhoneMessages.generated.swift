@@ -1860,7 +1860,8 @@ public enum PhoneMessages {
     public static func `crewmateWaitsForUpdateByRule`(`computer`: String, `left`: String) -> String { PhoneWords.format("crewmateWaitsForUpdateByRule", [`computer`, `left`]) }
     public static func `crewmateWorking`() -> String { PhoneWords.format("crewmateWorking", []) }
     public static func `cursorlessPanelCardBoxActions`() -> String { PhoneWords.format("cursorlessPanelCardBoxActions", []) }
-    public static func `cursorlessPanelCardBoxOnly`() -> String { PhoneWords.format("cursorlessPanelCardBoxOnly", []) }
+    public static func `cursorlessPanelCardBoxOnly`(`actions`: String) -> String { PhoneWords.format("cursorlessPanelCardBoxOnly", [`actions`]) }
+    public static func `cursorlessPanelCardBoxOnlyUnnamed`() -> String { PhoneWords.format("cursorlessPanelCardBoxOnlyUnnamed", []) }
     public static func `cursorlessPanelCardColors`() -> String { PhoneWords.format("cursorlessPanelCardColors", []) }
     public static func `cursorlessPanelCardFind`() -> String { PhoneWords.format("cursorlessPanelCardFind", []) }
     public static func `cursorlessPanelCardFindLabel`() -> String { PhoneWords.format("cursorlessPanelCardFindLabel", []) }
@@ -1869,9 +1870,10 @@ public enum PhoneMessages {
     public static func `cursorlessPanelCardLegend`() -> String { PhoneWords.format("cursorlessPanelCardLegend", []) }
     public static func `cursorlessPanelCardLegendDestination`() -> String { PhoneWords.format("cursorlessPanelCardLegendDestination", []) }
     public static func `cursorlessPanelCardLegendTarget`() -> String { PhoneWords.format("cursorlessPanelCardLegendTarget", []) }
+    public static func `cursorlessPanelCardList`(`items`: String, `last`: String) -> String { PhoneWords.format("cursorlessPanelCardList", [`items`, `last`]) }
     public static func `cursorlessPanelCardMeaning`() -> String { PhoneWords.format("cursorlessPanelCardMeaning", []) }
     public static func `cursorlessPanelCardNoMatch`() -> String { PhoneWords.format("cursorlessPanelCardNoMatch", []) }
-    public static func `cursorlessPanelCardNote1`() -> String { PhoneWords.format("cursorlessPanelCardNote1", []) }
+    public static func `cursorlessPanelCardNote1`(`actions`: String, `count`: Int) -> String { PhoneWords.format("cursorlessPanelCardNote1", [`actions`, `count`]) }
     public static func `cursorlessPanelCardNote2`(`form`: String) -> String { PhoneWords.format("cursorlessPanelCardNote2", [`form`]) }
     public static func `cursorlessPanelCardNote3`() -> String { PhoneWords.format("cursorlessPanelCardNote3", []) }
     public static func `cursorlessPanelCardNote4`() -> String { PhoneWords.format("cursorlessPanelCardNote4", []) }
@@ -11258,7 +11260,8 @@ extension PhoneWords {
         "crewmateWaitsForUpdateByRule": ["computer", "left"],
         "crewmateWorking": [],
         "cursorlessPanelCardBoxActions": [],
-        "cursorlessPanelCardBoxOnly": [],
+        "cursorlessPanelCardBoxOnly": ["actions"],
+        "cursorlessPanelCardBoxOnlyUnnamed": [],
         "cursorlessPanelCardColors": [],
         "cursorlessPanelCardFind": [],
         "cursorlessPanelCardFindLabel": [],
@@ -11267,9 +11270,10 @@ extension PhoneWords {
         "cursorlessPanelCardLegend": [],
         "cursorlessPanelCardLegendDestination": [],
         "cursorlessPanelCardLegendTarget": [],
+        "cursorlessPanelCardList": ["items", "last"],
         "cursorlessPanelCardMeaning": [],
         "cursorlessPanelCardNoMatch": [],
-        "cursorlessPanelCardNote1": [],
+        "cursorlessPanelCardNote1": ["actions", "count"],
         "cursorlessPanelCardNote2": ["form"],
         "cursorlessPanelCardNote3": [],
         "cursorlessPanelCardNote4": [],
@@ -18880,6 +18884,7 @@ extension PhoneWords {
         "crewmateEarlier": "count",
         "crewmateMoreLines": "count",
         "crewmatePicturesMissing": "count",
+        "cursorlessPanelCardNote1": "count",
         "cursorlessPanelCount": "count",
         "dailyLockCrew": "count",
         "devicesCarryStayed": "count",

@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "cursorless-notes-own-action-words",
+      "kind": "fix",
+      "area": "settings",
+      "title": "The Cursorless cheatsheet's notes name every action in your words",
+      "body": "When the Cursorless cheatsheet shows your own Talon words, the note listing the commands the window refuses by name, such as indent, rename and git, and the message box note listing chuck, change, bring, swap and move, now name each by the word you say for it. With Cursorless's own words they read as before.",
+      "noPicture": "The change swaps words in two notes on the cheatsheet page, which the earlier Cursorless cheatsheet note already pictures; no new view appears.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}

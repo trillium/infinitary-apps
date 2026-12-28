@@ -1854,7 +1854,8 @@ crewmateWaitsForUpdate	computer,left
 crewmateWaitsForUpdateByRule	computer,left	
 crewmateWorking		
 cursorlessPanelCardBoxActions		
-cursorlessPanelCardBoxOnly		
+cursorlessPanelCardBoxOnly	actions	
+cursorlessPanelCardBoxOnlyUnnamed		
 cursorlessPanelCardColors		
 cursorlessPanelCardFind		
 cursorlessPanelCardFindLabel		
@@ -1863,9 +1864,10 @@ cursorlessPanelCardHatKeysStart	key
 cursorlessPanelCardLegend		
 cursorlessPanelCardLegendDestination		
 cursorlessPanelCardLegendTarget		
+cursorlessPanelCardList	items,last	
 cursorlessPanelCardMeaning		
 cursorlessPanelCardNoMatch		
-cursorlessPanelCardNote1		
+cursorlessPanelCardNote1	actions,count	count
 cursorlessPanelCardNote2	form	
 cursorlessPanelCardNote3		
 cursorlessPanelCardNote4		

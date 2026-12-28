@@ -7,7 +7,10 @@ import { useWords, type WordsView } from "../useWords";
 import {
   filterSections,
   itemMatches,
+  listed,
   matchingKeys,
+  type NamedAction,
+  namedActions,
   onlyOn,
   sentenceStart,
   spokenParts,
@@ -24,6 +27,26 @@ import {
  */
 
 type HatsRead = { enabled: boolean; colors: string[]; shapes: string[] };
+
+/** The actions the first note says the window refuses by name, by Cursorless's action ids, in the note's order. */
+const REFUSED_BY_NAME: readonly NamedAction[] = [
+  "addSelection",
+  "indentLine",
+  "outdentLine",
+  "rename",
+  "extractVariable",
+  "toggleLineBreakpoint",
+  ["gitAccept", "gitRevert", "gitStage", "gitUnstage"],
+];
+
+/** The message box actions its note names as working in a card's text box too, by Cursorless's action ids. */
+const CARD_BOX_NAMED: readonly NamedAction[] = [
+  "remove",
+  "clearAndSetSelection",
+  "replaceWithTarget",
+  "swapTargets",
+  "moveToTarget",
+];
 
 function Spoken({ form }: { form: string }) {
   return (
@@ -127,8 +150,10 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
     [data, hats, query],
   );
   const keys = useMemo(() => matchingKeys(data.hatModeKeys, query), [data, query]);
-  // A Talon file that gives snip make no words leaves nothing to refuse by voice, so its note goes too.
+  // An action a Talon file gives no words cannot be said, so the notes leave it out.
   const snipMake = data.actionWords.generateSnippet;
+  const refused = useMemo(() => namedActions(data.actionWords, REFUSED_BY_NAME), [data]);
+  const cardBox = useMemo(() => namedActions(data.actionWords, CARD_BOX_NAMED), [data]);
   const nothing =
     sections.length === 0 &&
     box.length === 0 &&
@@ -163,7 +188,14 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
       <div className="fm-cheatsheet-columns">
         {sections.map(drawn)}
         {box.length > 0 ? (
-          <Block title={m.cursorlessPanelCardBoxActions()} note={m.cursorlessPanelCardBoxOnly()}>
+          <Block
+            title={m.cursorlessPanelCardBoxActions()}
+            note={
+              cardBox.length > 0
+                ? m.cursorlessPanelCardBoxOnly({ actions: listed(cardBox) })
+                : m.cursorlessPanelCardBoxOnlyUnnamed()
+            }
+          >
             <Table items={box} />
           </Block>
         ) : null}
@@ -206,7 +238,14 @@ export default function CursorlessCheatsheet({ card, reads }: PanelProps) {
         </Block>
         <Block title={m.cursorlessPanelCardNotes()}>
           <ul className="fm-cheatsheet-notes">
-            <li>{m.cursorlessPanelCardNote1()}</li>
+            {refused.length > 0 ? (
+              <li>
+                {m.cursorlessPanelCardNote1({
+                  count: refused.length,
+                  actions: sentenceStart(listed(refused)),
+                })}
+              </li>
+            ) : null}
             {snipMake ? (
               <li>{m.cursorlessPanelCardNote2({ form: sentenceStart(snipMake) })}</li>
             ) : null}

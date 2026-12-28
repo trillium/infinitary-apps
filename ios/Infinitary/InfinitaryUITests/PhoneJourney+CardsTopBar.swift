@@ -349,15 +349,19 @@ extension PhoneJourney {
         XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         guard barShows(false, "while typing") else { return problems }
         if next.exists && next.isHittable { say("the pill stood over the keyboard") }
-        // A message sent while typing is the new last turn, which floats above the message box, holding no room of its own.
+        // A message sent is the newest round, and the last turn holds no room: it floats above the message box only while
+        // the person types there, so it shows again once the field takes focus.
         field.typeText("Check the harbour lights first")
         tapOnPhone(app.buttons["send-message"])
+        tapOnPhone(field)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForPresence(timeout: 10), app.debugDescription)
         let lastTurn = app.descendants(matching: .any).matching(identifier: "last-turn").firstMatch
         if !lastTurn.waitForPresence(timeout: 10) { say("the last turn never floated while typing") }
         else if lastTurn.frame.maxY > field.frame.minY + 1 { say("the last turn floats at \(lastTurn.frame), not above the message box at \(field.frame)") }
         picture("top-bar 7 last turn floating")
+        // The keyboard is up, so Shift-Command-K has something to put away.
         try await pressPhoneKey("k", modifiers: [.command, .shift], in: app)
-        XCTAssertTrue(app.keyboards.firstMatch.waitForAbsence(timeout: 10), app.debugDescription)
+        if !app.keyboards.firstMatch.waitForAbsence(timeout: 10) { say("Shift-Command-K left the keyboard up") }
 
         // Keys: Shift-Command-T shows and hides the bar, Command-2 and Command-1 switch tabs, and Command-Comma shows it.
         try await pressPhoneKey("t", modifiers: [.command, .shift], in: app)

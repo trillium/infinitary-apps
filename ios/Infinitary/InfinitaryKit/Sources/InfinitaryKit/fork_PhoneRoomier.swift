@@ -11,16 +11,13 @@ public enum PhoneRoomier {
 
     /// How far a card's text stands in from the screen's edge once the card has no side margin or padding of its own.
     public static let insetPt: Double = 8
-    /// The card's buttons, one glass group: its height, the touch area each button keeps, and its distance from the
-    /// screen's right edge and from the card's top.
+    /// The card's buttons, one glass group: its height and its distance from the screen's right edge and from the card's
+    /// top; each button keeps a 44-point touch area inside it.
     public static let controlsHeightPt: Double = 33
-    public static let touchPt: Double = 44
     public static let controlsInsetPt: Double = 8
     public static let controlsTopPt: Double = 6
     /// The count's pill floats this far above the message box, and is the room the card's content keeps at its foot.
     public static let pillGapPt: Double = 6
-    /// The last turn floats above the message box for this long after a reply arrives, as the Mac's reading clock counts.
-    public static let lastTurnSeconds: Double = 15
 
     /// On until a choice is saved. A launch argument such as `-phone-full-width-cards NO` reads back as a string, so the
     /// reading goes through `bool(forKey:)`, which takes it as the journeys mean it.

@@ -39,3 +39,4 @@ subscriptions-and-quota.md#opencodes-free-models
 subscriptions-and-quota.md#start-from-a-local-server
 subscriptions-and-quota.md#use-when-on-a-model
 troubleshooting.md#claude-code-will-not-run
+troubleshooting.md#macos-asks-about-other-apps-data

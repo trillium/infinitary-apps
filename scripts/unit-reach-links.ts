@@ -1405,6 +1405,7 @@ export const CONTRACT_DEPENDENCIES: ReadonlyArray<ContractDependency> = [
       "src/core/core.settingsParity.test.ts",
       "src/core/core.settingsParity.zen.test.ts",
       "src/core/core.settingsParity.forkSwitches.test.ts",
+      "src/core/projectStages/projectStages.core.test.ts",
       "src/core/core.taskDetailEvidence.test.ts",
       "src/core/core.settingsParity.windows.test.ts",
       "src/core/core.wordsAuthority.test.ts",

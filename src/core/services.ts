@@ -110,6 +110,7 @@ import { policyChangeRecordPath } from "./policy/policyChangeRecord";
 import { ShellPreferencesService } from "./preferences/shellPreferences";
 import { listPanelFolders } from "./projectFiles/panelFolders";
 import { listRunbookFolders } from "./projectFiles/runbookFolders";
+import { startProjectStages } from "./projectStages/start";
 import { type BudgetCopy, budgetCopiesOf, withBudgetRows } from "./quota/budgetRows";
 import { startHomeCredits } from "./quota/homeCredits";
 import { claudeLoginFoldersOf, startHomeQuota } from "./quota/homeQuota";
@@ -947,7 +948,15 @@ export async function createServices(
   // rule by its file, and reading the scheduler itself would fail the start.
   let automationScheduler: ReturnType<typeof startHomeAutomation>["scheduler"] | undefined;
   actionGate = actionGateAtHome(tasks, crewApproval, crewRecords, decisions);
+  const projectStages = startProjectStages({
+    settings,
+    tasks,
+    models: decisions,
+    repos,
+    now: ticker.now,
+  });
   const supervisor: CrewSupervisor = startHomeCrew({
+    projectStages: projectStages.service,
     actionGate,
     webSearch,
     images,
@@ -1679,6 +1688,7 @@ export async function createServices(
     corrections,
     tagging,
     staleCards,
+    projectStages,
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();

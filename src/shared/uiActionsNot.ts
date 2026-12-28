@@ -79,6 +79,7 @@ export const NOT_AN_ACTION: ReadonlySet<string> = new Set([
   "inf:work:policy",
   "inf:work:prepare-change",
   "inf:work:progress",
+  "inf:work:project-gates",
   "inf:work:reader-use-integration",
   "inf:work:record-knowledge",
   "inf:work:reply",

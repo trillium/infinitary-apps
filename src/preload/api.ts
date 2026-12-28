@@ -766,6 +766,8 @@ export function createApi(
         readableRequest("inf:settings:early-reset:set", () =>
           invoke("inf:settings:early-reset:set", enabled),
         ),
+      getProjectMap: () => invoke("inf:settings:project-map:get").then((read) => read.on),
+      setProjectMap: (on) => invoke("inf:settings:project-map:set", { on }).then((read) => read.on),
       getWordsAct: () => invoke("inf:settings:words-act:get"),
       setWordsAct: (enabled) =>
         readableRequest("inf:settings:words-act:set", () =>

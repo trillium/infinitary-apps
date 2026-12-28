@@ -84,6 +84,8 @@ export const PANEL_SETTINGS: Record<ActionName, PanelSetting> = {
   "project-name": { unreadable: "names" },
   "project-tags": { unreadable: "names" },
   "project-tag-check": { unreadable: "act" },
+  "project-stages": { unreadable: "names" },
+  "project-map": { unreadable: "later" },
   "project-runs-on": { unreadable: "names" },
   "device-invite": { unreadable: "names" },
   "private-site-allow": { unreadable: "names" },

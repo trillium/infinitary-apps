@@ -105,6 +105,33 @@ describe("a crewmate tool on a computer that runs work", () => {
     expect(heard).toEqual([followup, program]);
   });
 
+  // FORK-1149: a crewmate on another computer records a gate result at the
+  // home, and a home without the project map answers in words.
+  it("brings a recorded gate result to the home's project_gates, and is refused by an older home", async () => {
+    const heard: unknown[] = [];
+    const input = {
+      action: "record" as const,
+      gate: "security-basics",
+      status: "passes" as const,
+      evidence: "Walked the sign-in and the share link on the live site.",
+      commit: "a1b2c3d",
+    };
+    const home: Partial<CrewmateToolDelegate> = {
+      onProjectGates: (given) => {
+        heard.push(given);
+        return Promise.resolve("Recorded.");
+      },
+    };
+    const current = crossing(home, [...EVERY_CHANGE, "project-stages"]);
+    expect(await current.computer.onProjectGates?.(input)).toBe("Recorded.");
+    expect(current.asked).toEqual(["inf:work:project-gates"]);
+    expect(heard).toEqual([input]);
+    const older = crossing(home, EVERY_CHANGE);
+    expect(await older.computer.onProjectGates?.(input)).toMatch(/older Infinitary/);
+    expect(older.asked).toEqual([]);
+    expect(heard).toHaveLength(1);
+  });
+
   // The coverage check (`PlacedToolFieldCoverage`) found report's waits_on
   // dropped the same way: the home took the report with no wait recorded.
   it("brings a report's waits_on to the home's report", async () => {

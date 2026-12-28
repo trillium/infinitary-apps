@@ -10,6 +10,7 @@ import type { WorkTool } from "@shared/workTools";
 import { Type } from "typebox";
 import { type AppToolWordsMode, appTool, appToolWordsMode } from "../axi/appToolWords";
 import { KNOWLEDGE_TOOL, RECORD_KNOWLEDGE_TOOL } from "../knowledge/knowledgeTools";
+import { PROJECT_GATES_TOOL } from "../projectStages/projectGatesTool";
 import { ORDINARY_NOTE_READ_ACK } from "../prompts/cardContract";
 import {
   type CrewmateTool,
@@ -728,6 +729,7 @@ function buildCrewmateTools(mode: AppToolWordsMode) {
     TASKS_QUERY_TOOL,
     KNOWLEDGE_TOOL,
     RECORD_KNOWLEDGE_TOOL,
+    PROJECT_GATES_TOOL,
     LINT_PANEL_TOOL,
     placePanelToolFor(mode),
     capturePanelToolFor(mode),

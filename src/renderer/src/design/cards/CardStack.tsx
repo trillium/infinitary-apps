@@ -218,7 +218,10 @@ export type CardStackProps = {
    * card's sighting at once, the press itself being someone there (INF-13019).
    */
   onSeeShown?: (() => void) | undefined;
-  /** A new card besides the shown one that "N new" has not yet shown (`newCardIndex`). */
+  /**
+   * A new card "N new" has not yet shown (`newCardIndex`): besides the shown
+   * one, or among them all while `listing` with `newOpens`.
+   */
   newLeft?: boolean;
   /**
    * How the destination was selected, for the page number's slide: 1 or -1 an
@@ -243,6 +246,11 @@ export type CardStackProps = {
    * cards stands where the arrows and number are.
    */
   listing?: boolean;
+  /**
+   * While `listing`, "N new" beside the count is a button that opens the
+   * first new card, as on the stack, rather than a plain count.
+   */
+  newOpens?: boolean;
 };
 
 export function CardStack({
@@ -267,12 +275,14 @@ export function CardStack({
   envelopeHeight,
   viewSwitch,
   listing = false,
+  newOpens = false,
 }: CardStackProps) {
   const unread = unreadBefore + unreadAfter + Number(unreadCurrent);
   // Once "N new" has shown each new card besides the shown one it goes away,
   // as on the phone, rather than going round (INF-7399); the arrows' dots
   // still mark the cards that stay new.
   const badge = unread > 0 && (newLeft || unreadBefore + unreadAfter === 0);
+  const pressable = listing ? newOpens && newLeft : unreadBefore + unreadAfter > 0;
   return (
     <div
       data-card-envelope={envelopeHeight ? "" : undefined}
@@ -385,8 +395,9 @@ export function CardStack({
               >
                 {/* A new card besides the shown one: a press shows it. The shown
                     card alone, its sighting not yet confirmed, is marked read by
-                    a press; the resting list's count is only counted. */}
-                {unreadBefore + unreadAfter > 0 && !listing ? (
+                    a press; the resting list's count is only counted.
+                    Beside the count no card is in front, so any new one is shown. */}
+                {pressable ? (
                   <NewBadgeButton
                     count={unread}
                     onPress={onNew}

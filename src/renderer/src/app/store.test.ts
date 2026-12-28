@@ -3,7 +3,7 @@ import type { LastTurn } from "@shared/lastTurn";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { takeCharacterEmote } from "../character/emoteSignal";
 import { keepConversationVisit, keptConversationVisit } from "./conversationVisit";
-import { CONVERSATION_ENTRY_ID, centerView, shownEntry, stackOf } from "./stack";
+import { CONVERSATION_ENTRY_ID, centerView, NO_NEW_PASS, shownEntry, stackOf } from "./stack";
 import { useShellStore } from "./store";
 import { card, DECIDE, resetShell } from "./storeTestKit";
 

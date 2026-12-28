@@ -19,6 +19,7 @@
     "one": "No card in this project is put aside; {count} is put aside in another project",
     "other": "No card in this project is put aside; {count} are put aside in other projects"
   },
+  "refuseNoCardIsNew": "No card is new",
   "refuseNoCardIsShown": "No card is shown",
   "refuseNoCardIsShownOrPutAside": "No card is shown or put aside",
   "refuseNoCardThreadIsReadAboveIts": "No card thread is read above its latest message",

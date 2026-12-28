@@ -168,6 +168,8 @@ export function AppearanceTab() {
   const tradeoffChart = useShellStore((s) => s.tradeoffChart);
   const setTradeoffChart = useShellStore((s) => s.setTradeoffChart);
   const setSideBySideViews = useShellStore((s) => s.setSideBySideViews);
+  const newOpensCards = useShellStore((s) => s.newOpensCards);
+  const setNewOpensCards = useShellStore((s) => s.setNewOpensCards);
   const crewLabels = useShellStore((s) => s.crewLabels);
   const setCrewLabels = useShellStore((s) => s.setCrewLabels);
   const crewGrouping = useShellStore((s) => s.crewGrouping);

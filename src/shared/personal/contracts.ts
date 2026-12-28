@@ -1312,6 +1312,8 @@ export type PanelChangeSetting =
   | "language"
   | "model-pins"
   | "models-check"
+  | "new-opens-cards"
+  | "next-tab-follows-view"
   | "notifications"
   | "panel"
   | "panel-collapse"

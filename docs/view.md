@@ -317,11 +317,22 @@ It reads the door's address, pin and key from the door's folder at each dial, as
   Writes such as marking a card seen keep their own reach rules.
   The read layer never replays them.
 - **Beside a command.**
-  The window opened while a command runs the first mate in another program is the same view of it, from a process with no core of its own, and the only window that touches this computer's desktop for that first mate: it follows the first mate's look and keys, applies its Dock choice, posts its notifications and answers what only a program in the person's session can (`docs/run.md`, "The window opened beside it").
+  The window opened while a command runs the first mate in another program is the same view of it,
+  from a process with no core of its own,
+  and the only window that touches this computer's desktop for that first mate:
+  it follows the first mate's look and keys,
+  applies its Dock choice,
+  posts its notifications and answers what only a program in the person's session can (`docs/run.md`,
+  "The window opened beside it").
   The command reads and changes its own startup entry; only a command without an eligible starter asks that window about its native login item.
   Once the command no longer runs it says so over itself and starts no first mate by itself (`docs/run.md`, "When the command stops").
 - **When the door cannot open**, when it never welcomes the window, or when it refuses the window's key, and for a command's first mate, which has no window, the window asks the core directly as before, and the log says why.
   A window that lost the door reads everything again from the core.
+
+## The command door on a controlling Mac
+
+A Mac whose window controls a first mate elsewhere opens its own command door, so `infinitary-axi` and `infinitary-axi mcp` work there as on the first mate's computer (`ViewBackend.relayCommand`, `WindowDoor`; `docs/connection.md`, "The window's own door").
+Its window runs for this computer, `window` verbs' and `card open --newest`'s, run in this window's main process; every other request goes to the first mate over the connection as the captain at this computer.
 
 ## What the window asks
 
@@ -406,6 +417,9 @@ The window reads its own value again: a field that reads as the first mate read 
 It answers its value after the change and its value just before (`before`).
 The core hears the answer only from the window it asked, as the captain at that computer, and uses it only once both values match the contract.
 It runs the catalog line's checks, trail and operation as for any change, reading the window's own before and after values rather than the first mate's reading, so an edit made there since is no line of the first mate's, and the trail names the computer ("usage shown in usd on Studio"); Check for updates there is a line of its own too.
+A window command asked from outside the window, `inf:window:run` and `inf:window:commands`, goes the same way to the window of the screen it names (`--on`): the window on the first mate's own computer by default, another computer's window, or a phone's, each of which hands it to its shell page, or on to the web view's page last used (`docs/keyboard.md`, "From outside the window"); a window that does not list `window-run-screens` is never asked, and the caller is told Infinitary is not open there or that the window is from before it could be asked this.
+What a connected program's press opens, `inf:window:open`, goes to the shell page of the window on the first mate's own computer, and an arrival on the captain's words goes to the one window the words came from, a paired computer's included (`primitives/app-actions.md`, "Your words"); that page does it as the captain's click does (`docs/connector.md`, "Consents"); with no effect it only says the window is there, and a window that does not list `connector-every-button` is never asked.
+A picture of one of a window's screens, `inf:window:picture`, which a connected program's `screenshot` asks for, goes the same way to the window of the computer that screen is on, the first mate's own computer's through the local door; that app answers it from its own process for the window that said it shows the screen, and a window that does not list `screen-pictures` is never asked (`docs/screens.md`, "A picture of a screen").
 A window's changes wait only on that window's other changes, never on this computer's Settings writes.
 A sign-in, to a subscription or an integration, waits in neither line (`ActionLine.waitsOnPerson`): it can wait on a person for minutes, and a Settings write that never ended once held a welcome screen's Connect for hours with nothing shown.
 A panel pressed in that computer's window asks its window's own settings the same way, as the captain there, and the trail names the panel and the computer (`panelChange.ts`, `docs/ui-plugins.md`, "Changing settings").

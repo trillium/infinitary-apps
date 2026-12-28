@@ -1,5 +1,7 @@
+import { LOCAL_CLIENT } from "@core/connection/connection";
 import { HomeLink, type HomeLinkOptions } from "@core/devices/homeLink";
 import type { CallLive } from "@shared/liveVoice";
+import { WINDOW_ASK_LIVE } from "@shared/windowAsks";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { callsHere } from "../callsHere";
 import { LocalWindow } from "./localWindow";
@@ -37,6 +39,97 @@ describe("the window on its first mate's own computer while the first mate start
           dials.some((at) => at > startedAt + opensAt && at <= startedAt + opensAt + 100),
         ).toBe(true);
       }
+    } finally {
+      window.close();
+    }
+  });
+});
+
+// The approved plan for moving the window by voice: this window answers the
+// first mate's ask for a window command from the shell page, and says so in
+// plain words when no page is there to ask.
+describe("the window command the first mate asks of this computer's window", () => {
+  const ask = (id: string, channel: string, args: unknown[]) => ({
+    id,
+    deviceId: LOCAL_CLIENT,
+    channel,
+    args,
+  });
+
+  it("answers a run with what the page answered, and a list and an open the same way", async () => {
+    const answers: unknown[][] = [];
+    let onLive: ((channel: string, payload: unknown) => void) | undefined;
+    const asked: unknown[] = [];
+    const window = new LocalWindow({
+      door: "/no/door",
+      broadcast: () => {},
+      windowRuns: async (page) => {
+        asked.push(page);
+        return page.kind === "list" ? { commands: [] } : { ran: true, message: "ran" };
+      },
+      link: (options) => {
+        onLive = options.onLive;
+        return {
+          start: () => {},
+          close: () => {},
+          invoke: async (channel: string, args: unknown[]) => {
+            answers.push([channel, ...args]);
+            return { ok: true };
+          },
+          state: () => ({ contact: "in-reach" }),
+        } as never;
+      },
+    });
+    try {
+      onLive?.(WINDOW_ASK_LIVE, ask("one", "inf:window:run", ["settings.open"]));
+      onLive?.(WINDOW_ASK_LIVE, ask("two", "inf:window:commands", []));
+      onLive?.(WINDOW_ASK_LIVE, ask("three", "inf:window:run", ["settings.open", true]));
+      const opens = { kind: "open", target: "subscriptions", addAccount: "anthropic" };
+      onLive?.(WINDOW_ASK_LIVE, ask("four", "inf:window:open", [null]));
+      onLive?.(WINDOW_ASK_LIVE, ask("five", "inf:window:open", [opens]));
+      await vi.waitFor(() => expect(answers).toHaveLength(5));
+      expect(asked).toEqual([
+        { kind: "run", command: "settings.open" },
+        { kind: "list" },
+        { kind: "run", command: "settings.open", front: true },
+        { kind: "open" },
+        { kind: "open", effect: opens },
+      ]);
+      expect(answers).toEqual([
+        ["inf:view:answer", "one", { ok: true, result: { ran: true, message: "ran" } }],
+        ["inf:view:answer", "two", { ok: true, result: { commands: [] } }],
+        ["inf:view:answer", "three", { ok: true, result: { ran: true, message: "ran" } }],
+        ["inf:view:answer", "four", { ok: true, result: { ran: true, message: "ran" } }],
+        ["inf:view:answer", "five", { ok: true, result: { ran: true, message: "ran" } }],
+      ]);
+    } finally {
+      window.close();
+    }
+  });
+
+  it("says no page is open when this window has none to ask", async () => {
+    const answers: unknown[][] = [];
+    let onLive: ((channel: string, payload: unknown) => void) | undefined;
+    const window = new LocalWindow({
+      door: "/no/door",
+      broadcast: () => {},
+      link: (options) => {
+        onLive = options.onLive;
+        return {
+          start: () => {},
+          close: () => {},
+          invoke: async (channel: string, args: unknown[]) => {
+            answers.push([channel, ...args]);
+            return { ok: true };
+          },
+          state: () => ({ contact: "in-reach" }),
+        } as never;
+      },
+    });
+    try {
+      onLive?.(WINDOW_ASK_LIVE, ask("one", "inf:window:run", ["settings.open"]));
+      await vi.waitFor(() => expect(answers).toHaveLength(1));
+      expect(answers[0]?.[2]).toMatchObject({ ok: false });
     } finally {
       window.close();
     }

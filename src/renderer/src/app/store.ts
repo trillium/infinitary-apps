@@ -714,11 +714,13 @@ export const useShellStore = create<ShellState>()((set, get) => ({
   commandSearchOpen: false,
   commandSearchOnly: null,
   commandSearchWords: "",
-  setCommandSearchOpen: (commandSearchOpen, only, words) =>
+  commandSearchPicks: null,
+  setCommandSearchOpen: (commandSearchOpen, only, words, picks) =>
     set({
       commandSearchOpen,
       ...(only === undefined ? {} : { commandSearchOnly: only }),
       ...(words === undefined ? {} : { commandSearchWords: words }),
+      ...(commandSearchOpen ? { commandSearchPicks: picks ?? null } : {}),
     }),
   clearSettingsSection: () => set({ settingsSection: null }),
   clearSettingsItem: () => set({ settingsItem: null }),

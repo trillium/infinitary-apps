@@ -72,7 +72,7 @@ const C = INFINITARY_COMMAND;
 
 const DESCRIPTION = "Infinitary from your terminal, as you: your cards, your tasks and your crew.";
 
-/** Rows a list prints unless `--limit` asks for others. */
+/** Rows a list prints unless `--limit` asks for others or the list prints whole. */
 const ROWS = 50;
 /** Characters of a body or report a show prints unless `--full` asks for all of it. */
 const CUT = 1000;
@@ -116,39 +116,21 @@ function words(text: string | null | undefined, full: boolean): Record<string, u
   };
 }
 
-export function plainWords(html: string): string {
-  return html
-    .replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<(br|\/p|\/li|\/h\d|\/tr|\/div|\/summary|\/legend|\/figcaption)\b[^>]*>/gi, "\n")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, "&")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ *\n[\s]*/g, "\n")
-    .trim();
-}
-
-export function questionsOf(html: string): { name: string; kind: string; options: string }[] {
-  return questionForms(html).map(({ name, kind, options }) => ({
-    name,
-    kind,
-    options: options.map((option) => option.value).join("|"),
-  }));
-}
-
+/**
+ * `whole` is for a list of the app's own names, such as the window's commands:
+ * a program looks one up there, so a cut would read as the name not existing.
+ */
 function listed(
   name: string,
   all: Record<string, unknown>[],
   fields: string[],
   args: AxiArguments,
   empty: string,
+  { whole = false } = {},
 ): Record<string, unknown> {
   const limitRaw = args.flags["--limit"];
-  const limit = typeof limitRaw === "string" ? Number(limitRaw) : ROWS;
+  const unasked = whole ? Math.max(1, all.length) : ROWS;
+  const limit = typeof limitRaw === "string" ? Number(limitRaw) : unasked;
   if (!Number.isInteger(limit) || limit < 1)
     invalid("--limit takes a whole number of rows, 1 or more");
   const asked = typeof args.flags["--fields"] === "string" ? args.flags["--fields"].split(",") : [];
@@ -1351,14 +1333,9 @@ async function api(
       "channels",
       rows,
       ["channel", "effect", "args"],
-      {
-        ...args,
-        flags: {
-          ...args.flags,
-          "--limit": args.flags["--limit"] ?? String(Math.max(1, rows.length)),
-        },
-      },
+      args,
       `0 of ${all.length} channels${filter ? ` (filter: ${filter})` : ""}`,
+      { whole: true },
     );
     if (rows.length > 0)
       out.count = `${(out.channels as unknown[]).length} of ${all.length} channels${filter ? ` (filter: ${filter})` : ""}`;

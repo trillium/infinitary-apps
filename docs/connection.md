@@ -98,6 +98,31 @@ It follows the phone door's pattern (`docs/devices.md`, "A phone that joins by i
   It is a view, sent every push, and asks as the captain himself (`{ kind: "captain" }`, no `view`), the actor the window always had: every core request, what stays on the home (`reach: "home"`, a Secrets use's rehearsal included) too, but a computer's work, which is refused as asked only by a computer that runs work.
   Pages it would open open on the home (`docs/view.md`, "Pages it would open").
 
+## The window's own door
+
+A Mac whose window controls a first mate elsewhere has no connection of its own, so its terminal's `infinitary-axi` would find no door.
+That window app opens one in the same place and shape (`WindowDoor`, `src/main/windowDoor.ts`): `<data folder>/local-door` with `address`, `pin` and `key`, the folder 0700 and the files 0600, emptied at start and removed at quit, so the launcher reads it unchanged (`docs/axi-commands.md`, "Infinitary from your terminal").
+It is open only while the window controls another first mate; the first mate's own door takes the folder when this Mac becomes the home again.
+The folder says whose door it is: the window's own door also writes a `window` file (0600), so a first mate running here is told by a door without one, and taking over or moving the first mate here, which ask the folder whether a first mate runs, never read the window's door as one.
+A door removes the folder only while its `key` is still this door's own, so a first mate that wrote its own files there since keeps them, and a switch away from controlling waits for a door still opening before it starts.
+
+- **The switch is the first mate's.**
+  The command's switch in Settings, Integrations, applies as at the first mate's door: the window follows it from the first mate's integrations list and its push, and refuses every verb while it is off or not yet heard, with no trip to ask.
+- **Window runs for this computer stay here.**
+  Every `inf:window:run` and `inf:window:commands` request for this computer, `--on here` or `--on browser` or no `--on`, is answered by this window's own main process (`WindowRuns`), with no trip to the first mate: `window run` and `window commands`, and the window run `card open --newest` sends.
+  The door tells them by the request and its screen, never by the verb.
+- **Every other request goes to the first mate.**
+  It rides the window's existing connection as the captain at this computer, over `inf:command:op` (`src/shared/commandRelay.ts`, `src/shared/contract-changes/command-relay.md`), a `views` request the first mate runs through its own command door (`CommandRelay`, `CommandDoor.relay`): `api` and the cards, tasks and `watch` verbs, `card open --newest`'s reads of the cards included, `mcp-call`, `note` and `--on` another computer or a phone.
+  The first mate answers a relayed `api` ask only for channels a view may ask, plus the two window ones, and records it as `through: "command"`, so its reach and refusals match the window's.
+  A first mate that does not list `command-relay` among its changes is older than the window, which then says so and sends nothing.
+- **The first mate's tool-call feed shows each command.**
+  Each command the door runs but `mcp-call`, which the door keeps quiet, also goes to the first mate's tool-call feed with what it printed, `window` verbs included, over `inf:tool-activity:ran` to a first mate that lists `tool-activity-elsewhere` (`docs/tool-activity.md`, "Calls on other computers").
+- **The crew is refused.**
+  The door asks the same question the first mate's door does (`askerOf`): a request that carries a task's key or the launcher's crew mark is the crew's, and so is a program `loopbackCaller` finds to be the crew's when it descends from this window app, from this computer's work run (the work LaunchAgent, found by its folder lock) or from a crewmate's shell, so a crewmate on a computer that runs work cannot use the door; the work run keeps the groups of the shells its own job manager and task channel start in `shell-groups.json` in its data folder (`keptShellGroups`, forgotten when its task closes), which this door reads at each request, so a program a crewmate's shell left running is refused too (`docs/axi-commands.md`, "The crew's programs").
+  The crew is refused here whatever Let the crew run it says, since that switch belongs to the first mate's own door, with words that say so (`WINDOW_CREW_REFUSED`); a program that started a group of its own and carries no mark, as setsid and tmux do, is not caught, as at the first mate's door.
+- **No window open.**
+  The door answers `Infinitary is not open on this computer.` with `NO_CHANNEL` and exit 1 while no window is open.
+
 ## Copying a secret to a paired Mac
 
 `paired-secret-copy` sends a one-time challenge and returns the value only in the result to the requesting paired desktop main process after it signs and the home journals the copy.
@@ -134,7 +159,11 @@ A `view` connection is also `full` from the home's view floor (`VIEW_FLOOR`) up 
 Both sides ignore a frame's fields they do not know, so a later minor can add one.
 
 Every core push but a `live` one ("Live pushes" below) is numbered once, at the connection, by one journal per listening run (`EventJournal`, `src/core/connection/journal.ts`): `seq` counts from 1 in a fresh random `epoch`, and every welcomed device is sent the same frame under the same number.
-A whole list runs to megabytes, so the text of a push is encoded once for all the devices sent the same text (`encodedOnce`, `src/core/connection/outbox.ts`), and its length is measured once, when the journal records it.
+A whole list runs to megabytes,
+so the text of a push is encoded once for all the devices sent the same text (`encodedOnce`,
+`src/core/connection/outbox.ts`),
+and its length is measured once,
+when the journal records it.
 The journal keeps the newest 4,096 pushes or 16 MiB of frames, whichever is smaller, and the newest push whenever it keeps any.
 It keeps them only while something is paired or a pairing link is open: otherwise only the local door's clients dial, on the same computer, so each push is numbered and nothing is kept, and a local client that dropped reloads unless it missed nothing.
 A cursor is replayed when its epoch is this journal's and its `seq` is no newer than the journal's and no older than the push before the oldest one kept; anything else is a reload.
@@ -434,10 +463,52 @@ The names are open strings: a client ignores one it does not know, and a newer h
 - `src/core/connection/listenChange.test.ts`: which listeners stay, close and open when the addresses or the key change; `connection.keepLinks.test.ts`: a device on an address that stays keeps its link while another address comes and goes.
 - `src/core/connection/connection.test.ts`: admission, pairing, the numbering and catch-up, a card list encoded and measured once however many windows it goes to, and where it listens said only when that changes, against a stand-in core, the real event bus and the real pairing; `connection.reach.test.ts`: which requests a view may ask; `connection.work.test.ts`: the work requests and the home's own requests to a computer that runs work, the versions it reports, and a view heard coming and going.
 - `src/core/connection/connection.weighing.test.ts`, "weighing each device's re-read by the shape it reads": a phone whose replay outweighs its light re-read reloads while a window replays, and a whole board pushed leaves the phone's weight alone.
+- `tests/e2e/window-run-from-outside.spec.ts`, "a computer whose window controls another": two real apps, one joined to the other, run the launcher from a shell for a window verb, a relayed verb and mcp, with the switch off and on, across a restart and after Leave.
+- `src/main/windowDoor.integration.test.ts`: the window's own door through the real launcher and command process: its files and marker, a window verb answered here with nothing relayed, each other verb relayed, the crew's programs refused (a work run's, the app's, one a crewmate's shell left running, and a request from a shell that carries a task's key), the switch off, no window open, and another door's files kept when it closes.
+- `src/main/shell.windowDoor.test.ts`: the shell opening the door in a view and closing it on a switch, a switch while it opens and quit.
+- `src/core/axi/commandRelay.test.ts`: the first mate running a relayed verb as the captain, and refusing what a view may not ask.
 - `src/core/connection/localDoor.test.ts`, "the local door": its folder and files, its key admitting the captain with no device row and two clients at once, its refusals, no pairing on it, an earlier key refused, no pushes kept while nothing is paired, and its clients kept while devices' listeners restart.
 - `src/core/connection/journal.test.ts` and `addresses.test.ts`: the numbering and the listening rule on their own.
 - `src/core/connection/livePushes.test.ts`, "keeps streamed reply pieces and tool events out of the numbering" and "sends the computers' readings outside the numbering, and none to a phone": a returning device replays past a stream that outgrew the journal, a current view reads the stream and the readings live, a view from before the change under the newest number, and a phone none of it.
-- `src/core/connection/outbox.test.ts`: the outbox's pieces, window and marks on their own, the parts it sends a device that reads them, the order frames are written in and the whole lists a newer one replaces, the window over a simulated link, with answers now and then late, after its round trip grows and after a quiet stretch, waiting for the device to answer when frames go ahead or a whole list is replaced, one push's bytes shared by devices of different pace, and a check over every sequence of up to four sends, answers, waits and closes that pushes arrive in their numbered order, no frame's pieces are split, and a wait hears the device's answer only once every frame sent before it was read whole and answered for, and before the close; `frameParts.test.ts`: parts joined back into frames, and parts past their length refused; `connection.pacing.test.ts`, "pacing and liveness": a device receiving a long push through a slow link kept on one connection, and kept through stalls of the worker it shares with the home right after a heartbeat, while the same stall right after a beat on the wall clock that falls as the home welcomes it fails its dial with the home's close, one that stops reading still cut, a long push sent in parts to a current device or an older one that lists `frame-parts`, a short read's answer ahead of a long one that has not begun, a view that asks several long reads together past the limit kept and each answered whole, a device that does not read pushes past the limit cut as behind with what waited named, a device that pings the home kept on one connection while a link that slowed after a fast spell drains what went ahead, and after the home's worker is held for over a heartbeat on the wall clock, a device whose pong waited unread through the hold kept and one silent since the beat before it cut by the first beat after it; `heartbeat.test.ts`: in every order of eight heartbeat intervals that brought nothing, some bytes or the hello, a connection cut as silent at the first interval after a beat that brought nothing, or as hello first at the second beat still without a welcome, and at no other beat.
+- `src/core/connection/outbox.test.ts`:
+  the outbox's pieces,
+  window and marks on their own,
+  the parts it sends a device that reads them,
+  the order frames are written in and the whole lists a newer one replaces,
+  the window over a simulated link,
+  with answers now and then late,
+  after its round trip grows and after a quiet stretch,
+  waiting for the device to answer when frames go ahead or a whole list is replaced,
+  one push's bytes shared by devices of different pace,
+  and a check over every sequence of up to four sends,
+  answers,
+  waits and closes that pushes arrive in their numbered order,
+  no frame's pieces are split,
+  and a wait hears the device's answer only once every frame sent before it was read whole and answered for,
+  and before the close;
+  `frameParts.test.ts`:
+  parts joined back into frames,
+  and parts past their length refused;
+  `connection.pacing.test.ts`,
+  "pacing and liveness":
+  a device receiving a long push through a slow link kept on one connection,
+  and kept through stalls of the worker it shares with the home right after a heartbeat,
+  while the same stall right after a beat on the wall clock that falls as the home welcomes it fails its dial with the home's close,
+  one that stops reading still cut,
+  a long push sent in parts to a current device or an older one that lists `frame-parts`,
+  a short read's answer ahead of a long one that has not begun,
+  a card change's answer behind queued card pushes while another change's answer goes ahead of them,
+  a view that asks several long reads together past the limit kept and each answered whole,
+  a device that does not read pushes past the limit cut as behind with what waited named,
+  a device that pings the home kept on one connection while a link that slowed after a fast spell drains what went ahead,
+  and after the home's worker is held for over a heartbeat on the wall clock,
+  a device whose pong waited unread through the hold kept and one silent since the beat before it cut by the first beat after it;
+  `heartbeat.test.ts`:
+  in every order of eight heartbeat intervals that brought nothing,
+  some bytes or the hello,
+  a connection cut as silent at the first interval after a beat that brought nothing,
+  or as hello first at the second beat still without a welcome,
+  and at no other beat.
 - `tests/browser/devices-tab-read-overtaken.test.tsx` and `tests/browser/allowance-read-overtaken.test.tsx`:
   Settings' device list and allowance snapshot keep a push that overtook their read.
 - `src/renderer/src/app/followPolicy.bounded.test.ts`:
@@ -446,7 +517,12 @@ The names are open strings: a client ignores one it does not know, and a newer h
   returns and answers,
   the window never goes back to an older organization's policy and ends on the newest once a return's read answers,
   and a row that reads its own list reads it again for every change and never for the policy it was drawn with.
-- `src/renderer/src/app/askThread.bounded.test.ts`: in every order of one open, one reply, one author's line and one gap, no answer takes a line away from a card's thread, and the window ends with every line the home accepted.
+- `src/renderer/src/app/askThread.bounded.test.ts`:
+  in every order of one open,
+  one reply,
+  one author's line and one gap,
+  no answer takes a line away from a card's thread,
+  and the window ends with every line the home accepted.
 - `src/core/connection/outbox.test.ts`, "what a phone hears once its link slowed": after a fast spell, each part of a long push heard inside the phone's 20 s patience on a link that slowed to 1 KB/s; and in its check over every sequence of up to four steps, no message a phone is sent longer than its part.
 - `src/core/core.connection.test.ts`, "the connection serves the core to paired devices": the real core, two devices, a dropped one caught up exactly, and every no-argument read a view may ask parsed against its own schema after the wire.
 - `src/core/core.contract.test.ts`, "a client that knows only the published contract": `scripts/contract-client.ts`, which reads only `docs/contract.json`, answers a card and reads the feed over the connection, and the version rule's window from both sides (`docs/contract.md`).

@@ -3,6 +3,7 @@ import { existsSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { homedir, tmpdir, userInfo } from "node:os";
 import { basename, join } from "node:path";
+import { AxiChannel } from "@core/axi/channel";
 import { changesWithout } from "@core/connection/contractChanges";
 import { shellSignIn } from "@core/devices/addressSignIn";
 import { ownComputerName } from "@core/devices/computerName";
@@ -16,11 +17,13 @@ import {
   startInBackground,
 } from "@core/helper/background";
 import { grantFollowed } from "@core/helper/fromWindow";
+import { folderHolder } from "@core/helper/lock";
 import { JoinHeldError } from "@core/homeMove/joinHeld";
 import { hostEnv, hostPath } from "@core/hostEnv";
 import type { Core } from "@core/index";
 import { isAllowedOpenExternalUrl } from "@core/openExternal";
 import { appPathsFor } from "@core/paths";
+import { readShellGroups, SHELL_GROUPS_FILE } from "@core/placed/shellGroups";
 import { createManagedPolicy } from "@core/policy/managedPolicy";
 import { POLICY_ADDRESS_FOLDER, policyUserAgent } from "@core/policy/policyAddress";
 import { policyChangeRecordPath } from "@core/policy/policyChangeRecord";
@@ -88,6 +91,7 @@ import { handleFrameProtocol } from "./frames/frameProtocol";
 import { armFreezeRecorder } from "./freezeArming";
 import { handOverProfileDir, runHandOver } from "./handOver";
 import { handOverNames, handOverReach } from "./handOverReach";
+import { createAxiProcessSpawner } from "./host/axiProcess";
 import {
   createElectronHost,
   type ElectronHostOptions,
@@ -144,6 +148,7 @@ import { installCsp } from "./security/baseline";
 import { configurePermissions } from "./security/permissions";
 import { defaultRendererSourceOptions } from "./security/rendererSource";
 import { Shell } from "./shell";
+import { windowRuns } from "./shellWindowRuns";
 import { ownStartEntry } from "./startAtBootContext";
 import { showTrayIcon } from "./trayIcon";
 import {
@@ -1109,6 +1114,39 @@ export async function startApp(
       let coreCode: typeof import("./coreCode") | undefined;
       const shell: Shell = new Shell({
         keyReminders: () => keyReminders,
+        windowRuns: (ask) => windowRuns.ask(ask),
+        windowDoor: async (relay, commandOn) => {
+          const paths = appPathsFor(dataDir);
+          const channel = await AxiChannel.open({
+            spawner: createAxiProcessSpawner(join(mainDir, "axiProcess.js")),
+            binDir: app.isPackaged
+              ? join(process.resourcesPath, "axi-bin")
+              : join(app.getAppPath(), "resources", "axi-bin"),
+            version: app.getVersion(),
+            keysDir: join(dataDir, "window-door-keys"),
+          });
+          try {
+            const door = await WindowDoor.open({
+              dir: paths.localDoorDir,
+              channel,
+              windowRuns: (ask) => windowRuns.ask(ask),
+              relay,
+              windowOpen: mainWindowOpen,
+              workRun: () => folderHolder(work.place.dataDir),
+              shells: () => readShellGroups(join(work.place.dataDir, SHELL_GROUPS_FILE)),
+              commandOn,
+            });
+            return {
+              close: () => {
+                door.close();
+                channel.close();
+              },
+            };
+          } catch (error) {
+            channel.close();
+            throw error;
+          }
+        },
         chooseBrowserFiles: host.browser?.chooseFiles,
         keySystem: desktop.keys,
         speech: {

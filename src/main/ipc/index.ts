@@ -60,6 +60,7 @@ import { presenceWatch } from "../presence";
 import type { ResetAsk } from "../reset/inApp";
 import type { RendererSourceOptions } from "../security/rendererSource";
 import type { Shell } from "../shell";
+import { windowRuns } from "../shellWindowRuns";
 import { runLogTail, startDetails } from "../startDetails";
 import { readAdminStep, runAdminStep } from "../view/adminSteps";
 import { micAccess, micSettingsUrl } from "../voice/micAccess";
@@ -386,6 +387,14 @@ export function registerIpc(options: IpcOptions): void {
   );
   handleInvoke("inf:keyboard:offer", rendererSource, (event, press, frame) => {
     offerWindowKey(event.sender, press, frame);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:keyboard:run-answer", rendererSource, (_event, id, answer) => {
+    windowRuns.answered(id, answer);
+    return { ok: true as const };
+  });
+  handleInvoke("inf:keyboard:talon-state", rendererSource, (event, state) => {
+    reportTalonState(event.sender, state);
     return { ok: true as const };
   });
   handleInvoke("inf:keyboard:send", rendererSource, (event, press, frame, asked) => ({

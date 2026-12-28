@@ -428,6 +428,7 @@ describe("ipc contract", () => {
       "inf:keyboard:reminders",
       "inf:keyboard:reminders:set",
       "inf:keyboard:run",
+      "inf:keyboard:run-answer",
       "inf:keyboard:save",
       "inf:keyboard:send",
       // INF-10846's approved plan: the yes a person gives at a work computer's own window, which
@@ -490,6 +491,7 @@ describe("ipc contract", () => {
       "inf:devices:first-mates",
       "inf:devices:local-tailscale",
       "inf:keyboard:command",
+      "inf:keyboard:run-asked",
       // INF-3547's accepted plan, piece 2: a movement key handed to the frame holding focus.
       "inf:keyboard:move",
       "inf:keyboard:taken",
@@ -640,6 +642,7 @@ describe("ipc contract", () => {
       "inf:cards:thread",
       "inf:cards:typeface",
       "inf:claude-policy:get",
+      "inf:command:op",
       "inf:computers:directions",
       "inf:computers:presence",
       "inf:computers:resources",

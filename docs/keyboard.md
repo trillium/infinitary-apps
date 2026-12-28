@@ -45,6 +45,7 @@ The captain chose complete keyboard access with conventional controls and custom
 
 Every feature works from the keyboard.
 The short rule is in `AGENTS.md`; the record is `docs/principles.md` ("Standing product principle (captain, 2026-10-04)").
+A card id the Conversation shows is a link: on the Mac each is a Tab stop and Enter opens it, and on the phone a link opens by a tap, and an iPad's keyboard does not reach a link inside a line yet (`PhoneLinkedLine`; `.claude/skills/infinitary-design/components/core/CardId.prompt.md`).
 A new control is reached with Tab, or the arrows inside a list, and draws the focus ring.
 A list is one Tab stop and the arrows move through it ("Lists and Settings"); a control that is not in a list is its own Tab stop.
 A focus a key moves goes through `focusWithRing` (`src/renderer/src/design/focus.ts`), which asks for the ring, and the window and every frame draw that ring on whatever the keyboard reaches.
@@ -67,7 +68,8 @@ Each command in `KEYBOARD_COMMANDS` has:
 - a label, the words a person reads in a list of commands;
 - a scope, where it works (below), and for a window command who runs it: the main process itself, or the shell page it tells (`runs`);
 - a repeat rule: whether a held key runs it again or only the first press does;
-- a risk, what running it may change: `view` (how the window looks), `edit` (the focused field's words), `navigate` (where focus is and what the window shows, with nothing saved) or `close` (a card it closes);
+- a risk, what running it may change: `view` (how the window looks), `edit` (the focused field's words), `navigate` (where focus is and what the window shows, with nothing saved) or `close` (a card it closes).
+  `infinitary-axi window run` takes every one of them (`docs/keyboard.md`, "From outside the window");
 - its default keys, the first of which a menu and a hint show; a window command may have none and is then chosen by name in command search.
 - optionally other words command search finds it by (`searchWords`), the words a person might type for it that its label does not hold.
 - optionally the part of the app it acts in (`section`), a Settings section this build may not offer, or calls, which a first mate's computer on a stable build from before calls left alpha does not: command search and Keyboard settings list it only where that part shows (`commandOffered`, read from the shell's `devicesShown`, `secretsShown` and `callsShown`), and it is refused anywhere else.
@@ -649,7 +651,16 @@ The shown card is one of the window's parts, and inside it a person reads its bo
   Keyboard settings can change both keys.
   On a Mac, Emacs’s ⌃V presses Page Down into the field, so it scrolls the card while Page Down is still bound to Scroll the card down.
 - Go to the card's body, Go to the card's buttons and Go to the card's reply (⇧⌘L) go to the card's own places (`toShownPart`), each found inside the `StageEntry` that names the entry; a prepared, leaving or not-yet-ready entry is inert and takes none.
-- Except for Enter on the final Discard beside Cancel, a button pressed with Enter or Space is the click itself: it reads the body's answers fresh, a default with a question unanswered puts focus on that question inside the body instead of sending, a default sent with every answer given leaves focus in the window's own page, the shared minus preserves picked answers without a close question, and a choice carries the offer the card showed (`docs/card-evidence.md`, "What a click carries"). ⌘1 presses the default and ⌘2 through ⌘4 the other footer choices from right to left, through that same click, and the button shows the key (`cards.choice-1` and the three after it).
+- Except for Enter on the final Discard beside Cancel,
+  a button pressed with Enter or Space is the click itself:
+  it reads the body's answers fresh,
+  a default with a question unanswered puts focus on that question inside the body instead of sending,
+  a default sent with every answer given leaves focus in the window's own page,
+  the shared minus preserves picked answers without a close question,
+  and a choice carries the offer the card showed (`docs/card-evidence.md`,
+  "What a click carries"). ⌘1 presses the default and ⌘2 through ⌘4 the other footer choices from right to left,
+  through that same click,
+  and the button shows the key (`cards.choice-1` and the three after it).
   They work from inside the card's one field too, which Tab reaches after the body's last control and before the buttons, so its words go with the choice; Enter there sends them as a reply instead.
   Chat, after the choices, takes no number key: it shows ⏎, which does the same from the field, and ⌘⏎ (Ctrl+Enter on Linux and Windows) while focus rests on one of the body's questions, where that key sends the reply ("Moving between a card's questions").
 - A held key presses a control once: the window drops a held Enter's repeats on its buttons and links (`guardHeldPresses`), and a message field's held Enter sends once (`enterAction`), so an Enter held on a button that closes its card never sends the main message focus goes back to.
@@ -935,6 +946,37 @@ On a call from a desktop window, the voice runs some card commands with its `pre
 The window runs each through `runWindowCommand` with `CommandVia` `voice`, through the same refusals as its key, and says the refusal's words back to the voice.
 Three run differently from their keys: Go to a card brings forward the open card whose title holds most of the spoken words instead of opening command search, even one put aside, the scroll commands reach the stage's own scroll outside a message field, and Put every card aside or bring them back only brings cards back.
 A command added to the list runs by voice in every window that holds a call, so a command that answers a card, starts work or changes a setting stays out of it.
+
+## From outside the window
+
+`infinitary-axi window run <id>` runs one window command as pressing its key or choosing it in command search would, for a program the person runs, a voice control program among them, which can then move or act in any Infinitary screen without sending a key (`docs/axi-commands.md`, "Infinitary from your terminal").
+`window commands` lists the commands it takes, each with its words, its keys on that screen, what it takes and why it cannot run now.
+
+- **Which commands.**
+  Every command of the catalog and every panel's command (`windowRunRefusal`, `src/shared/windowRun.ts`): a name that is no command is the only refusal the core says before it asks the screen.
+  A command that closes a card, edits, or changes saved or running state runs too, as its key would, and a screen that cannot run one now says why in its own words: a dialog open, command search open, no card shown.
+  A command whose scope is a message field (`message.*`) runs only while a message field has the caret, by pressing its own key there (`messageCommandRefusal`, `src/renderer/src/app/shellCommands.ts`), and refuses otherwise.
+- **Where.**
+  `--on <screen>` names it: `here` (the default, the computer where the first mate lives), a computer's name, shown or its own, which two of them must not share, `iphone` (the one iPhone or iPad) or `phone:<name>`, or `browser`.
+  The core sends a run to a computer's window as a window ask (`docs/view.md`, "What the first mate asks of a window") through `ViewWindows`; to a phone over its connection; and to the web view's page last used, through the window on the computer serving it (`WindowRuns`'s `browser`, `src/main/windowRuns.ts`; `docs/web-view.md`, "Commands").
+  A screen with no live connection is answered at once, never after a wait: `Infinitary is not open on <screen>.` for a browser or phone not connected, and for a paired computer or phone whose window is absent or from before it could be asked this, that it is not open or its window is from before it.
+  A page that only watches takes the commands that navigate or view and the panels', since those move the page it already shows; a press follows the page's reach.
+- **To a place.**
+  `cards.go-to` goes to a card, `tasks.go-to` to a task and `panels.go-to` to a panel (`WINDOW_TARGETS`, `src/shared/windowRun.ts`).
+  Chosen in command search each opens a picker over the cards, the tasks of the board, or the panels installed; `window run <id> --target <card id | task key | panel id>` goes straight there through the same `goToPlace` (`src/renderer/src/app/goTo.ts`), so a place is reached one way, and a task `--target` also finds a closed task by its exact key.
+  A target that names nothing the screen has is the caller's mistake, said apart from the screen's own refusal (`unknownRun`).
+- **Answers.**
+  `ran` and exit 0; the screen's words and exit 1; the words above for a screen not open and exit 1; an id, target or screen that is nothing exits 2 (`why: "unknown"` of the result).
+- **In front.**
+  `window run <id> --front` asks the window of the computer the command runs on to come to the front before it runs, the window serving the page for `browser` (`controlWindow(win, "front")`, `src/main/windowControls.ts`), so a focus move lands in a window the person can see; the catalog's refusal comes first, so an unknown name never fronts the window, and a window kept hidden stays hidden.
+- **Pressing a card's button.**
+  A connected program that runs `cards.done`, `cards.decline` or `cards.choice-N` (`WINDOW_PRESS_COMMANDS`) needs the `answer` ability beside `commands`, and is refused in `choose`'s words before any screen is asked without it.
+  With it, the program first asks the screen which button it would press (`dry`), then presses that button as `choose` does, so the consent the button asks for is checked the same way (`docs/connector.md`, "Consents").
+  The person's own command presses in the window and asks no one.
+- **Never the crew's.**
+  The verb is the person's own command, which refuses `window run` to the crew's programs even when the captain lets the crew run it (`docs/axi-commands.md`, "The crew's programs"), and `inf:window:run` is outside the first mate's action catalog, so neither a crewmate nor the first mate moves a screen.
+- **Older sides.**
+  A window or phone that does not list `window-run-screens` is never asked a screen, a target or a dry ask, and is never asked at all: the caller is told Infinitary is not open there, or that its window is from before it could be asked this (`src/shared/contract-changes/window-run-screens.md`).
 
 ## Two-key shortcuts
 

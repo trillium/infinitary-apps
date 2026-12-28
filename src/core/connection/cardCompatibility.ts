@@ -22,6 +22,7 @@ import { saidSchema, wordedLine } from "@shared/i18n/said";
 import { withoutPlanStepsPanel } from "@shared/planStepsInBody";
 import { secretKeepFields } from "@shared/secrets";
 import { PHONE_TAILSCALE_CHANGE } from "@shared/tailscale";
+import { WINDOW_RUN_SCREENS_CHANGE } from "@shared/windowRun";
 import { PACKAGE_KEPT_COPY_CHANGE } from "@shared/workUpdate";
 import { contractChange, listsChange } from "./contractChanges";
 import { type JournalEntry, pushFrameIn } from "./journal";

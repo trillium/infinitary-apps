@@ -23,13 +23,9 @@ import { pluginHost } from "../plugins/host";
 import { beginPointing, settingsPlaceState } from "../plugins/point/settingsPlace";
 import { bringForwardHeld } from "./bringForwardHeld";
 import { useCardPlaces } from "./cardPlacesRead";
-import {
-  type CardSearchRow,
-  cardSearchRefusal,
-  cardSearchRows,
-  searchableCard,
-} from "./cardSearchRows";
+import { type CardSearchRow, cardSearchRows } from "./cardSearchRows";
 import { cardStageUnreadSnapshot, subscribeCardStage } from "./cardStage";
+import { windowCommandLabels } from "./commandLabels";
 import { type CommandRow, commandRows, selectedSearchIndex, stepSelection } from "./commandRows";
 import { useCrewGroupingShown } from "./crewGroupingShown";
 import { type FirstMateSearchRow, firstMateSearchRows } from "./firstMateSearchRows";
@@ -72,6 +68,7 @@ const NO_TRIGGER = { current: null };
 type SearchRow = CommandRow | FirstMateSearchRow | CardSearchRow | SettingSearchRow;
 
 function rowIdentity(row: SearchRow): string {
+  if ("placeId" in row) return `${row.kind}:${row.placeId}`;
   if ("cardId" in row) return `card:${row.cardId}`;
   if ("setting" in row) return `setting:${row.setting.section}:${row.setting.item}`;
   if ("firstMateId" in row) return `first-mate:${row.firstMateId}`;
@@ -118,33 +115,33 @@ function SearchPanel({
   const includeSettings = only === "settings" || (only === null && typed);
   const { projectNames, severalProjects } = useProjectFocus();
   const groupingShown = useCrewGroupingShown();
-  useEffect(() => (open && includeCards ? taskKeyIndex.hold() : undefined), [open, includeCards]);
+  useEffect(
+    () => (open && (includeCards || picks === "task") ? taskKeyIndex.hold() : undefined),
+    [open, includeCards, picks],
+  );
   useSyncExternalStore(taskKeyIndex.subscribe, taskKeyIndex.version, taskKeyIndex.version);
   const placed = useCardPlaces(open && includeCards, shell.cards);
 
-  const commands = only
-    ? []
-    : commandRows(
-        query,
-        (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
-        bindings,
-        {
-          devices: shell.devicesShown,
-          secrets: shell.secretsShown,
-          secretsTab: shell.secretsShown || shell.secretsSitesOnly,
-          calls: shell.callsShown,
-          browserDisabled: shell.browserDisabled,
-        },
-        panels,
-        thisDesktop().keys,
-        // The crew's pages are project groups while the crew animation is grouped by project.
-        crewOrbit().byProject
-          ? {
-              "computers.previous": m.crewPreviousProjects(),
-              "computers.next": m.crewNextProjects(),
-            }
-          : {},
-      );
+  const places = picks === null ? [] : placeRows(picks, query);
+  const commands =
+    only || picks !== null
+      ? []
+      : commandRows(
+          query,
+          (id) => windowCommandRefusal(id, { ...shell, commandSearchOpen: false }),
+          bindings,
+          {
+            devices: shell.devicesShown,
+            secrets: shell.secretsShown,
+            secretsTab: shell.secretsShown || shell.secretsSitesOnly,
+            calls: shell.callsShown,
+            browserDisabled: shell.browserDisabled,
+            zenOffered: shell.zenOffered,
+          },
+          panels,
+          thisDesktop().keys,
+          windowCommandLabels(),
+        );
   const cards = includeCards
     ? cardSearchRows(
         shell,
@@ -188,11 +185,15 @@ function SearchPanel({
     : [];
   const rows: SearchRow[] = [...commands, ...firstMates, ...cards, ...settings];
   const label =
-    only === "cards"
-      ? m.shellCardSearchLabel()
-      : only === "settings"
-        ? m.shellSettingSearchLabel()
-        : m.shellCommandSearchLabel();
+    picks === "task"
+      ? m.shellTaskSearchLabel()
+      : picks === "panel"
+        ? m.shellPanelSearchLabel()
+        : only === "cards"
+          ? m.shellCardSearchLabel()
+          : only === "settings"
+            ? m.shellSettingSearchLabel()
+            : m.shellCommandSearchLabel();
   const first = rows[0] ? rowIdentity(rows[0]) : null;
   const at = selectedSearchIndex(rows.map(rowIdentity), selected);
   const chosen = at >= 0 ? rows[at] : undefined;
@@ -234,7 +235,10 @@ function SearchPanel({
   const choose = (index: number) => {
     const row = rows[index];
     if (!row) return;
-    if ("firstMateId" in row) {
+    if ("placeId" in row) {
+      closeCommandSearch();
+      goToPlace(row.kind, row.placeId);
+    } else if ("firstMateId" in row) {
       if (row.refusal !== null) return;
       closeCommandSearch();
       void showFirstMate(row.firstMateId, { menu: true });
@@ -360,11 +364,15 @@ function SearchPanel({
         id={listId}
         role="listbox"
         aria-label={
-          only === "cards"
-            ? m.shellCardSearchGroup()
-            : only === "settings"
-              ? m.shellSettingSearchGroup()
-              : m.shellCommandSearchList()
+          picks === "task"
+            ? m.shellTaskSearchGroup()
+            : picks === "panel"
+              ? m.shellPanelSearchGroup()
+              : only === "cards"
+                ? m.shellCardSearchGroup()
+                : only === "settings"
+                  ? m.shellSettingSearchGroup()
+                  : m.shellCommandSearchList()
         }
         style={{
           display: "flex",
@@ -375,6 +383,7 @@ function SearchPanel({
         }}
       >
         {rows.map((row, index) => {
+          const place = "placeId" in row ? row : undefined;
           const card = "cardId" in row ? row : undefined;
           const setting = "setting" in row ? row : undefined;
           const firstMate = "firstMateId" in row ? row : undefined;
@@ -429,6 +438,7 @@ function SearchPanel({
                 }
                 data-command={command?.id}
                 data-command-card={card?.cardId}
+                data-command-place={place ? `${place.kind}:${place.placeId}` : undefined}
                 data-command-setting={setting ? setting.setting.item : undefined}
                 data-command-setting-section={setting?.setting.section}
                 data-command-first-mate={firstMate?.firstMateId}

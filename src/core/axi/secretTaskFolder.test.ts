@@ -3,7 +3,7 @@ import { realpathSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { decode } from "@toon-format/toon";
-import { beforeAll, expect, it } from "vitest";
+import { beforeAll, expect, it, vi } from "vitest";
 import { bundleAxiProcess } from "../../../tests/helpers/axiProcessBundle";
 import { disposableCustody } from "../../../tests/helpers/disposableCustody";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -14,6 +14,13 @@ import { SECRETS_COMMAND, SecretRequests } from "../secrets/requests";
 import { forkChildProcess } from "../sql/forkChildProcess";
 import { findWindowsGit } from "../windowsGit";
 import { AxiChannel } from "./channel";
+
+// Intent: "fix(secrets): accept Windows drive paths for protected requests": a
+// crewmate on Windows could not ask for a secret from its own task folder. The
+// task's command asks from the folder it stands in, on every system.
+
+// Five times the case's fastest run on the Linux check, 3.6 s, rounded up (docs/test-cohorts.md).
+vi.setConfig({ testTimeout: 20_000 });
 
 let entry: string;
 beforeAll(async () => {

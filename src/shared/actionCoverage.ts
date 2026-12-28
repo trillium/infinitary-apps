@@ -479,6 +479,16 @@ export const ACTION_EXCEPTIONS: Partial<Record<CoreInvokeChannel, ActionExceptio
     "window",
     "This computer's window answering what its first mate asked of it; nothing is set",
   ],
+  "inf:window:run": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "Runs one of a screen's window commands for a program the captain runs; a window's own act, never a setting",
+  ],
+  "inf:command:op": [
+    "window",
+    // i18n-exempt: a channel's coverage reason, read by the coverage check, never shown
+    "A command a program the captain runs sends from the computer their window controls this one through; it asks the same requests the window does, never a setting of its own",
+  ],
   "inf:own-window:secret-copy": [
     "credential",
     "This computer's own window takes the value of a Copy value the person confirmed, once, to write it; no agent or renderer receives the value",

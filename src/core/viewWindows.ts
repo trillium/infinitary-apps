@@ -41,6 +41,9 @@ type Waiting = {
   resolve: (answer: WindowAnswer) => void;
 };
 
+/** The window asked has no live connection that lists this ask. */
+export class NoWindow extends Error {}
+
 /**
  * The windows the home asks (docs/view.md, "What the first mate asks of a
  * window"): one ask goes to one computer's window as a live frame, and that
@@ -109,7 +112,7 @@ export class ViewWindows {
       )
     ) {
       this.waiting.delete(asked.id);
-      throw new Error(options.unavailable ?? WINDOW_ASK_WORDS.noWindow(window.name));
+      throw new NoWindow(options.unavailable ?? WINDOW_ASK_WORDS.noWindow(window.name));
     }
     const answer = await answered;
     if (!answer) throw new Error(WINDOW_ASK_WORDS.noAnswer(window.name));

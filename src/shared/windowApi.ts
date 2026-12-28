@@ -270,6 +270,7 @@ import type {
   VoiceStatus,
 } from "./voice";
 import type { SearchService, WebSearchAdded, WebSearchRow, WebSearchView } from "./webSearch";
+import type { WindowRunAnswer, WindowRunAsked } from "./windowRun";
 import type { WorkHours } from "./workHours";
 
 /** The one frozen API surface the preload exposes as `window.infinitary`. */
@@ -291,7 +292,7 @@ export type FirstmateApi = {
     bring: (input: SecretBringInput) => Promise<SecretBringAnswer>;
     exportHistory: () => Promise<{ saved: boolean }>;
     onChange: (listener: () => void) => () => void;
-  };
+  } & ForkWindowApi["secrets"];
 
   /**
    * Files the captain gives the composer (docs/composer.md, "Files"). Only a

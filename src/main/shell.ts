@@ -12,6 +12,7 @@ import { setUpWork } from "@core/helper/workSetup";
 import type { HostNotifications } from "@core/host";
 import type { Core } from "@core/index";
 import { ComputerDictation } from "@core/storage/computerDictation";
+import { COMMAND_RELAY_WORDS } from "@shared/commandRelay";
 import { COMPUTER, HERE } from "@shared/deviceNames";
 import type { JoinOutcome, TakeOverOffer, ThisMac } from "@shared/devices";
 import { DEFAULT_DICTATION } from "@shared/dictation";
@@ -77,6 +78,10 @@ const FIRST_MATE_PUSHES: ReadonlySet<PushChannel> = new Set<PushChannel>([
  * is not the data folder.
  */
 export class Shell {
+  /** The window's own door for `infinitary-axi`, open while the window is a view of another computer's first mate. */
+  private door: { close(): void } | null = null;
+  private doorOpening: Promise<void> | null = null;
+
   readonly preferences = new SwitchablePreferences();
   readonly tailscale: ShellTailscale;
   /** The window's keys, this computer's own whichever this app is (docs/keyboard.md). */
@@ -986,12 +991,55 @@ export class Shell {
     return this.dispatch("inf:plugins:library", [{ version }]);
   }
 
+  /**
+   * Opens the window's own door while the window is a view of a first mate
+   * on another computer, and closes it otherwise. A first mate running here
+   * opens the connection's local door in the same folder, so this door goes
+   * before any switch away from the view (`switchTo`).
+   */
+  private syncDoor(): void {
+    const open = this.options.windowDoor;
+    if (!open) return;
+    if (this.mode?.kind !== "view") {
+      this.closeDoor();
+      return;
+    }
+    if (this.door || this.doorOpening) return;
+    this.doorOpening = open(
+      (op, input) => {
+        const mode = this.mode;
+        if (mode?.kind !== "view") throw new Error(COMMAND_RELAY_WORDS.noFirstMate);
+        return mode.view.relayCommand(op, input);
+      },
+      () => (this.mode?.kind === "view" ? this.mode.view.commandOn() : null),
+    )
+      .then((door) => {
+        // Its commands show on that first mate's tool-call feed (docs/tool-activity.md).
+        if (this.mode?.kind === "view") this.door = sendingDoorCalls(door, this.mode.view);
+        else door.close();
+      })
+      .catch((error: unknown) =>
+        console.warn(`[shell] the window's own door did not open: ${String(error)}`),
+      )
+      .finally(() => {
+        this.doorOpening = null;
+      });
+  }
+
+  private closeDoor(): void {
+    this.door?.close();
+    this.door = null;
+  }
+
   /** Stops whatever this app is running, for a quit. */
   async dispose(): Promise<void> {
+    this.closeDoor();
     this.stopPolicy?.();
     // A start still going on finishes first, so its first mate is stopped too.
     await this.home.homing;
     await this.switching;
+    await this.doorOpening;
+    this.closeDoor();
     const mode = this.mode;
     this.mode = null;
     this.attendance?.stop();
@@ -1027,6 +1075,7 @@ export class Shell {
       notifications: this.ownNotifications,
       updates: this.options.updates,
       ...(this.options.keyReminders ? { keyReminders: this.options.keyReminders } : {}),
+      ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
       ...(this.options.openPage ? { openPage: this.options.openPage } : {}),
       relaunch: (how) => {
         if (this.mode?.kind === "beside") this.options.relaunch(how);
@@ -1124,6 +1173,7 @@ export class Shell {
           }
         : {}),
       ...this.tailscale.viewOptions(),
+      ...(this.options.windowRuns ? { windowRuns: this.options.windowRuns } : {}),
       joined: store,
       lookStore: this.options.joined,
       record,
@@ -1223,6 +1273,7 @@ export class Shell {
       this.links.set(id, view);
     } else view = this.linkFor(id);
     this.mode = { kind: "view", id, view, dictation };
+    this.syncDoor();
     this.tailscale.startView(this.options.broadcast);
     this.workChecks = {
       view: id === PRIMARY ? view : null,
@@ -1364,9 +1415,16 @@ export class Shell {
   /** Changes mode; the windows start again for the new one unless `keepWindows` (the same home, carried on). */
   private switchTo(change: () => Promise<void>, keepWindows = false): Promise<void> {
     this.switching = (async () => {
+      // The first mate that may start here opens the connection's door in this
+      // door's folder: wait for a door still opening, so none is kept over it.
+      if (this.mode?.kind === "view") {
+        await this.doorOpening;
+        this.closeDoor();
+      }
       try {
         await change();
       } finally {
+        this.syncDoor();
         this.switching = null;
         if (this.mode && !keepWindows) this.options.restartWindows();
       }

@@ -27,6 +27,7 @@ import type {
 } from "@shared/usageConnection";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
+import type { CommandRelay } from "./axi/commandRelay";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";
 import type { LiveVoiceModels } from "./call/liveVoiceModels";

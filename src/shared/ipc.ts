@@ -67,6 +67,7 @@ import { deviceTailscaleSchema, tailscaleStatusSchema } from "./tailscale";
 import { taskBrowserFrameSchema } from "./taskBrowser";
 import { taskBoardDeltaSchema, taskBoardSchema } from "./tasks";
 import { voiceDownloadProgressSchema } from "./voice";
+import { windowRunAskedSchema } from "./windowRun";
 
 /**
  * The typed IPC contract. Every invoke channel is declared here, in a group
@@ -443,6 +444,7 @@ export const pushContract = {
   "inf:devices:local-tailscale": { payload: tailscaleStatusSchema, surface: "host" },
   // A key this window heard for one of the shell's commands, by the command's id.
   "inf:keyboard:command": { payload: shellCommandSchema, surface: "host" },
+  "inf:keyboard:run-asked": { payload: windowRunAskedSchema, surface: "host" },
   // A movement command's key for the frame holding focus, named by the
   // frame the main process saw holding it (docs/keyboard.md, "Moving by a key of your own").
   "inf:keyboard:move": { payload: moveKeySchema, surface: "host" },

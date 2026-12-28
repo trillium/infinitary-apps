@@ -12,6 +12,7 @@ import { startHomeAccountCards } from "./accounts/homeAccountCards";
 import { startHomeAccountUpkeep } from "./accounts/homeAccountUpkeep";
 import { readsTokenFiles } from "./accounts/readsTokenFiles";
 import { initAttachmentsDir } from "./attachments";
+import { CommandRelay } from "./axi/commandRelay";
 import { afterDueTimers, recoverAtBoot, sweepAtBoot } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";

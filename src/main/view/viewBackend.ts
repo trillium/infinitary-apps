@@ -35,6 +35,7 @@ import {
   APP_UPDATE_LIVE,
   appUpdateAskSchema,
 } from "@shared/appFollow";
+import type { CommandRelayAnswer, CommandRelayOp } from "@shared/commandRelay";
 import {
   type FoldedInto16,
   hasSince16,
@@ -82,6 +83,7 @@ import {
   WINDOW_ONLY_CHANNELS,
   type WindowDictationChannel,
 } from "@shared/windowAsks";
+import { WINDOW_RUN_WORDS, type WindowRunAnswer, type WindowRunAsk } from "@shared/windowRun";
 import {
   type DeviceWorkSetup,
   deviceWorkSetupSchema,
@@ -111,6 +113,7 @@ import { PairedRecovery } from "./pairedRecovery";
 import { panelReadArgsFor } from "./panelReadNames";
 import { projectsListedFrom } from "./projectsListed";
 import { taskUseReadArgsFor } from "./taskUseReadings";
+import { ViewCommands } from "./viewCommands";
 import { FollowedLook, ViewLook } from "./viewLook";
 import type { ViewNetworkOptions } from "./viewNetworkOptions";
 import { ViewNotices } from "./viewNotices";
@@ -331,6 +334,8 @@ export type ViewBackendOptions = ViewNetworkOptions & {
   chooseBrowserFiles?: import("@core/host").HostTaskBrowser["chooseFiles"];
   /** This Mac's own key reminder, which the first mate there may ask this window to switch. */
   keyReminders?: () => WindowKeyReminders | null;
+  /** A window command the first mate asks of this Mac's window, answered by its shell page (`../windowRuns.ts`). */
+  windowRuns?: (ask: WindowRunAsk) => Promise<WindowRunAnswer>;
   /**
    * Whether nobody uses this app now (docs/view.md, "Following the home's
    * version"): no window of it in front and none holding words not yet sent.
@@ -391,6 +396,7 @@ export class ViewBackend {
   readonly pictures: HomePictures;
   private readonly followedLook: FollowedLook;
   private readonly link: Link;
+  private readonly commands: ViewCommands;
   private readonly notices: ViewNotices;
   private readonly approver: MacApprover;
   private readonly recovery: PairedRecovery;
@@ -637,6 +643,7 @@ export class ViewBackend {
           this.followedLook.heardOwnList(payload);
         }
         if (channel === "inf:devices") this.heardDevices(payload);
+        if (channel === "inf:integrations") this.commands.heardSwitch(payload);
         if (VIEW_PUSHES.has(channel as PushChannel) && !replayedPointing(channel, pushed, replayed))
           options.broadcast(
             channel as PushChannel,
@@ -682,6 +689,11 @@ export class ViewBackend {
                   parseInvokeRequest(asked, args)[0],
                   options.record.grant.deviceId,
                 );
+              if (isPageAsk(asked)) {
+                if (!options.windowRuns) throw new Error(WINDOW_RUN_WORDS.noPage);
+                return options.windowRuns(askOf(asked, args));
+              }
+              if (asked === "inf:window:picture") return this.screens.picture(args);
               if (asked === "inf:devices:browser-files") return this.picks.answer(args);
               if (asked === "inf:devices:reach")
                 return answerReachAsk(
@@ -728,6 +740,7 @@ export class ViewBackend {
         if (this.someoneHere !== null) this.sayHere(this.someoneHere);
         this.followedLook.followLook();
         void this.followedLook.readPanels();
+        void this.commands.readSwitch();
         void this.approver.refresh();
         // A new connection: the other Mac forgot every watch with the last one.
         this.browsers.again();
@@ -758,6 +771,7 @@ export class ViewBackend {
       },
       onState: (state) => this.followed(state),
     });
+    this.commands = new ViewCommands(this.link);
     this.unsubLocalTailscale = options.localTailscale?.subscribe((status) => {
       if (!this.disposed && this.link.state().contact === "in-reach") this.sayTailscale(status);
     });
@@ -823,6 +837,21 @@ export class ViewBackend {
     return (
       this.link.state().name ?? this.joined.read()?.name ?? this.record.name ?? this.homeAddress()
     );
+  }
+
+  /** One operation of `infinitary-axi` run on this computer, sent to the first mate (`ViewCommands`). */
+  relayCommand(op: CommandRelayOp, input: Record<string, unknown>): Promise<CommandRelayAnswer> {
+    return this.commands.relay(op, input);
+  }
+
+  /** Whether the command's switch there was last heard on; null before it was heard. */
+  commandOn(): boolean | null {
+    return this.commands.on;
+  }
+
+  /** Sends a command this computer's own door ran to that first mate's tool-call feed (docs/tool-activity.md). */
+  sendToolActivity(call: SentToolCall): Promise<void> {
+    return sendDoorCall(this.link, call);
   }
 
   thisMac(): ThisMac {

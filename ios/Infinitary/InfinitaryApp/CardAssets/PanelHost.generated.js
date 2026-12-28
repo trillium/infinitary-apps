@@ -183646,11 +183646,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   function settingsGeneralWebViewKeylessDescription() {
     switch (currentLanguage()) {
       case "en-XA":
-        return `[Å ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åñöţĥéŕ ðéṽîçé ýöû áŕé šîĝñéð îñ ţö Ţáîļšçáļé áš, ŵîţĥ ñö ţáĝš, öþéñš ţĥé ŵéƀ ṽîéŵ'š áððŕéšš ŵîţĥ ñö ļîñķ. Ţĥîš çöɱþûţéŕ'š öŵñ áððŕéšš áñð öţĥéŕ ðéṽîçéš šţîļļ ñééð ţĥé ļîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.‬`;
+        return `‮Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.‬`;
     }
-    return `A device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. Other devices still need the link.`;
+    return `Another device you are signed in to Tailscale as, with no tags, opens the web view's address with no link. This computer's own address and other devices still need the link.`;
   }
   function settingsGeneralWebViewLaunch() {
     switch (currentLanguage()) {

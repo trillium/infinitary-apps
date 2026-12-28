@@ -442,22 +442,7 @@ export class LoadLine {
       uncollected: this.uncollected,
       asked: this.asked,
     });
-    // Before the first `track`, which would count every program of this user as that hold's task's.
-    const possible = this.held.filter((held) => !neverATasks(held.pid));
-    try {
-      this.commit(possible, NEVER_A_TASKS_WHY, false, null);
-    } catch {
-      // Out where the save fails too, as on a full disk; a later save or open takes it off the disk.
-      this.held = possible;
-    }
-    for (const held of this.held) {
-      this.track(held);
-      if (held.launch) this.verified.set(held.id, this.now());
-      this.unclaimed.add(held.id);
-      if (held.state !== "running") continue;
-      this.granted.add(held.id);
-      this.restoredRunning.add(held.id);
-    }
+    this.restoreHeld();
     // Saved once, so a later restart counts the same wait instead of starting it again.
     if (!this.failure && this.held.some((held) => held.joined === undefined)) {
       const joined = this.wallNow();
@@ -474,6 +459,26 @@ export class LoadLine {
     }
     this.front.restore();
     this.watch();
+  }
+
+  /** Takes up the holds just read from the file; runs again when an unreadable file reads. */
+  private restoreHeld(): void {
+    // Before the first `track`, which would count every program of this user as that hold's task's.
+    const possible = this.held.filter((held) => !neverATasks(held.pid));
+    try {
+      this.commit(possible, NEVER_A_TASKS_WHY, false, null);
+    } catch {
+      // Out where the save fails too, as on a full disk; a later save or open takes it off the disk.
+      this.held = possible;
+    }
+    for (const held of this.held) {
+      this.track(held);
+      if (held.launch) this.verified.set(held.id, this.now());
+      this.unclaimed.add(held.id);
+      if (held.state !== "running") continue;
+      this.granted.add(held.id);
+      this.restoredRunning.add(held.id);
+    }
   }
 
   /** The priorities this line reads are now its home's (`LoadFront.prioritiesArrived`). */
@@ -1481,6 +1486,21 @@ export class LoadLine {
     console.warn("[load-line] resumed: its holds saved again");
     // i18n-exempt: a journal line for reading later, never shown in the window
     this.journal({ event: "resumed", why: `saved again after ${STOP_WORDS[cause]}` });
+    return true;
+  }
+
+  /** Fork: an unreadable holds file is never written over; its holds are taken up once it reads. */
+  private reread(): boolean {
+    try {
+      this.held = z
+        .array(heldSchema)
+        .parse(JSON.parse(readFileSync(this.options.stateFile, "utf8")));
+      this.failure = undefined;
+      this.restoreHeld();
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ENOENT") return false;
+      this.failure = undefined;
+    }
     return true;
   }
 

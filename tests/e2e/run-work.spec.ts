@@ -8,8 +8,10 @@ import { readInstalled } from "../../src/core/helper/background";
 import { helperWords } from "../../src/core/helper/words";
 import { WorkingCopies } from "../../src/core/helper/workingCopies";
 import { HERE } from "../../src/shared/deviceNames";
+import { kernelFlagsOf, LOW_SWAP_MARK } from "../helpers/fork_kernelProcessFlags";
 import { builtAppDir } from "./launch";
 import { endRunWork, home, ME, THIS_MAC, user, work } from "./runWork";
+import { MAC_ONLY_TAG } from "./tags";
 import { seedRetainedAccountDirectory } from "./workFixtures";
 
 /**
@@ -50,7 +52,9 @@ function chromiumProcesses(pid: number | undefined): string[] {
     .filter((type) => type !== "zygote");
 }
 
-test("the app joins a home from Terminal with a typed yes, runs its work with no window, and ends when removed", async () => {
+test("the app joins a home from Terminal with a typed yes, runs its work with no window, and ends when removed", {
+  tag: MAC_ONLY_TAG,
+}, async () => {
   const at = await home(ME.uid + 1);
   const me = user();
 
@@ -96,6 +100,12 @@ test("the app joins a home from Terminal with a typed yes, runs its work with no
     const second = work(["run"], me.env);
     expect(await second.exited).toBe(1);
     expect(second.lines()).toEqual(helperWords.busy);
+  });
+
+  await test.step("on a Mac it is not marked for macOS's low-swap pause", () => {
+    // SCR-2805: macOS suspended the work service first when swap ran out.
+    if (process.platform !== "darwin") return;
+    expect(kernelFlagsOf(running.child.pid ?? 0) & LOW_SWAP_MARK).toBe(0);
   });
 
   await test.step("the home removes it, and it ends, forgets the grant and removes what was set up", async () => {
